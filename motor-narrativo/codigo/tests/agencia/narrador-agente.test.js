@@ -62,5 +62,36 @@ describe('o narrador como agente', () => {
     // com o experimento diretorNasFuncoes, o pedido do diretor contém as funções do fim da lista no capítulo seguinte
     const e = M.escreverObra({ capitulos: 4, semente: 'r1', universo: 'jujutsu', palavras: 1500, experimento: { diretorNasFuncoes: true } }).narrador.diretor; expect(e.experimento).toBe(true); expect(e.cortes.cortou).toBeGreaterThan(0); expect(nd.experimento).toBe(false);
   });
+
+  it('nenhuma ação forçada sem motivo', { timeout: 900000 }, () => {
+    // o motivo suficiente: fonte deliberada forte, objetivo ativo, ou o papel na trama
+    expect(M.motivoSuficiente({ fonte: { fonte: 'interesse', intensidade: 0.7, gatilho: 'quer subir' } })).toMatchObject({ suficiente: true, motivo: 'interesse (quer subir)' });
+    expect(M.motivoSuficiente({ fonte: { fonte: 'interesse', intensidade: 0.2 } })).toMatchObject({ suficiente: false, motivo: 'interesse fraca demais (0.20 < 0.4)' });
+    expect(M.motivoSuficiente({ fonte: { fonte: 'impulso', intensidade: 0.9, deliberada: false } }).suficiente).toBe(false);
+    expect(M.motivoSuficiente({ objetivo: 'controlar o herdeiro' })).toMatchObject({ suficiente: true, motivo: 'quer controlar o herdeiro' });
+    expect(M.motivoSuficiente({ papel: 'antagonista' }).suficiente).toBe(true); expect(M.motivoSuficiente({}).suficiente).toBe(false);
+    // na obra: três pedidos do autor — um já motivado, um que precisa ser preparado antes, um que nunca ganha motivo
+    const pedidos = [
+      { cap: 2, quem: 'X', oque: 'ameaçar o protagonista', categoria: 'violencia', categorias: ['violencia', 'politica'], texto: 'Kiyoshi deixou claro que o próximo aviso não seria com palavras.' },
+      { cap: 2, quem: 'B2', oque: 'entregar o mapa ao conselho', categoria: 'engano', texto: 'Megumi entregou o mapa ao conselho sem dizer nada a ninguém.', preparacao: { texto: 'Um recado do conselho chegou: soltariam a irmã de Megumi em troca de um favor.', fonte: 'interesse', gatilho: 'prometeram soltar a irmã', por: 'X' } },
+      { cap: 2, quem: 'B2', oque: 'atacar o mestre pelas costas', categoria: 'violencia', categorias: ['violencia'], texto: 'Megumi atacou o mestre pelas costas.' },
+    ];
+    const o = M.escreverObra({ capitulos: 6, semente: 'r1', universo: 'jujutsu', palavras: 1200, pedidos, maxAdiamentos: 2 }); const ia = o.narrador.intencaoAutoral; const texto = o.capitulos.map((c) => c.texto).join('\n');
+    const reg = (oque) => ia.registro.filter((r) => r.oque === oque);
+    // motivado: acontece no capítulo pedido, com o motivo
+    expect(reg('ameaçar o protagonista')).toEqual([expect.objectContaining({ cap: 2, decisao: 'executar' })]); expect(texto).toContain('o próximo aviso não seria com palavras');
+    // sem motivo: preparado antes (a cena dá o motivo) e só depois acontece, com o motivo que a preparação deu
+    const mapa = reg('entregar o mapa ao conselho'); expect(mapa.map((r) => r.decisao)).toEqual(['preparar', 'executar']); expect(mapa[1].cap).toBeGreaterThan(mapa[0].cap); expect(mapa[1].motivo).toMatch(/interesse \(prometeram soltar a irmã\)/);
+    expect(texto.indexOf('soltariam a irmã de Megumi em troca de um favor')).toBeGreaterThan(-1); expect(texto.indexOf('a irmã de Megumi')).toBeLessThan(texto.indexOf('Megumi entregou o mapa'));
+    // nunca motivado e sem preparação: adiado até o prazo e abandonado — não acontece
+    expect(reg('atacar o mestre pelas costas').map((r) => r.decisao)).toEqual(['adiar', 'adiar', 'desistir']); expect(texto).not.toContain('Megumi atacou o mestre pelas costas');
+    // a contagem de ações forçadas é zero
+    expect(ia).toMatchObject({ pedidos: 3, executadas: 2, preparadas: 1, desistidas: 1, forcadas: 0 }); expect(ia.pendentes).toEqual([]);
+    // a mentira que a trama pede passa pelo mesmo crivo: só mente quem tem motivo, e o motivo fica registrado
+    const m = M.escreverObra({ capitulos: 10, semente: 'm3', palavras: 800 }); expect(m.continuidade.mentiras.length).toBe(1);
+    expect(m.narrador.intencaoAutoral.registro).toEqual([expect.objectContaining({ oque: 'mentir ao protagonista', decisao: 'executar', motivo: expect.stringMatching(/./) })]); expect(m.narrador.intencaoAutoral.forcadas).toBe(0);
+    // benchmark: em várias obras padrão, nenhuma ação forçada
+    for (const s of ['r1', 'r2']) expect(M.escreverObra({ capitulos: 8, semente: s, universo: 'jujutsu', palavras: 1000 }).narrador.intencaoAutoral.forcadas).toBe(0);
+  });
 });
 

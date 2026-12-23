@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-23 · v5.20.0 · Especificação mestra v6, incremento 120 (ninguém faz nada sem motivo)
+
+Agora quem escreve pode pedir ao motor que algo aconteça, por exemplo "no capítulo 2, Megumi entrega o mapa ao conselho". Mas o personagem só faz isso se tiver um motivo de verdade. Se não tiver, o motor primeiro conta uma cena que dá o motivo, como o conselho prometer soltar a irmã dele em troca de um favor, e só depois o personagem age. Se não houver como dar um motivo, o motor espera e, se o motivo não aparecer, desiste e avisa. Nunca obriga um personagem a agir contra o que ele é. A mentira que a história pede de vez em quando também passou a respeitar isso. O livro padrão continua igual: quem mentia já tinha motivo.
+
 ## 2026-12-23 · v5.19.0 · Especificação mestra v6, incremento 119 (por que o capítulo ficou assim)
 
 O narrador tem oito jeitos de contar: mostrar a ação, dar a fala, descrever, entrar na cabeça do personagem, explicar, organizar o texto, mudar o foco e comentar. Agora, no fim de cada capítulo, o motor diz quanto de cada um foi usado e para quê. Por exemplo: "21 % entrando na cabeça dos personagens, para o leitor se importar com eles". Ele também diz o que o próximo capítulo precisa. Se o leitor pode estar perdido, pede mais explicação; se faz tempo que não acontece nada tenso, pede ação. Testei fazer o narrador cortar o que sobrou, mas o livro ficou mais pobre, então isso ficou só como opção. Também tirei o sorteio que havia quando o autor pedia menos de um jeito de contar: agora é uma cota fixa, que sai igual toda vez.

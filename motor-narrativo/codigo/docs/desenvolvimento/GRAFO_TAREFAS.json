@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-23T09:52:36.079Z",
+ "gerado": "2026-12-23T11:42:01.103Z",
  "estados": [
   "pendente",
   "pronta",
@@ -6081,8 +6081,24 @@
    "estimativaComplexidade": 9
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor",
+     "data": "2026-12-23"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação",
+     "data": "2026-12-23"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "P18-G",
    "fase": "P18",
    "titulo": "Narrador como diretor dramático",
@@ -19187,8 +19203,14 @@
    ]
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "P18-G-03",
    "fase": "P18",
    "titulo": "nenhuma ação forçada sem motivo",

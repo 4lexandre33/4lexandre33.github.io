@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-23T09:48:08.111Z",
+ "gerado": "2026-12-23T11:40:10.584Z",
  "totais": {
-  "modulos": 124,
-  "linhas": 26248,
-  "kb": 2350,
-  "obraKB": 297.7,
-  "naGeracao": 76,
+  "modulos": 125,
+  "linhas": 26319,
+  "kb": 2357,
+  "obraKB": 300.2,
+  "naGeracao": 77,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
@@ -110,8 +110,8 @@
    "exposto": true
   },
   "agentes.js": {
-   "linhas": 903,
-   "kb": 100.1,
+   "linhas": 905,
+   "kb": 100.6,
    "exportacoes": 8,
    "imports": [
     "motivos.js",
@@ -1046,6 +1046,7 @@
     "atributos.js",
     "index.js",
     "obra.js",
+    "obra.js",
     "pacotes.js"
    ],
    "responsabilidade": "Fontes motivacionais (seção 144, P18-A-01) — O QUE move o agente; o COMO ele julga fica em criterios.js.",
@@ -1107,8 +1108,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 825,
-   "kb": 49.3,
+   "linhas": 826,
+   "kb": 49.4,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1183,6 +1184,7 @@
     "acordos.js",
     "mente-motivacional.js",
     "diretor.js",
+    "intencao-autoral.js",
     "deliberador.js",
     "criterios.js",
     "fontes.js",
@@ -1262,6 +1264,20 @@
    "responsabilidade": "Motor narrativo — v4.13 · Motor de inferência com justificativa (P03-F, seção 36 da especificação mestra).",
    "mencoesTeste": 0,
    "naGeracao": false,
+   "exposto": true
+  },
+  "intencao-autoral.js": {
+   "linhas": 54,
+   "kb": 4.5,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Intenção autoral × motivação do personagem (seção 150, P18-G-03): o narrador não força ação sem motivo suficiente.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
    "exposto": true
   },
   "intencoes.js": {
@@ -1634,8 +1650,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 2066,
-   "kb": 297.7,
+   "linhas": 2080,
+   "kb": 300.2,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1660,6 +1676,8 @@
     "criticos.js",
     "teoria-mente.js",
     "diretor.js",
+    "intencao-autoral.js",
+    "fontes.js",
     "nucleo.js",
     "memoria.js",
     "agentes.js",

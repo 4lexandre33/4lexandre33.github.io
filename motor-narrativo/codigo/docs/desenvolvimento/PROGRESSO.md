@@ -2,6 +2,32 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 120 · 2026-12-23 · v5.20.0 · P18-G-03 (nenhuma ação forçada sem motivo)
+
+- **Antes:** o que a trama pedia acontecia sem perguntar se quem fazia tinha motivo. A mentira ao protagonista (14 % dos capítulos a partir do terceiro) era feita por um candidato sorteado entre os antagonistas. O autor não tinha como pedir um acontecimento, e não havia contagem de ações forçadas.
+- **O que foi feito:**
+  - **`engine/src/intencao-autoral.js` (novo, estado só na instância):**
+    - **`motivoSuficiente`:** basta uma fonte deliberada com força ≥ 0,4, um objetivo ativo que a ação serve, ou o papel na trama (antagonista, oponente, rival, vilão). A fonte que move por impulso não conta, e o motivo da recusa fica dito ("interesse fraca demais (0.15 < 0.4)", "medo move por impulso, não por decisão").
+    - **`criarIntencaoAutoral({ avaliar, preparar, executar, maxAdiamentos })`:** fila de pedidos. A cada capítulo, executa os motivados. Prepara os que não têm motivo e sabem como ganhá-lo: uma cena dá o motivo, e o pedido acontece depois dela. Adia os demais e desiste no prazo. Nunca força.
+    - **Ações forçadas:** a contagem é a execução sem motivo suficiente, conferida de novo depois de executar.
+    - **`tentar`:** para o que a trama pede na hora.
+  - **`agentes.js`:** `motivar(id, fonte, gatilho, cap)` é a cena preparada que acende a fonte, com o gatilho.
+  - **`obra.js`:**
+    - **Pedidos do autor:** `opcoes.pedidos` (`{ cap, quem, oque, categoria, texto, preparacao: { texto, fonte, gatilho, por } }`), com `opcoes.maxAdiamentos`.
+    - **Avaliação:** o motivo é avaliado pelo agente (a fonte que move a categoria, os objetivos ativos e o papel).
+    - **Narração:** a preparação e a execução são narradas fora de cena, com o motivo na frase.
+    - **A mentira da trama passa pelo mesmo crivo:** só mente quem tem motivo; senão, outro candidato com motivo, ou fica para depois. O motivo fica registrado.
+    - **Exportação:** `narrador.intencaoAutoral` traz pedidos, executadas, preparadas, adiadas, desistidas, forçadas, o registro e os pendentes.
+- **Texto:** idêntico. Hashes por universo iguais, piloto 14b9e2da, e as obras com mentira (sementes m1, m3) também iguais: os mentirosos sorteados já tinham motivo, sempre um objetivo ("quer controlar o herdeiro") ou interesse. **Desempenho:** memória 2,523 MB por estrutura; 8,21 KB por capítulo; tempo dentro do ruído.
+- **Teste:** `tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo`. Verifica:
+  - o motivo suficiente e as recusas com motivo;
+  - na obra, três pedidos do autor:
+    - Kiyoshi ameaça no capítulo pedido;
+    - Megumi entregar o mapa: sem motivo, é preparado ("soltariam a irmã de Megumi em troca de um favor") e só depois acontece, com o motivo que a preparação deu, e a preparação vem antes no texto;
+    - Megumi atacar o mestre: nunca motivado, é adiado duas vezes, abandonado e não aparece no texto;
+  - forçadas = 0; a mentira da trama com o motivo registrado; o benchmark com zero forçadas.
+- **Suíte:** 574 passaram, mais 2 falhas esperadas. **Site:** como na v5.19, o teste completo passou por todos os passos até a saga e travou nela, depois de o sistema matar um processo por falta de memória. O passo da saga sozinho passou em 26 s, e a segunda parte, rodada à parte, deu as três retomadas IDÊNTICAS.
+
 ## Incremento 119 · 2026-12-23 · v5.19.0 · P18-G-02 (as 8 funções do narrador escolhidas por deliberação)
 
 - **Antes:** a função de cada frase saía do tipo da frase. Quando o autor dava a uma função um peso menor que 1 (`opcoes.funcoes`), cada frase dela era sorteada (`rnd() > peso²` → corta). Nada explicava por que um capítulo tinha a distribuição que tinha.

@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.19.0
+- **Versão do motor:** 5.20.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-23T09:52:36.079Z
+- **Grafo gerado em:** 2026-12-23T11:42:01.103Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 291 de 417
-- **Requisitos:** 206, satisfeitos 146 (70,9%)
-- **Por estado:** concluida 291 · pendente 125 · implementada 1
+- **Concluídas:** 293 de 417
+- **Requisitos:** 206, satisfeitos 147 (71,4%)
+- **Por estado:** concluida 293 · pendente 123 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -44,11 +44,10 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 5 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 29 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 31 |
 
 ## Próximas tarefas prontas
 
-- [ ] `P18-G-03` (P0) nenhuma ação forçada sem motivo
 - [ ] `P18-H-01` (P0) coletivos decidindo na geração
 - [ ] `P18-I-02` (P0) ficha de agente em JSON com esquema e arquétipos
 - [ ] `P18-K-01` (P0) conflito nasce de objetivos incompatíveis, com apostas ditas antes
@@ -12788,7 +12787,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 29 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 31 de 51 tarefas concluídas.
 
 ### [x] P18-A · Fontes motivacionais e critérios de avaliação
 
@@ -13607,9 +13606,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P18-G · Narrador como diretor dramático
+### [x] P18-G · Narrador como diretor dramático
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-G`
 - **Tipo:** macrotarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13620,23 +13619,26 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 10
 - **Seções da especificação mestra:** 150
 - **Descrição:** Narrador como diretor dramático — requisitos: O NARRADOR COMO DIRETOR DRAMÁTICO
-- **Dependências:** `P18-D` (concluída), `P08-B` (concluída), `P18-G-01` (concluída), `P18-G-02` (concluída), `P18-G-03` (pendente)
+- **Dependências:** `P18-D` (concluída), `P08-B` (concluída), `P18-G-01` (concluída), `P18-G-02` (concluída), `P18-G-03` (concluída)
 - **Subtarefas:** `P18-G-01`, `P18-G-02`, `P18-G-03`
 - **Requisitos:** `REQ-SEC-150`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/escritor.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor`
-  - [ ] `tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação`
-  - [ ] `tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo`
+  - [x] `tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor`
+  - [x] `tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação`
+  - [x] `tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor` (2026-12-23)
+  - [x] teste: `tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação` (2026-12-23)
+  - [x] teste: `tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P18-G-01 · objetivos do diretor dramático sobre a experiência do leitor
@@ -13700,9 +13702,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Notas (correções, alterações, reaberturas, auditoria):**
   - v5.19 (2026-12-23): o diretor explica a distribuição e decide o pedido do próximo capítulo; o peso do autor virou cota sem sorteio. O pedido agindo por corte de frases (experimento diretorNasFuncoes) piorou o A/B; levar o pedido ao planejamento dos beats.
 
-#### [ ] P18-G-03 · nenhuma ação forçada sem motivo
+#### [x] P18-G-03 · nenhuma ação forçada sem motivo
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-G-03`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13718,15 +13720,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/escritor.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] acontecimento pedido pelo autor sem motivo é adiado ou motivado antes
-  - [ ] contagem de ações forçadas = 0 no benchmark
+  - [x] acontecimento pedido pelo autor sem motivo é adiado ou motivado antes
+  - [x] contagem de ações forçadas = 0 no benchmark
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo`
+  - [x] `tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P18-H · Agentes coletivos motivados na geração
@@ -13950,7 +13953,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 14
 - **Seções da especificação mestra:** 153
 - **Descrição:** Do JSON ao livro, pronto para revisão — requisitos: DO JSON AO LIVRO, PRONTO PARA REVISÃO
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-01` (pendente), `P18-J-02` (pendente), `P18-J-03` (pendente), `P18-J-04` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-01` (pendente), `P18-J-02` (pendente), `P18-J-03` (pendente), `P18-J-04` (pendente)
 - **Subtarefas:** `P18-J-01`, `P18-J-02`, `P18-J-03`, `P18-J-04`
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -13982,7 +13985,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Do JSON ao livro, pronto para revisão: premissa e fichas em JSON geram obra completa em outro gênero.
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14011,7 +14014,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Do JSON ao livro, pronto para revisão: exportação anotada para pós-edição com IA.
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14040,7 +14043,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Do JSON ao livro, pronto para revisão: benchmark de agência.
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14069,7 +14072,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Do JSON ao livro, pronto para revisão: verificação de fidelidade da pós-edição por IA.
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (pendente), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14652,8 +14655,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P18-E` ✓
 - [x] **REQ-SEC-149** (seção 149) TEORIA DA MENTE MOTIVACIONAL — obrigatório
   - tarefas: `P18-F` ✓
-- [ ] **REQ-SEC-150** (seção 150) O NARRADOR COMO DIRETOR DRAMÁTICO — obrigatório
-  - tarefas: `P18-G` (pendente)
+- [x] **REQ-SEC-150** (seção 150) O NARRADOR COMO DIRETOR DRAMÁTICO — obrigatório
+  - tarefas: `P18-G` ✓
 - [ ] **REQ-SEC-151** (seção 151) AGENTES COLETIVOS MOTIVADOS — obrigatório
   - tarefas: `P18-H` (pendente)
 - [ ] **REQ-SEC-152** (seção 152) PERFIL DE AGENTE EXTENSÍVEL — obrigatório
@@ -16931,8 +16934,12 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P18-F` — teste: `tests/agencia/mente-motivacional.test.js › teoria da mente decidindo falas e mentiras na geração`
 - [x] `P18-F` — teste: `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios`
 - [x] `P18-F-03` — teste: `tests/agencia/mente-motivacional.test.js › persuasão e coerção mudam motivos alheios`
+- [x] `P18-G` — teste: `tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor`
+- [x] `P18-G` — teste: `tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação`
+- [x] `P18-G` — teste: `tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo`
 - [x] `P18-G-01` — teste: `tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor`
 - [x] `P18-G-02` — teste: `tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação`
+- [x] `P18-G-03` — teste: `tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 
@@ -16989,4 +16996,5 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 156. **Persuadir é dar ao outro um objetivo com a fonte que o impôs** (P18-F-03): a persuasão não mexe direto no que o alvo faz. Ela cria um objetivo com origem, autor, meio e uma fonte forçada, e acende essa fonte com o gatilho. Daí em diante o agente decide e age pelo caminho de sempre: escolha de objetivo, plano e passo. Cada ação desse objetivo responde "por quê" com a fonte imposta, e a coerção é visível na cadeia até a raiz "pressão". Assim a seção 149 ("quem age coagido age com a fonte coerção registrada") vale sem um caminho de decisão especial.
 157. **O narrador decide pelo mesmo deliberador, com prioridade e urgência, e a coerência é ordem, não peso** (P18-G-01): o diretor dramático não tem um caminho de decisão próprio. Usa o deliberador único com critérios que são os seus objetivos sobre o leitor. A prioridade dá o peso de base, e o estado do leitor multiplica (urgência), para que a ordem "clareza antes de voz" valha quando nada pede o contrário e ceda quando o leitor precisa de outra coisa. A coerência entra como dever absoluto. Quando nenhuma opção é coerente, o diretor recusa todas em vez de escolher a menos ruim, porque a seção 150 diz que essas restrições nunca são quebradas.
 158. **A função de cada frase continua vindo do plano da cena; o diretor explica e pede, e não corta** (P18-G-02): as frases nascem dos beats da cena, e cada uma já tem função por isso. O diretor delibera no fim do capítulo: explica a distribuição pelos objetivos e decide o que o próximo capítulo pede. Cortar frases para obedecer ao pedido (experimento `diretorNasFuncoes`) piorou o texto no A/B, porque tira conteúdo. Por isso o pedido ainda não age no padrão. O lugar certo para ele agir é o planejamento dos beats, pedindo mais de uma função antes de escrever. O único sorteio que havia (o peso do autor) virou cota por conta, sem acaso.
+159. **O autor pede; o personagem é que decide se faz** (P18-G-03): um acontecimento pedido pelo autor ou pela trama vira um pedido avaliado pelo motivo de quem faz. Sem motivo, há três saídas: uma cena que dá o motivo antes (preparação), esperar o motivo aparecer, ou desistir no prazo. A saída "fazer mesmo assim" não existe. A contagem de forçadas é verificada depois de cada execução, para que zero seja uma garantia medida e não uma promessa. A preparação usa o mesmo caminho da persuasão (uma fonte acesa com gatilho), e o motivo dito na frase é o que o agente tem.
 

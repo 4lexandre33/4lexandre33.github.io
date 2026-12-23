@@ -785,6 +785,7 @@ var MotorNarrativo = (() => {
     criarGrafoCausal: () => criarGrafoCausal,
     criarIndiceDePorques: () => criarIndiceDePorques,
     criarInferencia: () => criarInferencia,
+    criarIntencaoAutoral: () => criarIntencaoAutoral,
     criarLRU: () => criarLRU,
     criarLeitorInformacional: () => criarLeitorInformacional,
     criarMemoria: () => criarMemoria,
@@ -929,6 +930,7 @@ var MotorNarrativo = (() => {
     modificar: () => modificar,
     montarPacote: () => montarPacote,
     montarRegistro: () => montarRegistro,
+    motivoSuficiente: () => motivoSuficiente,
     mrrRecuperacao: () => mrr,
     narrarTransformacao: () => narrarTransformacao,
     narrarTransicao: () => narrarTransicao,
@@ -3844,7 +3846,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.19.0";
+  var VERSAO = "5.20.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -20855,6 +20857,15 @@ N11.extincao 0.5: sumir desaparecer
       persuadir,
       chancePersuasao,
       TIPOS_PERSUASAO,
+      /** P18-G-03: uma cena preparada pelo narrador dá um motivo (acende a fonte com o gatilho). */
+      motivar: (id, fonte, gatilho, cap6, intensidade = null) => {
+        const ag = A[id];
+        if (!ag || !fontes[fonte]) return false;
+        const at = (ag.motivacao || (ag.motivacao = { at: {}, n: 0 })).at;
+        at[fonte] = { i: Math.max(at[fonte]?.i || 0, intensidade ?? Math.max(0.6, fontes[fonte].intensidade ?? 0.6)), gatilho, desde: at[fonte]?.desde ?? cap6, ultimo: cap6 };
+        marcarRelevante(id, "algo mudou de vez: " + gatilho, cap6);
+        return true;
+      },
       perfilParaAcordo: (id, outro) => ({ confianca: +Math.max(0, Math.min(1, 0.5 + (R3[id]?.[outro]?.confianca || 0) / 20)).toFixed(3), fontes: Object.fromEntries(FONTES_SEM_TROCA.map((f) => [f, motiv(id).ler(f)?.intensidade ?? 0])) }),
       avaliarAcordo: (id, outro, termos2 = {}) => {
         const pf = { confianca: +Math.max(0, Math.min(1, 0.5 + (R3[id]?.[outro]?.confianca || 0) / 20)).toFixed(3), fontes: Object.fromEntries(FONTES_SEM_TROCA.map((f) => [f, motiv(id).ler(f)?.intensidade ?? 0])) };
@@ -26147,6 +26158,83 @@ ${corpo.join("\n\n")}`;
     return { cap: cap6, explica, pede: d2.pontos.map(([fn]) => fn), primeiro: d2.escolha, objetivo: d2.objetivo, motivo: d2.motivo, urgencias: d2.urgencias, leitor };
   }
 
+  // engine/src/intencao-autoral.js
+  function motivoSuficiente({ fonte = null, objetivo = null, papel = null } = {}, { limiar = 0.4, papeis = ["antagonista", "oponente", "rival", "vilao"] } = {}) {
+    if (fonte && (fonte.intensidade ?? 0) >= limiar && fonte.deliberada !== false) return { suficiente: true, motivo: `${fonte.fonte}${fonte.gatilho ? " (" + fonte.gatilho + ")" : ""}`, tipo: "fonte" };
+    if (objetivo) return { suficiente: true, motivo: `quer ${objetivo}`, tipo: "objetivo" };
+    if (papel && papeis.includes(papel)) return { suficiente: true, motivo: `é ${papel} do protagonista`, tipo: "papel" };
+    if (fonte && fonte.deliberada === false && (fonte.intensidade ?? 0) >= limiar) return { suficiente: false, motivo: `${fonte.fonte} move por impulso, não por decisão`, tipo: null };
+    return { suficiente: false, motivo: fonte ? `${fonte.fonte} fraca demais (${(fonte.intensidade ?? 0).toFixed(2)} < ${limiar})` : "nenhuma fonte, objetivo ou papel que leve a isso", tipo: null };
+  }
+  function criarIntencaoAutoral({ avaliar: avaliar2, preparar: preparar2 = () => null, executar: executar3 = () => true, maxAdiamentos = 3 } = {}) {
+    const fila = [];
+    const registro = [];
+    const c2 = { pedidos: 0, executadas: 0, preparadas: 0, adiadas: 0, desistidas: 0, forcadas: 0 };
+    const log = (r) => {
+      registro.push(r);
+      if (registro.length > 40) registro.shift();
+      return r;
+    };
+    function pedir(p) {
+      c2.pedidos++;
+      fila.push({ ...p, adiamentos: 0, preparado: null });
+    }
+    function tentar2(p, cap6, exec = executar3) {
+      const a = avaliar2(p, cap6);
+      if (!a.suficiente) {
+        c2.adiadas++;
+        return log({ cap: cap6, quem: p.quem, oque: p.oque, decisao: "adiar", motivo: a.motivo });
+      }
+      if (!exec(p, cap6, a.motivo)) return log({ cap: cap6, quem: p.quem, oque: p.oque, decisao: "falhou", motivo: a.motivo });
+      if (!avaliar2(p, cap6).suficiente) c2.forcadas++;
+      c2.executadas++;
+      return log({ cap: cap6, quem: p.quem, oque: p.oque, decisao: "executar", motivo: a.motivo });
+    }
+    function processar(cap6) {
+      const out = [];
+      for (const p of [...fila]) {
+        if (p.cap != null && cap6 < p.cap) continue;
+        const a = avaliar2(p, cap6);
+        if (a.suficiente) {
+          const ok = executar3(p, cap6, a.motivo);
+          if (ok) {
+            if (!avaliar2(p, cap6).suficiente) c2.forcadas++;
+            c2.executadas++;
+            fila.splice(fila.indexOf(p), 1);
+            out.push(log({ cap: cap6, quem: p.quem, oque: p.oque, decisao: "executar", motivo: a.motivo, preparado: p.preparado, adiamentos: p.adiamentos }));
+            continue;
+          }
+        }
+        if (!a.suficiente && !p.preparado) {
+          const prep = preparar2(p, cap6);
+          if (prep) {
+            p.preparado = { cap: cap6, descricao: prep };
+            c2.preparadas++;
+            out.push(log({ cap: cap6, quem: p.quem, oque: p.oque, decisao: "preparar", motivo: a.motivo, preparacao: prep }));
+            continue;
+          }
+        }
+        if (p.adiamentos >= maxAdiamentos) {
+          c2.desistidas++;
+          fila.splice(fila.indexOf(p), 1);
+          out.push(log({ cap: cap6, quem: p.quem, oque: p.oque, decisao: "desistir", motivo: `${a.motivo}; esperou ${p.adiamentos} capítulos` }));
+          continue;
+        }
+        p.adiamentos++;
+        c2.adiadas++;
+        out.push(log({ cap: cap6, quem: p.quem, oque: p.oque, decisao: "adiar", motivo: a.motivo }));
+      }
+      return out;
+    }
+    return { pedir, tentar: tentar2, processar, get pendentes() {
+      return fila.map((p) => ({ ...p }));
+    }, get registro() {
+      return registro.map((r) => ({ ...r }));
+    }, get contagem() {
+      return { ...c2 };
+    } };
+  }
+
   // engine/src/consolidacao.js
   var ACONTECIMENTOS = /* @__PURE__ */ new Set(["resolver_cena", "consequencia", "ferir", "curar", "morrer", "mentir", "desmentir", "interferir", "escolher", "agir_fora_de_cena", "destruir", "emprestar", "devolver", "transferir_propriedade", "guardar_segredo", "evidencia_contraria"]);
   var PESO = { morrer: 5, resolver_cena: 4, consequencia: 3, ferir: 3, mentir: 3, desmentir: 3, destruir: 3, interferir: 2, escolher: 2, guardar_segredo: 2, curar: 2, evidencia_contraria: 2, agir_fora_de_cena: 1, emprestar: 1, devolver: 1, transferir_propriedade: 1 };
@@ -28368,7 +28456,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.19.0";
+  var VERSAO_CHECKPOINT = "5.20.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -29324,6 +29412,27 @@ estudar de perto||peq fixo
     const cont = { criticos: {}, chegadasNarradas: 0, falasDeAusentesSemReparo: 0, curasPeloTempo: 0, prenuncios: 0, cobrancas: [], mentiras: [], ironias: 0, exposicoesFocalizadas: 0, excecoesNarradas: 0, comoSoube: {} };
     const TOM2 = EXP.teoriaNaFala ? criarTeoriaDaMente(NUC, { profundidade: 2 }) : null;
     if (TOM2) cont.teoriaDaMente = { consultas: 0, contou: 0, naoRepetiu: 0, repetiuSemSaber: 0, ocultou: 0, mentiu: 0, calou: 0 };
+    const avaliarPedido = (p) => {
+      const ag = AG2.A[p.quem];
+      const cat = p.categoria || "engano";
+      const fa = ag ? AG2.fonteDe(p.quem, cat) : null;
+      const casa = fa && FONTES[fa.fonte]?.categorias?.includes(cat);
+      const obj = ag?.objetivos?.find((o) => o.estado === "ativo" && (p.categorias || [cat]).includes(o.categoria));
+      return motivoSuficiente({ fonte: fa ? casa ? fa : { ...fa, intensidade: (fa.intensidade || 0) * 0.25 } : null, objetivo: obj?.descricao ?? null, papel: P4[p.quem]?.papel ?? null });
+    };
+    const AUT = { frase: null };
+    const IA = criarIntencaoAutoral({
+      avaliar: avaliarPedido,
+      maxAdiamentos: opcoes.maxAdiamentos ?? 3,
+      preparar: (p, cap6) => {
+        if (!p.preparacao || !AUT.frase) return null;
+        if (!AUT.frase(p.preparacao.texto, { tipo: "incidente", quem: p.preparacao.por || p.quem, funcao: "representar", fonte: "preparação do pedido do autor", paralela: true }, true)) return null;
+        AG2.motivar(p.quem, p.preparacao.fonte, p.preparacao.gatilho, cap6);
+        return p.preparacao.texto;
+      },
+      executar: (p, cap6, motivo) => !!AUT.frase && !!AUT.frase(p.texto, { tipo: "acao", quem: p.quem, funcao: "representar", fonte: "pedido do autor", motivo, paralela: true }, true)
+    });
+    for (const p of opcoes.pedidos || []) IA.pedir(p);
     const DIRETOR = criarDiretor();
     const NARR2 = { porCapitulo: [], nomesVistos: /* @__PURE__ */ new Set(), capsSemConflito: 0, contidas: /* @__PURE__ */ new Set(), contadorContencao: {}, cotas: {}, decisoesDeCorte: { manteve: 0, cortou: 0 } };
     const achaQueSabe = (de, para, fato) => {
@@ -31521,6 +31630,8 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
             if (ativa.desmentirEm <= c2 + 1) ativa.desmentirEm = c2 + 2;
           }
         }
+        AUT.frase = frase;
+        if ((opcoes.pedidos || []).length) IA.processar(c2 + 1);
         if (ativa && c2 + 1 >= ativa.desmentirEm && !EXP.semMentiras && (EXP.semNarrativa || ativa.pista && ativa.pista < c2 + 1)) {
           NI.revelar("mentira:" + ativa.cap, ativa.id, c2 + 1);
           ativa.desmentida = c2 + 1;
@@ -31533,12 +31644,19 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         } else if (!ativa && c2 >= 2 && rndPC() < 0.14 && !EXP.semMentiras) {
           const cands = ["X", "A", SG.livro?.oponente].filter((x) => x && P4[x] && P4[x].vivo !== false);
           if (cands.length) {
-            const id = cands[Math.floor(rndPC() * cands.length)];
+            let id = cands[Math.floor(rndPC() * cands.length)];
             const mm = MENTIRAS[Math.floor(rndPC() * MENTIRAS.length)];
-            if (TOM2 && achaQueSabe(id, "G", mm.v)) cont.teoriaDaMente.calou++;
+            if (!avaliarPedido({ quem: id, categoria: "engano", categorias: ["engano", "politica", "violencia"] }).suficiente) {
+              const alt = cands.find((x) => avaliarPedido({ quem: x, categoria: "engano", categorias: ["engano", "politica", "violencia"] }).suficiente);
+              if (alt) id = alt;
+            }
+            const pedidoMentira = { quem: id, oque: "mentir ao protagonista", categoria: "engano", categorias: ["engano", "politica", "violencia"] };
+            if (!avaliarPedido(pedidoMentira).suficiente) IA.tentar(pedidoMentira, c2 + 1, () => false);
+            else if (TOM2 && achaQueSabe(id, "G", mm.v)) cont.teoriaDaMente.calou++;
             else if (frase(`— ${mm.m.replace(/^./, (x) => x.toUpperCase())}. Pode confiar — garantiu ${P4[id].nome}.`, { tipo: "fala", quem: id, funcao: "enunciar", fonte: "mentira" }, true)) {
               emitir("mentir", { agente: id, paciente: "G", fato: mm.v, falso: mm.m }, { intencao: "enganar" });
               if (TOM2) cont.teoriaDaMente.mentiu++;
+              IA.tentar(pedidoMentira, c2 + 1, () => true);
               cont.mentiras.push({ cap: c2 + 1, id, quem: P4[id].nome, mentira: mm.m, verdade: mm.v, desmentirEm: c2 + 3 + Math.floor(rndPC() * 5), desmentida: null });
               {
                 const mt0 = cont.mentiras[cont.mentiras.length - 1];
@@ -32279,7 +32397,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     }));
     const funcoes = resumoFrases.funcoes;
     const nF = resumoFrases.nF;
-    const narrador = { diretor: { porCapitulo: NARR2.porCapitulo.slice(-12).map((x) => ({ cap: x.cap, explica: x.explica, pede: x.pede, objetivo: x.objetivo, motivo: x.motivo, urgencias: x.urgencias })), contagem: DIRETOR.contagem, cortes: { ...NARR2.decisoesDeCorte }, experimento: !!EXP.diretorNasFuncoes }, pesos: PESO2, proporcao: Object.fromEntries(Object.entries(funcoes).map(([k, v2]) => [k, +(100 * v2 / Math.max(1, nF)).toFixed(1)])) };
+    const narrador = { intencaoAutoral: { ...IA.contagem, registro: IA.registro.slice(-15), pendentes: IA.pendentes.map((p) => ({ quem: p.quem, oque: p.oque, cap: p.cap, adiamentos: p.adiamentos })) }, diretor: { porCapitulo: NARR2.porCapitulo.slice(-12).map((x) => ({ cap: x.cap, explica: x.explica, pede: x.pede, objetivo: x.objetivo, motivo: x.motivo, urgencias: x.urgencias })), contagem: DIRETOR.contagem, cortes: { ...NARR2.decisoesDeCorte }, experimento: !!EXP.diretorNasFuncoes }, pesos: PESO2, proporcao: Object.fromEntries(Object.entries(funcoes).map(([k, v2]) => [k, +(100 * v2 / Math.max(1, nF)).toFixed(1)])) };
     const arco = capitulos.length >= 4 ? { alvo: FORMA, desfechos: arcoDosDesfechos({ capitulos }), texto: arcoEmocional(capitulos.map((x) => x.compacto ? x.valorEmocional : x.texto)) } : { alvo: FORMA };
     G2.definirMundo(null);
     const continuidade = {

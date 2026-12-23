@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '5.19.0';
+export const VERSAO_CHECKPOINT = '5.20.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -36,6 +36,8 @@ import { criarMetas, pesoObjetivo, papelDeOposicao } from './metas.js';
 import { rejeitarCandidato, criticoDialogo } from './criticos.js';
 import { criarTeoriaDaMente } from './teoria-mente.js';
 import { criarDiretor, leitorDoCapitulo, deliberarFuncoes } from './diretor.js';
+import { motivoSuficiente, criarIntencaoAutoral } from './intencao-autoral.js';
+import { FONTES as FONTES_MOTIVO } from './fontes.js';
 import { criarNucleo } from './nucleo.js';
 import { criarMemoria } from './memoria.js';
 import { criarAgentes } from './agentes.js';
@@ -726,6 +728,13 @@ export function* gerarObra(opcoes = {}) {
   // P18-F-02 (seção 149): com o experimento teoriaNaFala, a teoria da mente (teoria-mente.js) decide o que se conta, o que se cala e quando mentir: pelo que quem fala ACHA que o outro sabe, não pela verdade
   const TOM = EXP.teoriaNaFala ? criarTeoriaDaMente(NUC, { profundidade: 2 }) : null; if (TOM) cont.teoriaDaMente = { consultas: 0, contou: 0, naoRepetiu: 0, repetiuSemSaber: 0, ocultou: 0, mentiu: 0, calou: 0 };
   // P18-G-02 (seção 150): o diretor dramático explica a distribuição das 8 funções de cada capítulo e delibera o que o próximo pede
+  // P18-G-03 (seção 150): o que o autor (ou a trama) pede só acontece com motivo suficiente de quem faz; senão é preparado, adiado ou abandonado
+  const avaliarPedido = (p) => { const ag = AG.A[p.quem]; const cat = p.categoria || 'engano'; const fa = ag ? AG.fonteDe(p.quem, cat) : null; const casa = fa && FONTES_MOTIVO[fa.fonte]?.categorias?.includes(cat); const obj = ag?.objetivos?.find((o) => o.estado === 'ativo' && (p.categorias || [cat]).includes(o.categoria)); return motivoSuficiente({ fonte: fa ? (casa ? fa : { ...fa, intensidade: (fa.intensidade || 0) * 0.25 }) : null, objetivo: obj?.descricao ?? null, papel: P[p.quem]?.papel ?? null }); };
+  const AUT = { frase: null };
+  const IA = criarIntencaoAutoral({ avaliar: avaliarPedido, maxAdiamentos: opcoes.maxAdiamentos ?? 3,
+    preparar: (p, cap) => { if (!p.preparacao || !AUT.frase) return null; if (!AUT.frase(p.preparacao.texto, { tipo: 'incidente', quem: p.preparacao.por || p.quem, funcao: 'representar', fonte: 'preparação do pedido do autor', paralela: true }, true)) return null; AG.motivar(p.quem, p.preparacao.fonte, p.preparacao.gatilho, cap); return p.preparacao.texto; },
+    executar: (p, cap, motivo) => !!AUT.frase && !!AUT.frase(p.texto, { tipo: 'acao', quem: p.quem, funcao: 'representar', fonte: 'pedido do autor', motivo, paralela: true }, true) });
+  for (const p of opcoes.pedidos || []) IA.pedir(p);
   const DIRETOR = criarDiretor(); const NARR = { porCapitulo: [], nomesVistos: new Set(), capsSemConflito: 0, contidas: new Set(), contadorContencao: {}, cotas: {}, decisoesDeCorte: { manteve: 0, cortou: 0 } };
   const achaQueSabe = (de, para, fato) => { cont.teoriaDaMente.consultas++; return TOM.cre([de, para], fato).valor === 'sabe'; };
   const agenda = []; // K2: consequências marcadas para um dia
@@ -1597,13 +1606,18 @@ export function* gerarObra(opcoes = {}) {
         const dica = escolher(['ninguém mais confirmava a história', 'os detalhes mudavam cada vez que ele perguntava', 'havia marcas que contradiziam aquilo', 'um criado baixou os olhos quando o assunto surgiu'], 'dicaMentira');
         if (frase(`Uma coisa não fechava no que ${ativa.quem} tinha dito: ${dica}.`, { tipo: 'pista', quem: 'G', funcao: 'expor', fonte: 'mistério: pista da mentira' }, 'medio')) { ativa.pista = c + 1; ativa.dica = dica; const mm0 = NI.misterios.find((m) => m.id === 'mentira:' + ativa.cap); if (mm0) mm0.pistasVerdadeiras[0].texto = dica; NI.pista('mentira:' + ativa.cap, 0, c + 1); if (ativa.desmentirEm <= c + 1) ativa.desmentirEm = c + 2; }
       }
+      AUT.frase = frase; if ((opcoes.pedidos || []).length) IA.processar(c + 1); /* P18-G-03: os pedidos do autor que vencem neste capítulo */
       if (ativa && c + 1 >= ativa.desmentirEm && !EXP.semMentiras && (EXP.semNarrativa || (ativa.pista && ativa.pista < c + 1))) { NI.revelar('mentira:' + ativa.cap, ativa.id, c + 1); ativa.desmentida = c + 1; emitir('desmentir', { paciente: 'G', fato: ativa.verdade, falso: ativa.mentira, ...(EXP.relacoesSemCausa ? {} : { mentiroso: ativa.id }) }, { intencao: 'descoberta', causas: [] }); if (EXP.relacoesSemCausa) rel('G', ativa.id).confianca = Math.max(-10, rel('G', ativa.id).confianca - 3); else registrarRel('G', ativa.id, 'confianca', -3, c + 1, `descobriu que ${ativa.quem} tinha mentido`); /* v4.87 · P05-F-01: pelo registro, com causa */ frase(`${P.G.nome} descobriu que ${ativa.quem} tinha mentido: ${ativa.verdade}.`, { tipo: 'interior', quem: 'G', funcao: 'interiorizar', fonte: `mentira do cap. ${ativa.cap}` }, true); if (!EXP.semRede) frase(RD.reacao(ref('G'), c + 1, 'mentira de ' + ativa.quem), { tipo: 'interior', quem: 'G', reacao: true, funcao: 'interiorizar' }, 'medio'); registro.push({ capitulo: c + 1, entidade: P.G.nome, componente: 'crença', antes: ativa.mentira, depois: ativa.verdade, causa: 'a mentira veio à tona' }); }
       else if (!ativa && c >= 2 && rndPC() < 0.14 && !EXP.semMentiras) {
         const cands = ['X', 'A', SG.livro?.oponente].filter((x) => x && P[x] && P[x].vivo !== false);
-        if (cands.length) { const id = cands[Math.floor(rndPC() * cands.length)]; const mm = MENTIRAS[Math.floor(rndPC() * MENTIRAS.length)];
-          if (TOM && achaQueSabe(id, 'G', mm.v)) cont.teoriaDaMente.calou++; /* P18-F-02: a mentira seria pega — quem mentiria acha que o protagonista sabe a verdade */
+        if (cands.length) { let id = cands[Math.floor(rndPC() * cands.length)]; const mm = MENTIRAS[Math.floor(rndPC() * MENTIRAS.length)];
+          // P18-G-03: a trama pede uma mentira; só mente quem tem motivo (senão outro candidato com motivo, ou fica para depois)
+          if (!avaliarPedido({ quem: id, categoria: 'engano', categorias: ['engano', 'politica', 'violencia'] }).suficiente) { const alt = cands.find((x) => avaliarPedido({ quem: x, categoria: 'engano', categorias: ['engano', 'politica', 'violencia'] }).suficiente); if (alt) id = alt; }
+          const pedidoMentira = { quem: id, oque: 'mentir ao protagonista', categoria: 'engano', categorias: ['engano', 'politica', 'violencia'] };
+          if (!avaliarPedido(pedidoMentira).suficiente) IA.tentar(pedidoMentira, c + 1, () => false);
+          else if (TOM && achaQueSabe(id, 'G', mm.v)) cont.teoriaDaMente.calou++; /* P18-F-02: a mentira seria pega — quem mentiria acha que o protagonista sabe a verdade */
           else if (frase(`— ${mm.m.replace(/^./, (x) => x.toUpperCase())}. Pode confiar — garantiu ${P[id].nome}.`, { tipo: 'fala', quem: id, funcao: 'enunciar', fonte: 'mentira' }, true)) {
-            emitir('mentir', { agente: id, paciente: 'G', fato: mm.v, falso: mm.m }, { intencao: 'enganar' }); if (TOM) cont.teoriaDaMente.mentiu++;
+            emitir('mentir', { agente: id, paciente: 'G', fato: mm.v, falso: mm.m }, { intencao: 'enganar' }); if (TOM) cont.teoriaDaMente.mentiu++; IA.tentar(pedidoMentira, c + 1, () => true);
             cont.mentiras.push({ cap: c + 1, id, quem: P[id].nome, mentira: mm.m, verdade: mm.v, desmentirEm: c + 3 + Math.floor(rndPC() * 5), desmentida: null });
             { const mt0 = cont.mentiras[cont.mentiras.length - 1]; NI.criarMisterio({ id: 'mentira:' + (c + 1), pergunta: `o que ${P[id].nome} escondia`, verdade: id, pistas: [['(a definir)', 'a história não se sustentava']], suspeitos: [id], envolvidos: [id], conhecedores: [id] });
               plantarPrep(NI.preparar({ tipo: 'segredo', chave: 'mentira:' + (c + 1), origem: `mentira de ${P[id].nome}`, descricao: mm.v, relevancia: 0.7, janela: [c + 1, mt0.desmentirEm + 4], recuperacao: fabricar(FAB, 'recMentira', mt0) }), `${P[id].nome} tinha garantido que ${mm.m}`, c + 1);
@@ -1969,7 +1983,7 @@ export function* gerarObra(opcoes = {}) {
   const classesUsadas = new Set(['pessoa']); for (const L of mundo.lugares) for (const i of L.inventario) if (i.classe) classesUsadas.add(i.classe);
   mundo.classes = Object.fromEntries([...classesUsadas].map((k) => { const R = resolverClasse(k); return [k, { animado: R.animado, linhagem: R.linhagem, comportamentos: Object.fromEntries(Object.entries(R.comportamentos).map(([n, b]) => [n, { verbos: b.verbos, de: R.origem[n] }])), bloqueios: [...new Set(R.bloqueios.map((b) => b.porque))], atributos: Object.keys(R.atributos) }]; }));
   const funcoes = resumoFrases.funcoes; const nF = resumoFrases.nF;
-  const narrador = { diretor: { porCapitulo: NARR.porCapitulo.slice(-12).map((x) => ({ cap: x.cap, explica: x.explica, pede: x.pede, objetivo: x.objetivo, motivo: x.motivo, urgencias: x.urgencias })), contagem: DIRETOR.contagem, cortes: { ...NARR.decisoesDeCorte }, experimento: !!EXP.diretorNasFuncoes }, pesos: PESO, proporcao: Object.fromEntries(Object.entries(funcoes).map(([k, v]) => [k, +(100 * v / Math.max(1, nF)).toFixed(1)])) };
+  const narrador = { intencaoAutoral: { ...IA.contagem, registro: IA.registro.slice(-15), pendentes: IA.pendentes.map((p) => ({ quem: p.quem, oque: p.oque, cap: p.cap, adiamentos: p.adiamentos })) }, diretor: { porCapitulo: NARR.porCapitulo.slice(-12).map((x) => ({ cap: x.cap, explica: x.explica, pede: x.pede, objetivo: x.objetivo, motivo: x.motivo, urgencias: x.urgencias })), contagem: DIRETOR.contagem, cortes: { ...NARR.decisoesDeCorte }, experimento: !!EXP.diretorNasFuncoes }, pesos: PESO, proporcao: Object.fromEntries(Object.entries(funcoes).map(([k, v]) => [k, +(100 * v / Math.max(1, nF)).toFixed(1)])) };
   const arco = capitulos.length >= 4 ? { alvo: FORMA, desfechos: arcoDosDesfechos({ capitulos }), texto: arcoEmocional(capitulos.map((x) => (x.compacto ? x.valorEmocional : x.texto))) } : { alvo: FORMA };
   G.definirMundo(null);
   // Parte 27: continuidade (relógio, presença, exceções, preparação e pagamento, consequências, mentiras, pendências)

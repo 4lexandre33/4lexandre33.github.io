@@ -2985,9 +2985,25 @@
    "P18-G"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor",
+    "data": "2026-12-23"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação",
+    "data": "2026-12-23"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo",
+    "data": "2026-12-23"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-151",

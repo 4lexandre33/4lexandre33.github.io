@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.20 · Nenhuma ação forçada sem motivo (especificação mestra v6, incremento 120)
+
+- O autor pode pedir acontecimentos (`opcoes.pedidos`), mas cada um só acontece se quem faz tem motivo: uma fonte deliberada forte, um objetivo ou o papel na trama. Sem motivo, uma cena de preparação dá o motivo antes, ou o pedido espera e é abandonado no prazo. Nunca é forçado. A mentira que a trama pede passa pelo mesmo crivo. A contagem de ações forçadas é medida e fica em zero. O texto padrão não muda.
+
 ## v5.19 · As funções do narrador explicadas e pedidas pelo diretor (especificação mestra v6, incremento 119)
 
 - No fim de cada capítulo, o diretor explica por que o capítulo ficou com a distribuição que tem: cada uma das 8 funções do narrador, com sua parte e o objetivo do leitor a que serviu. Ele também decide, com motivo, o que o próximo capítulo pede, pelo estado do leitor (confuso, sem tensão, distante, com repetição). O peso que o autor dá a uma função não é mais sorteado: vira uma cota cumprida, igual a cada vez. Cortar funções a pedido do diretor ficou como experimento (`diretorNasFuncoes`), porque piorou o texto. O texto padrão não muda.
