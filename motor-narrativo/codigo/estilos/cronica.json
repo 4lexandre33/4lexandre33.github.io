@@ -1,0 +1,7 @@
+{
+  "id": "cronica",
+  "nome": "crônica",
+  "descricao": "Um narrador que vê tudo de cima e conta como quem registra.",
+  "narrador": "onisciente",
+  "distanciaNarrativa": 0.8
+}

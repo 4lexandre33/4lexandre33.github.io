@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-23T21:08:33.495Z",
+ "gerado": "2026-12-23T21:56:40.635Z",
  "estados": [
   "pendente",
   "pronta",
@@ -16474,8 +16474,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/operadores-criativos.test.js › 15 operadores criativos sobre estruturas semânticas",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "P12-B-01",
    "fase": "P12",
    "titulo": "15 operadores criativos sobre estruturas semânticas",
@@ -16674,8 +16680,14 @@
    ]
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/pacotes.test.js › pastas generos/, premissas/, sistemas/ e estilos/",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "P13-B-01",
    "fase": "P13",
    "titulo": "pastas generos/, premissas/, sistemas/ e estilos/",

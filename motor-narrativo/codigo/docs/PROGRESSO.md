@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-23 · v5.30.0 · Especificação mestra v6, incremento 130 (variar ideias e misturar peças)
+
+O motor ganhou 15 jeitos de variar uma situação: trocar quem caça e quem é caçado, pôr outro personagem do mesmo tipo no lugar, piorar o obstáculo, somar um segundo, mudar o lugar, fazer a consequência de uma cena virar a próxima cena, e outros. Toda variação continua obedecendo às regras do mundo: morto não age, cada ação só cabe nos lugares certos, e quem não tem a técnica não a usa. Além disso, gênero, premissa, sistema de poderes e estilo de narração viraram peças separadas que se encaixam em qualquer universo. Dá para pedir "Jujutsu, como mistério, com uma premissa de vingança, magia de sangue e um narrador colado no protagonista", e a mesma premissa de vingança serve para as Ilhas de Sal. As histórias atuais continuam iguais.
+
 ## 2026-12-23 · v5.29.0 · Especificação mestra v6, incremento 129 (quem conta sabe o quê)
 
 Quando a história é contada pelos olhos de um personagem, o motor agora não deixa escapar o que esse personagem não sabe. Contada em primeira pessoa, também não narra o que ele não viu, a não ser que alguém tenha contado a ele. E os segredos ganharam um plano: "só revelar a partir do capítulo 10", ou "só depois do confronto". Uma frase que conta o segredo antes da hora é recusada. As histórias atuais não mudaram.

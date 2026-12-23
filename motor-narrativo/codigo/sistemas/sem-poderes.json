@@ -1,0 +1,19 @@
+{
+  "id": "sem-poderes",
+  "nome": "sem poderes",
+  "descricao": "Ninguém tem técnica sobrenatural: resolve-se com o corpo, a astúcia e os outros.",
+  "regras": {
+    "magia": {
+      "tipo": "nenhuma",
+      "tags": [
+        "sem poderes"
+      ]
+    },
+    "energia": {
+      "tipo": "cansaço",
+      "tags": [
+        "física"
+      ]
+    }
+  }
+}

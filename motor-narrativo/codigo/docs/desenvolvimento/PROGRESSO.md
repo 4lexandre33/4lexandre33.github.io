@@ -2,6 +2,52 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 130 · 2026-12-23 · v5.30.0 · P12-B-01 (15 operadores criativos) e P13-B-01 (composição declarativa)
+
+### P12-B-01 · os 15 operadores criativos da seção 105
+
+- **Antes:** a criatividade tinha composição (`compor`) e analogia sobre situações. Uma situação é uma estrutura (agente, ação, alvo, lugar, obstáculo, consequência), não uma frase.
+- **O que foi feito em `engine/src/operadores-criativos.js` (novo):** 15 operadores, todos sobre essa estrutura:
+  - composição e transformação (outra ação);
+  - analogia (outro ocupante com o mesmo papel);
+  - inversão (os papéis se trocam e a ação vira a contrária, investigar ↔ esconder);
+  - especialização (o obstáculo ganha um responsável) e generalização (sem alvo);
+  - conflito (o alvo vira alguém do lado oposto);
+  - escalada (obstáculo e consequência sobem um degrau) e complicação (segundo obstáculo);
+  - recontextualização (outro lugar onde a ação cabe);
+  - consequência (a situação seguinte nasce da consequência);
+  - síntese, combinação de conceitos (a consequência de uma vira a causa do obstáculo de outra), adaptação (a ação que usa a técnica do agente) e transferência estrutural (par novo com a mesma relação de papéis).
+- **Regras comuns:** toda situação gerada passa por `validarSituacao` (vivo, lugar, técnica) e tem novidade maior que zero. Ela registra o operador e a base. O rnd é o do chamador, então a mesma semente dá a mesma situação.
+- **Teste:** `tests/integracao/operadores-criativos.test.js › 15 operadores criativos sobre estruturas semânticas`.
+
+### P13-B-01 · pastas generos/, premissas/, sistemas/ e estilos/
+
+- **O que foi feito:**
+  - **Pastas novas na raiz**, cada uma com duas camadas em JSON:
+    - `generos/`: mistério, aventura;
+    - `premissas/`: vingança, proteção;
+    - `sistemas/`: magia de sangue, sem poderes;
+    - `estilos/`: intimista, crônica.
+  - **Build:** `npm run pacotes` valida as camadas (`validarCamada`) e as embute em `engine/src/dados/camadas-composicao.js`.
+  - **`engine/src/composicao.js`:** `comporUniverso({ pacote, genero, premissa, sistema, estilo })` devolve um pacote novo, validado por `validarPacote`, mais as opções da obra:
+    - o gênero dá o `generoNarrativo` (as metas do diretor);
+    - a premissa põe a meta do protagonista e a do antagonista na frente das deles;
+    - o sistema troca só os eixos de regra que declara;
+    - o estilo dá o narrador e a distância;
+    - registra a origem de cada campo mudado, e o universo original não muda.
+  - **Composição com os dados embutidos:** `comporObra({ universo, ... })`.
+- **Teste:** `tests/integracao/pacotes.test.js › pastas generos/, premissas/, sistemas/ e estilos/`. Verifica:
+  - as pastas e as camadas embutidas;
+  - a composição Jujutsu + mistério + vingança + magia de sangue + intimista, que muda a obra;
+  - as mesmas camadas nas Ilhas de Sal;
+  - erros com motivo.
+
+### Comum
+
+- **Texto das obras sem composição:** idêntico (hashes 7e9a7f316c27, 6e65cb8ef11e; piloto cdfc5529).
+- **Limitação:** os operadores criativos ainda não são chamados pela geração (a obra exporta as `ideias` compostas, como antes). Usá-los para escolher situações mudaria o texto e pede A/B.
+- **Suíte:** 589 passaram, mais 2 falhas esperadas. Na primeira rodada, o teste do inventário de bases recusou o arquivo novo `camadas-composicao.js`, que ainda não tinha origem e licença declaradas; ele foi registrado em `inventario-bases.mjs`, e o teste passou de novo.
+
 ## Incremento 129 · 2026-12-23 · v5.29.0 · P08-D-01 (o narrador limitado não diz o que o focalizador não sabe) e P08-E-01 (o plano de revelação decide)
 
 ### P08-D-01 · primeira pessoa e terceira limitada

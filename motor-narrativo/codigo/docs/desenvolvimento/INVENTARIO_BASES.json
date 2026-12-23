@@ -181,6 +181,21 @@
    "usadaNoMotor": true
   },
   {
+   "arquivo": "engine/src/dados/camadas-composicao.js",
+   "bytes": 1973,
+   "linhas": 2,
+   "origem": "gerado de generos/, premissas/, sistemas/ e estilos/ por tools/construir-pacotes.mjs",
+   "licenca": "próprio (escrito para o motor)",
+   "fontesNoArquivo": null,
+   "funcao": "camadas da composição declarativa (gênero, premissa, sistema, estilo)",
+   "cobertura": {},
+   "usadaPor": [
+    "engine/src/composicao-dados.js",
+    "tools/construir-pacotes.mjs"
+   ],
+   "usadaNoMotor": true
+  },
+  {
    "arquivo": "engine/src/dados/colocacoes.js",
    "bytes": 33144,
    "linhas": 5,
@@ -207,6 +222,8 @@
    "funcao": "universos (elenco, lugares, poderes, regras, ações)",
    "cobertura": {},
    "usadaPor": [
+    "engine/src/composicao-dados.js",
+    "engine/src/composicao.js",
     "engine/src/index.js",
     "engine/src/multiverso.js",
     "engine/src/obra.js",
@@ -265,6 +282,6 @@
    "usadaNoMotor": true
   }
  ],
- "totalBytes": 24798573,
+ "totalBytes": 24800546,
  "problemas": []
 }

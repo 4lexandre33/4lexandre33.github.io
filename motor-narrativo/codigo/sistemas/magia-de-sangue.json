@@ -1,0 +1,22 @@
+{
+  "id": "magia-de-sangue",
+  "nome": "magia de sangue",
+  "descricao": "O poder vem do sangue e cobra do corpo: cada técnica deixa uma ferida.",
+  "regras": {
+    "magia": {
+      "tipo": "magia de sangue",
+      "tags": [
+        "herdada",
+        "custo corporal"
+      ]
+    },
+    "energia": {
+      "tipo": "sangue",
+      "tags": [
+        "interior",
+        "finita",
+        "dolorosa"
+      ]
+    }
+  }
+}

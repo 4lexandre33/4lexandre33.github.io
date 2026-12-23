@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.30 · Operadores criativos e composição de universo (especificação mestra v6, incremento 130)
+
+- 15 operadores criativos (inversão, analogia, escalada, complicação, transferência estrutural e os outros da seção 105) geram situações novas a partir de uma situação, sempre válidas pelas regras do mundo.
+- As pastas `generos/`, `premissas/`, `sistemas/` e `estilos/` guardam camadas que se combinam com qualquer universo: `comporObra({ universo: "jujutsu", genero: "misterio", premissa: "vinganca", sistema: "magia-de-sangue", estilo: "intimista" })`. O texto das obras sem composição não mudou.
+
 ## v5.29 · Ponto de vista e plano de revelação (especificação mestra v6, incremento 129)
 
 - O narrador pode ser onisciente, em terceira pessoa limitada ou em primeira pessoa. Nos limitados, uma frase que revela algo que o personagem do ponto de vista não sabe é barrada. Na primeira pessoa, também o que ele não viu, a não ser que alguém tenha contado.

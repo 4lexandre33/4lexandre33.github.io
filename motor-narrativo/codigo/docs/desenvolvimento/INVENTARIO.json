@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-23T21:07:32.003Z",
+ "gerado": "2026-12-23T21:50:14.578Z",
  "totais": {
-  "modulos": 129,
-  "linhas": 26855,
-  "kb": 2418,
+  "modulos": 132,
+  "linhas": 26936,
+  "kb": 2427,
   "obraKB": 302.7,
   "naGeracao": 80,
   "foraDaGeracao": [
@@ -16,10 +16,13 @@
    "catalogo.js",
    "classes.js",
    "combinacoes.js",
+   "composicao-dados.js",
+   "composicao.js",
    "conjugar.js",
    "continuidade.js",
    "contratos.js",
    "correferencia.js",
+   "dados/camadas-composicao.js",
    "detectores/index.js",
    "emocoes-multitemporais.js",
    "emocoes.js",
@@ -486,6 +489,40 @@
    "naGeracao": false,
    "exposto": true
   },
+  "composicao-dados.js": {
+   "linhas": 11,
+   "kb": 0.7,
+   "exportacoes": 1,
+   "imports": [
+    "dados/camadas-composicao.js",
+    "composicao.js",
+    "dados/pacotes.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "v5.30 · P13-B-01: a composição com as camadas embutidas (geradas de generos/, premissas/, sistemas/, estilos/).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "composicao.js": {
+   "linhas": 65,
+   "kb": 5.7,
+   "exportacoes": 3,
+   "imports": [
+    "pacotes.js",
+    "dimensoes.js"
+   ],
+   "importadoPor": [
+    "composicao-dados.js",
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.30 · P13-B-01: composição declarativa de universo + gênero + premissa + sistema (+ estilo).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "conjugar.js": {
    "linhas": 94,
    "kb": 6.5,
@@ -685,6 +722,19 @@
    "naGeracao": true,
    "exposto": true
   },
+  "dados/camadas-composicao.js": {
+   "linhas": 3,
+   "kb": 1.9,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "composicao-dados.js"
+   ],
+   "responsabilidade": "",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "dados/colocacoes.js": {
    "linhas": 6,
    "kb": 32.2,
@@ -705,6 +755,7 @@
    "exportacoes": 1,
    "imports": [],
    "importadoPor": [
+    "composicao-dados.js",
     "index.js",
     "perfis-piloto.js",
     "universos.js"
@@ -792,6 +843,7 @@
     "serializacao.js"
    ],
    "importadoPor": [
+    "composicao.js",
     "index.js",
     "obra.js"
    ],
@@ -1148,8 +1200,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 831,
-   "kb": 50,
+   "linhas": 833,
+   "kb": 50.3,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1290,7 +1342,10 @@
     "preparacoes-memoria.js",
     "pontuacao.js",
     "orcamentos.js",
-    "atos-fala.js"
+    "atos-fala.js",
+    "operadores-criativos.js",
+    "composicao.js",
+    "composicao-dados.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1820,11 +1875,13 @@
    "imports": [
     "criatividade.js"
    ],
-   "importadoPor": [],
+   "importadoPor": [
+    "index.js"
+   ],
    "responsabilidade": "Motor narrativo — v5.30 · P12-B-01: os 15 operadores criativos da seção 105, sobre estruturas semânticas.",
    "mencoesTeste": 0,
    "naGeracao": false,
-   "exposto": false
+   "exposto": true
   },
   "orcamentos.js": {
    "linhas": 63,
@@ -1854,6 +1911,7 @@
     "nucleo.js"
    ],
    "importadoPor": [
+    "composicao.js",
     "index.js",
     "multiverso.js",
     "obra.js",

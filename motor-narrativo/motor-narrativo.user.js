@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.29.0
+// @version      5.30.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1000,7 +1000,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.29.0";
+  var VERSAO = "5.30.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -5154,6 +5154,16 @@ pousar|pardal libélula corvo vespa
     ]);
   }
   var DETECTORES = { representar, expor, enunciar, descrever: descrever2, interiorizar, estruturar, focalizar, avaliar };
+
+  // engine/src/matematica.js
+  function maxDe(lista5, vazio = -Infinity) {
+    let m = vazio, achou = false;
+    for (const v2 of lista5) if (Number.isFinite(v2) && (!achou || v2 > m)) {
+      m = v2;
+      achou = true;
+    }
+    return m;
+  }
 
   // engine/src/camadas-dados.js
   var PRIMITIVAS = {
@@ -10408,6 +10418,89 @@ N11.extincao 0.5: sumir desaparecer
   var DET_F2M = Object.fromEntries(Object.entries(DET_M2F).map(([a, b]) => [b, a]));
 
   // engine/src/criatividade.js
+  var PECAS = {
+    acoes: {
+      investigar: { tipo: "investigacao", precisa: [], lugar: ["ruina", "rua", "mato", "casa"], verbo: "seguir um rastro" },
+      proteger: { tipo: "luta", precisa: ["defesa"], lugar: ["rua", "ruina", "mato", "campo"], verbo: "proteger alguém" },
+      treinar: { tipo: "treino", precisa: [], lugar: ["campo", "jardim", "escola"], verbo: "treinar" },
+      negociar: { tipo: "politica", precisa: [], lugar: ["casa", "escola"], verbo: "negociar" },
+      esconder: { tipo: "segredo", precisa: [], lugar: ["casa", "jardim", "ruina"], verbo: "esconder uma prova" },
+      perceber: { tipo: "percepcao", precisa: ["percepcao"], lugar: ["jardim", "casa", "rua", "ruina"], verbo: "perceber o que os outros não veem" },
+      cuidar: { tipo: "cura", precisa: [], lugar: ["escola", "casa"], verbo: "cuidar de um ferido" },
+      atravessar: { tipo: "viagem", precisa: [], lugar: ["mato", "rua", "jardim"], verbo: "atravessar território alheio" }
+    },
+    obstaculos: ["alguém vigia o lugar", "o tempo é curto", "um aliado discorda", "o caminho está fechado", "quem sabe a verdade mente", "o poder falha na hora", "há testemunhas demais", "o preço é alto"],
+    consequencias: ["uma pista nova", "uma dívida com alguém", "um ferimento", "uma aliança frágil", "um segredo exposto", "uma suspeita a mais", "um inimigo que lembra", "uma promessa feita"]
+  };
+  var assinaturaSit = (s) => [s.agente, s.acao, s.alvo || "-", s.amb, s.obstaculo, s.consequencia];
+  function jaccard(a, b) {
+    const A = new Set(a), B = new Set(b);
+    let i = 0;
+    for (const x of A) if (B.has(x)) i++;
+    return i / (A.size + B.size - i || 1);
+  }
+  function validarSituacao(s, { P: P4 = {}, U = {}, historico = [] } = {}) {
+    const prob = [];
+    const ac = PECAS.acoes[s.acao];
+    if (!ac) prob.push(`ação desconhecida: ${s.acao}`);
+    for (const id of [s.agente, s.alvo].filter(Boolean)) {
+      if (!P4[id]) prob.push(`personagem inexistente: ${id}`);
+      else if (P4[id].vivo === false) prob.push(`${P4[id].nome} está morto`);
+    }
+    if (s.agente && s.alvo && s.agente === s.alvo) prob.push("agente e alvo são a mesma pessoa");
+    if (ac) {
+      if (!ac.lugar.includes(s.amb)) prob.push(`"${ac.verbo}" não cabe num lugar de ambiente ${s.amb}`);
+      const tecs = U.tecnicas?.[s.agente] || [];
+      for (const t2 of ac.precisa) if (!tecs.some((x) => x.tipo === t2 && x.funciona !== false)) prob.push(`${P4[s.agente]?.nome || s.agente} não tem técnica de ${t2}`);
+      if (s.acao === "cuidar" && s.alvo && P4[s.alvo] && !P4[s.alvo].ferido && !s.hipotetico) prob.push(`${P4[s.alvo].nome} não está ferido`);
+    }
+    if (s.agente && P4[s.agente]?.papel === "antagonista" && ["cuidar", "proteger"].includes(s.acao) && s.alvo && P4[s.alvo]?.papel === "protagonista") prob.push("antagonista protegendo o protagonista contradiz o objetivo dele");
+    if (historico.some((h2) => jaccard(assinaturaSit(h2), assinaturaSit(s)) === 1)) prob.push("situação idêntica a uma anterior");
+    return prob;
+  }
+  function novidade(s, historico, ctx = {}) {
+    if (validarSituacao(s, { ...ctx, historico }).length) return 0;
+    if (!historico.length) return 1;
+    return +(1 - maxDe(historico.map((h2) => jaccard(assinaturaSit(h2), assinaturaSit(s))), 0)).toFixed(3);
+  }
+  function compor({ P: P4, U, historico = [], rnd = Math.random, n = 3, tentativas = 200, agentes = null } = {}) {
+    const ids = (agentes || Object.keys(P4)).filter((k) => P4[k]?.vivo !== false);
+    const acoes = Object.keys(PECAS.acoes);
+    const ambs = [...new Set((U.lugares || []).flatMap((l) => l.amb))];
+    const pick2 = (xs) => xs[Math.floor(rnd() * xs.length)];
+    const vistos = [];
+    let invalidas = 0;
+    for (let i = 0; i < tentativas && vistos.length < n * 4; i++) {
+      const s = { agente: pick2(ids), acao: pick2(acoes), alvo: rnd() < 0.6 ? pick2(ids) : null, amb: pick2(ambs), obstaculo: pick2(PECAS.obstaculos), consequencia: pick2(PECAS.consequencias), origem: "composição" };
+      const prob = validarSituacao(s, { P: P4, U, historico: [...historico, ...vistos] });
+      if (prob.length) {
+        invalidas++;
+        continue;
+      }
+      s.novidade = novidade(s, [...historico, ...vistos], { P: P4, U });
+      vistos.push(s);
+    }
+    const melhores = vistos.sort((a, b) => b.novidade - a.novidade).slice(0, n).map((s) => ({ ...s, lugar: (U.lugares || []).find((l) => l.amb.includes(s.amb))?.nome, resumo: resumir(s, P4) }));
+    return { situacoes: melhores, invalidas, tentativas: Math.min(tentativas, invalidas + vistos.length) };
+  }
+  function analogia(base, { P: P4, U, historico = [], rnd = Math.random } = {}) {
+    const papel = (id) => P4[id]?.papel;
+    const cands = (id, fora) => Object.keys(P4).filter((k) => k !== id && !fora.includes(k) && papel(k) === papel(id) && P4[k].vivo !== false);
+    const pick2 = (xs) => xs[Math.floor(rnd() * xs.length)];
+    for (let t2 = 0; t2 < 20; t2++) {
+      const ag = cands(base.agente, []).length && rnd() < 0.5 ? pick2(cands(base.agente, [])) : base.agente;
+      const al = base.alvo ? cands(base.alvo, [ag]).length ? pick2(cands(base.alvo, [ag])) : base.alvo : null;
+      if (ag === base.agente && al === base.alvo) continue;
+      const s = { ...base, agente: ag, alvo: al, origem: "analogia", base: resumir(base, P4) };
+      if (!validarSituacao(s, { P: P4, U, historico }).length) return { ...s, novidade: novidade(s, historico, { P: P4, U }), resumo: resumir(s, P4) };
+    }
+    return null;
+  }
+  function resumir(s, P4 = {}) {
+    const nm = (id) => P4[id]?.nome || id;
+    const ac = PECAS.acoes[s.acao];
+    return `${nm(s.agente)} precisa ${ac?.verbo || s.acao}${s.alvo ? ` (com ${nm(s.alvo)})` : ""}, mas ${s.obstaculo}; o resultado traz ${s.consequencia}`;
+  }
   var CENA_DA_CATEGORIA = Object.freeze({ cuidado: "conversa", violencia: "conversa", politica: "politica", engano: "segredo", estudo: "investigacao", treino: "treino", trabalho: "conversa", social: "conversa", descanso: "pausa", ideal: "alianca" });
   var CONSEQ_DO_CONFLITO = Object.freeze({
     oposicao: ["um inimigo que lembra", "um segredo exposto", "uma suspeita a mais", "um ferimento"],
@@ -11020,6 +11113,119 @@ estudar de perto||peq fixo
     }
   ];
 
+  // engine/src/operadores-criativos.js
+  var NOMES_OPERADORES = Object.freeze(["composicao", "transformacao", "analogia", "inversao", "especializacao", "generalizacao", "conflito", "escalada", "complicacao", "recontextualizacao", "consequencia", "sintese", "adaptacao", "transferencia", "combinacao"]);
+  var GRAVIDADE_OBST = ["o tempo é curto", "alguém vigia o lugar", "há testemunhas demais", "um aliado discorda", "o caminho está fechado", "quem sabe a verdade mente", "o poder falha na hora", "o preço é alto"];
+  var GRAVIDADE_CONSEQ = ["uma pista nova", "uma promessa feita", "uma suspeita a mais", "uma aliança frágil", "uma dívida com alguém", "um segredo exposto", "um inimigo que lembra", "um ferimento"];
+  var ACAO_DA_CONSEQ = { "uma pista nova": "investigar", "uma dívida com alguém": "negociar", "um ferimento": "cuidar", "uma aliança frágil": "negociar", "um segredo exposto": "esconder", "uma suspeita a mais": "investigar", "um inimigo que lembra": "proteger", "uma promessa feita": "proteger" };
+  var INVERSO = { investigar: "esconder", esconder: "investigar", perceber: "esconder", proteger: "atravessar", atravessar: "proteger", cuidar: "proteger", negociar: "negociar", treinar: "treinar" };
+  var OPOSTO = { protagonista: ["antagonista", "rival"], antagonista: ["protagonista", "aliado"], aliado: ["antagonista", "rival"], rival: ["protagonista", "aliado"], mentor: ["antagonista"] };
+  function aceitar(s, base, operador2, ctx) {
+    const { P: P4 = {}, U = {}, historico = [] } = ctx;
+    const h2 = [...historico, base];
+    const prob = validarSituacao(s, { P: P4, U, historico: h2 });
+    if (prob.length) return null;
+    const nov = novidade(s, h2, { P: P4, U });
+    if (!(nov > 0)) return null;
+    return { ...s, operador: operador2, base: resumir(base, P4), novidade: nov, resumo: resumir(s, P4) };
+  }
+  var limpar = (s) => {
+    if (!s) return null;
+    const { novidade: _n, resumo: _r, lugar: _l, origem: _o, ...x } = s;
+    return x;
+  };
+  var pick = (xs, rnd) => xs[Math.floor(rnd() * xs.length)];
+  var embaralhar = (xs, rnd) => {
+    const a = [...xs];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  var vivos = (P4) => Object.keys(P4).filter((k) => P4[k].vivo !== false);
+  function primeiro(cands, base, op2, ctx) {
+    for (const s of cands) {
+      const r = aceitar(s, base, op2, ctx);
+      if (r) return r;
+    }
+    return null;
+  }
+  var OPERADORES_CRIATIVOS = Object.freeze({
+    /** composição: monta uma situação nova a partir das peças, com o agente da base */
+    composicao: (b, ctx) => {
+      const r = compor({ ...ctx, historico: [...ctx.historico || [], b], n: 3, agentes: [b.agente] }).situacoes;
+      return primeiro(r.map(limpar), b, "composicao", ctx);
+    },
+    /** transformação: troca a ação, mantendo quem, onde e o obstáculo */
+    transformacao: (b, ctx) => primeiro(embaralhar(Object.keys(PECAS.acoes).filter((a) => a !== b.acao), ctx.rnd).map((acao) => ({ ...b, acao })), b, "transformacao", ctx),
+    /** analogia: a mesma situação com outro personagem de papel análogo */
+    analogia: (b, ctx) => {
+      const r = analogia(b, { ...ctx, historico: ctx.historico || [] });
+      if (!r) return null;
+      const { novidade: _n, resumo: _r, origem: _o, base: _b, ...s } = r;
+      return aceitar(s, b, "analogia", ctx);
+    },
+    /** inversão: os papéis se trocam (quem agia passa a sofrer) e a ação vira a contrária (quem investigava passa a esconder) */
+    inversao: (b, ctx) => {
+      if (!b.alvo) return null;
+      const acao = INVERSO[b.acao] || b.acao;
+      return primeiro([{ ...b, agente: b.alvo, alvo: b.agente, acao }, ...(PECAS.acoes[acao]?.lugar || []).map((amb) => ({ ...b, agente: b.alvo, alvo: b.agente, acao, amb }))], b, "inversao", ctx);
+    },
+    /** especialização: o obstáculo genérico ganha um responsável concreto */
+    especializacao: (b, ctx) => primeiro(embaralhar(vivos(ctx.P).filter((k) => k !== b.agente && k !== b.alvo), ctx.rnd).map((k) => ({ ...b, obstaculo: b.obstaculo === "alguém vigia o lugar" ? `${ctx.P[k].nome} vigia o lugar` : `${b.obstaculo}, por causa de ${ctx.P[k].nome}`, responsavel: k })), b, "especializacao", ctx),
+    /** generalização: a situação deixa de depender de um alvo específico */
+    generalizacao: (b, ctx) => b.alvo ? aceitar({ ...b, alvo: null }, b, "generalizacao", ctx) : aceitar({ ...b, obstaculo: pick(PECAS.obstaculos.filter((o) => o !== b.obstaculo), ctx.rnd) }, b, "generalizacao", ctx),
+    /** conflito: o alvo passa a ser alguém do lado oposto ao agente */
+    conflito: (b, ctx) => primeiro(embaralhar(vivos(ctx.P).filter((k) => k !== b.agente && (OPOSTO[ctx.P[b.agente]?.papel] || []).includes(ctx.P[k].papel)), ctx.rnd).map((alvo) => ({ ...b, alvo, obstaculo: "quem sabe a verdade mente" })), b, "conflito", ctx),
+    /** escalada: obstáculo e consequência sobem um degrau de gravidade */
+    escalada: (b, ctx) => {
+      const io = GRAVIDADE_OBST.indexOf(b.obstaculo), ic = GRAVIDADE_CONSEQ.indexOf(b.consequencia);
+      if (io >= GRAVIDADE_OBST.length - 1 && ic >= GRAVIDADE_CONSEQ.length - 1) return null;
+      return aceitar({ ...b, obstaculo: GRAVIDADE_OBST[Math.min(GRAVIDADE_OBST.length - 1, io + 1)], consequencia: GRAVIDADE_CONSEQ[Math.min(GRAVIDADE_CONSEQ.length - 1, ic + 1)], escalou: true }, b, "escalada", ctx);
+    },
+    /** complicação: um segundo obstáculo se soma ao primeiro */
+    complicacao: (b, ctx) => primeiro(embaralhar(PECAS.obstaculos.filter((o) => !b.obstaculo.includes(o)), ctx.rnd).map((o) => ({ ...b, obstaculo: `${b.obstaculo}, e ${o}` })), b, "complicacao", ctx),
+    /** recontextualização: a mesma ação em outro lugar onde ela cabe */
+    recontextualizacao: (b, ctx) => primeiro(embaralhar((PECAS.acoes[b.acao]?.lugar || []).filter((l) => l !== b.amb), ctx.rnd).map((amb) => ({ ...b, amb })), b, "recontextualizacao", ctx),
+    /** consequência: a situação seguinte nasce da consequência da base */
+    consequencia: (b, ctx) => {
+      const acao = ACAO_DA_CONSEQ[b.consequencia];
+      if (!acao) return null;
+      return primeiro((PECAS.acoes[acao]?.lugar || []).map((amb) => ({ ...b, acao, amb, alvo: acao === "cuidar" ? b.alvo || b.agente : b.alvo, hipotetico: acao === "cuidar", obstaculo: b.obstaculo, consequencia: pick(PECAS.consequencias.filter((c2) => c2 !== b.consequencia), ctx.rnd), causa: b.consequencia })).map((s) => s.alvo === s.agente ? { ...s, alvo: null } : s), b, "consequencia", ctx);
+    },
+    /** síntese: quem e onde de uma situação, o que e o obstáculo de outra (ctx.outra, ou uma composta) */
+    sintese: (b, ctx) => {
+      const o = ctx.outra || limpar(compor({ ...ctx, historico: [...ctx.historico || [], b], n: 1 }).situacoes[0]);
+      if (!o) return null;
+      return primeiro([{ ...b, acao: o.acao, obstaculo: o.obstaculo }, ...(PECAS.acoes[o.acao]?.lugar || []).map((amb) => ({ ...b, acao: o.acao, obstaculo: o.obstaculo, amb }))], b, "sintese", ctx);
+    },
+    /** adaptação: a situação adaptada ao que o agente sabe fazer no universo (a ação que usa uma técnica dele) */
+    adaptacao: (b, ctx) => {
+      const tecs = (ctx.U?.tecnicas?.[b.agente] || []).filter((t2) => t2.funciona !== false).map((t2) => t2.tipo);
+      const acoes = Object.entries(PECAS.acoes).filter(([a, x]) => a !== b.acao && x.precisa.length && x.precisa.every((p) => tecs.includes(p))).map(([a]) => a);
+      return primeiro(acoes.flatMap((acao) => PECAS.acoes[acao].lugar.map((amb) => ({ ...b, acao, amb, adaptadoA: tecs }))), b, "adaptacao", ctx);
+    },
+    /** transferência estrutural: a mesma estrutura (ação, obstáculo, consequência) num par novo com a mesma relação de papéis */
+    transferencia: (b, ctx) => {
+      const P4 = ctx.P;
+      if (!b.alvo) return null;
+      const rp = [P4[b.agente]?.papel, P4[b.alvo]?.papel];
+      const pares = [];
+      for (const x of vivos(P4)) for (const y of vivos(P4)) if (x !== y && x !== b.agente && y !== b.alvo && P4[x].papel === rp[0] && P4[y].papel === rp[1]) pares.push([x, y]);
+      return primeiro(embaralhar(pares, ctx.rnd).flatMap(([x, y]) => [{ ...b, agente: x, alvo: y }, ...(PECAS.acoes[b.acao]?.lugar || []).map((amb) => ({ ...b, agente: x, alvo: y, amb }))]), b, "transferencia", ctx);
+    },
+    /** combinação de conceitos: a consequência de uma situação vira a causa do obstáculo de outra */
+    combinacao: (b, ctx) => {
+      const o = ctx.outra || limpar(compor({ ...ctx, historico: [...ctx.historico || [], b], n: 1 }).situacoes[0]);
+      if (!o) return null;
+      return aceitar({ ...o, obstaculo: `por causa de ${b.consequencia}, ${o.obstaculo}`, combinou: [resumir(b, ctx.P), resumir(o, ctx.P)] }, b, "combinacao", ctx);
+    }
+  });
+
+  // engine/src/composicao.js
+  var TIPOS_CAMADA = Object.freeze(["generos", "premissas", "sistemas", "estilos"]);
+
   // engine/src/index.js
   function registroPadrao() {
     const r = criarRegistro();
@@ -11574,7 +11780,7 @@ estudar de perto||peq fixo
     }
     return melhorTam > 400 ? melhor : null;
   }
-  var primeiro = (doc, seletores) => {
+  var primeiro2 = (doc, seletores) => {
     for (const s of seletores) {
       const el = doc.querySelectorAll(s);
       if (el.length) return [...el];
@@ -11586,10 +11792,10 @@ estudar de perto||peq fixo
     corresponde: (loc) => /(^|\.)archiveofourown\.org$/.test(loc.hostname),
     ignorar: "h3.landmark, .landmark, .notes, .end.notes",
     leitura(doc) {
-      return primeiro(doc, ["#chapters .userstuff.module", "#chapters .userstuff", "#workskin .userstuff"]);
+      return primeiro2(doc, ["#chapters .userstuff.module", "#chapters .userstuff", "#workskin .userstuff"]);
     },
     editor(doc) {
-      return primeiro(doc, ["textarea#content", 'textarea[name="work[chapter_attributes][content]"]', 'textarea[name="chapter[content]"]']);
+      return primeiro2(doc, ["textarea#content", 'textarea[name="work[chapter_attributes][content]"]', 'textarea[name="chapter[content]"]']);
     }
   };
   var SPIRIT = {
@@ -11597,7 +11803,7 @@ estudar de perto||peq fixo
     corresponde: (loc) => /(^|\.)spiritfanfics\.com$/.test(loc.hostname),
     ignorar: ".notas, .nota, .notas-autor, .comentarios, .anuncio, .ads, script, style",
     leitura(doc) {
-      const achados = primeiro(doc, [
+      const achados = primeiro2(doc, [
         ".texto-capitulo",
         "#texto-capitulo",
         ".textoCapitulo",
@@ -11611,7 +11817,7 @@ estudar de perto||peq fixo
       return h2 ? [h2] : [];
     },
     editor(doc) {
-      return primeiro(doc, [
+      return primeiro2(doc, [
         '.note-editable[contenteditable="true"]',
         '.ql-editor[contenteditable="true"]',
         '[contenteditable="true"]',
@@ -11996,7 +12202,7 @@ canvas{display:block;cursor:crosshair}
       if (e.target === modal) modal.hidden = true;
     } });
     app.append(lancador, painel, dica, modal);
-    function limpar() {
+    function limpar2() {
       for (const r of estado2.raizes) desembrulhar(r);
       estado2.raizes = [];
       estado2.spans = /* @__PURE__ */ new Map();
@@ -12009,7 +12215,7 @@ canvas{display:block;cursor:crosshair}
       return { personagens: c2.personagens, limiar: c2.limiar, funcoes: c2.funcoes };
     }
     function executar3() {
-      limpar();
+      limpar2();
       estado2.semGrifos = false;
       estado2.alvos = encontrarAlvos(doc, win.location, estado2.config);
       const { leitura, editor } = estado2.alvos;
@@ -12326,7 +12532,7 @@ canvas{display:block;cursor:crosshair}
           { class: "linha" },
           h("button", { class: "botao primario", type: "button", onclick: exportar }, "Exportar anotação (JSON)"),
           estado2.modo === "leitura" ? h("button", { class: "botao", type: "button", onclick: () => {
-            limpar();
+            limpar2();
             estado2.semGrifos = true;
             desenhar();
           } }, "Tirar grifos") : null,
@@ -12554,7 +12760,7 @@ canvas{display:block;cursor:crosshair}
       modal.hidden = false;
     }
     win.addEventListener("resize", () => desenharPartitura());
-    const api = { executar: executar3, exportar, limpar, selecionar: selecionar2, definirModo, alternarPainel, estado: estado2, raiz: raiz3 };
+    const api = { executar: executar3, exportar, limpar: limpar2, selecionar: selecionar2, definirModo, alternarPainel, estado: estado2, raiz: raiz3 };
     if (estado2.config.autoAnalisar) {
       const alvos = encontrarAlvos(doc, win.location, estado2.config);
       if (alvos.leitura.length) {

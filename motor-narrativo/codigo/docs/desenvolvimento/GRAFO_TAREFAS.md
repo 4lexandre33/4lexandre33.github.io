@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.29.0
+- **Versão do motor:** 5.30.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-23T21:08:33.495Z
+- **Grafo gerado em:** 2026-12-23T21:56:40.635Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 307 de 417
+- **Concluídas:** 309 de 417
 - **Requisitos:** 206, satisfeitos 149 (72,3%)
-- **Por estado:** concluida 307 · pendente 109 · implementada 1
+- **Por estado:** concluida 309 · pendente 107 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -38,8 +38,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 3 |
 | [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 4 |
 | [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 6 |
-| [ ] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 2 |
-| [ ] | [P13](#fase-p13) | UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO | 13 | 3 |
+| [ ] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 3 |
+| [ ] | [P13](#fase-p13) | UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO | 13 | 4 |
 | [ ] | [P14](#fase-p14) | APRENDIZADO E ADAPTAÇÃO | 6 | 0 |
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 11 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 7 |
@@ -52,14 +52,12 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - [ ] `P18-K-05` (P0) arco interno para qualquer universo
 - [ ] `P08-D-02` (P1) narrador não confiável com distância controlada
 - [ ] `P11-C-02` (P1) fronteira de Pareto entre candidatos válidos
-- [ ] `P13-B-01` (P1) pastas generos/, premissas/, sistemas/ e estilos/
 - [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
 - [ ] `KB-B-01` (P2) valência e frames verbais a partir das bases existentes
 - [ ] `KB-C-01` (P2) relações conceituais integradas à recuperação e à desambiguação
 - [ ] `KB-D-01` (P2) bibliotecas de situações, conflitos e dilemas com pré-condições
 - [ ] `P09-B-01` (P2) realização intenção → frame → sintaxe → morfologia
 - [ ] `P10-B-02` (P2) pares adjacentes e reparação conversacional
-- [ ] `P12-B-01` (P2) 15 operadores criativos sobre estruturas semânticas
 
 # Fases, macrotarefas e subtarefas
 
@@ -10589,7 +10587,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P12
 
-**CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES** — 2 de 8 tarefas concluídas.
+**CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES** — 3 de 8 tarefas concluídas.
 
 ### [x] P12-A · Composição de situações integrada
 
@@ -10665,7 +10663,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 4
 - **Seções da especificação mestra:** 105
 - **Descrição:** Operadores criativos — requisitos: OPERADORES DE CRIATIVIDADE
-- **Dependências:** `P12-A` (concluída), `P12-B-01` (pendente)
+- **Dependências:** `P12-A` (concluída), `P12-B-01` (concluída)
 - **Subtarefas:** `P12-B-01`
 - **Requisitos:** `REQ-SEC-105`
 - **Arquivos afetados:** `engine/src/criatividade.js`
@@ -10683,9 +10681,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Notas (correções, alterações, reaberturas, auditoria):**
   - v4.62 (BUG-028): a saturação de longo prazo depende de ampliar o espaço de geração — benchmark em /docs/desenvolvimento/PROGRESSO.md (incremento 62): 4-gramas novos 81,2%→51,2% entre a 1ª e a 4ª década de capítulos.
 
-#### [ ] P12-B-01 · 15 operadores criativos sobre estruturas semânticas
+#### [x] P12-B-01 · 15 operadores criativos sobre estruturas semânticas
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P12-B-01`
 - **Tipo:** subtarefa
 - **Fase:** P12 — CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES
@@ -10701,14 +10699,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/criatividade.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] inversão, analogia e transferência estrutural geram situações novas e válidas
+  - [x] inversão, analogia e transferência estrutural geram situações novas e válidas
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/operadores-criativos.test.js › 15 operadores criativos sobre estruturas semânticas`
+  - [x] `tests/integracao/operadores-criativos.test.js › 15 operadores criativos sobre estruturas semânticas`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/operadores-criativos.test.js › 15 operadores criativos sobre estruturas semânticas` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P12-C · Conceitos novos integrados à ontologia
@@ -10832,7 +10831,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P13
 
-**UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO** — 3 de 13 tarefas concluídas.
+**UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO** — 4 de 13 tarefas concluídas.
 
 ### [x] P13-A · Eliminar dependência do piloto
 
@@ -10944,7 +10943,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 109
 - **Descrição:** Pacotes independentes e composição — requisitos: PACOTES INDEPENDENTES
-- **Dependências:** `P13-A` (concluída), `P13-B-01` (pendente)
+- **Dependências:** `P13-A` (concluída), `P13-B-01` (concluída)
 - **Subtarefas:** `P13-B-01`
 - **Requisitos:** `REQ-SEC-109`
 - **Arquivos afetados:** `engine/src/pacotes.js`
@@ -10961,9 +10960,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P13-B-01 · pastas generos/, premissas/, sistemas/ e estilos/
+#### [x] P13-B-01 · pastas generos/, premissas/, sistemas/ e estilos/
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P13-B-01`
 - **Tipo:** subtarefa
 - **Fase:** P13 — UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO
@@ -10979,14 +10978,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/pacotes.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] composição declarativa de universo + gênero + premissa + sistema
+  - [x] composição declarativa de universo + gênero + premissa + sistema
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/pacotes.test.js › pastas generos/, premissas/, sistemas/ e estilos/`
+  - [x] `tests/integracao/pacotes.test.js › pastas generos/, premissas/, sistemas/ e estilos/`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/pacotes.test.js › pastas generos/, premissas/, sistemas/ e estilos/` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P13-C · Importação de premissas
@@ -16943,6 +16943,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P08-E-01` — teste: `tests/integracao/informacao-leitor.test.js › controle do que o leitor sabe decide revelações`
 - [x] `P10-B-01` — teste: `tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos`
 - [x] `P11-C-01` — teste: `tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências`
+- [x] `P12-B-01` — teste: `tests/integracao/operadores-criativos.test.js › 15 operadores criativos sobre estruturas semânticas`
+- [x] `P13-B-01` — teste: `tests/integracao/pacotes.test.js › pastas generos/, premissas/, sistemas/ e estilos/`
 - [x] `P15-B-01` — teste: `tests/propriedades/matematica.test.js › auditoria de todas as fórmulas listadas na seção 121`
 - [x] `P15-D-01` — teste: `tests/escala/combinatoria.test.js › orçamentos adaptativos por subsistema com comportamento seguro`
 - [x] `P16-C-01` — teste: `tests/narratologia/dramaturgia.test.js › testes de arco, clímax e pagamento`
