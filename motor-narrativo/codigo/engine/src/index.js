@@ -753,6 +753,7 @@ export { ESTADOS_ACORDO, ACORDO_FINAIS, ACORDO_VIGENTES, ACOES_ACORDO, aplicarAc
 export { PROFUNDIDADE_PADRAO as PROFUNDIDADE_MOTIVOS, PROFUNDIDADE_MAXIMA as PROFUNDIDADE_MAXIMA_MOTIVOS, LEITURA_POR_CATEGORIA, lerMotivo, criarMenteMotivacional } from './mente-motivacional.js'; // P18-F-01
 export { OBJETIVOS_DIRETOR, RESTRICOES_DIRETOR, pesoDaPrioridade, urgencias as urgenciasDoDiretor, criteriosDoDiretor, criarDiretor, FUNCAO_SERVE, opcaoDaFuncao, leitorDoCapitulo, deliberarFuncoes } from './diretor.js'; // P18-G-01
 export { motivoSuficiente, criarIntencaoAutoral } from './intencao-autoral.js'; // P18-G-03
+export { TIPOS_DE_FICHA, PAPEIS_FICHA, VOZES_FICHA, ARQUETIPOS, validarFicha, fichaParaAgente, elencoDasFichas } from './ficha.js'; // P18-I-02
 export { deliberar, deliberarColetivo, lerDeliberacao, deveresDe, violacoesDe, DEVER_MINIMO, criteriosDoTipo, TIPOS_DE_AGENTE, REGRAS_COLETIVAS, CRITERIOS_CRIATURA, CRITERIOS_NARRADOR } from './deliberador.js'; // P18-D-01
 export { CRITERIOS, avaliarOpcao, compararOpcoes, pesosDoAgente, estenderCriterios, opcaoDoObjetivo, PERFIL_CATEGORIA } from './criterios.js'; // P18-A-02
 export { FONTES, SINAIS, criarFontesAgente, estenderFontes, validarFonte, intensidadeBase } from './fontes.js'; // P18-A-01

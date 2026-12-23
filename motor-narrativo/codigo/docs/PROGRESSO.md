@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-23 · v5.23.0 · Especificação mestra v6, incremento 123 (a ficha do personagem)
+
+Agora dá para criar um personagem escrevendo uma ficha curta em JSON. Basta o nome. Se você disser "vilão", ele já vem ambicioso, frio e arriscado; se disser também que o risco dele é 0,9, vale o que você disse. O motor guarda de onde veio cada característica (da ficha, do arquétipo ou do padrão) e recusa, explicando o motivo, uma ficha com um campo que não existe. Criaturas, o narrador e os grupos usam o mesmo formato. As histórias geradas continuam iguais: é uma porta nova para montar elencos.
+
 ## 2026-12-23 · v5.22.0 · Especificação mestra v6, incremento 122 (quem discorda do grupo)
 
 Os grupos agora têm uma missão, um interesse e uma ideologia, ou seja, aquilo que eles prezam: um clã preza lealdade e tradição, uma escola preza disciplina. Quem perde uma votação normalmente obedece, sobretudo se é leal ao líder, tem medo dele ou se sente em dívida. Só vai contra o grupo quem tem um motivo mais forte: a decisão o prejudica muito, ou fere o que ele mais preza. Aí ele forma um grupinho dentro do grupo, e isso fica registrado com a decisão como causa. O livro não muda com isso.

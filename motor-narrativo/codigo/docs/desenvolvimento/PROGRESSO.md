@@ -2,6 +2,26 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 123 · 2026-12-23 · v5.23.0 · P18-I-02 (ficha de agente em JSON com esquema e arquétipos)
+
+- **Antes:** um agente nascia de `personagens.json` (nome, papel, voz, metas) e de `perfis.json` (valores, desejos, ferida). Os 18 traços eram deduzidos do papel e do perfil, sem jeito de dizê-los direto. Criaturas, narrador e coletivos tinham cada um seu formato.
+- **O que foi feito:**
+  - **`engine/src/ficha.js`:** uma ficha única em JSON para os quatro tipos (`personagem`, `criatura`, `narrador`, `coletivo`).
+    - **Esquema:** `validarFicha(f)` devolve `[{campo, motivo}]`. Recusa campo desconhecido para o tipo, traço fora do registro de atributos, número fora da faixa, papel ou voz que não existem, arquétipo de outro tipo, coletivo sem membros ou com líder de fora, e narrador que tente retirar as restrições de coerência.
+    - **Arquétipos:** 14 padrões (comum, herói, mentor, rival, vilão, curandeiro, trapaceiro, guardião, predador, presa, narrador clássico, narrador de suspense, ordem hierárquica, assembleia). O arquétipo dá os padrões; o que a ficha diz manda.
+    - **`fichaParaAgente(f)`:** a ficha mínima (`{nome}`) gera um agente completo: os 18 traços, papel, voz, 12 competências, valores e desejos. O mapa `origem` diz de onde veio cada campo (ficha, arquétipo ou neutro). Ficha inválida lança erro com os motivos.
+    - **`elencoDasFichas(fichas)`:** transforma uma lista de fichas no que a obra usa (`P`, `perfis`, traços, competências, o narrador e os coletivos). As fichas inválidas vão para `erros`, sem derrubar as outras.
+  - **`agentes.js`:** os traços numéricos da ficha (`P[id].tracosNumericos`) sobrepõem os deduzidos. Sem ficha, nada muda.
+  - **`index.js`:** exporta `TIPOS_DE_FICHA`, `PAPEIS_FICHA`, `VOZES_FICHA`, `ARQUETIPOS`, `validarFicha`, `fichaParaAgente` e `elencoDasFichas`.
+- **Texto:** idêntico ao da v5.22 (hashes por universo 7e9a7f316c27 e 6e65cb8ef11e; piloto cdfc5529). Os universos ainda não usam fichas; é uma porta de entrada nova. **Memória:** 2,762 MB por estrutura; 8,31 KB por capítulo.
+- **Teste:** `tests/agencia/perfil.test.js › ficha de agente em JSON com esquema e arquétipos`. Verifica:
+  - ficha mínima gera agente completo, com a origem de cada campo;
+  - vilão com risco 0,9 da ficha e ambição 0,85 do arquétipo;
+  - campo errado recusado com motivo (traço inexistente, faixa, voz, campo de outro tipo, arquétipo de outro tipo, papel);
+  - criatura, narrador (sem poder retirar a coerência) e coletivo;
+  - um elenco de fichas vira agentes que decidem pelos traços da ficha.
+- **Suíte:** 577 passaram, mais 2 falhas esperadas.
+
 ## Incremento 122 · 2026-12-23 · v5.22.0 · P18-H-02 (motivos coletivos e conflito membro × grupo)
 
 - **Antes:** os coletivos da v5.21 decidiam pela regra, mas não tinham motivos próprios além do objetivo. Quem votava contra uma decisão aceita simplesmente não aparecia mais.

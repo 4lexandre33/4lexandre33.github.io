@@ -456,6 +456,7 @@ var MotorNarrativo = (() => {
     ALTERNATIVAS_PREP: () => ALTERNATIVAS_PREP,
     AMBIENTES: () => AMBIENTES,
     ANACRONISMOS: () => ANACRONISMOS,
+    ARQUETIPOS: () => ARQUETIPOS,
     ARQUIVOS_PACOTE: () => ARQUIVOS_PACOTE,
     ATMOSFERAS: () => ATMOSFERAS,
     ATOS_FALA: () => ATOS,
@@ -571,6 +572,7 @@ var MotorNarrativo = (() => {
     Objetivos: () => Objetivos,
     PACOTES: () => PACOTES,
     PAPEIS: () => PAPEIS,
+    PAPEIS_FICHA: () => PAPEIS_FICHA,
     PAPEIS_OPOSICAO: () => PAPEIS_OPOSICAO,
     PAPEIS_PILOTO: () => PAPEIS_PILOTO,
     PAPEIS_TEMATICOS: () => PAPEIS_TEMATICOS,
@@ -627,6 +629,7 @@ var MotorNarrativo = (() => {
     TIPOS_ARCO: () => TIPOS_ARCO,
     TIPOS_CRENCA: () => TIPOS_CRENCA,
     TIPOS_DE_AGENTE: () => TIPOS_DE_AGENTE,
+    TIPOS_DE_FICHA: () => TIPOS_DE_FICHA,
     TIPOS_DE_PAPEL: () => TIPOS_DE_PAPEL,
     TIPOS_EVENTO: () => TIPOS_EVENTO,
     TIPOS_LIGACAO: () => TIPOS_LIGACAO,
@@ -653,6 +656,7 @@ var MotorNarrativo = (() => {
     VIESES_COGNITIVOS: () => VIESES,
     VINCULOS: () => VINCULOS,
     VOLUNTARIAS: () => VOLUNTARIAS,
+    VOZES_FICHA: () => VOZES_FICHA,
     ablacao: () => ablacao,
     absurdo: () => absurdo,
     acharExcecao: () => acharExcecao,
@@ -839,6 +843,7 @@ var MotorNarrativo = (() => {
     dominioEm: () => dominioEm,
     ehContemplativa: () => ehContemplativa,
     ehFem: () => ehFem,
+    elencoDasFichas: () => elencoDasFichas,
     entropia: () => entropia,
     errosDeForma: () => errosDeForma,
     escrever: () => escrever,
@@ -876,6 +881,7 @@ var MotorNarrativo = (() => {
     fatoDaQuebra: () => fatoDaQuebra,
     fatosDoNucleo: () => fatosDoNucleo,
     feminino: () => feminino,
+    fichaParaAgente: () => fichaParaAgente,
     flexionarComo: () => flexionarComo,
     formaDoArco: () => formaDoArco,
     frameDoVerbo: () => frameDoVerbo,
@@ -1070,6 +1076,7 @@ var MotorNarrativo = (() => {
     validarDimensao: () => validarDimensao,
     validarEntidade: () => validarEntidade,
     validarEvento: () => validarEvento,
+    validarFicha: () => validarFicha,
     validarFonte: () => validarFonte,
     validarFrame: () => validarFrame,
     validarHistorico: () => validarHistorico,
@@ -3851,7 +3858,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.22.0";
+  var VERSAO = "5.23.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -19917,7 +19924,7 @@ N11.extincao 0.5: sumir desaparecer
     for (const id of ids) {
       const p = P4[id];
       const perfil = perfis[id];
-      const tracos = personalidadeDe(p, perfil);
+      const tracos = { ...personalidadeDe(p, perfil), ...p.tracosNumericos || {} };
       const objetivos = (p.metas || []).map((m, i) => {
         const x = METAS.find(([re]) => re.test(m));
         return { id: `${id}:m${i}`, descricao: m, pred: x ? x[1] : { forca: ">=2" }, categoria: x ? x[2] : "treino", origem: "meta", estado: "ativo", falhas: 0, utilidade: 0 };
@@ -28563,7 +28570,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.22.0";
+  var VERSAO_CHECKPOINT = "5.23.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -28813,7 +28820,7 @@ estudar de perto||peq fixo
         const sg = ARC.faseParaRitmo(cap6);
         const ac = ARC.doCapitulo(cap6 - 1);
         const grande = ac.climax && (ac.climaxNiveis || []).some((n) => n !== "subarco");
-        return { alvo: DIM.alvoDe(sg).tensao, medidas: DIM.ultimos(3).map((x) => ({ cap: x.cap, tensao: x.tensao, acao: x.acao, emocao: x.emocao })), arco: sg?.arco ?? null, fase: sg?.fase ?? null, climax: ac.climax ? grande ? "grande" : "pequeno" : null };
+        return { alvo: DIM2.alvoDe(sg).tensao, medidas: DIM2.ultimos(3).map((x) => ({ cap: x.cap, tensao: x.tensao, acao: x.acao, emocao: x.emocao })), arco: sg?.arco ?? null, fase: sg?.fase ?? null, climax: ac.climax ? grande ? "grande" : "pequeno" : null };
       },
       /* v4.77 · P07-C-01 */
       partes: { semDescompressao: !!opcoes.experimento?.semDescompressao, semSaturacao: !!opcoes.experimento?.semSaturacao, semMemoriaTipos: !opcoes.experimento?.memoriaTipos },
@@ -29041,7 +29048,7 @@ estudar de perto||peq fixo
     let barradosK3 = 0;
     const SG = criarSaga({ P: P4, E: E2, AF, MOT, OB, rnd: rndDe2("saga"), esc: (l, k) => DEC2 ? escolherD(l, "sg:" + k, rndDe2("saga")) : escolher2(l, k), nCap, opcoes });
     const ARC = criarArcos({ nomeDe: (x) => P4[x]?.nome ?? x });
-    const DIM = criarDimensoes({ genero: opcoes.generoNarrativo || U.generoNarrativo || opcoes.genero || U.genero || "realista", metasUniverso: U.metasDiretor });
+    const DIM2 = criarDimensoes({ genero: opcoes.generoNarrativo || U.generoNarrativo || opcoes.genero || U.genero || "realista", metasUniverso: U.metasDiretor });
     const LI = criarLeitorInformacional();
     const PN = criarPerguntasNarrativas();
     const THM = opcoes.experimento?.semTema ? null : criarTemas({ perfil: MOT.perfil("G"), declarados: U.temas || null, genero: P4.G?.genero || "m", rnd: rndDe2("tema") });
@@ -29748,7 +29755,7 @@ estudar de perto||peq fixo
       }],
       ...Object.fromEntries(Object.entries(RNGS).map(([k, r]) => ["rng:" + k, escalarRng(r)]))
     });
-    const SISTEMAS = { NUC, MEM, AG: AG2, NI, GC, CAS, E: E2, AF, MOT, OB, SG, ARC, DIM, LI, PN, MOTIVO_NARRADO, ...THM ? { THM } : {}, ...PAR ? { PAR } : {}, ...HR ? { HR } : {}, ...PMEM ? { MEMP, PMEM } : {}, DISC, DLG, DIV, FOC, G: G2, MW, REL: REL2, RD, MT, ...APR ? { APR } : {}, ...FRIO ? { FRIO } : {}, OBRA: ESTADO_OBRA };
+    const SISTEMAS = { NUC, MEM, AG: AG2, NI, GC, CAS, E: E2, AF, MOT, OB, SG, ARC, DIM: DIM2, LI, PN, MOTIVO_NARRADO, ...THM ? { THM } : {}, ...PAR ? { PAR } : {}, ...HR ? { HR } : {}, ...PMEM ? { MEMP, PMEM } : {}, DISC, DLG, DIV, FOC, G: G2, MW, REL: REL2, RD, MT, ...APR ? { APR } : {}, ...FRIO ? { FRIO } : {}, OBRA: ESTADO_OBRA };
     const CKA = Math.max(0, Math.floor(Number(opcoes.checkpointACada) || 0));
     const CTRL = opcoes.controle || null;
     const CKP = !(CKA || opcoes.retomar || CTRL) ? null : criarCheckpointer({ sistemas: SISTEMAS, estaticos: dadosDoMotor(), classes: { Objetivos }, versao: VERSAO_CHECKPOINT, referencias: { classe: resolver }, fabricas: { ...FAB, ...E2.FABRICAS, ...SG.FABRICAS, ...AG2.FABRICAS, ...NI.FABRICAS } });
@@ -32342,7 +32349,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
             }
           }
           const SEG = ARC.faseParaRitmo(cap6);
-          DIM.medirCapitulo(cap6, { frases: cc.frases || [], eventos: NUC.eventosDoCapitulo(cap6) || [], palavras: cc.palavras, arcosMovidos: AC.movidos, seguido: SEG, cenasPlano: cc.plano || [], ctx: {
+          DIM2.medirCapitulo(cap6, { frases: cc.frases || [], eventos: NUC.eventosDoCapitulo(cap6) || [], palavras: cc.palavras, arcosMovidos: AC.movidos, seguido: SEG, cenasPlano: cc.plano || [], ctx: {
             arcos: AC,
             questoes: Q,
             prazosProximos: E2.O.lista.filter((g) => g.escala !== "curto" && g.prazo != null && !["concluido", "frustrado", "abandonado", "impossivel", "cumpridoPorOutro", "substituido"].includes(g.estado) && g.prazo - cap6 >= 0 && g.prazo - cap6 <= 2).length,
@@ -32606,7 +32613,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       Object.assign(x, FRIO.ler("cap", x.numero));
       delete x.frioCap;
     }
-    const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, coletivos, narrativa, arcosNarrativos: ARC.exportar(), temas: THM ? THM.exportar() : null, preparacoesNaMemoria: PMEM ? PMEM.exportar() : null, paralelos: PAR ? PAR.exportar() : null, dimensoes: DIM.exportar(), leitorInformacional: LI.exportar(), perguntasNarrativas: PN.exportar(), linguagem, critica, rede, metas, capitulos, registro, estado: estado2, objetivos, afeto, mundo: mundo2, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c2) => s + c2.palavras, 0) };
+    const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, coletivos, narrativa, arcosNarrativos: ARC.exportar(), temas: THM ? THM.exportar() : null, preparacoesNaMemoria: PMEM ? PMEM.exportar() : null, paralelos: PAR ? PAR.exportar() : null, dimensoes: DIM2.exportar(), leitorInformacional: LI.exportar(), perguntasNarrativas: PN.exportar(), linguagem, critica, rede, metas, capitulos, registro, estado: estado2, objetivos, afeto, mundo: mundo2, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c2) => s + c2.palavras, 0) };
     const VD = VOC2.ativo ? (x) => adaptarDados(x, VOC2.adaptar) : (x) => x;
     if (VOC2.ativo) {
       for (const k of Object.keys(saida)) if (k !== "capitulos") saida[k] = VD(saida[k]);
@@ -33541,6 +33548,167 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     }, profundidade };
   }
 
+  // engine/src/ficha.js
+  var DIM = (familia) => ATRIBUTOS.filter((d2) => d2.familia === familia);
+  var IDS = (familia) => DIM(familia).map((d2) => d2.id);
+  var TIPOS_DE_FICHA = Object.freeze(["personagem", "criatura", "narrador", "coletivo"]);
+  var PAPEIS_FICHA = Object.freeze(["protagonista", "aliado", "antagonista", "mentor", "rival", "neutro", "oponente"]);
+  var VOZES_FICHA = Object.freeze(["formal", "seco", "caloroso", "ironico", "nervoso", "sabio", "bruto"]);
+  var ARQUETIPOS = Object.freeze({
+    comum: { tipo: "personagem", papel: "neutro", tracos: {}, valores: {}, desejos: {} },
+    heroi: { tipo: "personagem", papel: "protagonista", tracos: { risco: 0.7, lealdade: 0.75, empatia: 0.65, orgulho: 0.6 }, valores: { justica: 7, cuidado: 5 }, desejos: { honra: 7, idealismo: 6 }, voz: "caloroso" },
+    mentor: { tipo: "personagem", papel: "mentor", tracos: { paciencia: 0.8, inteligencia: 0.75, prudencia: 0.7, autocontrole: 0.75 }, valores: { disciplina: 7, tradicao: 5 }, desejos: { ordem: 6 }, voz: "sabio" },
+    rival: { tipo: "personagem", papel: "rival", tracos: { competitividade: 0.85, orgulho: 0.8, ambicao: 0.75 }, valores: { liberdade: 5 }, desejos: { status: 8, honra: 6 }, voz: "seco" },
+    vilao: { tipo: "personagem", papel: "antagonista", tracos: { ambicao: 0.85, empatia: 0.15, honestidade: 0.2, autocontrole: 0.7 }, valores: { obediencia: -4, piedade: -6 }, desejos: { poder: 9, status: 6 }, voz: "formal" },
+    curandeiro: { tipo: "personagem", papel: "aliado", tracos: { empatia: 0.9, paciencia: 0.7, agressividade: 0.1 }, valores: { cuidado: 9, piedade: 7 }, desejos: { familia: 5, tranquilidade: 6 }, voz: "caloroso" },
+    trapaceiro: { tipo: "personagem", papel: "neutro", tracos: { honestidade: 0.15, criatividade: 0.85, impulsividade: 0.65, sociabilidade: 0.7 }, valores: { verdade: -5, liberdade: 7 }, desejos: { independencia: 8, poupanca: 5 }, voz: "ironico" },
+    guardiao: { tipo: "personagem", papel: "aliado", tracos: { disciplina: 0.85, lealdade: 0.85, prudencia: 0.65 }, valores: { lealdade: 9, protecaoDosFortes: 6, obediencia: 6 }, desejos: { ordem: 7 }, voz: "bruto" },
+    predador: { tipo: "criatura", tracos: { agressividade: 0.85, impulsividade: 0.7, risco: 0.7 }, valores: {}, desejos: { comer: 9 } },
+    presa: { tipo: "criatura", tracos: { prudencia: 0.9, risco: 0.1, impulsividade: 0.6 }, valores: {}, desejos: { comer: 7, tranquilidade: 6 } },
+    narrador_classico: { tipo: "narrador", prioridades: OBJETIVOS_DIRETOR.map((o) => o.id) },
+    narrador_suspense: { tipo: "narrador", prioridades: ["tensao", "curiosidade", "clareza", "surpresaJusta", "empatia", "pagamento", "tema", "ritmo", "voz"] },
+    ordem_hierarquica: { tipo: "coletivo", regra: "lider", ideologia: { obediencia: 8, tradicao: 7 } },
+    assembleia: { tipo: "coletivo", regra: "voto", ideologia: { justica: 7, liberdade: 6 } }
+  });
+  var CAMPOS3 = Object.freeze({
+    comum: ["nome", "tipo", "arquetipo", "id", "descricao"],
+    personagem: ["papel", "tracos", "valores", "desejos", "competencias", "crencas", "voz", "ironia", "deveres", "medos", "metas"],
+    criatura: ["tracos", "desejos", "competencias", "medos"],
+    narrador: ["prioridades", "restricoes", "pessoa"],
+    coletivo: ["membros", "regra", "lider", "missao", "interesse", "ideologia", "conselho"]
+  });
+  function validarFicha(f) {
+    const erros = [];
+    const err = (campo, motivo) => erros.push({ campo, motivo });
+    if (!f || typeof f !== "object" || Array.isArray(f)) return [{ campo: "(ficha)", motivo: "a ficha deve ser um objeto JSON" }];
+    if (typeof f.nome !== "string" || !f.nome.trim()) err("nome", "obrigatório: um texto");
+    const arq = f.arquetipo != null ? ARQUETIPOS[f.arquetipo] : null;
+    if (f.arquetipo != null && !arq) err("arquetipo", `desconhecido: ${f.arquetipo} (há ${Object.keys(ARQUETIPOS).join(", ")})`);
+    const tipo = f.tipo ?? arq?.tipo ?? "personagem";
+    if (!TIPOS_DE_FICHA.includes(tipo)) {
+      err("tipo", `desconhecido: ${tipo} (há ${TIPOS_DE_FICHA.join(", ")})`);
+      return erros;
+    }
+    if (arq && f.tipo && arq.tipo !== f.tipo) err("arquetipo", `${f.arquetipo} é um arquétipo de ${arq.tipo}, não de ${f.tipo}`);
+    const ok = /* @__PURE__ */ new Set([...CAMPOS3.comum, ...CAMPOS3[tipo]]);
+    for (const k of Object.keys(f)) if (!ok.has(k)) err(k, `campo desconhecido para ${tipo}${Object.keys(CAMPOS3).some((t3) => CAMPOS3[t3].includes(k)) ? ` (é campo de ${Object.keys(CAMPOS3).filter((t3) => CAMPOS3[t3].includes(k)).join(" ou ")})` : ""}`);
+    const mapa = (campo, familia, [lo, hi]) => {
+      const v2 = f[campo];
+      if (v2 == null) return;
+      if (typeof v2 !== "object" || Array.isArray(v2)) return err(campo, "deve ser um objeto { dimensão: número }");
+      const ids = new Set(IDS(familia));
+      for (const [k, x] of Object.entries(v2)) {
+        if (!ids.has(k)) err(`${campo}.${k}`, `${familia === "tracos" ? "traço" : familia === "valores" ? "valor" : familia === "desejos" ? "desejo" : "dimensão"} desconhecido (o registro de atributos não tem ${k})`);
+        else if (typeof x !== "number" || !Number.isFinite(x) || x < lo || x > hi) err(`${campo}.${k}`, `fora da faixa: ${JSON.stringify(x)} (de ${lo} a ${hi})`);
+      }
+    };
+    if (tipo === "personagem" || tipo === "criatura") {
+      mapa("tracos", "tracos", [0, 1]);
+      mapa("desejos", "desejos", [0, 10]);
+      if (f.competencias != null) {
+        if (typeof f.competencias !== "object" || Array.isArray(f.competencias)) err("competencias", "deve ser um objeto { área: prática }");
+        else for (const [k, x] of Object.entries(f.competencias)) {
+          if (!IDS("competencias").includes(k)) err(`competencias.${k}`, `área desconhecida (há ${IDS("competencias").join(", ")})`);
+          else if (typeof x !== "number" || x < 0 || x > 20) err(`competencias.${k}`, `fora da faixa: ${JSON.stringify(x)} (de 0 a 20)`);
+        }
+      }
+    }
+    if (tipo === "personagem") {
+      mapa("valores", "valores", [-10, 10]);
+      if (f.papel != null && !PAPEIS_FICHA.includes(f.papel)) err("papel", `desconhecido: ${f.papel} (há ${PAPEIS_FICHA.join(", ")})`);
+      if (f.voz != null && !VOZES_FICHA.includes(f.voz)) err("voz", `desconhecida: ${f.voz} (há ${VOZES_FICHA.join(", ")})`);
+      if (f.crencas != null) {
+        if (typeof f.crencas !== "object" || Array.isArray(f.crencas)) err("crencas", "deve ser um objeto { mentira, ferida, necessidade }");
+        else for (const [k, x] of Object.entries(f.crencas)) {
+          if (!IDS("crencas").includes(k)) err(`crencas.${k}`, `crença desconhecida (há ${IDS("crencas").join(", ")})`);
+          else if (typeof x !== "string") err(`crencas.${k}`, "deve ser um texto");
+        }
+      }
+      if (f.deveres != null && (!Array.isArray(f.deveres) || f.deveres.some((x) => typeof x !== "string"))) err("deveres", "deve ser uma lista de textos");
+      if (f.metas != null && (!Array.isArray(f.metas) || f.metas.some((x) => typeof x !== "string"))) err("metas", "deve ser uma lista de textos");
+      if (f.ironia != null && (typeof f.ironia !== "number" || f.ironia < 0 || f.ironia > 1)) err("ironia", "fora da faixa (de 0 a 1)");
+    }
+    if (tipo === "narrador") {
+      if (f.prioridades != null) {
+        if (!Array.isArray(f.prioridades)) err("prioridades", "deve ser uma lista");
+        else for (const p of f.prioridades) if (!OBJETIVOS_DIRETOR.some((o) => o.id === p)) err("prioridades", `objetivo desconhecido: ${p} (há ${OBJETIVOS_DIRETOR.map((o) => o.id).join(", ")})`);
+      }
+      if (f.restricoes != null && (!Array.isArray(f.restricoes) || f.restricoes.some((r) => !RESTRICOES_DIRETOR.includes(r)))) err("restricoes", `só ${RESTRICOES_DIRETOR.join(" e ")} (o narrador não pode abrir mão delas)`);
+      if (f.restricoes != null && Array.isArray(f.restricoes) && RESTRICOES_DIRETOR.some((r) => !f.restricoes.includes(r))) err("restricoes", "as restrições de coerência não podem ser retiradas");
+    }
+    if (tipo === "coletivo") {
+      if (!Array.isArray(f.membros) || !f.membros.length) err("membros", "obrigatório: uma lista com ao menos um membro");
+      if (f.regra != null && !["lider", "voto", "conselho"].includes(f.regra)) err("regra", `desconhecida: ${f.regra} (há lider, voto, conselho)`);
+      if (f.lider != null && Array.isArray(f.membros) && !f.membros.includes(f.lider)) err("lider", `${f.lider} não está entre os membros`);
+      if (f.ideologia != null) mapa("ideologia", "valores", [-10, 10]);
+    }
+    return erros;
+  }
+  function fichaParaAgente(f, { chave: chave4 = null } = {}) {
+    const erros = validarFicha(f);
+    if (erros.length) {
+      const e = new Error("ficha inválida: " + erros.map((x) => `${x.campo}: ${x.motivo}`).join("; "));
+      e.erros = erros;
+      throw e;
+    }
+    const arqNome = f.arquetipo || (f.tipo === "criatura" ? "presa" : f.tipo === "narrador" ? "narrador_classico" : f.tipo === "coletivo" ? "assembleia" : "comum");
+    const arq = ARQUETIPOS[arqNome];
+    const tipo = f.tipo ?? arq.tipo ?? "personagem";
+    const origem = {};
+    const de = (campo, ficha, arquetipo, neutro) => {
+      if (ficha !== void 0) {
+        origem[campo] = "ficha";
+        return ficha;
+      }
+      if (arquetipo !== void 0) {
+        origem[campo] = "arquétipo " + arqNome;
+        return arquetipo;
+      }
+      origem[campo] = "neutro";
+      return neutro;
+    };
+    if (tipo === "narrador") return { tipo, nome: f.nome, arquetipo: arqNome, prioridades: de("prioridades", f.prioridades, arq.prioridades, OBJETIVOS_DIRETOR.map((o) => o.id)), restricoes: [...RESTRICOES_DIRETOR], origem };
+    if (tipo === "coletivo") return { tipo, arquetipo: arqNome, faccao: { id: f.id || f.nome.toLowerCase().replace(/\s+/g, "-"), nome: f.nome, tipo: f.descricao || arqNome, membros: [...f.membros], regra: de("regra", f.regra, arq.regra, "voto"), lider: f.lider ?? f.membros[0], objetivo: f.missao || "", missao: f.missao || "", interesse: f.interesse, ideologia: de("ideologia", f.ideologia, arq.ideologia, {}) }, origem };
+    const tracos = {};
+    for (const d2 of DIM("tracos")) tracos[d2.id] = de("tracos." + d2.id, f.tracos?.[d2.id], arq.tracos?.[d2.id], d2.neutro);
+    const padroes = tipo === "criatura" ? {} : { ...arq.valores || {}, ...f.valores || {} };
+    const desejos = { ...arq.desejos || {}, ...f.desejos || {} };
+    for (const k2 of Object.keys(padroes)) origem["valores." + k2] = f.valores?.[k2] !== void 0 ? "ficha" : "arquétipo " + arqNome;
+    for (const k2 of Object.keys(desejos)) origem["desejos." + k2] = f.desejos?.[k2] !== void 0 ? "ficha" : "arquétipo " + arqNome;
+    const competencias = Object.fromEntries(IDS("competencias").map((k2) => [k2, f.competencias?.[k2] ?? 0]));
+    const papel = tipo === "criatura" ? "neutro" : de("papel", f.papel, arq.papel, "neutro");
+    const voz = tipo === "criatura" ? null : de("voz", f.voz, arq.voz, "seco");
+    const k = chave4 || f.id || f.nome;
+    const perfil = { padroes, desejos, ser: {}, ...f.crencas || {}, ...f.deveres ? { deveres: [...f.deveres] } : {}, ...f.metas ? { metas: [...f.metas] } : {} };
+    return { tipo, chave: k, arquetipo: arqNome, P: { nome: f.nome, papel, voz, ...f.ironia != null ? { ironia: f.ironia } : {}, metas: f.metas ? [...f.metas] : [], tracosNumericos: { ...tracos } }, perfil, tracos, competencias, origem };
+  }
+  function elencoDasFichas(fichas = []) {
+    const P4 = {};
+    const perfis = {};
+    const tracos = {};
+    const competencias = {};
+    let narrador = null;
+    const coletivos = [];
+    const erros = [];
+    for (const f of fichas) {
+      const e = validarFicha(f);
+      if (e.length) {
+        erros.push({ ficha: f?.nome ?? "(sem nome)", erros: e });
+        continue;
+      }
+      const a = fichaParaAgente(f);
+      if (a.tipo === "narrador") narrador = a;
+      else if (a.tipo === "coletivo") coletivos.push(a.faccao);
+      else {
+        P4[a.chave] = a.P;
+        perfis[a.chave] = a.perfil;
+        tracos[a.chave] = a.tracos;
+        competencias[a.chave] = a.competencias;
+      }
+    }
+    return { P: P4, perfis, tracos, competencias, narrador, coletivos, erros };
+  }
+
   // engine/src/memoria-leitor.js
   var IMPORTANCIA2 = { fato: 0.8, fonte: 0.5, acontecimento: 0.4, pista: 0.9, pergunta: 0.7 };
   var NIVEL = { pergunta: 0, sugerido: 1, pista: 1, conhecido: 2 };
@@ -34324,7 +34492,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   // engine/src/htn-niveis.js
   var NIVEIS_HTN = ["obra", "macroera", "era", "megassaga", "saga", "volume", "arco", "subarco", "capitulo", "cena", "sequencia", "beat", "acontecimento"];
   var prof = (n) => NIVEIS_HTN.indexOf(n);
-  var CAMPOS3 = ["objetivos", "restricoes", "dependencias", "estado", "conclusao", "alternativas", "orcamento"];
+  var CAMPOS4 = ["objetivos", "restricoes", "dependencias", "estado", "conclusao", "alternativas", "orcamento"];
   var ESTADOS_HTN = ["esboco", "detalhado", "em_curso", "concluido", "falhou", "recolhido"];
   var ARCOS = ["treino", "investigacao", "luta", "conversa", "aliado"];
   var CENAS_DO_ARCO = { treino: ["treino", "conversa", "treino"], investigacao: ["investigacao", "percepcao", "conversa"], luta: ["ameaca", "luta", "cura"], conversa: ["conversa", "proposta", "decisao"], aliado: ["conversa", "treino", "decisao"] };
@@ -34549,7 +34717,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   function validarPlanoHTN(nos) {
     const erros = [];
     for (const x of nos.values()) {
-      for (const c2 of CAMPOS3) if (x[c2] == null || Array.isArray(x[c2]) && ["objetivos", "alternativas"].includes(c2) && !x[c2].length) erros.push(`${x.id}: falta ${c2}`);
+      for (const c2 of CAMPOS4) if (x[c2] == null || Array.isArray(x[c2]) && ["objetivos", "alternativas"].includes(c2) && !x[c2].length) erros.push(`${x.id}: falta ${c2}`);
       if (!ESTADOS_HTN.includes(x.estado)) erros.push(`${x.id}: estado desconhecido ${x.estado}`);
       if (prof(x.nivel) < 0) erros.push(`${x.id}: nível desconhecido ${x.nivel}`);
       for (const d2 of x.dependencias || []) if (!nos.has(d2)) erros.push(`${x.id}: depende de ${d2}, que não existe`);

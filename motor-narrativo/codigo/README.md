@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.23 · Ficha de agente em JSON (especificação mestra v6, incremento 123)
+
+- Todo agente (personagem, criatura, narrador ou grupo) pode ser descrito por uma ficha em JSON. Basta o nome: o resto vem de um arquétipo (herói, vilão, mentor, predador…) ou do neutro, e o agente registra de onde veio cada coisa. Fichas com campos errados são recusadas com o motivo. O texto das obras não mudou.
+
 ## v5.22 · Motivos do grupo e membro contra o grupo (especificação mestra v6, incremento 122)
 
 - Cada grupo tem missão, interesse e ideologia (os valores que preza). Quem perde uma votação cumpre a decisão, a não ser que o motivo dele (o quanto a decisão lhe custa e o quanto fere o que ele preza) seja mais forte que o que o prende ao grupo (lealdade, dever, medo do líder). Nesse caso ele forma uma facção dentro do grupo, com a decisão como causa. O texto não muda.

@@ -322,7 +322,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = perfisDo
 
   for (const id of ids) {
     const p = P[id]; const perfil = perfis[id];
-    const tracos = personalidadeDe(p, perfil);
+    const tracos = { ...personalidadeDe(p, perfil), ...(p.tracosNumericos || {}) }; /* P18-I-02: a ficha pode dar os traços em número */
     const objetivos = (p.metas || []).map((m, i) => { const x = METAS.find(([re]) => re.test(m)); return { id: `${id}:m${i}`, descricao: m, pred: x ? x[1] : { forca: '>=2' }, categoria: x ? x[2] : 'treino', origem: 'meta', estado: 'ativo', falhas: 0, utilidade: 0 }; });
     A[id] = {
       id, nome: p.nome, papel: p.papel, tracos, tracosBase: { ...tracos }, evolucao: [],

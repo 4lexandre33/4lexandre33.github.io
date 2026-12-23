@@ -1,8 +1,8 @@
 {
- "gerado": "2026-12-23T15:04:22.945Z",
+ "gerado": "2026-12-23T15:53:31.632Z",
  "totais": {
   "modulos": 126,
-  "linhas": 26533,
+  "linhas": 26534,
   "kb": 2381,
   "obraKB": 301.7,
   "naGeracao": 77,
@@ -112,7 +112,7 @@
   },
   "agentes.js": {
    "linhas": 906,
-   "kb": 100.7,
+   "kb": 100.8,
    "exportacoes": 8,
    "imports": [
     "motivos.js",
@@ -1032,11 +1032,13 @@
     "dados/atributos.js",
     "diretor.js"
    ],
-   "importadoPor": [],
+   "importadoPor": [
+    "index.js"
+   ],
    "responsabilidade": "Ficha de agente em JSON (seção 152, P18-I-02): personagem, criatura, narrador e coletivo, validados por esquema, com",
    "mencoesTeste": 0,
    "naGeracao": false,
-   "exposto": false
+   "exposto": true
   },
   "focalizacao.js": {
    "linhas": 41,
@@ -1130,8 +1132,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 827,
-   "kb": 49.5,
+   "linhas": 828,
+   "kb": 49.6,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1207,6 +1209,7 @@
     "mente-motivacional.js",
     "diretor.js",
     "intencao-autoral.js",
+    "ficha.js",
     "deliberador.js",
     "criterios.js",
     "fontes.js",

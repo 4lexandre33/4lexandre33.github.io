@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.22.0
+// @version      5.23.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1000,7 +1000,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.22.0";
+  var VERSAO = "5.23.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -10609,6 +10609,34 @@ estudar de perto||peq fixo
 
   // engine/src/mente-motivacional.js
   var LEITURA_POR_CATEGORIA = Object.freeze({ cuidado: "benevolencia", social: "necessidade", violencia: "honra", engano: "interesse", politica: "interesse", estudo: "curiosidade", treino: "missao", trabalho: "necessidade", ideal: "ideologia", descanso: "necessidade" });
+
+  // engine/src/ficha.js
+  var TIPOS_DE_FICHA = Object.freeze(["personagem", "criatura", "narrador", "coletivo"]);
+  var PAPEIS_FICHA = Object.freeze(["protagonista", "aliado", "antagonista", "mentor", "rival", "neutro", "oponente"]);
+  var VOZES_FICHA = Object.freeze(["formal", "seco", "caloroso", "ironico", "nervoso", "sabio", "bruto"]);
+  var ARQUETIPOS = Object.freeze({
+    comum: { tipo: "personagem", papel: "neutro", tracos: {}, valores: {}, desejos: {} },
+    heroi: { tipo: "personagem", papel: "protagonista", tracos: { risco: 0.7, lealdade: 0.75, empatia: 0.65, orgulho: 0.6 }, valores: { justica: 7, cuidado: 5 }, desejos: { honra: 7, idealismo: 6 }, voz: "caloroso" },
+    mentor: { tipo: "personagem", papel: "mentor", tracos: { paciencia: 0.8, inteligencia: 0.75, prudencia: 0.7, autocontrole: 0.75 }, valores: { disciplina: 7, tradicao: 5 }, desejos: { ordem: 6 }, voz: "sabio" },
+    rival: { tipo: "personagem", papel: "rival", tracos: { competitividade: 0.85, orgulho: 0.8, ambicao: 0.75 }, valores: { liberdade: 5 }, desejos: { status: 8, honra: 6 }, voz: "seco" },
+    vilao: { tipo: "personagem", papel: "antagonista", tracos: { ambicao: 0.85, empatia: 0.15, honestidade: 0.2, autocontrole: 0.7 }, valores: { obediencia: -4, piedade: -6 }, desejos: { poder: 9, status: 6 }, voz: "formal" },
+    curandeiro: { tipo: "personagem", papel: "aliado", tracos: { empatia: 0.9, paciencia: 0.7, agressividade: 0.1 }, valores: { cuidado: 9, piedade: 7 }, desejos: { familia: 5, tranquilidade: 6 }, voz: "caloroso" },
+    trapaceiro: { tipo: "personagem", papel: "neutro", tracos: { honestidade: 0.15, criatividade: 0.85, impulsividade: 0.65, sociabilidade: 0.7 }, valores: { verdade: -5, liberdade: 7 }, desejos: { independencia: 8, poupanca: 5 }, voz: "ironico" },
+    guardiao: { tipo: "personagem", papel: "aliado", tracos: { disciplina: 0.85, lealdade: 0.85, prudencia: 0.65 }, valores: { lealdade: 9, protecaoDosFortes: 6, obediencia: 6 }, desejos: { ordem: 7 }, voz: "bruto" },
+    predador: { tipo: "criatura", tracos: { agressividade: 0.85, impulsividade: 0.7, risco: 0.7 }, valores: {}, desejos: { comer: 9 } },
+    presa: { tipo: "criatura", tracos: { prudencia: 0.9, risco: 0.1, impulsividade: 0.6 }, valores: {}, desejos: { comer: 7, tranquilidade: 6 } },
+    narrador_classico: { tipo: "narrador", prioridades: OBJETIVOS_DIRETOR.map((o) => o.id) },
+    narrador_suspense: { tipo: "narrador", prioridades: ["tensao", "curiosidade", "clareza", "surpresaJusta", "empatia", "pagamento", "tema", "ritmo", "voz"] },
+    ordem_hierarquica: { tipo: "coletivo", regra: "lider", ideologia: { obediencia: 8, tradicao: 7 } },
+    assembleia: { tipo: "coletivo", regra: "voto", ideologia: { justica: 7, liberdade: 6 } }
+  });
+  var CAMPOS2 = Object.freeze({
+    comum: ["nome", "tipo", "arquetipo", "id", "descricao"],
+    personagem: ["papel", "tracos", "valores", "desejos", "competencias", "crencas", "voz", "ironia", "deveres", "medos", "metas"],
+    criatura: ["tracos", "desejos", "competencias", "medos"],
+    narrador: ["prioridades", "restricoes", "pessoa"],
+    coletivo: ["membros", "regra", "lider", "missao", "interesse", "ideologia", "conselho"]
+  });
 
   // engine/src/frames.js
   var P3 = (tipos, obrigatorio = true) => ({ obrigatorio, tipos: [].concat(tipos) });

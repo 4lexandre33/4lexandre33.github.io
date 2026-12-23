@@ -44,4 +44,39 @@ describe('perfil de agente extensível', () => {
     expect(ra).toMatchObject({ doGenero: 1, total: R.total + 1, recusadas: [] });
     expect(M.escreverObra({ capitulos: 2, semente: 'r1', universo: 'jujutsu', palavras: 1000 }).continuidade.registroDeAtributos).toMatchObject({ total: R.total, doGenero: 0, recusadas: [] });
   });
+
+  it('ficha de agente em JSON com esquema e arquétipos', () => {
+    expect([...M.TIPOS_DE_FICHA]).toEqual(['personagem', 'criatura', 'narrador', 'coletivo']);
+    // ficha mínima gera agente completo: todos os traços (do neutro), papel, voz, competências e a origem de cada campo
+    const min = M.fichaParaAgente({ nome: 'Lia' });
+    expect(min).toMatchObject({ tipo: 'personagem', chave: 'Lia', arquetipo: 'comum', P: { nome: 'Lia', papel: 'neutro', voz: 'seco' } });
+    expect(Object.keys(min.tracos)).toHaveLength(18); expect(Object.values(min.tracos).every((x) => x === 0.5)).toBe(true); expect(Object.keys(min.competencias)).toHaveLength(12);
+    expect(min.origem['tracos.risco']).toBe('neutro');
+    // arquétipo dá os padrões; a ficha manda no que diz
+    const v = M.fichaParaAgente({ nome: 'Kenji', arquetipo: 'vilao', tracos: { risco: 0.9 }, valores: { verdade: -8 }, crencas: { ferida: 'o pai o vendeu' }, metas: ['dominar o porto'] });
+    expect(v.P).toMatchObject({ papel: 'antagonista', voz: 'formal', metas: ['dominar o porto'] }); expect(v.tracos).toMatchObject({ ambicao: 0.85, risco: 0.9, empatia: 0.15 });
+    expect(v.origem).toMatchObject({ 'tracos.risco': 'ficha', 'tracos.ambicao': 'arquétipo vilao', 'tracos.paciencia': 'neutro', 'valores.verdade': 'ficha', 'valores.piedade': 'arquétipo vilao' });
+    expect(v.perfil).toMatchObject({ padroes: { obediencia: -4, piedade: -6, verdade: -8 }, desejos: { poder: 9 }, ferida: 'o pai o vendeu' });
+    // campo errado recusado com motivo
+    expect(M.validarFicha({ nome: 'X', tracos: { coragem: 0.5, risco: 3 }, poder: 1, voz: 'grave', valores: { lealdade: 20 } }).map((e) => e.campo).sort()).toEqual(['poder', 'tracos.coragem', 'tracos.risco', 'valores.lealdade', 'voz']);
+    expect(M.validarFicha({ nome: 'X', tracos: { coragem: 0.5 } })[0].motivo).toBe('traço desconhecido (o registro de atributos não tem coragem)');
+    expect(M.validarFicha({})[0]).toEqual({ campo: 'nome', motivo: 'obrigatório: um texto' });
+    expect(M.validarFicha({ nome: 'X', tipo: 'criatura', valores: { cuidado: 3 } })[0]).toEqual({ campo: 'valores', motivo: 'campo desconhecido para criatura (é campo de personagem)' });
+    expect(M.validarFicha({ nome: 'X', arquetipo: 'predador', tipo: 'personagem' })[0].motivo).toBe('predador é um arquétipo de criatura, não de personagem');
+    expect(() => M.fichaParaAgente({ nome: 'X', papel: 'rei' })).toThrow(/papel: desconhecido: rei/);
+    // os quatro tipos: criatura, narrador (sem poder abrir mão da coerência) e coletivo
+    const lobo = M.fichaParaAgente({ nome: 'o lobo', arquetipo: 'predador' }); expect(lobo).toMatchObject({ tipo: 'criatura', P: { papel: 'neutro', voz: null } }); expect(lobo.perfil.padroes).toEqual({}); expect(lobo.tracos.agressividade).toBe(0.85);
+    const nar = M.fichaParaAgente({ nome: 'o narrador', arquetipo: 'narrador_suspense' }); expect(nar).toMatchObject({ tipo: 'narrador', restricoes: ['coerencia_mundo', 'coerencia_personagens'] }); expect(nar.prioridades[0]).toBe('tensao');
+    expect(M.validarFicha({ nome: 'N', tipo: 'narrador', restricoes: ['coerencia_mundo'] })[0].motivo).toBe('as restrições de coerência não podem ser retiradas');
+    const col = M.fichaParaAgente({ nome: 'a guilda', tipo: 'coletivo', membros: ['Lia', 'Kenji'], missao: 'proteger os pescadores' }); expect(col.faccao).toMatchObject({ nome: 'a guilda', regra: 'voto', lider: 'Lia', missao: 'proteger os pescadores', ideologia: { justica: 7, liberdade: 6 } });
+    expect(M.validarFicha({ nome: 'g', tipo: 'coletivo', membros: [], lider: 'Z' }).map((e) => e.campo)).toEqual(['membros', 'lider']);
+    // do JSON aos agentes: um elenco de fichas vira agentes que decidem pelos traços da ficha, com o diretor e o coletivo prontos
+    const el = M.elencoDasFichas([{ nome: 'G', arquetipo: 'heroi' }, { nome: 'Kenji', arquetipo: 'vilao', metas: ['dominar o porto'] }, { nome: 'Lia', arquetipo: 'curandeiro' }, { nome: 'o narrador', tipo: 'narrador' }, { nome: 'a guilda', tipo: 'coletivo', membros: ['Lia', 'G'] }, { nome: 'ruim', tracos: { x: 1 } }]);
+    expect(Object.keys(el.P)).toEqual(['G', 'Kenji', 'Lia']); expect(el.narrador.prioridades[0]).toBe('clareza'); expect(el.coletivos[0].nome).toBe('a guilda'); expect(el.erros).toEqual([{ ficha: 'ruim', erros: [{ campo: 'tracos.x', motivo: 'traço desconhecido (o registro de atributos não tem x)' }] }]);
+    el.P.G.papel = 'protagonista'; const AG = M.criarAgentes({ P: el.P, perfis: el.perfis, semente: 's' });
+    expect(AG.A.Lia.tracos.empatia).toBe(0.9); expect(AG.A.Kenji.tracos.ambicao).toBe(0.85); expect(AG.A.Kenji.objetivos.map((o) => o.descricao)).toContain('dominar o porto');
+    for (let c = 1; c <= 3; c++) AG.simular(c, { relevantes: ['Lia', 'Kenji'] }); expect(AG.exportar().ultimasAcoes.length).toBeGreaterThan(0);
+    expect(M.criarDiretor({ prioridades: el.narrador.prioridades }).prioridades[0]).toBe('clareza');
+  });
 });
+
