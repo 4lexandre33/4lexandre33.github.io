@@ -124,6 +124,8 @@ const http = await import('node:http');
 const fsp = await import('node:fs');
 const raizSite = new URL('../site/', import.meta.url);
 const srv = http.createServer((q, r) => { try { const f = new URL('.' + decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html'), raizSite); r.end(fsp.readFileSync(f)); } catch { r.statusCode = 404; r.end(); } }).listen(8765);
+// v5.21: as páginas anteriores não são mais usadas; fechá-las evita estourar a memória do ambiente no passo da saga
+await Promise.all([p, p2, p3, p4].map((x) => x.close()));
 const p5 = await b.newPage();
 p5.on('pageerror', (e) => erros.push('p5: ' + e.message));
 await p5.setViewport({ width: 1280, height: 1000 });

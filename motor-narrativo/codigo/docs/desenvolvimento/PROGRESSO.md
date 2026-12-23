@@ -2,6 +2,60 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 122 · 2026-12-23 · v5.22.0 · P18-H-02 (motivos coletivos e conflito membro × grupo)
+
+- **Antes:** os coletivos da v5.21 decidiam pela regra, mas não tinham motivos próprios além do objetivo. Quem votava contra uma decisão aceita simplesmente não aparecia mais.
+- **O que foi feito em `coletivos.js`:**
+  - **Motivos do grupo:** cada grupo tem missão (o objetivo do universo, ou `faccao.missao`), interesse (a categoria de ação que o move) e ideologia (os valores que preza). A ideologia vem de `IDEOLOGIA_DO_TIPO` por tipo (clã: lealdade, tradição e obediência; escola: disciplina e cuidado…) ou de `faccao.ideologia`.
+  - **`membroContraGrupo`:** o membro age contra o grupo só se o motivo dele for mais forte que o que o prende.
+    - **Motivo do membro:** o quanto ele acha a decisão pior que deixar como está, pela própria avaliação, mais o choque entre os valores dele e a ideologia do grupo.
+    - **O que prende:** uma base de 0,25, a lealdade e o afeto ao líder, o dever e a coerção (o medo do líder).
+    - **Registro:** as parcelas e a frase do motivo.
+  - **Nas decisões:** cada membro que votou contra uma decisão aceita passa pela regra.
+    - Quem cumpre fica registrado ("cumpriu: o que o prende ao grupo pesou mais").
+    - Quem age contra forma uma facção dentro do grupo (`formar_faccao`), com a decisão como causa.
+    - A decisão guarda a dissidência, e a exportação `coletivos.conflitos` mostra os últimos casos.
+  - **`agentes.js`:** `perfilDe(id)` dá os valores e desejos do perfil (para medir o choque ideológico).
+- **Texto:** idêntico ao da v5.21 (hashes por universo 7e9a7f316c27 e 6e65cb8ef11e; piloto cdfc5529). No Jujutsu, ninguém votou contra uma decisão aceita nas obras medidas, então não houve dissidência. **Desempenho:** como na v5.21.
+- **Teste:** `tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo`. Verifica:
+  - missão, interesse e ideologia do grupo;
+  - numa guilda que decide proteger os membros, Davi (contra, mas leal e afeiçoado à líder) cumpre;
+  - Caio (contra, sem lealdade, e despreza a lealdade que o grupo preza) age contra e forma uma facção, num evento com a decisão como causa;
+  - as parcelas de cada lado; a regra pura nos extremos;
+  - os motivos dos grupos na obra.
+- **Suíte:** 576 passaram, mais 2 falhas esperadas. **Site:** o teste completo rodou inteiro (com as páginas antigas fechadas), com as três retomadas IDÊNTICAS e só o erro ERR_TUNNEL esperado.
+
+## Incremento 121 · 2026-12-23 · v5.21.0 · P18-H-01 (coletivos decidindo na geração)
+
+- **Antes:** as organizações existiam no núcleo (v4.36), com regra, conselho, facções e decisão coletiva. Mas nenhuma obra as criava: as facções do universo (`faccoes.json`) só davam a origem de personagens gerados.
+- **O que foi feito:**
+  - **`coletivos.js`:**
+    - **Regras:** `REGRA_DO_TIPO` dá a regra de cada tipo (família, clã, seita → líder; escola, conselho → conselho; guilda, aldeia → voto), e o universo pode dar a sua. `PROPOSTAS_COLETIVAS` liga categorias de ação a propostas.
+    - **`criarColetivosNaObra(N, AG, facções)`:** funda no núcleo cada facção (líder, membros, conselho) e faz cada coletivo decidir a cada capítulo pela própria regra. A proposta vem do objetivo do grupo, ou do acontecimento que a pediu (com o evento como causa).
+    - **Voto de cada membro:** vota sim quem acha a proposta melhor que deixar como está, pela própria avaliação (critérios e pesos do agente; a opção leva os valores que a categoria toca).
+    - **Registro:** em cena quando membros estão presentes, fora de cena senão. Cada decisão é um evento `decisao_coletiva`, com votos, placar, notas de cada membro e causa.
+  - **`obra.js`:** cria os coletivos das facções do universo e faz cada um decidir no fim de cada capítulo. A decisão aceita vira objetivo do líder ("preparar os mais novos (pelo colégio jujutsu)"), com o dever para com o grupo como fonte. A exportação `coletivos` traz os grupos, a contagem por regra, em cena e fora, e as decisões.
+- **A/B da decisão aceita virando objetivo do líder (`coletivosNaTrama`, mesmo avaliador, mesmas sementes):**
+  - **Primeira versão** (todos votavam sim): neutro (nota nova −0,032 ± 0,068).
+  - **Votos contra "deixar como está"** (decisões mistas: o colégio aceita, o clã e a seita recusam):
+    - 24 capítulos contra I24st3: nota nova +0,014 ± 0,063; multi +0,044 ± 0,037; **naturalidade +0,15 ± 0,09**;
+    - 8 capítulos contra D8st3: nota nova +0,131 ± 0,110 (t 1,2); antiga +0,141 ± 0,088 (t 1,6); **naturalidade +0,29 ± 0,13 (t 2,2)**;
+    - nenhuma dimensão pior de forma significativa nos dois conjuntos.
+  - **Conclusão:** melhorou sem piorar, então virou o padrão. `{ coletivosNaTrama: false }` desliga.
+- **Texto:** **muda**. Hashes por universo: jujutsu 7e9a7f316c27 (antes 1733873aa021), ilhas-de-sal 6e65cb8ef11e (antes cdad68682e45); piloto cdfc5529 (antes 14b9e2da). As novas bases de A/B são COLT (24 capítulos) e P8CO (8 capítulos). **Desempenho:**
+  - memória por estrutura: 2,762 MB (2,579 só com as decisões, sem a trama mudar); antes 2,523. O maior é `ARC.arcos`, que muda com a história; não é acúmulo;
+  - por capítulo: 8,31 KB (limite 8,5);
+  - tempo dentro do ruído.
+- **Testes de cenário fixados:** sete testes verificam mecanismos num enredo específico de uma semente (percepção errada de relação, evento transformador por traição, janela de preparação, paralelos entre arcos, compromisso e custo de abandono). Com a trama nova, esse enredo não acontece mais nessas sementes, então esses testes passaram a rodar com `{ coletivosNaTrama: false }`.
+  - O teste do armazenamento acusou um defeito real: as decisões coletivas vinham depois do retrato do capítulo. Isso foi corrigido (decidem antes), sem fixar o teste.
+  - O teste de ritmo compara o controle novo com o antigo. Com os coletivos, a vantagem do controle novo some (distância ao alvo 1,761 × 1,756). A comparação foi fixada sem os coletivos, e isso está anotado em LIMITACOES_CONHECIDAS.
+- **Teste:** `tests/agencia/coletivos.test.js › coletivos decidindo na geração`. Verifica:
+  - as três regras: o voto da maioria contra Caio (que não preza o cuidado), o líder valendo contra a vontade de Ana, e o conselho empatado desempatado pelo líder;
+  - cada decisão como evento com causa, e a pressão de um acontecimento mudando a proposta, com o evento como causa;
+  - na obra, os três grupos do Jujutsu com as suas regras, decidindo a cada capítulo, em cena ou fora;
+  - a decisão aceita virando objetivo do líder, e com o desligamento nada disso.
+- **Suíte:** 575 passaram, mais 2 falhas esperadas (na primeira rodada, 8 falharam: o próprio teste novo, carregado no meio da edição, e os 7 de cenário descritos acima). **Site:** o teste completo travou de novo no passo da saga por falta de memória; o teste do site passou a fechar as páginas que não usa mais antes do passo, e aí rodou inteiro, com as três retomadas IDÊNTICAS e só o erro ERR_TUNNEL esperado.
+
 ## Incremento 120 · 2026-12-23 · v5.20.0 · P18-G-03 (nenhuma ação forçada sem motivo)
 
 - **Antes:** o que a trama pedia acontecia sem perguntar se quem fazia tinha motivo. A mentira ao protagonista (14 % dos capítulos a partir do terceiro) era feita por um candidato sorteado entre os antagonistas. O autor não tinha como pedir um acontecimento, e não havia contagem de ações forçadas.

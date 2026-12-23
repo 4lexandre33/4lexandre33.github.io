@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-23T11:40:10.584Z",
+ "gerado": "2026-12-23T15:04:22.945Z",
  "totais": {
-  "modulos": 125,
-  "linhas": 26319,
-  "kb": 2357,
-  "obraKB": 300.2,
+  "modulos": 126,
+  "linhas": 26533,
+  "kb": 2381,
+  "obraKB": 301.7,
   "naGeracao": 77,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -27,6 +27,7 @@
    "estrutura.js",
    "eventos.js",
    "fabula-discurso.js",
+   "ficha.js",
    "fora-de-cena.js",
    "frames.js",
    "htn-niveis.js",
@@ -110,8 +111,8 @@
    "exposto": true
   },
   "agentes.js": {
-   "linhas": 905,
-   "kb": 100.6,
+   "linhas": 906,
+   "kb": 100.7,
    "exportacoes": 8,
    "imports": [
     "motivos.js",
@@ -439,13 +440,17 @@
    "exposto": true
   },
   "coletivos.js": {
-   "linhas": 101,
-   "kb": 8.5,
-   "exportacoes": 7,
-   "imports": [],
+   "linhas": 190,
+   "kb": 17.7,
+   "exportacoes": 12,
+   "imports": [
+    "criterios.js"
+   ],
    "importadoPor": [
     "index.js",
-    "nucleo.js"
+    "index.js",
+    "nucleo.js",
+    "obra.js"
    ],
    "responsabilidade": "Motor narrativo — v4.36 · P05-G: agentes coletivos (organizações, clãs, conselhos, facções).",
    "mencoesTeste": 0,
@@ -581,6 +586,7 @@
    "importadoPor": [
     "agentes.js",
     "atributos.js",
+    "coletivos.js",
     "deliberador.js",
     "diretor.js",
     "index.js",
@@ -641,6 +647,7 @@
    "imports": [],
    "importadoPor": [
     "atributos.js",
+    "ficha.js",
     "index.js"
    ],
    "responsabilidade": "Registro de atributos do agente (seção 152, P18-I-01) — DADOS.",
@@ -786,6 +793,7 @@
     "deliberador.js"
    ],
    "importadoPor": [
+    "ficha.js",
     "index.js",
     "obra.js"
    ],
@@ -1016,6 +1024,20 @@
    "naGeracao": false,
    "exposto": true
   },
+  "ficha.js": {
+   "linhas": 112,
+   "kb": 12.6,
+   "exportacoes": 7,
+   "imports": [
+    "dados/atributos.js",
+    "diretor.js"
+   ],
+   "importadoPor": [],
+   "responsabilidade": "Ficha de agente em JSON (seção 152, P18-I-02): personagem, criatura, narrador e coletivo, validados por esquema, com",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": false
+  },
   "focalizacao.js": {
    "linhas": 41,
    "kb": 3.6,
@@ -1108,8 +1130,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 826,
-   "kb": 49.4,
+   "linhas": 827,
+   "kb": 49.5,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1193,6 +1215,7 @@
     "causal.js",
     "consolidacao.js",
     "memoria-leitor.js",
+    "coletivos.js",
     "coletivos.js",
     "replanejamento.js",
     "teoria-mente.js",
@@ -1650,8 +1673,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 2080,
-   "kb": 300.2,
+   "linhas": 2091,
+   "kb": 301.7,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1677,6 +1700,7 @@
     "teoria-mente.js",
     "diretor.js",
     "intencao-autoral.js",
+    "coletivos.js",
     "fontes.js",
     "nucleo.js",
     "memoria.js",

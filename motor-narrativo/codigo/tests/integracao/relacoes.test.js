@@ -67,7 +67,7 @@ describe('relacionamentos com causa rastreável', () => {
     const E = AG.exportar().percepcao; expect(E.totalDivergencias).toBeGreaterThan(0); expect(E.divergencias[0].quem).toBeTruthy(); expect(E.ocultasPorCausa['descobriu o mandante']).toBe(-realXG);
 
     // na obra: a mentira cria a falsa percepção; a revelação a corrige na direção do real; antagonistas subestimam o ódio do protagonista
-    const o = M.escreverObra({ capitulos: 24, semente: 'r6', universo: 'jujutsu', palavras: 1500 }); const pc = o.agentes.percepcao;
+    const o = M.escreverObra({ experimento: { coletivosNaTrama: false }, capitulos: 24, semente: 'r6', universo: 'jujutsu', palavras: 1500 }); const pc = o.agentes.percepcao;
     expect(pc.enganos).toBeGreaterThan(0); expect(pc.correcoes).toBeGreaterThan(0);
     expect(pc.divergencias.some((d) => d.dim === 'hostilidade' && d.sobre === 'Gojo' && d.diferenca < -3)).toBe(true);
     for (const h of pc.ultimas) expect(h.causa).toBeTruthy();
@@ -99,11 +99,11 @@ describe('relacionamentos com causa rastreável', () => {
     expect(AG.R.G.M.afeto).toBeGreaterThan(3); expect(AG.R.G.M.afeto).toBeLessThan(4.5); // 33 capítulos juntos: devagar, e cada vez mais devagar
 
     // na obra: a mentira descoberta é traição (de uma vez); o resto muda aos poucos, e a convivência soma
-    const o = M.escreverObra({ capitulos: 24, semente: 'r6', universo: 'jujutsu', palavras: 1500 }); const e = o.agentes.evolucao;
+    const o = M.escreverObra({ experimento: { coletivosNaTrama: false }, capitulos: 24, semente: 'r6', universo: 'jujutsu', palavras: 1500 }); const e = o.agentes.evolucao;
     expect(e.transformadores).toBeGreaterThan(0); expect(e.ultimosTransformadores.some((x) => /^traição: .* mentiu$/.test(x.causa) && x.dim === 'confianca' && x.pedido <= -3)).toBe(true); // −4 ou mais, modulado pela prudência
     expect(e.contidas).toBeGreaterThan(0); expect(e.conviveu).toBeGreaterThan(20);
     // sem a evolução (experimento), nada disso acontece
-    const s0 = M.escreverObra({ capitulos: 8, semente: 'r6', universo: 'jujutsu', palavras: 1200, experimento: { semEvolucaoRelacional: true } }).agentes.evolucao;
+    const s0 = M.escreverObra({ capitulos: 8, semente: 'r6', universo: 'jujutsu', palavras: 1200, experimento: { coletivosNaTrama: false, semEvolucaoRelacional: true } }).agentes.evolucao;
     expect(s0).toMatchObject({ contidas: 0, transformadores: 0, conviveu: 0 });
   });
 });

@@ -4,6 +4,14 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-23 · v5.22.0 · Especificação mestra v6, incremento 122 (quem discorda do grupo)
+
+Os grupos agora têm uma missão, um interesse e uma ideologia, ou seja, aquilo que eles prezam: um clã preza lealdade e tradição, uma escola preza disciplina. Quem perde uma votação normalmente obedece, sobretudo se é leal ao líder, tem medo dele ou se sente em dívida. Só vai contra o grupo quem tem um motivo mais forte: a decisão o prejudica muito, ou fere o que ele mais preza. Aí ele forma um grupinho dentro do grupo, e isso fica registrado com a decisão como causa. O livro não muda com isso.
+
+## 2026-12-23 · v5.21.0 · Especificação mestra v6, incremento 121 (os grupos decidem)
+
+Agora os grupos da história decidem como grupos. Cada um tem o seu jeito: no clã quem manda é o chefe, na escola decide o conselho, numa guilda se vota. A cada capítulo, cada grupo discute uma proposta ligada ao que ele quer, e cada membro vota pelo que acha melhor. Quem preza o cuidado vota por proteger os seus; quem não preza vota contra. Quando o grupo aprova, o líder passa a trabalhar nisso por dever, e isso aparece no livro. Nos testes, o texto ficou mais natural nos dois conjuntos de histórias, sem piorar em nada, por isso essa mudança ficou valendo. **O livro muda a partir desta versão.**
+
 ## 2026-12-23 · v5.20.0 · Especificação mestra v6, incremento 120 (ninguém faz nada sem motivo)
 
 Agora quem escreve pode pedir ao motor que algo aconteça, por exemplo "no capítulo 2, Megumi entrega o mapa ao conselho". Mas o personagem só faz isso se tiver um motivo de verdade. Se não tiver, o motor primeiro conta uma cena que dá o motivo, como o conselho prometer soltar a irmã dele em troca de um favor, e só depois o personagem age. Se não houver como dar um motivo, o motor espera e, se o motivo não aparecer, desiste e avisa. Nunca obriga um personagem a agir contra o que ele é. A mentira que a história pede de vez em quando também passou a respeitar isso. O livro padrão continua igual: quem mentia já tinha motivo.

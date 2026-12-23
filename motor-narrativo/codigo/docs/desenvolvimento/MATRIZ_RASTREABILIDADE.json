@@ -3012,9 +3012,20 @@
    "P18-H"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/coletivos.test.js › coletivos decidindo na geração",
+    "data": "2026-12-23"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo",
+    "data": "2026-12-23"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-152",

@@ -83,7 +83,7 @@ describe('preparação e pagamento', () => {
 
     // na obra: toda preparação sai registrada; o que fica aberto no fim é registrado e, no máximo dois fios, nomeado no último capítulo
     for (const universo of ['jujutsu', 'ilhas-de-sal']) {
-      const o = M.escreverObra({ capitulos: 24, semente: 'r1', universo, palavras: 1500 }); const P = o.narrativa.preparacoes;
+      const o = M.escreverObra({ experimento: { coletivosNaTrama: false }, capitulos: 24, semente: 'r1', universo, palavras: 1500 }); const P = o.narrativa.preparacoes;
       expect(Object.values(P.resolucoes.porTipo).reduce((a, x) => a + x, 0)).toBe(P.total);
       expect(P.porEstado.aberta || 0).toBe(P.resolucoes.abertasNoFim); expect(P.porEstado.abandonada || 0).toBe(0);
       const fios = o.capitulos.map((c, i) => (c.frases || []).filter((f) => /^preparação: fio em aberto/.test(f.fonte || '')).length);

@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '5.20.0';
+export const VERSAO_CHECKPOINT = '5.22.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -37,6 +37,7 @@ import { rejeitarCandidato, criticoDialogo } from './criticos.js';
 import { criarTeoriaDaMente } from './teoria-mente.js';
 import { criarDiretor, leitorDoCapitulo, deliberarFuncoes } from './diretor.js';
 import { motivoSuficiente, criarIntencaoAutoral } from './intencao-autoral.js';
+import { criarColetivosNaObra } from './coletivos.js';
 import { FONTES as FONTES_MOTIVO } from './fontes.js';
 import { criarNucleo } from './nucleo.js';
 import { criarMemoria } from './memoria.js';
@@ -735,6 +736,14 @@ export function* gerarObra(opcoes = {}) {
     preparar: (p, cap) => { if (!p.preparacao || !AUT.frase) return null; if (!AUT.frase(p.preparacao.texto, { tipo: 'incidente', quem: p.preparacao.por || p.quem, funcao: 'representar', fonte: 'preparação do pedido do autor', paralela: true }, true)) return null; AG.motivar(p.quem, p.preparacao.fonte, p.preparacao.gatilho, cap); return p.preparacao.texto; },
     executar: (p, cap, motivo) => !!AUT.frase && !!AUT.frase(p.texto, { tipo: 'acao', quem: p.quem, funcao: 'representar', fonte: 'pedido do autor', motivo, paralela: true }, true) });
   for (const p of opcoes.pedidos || []) IA.pedir(p);
+  // P18-H-01 (seção 151): as facções do universo viram coletivos no núcleo e decidem a cada capítulo pela própria regra
+  const COL = criarColetivosNaObra(NUC, AG, (U.faccoes || []).map((f) => ({ ...f, membros: (f.membros || []).filter((m) => P[m]) })), { aoDecidir: EXP.coletivosNaTrama !== false ? (o, r, prop, cap) => {
+    // padrão desde a v5.21 (A/B: naturalidade +0,15 e +0,29): a decisão aceita vira objetivo do líder, com o dever para com o grupo como fonte; { coletivosNaTrama: false } desliga
+    if (r.resultado !== 'sim' || !AG.A[o.lider]) return; const ag = AG.A[o.lider]; const id = `${o.lider}:coletivo:${o.id}:${prop.categoria}`;
+    if (ag.objetivos.some((x) => x.id === id && x.estado === 'ativo')) return;
+    ag.objetivos.push({ id, descricao: `${prop.texto} (pelo ${o.nome})`, categoria: prop.categoria, pred: { ['coletivo_' + prop.categoria]: true }, origem: 'coletivo', estado: 'ativo', falhas: 0, por: o.nome, fonteForcada: 'dever', desde: cap }); AG.motivar(o.lider, 'dever', `decisão do ${o.nome}`, cap);
+  } : null });
+  COL.iniciar(1);
   const DIRETOR = criarDiretor(); const NARR = { porCapitulo: [], nomesVistos: new Set(), capsSemConflito: 0, contidas: new Set(), contadorContencao: {}, cotas: {}, decisoesDeCorte: { manteve: 0, cortou: 0 } };
   const achaQueSabe = (de, para, fato) => { cont.teoriaDaMente.consultas++; return TOM.cre([de, para], fato).valor === 'sabe'; };
   const agenda = []; // K2: consequências marcadas para um dia
@@ -1930,6 +1939,7 @@ export function* gerarObra(opcoes = {}) {
       OBS.inspetor.push(ins); if (FRIO && JANELA_MEM) FRIO.gravar('inspetor', String(c + 1), ins); if (OBS.inspetor.length > 12) OBS.inspetor.shift(); OBS.rejCap = null; }
     { const ult = capitulos[capitulos.length - 1]; HASHES.push(hashTexto(ult.texto)); OBS.porCapitulo.push({ cap: c + 1, ms: Date.now() - OBS.t0Cap, palavras: ult.palavras, eventos: NUC.totalEventos() - idxEvCap });
       if ((c + 1) % 25 === 0 && typeof process !== 'undefined' && process.memoryUsage) OBS.memoriaMB.push({ cap: c + 1, heapMB: Math.round(process.memoryUsage().heapUsed / 1e6) });
+      COL.decidir(c + 1, { presentes: [...(MW.sit.presentes || [])] }); /* P18-H-01: os coletivos decidem antes do retrato do capítulo (o salvo inclui as decisões) */
       if (LIM.snapshotACada && (c + 1) % LIM.snapshotACada === 0 && (opcoes.aoSnapshot || ARM)) { OBS.snapshots++; const salvoLeve = ({ tipo: 'motor-narrativo/obra', versaoSalvo: VERSAO_SALVO, versaoMotor: VERSAO_CHECKPOINT, salvoEm: null, leve: true, opcoes: JSON.parse(JSON.stringify(Object.fromEntries(Object.entries(opcoes).filter(([k, v]) => typeof v !== 'function' && !['armazenamento', 'modeloLinguagem', 'retomar', 'controle', '_ecoCheckpoint', 'frio'].includes(k) && !(v && typeof v === 'object' && typeof v.pontuar === 'function'))))), capitulosPlanejados: nCap, capitulosGerados: c + 1, hashes: [...HASHES], capitulos: [] }); opcoes.aoSnapshot?.(salvoLeve); if (ARM) { gravarArm('salvos', pad(c + 1), salvoLeve); gravarArm('nucleo', pad(c + 1), NUC.exportarEstado()); } } }
     yield capitulos[capitulos.length - 1];
     if (LIM.capitulosEmMemoria) for (let k = arquivadosAte; k < capitulos.length - LIM.capitulosEmMemoria; k++, arquivadosAte = k) { const x = capitulos[k]; if (x.arquivado) continue; opcoes.arquivar?.({ numero: x.numero, titulo: x.titulo, texto: x.texto, frases: x.frases, palavras: x.palavras }); gravarArm('capitulos', pad(x.numero), { numero: x.numero, titulo: x.titulo, texto: x.texto, frases: x.frases, palavras: x.palavras, hash: HASHES[k] }); x.hash = HASHES[k]; x.resumo = x.texto.slice(x.titulo.length + 1, x.titulo.length + 241).trim(); x.texto = ''; x.frases = []; x.arquivado = true; OBS.arquivados++; } // v4.0 · paginação
@@ -1983,6 +1993,7 @@ export function* gerarObra(opcoes = {}) {
   const classesUsadas = new Set(['pessoa']); for (const L of mundo.lugares) for (const i of L.inventario) if (i.classe) classesUsadas.add(i.classe);
   mundo.classes = Object.fromEntries([...classesUsadas].map((k) => { const R = resolverClasse(k); return [k, { animado: R.animado, linhagem: R.linhagem, comportamentos: Object.fromEntries(Object.entries(R.comportamentos).map(([n, b]) => [n, { verbos: b.verbos, de: R.origem[n] }])), bloqueios: [...new Set(R.bloqueios.map((b) => b.porque))], atributos: Object.keys(R.atributos) }]; }));
   const funcoes = resumoFrases.funcoes; const nF = resumoFrases.nF;
+  const coletivos = { orgs: COL.orgs, contagem: COL.contagem, conflitos: COL.conflitos.slice(-10), decisoes: COL.registro.slice(-15).map(({ evento, ...r }) => ({ ...r, evento })), experimento: EXP.coletivosNaTrama !== false };
   const narrador = { intencaoAutoral: { ...IA.contagem, registro: IA.registro.slice(-15), pendentes: IA.pendentes.map((p) => ({ quem: p.quem, oque: p.oque, cap: p.cap, adiamentos: p.adiamentos })) }, diretor: { porCapitulo: NARR.porCapitulo.slice(-12).map((x) => ({ cap: x.cap, explica: x.explica, pede: x.pede, objetivo: x.objetivo, motivo: x.motivo, urgencias: x.urgencias })), contagem: DIRETOR.contagem, cortes: { ...NARR.decisoesDeCorte }, experimento: !!EXP.diretorNasFuncoes }, pesos: PESO, proporcao: Object.fromEntries(Object.entries(funcoes).map(([k, v]) => [k, +(100 * v / Math.max(1, nF)).toFixed(1)])) };
   const arco = capitulos.length >= 4 ? { alvo: FORMA, desfechos: arcoDosDesfechos({ capitulos }), texto: arcoEmocional(capitulos.map((x) => (x.compacto ? x.valorEmocional : x.texto))) } : { alvo: FORMA };
   G.definirMundo(null);
@@ -2022,7 +2033,7 @@ export function* gerarObra(opcoes = {}) {
   const multiverso = VIAJ ? { viajante: VIAJ.identidade.nome, origem: VIAJ.origem.nome, destino: U.nome, relatorio: VIAJ.relatorio } : null;
   const canone = { ...avaliarCanone(U.eventosCanonicos, capitulos, { nivel: NIVEL_CANONE }), inseridosNoPlano: CANONE_PLANO.inseridos };
   for (const x of capitulos) if (x.frioCap) { Object.assign(x, FRIO.ler('cap', x.numero)); delete x.frioCap; } // v4.12: o resumo final volta inteiro
-  const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, arcosNarrativos: ARC.exportar(), temas: THM ? THM.exportar() : null, preparacoesNaMemoria: PMEM ? PMEM.exportar() : null, paralelos: PAR ? PAR.exportar() : null, dimensoes: DIM.exportar(), leitorInformacional: LI.exportar(), perguntasNarrativas: PN.exportar(), linguagem, critica, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
+  const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, coletivos, narrativa, arcosNarrativos: ARC.exportar(), temas: THM ? THM.exportar() : null, preparacoesNaMemoria: PMEM ? PMEM.exportar() : null, paralelos: PAR ? PAR.exportar() : null, dimensoes: DIM.exportar(), leitorInformacional: LI.exportar(), perguntasNarrativas: PN.exportar(), linguagem, critica, rede, metas, capitulos, registro, estado, objetivos, afeto, mundo, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c) => s + c.palavras, 0) };
   // v4.72 · BUG-037: fora do piloto, os dados estruturados saem com os termos do universo (o texto dos capítulos já sai)
   const VD = VOC.ativo ? (x) => adaptarDados(x, VOC.adaptar) : (x) => x;
   if (VOC.ativo) for (const k of Object.keys(saida)) if (k !== 'capitulos') saida[k] = VD(saida[k]);

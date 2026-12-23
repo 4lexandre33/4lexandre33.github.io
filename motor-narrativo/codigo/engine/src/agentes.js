@@ -895,6 +895,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = perfisDo
     /** por quê de um evento do núcleo (agir_fora_de_cena): a cadeia da ação daquele agente */ porQueEvento: (e) => { if (!e || e.tipo !== 'agir_fora_de_cena' || !e.agente) return null; const ag = A[e.agente] ? e.agente : String(nucleo?.entidadePorId?.(e.agente)?.chave || '').split(':').slice(1).join(':'); if (!A[ag]) return null; e = { ...e, agente: ag }; const acao = String(e.intencao || '').split(' · ')[0]; return acao ? indicePQ().porQue(e.agente, acao) : null; },
     /** P18-E-02: o que o agente acha de um acordo com `outro`: confiança pela relação, chance pela honestidade do outro
      * (ou pela dada), e as fontes que bastam sem troca. `termos`: { recebe, custa, prob? }. */
+    perfilDe: (id) => (perfis[id] ? { padroes: { ...(perfis[id].padroes || {}) }, desejos: { ...(perfis[id].desejos || {}) } } : null), /* P18-H-02 */
     persuadir, chancePersuasao, TIPOS_PERSUASAO,
     /** P18-G-03: uma cena preparada pelo narrador dá um motivo (acende a fonte com o gatilho). */
     motivar: (id, fonte, gatilho, cap, intensidade = null) => { const ag = A[id]; if (!ag || !fontes[fonte]) return false; const at = ((ag.motivacao ||= { at: {}, n: 0 }).at); at[fonte] = { i: Math.max(at[fonte]?.i || 0, intensidade ?? Math.max(0.6, fontes[fonte].intensidade ?? 0.6)), gatilho, desde: at[fonte]?.desde ?? cap, ultimo: cap }; marcarRelevante(id, 'algo mudou de vez: ' + gatilho, cap); return true; },

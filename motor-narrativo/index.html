@@ -532,6 +532,7 @@ var MotorNarrativo = (() => {
     GENEROS: () => GENEROS,
     GESTOS_POR_EMOCAO: () => GESTOS_POR_EMOCAO,
     GRAUS: () => GRAUS,
+    IDEOLOGIA_DO_TIPO: () => IDEOLOGIA_DO_TIPO,
     LEITURA_POR_CATEGORIA: () => LEITURA_POR_CATEGORIA,
     LIMIAR_VETO: () => LIMIAR_VETO,
     LIMITES_PADRAO: () => LIMITES_PADRAO,
@@ -592,12 +593,14 @@ var MotorNarrativo = (() => {
     PRIMITIVAS: () => PRIMITIVAS,
     PROFUNDIDADE_MAXIMA_MOTIVOS: () => PROFUNDIDADE_MAXIMA,
     PROFUNDIDADE_MOTIVOS: () => PROFUNDIDADE_PADRAO,
+    PROPOSTAS_COLETIVAS: () => PROPOSTAS_COLETIVAS,
     PROTOCOLO_HUMANO: () => PROTOCOLO_HUMANO,
     PacoteInvalido: () => PacoteInvalido,
     RAIZES: () => RAIZES,
     RAIZ_DA_FONTE: () => RAIZ_DA_FONTE,
     REGRAS_BASE: () => REGRAS_BASE,
     REGRAS_COLETIVAS: () => REGRAS_COLETIVAS,
+    REGRA_DO_TIPO: () => REGRA_DO_TIPO,
     RELACOES: () => RELACOES,
     RELOGIOS: () => RELOGIOS,
     REQUISITOS: () => REQUISITOS,
@@ -767,6 +770,7 @@ var MotorNarrativo = (() => {
     criarCalendario: () => criarCalendario,
     criarCascata: () => criarCascata,
     criarCheckpointer: () => criarCheckpointer,
+    criarColetivosNaObra: () => criarColetivosNaObra,
     criarConsequenciasDeQuebra: () => criarConsequenciasDeQuebra,
     criarContrato: () => criarContrato,
     criarDialogo: () => criarDialogo,
@@ -921,6 +925,7 @@ var MotorNarrativo = (() => {
     medirCapitulo: () => medirCapitulo,
     medirTexto: () => medirTexto,
     medirTrecho: () => medirTrecho,
+    membroContraGrupo: () => membroContraGrupo,
     mencionaEvento: () => menciona,
     mentiraDescoberta: () => mentiraDescoberta,
     mesclar: () => mesclar,
@@ -3846,7 +3851,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.20.0";
+  var VERSAO = "5.22.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -12192,6 +12197,188 @@ N11.extincao 0.5: sumir desaparecer
     validarSaber: () => validarSaber
   });
 
+  // engine/src/criterios.js
+  var lim = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  var r3 = (x) => +x.toFixed(3);
+  var num = (x, d2) => typeof x === "number" && Number.isFinite(x) ? x : d2;
+  var CRITERIOS = Object.freeze({
+    custoBeneficio: { nome: "custo-benefício", definicao: "o ganho esperado pesa mais que o que a opção custa", peso: 1.2, tracos: { ambicao: 0.4, inteligencia: 0.3 } },
+    sucesso: { nome: "probabilidade de sucesso", definicao: "a chance de a opção dar certo", peso: 1, tracos: { prudencia: 0.4, risco: -0.4 } },
+    risco: { nome: "risco", definicao: "o tamanho do dano se der errado (nota alta = pouco risco)", peso: 1, tracos: { prudencia: 0.8, risco: -0.8, impulsividade: -0.4 } },
+    urgencia: { nome: "urgência", definicao: "quanto falta para ser tarde demais", peso: 0.8, tracos: { impulsividade: 0.4, paciencia: -0.4 } },
+    viabilidade: { nome: "viabilidade", definicao: "há recursos e caminho para executar", peso: 1.1, tracos: { inteligencia: 0.3, disciplina: 0.3 } },
+    identidade: { nome: "coerência com a identidade", definicao: "a opção combina com quem o agente acredita ser", peso: 0.9, tracos: { orgulho: 0.6, adaptabilidade: -0.4 } },
+    moral: { nome: "legitimidade moral", definicao: "a opção respeita os valores do agente", peso: 1, tracos: { honestidade: 0.5, empatia: 0.3, lealdade: 0.2 } },
+    reputacao: { nome: "custo social e de reputação", definicao: "o que os outros vão pensar, se virem", peso: 0.7, tracos: { orgulho: 0.6, sociabilidade: 0.4 } },
+    oportunidade: { nome: "oportunidade", definicao: "a janela está aberta agora", peso: 0.7, tracos: { adaptabilidade: 0.4, criatividade: 0.2 } },
+    custoOportunidade: { nome: "custo de oportunidade", definicao: "o que se perde de não fazer a melhor alternativa", peso: 0.8, tracos: { inteligencia: 0.4, ambicao: 0.2 } },
+    reversibilidade: { nome: "reversibilidade", definicao: "dá para voltar atrás se der errado", peso: 0.6, tracos: { prudencia: 0.6, impulsividade: -0.6 } },
+    confianca: { nome: "confiança nos envolvidos", definicao: "quem mais participa é de confiança", peso: 0.8, tracos: { empatia: 0.2, prudencia: 0.3, sociabilidade: 0.2 } }
+  });
+  var AVALIAR = {
+    custoBeneficio(o) {
+      const b = num(o.beneficio, 0.5);
+      const c2 = num(o.custo, 0.3);
+      const n = lim(0.5 + (b - c2) * 0.8);
+      return { nota: n, explicacao: b >= c2 ? `o ganho (${pct(b)}) compensa o custo (${pct(c2)})` : `custa mais (${pct(c2)}) do que rende (${pct(b)})` };
+    },
+    sucesso(o) {
+      const p = num(o.chance, 0.5);
+      return { nota: p, explicacao: p >= 0.65 ? `deve dar certo (${pct(p)} de chance)` : p <= 0.35 ? `provavelmente falha (${pct(p)} de chance)` : `pode dar certo ou não (${pct(p)})` };
+    },
+    risco(o) {
+      const r = num(o.risco, 0.3);
+      const n = lim(1 - r);
+      return { nota: n, explicacao: r >= 0.6 ? `se der errado, o dano é grande (${pct(r)})` : r <= 0.25 ? "pouco a perder se der errado" : `há algum perigo (${pct(r)})` };
+    },
+    urgencia(o) {
+      if (o.prazo == null) return { nota: 0.4, explicacao: "não há pressa" };
+      const p = Math.max(0, o.prazo);
+      const n = lim(1 - p / 6);
+      return { nota: n, explicacao: p <= 1 ? "é agora ou nunca" : `há ${p} capítulos antes de ser tarde` };
+    },
+    viabilidade(o, a) {
+      if (o.caminho === false) return { nota: 0.05, explicacao: "não há caminho conhecido para fazer isso" };
+      const precisa = num(o.recursos, 0);
+      const tem = num(a.recursos, 0);
+      const n = lim((o.caminho === true ? 0.75 : 0.55) + (precisa ? Math.min(0.25, (tem - precisa) * 0.12) : 0.15));
+      return { nota: n, explicacao: precisa > tem ? `faltam recursos (tem ${tem}, precisa de ${precisa})` : o.caminho === true ? "há um caminho e os meios para segui-lo" : "parece possível com o que tem" };
+    },
+    identidade(o, a) {
+      const tags2 = o.identidade || [];
+      const ser = a.ser || {};
+      const des = a.desejos || {};
+      const casa = tags2.filter((t3) => t3 in ser || (des[t3] ?? 0) >= 6);
+      const contra = tags2.filter((t3) => (des[t3] ?? 5) <= 2);
+      const n = lim(0.5 + 0.25 * casa.length - 0.25 * contra.length);
+      return { nota: n, explicacao: casa.length ? `é coisa de quem ${a.ser?.[casa[0]] ? "quer " + a.ser[casa[0]] : "preza " + casa[0]}` : contra.length ? `destoa de quem é (${contra[0]})` : "nem combina nem destoa de quem é" };
+    },
+    moral(o, a) {
+      const val2 = o.valores || {};
+      const pad = a.padroes || {};
+      let s = 0;
+      let melhor = null;
+      let pior = null;
+      for (const [v2, sinal2] of Object.entries(val2)) {
+        const w = (pad[v2] ?? 0) / 10 * sinal2;
+        s += w;
+        if (!melhor || w > melhor[1]) melhor = [v2, w];
+        if (!pior || w < pior[1]) pior = [v2, w];
+      }
+      const n = lim(0.5 + s * 0.4);
+      return { nota: n, explicacao: pior && pior[1] < -0.2 ? `fere o que preza (${pior[0]})` : melhor && melhor[1] > 0.2 ? `é justo pelo que preza (${melhor[0]})` : "não pesa na consciência" };
+    },
+    reputacao(o) {
+      const vis = num(o.visivel, 0.5);
+      const d2 = num(o.reputacao, 0);
+      const n = lim(0.5 + d2 * vis * 0.9);
+      return { nota: n, explicacao: vis < 0.2 ? "ninguém vai saber" : d2 < -0.15 ? "vai pegar mal, se souberem" : d2 > 0.15 ? "melhora a imagem diante dos outros" : "não muda a imagem diante dos outros" };
+    },
+    oportunidade(o) {
+      if (o.janela == null) return { nota: 0.5, explicacao: "a ocasião não muda nada" };
+      const n = lim(num(o.janela, 0.5));
+      return { nota: n, explicacao: n >= 0.65 ? "a ocasião é agora" : n <= 0.35 ? "não é o momento" : "a ocasião é razoável" };
+    },
+    custoOportunidade(o) {
+      if (o.alternativa == null) return { nota: 0.6, explicacao: "não há alternativa melhor à vista" };
+      const alt = num(o.alternativa, 0);
+      const proprio = num(o.beneficio, 0.5);
+      const n = lim(0.5 + (proprio - alt) * 0.9);
+      return { nota: n, explicacao: alt > proprio + 0.05 ? `deixa de lado algo que valeria mais (${pct(alt)})` : "não perde nada melhor ao escolher isso" };
+    },
+    reversibilidade(o) {
+      const rv = o.reversivel;
+      const n = rv === false ? 0.15 : rv === true ? 0.85 : 0.5;
+      return { nota: n, explicacao: rv === false ? "não tem volta" : rv === true ? "dá para voltar atrás" : "talvez dê para desfazer" };
+    },
+    confianca(o, a) {
+      const env = o.envolvidos || [];
+      if (!env.length) return { nota: 0.6, explicacao: "não depende de mais ninguém" };
+      const cs = env.map((id) => [id, num(a.confianca?.[id], 0)]);
+      const media2 = cs.reduce((s, [, c2]) => s + c2, 0) / cs.length;
+      const pior = cs.reduce((m, c2) => c2[1] < m[1] ? c2 : m);
+      const n = lim(0.5 + media2 * 0.5);
+      return { nota: n, explicacao: pior[1] < -0.2 ? `não confia em ${a.nomes?.[pior[0]] || pior[0]}` : media2 > 0.2 ? "confia em quem está junto" : "não sabe bem se pode contar com os outros" };
+    }
+  };
+  var pct = (x) => `${Math.round(lim(x) * 100)}%`;
+  function estenderCriterios(extra = {}, base2 = CRITERIOS) {
+    const out = { ...base2 };
+    for (const [id, c2] of Object.entries(extra || {})) {
+      if (!c2 || typeof c2 !== "object" || !c2.entrada || typeof c2.entrada !== "string") throw new Error(`critério ${id}: falta "entrada" (o campo da opção que ele lê)`);
+      out[id] = Object.freeze({ nome: c2.nome || id, definicao: c2.definicao || "", peso: num(c2.peso, 0.7), tracos: { ...c2.tracos || {} }, entrada: c2.entrada, inverter: !!c2.inverter, alto: c2.alto || `${c2.nome || id}: a favor`, baixo: c2.baixo || `${c2.nome || id}: contra` });
+    }
+    return Object.freeze(out);
+  }
+  function pesosDoAgente(a, criterios = CRITERIOS) {
+    const t3 = a.tracos || {};
+    const out = {};
+    for (const [id, c2] of Object.entries(criterios)) {
+      let w = c2.peso;
+      for (const [k, f] of Object.entries(c2.tracos || {})) w *= 1 + f * ((t3[k] ?? 0.5) - 0.5) * 2;
+      out[id] = r3(Math.max(0.05, w));
+    }
+    return out;
+  }
+  function avaliarOpcao(opcao, agente, { criterios = CRITERIOS } = {}) {
+    const pesos = pesosDoAgente(agente, criterios);
+    const notas = {};
+    let soma2 = 0;
+    let pw = 0;
+    for (const [id, c2] of Object.entries(criterios)) {
+      let res2;
+      if (AVALIAR[id] && !c2.entrada) res2 = AVALIAR[id](opcao || {}, agente || {});
+      else {
+        const v2 = lim(num(opcao?.[c2.entrada], 0.5));
+        const n = c2.inverter ? 1 - v2 : v2;
+        res2 = { nota: n, explicacao: n >= 0.5 ? c2.alto : c2.baixo };
+      }
+      const nota2 = r3(lim(res2.nota));
+      notas[id] = { nota: nota2, peso: pesos[id], explicacao: res2.explicacao, nome: c2.nome };
+      soma2 += nota2 * pesos[id];
+      pw += pesos[id];
+    }
+    const nota = r3(pw ? soma2 / pw : 0.5);
+    const ordem = Object.entries(notas).map(([id, x]) => [id, (x.nota - 0.5) * x.peso]).sort((p, q) => q[1] - p[1] || p[0].localeCompare(q[0]));
+    const aFavor = ordem.filter(([, v2]) => v2 > 0.05).slice(0, 2).map(([id]) => id);
+    const contra = ordem.filter(([, v2]) => v2 < -0.05).slice(-2).reverse().map(([id]) => id);
+    const partes2 = [aFavor.length ? "a favor: " + aFavor.map((id) => notas[id].explicacao).join("; ") : null, contra.length ? "contra: " + contra.map((id) => notas[id].explicacao).join("; ") : null].filter(Boolean);
+    return { descricao: opcao?.descricao ?? null, nota, criterios: notas, aFavor, contra, explicacao: partes2.join(" · ") || "nada pesa muito nem a favor nem contra" };
+  }
+  function compararOpcoes(opcoes, agente, opt = {}) {
+    const av = opcoes.map((o) => avaliarOpcao(o, agente, opt)).map((x2, i) => ({ ...x2, ordem: i })).sort((a, b) => b.nota - a.nota || a.ordem - b.ordem);
+    const [x, y] = av;
+    let decisivo = null;
+    if (x && y) {
+      let m = -Infinity;
+      for (const id of Object.keys(x.criterios)) {
+        const d2 = (x.criterios[id].nota - y.criterios[id].nota) * x.criterios[id].peso;
+        if (d2 > m) {
+          m = d2;
+          decisivo = id;
+        }
+      }
+    }
+    return { avaliacoes: av, escolha: x?.descricao ?? null, decisivo, porque: decisivo ? `${x.criterios[decisivo].nome}: ${x.criterios[decisivo].explicacao}` : x?.explicacao ?? null };
+  }
+  var PERFIL_CATEGORIA = Object.freeze({
+    violencia: { beneficio: 0.6, custo: 0.5, chance: 0.5, risco: 0.75, reversivel: false, visivel: 0.8, reputacao: -0.2, valores: { justica: 1, piedade: -1, cuidado: -1 }, identidade: ["forte", "vinganca", "poder"] },
+    cuidado: { beneficio: 0.6, custo: 0.3, chance: 0.65, risco: 0.2, reversivel: true, visivel: 0.5, reputacao: 0.4, valores: { cuidado: 1, lealdade: 1, piedade: 1 }, identidade: ["proteger", "familia", "curar", "formar"] },
+    social: { beneficio: 0.45, custo: 0.15, chance: 0.6, risco: 0.15, reversivel: true, visivel: 0.6, reputacao: 0.1, valores: { lealdade: 0.5 }, identidade: ["contato", "aceitacao"] },
+    politica: { beneficio: 0.6, custo: 0.3, chance: 0.45, risco: 0.4, reversivel: true, visivel: 0.4, reputacao: 0, valores: { tradicao: 0.5, obediencia: 0.5, liberdade: -0.5 }, identidade: ["poder", "status", "ordem"] },
+    engano: { beneficio: 0.55, custo: 0.2, chance: 0.5, risco: 0.45, reversivel: false, visivel: 0.3, reputacao: -0.6, valores: { verdade: -1, franqueza: -1, contrato: -0.5 }, identidade: ["poder"] },
+    estudo: { beneficio: 0.45, custo: 0.2, chance: 0.7, risco: 0.05, reversivel: true, visivel: 0.2, reputacao: 0.1, valores: {}, identidade: ["curiosidade"] },
+    treino: { beneficio: 0.5, custo: 0.35, chance: 0.75, risco: 0.15, reversivel: true, visivel: 0.3, reputacao: 0.1, valores: { disciplina: 1 }, identidade: ["forte", "exercicio", "livre"] },
+    descanso: { beneficio: 0.35, custo: 0.05, chance: 0.9, risco: 0.05, reversivel: true, visivel: 0.2, reputacao: 0, valores: {}, identidade: ["tranquilidade"] },
+    trabalho: { beneficio: 0.45, custo: 0.35, chance: 0.75, risco: 0.1, reversivel: true, visivel: 0.3, reputacao: 0.1, valores: { disciplina: 0.5, contrato: 0.5 }, identidade: ["poupanca", "ordem"] },
+    ideal: { beneficio: 0.7, custo: 0.5, chance: 0.35, risco: 0.5, reversivel: false, visivel: 0.8, reputacao: 0.2, valores: { justica: 1, liberdade: 0.5 }, identidade: ["idealismo", "livre"] }
+  });
+  function opcaoDoObjetivo(o, extra = {}) {
+    const base2 = PERFIL_CATEGORIA[o.categoria] || PERFIL_CATEGORIA.social;
+    const falhas = o.falhas || 0;
+    return { ...base2, descricao: o.descricao, categoria: o.categoria, chance: lim(base2.chance - 0.1 * falhas, 0.05, 0.95), ...extra };
+  }
+
   // engine/src/coletivos.js
   var PESO_POSTO = { lider: 2, conselheiro: 1.5, membro: 1, recruta: 0.5 };
   var org = (E2, nome) => E2.orgs?.[nome] || null;
@@ -12328,6 +12515,106 @@ N11.extincao 0.5: sumir desaparecer
     const n = (id) => N.entidadePorId(id)?.nome ?? id;
     return { nome, regra: o.regra, lider: n(o.lider), membros: Object.entries(o.membros).map(([id, m]) => ({ nome: n(id), posto: m.posto, peso: peso(m), faccao: m.faccao ? n(m.faccao) : null })), conselho: o.conselho.map(n), recursos: o.recursos, territorios: o.territorios.map(n), reputacao: o.reputacao, faccoes: Object.values(o.faccoes).map((f) => ({ lider: n(f.lider), motivo: f.motivo, apoio: apoioDaFaccao(N.estadoInterno, nome, f.lider) })), lideres: o.lideres.map((l) => ({ ...l, lider: n(l.lider), derrubado: l.derrubado ? n(l.derrubado) : void 0 })), decisoes: o.decisoes };
   }
+  var REGRA_DO_TIPO = Object.freeze({ família: "lider", familia: "lider", clã: "lider", seita: "lider", exército: "lider", escola: "conselho", conselho: "conselho", guilda: "voto", aldeia: "voto", vila: "voto", bando: "voto" });
+  var IDEOLOGIA_DO_TIPO = Object.freeze({ família: { lealdade: 8, tradicao: 7 }, familia: { lealdade: 8, tradicao: 7 }, clã: { lealdade: 8, tradicao: 8, obediencia: 6 }, escola: { disciplina: 7, cuidado: 5 }, seita: { obediencia: 8, ideal: 9 }, guilda: { contrato: 8, prosperidade: 6 }, aldeia: { cuidado: 7, tradicao: 5 }, conselho: { justica: 7, tradicao: 6 } });
+  function membroContraGrupo({ desvantagem = 0, choqueIdeologico = 0, lealdade = 0, medoDoLider = 0, dever = 0 } = {}) {
+    const c2 = (x) => Math.max(0, Math.min(1, x));
+    const r = (x) => +x.toFixed(3);
+    const fm = r(c2(desvantagem) * 0.7 + c2(choqueIdeologico) * 0.5);
+    const fg = r(0.25 + 0.35 * c2(lealdade) + 0.2 * c2(medoDoLider) + 0.2 * c2(dever));
+    const partes2 = { membro: { desvantagem: r(c2(desvantagem) * 0.7), ideologia: r(c2(choqueIdeologico) * 0.5) }, grupo: { base: 0.25, lealdade: r(0.35 * c2(lealdade)), coercao: r(0.2 * c2(medoDoLider)), dever: r(0.2 * c2(dever)) } };
+    const age = fm > fg;
+    return { age, forcaMembro: fm, forcaGrupo: fg, partes: partes2, motivo: age ? `o motivo dele (${fm}) pesou mais que o que o prende ao grupo (${fg})` : `cumpriu: o que o prende ao grupo (${fg}) pesou mais que o motivo dele (${fm})` };
+  }
+  var PROPOSTAS_COLETIVAS = Object.freeze([
+    { categoria: "politica", texto: "aumentar a influência sobre os outros" },
+    { categoria: "cuidado", texto: "proteger os próprios membros" },
+    { categoria: "social", texto: "trazer gente nova para o grupo" },
+    { categoria: "treino", texto: "preparar os mais novos" },
+    { categoria: "investigar", texto: "descobrir o que os rivais planejam" },
+    { categoria: "violencia", texto: "agir contra quem ameaça o grupo" },
+    { categoria: "ideal", texto: "avançar a causa do grupo" }
+  ]);
+  var CATEGORIA_DO_OBJETIVO = (txt) => /poder|influ|controlar|herdeiro|domin/i.test(txt) ? "politica" : /formar|ensinar|treinar/i.test(txt) ? "treino" : /mudar|causa|mundo|ideal/i.test(txt) ? "ideal" : /proteger|cuidar/i.test(txt) ? "cuidado" : "social";
+  function criarColetivosNaObra(N, AG2, faccoes = [], { aoDecidir = null, limiarSim = 0.5 } = {}) {
+    const orgs = [];
+    const registro = [];
+    const conflitos = [];
+    const cont = { decisoes: 0, emCena: 0, foraDeCena: 0, porRegra: {}, sim: 0, nao: 0 };
+    function iniciar(cap6 = 1) {
+      for (const f of faccoes || []) {
+        const membros = (f.membros || []).filter((m) => AG2.A[m]);
+        if (!membros.length) continue;
+        const regra = f.regra || REGRA_DO_TIPO[f.tipo] || "voto";
+        const lider = f.lider && membros.includes(f.lider) ? f.lider : membros[0];
+        N.emitir("fundar_organizacao", { agente: lider, organizacao: f.nome, regra }, { intencao: `${f.nome} (${f.tipo || "grupo"}): ${f.objetivo || ""}` });
+        for (const m of membros) if (m !== lider) N.emitir("admitir_membro", { paciente: m, organizacao: f.nome }, { intencao: `${f.nome} conta com mais um` });
+        if (regra === "conselho") for (const m of membros) N.emitir("nomear_conselheiro", { paciente: m, organizacao: f.nome }, { intencao: `conselho de ${f.nome}` });
+        const categoria = CATEGORIA_DO_OBJETIVO(f.objetivo || "");
+        orgs.push({ id: f.id, nome: f.nome, tipo: f.tipo || "grupo", objetivo: f.objetivo || "", membros, regra, lider, categoria, motivos: { missao: f.missao || f.objetivo || "", interesse: f.interesse || categoria, ideologia: { ...f.ideologia || IDEOLOGIA_DO_TIPO[f.tipo] || {} } } });
+      }
+      return orgs.length;
+    }
+    function propostaPara(o, pressao) {
+      if (pressao?.categoria) return PROPOSTAS_COLETIVAS.find((p) => p.categoria === pressao.categoria) || PROPOSTAS_COLETIVAS[0];
+      return PROPOSTAS_COLETIVAS.find((p) => p.categoria === o.categoria) || PROPOSTAS_COLETIVAS[0];
+    }
+    function decidir2(cap6, { presentes = [], pressoes = {} } = {}) {
+      const out = [];
+      for (const o of orgs) {
+        const vivos = o.membros.filter((m) => AG2.A[m] && N.consultas?.vivo?.(m) !== false);
+        if (!vivos.length) continue;
+        const pr = pressoes[o.nome] || null;
+        const prop = propostaPara(o, pr);
+        const opinioes = {};
+        const notas = {};
+        const desv = {};
+        for (const m of vivos) {
+          const av = AG2.avaliar(m, { ...opcaoDoObjetivo({ categoria: prop.categoria, descricao: prop.texto }), envolvidos: vivos });
+          const ficar = AG2.avaliar(m, { descricao: "deixar como está", categoria: "descanso", beneficio: 0.15, custo: 0.05, chance: 0.9, risco: 0.25, reversivel: true, visivel: 0.3, reputacao: -0.1, valores: {}, envolvidos: vivos });
+          notas[m] = av.nota;
+          desv[m] = +(ficar.nota - av.nota).toFixed(3);
+          opinioes[m] = av.nota > ficar.nota + (limiarSim - 0.5) ? "sim" : "nao";
+        }
+        const emCena = vivos.filter((m) => presentes.includes(m)).length >= Math.min(2, vivos.length);
+        const d2 = decidirColetivo(N, o.nome, prop.texto, opinioes, { causas: pr?.evento ? [pr.evento] : [] });
+        cont.decisoes++;
+        cont[emCena ? "emCena" : "foraDeCena"]++;
+        cont.porRegra[o.regra] = (cont.porRegra[o.regra] || 0) + 1;
+        cont[d2.resultado]++;
+        const r = { cap: cap6, coletivo: o.nome, regra: o.regra, proposta: prop.texto, categoria: prop.categoria, resultado: d2.resultado, votos: d2.votos, placar: d2.placar, notas: Object.fromEntries(Object.entries(notas).map(([k, v2]) => [AG2.A[k]?.nome ?? k, v2])), emCena, causa: pr?.causa || `o objetivo do grupo: ${o.objetivo}`, evento: d2.evento };
+        if (d2.resultado === "sim") for (const m of vivos) {
+          if (opinioes[m] !== "nao" || m === o.lider) continue;
+          const rl = AG2.R?.[m]?.[o.lider] || {};
+          const pd = AG2.perfilDe?.(m)?.padroes || {};
+          const choque = Object.entries(o.motivos.ideologia).reduce((a, [v2, w]) => a + (pd[v2] != null && Math.sign(pd[v2]) !== Math.sign(w) ? Math.min(Math.abs(pd[v2]), Math.abs(w)) / 10 : 0), 0) / Math.max(1, Object.keys(o.motivos.ideologia).length) * 2;
+          const mc = membroContraGrupo({ desvantagem: Math.max(0, (desv[m] || 0) * 8), choqueIdeologico: choque, lealdade: Math.max(0, ((rl.lealdade || 0) + (rl.afeto || 0)) / 15), medoDoLider: Math.max(0, (rl.medo || 0) / 10), dever: AG2.A[m]?.motivacao?.at?.dever?.i || 0 });
+          const c0 = { cap: cap6, coletivo: o.nome, membro: AG2.A[m]?.nome ?? m, decisao: prop.texto, ...mc };
+          if (mc.age) {
+            cont.contra = (cont.contra || 0) + 1;
+            c0.evento = N.emitir("formar_faccao", { agente: m, organizacao: o.nome, motivo: mc.motivo }, { causas: [d2.evento], intencao: `${AG2.A[m]?.nome ?? m} não aceitou: ${prop.texto}` });
+          } else cont.cumpriram = (cont.cumpriram || 0) + 1;
+          conflitos.push(c0);
+          if (conflitos.length > 30) conflitos.shift();
+          r.dissidencia = [...r.dissidencia || [], { membro: c0.membro, age: mc.age, motivo: mc.motivo }];
+        }
+        registro.push(r);
+        if (registro.length > 40) registro.shift();
+        out.push(r);
+        if (aoDecidir) aoDecidir(o, r, prop, cap6);
+      }
+      return out;
+    }
+    return { iniciar, decidir: decidir2, get orgs() {
+      return orgs.map((o) => ({ ...o, membros: [...o.membros] }));
+    }, get registro() {
+      return registro.map((r) => ({ ...r }));
+    }, get conflitos() {
+      return conflitos.map((c2) => ({ ...c2 }));
+    }, get contagem() {
+      return JSON.parse(JSON.stringify(cont));
+    } };
+  }
 
   // engine/src/acordos.js
   var ESTADOS_ACORDO = Object.freeze(["proposto", "aceito", "em_curso", "cumprido", "quebrado", "renegociado", "vencido", "recusado"]);
@@ -12347,8 +12634,8 @@ N11.extincao 0.5: sumir desaparecer
     recusar_acordo: { pre: [{ tipo: "parte_acordo", sujeito: "$agente", objeto: "$acordo" }, { tipo: "acordo_estado", objeto: "$acordo", valor: "proposto" }], efe: [{ tipo: "acordo", objeto: "recusar" }] }
     // P18-E-03: sem acordo
   };
-  var num = (x, d2) => x == null || x === "" || !Number.isFinite(Number(x)) ? d2 : Number(x);
-  var r3 = (x) => +x.toFixed(3);
+  var num2 = (x, d2) => x == null || x === "" || !Number.isFinite(Number(x)) ? d2 : Number(x);
+  var r32 = (x) => +x.toFixed(3);
   var parte = (a, id) => !!a && a.partes.includes(id);
   var vivo = (estado2) => ACORDO_VIGENTES.includes(estado2);
   function aplicarAcordo(E2, op2, p, ev) {
@@ -12365,10 +12652,10 @@ N11.extincao 0.5: sumir desaparecer
       if (A[id] && !ACORDO_FINAIS.includes(A[id].estado)) return;
       const partes2 = [p.agente, p.destinatario ?? p.paciente].filter(Boolean);
       A[id] = { id, partes: partes2, proponente: p.agente, prestacoes: [], prazo: p.prazo != null ? Number(p.prazo) : null, garantias: [], testemunhas: [...new Set(ev.testemunhas || [])], estado: "proposto", desde: cap6, historico: [] };
-      if (p.prestacao) A[id].prestacoes.push({ de: p.agente, para: partes2[1] ?? null, oque: String(p.prestacao), feita: false, em: null, valor: num(p.valor, 0.5) });
-      if (p.contrapartida && partes2[1]) A[id].prestacoes.push({ de: partes2[1], para: p.agente, oque: String(p.contrapartida), feita: false, em: null, contrapartida: true, valor: num(p.preco, 0.5) });
+      if (p.prestacao) A[id].prestacoes.push({ de: p.agente, para: partes2[1] ?? null, oque: String(p.prestacao), feita: false, em: null, valor: num2(p.valor, 0.5) });
+      if (p.contrapartida && partes2[1]) A[id].prestacoes.push({ de: partes2[1], para: p.agente, oque: String(p.contrapartida), feita: false, em: null, contrapartida: true, valor: num2(p.preco, 0.5) });
       if (p.garantia) A[id].garantias.push({ de: p.agente, oque: String(p.garantia) });
-      A[id].ofertas = [{ rodada: 1, quem: p.agente, valor: num(p.valor, 0.5), preco: num(p.preco, 0.5), cap: cap6, evento: ev.id ?? null, motivo: p.motivo ?? null }];
+      A[id].ofertas = [{ rodada: 1, quem: p.agente, valor: num2(p.valor, 0.5), preco: num2(p.preco, 0.5), cap: cap6, evento: ev.id ?? null, motivo: p.motivo ?? null }];
       marcar(A[id], "proposto");
       return;
     }
@@ -12416,8 +12703,8 @@ N11.extincao 0.5: sumir desaparecer
         if (p.preco != null || p.valor != null) {
           for (const y of a.prestacoes) {
             if (y.feita) continue;
-            if (p.preco != null && y.contrapartida) y.valor = num(p.preco, y.valor);
-            if (p.valor != null && !y.contrapartida) y.valor = num(p.valor, y.valor);
+            if (p.preco != null && y.contrapartida) y.valor = num2(p.preco, y.valor);
+            if (p.valor != null && !y.contrapartida) y.valor = num2(p.valor, y.valor);
           }
         }
         if (a.estado === "proposto") (a.ofertas || (a.ofertas = [])).push({ rodada: (a.ofertas?.length || 0) + 1, quem: p.agente, valor: a.prestacoes.find((y) => !y.contrapartida)?.valor ?? null, preco: a.prestacoes.find((y) => y.contrapartida)?.valor ?? null, cap: cap6, evento: ev.id ?? null, motivo: p.motivo ?? null });
@@ -12519,14 +12806,14 @@ N11.extincao 0.5: sumir desaparecer
   }
   var FONTES_SEM_TROCA = Object.freeze(["benevolencia", "lealdade", "dever"]);
   function valorEsperado({ recebe = 0, custa = 0, confianca = 0.5, prob = 0.5 } = {}) {
-    return r3(num(recebe, 0) * Math.max(0, Math.min(1, num(confianca, 0.5))) * Math.max(0, Math.min(1, num(prob, 0.5))) - num(custa, 0));
+    return r32(num2(recebe, 0) * Math.max(0, Math.min(1, num2(confianca, 0.5))) * Math.max(0, Math.min(1, num2(prob, 0.5))) - num2(custa, 0));
   }
   function avaliarAcordo({ recebe = 0, custa = 0, confianca = 0.5, prob = 0.5, fontes = {}, limiarFonte = 0.5 } = {}) {
     const ve = valorEsperado({ recebe, custa, confianca, prob });
     const compensa = ve > 0;
-    const outra = FONTES_SEM_TROCA.map((f) => [f, num(fontes[f], 0)]).filter(([, i]) => i >= limiarFonte).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0] || null;
-    const conta2 = `${r3(num(recebe, 0))} × confiança ${r3(num(confianca, 0.5))} × chance ${r3(num(prob, 0.5))} − custo ${r3(num(custa, 0))} = ${ve}`;
-    const explicacao = compensa ? `compensa: ${conta2}` : outra ? `não compensa (${conta2}), mas ${outra[0]} basta (${r3(outra[1])})` : `não compensa: ${conta2}, e nenhuma outra fonte basta`;
+    const outra = FONTES_SEM_TROCA.map((f) => [f, num2(fontes[f], 0)]).filter(([, i]) => i >= limiarFonte).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0] || null;
+    const conta2 = `${r32(num2(recebe, 0))} × confiança ${r32(num2(confianca, 0.5))} × chance ${r32(num2(prob, 0.5))} − custo ${r32(num2(custa, 0))} = ${ve}`;
+    const explicacao = compensa ? `compensa: ${conta2}` : outra ? `não compensa (${conta2}), mas ${outra[0]} basta (${r32(outra[1])})` : `não compensa: ${conta2}, e nenhuma outra fonte basta`;
     return { valorEsperado: ve, compensa, porOutraFonte: compensa ? null : outra?.[0] ?? null, aceita: compensa || !!outra, explicacao };
   }
   function probabilidadeDeCumprir(N, parteId, { prior = 0.6, peso: peso2 = 2 } = {}) {
@@ -12537,16 +12824,16 @@ N11.extincao 0.5: sumir desaparecer
       else if (a.prestacoes.some((x) => x.de === parteId && x.feita)) s++;
       else if (a.estado === "vencido" && a.prestacoes.some((x) => x.de === parteId && !x.feita)) f++;
     }
-    return r3((s + prior * peso2) / (s + f + peso2));
+    return r32((s + prior * peso2) / (s + f + peso2));
   }
   function termosPara(a, parteId) {
     let recebe = 0, custa = 0;
     for (const x of a.prestacoes) {
       if (x.feita) continue;
-      if (x.para === parteId) recebe += num(x.valor, 0.5);
-      if (x.de === parteId) custa += num(x.valor, 0.5);
+      if (x.para === parteId) recebe += num2(x.valor, 0.5);
+      if (x.de === parteId) custa += num2(x.valor, 0.5);
     }
-    return { recebe: r3(recebe), custa: r3(custa) };
+    return { recebe: r32(recebe), custa: r32(custa) };
   }
   function criarAvaliadorDeAcordos(N, { perfilDe = () => ({ confianca: 0.5, fontes: {} }), prior = 0.6 } = {}) {
     let lidos = N.totalEventos();
@@ -12612,63 +12899,63 @@ N11.extincao 0.5: sumir desaparecer
     } };
   }
   function negociar(N, { acordo: nome, a, b, prestacao, contrapartida, valor = 0.5, limiteA, limiteB, crencaA, crencaB, concessaoA = 0.4, concessaoB = 0.4, rodadas = 8, prazo = null }) {
-    const lA = num(limiteA, 0.5), lB = num(limiteB, 0.5);
-    let cA = num(crencaA, lA), cB = num(crencaB, lB);
-    const zona = lA <= lB ? [r3(lA), r3(lB)] : null;
+    const lA = num2(limiteA, 0.5), lB = num2(limiteB, 0.5);
+    let cA = num2(crencaA, lA), cB = num2(crencaB, lB);
+    const zona = lA <= lB ? [r32(lA), r32(lB)] : null;
     const ofertas = [];
-    let oA = r3(Math.max(lA, cA));
-    N.emitir("propor_acordo", { agente: a, destinatario: b, acordo: nome, prestacao, contrapartida, valor, preco: oA, prazo, motivo: `abre pelo que acha que ${b} paga (${r3(cA)})` });
-    ofertas.push({ rodada: 1, quem: a, oferta: oA, tipo: "abertura", crenca: r3(cA) });
+    let oA = r32(Math.max(lA, cA));
+    N.emitir("propor_acordo", { agente: a, destinatario: b, acordo: nome, prestacao, contrapartida, valor, preco: oA, prazo, motivo: `abre pelo que acha que ${b} paga (${r32(cA)})` });
+    ofertas.push({ rodada: 1, quem: a, oferta: oA, tipo: "abertura", crenca: r32(cA) });
     let oB = null;
     let vez = b;
     let resultado = null;
     let preco = null;
     for (let r = 2; r <= rodadas * 2 + 1 && !resultado; r++) {
       if (vez === b) {
-        let proxima = oB == null ? r3(Math.min(lB, cB)) : r3(Math.min(lB, oB + concessaoB * (lB - oB)));
-        if (lB - proxima < 0.02) proxima = r3(lB);
+        let proxima = oB == null ? r32(Math.min(lB, cB)) : r32(Math.min(lB, oB + concessaoB * (lB - oB)));
+        if (lB - proxima < 0.02) proxima = r32(lB);
         if (oA <= proxima || oA <= lB && oB != null && oA - oB < 5e-3) {
           resultado = "acordo";
           preco = oA;
           N.emitir("aceitar_acordo", { agente: b, acordo: nome });
-          ofertas.push({ rodada: r, quem: b, oferta: oA, tipo: "aceite", crenca: r3(cB) });
+          ofertas.push({ rodada: r, quem: b, oferta: oA, tipo: "aceite", crenca: r32(cB) });
           break;
         }
-        const usadaB = r3(cB);
+        const usadaB = r32(cB);
         cB = Math.max(cB, Math.min(oA, cB + 0.5 * (oA - cB)));
         if (oB != null && proxima === oB && oA > lB) {
           resultado = "sem acordo";
-          N.emitir("recusar_acordo", { agente: b, acordo: nome, motivo: `${a} não baixa de ${oA} e ${b} não paga mais que ${r3(lB)}` });
-          ofertas.push({ rodada: r, quem: b, oferta: oB, tipo: "recusa", crenca: r3(cB) });
+          N.emitir("recusar_acordo", { agente: b, acordo: nome, motivo: `${a} não baixa de ${oA} e ${b} não paga mais que ${r32(lB)}` });
+          ofertas.push({ rodada: r, quem: b, oferta: oB, tipo: "recusa", crenca: r32(cB) });
           break;
         }
         const tipo = oB == null ? "contraproposta" : "concessao";
         oB = proxima;
-        N.emitir("renegociar_acordo", { agente: b, acordo: nome, preco: oB, motivo: tipo === "contraproposta" ? `responde pelo que acha que ${a} aceita (${r3(cB)})` : "cede um pouco" });
-        ofertas.push({ rodada: r, quem: b, oferta: oB, tipo, crenca: usadaB, crencaDepois: r3(cB) });
+        N.emitir("renegociar_acordo", { agente: b, acordo: nome, preco: oB, motivo: tipo === "contraproposta" ? `responde pelo que acha que ${a} aceita (${r32(cB)})` : "cede um pouco" });
+        ofertas.push({ rodada: r, quem: b, oferta: oB, tipo, crenca: usadaB, crencaDepois: r32(cB) });
         vez = a;
       } else {
-        let proxima = r3(Math.max(lA, oA - concessaoA * (oA - lA)));
-        if (proxima - lA < 0.02) proxima = r3(lA);
+        let proxima = r32(Math.max(lA, oA - concessaoA * (oA - lA)));
+        if (proxima - lA < 0.02) proxima = r32(lA);
         if (oB >= proxima) {
           resultado = "acordo";
           preco = oB;
           N.emitir("renegociar_acordo", { agente: a, acordo: nome, preco: oB, motivo: "fica com a oferta" });
           N.emitir("aceitar_acordo", { agente: a, acordo: nome });
-          ofertas.push({ rodada: r, quem: a, oferta: oB, tipo: "aceite", crenca: r3(cA) });
+          ofertas.push({ rodada: r, quem: a, oferta: oB, tipo: "aceite", crenca: r32(cA) });
           break;
         }
-        const usadaA = r3(cA);
+        const usadaA = r32(cA);
         cA = Math.min(cA, Math.max(oB, cA - 0.5 * (cA - oB)));
         if (proxima === oA && oB < lA) {
           resultado = "sem acordo";
-          N.emitir("recusar_acordo", { agente: a, acordo: nome, motivo: `${b} não passa de ${oB} e ${a} não aceita menos que ${r3(lA)}` });
-          ofertas.push({ rodada: r, quem: a, oferta: oA, tipo: "recusa", crenca: r3(cA) });
+          N.emitir("recusar_acordo", { agente: a, acordo: nome, motivo: `${b} não passa de ${oB} e ${a} não aceita menos que ${r32(lA)}` });
+          ofertas.push({ rodada: r, quem: a, oferta: oA, tipo: "recusa", crenca: r32(cA) });
           break;
         }
         oA = proxima;
         N.emitir("renegociar_acordo", { agente: a, acordo: nome, preco: oA, motivo: "cede um pouco" });
-        ofertas.push({ rodada: r, quem: a, oferta: oA, tipo: "concessao", crenca: usadaA, crencaDepois: r3(cA) });
+        ofertas.push({ rodada: r, quem: a, oferta: oA, tipo: "concessao", crenca: usadaA, crencaDepois: r32(cA) });
         vez = b;
       }
     }
@@ -12677,7 +12964,7 @@ N11.extincao 0.5: sumir desaparecer
       N.emitir("recusar_acordo", { agente: vez, acordo: nome, motivo: "as rodadas acabaram" });
       ofertas.push({ rodada: ofertas.length + 1, quem: vez, oferta: vez === a ? oA : oB, tipo: "recusa", crenca: null });
     }
-    return { acordo: nome, ofertas, resultado, preco: preco != null ? r3(preco) : null, zona, motivo: resultado === "acordo" ? `fecharam em ${r3(preco)}` : zona ? "as rodadas acabaram antes de se encontrarem" : `as zonas não se cruzam (${a} quer ao menos ${r3(lA)}; ${b} paga no máximo ${r3(lB)})` };
+    return { acordo: nome, ofertas, resultado, preco: preco != null ? r32(preco) : null, zona, motivo: resultado === "acordo" ? `fecharam em ${r32(preco)}` : zona ? "as rodadas acabaram antes de se encontrarem" : `as zonas não se cruzam (${a} quer ao menos ${r32(lA)}; ${b} paga no máximo ${r32(lB)})` };
   }
   var fatoDaQuebra = (nome) => `quebra do acordo ${nome}`;
   function quebrarAcordo(N, { agente, acordo: nome, motivo = null, testemunhas = [], causas = [] }) {
@@ -12708,7 +12995,7 @@ N11.extincao 0.5: sumir desaparecer
         if (v2 === q.quem || feitos.has(q.ev + "|v|" + v2)) continue;
         feitos.add(q.ev + "|v|" + v2);
         emitirRel(v2, q.quem, "confianca", -(q.traicao ? confiancaTraicao : confianca), q.ev, `${nomeDe(v2)} deixou de confiar em ${nomeDe(q.quem)}: ${q.traicao ? "traição" : "quebrou o acordo"} ${nomeDe(q.acordo)}`);
-        const deve = r3(a.prestacoes.filter((x) => x.de === v2 && x.para === q.quem && x.feita).reduce((t3, x) => t3 + num(x.valor, 0.5), 0) - a.prestacoes.filter((x) => x.de === q.quem && x.para === v2 && x.feita).reduce((t3, x) => t3 + num(x.valor, 0.5), 0));
+        const deve = r32(a.prestacoes.filter((x) => x.de === v2 && x.para === q.quem && x.feita).reduce((t3, x) => t3 + num2(x.valor, 0.5), 0) - a.prestacoes.filter((x) => x.de === q.quem && x.para === v2 && x.feita).reduce((t3, x) => t3 + num2(x.valor, 0.5), 0));
         if (deve > 0) emitirRel(v2, q.quem, "divida", deve, q.ev, `${nomeDe(q.quem)} ficou devendo a ${nomeDe(v2)} o que recebeu e não pagou (${deve})`);
       }
       for (const t3 of N.estadoInterno.saber[q.fato] || []) {
@@ -18190,188 +18477,6 @@ N11.extincao 0.5: sumir desaparecer
     planejarGOAP: () => planejarGOAP
   });
 
-  // engine/src/criterios.js
-  var lim = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-  var r32 = (x) => +x.toFixed(3);
-  var num2 = (x, d2) => typeof x === "number" && Number.isFinite(x) ? x : d2;
-  var CRITERIOS = Object.freeze({
-    custoBeneficio: { nome: "custo-benefício", definicao: "o ganho esperado pesa mais que o que a opção custa", peso: 1.2, tracos: { ambicao: 0.4, inteligencia: 0.3 } },
-    sucesso: { nome: "probabilidade de sucesso", definicao: "a chance de a opção dar certo", peso: 1, tracos: { prudencia: 0.4, risco: -0.4 } },
-    risco: { nome: "risco", definicao: "o tamanho do dano se der errado (nota alta = pouco risco)", peso: 1, tracos: { prudencia: 0.8, risco: -0.8, impulsividade: -0.4 } },
-    urgencia: { nome: "urgência", definicao: "quanto falta para ser tarde demais", peso: 0.8, tracos: { impulsividade: 0.4, paciencia: -0.4 } },
-    viabilidade: { nome: "viabilidade", definicao: "há recursos e caminho para executar", peso: 1.1, tracos: { inteligencia: 0.3, disciplina: 0.3 } },
-    identidade: { nome: "coerência com a identidade", definicao: "a opção combina com quem o agente acredita ser", peso: 0.9, tracos: { orgulho: 0.6, adaptabilidade: -0.4 } },
-    moral: { nome: "legitimidade moral", definicao: "a opção respeita os valores do agente", peso: 1, tracos: { honestidade: 0.5, empatia: 0.3, lealdade: 0.2 } },
-    reputacao: { nome: "custo social e de reputação", definicao: "o que os outros vão pensar, se virem", peso: 0.7, tracos: { orgulho: 0.6, sociabilidade: 0.4 } },
-    oportunidade: { nome: "oportunidade", definicao: "a janela está aberta agora", peso: 0.7, tracos: { adaptabilidade: 0.4, criatividade: 0.2 } },
-    custoOportunidade: { nome: "custo de oportunidade", definicao: "o que se perde de não fazer a melhor alternativa", peso: 0.8, tracos: { inteligencia: 0.4, ambicao: 0.2 } },
-    reversibilidade: { nome: "reversibilidade", definicao: "dá para voltar atrás se der errado", peso: 0.6, tracos: { prudencia: 0.6, impulsividade: -0.6 } },
-    confianca: { nome: "confiança nos envolvidos", definicao: "quem mais participa é de confiança", peso: 0.8, tracos: { empatia: 0.2, prudencia: 0.3, sociabilidade: 0.2 } }
-  });
-  var AVALIAR = {
-    custoBeneficio(o) {
-      const b = num2(o.beneficio, 0.5);
-      const c2 = num2(o.custo, 0.3);
-      const n = lim(0.5 + (b - c2) * 0.8);
-      return { nota: n, explicacao: b >= c2 ? `o ganho (${pct(b)}) compensa o custo (${pct(c2)})` : `custa mais (${pct(c2)}) do que rende (${pct(b)})` };
-    },
-    sucesso(o) {
-      const p = num2(o.chance, 0.5);
-      return { nota: p, explicacao: p >= 0.65 ? `deve dar certo (${pct(p)} de chance)` : p <= 0.35 ? `provavelmente falha (${pct(p)} de chance)` : `pode dar certo ou não (${pct(p)})` };
-    },
-    risco(o) {
-      const r = num2(o.risco, 0.3);
-      const n = lim(1 - r);
-      return { nota: n, explicacao: r >= 0.6 ? `se der errado, o dano é grande (${pct(r)})` : r <= 0.25 ? "pouco a perder se der errado" : `há algum perigo (${pct(r)})` };
-    },
-    urgencia(o) {
-      if (o.prazo == null) return { nota: 0.4, explicacao: "não há pressa" };
-      const p = Math.max(0, o.prazo);
-      const n = lim(1 - p / 6);
-      return { nota: n, explicacao: p <= 1 ? "é agora ou nunca" : `há ${p} capítulos antes de ser tarde` };
-    },
-    viabilidade(o, a) {
-      if (o.caminho === false) return { nota: 0.05, explicacao: "não há caminho conhecido para fazer isso" };
-      const precisa = num2(o.recursos, 0);
-      const tem = num2(a.recursos, 0);
-      const n = lim((o.caminho === true ? 0.75 : 0.55) + (precisa ? Math.min(0.25, (tem - precisa) * 0.12) : 0.15));
-      return { nota: n, explicacao: precisa > tem ? `faltam recursos (tem ${tem}, precisa de ${precisa})` : o.caminho === true ? "há um caminho e os meios para segui-lo" : "parece possível com o que tem" };
-    },
-    identidade(o, a) {
-      const tags2 = o.identidade || [];
-      const ser = a.ser || {};
-      const des = a.desejos || {};
-      const casa = tags2.filter((t3) => t3 in ser || (des[t3] ?? 0) >= 6);
-      const contra = tags2.filter((t3) => (des[t3] ?? 5) <= 2);
-      const n = lim(0.5 + 0.25 * casa.length - 0.25 * contra.length);
-      return { nota: n, explicacao: casa.length ? `é coisa de quem ${a.ser?.[casa[0]] ? "quer " + a.ser[casa[0]] : "preza " + casa[0]}` : contra.length ? `destoa de quem é (${contra[0]})` : "nem combina nem destoa de quem é" };
-    },
-    moral(o, a) {
-      const val2 = o.valores || {};
-      const pad = a.padroes || {};
-      let s = 0;
-      let melhor = null;
-      let pior = null;
-      for (const [v2, sinal2] of Object.entries(val2)) {
-        const w = (pad[v2] ?? 0) / 10 * sinal2;
-        s += w;
-        if (!melhor || w > melhor[1]) melhor = [v2, w];
-        if (!pior || w < pior[1]) pior = [v2, w];
-      }
-      const n = lim(0.5 + s * 0.4);
-      return { nota: n, explicacao: pior && pior[1] < -0.2 ? `fere o que preza (${pior[0]})` : melhor && melhor[1] > 0.2 ? `é justo pelo que preza (${melhor[0]})` : "não pesa na consciência" };
-    },
-    reputacao(o) {
-      const vis = num2(o.visivel, 0.5);
-      const d2 = num2(o.reputacao, 0);
-      const n = lim(0.5 + d2 * vis * 0.9);
-      return { nota: n, explicacao: vis < 0.2 ? "ninguém vai saber" : d2 < -0.15 ? "vai pegar mal, se souberem" : d2 > 0.15 ? "melhora a imagem diante dos outros" : "não muda a imagem diante dos outros" };
-    },
-    oportunidade(o) {
-      if (o.janela == null) return { nota: 0.5, explicacao: "a ocasião não muda nada" };
-      const n = lim(num2(o.janela, 0.5));
-      return { nota: n, explicacao: n >= 0.65 ? "a ocasião é agora" : n <= 0.35 ? "não é o momento" : "a ocasião é razoável" };
-    },
-    custoOportunidade(o) {
-      if (o.alternativa == null) return { nota: 0.6, explicacao: "não há alternativa melhor à vista" };
-      const alt = num2(o.alternativa, 0);
-      const proprio = num2(o.beneficio, 0.5);
-      const n = lim(0.5 + (proprio - alt) * 0.9);
-      return { nota: n, explicacao: alt > proprio + 0.05 ? `deixa de lado algo que valeria mais (${pct(alt)})` : "não perde nada melhor ao escolher isso" };
-    },
-    reversibilidade(o) {
-      const rv = o.reversivel;
-      const n = rv === false ? 0.15 : rv === true ? 0.85 : 0.5;
-      return { nota: n, explicacao: rv === false ? "não tem volta" : rv === true ? "dá para voltar atrás" : "talvez dê para desfazer" };
-    },
-    confianca(o, a) {
-      const env = o.envolvidos || [];
-      if (!env.length) return { nota: 0.6, explicacao: "não depende de mais ninguém" };
-      const cs = env.map((id) => [id, num2(a.confianca?.[id], 0)]);
-      const media2 = cs.reduce((s, [, c2]) => s + c2, 0) / cs.length;
-      const pior = cs.reduce((m, c2) => c2[1] < m[1] ? c2 : m);
-      const n = lim(0.5 + media2 * 0.5);
-      return { nota: n, explicacao: pior[1] < -0.2 ? `não confia em ${a.nomes?.[pior[0]] || pior[0]}` : media2 > 0.2 ? "confia em quem está junto" : "não sabe bem se pode contar com os outros" };
-    }
-  };
-  var pct = (x) => `${Math.round(lim(x) * 100)}%`;
-  function estenderCriterios(extra = {}, base2 = CRITERIOS) {
-    const out = { ...base2 };
-    for (const [id, c2] of Object.entries(extra || {})) {
-      if (!c2 || typeof c2 !== "object" || !c2.entrada || typeof c2.entrada !== "string") throw new Error(`critério ${id}: falta "entrada" (o campo da opção que ele lê)`);
-      out[id] = Object.freeze({ nome: c2.nome || id, definicao: c2.definicao || "", peso: num2(c2.peso, 0.7), tracos: { ...c2.tracos || {} }, entrada: c2.entrada, inverter: !!c2.inverter, alto: c2.alto || `${c2.nome || id}: a favor`, baixo: c2.baixo || `${c2.nome || id}: contra` });
-    }
-    return Object.freeze(out);
-  }
-  function pesosDoAgente(a, criterios = CRITERIOS) {
-    const t3 = a.tracos || {};
-    const out = {};
-    for (const [id, c2] of Object.entries(criterios)) {
-      let w = c2.peso;
-      for (const [k, f] of Object.entries(c2.tracos || {})) w *= 1 + f * ((t3[k] ?? 0.5) - 0.5) * 2;
-      out[id] = r32(Math.max(0.05, w));
-    }
-    return out;
-  }
-  function avaliarOpcao(opcao, agente, { criterios = CRITERIOS } = {}) {
-    const pesos = pesosDoAgente(agente, criterios);
-    const notas = {};
-    let soma2 = 0;
-    let pw = 0;
-    for (const [id, c2] of Object.entries(criterios)) {
-      let res2;
-      if (AVALIAR[id] && !c2.entrada) res2 = AVALIAR[id](opcao || {}, agente || {});
-      else {
-        const v2 = lim(num2(opcao?.[c2.entrada], 0.5));
-        const n = c2.inverter ? 1 - v2 : v2;
-        res2 = { nota: n, explicacao: n >= 0.5 ? c2.alto : c2.baixo };
-      }
-      const nota2 = r32(lim(res2.nota));
-      notas[id] = { nota: nota2, peso: pesos[id], explicacao: res2.explicacao, nome: c2.nome };
-      soma2 += nota2 * pesos[id];
-      pw += pesos[id];
-    }
-    const nota = r32(pw ? soma2 / pw : 0.5);
-    const ordem = Object.entries(notas).map(([id, x]) => [id, (x.nota - 0.5) * x.peso]).sort((p, q) => q[1] - p[1] || p[0].localeCompare(q[0]));
-    const aFavor = ordem.filter(([, v2]) => v2 > 0.05).slice(0, 2).map(([id]) => id);
-    const contra = ordem.filter(([, v2]) => v2 < -0.05).slice(-2).reverse().map(([id]) => id);
-    const partes2 = [aFavor.length ? "a favor: " + aFavor.map((id) => notas[id].explicacao).join("; ") : null, contra.length ? "contra: " + contra.map((id) => notas[id].explicacao).join("; ") : null].filter(Boolean);
-    return { descricao: opcao?.descricao ?? null, nota, criterios: notas, aFavor, contra, explicacao: partes2.join(" · ") || "nada pesa muito nem a favor nem contra" };
-  }
-  function compararOpcoes(opcoes, agente, opt = {}) {
-    const av = opcoes.map((o) => avaliarOpcao(o, agente, opt)).map((x2, i) => ({ ...x2, ordem: i })).sort((a, b) => b.nota - a.nota || a.ordem - b.ordem);
-    const [x, y] = av;
-    let decisivo = null;
-    if (x && y) {
-      let m = -Infinity;
-      for (const id of Object.keys(x.criterios)) {
-        const d2 = (x.criterios[id].nota - y.criterios[id].nota) * x.criterios[id].peso;
-        if (d2 > m) {
-          m = d2;
-          decisivo = id;
-        }
-      }
-    }
-    return { avaliacoes: av, escolha: x?.descricao ?? null, decisivo, porque: decisivo ? `${x.criterios[decisivo].nome}: ${x.criterios[decisivo].explicacao}` : x?.explicacao ?? null };
-  }
-  var PERFIL_CATEGORIA = Object.freeze({
-    violencia: { beneficio: 0.6, custo: 0.5, chance: 0.5, risco: 0.75, reversivel: false, visivel: 0.8, reputacao: -0.2, valores: { justica: 1, piedade: -1, cuidado: -1 }, identidade: ["forte", "vinganca", "poder"] },
-    cuidado: { beneficio: 0.6, custo: 0.3, chance: 0.65, risco: 0.2, reversivel: true, visivel: 0.5, reputacao: 0.4, valores: { cuidado: 1, lealdade: 1, piedade: 1 }, identidade: ["proteger", "familia", "curar", "formar"] },
-    social: { beneficio: 0.45, custo: 0.15, chance: 0.6, risco: 0.15, reversivel: true, visivel: 0.6, reputacao: 0.1, valores: { lealdade: 0.5 }, identidade: ["contato", "aceitacao"] },
-    politica: { beneficio: 0.6, custo: 0.3, chance: 0.45, risco: 0.4, reversivel: true, visivel: 0.4, reputacao: 0, valores: { tradicao: 0.5, obediencia: 0.5, liberdade: -0.5 }, identidade: ["poder", "status", "ordem"] },
-    engano: { beneficio: 0.55, custo: 0.2, chance: 0.5, risco: 0.45, reversivel: false, visivel: 0.3, reputacao: -0.6, valores: { verdade: -1, franqueza: -1, contrato: -0.5 }, identidade: ["poder"] },
-    estudo: { beneficio: 0.45, custo: 0.2, chance: 0.7, risco: 0.05, reversivel: true, visivel: 0.2, reputacao: 0.1, valores: {}, identidade: ["curiosidade"] },
-    treino: { beneficio: 0.5, custo: 0.35, chance: 0.75, risco: 0.15, reversivel: true, visivel: 0.3, reputacao: 0.1, valores: { disciplina: 1 }, identidade: ["forte", "exercicio", "livre"] },
-    descanso: { beneficio: 0.35, custo: 0.05, chance: 0.9, risco: 0.05, reversivel: true, visivel: 0.2, reputacao: 0, valores: {}, identidade: ["tranquilidade"] },
-    trabalho: { beneficio: 0.45, custo: 0.35, chance: 0.75, risco: 0.1, reversivel: true, visivel: 0.3, reputacao: 0.1, valores: { disciplina: 0.5, contrato: 0.5 }, identidade: ["poupanca", "ordem"] },
-    ideal: { beneficio: 0.7, custo: 0.5, chance: 0.35, risco: 0.5, reversivel: false, visivel: 0.8, reputacao: 0.2, valores: { justica: 1, liberdade: 0.5 }, identidade: ["idealismo", "livre"] }
-  });
-  function opcaoDoObjetivo(o, extra = {}) {
-    const base2 = PERFIL_CATEGORIA[o.categoria] || PERFIL_CATEGORIA.social;
-    const falhas = o.falhas || 0;
-    return { ...base2, descricao: o.descricao, categoria: o.categoria, chance: lim(base2.chance - 0.1 * falhas, 0.05, 0.95), ...extra };
-  }
-
   // engine/src/deliberador.js
   var r33 = (x) => +x.toFixed(3);
   var num3 = (x, d2) => typeof x === "number" && Number.isFinite(x) ? x : d2;
@@ -20854,6 +20959,8 @@ N11.extincao 0.5: sumir desaparecer
       },
       /** P18-E-02: o que o agente acha de um acordo com `outro`: confiança pela relação, chance pela honestidade do outro
        * (ou pela dada), e as fontes que bastam sem troca. `termos`: { recebe, custa, prob? }. */
+      perfilDe: (id) => perfis[id] ? { padroes: { ...perfis[id].padroes || {} }, desejos: { ...perfis[id].desejos || {} } } : null,
+      /* P18-H-02 */
       persuadir,
       chancePersuasao,
       TIPOS_PERSUASAO,
@@ -28456,7 +28563,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.20.0";
+  var VERSAO_CHECKPOINT = "5.22.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -29433,6 +29540,15 @@ estudar de perto||peq fixo
       executar: (p, cap6, motivo) => !!AUT.frase && !!AUT.frase(p.texto, { tipo: "acao", quem: p.quem, funcao: "representar", fonte: "pedido do autor", motivo, paralela: true }, true)
     });
     for (const p of opcoes.pedidos || []) IA.pedir(p);
+    const COL = criarColetivosNaObra(NUC, AG2, (U.faccoes || []).map((f) => ({ ...f, membros: (f.membros || []).filter((m) => P4[m]) })), { aoDecidir: EXP.coletivosNaTrama !== false ? (o, r, prop, cap6) => {
+      if (r.resultado !== "sim" || !AG2.A[o.lider]) return;
+      const ag = AG2.A[o.lider];
+      const id = `${o.lider}:coletivo:${o.id}:${prop.categoria}`;
+      if (ag.objetivos.some((x) => x.id === id && x.estado === "ativo")) return;
+      ag.objetivos.push({ id, descricao: `${prop.texto} (pelo ${o.nome})`, categoria: prop.categoria, pred: { ["coletivo_" + prop.categoria]: true }, origem: "coletivo", estado: "ativo", falhas: 0, por: o.nome, fonteForcada: "dever", desde: cap6 });
+      AG2.motivar(o.lider, "dever", `decisão do ${o.nome}`, cap6);
+    } : null });
+    COL.iniciar(1);
     const DIRETOR = criarDiretor();
     const NARR2 = { porCapitulo: [], nomesVistos: /* @__PURE__ */ new Set(), capsSemConflito: 0, contidas: /* @__PURE__ */ new Set(), contadorContencao: {}, cotas: {}, decisoesDeCorte: { manteve: 0, cortou: 0 } };
     const achaQueSabe = (de, para, fato) => {
@@ -32292,6 +32408,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         HASHES.push(hashTexto(ult.texto));
         OBS.porCapitulo.push({ cap: c2 + 1, ms: Date.now() - OBS.t0Cap, palavras: ult.palavras, eventos: NUC.totalEventos() - idxEvCap });
         if ((c2 + 1) % 25 === 0 && typeof process !== "undefined" && process.memoryUsage) OBS.memoriaMB.push({ cap: c2 + 1, heapMB: Math.round(process.memoryUsage().heapUsed / 1e6) });
+        COL.decidir(c2 + 1, { presentes: [...MW.sit.presentes || []] });
         if (LIM.snapshotACada && (c2 + 1) % LIM.snapshotACada === 0 && (opcoes.aoSnapshot || ARM)) {
           OBS.snapshots++;
           const salvoLeve = { tipo: "motor-narrativo/obra", versaoSalvo: VERSAO_SALVO, versaoMotor: VERSAO_CHECKPOINT, salvoEm: null, leve: true, opcoes: JSON.parse(JSON.stringify(Object.fromEntries(Object.entries(opcoes).filter(([k, v2]) => typeof v2 !== "function" && !["armazenamento", "modeloLinguagem", "retomar", "controle", "_ecoCheckpoint", "frio"].includes(k) && !(v2 && typeof v2 === "object" && typeof v2.pontuar === "function"))))), capitulosPlanejados: nCap, capitulosGerados: c2 + 1, hashes: [...HASHES], capitulos: [] };
@@ -32397,6 +32514,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     }));
     const funcoes = resumoFrases.funcoes;
     const nF = resumoFrases.nF;
+    const coletivos = { orgs: COL.orgs, contagem: COL.contagem, conflitos: COL.conflitos.slice(-10), decisoes: COL.registro.slice(-15).map(({ evento, ...r }) => ({ ...r, evento })), experimento: EXP.coletivosNaTrama !== false };
     const narrador = { intencaoAutoral: { ...IA.contagem, registro: IA.registro.slice(-15), pendentes: IA.pendentes.map((p) => ({ quem: p.quem, oque: p.oque, cap: p.cap, adiamentos: p.adiamentos })) }, diretor: { porCapitulo: NARR2.porCapitulo.slice(-12).map((x) => ({ cap: x.cap, explica: x.explica, pede: x.pede, objetivo: x.objetivo, motivo: x.motivo, urgencias: x.urgencias })), contagem: DIRETOR.contagem, cortes: { ...NARR2.decisoesDeCorte }, experimento: !!EXP.diretorNasFuncoes }, pesos: PESO2, proporcao: Object.fromEntries(Object.entries(funcoes).map(([k, v2]) => [k, +(100 * v2 / Math.max(1, nF)).toFixed(1)])) };
     const arco = capitulos.length >= 4 ? { alvo: FORMA, desfechos: arcoDosDesfechos({ capitulos }), texto: arcoEmocional(capitulos.map((x) => x.compacto ? x.valorEmocional : x.texto)) } : { alvo: FORMA };
     G2.definirMundo(null);
@@ -32488,7 +32606,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       Object.assign(x, FRIO.ler("cap", x.numero));
       delete x.frioCap;
     }
-    const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, narrativa, arcosNarrativos: ARC.exportar(), temas: THM ? THM.exportar() : null, preparacoesNaMemoria: PMEM ? PMEM.exportar() : null, paralelos: PAR ? PAR.exportar() : null, dimensoes: DIM.exportar(), leitorInformacional: LI.exportar(), perguntasNarrativas: PN.exportar(), linguagem, critica, rede, metas, capitulos, registro, estado: estado2, objetivos, afeto, mundo: mundo2, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c2) => s + c2.palavras, 0) };
+    const saida = { universo: U.nome, universoId: U.id, versaoPacote: U.versao, multiverso, canone, aprendizado, criatividade, observabilidade, nucleo, memoria, agentes, coletivos, narrativa, arcosNarrativos: ARC.exportar(), temas: THM ? THM.exportar() : null, preparacoesNaMemoria: PMEM ? PMEM.exportar() : null, paralelos: PAR ? PAR.exportar() : null, dimensoes: DIM.exportar(), leitorInformacional: LI.exportar(), perguntasNarrativas: PN.exportar(), linguagem, critica, rede, metas, capitulos, registro, estado: estado2, objetivos, afeto, mundo: mundo2, narrador, arco, continuidade, personagens: aliases, palavras: capitulos.reduce((s, c2) => s + c2.palavras, 0) };
     const VD = VOC2.ativo ? (x) => adaptarDados(x, VOC2.adaptar) : (x) => x;
     if (VOC2.ativo) {
       for (const k of Object.keys(saida)) if (k !== "capitulos") saida[k] = VD(saida[k]);

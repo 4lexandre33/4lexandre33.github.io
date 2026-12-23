@@ -152,6 +152,7 @@
    "usadaPor": [
     "engine/src/atributos.js",
     "engine/src/entidades.js",
+    "engine/src/ficha.js",
     "engine/src/index.js",
     "engine/src/mundo.js",
     "engine/src/obra.js",

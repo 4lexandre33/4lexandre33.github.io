@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-23T11:42:01.103Z",
+ "gerado": "2026-12-23T15:08:52.024Z",
  "estados": [
   "pendente",
   "pronta",
@@ -6144,8 +6144,19 @@
    "estimativaComplexidade": 10
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/coletivos.test.js › coletivos decidindo na geração",
+     "data": "2026-12-23"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "P18-H",
    "fase": "P18",
    "titulo": "Agentes coletivos motivados na geração",
@@ -19248,8 +19259,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/coletivos.test.js › coletivos decidindo na geração",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "P18-H-01",
    "fase": "P18",
    "titulo": "coletivos decidindo na geração",
@@ -19286,8 +19303,14 @@
    "estimativaComplexidade": 4
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "P18-H-02",
    "fase": "P18",
    "titulo": "motivos coletivos e conflito membro × grupo",

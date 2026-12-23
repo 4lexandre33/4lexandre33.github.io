@@ -690,6 +690,14 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.22 · Motivos do grupo e membro contra o grupo (especificação mestra v6, incremento 122)
+
+- Cada grupo tem missão, interesse e ideologia (os valores que preza). Quem perde uma votação cumpre a decisão, a não ser que o motivo dele (o quanto a decisão lhe custa e o quanto fere o que ele preza) seja mais forte que o que o prende ao grupo (lealdade, dever, medo do líder). Nesse caso ele forma uma facção dentro do grupo, com a decisão como causa. O texto não muda.
+
+## v5.21 · Grupos que decidem (especificação mestra v6, incremento 121)
+
+- As facções do universo (clã, escola, seita) agora são grupos que decidem a cada capítulo pela própria regra (líder, voto ou conselho). Cada membro vota comparando a proposta com deixar as coisas como estão. Cada decisão fica registrada com votos e causa. A decisão aceita vira um objetivo do líder, que age por dever para com o grupo. **O texto muda**: o A/B melhorou a naturalidade nos dois conjuntos de sementes, sem piorar nada.
+
 ## v5.20 · Nenhuma ação forçada sem motivo (especificação mestra v6, incremento 120)
 
 - O autor pode pedir acontecimentos (`opcoes.pedidos`), mas cada um só acontece se quem faz tem motivo: uma fonte deliberada forte, um objetivo ou o papel na trama. Sem motivo, uma cena de preparação dá o motivo antes, ou o pedido espera e é abandonado no prazo. Nunca é forçado. A mentira que a trama pede passa pelo mesmo crivo. A contagem de ações forçadas é medida e fica em zero. O texto padrão não muda.

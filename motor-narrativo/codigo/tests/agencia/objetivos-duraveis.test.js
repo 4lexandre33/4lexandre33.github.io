@@ -48,7 +48,7 @@ describe('objetivos duráveis', () => {
 // v5.4 · P18-C-02 (seção 146): reavaliação contínua com compromisso e custo de abandono
 describe('reavaliação contínua', () => {
   it('reavaliação contínua com compromisso e custo de abandono', { timeout: 900000 }, () => {
-    const run = (exp = {}, semente = 'r2', universo = 'ilhas-de-sal') => M.escreverObra({ capitulos: 24, semente, universo, palavras: 1500, experimento: exp }).agentes.reavaliacoes;
+    const run = (exp = {}, semente = 'r2', universo = 'ilhas-de-sal') => M.escreverObra({ capitulos: 24, semente, universo, palavras: 1500, experimento: { coletivosNaTrama: false, ...exp } }).agentes.reavaliacoes;
     // reavalia a cada acontecimento relevante (relação que mudou de verdade, objetivo que terminou, ferimento, algo transformador)
     // padrão: reavalia e registra, decide pelo compromisso; com custoDeAbandono (experimento, A/B neutro), o custo entra na decisão
     const r = run({ custoDeAbandono: true }); expect(r.total).toBeGreaterThan(5); expect(r.custoNaDecisao).toBe(true); expect(r.trocas + r.mantidas).toBe(r.total);

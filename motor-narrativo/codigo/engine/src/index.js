@@ -762,6 +762,7 @@ export { criarGrafoCausal, criarCascata, TIPOS_LIGACAO, DIMENSOES as DIMENSOES_C
 export { resumirEventos, resumirCapitulo, consolidar, consolidarObra } from './consolidacao.js';
 export { criarMemoriaDoLeitor, unidadesDaFrase, analisarLeitor } from './memoria-leitor.js';
 export { decidirColetivo, organizacao, apoioDaFaccao, PESO_POSTO, ACOES_COLETIVAS } from './coletivos.js';
+export { REGRA_DO_TIPO, PROPOSTAS_COLETIVAS, criarColetivosNaObra, IDEOLOGIA_DO_TIPO, membroContraGrupo } from './coletivos.js'; // P18-H-01
 export { GATILHOS as GATILHOS_REPLANEJAMENTO, criarExecutorDePlano } from './replanejamento.js';
 export { criarTeoriaDaMente, mentiraDescoberta } from './teoria-mente.js';
 export { criarEmocional, avaliarOCC, MEIAS_VIDAS as MEIAS_VIDAS_EMOCIONAIS } from './emocoes-multitemporais.js';

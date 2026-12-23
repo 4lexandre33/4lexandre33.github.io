@@ -100,11 +100,11 @@ describe('temas e motivos', () => {
 
     // na obra: a detecção vale sempre (sem mudar o texto); a reflexão só no experimento, e uma por arco
     for (const universo of ['jujutsu', 'ilhas-de-sal']) {
-      const o = M.escreverObra({ capitulos: 24, semente: 'r3', universo, palavras: 1500 });
+      const o = M.escreverObra({ experimento: { coletivosNaTrama: false }, capitulos: 24, semente: 'r3', universo, palavras: 1500 });
       expect(o.paralelos.total).toBeGreaterThan(0); expect(o.paralelos.contados).toEqual([]);
       for (const p of o.paralelos.pares) expect(['eco', 'espelho', 'contraste']).toContain(p.tipo);
       expect(o.capitulos.flatMap((c) => c.frases || []).some((f) => /^paralelo/.test(f.fonte || ''))).toBe(false);
-      const x = M.escreverObra({ capitulos: 24, semente: 'r3', universo, palavras: 1500, experimento: { reflexaoParalelos: true } });
+      const x = M.escreverObra({ capitulos: 24, semente: 'r3', universo, palavras: 1500, experimento: { coletivosNaTrama: false, reflexaoParalelos: true } });
       const fr = x.capitulos.flatMap((c) => (c.frases || []).filter((f) => /^paralelo entre arcos/.test(f.fonte || '')));
       expect(fr.length).toBe(x.paralelos.contados.length); expect(fr.length).toBeGreaterThan(0);
       const ids = x.paralelos.contados.flatMap((c) => [c.a, c.b]); expect(new Set(ids).size).toBe(ids.length);

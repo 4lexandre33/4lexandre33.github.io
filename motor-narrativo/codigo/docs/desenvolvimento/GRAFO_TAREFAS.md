@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.20.0
+- **Versão do motor:** 5.22.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-23T11:42:01.103Z
+- **Grafo gerado em:** 2026-12-23T15:08:52.024Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 293 de 417
-- **Requisitos:** 206, satisfeitos 147 (71,4%)
-- **Por estado:** concluida 293 · pendente 123 · implementada 1
+- **Concluídas:** 296 de 417
+- **Requisitos:** 206, satisfeitos 148 (71,8%)
+- **Por estado:** concluida 296 · pendente 120 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -44,11 +44,10 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 5 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 31 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 34 |
 
 ## Próximas tarefas prontas
 
-- [ ] `P18-H-01` (P0) coletivos decidindo na geração
 - [ ] `P18-I-02` (P0) ficha de agente em JSON com esquema e arquétipos
 - [ ] `P18-K-01` (P0) conflito nasce de objetivos incompatíveis, com apostas ditas antes
 - [ ] `P18-K-05` (P0) arco interno para qualquer universo
@@ -12787,7 +12786,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 31 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 34 de 51 tarefas concluídas.
 
 ### [x] P18-A · Fontes motivacionais e critérios de avaliação
 
@@ -13732,9 +13731,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P18-H · Agentes coletivos motivados na geração
+### [x] P18-H · Agentes coletivos motivados na geração
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-H`
 - **Tipo:** macrotarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13745,27 +13744,29 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 7
 - **Seções da especificação mestra:** 151
 - **Descrição:** Agentes coletivos motivados na geração — requisitos: AGENTES COLETIVOS MOTIVADOS
-- **Dependências:** `P18-D` (concluída), `P05-G` (concluída), `P18-H-01` (pendente), `P18-H-02` (pendente)
+- **Dependências:** `P18-D` (concluída), `P05-G` (concluída), `P18-H-01` (concluída), `P18-H-02` (concluída)
 - **Subtarefas:** `P18-H-01`, `P18-H-02`
 - **Requisitos:** `REQ-SEC-151`
 - **Arquivos afetados:** `engine/src/coletivos.js`, `engine/src/agentes.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/coletivos.test.js › coletivos decidindo na geração`
-  - [ ] `tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo`
+  - [x] `tests/agencia/coletivos.test.js › coletivos decidindo na geração`
+  - [x] `tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/coletivos.test.js › coletivos decidindo na geração` (2026-12-23)
+  - [x] teste: `tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-H-01 · coletivos decidindo na geração
+#### [x] P18-H-01 · coletivos decidindo na geração
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-H-01`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13781,20 +13782,21 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/coletivos.js`, `engine/src/agentes.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] organizações e facções decidem pela regra (líder, voto, conselho) em cena e fora de cena
-  - [ ] votos e causas registrados; A/B
+  - [x] organizações e facções decidem pela regra (líder, voto, conselho) em cena e fora de cena
+  - [x] votos e causas registrados; A/B
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/coletivos.test.js › coletivos decidindo na geração`
+  - [x] `tests/agencia/coletivos.test.js › coletivos decidindo na geração`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/coletivos.test.js › coletivos decidindo na geração` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-H-02 · motivos coletivos e conflito membro × grupo
+#### [x] P18-H-02 · motivos coletivos e conflito membro × grupo
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-H-02`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13804,21 +13806,22 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Agentes coletivos motivados na geração: motivos coletivos e conflito membro × grupo.
-- **Dependências:** `P18-D` (concluída), `P05-G` (concluída), `P18-H-01` (pendente)
+- **Dependências:** `P18-D` (concluída), `P05-G` (concluída), `P18-H-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-151`
 - **Arquivos afetados:** `engine/src/coletivos.js`, `engine/src/agentes.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] missão, interesse e ideologia do grupo
-  - [ ] membro age contra o grupo só com motivo mais forte
+  - [x] missão, interesse e ideologia do grupo
+  - [x] membro age contra o grupo só com motivo mais forte
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo`
+  - [x] `tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P18-I · Perfil de agente extensível e ficha em JSON
@@ -13953,7 +13956,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 14
 - **Seções da especificação mestra:** 153
 - **Descrição:** Do JSON ao livro, pronto para revisão — requisitos: DO JSON AO LIVRO, PRONTO PARA REVISÃO
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-01` (pendente), `P18-J-02` (pendente), `P18-J-03` (pendente), `P18-J-04` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-01` (pendente), `P18-J-02` (pendente), `P18-J-03` (pendente), `P18-J-04` (pendente)
 - **Subtarefas:** `P18-J-01`, `P18-J-02`, `P18-J-03`, `P18-J-04`
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -13985,7 +13988,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Do JSON ao livro, pronto para revisão: premissa e fichas em JSON geram obra completa em outro gênero.
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14014,7 +14017,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Do JSON ao livro, pronto para revisão: exportação anotada para pós-edição com IA.
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14043,7 +14046,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Do JSON ao livro, pronto para revisão: benchmark de agência.
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14072,7 +14075,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Do JSON ao livro, pronto para revisão: verificação de fidelidade da pós-edição por IA.
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (pendente), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14657,8 +14660,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P18-F` ✓
 - [x] **REQ-SEC-150** (seção 150) O NARRADOR COMO DIRETOR DRAMÁTICO — obrigatório
   - tarefas: `P18-G` ✓
-- [ ] **REQ-SEC-151** (seção 151) AGENTES COLETIVOS MOTIVADOS — obrigatório
-  - tarefas: `P18-H` (pendente)
+- [x] **REQ-SEC-151** (seção 151) AGENTES COLETIVOS MOTIVADOS — obrigatório
+  - tarefas: `P18-H` ✓
 - [ ] **REQ-SEC-152** (seção 152) PERFIL DE AGENTE EXTENSÍVEL — obrigatório
   - tarefas: `P18-I` (pendente)
 - [ ] **REQ-SEC-153** (seção 153) DO JSON AO LIVRO, PRONTO PARA REVISÃO — obrigatório
@@ -16940,6 +16943,10 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P18-G-01` — teste: `tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor`
 - [x] `P18-G-02` — teste: `tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação`
 - [x] `P18-G-03` — teste: `tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo`
+- [x] `P18-H` — teste: `tests/agencia/coletivos.test.js › coletivos decidindo na geração`
+- [x] `P18-H` — teste: `tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo`
+- [x] `P18-H-01` — teste: `tests/agencia/coletivos.test.js › coletivos decidindo na geração`
+- [x] `P18-H-02` — teste: `tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 
@@ -16997,4 +17004,6 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 157. **O narrador decide pelo mesmo deliberador, com prioridade e urgência, e a coerência é ordem, não peso** (P18-G-01): o diretor dramático não tem um caminho de decisão próprio. Usa o deliberador único com critérios que são os seus objetivos sobre o leitor. A prioridade dá o peso de base, e o estado do leitor multiplica (urgência), para que a ordem "clareza antes de voz" valha quando nada pede o contrário e ceda quando o leitor precisa de outra coisa. A coerência entra como dever absoluto. Quando nenhuma opção é coerente, o diretor recusa todas em vez de escolher a menos ruim, porque a seção 150 diz que essas restrições nunca são quebradas.
 158. **A função de cada frase continua vindo do plano da cena; o diretor explica e pede, e não corta** (P18-G-02): as frases nascem dos beats da cena, e cada uma já tem função por isso. O diretor delibera no fim do capítulo: explica a distribuição pelos objetivos e decide o que o próximo capítulo pede. Cortar frases para obedecer ao pedido (experimento `diretorNasFuncoes`) piorou o texto no A/B, porque tira conteúdo. Por isso o pedido ainda não age no padrão. O lugar certo para ele agir é o planejamento dos beats, pedindo mais de uma função antes de escrever. O único sorteio que havia (o peso do autor) virou cota por conta, sem acaso.
 159. **O autor pede; o personagem é que decide se faz** (P18-G-03): um acontecimento pedido pelo autor ou pela trama vira um pedido avaliado pelo motivo de quem faz. Sem motivo, há três saídas: uma cena que dá o motivo antes (preparação), esperar o motivo aparecer, ou desistir no prazo. A saída "fazer mesmo assim" não existe. A contagem de forçadas é verificada depois de cada execução, para que zero seja uma garantia medida e não uma promessa. A preparação usa o mesmo caminho da persuasão (uma fonte acesa com gatilho), e o motivo dito na frase é o que o agente tem.
+160. **O coletivo decide; quem age é o líder, por dever** (P18-H-01): a decisão de um grupo não vira uma ação sem dono. Ela vira um objetivo do líder, com a fonte "dever" e o grupo nomeado, e daí segue o caminho de qualquer objetivo: escolha, plano e passo, com o "por quê" chegando ao grupo. Cada membro vota comparando a proposta com deixar como está, pela própria avaliação. A versão em que todos votavam sim por terem nota acima de um limiar não melhorou nada no A/B. Com decisões mistas, a naturalidade melhorou nos dois conjuntos de sementes, e por isso virou o padrão.
+161. **Discordar não é desobedecer** (P18-H-02): votar contra é diferente de agir contra. Quem perde a votação cumpre, a não ser que o motivo dele (o quanto a decisão lhe custa e o quanto ela fere o que ele preza) supere o que o prende ao grupo (lealdade, dever, medo do líder). Agir contra vira um acontecimento do núcleo (uma facção dentro do grupo), com a decisão como causa. Assim a facção que um dia pode derrubar o líder (v4.36) nasce de um motivo registrado, e não de um sorteio.
 
