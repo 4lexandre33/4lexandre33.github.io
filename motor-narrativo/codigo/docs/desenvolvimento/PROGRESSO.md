@@ -2,6 +2,40 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 129 · 2026-12-23 · v5.29.0 · P08-D-01 (o narrador limitado não diz o que o focalizador não sabe) e P08-E-01 (o plano de revelação decide)
+
+### P08-D-01 · primeira pessoa e terceira limitada
+
+- **Antes:** a focalização limitada barrava a emoção nomeada, a sensação de corpo e o pensamento de quem não é o focalizador. Não havia primeira pessoa, nem regra para um fato que o focalizador não conhece.
+- **O que foi feito em `focalizacao.js`:**
+  - `criarFocalizacao({ narrador, sabe })` aceita três narradores: `onisciente`, `limitado` e `primeira`.
+  - **Fato desconhecido:** com `sabe(focalizador, fato)`, uma frase que revela (`meta.revela`) um fato que o focalizador não sabe é barrada nos dois modos limitados, mesmo numa cena paralela.
+  - **Primeira pessoa:** também barra a cena paralela, que ele não presenciou, a não ser a relatada (`meta.relatada`: contaram a ele).
+  - **Registro:** as barreiras são contadas por motivo (`desconhecido`, `ausente`).
+- **Teste:** `tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito`.
+
+### P08-E-01 · o controle do que o leitor sabe decide revelações
+
+- **Antes:** o mistério já recusava a revelação antes das pistas (v4.82), e os segredos do texto eram barrados por trecho (EPIST-REVELACAO-PRECOCE). Não havia plano de revelação para um segredo qualquer.
+- **O que foi feito:**
+  - **`narrativa.js`:**
+    - **`planejarRevelacao(id, { aPartirDe, condicao, descricao })`:** cria o plano de revelação de um segredo.
+    - **`podeRevelar(id, cap)`:** responde com o motivo. Mistério só depois das pistas suficientes; segredo planejado só a partir do capítulo e da condição; segredo oculto sem plano nunca; o que o leitor já sabe pode ser repetido.
+    - **Contagem:** as recusas ficam em `leitor.revelacoesBarradas`.
+  - **`obra.js`:** toda frase candidata com `meta.revela` passa por `podeRevelar`. Recusada, conta em `PLANO-REVELACAO`. A explicação das falsas pistas do mandante agora declara `revela: 'mandante'`.
+- **Teste:** `tests/integracao/informacao-leitor.test.js › controle do que o leitor sabe decide revelações`. Verifica:
+  - o mistério sem e com pistas;
+  - o plano por capítulo e por condição;
+  - o segredo sem plano;
+  - o já revelado;
+  - na obra de 30 capítulos (m1), as explicações saem no capítulo da revelação ou depois.
+
+### Comum
+
+- **Texto:** idêntico (hashes 7e9a7f316c27, 6e65cb8ef11e; piloto cdfc5529).
+- **Limitação:** a obra ainda não liga `sabe` à focalização, porque o protagonista não tem uma lista explícita de fatos conhecidos que cubra as frases. A regra do fato desconhecido age só onde quem chama dá `sabe`. Ligar isso mudaria o texto e pede A/B.
+- **Suíte:** 587 passaram, mais 2 falhas esperadas.
+
 ## Incremento 128 · 2026-12-23 · v5.28.0 · P11-C-01 (seleção lexicográfica) e P10-B-01 (26 atos de fala)
 
 ### P11-C-01 · restrições antes de preferências

@@ -10,13 +10,19 @@ import { lematizar, conjugar } from './morfologia.js';
 import { exporEstado, escalarRng } from './serializacao.js';
 
 const INTERNOS = new Set(['nomeada', 'corpo']);
-export function criarFocalizacao({ narrador = 'limitado', focalizador = 'G', distancia = 0.4, rnd, nomesFocal = [] }) {
+export function criarFocalizacao({ narrador = 'limitado', focalizador = 'G', distancia = 0.4, rnd, nomesFocal = [], sabe = null }) {
   const stats = { barradas: 0, porModo: {}, pensamentos: { livre: 0, direto: 0, indireto: 0 } };
   // v4.8: fronteira de palavra com letras acentuadas (\b não vê "Tomé" como palavra inteira; o pensamento falava do próprio focalizador)
   const refFocal = new RegExp(`(?<![\\p{L}])(${['ele', 'ela', 'dele', 'dela', 'nele', 'nela', 'lhe', ...nomesFocal].join('|')})(?![\\p{L}])`, 'iu');
   /** A frase respeita o ponto de vista? */
+  const barrar = (modo) => { stats.barradas++; stats.porModo[modo] = (stats.porModo[modo] || 0) + 1; return false; };
   function pode(meta) {
-    if (narrador !== 'limitado' || meta.paralela || !meta.quem || meta.quem === focalizador) return true;
+    /* v5.29 · P08-D-01: na terceira limitada e na primeira pessoa, nada revela o que o focalizador não sabe (com `sabe`);
+       na primeira pessoa, também não se narra o que ele não presenciou, a não ser que lhe tenham contado (relatada). */
+    const limitado = narrador === 'limitado' || narrador === 'primeira';
+    if (limitado && sabe && meta.revela != null && [].concat(meta.revela).some((f) => !sabe(focalizador, f))) return barrar('desconhecido');
+    if (narrador === 'primeira' && meta.paralela && !meta.relatada) return barrar('ausente');
+    if (!limitado || meta.paralela || !meta.quem || meta.quem === focalizador) return true;
     if (meta.tipo === 'emocao' && INTERNOS.has(meta.modo)) { stats.barradas++; stats.porModo[meta.modo] = (stats.porModo[meta.modo] || 0) + 1; return false; }
     if ((meta.tipo === 'interior' || meta.tipo === 'pensamento') && !meta.mostrada) { stats.barradas++; stats.porModo.pensamento = (stats.porModo.pensamento || 0) + 1; return false; }
     return true;

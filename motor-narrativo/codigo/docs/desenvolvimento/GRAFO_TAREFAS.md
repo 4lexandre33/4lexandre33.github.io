@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.28.0
+- **Versão do motor:** 5.29.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-23T20:26:56.851Z
+- **Grafo gerado em:** 2026-12-23T21:08:33.495Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 305 de 417
+- **Concluídas:** 307 de 417
 - **Requisitos:** 206, satisfeitos 149 (72,3%)
-- **Por estado:** concluida 305 · pendente 111 · implementada 1
+- **Por estado:** concluida 307 · pendente 109 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -34,7 +34,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P05](#fase-p05) | AGENTES, PSICOLOGIA E SOCIEDADES | 37 | 37 |
 | [x] | [P06](#fase-p06) | PLANEJAMENTO NARRATIVO EMERGENTE | 20 | 20 |
 | [x] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 22 |
-| [ ] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 11 |
+| [ ] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 13 |
 | [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 3 |
 | [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 4 |
 | [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 6 |
@@ -50,8 +50,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 - [ ] `P18-K-01` (P0) conflito nasce de objetivos incompatíveis, com apostas ditas antes
 - [ ] `P18-K-05` (P0) arco interno para qualquer universo
-- [ ] `P08-D-01` (P1) primeira pessoa e terceira limitada restringem o que é dito
-- [ ] `P08-E-01` (P1) controle do que o leitor sabe decide revelações
+- [ ] `P08-D-02` (P1) narrador não confiável com distância controlada
 - [ ] `P11-C-02` (P1) fronteira de Pareto entre candidatos válidos
 - [ ] `P13-B-01` (P1) pastas generos/, premissas/, sistemas/ e estilos/
 - [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
@@ -8608,7 +8607,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P08
 
-**NARRADOR, DISCURSO E DRAMATIZAÇÃO** — 11 de 16 tarefas concluídas.
+**NARRADOR, DISCURSO E DRAMATIZAÇÃO** — 13 de 16 tarefas concluídas.
 
 ### [x] P08-A · Separação fábula × discurso
 
@@ -8966,7 +8965,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 6
 - **Seções da especificação mestra:** 80
 - **Descrição:** Focalização real (1ª pessoa, não confiável…) — requisitos: FOCALIZAÇÃO REAL
-- **Dependências:** `P04-D` (concluída), `P08-B` (concluída), `P08-D-01` (pendente), `P08-D-02` (pendente)
+- **Dependências:** `P04-D` (concluída), `P08-B` (concluída), `P08-D-01` (concluída), `P08-D-02` (pendente)
 - **Subtarefas:** `P08-D-01`, `P08-D-02`
 - **Requisitos:** `REQ-SEC-080`
 - **Arquivos afetados:** `engine/src/focalizacao.js`
@@ -8984,9 +8983,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P08-D-01 · primeira pessoa e terceira limitada restringem o que é dito
+#### [x] P08-D-01 · primeira pessoa e terceira limitada restringem o que é dito
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P08-D-01`
 - **Tipo:** subtarefa
 - **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
@@ -9002,14 +9001,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/focalizacao.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] narrador limitado não revela o que o focalizador não sabe
+  - [x] narrador limitado não revela o que o focalizador não sabe
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito`
+  - [x] `tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [ ] P08-D-02 · narrador não confiável com distância controlada
@@ -9024,7 +9024,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Focalização real (1ª pessoa, não confiável…): narrador não confiável com distância controlada.
-- **Dependências:** `P04-D` (concluída), `P08-B` (concluída), `P08-D-01` (pendente)
+- **Dependências:** `P04-D` (concluída), `P08-B` (concluída), `P08-D-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-080`
 - **Arquivos afetados:** `engine/src/focalizacao.js`
@@ -9053,7 +9053,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 79
 - **Descrição:** Informação do leitor — requisitos: CONTROLE DE INFORMAÇÃO DO LEITOR
-- **Dependências:** `P04-E` (concluída), `P08-B` (concluída), `P08-E-01` (pendente)
+- **Dependências:** `P04-E` (concluída), `P08-B` (concluída), `P08-E-01` (concluída)
 - **Subtarefas:** `P08-E-01`
 - **Requisitos:** `REQ-SEC-079`
 - **Arquivos afetados:** `engine/src/narrativa.js`
@@ -9070,9 +9070,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P08-E-01 · controle do que o leitor sabe decide revelações
+#### [x] P08-E-01 · controle do que o leitor sabe decide revelações
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P08-E-01`
 - **Tipo:** subtarefa
 - **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
@@ -9088,14 +9088,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/narrativa.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] segredo só é narrado quando o plano de revelação permite
+  - [x] segredo só é narrado quando o plano de revelação permite
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/informacao-leitor.test.js › controle do que o leitor sabe decide revelações`
+  - [x] `tests/integracao/informacao-leitor.test.js › controle do que o leitor sabe decide revelações`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/informacao-leitor.test.js › controle do que o leitor sabe decide revelações` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 
@@ -16938,6 +16939,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 
 ### 2026-12-23
 
+- [x] `P08-D-01` — teste: `tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito`
+- [x] `P08-E-01` — teste: `tests/integracao/informacao-leitor.test.js › controle do que o leitor sabe decide revelações`
 - [x] `P10-B-01` — teste: `tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos`
 - [x] `P11-C-01` — teste: `tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências`
 - [x] `P15-B-01` — teste: `tests/propriedades/matematica.test.js › auditoria de todas as fórmulas listadas na seção 121`

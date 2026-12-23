@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-23T20:26:56.851Z",
+ "gerado": "2026-12-23T21:08:33.495Z",
  "estados": [
   "pendente",
   "pronta",
@@ -15050,8 +15050,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "P08-D-01",
    "fase": "P08",
    "titulo": "primeira pessoa e terceira limitada restringem o que é dito",
@@ -15123,8 +15129,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/informacao-leitor.test.js › controle do que o leitor sabe decide revelações",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "P08-E-01",
    "fase": "P08",
    "titulo": "controle do que o leitor sabe decide revelações",

@@ -3871,7 +3871,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.28.0";
+  var VERSAO = "5.29.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -22431,6 +22431,32 @@ N11.extincao 0.5: sumir desaparecer
       hipotese(m, cap6);
     }
     const pistasSuficientes = (m, cap6) => m.pistasVerdadeiras.length > 0 && m.pistasVerdadeiras.every((p) => p.narrada && p.narrada <= cap6);
+    const planosRevelacao = /* @__PURE__ */ new Map();
+    let revelacoesBarradas = 0;
+    function planejarRevelacao(id, { aPartirDe = null, condicao = null, descricao = null } = {}) {
+      planosRevelacao.set(id, { aPartirDe, condicao, descricao });
+      leitor.ocultados.add(id);
+    }
+    function podeRevelar(id, cap6) {
+      const nao = (motivo) => {
+        revelacoesBarradas++;
+        return { pode: false, motivo };
+      };
+      const m = misterios.find((x) => x.id === id);
+      if (m?.revelacaoFinal || leitor.revelacoes.some((r) => r.misterio === id)) return { pode: true, motivo: "o leitor já sabe" };
+      if (m) {
+        const f = m.pistasVerdadeiras.filter((p) => !p.narrada || p.narrada > cap6).length;
+        return f ? nao(`faltam ${f} pistas verdadeiras`) : { pode: true, motivo: "pistas suficientes" };
+      }
+      const pl = planosRevelacao.get(id);
+      if (pl) {
+        if (pl.aPartirDe != null && cap6 < pl.aPartirDe) return nao(`o plano revela a partir do capítulo ${pl.aPartirDe}`);
+        if (pl.condicao && !pl.condicao(cap6)) return nao(`condição do plano ainda não cumprida: ${pl.descricao || "condição"}`);
+        return { pode: true, motivo: "o plano permite" };
+      }
+      if (leitor.ocultados.has(id)) return nao("segredo oculto sem plano de revelação");
+      return { pode: true, motivo: "não é segredo" };
+    }
     function revelar(mId, revelado, cap6) {
       const m = misterios.find((x) => x.id === mId);
       if (!m || m.revelacaoFinal) return null;
@@ -22536,12 +22562,14 @@ N11.extincao 0.5: sumir desaparecer
           lista: ps.slice(-25).map(({ recuperacao, ...p }) => p)
         },
         misterios: misterios.map(({ implica, condicao, ...m }) => m),
-        leitor: { apresentados: leitor.apresentados.size, sugeridos: leitor.sugeridos.length, ocultados: [...leitor.ocultados], pistas: leitor.pistas.length, expectativas: leitor.expectativas.size, perguntasAbertas: [...leitor.perguntas], revelacoes: leitor.revelacoes, contextualizados: leitor.contextualizados },
+        leitor: { revelacoesBarradas, apresentados: leitor.apresentados.size, sugeridos: leitor.sugeridos.length, ocultados: [...leitor.ocultados], pistas: leitor.pistas.length, expectativas: leitor.expectativas.size, perguntasAbertas: [...leitor.perguntas], revelacoes: leitor.revelacoes, contextualizados: leitor.contextualizados },
         demandas: demandas.slice(-20)
       };
     }
-    return exporEstado({ compactar, FABRICAS, medir, viesArco, uniformidade, planejarCapitulo, replanejar, demandar, demandas, abrirContrato, fecharContrato, preparar: preparar2, pagar, revisarPreparacoes, devidas, preps, proximoFechamento, fechamentoNarrado, encerrarPreparacoes, criarMisterio, pista, evidencia, revelar, linhaDeHipotese, misterios, leitor, lerFrase, precisaContexto, exportar, ritmo, planos, contratos, controle: CTL }, { ritmo, planos, replanejamentos, contratos, preps, misterios, leitor, demandas, CF, RT, CTL, RES: RES2, fechamentos }, { prepSeq: [() => prepSeq, (x) => {
+    return exporEstado({ planejarRevelacao, podeRevelar, compactar, FABRICAS, medir, viesArco, uniformidade, planejarCapitulo, replanejar, demandar, demandas, abrirContrato, fecharContrato, preparar: preparar2, pagar, revisarPreparacoes, devidas, preps, proximoFechamento, fechamentoNarrado, encerrarPreparacoes, criarMisterio, pista, evidencia, revelar, linhaDeHipotese, misterios, leitor, lerFrase, precisaContexto, exportar, ritmo, planos, contratos, controle: CTL }, { ritmo, planos, replanejamentos, contratos, preps, misterios, leitor, demandas, CF, RT, CTL, RES: RES2, fechamentos }, { prepSeq: [() => prepSeq, (x) => {
       prepSeq = x;
+    }], revelacoesBarradas: [() => revelacoesBarradas, (x) => {
+      revelacoesBarradas = x;
     }] });
   }
 
@@ -23372,11 +23400,19 @@ N11.extincao 0.5: sumir desaparecer
     criarFocalizacao: () => criarFocalizacao
   });
   var INTERNOS = /* @__PURE__ */ new Set(["nomeada", "corpo"]);
-  function criarFocalizacao({ narrador = "limitado", focalizador = "G", distancia: distancia2 = 0.4, rnd, nomesFocal = [] }) {
+  function criarFocalizacao({ narrador = "limitado", focalizador = "G", distancia: distancia2 = 0.4, rnd, nomesFocal = [], sabe: sabe2 = null }) {
     const stats = { barradas: 0, porModo: {}, pensamentos: { livre: 0, direto: 0, indireto: 0 } };
     const refFocal = new RegExp(`(?<![\\p{L}])(${["ele", "ela", "dele", "dela", "nele", "nela", "lhe", ...nomesFocal].join("|")})(?![\\p{L}])`, "iu");
+    const barrar = (modo) => {
+      stats.barradas++;
+      stats.porModo[modo] = (stats.porModo[modo] || 0) + 1;
+      return false;
+    };
     function pode2(meta) {
-      if (narrador !== "limitado" || meta.paralela || !meta.quem || meta.quem === focalizador) return true;
+      const limitado = narrador === "limitado" || narrador === "primeira";
+      if (limitado && sabe2 && meta.revela != null && [].concat(meta.revela).some((f) => !sabe2(focalizador, f))) return barrar("desconhecido");
+      if (narrador === "primeira" && meta.paralela && !meta.relatada) return barrar("ausente");
+      if (!limitado || meta.paralela || !meta.quem || meta.quem === focalizador) return true;
       if (meta.tipo === "emocao" && INTERNOS.has(meta.modo)) {
         stats.barradas++;
         stats.porModo[meta.modo] = (stats.porModo[meta.modo] || 0) + 1;
@@ -28850,7 +28886,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.28.0";
+  var VERSAO_CHECKPOINT = "5.29.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -29376,7 +29412,7 @@ estudar de perto||peq fixo
         const sinais = varios ? "os sinais que pareciam apontar para " : "o sinal que parecia apontar para ";
         const formas2 = [`agora as outras peças também se encaixavam: ${ex.explicacao}; ${sinais}${P4[ex.suspeito].nome} nunca ${varios ? "tiveram" : "teve"} a ver com ${mr.pergunta}.`, `${sinais}${P4[ex.suspeito].nome} se explicava${varios ? "m" : ""} agora: ${ex.explicacao}, e nada daquilo tinha a ver com ${mr.pergunta}.`];
         const primeira = escolher3(formas2, "explicaFalsa");
-        for (const f of [primeira, ...formas2.filter((x) => x !== primeira)]) if (frase(mai2(f), { tipo: "interior", quem: "G", funcao: "explicar", central: true, fonte: "mistério: falsa pista explicada" }, "medio")) {
+        for (const f of [primeira, ...formas2.filter((x) => x !== primeira)]) if (frase(mai2(f), { tipo: "interior", quem: "G", funcao: "explicar", central: true, fonte: "mistério: falsa pista explicada", revela: "mandante" }, "medio")) {
           ex.narrada = cap6;
           ex.textoNarrado = mai2(f);
           break;
@@ -30496,6 +30532,10 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         if (!EXP.semCritica && !meta2.central && meta2.tipo !== "nucleo") {
           if (meta2.quem && P4[meta2.quem]?.vivo === false && ["acao", "fala"].includes(meta2.tipo) && !meta2.paralela) {
             CRIT.barradas["CANON-MORTO"] = (CRIT.barradas["CANON-MORTO"] || 0) + 1;
+            return false;
+          }
+          if (meta2.revela != null && [].concat(meta2.revela).some((id) => !NI.podeRevelar(id, c2 + 1).pode)) {
+            CRIT.barradas["PLANO-REVELACAO"] = (CRIT.barradas["PLANO-REVELACAO"] || 0) + 1;
             return false;
           }
           if (meta2.tipo !== "fala" && SEGREDOS2.some((sg) => !sg.revelado() && t3.includes(sg.texto))) {

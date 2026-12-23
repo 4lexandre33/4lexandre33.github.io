@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-23T20:25:51.319Z",
+ "gerado": "2026-12-23T21:07:32.003Z",
  "totais": {
-  "modulos": 128,
-  "linhas": 26762,
-  "kb": 2406,
-  "obraKB": 302.5,
+  "modulos": 129,
+  "linhas": 26855,
+  "kb": 2418,
+  "obraKB": 302.7,
   "naGeracao": 80,
   "foraDaGeracao": [
    "analiseobra.js",
@@ -43,6 +43,7 @@
    "memoria-leitor.js",
    "mente-motivacional.js",
    "observabilidade.js",
+   "operadores-criativos.js",
    "perfis-piloto.js",
    "personagens.js",
    "planejador.js",
@@ -584,7 +585,8 @@
    "importadoPor": [
     "estaticos.js",
     "index.js",
-    "obra.js"
+    "obra.js",
+    "operadores-criativos.js"
    ],
    "responsabilidade": "Motor narrativo — v4.0 · Criatividade combinatória e conteúdo novo (Fase 8, seções 55 e 56).",
    "mencoesTeste": 4,
@@ -1055,8 +1057,8 @@
    "exposto": true
   },
   "focalizacao.js": {
-   "linhas": 41,
-   "kb": 3.6,
+   "linhas": 47,
+   "kb": 4.2,
    "exportacoes": 1,
    "imports": [
     "morfologia.js",
@@ -1635,8 +1637,8 @@
    "exposto": true
   },
   "narrativa.js": {
-   "linhas": 460,
-   "kb": 43.9,
+   "linhas": 474,
+   "kb": 45.5,
    "exportacoes": 12,
    "imports": [
     "serializacao.js"
@@ -1694,8 +1696,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 2094,
-   "kb": 302.5,
+   "linhas": 2095,
+   "kb": 302.7,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1810,6 +1812,19 @@
    "mencoesTeste": 2,
    "naGeracao": true,
    "exposto": true
+  },
+  "operadores-criativos.js": {
+   "linhas": 72,
+   "kb": 9.3,
+   "exportacoes": 3,
+   "imports": [
+    "criatividade.js"
+   ],
+   "importadoPor": [],
+   "responsabilidade": "Motor narrativo — v5.30 · P12-B-01: os 15 operadores criativos da seção 105, sobre estruturas semânticas.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": false
   },
   "orcamentos.js": {
    "linhas": 63,

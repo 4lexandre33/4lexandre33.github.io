@@ -397,6 +397,20 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ri
    * Revelação. v4.82 · P07-E-02: recusada (e registrada) enquanto faltar pista verdadeira — ninguém revela cedo. Revelada,
    * devolve as explicações das falsas pistas (uma por inocente que pareceu culpado), para o texto contar.
    */
+  /** v5.29 · P08-E-01: plano de revelação de um segredo: a partir de um capítulo e/ou quando uma condição se cumpre. */
+  const planosRevelacao = new Map(); let revelacoesBarradas = 0;
+  function planejarRevelacao(id, { aPartirDe = null, condicao = null, descricao = null } = {}) { planosRevelacao.set(id, { aPartirDe, condicao, descricao }); leitor.ocultados.add(id); }
+  /** O texto pode revelar `id` neste capítulo? Mistério: só depois das pistas suficientes; segredo: só pelo plano. */
+  function podeRevelar(id, cap) {
+    const nao = (motivo) => { revelacoesBarradas++; return { pode: false, motivo }; };
+    const m = misterios.find((x) => x.id === id);
+    if (m?.revelacaoFinal || leitor.revelacoes.some((r) => r.misterio === id)) return { pode: true, motivo: 'o leitor já sabe' };
+    if (m) { const f = m.pistasVerdadeiras.filter((p) => !p.narrada || p.narrada > cap).length; return f ? nao(`faltam ${f} pistas verdadeiras`) : { pode: true, motivo: 'pistas suficientes' }; }
+    const pl = planosRevelacao.get(id);
+    if (pl) { if (pl.aPartirDe != null && cap < pl.aPartirDe) return nao(`o plano revela a partir do capítulo ${pl.aPartirDe}`); if (pl.condicao && !pl.condicao(cap)) return nao(`condição do plano ainda não cumprida: ${pl.descricao || 'condição'}`); return { pode: true, motivo: 'o plano permite' }; }
+    if (leitor.ocultados.has(id)) return nao('segredo oculto sem plano de revelação');
+    return { pode: true, motivo: 'não é segredo' };
+  }
   function revelar(mId, revelado, cap) {
     const m = misterios.find((x) => x.id === mId); if (!m || m.revelacaoFinal) return null;
     const faltam = m.pistasVerdadeiras.filter((p) => !p.narrada || p.narrada > cap).length;
@@ -450,10 +464,10 @@ export function criarNarrativa({ nCap, rnd, genero = 'realista', largura = 6, ri
       contratos: { total: CF.total + cs.length, cumpridos: CF.cumpridos + cs.filter((c) => c.cumprido).length, mortas: CF.mortas + cs.filter((c) => c.morta).length, porTransformacao: cs.flatMap((c) => c.transformacaoRealizada || []).reduce((m, x) => ((m[x] = (m[x] || 0) + 1), m), { ...CF.porTransformacao }), ultimos: cs.slice(-6) },
       preparacoes: { total: ps.length, porEstado, resolucoes: { ...RES, porTipo: { ...RES.porTipo }, recentes: RES.recentes.slice(-20) }, fechamentosPendentes: fechamentos.length, abandonadas: ps.filter((p) => p.estado === 'abandonada' || p.fechamento).map((p) => ({ id: p.id, tipo: p.tipo, descricao: p.descricao, janela: p.janela, estado: p.estado, narrado: p.fechamento?.narrado ?? null })), /* v4.86: as que fecharam sem pagamento */ lista: ps.slice(-25).map(({ recuperacao, ...p }) => p) },
       misterios: misterios.map(({ implica, condicao, ...m }) => m),
-      leitor: { apresentados: leitor.apresentados.size, sugeridos: leitor.sugeridos.length, ocultados: [...leitor.ocultados], pistas: leitor.pistas.length, expectativas: leitor.expectativas.size, perguntasAbertas: [...leitor.perguntas], revelacoes: leitor.revelacoes, contextualizados: leitor.contextualizados },
+      leitor: { revelacoesBarradas, apresentados: leitor.apresentados.size, sugeridos: leitor.sugeridos.length, ocultados: [...leitor.ocultados], pistas: leitor.pistas.length, expectativas: leitor.expectativas.size, perguntasAbertas: [...leitor.perguntas], revelacoes: leitor.revelacoes, contextualizados: leitor.contextualizados },
       demandas: demandas.slice(-20),
     };
   }
 
-  return exporEstado({ compactar, FABRICAS, medir, viesArco, uniformidade, planejarCapitulo, replanejar, demandar, demandas, abrirContrato, fecharContrato, preparar, pagar, revisarPreparacoes, devidas, preps, proximoFechamento, fechamentoNarrado, encerrarPreparacoes, criarMisterio, pista, evidencia, revelar, linhaDeHipotese, misterios, leitor, lerFrase, precisaContexto, exportar, ritmo, planos, contratos, controle: CTL }, { ritmo, planos, replanejamentos, contratos, preps, misterios, leitor, demandas, CF, RT, CTL, RES, fechamentos }, { prepSeq: [() => prepSeq, (x) => { prepSeq = x; }] });
+  return exporEstado({ planejarRevelacao, podeRevelar, compactar, FABRICAS, medir, viesArco, uniformidade, planejarCapitulo, replanejar, demandar, demandas, abrirContrato, fecharContrato, preparar, pagar, revisarPreparacoes, devidas, preps, proximoFechamento, fechamentoNarrado, encerrarPreparacoes, criarMisterio, pista, evidencia, revelar, linhaDeHipotese, misterios, leitor, lerFrase, precisaContexto, exportar, ritmo, planos, contratos, controle: CTL }, { ritmo, planos, replanejamentos, contratos, preps, misterios, leitor, demandas, CF, RT, CTL, RES, fechamentos }, { prepSeq: [() => prepSeq, (x) => { prepSeq = x; }], revelacoesBarradas: [() => revelacoesBarradas, (x) => { revelacoesBarradas = x; }] });
 }

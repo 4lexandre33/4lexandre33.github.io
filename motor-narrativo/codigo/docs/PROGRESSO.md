@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-23 · v5.29.0 · Especificação mestra v6, incremento 129 (quem conta sabe o quê)
+
+Quando a história é contada pelos olhos de um personagem, o motor agora não deixa escapar o que esse personagem não sabe. Contada em primeira pessoa, também não narra o que ele não viu, a não ser que alguém tenha contado a ele. E os segredos ganharam um plano: "só revelar a partir do capítulo 10", ou "só depois do confronto". Uma frase que conta o segredo antes da hora é recusada. As histórias atuais não mudaram.
+
 ## 2026-12-23 · v5.28.0 · Especificação mestra v6, incremento 128 (o certo antes do bonito; o que cada fala faz)
 
 Quando o motor escolhe entre duas versões, a que tem um erro grave (alguém morto voltando a falar, por exemplo) perde sempre, por mais bonita que seja; o estilo só decide entre versões igualmente corretas. Nas obras medidas isso não mudou nenhuma palavra, mas agora é garantido. Além disso, cada tipo de fala tem uma ficha: perguntar, responder, prometer, ameaçar, mentir, revelar, ensinar e os outros 19, cada um com a intenção e o que muda depois dele. A promessa deixa um compromisso, a ameaça deixa medo, a mentira deixa uma crença falsa que uma correção pode trocar.

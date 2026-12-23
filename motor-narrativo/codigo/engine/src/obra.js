@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '5.28.0';
+export const VERSAO_CHECKPOINT = '5.29.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -547,7 +547,7 @@ export function* gerarObra(opcoes = {}) {
       const varios = ex.evidencias > 1; const sinais = varios ? 'os sinais que pareciam apontar para ' : 'o sinal que parecia apontar para ';
       const formas = [`agora as outras peças também se encaixavam: ${ex.explicacao}; ${sinais}${P[ex.suspeito].nome} nunca ${varios ? 'tiveram' : 'teve'} a ver com ${mr.pergunta}.`, `${sinais}${P[ex.suspeito].nome} se explicava${varios ? 'm' : ''} agora: ${ex.explicacao}, e nada daquilo tinha a ver com ${mr.pergunta}.`];
       const primeira = escolher(formas, 'explicaFalsa'); // v4.93: se a forma sorteada repete um trecho recente, tenta a outra
-      for (const f of [primeira, ...formas.filter((x) => x !== primeira)]) if (frase(mai(f), { tipo: 'interior', quem: 'G', funcao: 'explicar', central: true, fonte: 'mistério: falsa pista explicada' }, 'medio')) { ex.narrada = cap; ex.textoNarrado = mai(f); break; }
+      for (const f of [primeira, ...formas.filter((x) => x !== primeira)]) if (frase(mai(f), { tipo: 'interior', quem: 'G', funcao: 'explicar', central: true, fonte: 'mistério: falsa pista explicada', revela: 'mandante' }, 'medio')) { ex.narrada = cap; ex.textoNarrado = mai(f); break; }
     }
     return mr;
   };
@@ -1026,6 +1026,7 @@ export function* gerarObra(opcoes = {}) {
       if (APR) { const r = APR.filtrar(t, meta); if (!r.ok) return rej0('aprendizado'); t = r.texto; }
       if (!EXP.semCritica && !meta.central && meta.tipo !== 'nucleo') { // Fase 7: restrições obrigatórias na geração
         if (meta.quem && P[meta.quem]?.vivo === false && ['acao', 'fala'].includes(meta.tipo) && !meta.paralela) { CRIT.barradas['CANON-MORTO'] = (CRIT.barradas['CANON-MORTO'] || 0) + 1; return false; }
+        if (meta.revela != null && [].concat(meta.revela).some((id) => !NI.podeRevelar(id, c + 1).pode)) { CRIT.barradas['PLANO-REVELACAO'] = (CRIT.barradas['PLANO-REVELACAO'] || 0) + 1; return false; } /* v5.29 · P08-E-01 */
         if (meta.tipo !== 'fala' && SEGREDOS.some((sg) => !sg.revelado() && t.includes(sg.texto))) { CRIT.barradas['EPIST-REVELACAO-PRECOCE'] = (CRIT.barradas['EPIST-REVELACAO-PRECOCE'] || 0) + 1; return false; }
       }
       if (!EXP.semLinguagem) { // Fase 6: ponto de vista, forma do pensamento, conectivo pela relação, correferência, repetição de sentido

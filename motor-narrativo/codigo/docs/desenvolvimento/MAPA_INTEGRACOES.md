@@ -35,7 +35,7 @@ Quem importa quem (gerado do código).
 | contratos.js | nucleo.js | index.js |
 | correferencia.js | — | index.js, index.js |
 | correspondencia.js | — | index.js, obra.js, revisao.js |
-| criatividade.js | matematica.js | estaticos.js, index.js, obra.js |
+| criatividade.js | matematica.js | estaticos.js, index.js, obra.js, operadores-criativos.js |
 | criterios.js | — | agentes.js, atributos.js, coletivos.js, deliberador.js, diretor.js, index.js, obra.js |
 | criticas.js | criticos.js, qualidade.js, morfologia.js, semantica.js, discurso.js, narrativa.js, semantica.js | index.js, obra.js, observabilidade.js, pontuacao.js, revisao.js |
 | criticos.js | prosa.js | criticas.js, estaticos.js, obra.js, qualidade.js |
@@ -95,6 +95,7 @@ Quem importa quem (gerado do código).
 | obra.js | escritor.js, serializacao.js, acoes.js, objetivos.js, estaticos.js, frio.js, universos.js, pacotes.js, enredo-generico.js, piloto.js, aprendizado.js, limites.js, orcamentos.js, memoria.js, criatividade.js, multiverso.js, enredo.js, mundo.js, rede.js, metas.js, criticos.js, teoria-mente.js, diretor.js, intencao-autoral.js, coletivos.js, fontes.js, nucleo.js, memoria.js, agentes.js, narrativa.js, causal.js, consolidacao.js, enredo.js, discurso.js, criterios.js, motivos.js, fontes.js, porques.js, atributos.js, dialogo.js, semantica.js, focalizacao.js, morfologia.js, sintaxe.js, revisao.js, retorica.js, pontuacao.js, criticas.js, dados/calibracao.js, semantica.js, prosa.js, seres.js, tempo.js, arcos.js, correspondencia.js, prosa.js, afeto.js, motivos.js, obstaculos.js, saga.js, arcos-narrativos.js, dimensoes.js, leitor-informacional.js, perguntas-narrativas.js, temas.js, paralelos.js, pragmatica.js, preparacoes-memoria.js, catalogos/index.js | index.js, index.js, index.js, lotes.js |
 | observabilidade.js | criticas.js | index.js |
 | obstaculos.js | serializacao.js | estaticos.js, index.js, obra.js |
+| operadores-criativos.js | criatividade.js | — |
 | orcamentos.js | serializacao.js | index.js, obra.js |
 | pacotes.js | atributos.js, fontes.js, morfologia.js, acoes.js, nucleo.js | index.js, multiverso.js, obra.js, universos.js |
 | paralelos.js | serializacao.js | index.js, obra.js |

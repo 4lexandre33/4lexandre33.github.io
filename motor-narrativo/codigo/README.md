@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.29 · Ponto de vista e plano de revelação (especificação mestra v6, incremento 129)
+
+- O narrador pode ser onisciente, em terceira pessoa limitada ou em primeira pessoa. Nos limitados, uma frase que revela algo que o personagem do ponto de vista não sabe é barrada. Na primeira pessoa, também o que ele não viu, a não ser que alguém tenha contado.
+- Todo segredo pode ter um plano de revelação (a partir de um capítulo, ou quando algo acontecer). Uma frase que revela o segredo antes da hora é recusada. O mistério continua só se revelando depois das pistas. O texto das obras não mudou.
+
 ## v5.28 · Restrições antes de estilo e os 26 atos de fala (especificação mestra v6, incremento 128)
 
 - Na escolha entre versões de uma frase ou de um capítulo, o que tem menos contradições graves vence sempre, e a nota de estilo só desempata. A revisão aceita tirar uma contradição mesmo que a nota caia.
