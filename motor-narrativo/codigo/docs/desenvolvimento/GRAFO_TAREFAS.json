@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-23T22:55:46.703Z",
+ "gerado": "2026-12-23T23:43:21.347Z",
  "estados": [
   "pendente",
   "pronta",
@@ -16994,8 +16994,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/bases.test.js › relações conceituais integradas à recuperação e à desambiguação",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "KB-C-01",
    "fase": "KB",
    "titulo": "relações conceituais integradas à recuperação e à desambiguação",
@@ -17030,8 +17036,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/bases.test.js › bibliotecas de situações, conflitos e dilemas com pré-condições",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "KB-D-01",
    "fase": "KB",
    "titulo": "bibliotecas de situações, conflitos e dilemas com pré-condições",

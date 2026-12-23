@@ -21,9 +21,12 @@ const SO_SIM = { sim: 1, imp: 0, emo: 0, ctx: 0, rec: 0, pend: 0 };
 const palavras = (t) => (String(t || '').toLowerCase().match(/[\p{L}]{3,}/gu) || []);
 
 /** Expansão semântica com profundidade e orçamento: termo → peso (o próprio termo vale 1). */
-export function expandir(texto, { relacoes = relacoesCarregadas() ? relacoesDe : null, profundidade = 2, orcamento = 40 } = {}) {
+export function expandir(texto, { relacoes = relacoesCarregadas() ? relacoesDe : null, profundidade = 2, orcamento = 40, desambiguar: desamb = null } = {}) {
   const pesos = new Map(); for (const w of palavras(texto)) pesos.set(w, 1);
   if (!relacoes) return pesos;
+  /* v5.32 · KB-C-01: com `desambiguar` (kb-conceitos.desambiguar), a palavra polissêmica da consulta só se expande pelo
+     sentido mais geral que as outras palavras da consulta apoiam ("vela" com "pavio" não puxa "pano") */
+  if (desamb) { const ws = [...pesos.keys()]; const rel0 = relacoes; const escolha = new Map(); for (const w of ws) { const r = rel0(w); if ((r?.G || []).length > 1) { const d = desamb(w, ws.filter((x) => x !== w)); if (d && d.ordem[0].pontos > 0) escolha.set(w, d.sentido); } } if (escolha.size) relacoes = (w) => { const r = rel0(w); const k = String(w).toLowerCase(); return r && escolha.has(k) ? { ...r, G: [escolha.get(k)] } : r; }; }
   let fronteira = [...pesos.keys()];
   for (let d = 0; d < profundidade && fronteira.length && pesos.size < orcamento; d++) {
     const prox = [];

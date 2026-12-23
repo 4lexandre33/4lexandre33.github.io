@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.31.0
+- **Versão do motor:** 5.32.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-23T22:55:46.703Z
+- **Grafo gerado em:** 2026-12-23T23:43:21.347Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 311 de 417
+- **Concluídas:** 313 de 417
 - **Requisitos:** 206, satisfeitos 149 (72,3%)
-- **Por estado:** concluida 311 · pendente 105 · implementada 1
+- **Por estado:** concluida 313 · pendente 103 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -25,7 +25,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 | | Fase | Título | Tarefas | Concluídas |
 |---|---|---|---|---|
-| [ ] | [KB](#fase-kb) | — | 10 | 3 |
+| [ ] | [KB](#fase-kb) | — | 10 | 5 |
 | [x] | [P00](#fase-p00) | AUDITORIA INTEGRAL DA VERSÃO 4.0 | 4 | 4 |
 | [x] | [P01](#fase-p01) | CORREÇÃO DE TODAS AS FALHAS CRÍTICAS | 53 | 53 |
 | [x] | [P02](#fase-p02) | ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA | 22 | 22 |
@@ -53,8 +53,6 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - [ ] `P08-D-02` (P1) narrador não confiável com distância controlada
 - [ ] `P11-C-02` (P1) fronteira de Pareto entre candidatos válidos
 - [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
-- [ ] `KB-C-01` (P2) relações conceituais integradas à recuperação e à desambiguação
-- [ ] `KB-D-01` (P2) bibliotecas de situações, conflitos e dilemas com pré-condições
 - [ ] `P09-B-02` (P2) subordinação, coordenação, elipse e voz passiva
 - [ ] `P10-B-02` (P2) pares adjacentes e reparação conversacional
 
@@ -62,7 +60,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase KB
 
-**KB** — 3 de 10 tarefas concluídas.
+**KB** — 5 de 10 tarefas concluídas.
 
 ### [x] KB-A · Auditoria das bases existentes
 
@@ -196,7 +194,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 114
 - **Descrição:** Recursos semânticos — requisitos: RECURSOS EXTERNOS CANDIDATOS
-- **Dependências:** `KB-A` (concluída), `P03-A` (concluída), `KB-C-01` (pendente)
+- **Dependências:** `KB-A` (concluída), `P03-A` (concluída), `KB-C-01` (concluída)
 - **Subtarefas:** `KB-C-01`
 - **Requisitos:** `REQ-SEC-114`
 - **Arquivos afetados:** `lexico/relacoes.txt`
@@ -213,9 +211,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] KB-C-01 · relações conceituais integradas à recuperação e à desambiguação
+#### [x] KB-C-01 · relações conceituais integradas à recuperação e à desambiguação
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `KB-C-01`
 - **Tipo:** subtarefa
 - **Fase:** KB
@@ -231,14 +229,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `lexico/relacoes.txt`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cobertura medida por conceito usado na geração
+  - [x] cobertura medida por conceito usado na geração
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/bases.test.js › relações conceituais integradas à recuperação e à desambiguação`
+  - [x] `tests/integracao/bases.test.js › relações conceituais integradas à recuperação e à desambiguação`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/bases.test.js › relações conceituais integradas à recuperação e à desambiguação` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] KB-D · Bibliotecas narratológicas
@@ -254,7 +253,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 115
 - **Descrição:** Bibliotecas narratológicas — requisitos: BIBLIOTECAS NARRATOLÓGICAS PRÓPRIAS
-- **Dependências:** `KB-A` (concluída), `P07-A` (concluída), `KB-D-01` (pendente)
+- **Dependências:** `KB-A` (concluída), `P07-A` (concluída), `KB-D-01` (concluída)
 - **Subtarefas:** `KB-D-01`
 - **Requisitos:** `REQ-SEC-115`
 - **Arquivos afetados:** `engine/src/catalogos/`
@@ -271,9 +270,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] KB-D-01 · bibliotecas de situações, conflitos e dilemas com pré-condições
+#### [x] KB-D-01 · bibliotecas de situações, conflitos e dilemas com pré-condições
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `KB-D-01`
 - **Tipo:** subtarefa
 - **Fase:** KB
@@ -289,15 +288,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/catalogos/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] entradas com parâmetros, efeitos e função narrativa
-  - [ ] não são frases prontas
+  - [x] entradas com parâmetros, efeitos e função narrativa
+  - [x] não são frases prontas
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/bases.test.js › bibliotecas de situações, conflitos e dilemas com pré-condições`
+  - [x] `tests/integracao/bases.test.js › bibliotecas de situações, conflitos e dilemas com pré-condições`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/bases.test.js › bibliotecas de situações, conflitos e dilemas com pré-condições` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] KB-E · Pipeline de conhecimento
@@ -16941,6 +16941,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 ### 2026-12-23
 
 - [x] `KB-B-01` — teste: `tests/integracao/bases.test.js › valência e frames verbais a partir das bases existentes`
+- [x] `KB-C-01` — teste: `tests/integracao/bases.test.js › relações conceituais integradas à recuperação e à desambiguação`
+- [x] `KB-D-01` — teste: `tests/integracao/bases.test.js › bibliotecas de situações, conflitos e dilemas com pré-condições`
 - [x] `P08-D-01` — teste: `tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito`
 - [x] `P08-E-01` — teste: `tests/integracao/informacao-leitor.test.js › controle do que o leitor sabe decide revelações`
 - [x] `P09-B-01` — teste: `tests/linguistica/gramatica.test.js › realização intenção → frame → sintaxe → morfologia`

@@ -832,3 +832,5 @@ export { NOMES_OPERADORES as NOMES_OPERADORES_CRIATIVOS, OPERADORES_CRIATIVOS, a
 export { TIPOS_CAMADA, validarCamada as validarCamadaComposicao, comporUniverso } from './composicao.js'; export { CAMADAS as CAMADAS_COMPOSICAO, comporObra } from './composicao-dados.js'; // P13-B-01
 export { realizarPelaGramatica, frameDoModelo } from './gramatica.js'; // P09-B-01
 export { FRAMES_VERBAIS, valenciaDe, verbosComValencia } from './valencia.js'; // KB-B-01
+export { vizinhanca as vizinhancaConceitual, desambiguar as desambiguarPorRelacoes, coberturaConceitual } from './kb-conceitos.js'; // KB-C-01
+export { BIBLIOTECAS, SITUACOES as SITUACOES_BIBLIOTECA, CONFLITOS as CONFLITOS_BIBLIOTECA, DILEMAS as DILEMAS_BIBLIOTECA, FUNCOES_NARRATIVAS, aplicaveis, instanciar as instanciarEntrada, validarEntrada } from './catalogos/bibliotecas.js'; // KB-D-01

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.31.0
+// @version      5.32.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1000,7 +1000,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.31.0";
+  var VERSAO = "5.32.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -8919,12 +8919,12 @@ N11.extincao 0.5: sumir desaparecer
     if (!Object.keys(ser).length) ser.viver = "viver do jeito que acha certo";
     return { desejos, padroes, gostos: {}, ser, serDaMeta, ferida, mentira, necessidade, arco: papel.arco, gerado: true };
   }
-  function perfisDoElenco(P4, pacote = null) {
+  function perfisDoElenco(P5, pacote = null) {
     const out = {};
     const doPacote = pacote?.perfis || {};
     const fichas = Object.fromEntries((pacote?.personagens || []).map((x) => [x.id, x]));
     const declarou = !!pacote?.perfis;
-    for (const [id, p] of Object.entries(P4 || {})) {
+    for (const [id, p] of Object.entries(P5 || {})) {
       const f = doPacote[id] || fichas[id]?.perfil || p.perfil || (declarou ? null : gerarPerfil({ ...fichas[id], ...p, papel: p.papel || fichas[id]?.papel }));
       if (f) out[id] = f;
     }
@@ -8958,7 +8958,7 @@ N11.extincao 0.5: sumir desaparecer
     return null;
   };
   var SER_DO_DESEJO_G = { familia: "proteger", contato: "proteger", romance: "proteger", aceitacao: "proteger", ordem: "proteger", comer: "proteger", tranquilidade: "proteger", independencia: "livre", curiosidade: "livre", vinganca: "livre", idealismo: "livre", poupanca: "livre", poder: "forte", status: "forte", exercicio: "forte", honra: "forte" };
-  function criarMotivos(P4, rnd, esc, buscar = () => null, perfis = perfisDoElenco(P4)) {
+  function criarMotivos(P5, rnd, esc, buscar = () => null, perfis = perfisDoElenco(P5)) {
     const crenca = {};
     const extras = {};
     for (const id of Object.keys(perfis)) crenca[id] = 8;
@@ -10439,22 +10439,22 @@ N11.extincao 0.5: sumir desaparecer
     for (const x of A) if (B.has(x)) i++;
     return i / (A.size + B.size - i || 1);
   }
-  function validarSituacao(s, { P: P4 = {}, U = {}, historico = [] } = {}) {
+  function validarSituacao(s, { P: P5 = {}, U = {}, historico = [] } = {}) {
     const prob = [];
     const ac = PECAS.acoes[s.acao];
     if (!ac) prob.push(`ação desconhecida: ${s.acao}`);
     for (const id of [s.agente, s.alvo].filter(Boolean)) {
-      if (!P4[id]) prob.push(`personagem inexistente: ${id}`);
-      else if (P4[id].vivo === false) prob.push(`${P4[id].nome} está morto`);
+      if (!P5[id]) prob.push(`personagem inexistente: ${id}`);
+      else if (P5[id].vivo === false) prob.push(`${P5[id].nome} está morto`);
     }
     if (s.agente && s.alvo && s.agente === s.alvo) prob.push("agente e alvo são a mesma pessoa");
     if (ac) {
       if (!ac.lugar.includes(s.amb)) prob.push(`"${ac.verbo}" não cabe num lugar de ambiente ${s.amb}`);
       const tecs = U.tecnicas?.[s.agente] || [];
-      for (const t2 of ac.precisa) if (!tecs.some((x) => x.tipo === t2 && x.funciona !== false)) prob.push(`${P4[s.agente]?.nome || s.agente} não tem técnica de ${t2}`);
-      if (s.acao === "cuidar" && s.alvo && P4[s.alvo] && !P4[s.alvo].ferido && !s.hipotetico) prob.push(`${P4[s.alvo].nome} não está ferido`);
+      for (const t2 of ac.precisa) if (!tecs.some((x) => x.tipo === t2 && x.funciona !== false)) prob.push(`${P5[s.agente]?.nome || s.agente} não tem técnica de ${t2}`);
+      if (s.acao === "cuidar" && s.alvo && P5[s.alvo] && !P5[s.alvo].ferido && !s.hipotetico) prob.push(`${P5[s.alvo].nome} não está ferido`);
     }
-    if (s.agente && P4[s.agente]?.papel === "antagonista" && ["cuidar", "proteger"].includes(s.acao) && s.alvo && P4[s.alvo]?.papel === "protagonista") prob.push("antagonista protegendo o protagonista contradiz o objetivo dele");
+    if (s.agente && P5[s.agente]?.papel === "antagonista" && ["cuidar", "proteger"].includes(s.acao) && s.alvo && P5[s.alvo]?.papel === "protagonista") prob.push("antagonista protegendo o protagonista contradiz o objetivo dele");
     if (historico.some((h2) => jaccard(assinaturaSit(h2), assinaturaSit(s)) === 1)) prob.push("situação idêntica a uma anterior");
     return prob;
   }
@@ -10463,8 +10463,8 @@ N11.extincao 0.5: sumir desaparecer
     if (!historico.length) return 1;
     return +(1 - maxDe(historico.map((h2) => jaccard(assinaturaSit(h2), assinaturaSit(s))), 0)).toFixed(3);
   }
-  function compor({ P: P4, U, historico = [], rnd = Math.random, n = 3, tentativas = 200, agentes = null } = {}) {
-    const ids = (agentes || Object.keys(P4)).filter((k) => P4[k]?.vivo !== false);
+  function compor({ P: P5, U, historico = [], rnd = Math.random, n = 3, tentativas = 200, agentes = null } = {}) {
+    const ids = (agentes || Object.keys(P5)).filter((k) => P5[k]?.vivo !== false);
     const acoes = Object.keys(PECAS.acoes);
     const ambs = [...new Set((U.lugares || []).flatMap((l) => l.amb))];
     const pick2 = (xs) => xs[Math.floor(rnd() * xs.length)];
@@ -10472,32 +10472,32 @@ N11.extincao 0.5: sumir desaparecer
     let invalidas = 0;
     for (let i = 0; i < tentativas && vistos.length < n * 4; i++) {
       const s = { agente: pick2(ids), acao: pick2(acoes), alvo: rnd() < 0.6 ? pick2(ids) : null, amb: pick2(ambs), obstaculo: pick2(PECAS.obstaculos), consequencia: pick2(PECAS.consequencias), origem: "composição" };
-      const prob = validarSituacao(s, { P: P4, U, historico: [...historico, ...vistos] });
+      const prob = validarSituacao(s, { P: P5, U, historico: [...historico, ...vistos] });
       if (prob.length) {
         invalidas++;
         continue;
       }
-      s.novidade = novidade(s, [...historico, ...vistos], { P: P4, U });
+      s.novidade = novidade(s, [...historico, ...vistos], { P: P5, U });
       vistos.push(s);
     }
-    const melhores = vistos.sort((a, b) => b.novidade - a.novidade).slice(0, n).map((s) => ({ ...s, lugar: (U.lugares || []).find((l) => l.amb.includes(s.amb))?.nome, resumo: resumir(s, P4) }));
+    const melhores = vistos.sort((a, b) => b.novidade - a.novidade).slice(0, n).map((s) => ({ ...s, lugar: (U.lugares || []).find((l) => l.amb.includes(s.amb))?.nome, resumo: resumir(s, P5) }));
     return { situacoes: melhores, invalidas, tentativas: Math.min(tentativas, invalidas + vistos.length) };
   }
-  function analogia(base, { P: P4, U, historico = [], rnd = Math.random } = {}) {
-    const papel = (id) => P4[id]?.papel;
-    const cands = (id, fora) => Object.keys(P4).filter((k) => k !== id && !fora.includes(k) && papel(k) === papel(id) && P4[k].vivo !== false);
+  function analogia(base, { P: P5, U, historico = [], rnd = Math.random } = {}) {
+    const papel = (id) => P5[id]?.papel;
+    const cands = (id, fora) => Object.keys(P5).filter((k) => k !== id && !fora.includes(k) && papel(k) === papel(id) && P5[k].vivo !== false);
     const pick2 = (xs) => xs[Math.floor(rnd() * xs.length)];
     for (let t2 = 0; t2 < 20; t2++) {
       const ag = cands(base.agente, []).length && rnd() < 0.5 ? pick2(cands(base.agente, [])) : base.agente;
       const al = base.alvo ? cands(base.alvo, [ag]).length ? pick2(cands(base.alvo, [ag])) : base.alvo : null;
       if (ag === base.agente && al === base.alvo) continue;
-      const s = { ...base, agente: ag, alvo: al, origem: "analogia", base: resumir(base, P4) };
-      if (!validarSituacao(s, { P: P4, U, historico }).length) return { ...s, novidade: novidade(s, historico, { P: P4, U }), resumo: resumir(s, P4) };
+      const s = { ...base, agente: ag, alvo: al, origem: "analogia", base: resumir(base, P5) };
+      if (!validarSituacao(s, { P: P5, U, historico }).length) return { ...s, novidade: novidade(s, historico, { P: P5, U }), resumo: resumir(s, P5) };
     }
     return null;
   }
-  function resumir(s, P4 = {}) {
-    const nm = (id) => P4[id]?.nome || id;
+  function resumir(s, P5 = {}) {
+    const nm = (id) => P5[id]?.nome || id;
     const ac = PECAS.acoes[s.acao];
     return `${nm(s.agente)} precisa ${ac?.verbo || s.acao}${s.alvo ? ` (com ${nm(s.alvo)})` : ""}, mas ${s.obstaculo}; o resultado traz ${s.consequencia}`;
   }
@@ -11121,13 +11121,13 @@ estudar de perto||peq fixo
   var INVERSO = { investigar: "esconder", esconder: "investigar", perceber: "esconder", proteger: "atravessar", atravessar: "proteger", cuidar: "proteger", negociar: "negociar", treinar: "treinar" };
   var OPOSTO = { protagonista: ["antagonista", "rival"], antagonista: ["protagonista", "aliado"], aliado: ["antagonista", "rival"], rival: ["protagonista", "aliado"], mentor: ["antagonista"] };
   function aceitar(s, base, operador2, ctx) {
-    const { P: P4 = {}, U = {}, historico = [] } = ctx;
+    const { P: P5 = {}, U = {}, historico = [] } = ctx;
     const h2 = [...historico, base];
-    const prob = validarSituacao(s, { P: P4, U, historico: h2 });
+    const prob = validarSituacao(s, { P: P5, U, historico: h2 });
     if (prob.length) return null;
-    const nov = novidade(s, h2, { P: P4, U });
+    const nov = novidade(s, h2, { P: P5, U });
     if (!(nov > 0)) return null;
-    return { ...s, operador: operador2, base: resumir(base, P4), novidade: nov, resumo: resumir(s, P4) };
+    return { ...s, operador: operador2, base: resumir(base, P5), novidade: nov, resumo: resumir(s, P5) };
   }
   var limpar = (s) => {
     if (!s) return null;
@@ -11143,7 +11143,7 @@ estudar de perto||peq fixo
     }
     return a;
   };
-  var vivos = (P4) => Object.keys(P4).filter((k) => P4[k].vivo !== false);
+  var vivos = (P5) => Object.keys(P5).filter((k) => P5[k].vivo !== false);
   function primeiro(cands, base, op2, ctx) {
     for (const s of cands) {
       const r = aceitar(s, base, op2, ctx);
@@ -11208,11 +11208,11 @@ estudar de perto||peq fixo
     },
     /** transferência estrutural: a mesma estrutura (ação, obstáculo, consequência) num par novo com a mesma relação de papéis */
     transferencia: (b, ctx) => {
-      const P4 = ctx.P;
+      const P5 = ctx.P;
       if (!b.alvo) return null;
-      const rp = [P4[b.agente]?.papel, P4[b.alvo]?.papel];
+      const rp = [P5[b.agente]?.papel, P5[b.alvo]?.papel];
       const pares = [];
-      for (const x of vivos(P4)) for (const y of vivos(P4)) if (x !== y && x !== b.agente && y !== b.alvo && P4[x].papel === rp[0] && P4[y].papel === rp[1]) pares.push([x, y]);
+      for (const x of vivos(P5)) for (const y of vivos(P5)) if (x !== y && x !== b.agente && y !== b.alvo && P5[x].papel === rp[0] && P5[y].papel === rp[1]) pares.push([x, y]);
       return primeiro(embaralhar(pares, ctx.rnd).flatMap(([x, y]) => [{ ...b, agente: x, alvo: y }, ...(PECAS.acoes[b.acao]?.lugar || []).map((amb) => ({ ...b, agente: x, alvo: y, amb }))]), b, "transferencia", ctx);
     },
     /** combinação de conceitos: a consequência de uma situação vira a causa do obstáculo de outra */
@@ -11228,6 +11228,36 @@ estudar de perto||peq fixo
 
   // engine/src/valencia.js
   var FRAMES_VERBAIS = Object.freeze(["intransitivo", "transitivo direto", "transitivo indireto", "bitransitivo", "ligacao"]);
+
+  // engine/src/kb-conceitos.js
+  var VAZIAS7 = new Set("a o as os um uma uns umas de do da dos das em no na nos nas por pelo pela pelos pelas para com sem que se não mais muito já ainda só e ou mas como quando onde ele ela eles elas lhe seu sua seus suas isso isto aquilo esse essa este esta aquele aquela me te nos vos ser estar ter haver ir fazer dizer".split(" "));
+
+  // engine/src/catalogos/bibliotecas.js
+  var FUNCOES_NARRATIVAS = Object.freeze(["apresentar", "complicar", "revelar", "decidir", "aproximar", "afastar", "resolver", "preparar"]);
+  var P4 = (tipo = "personagem") => ({ tipo });
+  var SITUACOES = Object.freeze([
+    { id: "pedido-de-socorro", parametros: { a: P4(), b: P4() }, precondicoes: [["ferido", "b"], ["vivo", "a"], ["relacao", "b", "a", "confianca", ">=", 1]], efeitos: [["objetivo", "a", "cuidar"], ["relacao", "b", "a", "gratidao", 2]], funcao: "aproximar" },
+    { id: "encontro-com-o-inimigo", parametros: { a: P4(), b: P4() }, precondicoes: [["papel", "b", "antagonista"], ["vivo", "a"], ["vivo", "b"]], efeitos: [["relacao", "a", "b", "medo", 1], ["tensao", "+", 0.2]], funcao: "complicar" },
+    { id: "segredo-descoberto", parametros: { a: P4(), b: P4() }, precondicoes: [["segredo", "b"], ["vivo", "a"], ["relacao", "a", "b", "confianca", ">=", 2]], efeitos: [["revela", "b"], ["relacao", "a", "b", "confianca", -3]], funcao: "revelar" },
+    { id: "licao-do-mentor", parametros: { a: P4(), m: P4() }, precondicoes: [["papel", "m", "mentor"], ["papel", "a", "protagonista"], ["vivo", "m"]], efeitos: [["competencia", "a", 1], ["relacao", "a", "m", "confianca", 1]], funcao: "preparar" },
+    { id: "despedida", parametros: { a: P4(), b: P4() }, precondicoes: [["relacao", "a", "b", "afeto", ">=", 3], ["vivo", "a"], ["vivo", "b"]], efeitos: [["distancia", "a", "b"], ["relacao", "a", "b", "afeto", 1]], funcao: "afastar" },
+    { id: "chegada-de-estranho", parametros: { e: P4() }, precondicoes: [["papel", "e", "figurante"], ["vivo", "e"]], efeitos: [["apresenta", "e"]], funcao: "apresentar" },
+    { id: "reconciliacao", parametros: { a: P4(), b: P4() }, precondicoes: [["relacao", "a", "b", "confianca", "<=", -2], ["vivo", "a"], ["vivo", "b"]], efeitos: [["relacao", "a", "b", "confianca", 3]], funcao: "resolver" }
+  ]);
+  var CONFLITOS2 = Object.freeze([
+    { id: "objetivos-incompativeis", parametros: { a: P4(), b: P4() }, precondicoes: [["objetivo", "a", "proteger"], ["objetivo", "b", "violencia"], ["vivo", "a"], ["vivo", "b"]], efeitos: [["conflito", "a", "b", "externo"], ["relacao", "a", "b", "hostilidade", 2]], funcao: "complicar" },
+    { id: "rivalidade", parametros: { a: P4(), b: P4() }, precondicoes: [["papel", "a", "protagonista"], ["papel", "b", "rival"], ["vivo", "b"]], efeitos: [["conflito", "a", "b", "externo"], ["relacao", "a", "b", "inveja", 1]], funcao: "complicar" },
+    { id: "traicao-de-aliado", parametros: { a: P4(), b: P4() }, precondicoes: [["papel", "b", "aliado"], ["relacao", "a", "b", "confianca", ">=", 3], ["segredo", "b"]], efeitos: [["conflito", "a", "b", "externo"], ["relacao", "a", "b", "confianca", -5]], funcao: "revelar" },
+    { id: "medo-contra-dever", parametros: { a: P4(), x: P4() }, precondicoes: [["relacao", "a", "x", "medo", ">=", 2], ["objetivo", "a", "proteger"]], efeitos: [["conflito", "a", "a", "interno"]], funcao: "decidir" },
+    { id: "contra-o-mundo", parametros: { a: P4() }, precondicoes: [["ferido", "a"], ["objetivo", "a", "viagem"]], efeitos: [["conflito", "a", null, "mundo"], ["tensao", "+", 0.15]], funcao: "complicar" }
+  ]);
+  var DILEMAS2 = Object.freeze([
+    { id: "lealdade-ou-verdade", parametros: { a: P4(), b: P4(), c: P4() }, precondicoes: [["segredo", "b"], ["relacao", "a", "b", "afeto", ">=", 2], ["relacao", "a", "c", "confianca", ">=", 2], ["diferente", "b", "c"]], opcoes: [{ escolha: "proteger b", efeitos: [["relacao", "a", "c", "confianca", -2]] }, { escolha: "contar a c", efeitos: [["revela", "b"], ["relacao", "a", "b", "afeto", -3]] }], funcao: "decidir" },
+    { id: "salvar-um-ou-outro", parametros: { a: P4(), b: P4(), c: P4() }, precondicoes: [["ferido", "b"], ["ferido", "c"], ["vivo", "a"], ["diferente", "b", "c"]], opcoes: [{ escolha: "salvar b", efeitos: [["cura", "b"], ["relacao", "c", "a", "ressentimento", 2]] }, { escolha: "salvar c", efeitos: [["cura", "c"], ["relacao", "b", "a", "ressentimento", 2]] }], funcao: "decidir" },
+    { id: "vinganca-ou-perdao", parametros: { a: P4(), x: P4() }, precondicoes: [["relacao", "a", "x", "confianca", "<=", -3], ["vivo", "x"]], opcoes: [{ escolha: "vingar-se", efeitos: [["conflito", "a", "x", "externo"]] }, { escolha: "perdoar", efeitos: [["relacao", "a", "x", "confianca", 3]] }], funcao: "decidir" },
+    { id: "dever-ou-desejo", parametros: { a: P4(), m: P4(), b: P4() }, precondicoes: [["papel", "m", "mentor"], ["relacao", "a", "b", "afeto", ">=", 3], ["objetivo", "a", "dever"]], opcoes: [{ escolha: "cumprir o dever", efeitos: [["relacao", "a", "b", "afeto", -1]] }, { escolha: "seguir o desejo", efeitos: [["relacao", "a", "m", "confianca", -2]] }], funcao: "decidir" }
+  ]);
+  var BIBLIOTECAS = Object.freeze({ situacoes: SITUACOES, conflitos: CONFLITOS2, dilemas: DILEMAS2 });
 
   // engine/src/index.js
   function registroPadrao() {

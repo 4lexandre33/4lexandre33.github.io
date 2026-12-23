@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-23 · v5.32.0 · Especificação mestra v6, incremento 132 (o sentido certo e as situações possíveis)
+
+Muitas palavras têm mais de um sentido. Agora o motor olha as palavras em volta para escolher: "vela" perto de "pavio" é a vela de acender, e "espada" perto de "baralho" é a carta. A busca na memória usa isso para não trazer coisas do sentido errado. O motor também mediu quanto do que escreve ele "entende" pelas relações entre palavras: 9 em cada 10 conceitos. Por fim, ganhou fichas de situações, conflitos e dilemas que só valem quando a história permite. "Salvar um ou outro" só aparece se duas pessoas estão feridas, e "traição de aliado" só se o aliado guarda um segredo e era de confiança. Cada ficha diz o que muda depois. As histórias atuais continuam iguais.
+
 ## 2026-12-23 · v5.31.0 · Especificação mestra v6, incremento 131 (a gramática das ações)
 
 As ações do mundo da história tinham cada uma uma frase-modelo fixa ("Gojo caminhou até o templo"), sempre no passado e com um sujeito só. Agora o motor entende esse modelo como estrutura (o verbo, quem faz, para onde, com quê) e monta a frase pela gramática. Ela pode sair em qualquer tempo e com mais de um sujeito ("Gojo e Geto caminharão até o templo"), e as preposições se juntam com o artigo do jeito certo ("pela vila", não "por a vila"). O motor também ganhou uma tabela de como os 600 verbos mais comuns se ligam às outras palavras (gostar *de*, pensar *em*, dar algo *a* alguém), tirada das contagens dos textos de referência. As histórias atuais continuam iguais.

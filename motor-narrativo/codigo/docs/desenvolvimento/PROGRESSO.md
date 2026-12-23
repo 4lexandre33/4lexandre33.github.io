@@ -2,6 +2,38 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 132 · 2026-12-23 · v5.32.0 · KB-C-01 (relações conceituais na recuperação e na desambiguação) e KB-D-01 (bibliotecas com pré-condições)
+
+### KB-C-01
+
+- **Antes:** as relações de `lexico/relacoes.txt` já alimentavam o vetor de sentido, a ligação de eventos e a expansão de consulta da recuperação híbrida. Faltavam a desambiguação e uma medida de cobertura.
+- **O que foi feito:**
+  - **`engine/src/kb-conceitos.js` (novo):**
+    - **`vizinhanca(lema)`:** os conceitos ligados ao lema.
+    - **`desambiguar(palavra, contexto)`:** escolhe, entre os sentidos mais gerais da palavra (os hiperônimos da base, que misturam sentidos), o que mais se liga ao contexto, e diz por quê. Exemplos: "vela" com luz/pavio → lâmpada; "espada" com baralho/naipe → baralho, e com luta/lâmina → gládio; "cabo" com corda/navio → corda, e com faca/punho → alça.
+    - **`coberturaConceitual(textos)`:** dos substantivos, verbos e adjetivos que a geração usou, quantos têm relações, por classe, e os mais frequentes sem relação.
+  - **`recuperacao-hibrida.expandir(texto, { desambiguar })`:** a palavra polissêmica da consulta só se expande pelo sentido apoiado pelas outras palavras. O padrão continua sem desambiguação.
+- **Medida:** numa obra de 2 capítulos (r1), 545 conceitos usados, 90,5% com relações (substantivos 87,6%, verbos 95,5%, adjetivos 90,1%).
+- **Limitação:** a desambiguação usa só uma volta de vizinhança, então "vela" com barco/vento/mar não chega a "pano".
+- **Teste:** `tests/integracao/bases.test.js › relações conceituais integradas à recuperação e à desambiguação`.
+
+### KB-D-01
+
+- **Antes:** os catálogos de conflitos e dilemas eram esquemas de texto com espaços ("contar a verdade {a:grupo} ou proteger {laco}"), sem pré-condição nem efeito.
+- **O que foi feito em `engine/src/catalogos/bibliotecas.js` (novo):**
+  - **Três bibliotecas:** 7 situações, 5 conflitos e 4 dilemas.
+  - **Cada entrada tem:** parâmetros com tipo, pré-condições como dados (vivo, ferido, papel, objetivo, segredo, relação com comparação, diferente), efeitos ou opções com efeitos, e uma das 8 funções narrativas.
+  - **`validarEntrada`:** recusa entrada com frase pronta, função desconhecida ou parâmetro não declarado.
+  - **`aplicaveis(bib, estado)`:** liga os parâmetros às entidades e devolve só as instâncias cujas pré-condições valem.
+  - **`instanciar`:** diz qual pré-condição falhou.
+- **Teste:** `tests/integracao/bases.test.js › bibliotecas de situações, conflitos e dilemas com pré-condições`.
+
+### Comum
+
+- **Texto:** idêntico (hashes 7e9a7f316c27, 6e65cb8ef11e; piloto cdfc5529).
+- **Limitação:** as bibliotecas ainda não são consultadas pela geração. Usá-las para escolher situações mudaria o texto e pede A/B.
+- **Suíte:** 593 passaram, mais 2 falhas esperadas.
+
 ## Incremento 131 · 2026-12-23 · v5.31.0 · P09-B-01 (realização pela gramática) e KB-B-01 (valência das bases)
 
 ### P09-B-01 · intenção → frame → sintaxe → morfologia

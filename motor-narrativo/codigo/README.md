@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.32 · Sentido pelo contexto e bibliotecas de situações (especificação mestra v6, incremento 132)
+
+- O motor escolhe o sentido de uma palavra pelo contexto ("vela" perto de "pavio" é a de acender, e "espada" perto de "baralho" é o naipe) e mede quantos dos conceitos que usa têm relações na base: 90% numa obra de teste.
+- Bibliotecas de situações, conflitos e dilemas com pré-condições e efeitos. Um dilema "lealdade ou verdade" só aparece quando alguém guarda um segredo e o protagonista confia nas duas pessoas. O texto das obras não mudou.
+
 ## v5.31 · Frases pela gramática e valência dos verbos (especificação mestra v6, incremento 131)
 
 - As ações do mundo (caminhar, procurar, entregar…) podem ser ditas pela gramática, e não só por um modelo fixo. A gramática lê o modelo como estrutura e gera a frase em qualquer tempo e com sujeito composto ("Gojo e Geto procuravam a espada pela vila"), com a contração certa da preposição.

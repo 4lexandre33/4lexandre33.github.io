@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-23T22:51:14.058Z",
+ "gerado": "2026-12-23T23:39:09.431Z",
  "totais": {
-  "modulos": 136,
-  "linhas": 27114,
-  "kb": 2519,
+  "modulos": 137,
+  "linhas": 27211,
+  "kb": 2529,
   "obraKB": 302.7,
   "naGeracao": 80,
   "foraDaGeracao": [
@@ -14,6 +14,7 @@
    "camadas.js",
    "casar.js",
    "catalogo.js",
+   "catalogos/bibliotecas.js",
    "classes.js",
    "combinacoes.js",
    "composicao-dados.js",
@@ -356,6 +357,19 @@
    ],
    "responsabilidade": "Catálogo do mundo narrativo: o que existe na história, por categoria e subtipo.",
    "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "catalogos/bibliotecas.js": {
+   "linhas": 92,
+   "kb": 9,
+   "exportacoes": 8,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.32 · KB-D-01: bibliotecas de situações, conflitos e dilemas com pré-condições.",
+   "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
   },
@@ -1234,8 +1248,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 835,
-   "kb": 50.5,
+   "linhas": 837,
+   "kb": 50.9,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1381,7 +1395,9 @@
     "composicao.js",
     "composicao-dados.js",
     "gramatica.js",
-    "valencia.js"
+    "valencia.js",
+    "kb-conceitos.js",
+    "catalogos/bibliotecas.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1452,11 +1468,13 @@
    "imports": [
     "lexico-grande.js"
    ],
-   "importadoPor": [],
+   "importadoPor": [
+    "index.js"
+   ],
    "responsabilidade": "Motor narrativo — v5.32 · KB-C-01: relações conceituais (lexico/relacoes.txt) integradas à recuperação e à",
    "mencoesTeste": 0,
    "naGeracao": false,
-   "exposto": false
+   "exposto": true
   },
   "leitor-informacional.js": {
    "linhas": 139,
@@ -2233,8 +2251,8 @@
    "exposto": true
   },
   "recuperacao-hibrida.js": {
-   "linhas": 138,
-   "kb": 9.4,
+   "linhas": 141,
+   "kb": 10.1,
    "exportacoes": 5,
    "imports": [
     "lexico-grande.js"
