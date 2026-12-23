@@ -397,7 +397,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = perfisDo
       }
       if (ev.tipo === 'resolver_cena' && ag === 'G') { // o protagonista aprende com o desfecho das próprias cenas
         const tag = ev.intencao && /treino|infinito|segurar|dominar/i.test(ev.intencao) ? 'treino' : ev.papeis.paciente ? 'luta' : 'social';
-        praticar('G', tag, ['sim', 'simMas'].includes(ev.papeis.resultado), ev.instante.cap, ev.intencao);
+        praticar('G', tag, ['sim', 'simMas'].includes(ev.papeis.resultado), ev.instante.cap, ev.intencao, { tipo: 'evento', id: ev.id, descricao: `${ev.tipo}${ev.intencao ? ' · ' + ev.intencao : ''}` });
         const mestre = (ev.testemunhas || []).map((w) => idDe.get(w)).find((i) => i === 'M');
         if (mestre && tag === 'treino' && (A.M.habilidades.treino?.s || 0) > (A.G.habilidades.treino?.s || 0)) transmitir('M', 'G', 'treino', ev.instante.cap);
         { const vistos = (ev.testemunhas || []).map((w) => idDe.get(w)).filter(Boolean); const res = ev.papeis.resultado; if (vistos.length && ['sim', 'nao'].includes(res) && tag !== 'social') reputacao('G', res === 'sim' ? 0.3 : -0.2, `viu ${nomeDe('G')} ${res === 'sim' ? 'vencer' : 'falhar'}${tag === 'treino' ? ' no treino' : ''}`, ev.instante.cap, vistos, ev.id); }
@@ -465,13 +465,29 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = perfisDo
     ag.intencao = nova; return nova;
   }
   function aprender(id, tipo, texto, cap, extra = {}) { aprendizados.push({ cap, quem: nomeDe(id), tipo, texto, ...extra }); }
-  function mudarTraco(id, k, d, causa, cap) { const t = tr(id); const antes = t[k]; t[k] = +lim(t[k] + d).toFixed(3); if (t[k] !== antes) A[id].evolucao.push({ cap, traco: k, de: antes, para: t[k], causa }); }
-  function praticar(id, tag, sucesso, cap, oque = '') {
+  /* P18-I-03: toda mudança de atributo passa por aqui, com o acontecimento que a causou (a ação do agente, ou o evento do núcleo) */
+  const RATR = { n: 0, porFamilia: {}, recusadas: 0, ultimas: [] };
+  function registrarAtributo(id, familia, chave, de, para, causa, cap, acontecimento) {
+    RATR.n++; RATR.porFamilia[familia] = (RATR.porFamilia[familia] || 0) + 1;
+    RATR.ultimas.push({ cap, quem: nomeDe(id), familia, chave, de, para, causa, acontecimento }); if (RATR.ultimas.length > 30) RATR.ultimas.shift();
+  }
+  const acontecimentoDaAcao = (id, cap, nome, ok) => ({ tipo: 'acao', id: `${id}@${cap}:${nome}`, descricao: `${nomeDe(id)} ${ok ? 'fez' : 'falhou em'} ${nome.replace(/_/g, ' ')}` });
+  function mudarTraco(id, k, d, causa, cap, acontecimento) { const t = tr(id); const antes = t[k]; t[k] = +lim(t[k] + d).toFixed(3); if (t[k] !== antes) { A[id].evolucao.push({ cap, traco: k, de: antes, para: t[k], causa, acontecimento: acontecimento?.id ?? null }); registrarAtributo(id, 'tracos', k, antes, t[k], causa, cap, acontecimento); } }
+  /** P18-I-03: mudança de atributo pedida de fora (arco, trama, universo); sem acontecimento que a cause, é recusada */
+  function mudarAtributo(id, familia, chave, d, { causa = '', cap = null, acontecimento = null } = {}) {
+    if (!A[id]) return { recusada: true, motivo: 'agente desconhecido' };
+    if (!acontecimento || !acontecimento.id) { RATR.recusadas++; return { recusada: true, motivo: 'sem acontecimento que cause a mudança' }; }
+    if (!causa) causa = acontecimento.descricao || acontecimento.id;
+    if (familia === 'tracos') { if (!(chave in A[id].tracos)) return { recusada: true, motivo: `traço desconhecido: ${chave}` }; const antes = A[id].tracos[chave]; mudarTraco(id, chave, d, causa, cap, acontecimento); return { de: antes, para: A[id].tracos[chave] }; }
+    if (familia === 'necessidades') { const ns = A[id].necessidades; if (!(chave in ns)) return { recusada: true, motivo: `necessidade desconhecida: ${chave}` }; const antes = ns[chave]; ns[chave] = +lim(antes + d, 0, 1).toFixed(3); if (ns[chave] !== antes) registrarAtributo(id, familia, chave, antes, ns[chave], causa, cap, acontecimento); return { de: antes, para: ns[chave] }; }
+    return { recusada: true, motivo: `família sem mudança direta: ${familia}` };
+  }
+  function praticar(id, tag, sucesso, cap, oque = '', aco = null) {
     const h = (A[id].habilidades[tag] ||= { s: 0, f: 0 });
     sucesso ? h.s++ : h.f++;
-    if (sucesso && h.s === 4) aprender(id, 'especializacao', `especializou-se em ${tag}`, cap);
+    if (sucesso && h.s === 4) { aprender(id, 'especializacao', `especializou-se em ${tag}`, cap); registrarAtributo(id, 'competencias', tag, 'praticante', 'especialista', `especializou-se em ${tag}`, cap, aco); }
     const tz = A[id].traumas.find((x) => x.tag === tag && !x.superado);
-    if (sucesso && tz && cap - tz.desde >= 2) { tz.superado = cap; aprender(id, 'trauma superado', `voltou a arriscar em ${tag} e deu certo`, cap); mudarTraco(id, 'risco', 0.04, 'superou um medo', cap); }
+    if (sucesso && tz && cap - tz.desde >= 2) { tz.superado = cap; aprender(id, 'trauma superado', `voltou a arriscar em ${tag} e deu certo`, cap); registrarAtributo(id, 'medos', tag, 'trauma', 'superado', `voltou a arriscar em ${tag} e deu certo`, cap, aco); mudarTraco(id, 'risco', 0.04, 'superou um medo', cap, aco); }
     if (!sucesso && oque) { A[id].erros.push({ cap, oque }); if (A[id].erros.length > 40) A[id].erros.shift(); }
   }
   function transmitir(de, para, tag, cap) {
@@ -666,9 +682,9 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = perfisDo
       it = trocarIntencao(id, { objetivo: o.id, descricao: o.descricao, plano: [...r.plano], custo: r.custo, desde: cap, replanejamentos: (replan ? (it.replanejamentos || 0) + 1 : 0) }, !ag.intencao ? 'nova intenção' : ag.intencao.objetivo === o.id ? 'replanejou' : !candidatos(id).some((z) => z.o.id === ag.intencao.objetivo) ? 'o objetivo anterior foi alcançado ou deixou de ser desejo' : 'objetivo novo vale claramente mais (compromisso vencido)', cap);
     }
     const nome = it.plano[0]; const a = ACOES_AGENTE[nome]; const planoAntes = [...it.plano];
-    const p = probPara(id, nome, a); const ok = rnd() < p;
+    const p = probPara(id, nome, a); const ok = rnd() < p; const aco = acontecimentoDaAcao(id, cap, nome, ok); /* P18-I-03 */
     const e = (ag.estimativas[nome] ||= { s: 0, f: 0 }); ok ? e.s++ : e.f++;
-    for (const tg of a.tags) praticar(id, tg, ok, cap, ok ? '' : nome);
+    for (const tg of a.tags) praticar(id, tg, ok, cap, ok ? '' : nome, aco);
     if (ok) {
       ag.estado = aplicarEfe(ag.estado, a.efe); it.plano.shift();
       if (satisfaz(ag.estado, o.pred) || (o.necessidade && a.necessidade === o.necessidade)) MOT.satisfeitas += motiv(id).satisfazer(o.categoria, cap).length; /* P18-A-01: cumprir apaga as fontes que a categoria satisfaz */
@@ -677,19 +693,19 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = perfisDo
       if (a.tags.includes('descanso')) ag.estado.descansado = false; // descansar resolve agora, não para sempre
       if (o.necessidade && a.necessidade === o.necessidade) { for (const k of Object.keys(o.pred)) if (typeof o.pred[k] === 'boolean') ag.estado[k] = false; it.plano = []; }
       ag.sequencia = ag.sequencia.acao === nome ? { acao: nome, n: ag.sequencia.n + 1 } : { acao: nome, n: 1 };
-      if (ag.sequencia.n === 3 && !ag.habitos[nome]) { ag.habitos[nome] = cap; aprender(id, 'habito', `criou o hábito de ${nome.replace(/_/g, ' ')}`, cap); }
+      if (ag.sequencia.n === 3 && !ag.habitos[nome]) { ag.habitos[nome] = cap; aprender(id, 'habito', `criou o hábito de ${nome.replace(/_/g, ' ')}`, cap); registrarAtributo(id, 'habitos', nome, null, cap, 'repetiu três vezes', cap, aco); }
       if (a.desonesta && ag.tracos.honestidade > 0.55) { // dissonância entre valor e ação: culpa ou racionalização
         aprender(id, 'dissonancia', `agiu contra o próprio valor (${nome.replace(/_/g, ' ')})`, cap); ag.dissonancias = (ag.dissonancias || 0) + 1;
-        ag.necessidades.emocional = lim(ag.necessidades.emocional + 0.2, 0, 1); mudarTraco(id, 'honestidade', -0.02, 'racionalizou um engano', cap);
+        ag.necessidades.emocional = lim(ag.necessidades.emocional + 0.2, 0, 1); mudarTraco(id, 'honestidade', -0.02, 'racionalizou um engano', cap, aco);
       }
-      if (o.origem === 'meta' && satisfaz(ag.estado, o.pred)) { o.vezes = (o.vezes || 0) + 1; aprender(id, 'objetivo', `chegou ao que queria: ${o.descricao}`, cap); if (o.vezes === 1) mudarTraco(id, 'orgulho', 0.02, 'conseguiu o que queria', cap); for (const k of RENOVA) if (k in o.pred) ag.estado[k] = 0; }
+      if (o.origem === 'meta' && satisfaz(ag.estado, o.pred)) { o.vezes = (o.vezes || 0) + 1; aprender(id, 'objetivo', `chegou ao que queria: ${o.descricao}`, cap); if (o.vezes === 1) mudarTraco(id, 'orgulho', 0.02, 'conseguiu o que queria', cap, aco); for (const k of RENOVA) if (k in o.pred) ag.estado[k] = 0; }
     } else {
       o.falhas++; if (it) it.falhou = cap; /* P18-D-04: a falha dispara replanejamento no próximo passo (com planosDeMetas) */
-      if (a.risco >= 0.3 && !ag.traumas.some((x) => x.tag === a.tags[0] && !x.superado)) { ag.traumas.push({ tag: a.tags[0], desde: cap, acao: nome }); aprender(id, 'trauma', `ficou marcado por falhar em ${nome.replace(/_/g, ' ')}`, cap); mudarTraco(id, 'prudencia', 0.03, 'falhou num risco alto', cap); }
+      if (a.risco >= 0.3 && !ag.traumas.some((x) => x.tag === a.tags[0] && !x.superado)) { ag.traumas.push({ tag: a.tags[0], desde: cap, acao: nome }); aprender(id, 'trauma', `ficou marcado por falhar em ${nome.replace(/_/g, ' ')}`, cap); registrarAtributo(id, 'medos', a.tags[0], null, 'trauma', `ficou marcado por falhar em ${nome.replace(/_/g, ' ')}`, cap, aco); mudarTraco(id, 'prudencia', 0.03, 'falhou num risco alto', cap, aco); }
       const d = dilemas.find((x) => x.agente === id && x.objetivoEscolhido === o.id && !x.arrependido);
       if (d) { d.arrependido = cap; aprender(id, 'arrependimento', `arrependeu-se de ter escolhido ${o.descricao} em vez de ${d.sacrificio}`, cap); }
       const limite = 2 + Math.round(ag.tracos.disciplina * 3 + ag.tracos.paciencia * 2);
-      if (o.origem === 'meta' && o.falhas >= limite) { o.estado = 'abandonado'; o.encerradoEm = cap; trocarIntencao(id, null, `desistiu depois de ${o.falhas} falhas (limite ${limite}, pela disciplina e paciência)`, cap); aprender(id, 'abandono', `desistiu de ${o.descricao} depois de ${o.falhas} falhas`, cap); mudarTraco(id, 'adaptabilidade', 0.03, 'desistiu e mudou de rumo', cap); }
+      if (o.origem === 'meta' && o.falhas >= limite) { o.estado = 'abandonado'; o.encerradoEm = cap; trocarIntencao(id, null, `desistiu depois de ${o.falhas} falhas (limite ${limite}, pela disciplina e paciência)`, cap); aprender(id, 'abandono', `desistiu de ${o.descricao} depois de ${o.falhas} falhas`, cap); mudarTraco(id, 'adaptabilidade', 0.03, 'desistiu e mudou de rumo', cap, aco); }
     }
     if (a.dur > 1) ag.ocupadoAte = cap + a.dur - 1;
     /* até a ação sem motivo aparente tem fonte e gatilho; o hábito só explica a ação que está sendo repetida */
@@ -883,13 +899,15 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = perfisDo
       psicologia: { peso: pesoPsique, conflitoNaGeracao, avaliacoes: PSI.avaliacoes, mudouEscolha: PSI.mudouEscolha, dilemas: PSI.dilemas, hesitacoes: PSI.hesitacoes, motivacaoVenceuHesitacao: PSI.motivacaoVenceu, sacrificios: PSI.sacrificios, valoresSacrificados: { ...PSI.valoresSacrificados }, ultimas: PSI.ultimas.slice(-10) }, /* P18-D-02 */
       deliberacao: { total: DELIB.n, porOrigem: { ...DELIB.porOrigem }, dilemas: DELIB.dilemas, comFonte: DELIB.comFonte, mudadasPelosCriterios: DELIB.mudadasPelosCriterios, pesoCriterios: deliberadorCriterios, ultimas: DELIB.ultimas.slice(-10) }, /* P18-D-01 */
       criteriosDeAvaliacao: { avaliacoes: AVAL.n, divergentes: AVAL.divergentes, criterioDecisivo: { ...AVAL.decisivo }, ultimas: AVAL.ultimas.slice(-12), criterios: Object.keys(criterios) }, /* P18-A-02 */
+      atributos: { mudancas: RATR.n, porFamilia: { ...RATR.porFamilia }, semAcontecimento: RATR.ultimas.filter((x) => !x.acontecimento).length, recusadas: RATR.recusadas, ultimas: RATR.ultimas.map((x) => ({ ...x })) }, /* P18-I-03 */
       boatos: REP.boatos, atosPublicos: REP.atos, evolucao: { ...EVO, limiteGradual: LIMITE_GRADUAL, ultimosTransformadores: transformadosLog.slice(-10) }, /* v4.89 · P05-F-03 */
       percepcao: { ocultasPorCausa: Object.fromEntries(Object.entries(PERC.ocultas).sort((a, b) => b[1] - a[1]).slice(0, 12)), mudancas: PERC.mudancas, enganos: PERC.enganos, correcoes: PERC.correcoes, divergencias: divergencias().slice(0, 15), totalDivergencias: divergencias().length, ultimas: historicoPerc.slice(-15) }, /* v4.88 · P05-F-02 */ ultimasRelacoes: historicoRel.slice(-15),
       contraProtagonista: { emFila: filaG.length, agendadas: agenda.length }, crencasFalsasDe2aOrdem: ToM.falsas().slice(0, 12), suspeitas: Object.entries(tom).flatMap(([a, m]) => m.suspeita.map((s) => ({ quem: nomeDe(a), suspeita: `${nomeDe(s.de)} engana ${nomeDe(s.engana)}`, cap: s.cap }))).slice(0, 12),
     };
   }
 
-  return exporEstado({ /** P12-A-01: o que a composição de situações precisa de um agente (objetivo atual, recursos, relação com G, fonte) */
+  return exporEstado({ /** P18-I-03 */ mudarAtributo, registroDeAtributos: () => ({ n: RATR.n, porFamilia: { ...RATR.porFamilia }, recusadas: RATR.recusadas, ultimas: RATR.ultimas.map((x) => ({ ...x })) }),
+    /** P12-A-01: o que a composição de situações precisa de um agente (objetivo atual, recursos, relação com G, fonte) */
     paraSituacao: (id) => { const ag = A[id]; if (!ag || ag.ativo === false) return null; const it = ag.intencao; const o = (it && ag.objetivos.find((x) => x.id === it.objetivo)) || ag.objetivos.find((x) => x.estado === 'ativo'); return { id, nome: ag.nome, papel: ag.papel, objetivo: o ? { descricao: o.descricao, categoria: o.categoria, origem: o.origem, alvo: o.alvo ?? null } : null, recursos: ag.estado.recursos || 0, relG: { ...(R[id]?.G || {}) }, fonte: o ? motiv(id).fonteDe(o.categoria, { meta: o.origem === 'meta' }) : null }; },
     porQue: (id, acao) => indicePQ().porQue(id, acao), paraQue: (id, chave, prof) => indicePQ().paraQue(id, chave, prof),
     /** por quê de um evento do núcleo (agir_fora_de_cena): a cadeia da ação daquele agente */ porQueEvento: (e) => { if (!e || e.tipo !== 'agir_fora_de_cena' || !e.agente) return null; const ag = A[e.agente] ? e.agente : String(nucleo?.entidadePorId?.(e.agente)?.chave || '').split(':').slice(1).join(':'); if (!A[ag]) return null; e = { ...e, agente: ag }; const acao = String(e.intencao || '').split(' · ')[0]; return acao ? indicePQ().porQue(e.agente, acao) : null; },

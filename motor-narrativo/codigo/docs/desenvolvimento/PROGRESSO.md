@@ -2,6 +2,24 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 124 · 2026-12-23 · v5.24.0 · P18-I-03 (evolução de atributos unificada no registro)
+
+- **Antes:** cada tipo de mudança deixava rastro num lugar diferente. Os traços que mudavam iam para `evolucao` com uma causa em texto. Hábitos, especializações e traumas só apareciam nos aprendizados. Nenhuma dessas mudanças dizia qual acontecimento a tinha causado.
+- **O que foi feito em `agentes.js`:**
+  - **Registro único:** toda mudança de atributo passa por `registrarAtributo`. A entrada guarda quem, família (do registro de atributos da P18-I-01: traços, hábitos, competências, medos, necessidades), chave, valor antes e depois, causa e **o acontecimento que a causou**.
+  - **Acontecimento:** a ação do agente vira um acontecimento (`{tipo: 'acao', id: 'B@2:atender_feridos', descricao}`), e tudo o que muda por causa dela aponta para ele: o orgulho de ter conseguido, a culpa de agir contra o próprio valor, o hábito, a especialização, o trauma e a superação do trauma, a adaptabilidade de quem desistiu. A prática do protagonista aponta o evento do núcleo (`{tipo: 'evento', id}`).
+  - **`evolucao`** de cada agente guarda o id do acontecimento.
+  - **`mudarAtributo(id, família, chave, d, {causa, cap, acontecimento})`:** mudança pedida de fora (arco, trama, universo). Sem acontecimento, é recusada e contada. Traço ou necessidade desconhecidos também são recusados, com o motivo.
+  - **Exportação:** `agentes.atributos` traz o total, a contagem por família, quantas ficaram sem acontecimento (0), as recusadas e as últimas 30 mudanças.
+- **Texto:** idêntico ao da v5.23 (hashes por universo 7e9a7f316c27 e 6e65cb8ef11e; piloto cdfc5529). **Memória:** 2,762 MB por estrutura; 8,31 KB por capítulo.
+- **Limitação:** a queda e a subida das necessidades a cada capítulo (fome, cansaço) é a passagem do tempo, e não um acontecimento. Por isso fica fora do registro. As relações já tinham o próprio histórico com causa (v4.87).
+- **Teste:** `tests/agencia/perfil.test.js › evolução de atributos unificada no registro`. Verifica:
+  - na geração, toda mudança tem acontecimento e causa, e as famílias são as do registro;
+  - a evolução de traços no agente aponta o mesmo acontecimento;
+  - de fora, a mudança sem acontecimento é recusada; com acontecimento (empatia 0,9 → 0,7, "viu o irmão morrer") é registrada;
+  - traço desconhecido é recusado com motivo.
+- **Suíte:** 578 passaram, mais 2 falhas esperadas.
+
 ## Incremento 123 · 2026-12-23 · v5.23.0 · P18-I-02 (ficha de agente em JSON com esquema e arquétipos)
 
 - **Antes:** um agente nascia de `personagens.json` (nome, papel, voz, metas) e de `perfis.json` (valores, desejos, ferida). Os 18 traços eram deduzidos do papel e do perfil, sem jeito de dizê-los direto. Criaturas, narrador e coletivos tinham cada um seu formato.

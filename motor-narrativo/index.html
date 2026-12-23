@@ -3858,7 +3858,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.23.0";
+  var VERSAO = "5.24.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -20067,7 +20067,7 @@ N11.extincao 0.5: sumir desaparecer
         }
         if (ev.tipo === "resolver_cena" && ag === "G") {
           const tag = ev.intencao && /treino|infinito|segurar|dominar/i.test(ev.intencao) ? "treino" : ev.papeis.paciente ? "luta" : "social";
-          praticar("G", tag, ["sim", "simMas"].includes(ev.papeis.resultado), ev.instante.cap, ev.intencao);
+          praticar("G", tag, ["sim", "simMas"].includes(ev.papeis.resultado), ev.instante.cap, ev.intencao, { tipo: "evento", id: ev.id, descricao: `${ev.tipo}${ev.intencao ? " · " + ev.intencao : ""}` });
           const mestre = (ev.testemunhas || []).map((w) => idDe.get(w)).find((i) => i === "M");
           if (mestre && tag === "treino" && (A.M.habilidades.treino?.s || 0) > (A.G.habilidades.treino?.s || 0)) transmitir("M", "G", "treino", ev.instante.cap);
           {
@@ -20192,22 +20192,60 @@ N11.extincao 0.5: sumir desaparecer
     function aprender(id, tipo, texto, cap6, extra = {}) {
       aprendizados.push({ cap: cap6, quem: nomeDe(id), tipo, texto, ...extra });
     }
-    function mudarTraco(id, k, d2, causa, cap6) {
+    const RATR = { n: 0, porFamilia: {}, recusadas: 0, ultimas: [] };
+    function registrarAtributo(id, familia, chave4, de, para, causa, cap6, acontecimento) {
+      RATR.n++;
+      RATR.porFamilia[familia] = (RATR.porFamilia[familia] || 0) + 1;
+      RATR.ultimas.push({ cap: cap6, quem: nomeDe(id), familia, chave: chave4, de, para, causa, acontecimento });
+      if (RATR.ultimas.length > 30) RATR.ultimas.shift();
+    }
+    const acontecimentoDaAcao = (id, cap6, nome, ok) => ({ tipo: "acao", id: `${id}@${cap6}:${nome}`, descricao: `${nomeDe(id)} ${ok ? "fez" : "falhou em"} ${nome.replace(/_/g, " ")}` });
+    function mudarTraco(id, k, d2, causa, cap6, acontecimento) {
       const t3 = tr(id);
       const antes = t3[k];
       t3[k] = +lim3(t3[k] + d2).toFixed(3);
-      if (t3[k] !== antes) A[id].evolucao.push({ cap: cap6, traco: k, de: antes, para: t3[k], causa });
+      if (t3[k] !== antes) {
+        A[id].evolucao.push({ cap: cap6, traco: k, de: antes, para: t3[k], causa, acontecimento: acontecimento?.id ?? null });
+        registrarAtributo(id, "tracos", k, antes, t3[k], causa, cap6, acontecimento);
+      }
     }
-    function praticar(id, tag, sucesso, cap6, oque = "") {
+    function mudarAtributo(id, familia, chave4, d2, { causa = "", cap: cap6 = null, acontecimento = null } = {}) {
+      if (!A[id]) return { recusada: true, motivo: "agente desconhecido" };
+      if (!acontecimento || !acontecimento.id) {
+        RATR.recusadas++;
+        return { recusada: true, motivo: "sem acontecimento que cause a mudança" };
+      }
+      if (!causa) causa = acontecimento.descricao || acontecimento.id;
+      if (familia === "tracos") {
+        if (!(chave4 in A[id].tracos)) return { recusada: true, motivo: `traço desconhecido: ${chave4}` };
+        const antes = A[id].tracos[chave4];
+        mudarTraco(id, chave4, d2, causa, cap6, acontecimento);
+        return { de: antes, para: A[id].tracos[chave4] };
+      }
+      if (familia === "necessidades") {
+        const ns = A[id].necessidades;
+        if (!(chave4 in ns)) return { recusada: true, motivo: `necessidade desconhecida: ${chave4}` };
+        const antes = ns[chave4];
+        ns[chave4] = +lim3(antes + d2, 0, 1).toFixed(3);
+        if (ns[chave4] !== antes) registrarAtributo(id, familia, chave4, antes, ns[chave4], causa, cap6, acontecimento);
+        return { de: antes, para: ns[chave4] };
+      }
+      return { recusada: true, motivo: `família sem mudança direta: ${familia}` };
+    }
+    function praticar(id, tag, sucesso, cap6, oque = "", aco = null) {
       var _a;
       const h = (_a = A[id].habilidades)[tag] || (_a[tag] = { s: 0, f: 0 });
       sucesso ? h.s++ : h.f++;
-      if (sucesso && h.s === 4) aprender(id, "especializacao", `especializou-se em ${tag}`, cap6);
+      if (sucesso && h.s === 4) {
+        aprender(id, "especializacao", `especializou-se em ${tag}`, cap6);
+        registrarAtributo(id, "competencias", tag, "praticante", "especialista", `especializou-se em ${tag}`, cap6, aco);
+      }
       const tz = A[id].traumas.find((x) => x.tag === tag && !x.superado);
       if (sucesso && tz && cap6 - tz.desde >= 2) {
         tz.superado = cap6;
         aprender(id, "trauma superado", `voltou a arriscar em ${tag} e deu certo`, cap6);
-        mudarTraco(id, "risco", 0.04, "superou um medo", cap6);
+        registrarAtributo(id, "medos", tag, "trauma", "superado", `voltou a arriscar em ${tag} e deu certo`, cap6, aco);
+        mudarTraco(id, "risco", 0.04, "superou um medo", cap6, aco);
       }
       if (!sucesso && oque) {
         A[id].erros.push({ cap: cap6, oque });
@@ -20579,9 +20617,10 @@ N11.extincao 0.5: sumir desaparecer
       const planoAntes = [...it.plano];
       const p = probPara(id, nome, a);
       const ok = rnd() < p;
+      const aco = acontecimentoDaAcao(id, cap6, nome, ok);
       const e = (_a = ag.estimativas)[nome] || (_a[nome] = { s: 0, f: 0 });
       ok ? e.s++ : e.f++;
-      for (const tg of a.tags) praticar(id, tg, ok, cap6, ok ? "" : nome);
+      for (const tg of a.tags) praticar(id, tg, ok, cap6, ok ? "" : nome, aco);
       if (ok) {
         ag.estado = aplicarEfe(ag.estado, a.efe);
         it.plano.shift();
@@ -20597,17 +20636,18 @@ N11.extincao 0.5: sumir desaparecer
         if (ag.sequencia.n === 3 && !ag.habitos[nome]) {
           ag.habitos[nome] = cap6;
           aprender(id, "habito", `criou o hábito de ${nome.replace(/_/g, " ")}`, cap6);
+          registrarAtributo(id, "habitos", nome, null, cap6, "repetiu três vezes", cap6, aco);
         }
         if (a.desonesta && ag.tracos.honestidade > 0.55) {
           aprender(id, "dissonancia", `agiu contra o próprio valor (${nome.replace(/_/g, " ")})`, cap6);
           ag.dissonancias = (ag.dissonancias || 0) + 1;
           ag.necessidades.emocional = lim3(ag.necessidades.emocional + 0.2, 0, 1);
-          mudarTraco(id, "honestidade", -0.02, "racionalizou um engano", cap6);
+          mudarTraco(id, "honestidade", -0.02, "racionalizou um engano", cap6, aco);
         }
         if (o.origem === "meta" && satisfaz(ag.estado, o.pred)) {
           o.vezes = (o.vezes || 0) + 1;
           aprender(id, "objetivo", `chegou ao que queria: ${o.descricao}`, cap6);
-          if (o.vezes === 1) mudarTraco(id, "orgulho", 0.02, "conseguiu o que queria", cap6);
+          if (o.vezes === 1) mudarTraco(id, "orgulho", 0.02, "conseguiu o que queria", cap6, aco);
           for (const k of RENOVA) if (k in o.pred) ag.estado[k] = 0;
         }
       } else {
@@ -20616,7 +20656,8 @@ N11.extincao 0.5: sumir desaparecer
         if (a.risco >= 0.3 && !ag.traumas.some((x) => x.tag === a.tags[0] && !x.superado)) {
           ag.traumas.push({ tag: a.tags[0], desde: cap6, acao: nome });
           aprender(id, "trauma", `ficou marcado por falhar em ${nome.replace(/_/g, " ")}`, cap6);
-          mudarTraco(id, "prudencia", 0.03, "falhou num risco alto", cap6);
+          registrarAtributo(id, "medos", a.tags[0], null, "trauma", `ficou marcado por falhar em ${nome.replace(/_/g, " ")}`, cap6, aco);
+          mudarTraco(id, "prudencia", 0.03, "falhou num risco alto", cap6, aco);
         }
         const d2 = dilemas.find((x) => x.agente === id && x.objetivoEscolhido === o.id && !x.arrependido);
         if (d2) {
@@ -20629,7 +20670,7 @@ N11.extincao 0.5: sumir desaparecer
           o.encerradoEm = cap6;
           trocarIntencao(id, null, `desistiu depois de ${o.falhas} falhas (limite ${limite}, pela disciplina e paciência)`, cap6);
           aprender(id, "abandono", `desistiu de ${o.descricao} depois de ${o.falhas} falhas`, cap6);
-          mudarTraco(id, "adaptabilidade", 0.03, "desistiu e mudou de rumo", cap6);
+          mudarTraco(id, "adaptabilidade", 0.03, "desistiu e mudou de rumo", cap6, aco);
         }
       }
       if (a.dur > 1) ag.ocupadoAte = cap6 + a.dur - 1;
@@ -20932,6 +20973,8 @@ N11.extincao 0.5: sumir desaparecer
         /* P18-D-01 */
         criteriosDeAvaliacao: { avaliacoes: AVAL.n, divergentes: AVAL.divergentes, criterioDecisivo: { ...AVAL.decisivo }, ultimas: AVAL.ultimas.slice(-12), criterios: Object.keys(criterios) },
         /* P18-A-02 */
+        atributos: { mudancas: RATR.n, porFamilia: { ...RATR.porFamilia }, semAcontecimento: RATR.ultimas.filter((x) => !x.acontecimento).length, recusadas: RATR.recusadas, ultimas: RATR.ultimas.map((x) => ({ ...x })) },
+        /* P18-I-03 */
         boatos: REP.boatos,
         atosPublicos: REP.atos,
         evolucao: { ...EVO, limiteGradual: LIMITE_GRADUAL, ultimosTransformadores: transformadosLog.slice(-10) },
@@ -20945,6 +20988,9 @@ N11.extincao 0.5: sumir desaparecer
       };
     }
     return exporEstado({
+      /** P18-I-03 */
+      mudarAtributo,
+      registroDeAtributos: () => ({ n: RATR.n, porFamilia: { ...RATR.porFamilia }, recusadas: RATR.recusadas, ultimas: RATR.ultimas.map((x) => ({ ...x })) }),
       /** P12-A-01: o que a composição de situações precisa de um agente (objetivo atual, recursos, relação com G, fonte) */
       paraSituacao: (id) => {
         const ag = A[id];
@@ -28570,7 +28616,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.23.0";
+  var VERSAO_CHECKPOINT = "5.24.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`

@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-23T15:53:58.771Z",
+ "gerado": "2026-12-23T17:04:45.592Z",
  "estados": [
   "pendente",
   "pronta",
@@ -6199,8 +6199,19 @@
    "estimativaComplexidade": 7
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/perfil.test.js › ficha de agente em JSON com esquema e arquétipos",
+     "data": "2026-12-23"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/perfil.test.js › evolução de atributos unificada no registro",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "P18-I",
    "fase": "P18",
    "titulo": "Perfil de agente extensível e ficha em JSON",
@@ -19435,8 +19446,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/perfil.test.js › evolução de atributos unificada no registro",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "P18-I-03",
    "fase": "P18",
    "titulo": "evolução de atributos unificada no registro",

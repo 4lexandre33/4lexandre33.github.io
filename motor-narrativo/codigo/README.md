@@ -690,6 +690,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.24 · Toda mudança de atributo tem uma causa (especificação mestra v6, incremento 124)
+
+- Quando um personagem muda (fica mais prudente, ganha um hábito, se especializa, fica marcado por um fracasso ou o supera), o motor registra o que mudou, de quanto para quanto e qual acontecimento causou a mudança. Uma mudança pedida sem acontecimento é recusada. O texto das obras não mudou.
+
 ## v5.23 · Ficha de agente em JSON (especificação mestra v6, incremento 123)
 
 - Todo agente (personagem, criatura, narrador ou grupo) pode ser descrito por uma ficha em JSON. Basta o nome: o resto vem de um arquétipo (herói, vilão, mentor, predador…) ou do neutro, e o agente registra de onde veio cada coisa. Fichas com campos errados são recusadas com o motivo. O texto das obras não mudou.

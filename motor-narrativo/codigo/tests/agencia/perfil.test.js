@@ -78,5 +78,28 @@ describe('perfil de agente extensível', () => {
     for (let c = 1; c <= 3; c++) AG.simular(c, { relevantes: ['Lia', 'Kenji'] }); expect(AG.exportar().ultimasAcoes.length).toBeGreaterThan(0);
     expect(M.criarDiretor({ prioridades: el.narrador.prioridades }).prioridades[0]).toBe('clareza');
   });
+
+  it('evolução de atributos unificada no registro', () => {
+    // toda mudança de atributo com acontecimento causa: na geração, cada mudança aponta a ação ou o evento que a causou
+    const r = M.escreverObra({ universo: 'jujutsu', capitulos: 12, semente: 'r1', palavras: 1000 });
+    const ra = r.agentes.atributos;
+    expect(ra.mudancas).toBeGreaterThan(5); expect(ra.semAcontecimento).toBe(0);
+    expect(Object.keys(ra.porFamilia).every((f) => M.FAMILIAS_ATRIBUTO.includes(f))).toBe(true); expect(ra.porFamilia.tracos).toBeGreaterThan(0);
+    for (const x of ra.ultimas) { expect(x.acontecimento.id).toBeTruthy(); expect(['acao', 'evento']).toContain(x.acontecimento.tipo); expect(x.causa).toBeTruthy(); expect(x.de).not.toEqual(x.para); }
+    // o traço evoluído guarda a mesma causa no agente
+    const ev = r.agentes.agentes.flatMap((a) => a.evolucao.map((e) => ({ ...e, quem: a.nome }))); expect(ev.length).toBeGreaterThan(0); expect(ev.every((e) => e.acontecimento)).toBe(true);
+    const t = ra.ultimas.find((x) => x.familia === 'tracos'); expect(ev.some((e) => e.quem === t.quem && e.traco === t.chave && e.acontecimento === t.acontecimento.id)).toBe(true);
+    // de fora: sem acontecimento, recusada; com acontecimento, registrada
+    const el = M.elencoDasFichas([{ nome: 'G', arquetipo: 'heroi' }, { nome: 'Lia', arquetipo: 'curandeiro' }]); el.P.G.papel = 'protagonista';
+    const AG = M.criarAgentes({ P: el.P, perfis: el.perfis, semente: 's' });
+    expect(AG.mudarAtributo('Lia', 'tracos', 'empatia', -0.2, { causa: 'endureceu', cap: 3 })).toEqual({ recusada: true, motivo: 'sem acontecimento que cause a mudança' });
+    const ok = AG.mudarAtributo('Lia', 'tracos', 'empatia', -0.2, { cap: 3, acontecimento: { tipo: 'evento', id: 'e42', descricao: 'viu o irmão morrer' } });
+    expect(ok).toEqual({ de: 0.9, para: 0.7 });
+    expect(AG.mudarAtributo('Lia', 'tracos', 'coragem', 0.1, { acontecimento: { id: 'e43' } }).motivo).toBe('traço desconhecido: coragem');
+    expect(AG.mudarAtributo('Lia', 'necessidades', 'emocional', 0.3, { cap: 3, acontecimento: { id: 'e42' } }).recusada).toBeUndefined();
+    const reg = AG.registroDeAtributos(); expect(reg.recusadas).toBe(1); expect(reg.porFamilia).toMatchObject({ tracos: 1, necessidades: 1 });
+    expect(reg.ultimas[0]).toMatchObject({ quem: 'Lia', familia: 'tracos', chave: 'empatia', de: 0.9, para: 0.7, causa: 'viu o irmão morrer', acontecimento: { id: 'e42' } });
+    expect(AG.exportar().agentes.find((a) => a.nome === 'Lia').evolucao.at(-1)).toMatchObject({ traco: 'empatia', acontecimento: 'e42' });
+  }, 120000);
 });
 

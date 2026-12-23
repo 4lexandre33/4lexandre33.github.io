@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-23T15:53:31.632Z",
+ "gerado": "2026-12-23T17:03:11.634Z",
  "totais": {
   "modulos": 126,
-  "linhas": 26534,
-  "kb": 2381,
+  "linhas": 26552,
+  "kb": 2384,
   "obraKB": 301.7,
   "naGeracao": 77,
   "foraDaGeracao": [
@@ -111,8 +111,8 @@
    "exposto": true
   },
   "agentes.js": {
-   "linhas": 906,
-   "kb": 100.8,
+   "linhas": 924,
+   "kb": 103.9,
    "exportacoes": 8,
    "imports": [
     "motivos.js",

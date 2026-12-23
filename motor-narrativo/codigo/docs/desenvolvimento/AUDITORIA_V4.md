@@ -7,7 +7,7 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 126 |
-| Linhas dos módulos | 16.650 | 26.534 |
+| Linhas dos módulos | 16.650 | 26.552 |
 | Tamanho de obra.js | 175 KB | 301.7 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 77 |
 
@@ -20,7 +20,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | obra.js | 2091 | 301.7 | 6 | 4 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
 | prosa.js | 951 | 67.1 | 30 | 8 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
-| agentes.js | 906 | 100.8 | 8 | 5 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
+| agentes.js | 924 | 103.9 | 8 | 5 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
 | index.js | 828 | 49.6 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
 | escritor.js | 818 | 60.9 | 18 | 3 | sim | Escritor determinístico: da ficha à história. |
 | lexico-grande.js | 675 | 35.5 | 27 | 11 | não | Léxico grande: mais de 300 mil verbetes do português com classe gramatical e categoria de sentido. |
@@ -266,6 +266,6 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P18-F | Teoria da mente motivacional na geração | desconectado | concluida |
 | P18-G | Narrador como diretor dramático | inexistente | concluida |
 | P18-H | Agentes coletivos motivados na geração | desconectado | concluida |
-| P18-I | Perfil de agente extensível e ficha em JSON | parcial | pendente |
+| P18-I | Perfil de agente extensível e ficha em JSON | parcial | concluida |
 | P18-J | Do JSON ao livro, pronto para revisão | inexistente | pendente |
 | P18-K | Dramaturgia: do motivo ao drama | superficial | pendente |

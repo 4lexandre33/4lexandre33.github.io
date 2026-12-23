@@ -3034,9 +3034,20 @@
    "P18-I"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/perfil.test.js › ficha de agente em JSON com esquema e arquétipos",
+    "data": "2026-12-23"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/perfil.test.js › evolução de atributos unificada no registro",
+    "data": "2026-12-23"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-153",

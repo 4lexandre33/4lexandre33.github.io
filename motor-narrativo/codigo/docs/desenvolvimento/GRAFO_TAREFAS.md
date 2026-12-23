@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.23.0
+- **Versão do motor:** 5.24.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-23T15:53:58.771Z
+- **Grafo gerado em:** 2026-12-23T17:04:45.592Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 297 de 417
-- **Requisitos:** 206, satisfeitos 148 (71,8%)
-- **Por estado:** concluida 297 · pendente 119 · implementada 1
+- **Concluídas:** 299 de 417
+- **Requisitos:** 206, satisfeitos 149 (72,3%)
+- **Por estado:** concluida 299 · pendente 117 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -44,11 +44,10 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 9 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 5 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 35 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 37 |
 
 ## Próximas tarefas prontas
 
-- [ ] `P18-I-03` (P0) evolução de atributos unificada no registro
 - [ ] `P18-K-01` (P0) conflito nasce de objetivos incompatíveis, com apostas ditas antes
 - [ ] `P18-K-05` (P0) arco interno para qualquer universo
 - [ ] `P08-D-01` (P1) primeira pessoa e terceira limitada restringem o que é dito
@@ -12786,7 +12785,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 35 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 37 de 51 tarefas concluídas.
 
 ### [x] P18-A · Fontes motivacionais e critérios de avaliação
 
@@ -13824,9 +13823,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P18-I · Perfil de agente extensível e ficha em JSON
+### [x] P18-I · Perfil de agente extensível e ficha em JSON
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-I`
 - **Tipo:** macrotarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13837,23 +13836,25 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 10
 - **Seções da especificação mestra:** 152
 - **Descrição:** Perfil de agente extensível e ficha em JSON — requisitos: PERFIL DE AGENTE EXTENSÍVEL
-- **Dependências:** `P18-A` (concluída), `P18-I-01` (concluída), `P18-I-02` (concluída), `P18-I-03` (pendente)
+- **Dependências:** `P18-A` (concluída), `P18-I-01` (concluída), `P18-I-02` (concluída), `P18-I-03` (concluída)
 - **Subtarefas:** `P18-I-01`, `P18-I-02`, `P18-I-03`
 - **Requisitos:** `REQ-SEC-152`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/schema.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
   - [ ] `tests/agencia/perfil.test.js › registro de atributos em famílias, declarado em dados`
-  - [ ] `tests/agencia/perfil.test.js › ficha de agente em JSON com esquema e arquétipos`
-  - [ ] `tests/agencia/perfil.test.js › evolução de atributos unificada no registro`
+  - [x] `tests/agencia/perfil.test.js › ficha de agente em JSON com esquema e arquétipos`
+  - [x] `tests/agencia/perfil.test.js › evolução de atributos unificada no registro`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/perfil.test.js › ficha de agente em JSON com esquema e arquétipos` (2026-12-23)
+  - [x] teste: `tests/agencia/perfil.test.js › evolução de atributos unificada no registro` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P18-I-01 · registro de atributos em famílias, declarado em dados
@@ -13916,9 +13917,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/agencia/perfil.test.js › ficha de agente em JSON com esquema e arquétipos` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-I-03 · evolução de atributos unificada no registro
+#### [x] P18-I-03 · evolução de atributos unificada no registro
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-I-03`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -13934,14 +13935,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/schema.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] toda mudança de atributo com acontecimento causa
+  - [x] toda mudança de atributo com acontecimento causa
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/perfil.test.js › evolução de atributos unificada no registro`
+  - [x] `tests/agencia/perfil.test.js › evolução de atributos unificada no registro`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/perfil.test.js › evolução de atributos unificada no registro` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P18-J · Do JSON ao livro, pronto para revisão
@@ -13957,7 +13959,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 14
 - **Seções da especificação mestra:** 153
 - **Descrição:** Do JSON ao livro, pronto para revisão — requisitos: DO JSON AO LIVRO, PRONTO PARA REVISÃO
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-01` (pendente), `P18-J-02` (pendente), `P18-J-03` (pendente), `P18-J-04` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (pendente), `P13-C` (pendente), `P18-J-01` (pendente), `P18-J-02` (pendente), `P18-J-03` (pendente), `P18-J-04` (pendente)
 - **Subtarefas:** `P18-J-01`, `P18-J-02`, `P18-J-03`, `P18-J-04`
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -13989,7 +13991,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Do JSON ao livro, pronto para revisão: premissa e fichas em JSON geram obra completa em outro gênero.
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (pendente), `P13-C` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14018,7 +14020,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Do JSON ao livro, pronto para revisão: exportação anotada para pós-edição com IA.
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (pendente), `P13-C` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14047,7 +14049,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Do JSON ao livro, pronto para revisão: benchmark de agência.
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14076,7 +14078,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Do JSON ao livro, pronto para revisão: verificação de fidelidade da pós-edição por IA.
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (pendente), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (pendente), `P13-C` (pendente), `P18-J-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14663,8 +14665,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P18-G` ✓
 - [x] **REQ-SEC-151** (seção 151) AGENTES COLETIVOS MOTIVADOS — obrigatório
   - tarefas: `P18-H` ✓
-- [ ] **REQ-SEC-152** (seção 152) PERFIL DE AGENTE EXTENSÍVEL — obrigatório
-  - tarefas: `P18-I` (pendente)
+- [x] **REQ-SEC-152** (seção 152) PERFIL DE AGENTE EXTENSÍVEL — obrigatório
+  - tarefas: `P18-I` ✓
 - [ ] **REQ-SEC-153** (seção 153) DO JSON AO LIVRO, PRONTO PARA REVISÃO — obrigatório
   - tarefas: `P18-J` (pendente)
 - [ ] **REQ-SEC-154** (seção 154) DRAMATURGIA: DO MOTIVO AO DRAMA — obrigatório
@@ -16948,7 +16950,10 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P18-H` — teste: `tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo`
 - [x] `P18-H-01` — teste: `tests/agencia/coletivos.test.js › coletivos decidindo na geração`
 - [x] `P18-H-02` — teste: `tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo`
+- [x] `P18-I` — teste: `tests/agencia/perfil.test.js › ficha de agente em JSON com esquema e arquétipos`
+- [x] `P18-I` — teste: `tests/agencia/perfil.test.js › evolução de atributos unificada no registro`
 - [x] `P18-I-02` — teste: `tests/agencia/perfil.test.js › ficha de agente em JSON com esquema e arquétipos`
+- [x] `P18-I-03` — teste: `tests/agencia/perfil.test.js › evolução de atributos unificada no registro`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 
@@ -17009,4 +17014,5 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 160. **O coletivo decide; quem age é o líder, por dever** (P18-H-01): a decisão de um grupo não vira uma ação sem dono. Ela vira um objetivo do líder, com a fonte "dever" e o grupo nomeado, e daí segue o caminho de qualquer objetivo: escolha, plano e passo, com o "por quê" chegando ao grupo. Cada membro vota comparando a proposta com deixar como está, pela própria avaliação. A versão em que todos votavam sim por terem nota acima de um limiar não melhorou nada no A/B. Com decisões mistas, a naturalidade melhorou nos dois conjuntos de sementes, e por isso virou o padrão.
 161. **Discordar não é desobedecer** (P18-H-02): votar contra é diferente de agir contra. Quem perde a votação cumpre, a não ser que o motivo dele (o quanto a decisão lhe custa e o quanto ela fere o que ele preza) supere o que o prende ao grupo (lealdade, dever, medo do líder). Agir contra vira um acontecimento do núcleo (uma facção dentro do grupo), com a decisão como causa. Assim a facção que um dia pode derrubar o líder (v4.36) nasce de um motivo registrado, e não de um sorteio.
 162. **Uma ficha para todo agente, e a ficha manda** (P18-I-02): personagem, criatura, narrador e coletivo são descritos pelo mesmo formato JSON, validado por esquema e completado por arquétipos. A ordem é sempre ficha > arquétipo > neutro, e o agente guarda de onde veio cada campo, para que um traço estranho possa ser rastreado. A ficha não abre exceções às regras: um narrador não pode retirar as restrições de coerência, e um traço fora do registro de atributos é recusado, não ignorado.
+163. **Nenhum atributo muda sozinho** (P18-I-03): toda mudança de atributo de um agente tem um acontecimento que a causa, seja a ação dele ou um evento do núcleo, e fica num registro único, com o valor antes e depois. Uma mudança pedida de fora sem acontecimento é recusada. Assim, quando um personagem fica mais prudente ou perde a empatia, dá para mostrar ao leitor (e ao autor) o que aconteceu. A passagem do tempo nas necessidades não conta como mudança de personalidade e fica fora.
 
