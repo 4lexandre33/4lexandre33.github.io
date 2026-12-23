@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.31 · Frases pela gramática e valência dos verbos (especificação mestra v6, incremento 131)
+
+- As ações do mundo (caminhar, procurar, entregar…) podem ser ditas pela gramática, e não só por um modelo fixo. A gramática lê o modelo como estrutura e gera a frase em qualquer tempo e com sujeito composto ("Gojo e Geto procuravam a espada pela vila"), com a contração certa da preposição.
+- Os 600 verbos mais usados têm valência e regência medidas nas bases de texto (gostar de, pensar em, olhar para, dar algo a alguém). O texto das obras não mudou.
+
 ## v5.30 · Operadores criativos e composição de universo (especificação mestra v6, incremento 130)
 
 - 15 operadores criativos (inversão, analogia, escalada, complicação, transferência estrutural e os outros da seção 105) geram situações novas a partir de uma situação, sempre válidas pelas regras do mundo.

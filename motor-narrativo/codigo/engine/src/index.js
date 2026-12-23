@@ -830,3 +830,5 @@ export { SUBSISTEMAS_ORCAMENTO, DEGRADACAO, NIVEL_MAXIMO, validarOrcamentos, cri
 export { ATOS_DE_FALA, NOMES_ATOS_DE_FALA, aplicarAto, estadoDeConversaVazio } from './atos-fala.js'; // P10-B-01
 export { NOMES_OPERADORES as NOMES_OPERADORES_CRIATIVOS, OPERADORES_CRIATIVOS, aplicarOperador } from './operadores-criativos.js'; // P12-B-01
 export { TIPOS_CAMADA, validarCamada as validarCamadaComposicao, comporUniverso } from './composicao.js'; export { CAMADAS as CAMADAS_COMPOSICAO, comporObra } from './composicao-dados.js'; // P13-B-01
+export { realizarPelaGramatica, frameDoModelo } from './gramatica.js'; // P09-B-01
+export { FRAMES_VERBAIS, valenciaDe, verbosComValencia } from './valencia.js'; // KB-B-01

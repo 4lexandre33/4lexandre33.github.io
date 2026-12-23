@@ -2,6 +2,39 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 131 · 2026-12-23 · v5.31.0 · P09-B-01 (realização pela gramática) e KB-B-01 (valência das bases)
+
+### P09-B-01 · intenção → frame → sintaxe → morfologia
+
+- **Antes:** os 70 operadores da linguagem de ações (`acoes.js`) eram realizados preenchendo um modelo de texto ("{agente} caminhou até {destino}."). Saíam sempre no pretérito perfeito e na 3ª pessoa do singular, e a preposição não se contraía com o artigo do nome ("procurou a espada por a vila").
+- **O que foi feito em `engine/src/gramatica.js` (novo):**
+  - **`frameDoModelo`:** lê o modelo uma vez como frame. Reconhece o verbo pelo lema (via morfologia), o pronominal ("se aproximou"), a perífrase ("passar a suspeitar"), o advérbio anteposto, o adjunto anteposto ("Em {local}, …"), o sujeito composto ("{agente} e {paciente} …"), o sujeito fixo ("As horas passaram para {agente}") e os constituintes: papel com preposição, objeto direto, completiva "que …", adjuntos fixos e pontuação.
+  - **`realizarPelaGramatica(id, papeis, { tempo })`:** gera a frase pela gramática.
+    - **Sintaxe:** sujeito simples ou composto, sintagma verbal e sintagmas preposicionais com a preposição contraída ("pela vila", "do barco").
+    - **Morfologia:** conjugação no tempo e na pessoa pedidos, com concordância do verbo no plural para sujeito composto.
+    - **Saída:** devolve o texto, o frame e a árvore.
+- **Resultado:** os 70 operadores saem pela gramática. 66 saem iguais ao modelo; 4 diferem só pela contração da preposição, que a gramática faz e o modelo não fazia. Qualquer operador sai em outro tempo e no plural ("Gojo e Geto passavam a suspeitar do conselho").
+- **Teste:** `tests/linguistica/gramatica.test.js › realização intenção → frame → sintaxe → morfologia`.
+
+### KB-B-01 · valência e frames verbais a partir das bases existentes
+
+- **O que foi feito:**
+  - **`tools/construir-valencias.mjs` (novo):** lê `lexico/combinacoes.txt`, com as contagens de dependências do UD e de Machado de Assis. Para os 600 verbos mais usados, mede o objeto direto, o objeto indireto, o predicativo (com a cópula) e cada preposição. Em/por com complemento de lugar ou tempo contam como adjunto, não como regência. Daí sai o frame verbal: intransitivo, transitivo direto, transitivo indireto, bitransitivo ou de ligação. O resultado vai para `engine/src/dados/valencias.js`, só com contagens, registrado no inventário de bases com origem e licença.
+  - **`engine/src/valencia.js`:** `valenciaDe(lema)` junta a regência escrita à mão (`sintaxe.VALENCIA`, que manda) com a medida, que traz a proporção observada.
+- **Teste:** `tests/integracao/bases.test.js › valência e frames verbais a partir das bases existentes`. Verifica:
+  - gostar/precisar de, pensar/acreditar em, olhar para, sair de, chegar a;
+  - ser/estar/ficar de ligação;
+  - dar/pedir/entregar bitransitivos;
+  - dormir intransitivo.
+
+### Comum
+
+- **Texto:** idêntico (hashes 7e9a7f316c27, 6e65cb8ef11e; piloto cdfc5529).
+- **Limitações:**
+  - A obra ainda realiza os operadores pelo modelo de texto. Trocar pela gramática corrige as 4 contrações, mas muda o texto e pede A/B.
+  - A medida da valência erra em alguns verbos, como "encontrar", marcado como transitivo indireto por causa de "encontrar-se em". Por isso a regência escrita à mão manda quando existe.
+- **Suíte:** 591 passaram, mais 2 falhas esperadas.
+
 ## Incremento 130 · 2026-12-23 · v5.30.0 · P12-B-01 (15 operadores criativos) e P13-B-01 (composição declarativa)
 
 ### P12-B-01 · os 15 operadores criativos da seção 105

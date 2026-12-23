@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-23T21:56:40.635Z",
+ "gerado": "2026-12-23T22:55:46.703Z",
  "estados": [
   "pendente",
   "pronta",
@@ -15258,8 +15258,14 @@
    "notas": "v4.38: herança — o filho herda papéis (sobrescreve papel a papel, pode estreitar tipo ou tornar opcional), herda construções que ainda dizem os papéis obrigatórios dele e soma as próprias; linhagem registrada; ciclo recusado. Composição — compoe: [[frame, renomeação]] une papéis (comprar = pagar_f + receber: agente, tema, vendedor, preço) e soma efeitos (pagar + transferir_posse); compostos: comprar, trocar, sequestrar, testemunhar."
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/gramatica.test.js › realização intenção → frame → sintaxe → morfologia",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "P09-B-01",
    "fase": "P09",
    "titulo": "realização intenção → frame → sintaxe → morfologia",
@@ -16945,8 +16951,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/bases.test.js › valência e frames verbais a partir das bases existentes",
+     "data": "2026-12-23"
+    }
+   ],
    "id": "KB-B-01",
    "fase": "KB",
    "titulo": "valência e frames verbais a partir das bases existentes",

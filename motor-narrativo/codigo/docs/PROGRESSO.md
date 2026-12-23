@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-23 · v5.31.0 · Especificação mestra v6, incremento 131 (a gramática das ações)
+
+As ações do mundo da história tinham cada uma uma frase-modelo fixa ("Gojo caminhou até o templo"), sempre no passado e com um sujeito só. Agora o motor entende esse modelo como estrutura (o verbo, quem faz, para onde, com quê) e monta a frase pela gramática. Ela pode sair em qualquer tempo e com mais de um sujeito ("Gojo e Geto caminharão até o templo"), e as preposições se juntam com o artigo do jeito certo ("pela vila", não "por a vila"). O motor também ganhou uma tabela de como os 600 verbos mais comuns se ligam às outras palavras (gostar *de*, pensar *em*, dar algo *a* alguém), tirada das contagens dos textos de referência. As histórias atuais continuam iguais.
+
 ## 2026-12-23 · v5.30.0 · Especificação mestra v6, incremento 130 (variar ideias e misturar peças)
 
 O motor ganhou 15 jeitos de variar uma situação: trocar quem caça e quem é caçado, pôr outro personagem do mesmo tipo no lugar, piorar o obstáculo, somar um segundo, mudar o lugar, fazer a consequência de uma cena virar a próxima cena, e outros. Toda variação continua obedecendo às regras do mundo: morto não age, cada ação só cabe nos lugares certos, e quem não tem a técnica não a usa. Além disso, gênero, premissa, sistema de poderes e estilo de narração viraram peças separadas que se encaixam em qualquer universo. Dá para pedir "Jujutsu, como mistério, com uma premissa de vingança, magia de sangue e um narrador colado no protagonista", e a mesma premissa de vingança serve para as Ilhas de Sal. As histórias atuais continuam iguais.

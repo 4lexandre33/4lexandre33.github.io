@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.30.0
+- **Versão do motor:** 5.31.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-23T21:56:40.635Z
+- **Grafo gerado em:** 2026-12-23T22:55:46.703Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 309 de 417
+- **Concluídas:** 311 de 417
 - **Requisitos:** 206, satisfeitos 149 (72,3%)
-- **Por estado:** concluida 309 · pendente 107 · implementada 1
+- **Por estado:** concluida 311 · pendente 105 · implementada 1
 
 ## Como usar (Claude Code)
 
@@ -25,7 +25,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 | | Fase | Título | Tarefas | Concluídas |
 |---|---|---|---|---|
-| [ ] | [KB](#fase-kb) | — | 10 | 2 |
+| [ ] | [KB](#fase-kb) | — | 10 | 3 |
 | [x] | [P00](#fase-p00) | AUDITORIA INTEGRAL DA VERSÃO 4.0 | 4 | 4 |
 | [x] | [P01](#fase-p01) | CORREÇÃO DE TODAS AS FALHAS CRÍTICAS | 53 | 53 |
 | [x] | [P02](#fase-p02) | ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA | 22 | 22 |
@@ -35,7 +35,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P06](#fase-p06) | PLANEJAMENTO NARRATIVO EMERGENTE | 20 | 20 |
 | [x] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 22 |
 | [ ] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 13 |
-| [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 3 |
+| [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 4 |
 | [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 4 |
 | [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 6 |
 | [ ] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 3 |
@@ -53,17 +53,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - [ ] `P08-D-02` (P1) narrador não confiável com distância controlada
 - [ ] `P11-C-02` (P1) fronteira de Pareto entre candidatos válidos
 - [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
-- [ ] `KB-B-01` (P2) valência e frames verbais a partir das bases existentes
 - [ ] `KB-C-01` (P2) relações conceituais integradas à recuperação e à desambiguação
 - [ ] `KB-D-01` (P2) bibliotecas de situações, conflitos e dilemas com pré-condições
-- [ ] `P09-B-01` (P2) realização intenção → frame → sintaxe → morfologia
+- [ ] `P09-B-02` (P2) subordinação, coordenação, elipse e voz passiva
 - [ ] `P10-B-02` (P2) pares adjacentes e reparação conversacional
 
 # Fases, macrotarefas e subtarefas
 
 ## Fase KB
 
-**KB** — 2 de 10 tarefas concluídas.
+**KB** — 3 de 10 tarefas concluídas.
 
 ### [x] KB-A · Auditoria das bases existentes
 
@@ -138,7 +137,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 113, 114
 - **Descrição:** Recursos linguísticos — requisitos: EXPANSÃO LINGUÍSTICA; RECURSOS EXTERNOS CANDIDATOS
-- **Dependências:** `KB-A` (concluída), `P09-A` (concluída), `KB-B-01` (pendente)
+- **Dependências:** `KB-A` (concluída), `P09-A` (concluída), `KB-B-01` (concluída)
 - **Subtarefas:** `KB-B-01`
 - **Requisitos:** `REQ-SEC-113`, `REQ-SEC-114`
 - **Arquivos afetados:** `lexico/`
@@ -155,9 +154,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] KB-B-01 · valência e frames verbais a partir das bases existentes
+#### [x] KB-B-01 · valência e frames verbais a partir das bases existentes
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `KB-B-01`
 - **Tipo:** subtarefa
 - **Fase:** KB
@@ -173,14 +172,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `lexico/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] verbos mais usados com valência e regência
+  - [x] verbos mais usados com valência e regência
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/bases.test.js › valência e frames verbais a partir das bases existentes`
+  - [x] `tests/integracao/bases.test.js › valência e frames verbais a partir das bases existentes`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/bases.test.js › valência e frames verbais a partir das bases existentes` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] KB-C · Recursos semânticos
@@ -9100,7 +9100,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P09
 
-**GERAÇÃO DE LINGUAGEM NATURAL** — 3 de 21 tarefas concluídas.
+**GERAÇÃO DE LINGUAGEM NATURAL** — 4 de 21 tarefas concluídas.
 
 ### [x] P09-A · Frames semânticos
 
@@ -9210,7 +9210,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 14
 - **Seções da especificação mestra:** 81
 - **Descrição:** Gramática composicional como caminho principal — requisitos: GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL
-- **Dependências:** `P09-A` (concluída), `P01-BUG-035` (concluída), `P09-B-01` (pendente), `P09-B-02` (pendente), `P09-B-03` (pendente)
+- **Dependências:** `P09-A` (concluída), `P01-BUG-035` (concluída), `P09-B-01` (concluída), `P09-B-02` (pendente), `P09-B-03` (pendente)
 - **Subtarefas:** `P01-BUG-035`, `P09-B-01`, `P09-B-02`, `P09-B-03`
 - **Requisitos:** `REQ-SEC-081`
 - **Arquivos afetados:** `engine/src/sintaxe.js`, `engine/src/prosa.js`
@@ -9231,9 +9231,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Notas (correções, alterações, reaberturas, auditoria):**
   - v4.62 (BUG-028): a saturação de longo prazo depende de ampliar o espaço de geração — benchmark em /docs/desenvolvimento/PROGRESSO.md (incremento 62): 4-gramas novos 81,2%→51,2% entre a 1ª e a 4ª década de capítulos.
 
-#### [ ] P09-B-01 · realização intenção → frame → sintaxe → morfologia
+#### [x] P09-B-01 · realização intenção → frame → sintaxe → morfologia
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P09-B-01`
 - **Tipo:** subtarefa
 - **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
@@ -9249,14 +9249,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/sintaxe.js`, `engine/src/prosa.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] frase gerada pela gramática para os operadores da linguagem de ações
+  - [x] frase gerada pela gramática para os operadores da linguagem de ações
 - **Testes obrigatórios:**
-  - [ ] `tests/linguistica/gramatica.test.js › realização intenção → frame → sintaxe → morfologia`
+  - [x] `tests/linguistica/gramatica.test.js › realização intenção → frame → sintaxe → morfologia`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/linguistica/gramatica.test.js › realização intenção → frame → sintaxe → morfologia` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [ ] P09-B-02 · subordinação, coordenação, elipse e voz passiva
@@ -9271,7 +9272,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Gramática composicional como caminho principal: subordinação, coordenação, elipse e voz passiva.
-- **Dependências:** `P09-A` (concluída), `P09-B-01` (pendente)
+- **Dependências:** `P09-A` (concluída), `P09-B-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-081`
 - **Arquivos afetados:** `engine/src/sintaxe.js`, `engine/src/prosa.js`
@@ -16939,8 +16940,10 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 
 ### 2026-12-23
 
+- [x] `KB-B-01` — teste: `tests/integracao/bases.test.js › valência e frames verbais a partir das bases existentes`
 - [x] `P08-D-01` — teste: `tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito`
 - [x] `P08-E-01` — teste: `tests/integracao/informacao-leitor.test.js › controle do que o leitor sabe decide revelações`
+- [x] `P09-B-01` — teste: `tests/linguistica/gramatica.test.js › realização intenção → frame → sintaxe → morfologia`
 - [x] `P10-B-01` — teste: `tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos`
 - [x] `P11-C-01` — teste: `tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências`
 - [x] `P12-B-01` — teste: `tests/integracao/operadores-criativos.test.js › 15 operadores criativos sobre estruturas semânticas`

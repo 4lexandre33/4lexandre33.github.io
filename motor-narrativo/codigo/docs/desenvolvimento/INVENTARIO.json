@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-23T21:50:14.578Z",
+ "gerado": "2026-12-23T22:51:14.058Z",
  "totais": {
-  "modulos": 132,
-  "linhas": 26936,
-  "kb": 2427,
+  "modulos": 136,
+  "linhas": 27114,
+  "kb": 2519,
   "obraKB": 302.7,
   "naGeracao": 80,
   "foraDaGeracao": [
@@ -23,6 +23,7 @@
    "contratos.js",
    "correferencia.js",
    "dados/camadas-composicao.js",
+   "dados/valencias.js",
    "detectores/index.js",
    "emocoes-multitemporais.js",
    "emocoes.js",
@@ -33,11 +34,13 @@
    "ficha.js",
    "fora-de-cena.js",
    "frames.js",
+   "gramatica.js",
    "htn-niveis.js",
    "index.js",
    "inferencia.js",
    "intencoes.js",
    "ipocl.js",
+   "kb-conceitos.js",
    "leitorseres.js",
    "lexico-grande.js",
    "lexico.js",
@@ -58,7 +61,8 @@
    "segmentar.js",
    "sentido.js",
    "sugestoes.js",
-   "taxonomia3.js"
+   "taxonomia3.js",
+   "valencia.js"
   ]
  },
  "modulos": {
@@ -70,6 +74,7 @@
     "nucleo.js"
    ],
    "importadoPor": [
+    "gramatica.js",
     "index.js",
     "mundo.js",
     "obra.js",
@@ -765,6 +770,19 @@
    "naGeracao": true,
    "exposto": true
   },
+  "dados/valencias.js": {
+   "linhas": 3,
+   "kb": 79.3,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "valencia.js"
+   ],
+   "responsabilidade": "",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "dados/validacao-humana.js": {
    "linhas": 3,
    "kb": 0.4,
@@ -1186,6 +1204,22 @@
    "naGeracao": true,
    "exposto": true
   },
+  "gramatica.js": {
+   "linhas": 100,
+   "kb": 7.5,
+   "exportacoes": 2,
+   "imports": [
+    "morfologia.js",
+    "acoes.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.31 · P09-B-01: realização pela gramática, de intenção a frame, sintaxe e morfologia.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "htn-niveis.js": {
    "linhas": 146,
    "kb": 13.7,
@@ -1200,8 +1234,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 833,
-   "kb": 50.3,
+   "linhas": 835,
+   "kb": 50.5,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1345,7 +1379,9 @@
     "atos-fala.js",
     "operadores-criativos.js",
     "composicao.js",
-    "composicao-dados.js"
+    "composicao-dados.js",
+    "gramatica.js",
+    "valencia.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1409,6 +1445,19 @@
    "naGeracao": false,
    "exposto": true
   },
+  "kb-conceitos.js": {
+   "linhas": 53,
+   "kb": 4.1,
+   "exportacoes": 3,
+   "imports": [
+    "lexico-grande.js"
+   ],
+   "importadoPor": [],
+   "responsabilidade": "Motor narrativo — v5.32 · KB-C-01: relações conceituais (lexico/relacoes.txt) integradas à recuperação e à",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": false
+  },
   "leitor-informacional.js": {
    "linhas": 139,
    "kb": 12.4,
@@ -1456,6 +1505,7 @@
     "entidades.js",
     "eventos.js",
     "index.js",
+    "kb-conceitos.js",
     "recuperacao-hibrida.js",
     "sentido.js",
     "sentido.js",
@@ -1619,6 +1669,7 @@
     "discurso.js",
     "estaticos.js",
     "focalizacao.js",
+    "gramatica.js",
     "index.js",
     "obra.js",
     "pacotes.js",
@@ -2443,7 +2494,8 @@
    "importadoPor": [
     "index.js",
     "obra.js",
-    "prosa.js"
+    "prosa.js",
+    "valencia.js"
    ],
    "responsabilidade": "Fase 6 · gramática composicional (seção 36): a frase sai de estruturas com traços, não de um molde fechado.",
    "mencoesTeste": 6,
@@ -2543,6 +2595,22 @@
    "responsabilidade": "Motor narrativo — v1.6 · Bancos por universo (dados).",
    "mencoesTeste": 2,
    "naGeracao": true,
+   "exposto": true
+  },
+  "valencia.js": {
+   "linhas": 20,
+   "kb": 1.6,
+   "exportacoes": 3,
+   "imports": [
+    "sintaxe.js",
+    "dados/valencias.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "v5.31 · KB-B-01: valência e frames verbais. Junta a regência escrita à mão em `sintaxe.VALENCIA` (que manda quando",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   }
  }

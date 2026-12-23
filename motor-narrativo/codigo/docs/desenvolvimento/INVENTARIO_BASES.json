@@ -46,9 +46,11 @@
    },
    "usadaPor": [
     "engine/src/combinacoes.js",
+    "engine/src/valencia.js",
     "tools/build-site.mjs",
     "tools/construir-colocacoes.mjs",
-    "tools/construir-combinacoes.mjs"
+    "tools/construir-combinacoes.mjs",
+    "tools/construir-valencias.mjs"
    ],
    "usadaNoMotor": true
   },
@@ -126,6 +128,7 @@
     "palavras": "35206"
    },
    "usadaPor": [
+    "engine/src/kb-conceitos.js",
     "engine/src/lexico-grande.js",
     "engine/src/recuperacao-hibrida.js",
     "tools/avaliar-camadas.mjs",
@@ -235,6 +238,21 @@
    "usadaNoMotor": true
   },
   {
+   "arquivo": "engine/src/dados/valencias.js",
+   "bytes": 81255,
+   "linhas": 2,
+   "origem": "gerado de lexico/combinacoes.txt por tools/construir-valencias.mjs (só contagens de dependências)",
+   "licenca": "CC BY-SA 4.0 (contagens das UD) e domínio público (Machado de Assis)",
+   "fontesNoArquivo": null,
+   "funcao": "valência e regência dos 600 verbos mais usados (KB-B-01)",
+   "cobertura": {},
+   "usadaPor": [
+    "engine/src/valencia.js",
+    "tools/construir-valencias.mjs"
+   ],
+   "usadaNoMotor": true
+  },
+  {
    "arquivo": "engine/src/dados/validacao-humana.js",
    "bytes": 437,
    "linhas": 2,
@@ -282,6 +300,6 @@
    "usadaNoMotor": true
   }
  ],
- "totalBytes": 24800546,
+ "totalBytes": 24881801,
  "problemas": []
 }
