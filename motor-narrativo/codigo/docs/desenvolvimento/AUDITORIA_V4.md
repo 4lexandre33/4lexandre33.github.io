@@ -6,12 +6,12 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
-| Módulos JavaScript | — | 137 |
-| Linhas dos módulos | 16.650 | 27.211 |
+| Módulos JavaScript | — | 138 |
+| Linhas dos módulos | 16.650 | 27.292 |
 | Tamanho de obra.js | 175 KB | 302.7 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 80 |
 
-Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, avaliacao-humana.js, biblioteca.js, camadas.js, casar.js, catalogo.js, catalogos/bibliotecas.js, classes.js, combinacoes.js, composicao-dados.js, composicao.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, dados/camadas-composicao.js, dados/valencias.js, detectores/index.js, emocoes-multitemporais.js, emocoes.js, entidades.js, estrutura.js, eventos.js, fabula-discurso.js, ficha.js, fora-de-cena.js, frames.js, gramatica.js, htn-niveis.js, index.js, inferencia.js, intencoes.js, ipocl.js, kb-conceitos.js, leitorseres.js, lexico-grande.js, lexico.js, lotes.js, memoria-contratos.js, memoria-leitor.js, mente-motivacional.js, observabilidade.js, operadores-criativos.js, perfis-piloto.js, personagens.js, planejador.js, preprocessar.js, re.js, recuperacao-hibrida.js, registro.js, replanejamento.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js, valencia.js.
+Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, avaliacao-humana.js, biblioteca.js, camadas.js, casar.js, catalogo.js, catalogos/bibliotecas.js, classes.js, combinacoes.js, composicao-dados.js, composicao.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, dados/camadas-composicao.js, dados/valencias.js, detectores/index.js, emocoes-multitemporais.js, emocoes.js, entidades.js, estrutura.js, eventos.js, fabula-discurso.js, ficha.js, fora-de-cena.js, frames.js, gramatica.js, htn-niveis.js, index.js, inferencia.js, intencoes.js, ipocl.js, kb-conceitos.js, leitorseres.js, lexico-grande.js, lexico.js, lotes.js, memoria-contratos.js, memoria-leitor.js, mente-motivacional.js, observabilidade.js, operadores-criativos.js, perfis-piloto.js, personagens.js, planejador.js, preprocessar.js, re.js, recuperacao-hibrida.js, registro.js, reparo.js, replanejamento.js, segmentar.js, sentido.js, sugestoes.js, taxonomia3.js, valencia.js.
 
 ## Módulos
 
@@ -21,7 +21,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
 | prosa.js | 951 | 67.1 | 30 | 8 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
 | agentes.js | 927 | 104.2 | 8 | 5 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
-| index.js | 837 | 50.9 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
+| index.js | 839 | 51.1 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
 | escritor.js | 818 | 60.9 | 18 | 3 | sim | Escritor determinístico: da ficha à história. |
 | lexico-grande.js | 675 | 35.5 | 27 | 12 | não | Léxico grande: mais de 300 mil verbetes do português com classe gramatical e categoria de sentido. |
 | mundo.js | 582 | 52.7 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
@@ -38,7 +38,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | estrutura.js | 294 | 18.5 | 2 | 2 | não | Motor narrativo — v1.4 · Estrutura em níveis: arco ⊃ ato ⊃ sequência ⊃ cena ⊃ beat. |
 | continuidade.js | 281 | 19.3 | 5 | 2 | não | Motor narrativo — v1.5 · Continuidade: o mundo da história como entidades com componentes (modelo ECS). |
 | acoes.js | 270 | 35.3 | 16 | 6 | sim | Motor narrativo — v4.8 · Linguagem universal de ações (P03-B, seção 33 da especificação mestra). |
-| dialogo.js | 264 | 27 | 9 | 4 | sim | Fase 6 · diálogos com estado, voz individual e subtexto (seções 41, 42 e 43). |
+| dialogo.js | 264 | 27 | 9 | 5 | sim | Fase 6 · diálogos com estado, voz individual e subtexto (seções 41, 42 e 43). |
 | catalogos/index.js | 260 | 33.2 | 10 | 4 | sim | Catálogos do abstrato ao concreto (Parte 24, faixas 167–173). Todos os esquemas foram escritos para o motor. |
 | seres.js | 253 | 23.2 | 23 | 7 | sim | Motor narrativo — v2.2 · Seres e coisas: atributos, comportamentos, herança e polimorfismo (Parte 26). |
 | saga.js | 238 | 21.5 | 1 | 3 | sim | Saga — motivos decidem o enredo em obras longas (Parte 24, faixas 174–176). |
@@ -70,13 +70,13 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | psicologia.js | 170 | 13.9 | 10 | 3 | sim | Motor narrativo — v4.37 · P05-C: psicologia computacional multicamadas (seções 47 e 48). |
 | emocoes.js | 167 | 13.5 | 2 | 2 | não | Leitor de emoções, motivos, gatilhos, oposição, obstáculos e necessidade em QUALQUER texto (Parte 23, faixa 161). |
 | catalogo.js | 166 | 15.5 | 4 | 4 | não | Catálogo do mundo narrativo: o que existe na história, por categoria e subtipo. |
+| pontuacao.js | 165 | 17.8 | 10 | 5 | sim | Fase 7 · pontuação multidimensional (seção 50), restrições obrigatórias (49) e calibração das métricas. |
 | analiseobra.js | 161 | 10.1 | 4 | 2 | não | Motor narrativo — v1.7 · Análise da obra (forma + narratologia). |
 | fabula-discurso.js | 159 | 14.1 | 6 | 1 | não | Motor narrativo — v4.49 · P08-A: separação entre fábula e discurso (seção 73). |
 | lexico.js | 159 | 9.6 | 24 | 6 | não | Listas de palavras usadas pelas heurísticas (português do Brasil). |
 | casar.js | 158 | 6.2 | 4 | 1 | não | Casa uma frase com a biblioteca: palavras, formas verbais e locuções de várias palavras. |
 | deliberador.js | 146 | 12.4 | 11 | 3 | sim | Deliberador único (seção 147, P18-D-01): o mesmo caminho de decisão para personagem, criatura, agente coletivo e narrador. |
 | htn-niveis.js | 146 | 13.7 | 5 | 1 | não | Motor narrativo — v4.39 · P06-A: planejamento hierárquico em níveis, com horizonte móvel (seção 55). |
-| pontuacao.js | 144 | 16 | 8 | 4 | sim | Fase 7 · pontuação multidimensional (seção 50), restrições obrigatórias (49) e calibração das métricas. |
 | fontes.js | 143 | 17.7 | 6 | 6 | sim | Fontes motivacionais (seção 144, P18-A-01) — O QUE move o agente; o COMO ele julga fica em criterios.js. |
 | recuperacao-hibrida.js | 141 | 10.1 | 5 | 1 | não | Motor narrativo — v4.31 · P04-B: recuperação associativa híbrida (léxica, semântica, estrutural e causal). |
 | leitor-informacional.js | 139 | 12.4 | 9 | 2 | sim | O que o leitor espera de uma tentativa em cada fase do arco (antes de ver o que acontece nele). |
@@ -116,15 +116,15 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | taxonomia3.js | 90 | 5.7 | 5 | 2 | não | Terceiro nível da taxonomia: subtipos dos subtipos. |
 | consolidacao.js | 89 | 8.5 | 4 | 2 | sim | Motor narrativo — v4.30 · P04-C: consolidação em níveis (cena → capítulo → arco → saga → obra). |
 | catalogos/esquema.js | 83 | 5 | 2 | 1 | sim | Motor de catálogos por esquema (Parte 24, faixa 167). |
-| atos-fala.js | 82 | 9.7 | 4 | 2 | sim | Motor narrativo — v5.28 · P10-B-01: os 26 atos de fala (seção 92) com conteúdo, intenção, destinatário, |
+| atos-fala.js | 82 | 9.7 | 4 | 3 | sim | Motor narrativo — v5.28 · P10-B-01: os 26 atos de fala (seção 92) com conteúdo, intenção, destinatário, |
 | schema.js | 82 | 2.5 | 4 | 3 | sim | T1 · Esquema de saída do motor. |
 | arcos.js | 80 | 6.6 | 8 | 3 | sim | Motor narrativo — v2.1 · As seis formas de arco emocional. |
+| composicao.js | 76 | 6.4 | 4 | 2 | não | Motor narrativo — v5.30 · P13-B-01: composição declarativa de universo + gênero + premissa + sistema (+ estilo). |
 | dados/atributos.js | 75 | 8.6 | 2 | 3 | sim | Registro de atributos do agente (seção 152, P18-I-01) — DADOS. |
 | emocoes-multitemporais.js | 72 | 6.7 | 3 | 1 | não | Motor narrativo — v4.41 · P05-D: emoções em quatro escalas de tempo, avaliação OCC e regulação (seção 49). |
 | operadores-criativos.js | 72 | 9.3 | 3 | 1 | não | Motor narrativo — v5.30 · P12-B-01: os 15 operadores criativos da seção 105, sobre estruturas semânticas. |
 | intencoes.js | 67 | 4.5 | 1 | 2 | não | Motor narrativo — v1.8 · Leitor de intenções (objetivos em qualquer texto). |
 | replanejamento.js | 66 | 5.5 | 2 | 1 | não | Motor narrativo — v4.40 · P06-E: replanejamento autônomo (seção 59). |
-| composicao.js | 65 | 5.7 | 3 | 2 | não | Motor narrativo — v5.30 · P13-B-01: composição declarativa de universo + gênero + premissa + sistema (+ estilo). |
 | orcamentos.js | 63 | 4.3 | 5 | 2 | sim | Motor narrativo — v5.27 · P15-D-01: orçamentos adaptativos por subsistema, com comportamento seguro. |
 | registro.js | 62 | 1.7 | 3 | 2 | não | T7 · Registro de detectores. |
 | tempo.js | 59 | 4.5 | 5 | 3 | sim | Motor narrativo — v2.3 · Relógio da história e distâncias (Parte 27, T1–T6, P1). |
@@ -137,6 +137,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | pragmatica.js | 50 | 4.7 | 2 | 2 | sim | Plausibilidade pragmática das ações (seção 76 · P08-C-03). |
 | observabilidade.js | 49 | 5.7 | 1 | 1 | não | Motor narrativo — v4.0 · Rastreio de uma frase (Fase 8, seção 70). |
 | focalizacao.js | 47 | 4.2 | 1 | 3 | sim | Fase 6 · ponto de vista de verdade (seção 45): o focalizador decide o que pode ser narrado, e o pensamento do |
+| reparo.js | 47 | 3.4 | 2 | 1 | não | Motor narrativo — v5.33 · P10-B-02: pares adjacentes e reparação conversacional. |
 | lotes.js | 46 | 3.4 | 0 | 1 | não | Gera o próximo lote de uma obra. |
 | limites.js | 44 | 3.3 | 3 | 2 | sim | Motor narrativo — v4.0 · Controle de explosão combinatória e de orçamento (Fase 8, seções 67 e 68). |
 | correspondencia.js | 39 | 2.4 | 3 | 3 | sim | Motor narrativo — v4.26 · P03-G-03 · correspondência entre texto e eventos. |
@@ -215,7 +216,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P08-B | Planejamento discursivo | parcial | concluida |
 | P08-C | Dramatização, plausibilidade pragmática e retórica fundamentada | inexistente | concluida |
 | P08-D | Focalização real (1ª pessoa, não confiável…) | parcial | pendente |
-| P08-E | Informação do leitor | parcial | pendente |
+| P08-E | Informação do leitor | parcial | concluida |
 | P09-A | Frames semânticos | superficial | concluida |
 | P09-B | Gramática composicional como caminho principal | parcial | pendente |
 | P09-C | Morfologia, léxico e desambiguação | parcial | pendente |
@@ -234,32 +235,32 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P11-E | Revisão transacional (confirmar após validar) | incorreto | pendente |
 | P11-F | Calibração revista (não só estragos) | insuficiente | pendente |
 | P12-A | Composição de situações integrada | nao_integrado | concluida |
-| P12-B | Operadores criativos | superficial | pendente |
+| P12-B | Operadores criativos | superficial | concluida |
 | P12-C | Conceitos novos integrados à ontologia | parcial | pendente |
 | P12-D | Probabilidades adaptativas (softmax estável) | inexistente | pendente |
 | P13-A | Eliminar dependência do piloto | incorreto | concluida |
-| P13-B | Pacotes independentes e composição | parcial | pendente |
+| P13-B | Pacotes independentes e composição | parcial | concluida |
 | P13-C | Importação de premissas | inexistente | pendente |
 | P13-D | Multiverso completo (inventário e objetivos influenciam) | parcial | pendente |
 | P13-E | Cânone e divergências com recálculo | parcial | pendente |
 | KB-A | Auditoria das bases existentes | inexistente | concluida |
-| KB-B | Recursos linguísticos | parcial | pendente |
-| KB-C | Recursos semânticos | parcial | pendente |
-| KB-D | Bibliotecas narratológicas | parcial | pendente |
+| KB-B | Recursos linguísticos | parcial | concluida |
+| KB-C | Recursos semânticos | parcial | concluida |
+| KB-D | Bibliotecas narratológicas | parcial | concluida |
 | KB-E | Pipeline de conhecimento | parcial | pendente |
 | P14-A | Aprendizado estatístico | parcial | pendente |
 | P14-B | Preferências e feedback | parcial | pendente |
 | P14-C | Versionamento e congelamento de parâmetros | parcial | pendente |
 | P15-A | Refatoração arquitetural de obra.js | insuficiente | pendente |
-| P15-B | Auditoria matemática (NaN, overflow, spreads) | inexistente | implementada |
+| P15-B | Auditoria matemática (NaN, overflow, spreads) | inexistente | concluida |
 | P15-C | Determinismo e RNG por subsistema e decisão | parcial | concluida |
-| P15-D | Controle combinatório adaptativo | parcial | pendente |
+| P15-D | Controle combinatório adaptativo | parcial | concluida |
 | P15-E | Paralelismo determinístico | parcial | pendente |
 | P15-F | Observabilidade completa | parcial | concluida |
 | P16-A | Testes adversariais e de propriedades (invariantes) | parcial | concluida |
 | P16-B | Testes linguísticos (corpus) | parcial | pendente |
-| P16-C | Testes narratológicos | parcial | pendente |
-| P16-D | Testes de persistência e corrupção | parcial | pendente |
+| P16-C | Testes narratológicos | parcial | concluida |
+| P16-D | Testes de persistência e corrupção | parcial | concluida |
 | P16-E | Testes de escala progressivos | parcial | pendente |
 | P16-F | Teste de memória longínqua | inexistente | concluida |
 | P16-G | Testes multiversais | parcial | pendente |

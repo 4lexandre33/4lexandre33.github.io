@@ -690,6 +690,13 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.33 · Pareto, premissa importada e reparo de conversa (especificação mestra v6, incremento 133)
+
+- Entre versões igualmente corretas de uma frase, o motor descarta as que perdem em tudo para outra (fronteira de Pareto) antes de escolher.
+- Uma premissa escrita em JSON é validada campo a campo e gera uma obra em qualquer universo.
+- Quando uma resposta não serve à pergunta ("Onde você estava?" / "Foi o Geto"), quem perguntou pede esclarecimento.
+- Dez blocos do grafo foram fechados (requisitos em 161/206). O texto das obras não mudou.
+
 ## v5.32 · Sentido pelo contexto e bibliotecas de situações (especificação mestra v6, incremento 132)
 
 - O motor escolhe o sentido de uma palavra pelo contexto ("vela" perto de "pavio" é a de acender, e "espada" perto de "baralho" é o naipe) e mede quantos dos conceitos que usa têm relações na base: 90% numa obra de teste.

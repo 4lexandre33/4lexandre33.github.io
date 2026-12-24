@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-23T23:39:09.431Z",
+ "gerado": "2026-12-24T00:29:19.984Z",
  "totais": {
-  "modulos": 137,
-  "linhas": 27211,
-  "kb": 2529,
+  "modulos": 138,
+  "linhas": 27292,
+  "kb": 2536,
   "obraKB": 302.7,
   "naGeracao": 80,
   "foraDaGeracao": [
@@ -58,6 +58,7 @@
    "re.js",
    "recuperacao-hibrida.js",
    "registro.js",
+   "reparo.js",
    "replanejamento.js",
    "segmentar.js",
    "sentido.js",
@@ -231,7 +232,8 @@
    "imports": [],
    "importadoPor": [
     "dialogo.js",
-    "index.js"
+    "index.js",
+    "reparo.js"
    ],
    "responsabilidade": "Motor narrativo — v5.28 · P10-B-01: os 26 atos de fala (seção 92) com conteúdo, intenção, destinatário,",
    "mencoesTeste": 0,
@@ -526,9 +528,9 @@
    "exposto": true
   },
   "composicao.js": {
-   "linhas": 65,
-   "kb": 5.7,
-   "exportacoes": 3,
+   "linhas": 76,
+   "kb": 6.4,
+   "exportacoes": 4,
    "imports": [
     "pacotes.js",
     "dimensoes.js"
@@ -860,7 +862,8 @@
     "atributos.js",
     "estaticos.js",
     "index.js",
-    "obra.js"
+    "obra.js",
+    "reparo.js"
    ],
    "responsabilidade": "Fase 6 · diálogos com estado, voz individual e subtexto (seções 41, 42 e 43).",
    "mencoesTeste": 3,
@@ -1248,8 +1251,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 837,
-   "kb": 50.9,
+   "linhas": 839,
+   "kb": 51.1,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1397,7 +1400,9 @@
     "gramatica.js",
     "valencia.js",
     "kb-conceitos.js",
-    "catalogos/bibliotecas.js"
+    "catalogos/bibliotecas.js",
+    "pontuacao.js",
+    "reparo.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -2086,9 +2091,9 @@
    "exposto": true
   },
   "pontuacao.js": {
-   "linhas": 144,
-   "kb": 16,
-   "exportacoes": 8,
+   "linhas": 165,
+   "kb": 17.8,
+   "exportacoes": 10,
    "imports": [
     "dados/validacao-humana.js",
     "qualidade.js",
@@ -2096,6 +2101,7 @@
     "semantica.js"
    ],
    "importadoPor": [
+    "index.js",
     "index.js",
     "index.js",
     "obra.js",
@@ -2292,6 +2298,22 @@
     "index.js"
    ],
    "responsabilidade": "T7 · Registro de detectores.",
+   "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "reparo.js": {
+   "linhas": 47,
+   "kb": 3.4,
+   "exportacoes": 2,
+   "imports": [
+    "dialogo.js",
+    "atos-fala.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.33 · P10-B-02: pares adjacentes e reparação conversacional.",
    "mencoesTeste": 1,
    "naGeracao": false,
    "exposto": true

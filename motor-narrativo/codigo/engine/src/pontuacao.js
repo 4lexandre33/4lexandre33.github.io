@@ -35,6 +35,27 @@ export function escolherLexicografico(cands = []) {
   const motivo = !s ? 'único candidato' : dur(m) < dur(s) ? `violou menos restrições duras (${dur(m)} contra ${dur(s)})` : `${dur(m) ? `${dur(m)} violações duras como o segundo` : 'sem violações duras'}; venceu pela nota (${m.total} contra ${s.total})`;
   return { melhor: m, ordem, motivo };
 }
+/**
+ * v5.33 · P11-C-02: fronteira de Pareto entre candidatos válidos. Válidos são os que violam o mínimo de restrições duras
+ * (a ordem lexicográfica vem antes). Entre eles, um candidato é dominado se outro é pelo menos tão bom em todas as
+ * dimensões e melhor em alguma. → { validos, fronteira, dominados: [{ candidato, por }] }
+ */
+export function fronteiraDePareto(cands = [], dims = []) {
+  const dur = (x) => { const d = x?.duras ?? x?.violacoes?.length ?? 0; return Number.isFinite(d) && d >= 0 ? d : Infinity; };
+  const val = (x, d) => (Number.isFinite(x?.[d]) ? x[d] : -Infinity);
+  const min = Math.min(...cands.map(dur)); const validos = cands.filter((c) => dur(c) === min && min !== Infinity);
+  const domina = (a, b) => dims.every((d) => val(a, d) >= val(b, d)) && dims.some((d) => val(a, d) > val(b, d));
+  const dominados = []; const fronteira = [];
+  for (const c of validos) { const por = validos.find((o) => o !== c && domina(o, c)); if (por) dominados.push({ candidato: c, por }); else fronteira.push(c); }
+  return { validos, fronteira, dominados };
+}
+/** Escolhe na fronteira de Pareto pela soma pesada das dimensões (desempate pela ordem de entrada). Nunca escolhe dominado. */
+export function escolherNaFronteira(cands = [], dims = [], pesos = {}) {
+  const F = fronteiraDePareto(cands, dims); if (!F.fronteira.length) return { melhor: null, ...F, motivo: 'nenhum candidato válido' };
+  const nota = (c) => dims.reduce((s, d) => s + (pesos[d] ?? 1) * (Number.isFinite(c[d]) ? c[d] : 0), 0);
+  const melhor = F.fronteira.reduce((m, c) => (nota(c) > nota(m) ? c : m));
+  return { melhor, ...F, motivo: `${F.fronteira.length} na fronteira, ${F.dominados.length} dominados descartados; venceu pela soma pesada (${+nota(melhor).toFixed(3)})` };
+}
 /** Revisão: a tentativa é aceita se não for pior pela ordem lexicográfica (tirar uma contradição dura vale mais que nota). */
 export const aceitaRevisao = (atual, tentativa) => compararLexicografico(tentativa, atual) <= 0;
 

@@ -17,7 +17,7 @@ O teste `tests/propriedades/matematica.test.js › auditoria de todas as fórmul
 | Pesos | `pesosDoAgente` (`criterios.js`) | peso do critério × Π(1 + f·(traço − 0,5)·2), com piso 0,05 | traços em [0, 1]; f em [−1, 1] | traço NaN ou fora de [0, 1] → neutro ou limite; nenhum peso ≤ 0 (piso 0,05) |
 | Pesos | `pesoObjetivo` (`metas.js`) | valor × durabilidade + urgência + 3·aposta + max(0, 4 − (prazo − cap)) | valor de 0 a 10; prazo e cap em capítulos | valor, urgência ou prazo não finitos → neutro (6, 0, sem prazo); objetivo ausente → 0 |
 | Normalização | `normalizar` (`matematica.js`) | (x − mín) / (máx − mín) | lista de números | lista constante → zeros (sem 0/0); NaN e ±Infinity → 0 antes de normalizar |
-| Normalização | `softmax` (`matematica.js`) | exp((u − máx)/T) / Σ | utilidades finitas; T > 0 | utilidades enormes não estouram (subtrai o máximo); NaN → probabilidade 0; T ≤ 0 ou minúscula → escolha do máximo |
+| Normalização | `softmax` (`matematica.js`) | exp((u − máx)/T) / Σ | utilidades finitas; T > 0 | utilidades enormes não estouram (subtrai o máximo); NaN e ±Infinity → probabilidade 0; T minúscula → escolha do máximo; T ≤ 0 ou inválida → T = 1 |
 | Seleção | `sortear` (`matematica.js`) | roleta pela soma das probabilidades positivas | probabilidades ≥ 0 | todas zero → −1 (nada); negativas e NaN nunca são escolhidas |
 | Ranking | `topK` (`memoria.js`) | os k melhores por comparação, em uma passada | `cmp` é uma ordem total | k = 0 ou lista vazia → [] |
 | Similaridade | `semelhancaForma` (`paralelos.js`) | 1 − distância de edição / maior comprimento | sequências de passos de arco | duas vazias → 1 (sem 0/0); uma vazia → 0; resultado em [0, 1] |

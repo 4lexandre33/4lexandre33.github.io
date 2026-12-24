@@ -726,6 +726,7 @@ var MotorNarrativo = (() => {
     avaliarCanone: () => avaliarCanone,
     avaliarOCC: () => avaliarOCC,
     avaliarOpcao: () => avaliarOpcao,
+    avaliarPar: () => avaliarPar,
     avaliarQualidade: () => avaliarQualidade,
     bancoDePrototipos: () => bancoDePrototipos,
     baseFrioArquivo: () => baseArquivo,
@@ -872,6 +873,7 @@ var MotorNarrativo = (() => {
     entropia: () => entropia,
     errosDeForma: () => errosDeForma,
     escolherLexicografico: () => escolherLexicografico,
+    escolherNaFronteira: () => escolherNaFronteira,
     escrever: () => escrever,
     escreverLonga: () => escreverLonga,
     escreverObra: () => escreverObra,
@@ -915,6 +917,7 @@ var MotorNarrativo = (() => {
     frameDoVerbo: () => frameDoVerbo,
     fraseNumero: () => fraseNumero,
     frasesDeChegada: () => frasesDeChegada,
+    fronteiraDePareto: () => fronteiraDePareto,
     funcaoDe: () => funcaoDe,
     fundamentar: () => fundamentar,
     generoDe: () => generoDe,
@@ -933,6 +936,7 @@ var MotorNarrativo = (() => {
     historiaCanonica: () => historiaCanonica,
     identificarPersonagens: () => identificarPersonagens,
     impactoDeRemover: () => impactoDeRemover,
+    importarPremissa: () => importarPremissa,
     inserirDepois: () => inserirDepois,
     instalarAcoes: () => instalarAcoes,
     instanciarEntrada: () => instanciar3,
@@ -1049,6 +1053,7 @@ var MotorNarrativo = (() => {
     relacoesCarregadas: () => relacoesCarregadas,
     relacoesDe: () => relacoesDe,
     removerFrase: () => removerFrase,
+    repararConversa: () => reparar,
     repeticaoSemantica: () => repeticaoSemantica,
     resolver: () => resolver,
     resolverCorreferencia: () => resolverCorreferencia,
@@ -3895,7 +3900,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.32.0";
+  var VERSAO = "5.33.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -25282,7 +25287,7 @@ ${corpo.join("\n\n")}`;
     const x = gama(ok(a), rnd), y = gama(ok(b), rnd);
     return x + y > 0 ? x / (x + y) : 0.5;
   }
-  function criarAplicador(cfg, { rnd = Math.random, nomes = [], reparar = false } = {}) {
+  function criarAplicador(cfg, { rnd = Math.random, nomes = [], reparar: reparar2 = false } = {}) {
     const rej = new Set(construcoesRejeitadas(cfg).map((x) => x.bigrama));
     const regras = regrasValidas(cfg).map((r) => ({ ...r, re: new RegExp(`(?<![\\p{L}])${r.de.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}])`, "giu") }));
     const st = { corrigidas: 0, rejeitadasConstrucao: 0, rejeitadasBandit: 0, porBigrama: {}, porRegra: {} };
@@ -25302,7 +25307,7 @@ ${corpo.join("\n\n")}`;
           st.porBigrama[b] = (st.porBigrama[b] || 0) + 1;
           const re = new RegExp(`[,;—]?\\s*(?<![\\p{L}])${b.replace(" ", "\\s+")}(?![\\p{L}])[^,;.!?—]*`, "iu");
           const cortado = texto.replace(re, "").replace(/\s+([,.;!?])/g, "$1").replace(/,\s*\./g, ".").trim();
-          if (reparar && cortado !== texto && (cortado.match(PALAVRA2) || []).length >= 4 && !bigramas(cortado, nomes).some((x) => rej.has(x))) {
+          if (reparar2 && cortado !== texto && (cortado.match(PALAVRA2) || []).length >= 4 && !bigramas(cortado, nomes).some((x) => rej.has(x))) {
             st.reparadas = (st.reparadas || 0) + 1;
             texto = (/[.!?…]$/.test(cortado) ? cortado : cortado + ".").replace(/(\p{L})—/gu, "$1 —");
             break;
@@ -27170,6 +27175,31 @@ ${corpo.join("\n\n")}`;
     const motivo = !s ? "único candidato" : dur(m) < dur(s) ? `violou menos restrições duras (${dur(m)} contra ${dur(s)})` : `${dur(m) ? `${dur(m)} violações duras como o segundo` : "sem violações duras"}; venceu pela nota (${m.total} contra ${s.total})`;
     return { melhor: m, ordem, motivo };
   }
+  function fronteiraDePareto(cands = [], dims = []) {
+    const dur = (x) => {
+      const d2 = x?.duras ?? x?.violacoes?.length ?? 0;
+      return Number.isFinite(d2) && d2 >= 0 ? d2 : Infinity;
+    };
+    const val2 = (x, d2) => Number.isFinite(x?.[d2]) ? x[d2] : -Infinity;
+    const min = Math.min(...cands.map(dur));
+    const validos = cands.filter((c2) => dur(c2) === min && min !== Infinity);
+    const domina = (a, b) => dims.every((d2) => val2(a, d2) >= val2(b, d2)) && dims.some((d2) => val2(a, d2) > val2(b, d2));
+    const dominados = [];
+    const fronteira = [];
+    for (const c2 of validos) {
+      const por = validos.find((o) => o !== c2 && domina(o, c2));
+      if (por) dominados.push({ candidato: c2, por });
+      else fronteira.push(c2);
+    }
+    return { validos, fronteira, dominados };
+  }
+  function escolherNaFronteira(cands = [], dims = [], pesos = {}) {
+    const F = fronteiraDePareto(cands, dims);
+    if (!F.fronteira.length) return { melhor: null, ...F, motivo: "nenhum candidato válido" };
+    const nota = (c2) => dims.reduce((s, d2) => s + (pesos[d2] ?? 1) * (Number.isFinite(c2[d2]) ? c2[d2] : 0), 0);
+    const melhor = F.fronteira.reduce((m, c2) => nota(c2) > nota(m) ? c2 : m);
+    return { melhor, ...F, motivo: `${F.fronteira.length} na fronteira, ${F.dominados.length} dominados descartados; venceu pela soma pesada (${+nota(melhor).toFixed(3)})` };
+  }
   var aceitaRevisao = (atual, tentativa) => compararLexicografico(tentativa, atual) <= 0;
   var PESOS_INICIAIS = { causal: 18, continuidade: 17, personagens: 15, naturalidade: 15, coesao: 10, dialogos: 8, relevancia: 7, emocional: 5, diversidade: 5 };
   var NOMES_DIMENSAO = { causal: "coerência causal", continuidade: "continuidade e consistência", personagens: "personagens e motivações", naturalidade: "naturalidade linguística", coesao: "coesão textual", dialogos: "qualidade dos diálogos", relevancia: "relevância narrativa", emocional: "impacto emocional", diversidade: "diversidade" };
@@ -28910,7 +28940,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.32.0";
+  var VERSAO_CHECKPOINT = "5.33.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -36804,6 +36834,17 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     if (ev.length) return { pacote: null, opcoes: null, origem, erros: ev.map((e) => `${e.arquivo} › ${e.caminho}: ${e.mensagem}`) };
     return { pacote: p, opcoes: { ...opcoes, pacote: p }, origem, erros: [] };
   }
+  function importarPremissa(texto) {
+    let c2;
+    try {
+      c2 = typeof texto === "string" ? JSON.parse(texto) : texto;
+    } catch (e) {
+      return { ok: false, premissa: null, erros: [`JSON inválido: ${e.message}`] };
+    }
+    const erros = validarCamada2("premissas", c2);
+    for (const k of ["nome", "descricao", "metaDoProtagonista", "metaDoAntagonista", "tema"]) if (c2?.[k] != null && typeof c2[k] !== "string") erros.push(`${k}: deve ser texto`);
+    return { ok: !erros.length, premissa: erros.length ? null : c2, erros };
+  }
 
   // engine/src/dados/camadas-composicao.js
   var CAMADAS2 = { "generos": { "aventura": { "id": "aventura", "nome": "aventura", "descricao": "Viagem, perigo e descoberta; a tensão sobe em ondas curtas.", "generoNarrativo": "aventura" }, "misterio": { "id": "misterio", "nome": "mistério", "descricao": "Uma pergunta sobre o passado puxa a história; as pistas vêm antes da revelação.", "generoNarrativo": "misterio" } }, "premissas": { "protecao": { "id": "protecao", "nome": "proteção", "descricao": "O protagonista jurou manter alguém vivo, e o mundo inteiro parece querer o contrário.", "metaDoProtagonista": "manter viva a pessoa que jurou proteger", "metaDoAntagonista": "chegar a quem o protagonista protege", "tema": "confianca" }, "vinganca": { "id": "vinganca", "nome": "vingança", "descricao": "Alguém tirou do protagonista algo que não volta, e ele quer que pague.", "metaDoProtagonista": "descobrir quem tirou dele o que não volta", "metaDoAntagonista": "apagar o rastro do que fez", "tema": "justica" } }, "sistemas": { "magia-de-sangue": { "id": "magia-de-sangue", "nome": "magia de sangue", "descricao": "O poder vem do sangue e cobra do corpo: cada técnica deixa uma ferida.", "regras": { "magia": { "tipo": "magia de sangue", "tags": ["herdada", "custo corporal"] }, "energia": { "tipo": "sangue", "tags": ["interior", "finita", "dolorosa"] } } }, "sem-poderes": { "id": "sem-poderes", "nome": "sem poderes", "descricao": "Ninguém tem técnica sobrenatural: resolve-se com o corpo, a astúcia e os outros.", "regras": { "magia": { "tipo": "nenhuma", "tags": ["sem poderes"] }, "energia": { "tipo": "cansaço", "tags": ["física"] } } } }, "estilos": { "cronica": { "id": "cronica", "nome": "crônica", "descricao": "Um narrador que vê tudo de cima e conta como quem registra.", "narrador": "onisciente", "distanciaNarrativa": 0.8 }, "intimista": { "id": "intimista", "nome": "intimista", "descricao": "Colado no protagonista, por dentro dele.", "narrador": "limitado", "distanciaNarrativa": 0.15 } } };
@@ -37117,6 +37158,36 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     const refs = (lst) => lst.flatMap((c2) => c2.slice(1).filter((x) => typeof x === "string" && x.length <= 2 && /^[a-z]$/.test(x)));
     for (const r of [...refs(e.precondicoes || []), ...refs(e.efeitos || []), ...refs((e.opcoes || []).flatMap((o) => o.efeitos))]) if (!ps.has(r)) erros.push(`parâmetro não declarado: ${r}`);
     return erros;
+  }
+
+  // engine/src/reparo.js
+  function avaliarPar(primeira, segunda) {
+    if (!primeira?.ato) return { ok: true };
+    if (primeira.ato === "perguntar" && primeira.texto && tipoDePergunta(primeira.texto) === "vaga") return { ok: false, problema: "pergunta vaga", quemRepara: primeira.ouvinte };
+    if (primeira.referenteAmbiguo) return { ok: false, problema: "referência ambígua", quemRepara: primeira.ouvinte };
+    if (!segunda?.ato) return { ok: false, problema: "sem segunda parte", quemRepara: primeira.falante };
+    const esperadas = PARES[primeira.ato];
+    if (esperadas && !esperadas.includes(segunda.ato)) return { ok: false, problema: `par quebrado: ${primeira.ato} pede ${esperadas.join(", ")}, veio ${segunda.ato}`, quemRepara: primeira.falante };
+    if (primeira.ato === "perguntar" && segunda.ato === "responder" && segunda.resposta && primeira.texto && !respostaCompativel(primeira.texto, segunda.resposta)) return { ok: false, problema: `a resposta não serve à pergunta (pediu ${tipoDePergunta(primeira.texto)}, veio ${segunda.resposta.tipo ?? "outra coisa"})`, quemRepara: primeira.falante };
+    return { ok: true };
+  }
+  var FORMAS3 = {
+    "pergunta vaga": ["Como assim?", "Sobre o quê, exatamente?"],
+    "referência ambígua": ["Quem, exatamente?", "De quem você está falando?"],
+    resposta: ["Não foi isso que eu perguntei.", "Não, eu perguntei outra coisa."],
+    par: ["Você não respondeu.", "Isso não responde nada."],
+    "sem segunda parte": ["Você ouviu o que eu disse?"]
+  };
+  function reparar(primeira, segunda, { estado: estado2 = null, cap: cap6 = null, variante = 0 } = {}) {
+    const a = avaliarPar(primeira, segunda);
+    if (a.ok) return null;
+    const k = a.problema.startsWith("par quebrado") ? "par" : a.problema.startsWith("a resposta") ? "resposta" : a.problema;
+    const lista5 = FORMAS3[k];
+    const falante = a.quemRepara;
+    const ouvinte = falante === primeira.falante ? primeira.ouvinte : primeira.falante;
+    const turno = { ato: "perguntar", intencao: "pedir esclarecimento", falante, ouvinte, texto: lista5[variante % lista5.length], problema: a.problema };
+    const e = estado2 ? aplicarAto(estado2, "perguntar", { falante, ouvinte, conteudo: `esclarecer: ${a.problema}`, cap: cap6 }).estado : null;
+    return { turno, estado: e };
   }
 
   // engine/src/index.js

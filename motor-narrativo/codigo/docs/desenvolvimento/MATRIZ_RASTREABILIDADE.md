@@ -27,7 +27,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-024 | ARQUITETURA DE ARMAZENAMENTO HIERÁRQUICO | P02-A, P02-B | concluida, concluida | sim | tests/persistencia/armazenamento.test.js › adaptador de memória cumpre o contrato; tests/persistencia/armazenamento.test.js › adaptador de arquivos cumpre o contrato; tests/persistencia/armazenamento.test.js › lote interrompido é recuperado |
 | REQ-SEC-025 | COMPLEXIDADE ALGORÍTMICA | P02-C | concluida | sim | tests/persistencia/armazenamento.test.js › índices por capítulo e entidade batem com a varredura; tests/persistencia/indices.test.js › índice persistente por entidade consultado sem carregar o histórico |
 | REQ-SEC-026 | CORREÇÃO DA FALHA DE 150 MIL EPISÓDIOS | P02-F | concluida | sim | tests/propriedades/recuperacao.test.js › dá exatamente o mesmo Top-K da varredura completa (sementes, pesos, filtros e revisões variados); tests/propriedades/recuperacao.test.js › com muitos episódios, pontua uma fração pequena e responde mais rápido que a varredura; tests/persistencia/recuperacao.test.js › recuperação Top-K com índice em armazenamento paginado |
-| REQ-SEC-027 | CHECKPOINTS REAIS | P02-D, P16-D | concluida, pendente | não | tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › checkpointer recusa formato, versão e hash errados |
+| REQ-SEC-027 | CHECKPOINTS REAIS | P02-D, P16-D | concluida, concluida | sim | tests/persistencia/armazenamento.test.js › checkpoint restaura sem reprocessar; tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/persistencia/checkpoint.test.js › checkpointer recusa formato, versão e hash errados |
 | REQ-SEC-028 | CORREÇÃO DO SALVAMENTO DE OBRAS PAGINADAS | P02-E | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-014; tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints; tests/persistencia/paginacao.test.js › obra paginada salva e retomada sem regenerar capítulos antigos |
 | REQ-SEC-029 | TRANSFORMAÇÃO ARQUITETURAL CENTRAL | P03-G | concluida | sim | tests/integracao/fluxo-invertido.test.js › A/B da inversão contra o fluxo atual |
 | REQ-SEC-030 | CINCO SISTEMAS COOPERATIVOS | P03-C | concluida | sim | tests/integracao/estado-unificado.test.js › conhecimento dos personagens conferido contra o núcleo |
@@ -72,14 +72,14 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-069 | MISTÉRIOS, SEGREDOS E REVELAÇÕES | P07-E | concluida | sim | tests/narratologia/misterios.test.js › perguntas narrativas com todos os campos da seção 67; tests/narratologia/misterios.test.js › mistério com verdade oculta, pistas e falsas pistas justificáveis |
 | REQ-SEC-070 | PREPARAÇÃO E PAGAMENTO | P07-F | concluida | sim | tests/narratologia/preparacao.test.js › preparações persistentes consultadas na memória; tests/narratologia/preparacao.test.js › janela narrativa e alternativas de resolução |
 | REQ-SEC-071 | TEMAS, MOTIVOS E SIMBOLISMOS | P07-G | concluida | sim | tests/narratologia/temas.test.js › tema principal e motivos influenciam escolhas sem menção forçada; tests/narratologia/temas.test.js › paralelismos e contrastes entre arcos |
-| REQ-SEC-072 | FUNDAMENTAÇÃO NARRATOLÓGICA OBRIGATÓRIA | P16-C | pendente | não | — |
+| REQ-SEC-072 | FUNDAMENTAÇÃO NARRATOLÓGICA OBRIGATÓRIA | P16-C | concluida | sim | tests/narratologia/dramaturgia.test.js › testes de arco, clímax e pagamento |
 | REQ-SEC-073 | SEPARAÇÃO ENTRE FÁBULA E DISCURSO | P08-A | concluida | sim | tests/integracao/fabula-discurso.test.js › narrar o mesmo acontecimento por duas perspectivas |
 | REQ-SEC-074 | PLANEJAMENTO DISCURSIVO | P08-B | concluida | sim | tests/integracao/plano-discursivo.test.js › relações retóricas decidem os conectivos; tests/integracao/plano-discursivo.test.js › progressão temática e informação conhecida/nova |
 | REQ-SEC-075 | DRAMATIZAÇÃO | P08-C | concluida | sim | tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância; tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança; tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações |
 | REQ-SEC-076 | PLAUSIBILIDADE PRAGMÁTICA | P08-C | concluida | sim | tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância; tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança; tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações |
 | REQ-SEC-077 | INTENSIDADE RETÓRICA FUNDAMENTADA | P08-C | concluida | sim | tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância; tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança; tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações |
 | REQ-SEC-078 | DESCRIÇÃO CONTEXTUAL | P08-C | concluida | sim | tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância; tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança; tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações |
-| REQ-SEC-079 | CONTROLE DE INFORMAÇÃO DO LEITOR | P08-E, P04-E | pendente, concluida | não | tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas; tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada; tests/integracao/memoria-leitor.test.js › informação esquecível e recontextualização |
+| REQ-SEC-079 | CONTROLE DE INFORMAÇÃO DO LEITOR | P08-E, P04-E | concluida, concluida | sim | tests/integracao/informacao-leitor.test.js › controle do que o leitor sabe decide revelações; tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas; tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada |
 | REQ-SEC-080 | FOCALIZAÇÃO REAL | P08-D | pendente | não | — |
 | REQ-SEC-081 | GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL | P09-B | pendente | não | — |
 | REQ-SEC-082 | MORFOLOGIA E SINTAXE DO PORTUGUÊS | P09-C | pendente | não | — |
@@ -105,32 +105,32 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-102 | CONFIRMAÇÃO APÓS VALIDAÇÃO | P11-E | pendente | não | — |
 | REQ-SEC-103 | SATURAÇÃO NARRATIVA IDENTIFICADA | P12-A, P09-G | concluida, pendente | não | tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito |
 | REQ-SEC-104 | COMPOSIÇÃO DE SITUAÇÕES | P12-A | concluida | sim | tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito |
-| REQ-SEC-105 | OPERADORES DE CRIATIVIDADE | P12-B | pendente | não | — |
+| REQ-SEC-105 | OPERADORES DE CRIATIVIDADE | P12-B | concluida | sim | tests/integracao/operadores-criativos.test.js › 15 operadores criativos sobre estruturas semânticas |
 | REQ-SEC-106 | GERAÇÃO DE CONCEITOS NOVOS | P12-C | pendente | não | — |
 | REQ-SEC-107 | EXPLORAÇÃO PROBABILÍSTICA CONTROLADA | P12-D | pendente | não | — |
 | REQ-SEC-108 | ELIMINAÇÃO DA DEPENDÊNCIA DO PILOTO | P13-A | concluida | sim | tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo |
-| REQ-SEC-109 | PACOTES INDEPENDENTES | P13-B | pendente | não | — |
+| REQ-SEC-109 | PACOTES INDEPENDENTES | P13-B | concluida | sim | tests/integracao/pacotes.test.js › pastas generos/, premissas/, sistemas/ e estilos/ |
 | REQ-SEC-110 | GERAÇÃO A PARTIR DE INFORMAÇÕES PRÉ-ESTABELECIDAS | P13-C | pendente | não | — |
 | REQ-SEC-111 | MULTIVERSO COMPLETO | P13-D, P16-G | pendente, pendente | não | — |
 | REQ-SEC-112 | CÂNONE E DIVERGÊNCIAS | P13-E | pendente | não | — |
-| REQ-SEC-113 | EXPANSÃO LINGUÍSTICA | KB-B, KB-A | pendente, concluida | não | tests/integracao/bases.test.js › inventário das bases com origem, licença e cobertura |
-| REQ-SEC-114 | RECURSOS EXTERNOS CANDIDATOS | KB-B, KB-C | pendente, pendente | não | — |
-| REQ-SEC-115 | BIBLIOTECAS NARRATOLÓGICAS PRÓPRIAS | KB-D | pendente | não | — |
+| REQ-SEC-113 | EXPANSÃO LINGUÍSTICA | KB-B, KB-A | concluida, concluida | sim | tests/integracao/bases.test.js › valência e frames verbais a partir das bases existentes; tests/integracao/bases.test.js › inventário das bases com origem, licença e cobertura |
+| REQ-SEC-114 | RECURSOS EXTERNOS CANDIDATOS | KB-B, KB-C | concluida, concluida | sim | tests/integracao/bases.test.js › valência e frames verbais a partir das bases existentes; tests/integracao/bases.test.js › relações conceituais integradas à recuperação e à desambiguação |
+| REQ-SEC-115 | BIBLIOTECAS NARRATOLÓGICAS PRÓPRIAS | KB-D | concluida | sim | tests/integracao/bases.test.js › bibliotecas de situações, conflitos e dilemas com pré-condições |
 | REQ-SEC-116 | PIPELINE DE CONSTRUÇÃO DE CONHECIMENTO | KB-E | pendente | não | — |
 | REQ-SEC-117 | APRENDIZADO ESTATÍSTICO | P14-A, P14-B | pendente, pendente | não | — |
 | REQ-SEC-118 | SEPARAÇÃO DO APRENDIZADO | P14-C | pendente | não | — |
 | REQ-SEC-119 | REFATORAÇÃO DE OBRA.JS | P15-A | pendente | não | — |
 | REQ-SEC-120 | CONTRATOS E TIPAGEM | P15-A | pendente | não | — |
-| REQ-SEC-121 | AUDITORIA MATEMÁTICA COMPLETA | P15-B | implementada | não | tests/propriedades/matematica.test.js › softmax soma 1; tests/propriedades/matematica.test.js › máximo e mínimo de 1 milhão |
+| REQ-SEC-121 | AUDITORIA MATEMÁTICA COMPLETA | P15-B | concluida | sim | tests/propriedades/matematica.test.js › softmax soma 1; tests/propriedades/matematica.test.js › máximo e mínimo de 1 milhão; tests/propriedades/matematica.test.js › auditoria de todas as fórmulas listadas na seção 121 |
 | REQ-SEC-122 | DETERMINISMO E RNG | P15-C | concluida | sim | tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/regressao/determinismo.test.js › RNG separado por subsistema com semente derivada da decisão |
-| REQ-SEC-123 | CONTROLE DE EXPLOSÃO COMBINATÓRIA | P15-D | pendente | não | — |
+| REQ-SEC-123 | CONTROLE DE EXPLOSÃO COMBINATÓRIA | P15-D | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-015; tests/escala/combinatoria.test.js › orçamentos adaptativos por subsistema com comportamento seguro |
 | REQ-SEC-124 | PARALELISMO | P15-E | pendente | não | — |
 | REQ-SEC-125 | OBSERVABILIDADE COMPLETA | P15-F | concluida | sim | tests/integracao/observabilidade.test.js › rastreio frase → sintaxe → evento → intenção → arco; tests/integracao/observabilidade.test.js › inspetor de mundo, agentes e candidatos no site |
 | REQ-SEC-126 | ESTRATÉGIA COMPLETA DE TESTES | P16-A | concluida | sim | tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável; tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro |
 | REQ-SEC-127 | INVARIANTES OBRIGATÓRIAS | P16-A | concluida | sim | tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável; tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro |
 | REQ-SEC-128 | TESTES DE ESCALA | P16-E, P16-I | pendente, pendente | não | — |
 | REQ-SEC-129 | TESTE DE MEMÓRIA LONGÍNQUA | P16-F | concluida | sim | tests/longa-duracao/memoria-longinqua.test.js › cenário da seção 129 (promessa no cap. 1 paga no 50.000) |
-| REQ-SEC-130 | TESTES DE ARCOS E DRAMATURGIA | P16-C | pendente | não | — |
+| REQ-SEC-130 | TESTES DE ARCOS E DRAMATURGIA | P16-C | concluida | sim | tests/narratologia/dramaturgia.test.js › testes de arco, clímax e pagamento |
 | REQ-SEC-131 | TESTES LINGUÍSTICOS | P16-B | pendente | não | — |
 | REQ-SEC-132 | BENCHMARK DE QUALIDADE LITERÁRIA | P16-H | pendente | não | — |
 | REQ-SEC-133 | BENCHMARKS HISTÓRICOS | P16-H | pendente | não | — |
@@ -140,7 +140,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-137 | IDENTIFICADORES E DEPENDÊNCIAS INICIAIS | P00-B | concluida | sim | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
 | REQ-SEC-138 | MODELO FUNCIONAL DE UM ESCRITOR ARTIFICIAL | P17-D | pendente | não | — |
 | REQ-SEC-139 | ARQUITETURA FINAL | P15-A | pendente | não | — |
-| REQ-SEC-140 | EXEMPLO DE COMPORTAMENTO ESPERADO | P16-C | pendente | não | — |
+| REQ-SEC-140 | EXEMPLO DE COMPORTAMENTO ESPERADO | P16-C | concluida | sim | tests/narratologia/dramaturgia.test.js › testes de arco, clímax e pagamento |
 | REQ-SEC-141 | seção 141 | P00-B | concluida | sim | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
 | REQ-SEC-142 | RELATÓRIO DE CADA INCREMENTO | P00-B | concluida | sim | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
 | REQ-SEC-143 | OBJETIVO DEFINITIVO | P17-D | pendente | não | — |

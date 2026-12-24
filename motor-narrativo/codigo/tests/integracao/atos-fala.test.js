@@ -46,4 +46,29 @@ describe('atos de fala', () => {
     const D = M.criarDialogo({ P: { G: { nome: 'Gojo' } }, rnd: () => 0.5 });
     expect(D.consequencias('prometer').efeitos).toEqual(M.ATOS_DE_FALA.prometer.efeitos); expect(D.consequencias('ameacar')).toMatchObject({ emocao: -0.4, relacao: ['medo', 1], intencao: 'fazer o outro temer uma consequência' });
   });
+
+  it('pares adjacentes e reparação conversacional', () => {
+    // par bem formado: pergunta de lugar com resposta de lugar; acusação com justificativa
+    const perg = { ato: 'perguntar', falante: 'Shoko', ouvinte: 'Gojo', texto: 'Onde você estava ontem?' };
+    const resp = M.responderPergunta(perg.texto, { verdade: 'o templo' });
+    expect(M.avaliarPar(perg, { ato: 'responder', resposta: resp })).toEqual({ ok: true }); expect(M.repararConversa(perg, { ato: 'responder', resposta: resp })).toBeNull();
+    expect(M.avaliarPar({ ato: 'acusar', falante: 'Yaga', ouvinte: 'Gojo' }, { ato: 'justificar' }).ok).toBe(true);
+    // mal-entendido: a resposta não serve à pergunta (pediu lugar, veio pessoa) → quem perguntou pede esclarecimento
+    const errada = M.responderPergunta('Quem te contou?', { verdade: 'Geto' });
+    const r = M.repararConversa(perg, { ato: 'responder', resposta: errada }, { estado: M.estadoDeConversaVazio(), cap: 4 });
+    expect(r.turno).toMatchObject({ ato: 'perguntar', intencao: 'pedir esclarecimento', falante: 'Shoko', ouvinte: 'Gojo', texto: 'Não foi isso que eu perguntei.' });
+    expect(r.turno.problema).toBe('a resposta não serve à pergunta (pediu lugar, veio pessoa)');
+    expect(r.estado.perguntas).toEqual([{ de: 'Shoko', para: 'Gojo', oque: 'esclarecer: a resposta não serve à pergunta (pediu lugar, veio pessoa)', estado: 'aberta' }]);
+    // par quebrado: acusação respondida com agradecimento → quem acusou repara
+    const q = M.repararConversa({ ato: 'acusar', falante: 'Yaga', ouvinte: 'Gojo' }, { ato: 'agradecer' });
+    expect(q.turno).toMatchObject({ falante: 'Yaga', ouvinte: 'Gojo', texto: 'Você não respondeu.' }); expect(q.turno.problema).toMatch(/^par quebrado: acusar pede justificar, admitir, discordar, veio agradecer/);
+    // pergunta vaga e referência ambígua: quem ouviu pede esclarecimento antes de responder
+    expect(M.repararConversa({ ato: 'perguntar', falante: 'Gojo', ouvinte: 'Shoko', texto: 'E aquilo?' }, null).turno).toMatchObject({ falante: 'Shoko', ouvinte: 'Gojo', texto: 'Como assim?', problema: 'pergunta vaga' });
+    expect(M.repararConversa({ ato: 'informar', falante: 'Geto', ouvinte: 'Gojo', referenteAmbiguo: true }, { ato: 'concordar' }).turno).toMatchObject({ falante: 'Gojo', texto: 'Quem, exatamente?' });
+    // sem segunda parte: quem falou pergunta se foi ouvido
+    expect(M.repararConversa({ ato: 'solicitar', falante: 'Gojo', ouvinte: 'Shoko' }, null).turno.texto).toBe('Você ouviu o que eu disse?');
+    // depois do esclarecimento, a pergunta original recebe a resposta certa e o par fecha
+    const certa = M.responderPergunta(perg.texto, { verdade: 'a ponte' }); expect(M.avaliarPar(perg, { ato: 'responder', resposta: certa }).ok).toBe(true);
+  });
 });
+

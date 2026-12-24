@@ -2,6 +2,52 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 133 · 2026-12-23 · v5.33.0 · dez blocos fechados e P12-D-01, P11-C-02, P13-C-01, P10-B-02
+
+### Blocos fechados
+
+KB-B, KB-C, KB-D, P08-E, P12-B, P13-B, P15-B, P15-D, P16-C e P16-D tinham todas as subtarefas concluídas. Os testes obrigatórios de cada um são os das subtarefas, e todos passaram na suíte da v5.32. Foram fechados com essas evidências. Isso liberou 12 requisitos: 161/206.
+
+### P12-D-01 · softmax estável com temperatura e invalidez zerada
+
+- **Código:** já existia. O teste novo, `tests/integracao/exploracao.test.js › softmax estável com temperatura e invalidez zerada`, confere:
+  - NaN e ±infinito com probabilidade 0, e negativos válidos;
+  - estabilidade com utilidades enormes (só a diferença importa);
+  - temperatura alta → quase uniforme, baixa → só a melhor, inválida ou ≤ 0 → 1;
+  - tudo inválido → nada a escolher;
+  - o sorteio nunca escolhe o inválido e segue as probabilidades;
+  - temperatura menor aproveita mais.
+- **Correção:** a linha do softmax em `AUDITORIA_MATEMATICA.md` dizia que T ≤ 0 escolhe o máximo. Na verdade usa T = 1. A linha foi corrigida.
+
+### P11-C-02 · fronteira de Pareto entre candidatos válidos
+
+- **`pontuacao.js`:**
+  - **`fronteiraDePareto(candidatos, dimensões)`:** só os válidos (o mínimo de violações duras, a ordem lexicográfica vem antes) entram. Descarta os dominados (pelo menos tão bons em tudo e melhores em algo) e diz quem domina quem.
+  - **`escolherNaFronteira`:** escolhe pela soma pesada, só entre os da fronteira.
+- **Teste:** `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos`, com propriedade em 300 listas sorteadas: nenhum escolhido é dominado, quaisquer que sejam os pesos.
+
+### P13-C-01 · importação de premissa em JSON validada
+
+- **`composicao.importarPremissa(texto)`:** nunca lança. JSON inválido, campo desconhecido (cada um apontado), obrigatório ausente, tipo errado e id malformado voltam como erros.
+- **Uso:** a premissa importada compõe com qualquer universo (`comporObra({ universo, premissa })`), e a obra é gerada a partir dela.
+- **Teste:** `tests/integracao/premissas.test.js › importação de premissa em JSON validada`.
+
+### P10-B-02 · pares adjacentes e reparação conversacional
+
+- **`engine/src/reparo.js` (novo):**
+  - **`avaliarPar(primeira, segunda)`:** usa os pares adjacentes do diálogo e o tipo do conteúdo da pergunta (pergunta de lugar recebe lugar).
+  - **`reparar`:** havendo mal-entendido, devolve o turno de reparo.
+    - Pergunta vaga ou referência ambígua: quem ouviu pede esclarecimento.
+    - Resposta que não serve ou par quebrado: quem perguntou repara ("Não foi isso que eu perguntei", "Você não respondeu").
+    - O reparo abre uma pergunta no estado da conversa.
+- **Teste:** `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional`.
+
+### Comum
+
+- **Texto:** idêntico (hashes 7e9a7f316c27, 6e65cb8ef11e; piloto cdfc5529).
+- **Limitação:** o reparo e a fronteira de Pareto ainda não são chamados pela geração. Ligar os dois muda o texto e pede A/B.
+- **Suíte:** 597 passaram, mais 2 falhas esperadas.
+
 ## Incremento 132 · 2026-12-23 · v5.32.0 · KB-C-01 (relações conceituais na recuperação e na desambiguação) e KB-D-01 (bibliotecas com pré-condições)
 
 ### KB-C-01

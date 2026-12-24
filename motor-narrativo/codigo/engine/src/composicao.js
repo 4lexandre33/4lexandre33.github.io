@@ -62,3 +62,14 @@ export function comporUniverso({ pacote, genero = null, premissa = null, sistema
   const ev = validarPacote(p); if (ev.length) return { pacote: null, opcoes: null, origem, erros: ev.map((e) => `${e.arquivo} › ${e.caminho}: ${e.mensagem}`) };
   return { pacote: p, opcoes: { ...opcoes, pacote: p }, origem, erros: [] };
 }
+
+/**
+ * v5.33 · P13-C-01: importa uma premissa escrita em JSON (texto ou objeto). Nunca lança: JSON inválido, campo
+ * desconhecido ou obrigatório ausente voltam como erros, cada um apontando o campo. → { ok, premissa, erros }
+ */
+export function importarPremissa(texto) {
+  let c; try { c = typeof texto === 'string' ? JSON.parse(texto) : texto; } catch (e) { return { ok: false, premissa: null, erros: [`JSON inválido: ${e.message}`] }; }
+  const erros = validarCamada('premissas', c);
+  for (const k of ['nome', 'descricao', 'metaDoProtagonista', 'metaDoAntagonista', 'tema']) if (c?.[k] != null && typeof c[k] !== 'string') erros.push(`${k}: deve ser texto`);
+  return { ok: !erros.length, premissa: erros.length ? null : c, erros };
+}

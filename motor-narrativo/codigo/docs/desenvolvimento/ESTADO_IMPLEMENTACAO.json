@@ -1,14 +1,13 @@
 {
- "gerado": "2026-12-23T23:43:21.504Z",
+ "gerado": "2026-12-24T00:34:22.925Z",
  "requisitos": 206,
- "requisitosSatisfeitos": 149,
- "progressoPorRequisitos": 72.3,
+ "requisitosSatisfeitos": 161,
+ "progressoPorRequisitos": 78.2,
  "tarefas": 417,
- "concluidas": 313,
+ "concluidas": 327,
  "porEstado": {
-  "concluida": 313,
-  "pendente": 103,
-  "implementada": 1
+  "concluida": 327,
+  "pendente": 90
  },
  "porFase": {
   "P00": {
@@ -53,8 +52,8 @@
   },
   "P08": {
    "total": 16,
-   "concluidas": 13,
-   "avancadas": 13
+   "concluidas": 14,
+   "avancadas": 14
   },
   "P09": {
    "total": 21,
@@ -63,28 +62,28 @@
   },
   "P10": {
    "total": 12,
-   "concluidas": 4,
-   "avancadas": 4
+   "concluidas": 5,
+   "avancadas": 5
   },
   "P11": {
    "total": 16,
-   "concluidas": 6,
-   "avancadas": 6
+   "concluidas": 7,
+   "avancadas": 7
   },
   "P12": {
    "total": 8,
-   "concluidas": 3,
-   "avancadas": 3
+   "concluidas": 5,
+   "avancadas": 5
   },
   "P13": {
    "total": 13,
-   "concluidas": 4,
-   "avancadas": 4
+   "concluidas": 6,
+   "avancadas": 6
   },
   "KB": {
    "total": 10,
-   "concluidas": 5,
-   "avancadas": 5
+   "concluidas": 8,
+   "avancadas": 8
   },
   "P14": {
    "total": 6,
@@ -93,13 +92,13 @@
   },
   "P15": {
    "total": 18,
-   "concluidas": 11,
-   "avancadas": 12
+   "concluidas": 13,
+   "avancadas": 13
   },
   "P16": {
    "total": 19,
-   "concluidas": 7,
-   "avancadas": 7
+   "concluidas": 9,
+   "avancadas": 9
   },
   "P17": {
    "total": 8,

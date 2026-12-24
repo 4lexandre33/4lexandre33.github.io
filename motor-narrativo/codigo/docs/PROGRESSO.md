@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-23 · v5.33.0 · Especificação mestra v6, incremento 133 (escolher bem, importar premissas, consertar conversas)
+
+Três peças novas. Na escolha entre versões igualmente corretas, o motor joga fora a versão que perde em tudo para outra antes de pesar as qualidades. Uma premissa escrita num arquivo (o que o protagonista e o vilão querem) é conferida campo a campo, com cada erro apontado, e vira uma história em qualquer universo. Nas conversas, quando alguém responde outra coisa ("Onde você estava?" / "Foi o Geto"), quem perguntou diz "Não foi isso que eu perguntei". Quando a pergunta é vaga, quem ouviu pede "Como assim?". Dez etapas do plano que já tinham todas as partes prontas foram fechadas. As histórias atuais continuam iguais.
+
 ## 2026-12-23 · v5.32.0 · Especificação mestra v6, incremento 132 (o sentido certo e as situações possíveis)
 
 Muitas palavras têm mais de um sentido. Agora o motor olha as palavras em volta para escolher: "vela" perto de "pavio" é a vela de acender, e "espada" perto de "baralho" é a carta. A busca na memória usa isso para não trazer coisas do sentido errado. O motor também mediu quanto do que escreve ele "entende" pelas relações entre palavras: 9 em cada 10 conceitos. Por fim, ganhou fichas de situações, conflitos e dilemas que só valem quando a história permite. "Salvar um ou outro" só aparece se duas pessoas estão feridas, e "traição de aliado" só se o aliado guarda um segredo e era de confiança. Cada ficha diz o que muda depois. As histórias atuais continuam iguais.
