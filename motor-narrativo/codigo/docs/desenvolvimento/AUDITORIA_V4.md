@@ -328,3 +328,152 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P18-I | Perfil de agente extensível e ficha em JSON | parcial | concluida |
 | P18-J | Do JSON ao livro, pronto para revisão | inexistente | concluida |
 | P18-K | Dramaturgia: do motivo ao drama | superficial | concluida |
+| MN-A01 | Congelar v5.46, opções, arquivos e sementes | undefined | pendente |
+| MN-A02 | Restaurar ambiente de testes e fixar dependências | undefined | pendente |
+| MN-A03 | Reconciliar as 417 tarefas antigas e os 206 requisitos | undefined | pendente |
+| MN-A04 | Instrumentar chamadas, decisões, recusas e efeitos | undefined | pendente |
+| MN-A05 | Tipar Evento, Estado, Cena, Plano, Fato, Capítulo e Salvo | undefined | pendente |
+| MN-A06 | Extrair configuração, planejamento, execução, realização e persistência de obra.js | undefined | pendente |
+| MN-B01 | Proibir descarte sem destino ou exigir modo efêmero explícito | undefined | pendente |
+| MN-B02 | Propagar erro assíncrono de escrita até o chamador | undefined | pendente |
+| MN-B03 | Versionar manifesto por obra, ramo, opções, pacote, regras e motor | undefined | pendente |
+| MN-B04 | Gravar texto, eventos, índices, RNG e checkpoint por geração com ponteiro final | undefined | pendente |
+| MN-B05 | Garantir idempotência e exclusão de escritas concorrentes | undefined | pendente |
+| MN-B06 | Limitar fila de escritas, capítulos quentes e registros em memória | undefined | pendente |
+| MN-B07 | Indexar arquivo frio por entidade, fato, intervalo e causa | undefined | pendente |
+| MN-B08 | Exportar e restaurar backup completo em processo limpo | undefined | pendente |
+| MN-B09 | Migrar formato, ramificar e ampliar horizonte por volume | undefined | pendente |
+| MN-B10 | Unificar opções do site, Worker, modelo opcional e CLI | undefined | pendente |
+| MN-C01 | Definir esquema de entrada versionado e conversor do formato 1 | undefined | pendente |
+| MN-C02 | Validar referências, intervalos, ciclos e origem por afirmação | undefined | pendente |
+| MN-C03 | Separar cânone, versão da obra, alterações do autor e história realizada | undefined | pendente |
+| MN-C04 | Modelar alma, corpo, identidade social, idade e memória de origem | undefined | pendente |
+| MN-C05 | Definir custo, conversão e proibições entre universos | undefined | pendente |
+| MN-C06 | Transformar marcos canônicos em contratos de evento e resultado | undefined | pendente |
+| MN-C07 | Propagar divergência a dependentes e previsões do transmigrado | undefined | pendente |
+| MN-C08 | Criar assistente de importação, diferenças e pré-simulação | undefined | pendente |
+| MN-D01 | Definir autoridade de cada campo entre núcleo, mundo, agentes e roteiro | undefined | pendente |
+| MN-D02 | Separar fato, relato, crença, hipótese, intenção, previsão e negação | undefined | pendente |
+| MN-D03 | Registrar pré-condições, resultado, efeitos e causas com IDs estáveis | undefined | pendente |
+| MN-D04 | Validar relógios, idades, simultaneidade, viagem, lesão e recuperação | undefined | pendente |
+| MN-D05 | Conservar itens, recursos, habilidades e custos | undefined | pendente |
+| MN-D06 | Aplicar efeitos diferidos e limitar cascatas por causa e prazo | undefined | pendente |
+| MN-D07 | Transacionar a cena inteira, inclusive relações, agendas e leitor | undefined | pendente |
+| MN-D08 | Unificar execução do piloto e do genérico mantendo planejadores distintos | undefined | pendente |
+| MN-D09 | Validar cânone no registro confirmado e calcular impacto de retcon | undefined | pendente |
+| MN-E01 | Registrar testemunhas, canal, fonte, confiança e tempo de aquisição | undefined | pendente |
+| MN-E02 | Separar visão de mundo, personagem, narrador, leitor e autor | undefined | pendente |
+| MN-E03 | Reservar fatos obrigatórios antes de ranquear lembranças | undefined | pendente |
+| MN-E04 | Integrar busca lexical, por papel, entidade e causalidade com filtro de acesso | undefined | pendente |
+| MN-E05 | Consolidar resumos reversíveis e distinguir esquecimento de perda | undefined | pendente |
+| MN-E06 | Condicionar escolha, fala e lembrança ao conjunto acessível | undefined | pendente |
+| MN-E07 | Separar lembrança da vida anterior de previsão sobre o ramo | undefined | pendente |
+| MN-F01 | Representar final desejado, condições de derrota e limites autorais | undefined | pendente |
+| MN-F02 | Planejar obra, volume, arco, capítulo, cena e mudança dramática | undefined | pendente |
+| MN-F03 | Gerar alternativas por objetivo, intenção, crença e custo do agente | undefined | pendente |
+| MN-F04 | Resolver planos concorrentes, conflitos e efeitos fora de cena | undefined | pendente |
+| MN-F05 | Planejar encadeamento causal e detectar ameaças a pré-condições | undefined | pendente |
+| MN-F06 | Replanejar localmente com limite de busca e saída de impasse | undefined | pendente |
+| MN-F07 | Controlar progressão de poder e consequências irreversíveis | undefined | pendente |
+| MN-F08 | Controlar subtramas, elencos, reencontros e sincronização temporal | undefined | pendente |
+| MN-F09 | Encerrar volumes e obra com auditoria das perguntas abertas | undefined | pendente |
+| MN-G01 | Planejar curvas por gênero, arco e cena com recuperação | undefined | pendente |
+| MN-G02 | Calcular emoção por expectativa, valor, controle e responsabilidade | undefined | pendente |
+| MN-G03 | Persistir humor, luto, trauma, confiança e reconciliação gradual | undefined | pendente |
+| MN-G04 | Controlar suspense, curiosidade, surpresa e ironia dramática | undefined | pendente |
+| MN-G05 | Rastrear preparação, pista, promessa, prazo e pagamento | undefined | pendente |
+| MN-G06 | Pontuar cenas por risco, custo, informação e consequência | undefined | pendente |
+| MN-G07 | Detectar repetição de situação, estratégia e desfecho por janela | undefined | pendente |
+| MN-G08 | Retroalimentar direção com medidas observadas e limite de correção | undefined | pendente |
+| MN-H01 | Compilar evento em proposições com polaridade, modalidade, tempo e foco | undefined | pendente |
+| MN-H02 | Vincular cada frase a fato, fala, interioridade ou descrição autorizada | undefined | pendente |
+| MN-H03 | Unificar valência, concordância, regência, modo e contração em PT-BR | undefined | pendente |
+| MN-H04 | Resolver pronomes, elipses, homônimos, dêixis e mudança de foco | undefined | pendente |
+| MN-H05 | Gerar diálogo por pergunta, conteúdo, objetivo, resposta ou evasão | undefined | pendente |
+| MN-H06 | Adaptar voz, registro, subtexto, ironia e perspectiva | undefined | pendente |
+| MN-H07 | Controlar ordem de relato, flashback, conectivos e transições | undefined | pendente |
+| MN-H08 | Separar orçamento de palavras por função e desenvolvimento da cena | undefined | pendente |
+| MN-H09 | Contar corpo final após revisão e bloquear entrega curta | undefined | pendente |
+| MN-H10 | Verificar equivalência entre eventos previstos, realizados e narrados | undefined | pendente |
+| MN-I01 | Exportar pacote editorial mínimo por cena e perspectiva | undefined | pendente |
+| MN-I02 | Definir retorno editado por ID de cena e versão base | undefined | pendente |
+| MN-I03 | Comparar entidades, números, negações, tempo e efeitos declarados | undefined | pendente |
+| MN-I04 | Separar edição superficial de alteração factual em ramo | undefined | pendente |
+| MN-I05 | Manter histórico de edições e exportar obra por volume | undefined | pendente |
+| MN-J01 | Criar testes negativos e gabaritos independentes | undefined | pendente |
+| MN-J02 | Executar vertical de 12 capítulos em dois mundos livres e pilotos | undefined | pendente |
+| MN-J03 | Validar 30 capítulos integrais com três sementes por cenário | undefined | pendente |
+| MN-J04 | Ensaiar 100 capítulos com arquivo frio e ramificação | undefined | pendente |
+| MN-J05 | Executar leitura cega de trechos encadeados | undefined | pendente |
+| MN-J06 | Homologar 1.000 × 5.000 no modo integral | undefined | pendente |
+| MN-J07 | Homologar 1.000 × 10.000 separadamente | undefined | pendente |
+| MN-J08 | Homologar 10.000 × 5.000 com reinícios, falhas e exportação | undefined | pendente |
+| MN-J09 | Publicar matriz final por requisito e evidência | undefined | pendente |
+| MN-K01 | Calibrar preferências por gênero e estilo com dados revisados | undefined | pendente |
+| MN-K02 | Adicionar comandos escritos de revisão com gramática restrita | undefined | pendente |
+| MN-K03 | Comparar novas gramáticas e léxico com ablação | undefined | pendente |
+| MN-K04 | Remover duplicações e opções antigas com migração | undefined | pendente |
+| MN-L01 | Fixar perfil offline CPU e entradas de execução | undefined | pendente |
+| MN-L02 | Unificar opções e negociar capacidades por ambiente | undefined | pendente |
+| MN-L03 | Medir CPU, RSS, heap, latência, fila, bytes e tempo por etapa | undefined | pendente |
+| MN-L04 | Aplicar orçamento a caches, filas, busca e simulação | undefined | pendente |
+| MN-L05 | Executar em lotes com Worker, pausa e cancelamento seguro | undefined | pendente |
+| MN-L06 | Adicionar painel e CLI de diagnóstico por obra | undefined | pendente |
+| MN-M01 | Escolher driver SQLite compatível com Node alvo, implementar interface e migrations | undefined | pendente |
+| MN-M02 | Persistir diário e projeções com chaves por obra, ramo, revisão e sequência | undefined | pendente |
+| MN-M03 | Transacionar lote no SQLite incluindo versão dos arquivos externos | undefined | pendente |
+| MN-M04 | Indexar tempo, posse, participantes, causas, agenda, testemunhas e texto | undefined | pendente |
+| MN-M05 | Dividir memória de trabalho, ativa, histórica e permanente | undefined | pendente |
+| MN-M06 | Gerar snapshots incrementais, compactar e reconstruir projeções | undefined | pendente |
+| MN-M07 | Criar prova mínima de 1 milhão de eventos e 100 mil capítulos lógicos | undefined | pendente |
+| MN-M08 | Medir com eventos completos, índices, anotações e ramos | undefined | pendente |
+| MN-M09 | Manter adaptadores do navegador e intercâmbio desktop | undefined | pendente |
+| MN-N01 | Tipar vínculos de origem, gatilho, motivo, intenção, meio, obstáculo, resultado e efeito | undefined | pendente |
+| MN-N02 | Registrar escolha e alternativas recusadas com utilidade e evidência | undefined | pendente |
+| MN-N03 | Implementar consultas de ancestrais, descendentes e dependências | undefined | pendente |
+| MN-N04 | Responder quem sabia, acreditava, testemunhou, contou ou ocultou um fato | undefined | pendente |
+| MN-N05 | Gerenciar obrigações futuras e disparadores por condição | undefined | pendente |
+| MN-N06 | Oferecer inspetor por cena, personagem, objeto, relação e arco | undefined | pendente |
+| MN-N07 | Explicar efeitos de desfazer ou substituir um acontecimento | undefined | pendente |
+| MN-O01 | Formalizar ficha individual, valores, metas, memória, capacidades e conflitos | undefined | pendente |
+| MN-O02 | Aplicar BDI e utilidade somente a alternativas factíveis | undefined | pendente |
+| MN-O03 | Integrar busca limitada por objetivos, decomposição hierárquica e vínculos de intenção | undefined | pendente |
+| MN-O04 | Simular futuros alternativos em estados isolados | undefined | pendente |
+| MN-O05 | Implementar seis níveis de detalhe configuráveis por relevância e urgência | undefined | pendente |
+| MN-O06 | Simular tempo fora de cena por fila e atualização sob demanda | undefined | pendente |
+| MN-O07 | Dar metas e informação próprias a grupos, facções e instituições | undefined | pendente |
+| MN-O08 | Modelar experiência, medo, confiança e autocontrole na escolha | undefined | pendente |
+| MN-O09 | Estressar 20 mil personagens e medir erro de aproximação | undefined | pendente |
+| MN-O10 | Demonstrar emergência a partir de interesses, recursos e regras gerais | undefined | pendente |
+| MN-P01 | Publicar modelos de JSON de universo, premissa, sobreposição e edição | undefined | pendente |
+| MN-P02 | Testar reencarnação, transmigração, troca e retorno de corpo | undefined | pendente |
+| MN-P03 | Testar viagem de ida e volta entre mundos com relógios e leis diferentes | undefined | pendente |
+| MN-P04 | Criar perfil editorial local separado de leis, valores e reputação | undefined | pendente |
+| MN-P05 | Validar limites editoriais e acesso por identidade, idade física e linha temporal | undefined | pendente |
+| MN-P06 | Testar ramo divergente e atualização da confiança nas previsões | undefined | pendente |
+| MN-P07 | Gerar pacotes de autoria e edição independentes de fornecedor | undefined | pendente |
+| MN-Q01 | Montar suíte de pares mínimos em português escrito | undefined | pendente |
+| MN-Q02 | Resolver semântica de transferência, posse, direção e referência ambígua | undefined | pendente |
+| MN-Q03 | Modelar compromisso, pergunta, mentira, silêncio e pressuposição | undefined | pendente |
+| MN-Q04 | Unir reação, emoção, humor, estado persistente e traço duradouro | undefined | pendente |
+| MN-Q05 | Medir ritmo, revelação, custo e interesse por janelas e gênero | undefined | pendente |
+| MN-Q06 | Construir perfis de 5 mil e 10 mil com orçamento adaptativo | undefined | pendente |
+| MN-Q07 | Verificar alinhamento semântico pós-edição e ambiguidades | undefined | pendente |
+| MN-Q08 | Distribuir testes entre histórias inéditas, piloto, dois protagonistas e gêneros | undefined | pendente |
+| MN-R01 | Separar benchmarks de armazenamento, simulação, realização e revisão | undefined | pendente |
+| MN-R02 | Testar 100 mil passos completos de estado com informações remotas | undefined | pendente |
+| MN-R03 | Projetar custo dos 100 mil integrais por janelas e preparar runner retomável | undefined | pendente |
+| MN-R04 | Homologar perfil extremo progressivamente em 50 mil e 100 mil × 5 mil | undefined | pendente |
+| MN-R05 | Configurar teto exploratório de 100 mil × 10 mil e estimar recursos | undefined | pendente |
+| MN-R06 | Publicar relatório separado de escala extrema com limitações e retomada | undefined | pendente |
+| MN-S01 | Comparar técnicas opcionais por benefício e custo em CPU | undefined | pendente |
+| MN-S02 | Reconciliar interfaces, documentação, testes e compatibilidade | undefined | pendente |
+| MN-S03 | Encerrar programa completo de trabalho | undefined | pendente |
+| MN-A00 | Importar o grafo MN, conferir com as tabelas do prompt e reconciliar com o legado | undefined | concluida |
+| MN-D10 | Separar sementes de decisão, de prosa e de ensaio | undefined | pendente |
+| MN-H11 | Fixar a regra de contagem do corpo e conferir com contador independente | undefined | pendente |
+| MN-L07 | Manter estável o custo por capítulo à medida que o histórico cresce | undefined | pendente |
+| MN-L08 | Projetar custo por perfil e pausar por margem de disco antes de ensaios longos | undefined | pendente |
+| MN-N08 | Consultar a cadeia de nove elos (5 → 4.800) com arquivo frio, segredo parcial e ramo evitado | undefined | pendente |
+| MN-P08 | Executar o caso Lara: transmigração em 12 capítulos e carta no capítulo 900 | undefined | pendente |
+| MN-G09 | Ligar à geração a dramaturgia da v5.39–5.47 (escalada, viradas, clímax, cena e sequela) | undefined | pendente |

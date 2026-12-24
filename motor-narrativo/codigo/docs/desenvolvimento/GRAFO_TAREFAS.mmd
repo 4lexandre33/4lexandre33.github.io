@@ -421,6 +421,155 @@ flowchart TD
   P01_BUG_031_07["P01-BUG-031-07<br/>inventário de lugares fora de cena no frio, carr"]:::ok
   P01_BUG_031_08["P01-BUG-031-08<br/>lembranças e episódios importantes com índice po"]:::ok
   P01_BUG_031_09["P01-BUG-031-09<br/>recuperação do protagonista com normalização fix"]:::ok
+  MN_A01["MN-A01<br/>Congelar v5.46, opções, arquivos e sementes"]:::pen
+  MN_A02["MN-A02<br/>Restaurar ambiente de testes e fixar dependência"]:::pen
+  MN_A03["MN-A03<br/>Reconciliar as 417 tarefas antigas e os 206 requ"]:::pen
+  MN_A04["MN-A04<br/>Instrumentar chamadas, decisões, recusas e efeit"]:::pen
+  MN_A05["MN-A05<br/>Tipar Evento, Estado, Cena, Plano, Fato, Capítul"]:::pen
+  MN_A06["MN-A06<br/>Extrair configuração, planejamento, execução, re"]:::pen
+  MN_B01["MN-B01<br/>Proibir descarte sem destino ou exigir modo efêm"]:::pen
+  MN_B02["MN-B02<br/>Propagar erro assíncrono de escrita até o chamad"]:::pen
+  MN_B03["MN-B03<br/>Versionar manifesto por obra, ramo, opções, paco"]:::pen
+  MN_B04["MN-B04<br/>Gravar texto, eventos, índices, RNG e checkpoint"]:::pen
+  MN_B05["MN-B05<br/>Garantir idempotência e exclusão de escritas con"]:::pen
+  MN_B06["MN-B06<br/>Limitar fila de escritas, capítulos quentes e re"]:::pen
+  MN_B07["MN-B07<br/>Indexar arquivo frio por entidade, fato, interva"]:::pen
+  MN_B08["MN-B08<br/>Exportar e restaurar backup completo em processo"]:::pen
+  MN_B09["MN-B09<br/>Migrar formato, ramificar e ampliar horizonte po"]:::pen
+  MN_B10["MN-B10<br/>Unificar opções do site, Worker, modelo opcional"]:::pen
+  MN_C01["MN-C01<br/>Definir esquema de entrada versionado e converso"]:::pen
+  MN_C02["MN-C02<br/>Validar referências, intervalos, ciclos e origem"]:::pen
+  MN_C03["MN-C03<br/>Separar cânone, versão da obra, alterações do au"]:::pen
+  MN_C04["MN-C04<br/>Modelar alma, corpo, identidade social, idade e "]:::pen
+  MN_C05["MN-C05<br/>Definir custo, conversão e proibições entre univ"]:::pen
+  MN_C06["MN-C06<br/>Transformar marcos canônicos em contratos de eve"]:::pen
+  MN_C07["MN-C07<br/>Propagar divergência a dependentes e previsões d"]:::pen
+  MN_C08["MN-C08<br/>Criar assistente de importação, diferenças e pré"]:::pen
+  MN_D01["MN-D01<br/>Definir autoridade de cada campo entre núcleo, m"]:::pen
+  MN_D02["MN-D02<br/>Separar fato, relato, crença, hipótese, intenção"]:::pen
+  MN_D03["MN-D03<br/>Registrar pré-condições, resultado, efeitos e ca"]:::pen
+  MN_D04["MN-D04<br/>Validar relógios, idades, simultaneidade, viagem"]:::pen
+  MN_D05["MN-D05<br/>Conservar itens, recursos, habilidades e custos"]:::pen
+  MN_D06["MN-D06<br/>Aplicar efeitos diferidos e limitar cascatas por"]:::pen
+  MN_D07["MN-D07<br/>Transacionar a cena inteira, inclusive relações,"]:::pen
+  MN_D08["MN-D08<br/>Unificar execução do piloto e do genérico manten"]:::pen
+  MN_D09["MN-D09<br/>Validar cânone no registro confirmado e calcular"]:::pen
+  MN_E01["MN-E01<br/>Registrar testemunhas, canal, fonte, confiança e"]:::pen
+  MN_E02["MN-E02<br/>Separar visão de mundo, personagem, narrador, le"]:::pen
+  MN_E03["MN-E03<br/>Reservar fatos obrigatórios antes de ranquear le"]:::pen
+  MN_E04["MN-E04<br/>Integrar busca lexical, por papel, entidade e ca"]:::pen
+  MN_E05["MN-E05<br/>Consolidar resumos reversíveis e distinguir esqu"]:::pen
+  MN_E06["MN-E06<br/>Condicionar escolha, fala e lembrança ao conjunt"]:::pen
+  MN_E07["MN-E07<br/>Separar lembrança da vida anterior de previsão s"]:::pen
+  MN_F01["MN-F01<br/>Representar final desejado, condições de derrota"]:::pen
+  MN_F02["MN-F02<br/>Planejar obra, volume, arco, capítulo, cena e mu"]:::pen
+  MN_F03["MN-F03<br/>Gerar alternativas por objetivo, intenção, crenç"]:::pen
+  MN_F04["MN-F04<br/>Resolver planos concorrentes, conflitos e efeito"]:::pen
+  MN_F05["MN-F05<br/>Planejar encadeamento causal e detectar ameaças "]:::pen
+  MN_F06["MN-F06<br/>Replanejar localmente com limite de busca e saíd"]:::pen
+  MN_F07["MN-F07<br/>Controlar progressão de poder e consequências ir"]:::pen
+  MN_F08["MN-F08<br/>Controlar subtramas, elencos, reencontros e sinc"]:::pen
+  MN_F09["MN-F09<br/>Encerrar volumes e obra com auditoria das pergun"]:::pen
+  MN_G01["MN-G01<br/>Planejar curvas por gênero, arco e cena com recu"]:::pen
+  MN_G02["MN-G02<br/>Calcular emoção por expectativa, valor, controle"]:::pen
+  MN_G03["MN-G03<br/>Persistir humor, luto, trauma, confiança e recon"]:::pen
+  MN_G04["MN-G04<br/>Controlar suspense, curiosidade, surpresa e iron"]:::pen
+  MN_G05["MN-G05<br/>Rastrear preparação, pista, promessa, prazo e pa"]:::pen
+  MN_G06["MN-G06<br/>Pontuar cenas por risco, custo, informação e con"]:::pen
+  MN_G07["MN-G07<br/>Detectar repetição de situação, estratégia e des"]:::pen
+  MN_G08["MN-G08<br/>Retroalimentar direção com medidas observadas e "]:::pen
+  MN_H01["MN-H01<br/>Compilar evento em proposições com polaridade, m"]:::pen
+  MN_H02["MN-H02<br/>Vincular cada frase a fato, fala, interioridade "]:::pen
+  MN_H03["MN-H03<br/>Unificar valência, concordância, regência, modo "]:::pen
+  MN_H04["MN-H04<br/>Resolver pronomes, elipses, homônimos, dêixis e "]:::pen
+  MN_H05["MN-H05<br/>Gerar diálogo por pergunta, conteúdo, objetivo, "]:::pen
+  MN_H06["MN-H06<br/>Adaptar voz, registro, subtexto, ironia e perspe"]:::pen
+  MN_H07["MN-H07<br/>Controlar ordem de relato, flashback, conectivos"]:::pen
+  MN_H08["MN-H08<br/>Separar orçamento de palavras por função e desen"]:::pen
+  MN_H09["MN-H09<br/>Contar corpo final após revisão e bloquear entre"]:::pen
+  MN_H10["MN-H10<br/>Verificar equivalência entre eventos previstos, "]:::pen
+  MN_I01["MN-I01<br/>Exportar pacote editorial mínimo por cena e pers"]:::pen
+  MN_I02["MN-I02<br/>Definir retorno editado por ID de cena e versão "]:::pen
+  MN_I03["MN-I03<br/>Comparar entidades, números, negações, tempo e e"]:::pen
+  MN_I04["MN-I04<br/>Separar edição superficial de alteração factual "]:::pen
+  MN_I05["MN-I05<br/>Manter histórico de edições e exportar obra por "]:::pen
+  MN_J01["MN-J01<br/>Criar testes negativos e gabaritos independentes"]:::pen
+  MN_J02["MN-J02<br/>Executar vertical de 12 capítulos em dois mundos"]:::pen
+  MN_J03["MN-J03<br/>Validar 30 capítulos integrais com três sementes"]:::pen
+  MN_J04["MN-J04<br/>Ensaiar 100 capítulos com arquivo frio e ramific"]:::pen
+  MN_J05["MN-J05<br/>Executar leitura cega de trechos encadeados"]:::pen
+  MN_J06["MN-J06<br/>Homologar 1.000 × 5.000 no modo integral"]:::pen
+  MN_J07["MN-J07<br/>Homologar 1.000 × 10.000 separadamente"]:::pen
+  MN_J08["MN-J08<br/>Homologar 10.000 × 5.000 com reinícios, falhas e"]:::pen
+  MN_J09["MN-J09<br/>Publicar matriz final por requisito e evidência"]:::pen
+  MN_K01["MN-K01<br/>Calibrar preferências por gênero e estilo com da"]:::pen
+  MN_K02["MN-K02<br/>Adicionar comandos escritos de revisão com gramá"]:::pen
+  MN_K03["MN-K03<br/>Comparar novas gramáticas e léxico com ablação"]:::pen
+  MN_K04["MN-K04<br/>Remover duplicações e opções antigas com migraçã"]:::pen
+  MN_L01["MN-L01<br/>Fixar perfil offline CPU e entradas de execução"]:::pen
+  MN_L02["MN-L02<br/>Unificar opções e negociar capacidades por ambie"]:::pen
+  MN_L03["MN-L03<br/>Medir CPU, RSS, heap, latência, fila, bytes e te"]:::pen
+  MN_L04["MN-L04<br/>Aplicar orçamento a caches, filas, busca e simul"]:::pen
+  MN_L05["MN-L05<br/>Executar em lotes com Worker, pausa e cancelamen"]:::pen
+  MN_L06["MN-L06<br/>Adicionar painel e CLI de diagnóstico por obra"]:::pen
+  MN_M01["MN-M01<br/>Escolher driver SQLite compatível com Node alvo,"]:::pen
+  MN_M02["MN-M02<br/>Persistir diário e projeções com chaves por obra"]:::pen
+  MN_M03["MN-M03<br/>Transacionar lote no SQLite incluindo versão dos"]:::pen
+  MN_M04["MN-M04<br/>Indexar tempo, posse, participantes, causas, age"]:::pen
+  MN_M05["MN-M05<br/>Dividir memória de trabalho, ativa, histórica e "]:::pen
+  MN_M06["MN-M06<br/>Gerar snapshots incrementais, compactar e recons"]:::pen
+  MN_M07["MN-M07<br/>Criar prova mínima de 1 milhão de eventos e 100 "]:::pen
+  MN_M08["MN-M08<br/>Medir com eventos completos, índices, anotações "]:::pen
+  MN_M09["MN-M09<br/>Manter adaptadores do navegador e intercâmbio de"]:::pen
+  MN_N01["MN-N01<br/>Tipar vínculos de origem, gatilho, motivo, inten"]:::pen
+  MN_N02["MN-N02<br/>Registrar escolha e alternativas recusadas com u"]:::pen
+  MN_N03["MN-N03<br/>Implementar consultas de ancestrais, descendente"]:::pen
+  MN_N04["MN-N04<br/>Responder quem sabia, acreditava, testemunhou, c"]:::pen
+  MN_N05["MN-N05<br/>Gerenciar obrigações futuras e disparadores por "]:::pen
+  MN_N06["MN-N06<br/>Oferecer inspetor por cena, personagem, objeto, "]:::pen
+  MN_N07["MN-N07<br/>Explicar efeitos de desfazer ou substituir um ac"]:::pen
+  MN_O01["MN-O01<br/>Formalizar ficha individual, valores, metas, mem"]:::pen
+  MN_O02["MN-O02<br/>Aplicar BDI e utilidade somente a alternativas f"]:::pen
+  MN_O03["MN-O03<br/>Integrar busca limitada por objetivos, decomposi"]:::pen
+  MN_O04["MN-O04<br/>Simular futuros alternativos em estados isolados"]:::pen
+  MN_O05["MN-O05<br/>Implementar seis níveis de detalhe configuráveis"]:::pen
+  MN_O06["MN-O06<br/>Simular tempo fora de cena por fila e atualizaçã"]:::pen
+  MN_O07["MN-O07<br/>Dar metas e informação próprias a grupos, facçõe"]:::pen
+  MN_O08["MN-O08<br/>Modelar experiência, medo, confiança e autocontr"]:::pen
+  MN_O09["MN-O09<br/>Estressar 20 mil personagens e medir erro de apr"]:::pen
+  MN_O10["MN-O10<br/>Demonstrar emergência a partir de interesses, re"]:::pen
+  MN_P01["MN-P01<br/>Publicar modelos de JSON de universo, premissa, "]:::pen
+  MN_P02["MN-P02<br/>Testar reencarnação, transmigração, troca e reto"]:::pen
+  MN_P03["MN-P03<br/>Testar viagem de ida e volta entre mundos com re"]:::pen
+  MN_P04["MN-P04<br/>Criar perfil editorial local separado de leis, v"]:::pen
+  MN_P05["MN-P05<br/>Validar limites editoriais e acesso por identida"]:::pen
+  MN_P06["MN-P06<br/>Testar ramo divergente e atualização da confianç"]:::pen
+  MN_P07["MN-P07<br/>Gerar pacotes de autoria e edição independentes "]:::pen
+  MN_Q01["MN-Q01<br/>Montar suíte de pares mínimos em português escri"]:::pen
+  MN_Q02["MN-Q02<br/>Resolver semântica de transferência, posse, dire"]:::pen
+  MN_Q03["MN-Q03<br/>Modelar compromisso, pergunta, mentira, silêncio"]:::pen
+  MN_Q04["MN-Q04<br/>Unir reação, emoção, humor, estado persistente e"]:::pen
+  MN_Q05["MN-Q05<br/>Medir ritmo, revelação, custo e interesse por ja"]:::pen
+  MN_Q06["MN-Q06<br/>Construir perfis de 5 mil e 10 mil com orçamento"]:::pen
+  MN_Q07["MN-Q07<br/>Verificar alinhamento semântico pós-edição e amb"]:::pen
+  MN_Q08["MN-Q08<br/>Distribuir testes entre histórias inéditas, pilo"]:::pen
+  MN_R01["MN-R01<br/>Separar benchmarks de armazenamento, simulação, "]:::pen
+  MN_R02["MN-R02<br/>Testar 100 mil passos completos de estado com in"]:::pen
+  MN_R03["MN-R03<br/>Projetar custo dos 100 mil integrais por janelas"]:::pen
+  MN_R04["MN-R04<br/>Homologar perfil extremo progressivamente em 50 "]:::pen
+  MN_R05["MN-R05<br/>Configurar teto exploratório de 100 mil × 10 mil"]:::pen
+  MN_R06["MN-R06<br/>Publicar relatório separado de escala extrema co"]:::pen
+  MN_S01["MN-S01<br/>Comparar técnicas opcionais por benefício e cust"]:::pen
+  MN_S02["MN-S02<br/>Reconciliar interfaces, documentação, testes e c"]:::pen
+  MN_S03["MN-S03<br/>Encerrar programa completo de trabalho"]:::pen
+  MN_A00["MN-A00<br/>Importar o grafo MN, conferir com as tabelas do "]:::ok
+  MN_D10["MN-D10<br/>Separar sementes de decisão, de prosa e de ensai"]:::pen
+  MN_H11["MN-H11<br/>Fixar a regra de contagem do corpo e conferir co"]:::pen
+  MN_L07["MN-L07<br/>Manter estável o custo por capítulo à medida que"]:::pen
+  MN_L08["MN-L08<br/>Projetar custo por perfil e pausar por margem de"]:::pen
+  MN_N08["MN-N08<br/>Consultar a cadeia de nove elos (5 → 4.800) com "]:::pen
+  MN_P08["MN-P08<br/>Executar o caso Lara: transmigração em 12 capítu"]:::pen
+  MN_G09["MN-G09<br/>Ligar à geração a dramaturgia da v5.39–5.47 (esc"]:::pen
   P00_A --> P00_B
   P00_A --> P00_C
   P00_C --> P00_D
@@ -1484,3 +1633,293 @@ flowchart TD
   P00_D --> P01_BUG_031_07
   P00_D --> P01_BUG_031_08
   P00_D --> P01_BUG_031_09
+  MN_A01 --> MN_A02
+  MN_A01 --> MN_A03
+  MN_A02 --> MN_A04
+  MN_A03 --> MN_A04
+  MN_A01 --> MN_A05
+  MN_A05 --> MN_A06
+  MN_A02 --> MN_A06
+  MN_A01 --> MN_B01
+  MN_A01 --> MN_B02
+  MN_A05 --> MN_B03
+  MN_B02 --> MN_B03
+  MN_B01 --> MN_B04
+  MN_B03 --> MN_B04
+  MN_M03 --> MN_B04
+  MN_B04 --> MN_B05
+  MN_B04 --> MN_B06
+  MN_B06 --> MN_B07
+  MN_B07 --> MN_B08
+  MN_B05 --> MN_B08
+  MN_B08 --> MN_B09
+  MN_B04 --> MN_B10
+  MN_L02 --> MN_B10
+  MN_A05 --> MN_C01
+  MN_C01 --> MN_C02
+  MN_C02 --> MN_C03
+  MN_C03 --> MN_C04
+  MN_C04 --> MN_C05
+  MN_C03 --> MN_C06
+  MN_C06 --> MN_C07
+  MN_D03 --> MN_C07
+  MN_C05 --> MN_C08
+  MN_C07 --> MN_C08
+  MN_P01 --> MN_C08
+  MN_A05 --> MN_D01
+  MN_D01 --> MN_D02
+  MN_D02 --> MN_D03
+  MN_D03 --> MN_D04
+  MN_D03 --> MN_D05
+  MN_D04 --> MN_D06
+  MN_D05 --> MN_D06
+  MN_D06 --> MN_D07
+  MN_B04 --> MN_D07
+  MN_D07 --> MN_D08
+  MN_A06 --> MN_D08
+  MN_C01 --> MN_D08
+  MN_M05 --> MN_D08
+  MN_D08 --> MN_D09
+  MN_C07 --> MN_D09
+  MN_D02 --> MN_E01
+  MN_E01 --> MN_E02
+  MN_E01 --> MN_E03
+  MN_B07 --> MN_E03
+  MN_E03 --> MN_E04
+  MN_E04 --> MN_E05
+  MN_E02 --> MN_E06
+  MN_E05 --> MN_E06
+  MN_D08 --> MN_E06
+  MN_E06 --> MN_E07
+  MN_C04 --> MN_E07
+  MN_D08 --> MN_F01
+  MN_C03 --> MN_F01
+  MN_F01 --> MN_F02
+  MN_F02 --> MN_F03
+  MN_E06 --> MN_F03
+  MN_O02 --> MN_F03
+  MN_F03 --> MN_F04
+  MN_F03 --> MN_F05
+  MN_F04 --> MN_F06
+  MN_F05 --> MN_F06
+  MN_F06 --> MN_F07
+  MN_F06 --> MN_F08
+  MN_F08 --> MN_F09
+  MN_D09 --> MN_F09
+  MN_F02 --> MN_G01
+  MN_F03 --> MN_G02
+  MN_G02 --> MN_G03
+  MN_Q04 --> MN_G03
+  MN_G01 --> MN_G04
+  MN_E02 --> MN_G04
+  MN_G04 --> MN_G05
+  MN_F05 --> MN_G05
+  MN_G03 --> MN_G06
+  MN_G05 --> MN_G06
+  MN_G06 --> MN_G07
+  MN_G07 --> MN_G08
+  MN_F06 --> MN_G08
+  MN_D03 --> MN_H01
+  MN_E02 --> MN_H01
+  MN_H01 --> MN_H02
+  MN_H02 --> MN_H03
+  MN_H02 --> MN_H04
+  MN_H02 --> MN_H05
+  MN_E06 --> MN_H05
+  MN_H05 --> MN_H06
+  MN_G03 --> MN_H06
+  MN_H04 --> MN_H07
+  MN_F02 --> MN_H07
+  MN_H03 --> MN_H08
+  MN_H06 --> MN_H08
+  MN_H07 --> MN_H08
+  MN_G06 --> MN_H08
+  MN_H08 --> MN_H09
+  MN_G07 --> MN_H09
+  MN_H11 --> MN_H09
+  MN_H09 --> MN_H10
+  MN_D07 --> MN_H10
+  MN_H02 --> MN_I01
+  MN_E02 --> MN_I01
+  MN_I01 --> MN_I02
+  MN_I02 --> MN_I03
+  MN_H10 --> MN_I03
+  MN_I03 --> MN_I04
+  MN_D09 --> MN_I04
+  MN_I04 --> MN_I05
+  MN_B08 --> MN_I05
+  MN_A02 --> MN_J01
+  MN_A01 --> MN_J01
+  MN_C08 --> MN_J02
+  MN_D08 --> MN_J02
+  MN_E07 --> MN_J02
+  MN_B10 --> MN_J02
+  MN_J01 --> MN_J02
+  MN_N06 --> MN_J02
+  MN_M09 --> MN_J02
+  MN_L05 --> MN_J02
+  MN_R01 --> MN_J02
+  MN_D10 --> MN_J02
+  MN_J02 --> MN_J03
+  MN_H10 --> MN_J03
+  MN_G08 --> MN_J03
+  MN_I04 --> MN_J03
+  MN_F07 --> MN_J03
+  MN_Q08 --> MN_J03
+  MN_O10 --> MN_J03
+  MN_P07 --> MN_J03
+  MN_N07 --> MN_J03
+  MN_P08 --> MN_J03
+  MN_G09 --> MN_J03
+  MN_J03 --> MN_J04
+  MN_F09 --> MN_J04
+  MN_B09 --> MN_J04
+  MN_I05 --> MN_J04
+  MN_L06 --> MN_J04
+  MN_M08 --> MN_J04
+  MN_O09 --> MN_J04
+  MN_L08 --> MN_J04
+  MN_N08 --> MN_J04
+  MN_J03 --> MN_J05
+  MN_J04 --> MN_J06
+  MN_J05 --> MN_J06
+  MN_A04 --> MN_J06
+  MN_L07 --> MN_J06
+  MN_J06 --> MN_J07
+  MN_J06 --> MN_J08
+  MN_J07 --> MN_J09
+  MN_J08 --> MN_J09
+  MN_A04 --> MN_J09
+  MN_J05 --> MN_K01
+  MN_J04 --> MN_K02
+  MN_J05 --> MN_K03
+  MN_K01 --> MN_K04
+  MN_K02 --> MN_K04
+  MN_K03 --> MN_K04
+  MN_J09 --> MN_K04
+  MN_A01 --> MN_L01
+  MN_L01 --> MN_L02
+  MN_A05 --> MN_L02
+  MN_L01 --> MN_L03
+  MN_L03 --> MN_L04
+  MN_B06 --> MN_L04
+  MN_L04 --> MN_L05
+  MN_B10 --> MN_L05
+  MN_L05 --> MN_L06
+  MN_A05 --> MN_M01
+  MN_L01 --> MN_M01
+  MN_M01 --> MN_M02
+  MN_D01 --> MN_M02
+  MN_M02 --> MN_M03
+  MN_B03 --> MN_M03
+  MN_M03 --> MN_M04
+  MN_M04 --> MN_M05
+  MN_B07 --> MN_M05
+  MN_M05 --> MN_M06
+  MN_B08 --> MN_M06
+  MN_M04 --> MN_M07
+  MN_M06 --> MN_M08
+  MN_M07 --> MN_M08
+  MN_M06 --> MN_M09
+  MN_B10 --> MN_M09
+  MN_D03 --> MN_N01
+  MN_N01 --> MN_N02
+  MN_E01 --> MN_N02
+  MN_N01 --> MN_N03
+  MN_M04 --> MN_N03
+  MN_N03 --> MN_N04
+  MN_E02 --> MN_N04
+  MN_N03 --> MN_N05
+  MN_D06 --> MN_N05
+  MN_N04 --> MN_N06
+  MN_N05 --> MN_N06
+  MN_N02 --> MN_N06
+  MN_N06 --> MN_N07
+  MN_D09 --> MN_N07
+  MN_D02 --> MN_O01
+  MN_E01 --> MN_O01
+  MN_O01 --> MN_O02
+  MN_N02 --> MN_O02
+  MN_O02 --> MN_O03
+  MN_F02 --> MN_O03
+  MN_O03 --> MN_O04
+  MN_L03 --> MN_O04
+  MN_O01 --> MN_O05
+  MN_M05 --> MN_O05
+  MN_O05 --> MN_O06
+  MN_D06 --> MN_O06
+  MN_O06 --> MN_O07
+  MN_F04 --> MN_O07
+  MN_O04 --> MN_O08
+  MN_O07 --> MN_O08
+  MN_G03 --> MN_O08
+  MN_O06 --> MN_O09
+  MN_L04 --> MN_O09
+  MN_O08 --> MN_O10
+  MN_F08 --> MN_O10
+  MN_C01 --> MN_P01
+  MN_P01 --> MN_P02
+  MN_C04 --> MN_P02
+  MN_P02 --> MN_P03
+  MN_C05 --> MN_P03
+  MN_C03 --> MN_P04
+  MN_P04 --> MN_P05
+  MN_E02 --> MN_P05
+  MN_P03 --> MN_P06
+  MN_P05 --> MN_P06
+  MN_E07 --> MN_P06
+  MN_P06 --> MN_P07
+  MN_I02 --> MN_P07
+  MN_H01 --> MN_Q01
+  MN_H04 --> MN_Q02
+  MN_Q01 --> MN_Q02
+  MN_H05 --> MN_Q03
+  MN_E06 --> MN_Q03
+  MN_G02 --> MN_Q04
+  MN_O01 --> MN_Q04
+  MN_G08 --> MN_Q05
+  MN_Q04 --> MN_Q05
+  MN_H09 --> MN_Q06
+  MN_Q05 --> MN_Q06
+  MN_Q02 --> MN_Q07
+  MN_Q03 --> MN_Q07
+  MN_H10 --> MN_Q07
+  MN_I03 --> MN_Q07
+  MN_Q06 --> MN_Q08
+  MN_Q07 --> MN_Q08
+  MN_L03 --> MN_R01
+  MN_M01 --> MN_R01
+  MN_R01 --> MN_R02
+  MN_M08 --> MN_R02
+  MN_O09 --> MN_R02
+  MN_L07 --> MN_R02
+  MN_J08 --> MN_R03
+  MN_R02 --> MN_R03
+  MN_R03 --> MN_R04
+  MN_R03 --> MN_R05
+  MN_J07 --> MN_R05
+  MN_J09 --> MN_R06
+  MN_R04 --> MN_R06
+  MN_R05 --> MN_R06
+  MN_A04 --> MN_S01
+  MN_O04 --> MN_S01
+  MN_K04 --> MN_S02
+  MN_S01 --> MN_S02
+  MN_S02 --> MN_S03
+  MN_R06 --> MN_S03
+  MN_D03 --> MN_D10
+  MN_A06 --> MN_D10
+  MN_A05 --> MN_H11
+  MN_L03 --> MN_L07
+  MN_L06 --> MN_L08
+  MN_R01 --> MN_L08
+  MN_N03 --> MN_N08
+  MN_N04 --> MN_N08
+  MN_M07 --> MN_N08
+  MN_D09 --> MN_N08
+  MN_P06 --> MN_P08
+  MN_N06 --> MN_P08
+  MN_C07 --> MN_P08
+  MN_F02 --> MN_G09
+  MN_G01 --> MN_G09
+  MN_G05 --> MN_G09

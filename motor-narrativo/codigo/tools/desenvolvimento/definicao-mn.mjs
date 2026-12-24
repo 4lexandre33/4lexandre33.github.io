@@ -1,0 +1,186 @@
+/**
+ * Programa MN (2026-12-24) · fonte: docs/desenvolvimento/fontes/Grafo-Claude-Motor.json e Prompt-Claude-Motor.md.
+ *
+ * Importador idempotente pedido no prompt (seção 2, item 4): lê as 141 tarefas do JSON, confere que correspondem às
+ * tabelas do prompt e acrescenta a reconciliação com a v5.47:
+ *  - situação de cada tarefa no código atual (o que foi reproduzido, o que existe fora da geração, o que falta);
+ *  - vínculos muitos-para-muitos com tarefas do grafo legado (a capacidade antiga é reaproveitada, não contada de novo);
+ *  - tarefas acrescentadas (ADICOES), cada uma com justificativa e as tarefas que passam a depender dela.
+ * Os IDs recebem o prefixo `MN-` no grafo combinado; o ID curto continua sendo a referência ao prompt.
+ *
+ * `node definicao-mn.mjs --verificar` imprime a conferência e sai com código 1 se algo divergir.
+ */
+import { readFileSync } from 'node:fs';
+const RAIZ = new URL('../../', import.meta.url).pathname;
+const F = RAIZ + 'docs/desenvolvimento/fontes/';
+export const FONTE = JSON.parse(readFileSync(F + 'Grafo-Claude-Motor.json', 'utf8'));
+const PROMPT = readFileSync(F + 'Prompt-Claude-Motor.md', 'utf8');
+export const PREFIXO = 'MN-';
+
+// ── tarefas acrescentadas na reconciliação: [id, fase, prioridade, deps, tarefa, aceite, entraEm, justificativa]
+export const ADICOES = [
+  ['A00', 'A', 'P0', [], 'Importar o grafo MN, conferir com as tabelas do prompt e reconciliar com o legado',
+    'IDs, prioridades, dependências e ondas idênticos às tabelas; todo vínculo legado existe; grafo combinado sem ciclo', [],
+    'Pedido do prompt (seção 2, item 4): importador idempotente compatível com construir-grafo.mjs.'],
+  ['D10', 'D', 'P0', ['D03', 'A06'], 'Separar sementes de decisão, de prosa e de ensaio',
+    'Trocar só a semente de prosa muda o texto e mantém eventos, estado e sorteios materiais idênticos', ['J02'],
+    'Exigido no algoritmo por cena (seção 6, passo 1) e em nenhuma tarefa das tabelas.'],
+  ['H11', 'H', 'P0', ['A05'], 'Fixar a regra de contagem do corpo e conferir com contador independente',
+    'Hifens, numerais, cabeçalhos e diálogos têm regra escrita; dois contadores independentes dão o mesmo número em 50 capítulos', ['H09'],
+    'Critério rígido da seção 11 ("fixe a regra de contagem… e teste com contador independente"); a auditoria mostrou que piloto e genérico contam diferente.'],
+  ['L07', 'L', 'P0', ['L03'], 'Manter estável o custo por capítulo à medida que o histórico cresce',
+    'Na mesma obra e perfil, ms por capítulo na janela 1.000–2.000 fica no máximo 1,2 vez o da janela 1–100', ['J06', 'R02'],
+    'Limitação registrada na v5.47: no modo com texto o custo sobe de ~170 para ~518 ms por capítulo. Sem isso, 10 mil capítulos não cabem no orçamento.'],
+  ['L08', 'L', 'P0', ['L06', 'R01'], 'Projetar custo por perfil e pausar por margem de disco antes de ensaios longos',
+    'Projeção própria para 100, 1.000, 10.000, 50.000 e 100.000 capítulos; com margem de disco abaixo do limite o runner pausa com cursor salvo', ['J04'],
+    'Seção 4 do prompt; L06 só exibe o disco e R03 só projeta os 100 mil integrais.'],
+  ['N08', 'N', 'P0', ['N03', 'N04', 'M07', 'D09'], 'Consultar a cadeia de nove elos (5 → 4.800) com arquivo frio, segredo parcial e ramo evitado',
+    'De cada consequência chega-se à humilhação do capítulo 5 depois de reiniciar o processo; no ramo sem traição a cadeia para no elo certo', ['J04'],
+    'Teste nomeado na seção 10 do prompt e nos textos anexos; nenhuma tarefa das tabelas o executa.'],
+  ['P08', 'P', 'P1', ['P06', 'N06', 'C07'], 'Executar o caso Lara: transmigração em 12 capítulos e carta no capítulo 900',
+    'Os seis momentos da tabela do prompt são conferidos no registro confirmado; a consulta do capítulo 900 funciona depois de reiniciar', ['J03'],
+    'Produto mínimo útil descrito no prompt ("Exemplo de divergência em uma transmigração"); só aparecia como exemplo.'],
+  ['G09', 'G', 'P1', ['F02', 'G01', 'G05'], 'Ligar à geração a dramaturgia da v5.39–5.47 (escalada, viradas, clímax, cena e sequela)',
+    'Obra de 30 capítulos tem clímax detectado no último ato e A/B com o mesmo avaliador não piora; cada peça ligada tem ablação', ['J03'],
+    'Limitação registrada na v5.47: dramaturgia.js existe e tem teste, mas não decide o texto, e o livro não chega a um clímax.'],
+];
+
+// ── vínculos com o grafo legado (a capacidade antiga é base a reaproveitar, não evidência da tarefa nova)
+const B = (n) => 'P01-BUG-' + String(n).padStart(3, '0');
+export const LEGADO = {
+  A00: ['P00-B'], A01: ['P00-C'], A02: [], A03: ['P00-B', 'P17-B'], A04: ['P17-A', 'P15-F'], A05: ['P15-A-02'], A06: ['P15-A'],
+  B01: ['P02-E', B(14)], B02: ['P02-B', 'P16-D'], B03: ['P02-D'], B04: ['P02-D', B(13)], B05: ['P16-D'], B06: ['P02-G'], B07: ['P02-C'], B08: ['P16-D'], B09: ['P02-G', B(16)], B10: ['P02-B'],
+  C01: ['P13-B'], C02: ['P13-C'], C03: ['P13-E'], C04: ['P13-D'], C05: ['P13-D'], C06: ['P13-E'], C07: ['P13-E'], C08: ['P13-C', 'P18-J'],
+  D01: ['P03-C', B(32)], D02: ['P01-F', 'P04-D'], D03: ['P03-B', 'P06-C'], D04: ['P03-E'], D05: ['P01-D'], D06: ['P06-D'], D07: ['P01-B', 'P11-E'], D08: ['P13-A', B(24)], D09: ['P13-E'], D10: ['P15-C'],
+  E01: ['P04-D'], E02: ['P08-D', 'P08-E'], E03: ['P04-B', B(11)], E04: ['P04-B', 'P02-F'], E05: ['P04-C'], E06: ['P05-E', 'P18-F'], E07: ['P13-E'],
+  F01: ['P06-B'], F02: ['P06-A', 'P07-A'], F03: ['P05-B', 'P18-D'], F04: ['P05-G', 'P18-H'], F05: ['P06-C', 'P06-E'], F06: ['P06-E'], F07: ['P05-I'], F08: ['P05-H'], F09: ['P07-E'],
+  G01: ['P07-C'], G02: ['P05-D'], G03: ['P05-D', 'P05-F'], G04: ['P07-D'], G05: ['P07-F'], G06: ['P11-C', 'P08-C'], G07: ['P09-G', B(28)], G08: ['P07-B'], G09: ['P18-K'],
+  H01: ['P03-G', 'P09-A'], H02: ['P03-G', B(36)], H03: ['P09-B', 'P09-C'], H04: ['P09-E'], H05: ['P10-A', 'P10-B'], H06: ['P10-C', 'P10-D'], H07: ['P08-A', 'P08-B'], H08: ['P06-F', B(17)], H09: [B(17)], H10: ['P11-A'], H11: [],
+  I01: ['P18-J'], I02: ['P18-J'], I03: ['P11-A'], I04: ['P11-E'], I05: ['P02-E'],
+  J01: ['P16-A'], J02: ['P18-J'], J03: ['P16-H'], J04: ['P16-E'], J05: ['P16-H'], J06: ['P16-I'], J07: ['P16-I'], J08: ['P16-I'], J09: ['P17-D'],
+  K01: ['P14-B'], K02: [], K03: ['P09-D'], K04: ['P15-A'],
+  L01: [], L02: [], L03: ['P15-F'], L04: ['P15-D'], L05: ['P15-E'], L06: ['P15-F'], L07: ['P02-G'], L08: [],
+  M01: ['P02-B'], M02: ['P02-B', 'P01-E'], M03: ['P02-B'], M04: ['P02-C'], M05: ['P04-A'], M06: ['P02-D'], M07: ['P16-F'], M08: ['P16-E'], M09: ['P02-B'],
+  N01: ['P06-C'], N02: ['P18-B'], N03: ['P06-C'], N04: ['P04-D'], N05: ['P07-F', B(11)], N06: [], N07: ['P06-D'], N08: ['P16-F'],
+  O01: ['P18-I'], O02: ['P05-A', 'P18-D'], O03: ['P05-B', 'P06-B'], O04: [], O05: ['P05-H'], O06: ['P05-H'], O07: ['P05-G', 'P18-H'], O08: ['P05-C'], O09: ['P16-E'], O10: ['P12-A'],
+  P01: ['P13-C'], P02: ['P13-D'], P03: ['P13-D'], P04: [], P05: [], P06: ['P13-E'], P07: ['P18-J'], P08: [],
+  Q01: ['P16-B'], Q02: ['P01-D'], Q03: ['P10-B', 'P10-C'], Q04: ['P05-D'], Q05: ['P07-C'], Q06: ['P06-F'], Q07: ['P11-A'], Q08: ['P13-A', B(37)],
+  R01: ['P00-C'], R02: ['P16-I'], R03: ['P16-I'], R04: ['P16-I'], R05: [], R06: ['P17-D'],
+  S01: ['P09-D', 'P17-A'], S02: [], S03: ['P17-D'],
+};
+
+// ── situação na v5.47, conferida em 2026-12-24 (reproduzido = executado agora; por leitura = lido no código atual)
+export const SITUACAO = {
+  A00: 'Feito nesta reconciliação: fontes em docs/desenvolvimento/fontes, conferência por `definicao-mn.mjs --verificar`.',
+  A01: 'A referência auditada é a v5.46; a linha de base passa a ser a v5.47 (hashes de regressão jujutsu 7e9a7f316c27 e ilhas-de-sal 6e65cb8ef11e). O kit da auditoria não veio: recriar os ensaios a partir do prompt.',
+  A02: 'No ambiente de desenvolvimento a suíte roda (Vitest instalado; 652 testes aprovados e 1 falha esperada na v5.47). A auditoria não rodou porque o zip publicado não leva node_modules: falta instalação limpa documentada a partir do lockfile.',
+  A03: 'O grafo legado terminou em 417/417 e 206/206 na v5.47, mas pelos critérios dele. Separar, por requisito, unidade, integração, efeito medido e pendência.',
+  A04: 'A ablação de 12 subsistemas já existe (ablacao.js, v5.47) e compara medidas de estado. Falta instrumentar chamadas, decisões e recusas de cada subsistema.',
+  A05: 'tipos.js (v5.47) descreve 21 tipos e os confere em objetos reais, mas está fora da geração. Falta validar nas fronteiras: argumento inexistente, tempo inválido, perspectiva ausente.',
+  A06: 'obra.js foi dividido em 12 módulos na v5.47 (codemod, texto idêntico), mas pela posição no fluxo e não pelas cinco responsabilidades pedidas.',
+  B01: 'Reproduzido na v5.47: com capitulosEmMemoria=1, 3 capítulos e sem destino, os capítulos 1 e 2 voltam com 0 caracteres e marcados como arquivados (obra-capitulo-06.js:72). Teste it.fails em tests/mn/auditoria-546.test.js.',
+  B02: 'Confirmado por leitura na v5.47: gravarArm (obra-preparo-02.js:62) captura o erro do put e só incrementa OBS.errosArmazenamento; lotes.js espera controle.persistido sem comprovante por item.',
+  B03: 'Por leitura: a retomada direta compara pino e tamanho do plano, mas não semente nem alvo de palavras (auditoria). Não reexecutado na v5.47.',
+  B10: 'Por leitura (auditoria): acima de 300 capítulos o site liga o modo leve e histórico 20; a opção de modelo pode retornar antes de aplicar pacote e cânone.',
+  C06: 'Reproduzido na v5.47: avaliarCanone (multiverso.js:138) marca "Ana salva Rui" como aconteceu, com fidelidade 1, num capítulo em que Rui morre. Teste it.fails em tests/mn/auditoria-546.test.js.',
+  C03: 'canone.js (validarCanone, alterarCanone) existe, mas não é importado por obra.js.',
+  D07: 'confirmacao.js (revisarEConfirmar) existe, mas o gerador não a chama: a revisão do texto ainda acontece depois da confirmação dos eventos.',
+  D08: 'Confirmado na v5.47: obra.js:93 recusa checkpoint e retomada no enredo genérico e devolve gerarObraGenerica antes da inicialização dos subsistemas.',
+  E04: 'recuperacao-hibrida.js existe, mas não é importado por obra.js.',
+  E03: 'Base no legado: promessa antiga recuperada (BUG-011). Falta a prova com 900 capítulos e arquivo frio depois de reiniciar o processo.',
+  F01: 'htn-niveis.js e ipocl.js existem, mas não são importados por obra.js.',
+  G03: 'emocoes-multitemporais.js existe, mas não é importado por obra.js.',
+  G07: 'diversidade-niveis.js existe, mas não é importado por obra.js.',
+  G09: 'dramaturgia.js (v5.39–5.47) tem escalada, viradas, clímax, cena e sequela com teste, mas não é importado por obra.js.',
+  H08: 'Preenchimento antigo existe só como opção experimental; não reativar como solução.',
+  I01: 'anotacao.js está na geração do piloto (gerarObra com anotar e exportarAnotado); o enredo genérico ainda não tem a mesma interface.',
+  J05: 'Depende de leitores reais (dono: Alexandre). Preparar material, protocolo e formulário; não simular avaliadores.',
+  K01: 'Depende de avaliação humana (calibracao-humana.js existe, fora da geração).',
+  L01: 'Por leitura: a geração já não usa rede, GPU nem pesos externos; falta o perfil formal e o teste que comprova isso pela CLI.',
+  L07: 'Medido na v5.47: no modo com texto o custo sobe de ~170 para ~518 ms por capítulo ao longo da obra.',
+  M01: 'node:sqlite existe no Node 22 do ambiente (experimental, sem dependência nativa). Decidir entre ele e um driver com versão mínima do Node do usuário.',
+  M07: 'A prova de conceito dos anexos (1 milhão de registros, cadeia 100000 → 97001 → 121 → 5) foi feita fora do projeto; refazer dentro dele.',
+  O05: 'fora-de-cena.js existe, mas não é importado por obra.js.',
+  Q06: 'Por leitura: enredo-generico.js:56 limita o capítulo a 40 cenas, o que satura acima de ~1.800 palavras. Na auditoria, 10 mil palavras deram ~7.700 nos pilotos.',
+  R02: 'CEM_MIL.json registra 100 mil passos de agentes e núcleo com 3 personagens. Faltam agenda, emoções, leitor e causas.',
+  S03: 'Encerramento administrativo; só depois de R06.',
+};
+
+const RIGIDOS = [
+  ['Nenhuma perda silenciosa', ['B01', 'B02', 'B04', 'M03']], ['Nenhuma duplicação de efeito', ['B05', 'D06', 'N05']],
+  ['Restauração em processo limpo', ['B08', 'L05']], ['Estado e texto esperados pela versão', ['A01', 'D08']],
+  ['Isolamento de obras e ramos', ['M02', 'E04']], ['Nenhum capítulo publicado abaixo do piso', ['H09', 'H11', 'Q06']],
+  ['Nenhuma violação conhecida de invariantes', ['J01', 'D07']], ['Nenhuma falsa confirmação nos gabaritos', ['C06', 'J01', 'Q07']],
+];
+const DOD = 'Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido';
+const TEXTO = new Set(['F', 'G', 'H', 'I', 'Q']); const PERSISTE = new Set(['B', 'M']);
+
+// ── conferência: tabelas do prompt × JSON
+export function conferir() {
+  const erros = []; const tab = new Map(); let fase = null;
+  for (const l of PROMPT.split('\n')) {
+    const h = l.match(/^## ([A-S]) · (.+)$/); if (h) { fase = h[1]; continue; }
+    const m = l.match(/^\| ([A-S]\d\d) \| (P\d) \| ([^|]*) \| ([^|]+) \| ([^|]+) \|$/);
+    if (m) tab.set(m[1], { fase, prioridade: m[2], dependencias: m[3].trim() === '-' ? [] : m[3].trim().split(/\s+/), tarefa: m[4].trim(), aceite: m[5].trim() });
+  }
+  const js = new Map(FONTE.tarefas.map((t) => [t.id, t]));
+  if (tab.size !== js.size) erros.push(`tabelas ${tab.size} × JSON ${js.size}`);
+  for (const [id, t] of tab) { const j = js.get(id); if (!j) { erros.push(`${id}: só nas tabelas`); continue; }
+    if (j.prioridade !== t.prioridade) erros.push(`${id}: prioridade ${j.prioridade} × ${t.prioridade}`);
+    if (j.fase !== t.fase) erros.push(`${id}: fase`);
+    if ([...j.dependencias].sort().join() !== [...t.dependencias].sort().join()) erros.push(`${id}: dependências ${j.dependencias} × ${t.dependencias}`);
+    if (j.tarefa !== t.tarefa) erros.push(`${id}: texto da tarefa`); if (j.aceite !== t.aceite) erros.push(`${id}: aceite`); }
+  for (const id of js.keys()) if (!tab.has(id)) erros.push(`${id}: só no JSON`);
+  // ondas do prompt = ondas do JSON, e cada tarefa fica numa onda depois de todas as suas dependências
+  const ondasMd = [...PROMPT.matchAll(/^- Onda (\d+) — (.+)$/gm)].map((m) => m[2].split(', ').map((x) => x.trim()));
+  if (JSON.stringify(ondasMd) !== JSON.stringify(FONTE.ondas)) erros.push('ondas do prompt × JSON');
+  const onda = new Map(); FONTE.ondas.forEach((o, i) => o.forEach((id) => onda.set(id, i)));
+  for (const t of FONTE.tarefas) { if (!onda.has(t.id)) erros.push(`${t.id}: sem onda`); for (const d of t.dependencias) if (!(onda.get(d) < onda.get(t.id))) erros.push(`${t.id}: onda não vem depois de ${d}`); }
+  const ndeps = FONTE.tarefas.reduce((a, t) => a + t.dependencias.length, 0);
+  return { tarefas: js.size, dependencias: ndeps, ondas: FONTE.ondas.length, prioridades: FONTE.tarefas.reduce((m, t) => ((m[t.prioridade] = (m[t.prioridade] || 0) + 1), m), {}), erros };
+}
+
+// ── tarefas no formato do grafo combinado
+export function tarefasMN() {
+  const base = FONTE.tarefas.map((t) => ({ ...t, dependencias: [...t.dependencias], origem: 'prompt' }));
+  const por = new Map(base.map((t) => [t.id, t]));
+  for (const [id, fase, prioridade, dependencias, tarefa, aceite, entraEm, justificativa] of ADICOES) {
+    base.push({ id, fase, prioridade, dependencias, tarefa, aceite, origem: 'reconciliacao', justificativa }); por.set(id, base.at(-1));
+    for (const alvo of entraEm) por.get(alvo).dependencias.push(id);
+  }
+  // ondas recalculadas com as adições (nível topológico)
+  const nivel = new Map(); const niv = (id) => { if (nivel.has(id)) return nivel.get(id); const t = por.get(id); const n = 1 + Math.max(0, ...t.dependencias.map(niv)); nivel.set(id, n); return n; };
+  const fases = FONTE.fases;
+  return base.map((t) => {
+    const f = fases[t.fase]; const idp = PREFIXO + t.id;
+    const situacao = [SITUACAO[t.id], t.justificativa ? 'Acrescentada na reconciliação: ' + t.justificativa : null].filter(Boolean).join(' ');
+    return {
+      id: idp, programa: 'MN', refPrompt: t.id, fase: PREFIXO + t.fase, titulo: t.tarefa, descricao: `${f.titulo}: ${t.tarefa}. Aceite mínimo: ${t.aceite}.`,
+      categoria: f.titulo, tipo: 'macrotarefa', origem: t.origem, prioridade: t.prioridade, onda: niv(t.id),
+      dependencias: t.dependencias.map((d) => PREFIXO + d), subtarefas: [], legado: LEGADO[t.id] || [],
+      criteriosAceitacao: [t.aceite, DOD], testesObrigatorios: [t.id === 'A00' ? 'tests/integracao/grafo-mn.test.js › o grafo MN corresponde às tabelas do prompt' : `tests/mn/fase-${t.fase.toLowerCase()}.test.js › ${idp} ${t.aceite}`],
+      arquivosAfetados: f.areas.split(/,\s*/).map((a) => (/\.js$/.test(a) && !a.includes('/') ? 'engine/src/' + a : a)),
+      riscos: [TEXTO.has(t.fase) ? 'muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)' : 'regressão de desempenho, memória ou formato: medir antes e depois'],
+      migracao: PERSISTE.has(t.fase) ? 'formato persistido muda: subir VERSAO_CHECKPOINT e migrar ou recusar o salvo antigo com mensagem clara' : null,
+      rollback: TEXTO.has(t.fase) ? 'atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem' : 'reverter o commit; salvos antigos continuam legíveis',
+      estimativaComplexidade: /^[JR]/.test(t.fase) ? 5 : t.prioridade === 'P2' ? 2 : 3,
+      notas: situacao || null, estado: 'pendente', evidencias: [],
+    };
+  });
+}
+
+export function requisitosMN(tarefas) {
+  const R = [];
+  for (const [f, x] of Object.entries(FONTE.fases)) R.push({ id: 'REQ-MN-' + f, origem: 'Prompt-Claude-Motor.md · ' + f, titulo: `${x.titulo} (${x.prioridade})`, tarefas: tarefas.filter((t) => t.fase === PREFIXO + f).map((t) => t.id), obrigatorio: x.prioridade !== 'P2' });
+  RIGIDOS.forEach(([titulo, ids], i) => R.push({ id: `REQ-MN-CR-${String(i + 1).padStart(2, '0')}`, origem: 'Prompt-Claude-Motor.md · seção 11 (critérios rígidos)', titulo, tarefas: ids.map((x) => PREFIXO + x), obrigatorio: true }));
+  return R;
+}
+
+if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {
+  const c = conferir(); const T = tarefasMN(); const por = new Map(T.map((t) => [t.id, t]));
+  for (const t of T) for (const d of t.dependencias) if (!por.has(d)) c.erros.push(`${t.id}: dependência inexistente ${d}`);
+  const faltaLeg = FONTE.tarefas.concat(ADICOES.map(([id]) => ({ id }))).filter((t) => !(t.id in LEGADO)).map((t) => t.id); if (faltaLeg.length) c.erros.push('sem vínculo legado declarado: ' + faltaLeg.join(' '));
+  console.log(JSON.stringify({ ...c, adicionadas: ADICOES.length, total: T.length, ondasRecalculadas: Math.max(...T.map((t) => t.onda)) }));
+  for (const e of c.erros) console.log('ERRO ' + e);
+  if (process.argv.includes('--verificar') && c.erros.length) process.exit(1);
+}

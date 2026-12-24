@@ -6,10 +6,11 @@ const { G, R, porId } = carregar();
 const req = Object.fromEntries(R.map((r) => [r.id, r.titulo]));
 const pr = new Set(prontas(porId).map((t) => t.id));
 let cc = []; try { cc = caminhoCritico(porId)?.c || caminhoCritico(porId) || []; } catch { cc = []; }
-const campos = ['id', 'fase', 'titulo', 'descricao', 'categoria', 'tipo', 'prioridade', 'estado', 'pai', 'dependencias', 'subtarefas', 'requisitos', 'invariantes', 'criteriosAceitacao', 'testesObrigatorios', 'evidencias', 'riscos', 'migracao', 'rollback', 'estimativaComplexidade', 'arquivosAfetados', 'classificacaoAuditoria', 'notas'];
+const campos = ['id', 'programa', 'refPrompt', 'origem', 'onda', 'legado', 'fase', 'titulo', 'descricao', 'categoria', 'tipo', 'prioridade', 'estado', 'pai', 'dependencias', 'subtarefas', 'requisitos', 'invariantes', 'criteriosAceitacao', 'testesObrigatorios', 'evidencias', 'riscos', 'migracao', 'rollback', 'estimativaComplexidade', 'arquivosAfetados', 'classificacaoAuditoria', 'notas'];
 const T = G.tarefas.map((t) => Object.fromEntries(campos.filter((c) => t[c] !== undefined).map((c) => [c, t[c]])));
 const satisf = R.filter((r) => r.tarefas.every((x) => FEITOS.has(porId.get(x)?.estado))).length;
-const dados = { gerado: new Date().toISOString().slice(0, 10), tarefas: T, req, prontas: [...pr], critico: Array.isArray(cc) ? cc : [], requisitos: R.length, satisfeitos: satisf };
+const reqPorProg = {}; for (const prog of [...new Set(G.tarefas.map((t) => t.programa || 'V6'))]) { const ids = new Set(G.tarefas.filter((t) => (t.programa || 'V6') === prog).map((t) => t.id)); const rs = R.filter((r) => r.tarefas.some((x) => ids.has(x))); reqPorProg[prog] = [rs.filter((r) => r.tarefas.every((x) => FEITOS.has(porId.get(x)?.estado))).length, rs.length]; }
+const dados = { reqPorProg, gerado: new Date().toISOString().slice(0, 10), tarefas: T, req, prontas: [...pr], critico: Array.isArray(cc) ? cc : [], requisitos: R.length, satisfeitos: satisf };
 const json = JSON.stringify(dados).replace(/</g, '\\u003c');
 
 const html = `<!DOCTYPE html>
@@ -38,29 +39,31 @@ main{display:grid;grid-template-columns:minmax(320px,1fr) minmax(360px,1.15fr);g
 svg text{font:11px system-ui;fill:var(--tx)}.vazio{color:var(--mu);padding:30px 0}
 .leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mu)}.leg span{display:flex;gap:5px;align-items:center}
 </style></head><body>
-<header><h1>Grafo de tarefas · especificação mestra v6</h1><div class="sub">Motor narrativo · gerado em <span id="ger"></span> a partir de GRAFO_TAREFAS.json. Progresso contado por requisito satisfeito, não por tarefa marcada.</div>
+<header><h1 id="tit">Grafo de tarefas</h1><div class="sub">Motor narrativo · gerado em <span id="ger"></span> a partir de GRAFO_TAREFAS.json. Progresso contado por requisito satisfeito, não por tarefa marcada.</div>
 <div class="kpis" id="kpis"></div></header>
-<div class="ctl"><input id="q" placeholder="buscar id ou título…" size="22"><select id="fe"><option value="">todos os estados</option></select><select id="fp"><option value="">toda prioridade</option><option>P0</option><option>P1</option><option>P2</option></select><select id="ft"><option value="">todos os tipos</option><option value="macrotarefa">macrotarefas</option><option value="subtarefa">subtarefas</option><option value="correcao">correções</option></select>
+<div class="ctl"><select id="fg"><option value="MN">programa MN · motor procedural local</option><option value="V6">especificação mestra v6 (legado)</option><option value="">os dois programas</option></select><input id="q" placeholder="buscar id ou título…" size="22"><select id="fe"><option value="">todos os estados</option></select><select id="fp"><option value="">toda prioridade</option><option>P0</option><option>P1</option><option>P2</option></select><select id="ft"><option value="">todos os tipos</option><option value="macrotarefa">macrotarefas</option><option value="subtarefa">subtarefas</option><option value="correcao">correções</option></select>
 <button id="bp">só prontas</button><button id="bc">caminho crítico</button><button id="ba">esconder concluídas</button>
 <div class="leg"><span><i class="dot st-concluida"></i>concluída</span><span><i class="dot st-validada"></i>implementada/validada</span><span><i class="dot st-em_implementacao"></i>em implementação</span><span><i class="dot st-pendente"></i>pendente</span></div></div>
 <main><div id="lista"></div><div id="det"><div class="vazio">Escolha uma tarefa para ver dependências, critérios de aceitação, testes, riscos e evidências.</div></div></main>
 <script id="dados" type="application/json">${json}</script>
 <script>
-const D=JSON.parse(document.getElementById('dados').textContent),T=D.tarefas,P=new Map(T.map(t=>[t.id,t])),PR=new Set(D.prontas),CC=new Set(D.critico);
-const dependentes=new Map();for(const t of T)for(const d of t.dependencias||[])(dependentes.get(d)||dependentes.set(d,[]).get(d)).push(t.id);
+const D=JSON.parse(document.getElementById('dados').textContent),TT=D.tarefas;let T=TT.filter(t=>t.programa==='MN');const P=new Map(TT.map(t=>[t.id,t])),PR=new Set(D.prontas),CC=new Set(D.critico);
+const dependentes=new Map();for(const t of TT)for(const d of t.dependencias||[])(dependentes.get(d)||dependentes.set(d,[]).get(d)).push(t.id);
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-$('#ger').textContent=D.gerado;const est={};for(const t of T)est[t.estado]=(est[t.estado]||0)+1;
-for(const e of Object.keys(est).sort())$('#fe').insertAdjacentHTML('beforeend','<option value="'+e+'">'+e.replace(/_/g,' ')+' ('+est[e]+')</option>');
-const conc=est.concluida||0,pct=x=>Math.round(x*1000)/10;
-$('#kpis').innerHTML=[['Requisitos satisfeitos',D.satisfeitos+' / '+D.requisitos,pct(D.satisfeitos/D.requisitos)],['Tarefas concluídas',conc+' / '+T.length,pct(conc/T.length)],['Prontas para começar',PR.size,null],['Subtarefas',T.filter(t=>t.tipo==='subtarefa').length,null],['Caminho crítico',CC.size+' tarefas',null]]
- .map(([n,v,p])=>'<div class="kpi"><b>'+v+'</b><span>'+n+(p!=null?' · '+p+'%':'')+'</span>'+(p!=null?'<div class="bar"><i style="width:'+p+'%"></i></div>':'')+'</div>').join('');
-const F={q:'',e:'',p:'',t:'',pr:false,cc:false,ac:false};let sel=null;
+$('#ger').textContent=D.gerado;const pct=x=>Math.round(x*1000)/10;
+const TIT={MN:'Programa MN · motor procedural local',V6:'Especificação mestra v6 (legado, concluída)','':'Os dois programas'};
+function kpis(){const g=$('#fg').value;T=g?TT.filter(t=>(t.programa||'V6')===g):TT;$('#tit').textContent='Grafo de tarefas · '+TIT[g];const est={};for(const t of T)est[t.estado]=(est[t.estado]||0)+1;
+ $('#fe').innerHTML='<option value="">todos os estados</option>'+Object.keys(est).sort().map(e=>'<option value="'+e+'">'+e.replace(/_/g,' ')+' ('+est[e]+')</option>').join('');F.e='';
+ const conc=est.concluida||0;const rq=g?D.reqPorProg[g]:[D.satisfeitos,D.requisitos];const ids=new Set(T.map(t=>t.id));const pr=[...PR].filter(i=>ids.has(i)).length,cc=[...CC].filter(i=>ids.has(i)).length;
+ $('#kpis').innerHTML=[['Requisitos satisfeitos',rq[0]+' / '+rq[1],pct(rq[0]/rq[1])],['Tarefas concluídas',conc+' / '+T.length,pct(conc/T.length)],['Prontas para começar',pr,null],[g==='V6'?'Subtarefas':'Ondas',g==='V6'?T.filter(t=>t.tipo==='subtarefa').length:Math.max(0,...T.map(t=>t.onda||0)),null],['Caminho crítico',cc+' tarefas',null]]
+ .map(([n,v,p])=>'<div class="kpi"><b>'+v+'</b><span>'+n+(p!=null?' · '+p+'%':'')+'</span>'+(p!=null?'<div class="bar"><i style="width:'+p+'%"></i></div>':'')+'</div>').join('')}
+const F={q:'',e:'',p:'',t:'',pr:false,cc:false,ac:false};let sel=null;kpis();
 const passa=t=>(!F.q||(t.id+' '+t.titulo).toLowerCase().includes(F.q))&&(!F.e||t.estado===F.e)&&(!F.p||t.prioridade===F.p)&&(!F.t||t.tipo===F.t)&&(!F.pr||PR.has(t.id))&&(!F.cc||CC.has(t.id))&&(!F.ac||t.estado!=='concluida');
 function linha(t,cls){return '<div class="t '+cls+(sel===t.id?' sel':'')+'" data-id="'+t.id+'"><i class="dot st-'+t.estado+'"></i><span class="id">'+t.id+'</span><span>'+esc(t.titulo)+'</span>'+(PR.has(t.id)?' <span class="tag pr">pronta</span>':'')+(CC.has(t.id)?' <span class="tag cc">crítico</span>':'')+'</div>'}
 function lista(){const fases=[...new Set(T.map(t=>t.fase))];let h='';const filtrando=F.q||F.e||F.p||F.t||F.pr||F.cc;
  for(const f of fases){const doF=T.filter(t=>t.fase===f),feitas=doF.filter(t=>t.estado==='concluida').length;let corpo='';
   for(const m of doF.filter(t=>t.tipo==='macrotarefa')){const filhos=T.filter(t=>t.pai===m.id);const vf=filhos.filter(passa);if(!passa(m)&&!vf.length)continue;corpo+=linha(m,'');for(const c of (filtrando?vf:filhos.filter(x=>!F.ac||x.estado!=='concluida')))corpo+=linha(c,c.tipo==='correcao'?'cor':'sub')}
-  if(corpo)h+='<div class="fase"><span>'+f+'</span><span>'+feitas+'/'+doF.length+'</span></div>'+corpo}
+  if(corpo)h+='<div class="fase"><span>'+f+(doF[0].programa==='MN'?' · '+esc(doF[0].categoria):'')+'</span><span>'+feitas+'/'+doF.length+'</span></div>'+corpo}
  $('#lista').innerHTML=h||'<div class="vazio">Nenhuma tarefa com esses filtros.</div>'}
 function li(ids){return ids&&ids.length?'<ul>'+ids.map(i=>'<li><span class="lk" data-id="'+i+'">'+i+'</span> '+esc(P.get(i)?.titulo||'')+' <i class="dot st-'+(P.get(i)?.estado||'pendente')+'" style="display:inline-block"></i></li>').join('')+'</ul>':'<div class="sub">—</div>'}
 function bloco(n,a){return a&&a.length?'<h3>'+n+'</h3><ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}
@@ -74,18 +77,18 @@ function viz(t){const esq=(t.dependencias||[]).slice(0,14),dir=(dependentes.get(
 function detalhe(id){const t=P.get(id);if(!t)return;sel=id;const d=$('#det');
  const st=document.createElement('i');d.innerHTML='<div class="id">'+t.id+' · '+t.tipo+(t.pai?' de <span class="lk" data-id="'+t.pai+'">'+t.pai+'</span>':'')+'</div><h2>'+esc(t.titulo)+'</h2>'
  +'<div class="meta"><span class="tag"><i class="dot st-'+t.estado+'" style="display:inline-block"></i> '+t.estado.replace(/_/g,' ')+'</span><span class="tag">prioridade '+(t.prioridade||'—')+'</span><span class="tag">complexidade '+(t.estimativaComplexidade??'—')+'</span>'+(t.classificacaoAuditoria?'<span class="tag">auditoria: '+t.classificacaoAuditoria+'</span>':'')+(PR.has(t.id)?'<span class="tag pr">pronta</span>':'')+(CC.has(t.id)?'<span class="tag cc">caminho crítico</span>':'')+'</div>'
- +(t.descricao&&t.descricao!==t.titulo?'<p>'+esc(t.descricao)+'</p>':'')+(t.notas?'<p style="border-left:3px solid var(--and);padding-left:10px"><b>Situação:</b> '+esc(t.notas)+'</p>':'')
+ +(t.descricao&&t.descricao!==t.titulo?'<p>'+esc(t.descricao)+'</p>':'')+(t.programa==='MN'?'<div class="meta"><span class="tag">prompt: '+esc(t.refPrompt)+'</span><span class="tag">onda '+t.onda+'</span>'+(t.origem==='reconciliacao'?'<span class="tag cc">acrescentada na reconciliação</span>':'')+'</div>':'')+(t.notas?'<p style="border-left:3px solid var(--and);padding-left:10px"><b>Situação:</b> '+esc(t.notas)+'</p>':'')
  +'<h3>Dependências e quem depende desta</h3>'+viz(t)
  +bloco('Critérios de aceitação',t.criteriosAceitacao)+'<h3>Testes obrigatórios</h3>'+((t.testesObrigatorios||[]).length?'<ul>'+t.testesObrigatorios.slice(0,12).map(x=>'<li><code>'+esc(x)+'</code></li>').join('')+(t.testesObrigatorios.length>12?'<li>… mais '+(t.testesObrigatorios.length-12)+'</li>':'')+'</ul>':'<div class="sub">—</div>')
  +'<h3>Evidências registradas</h3>'+((t.evidencias||[]).length?'<ul>'+t.evidencias.map(e=>'<li><code>'+esc(e.ref||e)+'</code></li>').join('')+'</ul>':'<div class="sub">nenhuma ainda</div>')
  +((t.subtarefas||[]).length?'<h3>Subtarefas e correções</h3>'+li(t.subtarefas):'')
- +'<h3>Depende de</h3>'+li(t.dependencias)+'<h3>Requisitos</h3><ul>'+(t.requisitos||[]).map(r=>'<li><code>'+r+'</code> '+esc(D.req[r]||'')+'</li>').join('')+'</ul>'
+ +'<h3>Depende de</h3>'+li(t.dependencias)+(t.programa==='MN'?'<h3>Base no grafo legado</h3>'+((t.legado||[]).length?li(t.legado):'<div class="sub">sem equivalente</div>'):'')+'<h3>Requisitos</h3><ul>'+(t.requisitos||[]).map(r=>'<li><code>'+r+'</code> '+esc(D.req[r]||'')+'</li>').join('')+'</ul>'
  +bloco('Invariantes',t.invariantes)+bloco('Riscos',t.riscos)+(t.migracao?'<h3>Migração</h3><p>'+esc(t.migracao)+'</p>':'')+(t.rollback?'<h3>Rollback</h3><p>'+esc(t.rollback)+'</p>':'')
  +((t.arquivosAfetados||[]).length?'<h3>Arquivos afetados</h3><ul>'+t.arquivosAfetados.map(a=>'<li><code>'+esc(a)+'</code></li>').join('')+'</ul>':'');
  d.scrollTop=0;lista()}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-id]');if(el)detalhe(el.dataset.id)});
-$('#q').oninput=e=>{F.q=e.target.value.trim().toLowerCase();lista()};$('#fe').onchange=e=>{F.e=e.target.value;lista()};$('#fp').onchange=e=>{F.p=e.target.value;lista()};$('#ft').onchange=e=>{F.t=e.target.value;lista()};
+$('#fg').onchange=()=>{kpis();lista()};$('#q').oninput=e=>{F.q=e.target.value.trim().toLowerCase();lista()};$('#fe').onchange=e=>{F.e=e.target.value;lista()};$('#fp').onchange=e=>{F.p=e.target.value;lista()};$('#ft').onchange=e=>{F.t=e.target.value;lista()};
 for(const[b,k]of[['#bp','pr'],['#bc','cc'],['#ba','ac']])$(b).onclick=e=>{F[k]=!F[k];e.target.classList.toggle('on',F[k]);lista()};
-lista();const primeira=D.prontas.find(i=>i.startsWith('P03'))||D.prontas[0];if(primeira)detalhe(primeira);
+lista();const primeira=D.prontas.find(i=>i.startsWith('MN-'))||D.prontas[0];if(primeira)detalhe(primeira);
 </script></body></html>`;
 writeFileSync(D + 'GRAFO_TAREFAS.html', html); console.log(`GRAFO_TAREFAS.html · ${T.length} tarefas · ${pr.size} prontas · caminho crítico ${dados.critico.length}`);

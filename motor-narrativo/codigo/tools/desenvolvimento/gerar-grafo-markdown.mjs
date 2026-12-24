@@ -29,6 +29,7 @@ const lista = (L) => (arr(L).length ? arr(L) : null);
 // títulos das fases (da especificação mestra; a P18 é a extensão de 2026-12)
 const TITULO_FASE = {};
 for (const m of ESPEC.matchAll(/^# PARTE [^—]+— FASE (P\d\d): (.+)$/gm)) TITULO_FASE[m[1]] = m[2].trim();
+for (const [f, x] of Object.entries((await import('./definicao-mn.mjs')).FONTE.fases)) TITULO_FASE['MN-' + f] = `PROGRAMA MN · ${x.titulo.toUpperCase()} (${x.prioridade})`;
 TITULO_FASE.P18 ??= (ESPEC.match(/^# EXTENSÃO 2026-12 · (.+)$/m)?.[1] || 'AGÊNCIA MOTIVACIONAL UNIFICADA').trim();
 // seções da especificação por macrotarefa (o inverso de SECOES)
 const SECOES_DE = {}; for (const [sec, ids] of Object.entries(SECOES)) for (const id of ids) (SECOES_DE[id] ||= []).push(Number(sec));

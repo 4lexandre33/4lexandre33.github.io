@@ -1,12 +1,13 @@
 {
- "gerado": "2026-12-24T14:50:23.039Z",
- "requisitos": 206,
+ "gerado": "2026-12-24T15:51:30.008Z",
+ "requisitos": 234,
  "requisitosSatisfeitos": 206,
- "progressoPorRequisitos": 100,
- "tarefas": 417,
- "concluidas": 417,
+ "progressoPorRequisitos": 88,
+ "tarefas": 566,
+ "concluidas": 418,
  "porEstado": {
-  "concluida": 417
+  "concluida": 418,
+  "pendente": 148
  },
  "porFase": {
   "P00": {
@@ -108,6 +109,115 @@
    "total": 51,
    "concluidas": 51,
    "avancadas": 51
+  },
+  "MN-A": {
+   "total": 7,
+   "concluidas": 1,
+   "avancadas": 1
+  },
+  "MN-B": {
+   "total": 10,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "MN-C": {
+   "total": 8,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "MN-D": {
+   "total": 10,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "MN-E": {
+   "total": 7,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "MN-F": {
+   "total": 9,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "MN-G": {
+   "total": 9,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "MN-H": {
+   "total": 11,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "MN-I": {
+   "total": 5,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "MN-J": {
+   "total": 9,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "MN-K": {
+   "total": 4,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "MN-L": {
+   "total": 8,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "MN-M": {
+   "total": 9,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "MN-N": {
+   "total": 8,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "MN-O": {
+   "total": 10,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "MN-P": {
+   "total": 8,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "MN-Q": {
+   "total": 8,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "MN-R": {
+   "total": 6,
+   "concluidas": 0,
+   "avancadas": 0
+  },
+  "MN-S": {
+   "total": 3,
+   "concluidas": 0,
+   "avancadas": 0
+  }
+ },
+ "porPrograma": {
+  "V6": {
+   "tarefas": 417,
+   "concluidas": 417,
+   "requisitos": 206,
+   "requisitosSatisfeitos": 206
+  },
+  "MN": {
+   "tarefas": 149,
+   "concluidas": 1,
+   "requisitos": 28,
+   "requisitosSatisfeitos": 0
   }
  }
 }

@@ -2,6 +2,27 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 148 · 2026-12-24 · v5.47.0 · programa MN importado: novo grafo de tarefas (149 tarefas, sem mudança no motor)
+
+### O que entrou
+
+O autor entregou a auditoria da v5.46 e a especificação do motor procedural local (`docs/desenvolvimento/fontes/Prompt-Claude-Motor.md` e `Grafo-Claude-Motor.json`, 141 tarefas de A a S). Elas viraram o **programa MN** do grafo combinado, sem mexer no legado:
+
+- `tools/desenvolvimento/definicao-mn.mjs`: importador idempotente. Confere tabelas do prompt × JSON (141 IDs, 266 dependências, 31 ondas, 66 P0, 68 P1, 7 P2), acrescenta a situação de cada tarefa na v5.47, os vínculos com tarefas legadas e 8 tarefas novas com justificativa (A00, D10, H11, L07, L08, N08, P08, G09). `construir-grafo.mjs` as inclui com prefixo `MN-`, preservando estados e evidências.
+- Requisitos novos: REQ-MN-A … REQ-MN-S (um por fase), REQ-MN-CR-01 … 08 (os critérios rígidos da seção 11) e REQ-SEC-155 (seção nova da especificação mestra, satisfeita só com MN-S03).
+- Grafo combinado: 566 tarefas e 234 requisitos. Legado (V6) continua 417/417 e 206/206. MN: 1/149 tarefas (MN-A00) e 0/28 requisitos. Pronta: MN-A01. Caminho crítico: 31 tarefas.
+- A página do grafo ganhou seletor de programa; o MN mostra fase, onda, referência ao prompt, situação e base no legado.
+
+### Falhas da auditoria conferidas na v5.47
+
+- **Reproduzidas** (it.fails em `tests/mn/auditoria-546.test.js`): MN-B01, arquivamento sem destino zera o texto dos capítulos 1 e 2; MN-C06, `avaliarCanone` confirma "Ana salva Rui" num capítulo em que Rui morre.
+- **Confirmadas por leitura**: MN-B02 (erro do put só vira contador), MN-D08 (genérico recusa checkpoint e retomada em obra.js:93), MN-Q06 (limite de 40 cenas em enredo-generico.js:56).
+- **Desatualizadas em relação à v5.46**: o Vitest roda no ambiente de desenvolvimento (a auditoria recebeu o zip sem node_modules); P15-A e P17 já foram concluídas, e a divisão de obra.js, a ablação e os tipos formais aparecem como base parcial de MN-A06, MN-A04 e MN-A05.
+
+### Testes
+
+`tests/integracao/grafo-mn.test.js` (5 testes) e `tests/mn/auditoria-546.test.js` (2 it.fails). O teste do grafo legado passou a conferir só o programa V6.
+
 ## Incremento 147 · 2026-12-24 · v5.47.0 · grafo concluído: P17 (ablação, cobertura, pendências, relatório final) e P15-A (arquivos < 60 KB, tipos formais)
 
 ### Grafo concluído

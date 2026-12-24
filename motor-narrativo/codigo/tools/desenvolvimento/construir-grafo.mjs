@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { MACRO, BUGS, SECOES, INVARIANTES, INV_TAREFA } from './definicao-grafo.mjs';
 import { DECOMPOSICAO, PRIORIDADE, PRIORIDADE_MACRO } from './decomposicao.mjs';
+import { tarefasMN, requisitosMN } from './definicao-mn.mjs';
 const D = new URL('../../docs/desenvolvimento/', import.meta.url).pathname;
 const espec = readFileSync(D + 'ESPECIFICACAO_MESTRA.md', 'utf8');
 const titulos = Object.fromEntries([...espec.matchAll(/^## (\d+)\. (.+)$/gm)].map((m) => [+m[1], m[2].trim()]));
@@ -36,6 +37,13 @@ for (const macro of tarefas.filter((t) => t.tipo === 'macrotarefa' || (t.tipo ==
   });
   macro.subtarefas = [...new Set([...(macro.subtarefas || []), ...ids])];
 }
+// programa MN (2026-12-24, fontes/Grafo-Claude-Motor.json): entra depois da decomposição do legado; preserva estado e evidências
+for (const t of tarefas) t.programa ||= 'V6';
+const invLegado = (ids) => [...new Set(ids.flatMap((l) => invDe(l)))];
+for (const t of tarefasMN()) { const ant0 = ant.get(t.id); tarefas.push({ ...t, invariantes: invLegado(t.legado), ...(ant0 ? { estado: ant0.estado, evidencias: ant0.evidencias } : {}) }); }
+const reqMN = requisitosMN(tarefas.filter((t) => t.programa === 'MN')); req.push(...reqMN);
+for (const r of req) if (r.id === 'REQ-SEC-155') r.tarefas = ['MN-S03'];
+for (const t of tarefas.filter((x) => x.programa === 'MN')) t.requisitos = req.filter((r) => r.tarefas.includes(t.id)).map((r) => r.id);
 // o pai só conclui depois das correções e subtarefas que lhe pertencem (dependência real)
 for (const t of tarefas) if (t.subtarefas?.length) for (const s of t.subtarefas) if (!t.dependencias.includes(s)) t.dependencias = [...t.dependencias, s];
 // seção 6: todos os campos obrigatórios em toda tarefa (macro e correção herdam das partes)

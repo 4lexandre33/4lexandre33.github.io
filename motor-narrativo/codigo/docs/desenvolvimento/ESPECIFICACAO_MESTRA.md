@@ -5373,3 +5373,14 @@ Agentes com motivos produzem acontecimentos plausíveis, mas simulação sozinha
 - Investimento do leitor: personagens com desejo compreensível, vulnerabilidade e competência, por quem o leitor torce; medido.
 - Surpresa justa: o que surpreende precisa ser justificável olhando para trás (pistas antes), e a previsibilidade é medida e evitada.
 - Subtramas entrelaçadas que comentam a trama principal (paralelo, contraste) e convergem no clímax.
+
+# EXTENSÃO 2026-12-24 · PROGRAMA MN: MOTOR PROCEDURAL LOCAL
+
+## 155. PROGRAMA MN: MOTOR PROCEDURAL LOCAL
+
+Fonte normativa: `docs/desenvolvimento/fontes/Prompt-Claude-Motor.md` (auditoria da v5.46.0 e especificação) e `docs/desenvolvimento/fontes/Grafo-Claude-Motor.json` (141 tarefas, A até S). As tarefas entram no grafo combinado com o prefixo `MN-`, pelo importador `tools/desenvolvimento/definicao-mn.mjs`. A conferência com as tabelas do prompt, a situação de cada tarefa na v5.47, os vínculos com o grafo legado e as 8 tarefas acrescentadas estão nesse arquivo.
+
+- Prioridade máxima: verdade do mundo, limite do conhecimento de cada personagem e recuperação da história. Depois: agência, continuidade dramática, variedade, clareza, piso de palavras e acabamento.
+- Execução local em CPU, sem LLM, GPU, rede ou conta. SQLite é o armazenamento preferencial no desktop.
+- Critérios rígidos (REQ-MN-CR-01 a 08): nenhuma perda silenciosa, nenhuma duplicação de efeito, restauração em processo limpo, estado e texto esperados pela versão, isolamento de obras e ramos, nenhum capítulo abaixo do piso, nenhuma violação conhecida de invariantes e nenhuma falsa confirmação nos gabaritos.
+- O grafo legado (especificação v6, 417 tarefas) continua concluído pelos critérios dele. Uma capacidade antiga vinculada a uma tarefa MN é base a reaproveitar, não evidência da tarefa nova.

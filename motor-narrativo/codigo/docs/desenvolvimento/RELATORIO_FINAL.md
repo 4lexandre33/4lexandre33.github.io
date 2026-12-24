@@ -6,9 +6,9 @@ Cada número abaixo vem com o comando que o reproduz e o arquivo onde ele está 
 
 | número | valor | comando | fonte |
 |---|---|---|---|
-| tarefas concluídas | 417 / 417 | `node tools/desenvolvimento/calcular-progresso.mjs` | docs/desenvolvimento/GRAFO_TAREFAS.json |
-| requisitos satisfeitos | 206 / 206 (100%) | `node tools/desenvolvimento/calcular-progresso.mjs` | docs/desenvolvimento/ESTADO_IMPLEMENTACAO.json |
-| conclusão integral | sim | `node tools/desenvolvimento/verificar-conclusao.mjs` | saída do comando |
+| tarefas concluídas | 418 / 566 | `node tools/desenvolvimento/calcular-progresso.mjs` | docs/desenvolvimento/GRAFO_TAREFAS.json |
+| requisitos satisfeitos | 206 / 234 (88%) | `node tools/desenvolvimento/calcular-progresso.mjs` | docs/desenvolvimento/ESTADO_IMPLEMENTACAO.json |
+| conclusão integral | não | `node tools/desenvolvimento/verificar-conclusao.mjs` | saída do comando |
 
 ## Texto e qualidade
 

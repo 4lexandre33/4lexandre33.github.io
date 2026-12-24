@@ -1,0 +1,1389 @@
+# Grafo de tarefas · Programa MN (motor procedural local)
+
+Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-markdown.mjs`. Fonte: `docs/desenvolvimento/fontes/` (Prompt-Claude-Motor.md e Grafo-Claude-Motor.json), importada e conferida por `definicao-mn.mjs`.
+
+| Indicador | Valor |
+|---|---|
+| Tarefas | 1 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Requisitos | 0 / 28 satisfeitos |
+| Prioridades | P0: 72 · P1: 70 · P2: 7 |
+| Dependências | 290 |
+| Ondas | 31 |
+| Prontas agora | MN-A01 |
+| Caminho crítico (31) | MN-A01 → MN-A05 → MN-M01 → MN-M02 → MN-M03 → MN-B04 → MN-B06 → MN-B07 → MN-M05 → MN-D08 → MN-F01 → MN-F02 → MN-F03 → MN-G02 → MN-Q04 → MN-G03 → MN-H06 → MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
+
+Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
+
+## Ondas
+
+- Onda 1: A01, A00
+- Onda 2: A02, A03, A05, B01, B02, L01
+- Onda 3: A04, A06, B03, C01, D01, J01, L02, L03, M01, H11
+- Onda 4: C02, D02, M02, P01, R01, L07
+- Onda 5: C03, D03, E01, M03
+- Onda 6: B04, C04, C06, D04, D05, E02, M04, N01, O01, P04, D10
+- Onda 7: B05, B06, B10, C05, C07, D06, H01, M07, N02, N03, P02, P05
+- Onda 8: B07, C08, D07, H02, L04, N04, N05, O02, P03, Q01
+- Onda 9: B08, E03, H03, H04, I01, L05, M05, N06
+- Onda 10: B09, D08, E04, I02, L06, M06, O05, Q02
+- Onda 11: D09, E05, F01, M08, M09, O06, L08
+- Onda 12: E06, F02, N07, O09, N08
+- Onda 13: E07, F03, G01, H05, H07, O03, R02
+- Onda 14: F04, F05, G02, G04, J02, O04, P06, Q03
+- Onda 15: F06, G05, O07, P07, Q04, S01, P08
+- Onda 16: F07, F08, G03, G09
+- Onda 17: F09, G06, H06, O08
+- Onda 18: G07, H08, O10
+- Onda 19: G08, H09
+- Onda 20: H10, Q05
+- Onda 21: I03, Q06
+- Onda 22: I04, Q07
+- Onda 23: I05, Q08
+- Onda 24: J03
+- Onda 25: J04, J05
+- Onda 26: J06, K01, K02, K03
+- Onda 27: J07, J08
+- Onda 28: J09, R03
+- Onda 29: K04, R04, R05
+- Onda 30: R06, S02
+- Onda 31: S03
+
+## Requisitos
+
+| Requisito | Título | Tarefas | Satisfeito |
+|---|---|---|---|
+| REQ-SEC-155 | PROGRAMA MN: MOTOR PROCEDURAL LOCAL | S03 | não |
+| REQ-MN-A | Linha de base e integração (P0) | A01, A02, A03, A04, A05, A06, A00 | não |
+| REQ-MN-B | Persistência recuperável (P0) | B01, B02, B03, B04, B05, B06, B07, B08, B09, B10 | não |
+| REQ-MN-C | Universo e premissa externos (P0) | C01, C02, C03, C04, C05, C06, C07, C08 | não |
+| REQ-MN-D | Estado e causalidade (P0) | D01, D02, D03, D04, D05, D06, D07, D08, D09, D10 | não |
+| REQ-MN-E | Memória individual e informação (P0) | E01, E02, E03, E04, E05, E06, E07 | não |
+| REQ-MN-F | Planejamento e personagens (P1) | F01, F02, F03, F04, F05, F06, F07, F08, F09 | não |
+| REQ-MN-G | Tensão, emoção e interesse (P1) | G01, G02, G03, G04, G05, G06, G07, G08, G09 | não |
+| REQ-MN-H | Linguagem escrita e montagem (P1) | H01, H02, H03, H04, H05, H06, H07, H08, H09, H10, H11 | não |
+| REQ-MN-I | Revisão por IA externa (P1) | I01, I02, I03, I04, I05 | não |
+| REQ-MN-J | Provas de entrega (P1) | J01, J02, J03, J04, J05, J06, J07, J08, J09 | não |
+| REQ-MN-K | Melhorias opcionais após estabilização (P2) | K01, K02, K03, K04 | não |
+| REQ-MN-L | Execução local e orçamento de recursos (P0) | L01, L02, L03, L04, L05, L06, L07, L08 | não |
+| REQ-MN-M | Banco local e memória de grande escala (P0) | M01, M02, M03, M04, M05, M06, M07, M08, M09 | não |
+| REQ-MN-N | Explicação causal e história individual (P0) | N01, N02, N03, N04, N05, N06, N07, N08 | não |
+| REQ-MN-O | Agentes, simulação seletiva e futuros (P1) | O01, O02, O03, O04, O05, O06, O07, O08, O09, O10 | não |
+| REQ-MN-P | Autoria, universos e política editorial (P1) | P01, P02, P03, P04, P05, P06, P07, P08 | não |
+| REQ-MN-Q | Prosa, linguagem e interesse mensurável (P1) | Q01, Q02, Q03, Q04, Q05, Q06, Q07, Q08 | não |
+| REQ-MN-R | Escala extrema e entrega verificável (P1) | R01, R02, R03, R04, R05, R06 | não |
+| REQ-MN-S | Experimentos de baixo custo e encerramento (P2) | S01, S02, S03 | não |
+| REQ-MN-CR-01 | Nenhuma perda silenciosa | B01, B02, B04, M03 | não |
+| REQ-MN-CR-02 | Nenhuma duplicação de efeito | B05, D06, N05 | não |
+| REQ-MN-CR-03 | Restauração em processo limpo | B08, L05 | não |
+| REQ-MN-CR-04 | Estado e texto esperados pela versão | A01, D08 | não |
+| REQ-MN-CR-05 | Isolamento de obras e ramos | M02, E04 | não |
+| REQ-MN-CR-06 | Nenhum capítulo publicado abaixo do piso | H09, H11, Q06 | não |
+| REQ-MN-CR-07 | Nenhuma violação conhecida de invariantes | J01, D07 | não |
+| REQ-MN-CR-08 | Nenhuma falsa confirmação nos gabaritos | C06, J01, Q07 | não |
+
+## A · Linha de base e integração (P0)
+
+Áreas: obra.js, index.js, docs/desenvolvimento. 1 de 7 concluídas.
+
+### [x] MN-A00 · Importar o grafo MN, conferir com as tabelas do prompt e reconciliar com o legado
+
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 1 · **acrescentada na reconciliação**
+- **Depende de:** —
+- **Aceite:** IDs, prioridades, dependências e ondas idênticos às tabelas; todo vínculo legado existe; grafo combinado sem ciclo
+- **Teste previsto:** `tests/integracao/grafo-mn.test.js › o grafo MN corresponde às tabelas do prompt`
+- **Base no legado:** P00-B
+- **Situação na v5.47:** Feito nesta reconciliação: fontes em docs/desenvolvimento/fontes, conferência por `definicao-mn.mjs --verificar`. Acrescentada na reconciliação: Pedido do prompt (seção 2, item 4): importador idempotente compatível com construir-grafo.mjs.
+- **Evidências:** `tests/integracao/grafo-mn.test.js › o grafo MN corresponde às tabelas do prompt`
+
+### [ ] MN-A01 · Congelar v5.46, opções, arquivos e sementes
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 1
+- **Depende de:** —
+- **Aceite:** Reproduzir os casos do kit e registrar divergências por capítulo
+- **Teste previsto:** `tests/mn/fase-a.test.js › MN-A01 Reproduzir os casos do kit e registrar divergências por capítulo`
+- **Base no legado:** P00-C
+- **Situação na v5.47:** A referência auditada é a v5.46; a linha de base passa a ser a v5.47 (hashes de regressão jujutsu 7e9a7f316c27 e ilhas-de-sal 6e65cb8ef11e). O kit da auditoria não veio: recriar os ensaios a partir do prompt.
+
+### [ ] MN-A02 · Restaurar ambiente de testes e fixar dependências
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 2
+- **Depende de:** A01
+- **Aceite:** Instalação limpa com lockfile, Vitest, build e testes do site registrados
+- **Teste previsto:** `tests/mn/fase-a.test.js › MN-A02 Instalação limpa com lockfile, Vitest, build e testes do site registrados`
+- **Base no legado:** sem equivalente
+- **Situação na v5.47:** No ambiente de desenvolvimento a suíte roda (Vitest instalado; 652 testes aprovados e 1 falha esperada na v5.47). A auditoria não rodou porque o zip publicado não leva node_modules: falta instalação limpa documentada a partir do lockfile.
+
+### [ ] MN-A03 · Reconciliar as 417 tarefas antigas e os 206 requisitos
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 2
+- **Depende de:** A01
+- **Aceite:** Para cada requisito separar unidade, integração, efeito medido e pendência
+- **Teste previsto:** `tests/mn/fase-a.test.js › MN-A03 Para cada requisito separar unidade, integração, efeito medido e pendência`
+- **Base no legado:** P00-B, P17-B
+- **Situação na v5.47:** O grafo legado terminou em 417/417 e 206/206 na v5.47, mas pelos critérios dele. Separar, por requisito, unidade, integração, efeito medido e pendência.
+
+### [ ] MN-A04 · Instrumentar chamadas, decisões, recusas e efeitos
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 3
+- **Depende de:** A02, A03
+- **Aceite:** Desligar cada subsistema em pares de mesma semente e explicar diferenças de estado, não só texto
+- **Teste previsto:** `tests/mn/fase-a.test.js › MN-A04 Desligar cada subsistema em pares de mesma semente e explicar diferenças de estado, não só texto`
+- **Base no legado:** P17-A, P15-F
+- **Situação na v5.47:** A ablação de 12 subsistemas já existe (ablacao.js, v5.47) e compara medidas de estado. Falta instrumentar chamadas, decisões e recusas de cada subsistema.
+
+### [ ] MN-A05 · Tipar Evento, Estado, Cena, Plano, Fato, Capítulo e Salvo
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 2
+- **Depende de:** A01
+- **Aceite:** Validadores rejeitam argumento inexistente, tempo inválido e perspectiva ausente
+- **Teste previsto:** `tests/mn/fase-a.test.js › MN-A05 Validadores rejeitam argumento inexistente, tempo inválido e perspectiva ausente`
+- **Base no legado:** P15-A-02
+- **Situação na v5.47:** tipos.js (v5.47) descreve 21 tipos e os confere em objetos reais, mas está fora da geração. Falta validar nas fronteiras: argumento inexistente, tempo inválido, perspectiva ausente.
+
+### [ ] MN-A06 · Extrair configuração, planejamento, execução, realização e persistência de obra.js
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 3
+- **Depende de:** A05, A02
+- **Aceite:** Refatoração sem mudança de texto ou projeção nas sementes de controle
+- **Teste previsto:** `tests/mn/fase-a.test.js › MN-A06 Refatoração sem mudança de texto ou projeção nas sementes de controle`
+- **Base no legado:** P15-A
+- **Situação na v5.47:** obra.js foi dividido em 12 módulos na v5.47 (codemod, texto idêntico), mas pela posição no fluxo e não pelas cinco responsabilidades pedidas.
+
+## B · Persistência recuperável (P0)
+
+Áreas: lotes.js, obra.js, frio.js, serializacao.js, armazenamento.js, memoria.js. 0 de 10 concluídas.
+
+### [ ] MN-B01 · Proibir descarte sem destino ou exigir modo efêmero explícito
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 2
+- **Depende de:** A01
+- **Aceite:** Com janela 1 e sem destino, conservar texto ou recusar antes do capítulo 1
+- **Teste previsto:** `tests/mn/fase-b.test.js › MN-B01 Com janela 1 e sem destino, conservar texto ou recusar antes do capítulo 1`
+- **Base no legado:** P02-E, P01-BUG-014
+- **Situação na v5.47:** Reproduzido na v5.47: com capitulosEmMemoria=1, 3 capítulos e sem destino, os capítulos 1 e 2 voltam com 0 caracteres e marcados como arquivados (obra-capitulo-06.js:72). Teste it.fails em tests/mn/auditoria-546.test.js.
+
+### [ ] MN-B02 · Propagar erro assíncrono de escrita até o chamador
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 2
+- **Depende de:** A01
+- **Aceite:** Falha no put impede avanço do manifesto e identifica coleção e chave
+- **Teste previsto:** `tests/mn/fase-b.test.js › MN-B02 Falha no put impede avanço do manifesto e identifica coleção e chave`
+- **Base no legado:** P02-B, P16-D
+- **Situação na v5.47:** Confirmado por leitura na v5.47: gravarArm (obra-preparo-02.js:62) captura o erro do put e só incrementa OBS.errosArmazenamento; lotes.js espera controle.persistido sem comprovante por item.
+
+### [ ] MN-B03 · Versionar manifesto por obra, ramo, opções, pacote, regras e motor
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 3
+- **Depende de:** A05, B02
+- **Aceite:** Troca de semente, alvo ou pacote exige nova ramificação ou recusa legível
+- **Teste previsto:** `tests/mn/fase-b.test.js › MN-B03 Troca de semente, alvo ou pacote exige nova ramificação ou recusa legível`
+- **Base no legado:** P02-D
+- **Situação na v5.47:** Por leitura: a retomada direta compara pino e tamanho do plano, mas não semente nem alvo de palavras (auditoria). Não reexecutado na v5.47.
+
+### [ ] MN-B04 · Gravar texto, eventos, índices, RNG e checkpoint por geração com ponteiro final
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 6
+- **Depende de:** B01, B03, M03
+- **Aceite:** Interromper antes e depois de cada gravação deixa exatamente último estado completo
+- **Teste previsto:** `tests/mn/fase-b.test.js › MN-B04 Interromper antes e depois de cada gravação deixa exatamente último estado completo`
+- **Base no legado:** P02-D, P01-BUG-013
+
+### [ ] MN-B05 · Garantir idempotência e exclusão de escritas concorrentes
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 7
+- **Depende de:** B04
+- **Aceite:** Reenviar lote não duplica eventos e dois escritores não sobrescrevem a mesma revisão
+- **Teste previsto:** `tests/mn/fase-b.test.js › MN-B05 Reenviar lote não duplica eventos e dois escritores não sobrescrevem a mesma revisão`
+- **Base no legado:** P16-D
+
+### [ ] MN-B06 · Limitar fila de escritas, capítulos quentes e registros em memória
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 7
+- **Depende de:** B04
+- **Aceite:** Com armazenamento lento aplicar contrapressão e não liberar páginas pendentes
+- **Teste previsto:** `tests/mn/fase-b.test.js › MN-B06 Com armazenamento lento aplicar contrapressão e não liberar páginas pendentes`
+- **Base no legado:** P02-G
+
+### [ ] MN-B07 · Indexar arquivo frio por entidade, fato, intervalo e causa
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 8
+- **Depende de:** B06
+- **Aceite:** Consulta ao capítulo 1 após reinício encontra mesma origem que busca integral
+- **Teste previsto:** `tests/mn/fase-b.test.js › MN-B07 Consulta ao capítulo 1 após reinício encontra mesma origem que busca integral`
+- **Base no legado:** P02-C
+
+### [ ] MN-B08 · Exportar e restaurar backup completo em processo limpo
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 9
+- **Depende de:** B07, B05
+- **Aceite:** Apagar cache, importar e comparar textos, estado, promessas e sequência de sorteio
+- **Teste previsto:** `tests/mn/fase-b.test.js › MN-B08 Apagar cache, importar e comparar textos, estado, promessas e sequência de sorteio`
+- **Base no legado:** P16-D
+
+### [ ] MN-B09 · Migrar formato, ramificar e ampliar horizonte por volume
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 10
+- **Depende de:** B08
+- **Aceite:** Estender 100 para 200 sem reescrever volume selado e preservar leitura do salvo antigo
+- **Teste previsto:** `tests/mn/fase-b.test.js › MN-B09 Estender 100 para 200 sem reescrever volume selado e preservar leitura do salvo antigo`
+- **Base no legado:** P02-G, P01-BUG-016
+
+### [ ] MN-B10 · Unificar opções do site, Worker, modelo opcional e CLI
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 7
+- **Depende de:** B04, L02
+- **Aceite:** Pacote externo e limites iguais nos quatro caminhos, cota esgotada interrompe com diagnóstico
+- **Teste previsto:** `tests/mn/fase-b.test.js › MN-B10 Pacote externo e limites iguais nos quatro caminhos, cota esgotada interrompe com diagnóstico`
+- **Base no legado:** P02-B
+- **Situação na v5.47:** Por leitura (auditoria): acima de 300 capítulos o site liga o modo leve e histórico 20; a opção de modelo pode retornar antes de aplicar pacote e cânone.
+
+## C · Universo e premissa externos (P0)
+
+Áreas: pacotes.js, canone.js, multiverso.js, fontes.js, camadas-dados.js. 0 de 8 concluídas.
+
+### [ ] MN-C01 · Definir esquema de entrada versionado e conversor do formato 1
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 3
+- **Depende de:** A05
+- **Aceite:** Ambos os pacotes atuais convertem com lista explícita de campos sem equivalente
+- **Teste previsto:** `tests/mn/fase-c.test.js › MN-C01 Ambos os pacotes atuais convertem com lista explícita de campos sem equivalente`
+- **Base no legado:** P13-B
+
+### [ ] MN-C02 · Validar referências, intervalos, ciclos e origem por afirmação
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 4
+- **Depende de:** C01
+- **Aceite:** Erro aponta caminho JSON, dois fatos conflitantes e fonte de cada um
+- **Teste previsto:** `tests/mn/fase-c.test.js › MN-C02 Erro aponta caminho JSON, dois fatos conflitantes e fonte de cada um`
+- **Base no legado:** P13-C
+
+### [ ] MN-C03 · Separar cânone, versão da obra, alterações do autor e história realizada
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 5
+- **Depende de:** C02
+- **Aceite:** Alteração permitida afeta um ramo e mantém original reproduzível
+- **Teste previsto:** `tests/mn/fase-c.test.js › MN-C03 Alteração permitida afeta um ramo e mantém original reproduzível`
+- **Base no legado:** P13-E
+- **Situação na v5.47:** canone.js (validarCanone, alterarCanone) existe, mas não é importado por obra.js.
+
+### [ ] MN-C04 · Modelar alma, corpo, identidade social, idade e memória de origem
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 6
+- **Depende de:** C03
+- **Aceite:** Transferir alma sem duplicar itens, relações, idade física ou habilidades
+- **Teste previsto:** `tests/mn/fase-c.test.js › MN-C04 Transferir alma sem duplicar itens, relações, idade física ou habilidades`
+- **Base no legado:** P13-D
+
+### [ ] MN-C05 · Definir custo, conversão e proibições entre universos
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 7
+- **Depende de:** C04
+- **Aceite:** Poder sem correspondência fica indisponível até haver regra autorizada
+- **Teste previsto:** `tests/mn/fase-c.test.js › MN-C05 Poder sem correspondência fica indisponível até haver regra autorizada`
+- **Base no legado:** P13-D
+
+### [ ] MN-C06 · Transformar marcos canônicos em contratos de evento e resultado
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 6
+- **Depende de:** C03
+- **Aceite:** Outra luta não confirma resgate e evento futuro ainda é pendente
+- **Teste previsto:** `tests/mn/fase-c.test.js › MN-C06 Outra luta não confirma resgate e evento futuro ainda é pendente`
+- **Base no legado:** P13-E
+- **Situação na v5.47:** Reproduzido na v5.47: avaliarCanone (multiverso.js:138) marca "Ana salva Rui" como aconteceu, com fidelidade 1, num capítulo em que Rui morre. Teste it.fails em tests/mn/auditoria-546.test.js.
+
+### [ ] MN-C07 · Propagar divergência a dependentes e previsões do transmigrado
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 7
+- **Depende de:** C06, D03
+- **Aceite:** Salvar vítima invalida funeral, vingança e previsão sem apagar memória da obra original
+- **Teste previsto:** `tests/mn/fase-c.test.js › MN-C07 Salvar vítima invalida funeral, vingança e previsão sem apagar memória da obra original`
+- **Base no legado:** P13-E
+
+### [ ] MN-C08 · Criar assistente de importação, diferenças e pré-simulação
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 8
+- **Depende de:** C05, C07, P01
+- **Aceite:** Claude exporta dados sem código executável e erros aparecem antes da geração
+- **Teste previsto:** `tests/mn/fase-c.test.js › MN-C08 Claude exporta dados sem código executável e erros aparecem antes da geração`
+- **Base no legado:** P13-C, P18-J
+
+## D · Estado e causalidade (P0)
+
+Áreas: nucleo.js, mundo.js, acoes.js, causal.js, confirmacao.js, enredo-generico.js. 0 de 10 concluídas.
+
+### [ ] MN-D01 · Definir autoridade de cada campo entre núcleo, mundo, agentes e roteiro
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 3
+- **Depende de:** A05
+- **Aceite:** Uma mudança de dono tem um evento e todas as projeções concordam
+- **Teste previsto:** `tests/mn/fase-d.test.js › MN-D01 Uma mudança de dono tem um evento e todas as projeções concordam`
+- **Base no legado:** P03-C, P01-BUG-032
+
+### [ ] MN-D02 · Separar fato, relato, crença, hipótese, intenção, previsão e negação
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 4
+- **Depende de:** D01
+- **Aceite:** Mentira muda crença de quem acredita, sem alterar verdade do mundo
+- **Teste previsto:** `tests/mn/fase-d.test.js › MN-D02 Mentira muda crença de quem acredita, sem alterar verdade do mundo`
+- **Base no legado:** P01-F, P04-D
+
+### [ ] MN-D03 · Registrar pré-condições, resultado, efeitos e causas com IDs estáveis
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 5
+- **Depende de:** D02
+- **Aceite:** Toda mudança material tem origem consultável e efeitos de falha explícitos
+- **Teste previsto:** `tests/mn/fase-d.test.js › MN-D03 Toda mudança material tem origem consultável e efeitos de falha explícitos`
+- **Base no legado:** P03-B, P06-C
+
+### [ ] MN-D04 · Validar relógios, idades, simultaneidade, viagem, lesão e recuperação
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 6
+- **Depende de:** D03
+- **Aceite:** Rejeitar presença impossível e distinguir lembrança de ação no presente
+- **Teste previsto:** `tests/mn/fase-d.test.js › MN-D04 Rejeitar presença impossível e distinguir lembrança de ação no presente`
+- **Base no legado:** P03-E
+
+### [ ] MN-D05 · Conservar itens, recursos, habilidades e custos
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 6
+- **Depende de:** D03
+- **Aceite:** Item único não aparece duas vezes e técnica esgotada falha com motivo
+- **Teste previsto:** `tests/mn/fase-d.test.js › MN-D05 Item único não aparece duas vezes e técnica esgotada falha com motivo`
+- **Base no legado:** P01-D
+
+### [ ] MN-D06 · Aplicar efeitos diferidos e limitar cascatas por causa e prazo
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 7
+- **Depende de:** D04, D05
+- **Aceite:** Consequência vence uma vez mesmo depois de salvar ou repetir o lote
+- **Teste previsto:** `tests/mn/fase-d.test.js › MN-D06 Consequência vence uma vez mesmo depois de salvar ou repetir o lote`
+- **Base no legado:** P06-D
+
+### [ ] MN-D07 · Transacionar a cena inteira, inclusive relações, agendas e leitor
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 8
+- **Depende de:** D06, B04
+- **Aceite:** Rejeição ou exceção restaura estado e RNG, revisão que muda ação recalcula efeitos
+- **Teste previsto:** `tests/mn/fase-d.test.js › MN-D07 Rejeição ou exceção restaura estado e RNG, revisão que muda ação recalcula efeitos`
+- **Base no legado:** P01-B, P11-E
+- **Situação na v5.47:** confirmacao.js (revisarEConfirmar) existe, mas o gerador não a chama: a revisão do texto ainda acontece depois da confirmação dos eventos.
+
+### [ ] MN-D08 · Unificar execução do piloto e do genérico mantendo planejadores distintos
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 10
+- **Depende de:** D07, A06, C01, M05
+- **Aceite:** Mares de Vidro retoma no capítulo seguinte com hashes e eventos iguais
+- **Teste previsto:** `tests/mn/fase-d.test.js › MN-D08 Mares de Vidro retoma no capítulo seguinte com hashes e eventos iguais`
+- **Base no legado:** P13-A, P01-BUG-024
+- **Situação na v5.47:** Confirmado na v5.47: obra.js:93 recusa checkpoint e retomada no enredo genérico e devolve gerarObraGenerica antes da inicialização dos subsistemas.
+
+### [ ] MN-D09 · Validar cânone no registro confirmado e calcular impacto de retcon
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 11
+- **Depende de:** D08, C07
+- **Aceite:** Mudança no capítulo 3 aponta primeira cena afetada e preserva ramo anterior
+- **Teste previsto:** `tests/mn/fase-d.test.js › MN-D09 Mudança no capítulo 3 aponta primeira cena afetada e preserva ramo anterior`
+- **Base no legado:** P13-E
+
+### [ ] MN-D10 · Separar sementes de decisão, de prosa e de ensaio
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 6 · **acrescentada na reconciliação**
+- **Depende de:** D03, A06
+- **Aceite:** Trocar só a semente de prosa muda o texto e mantém eventos, estado e sorteios materiais idênticos
+- **Teste previsto:** `tests/mn/fase-d.test.js › MN-D10 Trocar só a semente de prosa muda o texto e mantém eventos, estado e sorteios materiais idênticos`
+- **Base no legado:** P15-C
+- **Situação na v5.47:** Acrescentada na reconciliação: Exigido no algoritmo por cena (seção 6, passo 1) e em nenhuma tarefa das tabelas.
+
+## E · Memória individual e informação (P0)
+
+Áreas: memoria.js, recuperacao-hibrida.js, leitor-informacional.js, teoria-mente.js. 0 de 7 concluídas.
+
+### [ ] MN-E01 · Registrar testemunhas, canal, fonte, confiança e tempo de aquisição
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 5
+- **Depende de:** D02
+- **Aceite:** Espectador ausente não sabe segredo sem cadeia de transmissão
+- **Teste previsto:** `tests/mn/fase-e.test.js › MN-E01 Espectador ausente não sabe segredo sem cadeia de transmissão`
+- **Base no legado:** P04-D
+
+### [ ] MN-E02 · Separar visão de mundo, personagem, narrador, leitor e autor
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 6
+- **Depende de:** E01
+- **Aceite:** Focalização limitada não revela informação exclusiva do autor
+- **Teste previsto:** `tests/mn/fase-e.test.js › MN-E02 Focalização limitada não revela informação exclusiva do autor`
+- **Base no legado:** P08-D, P08-E
+
+### [ ] MN-E03 · Reservar fatos obrigatórios antes de ranquear lembranças
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 9
+- **Depende de:** E01, B07
+- **Aceite:** Dívida de 900 capítulos reaparece mesmo sem termos em comum
+- **Teste previsto:** `tests/mn/fase-e.test.js › MN-E03 Dívida de 900 capítulos reaparece mesmo sem termos em comum`
+- **Base no legado:** P04-B, P01-BUG-011
+- **Situação na v5.47:** Base no legado: promessa antiga recuperada (BUG-011). Falta a prova com 900 capítulos e arquivo frio depois de reiniciar o processo.
+
+### [ ] MN-E04 · Integrar busca lexical, por papel, entidade e causalidade com filtro de acesso
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 10
+- **Depende de:** E03
+- **Aceite:** Consultas com sinônimos recuperam fonte e nunca cruzam ramos ou donos indevidos
+- **Teste previsto:** `tests/mn/fase-e.test.js › MN-E04 Consultas com sinônimos recuperam fonte e nunca cruzam ramos ou donos indevidos`
+- **Base no legado:** P04-B, P02-F
+- **Situação na v5.47:** recuperacao-hibrida.js existe, mas não é importado por obra.js.
+
+### [ ] MN-E05 · Consolidar resumos reversíveis e distinguir esquecimento de perda
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 11
+- **Depende de:** E04
+- **Aceite:** Esquecer pista não apaga evento e resumo conserva polaridade e fonte
+- **Teste previsto:** `tests/mn/fase-e.test.js › MN-E05 Esquecer pista não apaga evento e resumo conserva polaridade e fonte`
+- **Base no legado:** P04-C
+
+### [ ] MN-E06 · Condicionar escolha, fala e lembrança ao conjunto acessível
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 12
+- **Depende de:** E02, E05, D08
+- **Aceite:** Trocar somente testemunha altera decisão posterior com justificativa rastreável
+- **Teste previsto:** `tests/mn/fase-e.test.js › MN-E06 Trocar somente testemunha altera decisão posterior com justificativa rastreável`
+- **Base no legado:** P05-E, P18-F
+
+### [ ] MN-E07 · Separar lembrança da vida anterior de previsão sobre o ramo
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 13
+- **Depende de:** E06, C04
+- **Aceite:** Transmigrado pode errar previsão após divergência e atualizar confiança
+- **Teste previsto:** `tests/mn/fase-e.test.js › MN-E07 Transmigrado pode errar previsão após divergência e atualizar confiança`
+- **Base no legado:** P13-E
+
+## F · Planejamento e personagens (P1)
+
+Áreas: narrativa.js, agentes.js, arcos-narrativos.js, htn-niveis.js, ipocl.js, saga.js. 0 de 9 concluídas.
+
+### [ ] MN-F01 · Representar final desejado, condições de derrota e limites autorais
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 11
+- **Depende de:** D08, C03
+- **Aceite:** Planejador explica quando metas são incompatíveis sem inventar saída
+- **Teste previsto:** `tests/mn/fase-f.test.js › MN-F01 Planejador explica quando metas são incompatíveis sem inventar saída`
+- **Base no legado:** P06-B
+- **Situação na v5.47:** htn-niveis.js e ipocl.js existem, mas não são importados por obra.js.
+
+### [ ] MN-F02 · Planejar obra, volume, arco, capítulo, cena e mudança dramática
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 12
+- **Depende de:** F01
+- **Aceite:** Cada cena serve objetivo rastreável e horizonte distante aceita alternativas
+- **Teste previsto:** `tests/mn/fase-f.test.js › MN-F02 Cada cena serve objetivo rastreável e horizonte distante aceita alternativas`
+- **Base no legado:** P06-A, P07-A
+
+### [ ] MN-F03 · Gerar alternativas por objetivo, intenção, crença e custo do agente
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 13
+- **Depende de:** F02, E06, O02
+- **Aceite:** Dois agentes com informação diferente escolhem planos explicáveis
+- **Teste previsto:** `tests/mn/fase-f.test.js › MN-F03 Dois agentes com informação diferente escolhem planos explicáveis`
+- **Base no legado:** P05-B, P18-D
+
+### [ ] MN-F04 · Resolver planos concorrentes, conflitos e efeitos fora de cena
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 14
+- **Depende de:** F03
+- **Aceite:** Duas facções disputam um recurso e resultado afeta ambas
+- **Teste previsto:** `tests/mn/fase-f.test.js › MN-F04 Duas facções disputam um recurso e resultado afeta ambas`
+- **Base no legado:** P05-G, P18-H
+
+### [ ] MN-F05 · Planejar encadeamento causal e detectar ameaças a pré-condições
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 14
+- **Depende de:** F03
+- **Aceite:** Perder chave força plano alternativo sem recolocar chave por conveniência
+- **Teste previsto:** `tests/mn/fase-f.test.js › MN-F05 Perder chave força plano alternativo sem recolocar chave por conveniência`
+- **Base no legado:** P06-C, P06-E
+
+### [ ] MN-F06 · Replanejar localmente com limite de busca e saída de impasse
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 15
+- **Depende de:** F04, F05
+- **Aceite:** Objetivo impossível produz falha dramática, adiamento justificado ou diagnóstico
+- **Teste previsto:** `tests/mn/fase-f.test.js › MN-F06 Objetivo impossível produz falha dramática, adiamento justificado ou diagnóstico`
+- **Base no legado:** P06-E
+
+### [ ] MN-F07 · Controlar progressão de poder e consequências irreversíveis
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 16
+- **Depende de:** F06
+- **Aceite:** Aquisição exige treino ou evento autorizado e mantém limitações anteriores
+- **Teste previsto:** `tests/mn/fase-f.test.js › MN-F07 Aquisição exige treino ou evento autorizado e mantém limitações anteriores`
+- **Base no legado:** P05-I
+
+### [ ] MN-F08 · Controlar subtramas, elencos, reencontros e sincronização temporal
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 16
+- **Depende de:** F06
+- **Aceite:** Após 50 capítulos de ausência, retorno respeita agenda e idade
+- **Teste previsto:** `tests/mn/fase-f.test.js › MN-F08 Após 50 capítulos de ausência, retorno respeita agenda e idade`
+- **Base no legado:** P05-H
+
+### [ ] MN-F09 · Encerrar volumes e obra com auditoria das perguntas abertas
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 17
+- **Depende de:** F08, D09
+- **Aceite:** Cada obrigação final foi paga, transferida ou abandonada com justificativa
+- **Teste previsto:** `tests/mn/fase-f.test.js › MN-F09 Cada obrigação final foi paga, transferida ou abandonada com justificativa`
+- **Base no legado:** P07-E
+
+## G · Tensão, emoção e interesse (P1)
+
+Áreas: dimensoes.js, emocoes-multitemporais.js, afeto.js, perguntas-narrativas.js, diversidade-niveis.js. 0 de 9 concluídas.
+
+### [ ] MN-G01 · Planejar curvas por gênero, arco e cena com recuperação
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 13
+- **Depende de:** F02
+- **Aceite:** Dois gêneros mudam sequência dramática além dos nomes e das notas
+- **Teste previsto:** `tests/mn/fase-g.test.js › MN-G01 Dois gêneros mudam sequência dramática além dos nomes e das notas`
+- **Base no legado:** P07-C
+
+### [ ] MN-G02 · Calcular emoção por expectativa, valor, controle e responsabilidade
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 14
+- **Depende de:** F03
+- **Aceite:** A mesma perda afeta aliados e adversários de modos explicáveis
+- **Teste previsto:** `tests/mn/fase-g.test.js › MN-G02 A mesma perda afeta aliados e adversários de modos explicáveis`
+- **Base no legado:** P05-D
+
+### [ ] MN-G03 · Persistir humor, luto, trauma, confiança e reconciliação gradual
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 16
+- **Depende de:** G02, Q04
+- **Aceite:** Traição altera escolhas posteriores e uma fala casual não a desfaz
+- **Teste previsto:** `tests/mn/fase-g.test.js › MN-G03 Traição altera escolhas posteriores e uma fala casual não a desfaz`
+- **Base no legado:** P05-D, P05-F
+- **Situação na v5.47:** emocoes-multitemporais.js existe, mas não é importado por obra.js.
+
+### [ ] MN-G04 · Controlar suspense, curiosidade, surpresa e ironia dramática
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 14
+- **Depende de:** G01, E02
+- **Aceite:** Segredo conhecido só pelo leitor gera suspense sem vazamento ao personagem
+- **Teste previsto:** `tests/mn/fase-g.test.js › MN-G04 Segredo conhecido só pelo leitor gera suspense sem vazamento ao personagem`
+- **Base no legado:** P07-D
+
+### [ ] MN-G05 · Rastrear preparação, pista, promessa, prazo e pagamento
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 15
+- **Depende de:** G04, F05
+- **Aceite:** Pagamento aponta preparação prévia e muda estado ou compreensão do leitor
+- **Teste previsto:** `tests/mn/fase-g.test.js › MN-G05 Pagamento aponta preparação prévia e muda estado ou compreensão do leitor`
+- **Base no legado:** P07-F
+
+### [ ] MN-G06 · Pontuar cenas por risco, custo, informação e consequência
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 17
+- **Depende de:** G03, G05
+- **Aceite:** Remover cena sem perda de função dispara corte ou fusão, inclusive cena de ação
+- **Teste previsto:** `tests/mn/fase-g.test.js › MN-G06 Remover cena sem perda de função dispara corte ou fusão, inclusive cena de ação`
+- **Base no legado:** P11-C, P08-C
+
+### [ ] MN-G07 · Detectar repetição de situação, estratégia e desfecho por janela
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 18
+- **Depende de:** G06
+- **Aceite:** Mesma disputa com nomes trocados é marcada e motivo recorrente com evolução é permitido
+- **Teste previsto:** `tests/mn/fase-g.test.js › MN-G07 Mesma disputa com nomes trocados é marcada e motivo recorrente com evolução é permitido`
+- **Base no legado:** P09-G, P01-BUG-028
+- **Situação na v5.47:** diversidade-niveis.js existe, mas não é importado por obra.js.
+
+### [ ] MN-G08 · Retroalimentar direção com medidas observadas e limite de correção
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 19
+- **Depende de:** G07, F06
+- **Aceite:** Platô gera nova escolha válida ou pausa, nunca catástrofe arbitrária
+- **Teste previsto:** `tests/mn/fase-g.test.js › MN-G08 Platô gera nova escolha válida ou pausa, nunca catástrofe arbitrária`
+- **Base no legado:** P07-B
+
+### [ ] MN-G09 · Ligar à geração a dramaturgia da v5.39–5.47 (escalada, viradas, clímax, cena e sequela)
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 16 · **acrescentada na reconciliação**
+- **Depende de:** F02, G01, G05
+- **Aceite:** Obra de 30 capítulos tem clímax detectado no último ato e A/B com o mesmo avaliador não piora; cada peça ligada tem ablação
+- **Teste previsto:** `tests/mn/fase-g.test.js › MN-G09 Obra de 30 capítulos tem clímax detectado no último ato e A/B com o mesmo avaliador não piora; cada peça ligada tem ablação`
+- **Base no legado:** P18-K
+- **Situação na v5.47:** dramaturgia.js (v5.39–5.47) tem escalada, viradas, clímax, cena e sequela com teste, mas não é importado por obra.js. Acrescentada na reconciliação: Limitação registrada na v5.47: dramaturgia.js existe e tem teste, mas não decide o texto, e o livro não chega a um clímax.
+
+## H · Linguagem escrita e montagem (P1)
+
+Áreas: sintaxe.js, morfologia.js, discurso.js, dialogo.js, prosa.js, revisao.js, obra.js. 0 de 11 concluídas.
+
+### [ ] MN-H01 · Compilar evento em proposições com polaridade, modalidade, tempo e foco
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 7
+- **Depende de:** D03, E02
+- **Aceite:** Negação, tentativa e sucesso produzem três leituras distintas
+- **Teste previsto:** `tests/mn/fase-h.test.js › MN-H01 Negação, tentativa e sucesso produzem três leituras distintas`
+- **Base no legado:** P03-G, P09-A
+
+### [ ] MN-H02 · Vincular cada frase a fato, fala, interioridade ou descrição autorizada
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 8
+- **Depende de:** H01
+- **Aceite:** Toda afirmação material aponta ID e não cria objeto por acidente
+- **Teste previsto:** `tests/mn/fase-h.test.js › MN-H02 Toda afirmação material aponta ID e não cria objeto por acidente`
+- **Base no legado:** P03-G, P01-BUG-036
+
+### [ ] MN-H03 · Unificar valência, concordância, regência, modo e contração em PT-BR
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 9
+- **Depende de:** H02
+- **Aceite:** Bateria cobre sujeitos compostos, talvez com subjuntivo e concordância de gênero
+- **Teste previsto:** `tests/mn/fase-h.test.js › MN-H03 Bateria cobre sujeitos compostos, talvez com subjuntivo e concordância de gênero`
+- **Base no legado:** P09-B, P09-C
+
+### [ ] MN-H04 · Resolver pronomes, elipses, homônimos, dêixis e mudança de foco
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 9
+- **Depende de:** H02
+- **Aceite:** Dois candidatos plausíveis fazem reaparecer nome ou descrição inequívoca
+- **Teste previsto:** `tests/mn/fase-h.test.js › MN-H04 Dois candidatos plausíveis fazem reaparecer nome ou descrição inequívoca`
+- **Base no legado:** P09-E
+
+### [ ] MN-H05 · Gerar diálogo por pergunta, conteúdo, objetivo, resposta ou evasão
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 13
+- **Depende de:** H02, E06
+- **Aceite:** Pergunta sobre localização recebe lugar conhecido, recusa ou ignorância motivada
+- **Teste previsto:** `tests/mn/fase-h.test.js › MN-H05 Pergunta sobre localização recebe lugar conhecido, recusa ou ignorância motivada`
+- **Base no legado:** P10-A, P10-B
+
+### [ ] MN-H06 · Adaptar voz, registro, subtexto, ironia e perspectiva
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 17
+- **Depende de:** H05, G03
+- **Aceite:** Troca de interlocutor altera expressão sem trocar fatos ou expor segredo
+- **Teste previsto:** `tests/mn/fase-h.test.js › MN-H06 Troca de interlocutor altera expressão sem trocar fatos ou expor segredo`
+- **Base no legado:** P10-C, P10-D
+
+### [ ] MN-H07 · Controlar ordem de relato, flashback, conectivos e transições
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 13
+- **Depende de:** H04, F02
+- **Aceite:** Causa posterior ao efeito narrado permanece anterior no tempo do mundo
+- **Teste previsto:** `tests/mn/fase-h.test.js › MN-H07 Causa posterior ao efeito narrado permanece anterior no tempo do mundo`
+- **Base no legado:** P08-A, P08-B
+
+### [ ] MN-H08 · Separar orçamento de palavras por função e desenvolvimento da cena
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 18
+- **Depende de:** H03, H06, H07, G06
+- **Aceite:** Crescer por decisão, reação e consequência, sem loop de adereços
+- **Teste previsto:** `tests/mn/fase-h.test.js › MN-H08 Crescer por decisão, reação e consequência, sem loop de adereços`
+- **Base no legado:** P06-F, P01-BUG-017
+- **Situação na v5.47:** Preenchimento antigo existe só como opção experimental; não reativar como solução.
+
+### [ ] MN-H09 · Contar corpo final após revisão e bloquear entrega curta
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 19
+- **Depende de:** H08, G07, H11
+- **Aceite:** Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit
+- **Teste previsto:** `tests/mn/fase-h.test.js › MN-H09 Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit`
+- **Base no legado:** P01-BUG-017
+
+### [ ] MN-H10 · Verificar equivalência entre eventos previstos, realizados e narrados
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 20
+- **Depende de:** H09, D07
+- **Aceite:** Retirar frase de entrega do objeto invalida cena salvo elipse autorizada e rastreada
+- **Teste previsto:** `tests/mn/fase-h.test.js › MN-H10 Retirar frase de entrega do objeto invalida cena salvo elipse autorizada e rastreada`
+- **Base no legado:** P11-A
+
+### [ ] MN-H11 · Fixar a regra de contagem do corpo e conferir com contador independente
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 3 · **acrescentada na reconciliação**
+- **Depende de:** A05
+- **Aceite:** Hifens, numerais, cabeçalhos e diálogos têm regra escrita; dois contadores independentes dão o mesmo número em 50 capítulos
+- **Teste previsto:** `tests/mn/fase-h.test.js › MN-H11 Hifens, numerais, cabeçalhos e diálogos têm regra escrita; dois contadores independentes dão o mesmo número em 50 capítulos`
+- **Base no legado:** sem equivalente
+- **Situação na v5.47:** Acrescentada na reconciliação: Critério rígido da seção 11 ("fixe a regra de contagem… e teste com contador independente"); a auditoria mostrou que piloto e genérico contam diferente.
+
+## I · Revisão por IA externa (P1)
+
+Áreas: anotacao.js, revisao.js, verificadores.js, site/index.template.html. 0 de 5 concluídas.
+
+### [ ] MN-I01 · Exportar pacote editorial mínimo por cena e perspectiva
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 9
+- **Depende de:** H02, E02
+- **Aceite:** Inclui fatos obrigatórios, estilo e âncoras sem spoilers desnecessários
+- **Teste previsto:** `tests/mn/fase-i.test.js › MN-I01 Inclui fatos obrigatórios, estilo e âncoras sem spoilers desnecessários`
+- **Base no legado:** P18-J
+- **Situação na v5.47:** anotacao.js está na geração do piloto (gerarObra com anotar e exportarAnotado); o enredo genérico ainda não tem a mesma interface.
+
+### [ ] MN-I02 · Definir retorno editado por ID de cena e versão base
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 10
+- **Depende de:** I01
+- **Aceite:** Rejeitar base vencida, IDs desconhecidos e perda de cena obrigatória
+- **Teste previsto:** `tests/mn/fase-i.test.js › MN-I02 Rejeitar base vencida, IDs desconhecidos e perda de cena obrigatória`
+- **Base no legado:** P18-J
+
+### [ ] MN-I03 · Comparar entidades, números, negações, tempo e efeitos declarados
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 21
+- **Depende de:** I02, H10
+- **Aceite:** Detectar mudança de mão ferida e recusa transformada em promessa
+- **Teste previsto:** `tests/mn/fase-i.test.js › MN-I03 Detectar mudança de mão ferida e recusa transformada em promessa`
+- **Base no legado:** P11-A
+
+### [ ] MN-I04 · Separar edição superficial de alteração factual em ramo
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 22
+- **Depende de:** I03, D09
+- **Aceite:** Alteração material exige aprovação, recalcula dependentes e preserva texto anterior
+- **Teste previsto:** `tests/mn/fase-i.test.js › MN-I04 Alteração material exige aprovação, recalcula dependentes e preserva texto anterior`
+- **Base no legado:** P11-E
+
+### [ ] MN-I05 · Manter histórico de edições e exportar obra por volume
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 23
+- **Depende de:** I04, B08
+- **Aceite:** Restaurar original e edição, conferir ordem e contagem em novo processo
+- **Teste previsto:** `tests/mn/fase-i.test.js › MN-I05 Restaurar original e edição, conferir ordem e contagem em novo processo`
+- **Base no legado:** P02-E
+
+## J · Provas de entrega (P1)
+
+Áreas: tests, tools, docs/desenvolvimento. 0 de 9 concluídas.
+
+### [ ] MN-J01 · Criar testes negativos e gabaritos independentes
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 3
+- **Depende de:** A02, A01
+- **Aceite:** Trocar nome, ordem, segredo, custo, posse, morte e negação dispara erro correspondente
+- **Teste previsto:** `tests/mn/fase-j.test.js › MN-J01 Trocar nome, ordem, segredo, custo, posse, morte e negação dispara erro correspondente`
+- **Base no legado:** P16-A
+
+### [ ] MN-J02 · Executar vertical de 12 capítulos em dois mundos livres e pilotos
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 14
+- **Depende de:** C08, D08, E07, B10, J01, N06, M09, L05, R01, D10
+- **Aceite:** Reiniciar no meio, consultar fato remoto e confrontar texto com projeção
+- **Teste previsto:** `tests/mn/fase-j.test.js › MN-J02 Reiniciar no meio, consultar fato remoto e confrontar texto com projeção`
+- **Base no legado:** P18-J
+
+### [ ] MN-J03 · Validar 30 capítulos integrais com três sementes por cenário
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 24
+- **Depende de:** J02, H10, G08, I04, F07, Q08, O10, P07, N07, P08, G09
+- **Aceite:** Relatar por semente falhas, repetições, custos e capítulos bloqueados
+- **Teste previsto:** `tests/mn/fase-j.test.js › MN-J03 Relatar por semente falhas, repetições, custos e capítulos bloqueados`
+- **Base no legado:** P16-H
+
+### [ ] MN-J04 · Ensaiar 100 capítulos com arquivo frio e ramificação
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 25
+- **Depende de:** J03, F09, B09, I05, L06, M08, O09, L08, N08
+- **Aceite:** Retomar em outro processo, alterar ramo e conferir nenhum efeito no original
+- **Teste previsto:** `tests/mn/fase-j.test.js › MN-J04 Retomar em outro processo, alterar ramo e conferir nenhum efeito no original`
+- **Base no legado:** P16-E
+
+### [ ] MN-J05 · Executar leitura cega de trechos encadeados
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 25
+- **Depende de:** J03
+- **Aceite:** Comparar versões sem rótulo por clareza, vontade de continuar, motivação e surpresa justa
+- **Teste previsto:** `tests/mn/fase-j.test.js › MN-J05 Comparar versões sem rótulo por clareza, vontade de continuar, motivação e surpresa justa`
+- **Base no legado:** P16-H
+- **Situação na v5.47:** Depende de leitores reais (dono: Alexandre). Preparar material, protocolo e formulário; não simular avaliadores.
+
+### [ ] MN-J06 · Homologar 1.000 × 5.000 no modo integral
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 26
+- **Depende de:** J04, J05, A04, L07
+- **Aceite:** 5 milhões de palavras mínimas, recuperação e auditoria causal por arco
+- **Teste previsto:** `tests/mn/fase-j.test.js › MN-J06 5 milhões de palavras mínimas, recuperação e auditoria causal por arco`
+- **Base no legado:** P16-I
+
+### [ ] MN-J07 · Homologar 1.000 × 10.000 separadamente
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 27
+- **Depende de:** J06
+- **Aceite:** 10 milhões de palavras mínimas sem queda de coerência aceita no piloto
+- **Teste previsto:** `tests/mn/fase-j.test.js › MN-J07 10 milhões de palavras mínimas sem queda de coerência aceita no piloto`
+- **Base no legado:** P16-I
+
+### [ ] MN-J08 · Homologar 10.000 × 5.000 com reinícios, falhas e exportação
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 27
+- **Depende de:** J06
+- **Aceite:** 50 milhões de palavras mínimas e consulta aos marcos 1, 10, 100, 1.000 e 9.999
+- **Teste previsto:** `tests/mn/fase-j.test.js › MN-J08 50 milhões de palavras mínimas e consulta aos marcos 1, 10, 100, 1.000 e 9.999`
+- **Base no legado:** P16-I
+
+### [ ] MN-J09 · Publicar matriz final por requisito e evidência
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 28
+- **Depende de:** J07, J08, A04
+- **Aceite:** Relatório por versão, modo e semente com custos, riscos e falhas remanescentes
+- **Teste previsto:** `tests/mn/fase-j.test.js › MN-J09 Relatório por versão, modo e semente com custos, riscos e falhas remanescentes`
+- **Base no legado:** P17-D
+
+## K · Melhorias opcionais após estabilização (P2)
+
+Áreas: perfil-linguistico.js, pcfg.js, aprendizado.js, calibracao-humana.js. 0 de 4 concluídas.
+
+### [ ] MN-K01 · Calibrar preferências por gênero e estilo com dados revisados
+
+- **Estado:** pendente · **Prioridade:** P2 · **Onda:** 26
+- **Depende de:** J05
+- **Aceite:** Ganhos confirmados em histórias separadas das de calibração
+- **Teste previsto:** `tests/mn/fase-k.test.js › MN-K01 Ganhos confirmados em histórias separadas das de calibração`
+- **Base no legado:** P14-B
+- **Situação na v5.47:** Depende de avaliação humana (calibracao-humana.js existe, fora da geração).
+
+### [ ] MN-K02 · Adicionar comandos escritos de revisão com gramática restrita
+
+- **Estado:** pendente · **Prioridade:** P2 · **Onda:** 26
+- **Depende de:** J04
+- **Aceite:** Comando ambíguo gera prévia e nunca altera fatos automaticamente
+- **Teste previsto:** `tests/mn/fase-k.test.js › MN-K02 Comando ambíguo gera prévia e nunca altera fatos automaticamente`
+- **Base no legado:** sem equivalente
+
+### [ ] MN-K03 · Comparar novas gramáticas e léxico com ablação
+
+- **Estado:** pendente · **Prioridade:** P2 · **Onda:** 26
+- **Depende de:** J05
+- **Aceite:** Manter apenas melhorias observáveis sem regressão de estado
+- **Teste previsto:** `tests/mn/fase-k.test.js › MN-K03 Manter apenas melhorias observáveis sem regressão de estado`
+- **Base no legado:** P09-D
+
+### [ ] MN-K04 · Remover duplicações e opções antigas com migração
+
+- **Estado:** pendente · **Prioridade:** P2 · **Onda:** 29
+- **Depende de:** K01, K02, K03, J09
+- **Aceite:** Cada remoção possui teste, substituto e compatibilidade documentada
+- **Teste previsto:** `tests/mn/fase-k.test.js › MN-K04 Cada remoção possui teste, substituto e compatibilidade documentada`
+- **Base no legado:** P15-A
+
+## L · Execução local e orçamento de recursos (P0)
+
+Áreas: package.json, engine/src/limites.js, orcamentos.js, observabilidade.js, site, tools. 0 de 8 concluídas.
+
+### [ ] MN-L01 · Fixar perfil offline CPU e entradas de execução
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 2
+- **Depende de:** A01
+- **Aceite:** Gerar por CLI sem rede, GPU, WebGPU, credenciais ou pesos de modelos externos
+- **Teste previsto:** `tests/mn/fase-l.test.js › MN-L01 Gerar por CLI sem rede, GPU, WebGPU, credenciais ou pesos de modelos externos`
+- **Base no legado:** sem equivalente
+- **Situação na v5.47:** Por leitura: a geração já não usa rede, GPU nem pesos externos; falta o perfil formal e o teste que comprova isso pela CLI.
+
+### [ ] MN-L02 · Unificar opções e negociar capacidades por ambiente
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 3
+- **Depende de:** L01, A05
+- **Aceite:** UI, CLI e Worker informam backend, limites e opções ignoradas, nenhuma perda silenciosa
+- **Teste previsto:** `tests/mn/fase-l.test.js › MN-L02 UI, CLI e Worker informam backend, limites e opções ignoradas, nenhuma perda silenciosa`
+- **Base no legado:** sem equivalente
+
+### [ ] MN-L03 · Medir CPU, RSS, heap, latência, fila, bytes e tempo por etapa
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 3
+- **Depende de:** L01
+- **Aceite:** Relatório separa máquina real de referência, custo de estado, prosa, revisão e I/O
+- **Teste previsto:** `tests/mn/fase-l.test.js › MN-L03 Relatório separa máquina real de referência, custo de estado, prosa, revisão e I/O`
+- **Base no legado:** P15-F
+
+### [ ] MN-L04 · Aplicar orçamento a caches, filas, busca e simulação
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 8
+- **Depende de:** L03, B06
+- **Aceite:** RAM sob pressão reduz trabalho opcional ou pausa, nunca perde fatos obrigatórios
+- **Teste previsto:** `tests/mn/fase-l.test.js › MN-L04 RAM sob pressão reduz trabalho opcional ou pausa, nunca perde fatos obrigatórios`
+- **Base no legado:** P15-D
+
+### [ ] MN-L05 · Executar em lotes com Worker, pausa e cancelamento seguro
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 9
+- **Depende de:** L04, B10
+- **Aceite:** Interromper enquanto grava e retomar em outro processo sem pular nem repetir um capítulo
+- **Teste previsto:** `tests/mn/fase-l.test.js › MN-L05 Interromper enquanto grava e retomar em outro processo sem pular nem repetir um capítulo`
+- **Base no legado:** P15-E
+
+### [ ] MN-L06 · Adicionar painel e CLI de diagnóstico por obra
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 10
+- **Depende de:** L05
+- **Aceite:** Exibir disco restante, último commit, estimativa por lote, gargalo e retomada segura
+- **Teste previsto:** `tests/mn/fase-l.test.js › MN-L06 Exibir disco restante, último commit, estimativa por lote, gargalo e retomada segura`
+- **Base no legado:** P15-F
+
+### [ ] MN-L07 · Manter estável o custo por capítulo à medida que o histórico cresce
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 4 · **acrescentada na reconciliação**
+- **Depende de:** L03
+- **Aceite:** Na mesma obra e perfil, ms por capítulo na janela 1.000–2.000 fica no máximo 1,2 vez o da janela 1–100
+- **Teste previsto:** `tests/mn/fase-l.test.js › MN-L07 Na mesma obra e perfil, ms por capítulo na janela 1.000–2.000 fica no máximo 1,2 vez o da janela 1–100`
+- **Base no legado:** P02-G
+- **Situação na v5.47:** Medido na v5.47: no modo com texto o custo sobe de ~170 para ~518 ms por capítulo ao longo da obra. Acrescentada na reconciliação: Limitação registrada na v5.47: no modo com texto o custo sobe de ~170 para ~518 ms por capítulo. Sem isso, 10 mil capítulos não cabem no orçamento.
+
+### [ ] MN-L08 · Projetar custo por perfil e pausar por margem de disco antes de ensaios longos
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 11 · **acrescentada na reconciliação**
+- **Depende de:** L06, R01
+- **Aceite:** Projeção própria para 100, 1.000, 10.000, 50.000 e 100.000 capítulos; com margem de disco abaixo do limite o runner pausa com cursor salvo
+- **Teste previsto:** `tests/mn/fase-l.test.js › MN-L08 Projeção própria para 100, 1.000, 10.000, 50.000 e 100.000 capítulos; com margem de disco abaixo do limite o runner pausa com cursor salvo`
+- **Base no legado:** sem equivalente
+- **Situação na v5.47:** Acrescentada na reconciliação: Seção 4 do prompt; L06 só exibe o disco e R03 só projeta os 100 mil integrais.
+
+## M · Banco local e memória de grande escala (P0)
+
+Áreas: armazenamento.js, frio.js, serializacao.js, lotes.js, memoria.js, adaptador SQLite novo. 0 de 9 concluídas.
+
+### [ ] MN-M01 · Escolher driver SQLite compatível com Node alvo, implementar interface e migrations
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 3
+- **Depende de:** A05, L01
+- **Aceite:** Criar, reabrir e migrar base temporária sem rede ou servidor e documentar suporte mínimo
+- **Teste previsto:** `tests/mn/fase-m.test.js › MN-M01 Criar, reabrir e migrar base temporária sem rede ou servidor e documentar suporte mínimo`
+- **Base no legado:** P02-B
+- **Situação na v5.47:** node:sqlite existe no Node 22 do ambiente (experimental, sem dependência nativa). Decidir entre ele e um driver com versão mínima do Node do usuário.
+
+### [ ] MN-M02 · Persistir diário e projeções com chaves por obra, ramo, revisão e sequência
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 4
+- **Depende de:** M01, D01
+- **Aceite:** Dois ramos com IDs locais iguais permanecem isolados, referência órfã recusada
+- **Teste previsto:** `tests/mn/fase-m.test.js › MN-M02 Dois ramos com IDs locais iguais permanecem isolados, referência órfã recusada`
+- **Base no legado:** P02-B, P01-E
+
+### [ ] MN-M03 · Transacionar lote no SQLite incluindo versão dos arquivos externos
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 5
+- **Depende de:** M02, B03
+- **Aceite:** Falha em cada etapa deixa manifesto antigo ou novo completo, nunca combinação parcial
+- **Teste previsto:** `tests/mn/fase-m.test.js › MN-M03 Falha em cada etapa deixa manifesto antigo ou novo completo, nunca combinação parcial`
+- **Base no legado:** P02-B
+
+### [ ] MN-M04 · Indexar tempo, posse, participantes, causas, agenda, testemunhas e texto
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 6
+- **Depende de:** M03
+- **Aceite:** Plano de consulta documentado e busca por ID, sinônimo e prazo aferida separadamente
+- **Teste previsto:** `tests/mn/fase-m.test.js › MN-M04 Plano de consulta documentado e busca por ID, sinônimo e prazo aferida separadamente`
+- **Base no legado:** P02-C
+
+### [ ] MN-M05 · Dividir memória de trabalho, ativa, histórica e permanente
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 9
+- **Depende de:** M04, B07
+- **Aceite:** Expulsar cache inteiro e repetir consulta obrigatória com mesma resposta e fonte
+- **Teste previsto:** `tests/mn/fase-m.test.js › MN-M05 Expulsar cache inteiro e repetir consulta obrigatória com mesma resposta e fonte`
+- **Base no legado:** P04-A
+
+### [ ] MN-M06 · Gerar snapshots incrementais, compactar e reconstruir projeções
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 10
+- **Depende de:** M05, B08
+- **Aceite:** Comparar replay integral, snapshot mais deltas e restauração de backup sem apagar eventos
+- **Teste previsto:** `tests/mn/fase-m.test.js › MN-M06 Comparar replay integral, snapshot mais deltas e restauração de backup sem apagar eventos`
+- **Base no legado:** P02-D
+
+### [ ] MN-M07 · Criar prova mínima de 1 milhão de eventos e 100 mil capítulos lógicos
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 7
+- **Depende de:** M04
+- **Aceite:** Reabrir banco e recuperar cadeia 100000 → 97001 → 121 → 5 e dívida aberta no 5
+- **Teste previsto:** `tests/mn/fase-m.test.js › MN-M07 Reabrir banco e recuperar cadeia 100000 → 97001 → 121 → 5 e dívida aberta no 5`
+- **Base no legado:** P16-F
+- **Situação na v5.47:** A prova de conceito dos anexos (1 milhão de registros, cadeia 100000 → 97001 → 121 → 5) foi feita fora do projeto; refazer dentro dele.
+
+### [ ] MN-M08 · Medir com eventos completos, índices, anotações e ramos
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 11
+- **Depende de:** M06, M07
+- **Aceite:** Não reutilizar números de linhas mínimas, mostrar bytes marginais e curva por janela
+- **Teste previsto:** `tests/mn/fase-m.test.js › MN-M08 Não reutilizar números de linhas mínimas, mostrar bytes marginais e curva por janela`
+- **Base no legado:** P16-E
+
+### [ ] MN-M09 · Manter adaptadores do navegador e intercâmbio desktop
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 11
+- **Depende de:** M06, B10
+- **Aceite:** Testar round-trip de pacote de obra e falhas de cota e versão em cada backend suportado
+- **Teste previsto:** `tests/mn/fase-m.test.js › MN-M09 Testar round-trip de pacote de obra e falhas de cota e versão em cada backend suportado`
+- **Base no legado:** P02-B
+
+## N · Explicação causal e história individual (P0)
+
+Áreas: nucleo.js, causal.js, porques.js, anotacao.js, memoria-contratos.js, leitor-informacional.js. 0 de 8 concluídas.
+
+### [ ] MN-N01 · Tipar vínculos de origem, gatilho, motivo, intenção, meio, obstáculo, resultado e efeito
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 6
+- **Depende de:** D03
+- **Aceite:** Admitir múltiplas causas e ausência de prova sem fabricar raiz única
+- **Teste previsto:** `tests/mn/fase-n.test.js › MN-N01 Admitir múltiplas causas e ausência de prova sem fabricar raiz única`
+- **Base no legado:** P06-C
+
+### [ ] MN-N02 · Registrar escolha e alternativas recusadas com utilidade e evidência
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 7
+- **Depende de:** N01, E01
+- **Aceite:** Explicação retrospectiva usa valores da época, sem conhecimento adquirido depois
+- **Teste previsto:** `tests/mn/fase-n.test.js › MN-N02 Explicação retrospectiva usa valores da época, sem conhecimento adquirido depois`
+- **Base no legado:** P18-B
+
+### [ ] MN-N03 · Implementar consultas de ancestrais, descendentes e dependências
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 7
+- **Depende de:** N01, M04
+- **Aceite:** Consultar por evento ou pessoa com paginação e proteção contra ciclo, retornar caminhos até a fonte
+- **Teste previsto:** `tests/mn/fase-n.test.js › MN-N03 Consultar por evento ou pessoa com paginação e proteção contra ciclo, retornar caminhos até a fonte`
+- **Base no legado:** P06-C
+
+### [ ] MN-N04 · Responder quem sabia, acreditava, testemunhou, contou ou ocultou um fato
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 8
+- **Depende de:** N03, E02
+- **Aceite:** Pergunta no passado distingue verdade, crença falsa, relato e desconhecimento
+- **Teste previsto:** `tests/mn/fase-n.test.js › MN-N04 Pergunta no passado distingue verdade, crença falsa, relato e desconhecimento`
+- **Base no legado:** P04-D
+
+### [ ] MN-N05 · Gerenciar obrigações futuras e disparadores por condição
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 8
+- **Depende de:** N03, D06
+- **Aceite:** Promessa do capítulo 3 continua exigível no 100000 e seu pagamento não dispara duas vezes
+- **Teste previsto:** `tests/mn/fase-n.test.js › MN-N05 Promessa do capítulo 3 continua exigível no 100000 e seu pagamento não dispara duas vezes`
+- **Base no legado:** P07-F, P01-BUG-011
+
+### [ ] MN-N06 · Oferecer inspetor por cena, personagem, objeto, relação e arco
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 9
+- **Depende de:** N04, N05, N02
+- **Aceite:** UI e CLI mostram origem, motivação, desfecho, efeitos e pendências, com visão de autor e de personagem
+- **Teste previsto:** `tests/mn/fase-n.test.js › MN-N06 UI e CLI mostram origem, motivação, desfecho, efeitos e pendências, com visão de autor e de personagem`
+- **Base no legado:** sem equivalente
+
+### [ ] MN-N07 · Explicar efeitos de desfazer ou substituir um acontecimento
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 12
+- **Depende de:** N06, D09
+- **Aceite:** Prévia de impacto lista dependentes e incertezas, cancelamento não modifica ramo
+- **Teste previsto:** `tests/mn/fase-n.test.js › MN-N07 Prévia de impacto lista dependentes e incertezas, cancelamento não modifica ramo`
+- **Base no legado:** P06-D
+
+### [ ] MN-N08 · Consultar a cadeia de nove elos (5 → 4.800) com arquivo frio, segredo parcial e ramo evitado
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 12 · **acrescentada na reconciliação**
+- **Depende de:** N03, N04, M07, D09
+- **Aceite:** De cada consequência chega-se à humilhação do capítulo 5 depois de reiniciar o processo; no ramo sem traição a cadeia para no elo certo
+- **Teste previsto:** `tests/mn/fase-n.test.js › MN-N08 De cada consequência chega-se à humilhação do capítulo 5 depois de reiniciar o processo; no ramo sem traição a cadeia para no elo certo`
+- **Base no legado:** P16-F
+- **Situação na v5.47:** Acrescentada na reconciliação: Teste nomeado na seção 10 do prompt e nos textos anexos; nenhuma tarefa das tabelas o executa.
+
+## O · Agentes, simulação seletiva e futuros (P1)
+
+Áreas: agentes.js, deliberador.js, coletivos.js, fora-de-cena.js, mente-motivacional.js, teoria-mente.js. 0 de 10 concluídas.
+
+### [ ] MN-O01 · Formalizar ficha individual, valores, metas, memória, capacidades e conflitos
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 6
+- **Depende de:** D02, E01
+- **Aceite:** Duas instâncias com mesma classe têm estados independentes e serializáveis
+- **Teste previsto:** `tests/mn/fase-o.test.js › MN-O01 Duas instâncias com mesma classe têm estados independentes e serializáveis`
+- **Base no legado:** P18-I
+
+### [ ] MN-O02 · Aplicar BDI e utilidade somente a alternativas factíveis
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 8
+- **Depende de:** O01, N02
+- **Aceite:** Mentira, negociação, recusa, espera e confronto explicam requisitos, ganho, risco e preço
+- **Teste previsto:** `tests/mn/fase-o.test.js › MN-O02 Mentira, negociação, recusa, espera e confronto explicam requisitos, ganho, risco e preço`
+- **Base no legado:** P05-A, P18-D
+
+### [ ] MN-O03 · Integrar busca limitada por objetivos, decomposição hierárquica e vínculos de intenção
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 13
+- **Depende de:** O02, F02
+- **Aceite:** Cada passo do plano pode ser executado pelos operadores reais, bloqueio provoca reparo
+- **Teste previsto:** `tests/mn/fase-o.test.js › MN-O03 Cada passo do plano pode ser executado pelos operadores reais, bloqueio provoca reparo`
+- **Base no legado:** P05-B, P06-B
+
+### [ ] MN-O04 · Simular futuros alternativos em estados isolados
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 14
+- **Depende de:** O03, L03
+- **Aceite:** Três opções comparáveis, simulação rejeitada não muda fatos, segredos ou sorteios de produção
+- **Teste previsto:** `tests/mn/fase-o.test.js › MN-O04 Três opções comparáveis, simulação rejeitada não muda fatos, segredos ou sorteios de produção`
+- **Base no legado:** sem equivalente
+
+### [ ] MN-O05 · Implementar seis níveis de detalhe configuráveis por relevância e urgência
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 10
+- **Depende de:** O01, M05
+- **Aceite:** Subir e descer de nível preserva idade, localização, agenda, efeitos e obrigações
+- **Teste previsto:** `tests/mn/fase-o.test.js › MN-O05 Subir e descer de nível preserva idade, localização, agenda, efeitos e obrigações`
+- **Base no legado:** P05-H
+- **Situação na v5.47:** fora-de-cena.js existe, mas não é importado por obra.js.
+
+### [ ] MN-O06 · Simular tempo fora de cena por fila e atualização sob demanda
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 11
+- **Depende de:** O05, D06
+- **Aceite:** Encontro após 500 capítulos respeita eventos, recursos e tempo mínimo de viagem
+- **Teste previsto:** `tests/mn/fase-o.test.js › MN-O06 Encontro após 500 capítulos respeita eventos, recursos e tempo mínimo de viagem`
+- **Base no legado:** P05-H
+
+### [ ] MN-O07 · Dar metas e informação próprias a grupos, facções e instituições
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 15
+- **Depende de:** O06, F04
+- **Aceite:** Membro não herda todo segredo da facção, mudança de liderança altera decisões futuras
+- **Teste previsto:** `tests/mn/fase-o.test.js › MN-O07 Membro não herda todo segredo da facção, mudança de liderança altera decisões futuras`
+- **Base no legado:** P05-G, P18-H
+
+### [ ] MN-O08 · Modelar experiência, medo, confiança e autocontrole na escolha
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 17
+- **Depende de:** O04, O07, G03
+- **Aceite:** Traição evitada por um agente experiente altera estratégia, sem garantir onisciência
+- **Teste previsto:** `tests/mn/fase-o.test.js › MN-O08 Traição evitada por um agente experiente altera estratégia, sem garantir onisciência`
+- **Base no legado:** P05-C
+
+### [ ] MN-O09 · Estressar 20 mil personagens e medir erro de aproximação
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 12
+- **Depende de:** O06, L04
+- **Aceite:** Comparar amostra detalhada com seletiva, zero violação de invariantes e custo por nível publicado
+- **Teste previsto:** `tests/mn/fase-o.test.js › MN-O09 Comparar amostra detalhada com seletiva, zero violação de invariantes e custo por nível publicado`
+- **Base no legado:** P16-E
+
+### [ ] MN-O10 · Demonstrar emergência a partir de interesses, recursos e regras gerais
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 18
+- **Depende de:** O08, F08
+- **Aceite:** Dois cenários sem roteiro específico geram soluções explicáveis e consequências distintas
+- **Teste previsto:** `tests/mn/fase-o.test.js › MN-O10 Dois cenários sem roteiro específico geram soluções explicáveis e consequências distintas`
+- **Base no legado:** P12-A
+
+## P · Autoria, universos e política editorial (P1)
+
+Áreas: pacotes.js, multiverso.js, canone.js, perfis-estilo.js, site, premissas. 0 de 8 concluídas.
+
+### [ ] MN-P01 · Publicar modelos de JSON de universo, premissa, sobreposição e edição
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 4
+- **Depende de:** C01
+- **Aceite:** Incluir esquema, exemplos válidos e inválidos e instrução copiável para Claude ou ChatGPT
+- **Teste previsto:** `tests/mn/fase-p.test.js › MN-P01 Incluir esquema, exemplos válidos e inválidos e instrução copiável para Claude ou ChatGPT`
+- **Base no legado:** P13-C
+
+### [ ] MN-P02 · Testar reencarnação, transmigração, troca e retorno de corpo
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 7
+- **Depende de:** P01, C04
+- **Aceite:** Corpo criança não herda maturidade física, identidade não duplica e transferência é explícita
+- **Teste previsto:** `tests/mn/fase-p.test.js › MN-P02 Corpo criança não herda maturidade física, identidade não duplica e transferência é explícita`
+- **Base no legado:** P13-D
+
+### [ ] MN-P03 · Testar viagem de ida e volta entre mundos com relógios e leis diferentes
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 8
+- **Depende de:** P02, C05
+- **Aceite:** Rastrear item, habilidade incompatível, custo, tempo local e efeito de retorno
+- **Teste previsto:** `tests/mn/fase-p.test.js › MN-P03 Rastrear item, habilidade incompatível, custo, tempo local e efeito de retorno`
+- **Base no legado:** P13-D
+
+### [ ] MN-P04 · Criar perfil editorial local separado de leis, valores e reputação
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 6
+- **Depende de:** C03
+- **Aceite:** Configurar violência, terror, linguagem, romance adulto, elipse e intensidade sem impor punição moral automática
+- **Teste previsto:** `tests/mn/fase-p.test.js › MN-P04 Configurar violência, terror, linguagem, romance adulto, elipse e intensidade sem impor punição moral automática`
+- **Base no legado:** sem equivalente
+
+### [ ] MN-P05 · Validar limites editoriais e acesso por identidade, idade física e linha temporal
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 7
+- **Depende de:** P04, E02
+- **Aceite:** Conteúdo íntimo adulto exige adultos inequívocos e consentimento, dados incertos acionam tratamento seguro
+- **Teste previsto:** `tests/mn/fase-p.test.js › MN-P05 Conteúdo íntimo adulto exige adultos inequívocos e consentimento, dados incertos acionam tratamento seguro`
+- **Base no legado:** sem equivalente
+
+### [ ] MN-P06 · Testar ramo divergente e atualização da confiança nas previsões
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 14
+- **Depende de:** P03, P05, E07
+- **Aceite:** Sobrevivência altera funeral e alianças, fonte original e lembrança do protagonista preservadas
+- **Teste previsto:** `tests/mn/fase-p.test.js › MN-P06 Sobrevivência altera funeral e alianças, fonte original e lembrança do protagonista preservadas`
+- **Base no legado:** P13-E
+
+### [ ] MN-P07 · Gerar pacotes de autoria e edição independentes de fornecedor
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 15
+- **Depende de:** P06, I02
+- **Aceite:** Executar sem IA, exportar só trechos autorizados e reimportar por versão sem enviar nada automaticamente
+- **Teste previsto:** `tests/mn/fase-p.test.js › MN-P07 Executar sem IA, exportar só trechos autorizados e reimportar por versão sem enviar nada automaticamente`
+- **Base no legado:** P18-J
+
+### [ ] MN-P08 · Executar o caso Lara: transmigração em 12 capítulos e carta no capítulo 900
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 15 · **acrescentada na reconciliação**
+- **Depende de:** P06, N06, C07
+- **Aceite:** Os seis momentos da tabela do prompt são conferidos no registro confirmado; a consulta do capítulo 900 funciona depois de reiniciar
+- **Teste previsto:** `tests/mn/fase-p.test.js › MN-P08 Os seis momentos da tabela do prompt são conferidos no registro confirmado; a consulta do capítulo 900 funciona depois de reiniciar`
+- **Base no legado:** sem equivalente
+- **Situação na v5.47:** Acrescentada na reconciliação: Produto mínimo útil descrito no prompt ("Exemplo de divergência em uma transmigração"); só aparecia como exemplo.
+
+## Q · Prosa, linguagem e interesse mensurável (P1)
+
+Áreas: prosa.js, dialogo.js, anotacao.js, semantica.js, dimensoes.js, linguística e narratologia. 0 de 8 concluídas.
+
+### [ ] MN-Q01 · Montar suíte de pares mínimos em português escrito
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 8
+- **Depende de:** H01
+- **Aceite:** Dez variantes de matar separam intenção, negação, relato, sonho, hipótese e resultado
+- **Teste previsto:** `tests/mn/fase-q.test.js › MN-Q01 Dez variantes de matar separam intenção, negação, relato, sonho, hipótese e resultado`
+- **Base no legado:** P16-B
+
+### [ ] MN-Q02 · Resolver semântica de transferência, posse, direção e referência ambígua
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 10
+- **Depende de:** H04, Q01
+- **Aceite:** Entregar e receber equivalentes atualizam uma vez, nome ambíguo impede confirmação
+- **Teste previsto:** `tests/mn/fase-q.test.js › MN-Q02 Entregar e receber equivalentes atualizam uma vez, nome ambíguo impede confirmação`
+- **Base no legado:** P01-D
+
+### [ ] MN-Q03 · Modelar compromisso, pergunta, mentira, silêncio e pressuposição
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 14
+- **Depende de:** H05, E06
+- **Aceite:** Ouvir mentira não torna fato verdadeiro e suspeita não vira conhecimento
+- **Teste previsto:** `tests/mn/fase-q.test.js › MN-Q03 Ouvir mentira não torna fato verdadeiro e suspeita não vira conhecimento`
+- **Base no legado:** P10-B, P10-C
+
+### [ ] MN-Q04 · Unir reação, emoção, humor, estado persistente e traço duradouro
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 15
+- **Depende de:** G02, O01
+- **Aceite:** Reativar luto por gatilho específico, testar decaimento no tempo ficcional e mascaramento social
+- **Teste previsto:** `tests/mn/fase-q.test.js › MN-Q04 Reativar luto por gatilho específico, testar decaimento no tempo ficcional e mascaramento social`
+- **Base no legado:** P05-D
+
+### [ ] MN-Q05 · Medir ritmo, revelação, custo e interesse por janelas e gênero
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 20
+- **Depende de:** G08, Q04
+- **Aceite:** Cena tranquila altera expectativa ou relação, estagnação detectada sem forçar luta
+- **Teste previsto:** `tests/mn/fase-q.test.js › MN-Q05 Cena tranquila altera expectativa ou relação, estagnação detectada sem forçar luta`
+- **Base no legado:** P07-C
+
+### [ ] MN-Q06 · Construir perfis de 5 mil e 10 mil com orçamento adaptativo
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 21
+- **Depende de:** H09, Q05
+- **Aceite:** Expansão tem função causal ou afetiva, falha de piso após revisão bloqueia publicação
+- **Teste previsto:** `tests/mn/fase-q.test.js › MN-Q06 Expansão tem função causal ou afetiva, falha de piso após revisão bloqueia publicação`
+- **Base no legado:** P06-F
+- **Situação na v5.47:** Por leitura: enredo-generico.js:56 limita o capítulo a 40 cenas, o que satura acima de ~1.800 palavras. Na auditoria, 10 mil palavras deram ~7.700 nos pilotos.
+
+### [ ] MN-Q07 · Verificar alinhamento semântico pós-edição e ambiguidades
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 22
+- **Depende de:** Q02, Q03, H10, I03
+- **Aceite:** Mutação de número, objeto, locutor, morte ou segredo exige resolução, paráfrase íntegra passa
+- **Teste previsto:** `tests/mn/fase-q.test.js › MN-Q07 Mutação de número, objeto, locutor, morte ou segredo exige resolução, paráfrase íntegra passa`
+- **Base no legado:** P11-A
+
+### [ ] MN-Q08 · Distribuir testes entre histórias inéditas, piloto, dois protagonistas e gêneros
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 23
+- **Depende de:** Q06, Q07
+- **Aceite:** Cenário sem magia nem combate não herda portal, técnica ou título residual do piloto
+- **Teste previsto:** `tests/mn/fase-q.test.js › MN-Q08 Cenário sem magia nem combate não herda portal, técnica ou título residual do piloto`
+- **Base no legado:** P13-A, P01-BUG-037
+
+## R · Escala extrema e entrega verificável (P1)
+
+Áreas: tests/longa-duracao, tests/escala, tools/cem-mil.mjs, docs/desenvolvimento. 0 de 6 concluídas.
+
+### [ ] MN-R01 · Separar benchmarks de armazenamento, simulação, realização e revisão
+
+- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 4
+- **Depende de:** L03, M01
+- **Aceite:** Cada execução indica quantos capítulos foram planejados, simulados, escritos, verificados, arquivados e reabertos
+- **Teste previsto:** `tests/mn/fase-r.test.js › MN-R01 Cada execução indica quantos capítulos foram planejados, simulados, escritos, verificados, arquivados e reabertos`
+- **Base no legado:** P00-C
+
+### [ ] MN-R02 · Testar 100 mil passos completos de estado com informações remotas
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 13
+- **Depende de:** R01, M08, O09, L07
+- **Aceite:** Incluir agenda, agentes, emoções, leitor e causas, distinguir de 100 mil textos
+- **Teste previsto:** `tests/mn/fase-r.test.js › MN-R02 Incluir agenda, agentes, emoções, leitor e causas, distinguir de 100 mil textos`
+- **Base no legado:** P16-I
+- **Situação na v5.47:** CEM_MIL.json registra 100 mil passos de agentes e núcleo com 3 personagens. Faltam agenda, emoções, leitor e causas.
+
+### [ ] MN-R03 · Projetar custo dos 100 mil integrais por janelas e preparar runner retomável
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 28
+- **Depende de:** J08, R02
+- **Aceite:** Exibir espaço disponível, custo marginal, filas, pontos de pausa e limites antes do ensaio
+- **Teste previsto:** `tests/mn/fase-r.test.js › MN-R03 Exibir espaço disponível, custo marginal, filas, pontos de pausa e limites antes do ensaio`
+- **Base no legado:** P16-I
+
+### [ ] MN-R04 · Homologar perfil extremo progressivamente em 50 mil e 100 mil × 5 mil
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 29
+- **Depende de:** R03
+- **Aceite:** 250 e 500 milhões de palavras de corpo, todos os capítulos íntegros, amostras e pendências auditadas
+- **Teste previsto:** `tests/mn/fase-r.test.js › MN-R04 250 e 500 milhões de palavras de corpo, todos os capítulos íntegros, amostras e pendências auditadas`
+- **Base no legado:** P16-I
+
+### [ ] MN-R05 · Configurar teto exploratório de 100 mil × 10 mil e estimar recursos
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 29
+- **Depende de:** R03, J07
+- **Aceite:** Distinguir orçamento teórico de um bilhão de palavras de execução real, não exigir para o perfil principal
+- **Teste previsto:** `tests/mn/fase-r.test.js › MN-R05 Distinguir orçamento teórico de um bilhão de palavras de execução real, não exigir para o perfil principal`
+- **Base no legado:** sem equivalente
+
+### [ ] MN-R06 · Publicar relatório separado de escala extrema com limitações e retomada
+
+- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 30
+- **Depende de:** J09, R04, R05
+- **Aceite:** Só rotular 100 mil integrais com manifesto completo, indexação, consultas remotas e provas de restauração
+- **Teste previsto:** `tests/mn/fase-r.test.js › MN-R06 Só rotular 100 mil integrais com manifesto completo, indexação, consultas remotas e provas de restauração`
+- **Base no legado:** P17-D
+
+## S · Experimentos de baixo custo e encerramento (P2)
+
+Áreas: tools, tests, docs/desenvolvimento. 0 de 3 concluídas.
+
+### [ ] MN-S01 · Comparar técnicas opcionais por benefício e custo em CPU
+
+- **Estado:** pendente · **Prioridade:** P2 · **Onda:** 15
+- **Depende de:** A04, O04
+- **Aceite:** Tabela de aplicabilidade, A/B com mesmos limites e decisão fundamentada para cada família
+- **Teste previsto:** `tests/mn/fase-s.test.js › MN-S01 Tabela de aplicabilidade, A/B com mesmos limites e decisão fundamentada para cada família`
+- **Base no legado:** P09-D, P17-A
+
+### [ ] MN-S02 · Reconciliar interfaces, documentação, testes e compatibilidade
+
+- **Estado:** pendente · **Prioridade:** P2 · **Onda:** 30
+- **Depende de:** K04, S01
+- **Aceite:** Instalação limpa, exemplo offline, manual do autor e do desenvolvedor e matriz de regressões
+- **Teste previsto:** `tests/mn/fase-s.test.js › MN-S02 Instalação limpa, exemplo offline, manual do autor e do desenvolvedor e matriz de regressões`
+- **Base no legado:** sem equivalente
+
+### [ ] MN-S03 · Encerrar programa completo de trabalho
+
+- **Estado:** pendente · **Prioridade:** P2 · **Onda:** 31
+- **Depende de:** S02, R06
+- **Aceite:** Todo ID, dependência e evidência reconciliados, marcos parciais publicados separadamente e nenhuma aprovação simulada
+- **Teste previsto:** `tests/mn/fase-s.test.js › MN-S03 Todo ID, dependência e evidência reconciliados, marcos parciais publicados separadamente e nenhuma aprovação simulada`
+- **Base no legado:** P17-D
+- **Situação na v5.47:** Encerramento administrativo; só depois de R06.

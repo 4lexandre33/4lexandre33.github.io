@@ -1,0 +1,2127 @@
+{
+  "formato": "plano-motor-local@1",
+  "base": "5.46.0",
+  "namespace": "MN-",
+  "orientacao": "cada ID depende dos IDs da sua lista, prioridade da tarefa prevalece sobre a da fase",
+  "fases": {
+    "A": {
+      "titulo": "Linha de base e integração",
+      "prioridade": "P0",
+      "areas": "obra.js, index.js, docs/desenvolvimento"
+    },
+    "B": {
+      "titulo": "Persistência recuperável",
+      "prioridade": "P0",
+      "areas": "lotes.js, obra.js, frio.js, serializacao.js, armazenamento.js, memoria.js"
+    },
+    "C": {
+      "titulo": "Universo e premissa externos",
+      "prioridade": "P0",
+      "areas": "pacotes.js, canone.js, multiverso.js, fontes.js, camadas-dados.js"
+    },
+    "D": {
+      "titulo": "Estado e causalidade",
+      "prioridade": "P0",
+      "areas": "nucleo.js, mundo.js, acoes.js, causal.js, confirmacao.js, enredo-generico.js"
+    },
+    "E": {
+      "titulo": "Memória individual e informação",
+      "prioridade": "P0",
+      "areas": "memoria.js, recuperacao-hibrida.js, leitor-informacional.js, teoria-mente.js"
+    },
+    "F": {
+      "titulo": "Planejamento e personagens",
+      "prioridade": "P1",
+      "areas": "narrativa.js, agentes.js, arcos-narrativos.js, htn-niveis.js, ipocl.js, saga.js"
+    },
+    "G": {
+      "titulo": "Tensão, emoção e interesse",
+      "prioridade": "P1",
+      "areas": "dimensoes.js, emocoes-multitemporais.js, afeto.js, perguntas-narrativas.js, diversidade-niveis.js"
+    },
+    "H": {
+      "titulo": "Linguagem escrita e montagem",
+      "prioridade": "P1",
+      "areas": "sintaxe.js, morfologia.js, discurso.js, dialogo.js, prosa.js, revisao.js, obra.js"
+    },
+    "I": {
+      "titulo": "Revisão por IA externa",
+      "prioridade": "P1",
+      "areas": "anotacao.js, revisao.js, verificadores.js, site/index.template.html"
+    },
+    "J": {
+      "titulo": "Provas de entrega",
+      "prioridade": "P1",
+      "areas": "tests, tools, docs/desenvolvimento"
+    },
+    "K": {
+      "titulo": "Melhorias opcionais após estabilização",
+      "prioridade": "P2",
+      "areas": "perfil-linguistico.js, pcfg.js, aprendizado.js, calibracao-humana.js"
+    },
+    "L": {
+      "titulo": "Execução local e orçamento de recursos",
+      "prioridade": "P0",
+      "areas": "package.json, engine/src/limites.js, orcamentos.js, observabilidade.js, site, tools"
+    },
+    "M": {
+      "titulo": "Banco local e memória de grande escala",
+      "prioridade": "P0",
+      "areas": "armazenamento.js, frio.js, serializacao.js, lotes.js, memoria.js, adaptador SQLite novo"
+    },
+    "N": {
+      "titulo": "Explicação causal e história individual",
+      "prioridade": "P0",
+      "areas": "nucleo.js, causal.js, porques.js, anotacao.js, memoria-contratos.js, leitor-informacional.js"
+    },
+    "O": {
+      "titulo": "Agentes, simulação seletiva e futuros",
+      "prioridade": "P1",
+      "areas": "agentes.js, deliberador.js, coletivos.js, fora-de-cena.js, mente-motivacional.js, teoria-mente.js"
+    },
+    "P": {
+      "titulo": "Autoria, universos e política editorial",
+      "prioridade": "P1",
+      "areas": "pacotes.js, multiverso.js, canone.js, perfis-estilo.js, site, premissas"
+    },
+    "Q": {
+      "titulo": "Prosa, linguagem e interesse mensurável",
+      "prioridade": "P1",
+      "areas": "prosa.js, dialogo.js, anotacao.js, semantica.js, dimensoes.js, linguística e narratologia"
+    },
+    "R": {
+      "titulo": "Escala extrema e entrega verificável",
+      "prioridade": "P1",
+      "areas": "tests/longa-duracao, tests/escala, tools/cem-mil.mjs, docs/desenvolvimento"
+    },
+    "S": {
+      "titulo": "Experimentos de baixo custo e encerramento",
+      "prioridade": "P2",
+      "areas": "tools, tests, docs/desenvolvimento"
+    }
+  },
+  "tarefas": [
+    {
+      "id": "A01",
+      "fase": "A",
+      "prioridade": "P0",
+      "dependencias": [],
+      "tarefa": "Congelar v5.46, opções, arquivos e sementes",
+      "aceite": "Reproduzir os casos do kit e registrar divergências por capítulo",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "A02",
+      "fase": "A",
+      "prioridade": "P0",
+      "dependencias": [
+        "A01"
+      ],
+      "tarefa": "Restaurar ambiente de testes e fixar dependências",
+      "aceite": "Instalação limpa com lockfile, Vitest, build e testes do site registrados",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "A03",
+      "fase": "A",
+      "prioridade": "P0",
+      "dependencias": [
+        "A01"
+      ],
+      "tarefa": "Reconciliar as 417 tarefas antigas e os 206 requisitos",
+      "aceite": "Para cada requisito separar unidade, integração, efeito medido e pendência",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "A04",
+      "fase": "A",
+      "prioridade": "P0",
+      "dependencias": [
+        "A02",
+        "A03"
+      ],
+      "tarefa": "Instrumentar chamadas, decisões, recusas e efeitos",
+      "aceite": "Desligar cada subsistema em pares de mesma semente e explicar diferenças de estado, não só texto",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "A05",
+      "fase": "A",
+      "prioridade": "P0",
+      "dependencias": [
+        "A01"
+      ],
+      "tarefa": "Tipar Evento, Estado, Cena, Plano, Fato, Capítulo e Salvo",
+      "aceite": "Validadores rejeitam argumento inexistente, tempo inválido e perspectiva ausente",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "A06",
+      "fase": "A",
+      "prioridade": "P0",
+      "dependencias": [
+        "A05",
+        "A02"
+      ],
+      "tarefa": "Extrair configuração, planejamento, execução, realização e persistência de obra.js",
+      "aceite": "Refatoração sem mudança de texto ou projeção nas sementes de controle",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "B01",
+      "fase": "B",
+      "prioridade": "P0",
+      "dependencias": [
+        "A01"
+      ],
+      "tarefa": "Proibir descarte sem destino ou exigir modo efêmero explícito",
+      "aceite": "Com janela 1 e sem destino, conservar texto ou recusar antes do capítulo 1",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "B02",
+      "fase": "B",
+      "prioridade": "P0",
+      "dependencias": [
+        "A01"
+      ],
+      "tarefa": "Propagar erro assíncrono de escrita até o chamador",
+      "aceite": "Falha no put impede avanço do manifesto e identifica coleção e chave",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "B03",
+      "fase": "B",
+      "prioridade": "P0",
+      "dependencias": [
+        "A05",
+        "B02"
+      ],
+      "tarefa": "Versionar manifesto por obra, ramo, opções, pacote, regras e motor",
+      "aceite": "Troca de semente, alvo ou pacote exige nova ramificação ou recusa legível",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "B04",
+      "fase": "B",
+      "prioridade": "P0",
+      "dependencias": [
+        "B01",
+        "B03",
+        "M03"
+      ],
+      "tarefa": "Gravar texto, eventos, índices, RNG e checkpoint por geração com ponteiro final",
+      "aceite": "Interromper antes e depois de cada gravação deixa exatamente último estado completo",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "B05",
+      "fase": "B",
+      "prioridade": "P0",
+      "dependencias": [
+        "B04"
+      ],
+      "tarefa": "Garantir idempotência e exclusão de escritas concorrentes",
+      "aceite": "Reenviar lote não duplica eventos e dois escritores não sobrescrevem a mesma revisão",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "B06",
+      "fase": "B",
+      "prioridade": "P0",
+      "dependencias": [
+        "B04"
+      ],
+      "tarefa": "Limitar fila de escritas, capítulos quentes e registros em memória",
+      "aceite": "Com armazenamento lento aplicar contrapressão e não liberar páginas pendentes",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "B07",
+      "fase": "B",
+      "prioridade": "P0",
+      "dependencias": [
+        "B06"
+      ],
+      "tarefa": "Indexar arquivo frio por entidade, fato, intervalo e causa",
+      "aceite": "Consulta ao capítulo 1 após reinício encontra mesma origem que busca integral",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "B08",
+      "fase": "B",
+      "prioridade": "P0",
+      "dependencias": [
+        "B07",
+        "B05"
+      ],
+      "tarefa": "Exportar e restaurar backup completo em processo limpo",
+      "aceite": "Apagar cache, importar e comparar textos, estado, promessas e sequência de sorteio",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "B09",
+      "fase": "B",
+      "prioridade": "P0",
+      "dependencias": [
+        "B08"
+      ],
+      "tarefa": "Migrar formato, ramificar e ampliar horizonte por volume",
+      "aceite": "Estender 100 para 200 sem reescrever volume selado e preservar leitura do salvo antigo",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "B10",
+      "fase": "B",
+      "prioridade": "P0",
+      "dependencias": [
+        "B04",
+        "L02"
+      ],
+      "tarefa": "Unificar opções do site, Worker, modelo opcional e CLI",
+      "aceite": "Pacote externo e limites iguais nos quatro caminhos, cota esgotada interrompe com diagnóstico",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "C01",
+      "fase": "C",
+      "prioridade": "P0",
+      "dependencias": [
+        "A05"
+      ],
+      "tarefa": "Definir esquema de entrada versionado e conversor do formato 1",
+      "aceite": "Ambos os pacotes atuais convertem com lista explícita de campos sem equivalente",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "C02",
+      "fase": "C",
+      "prioridade": "P0",
+      "dependencias": [
+        "C01"
+      ],
+      "tarefa": "Validar referências, intervalos, ciclos e origem por afirmação",
+      "aceite": "Erro aponta caminho JSON, dois fatos conflitantes e fonte de cada um",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "C03",
+      "fase": "C",
+      "prioridade": "P0",
+      "dependencias": [
+        "C02"
+      ],
+      "tarefa": "Separar cânone, versão da obra, alterações do autor e história realizada",
+      "aceite": "Alteração permitida afeta um ramo e mantém original reproduzível",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "C04",
+      "fase": "C",
+      "prioridade": "P0",
+      "dependencias": [
+        "C03"
+      ],
+      "tarefa": "Modelar alma, corpo, identidade social, idade e memória de origem",
+      "aceite": "Transferir alma sem duplicar itens, relações, idade física ou habilidades",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "C05",
+      "fase": "C",
+      "prioridade": "P0",
+      "dependencias": [
+        "C04"
+      ],
+      "tarefa": "Definir custo, conversão e proibições entre universos",
+      "aceite": "Poder sem correspondência fica indisponível até haver regra autorizada",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "C06",
+      "fase": "C",
+      "prioridade": "P0",
+      "dependencias": [
+        "C03"
+      ],
+      "tarefa": "Transformar marcos canônicos em contratos de evento e resultado",
+      "aceite": "Outra luta não confirma resgate e evento futuro ainda é pendente",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "C07",
+      "fase": "C",
+      "prioridade": "P0",
+      "dependencias": [
+        "C06",
+        "D03"
+      ],
+      "tarefa": "Propagar divergência a dependentes e previsões do transmigrado",
+      "aceite": "Salvar vítima invalida funeral, vingança e previsão sem apagar memória da obra original",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "C08",
+      "fase": "C",
+      "prioridade": "P0",
+      "dependencias": [
+        "C05",
+        "C07",
+        "P01"
+      ],
+      "tarefa": "Criar assistente de importação, diferenças e pré-simulação",
+      "aceite": "Claude exporta dados sem código executável e erros aparecem antes da geração",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "D01",
+      "fase": "D",
+      "prioridade": "P0",
+      "dependencias": [
+        "A05"
+      ],
+      "tarefa": "Definir autoridade de cada campo entre núcleo, mundo, agentes e roteiro",
+      "aceite": "Uma mudança de dono tem um evento e todas as projeções concordam",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "D02",
+      "fase": "D",
+      "prioridade": "P0",
+      "dependencias": [
+        "D01"
+      ],
+      "tarefa": "Separar fato, relato, crença, hipótese, intenção, previsão e negação",
+      "aceite": "Mentira muda crença de quem acredita, sem alterar verdade do mundo",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "D03",
+      "fase": "D",
+      "prioridade": "P0",
+      "dependencias": [
+        "D02"
+      ],
+      "tarefa": "Registrar pré-condições, resultado, efeitos e causas com IDs estáveis",
+      "aceite": "Toda mudança material tem origem consultável e efeitos de falha explícitos",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "D04",
+      "fase": "D",
+      "prioridade": "P0",
+      "dependencias": [
+        "D03"
+      ],
+      "tarefa": "Validar relógios, idades, simultaneidade, viagem, lesão e recuperação",
+      "aceite": "Rejeitar presença impossível e distinguir lembrança de ação no presente",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "D05",
+      "fase": "D",
+      "prioridade": "P0",
+      "dependencias": [
+        "D03"
+      ],
+      "tarefa": "Conservar itens, recursos, habilidades e custos",
+      "aceite": "Item único não aparece duas vezes e técnica esgotada falha com motivo",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "D06",
+      "fase": "D",
+      "prioridade": "P0",
+      "dependencias": [
+        "D04",
+        "D05"
+      ],
+      "tarefa": "Aplicar efeitos diferidos e limitar cascatas por causa e prazo",
+      "aceite": "Consequência vence uma vez mesmo depois de salvar ou repetir o lote",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "D07",
+      "fase": "D",
+      "prioridade": "P0",
+      "dependencias": [
+        "D06",
+        "B04"
+      ],
+      "tarefa": "Transacionar a cena inteira, inclusive relações, agendas e leitor",
+      "aceite": "Rejeição ou exceção restaura estado e RNG, revisão que muda ação recalcula efeitos",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "D08",
+      "fase": "D",
+      "prioridade": "P0",
+      "dependencias": [
+        "D07",
+        "A06",
+        "C01",
+        "M05"
+      ],
+      "tarefa": "Unificar execução do piloto e do genérico mantendo planejadores distintos",
+      "aceite": "Mares de Vidro retoma no capítulo seguinte com hashes e eventos iguais",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "D09",
+      "fase": "D",
+      "prioridade": "P0",
+      "dependencias": [
+        "D08",
+        "C07"
+      ],
+      "tarefa": "Validar cânone no registro confirmado e calcular impacto de retcon",
+      "aceite": "Mudança no capítulo 3 aponta primeira cena afetada e preserva ramo anterior",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "E01",
+      "fase": "E",
+      "prioridade": "P0",
+      "dependencias": [
+        "D02"
+      ],
+      "tarefa": "Registrar testemunhas, canal, fonte, confiança e tempo de aquisição",
+      "aceite": "Espectador ausente não sabe segredo sem cadeia de transmissão",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "E02",
+      "fase": "E",
+      "prioridade": "P0",
+      "dependencias": [
+        "E01"
+      ],
+      "tarefa": "Separar visão de mundo, personagem, narrador, leitor e autor",
+      "aceite": "Focalização limitada não revela informação exclusiva do autor",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "E03",
+      "fase": "E",
+      "prioridade": "P0",
+      "dependencias": [
+        "E01",
+        "B07"
+      ],
+      "tarefa": "Reservar fatos obrigatórios antes de ranquear lembranças",
+      "aceite": "Dívida de 900 capítulos reaparece mesmo sem termos em comum",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "E04",
+      "fase": "E",
+      "prioridade": "P0",
+      "dependencias": [
+        "E03"
+      ],
+      "tarefa": "Integrar busca lexical, por papel, entidade e causalidade com filtro de acesso",
+      "aceite": "Consultas com sinônimos recuperam fonte e nunca cruzam ramos ou donos indevidos",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "E05",
+      "fase": "E",
+      "prioridade": "P0",
+      "dependencias": [
+        "E04"
+      ],
+      "tarefa": "Consolidar resumos reversíveis e distinguir esquecimento de perda",
+      "aceite": "Esquecer pista não apaga evento e resumo conserva polaridade e fonte",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "E06",
+      "fase": "E",
+      "prioridade": "P0",
+      "dependencias": [
+        "E02",
+        "E05",
+        "D08"
+      ],
+      "tarefa": "Condicionar escolha, fala e lembrança ao conjunto acessível",
+      "aceite": "Trocar somente testemunha altera decisão posterior com justificativa rastreável",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "E07",
+      "fase": "E",
+      "prioridade": "P0",
+      "dependencias": [
+        "E06",
+        "C04"
+      ],
+      "tarefa": "Separar lembrança da vida anterior de previsão sobre o ramo",
+      "aceite": "Transmigrado pode errar previsão após divergência e atualizar confiança",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "F01",
+      "fase": "F",
+      "prioridade": "P1",
+      "dependencias": [
+        "D08",
+        "C03"
+      ],
+      "tarefa": "Representar final desejado, condições de derrota e limites autorais",
+      "aceite": "Planejador explica quando metas são incompatíveis sem inventar saída",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "F02",
+      "fase": "F",
+      "prioridade": "P1",
+      "dependencias": [
+        "F01"
+      ],
+      "tarefa": "Planejar obra, volume, arco, capítulo, cena e mudança dramática",
+      "aceite": "Cada cena serve objetivo rastreável e horizonte distante aceita alternativas",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "F03",
+      "fase": "F",
+      "prioridade": "P1",
+      "dependencias": [
+        "F02",
+        "E06",
+        "O02"
+      ],
+      "tarefa": "Gerar alternativas por objetivo, intenção, crença e custo do agente",
+      "aceite": "Dois agentes com informação diferente escolhem planos explicáveis",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "F04",
+      "fase": "F",
+      "prioridade": "P1",
+      "dependencias": [
+        "F03"
+      ],
+      "tarefa": "Resolver planos concorrentes, conflitos e efeitos fora de cena",
+      "aceite": "Duas facções disputam um recurso e resultado afeta ambas",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "F05",
+      "fase": "F",
+      "prioridade": "P1",
+      "dependencias": [
+        "F03"
+      ],
+      "tarefa": "Planejar encadeamento causal e detectar ameaças a pré-condições",
+      "aceite": "Perder chave força plano alternativo sem recolocar chave por conveniência",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "F06",
+      "fase": "F",
+      "prioridade": "P1",
+      "dependencias": [
+        "F04",
+        "F05"
+      ],
+      "tarefa": "Replanejar localmente com limite de busca e saída de impasse",
+      "aceite": "Objetivo impossível produz falha dramática, adiamento justificado ou diagnóstico",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "F07",
+      "fase": "F",
+      "prioridade": "P1",
+      "dependencias": [
+        "F06"
+      ],
+      "tarefa": "Controlar progressão de poder e consequências irreversíveis",
+      "aceite": "Aquisição exige treino ou evento autorizado e mantém limitações anteriores",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "F08",
+      "fase": "F",
+      "prioridade": "P1",
+      "dependencias": [
+        "F06"
+      ],
+      "tarefa": "Controlar subtramas, elencos, reencontros e sincronização temporal",
+      "aceite": "Após 50 capítulos de ausência, retorno respeita agenda e idade",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "F09",
+      "fase": "F",
+      "prioridade": "P1",
+      "dependencias": [
+        "F08",
+        "D09"
+      ],
+      "tarefa": "Encerrar volumes e obra com auditoria das perguntas abertas",
+      "aceite": "Cada obrigação final foi paga, transferida ou abandonada com justificativa",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "G01",
+      "fase": "G",
+      "prioridade": "P1",
+      "dependencias": [
+        "F02"
+      ],
+      "tarefa": "Planejar curvas por gênero, arco e cena com recuperação",
+      "aceite": "Dois gêneros mudam sequência dramática além dos nomes e das notas",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "G02",
+      "fase": "G",
+      "prioridade": "P1",
+      "dependencias": [
+        "F03"
+      ],
+      "tarefa": "Calcular emoção por expectativa, valor, controle e responsabilidade",
+      "aceite": "A mesma perda afeta aliados e adversários de modos explicáveis",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "G03",
+      "fase": "G",
+      "prioridade": "P1",
+      "dependencias": [
+        "G02",
+        "Q04"
+      ],
+      "tarefa": "Persistir humor, luto, trauma, confiança e reconciliação gradual",
+      "aceite": "Traição altera escolhas posteriores e uma fala casual não a desfaz",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "G04",
+      "fase": "G",
+      "prioridade": "P1",
+      "dependencias": [
+        "G01",
+        "E02"
+      ],
+      "tarefa": "Controlar suspense, curiosidade, surpresa e ironia dramática",
+      "aceite": "Segredo conhecido só pelo leitor gera suspense sem vazamento ao personagem",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "G05",
+      "fase": "G",
+      "prioridade": "P1",
+      "dependencias": [
+        "G04",
+        "F05"
+      ],
+      "tarefa": "Rastrear preparação, pista, promessa, prazo e pagamento",
+      "aceite": "Pagamento aponta preparação prévia e muda estado ou compreensão do leitor",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "G06",
+      "fase": "G",
+      "prioridade": "P1",
+      "dependencias": [
+        "G03",
+        "G05"
+      ],
+      "tarefa": "Pontuar cenas por risco, custo, informação e consequência",
+      "aceite": "Remover cena sem perda de função dispara corte ou fusão, inclusive cena de ação",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "G07",
+      "fase": "G",
+      "prioridade": "P1",
+      "dependencias": [
+        "G06"
+      ],
+      "tarefa": "Detectar repetição de situação, estratégia e desfecho por janela",
+      "aceite": "Mesma disputa com nomes trocados é marcada e motivo recorrente com evolução é permitido",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "G08",
+      "fase": "G",
+      "prioridade": "P1",
+      "dependencias": [
+        "G07",
+        "F06"
+      ],
+      "tarefa": "Retroalimentar direção com medidas observadas e limite de correção",
+      "aceite": "Platô gera nova escolha válida ou pausa, nunca catástrofe arbitrária",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "H01",
+      "fase": "H",
+      "prioridade": "P1",
+      "dependencias": [
+        "D03",
+        "E02"
+      ],
+      "tarefa": "Compilar evento em proposições com polaridade, modalidade, tempo e foco",
+      "aceite": "Negação, tentativa e sucesso produzem três leituras distintas",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "H02",
+      "fase": "H",
+      "prioridade": "P1",
+      "dependencias": [
+        "H01"
+      ],
+      "tarefa": "Vincular cada frase a fato, fala, interioridade ou descrição autorizada",
+      "aceite": "Toda afirmação material aponta ID e não cria objeto por acidente",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "H03",
+      "fase": "H",
+      "prioridade": "P1",
+      "dependencias": [
+        "H02"
+      ],
+      "tarefa": "Unificar valência, concordância, regência, modo e contração em PT-BR",
+      "aceite": "Bateria cobre sujeitos compostos, talvez com subjuntivo e concordância de gênero",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "H04",
+      "fase": "H",
+      "prioridade": "P1",
+      "dependencias": [
+        "H02"
+      ],
+      "tarefa": "Resolver pronomes, elipses, homônimos, dêixis e mudança de foco",
+      "aceite": "Dois candidatos plausíveis fazem reaparecer nome ou descrição inequívoca",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "H05",
+      "fase": "H",
+      "prioridade": "P1",
+      "dependencias": [
+        "H02",
+        "E06"
+      ],
+      "tarefa": "Gerar diálogo por pergunta, conteúdo, objetivo, resposta ou evasão",
+      "aceite": "Pergunta sobre localização recebe lugar conhecido, recusa ou ignorância motivada",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "H06",
+      "fase": "H",
+      "prioridade": "P1",
+      "dependencias": [
+        "H05",
+        "G03"
+      ],
+      "tarefa": "Adaptar voz, registro, subtexto, ironia e perspectiva",
+      "aceite": "Troca de interlocutor altera expressão sem trocar fatos ou expor segredo",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "H07",
+      "fase": "H",
+      "prioridade": "P1",
+      "dependencias": [
+        "H04",
+        "F02"
+      ],
+      "tarefa": "Controlar ordem de relato, flashback, conectivos e transições",
+      "aceite": "Causa posterior ao efeito narrado permanece anterior no tempo do mundo",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "H08",
+      "fase": "H",
+      "prioridade": "P1",
+      "dependencias": [
+        "H03",
+        "H06",
+        "H07",
+        "G06"
+      ],
+      "tarefa": "Separar orçamento de palavras por função e desenvolvimento da cena",
+      "aceite": "Crescer por decisão, reação e consequência, sem loop de adereços",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "H09",
+      "fase": "H",
+      "prioridade": "P1",
+      "dependencias": [
+        "H08",
+        "G07"
+      ],
+      "tarefa": "Contar corpo final após revisão e bloquear entrega curta",
+      "aceite": "Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "H10",
+      "fase": "H",
+      "prioridade": "P1",
+      "dependencias": [
+        "H09",
+        "D07"
+      ],
+      "tarefa": "Verificar equivalência entre eventos previstos, realizados e narrados",
+      "aceite": "Retirar frase de entrega do objeto invalida cena salvo elipse autorizada e rastreada",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "I01",
+      "fase": "I",
+      "prioridade": "P1",
+      "dependencias": [
+        "H02",
+        "E02"
+      ],
+      "tarefa": "Exportar pacote editorial mínimo por cena e perspectiva",
+      "aceite": "Inclui fatos obrigatórios, estilo e âncoras sem spoilers desnecessários",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "I02",
+      "fase": "I",
+      "prioridade": "P1",
+      "dependencias": [
+        "I01"
+      ],
+      "tarefa": "Definir retorno editado por ID de cena e versão base",
+      "aceite": "Rejeitar base vencida, IDs desconhecidos e perda de cena obrigatória",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "I03",
+      "fase": "I",
+      "prioridade": "P1",
+      "dependencias": [
+        "I02",
+        "H10"
+      ],
+      "tarefa": "Comparar entidades, números, negações, tempo e efeitos declarados",
+      "aceite": "Detectar mudança de mão ferida e recusa transformada em promessa",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "I04",
+      "fase": "I",
+      "prioridade": "P1",
+      "dependencias": [
+        "I03",
+        "D09"
+      ],
+      "tarefa": "Separar edição superficial de alteração factual em ramo",
+      "aceite": "Alteração material exige aprovação, recalcula dependentes e preserva texto anterior",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "I05",
+      "fase": "I",
+      "prioridade": "P1",
+      "dependencias": [
+        "I04",
+        "B08"
+      ],
+      "tarefa": "Manter histórico de edições e exportar obra por volume",
+      "aceite": "Restaurar original e edição, conferir ordem e contagem em novo processo",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "J01",
+      "fase": "J",
+      "prioridade": "P0",
+      "dependencias": [
+        "A02",
+        "A01"
+      ],
+      "tarefa": "Criar testes negativos e gabaritos independentes",
+      "aceite": "Trocar nome, ordem, segredo, custo, posse, morte e negação dispara erro correspondente",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "J02",
+      "fase": "J",
+      "prioridade": "P0",
+      "dependencias": [
+        "C08",
+        "D08",
+        "E07",
+        "B10",
+        "J01",
+        "N06",
+        "M09",
+        "L05",
+        "R01"
+      ],
+      "tarefa": "Executar vertical de 12 capítulos em dois mundos livres e pilotos",
+      "aceite": "Reiniciar no meio, consultar fato remoto e confrontar texto com projeção",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "J03",
+      "fase": "J",
+      "prioridade": "P1",
+      "dependencias": [
+        "J02",
+        "H10",
+        "G08",
+        "I04",
+        "F07",
+        "Q08",
+        "O10",
+        "P07",
+        "N07"
+      ],
+      "tarefa": "Validar 30 capítulos integrais com três sementes por cenário",
+      "aceite": "Relatar por semente falhas, repetições, custos e capítulos bloqueados",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "J04",
+      "fase": "J",
+      "prioridade": "P1",
+      "dependencias": [
+        "J03",
+        "F09",
+        "B09",
+        "I05",
+        "L06",
+        "M08",
+        "O09"
+      ],
+      "tarefa": "Ensaiar 100 capítulos com arquivo frio e ramificação",
+      "aceite": "Retomar em outro processo, alterar ramo e conferir nenhum efeito no original",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "J05",
+      "fase": "J",
+      "prioridade": "P1",
+      "dependencias": [
+        "J03"
+      ],
+      "tarefa": "Executar leitura cega de trechos encadeados",
+      "aceite": "Comparar versões sem rótulo por clareza, vontade de continuar, motivação e surpresa justa",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "J06",
+      "fase": "J",
+      "prioridade": "P1",
+      "dependencias": [
+        "J04",
+        "J05",
+        "A04"
+      ],
+      "tarefa": "Homologar 1.000 × 5.000 no modo integral",
+      "aceite": "5 milhões de palavras mínimas, recuperação e auditoria causal por arco",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "J07",
+      "fase": "J",
+      "prioridade": "P1",
+      "dependencias": [
+        "J06"
+      ],
+      "tarefa": "Homologar 1.000 × 10.000 separadamente",
+      "aceite": "10 milhões de palavras mínimas sem queda de coerência aceita no piloto",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "J08",
+      "fase": "J",
+      "prioridade": "P1",
+      "dependencias": [
+        "J06"
+      ],
+      "tarefa": "Homologar 10.000 × 5.000 com reinícios, falhas e exportação",
+      "aceite": "50 milhões de palavras mínimas e consulta aos marcos 1, 10, 100, 1.000 e 9.999",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "J09",
+      "fase": "J",
+      "prioridade": "P1",
+      "dependencias": [
+        "J07",
+        "J08",
+        "A04"
+      ],
+      "tarefa": "Publicar matriz final por requisito e evidência",
+      "aceite": "Relatório por versão, modo e semente com custos, riscos e falhas remanescentes",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "K01",
+      "fase": "K",
+      "prioridade": "P2",
+      "dependencias": [
+        "J05"
+      ],
+      "tarefa": "Calibrar preferências por gênero e estilo com dados revisados",
+      "aceite": "Ganhos confirmados em histórias separadas das de calibração",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "K02",
+      "fase": "K",
+      "prioridade": "P2",
+      "dependencias": [
+        "J04"
+      ],
+      "tarefa": "Adicionar comandos escritos de revisão com gramática restrita",
+      "aceite": "Comando ambíguo gera prévia e nunca altera fatos automaticamente",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "K03",
+      "fase": "K",
+      "prioridade": "P2",
+      "dependencias": [
+        "J05"
+      ],
+      "tarefa": "Comparar novas gramáticas e léxico com ablação",
+      "aceite": "Manter apenas melhorias observáveis sem regressão de estado",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "K04",
+      "fase": "K",
+      "prioridade": "P2",
+      "dependencias": [
+        "K01",
+        "K02",
+        "K03",
+        "J09"
+      ],
+      "tarefa": "Remover duplicações e opções antigas com migração",
+      "aceite": "Cada remoção possui teste, substituto e compatibilidade documentada",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "L01",
+      "fase": "L",
+      "prioridade": "P0",
+      "dependencias": [
+        "A01"
+      ],
+      "tarefa": "Fixar perfil offline CPU e entradas de execução",
+      "aceite": "Gerar por CLI sem rede, GPU, WebGPU, credenciais ou pesos de modelos externos",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "L02",
+      "fase": "L",
+      "prioridade": "P0",
+      "dependencias": [
+        "L01",
+        "A05"
+      ],
+      "tarefa": "Unificar opções e negociar capacidades por ambiente",
+      "aceite": "UI, CLI e Worker informam backend, limites e opções ignoradas, nenhuma perda silenciosa",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "L03",
+      "fase": "L",
+      "prioridade": "P0",
+      "dependencias": [
+        "L01"
+      ],
+      "tarefa": "Medir CPU, RSS, heap, latência, fila, bytes e tempo por etapa",
+      "aceite": "Relatório separa máquina real de referência, custo de estado, prosa, revisão e I/O",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "L04",
+      "fase": "L",
+      "prioridade": "P0",
+      "dependencias": [
+        "L03",
+        "B06"
+      ],
+      "tarefa": "Aplicar orçamento a caches, filas, busca e simulação",
+      "aceite": "RAM sob pressão reduz trabalho opcional ou pausa, nunca perde fatos obrigatórios",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "L05",
+      "fase": "L",
+      "prioridade": "P0",
+      "dependencias": [
+        "L04",
+        "B10"
+      ],
+      "tarefa": "Executar em lotes com Worker, pausa e cancelamento seguro",
+      "aceite": "Interromper enquanto grava e retomar em outro processo sem pular nem repetir um capítulo",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "L06",
+      "fase": "L",
+      "prioridade": "P0",
+      "dependencias": [
+        "L05"
+      ],
+      "tarefa": "Adicionar painel e CLI de diagnóstico por obra",
+      "aceite": "Exibir disco restante, último commit, estimativa por lote, gargalo e retomada segura",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "M01",
+      "fase": "M",
+      "prioridade": "P0",
+      "dependencias": [
+        "A05",
+        "L01"
+      ],
+      "tarefa": "Escolher driver SQLite compatível com Node alvo, implementar interface e migrations",
+      "aceite": "Criar, reabrir e migrar base temporária sem rede ou servidor e documentar suporte mínimo",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "M02",
+      "fase": "M",
+      "prioridade": "P0",
+      "dependencias": [
+        "M01",
+        "D01"
+      ],
+      "tarefa": "Persistir diário e projeções com chaves por obra, ramo, revisão e sequência",
+      "aceite": "Dois ramos com IDs locais iguais permanecem isolados, referência órfã recusada",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "M03",
+      "fase": "M",
+      "prioridade": "P0",
+      "dependencias": [
+        "M02",
+        "B03"
+      ],
+      "tarefa": "Transacionar lote no SQLite incluindo versão dos arquivos externos",
+      "aceite": "Falha em cada etapa deixa manifesto antigo ou novo completo, nunca combinação parcial",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "M04",
+      "fase": "M",
+      "prioridade": "P0",
+      "dependencias": [
+        "M03"
+      ],
+      "tarefa": "Indexar tempo, posse, participantes, causas, agenda, testemunhas e texto",
+      "aceite": "Plano de consulta documentado e busca por ID, sinônimo e prazo aferida separadamente",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "M05",
+      "fase": "M",
+      "prioridade": "P0",
+      "dependencias": [
+        "M04",
+        "B07"
+      ],
+      "tarefa": "Dividir memória de trabalho, ativa, histórica e permanente",
+      "aceite": "Expulsar cache inteiro e repetir consulta obrigatória com mesma resposta e fonte",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "M06",
+      "fase": "M",
+      "prioridade": "P0",
+      "dependencias": [
+        "M05",
+        "B08"
+      ],
+      "tarefa": "Gerar snapshots incrementais, compactar e reconstruir projeções",
+      "aceite": "Comparar replay integral, snapshot mais deltas e restauração de backup sem apagar eventos",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "M07",
+      "fase": "M",
+      "prioridade": "P0",
+      "dependencias": [
+        "M04"
+      ],
+      "tarefa": "Criar prova mínima de 1 milhão de eventos e 100 mil capítulos lógicos",
+      "aceite": "Reabrir banco e recuperar cadeia 100000 → 97001 → 121 → 5 e dívida aberta no 5",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "M08",
+      "fase": "M",
+      "prioridade": "P0",
+      "dependencias": [
+        "M06",
+        "M07"
+      ],
+      "tarefa": "Medir com eventos completos, índices, anotações e ramos",
+      "aceite": "Não reutilizar números de linhas mínimas, mostrar bytes marginais e curva por janela",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "M09",
+      "fase": "M",
+      "prioridade": "P0",
+      "dependencias": [
+        "M06",
+        "B10"
+      ],
+      "tarefa": "Manter adaptadores do navegador e intercâmbio desktop",
+      "aceite": "Testar round-trip de pacote de obra e falhas de cota e versão em cada backend suportado",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "N01",
+      "fase": "N",
+      "prioridade": "P0",
+      "dependencias": [
+        "D03"
+      ],
+      "tarefa": "Tipar vínculos de origem, gatilho, motivo, intenção, meio, obstáculo, resultado e efeito",
+      "aceite": "Admitir múltiplas causas e ausência de prova sem fabricar raiz única",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "N02",
+      "fase": "N",
+      "prioridade": "P0",
+      "dependencias": [
+        "N01",
+        "E01"
+      ],
+      "tarefa": "Registrar escolha e alternativas recusadas com utilidade e evidência",
+      "aceite": "Explicação retrospectiva usa valores da época, sem conhecimento adquirido depois",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "N03",
+      "fase": "N",
+      "prioridade": "P0",
+      "dependencias": [
+        "N01",
+        "M04"
+      ],
+      "tarefa": "Implementar consultas de ancestrais, descendentes e dependências",
+      "aceite": "Consultar por evento ou pessoa com paginação e proteção contra ciclo, retornar caminhos até a fonte",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "N04",
+      "fase": "N",
+      "prioridade": "P0",
+      "dependencias": [
+        "N03",
+        "E02"
+      ],
+      "tarefa": "Responder quem sabia, acreditava, testemunhou, contou ou ocultou um fato",
+      "aceite": "Pergunta no passado distingue verdade, crença falsa, relato e desconhecimento",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "N05",
+      "fase": "N",
+      "prioridade": "P0",
+      "dependencias": [
+        "N03",
+        "D06"
+      ],
+      "tarefa": "Gerenciar obrigações futuras e disparadores por condição",
+      "aceite": "Promessa do capítulo 3 continua exigível no 100000 e seu pagamento não dispara duas vezes",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "N06",
+      "fase": "N",
+      "prioridade": "P0",
+      "dependencias": [
+        "N04",
+        "N05",
+        "N02"
+      ],
+      "tarefa": "Oferecer inspetor por cena, personagem, objeto, relação e arco",
+      "aceite": "UI e CLI mostram origem, motivação, desfecho, efeitos e pendências, com visão de autor e de personagem",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "N07",
+      "fase": "N",
+      "prioridade": "P0",
+      "dependencias": [
+        "N06",
+        "D09"
+      ],
+      "tarefa": "Explicar efeitos de desfazer ou substituir um acontecimento",
+      "aceite": "Prévia de impacto lista dependentes e incertezas, cancelamento não modifica ramo",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "O01",
+      "fase": "O",
+      "prioridade": "P1",
+      "dependencias": [
+        "D02",
+        "E01"
+      ],
+      "tarefa": "Formalizar ficha individual, valores, metas, memória, capacidades e conflitos",
+      "aceite": "Duas instâncias com mesma classe têm estados independentes e serializáveis",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "O02",
+      "fase": "O",
+      "prioridade": "P1",
+      "dependencias": [
+        "O01",
+        "N02"
+      ],
+      "tarefa": "Aplicar BDI e utilidade somente a alternativas factíveis",
+      "aceite": "Mentira, negociação, recusa, espera e confronto explicam requisitos, ganho, risco e preço",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "O03",
+      "fase": "O",
+      "prioridade": "P1",
+      "dependencias": [
+        "O02",
+        "F02"
+      ],
+      "tarefa": "Integrar busca limitada por objetivos, decomposição hierárquica e vínculos de intenção",
+      "aceite": "Cada passo do plano pode ser executado pelos operadores reais, bloqueio provoca reparo",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "O04",
+      "fase": "O",
+      "prioridade": "P1",
+      "dependencias": [
+        "O03",
+        "L03"
+      ],
+      "tarefa": "Simular futuros alternativos em estados isolados",
+      "aceite": "Três opções comparáveis, simulação rejeitada não muda fatos, segredos ou sorteios de produção",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "O05",
+      "fase": "O",
+      "prioridade": "P1",
+      "dependencias": [
+        "O01",
+        "M05"
+      ],
+      "tarefa": "Implementar seis níveis de detalhe configuráveis por relevância e urgência",
+      "aceite": "Subir e descer de nível preserva idade, localização, agenda, efeitos e obrigações",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "O06",
+      "fase": "O",
+      "prioridade": "P1",
+      "dependencias": [
+        "O05",
+        "D06"
+      ],
+      "tarefa": "Simular tempo fora de cena por fila e atualização sob demanda",
+      "aceite": "Encontro após 500 capítulos respeita eventos, recursos e tempo mínimo de viagem",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "O07",
+      "fase": "O",
+      "prioridade": "P1",
+      "dependencias": [
+        "O06",
+        "F04"
+      ],
+      "tarefa": "Dar metas e informação próprias a grupos, facções e instituições",
+      "aceite": "Membro não herda todo segredo da facção, mudança de liderança altera decisões futuras",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "O08",
+      "fase": "O",
+      "prioridade": "P1",
+      "dependencias": [
+        "O04",
+        "O07",
+        "G03"
+      ],
+      "tarefa": "Modelar experiência, medo, confiança e autocontrole na escolha",
+      "aceite": "Traição evitada por um agente experiente altera estratégia, sem garantir onisciência",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "O09",
+      "fase": "O",
+      "prioridade": "P1",
+      "dependencias": [
+        "O06",
+        "L04"
+      ],
+      "tarefa": "Estressar 20 mil personagens e medir erro de aproximação",
+      "aceite": "Comparar amostra detalhada com seletiva, zero violação de invariantes e custo por nível publicado",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "O10",
+      "fase": "O",
+      "prioridade": "P1",
+      "dependencias": [
+        "O08",
+        "F08"
+      ],
+      "tarefa": "Demonstrar emergência a partir de interesses, recursos e regras gerais",
+      "aceite": "Dois cenários sem roteiro específico geram soluções explicáveis e consequências distintas",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "P01",
+      "fase": "P",
+      "prioridade": "P0",
+      "dependencias": [
+        "C01"
+      ],
+      "tarefa": "Publicar modelos de JSON de universo, premissa, sobreposição e edição",
+      "aceite": "Incluir esquema, exemplos válidos e inválidos e instrução copiável para Claude ou ChatGPT",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "P02",
+      "fase": "P",
+      "prioridade": "P1",
+      "dependencias": [
+        "P01",
+        "C04"
+      ],
+      "tarefa": "Testar reencarnação, transmigração, troca e retorno de corpo",
+      "aceite": "Corpo criança não herda maturidade física, identidade não duplica e transferência é explícita",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "P03",
+      "fase": "P",
+      "prioridade": "P1",
+      "dependencias": [
+        "P02",
+        "C05"
+      ],
+      "tarefa": "Testar viagem de ida e volta entre mundos com relógios e leis diferentes",
+      "aceite": "Rastrear item, habilidade incompatível, custo, tempo local e efeito de retorno",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "P04",
+      "fase": "P",
+      "prioridade": "P1",
+      "dependencias": [
+        "C03"
+      ],
+      "tarefa": "Criar perfil editorial local separado de leis, valores e reputação",
+      "aceite": "Configurar violência, terror, linguagem, romance adulto, elipse e intensidade sem impor punição moral automática",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "P05",
+      "fase": "P",
+      "prioridade": "P1",
+      "dependencias": [
+        "P04",
+        "E02"
+      ],
+      "tarefa": "Validar limites editoriais e acesso por identidade, idade física e linha temporal",
+      "aceite": "Conteúdo íntimo adulto exige adultos inequívocos e consentimento, dados incertos acionam tratamento seguro",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "P06",
+      "fase": "P",
+      "prioridade": "P1",
+      "dependencias": [
+        "P03",
+        "P05",
+        "E07"
+      ],
+      "tarefa": "Testar ramo divergente e atualização da confiança nas previsões",
+      "aceite": "Sobrevivência altera funeral e alianças, fonte original e lembrança do protagonista preservadas",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "P07",
+      "fase": "P",
+      "prioridade": "P1",
+      "dependencias": [
+        "P06",
+        "I02"
+      ],
+      "tarefa": "Gerar pacotes de autoria e edição independentes de fornecedor",
+      "aceite": "Executar sem IA, exportar só trechos autorizados e reimportar por versão sem enviar nada automaticamente",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "Q01",
+      "fase": "Q",
+      "prioridade": "P1",
+      "dependencias": [
+        "H01"
+      ],
+      "tarefa": "Montar suíte de pares mínimos em português escrito",
+      "aceite": "Dez variantes de matar separam intenção, negação, relato, sonho, hipótese e resultado",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "Q02",
+      "fase": "Q",
+      "prioridade": "P1",
+      "dependencias": [
+        "H04",
+        "Q01"
+      ],
+      "tarefa": "Resolver semântica de transferência, posse, direção e referência ambígua",
+      "aceite": "Entregar e receber equivalentes atualizam uma vez, nome ambíguo impede confirmação",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "Q03",
+      "fase": "Q",
+      "prioridade": "P1",
+      "dependencias": [
+        "H05",
+        "E06"
+      ],
+      "tarefa": "Modelar compromisso, pergunta, mentira, silêncio e pressuposição",
+      "aceite": "Ouvir mentira não torna fato verdadeiro e suspeita não vira conhecimento",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "Q04",
+      "fase": "Q",
+      "prioridade": "P1",
+      "dependencias": [
+        "G02",
+        "O01"
+      ],
+      "tarefa": "Unir reação, emoção, humor, estado persistente e traço duradouro",
+      "aceite": "Reativar luto por gatilho específico, testar decaimento no tempo ficcional e mascaramento social",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "Q05",
+      "fase": "Q",
+      "prioridade": "P1",
+      "dependencias": [
+        "G08",
+        "Q04"
+      ],
+      "tarefa": "Medir ritmo, revelação, custo e interesse por janelas e gênero",
+      "aceite": "Cena tranquila altera expectativa ou relação, estagnação detectada sem forçar luta",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "Q06",
+      "fase": "Q",
+      "prioridade": "P1",
+      "dependencias": [
+        "H09",
+        "Q05"
+      ],
+      "tarefa": "Construir perfis de 5 mil e 10 mil com orçamento adaptativo",
+      "aceite": "Expansão tem função causal ou afetiva, falha de piso após revisão bloqueia publicação",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "Q07",
+      "fase": "Q",
+      "prioridade": "P1",
+      "dependencias": [
+        "Q02",
+        "Q03",
+        "H10",
+        "I03"
+      ],
+      "tarefa": "Verificar alinhamento semântico pós-edição e ambiguidades",
+      "aceite": "Mutação de número, objeto, locutor, morte ou segredo exige resolução, paráfrase íntegra passa",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "Q08",
+      "fase": "Q",
+      "prioridade": "P1",
+      "dependencias": [
+        "Q06",
+        "Q07"
+      ],
+      "tarefa": "Distribuir testes entre histórias inéditas, piloto, dois protagonistas e gêneros",
+      "aceite": "Cenário sem magia nem combate não herda portal, técnica ou título residual do piloto",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "R01",
+      "fase": "R",
+      "prioridade": "P0",
+      "dependencias": [
+        "L03",
+        "M01"
+      ],
+      "tarefa": "Separar benchmarks de armazenamento, simulação, realização e revisão",
+      "aceite": "Cada execução indica quantos capítulos foram planejados, simulados, escritos, verificados, arquivados e reabertos",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "R02",
+      "fase": "R",
+      "prioridade": "P1",
+      "dependencias": [
+        "R01",
+        "M08",
+        "O09"
+      ],
+      "tarefa": "Testar 100 mil passos completos de estado com informações remotas",
+      "aceite": "Incluir agenda, agentes, emoções, leitor e causas, distinguir de 100 mil textos",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "R03",
+      "fase": "R",
+      "prioridade": "P1",
+      "dependencias": [
+        "J08",
+        "R02"
+      ],
+      "tarefa": "Projetar custo dos 100 mil integrais por janelas e preparar runner retomável",
+      "aceite": "Exibir espaço disponível, custo marginal, filas, pontos de pausa e limites antes do ensaio",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "R04",
+      "fase": "R",
+      "prioridade": "P1",
+      "dependencias": [
+        "R03"
+      ],
+      "tarefa": "Homologar perfil extremo progressivamente em 50 mil e 100 mil × 5 mil",
+      "aceite": "250 e 500 milhões de palavras de corpo, todos os capítulos íntegros, amostras e pendências auditadas",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "R05",
+      "fase": "R",
+      "prioridade": "P1",
+      "dependencias": [
+        "R03",
+        "J07"
+      ],
+      "tarefa": "Configurar teto exploratório de 100 mil × 10 mil e estimar recursos",
+      "aceite": "Distinguir orçamento teórico de um bilhão de palavras de execução real, não exigir para o perfil principal",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "R06",
+      "fase": "R",
+      "prioridade": "P1",
+      "dependencias": [
+        "J09",
+        "R04",
+        "R05"
+      ],
+      "tarefa": "Publicar relatório separado de escala extrema com limitações e retomada",
+      "aceite": "Só rotular 100 mil integrais com manifesto completo, indexação, consultas remotas e provas de restauração",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "S01",
+      "fase": "S",
+      "prioridade": "P2",
+      "dependencias": [
+        "A04",
+        "O04"
+      ],
+      "tarefa": "Comparar técnicas opcionais por benefício e custo em CPU",
+      "aceite": "Tabela de aplicabilidade, A/B com mesmos limites e decisão fundamentada para cada família",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "S02",
+      "fase": "S",
+      "prioridade": "P2",
+      "dependencias": [
+        "K04",
+        "S01"
+      ],
+      "tarefa": "Reconciliar interfaces, documentação, testes e compatibilidade",
+      "aceite": "Instalação limpa, exemplo offline, manual do autor e do desenvolvedor e matriz de regressões",
+      "estado": "pendente",
+      "evidencias": []
+    },
+    {
+      "id": "S03",
+      "fase": "S",
+      "prioridade": "P2",
+      "dependencias": [
+        "S02",
+        "R06"
+      ],
+      "tarefa": "Encerrar programa completo de trabalho",
+      "aceite": "Todo ID, dependência e evidência reconciliados, marcos parciais publicados separadamente e nenhuma aprovação simulada",
+      "estado": "pendente",
+      "evidencias": []
+    }
+  ],
+  "ondas": [
+    [
+      "A01"
+    ],
+    [
+      "A02",
+      "A03",
+      "A05",
+      "B01",
+      "B02",
+      "L01"
+    ],
+    [
+      "A04",
+      "A06",
+      "B03",
+      "C01",
+      "D01",
+      "J01",
+      "L02",
+      "L03",
+      "M01"
+    ],
+    [
+      "C02",
+      "D02",
+      "M02",
+      "P01",
+      "R01"
+    ],
+    [
+      "C03",
+      "D03",
+      "E01",
+      "M03"
+    ],
+    [
+      "B04",
+      "C04",
+      "C06",
+      "D04",
+      "D05",
+      "E02",
+      "M04",
+      "N01",
+      "O01",
+      "P04"
+    ],
+    [
+      "B05",
+      "B06",
+      "B10",
+      "C05",
+      "C07",
+      "D06",
+      "H01",
+      "M07",
+      "N02",
+      "N03",
+      "P02",
+      "P05"
+    ],
+    [
+      "B07",
+      "C08",
+      "D07",
+      "H02",
+      "L04",
+      "N04",
+      "N05",
+      "O02",
+      "P03",
+      "Q01"
+    ],
+    [
+      "B08",
+      "E03",
+      "H03",
+      "H04",
+      "I01",
+      "L05",
+      "M05",
+      "N06"
+    ],
+    [
+      "B09",
+      "D08",
+      "E04",
+      "I02",
+      "L06",
+      "M06",
+      "O05",
+      "Q02"
+    ],
+    [
+      "D09",
+      "E05",
+      "F01",
+      "M08",
+      "M09",
+      "O06"
+    ],
+    [
+      "E06",
+      "F02",
+      "N07",
+      "O09"
+    ],
+    [
+      "E07",
+      "F03",
+      "G01",
+      "H05",
+      "H07",
+      "O03",
+      "R02"
+    ],
+    [
+      "F04",
+      "F05",
+      "G02",
+      "G04",
+      "J02",
+      "O04",
+      "P06",
+      "Q03"
+    ],
+    [
+      "F06",
+      "G05",
+      "O07",
+      "P07",
+      "Q04",
+      "S01"
+    ],
+    [
+      "F07",
+      "F08",
+      "G03"
+    ],
+    [
+      "F09",
+      "G06",
+      "H06",
+      "O08"
+    ],
+    [
+      "G07",
+      "H08",
+      "O10"
+    ],
+    [
+      "G08",
+      "H09"
+    ],
+    [
+      "H10",
+      "Q05"
+    ],
+    [
+      "I03",
+      "Q06"
+    ],
+    [
+      "I04",
+      "Q07"
+    ],
+    [
+      "I05",
+      "Q08"
+    ],
+    [
+      "J03"
+    ],
+    [
+      "J04",
+      "J05"
+    ],
+    [
+      "J06",
+      "K01",
+      "K02",
+      "K03"
+    ],
+    [
+      "J07",
+      "J08"
+    ],
+    [
+      "J09",
+      "R03"
+    ],
+    [
+      "K04",
+      "R04",
+      "R05"
+    ],
+    [
+      "R06",
+      "S02"
+    ],
+    [
+      "S03"
+    ]
+  ],
+  "terminal": "S03"
+}

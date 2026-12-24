@@ -3616,6 +3616,17 @@
   ]
  },
  {
+  "requisito": "REQ-SEC-155",
+  "titulo": "PROGRAMA MN: MOTOR PROCEDURAL LOCAL",
+  "tarefas": [
+   "MN-S03"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
   "requisito": "REQ-BUG-001",
   "titulo": "Personagem morto tenta se mover",
   "tarefas": [
@@ -5005,5 +5016,594 @@
     "data": "2026-12-14"
    }
   ]
+ },
+ {
+  "requisito": "REQ-MN-A",
+  "titulo": "Linha de base e integração (P0)",
+  "tarefas": [
+   "MN-A01",
+   "MN-A02",
+   "MN-A03",
+   "MN-A04",
+   "MN-A05",
+   "MN-A06",
+   "MN-A00"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-mn.test.js › o grafo MN corresponde às tabelas do prompt",
+    "data": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-MN-B",
+  "titulo": "Persistência recuperável (P0)",
+  "tarefas": [
+   "MN-B01",
+   "MN-B02",
+   "MN-B03",
+   "MN-B04",
+   "MN-B05",
+   "MN-B06",
+   "MN-B07",
+   "MN-B08",
+   "MN-B09",
+   "MN-B10"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-C",
+  "titulo": "Universo e premissa externos (P0)",
+  "tarefas": [
+   "MN-C01",
+   "MN-C02",
+   "MN-C03",
+   "MN-C04",
+   "MN-C05",
+   "MN-C06",
+   "MN-C07",
+   "MN-C08"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-D",
+  "titulo": "Estado e causalidade (P0)",
+  "tarefas": [
+   "MN-D01",
+   "MN-D02",
+   "MN-D03",
+   "MN-D04",
+   "MN-D05",
+   "MN-D06",
+   "MN-D07",
+   "MN-D08",
+   "MN-D09",
+   "MN-D10"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-E",
+  "titulo": "Memória individual e informação (P0)",
+  "tarefas": [
+   "MN-E01",
+   "MN-E02",
+   "MN-E03",
+   "MN-E04",
+   "MN-E05",
+   "MN-E06",
+   "MN-E07"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-F",
+  "titulo": "Planejamento e personagens (P1)",
+  "tarefas": [
+   "MN-F01",
+   "MN-F02",
+   "MN-F03",
+   "MN-F04",
+   "MN-F05",
+   "MN-F06",
+   "MN-F07",
+   "MN-F08",
+   "MN-F09"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-G",
+  "titulo": "Tensão, emoção e interesse (P1)",
+  "tarefas": [
+   "MN-G01",
+   "MN-G02",
+   "MN-G03",
+   "MN-G04",
+   "MN-G05",
+   "MN-G06",
+   "MN-G07",
+   "MN-G08",
+   "MN-G09"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-H",
+  "titulo": "Linguagem escrita e montagem (P1)",
+  "tarefas": [
+   "MN-H01",
+   "MN-H02",
+   "MN-H03",
+   "MN-H04",
+   "MN-H05",
+   "MN-H06",
+   "MN-H07",
+   "MN-H08",
+   "MN-H09",
+   "MN-H10",
+   "MN-H11"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-I",
+  "titulo": "Revisão por IA externa (P1)",
+  "tarefas": [
+   "MN-I01",
+   "MN-I02",
+   "MN-I03",
+   "MN-I04",
+   "MN-I05"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-J",
+  "titulo": "Provas de entrega (P1)",
+  "tarefas": [
+   "MN-J01",
+   "MN-J02",
+   "MN-J03",
+   "MN-J04",
+   "MN-J05",
+   "MN-J06",
+   "MN-J07",
+   "MN-J08",
+   "MN-J09"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-K",
+  "titulo": "Melhorias opcionais após estabilização (P2)",
+  "tarefas": [
+   "MN-K01",
+   "MN-K02",
+   "MN-K03",
+   "MN-K04"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-L",
+  "titulo": "Execução local e orçamento de recursos (P0)",
+  "tarefas": [
+   "MN-L01",
+   "MN-L02",
+   "MN-L03",
+   "MN-L04",
+   "MN-L05",
+   "MN-L06",
+   "MN-L07",
+   "MN-L08"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-M",
+  "titulo": "Banco local e memória de grande escala (P0)",
+  "tarefas": [
+   "MN-M01",
+   "MN-M02",
+   "MN-M03",
+   "MN-M04",
+   "MN-M05",
+   "MN-M06",
+   "MN-M07",
+   "MN-M08",
+   "MN-M09"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-N",
+  "titulo": "Explicação causal e história individual (P0)",
+  "tarefas": [
+   "MN-N01",
+   "MN-N02",
+   "MN-N03",
+   "MN-N04",
+   "MN-N05",
+   "MN-N06",
+   "MN-N07",
+   "MN-N08"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-O",
+  "titulo": "Agentes, simulação seletiva e futuros (P1)",
+  "tarefas": [
+   "MN-O01",
+   "MN-O02",
+   "MN-O03",
+   "MN-O04",
+   "MN-O05",
+   "MN-O06",
+   "MN-O07",
+   "MN-O08",
+   "MN-O09",
+   "MN-O10"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-P",
+  "titulo": "Autoria, universos e política editorial (P1)",
+  "tarefas": [
+   "MN-P01",
+   "MN-P02",
+   "MN-P03",
+   "MN-P04",
+   "MN-P05",
+   "MN-P06",
+   "MN-P07",
+   "MN-P08"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-Q",
+  "titulo": "Prosa, linguagem e interesse mensurável (P1)",
+  "tarefas": [
+   "MN-Q01",
+   "MN-Q02",
+   "MN-Q03",
+   "MN-Q04",
+   "MN-Q05",
+   "MN-Q06",
+   "MN-Q07",
+   "MN-Q08"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-R",
+  "titulo": "Escala extrema e entrega verificável (P1)",
+  "tarefas": [
+   "MN-R01",
+   "MN-R02",
+   "MN-R03",
+   "MN-R04",
+   "MN-R05",
+   "MN-R06"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-S",
+  "titulo": "Experimentos de baixo custo e encerramento (P2)",
+  "tarefas": [
+   "MN-S01",
+   "MN-S02",
+   "MN-S03"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-CR-01",
+  "titulo": "Nenhuma perda silenciosa",
+  "tarefas": [
+   "MN-B01",
+   "MN-B02",
+   "MN-B04",
+   "MN-M03"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-CR-02",
+  "titulo": "Nenhuma duplicação de efeito",
+  "tarefas": [
+   "MN-B05",
+   "MN-D06",
+   "MN-N05"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-CR-03",
+  "titulo": "Restauração em processo limpo",
+  "tarefas": [
+   "MN-B08",
+   "MN-L05"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-CR-04",
+  "titulo": "Estado e texto esperados pela versão",
+  "tarefas": [
+   "MN-A01",
+   "MN-D08"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-CR-05",
+  "titulo": "Isolamento de obras e ramos",
+  "tarefas": [
+   "MN-M02",
+   "MN-E04"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-CR-06",
+  "titulo": "Nenhum capítulo publicado abaixo do piso",
+  "tarefas": [
+   "MN-H09",
+   "MN-H11",
+   "MN-Q06"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-CR-07",
+  "titulo": "Nenhuma violação conhecida de invariantes",
+  "tarefas": [
+   "MN-J01",
+   "MN-D07"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-MN-CR-08",
+  "titulo": "Nenhuma falsa confirmação nos gabaritos",
+  "tarefas": [
+   "MN-C06",
+   "MN-J01",
+   "MN-Q07"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
  }
 ]

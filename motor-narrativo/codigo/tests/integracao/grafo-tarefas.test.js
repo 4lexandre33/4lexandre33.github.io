@@ -28,10 +28,11 @@ describe('grafo de tarefas', () => {
     // toda tarefa concluída tem pelo menos uma evidência, e toda macrotarefa concluída cita os testes obrigatórios
     for (const t of G.tarefas.filter(feita)) { expect((t.evidencias || []).length, t.id).toBeGreaterThan(0); for (const o of t.testesObrigatorios || []) { const nome = o.split(' › ')[1].trim(); expect(t.evidencias.some((e) => (e.ref.split(' › ')[1] || '').trim().startsWith(nome)) || TESTES.includes(`it('${nome}`) || TESTES.includes(`'${nome} `) || OUTRO_NOME.some((x) => x.tarefa === t.id && x.obrigatorio === o && x.cumpridoPor.length > 0), `${t.id}: ${o}`).toBe(true); } } // o teste obrigatório existe, ou está registrado como cumprido por um teste com outro nome
     // todo requisito obrigatório está satisfeito, exceto os que dependem só da própria verificação final (P17-B/C/D)
-    const pend = req.filter((r) => r.obrigatorio && !r.tarefas.every((id) => feita(porId.get(id)) || P17.has(id)));
+    const MN = (id) => porId.get(id)?.programa === 'MN'; // programa MN (2026-12-24) tem critérios próprios: tests/integracao/grafo-mn.test.js
+    const pend = req.filter((r) => r.obrigatorio && !r.tarefas.some(MN) && !r.tarefas.every((id) => feita(porId.get(id)) || P17.has(id)));
     expect(pend.map((r) => r.id)).toEqual([]);
     // quando o grafo estiver completo, verificar-conclusao diz concluído (senão, lista só P17)
-    const abertas = G.tarefas.filter((t) => !feita(t)).map((t) => t.id); expect(abertas.every((id) => P17.has(id))).toBe(true);
+    const abertas = G.tarefas.filter((t) => !feita(t) && t.programa !== 'MN').map((t) => t.id); expect(abertas.every((id) => P17.has(id))).toBe(true);
   });
   it('pendências finais corrigidas ou registradas', () => {
     for (const arq of ['docs/desenvolvimento/BLOQUEIOS.md', 'docs/desenvolvimento/LIMITACOES_CONHECIDAS.md']) {
