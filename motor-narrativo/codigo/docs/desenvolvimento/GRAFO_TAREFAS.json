@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-24T07:30:17.524Z",
+ "gerado": "2026-12-24T08:30:32.501Z",
  "estados": [
   "pendente",
   "pronta",
@@ -3490,8 +3490,19 @@
    "estimativaComplexidade": 14
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/morfologia.test.js › concordância e regência estruturais (não por regex)",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/morfologia.test.js › desambiguação de sentidos com identificadores",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P09-C",
    "fase": "P09",
    "titulo": "Morfologia, léxico e desambiguação",
@@ -3534,8 +3545,19 @@
    "estimativaComplexidade": 6
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/estatistica.test.js › n-gramas com Kneser-Ney para escolher realizações",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/estatistica.test.js › gramática ponderada (PCFG) para escolher estruturas",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P09-D",
    "fase": "P09",
    "titulo": "Modelos estatísticos não neurais",
@@ -3622,8 +3644,19 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/estilo.test.js › perfis de estilo por gênero com parâmetros",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/estilo.test.js › estilo como preferência, não cota",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P09-F",
    "fase": "P09",
    "titulo": "Estilo literário configurável",
@@ -15656,8 +15689,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/morfologia.test.js › concordância e regência estruturais (não por regex)",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P09-C-01",
    "fase": "P09",
    "titulo": "concordância e regência estruturais (não por regex)",
@@ -15694,8 +15733,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/morfologia.test.js › desambiguação de sentidos com identificadores",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P09-C-02",
    "fase": "P09",
    "titulo": "desambiguação de sentidos com identificadores",
@@ -15732,8 +15777,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/estatistica.test.js › n-gramas com Kneser-Ney para escolher realizações",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P09-D-01",
    "fase": "P09",
    "titulo": "n-gramas com Kneser-Ney para escolher realizações",
@@ -15767,8 +15818,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/estatistica.test.js › gramática ponderada (PCFG) para escolher estruturas",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P09-D-02",
    "fase": "P09",
    "titulo": "gramática ponderada (PCFG) para escolher estruturas",
@@ -15847,8 +15904,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/estilo.test.js › perfis de estilo por gênero com parâmetros",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P09-F-01",
    "fase": "P09",
    "titulo": "perfis de estilo por gênero com parâmetros",
@@ -15881,8 +15944,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/estilo.test.js › estilo como preferência, não cota",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P09-F-02",
    "fase": "P09",
    "titulo": "estilo como preferência, não cota",

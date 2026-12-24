@@ -112,6 +112,7 @@
     "palavras": "4449362"
    },
    "usadaPor": [
+    "engine/src/ngramas-kn.js",
     "engine/src/semantica.js",
     "tools/build-site.mjs",
     "tools/construir-ngramas.mjs",

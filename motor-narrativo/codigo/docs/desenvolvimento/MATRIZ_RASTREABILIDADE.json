@@ -2002,9 +2002,20 @@
    "P09-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/linguistica/morfologia.test.js › concordância e regência estruturais (não por regex)",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/linguistica/morfologia.test.js › desambiguação de sentidos com identificadores",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-083",
@@ -2035,9 +2046,20 @@
    "P09-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/linguistica/morfologia.test.js › concordância e regência estruturais (não por regex)",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/linguistica/morfologia.test.js › desambiguação de sentidos com identificadores",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-085",
@@ -2046,9 +2068,20 @@
    "P09-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/linguistica/morfologia.test.js › concordância e regência estruturais (não por regex)",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/linguistica/morfologia.test.js › desambiguação de sentidos com identificadores",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-086",
@@ -2057,9 +2090,20 @@
    "P09-D"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/linguistica/estatistica.test.js › n-gramas com Kneser-Ney para escolher realizações",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/linguistica/estatistica.test.js › gramática ponderada (PCFG) para escolher estruturas",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-087",
@@ -2085,9 +2129,20 @@
    "P09-F"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/linguistica/estilo.test.js › perfis de estilo por gênero com parâmetros",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/linguistica/estilo.test.js › estilo como preferência, não cota",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-089",

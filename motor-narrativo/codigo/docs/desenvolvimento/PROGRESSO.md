@@ -2,6 +2,62 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 142 · 2026-12-24 · v5.42.0 · P09-C (árvore e sentidos), P09-D (Kneser-Ney e PCFG) e P09-F (perfis de estilo)
+
+### Blocos fechados
+
+P09-C, P09-D e P09-F, com as subtarefas desta rodada. **Grafo:** 381/417 tarefas, 186/206 requisitos (90,3%).
+
+### P09-C-01 · concordância e regência estruturais
+
+- **`engine/src/arvore.js`:** `realizarOracao` monta a frase pela árvore.
+- **Corpus de 13 casos difíceis:**
+  - coordenação mista ("Shoko e Gojo ficaram cansados");
+  - coletivo ("A turma chegou");
+  - "a gente" com o gênero real ("A gente ficou cansada");
+  - sujeito posposto ("Chegaram as cartas antigas");
+  - plurais em -ão e -el;
+  - crase no plural ("obedeceu às ordens do mestre");
+  - "num barco";
+  - feminino irregular ("espanhola", "boa") e adjetivo invariável ("maior").
+- **Propriedade estrutural:** mudar só o gênero e o número do núcleo muda determinante, adjetivos, predicativo e verbo juntos. O mesmo objeto recebe a preposição de cada verbo (do, ao, no, sem preposição).
+
+### P09-C-02 · desambiguação de sentidos com identificadores
+
+- **`engine/src/sentidos.js`:** cobre banco, manga, pena e vela, com ids estáveis, pistas, sentido padrão e um sentido por discurso.
+
+### P09-D-01 · n-gramas com Kneser-Ney modificado
+
+- **`engine/src/ngramas-kn.js`:** ordem configurável, com três descontos por ordem.
+- **Corpus de validação gerado com sementes separadas** (treino de 12 capítulos, validação de 6):
+
+| modelo | perplexidade |
+|---|---:|
+| atual (KN, trigrama, D = 0,75) | 12,90 |
+| KN modificado, ordem 3 | 12,93 |
+| KN modificado, ordem 4 (padrão) | 11,39 |
+| KN modificado, ordem 5 | 11,11 |
+
+- **Contagens humanas (UD + Machado, só trigramas):** o KN modificado de ordem 3 dá 771,1 e o atual dá 775,5.
+- **Leitura honesta:** na mesma ordem, os dois empatam; o ganho vem da ordem 4 com descontos estimados. O corpus de validação é texto gerado, porque não há prosa humana inteira no repositório, só contagens.
+
+### P09-D-02 · gramática ponderada (PCFG)
+
+- **`engine/src/pcfg.js`:** as regras só chegam a lugares, e uma regra com palavra solta é recusada.
+- **Escolha:** pela mais provável ou por sorteio proporcional (em 2.000 sorteios, a ordem direta saiu de 4 a 9 vezes mais que a inversa, para uma razão esperada de 6). O frame sem derivação devolve null.
+- **`estimarPCFG`:** estima as probabilidades de um banco de árvores, com suavização de Laplace.
+
+### P09-F-01 e P09-F-02 · perfis de estilo; preferência, não cota
+
+- **`engine/src/perfis-estilo.js`:** quatro perfis com parâmetros. Em 400 frases, aventura e contemplativo diferem como pedido: frase 1,6 vez ou mais longa no contemplativo, diálogo 2 vezes ou mais na aventura, descrição 2 vezes ou mais no contemplativo.
+- **`preencherPorPreferencia`:** nunca usa candidato sem função para cumprir proporção, e registra a preferência não atendida.
+
+### Comum
+
+- **Limite:** nada disso entra na geração ainda. O texto continua com o modelo e as regras atuais até haver A/B.
+- **Texto:** idêntico (hashes 7e9a7f316c27, 6e65cb8ef11e; piloto cdfc5529).
+- **Suíte:** 630 passaram, mais 1 falha esperada.
+
 ## Incremento 141 · 2026-12-24 · v5.41.0 · P18-K completo (K-03, K-07, K-08), P14-C-01 (parâmetros congeláveis) e P16-G-01 (10 viagens)
 
 ### P18-K-03 · viradas por condição e clímax pela escolha do protagonista

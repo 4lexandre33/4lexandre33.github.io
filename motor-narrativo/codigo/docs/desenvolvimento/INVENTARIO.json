@@ -1,14 +1,15 @@
 {
- "gerado": "2026-12-24T07:26:27.597Z",
+ "gerado": "2026-12-24T08:26:15.191Z",
  "totais": {
-  "modulos": 144,
-  "linhas": 28054,
-  "kb": 2598,
+  "modulos": 149,
+  "linhas": 28314,
+  "kb": 2618,
   "obraKB": 303.9,
   "naGeracao": 80,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
+   "arvore.js",
    "avaliacao-humana.js",
    "biblioteca.js",
    "camadas.js",
@@ -54,8 +55,11 @@
    "memoria-contratos.js",
    "memoria-leitor.js",
    "mente-motivacional.js",
+   "ngramas-kn.js",
    "observabilidade.js",
    "operadores-criativos.js",
+   "pcfg.js",
+   "perfis-estilo.js",
    "perfis-piloto.js",
    "personagens.js",
    "planejador.js",
@@ -67,6 +71,7 @@
    "replanejamento.js",
    "segmentar.js",
    "sentido.js",
+   "sentidos.js",
    "subtexto.js",
    "sugestoes.js",
    "taxonomia3.js",
@@ -229,6 +234,21 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — v4.2 · Armazenamento hierárquico (P02-A/P02-B, seção 24).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "arvore.js": {
+   "linhas": 57,
+   "kb": 4.2,
+   "exportacoes": 5,
+   "imports": [
+    "morfologia.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.42 · P09-C-01: concordância e regência pela árvore (não por regex).",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -1329,8 +1349,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 848,
-   "kb": 52.3,
+   "linhas": 853,
+   "kb": 52.8,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1488,7 +1508,12 @@
     "canone.js",
     "escala-semantica.js",
     "dramaturgia.js",
-    "centering.js"
+    "centering.js",
+    "arvore.js",
+    "sentidos.js",
+    "ngramas-kn.js",
+    "pcfg.js",
+    "perfis-estilo.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1774,6 +1799,7 @@
    "exportacoes": 13,
    "imports": [],
    "importadoPor": [
+    "arvore.js",
     "criticas.js",
     "discurso.js",
     "estaticos.js",
@@ -1868,6 +1894,19 @@
    "responsabilidade": "Fase 5 · inteligência narrativa (seções 27, 29, 32–35 e 57 da especificação v4).",
    "mencoesTeste": 5,
    "naGeracao": true,
+   "exposto": true
+  },
+  "ngramas-kn.js": {
+   "linhas": 62,
+   "kb": 4.7,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.42 · P09-D-01: n-gramas com Kneser-Ney modificado (Chen e Goodman) para escolher realizações.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "nucleo.js": {
@@ -2099,6 +2138,32 @@
    "responsabilidade": "Paralelismos e contrastes entre arcos (seção 71 · P07-G-02).",
    "mencoesTeste": 0,
    "naGeracao": true,
+   "exposto": true
+  },
+  "pcfg.js": {
+   "linhas": 50,
+   "kb": 3.9,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.42 · P09-D-02: gramática ponderada (PCFG) para escolher estruturas.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "perfis-estilo.js": {
+   "linhas": 48,
+   "kb": 4,
+   "exportacoes": 4,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.42 · P09-F: perfis de estilo por gênero, com parâmetros, e estilo como preferência, não cota.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "perfis-piloto.js": {
@@ -2544,6 +2609,19 @@
    ],
    "responsabilidade": "Leitor por protótipos: entende o sentido de uma frase comparando-a com frases-exemplo rotuladas.",
    "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "sentidos.js": {
+   "linhas": 38,
+   "kb": 3.3,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.42 · P09-C-02: desambiguação de sentidos com identificadores.",
+   "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
   },

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.41.0
+// @version      5.42.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1000,7 +1000,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.41.0";
+  var VERSAO = "5.42.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -11299,6 +11299,42 @@ estudar de perto||peq fixo
 
   // engine/src/centering.js
   var TRANSICOES_CENTERING = Object.freeze(["continuar", "reter", "mudanca-suave", "mudanca-brusca"]);
+
+  // engine/src/arvore.js
+  var REGENCIA = Object.freeze({ gostar: "de", precisar: "de", lembrar: "de", desconfiar: "de", obedecer: "a", assistir: "a", resistir: "a", pertencer: "a", chegar: "a", pensar: "em", confiar: "em", insistir: "em", acreditar: "em", ver: null, abrir: null, encontrar: null });
+
+  // engine/src/sentidos.js
+  var SENTIDOS2 = Object.freeze({
+    banco: [
+      { id: "banco#assento", classe: "objeto", padrao: true, pistas: ["sentar", "praça", "madeira", "jardim", "parque", "encosto", "descansar"] },
+      { id: "banco#instituicao", classe: "instituicao", pistas: ["dinheiro", "conta", "empréstimo", "gerente", "cofre", "depositar", "juros", "agência", "sacar"] },
+      { id: "banco#areia", classe: "lugar", pistas: ["areia", "maré", "encalhar", "navio", "barco", "raso", "recife"] }
+    ],
+    manga: [
+      { id: "manga#fruta", classe: "alimento", padrao: true, pistas: ["comer", "madura", "doce", "suco", "árvore", "mangueira", "casca", "feira", "polpa"] },
+      { id: "manga#roupa", classe: "vestuario", pistas: ["camisa", "blusa", "casaco", "braço", "dobrar", "arregaçar", "punho", "costura", "vestido"] }
+    ],
+    pena: [
+      { id: "pena#pluma", classe: "objeto", pistas: ["pássaro", "ave", "asa", "travesseiro", "leve", "tinteiro", "escrever"] },
+      { id: "pena#punicao", classe: "abstrato", pistas: ["juiz", "crime", "condenar", "prisão", "cumprir", "sentença", "anos"] },
+      { id: "pena#do", classe: "emocao", padrao: true, pistas: ["sentir", "coitado", "triste", "chorar", "lástima", "compaixão"] }
+    ],
+    vela: [
+      { id: "vela#cera", classe: "objeto", padrao: true, pistas: ["acender", "chama", "cera", "apagar", "pavio", "escuro", "castiçal"] },
+      { id: "vela#barco", classe: "objeto", pistas: ["vento", "mastro", "barco", "navegar", "içar", "pano", "velejar"] }
+    ]
+  });
+
+  // engine/src/pcfg.js
+  var LUGARES = Object.freeze(["SUJ", "V", "OBJ", "ADJ", "ADV", "LOC", "TEMPO"]);
+
+  // engine/src/perfis-estilo.js
+  var PERFIS_ESTILO = Object.freeze({
+    aventura: { frase: { media: 11, desvio: 4 }, dialogo: 0.35, descricao: 0.15, acao: 0.5, fraseParagrafo: 3 },
+    contemplativo: { frase: { media: 22, desvio: 8 }, dialogo: 0.1, descricao: 0.5, acao: 0.4, fraseParagrafo: 6 },
+    misterio: { frase: { media: 15, desvio: 6 }, dialogo: 0.3, descricao: 0.3, acao: 0.4, fraseParagrafo: 4 },
+    romance: { frase: { media: 17, desvio: 6 }, dialogo: 0.4, descricao: 0.25, acao: 0.35, fraseParagrafo: 4 }
+  });
 
   // engine/src/index.js
   function registroPadrao() {

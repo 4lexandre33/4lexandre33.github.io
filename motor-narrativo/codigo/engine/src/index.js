@@ -845,3 +845,8 @@ export { validarCanone, alterarCanone } from './canone.js'; // P13-E-01
 export { simularEmModoSemantico, ELENCO_ESCALA } from './escala-semantica.js'; // P16-E-01
 export { detectarConflitos, criarApostas, FASES_ARCO as FASES_ESCALADA, PESOS_DESFECHO, faseDaTentativa, planejarEscalada, criarCenaESequela, CRENCAS_POR_TRACO, arcoInterno, criseDoArco, criarOposicao, VIRADAS, detectarViradas, resolverClimax, investimentoDoLeitor, surpresaJusta, previsibilidade, entrelacarSubtramas } from './dramaturgia.js'; // P18-K-01…K-08
 export { TRANSICOES_CENTERING, cbDe, transicaoCentering, escolherReferencia, avaliarReferencias } from './centering.js'; // P09-E-01
+export { flexionarAdjetivo, REGENCIA, tracosDe, realizarSN, realizarOracao } from './arvore.js'; // P09-C-01
+export { SENTIDOS, desambiguarSentido } from './sentidos.js'; // P09-C-02
+export { criarModeloKN, perplexidadeDe, frasesDe } from './ngramas-kn.js'; // P09-D-01
+export { LUGARES, criarPCFG, estimarPCFG } from './pcfg.js'; // P09-D-02
+export { PERFIS_ESTILO, planejarEstilo, medirEstilo, preencherPorPreferencia } from './perfis-estilo.js'; // P09-F-01, P09-F-02

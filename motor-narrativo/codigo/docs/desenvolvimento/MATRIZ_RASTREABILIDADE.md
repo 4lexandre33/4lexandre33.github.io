@@ -82,13 +82,13 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-079 | CONTROLE DE INFORMAÇÃO DO LEITOR | P08-E, P04-E | concluida, concluida | sim | tests/integracao/informacao-leitor.test.js › controle do que o leitor sabe decide revelações; tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas; tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada |
 | REQ-SEC-080 | FOCALIZAÇÃO REAL | P08-D | concluida | sim | tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito; tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada |
 | REQ-SEC-081 | GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL | P09-B | concluida | sim | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-035 maioria das ações sai da gramática composicional; tests/linguistica/gramatica.test.js › realização intenção → frame → sintaxe → morfologia; tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva |
-| REQ-SEC-082 | MORFOLOGIA E SINTAXE DO PORTUGUÊS | P09-C | pendente | não | — |
+| REQ-SEC-082 | MORFOLOGIA E SINTAXE DO PORTUGUÊS | P09-C | concluida | sim | tests/linguistica/morfologia.test.js › concordância e regência estruturais (não por regex); tests/linguistica/morfologia.test.js › desambiguação de sentidos com identificadores |
 | REQ-SEC-083 | FRAMES SEMÂNTICOS | P09-A | concluida | sim | tests/linguistica/frames.test.js › biblioteca de frames com papéis tipados e construções; tests/linguistica/frames.test.js › herança e composição de frames |
-| REQ-SEC-084 | DESAMBIGUAÇÃO DE SENTIDOS | P09-C | pendente | não | — |
-| REQ-SEC-085 | LÉXICO COMBINATÓRIO | P09-C | pendente | não | — |
-| REQ-SEC-086 | MODELOS ESTATÍSTICOS NÃO NEURAIS | P09-D | pendente | não | — |
+| REQ-SEC-084 | DESAMBIGUAÇÃO DE SENTIDOS | P09-C | concluida | sim | tests/linguistica/morfologia.test.js › concordância e regência estruturais (não por regex); tests/linguistica/morfologia.test.js › desambiguação de sentidos com identificadores |
+| REQ-SEC-085 | LÉXICO COMBINATÓRIO | P09-C | concluida | sim | tests/linguistica/morfologia.test.js › concordância e regência estruturais (não por regex); tests/linguistica/morfologia.test.js › desambiguação de sentidos com identificadores |
+| REQ-SEC-086 | MODELOS ESTATÍSTICOS NÃO NEURAIS | P09-D | concluida | sim | tests/linguistica/estatistica.test.js › n-gramas com Kneser-Ney para escolher realizações; tests/linguistica/estatistica.test.js › gramática ponderada (PCFG) para escolher estruturas |
 | REQ-SEC-087 | CORREFERÊNCIA | P09-E | concluida | sim | tests/linguistica/correferencia.test.js › Centering: escolha de pronome, nome ou sujeito oculto |
-| REQ-SEC-088 | ESTILO LITERÁRIO | P09-F | pendente | não | — |
+| REQ-SEC-088 | ESTILO LITERÁRIO | P09-F | concluida | sim | tests/linguistica/estilo.test.js › perfis de estilo por gênero com parâmetros; tests/linguistica/estilo.test.js › estilo como preferência, não cota |
 | REQ-SEC-089 | DIVERSIDADE SEMÂNTICA | P09-G | pendente | não | — |
 | REQ-SEC-090 | CORREÇÃO DO PROBLEMA CONVERSACIONAL | P10-A | concluida | sim | tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado |
 | REQ-SEC-091 | GERENCIADOR PROPOSICIONAL DE CONVERSAS | P10-A | concluida | sim | tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado |

@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.41.0
+- **Versão do motor:** 5.42.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-24T07:30:17.524Z
+- **Grafo gerado em:** 2026-12-24T08:30:32.501Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 372 de 417
-- **Requisitos:** 206, satisfeitos 181 (87,9%)
-- **Por estado:** concluida 372 · pendente 45
+- **Concluídas:** 381 de 417
+- **Requisitos:** 206, satisfeitos 186 (90,3%)
+- **Por estado:** concluida 381 · pendente 36
 
 ## Como usar (Claude Code)
 
@@ -35,7 +35,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P06](#fase-p06) | PLANEJAMENTO NARRATIVO EMERGENTE | 20 | 20 |
 | [x] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 22 |
 | [x] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 16 |
-| [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 9 |
+| [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 18 |
 | [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 9 |
 | [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 8 |
 | [x] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 8 |
@@ -53,8 +53,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - [ ] `P11-D-01` (P1) revisão discursiva (ordem, foco, transições)
 - [ ] `P11-F-01` (P1) calibração com textos reais, não só estragos
 - [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
+- [ ] `P16-B-01` (P1) corpus de casos linguísticos difíceis
 - [ ] `P16-I-01` (P1) 100.000+ capítulos com amostragem integral
-- [ ] `P09-C-01` (P2) concordância e regência estruturais (não por regex)
+- [ ] `P09-G-01` (P2) repetição semântica por nível (ação, cena, conflito, arco)
+- [ ] `P09-G-02` (P2) recuperar a perda de diversidade da v4.8
+- [ ] `P10-D-01` (P2) perfil linguístico por personagem
 
 # Fases, macrotarefas e subtarefas
 
@@ -9109,7 +9112,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P09
 
-**GERAÇÃO DE LINGUAGEM NATURAL** — 9 de 21 tarefas concluídas.
+**GERAÇÃO DE LINGUAGEM NATURAL** — 18 de 21 tarefas concluídas.
 
 ### [x] P09-A · Frames semânticos
 
@@ -9332,9 +9335,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/linguistica/gramatica.test.js › moldes só como fallback controlado` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P09-C · Morfologia, léxico e desambiguação
+### [x] P09-C · Morfologia, léxico e desambiguação
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P09-C`
 - **Tipo:** macrotarefa
 - **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
@@ -9345,27 +9348,29 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 6
 - **Seções da especificação mestra:** 82, 84, 85
 - **Descrição:** Morfologia, léxico e desambiguação — requisitos: MORFOLOGIA E SINTAXE DO PORTUGUÊS; DESAMBIGUAÇÃO DE SENTIDOS; LÉXICO COMBINATÓRIO
-- **Dependências:** `P09-B` (concluída), `P09-C-01` (pendente), `P09-C-02` (pendente)
+- **Dependências:** `P09-B` (concluída), `P09-C-01` (concluída), `P09-C-02` (concluída)
 - **Subtarefas:** `P09-C-01`, `P09-C-02`
 - **Requisitos:** `REQ-SEC-082`, `REQ-SEC-084`, `REQ-SEC-085`
 - **Arquivos afetados:** `engine/src/morfologia.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/linguistica/morfologia.test.js › concordância e regência estruturais (não por regex)`
-  - [ ] `tests/linguistica/morfologia.test.js › desambiguação de sentidos com identificadores`
+  - [x] `tests/linguistica/morfologia.test.js › concordância e regência estruturais (não por regex)`
+  - [x] `tests/linguistica/morfologia.test.js › desambiguação de sentidos com identificadores`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/linguistica/morfologia.test.js › concordância e regência estruturais (não por regex)` (2026-12-24)
+  - [x] teste: `tests/linguistica/morfologia.test.js › desambiguação de sentidos com identificadores` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P09-C-01 · concordância e regência estruturais (não por regex)
+#### [x] P09-C-01 · concordância e regência estruturais (não por regex)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P09-C-01`
 - **Tipo:** subtarefa
 - **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
@@ -9381,20 +9386,21 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/morfologia.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] acordo de gênero e número feito na árvore
-  - [ ] corpus de casos difíceis
+  - [x] acordo de gênero e número feito na árvore
+  - [x] corpus de casos difíceis
 - **Testes obrigatórios:**
-  - [ ] `tests/linguistica/morfologia.test.js › concordância e regência estruturais (não por regex)`
+  - [x] `tests/linguistica/morfologia.test.js › concordância e regência estruturais (não por regex)`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/linguistica/morfologia.test.js › concordância e regência estruturais (não por regex)` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P09-C-02 · desambiguação de sentidos com identificadores
+#### [x] P09-C-02 · desambiguação de sentidos com identificadores
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P09-C-02`
 - **Tipo:** subtarefa
 - **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
@@ -9404,25 +9410,26 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Morfologia, léxico e desambiguação: desambiguação de sentidos com identificadores.
-- **Dependências:** `P09-B` (concluída), `P09-C-01` (pendente)
+- **Dependências:** `P09-B` (concluída), `P09-C-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-082`, `REQ-SEC-084`, `REQ-SEC-085`
 - **Arquivos afetados:** `engine/src/morfologia.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] banco/manga com sentido escolhido pelo contexto
+  - [x] banco/manga com sentido escolhido pelo contexto
 - **Testes obrigatórios:**
-  - [ ] `tests/linguistica/morfologia.test.js › desambiguação de sentidos com identificadores`
+  - [x] `tests/linguistica/morfologia.test.js › desambiguação de sentidos com identificadores`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/linguistica/morfologia.test.js › desambiguação de sentidos com identificadores` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P09-D · Modelos estatísticos não neurais
+### [x] P09-D · Modelos estatísticos não neurais
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P09-D`
 - **Tipo:** macrotarefa
 - **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
@@ -9433,27 +9440,29 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 6
 - **Seções da especificação mestra:** 86
 - **Descrição:** Modelos estatísticos não neurais — requisitos: MODELOS ESTATÍSTICOS NÃO NEURAIS
-- **Dependências:** `P09-C` (pendente), `P09-D-01` (pendente), `P09-D-02` (pendente)
+- **Dependências:** `P09-C` (concluída), `P09-D-01` (concluída), `P09-D-02` (concluída)
 - **Subtarefas:** `P09-D-01`, `P09-D-02`
 - **Requisitos:** `REQ-SEC-086`
 - **Arquivos afetados:** `engine/src/semantica.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/linguistica/estatistica.test.js › n-gramas com Kneser-Ney para escolher realizações`
-  - [ ] `tests/linguistica/estatistica.test.js › gramática ponderada (PCFG) para escolher estruturas`
+  - [x] `tests/linguistica/estatistica.test.js › n-gramas com Kneser-Ney para escolher realizações`
+  - [x] `tests/linguistica/estatistica.test.js › gramática ponderada (PCFG) para escolher estruturas`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/linguistica/estatistica.test.js › n-gramas com Kneser-Ney para escolher realizações` (2026-12-24)
+  - [x] teste: `tests/linguistica/estatistica.test.js › gramática ponderada (PCFG) para escolher estruturas` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P09-D-01 · n-gramas com Kneser-Ney para escolher realizações
+#### [x] P09-D-01 · n-gramas com Kneser-Ney para escolher realizações
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P09-D-01`
 - **Tipo:** subtarefa
 - **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
@@ -9463,25 +9472,26 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Modelos estatísticos não neurais: n-gramas com Kneser-Ney para escolher realizações.
-- **Dependências:** `P09-C` (pendente)
+- **Dependências:** `P09-C` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-086`
 - **Arquivos afetados:** `engine/src/semantica.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] perplexidade menor que o modelo atual no corpus de validação
+  - [x] perplexidade menor que o modelo atual no corpus de validação
 - **Testes obrigatórios:**
-  - [ ] `tests/linguistica/estatistica.test.js › n-gramas com Kneser-Ney para escolher realizações`
+  - [x] `tests/linguistica/estatistica.test.js › n-gramas com Kneser-Ney para escolher realizações`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/linguistica/estatistica.test.js › n-gramas com Kneser-Ney para escolher realizações` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P09-D-02 · gramática ponderada (PCFG) para escolher estruturas
+#### [x] P09-D-02 · gramática ponderada (PCFG) para escolher estruturas
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P09-D-02`
 - **Tipo:** subtarefa
 - **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
@@ -9491,21 +9501,22 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Modelos estatísticos não neurais: gramática ponderada (PCFG) para escolher estruturas.
-- **Dependências:** `P09-C` (pendente), `P09-D-01` (pendente)
+- **Dependências:** `P09-C` (concluída), `P09-D-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-086`
 - **Arquivos afetados:** `engine/src/semantica.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] escolha de estrutura pesa probabilidade
-  - [ ] sem gerar palavras soltas
+  - [x] escolha de estrutura pesa probabilidade
+  - [x] sem gerar palavras soltas
 - **Testes obrigatórios:**
-  - [ ] `tests/linguistica/estatistica.test.js › gramática ponderada (PCFG) para escolher estruturas`
+  - [x] `tests/linguistica/estatistica.test.js › gramática ponderada (PCFG) para escolher estruturas`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/linguistica/estatistica.test.js › gramática ponderada (PCFG) para escolher estruturas` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [x] P09-E · Correferência (Centering)
@@ -9569,9 +9580,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/linguistica/correferencia.test.js › Centering: escolha de pronome, nome ou sujeito oculto` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P09-F · Estilo literário configurável
+### [x] P09-F · Estilo literário configurável
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P09-F`
 - **Tipo:** macrotarefa
 - **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
@@ -9582,27 +9593,29 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 5
 - **Seções da especificação mestra:** 88
 - **Descrição:** Estilo literário configurável — requisitos: ESTILO LITERÁRIO
-- **Dependências:** `P09-B` (concluída), `P09-D` (pendente), `P09-F-01` (pendente), `P09-F-02` (pendente)
+- **Dependências:** `P09-B` (concluída), `P09-D` (concluída), `P09-F-01` (concluída), `P09-F-02` (concluída)
 - **Subtarefas:** `P09-F-01`, `P09-F-02`
 - **Requisitos:** `REQ-SEC-088`
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/linguistica/estilo.test.js › perfis de estilo por gênero com parâmetros`
-  - [ ] `tests/linguistica/estilo.test.js › estilo como preferência, não cota`
+  - [x] `tests/linguistica/estilo.test.js › perfis de estilo por gênero com parâmetros`
+  - [x] `tests/linguistica/estilo.test.js › estilo como preferência, não cota`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/linguistica/estilo.test.js › perfis de estilo por gênero com parâmetros` (2026-12-24)
+  - [x] teste: `tests/linguistica/estilo.test.js › estilo como preferência, não cota` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P09-F-01 · perfis de estilo por gênero com parâmetros
+#### [x] P09-F-01 · perfis de estilo por gênero com parâmetros
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P09-F-01`
 - **Tipo:** subtarefa
 - **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
@@ -9612,25 +9625,26 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Estilo literário configurável: perfis de estilo por gênero com parâmetros.
-- **Dependências:** `P09-B` (concluída), `P09-D` (pendente)
+- **Dependências:** `P09-B` (concluída), `P09-D` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-088`
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] aventura × contemplativo diferem em tamanho de frase, diálogo e descrição medidos
+  - [x] aventura × contemplativo diferem em tamanho de frase, diálogo e descrição medidos
 - **Testes obrigatórios:**
-  - [ ] `tests/linguistica/estilo.test.js › perfis de estilo por gênero com parâmetros`
+  - [x] `tests/linguistica/estilo.test.js › perfis de estilo por gênero com parâmetros`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/linguistica/estilo.test.js › perfis de estilo por gênero com parâmetros` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P09-F-02 · estilo como preferência, não cota
+#### [x] P09-F-02 · estilo como preferência, não cota
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P09-F-02`
 - **Tipo:** subtarefa
 - **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
@@ -9640,20 +9654,21 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Estilo literário configurável: estilo como preferência, não cota.
-- **Dependências:** `P09-B` (concluída), `P09-D` (pendente), `P09-F-01` (pendente)
+- **Dependências:** `P09-B` (concluída), `P09-D` (concluída), `P09-F-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-088`
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] perfil não força preencher categoria sem função
+  - [x] perfil não força preencher categoria sem função
 - **Testes obrigatórios:**
-  - [ ] `tests/linguistica/estilo.test.js › estilo como preferência, não cota`
+  - [x] `tests/linguistica/estilo.test.js › estilo como preferência, não cota`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/linguistica/estilo.test.js › estilo como preferência, não cota` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P09-G · Diversidade semântica multinível
@@ -9669,7 +9684,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 7
 - **Seções da especificação mestra:** 89, 103
 - **Descrição:** Diversidade semântica multinível — requisitos: DIVERSIDADE SEMÂNTICA; SATURAÇÃO NARRATIVA IDENTIFICADA
-- **Dependências:** `P03-A` (concluída), `P09-F` (pendente), `P01-BUG-028` (concluída), `P09-G-01` (pendente), `P09-G-02` (pendente)
+- **Dependências:** `P03-A` (concluída), `P09-F` (concluída), `P01-BUG-028` (concluída), `P09-G-01` (pendente), `P09-G-02` (pendente)
 - **Subtarefas:** `P01-BUG-028`, `P09-G-01`, `P09-G-02`
 - **Requisitos:** `REQ-SEC-089`, `REQ-SEC-103`
 - **Arquivos afetados:** `engine/src/semantica.js`
@@ -9700,7 +9715,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Diversidade semântica multinível: repetição semântica por nível (ação, cena, conflito, arco).
-- **Dependências:** `P03-A` (concluída), `P09-F` (pendente)
+- **Dependências:** `P03-A` (concluída), `P09-F` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-089`, `REQ-SEC-103`
 - **Arquivos afetados:** `engine/src/semantica.js`
@@ -9729,7 +9744,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Diversidade semântica multinível: recuperar a perda de diversidade da v4.8.
-- **Dependências:** `P03-A` (concluída), `P09-F` (pendente)
+- **Dependências:** `P03-A` (concluída), `P09-F` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-089`, `REQ-SEC-103`
 - **Arquivos afetados:** `engine/src/semantica.js`
@@ -10039,7 +10054,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 6
 - **Seções da especificação mestra:** 94
 - **Descrição:** Voz individual adaptativa — requisitos: VOZ INDIVIDUAL
-- **Dependências:** `P05-C` (concluída), `P09-F` (pendente), `P10-D-01` (pendente), `P10-D-02` (pendente)
+- **Dependências:** `P05-C` (concluída), `P09-F` (concluída), `P10-D-01` (pendente), `P10-D-02` (pendente)
 - **Subtarefas:** `P10-D-01`, `P10-D-02`
 - **Requisitos:** `REQ-SEC-094`
 - **Arquivos afetados:** `engine/src/dialogo.js`
@@ -10069,7 +10084,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Voz individual adaptativa: perfil linguístico por personagem.
-- **Dependências:** `P05-C` (concluída), `P09-F` (pendente)
+- **Dependências:** `P05-C` (concluída), `P09-F` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-094`
 - **Arquivos afetados:** `engine/src/dialogo.js`
@@ -10097,7 +10112,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Voz individual adaptativa: voz se adapta a interlocutor e emoção.
-- **Dependências:** `P05-C` (concluída), `P09-F` (pendente), `P10-D-01` (pendente)
+- **Dependências:** `P05-C` (concluída), `P09-F` (concluída), `P10-D-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-094`
 - **Arquivos afetados:** `engine/src/dialogo.js`
@@ -12144,7 +12159,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 131
 - **Descrição:** Testes linguísticos (corpus) — requisitos: TESTES LINGUÍSTICOS
-- **Dependências:** `P09-F` (pendente), `P16-B-01` (pendente)
+- **Dependências:** `P09-F` (concluída), `P16-B-01` (pendente)
 - **Subtarefas:** `P16-B-01`
 - **Requisitos:** `REQ-SEC-131`
 - **Arquivos afetados:** —
@@ -12173,7 +12188,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Testes linguísticos (corpus): corpus de casos linguísticos difíceis.
-- **Dependências:** `P09-F` (pendente)
+- **Dependências:** `P09-F` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-131`
 - **Arquivos afetados:** —
@@ -14606,20 +14621,20 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P08-D` ✓
 - [x] **REQ-SEC-081** (seção 81) GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL — obrigatório
   - tarefas: `P09-B` ✓
-- [ ] **REQ-SEC-082** (seção 82) MORFOLOGIA E SINTAXE DO PORTUGUÊS — obrigatório
-  - tarefas: `P09-C` (pendente)
+- [x] **REQ-SEC-082** (seção 82) MORFOLOGIA E SINTAXE DO PORTUGUÊS — obrigatório
+  - tarefas: `P09-C` ✓
 - [x] **REQ-SEC-083** (seção 83) FRAMES SEMÂNTICOS — obrigatório
   - tarefas: `P09-A` ✓
-- [ ] **REQ-SEC-084** (seção 84) DESAMBIGUAÇÃO DE SENTIDOS — obrigatório
-  - tarefas: `P09-C` (pendente)
-- [ ] **REQ-SEC-085** (seção 85) LÉXICO COMBINATÓRIO — obrigatório
-  - tarefas: `P09-C` (pendente)
-- [ ] **REQ-SEC-086** (seção 86) MODELOS ESTATÍSTICOS NÃO NEURAIS — obrigatório
-  - tarefas: `P09-D` (pendente)
+- [x] **REQ-SEC-084** (seção 84) DESAMBIGUAÇÃO DE SENTIDOS — obrigatório
+  - tarefas: `P09-C` ✓
+- [x] **REQ-SEC-085** (seção 85) LÉXICO COMBINATÓRIO — obrigatório
+  - tarefas: `P09-C` ✓
+- [x] **REQ-SEC-086** (seção 86) MODELOS ESTATÍSTICOS NÃO NEURAIS — obrigatório
+  - tarefas: `P09-D` ✓
 - [x] **REQ-SEC-087** (seção 87) CORREFERÊNCIA — obrigatório
   - tarefas: `P09-E` ✓
-- [ ] **REQ-SEC-088** (seção 88) ESTILO LITERÁRIO — obrigatório
-  - tarefas: `P09-F` (pendente)
+- [x] **REQ-SEC-088** (seção 88) ESTILO LITERÁRIO — obrigatório
+  - tarefas: `P09-F` ✓
 - [ ] **REQ-SEC-089** (seção 89) DIVERSIDADE SEMÂNTICA — obrigatório
   - tarefas: `P09-G` (pendente)
 - [x] **REQ-SEC-090** (seção 90) CORREÇÃO DO PROBLEMA CONVERSACIONAL — obrigatório
@@ -17074,8 +17089,20 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P09-B` — teste: `tests/linguistica/gramatica.test.js › moldes só como fallback controlado`
 - [x] `P09-B-02` — teste: `tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva`
 - [x] `P09-B-03` — teste: `tests/linguistica/gramatica.test.js › moldes só como fallback controlado`
+- [x] `P09-C` — teste: `tests/linguistica/morfologia.test.js › concordância e regência estruturais (não por regex)`
+- [x] `P09-C` — teste: `tests/linguistica/morfologia.test.js › desambiguação de sentidos com identificadores`
+- [x] `P09-C-01` — teste: `tests/linguistica/morfologia.test.js › concordância e regência estruturais (não por regex)`
+- [x] `P09-C-02` — teste: `tests/linguistica/morfologia.test.js › desambiguação de sentidos com identificadores`
+- [x] `P09-D` — teste: `tests/linguistica/estatistica.test.js › n-gramas com Kneser-Ney para escolher realizações`
+- [x] `P09-D` — teste: `tests/linguistica/estatistica.test.js › gramática ponderada (PCFG) para escolher estruturas`
+- [x] `P09-D-01` — teste: `tests/linguistica/estatistica.test.js › n-gramas com Kneser-Ney para escolher realizações`
+- [x] `P09-D-02` — teste: `tests/linguistica/estatistica.test.js › gramática ponderada (PCFG) para escolher estruturas`
 - [x] `P09-E` — teste: `tests/linguistica/correferencia.test.js › Centering: escolha de pronome, nome ou sujeito oculto`
 - [x] `P09-E-01` — teste: `tests/linguistica/correferencia.test.js › Centering: escolha de pronome, nome ou sujeito oculto`
+- [x] `P09-F` — teste: `tests/linguistica/estilo.test.js › perfis de estilo por gênero com parâmetros`
+- [x] `P09-F` — teste: `tests/linguistica/estilo.test.js › estilo como preferência, não cota`
+- [x] `P09-F-01` — teste: `tests/linguistica/estilo.test.js › perfis de estilo por gênero com parâmetros`
+- [x] `P09-F-02` — teste: `tests/linguistica/estilo.test.js › estilo como preferência, não cota`
 - [x] `P10-B` — teste: `tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos`
 - [x] `P10-B` — teste: `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional`
 - [x] `P10-B-02` — teste: `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional`

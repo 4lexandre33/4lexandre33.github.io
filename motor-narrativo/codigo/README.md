@@ -690,6 +690,13 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.42 · Árvore sintática, sentidos, Kneser-Ney, PCFG e perfis de estilo (especificação mestra v6, incremento 142)
+
+- A concordância e a regência saem da árvore da frase, e não de buscas no texto. Exemplos: "Shoko e Gojo ficaram cansados", "a gente ficou cansada", "obedeceu às ordens".
+- Palavras com mais de um sentido (banco, manga, pena, vela) recebem o sentido certo pelo contexto, com identificador.
+- O novo modelo de n-gramas (Kneser-Ney modificado, ordem 4) tem perplexidade 12% menor que o atual, e a nova gramática ponderada escolhe a estrutura da frase sem soltar palavras.
+- Os perfis de estilo (aventura, contemplativo, mistério, romance) têm parâmetros medidos e funcionam como preferência, não como cota. O texto das obras não mudou.
+
 ## v5.41 · Viradas, investimento do leitor, subtramas, parâmetros congelados e 10 viagens (especificação mestra v6, incremento 141)
 
 - As viradas da história (incidente, não retorno, ponto médio, reversão, reconhecimento, crise e clímax) são reconhecidas pelo que acontece, não pelo número do capítulo. O clímax precisa sair de uma escolha do protagonista, com o que foi preparado antes.
