@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-24T02:57:36.514Z",
+ "gerado": "2026-12-24T03:45:18.483Z",
  "totais": {
-  "modulos": 139,
-  "linhas": 27496,
-  "kb": 2551,
+  "modulos": 140,
+  "linhas": 27550,
+  "kb": 2556,
   "obraKB": 302.7,
   "naGeracao": 80,
   "foraDaGeracao": [
@@ -63,6 +63,7 @@
    "replanejamento.js",
    "segmentar.js",
    "sentido.js",
+   "subtexto.js",
    "sugestoes.js",
    "taxonomia3.js",
    "valencia.js"
@@ -1268,8 +1269,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 843,
-   "kb": 51.4,
+   "linhas": 844,
+   "kb": 51.5,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1422,7 +1423,8 @@
     "reparo.js",
     "conceitos-novos.js",
     "aprendizado.js",
-    "multiverso.js"
+    "multiverso.js",
+    "subtexto.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1748,9 +1750,9 @@
    "exposto": true
   },
   "multiverso.js": {
-   "linhas": 162,
-   "kb": 13.4,
-   "exportacoes": 8,
+   "linhas": 181,
+   "kb": 15.3,
+   "exportacoes": 9,
    "imports": [
     "prosa.js",
     "pacotes.js"
@@ -2562,6 +2564,19 @@
    "responsabilidade": "Fase 6 · gramática composicional (seção 36): a frase sai de estruturas com traços, não de um molde fechado.",
    "mencoesTeste": 7,
    "naGeracao": true,
+   "exposto": true
+  },
+  "subtexto.js": {
+   "linhas": 34,
+   "kb": 2.7,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.37 · P10-C-01: literal × intenção × emoção demonstrada, com evasiva e ironia decididas pela teoria da mente.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "sugestoes.js": {

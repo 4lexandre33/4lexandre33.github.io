@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.36.0
+- **Versão do motor:** 5.37.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-24T03:02:57.014Z
+- **Grafo gerado em:** 2026-12-24T03:52:29.882Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 342 de 417
-- **Requisitos:** 206, satisfeitos 169 (82%)
-- **Por estado:** concluida 342 · pendente 75
+- **Concluídas:** 346 de 417
+- **Requisitos:** 206, satisfeitos 170 (82,5%)
+- **Por estado:** concluida 346 · pendente 71
 
 ## Como usar (Claude Code)
 
@@ -36,12 +36,12 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 22 |
 | [x] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 16 |
 | [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 5 |
-| [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 6 |
+| [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 7 |
 | [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 8 |
 | [x] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 8 |
-| [ ] | [P13](#fase-p13) | UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO | 13 | 9 |
-| [ ] | [P14](#fase-p14) | APRENDIZADO E ADAPTAÇÃO | 6 | 1 |
-| [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 14 |
+| [ ] | [P13](#fase-p13) | UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO | 13 | 10 |
+| [ ] | [P14](#fase-p14) | APRENDIZADO E ADAPTAÇÃO | 6 | 2 |
+| [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 15 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 9 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
 | [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 37 |
@@ -51,11 +51,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - [ ] `P18-K-01` (P0) conflito nasce de objetivos incompatíveis, com apostas ditas antes
 - [ ] `P18-K-05` (P0) arco interno para qualquer universo
 - [ ] `P11-F-01` (P1) calibração com textos reais, não só estragos
-- [ ] `P13-D-02` (P1) compatibilidade e conversão entre universos
 - [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
 - [ ] `P16-E-01` (P1) escala 10 → 100.000 capítulos em modo semântico
 - [ ] `P09-B-03` (P2) moldes só como fallback controlado
-- [ ] `P10-C-01` (P2) literal × intenção × emoção demonstrada
+- [ ] `P10-C-02` (P2) silêncio e comunicação não verbal com significado
+- [ ] `P14-B-01` (P2) aprendizado separado por obra, estilo, personagem e usuário
 
 # Fases, macrotarefas e subtarefas
 
@@ -9742,7 +9742,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P10
 
-**DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA** — 6 de 12 tarefas concluídas.
+**DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA** — 7 de 12 tarefas concluídas.
 
 ### [x] P10-A · Conversação proposicional
 
@@ -9942,7 +9942,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 5
 - **Seções da especificação mestra:** 93
 - **Descrição:** Pragmática e subtexto — requisitos: SUBTEXTO E PRAGMÁTICA
-- **Dependências:** `P05-E` (concluída), `P10-B` (concluída), `P10-C-01` (pendente), `P10-C-02` (pendente)
+- **Dependências:** `P05-E` (concluída), `P10-B` (concluída), `P10-C-01` (concluída), `P10-C-02` (pendente)
 - **Subtarefas:** `P10-C-01`, `P10-C-02`
 - **Requisitos:** `REQ-SEC-093`
 - **Arquivos afetados:** `engine/src/dialogo.js`
@@ -9960,9 +9960,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P10-C-01 · literal × intenção × emoção demonstrada
+#### [x] P10-C-01 · literal × intenção × emoção demonstrada
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P10-C-01`
 - **Tipo:** subtarefa
 - **Fase:** P10 — DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA
@@ -9978,14 +9978,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/dialogo.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] evasiva e ironia geradas pela teoria da mente
+  - [x] evasiva e ironia geradas pela teoria da mente
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/subtexto.test.js › literal × intenção × emoção demonstrada`
+  - [x] `tests/integracao/subtexto.test.js › literal × intenção × emoção demonstrada`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/subtexto.test.js › literal × intenção × emoção demonstrada` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [ ] P10-C-02 · silêncio e comunicação não verbal com significado
@@ -10000,7 +10001,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Pragmática e subtexto: silêncio e comunicação não verbal com significado.
-- **Dependências:** `P05-E` (concluída), `P10-B` (concluída), `P10-C-01` (pendente)
+- **Dependências:** `P05-E` (concluída), `P10-B` (concluída), `P10-C-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-093`
 - **Arquivos afetados:** `engine/src/dialogo.js`
@@ -10854,7 +10855,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P13
 
-**UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO** — 9 de 13 tarefas concluídas.
+**UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO** — 10 de 13 tarefas concluídas.
 
 ### [x] P13-A · Eliminar dependência do piloto
 
@@ -11118,7 +11119,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 8
 - **Seções da especificação mestra:** 111
 - **Descrição:** Multiverso completo (inventário e objetivos influenciam) — requisitos: MULTIVERSO COMPLETO
-- **Dependências:** `P04-A` (concluída), `P13-B` (concluída), `P01-BUG-022` (concluída), `P13-D-01` (concluída), `P13-D-02` (pendente)
+- **Dependências:** `P04-A` (concluída), `P13-B` (concluída), `P01-BUG-022` (concluída), `P13-D-01` (concluída), `P13-D-02` (concluída)
 - **Subtarefas:** `P01-BUG-022`, `P13-D-01`, `P13-D-02`
 - **Requisitos:** `REQ-SEC-111`
 - **Arquivos afetados:** `engine/src/multiverso.js`
@@ -11166,9 +11167,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/integracao/multiverso.test.js › inventário e objetivos importados influenciam cenas` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P13-D-02 · compatibilidade e conversão entre universos
+#### [x] P13-D-02 · compatibilidade e conversão entre universos
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P13-D-02`
 - **Tipo:** subtarefa
 - **Fase:** P13 — UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO
@@ -11184,14 +11185,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/multiverso.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] recurso incompatível convertido ou bloqueado com regra
+  - [x] recurso incompatível convertido ou bloqueado com regra
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/multiverso.test.js › compatibilidade e conversão entre universos`
+  - [x] `tests/integracao/multiverso.test.js › compatibilidade e conversão entre universos`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/multiverso.test.js › compatibilidade e conversão entre universos` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P13-E · Cânone e divergências com recálculo
@@ -11258,11 +11260,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P14
 
-**APRENDIZADO E ADAPTAÇÃO** — 1 de 6 tarefas concluídas.
+**APRENDIZADO E ADAPTAÇÃO** — 2 de 6 tarefas concluídas.
 
-### [ ] P14-A · Aprendizado estatístico
+### [x] P14-A · Aprendizado estatístico
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P14-A`
 - **Tipo:** macrotarefa
 - **Fase:** P14 — APRENDIZADO E ADAPTAÇÃO
@@ -11279,15 +11281,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/aprendizado.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/aprendizado.test.js › bandits e atualização bayesiana de estratégias`
+  - [x] `tests/integracao/aprendizado.test.js › bandits e atualização bayesiana de estratégias`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/aprendizado.test.js › bandits e atualização bayesiana de estratégias` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P14-A-01 · bandits e atualização bayesiana de estratégias
@@ -11333,7 +11336,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 2
 - **Seções da especificação mestra:** 117
 - **Descrição:** Preferências e feedback — requisitos: APRENDIZADO ESTATÍSTICO
-- **Dependências:** `P14-A` (pendente), `P14-B-01` (pendente)
+- **Dependências:** `P14-A` (concluída), `P14-B-01` (pendente)
 - **Subtarefas:** `P14-B-01`
 - **Requisitos:** `REQ-SEC-117`
 - **Arquivos afetados:** `engine/src/aprendizado.js`
@@ -11362,7 +11365,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Preferências e feedback: aprendizado separado por obra, estilo, personagem e usuário.
-- **Dependências:** `P14-A` (pendente)
+- **Dependências:** `P14-A` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-117`
 - **Arquivos afetados:** `engine/src/aprendizado.js`
@@ -11439,7 +11442,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P15
 
-**ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO** — 14 de 18 tarefas concluídas.
+**ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO** — 15 de 18 tarefas concluídas.
 
 ### [ ] P15-A · Refatoração arquitetural de obra.js
 
@@ -11856,9 +11859,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/escala/combinatoria.test.js › orçamentos adaptativos por subsistema com comportamento seguro` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P15-E · Paralelismo determinístico
+### [x] P15-E · Paralelismo determinístico
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P15-E`
 - **Tipo:** macrotarefa
 - **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
@@ -11875,15 +11878,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `tools/paralelo.mjs`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/escala/paralelismo.test.js › avaliação de candidatos em workers determinística`
+  - [x] `tests/escala/paralelismo.test.js › avaliação de candidatos em workers determinística`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/escala/paralelismo.test.js › avaliação de candidatos em workers determinística` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P15-E-01 · avaliação de candidatos em workers determinística
@@ -14635,7 +14639,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] **REQ-SEC-116** (seção 116) PIPELINE DE CONSTRUÇÃO DE CONHECIMENTO — obrigatório
   - tarefas: `KB-E` ✓
 - [ ] **REQ-SEC-117** (seção 117) APRENDIZADO ESTATÍSTICO — obrigatório
-  - tarefas: `P14-A` (pendente), `P14-B` (pendente)
+  - tarefas: `P14-A` ✓, `P14-B` (pendente)
 - [ ] **REQ-SEC-118** (seção 118) SEPARAÇÃO DO APRENDIZADO — obrigatório
   - tarefas: `P14-C` (pendente)
 - [ ] **REQ-SEC-119** (seção 119) REFATORAÇÃO DE OBRA.JS — obrigatório
@@ -14648,8 +14652,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P15-C` ✓
 - [x] **REQ-SEC-123** (seção 123) CONTROLE DE EXPLOSÃO COMBINATÓRIA — obrigatório
   - tarefas: `P15-D` ✓
-- [ ] **REQ-SEC-124** (seção 124) PARALELISMO — obrigatório
-  - tarefas: `P15-E` (pendente)
+- [x] **REQ-SEC-124** (seção 124) PARALELISMO — obrigatório
+  - tarefas: `P15-E` ✓
 - [x] **REQ-SEC-125** (seção 125) OBSERVABILIDADE COMPLETA — obrigatório
   - tarefas: `P15-F` ✓
 - [x] **REQ-SEC-126** (seção 126) ESTRATÉGIA COMPLETA DE TESTES — obrigatório
@@ -17030,6 +17034,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P10-B` — teste: `tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos`
 - [x] `P10-B` — teste: `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional`
 - [x] `P10-B-02` — teste: `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional`
+- [x] `P10-C-01` — teste: `tests/integracao/subtexto.test.js › literal × intenção × emoção demonstrada`
 - [x] `P11-C` — teste: `tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências`
 - [x] `P11-C` — teste: `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos`
 - [x] `P11-C-02` — teste: `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos`
@@ -17042,7 +17047,10 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P13-C-01` — teste: `tests/integracao/premissas.test.js › importação de premissa em JSON validada`
 - [x] `P13-C-02` — teste: `tests/integracao/premissas.test.js › texto livre interpretado dentro da cobertura`
 - [x] `P13-D-01` — teste: `tests/integracao/multiverso.test.js › inventário e objetivos importados influenciam cenas`
+- [x] `P13-D-02` — teste: `tests/integracao/multiverso.test.js › compatibilidade e conversão entre universos`
+- [x] `P14-A` — teste: `tests/integracao/aprendizado.test.js › bandits e atualização bayesiana de estratégias`
 - [x] `P14-A-01` — teste: `tests/integracao/aprendizado.test.js › bandits e atualização bayesiana de estratégias`
+- [x] `P15-E` — teste: `tests/escala/paralelismo.test.js › avaliação de candidatos em workers determinística`
 - [x] `P15-E-01` — teste: `tests/escala/paralelismo.test.js › avaliação de candidatos em workers determinística`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)

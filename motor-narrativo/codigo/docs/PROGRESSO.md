@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-24 · v5.37.0 · Especificação mestra v6, incremento 137 (o que atravessa e o que se diz sem dizer)
+
+Quando alguém atravessa para outro universo, cada coisa que leva passa por uma regra. O novo mundo pode transformar a coisa (um isqueiro vira uma pederneira nas Ilhas de Sal) ou proibi-la (um amuleto amaldiçoado não funciona onde não existe energia amaldiçoada). Um celular sem eletricidade continua sem uso. E as falas ganharam subtexto de verdade: se o personagem quer esconder algo e acha que o outro não sabe, ele desconversa; se os dois já sabem e cada um sabe que o outro sabe, ele pode dizer o contrário com ironia. A mesma frase dita para quem não sabe de nada vira só uma informação. As histórias atuais continuam iguais.
+
 ## 2026-12-24 · v5.36.0 · Especificação mestra v6, incremento 136 (aprender, dividir o trabalho, usar o que trouxe)
 
 Três peças novas. O motor ganhou um jeito de aprender qual estratégia dá mais certo: ele tenta, conta os acertos e passa a preferir a melhor, sem deixar de experimentar as outras de vez em quando (mas com limite). A avaliação de muitas frases candidatas pode ser dividida entre vários processadores, e o resultado é exatamente o mesmo de quando um só faz tudo. E quem atravessa de um universo para outro agora usa o que trouxe para decidir: com uma lanterna na mochila, ele entra na gruta escura em vez de esperar na praia. Um celular sem eletricidade no mundo novo não serve de nada. As histórias atuais continuam iguais.

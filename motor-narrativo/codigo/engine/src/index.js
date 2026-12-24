@@ -839,4 +839,5 @@ export { avaliarPar, reparar as repararConversa } from './reparo.js'; // P10-B-0
 export { criarModeloDoLeitor } from "./focalizacao.js"; // P08-D-02
 export { TIPOS_TECNICA, validarConceito, integrarConceito, podeUsar as podeUsarTecnica } from './conceitos-novos.js'; // P12-C-01
 export { criarBanditDeEstrategias } from './aprendizado.js'; // P14-A-01
-export { opcoesComBagagem } from './multiverso.js'; // P13-D-01
+export { opcoesComBagagem, adaptarItem } from './multiverso.js'; // P13-D-01, P13-D-02
+export { ESTRATEGIAS_SUBTEXTO, subtextoDaFala } from './subtexto.js'; // P10-C-01

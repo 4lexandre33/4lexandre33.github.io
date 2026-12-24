@@ -513,6 +513,7 @@ var MotorNarrativo = (() => {
     ESTADOS_ACORDO: () => ESTADOS_ACORDO,
     ESTADOS_HTN: () => ESTADOS_HTN,
     ESTRAGOS: () => ESTRAGOS,
+    ESTRATEGIAS_SUBTEXTO: () => ESTRATEGIAS_SUBTEXTO,
     EVENTOS: () => EVENTOS,
     EXIGE: () => EXIGE,
     EXPECTATIVA_FASE: () => EXPECTATIVA_FASE,
@@ -681,6 +682,7 @@ var MotorNarrativo = (() => {
     acoesSemIntencao: () => acoesSemIntencao,
     acordo: () => acordo,
     acordosPendentes: () => acordosPendentes,
+    adaptarItem: () => adaptarItem,
     adaptarTecnica: () => adaptarTecnica,
     adaptarViajante: () => adaptarViajante,
     adjetivoCabe: () => adjetivoCabe,
@@ -1087,6 +1089,7 @@ var MotorNarrativo = (() => {
     sortear: () => sortear,
     spearman: () => spearman,
     suavizarDCT: () => suavizarDCT,
+    subtextoDaFala: () => subtextoDaFala,
     sugerir: () => sugerir,
     sugerirCombinacao: () => sugerir2,
     sugerirInsercao: () => sugerirInsercao,
@@ -3924,7 +3927,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.36.0";
+  var VERSAO = "5.37.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -20565,7 +20568,7 @@ N11.extincao 0.5: sumir desaparecer
     const PQ = { verificadas: 0, invalidas: 0, ciclos: 0, profundidade: 0, porRaiz: {}, porNivel: {}, agentesComSer: {}, exemplos: [], erros: [] };
     const PQI = { ultima: {}, desce: {} };
     const indicePQ = () => criarIndiceDePorques(PQI);
-    function porqueDe(id, acao, o, fa) {
+    function porqueDe2(id, acao, o, fa) {
       const cad = construirCadeia({ acao, objetivo: o, fonte: fa, agente: { nome: A[id].nome, papel: A[id].papel, ser: perfis[id]?.ser, serDaMeta: perfis[id]?.serDaMeta } });
       const v2 = validarCadeia(cad);
       PQ.verificadas++;
@@ -20609,7 +20612,7 @@ N11.extincao 0.5: sumir desaparecer
       AVAL.n++;
       if (cmp.decisivo) AVAL.decisivo[cmp.decisivo] = (AVAL.decisivo[cmp.decisivo] || 0) + 1;
       const fm = escolhido ? fonteDaEscolha(id, escolhido) : null;
-      const reg = { cap: cap6, agente: id, quem: A[id].nome, escolha: escolhido?.descricao ?? null, fonte: fm?.fonte ?? null, gatilho: fm?.gatilho ?? null, porque: escolhido ? porqueDe(id, null, escolhido, fm) : null, nota: esc2.nota, explicacao: esc2.explicacao, melhorPelosCriterios: cmp.escolha, divergeDosCriterios: !!escolhido && cmp.escolha !== escolhido.descricao, decisivo: cmp.decisivo, porque: cmp.porque, notas: Object.fromEntries(Object.entries(esc2.criterios).map(([k, v2]) => [k, v2.nota])) };
+      const reg = { cap: cap6, agente: id, quem: A[id].nome, escolha: escolhido?.descricao ?? null, fonte: fm?.fonte ?? null, gatilho: fm?.gatilho ?? null, porque: escolhido ? porqueDe2(id, null, escolhido, fm) : null, nota: esc2.nota, explicacao: esc2.explicacao, melhorPelosCriterios: cmp.escolha, divergeDosCriterios: !!escolhido && cmp.escolha !== escolhido.descricao, decisivo: cmp.decisivo, porque: cmp.porque, notas: Object.fromEntries(Object.entries(esc2.criterios).map(([k, v2]) => [k, v2.nota])) };
       {
         const [p1, p2] = cmp.avaliacoes;
         if (p2 && Math.abs(p1.nota - p2.nota) < 0.01) {
@@ -20854,7 +20857,7 @@ N11.extincao 0.5: sumir desaparecer
       o.investidoDesde ?? (o.investidoDesde = cap6);
       const ct = contraTraco(id, a, nome, fa, cap6);
       if (ct) reg.contraTraco = ct;
-      reg.porque = porqueDe(id, nome, o, fa);
+      reg.porque = porqueDe2(id, nome, o, fa);
       registrarCiclo(id, { cap: cap6, desejos: desejos0.filter((d2, i) => i < 3 || d2[0] === o.descricao), intencao: o.descricao, plano: planoAntes, acao: nome, observacao: ok ? "sucesso" : "falha", esperado: +p.toFixed(2) });
       acoesLog.push(reg);
       if (ok && a.visivel) ag.foraDeCena.push(reg);
@@ -23539,6 +23542,7 @@ N11.extincao 0.5: sumir desaparecer
   // engine/src/multiverso.js
   var multiverso_exports = {};
   __export(multiverso_exports, {
+    adaptarItem: () => adaptarItem,
     adaptarTecnica: () => adaptarTecnica,
     adaptarViajante: () => adaptarViajante,
     aplicarCanoneAoPlano: () => aplicarCanoneAoPlano,
@@ -24259,7 +24263,7 @@ N11.extincao 0.5: sumir desaparecer
     const comp = compatibilidade(origem, destino);
     const habilidades = v2.habilidades.map((t3) => adaptarTecnica(t3, origem, destino));
     const tecnologiaFalta = [...tags(origem.regras?.tecnologia)].filter((x) => !tags(destino.regras?.tecnologia).has(x));
-    const inventario = v2.inventario.map((nome) => ({ nome, funciona: !(tecnologiaFalta.includes("eletricidade") && /(celular|telefone|lanterna elétrica|rádio|relógio digital)/i.test(nome)) }));
+    const inventario = v2.inventario.map((nome) => adaptarItem(typeof nome === "string" ? nome : nome.nome, origem, destino));
     const ausentes = v2.relacoes.map((r) => ({ ...r, ausente: true, universo: origem.nome }));
     const relatorio = {
       origem: origem.nome,
@@ -24271,6 +24275,17 @@ N11.extincao 0.5: sumir desaparecer
       preservado: { identidade: v2.identidade.nome, personalidade: !!v2.personalidade, conhecimentos: v2.conhecimentos.length, memorias: v2.memorias.length, objetivos: v2.objetivos.length, relacoes: v2.relacoes.length, ferido: v2.ferimentos.ferido }
     };
     return { ...v2, habilidades, inventario, ausentes, destino: { id: destino.id, nome: destino.nome }, relatorio };
+  }
+  var DEPENDE_DE = [["eletricidade", /(celular|telefone|lanterna elétrica|rádio|relógio digital|notebook|tablet|fone)/i], ["motor", /(moto|carro|motocicleta|lancha a motor)/i], ["pólvora", /(revólver|pistola|espingarda|rifle|munição)/i]];
+  function adaptarItem(nome, origem, destino) {
+    for (const c2 of destino.conversoes || []) {
+      if (!new RegExp(c2.de, "i").test(nome)) continue;
+      if (c2.bloqueia) return { nome, original: nome, estado: "bloqueado", funciona: false, regra: `conversão do destino: ${c2.de}`, motivo: c2.motivo || `${nome} não existe em ${destino.nome}` };
+      return { nome: c2.para, original: nome, estado: "convertido", funciona: true, regra: `conversão do destino: ${c2.de} → ${c2.para}`, motivo: c2.motivo || `em ${destino.nome}, ${nome} vira ${c2.para}` };
+    }
+    const falta = [...tags(origem.regras?.tecnologia)].filter((x) => !tags(destino.regras?.tecnologia).has(x));
+    for (const [tec, re] of DEPENDE_DE) if (re.test(nome) && (falta.includes(tec) || tec !== "eletricidade" && !tags(destino.regras?.tecnologia).has(tec) && tags(origem.regras?.tecnologia).has(tec))) return { nome, original: nome, estado: "bloqueado", funciona: false, regra: `tecnologia: ${tec}`, motivo: `${nome} depende de ${tec}, que ${destino.nome} não tem` };
+    return { nome, original: nome, estado: "funciona", funciona: true, regra: null, motivo: "nenhuma regra contra" };
   }
   function frasesDeChegada(va, nomeEnergia) {
     const n = va.identidade.nome;
@@ -29034,7 +29049,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.36.0";
+  var VERSAO_CHECKPOINT = "5.37.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -37396,6 +37411,41 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     if (energia < c2.custo) return { pode: false, motivo: `energia ${energia} abaixo do custo ${c2.custo}` };
     const efeitos = (c2.regras || []).filter((r) => estados.includes(r.quando)).map((r) => r.entao);
     return { pode: true, motivo: "dentro dos limites", efeitos };
+  }
+
+  // engine/src/subtexto.js
+  var ESTRATEGIAS_SUBTEXTO = Object.freeze(["direta", "evasiva", "ironia", "admissao"]);
+  function subtextoDaFala({ tom, falante, ouvinte, fato, interesse = "revelar", emocao = "calma", autocontrole = 0.5 } = {}) {
+    const outroSabe = tom.cre([falante, ouvinte], fato).valor === "sabe";
+    const outroSabeQueSei = outroSabe && tom.cre([falante, ouvinte, falante], fato).valor === "sabe";
+    let estrategia2, literal2, intencao;
+    if (interesse === "esconder" && !outroSabe) {
+      estrategia2 = "evasiva";
+      literal2 = "desviar";
+      intencao = "esconder";
+    } else if (interesse === "esconder" && outroSabe) {
+      estrategia2 = "admissao";
+      literal2 = "admitir";
+      intencao = "parar de fingir";
+    } else if (outroSabeQueSei && interesse !== "revelar") {
+      estrategia2 = "ironia";
+      literal2 = "dizer o contrário";
+      intencao = interesse === "zombar" ? "zombar" : "cumplicidade";
+    } else {
+      estrategia2 = "direta";
+      literal2 = "informar";
+      intencao = outroSabe ? "confirmar" : "revelar";
+    }
+    const esconde = autocontrole >= 0.6 && emocao !== "calma";
+    const mostrada = estrategia2 === "ironia" ? "divertimento seco" : esconde ? "calma" : emocao;
+    const crenca = { outroSabe, outroSabeQueSei };
+    return { estrategia: estrategia2, literal: literal2, intencao, emocaoVerdadeira: emocao, emocaoMostrada: mostrada, escondeEmocao: esconde, crenca, porque: porqueDe(estrategia2, crenca) };
+  }
+  function porqueDe(e, c2) {
+    if (e === "evasiva") return "quer esconder e acredita que o outro não sabe";
+    if (e === "admissao") return "queria esconder, mas acredita que o outro já sabe";
+    if (e === "ironia") return "os dois sabem, e cada um sabe que o outro sabe";
+    return c2.outroSabe ? "acredita que o outro já sabe: só confirma" : "quer que o outro saiba";
   }
 
   // engine/src/index.js

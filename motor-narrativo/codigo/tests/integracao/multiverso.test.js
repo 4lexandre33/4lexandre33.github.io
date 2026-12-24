@@ -29,4 +29,28 @@ describe('multiverso', () => {
     // sem viajante, nada muda; as opções originais não são tocadas
     expect(M.opcoesComBagagem(opcoes, null).map(({ bagagem, ...o }) => o)).toEqual(opcoes); expect(opcoes[1].recursos).toBe(2);
   }, 300000);
+
+  it('compatibilidade e conversão entre universos', () => {
+    const J = M.UNIVERSOS.jujutsu, I = M.UNIVERSOS['ilhas-de-sal'];
+    const comp = M.compatibilidade(J, I); expect(comp.media).toBeGreaterThan(0); expect(comp.media).toBeLessThan(1);
+    // recurso incompatível bloqueado por regra de tecnologia, com a regra e o motivo
+    expect(M.adaptarItem('celular', J, I)).toEqual({ nome: 'celular', original: 'celular', estado: 'bloqueado', funciona: false, regra: 'tecnologia: eletricidade', motivo: `celular depende de eletricidade, que ${I.nome} não tem` });
+    expect(M.adaptarItem('caderno de capa preta', J, I)).toMatchObject({ estado: 'funciona', funciona: true, regra: null });
+    // regras declaradas pelo destino: conversão e bloqueio
+    const D = { ...I, conversoes: [{ de: 'isqueiro', para: 'pederneira', motivo: 'nas ilhas, o fogo se tira da pedra' }, { de: 'amuleto amaldiçoado', bloqueia: true, motivo: 'a maré dissolve a energia amaldiçoada' }] };
+    expect(M.adaptarItem('isqueiro', J, D)).toEqual({ nome: 'pederneira', original: 'isqueiro', estado: 'convertido', funciona: true, regra: 'conversão do destino: isqueiro → pederneira', motivo: 'nas ilhas, o fogo se tira da pedra' });
+    expect(M.adaptarItem('amuleto amaldiçoado', J, D)).toMatchObject({ estado: 'bloqueado', funciona: false, motivo: 'a maré dissolve a energia amaldiçoada' });
+    // técnicas: mesmo sistema funciona, sistema sem equivalente bloqueia, adaptador do destino converte
+    const t = { nome: 'o Azul', tipo: 'ataque', custo: 14, sistema: 'energia amaldiçoada' };
+    expect(M.adaptarTecnica(t, J, J)).toMatchObject({ estado: 'funciona' });
+    const bloq = M.adaptarTecnica(t, J, I); expect(['bloqueada', 'enfraquecida']).toContain(bloq.estado); expect(bloq.motivo).toBeTruthy();
+    expect(M.adaptarTecnica(t, J, { ...I, adaptadores: [{ sistema: 'energia amaldiçoada', para: 'maré interior', fator: 1.2, motivo: 'a energia vira maré' }] })).toMatchObject({ estado: 'convertida', custo: 17, sistema: 'maré interior', funciona: true });
+    // na travessia: o viajante chega com o relatório item a item, e o item convertido entra nas decisões com o nome novo
+    const v = M.escreverObra({ capitulos: 1, semente: 'v37', palavras: 500 }).viajante(); v.inventario = ['isqueiro', 'celular', 'amuleto amaldiçoado'];
+    const va = M.adaptarViajante(v, D);
+    expect(va.inventario.map((x) => [x.original, x.nome, x.estado])).toEqual([['isqueiro', 'pederneira', 'convertido'], ['celular', 'celular', 'bloqueado'], ['amuleto amaldiçoado', 'amuleto amaldiçoado', 'bloqueado']]);
+    const [op] = M.opcoesComBagagem([{ descricao: 'acender a fogueira na gruta', recursos: 2, usa: ['pederneira'] }], va); expect(op.bagagem[0]).toMatch(/^usa pederneira, trazido de /);
+    const [op2] = M.opcoesComBagagem([{ descricao: 'invocar o amuleto', recursos: 2, usa: ['amuleto amaldiçoado'] }], va); expect(op2.bagagem).toEqual(['amuleto amaldiçoado não funciona aqui']); expect(op2.recursos).toBe(2);
+  }, 300000);
 });
+

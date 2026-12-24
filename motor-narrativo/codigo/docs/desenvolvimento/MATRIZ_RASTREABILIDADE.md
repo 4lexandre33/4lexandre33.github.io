@@ -117,14 +117,14 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-114 | RECURSOS EXTERNOS CANDIDATOS | KB-B, KB-C | concluida, concluida | sim | tests/integracao/bases.test.js › valência e frames verbais a partir das bases existentes; tests/integracao/bases.test.js › relações conceituais integradas à recuperação e à desambiguação |
 | REQ-SEC-115 | BIBLIOTECAS NARRATOLÓGICAS PRÓPRIAS | KB-D | concluida | sim | tests/integracao/bases.test.js › bibliotecas de situações, conflitos e dilemas com pré-condições |
 | REQ-SEC-116 | PIPELINE DE CONSTRUÇÃO DE CONHECIMENTO | KB-E | concluida | sim | tests/integracao/bases.test.js › pipeline importar → validar → deduplicar → indexar → versionar |
-| REQ-SEC-117 | APRENDIZADO ESTATÍSTICO | P14-A, P14-B | pendente, pendente | não | — |
+| REQ-SEC-117 | APRENDIZADO ESTATÍSTICO | P14-A, P14-B | concluida, pendente | não | tests/integracao/aprendizado.test.js › bandits e atualização bayesiana de estratégias |
 | REQ-SEC-118 | SEPARAÇÃO DO APRENDIZADO | P14-C | pendente | não | — |
 | REQ-SEC-119 | REFATORAÇÃO DE OBRA.JS | P15-A | pendente | não | — |
 | REQ-SEC-120 | CONTRATOS E TIPAGEM | P15-A | pendente | não | — |
 | REQ-SEC-121 | AUDITORIA MATEMÁTICA COMPLETA | P15-B | concluida | sim | tests/propriedades/matematica.test.js › softmax soma 1; tests/propriedades/matematica.test.js › máximo e mínimo de 1 milhão; tests/propriedades/matematica.test.js › auditoria de todas as fórmulas listadas na seção 121 |
 | REQ-SEC-122 | DETERMINISMO E RNG | P15-C | concluida | sim | tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/regressao/determinismo.test.js › RNG separado por subsistema com semente derivada da decisão |
 | REQ-SEC-123 | CONTROLE DE EXPLOSÃO COMBINATÓRIA | P15-D | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-015; tests/escala/combinatoria.test.js › orçamentos adaptativos por subsistema com comportamento seguro |
-| REQ-SEC-124 | PARALELISMO | P15-E | pendente | não | — |
+| REQ-SEC-124 | PARALELISMO | P15-E | concluida | sim | tests/escala/paralelismo.test.js › avaliação de candidatos em workers determinística |
 | REQ-SEC-125 | OBSERVABILIDADE COMPLETA | P15-F | concluida | sim | tests/integracao/observabilidade.test.js › rastreio frase → sintaxe → evento → intenção → arco; tests/integracao/observabilidade.test.js › inspetor de mundo, agentes e candidatos no site |
 | REQ-SEC-126 | ESTRATÉGIA COMPLETA DE TESTES | P16-A | concluida | sim | tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável; tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro |
 | REQ-SEC-127 | INVARIANTES OBRIGATÓRIAS | P16-A | concluida | sim | tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável; tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro |

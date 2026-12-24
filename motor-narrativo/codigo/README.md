@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.37 · Conversão entre universos e subtexto (especificação mestra v6, incremento 137)
+
+- Na travessia entre universos, cada item passa por uma regra: o destino pode converter (o isqueiro vira pederneira) ou bloquear (o amuleto amaldiçoado). Um item que depende de tecnologia ausente não funciona.
+- A fala separa o que é dito do que se quer: o personagem é evasivo quando quer esconder e acha que o outro não sabe, e irônico quando os dois sabem. O texto das obras não mudou.
+
 ## v5.36 · Aprendizado por bandit, avaliação em paralelo e bagagem do viajante (especificação mestra v6, incremento 136)
 
 - Um bandit bayesiano aprende qual estratégia funciona melhor e passa a usá-la mais, com a exploração limitada.

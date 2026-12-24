@@ -2,6 +2,46 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 137 · 2026-12-24 · v5.37.0 · P14-A e P15-E fechados; P13-D-02 (conversão entre universos) e P10-C-01 (subtexto pela teoria da mente)
+
+### Blocos fechados
+
+P14-A e P15-E tinham as subtarefas concluídas e os testes obrigatórios passando na suíte da v5.36.
+
+### P13-D-02 · compatibilidade e conversão entre universos
+
+- **Antes:** as técnicas já tinham conversão e bloqueio por regra (adaptador do destino, mesmo sistema, energias com algo em comum). Os itens só tinham um teste fixo de eletrônicos.
+- **O que foi feito em `multiverso.adaptarItem(nome, origem, destino)`:** todo item passa por uma regra, nesta ordem:
+  - conversão declarada pelo destino (`conversoes: [{ de, para, motivo }]`);
+  - bloqueio declarado (`{ de, bloqueia: true, motivo }`);
+  - regra de tecnologia (o item depende de eletricidade, motor ou pólvora, e o destino não tem);
+  - sem regra contra, funciona.
+- **Saída:** o resultado traz o estado, a regra e o motivo. `adaptarViajante` passa a usar isso, e o relatório da travessia mostra item a item.
+- **Texto:** o comportamento antigo dos eletrônicos foi preservado, então o texto das travessias atuais não muda.
+- **Teste:** `tests/integracao/multiverso.test.js › compatibilidade e conversão entre universos`. Verifica:
+  - o celular bloqueado pela tecnologia;
+  - o isqueiro convertido em pederneira pela regra do destino;
+  - o amuleto bloqueado;
+  - as técnicas convertida, bloqueada ou enfraquecida;
+  - na travessia, o item convertido entra nas decisões com o nome novo, e o bloqueado não.
+
+### P10-C-01 · literal × intenção × emoção demonstrada
+
+- **`engine/src/subtexto.js` (novo):** `subtextoDaFala({ tom, falante, ouvinte, fato, interesse, emocao, autocontrole })` separa o literal, a intenção, a emoção verdadeira e a demonstrada.
+  - **Estratégia, decidida pela teoria da mente:**
+    - **evasiva:** quer esconder e acredita que o outro não sabe;
+    - **ironia:** os dois sabem, e cada um sabe que o outro sabe;
+    - **admissão a contragosto:** queria esconder, mas o outro já sabe;
+    - **direta:** nos outros casos.
+  - **Emoção demonstrada:** o autocontrole decide se a emoção é escondida (mostra calma) ou vaza.
+- **Teste:** `tests/integracao/subtexto.test.js › literal × intenção × emoção demonstrada`. A mesma frase sobre o barco é ironia para quem sabe e informação para quem não sabe.
+
+### Comum
+
+- **Texto:** idêntico (hashes 7e9a7f316c27, 6e65cb8ef11e; piloto cdfc5529).
+- **Limitação:** o diálogo da obra ainda usa o subtexto antigo (esconder emoção, sem ironia). Ligar o novo muda o texto e pede A/B.
+- **Suíte:** 607 passaram, mais 2 falhas esperadas.
+
 ## Incremento 136 · 2026-12-24 · v5.36.0 · KB-E, P12-C e P13-C fechados; P14-A-01, P15-E-01, P13-D-01
 
 ### Blocos fechados

@@ -75,7 +75,7 @@ export function adaptarViajante(v, destino) {
   const origem = v.origem; const comp = compatibilidade(origem, destino);
   const habilidades = v.habilidades.map((t) => adaptarTecnica(t, origem, destino));
   const tecnologiaFalta = [...tags(origem.regras?.tecnologia)].filter((x) => !tags(destino.regras?.tecnologia).has(x));
-  const inventario = v.inventario.map((nome) => ({ nome, funciona: !(tecnologiaFalta.includes('eletricidade') && /(celular|telefone|lanterna elétrica|rádio|relógio digital)/i.test(nome)) }));
+  const inventario = v.inventario.map((nome) => adaptarItem(typeof nome === 'string' ? nome : nome.nome, origem, destino)); /* v5.37 · P13-D-02: conversão ou bloqueio por regra */
   const ausentes = v.relacoes.map((r) => ({ ...r, ausente: true, universo: origem.nome }));
   const relatorio = {
     origem: origem.nome, destino: destino.nome, compatibilidade: comp,
@@ -86,6 +86,25 @@ export function adaptarViajante(v, destino) {
   return { ...v, habilidades, inventario, ausentes, destino: { id: destino.id, nome: destino.nome }, relatorio };
 }
 
+/**
+ * v5.37 · P13-D-02: compatibilidade e conversão de um recurso entre universos, sempre por uma regra declarada.
+ * Ordem:
+ * 1. regra de conversão do destino (`destino.conversoes: [{ de: regex, para, motivo }]`): o item vira outro;
+ * 2. regra de bloqueio do destino (`{ de, bloqueia: true, motivo }`);
+ * 3. regra de tecnologia: item que depende de uma tecnologia que o destino não tem (eletricidade: celular, rádio…) é
+ *    bloqueado, com a tecnologia que falta no motivo;
+ * 4. sem regra contra: funciona como era.
+ * → { nome, original, estado: 'funciona'|'convertido'|'bloqueado', funciona, regra, motivo }
+ */
+const DEPENDE_DE = [['eletricidade', /(celular|telefone|lanterna elétrica|rádio|relógio digital|notebook|tablet|fone)/i], ['motor', /(moto|carro|motocicleta|lancha a motor)/i], ['pólvora', /(revólver|pistola|espingarda|rifle|munição)/i]];
+export function adaptarItem(nome, origem, destino) {
+  for (const c of destino.conversoes || []) { if (!new RegExp(c.de, 'i').test(nome)) continue;
+    if (c.bloqueia) return { nome, original: nome, estado: 'bloqueado', funciona: false, regra: `conversão do destino: ${c.de}`, motivo: c.motivo || `${nome} não existe em ${destino.nome}` };
+    return { nome: c.para, original: nome, estado: 'convertido', funciona: true, regra: `conversão do destino: ${c.de} → ${c.para}`, motivo: c.motivo || `em ${destino.nome}, ${nome} vira ${c.para}` }; }
+  const falta = [...tags(origem.regras?.tecnologia)].filter((x) => !tags(destino.regras?.tecnologia).has(x));
+  for (const [tec, re] of DEPENDE_DE) if (re.test(nome) && (falta.includes(tec) || (tec !== 'eletricidade' && !tags(destino.regras?.tecnologia).has(tec) && tags(origem.regras?.tecnologia).has(tec)))) return { nome, original: nome, estado: 'bloqueado', funciona: false, regra: `tecnologia: ${tec}`, motivo: `${nome} depende de ${tec}, que ${destino.nome} não tem` };
+  return { nome, original: nome, estado: 'funciona', funciona: true, regra: null, motivo: 'nenhuma regra contra' };
+}
 /** Frases de chegada: a travessia e o que mudou no corpo e nos poderes (texto próprio, sem depender do pacote). */
 export function frasesDeChegada(va, nomeEnergia) {
   const n = va.identidade.nome; const out = [`${n} atravessou a fenda e caiu num mundo que não era o dele: ${va.destino.nome}.`];
