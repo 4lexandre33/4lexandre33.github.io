@@ -128,7 +128,9 @@ export function frasesDeChegada(va, nomeEnergia) {
   return out;
 }
 
-/** Fidelidade canônica: quais eventos canônicos do pacote aconteceram, mudaram ou deixaram de acontecer. */
+/** Fidelidade canônica: quais eventos canônicos do pacote aconteceram, mudaram ou deixaram de acontecer.
+ * MN-C06: a cena do tipo previsto no capítulo previsto não prova o acontecimento: fica 'cena-sem-prova'. Só o contrato
+ * de evento e resultado (avaliarContratos) confirma. `fidelidadeDeCena` guarda a medida antiga, por cena. */
 export function avaliarCanone(eventosCanonicos, capitulos, { nivel = 0.5 } = {}) {
   const out = [];
   for (const ev of eventosCanonicos || []) {
@@ -137,10 +139,10 @@ export function avaliarCanone(eventosCanonicos, capitulos, { nivel = 0.5 } = {})
     const cenas = cap.plano || cap.cenas || [];
     const naHora = cenas.includes(ev.cena); const depois = capitulos.find((c) => c.numero > ev.cap && (c.plano || c.cenas || []).includes(ev.cena));
     const antes = capitulos.find((c) => c.numero < ev.cap && (c.plano || c.cenas || []).includes(ev.cena));
-    out.push({ id: ev.id, cap: ev.cap, descricao: ev.descricao, obrigatorio: !!ev.obrigatorio, estado: naHora ? 'aconteceu' : antes ? 'antecipado' : depois ? 'adiado' : 'nao-aconteceu', quando: naHora ? ev.cap : (antes || depois)?.numero ?? null });
+    out.push({ id: ev.id, cap: ev.cap, descricao: ev.descricao, obrigatorio: !!ev.obrigatorio, estado: naHora ? 'cena-sem-prova' : antes ? 'antecipado' : depois ? 'adiado' : 'nao-aconteceu', quando: naHora ? ev.cap : (antes || depois)?.numero ?? null });
   }
   const conta = (e) => out.filter((x) => x.estado === e).length;
-  return { nivel, eventos: out, aconteceu: conta('aconteceu'), divergencias: out.filter((x) => !['aconteceu', 'futuro'].includes(x.estado)).length, fidelidade: out.length ? +(conta('aconteceu') / Math.max(1, out.filter((x) => x.estado !== 'futuro').length)).toFixed(2) : 1 };
+  return { nivel, eventos: out, aconteceu: conta('aconteceu'), cenaSemProva: conta('cena-sem-prova'), fidelidadeDeCena: out.length ? +((conta('aconteceu') + conta('cena-sem-prova')) / Math.max(1, out.filter((x) => x.estado !== 'futuro').length)).toFixed(3) : 1, divergencias: out.filter((x) => !['aconteceu', 'futuro', 'cena-sem-prova'].includes(x.estado)).length, fidelidade: out.length ? +(conta('aconteceu') / Math.max(1, out.filter((x) => x.estado !== 'futuro').length)).toFixed(2) : 1 };
 }
 
 /** Com fidelidade alta, os eventos obrigatórios entram no plano no capítulo previsto (sem apagar outras cenas). */

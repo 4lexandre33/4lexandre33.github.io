@@ -1,13 +1,14 @@
 {
- "gerado": "2026-12-24T22:27:44.993Z",
+ "gerado": "2026-12-24T23:28:50.115Z",
  "totais": {
-  "modulos": 211,
-  "linhas": 30868,
-  "kb": 2889,
+  "modulos": 221,
+  "linhas": 31189,
+  "kb": 2922,
   "obraKB": 7.5,
   "naGeracao": 102,
   "foraDaGeracao": [
    "ablacao.js",
+   "alma-corpo.js",
    "analiseobra.js",
    "armazenamento.js",
    "arvore.js",
@@ -37,9 +38,11 @@
    "conjugar.js",
    "contagem.js",
    "continuidade.js",
+   "contratos-canonicos.js",
    "contratos-mn.js",
    "contratos.js",
    "correferencia.js",
+   "curvas-genero.js",
    "dados/calibracao-humana.js",
    "dados/camadas-composicao.js",
    "dados/valencias-2.js",
@@ -58,6 +61,7 @@
    "escala-semantica.js",
    "estrutura.js",
    "eventos.js",
+   "expressao-referencial.js",
    "fabula-discurso.js",
    "ficha-personagem.js",
    "ficha.js",
@@ -70,6 +74,7 @@
    "index.js",
    "indice-frio.js",
    "inferencia.js",
+   "informacao-leitor.js",
    "intencoes.js",
    "ipocl.js",
    "kb-conceitos.js",
@@ -82,14 +87,18 @@
    "memoria-leitor.js",
    "memoria-niveis.js",
    "mente-motivacional.js",
+   "modelos-json.js",
    "ngramas-kn.js",
    "observabilidade.js",
    "operadores-criativos.js",
+   "oracao.js",
+   "ordem-relato.js",
    "pacote-v2.js",
    "pcfg.js",
    "perfil-linguistico.js",
    "perfis-estilo.js",
    "perfis-piloto.js",
+   "pergunta-resposta.js",
    "personagens.js",
    "perspectivas.js",
    "planejador.js",
@@ -115,6 +124,7 @@
    "valencia.js",
    "verificadores.js",
    "vida-emocional.js",
+   "vinculo-frases.js",
    "viradas-obra.js"
   ]
  },
@@ -290,6 +300,19 @@
    "responsabilidade": "P18-I-03",
    "mencoesTeste": 1,
    "naGeracao": true,
+   "exposto": true
+  },
+  "alma-corpo.js": {
+   "linhas": 38,
+   "kb": 4,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-C04: alma, corpo, identidade social, idade e memória de origem como registros separados.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "analiseobra.js": {
@@ -553,7 +576,8 @@
     "memoria.js"
    ],
    "importadoPor": [
-    "index.js"
+    "index.js",
+    "modelos-json.js"
    ],
    "responsabilidade": "Motor narrativo — MN-C03: camadas do cânone. Quatro camadas que não se misturam:",
    "mencoesTeste": 0,
@@ -994,6 +1018,19 @@
    "naGeracao": false,
    "exposto": true
   },
+  "contratos-canonicos.js": {
+   "linhas": 26,
+   "kb": 2.4,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-C06: marcos canônicos como contratos de evento e resultado. Um marco só é confirmado por um",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "contratos-mn.js": {
    "linhas": 87,
    "kb": 8.6,
@@ -1135,6 +1172,19 @@
    "responsabilidade": "v2.6 · críticos especializados (seção 48 da especificação), primeira leva.",
    "mencoesTeste": 2,
    "naGeracao": true,
+   "exposto": true
+  },
+  "curvas-genero.js": {
+   "linhas": 37,
+   "kb": 4.9,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-G01: curvas dramáticas por gênero, arco, capítulo e cena, com recuperação.",
+   "mencoesTeste": 1,
+   "naGeracao": false,
    "exposto": true
   },
   "dados/atributos.js": {
@@ -1710,6 +1760,19 @@
    "naGeracao": false,
    "exposto": true
   },
+  "expressao-referencial.js": {
+   "linhas": 30,
+   "kb": 2.8,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-H04: escolha da expressão que refere alguém na frase (geração; o lado da leitura é",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "fabula-discurso.js": {
    "linhas": 159,
    "kb": 14.1,
@@ -1891,8 +1954,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 890,
-   "kb": 56.6,
+   "linhas": 900,
+   "kb": 57.4,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -2092,7 +2155,17 @@
     "emocao-avaliada.js",
     "vida-emocional.js",
     "confianca-gradual.js",
-    "proposicoes.js"
+    "proposicoes.js",
+    "modelos-json.js",
+    "curvas-genero.js",
+    "vinculo-frases.js",
+    "pergunta-resposta.js",
+    "expressao-referencial.js",
+    "oracao.js",
+    "ordem-relato.js",
+    "contratos-canonicos.js",
+    "alma-corpo.js",
+    "informacao-leitor.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -2124,6 +2197,19 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — v4.13 · Motor de inferência com justificativa (P03-F, seção 36 da especificação mestra).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "informacao-leitor.js": {
+   "linhas": 27,
+   "kb": 2.5,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-G04: suspense, curiosidade, surpresa e ironia dramática a partir de quem sabe o quê.",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -2424,6 +2510,21 @@
    "naGeracao": true,
    "exposto": true
   },
+  "modelos-json.js": {
+   "linhas": 35,
+   "kb": 3.4,
+   "exportacoes": 2,
+   "imports": [
+    "camadas-canone.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-P01: validadores dos modelos de JSON de entrada que ainda não tinham um (sobreposição do autor e",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "morfologia.js": {
    "linhas": 231,
    "kb": 18.8,
@@ -2439,6 +2540,7 @@
     "index.js",
     "obra-base.js",
     "obra.js",
+    "oracao.js",
     "pacotes.js",
     "prosa-tabelas.js",
     "prosa.js",
@@ -2477,8 +2579,8 @@
    "exposto": true
   },
   "multiverso.js": {
-   "linhas": 207,
-   "kb": 17.5,
+   "linhas": 209,
+   "kb": 17.9,
    "exportacoes": 10,
    "imports": [
     "prosa.js",
@@ -3054,6 +3156,21 @@
    "naGeracao": false,
    "exposto": true
   },
+  "oracao.js": {
+   "linhas": 33,
+   "kb": 3.3,
+   "exportacoes": 3,
+   "imports": [
+    "morfologia.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-H03: realização de uma oração em PT-BR num lugar só — valência (argumentos do verbo), regência",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "orcamentos.js": {
    "linhas": 63,
    "kb": 4.3,
@@ -3069,6 +3186,19 @@
    "responsabilidade": "Motor narrativo — v5.27 · P15-D-01: orçamentos adaptativos por subsistema, com comportamento seguro.",
    "mencoesTeste": 0,
    "naGeracao": true,
+   "exposto": true
+  },
+  "ordem-relato.js": {
+   "linhas": 28,
+   "kb": 3.1,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-H07: ordem do relato separada do tempo do mundo. Recebe eventos (com instante e causas) e uma",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "pacote-v2.js": {
@@ -3177,6 +3307,19 @@
    ],
    "responsabilidade": "Compatibilidade: os perfis do elenco do piloto, lidos dos dados do universo (universos/jujutsu/perfis.json).",
    "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "pergunta-resposta.js": {
+   "linhas": 25,
+   "kb": 2.6,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-H05: diálogo por pergunta, conteúdo, objetivo, resposta ou evasão. Para uma pergunta de",
+   "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
   },
@@ -4023,6 +4166,19 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — MN-Q04: reação, emoção, humor, estado persistente e traço duradouro num só personagem.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "vinculo-frases.js": {
+   "linhas": 30,
+   "kb": 3.6,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-H02: cada frase vinculada ao que a autoriza. Tipos: 'fato' (aponta eventos confirmados),",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true

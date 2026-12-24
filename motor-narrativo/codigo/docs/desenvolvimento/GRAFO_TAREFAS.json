@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-24T21:48:31.270Z",
+ "gerado": "2026-12-24T22:50:53.751Z",
  "estados": [
   "pendente",
   "pronta",
@@ -22751,9 +22751,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.53: alma-corpo.js (criarRegistroDeAlmas) — corpo, alma e identidade social separados; transferir alma (inclusive troca) não copia itens, relações dos outros, idade física nem habilidades físicas; conferirConservacao acusa duplicação.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-c.test.js › MN-C04 Transferir alma sem duplicar itens, relações, idade física ou habilidades",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-C"
@@ -22845,9 +22851,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": "Reproduzido na v5.47: avaliarCanone (multiverso.js:138) marca \"Ana salva Rui\" como aconteceu, com fidelidade 1, num capítulo em que Rui morre. Teste it.fails em tests/mn/auditoria-546.test.js.",
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.53: contratos-canonicos.js (avaliarContratos) — marco confirmado só por evento do tipo certo, com os participantes, na janela e com o resultado; estados pendente, futuro, tipo-sem-resultado, impossível e não aconteceu. avaliarCanone (legado) passou a marcar cena do tipo previsto como cena-sem-prova; o teste da auditoria deixou de ser it.fails.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-c.test.js › MN-C06 Outra luta não confirma resgate e evento futuro ainda é pendente",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [
     "Divergências canônicas alteram dependentes"
    ],
@@ -24338,9 +24350,15 @@
    "migracao": null,
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.53: curvas-genero.js — sequência de funções dramáticas própria por gênero (mistério, aventura, romance, terror), tensão-alvo por capítulo, cenas ação/reação, respiro depois de pico e recuperarCurva que adia a função não cumprida e refaz o resto. Ainda não ligado ao planejador do texto (exige A/B).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-g.test.js › MN-G01 Dois gêneros mudam sequência dramática além dos nomes e das notas",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-G"
@@ -24494,9 +24512,15 @@
    "migracao": null,
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.53: informacao-leitor.js — o leitor como conhecedor separado: ironia dramática quando sabe de ameaça que o personagem ignora, curiosidade até a resposta, surpresa justa com pista anterior, e vazamentos acusa personagem que pensa ou diz o que só o leitor sabe.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-g.test.js › MN-G04 Segredo conhecido só pelo leitor gera suspense sem vazamento ao personagem",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-G"
@@ -24794,9 +24818,15 @@
    "migracao": null,
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.53: vinculo-frases.js (verificarVinculos) — frase de fato, fala, interioridade ou descrição aponta o que a autoriza; acusa sem fonte, ID inexistente, entidade fora do alcance, crença alheia e objeto criado por acidente.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-h.test.js › MN-H02 Toda afirmação material aponta ID e não cria objeto por acidente",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-H"
@@ -24844,9 +24874,15 @@
    "migracao": null,
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.53: oracao.js (realizarOracaoPT) unifica valência, regência, contração, concordância com sujeito composto, predicativo em gênero e número e talvez + subjuntivo, sobre a morfologia existente. O realizarOracao antigo de arvore.js (P09-C) continua no texto; trocar exige A/B.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-h.test.js › MN-H03 Bateria cobre sujeitos compostos, talvez com subjuntivo e concordância de gênero",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-H"
@@ -24893,9 +24929,15 @@
    "migracao": null,
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.53: expressao-referencial.js (criarReferenciador) — elipse, pronome, nome ou descrição conforme concorrentes do mesmo gênero na janela, homônimos e mudança de foco; dêixis do lugar do narrador.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-h.test.js › MN-H04 Dois candidatos plausíveis fazem reaparecer nome ou descrição inequívoca",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-H"
@@ -24944,9 +24986,15 @@
    "migracao": null,
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.53: pergunta-resposta.js (responderOnde) — pergunta de localização respondida pelo que o personagem sabe ou vê: resposta, ignorância motivada, crença desatualizada marcada, recusa ou evasão por proteção, desconfiança e poder.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-h.test.js › MN-H05 Pergunta sobre localização recebe lugar conhecido, recusa ou ignorância motivada",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-H"
@@ -25046,9 +25094,15 @@
    "migracao": null,
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.53: ordem-relato.js (planejarRelato, conferirRelato) — cronológica, in medias res ou explícita; o retrospectivo leva mais-que-perfeito e conectivo, o instante do mundo nunca muda e o invariante é conferido.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-h.test.js › MN-H07 Causa posterior ao efeito narrado permanece anterior no tempo do mundo",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-H"
@@ -27759,9 +27813,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.53: docs/modelos-json/ com esquemas versionados (universo = pacote 2, premissa, alterações, edição), exemplos válidos e inválidos (Mares de Vidro) e INSTRUCAO_AUTORIA.md copiável; validarAlteracoes e validarEdicao em modelos-json.js.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-p.test.js › MN-P01 Incluir esquema, exemplos válidos e inválidos e instrução copiável para Claude ou ChatGPT",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-P"

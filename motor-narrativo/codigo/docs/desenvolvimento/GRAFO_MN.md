@@ -4,13 +4,13 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 50 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Tarefas | 60 / 149 concluídas (141 do prompt, 8 acrescentadas) |
 | Requisitos | 3 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-A04, MN-B08, MN-C04, MN-C06, MN-F04, MN-F05, MN-G01, MN-H02, MN-J01, MN-L02, MN-L04, MN-M07, MN-N04, MN-N05, MN-O03, MN-O05, MN-P01, MN-P04, MN-Q01, MN-R01, MN-D10, MN-L07 |
-| Caminho crítico (18) | MN-G01 → MN-G04 → MN-G05 → MN-G06 → MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
+| Prontas agora | MN-A04, MN-B08, MN-C05, MN-C07, MN-E07, MN-F04, MN-F05, MN-H06, MN-I01, MN-J01, MN-L02, MN-L04, MN-M07, MN-N04, MN-N05, MN-O03, MN-O05, MN-P02, MN-P04, MN-Q01, MN-Q03, MN-R01, MN-D10, MN-L07 |
+| Caminho crítico (17) | MN-F05 → MN-G05 → MN-G06 → MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
 
@@ -255,7 +255,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## C · Universo e premissa externos (P0)
 
-Áreas: pacotes.js, canone.js, multiverso.js, fontes.js, camadas-dados.js. 3 de 8 concluídas.
+Áreas: pacotes.js, canone.js, multiverso.js, fontes.js, camadas-dados.js. 5 de 8 concluídas.
 
 ### [x] MN-C01 · Definir esquema de entrada versionado e conversor do formato 1
 
@@ -287,13 +287,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.51: criarCamadasDeCanone (cânone congelado com impressão estável, versão da obra, alterações por ramo com autorização para marco obrigatório, história realizada pelo diário).
 - **Evidências:** `tests/mn/fase-c.test.js › MN-C03 Alteração permitida afeta um ramo e mantém original reproduzível`
 
-### [ ] MN-C04 · Modelar alma, corpo, identidade social, idade e memória de origem
+### [x] MN-C04 · Modelar alma, corpo, identidade social, idade e memória de origem
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 6
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 6
 - **Depende de:** C03
 - **Aceite:** Transferir alma sem duplicar itens, relações, idade física ou habilidades
 - **Teste previsto:** `tests/mn/fase-c.test.js › MN-C04 Transferir alma sem duplicar itens, relações, idade física ou habilidades`
 - **Base no legado:** P13-D
+- **Situação na v5.47:** Feito na v5.53: alma-corpo.js (criarRegistroDeAlmas) — corpo, alma e identidade social separados; transferir alma (inclusive troca) não copia itens, relações dos outros, idade física nem habilidades físicas; conferirConservacao acusa duplicação.
+- **Evidências:** `tests/mn/fase-c.test.js › MN-C04 Transferir alma sem duplicar itens, relações, idade física ou habilidades`
 
 ### [ ] MN-C05 · Definir custo, conversão e proibições entre universos
 
@@ -303,14 +305,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Teste previsto:** `tests/mn/fase-c.test.js › MN-C05 Poder sem correspondência fica indisponível até haver regra autorizada`
 - **Base no legado:** P13-D
 
-### [ ] MN-C06 · Transformar marcos canônicos em contratos de evento e resultado
+### [x] MN-C06 · Transformar marcos canônicos em contratos de evento e resultado
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 6
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 6
 - **Depende de:** C03
 - **Aceite:** Outra luta não confirma resgate e evento futuro ainda é pendente
 - **Teste previsto:** `tests/mn/fase-c.test.js › MN-C06 Outra luta não confirma resgate e evento futuro ainda é pendente`
 - **Base no legado:** P13-E
-- **Situação na v5.47:** Reproduzido na v5.47: avaliarCanone (multiverso.js:138) marca "Ana salva Rui" como aconteceu, com fidelidade 1, num capítulo em que Rui morre. Teste it.fails em tests/mn/auditoria-546.test.js.
+- **Situação na v5.47:** Feito na v5.53: contratos-canonicos.js (avaliarContratos) — marco confirmado só por evento do tipo certo, com os participantes, na janela e com o resultado; estados pendente, futuro, tipo-sem-resultado, impossível e não aconteceu. avaliarCanone (legado) passou a marcar cena do tipo previsto como cena-sem-prova; o teste da auditoria deixou de ser it.fails.
+- **Evidências:** `tests/mn/fase-c.test.js › MN-C06 Outra luta não confirma resgate e evento futuro ainda é pendente`
 
 ### [ ] MN-C07 · Propagar divergência a dependentes e previsões do transmigrado
 
@@ -585,15 +588,17 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## G · Tensão, emoção e interesse (P1)
 
-Áreas: dimensoes.js, emocoes-multitemporais.js, afeto.js, perguntas-narrativas.js, diversidade-niveis.js. 2 de 9 concluídas.
+Áreas: dimensoes.js, emocoes-multitemporais.js, afeto.js, perguntas-narrativas.js, diversidade-niveis.js. 4 de 9 concluídas.
 
-### [ ] MN-G01 · Planejar curvas por gênero, arco e cena com recuperação
+### [x] MN-G01 · Planejar curvas por gênero, arco e cena com recuperação
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 13
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 13
 - **Depende de:** F02
 - **Aceite:** Dois gêneros mudam sequência dramática além dos nomes e das notas
 - **Teste previsto:** `tests/mn/fase-g.test.js › MN-G01 Dois gêneros mudam sequência dramática além dos nomes e das notas`
 - **Base no legado:** P07-C
+- **Situação na v5.47:** Feito na v5.53: curvas-genero.js — sequência de funções dramáticas própria por gênero (mistério, aventura, romance, terror), tensão-alvo por capítulo, cenas ação/reação, respiro depois de pico e recuperarCurva que adia a função não cumprida e refaz o resto. Ainda não ligado ao planejador do texto (exige A/B).
+- **Evidências:** `tests/mn/fase-g.test.js › MN-G01 Dois gêneros mudam sequência dramática além dos nomes e das notas`
 
 ### [x] MN-G02 · Calcular emoção por expectativa, valor, controle e responsabilidade
 
@@ -615,13 +620,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.52: confianca-gradual.js — traição abre ferida; fala sem custo no máximo +1 uma vez; reparo custoso com teto por capítulo e abaixo do valor anterior até a ferida fechar; requisito confia no deliberarBDI; exporta/importa.
 - **Evidências:** `tests/mn/fase-g.test.js › MN-G03 Traição altera escolhas posteriores e uma fala casual não a desfaz`
 
-### [ ] MN-G04 · Controlar suspense, curiosidade, surpresa e ironia dramática
+### [x] MN-G04 · Controlar suspense, curiosidade, surpresa e ironia dramática
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 14
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 14
 - **Depende de:** G01, E02
 - **Aceite:** Segredo conhecido só pelo leitor gera suspense sem vazamento ao personagem
 - **Teste previsto:** `tests/mn/fase-g.test.js › MN-G04 Segredo conhecido só pelo leitor gera suspense sem vazamento ao personagem`
 - **Base no legado:** P07-D
+- **Situação na v5.47:** Feito na v5.53: informacao-leitor.js — o leitor como conhecedor separado: ironia dramática quando sabe de ameaça que o personagem ignora, curiosidade até a resposta, surpresa justa com pista anterior, e vazamentos acusa personagem que pensa ou diz o que só o leitor sabe.
+- **Evidências:** `tests/mn/fase-g.test.js › MN-G04 Segredo conhecido só pelo leitor gera suspense sem vazamento ao personagem`
 
 ### [ ] MN-G05 · Rastrear preparação, pista, promessa, prazo e pagamento
 
@@ -667,7 +674,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## H · Linguagem escrita e montagem (P1)
 
-Áreas: sintaxe.js, morfologia.js, discurso.js, dialogo.js, prosa.js, revisao.js, obra.js. 2 de 11 concluídas.
+Áreas: sintaxe.js, morfologia.js, discurso.js, dialogo.js, prosa.js, revisao.js, obra.js. 7 de 11 concluídas.
 
 ### [x] MN-H01 · Compilar evento em proposições com polaridade, modalidade, tempo e foco
 
@@ -679,37 +686,45 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.52: proposicoes.js — principal com polaridade/modalidade/tempo relativo à narração/foco; efeitos (Fato) só quando realizado; leitura em português distingue sucesso, tentativa, fracasso e negação; concordância de gênero só quando informado.
 - **Evidências:** `tests/mn/fase-h.test.js › MN-H01 Negação, tentativa e sucesso produzem três leituras distintas`
 
-### [ ] MN-H02 · Vincular cada frase a fato, fala, interioridade ou descrição autorizada
+### [x] MN-H02 · Vincular cada frase a fato, fala, interioridade ou descrição autorizada
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 8
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 8
 - **Depende de:** H01
 - **Aceite:** Toda afirmação material aponta ID e não cria objeto por acidente
 - **Teste previsto:** `tests/mn/fase-h.test.js › MN-H02 Toda afirmação material aponta ID e não cria objeto por acidente`
 - **Base no legado:** P03-G, P01-BUG-036
+- **Situação na v5.47:** Feito na v5.53: vinculo-frases.js (verificarVinculos) — frase de fato, fala, interioridade ou descrição aponta o que a autoriza; acusa sem fonte, ID inexistente, entidade fora do alcance, crença alheia e objeto criado por acidente.
+- **Evidências:** `tests/mn/fase-h.test.js › MN-H02 Toda afirmação material aponta ID e não cria objeto por acidente`
 
-### [ ] MN-H03 · Unificar valência, concordância, regência, modo e contração em PT-BR
+### [x] MN-H03 · Unificar valência, concordância, regência, modo e contração em PT-BR
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 9
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 9
 - **Depende de:** H02
 - **Aceite:** Bateria cobre sujeitos compostos, talvez com subjuntivo e concordância de gênero
 - **Teste previsto:** `tests/mn/fase-h.test.js › MN-H03 Bateria cobre sujeitos compostos, talvez com subjuntivo e concordância de gênero`
 - **Base no legado:** P09-B, P09-C
+- **Situação na v5.47:** Feito na v5.53: oracao.js (realizarOracaoPT) unifica valência, regência, contração, concordância com sujeito composto, predicativo em gênero e número e talvez + subjuntivo, sobre a morfologia existente. O realizarOracao antigo de arvore.js (P09-C) continua no texto; trocar exige A/B.
+- **Evidências:** `tests/mn/fase-h.test.js › MN-H03 Bateria cobre sujeitos compostos, talvez com subjuntivo e concordância de gênero`
 
-### [ ] MN-H04 · Resolver pronomes, elipses, homônimos, dêixis e mudança de foco
+### [x] MN-H04 · Resolver pronomes, elipses, homônimos, dêixis e mudança de foco
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 9
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 9
 - **Depende de:** H02
 - **Aceite:** Dois candidatos plausíveis fazem reaparecer nome ou descrição inequívoca
 - **Teste previsto:** `tests/mn/fase-h.test.js › MN-H04 Dois candidatos plausíveis fazem reaparecer nome ou descrição inequívoca`
 - **Base no legado:** P09-E
+- **Situação na v5.47:** Feito na v5.53: expressao-referencial.js (criarReferenciador) — elipse, pronome, nome ou descrição conforme concorrentes do mesmo gênero na janela, homônimos e mudança de foco; dêixis do lugar do narrador.
+- **Evidências:** `tests/mn/fase-h.test.js › MN-H04 Dois candidatos plausíveis fazem reaparecer nome ou descrição inequívoca`
 
-### [ ] MN-H05 · Gerar diálogo por pergunta, conteúdo, objetivo, resposta ou evasão
+### [x] MN-H05 · Gerar diálogo por pergunta, conteúdo, objetivo, resposta ou evasão
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 13
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 13
 - **Depende de:** H02, E06
 - **Aceite:** Pergunta sobre localização recebe lugar conhecido, recusa ou ignorância motivada
 - **Teste previsto:** `tests/mn/fase-h.test.js › MN-H05 Pergunta sobre localização recebe lugar conhecido, recusa ou ignorância motivada`
 - **Base no legado:** P10-A, P10-B
+- **Situação na v5.47:** Feito na v5.53: pergunta-resposta.js (responderOnde) — pergunta de localização respondida pelo que o personagem sabe ou vê: resposta, ignorância motivada, crença desatualizada marcada, recusa ou evasão por proteção, desconfiança e poder.
+- **Evidências:** `tests/mn/fase-h.test.js › MN-H05 Pergunta sobre localização recebe lugar conhecido, recusa ou ignorância motivada`
 
 ### [ ] MN-H06 · Adaptar voz, registro, subtexto, ironia e perspectiva
 
@@ -719,13 +734,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Teste previsto:** `tests/mn/fase-h.test.js › MN-H06 Troca de interlocutor altera expressão sem trocar fatos ou expor segredo`
 - **Base no legado:** P10-C, P10-D
 
-### [ ] MN-H07 · Controlar ordem de relato, flashback, conectivos e transições
+### [x] MN-H07 · Controlar ordem de relato, flashback, conectivos e transições
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 13
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 13
 - **Depende de:** H04, F02
 - **Aceite:** Causa posterior ao efeito narrado permanece anterior no tempo do mundo
 - **Teste previsto:** `tests/mn/fase-h.test.js › MN-H07 Causa posterior ao efeito narrado permanece anterior no tempo do mundo`
 - **Base no legado:** P08-A, P08-B
+- **Situação na v5.47:** Feito na v5.53: ordem-relato.js (planejarRelato, conferirRelato) — cronológica, in medias res ou explícita; o retrospectivo leva mais-que-perfeito e conectivo, o instante do mundo nunca muda e o invariante é conferido.
+- **Evidências:** `tests/mn/fase-h.test.js › MN-H07 Causa posterior ao efeito narrado permanece anterior no tempo do mundo`
 
 ### [ ] MN-H08 · Separar orçamento de palavras por função e desenvolvimento da cena
 
@@ -1247,15 +1264,17 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## P · Autoria, universos e política editorial (P1)
 
-Áreas: pacotes.js, multiverso.js, canone.js, perfis-estilo.js, site, premissas. 0 de 8 concluídas.
+Áreas: pacotes.js, multiverso.js, canone.js, perfis-estilo.js, site, premissas. 1 de 8 concluídas.
 
-### [ ] MN-P01 · Publicar modelos de JSON de universo, premissa, sobreposição e edição
+### [x] MN-P01 · Publicar modelos de JSON de universo, premissa, sobreposição e edição
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 4
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 4
 - **Depende de:** C01
 - **Aceite:** Incluir esquema, exemplos válidos e inválidos e instrução copiável para Claude ou ChatGPT
 - **Teste previsto:** `tests/mn/fase-p.test.js › MN-P01 Incluir esquema, exemplos válidos e inválidos e instrução copiável para Claude ou ChatGPT`
 - **Base no legado:** P13-C
+- **Situação na v5.47:** Feito na v5.53: docs/modelos-json/ com esquemas versionados (universo = pacote 2, premissa, alterações, edição), exemplos válidos e inválidos (Mares de Vidro) e INSTRUCAO_AUTORIA.md copiável; validarAlteracoes e validarEdicao em modelos-json.js.
+- **Evidências:** `tests/mn/fase-p.test.js › MN-P01 Incluir esquema, exemplos válidos e inválidos e instrução copiável para Claude ou ChatGPT`
 
 ### [ ] MN-P02 · Testar reencarnação, transmigração, troca e retorno de corpo
 

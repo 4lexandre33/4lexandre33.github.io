@@ -249,3 +249,7 @@
 246. **Decisão grava o retrato da época** (MN-N02): a explicação posterior lê o retrato do evento escolher, nunca o conhecimento atual do personagem.
 247. **Reconciliação é gradual e custosa** (MN-G03): fala sem custo vale no máximo 1 ponto uma vez; reparo tem teto por capítulo e não passa do valor anterior enquanto a ferida não fecha.
 248. **Tentativa e fracasso não viram fato** (MN-H01): as proposições de efeito só existem quando a ação se realizou.
+249. **Cena prevista não é prova de marco** (MN-C06): o relatório de cânone separa cena-sem-prova de aconteceu; só o contrato de evento e resultado confirma.
+250. **Ordem de leitura não mexe no relógio do mundo** (MN-H07): flashback é posição no relato, com mais-que-perfeito e conectivo; conferirRelato prova o invariante.
+251. **O leitor é um conhecedor à parte** (MN-G04): revelar ao leitor nunca ensina personagem; vazamento é erro verificável.
+252. **Transmigração move, não copia** (MN-C04): corpo, alma e identidade social são registros separados com conferência de conservação.

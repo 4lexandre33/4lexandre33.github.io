@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.52.0
+// @version      5.53.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1019,7 +1019,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.52.0";
+  var VERSAO = "5.53.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -7914,8 +7914,8 @@ N11.extincao 0.5: sumir desaparecer
     }
     const atosK = blocos(inicioAto);
     const seqsK = blocos(inicioSeq);
-    const F = (k) => idx[k];
-    const faixa = ([a, b]) => [F(a), F(b)];
+    const F2 = (k) => idx[k];
+    const faixa = ([a, b]) => [F2(a), F2(b)];
     const opsEm = ([a, b]) => {
       const r = [];
       for (let k = a; k <= b; k++) if (sinais[k].op) r.push(sinais[k].op);
@@ -7961,7 +7961,7 @@ N11.extincao 0.5: sumir desaparecer
     const sequencias = seqsK.map((s, j) => {
       const os = opsEm(s);
       const ab = os.find(abre), fe = [...os].reverse().find(fecha);
-      return { indice: j, frases: faixa(s), cenas: cenas2.filter((c2) => c2.frases[0] >= F(s[0]) && c2.frases[0] <= F(s[1])).length, abre: ab?.sigla || null, fecha: fe?.sigla || null, completa: !!(ab && fe) };
+      return { indice: j, frases: faixa(s), cenas: cenas2.filter((c2) => c2.frases[0] >= F2(s[0]) && c2.frases[0] <= F2(s[1])).length, abre: ab?.sigla || null, fecha: fe?.sigla || null, completa: !!(ab && fe) };
     });
     const atos = [];
     {
@@ -7979,7 +7979,7 @@ N11.extincao 0.5: sumir desaparecer
     const arcos = arcosK.map((a, j) => {
       const os = opsEm(a);
       const s = sinais[a[0]];
-      return { indice: j, frases: faixa(a), titulo: s.tituloArco ? frases[F(a[0]) - 1]?.texto?.trim() || null : null, resolve: os.filter((o) => o.n === "N7").map((o) => o.sigla).pop() || null, motivo: j === 0 ? "início do texto" : s.tituloArco ? "título de arco" : s.tempoGrande ? "resolução + grande salto de tempo" : "resolução + novo começo" };
+      return { indice: j, frases: faixa(a), titulo: s.tituloArco ? frases[F2(a[0]) - 1]?.texto?.trim() || null : null, resolve: os.filter((o) => o.n === "N7").map((o) => o.sigla).pop() || null, motivo: j === 0 ? "início do texto" : s.tituloArco ? "título de arco" : s.tempoGrande ? "resolução + grande salto de tempo" : "resolução + novo começo" };
     });
     const porFrase = frases.map(() => null);
     const dentro = (lst, i) => lst.findIndex((x) => i >= x.frases[0] && i <= x.frases[1]);
@@ -10246,9 +10246,9 @@ N11.extincao 0.5: sumir desaparecer
     habito: (dim, x) => {
       const ctx = ctxFontes(dim.id === "repeticao" ? { repeticao: x, acaoRepetida: "beber" } : dim.id === "habitoFormado" ? { repeticao: 6, acaoRepetida: "beber", habitos: x ? ["beber"] : [], dissonancias: 2 } : { repeticao: 6, acaoRepetida: "beber", habitos: ["beber"], dissonancias: x });
       const E2 = { at: {}, n: 0 };
-      const F = criarFontesAgente(FONTES, E2);
-      F.atualizar(ctx, 1);
-      return { decisao: Object.fromEntries(Object.entries(E2.at).map(([k, y]) => [k, [y.i, y.gatilho]])), emocao: criticoPsicologico(criarPsique({ tracos: { disciplina: 0.9 } }), { contra: { traco: "disciplina" } }, { fonte: F.ler("habito") }).ok };
+      const F2 = criarFontesAgente(FONTES, E2);
+      F2.atualizar(ctx, 1);
+      return { decisao: Object.fromEntries(Object.entries(E2.at).map(([k, y]) => [k, [y.i, y.gatilho]])), emocao: criticoPsicologico(criarPsique({ tracos: { disciplina: 0.9 } }), { contra: { traco: "disciplina" } }, { fonte: F2.ler("habito") }).ok };
     },
     competencia: (dim, x) => ({ decisao: chanceDeSucesso(0.5, { s: 0, f: 0 }, x) }),
     crenca: (dim, x) => {
@@ -11700,6 +11700,30 @@ estudar de perto||peq fixo
     mover: { inf: "ir", pret: "foi", part: null, fut: "vai", prep: "a" },
     fugir: { inf: "fugir", pret: "fugiu", part: null, fut: "vai fugir", prep: "de" },
     dar: { inf: "dar", pret: "deu", part: "dado", fut: "vai dar" }
+  });
+
+  // engine/src/curvas-genero.js
+  var F = (funcao, intensidade, tipo) => ({ funcao, intensidade, tipo });
+  var SEQUENCIAS_GENERO = Object.freeze({
+    misterio: [F("crime", 0.6, "incidente"), F("pergunta", 0.4, "curiosidade"), F("investigacao", 0.45, "descoberta"), F("pista", 0.5, "descoberta"), F("pista_falsa", 0.55, "reversao"), F("suspeito", 0.6, "suspense"), F("confronto_com_suspeito", 0.75, "conflito"), F("revelacao", 0.95, "climax"), F("reinterpretacao", 0.4, "consequencia")],
+    aventura: [F("chamado", 0.4, "incidente"), F("partida", 0.45, "comprometimento"), F("obstaculo", 0.6, "conflito"), F("aliado", 0.4, "relacao"), F("perigo", 0.75, "conflito"), F("perda", 0.8, "reversao"), F("recuperacao", 0.45, "respiro"), F("climax_fisico", 1, "climax"), F("retorno", 0.3, "consequencia")],
+    romance: [F("encontro", 0.4, "incidente"), F("atracao", 0.45, "relacao"), F("obstaculo_interno", 0.55, "conflito"), F("aproximacao", 0.5, "relacao"), F("ruptura", 0.8, "reversao"), F("saudade", 0.5, "respiro"), F("grande_gesto", 0.9, "climax"), F("uniao", 0.4, "consequencia")],
+    terror: [F("normalidade", 0.2, "estabelecimento"), F("sinal", 0.45, "suspense"), F("negacao", 0.4, "suspense"), F("ameaca", 0.65, "conflito"), F("isolamento", 0.7, "suspense"), F("perseguicao", 0.9, "conflito"), F("confronto", 1, "climax"), F("sobrevivencia", 0.5, "consequencia")]
+  });
+
+  // engine/src/oracao.js
+  var VALENCIAS = Object.freeze({
+    gostar: { prep: "de", obrigatorio: true },
+    precisar: { prep: "de", obrigatorio: true },
+    pensar: { prep: "em", obrigatorio: false },
+    confiar: { prep: "em", obrigatorio: true },
+    chegar: { prep: "a", obrigatorio: false },
+    abrir: { prep: null, obrigatorio: true },
+    ver: { prep: null, obrigatorio: true },
+    voltar: { prep: "para", obrigatorio: false },
+    estar: { cópula: true },
+    ficar: { cópula: true },
+    partir: { prep: null, obrigatorio: false }
   });
 
   // engine/src/index.js

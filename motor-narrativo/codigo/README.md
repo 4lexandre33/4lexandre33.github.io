@@ -690,6 +690,14 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.53.0 · Programa MN: linguagem, gênero e cânone por contrato
+
+- Programa MN em 60 de 149 tarefas e 3 de 28 requisitos.
+- Modelos de JSON com esquemas, exemplos e instrução copiável para pedir dados a uma IA externa (docs/modelos-json/).
+- Curvas dramáticas por gênero com recuperação; linguagem com vínculo de cada frase, oração em PT-BR, referência sem ambiguidade, respostas pelo que se sabe e flashback sem voltar o tempo do mundo.
+- Marcos canônicos confirmados só por contrato de evento e resultado; transmigração sem duplicar nada; suspense pelo que só o leitor sabe.
+- Texto gerado igual ao da v5.52; o relatório de cânone ficou mais estrito.
+
 ## v5.52.0 · Programa MN: agentes que decidem pelo que sabem
 
 - Programa MN em 50 de 149 tarefas e 3 de 28 requisitos.

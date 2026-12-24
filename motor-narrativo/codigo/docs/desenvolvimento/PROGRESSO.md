@@ -2,6 +2,16 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 154 · 2026-12-24 · v5.53.0 · programa MN: 60/149 e 3/28 requisitos (linguagem, gênero e cânone por contrato)
+
+Feitas e marcadas com evidência: P01, G01, H02, H03, H04, H05, H07, C04, C06, G04.
+- Modelos de JSON com esquemas versionados, exemplos válidos e inválidos e instrução copiável (docs/modelos-json/).
+- Curvas por gênero com sequência dramática própria, respiro depois de pico e replanejamento quando um capítulo não cumpre a função.
+- Linguagem: frase vinculada ao que a autoriza (sem objeto criado por acidente), oração com regência, contração, sujeito composto e subjuntivo, escolha entre elipse/pronome/nome/descrição, resposta a "onde está?" pelo que o personagem sabe, ordem do relato com flashback sem voltar o relógio do mundo.
+- Cânone por contrato: marco só se confirma por evento do tipo certo com participantes e resultado. O avaliador antigo deixou de chamar de "aconteceu" uma cena do tipo previsto (cena-sem-prova); o teste da auditoria v5.46 passou de it.fails a it.
+- Alma, corpo e identidade social separados na transmigração, sem duplicar nada; informação do leitor separada da dos personagens (ironia dramática, curiosidade, surpresa justa, vazamento).
+- Texto das obras de controle inalterado (7e9a7f316c27, 6e65cb8ef11e; projeção 1602acf4257e8226). Mudou só o relatório de cânone das obras (fidelidade agora conta prova, não cena; a medida antiga continua em fidelidadeDeCena).
+
 ## Incremento 153 · 2026-12-24 · v5.52.0 · programa MN: 50/149 e 3/28 requisitos (agentes que decidem pelo que sabem)
 
 Feitas e marcadas com evidência: E02, E03, E04, E05, E06, F02, O01, N01, N02, O02, F03, G02, Q04, G03, N03, H01.

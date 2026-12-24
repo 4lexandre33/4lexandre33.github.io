@@ -80,3 +80,55 @@ describe('MN-C03', () => {
     expect((await C.realizada(A.diario, 'o', 'principal')).map((e) => e.id)).toEqual(['ev_1']); await A.fechar();
   });
 });
+
+describe('MN-C06', () => {
+  it('MN-C06 Outra luta não confirma resgate e evento futuro ainda é pendente', () => {
+    const N = M.criarNucleo({ personagens: { A: { nome: 'Ana' }, R: { nome: 'Rui' }, V: { nome: 'Vítor' } } });
+    N.registrarAcao('lutar', { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [] });
+    N.registrarAcao('resgatar', { pre: [{ tipo: 'vivo', sujeito: '$agente' }, { tipo: 'vivo', sujeito: '$paciente' }], efe: [{ tipo: 'estado', sujeito: '$paciente', objeto: 'salvo', valor: true }] });
+    const marcos = [{ id: 'resgate', tipo: 'resgatar', participantes: ['A', 'R'], resultadoEsperado: { sujeito: 'R', atributo: 'salvo', valor: true }, janela: { cap: 1, ate: 2 } },
+      { id: 'duelo-final', tipo: 'lutar', participantes: ['A', 'V'], janela: { cap: 10, ate: 12 } }];
+    N.definirInstante({ cap: 1, cena: 0 }); N.emitir('lutar', { agente: 'V', paciente: 'A' }); // uma luta qualquer, sem resgate
+    let r = M.avaliarContratos(N, marcos); expect(r[0]).toMatchObject({ id: 'resgate', estado: 'pendente', evidencia: null }); expect(r[1]).toMatchObject({ estado: 'futuro' });
+    // a luta em si não confirma o resgate nem o duelo final (janela ainda não chegou, mesmo com o tipo "lutar" e os mesmos participantes)
+    expect(r[1].candidatos).toHaveLength(1); expect(r[1].estado).toBe('futuro');
+    // o resgate de verdade confirma, com evidência
+    const ev = N.emitir('resgatar', { agente: 'A', paciente: 'R' }); r = M.avaliarContratos(N, marcos); expect(r[0]).toMatchObject({ estado: 'confirmado', evidencia: ev });
+    // resgate do tipo certo mas sem o resultado (operador sem efeito) não confirma; janela passada → tipo-sem-resultado
+    const N2 = M.criarNucleo({ personagens: { A: { nome: 'Ana' }, R: { nome: 'Rui' } } }); N2.registrarAcao('resgatar', { pre: [], efe: [] }); N2.definirInstante({ cap: 1, cena: 0 }); N2.emitir('resgatar', { agente: 'A', paciente: 'R' });
+    N2.definirInstante({ cap: 3, cena: 0 }); expect(M.avaliarContratos(N2, marcos)[0].estado).toBe('tipo-sem-resultado');
+    // Rui morre: o resgate fica impossível; janela passada sem nada → nao-aconteceu
+    const N3 = M.criarNucleo({ personagens: { A: { nome: 'Ana' }, R: { nome: 'Rui' } } }); N3.definirInstante({ cap: 1, cena: 0 }); N3.emitir('morrer', { paciente: 'R' });
+    expect(M.avaliarContratos(N3, marcos)[0]).toMatchObject({ estado: 'impossivel', motivo: 'R está morto' });
+    const N4 = M.criarNucleo({ personagens: { A: { nome: 'Ana' }, R: { nome: 'Rui' } } }); N4.definirInstante({ cap: 5, cena: 0 }); expect(M.avaliarContratos(N4, marcos)[0].estado).toBe('nao-aconteceu');
+    // legado: só a cena do tipo certo não confirma mais o acontecimento canônico (auditoria v5.46)
+    const leg = M.avaliarCanone([{ cap: 1, cena: 'luta', descricao: 'Ana salva Rui durante uma luta' }], [{ numero: 1, plano: ['luta'], texto: 'Houve uma luta diferente. Rui morreu.' }]);
+    expect(leg.eventos[0].estado).toBe('cena-sem-prova'); expect(leg.aconteceu).toBe(0); expect(leg.cenaSemProva).toBe(1);
+  });
+});
+
+describe('MN-C04', () => {
+  it('MN-C04 Transferir alma sem duplicar itens, relações, idade física ou habilidades', () => {
+    const R = M.criarRegistroDeAlmas();
+    R.criarCorpo('corpo-joao', { idadeFisica: 34, habilidadesFisicas: { correr: 60 }, itens: ['celular', 'carteira'], identidade: { nome: 'João', reputacao: { bairro: 40 } } });
+    R.criarCorpo('corpo-gojo', { idadeFisica: 16, habilidadesFisicas: { reflexos: 95 }, itens: ['venda'], identidade: { nome: 'Satoru Gojo', reputacao: { escola: 90 } }, relacoesDosOutros: { Geto: { afeto: 80 } } });
+    R.criarAlma('alma-joao', { origem: { mundo: 'Terra', obra: null }, idadeVivida: 34, memorias: ['leu o mangá até o cap. 236'], habilidadesMentais: { programar: 70 }, sentimentos: { Geto: { afeto: -20 } } }, 'corpo-joao');
+    R.criarAlma('alma-gojo', { origem: { mundo: 'Jujutsu', obra: 'Jujutsu Kaisen' }, idadeVivida: 16, habilidadesMentais: { energia: 99 } }, 'corpo-gojo');
+    // João morre e transmigra para o corpo de Gojo, deslocando a alma original (troca)
+    expect(() => R.transferirAlma('alma-joao', 'corpo-gojo', { motivo: 'transmigração' })).toThrow(/use troca/);
+    R.transferirAlma('alma-joao', 'corpo-gojo', { motivo: 'transmigração', cap: 1, troca: true });
+    const g = R.pessoa('corpo-gojo'); const j = R.pessoa('corpo-joao');
+    // com o corpo ficaram: idade física, itens, habilidade física, nome público e como os outros o veem
+    expect(g).toMatchObject({ alma: 'alma-joao', nomePublico: 'Satoru Gojo', idadeFisica: 16, idadeVivida: 34, itens: ['venda'], comoOsOutrosOVeem: { Geto: { afeto: 80 } } });
+    // com a alma vieram: memórias (inclusive de origem), habilidade mental e o que ele sente pelos outros
+    expect(g.habilidades).toEqual({ reflexos: 95, programar: 70 }); expect(g.habilidades.energia).toBeUndefined(); expect(g.origem).toEqual({ mundo: 'Terra', obra: null });
+    expect(g.memorias).toEqual(['leu o mangá até o cap. 236', { tipo: 'transmigracao', de: 'corpo-joao', para: 'corpo-gojo', cap: 1 }]); expect(g.sentimentos).toEqual({ Geto: { afeto: -20 } });
+    // nada duplicou: o celular continua no corpo de João; a alma de Gojo foi para lá
+    expect(j).toMatchObject({ alma: 'alma-gojo', itens: ['celular', 'carteira'], idadeFisica: 34 }); expect(g.itens).not.toContain('celular'); expect(R.conferirConservacao()).toEqual([]);
+    // persiste e é conferível depois de exportar
+    const R2 = M.criarRegistroDeAlmas({ estadoSalvo: JSON.parse(JSON.stringify(R.exportar())) }); expect(R2.pessoa('corpo-gojo')).toEqual(g); expect(R2.historico().at(-1)).toMatchObject({ alma: 'alma-joao', deslocada: 'alma-gojo' });
+    // conservação pega duplicação forjada
+    const forjado = R.exportar(); forjado.corpos['corpo-gojo'].itens.push('celular'); forjado.corpos['corpo-joao'].alma = 'alma-joao';
+    expect(M.criarRegistroDeAlmas({ estadoSalvo: forjado }).conferirConservacao()).toEqual(expect.arrayContaining(['item duplicado: celular', 'alma em dois corpos: alma-joao']));
+  });
+});

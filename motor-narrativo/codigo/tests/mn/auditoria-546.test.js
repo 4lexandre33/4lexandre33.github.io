@@ -5,7 +5,8 @@ import { avaliarCanone } from '../../engine/src/index.js';
 
 describe('auditoria v5.46 reproduzida na v5.47', () => {
   // MN-B01 corrigido na reconciliação: tests/mn/fase-b.test.js › MN-B01
-  it.fails('MN-C06 cena do tipo certo não confirma acontecimento canônico errado', () => {
+  // MN-C06 corrigido na v5.53: tests/mn/fase-c.test.js › MN-C06 (o teste abaixo deixou de ser it.fails)
+  it('MN-C06 cena do tipo certo não confirma acontecimento canônico errado', () => {
     const canone = [{ cap: 1, cena: 'luta', descricao: 'Ana salva Rui durante uma luta' }];
     const r = avaliarCanone(canone, [{ numero: 1, plano: ['luta'], texto: 'Houve uma luta diferente. Rui morreu.' }]);
     expect(r.eventos[0].estado).not.toBe('aconteceu');

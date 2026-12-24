@@ -48,3 +48,47 @@ describe('MN-G03', () => {
     expect(C.de('Or', 'An')).toBe(70); // direção importa: a confiança de Orestes em Ana não mudou
   });
 });
+
+describe('MN-G01', () => {
+  it('MN-G01 Dois gêneros mudam sequência dramática além dos nomes e das notas', () => {
+    const mis = M.planejarCurvas({ genero: 'misterio', capitulos: 12 }); const av = M.planejarCurvas({ genero: 'aventura', capitulos: 12 });
+    // a sequência de tipos de função (estrutura) difere, não só os nomes: o mistério tem reversão (pista falsa) antes do suspeito e do confronto; a aventura tem perda e respiro antes do clímax
+    const tipos = (p) => p.capitulos.map((c) => c.tipo); expect(tipos(mis)).not.toEqual(tipos(av));
+    const antesDoClimax = (p) => p.capitulos.slice(0, p.arco.climax - 1).map((c) => c.tipo).filter((t, i, a) => t !== a[i + 1]); /* sem repetições seguidas */ expect(antesDoClimax(av).slice(-2)).toEqual(['reversao', 'respiro']); expect(antesDoClimax(mis).slice(-1)).toEqual(['conflito']);
+    expect(mis.capitulos.findIndex((c) => c.funcao === 'pista')).toBeLessThan(mis.capitulos.findIndex((c) => c.funcao === 'revelacao')); // pistas antes da revelação
+    // forma da curva: número e posição dos picos diferem
+    const picos = (p) => p.capitulos.filter((c) => c.tensaoAlvo >= 0.7).map((c) => c.capitulo); expect(picos(mis)).not.toEqual(picos(av));
+    // recuperação: depois de cada pico há cena de respiro; capítulo sem pico não tem
+    for (const p of [mis, av]) for (const c of p.capitulos) expect(c.cenas.some((x) => x.papel === 'respiro')).toBe(c.tensaoAlvo >= 0.7);
+    // cenas: ação → reação dentro do capítulo
+    expect(av.capitulos[0].cenas.map((x) => x.papel)).toEqual(['abertura', 'acao', 'reacao']);
+    // recuperação do plano: capítulo 6 da aventura não cumpriu a função e ficou abaixo do alvo → a função vai para o 7, a curva é refeita e o clímax continua no fim
+    expect(av.capitulos[6].funcao).toBe('perigo'); const r = M.recuperarCurva(av, 7, { tensaoMedida: 0.3, funcaoCumprida: false }); expect(r.recuperacao).toMatchObject({ aPartirDe: 8, adiada: 'perigo' });
+    expect(r.capitulos[7].funcao).toBe('perigo'); expect(r.capitulos[7].tensaoAlvo).toBeGreaterThan(av.capitulos[6].tensaoAlvo); expect(r.capitulos).toHaveLength(12);
+    expect(r.capitulos.some((c) => c.tipo === 'climax')).toBe(true); expect(r.capitulos.slice(0, 7).map((c) => c.funcao)).toEqual(av.capitulos.slice(0, 7).map((c) => c.funcao));
+    expect(M.recuperarCurva(av, 7, { tensaoMedida: 0.75 }).capitulos[7].funcao).toBe('perda'); // capítulo cumprido: segue a sequência
+    // negativos: gênero desconhecido e capítulos insuficientes
+    expect(() => M.planejarCurvas({ genero: 'western', capitulos: 12 })).toThrow(/sem sequência/); expect(() => M.planejarCurvas({ genero: 'misterio', capitulos: 4 })).toThrow(/pelo menos/);
+  });
+});
+
+describe('MN-G04', () => {
+  it('MN-G04 Segredo conhecido só pelo leitor gera suspense sem vazamento ao personagem', () => {
+    const N = M.criarNucleo({ personagens: { L: { nome: 'Lara' }, O: { nome: 'Orestes' } }, epistemicaEstrita: true });
+    N.emitir('saber', { agente: 'O', fato: 'orestes_furou_o_barco' }); const I = M.criarInformacaoDoLeitor(N);
+    // o leitor vê Orestes furar o barco; Lara não sabe: ironia dramática / suspense
+    I.revelarAoLeitor('orestes_furou_o_barco', { cap: 2, ameacaA: 'L', porQuem: 'O' });
+    expect(I.estado(3).suspense).toEqual([{ fato: 'orestes_furou_o_barco', personagem: 'L', desde: 2, tipo: 'ironia-dramatica' }]); expect(N.sabe('L', 'orestes_furou_o_barco')).toBe(false); // revelar ao leitor não ensina Lara
+    // vazamento: Lara pensando no furo seria erro; Orestes pensando nele não é
+    expect(I.vazamentos([{ tipo: 'interioridade', focal: 'L', texto: 'Lara desconfiou do furo.', fatos: ['orestes_furou_o_barco'] }, { tipo: 'interioridade', focal: 'O', texto: 'Orestes lembrou do furo.', fatos: ['orestes_furou_o_barco'] }]))
+      .toEqual([{ frase: 'Lara desconfiou do furo.', personagem: 'L', fato: 'orestes_furou_o_barco' }]);
+    // quando Lara descobre, o suspense daquele segredo acaba
+    N.emitir('saber', { agente: 'L', fato: 'orestes_furou_o_barco' }); expect(I.estado(5).suspense).toEqual([]);
+    // curiosidade: pergunta aberta até o leitor receber a resposta
+    I.abrirPergunta('quem-mandou', { cap: 1, respostas: ['o_prefeito_mandou'] }); expect(I.estado(4).curiosidade).toEqual([{ pergunta: 'quem-mandou', desde: 1 }]);
+    // surpresa: justa com pista plantada antes, simples sem pista
+    I.plantarPista('o_prefeito_mandou', { cap: 3, texto: 'o anel do prefeito no cais' }); expect(I.revelarAoLeitor('o_prefeito_mandou', { cap: 9 })).toEqual({ tipo: 'surpresa-justa', pistas: 1 });
+    expect(I.estado(9).curiosidade).toEqual([]); expect(I.revelarAoLeitor('caetano_e_irmao_de_lara', { cap: 10 })).toEqual({ tipo: 'surpresa', pistas: 0 });
+    expect(I.registro.map((x) => x.tipo)).toEqual(['ironia-dramatica', 'curiosidade', 'curiosidade-paga', 'surpresa-justa', 'surpresa']);
+  });
+});

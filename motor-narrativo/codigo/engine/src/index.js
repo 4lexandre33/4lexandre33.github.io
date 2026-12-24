@@ -887,3 +887,13 @@ export { avaliarPerdaParaTodos } from './emocao-avaliada.js'; // MN-G02
 export { criarVidaEmocional } from './vida-emocional.js'; // MN-Q04
 export { criarConfianca } from './confianca-gradual.js'; // MN-G03
 export { LEXICO_VERBOS, compilarEvento, lerProposicao } from './proposicoes.js'; // MN-H01
+export { validarAlteracoes, validarEdicao } from './modelos-json.js'; // MN-P01
+export { SEQUENCIAS_GENERO, planejarCurvas, recuperar as recuperarCurva } from './curvas-genero.js'; // MN-G01
+export { verificarVinculos } from './vinculo-frases.js'; // MN-H02
+export { responderPergunta as responderOnde } from './pergunta-resposta.js'; // MN-H05
+export { criarReferenciador } from './expressao-referencial.js'; // MN-H04
+export { VALENCIAS, concordanciaDoSujeito, realizarOracao as realizarOracaoPT } from './oracao.js'; // MN-H03
+export { planejarRelato, conferirRelato } from './ordem-relato.js'; // MN-H07
+export { avaliarContratos } from './contratos-canonicos.js'; // MN-C06
+export { criarRegistroDeAlmas } from './alma-corpo.js'; // MN-C04
+export { criarInformacaoDoLeitor } from './informacao-leitor.js'; // MN-G04

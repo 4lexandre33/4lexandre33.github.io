@@ -5153,9 +5153,9 @@
    "concluida",
    "concluida",
    "concluida",
+   "concluida",
    "pendente",
-   "pendente",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente"
   ],
@@ -5173,6 +5173,16 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-c.test.js › MN-C03 Alteração permitida afeta um ramo e mantém original reproduzível",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-c.test.js › MN-C04 Transferir alma sem duplicar itens, relações, idade física ou habilidades",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-c.test.js › MN-C06 Outra luta não confirma resgate e evento futuro ainda é pendente",
     "data": "2026-12-24"
    }
   ]
@@ -5359,10 +5369,10 @@
    "MN-G09"
   ],
   "estados": [
-   "pendente",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5372,12 +5382,22 @@
   "evidencias": [
    {
     "tipo": "teste",
+    "ref": "tests/mn/fase-g.test.js › MN-G01 Dois gêneros mudam sequência dramática além dos nomes e das notas",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
     "ref": "tests/mn/fase-g.test.js › MN-G02 A mesma perda afeta aliados e adversários de modos explicáveis",
     "data": "2026-12-24"
    },
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-g.test.js › MN-G03 Traição altera escolhas posteriores e uma fala casual não a desfaz",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-g.test.js › MN-G04 Segredo conhecido só pelo leitor gera suspense sem vazamento ao personagem",
     "data": "2026-12-24"
    }
   ]
@@ -5400,12 +5420,12 @@
   ],
   "estados": [
    "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
    "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5415,6 +5435,31 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-h.test.js › MN-H01 Negação, tentativa e sucesso produzem três leituras distintas",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-h.test.js › MN-H02 Toda afirmação material aponta ID e não cria objeto por acidente",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-h.test.js › MN-H03 Bateria cobre sujeitos compostos, talvez com subjuntivo e concordância de gênero",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-h.test.js › MN-H04 Dois candidatos plausíveis fazem reaparecer nome ou descrição inequívoca",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-h.test.js › MN-H05 Pergunta sobre localização recebe lugar conhecido, recusa ou ignorância motivada",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-h.test.js › MN-H07 Causa posterior ao efeito narrado permanece anterior no tempo do mundo",
     "data": "2026-12-24"
    },
    {
@@ -5671,7 +5716,7 @@
    "MN-P08"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5680,7 +5725,13 @@
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-p.test.js › MN-P01 Incluir esquema, exemplos válidos e inválidos e instrução copiável para Claude ou ChatGPT",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-Q",
@@ -5923,10 +5974,16 @@
    "MN-Q07"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-c.test.js › MN-C06 Outra luta não confirma resgate e evento futuro ainda é pendente",
+    "data": "2026-12-24"
+   }
+  ]
  }
 ]
