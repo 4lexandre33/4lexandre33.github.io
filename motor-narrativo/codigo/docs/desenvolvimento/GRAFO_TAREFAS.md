@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.37.0
+- **Versão do motor:** 5.38.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-24T03:52:29.882Z
+- **Grafo gerado em:** 2026-12-24T04:44:01.185Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 346 de 417
-- **Requisitos:** 206, satisfeitos 170 (82,5%)
-- **Por estado:** concluida 346 · pendente 71
+- **Concluídas:** 351 de 417
+- **Requisitos:** 206, satisfeitos 172 (83,5%)
+- **Por estado:** concluida 351 · pendente 66
 
 ## Como usar (Claude Code)
 
@@ -35,11 +35,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P06](#fase-p06) | PLANEJAMENTO NARRATIVO EMERGENTE | 20 | 20 |
 | [x] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 22 |
 | [x] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 16 |
-| [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 5 |
-| [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 7 |
+| [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 7 |
+| [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 9 |
 | [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 8 |
 | [x] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 8 |
-| [ ] | [P13](#fase-p13) | UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO | 13 | 10 |
+| [ ] | [P13](#fase-p13) | UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO | 13 | 11 |
 | [ ] | [P14](#fase-p14) | APRENDIZADO E ADAPTAÇÃO | 6 | 2 |
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 15 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 9 |
@@ -50,11 +50,13 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 - [ ] `P18-K-01` (P0) conflito nasce de objetivos incompatíveis, com apostas ditas antes
 - [ ] `P18-K-05` (P0) arco interno para qualquer universo
+- [ ] `P11-D-01` (P1) revisão discursiva (ordem, foco, transições)
 - [ ] `P11-F-01` (P1) calibração com textos reais, não só estragos
+- [ ] `P13-E-01` (P1) eventos canônicos com dependências
 - [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
 - [ ] `P16-E-01` (P1) escala 10 → 100.000 capítulos em modo semântico
-- [ ] `P09-B-03` (P2) moldes só como fallback controlado
-- [ ] `P10-C-02` (P2) silêncio e comunicação não verbal com significado
+- [ ] `P09-C-01` (P2) concordância e regência estruturais (não por regex)
+- [ ] `P09-E-01` (P2) Centering: escolha de pronome, nome ou sujeito oculto
 - [ ] `P14-B-01` (P2) aprendizado separado por obra, estilo, personagem e usuário
 
 # Fases, macrotarefas e subtarefas
@@ -9110,7 +9112,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P09
 
-**GERAÇÃO DE LINGUAGEM NATURAL** — 5 de 21 tarefas concluídas.
+**GERAÇÃO DE LINGUAGEM NATURAL** — 7 de 21 tarefas concluídas.
 
 ### [x] P09-A · Frames semânticos
 
@@ -9207,9 +9209,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Notas (correções, alterações, reaberturas, auditoria):**
   - v4.38: herança — o filho herda papéis (sobrescreve papel a papel, pode estreitar tipo ou tornar opcional), herda construções que ainda dizem os papéis obrigatórios dele e soma as próprias; linhagem registrada; ciclo recusado. Composição — compoe: [[frame, renomeação]] une papéis (comprar = pagar_f + receber: agente, tema, vendedor, preço) e soma efeitos (pagar + transferir_posse); compostos: comprar, trocar, sequestrar, testemunhar.
 
-### [ ] P09-B · Gramática composicional como caminho principal
+### [x] P09-B · Gramática composicional como caminho principal
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P09-B`
 - **Tipo:** macrotarefa
 - **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
@@ -9220,24 +9222,28 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 14
 - **Seções da especificação mestra:** 81
 - **Descrição:** Gramática composicional como caminho principal — requisitos: GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL
-- **Dependências:** `P09-A` (concluída), `P01-BUG-035` (concluída), `P09-B-01` (concluída), `P09-B-02` (concluída), `P09-B-03` (pendente)
+- **Dependências:** `P09-A` (concluída), `P01-BUG-035` (concluída), `P09-B-01` (concluída), `P09-B-02` (concluída), `P09-B-03` (concluída)
 - **Subtarefas:** `P01-BUG-035`, `P09-B-01`, `P09-B-02`, `P09-B-03`
 - **Requisitos:** `REQ-SEC-081`
 - **Arquivos afetados:** `engine/src/sintaxe.js`, `engine/src/prosa.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
   - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-035`
-  - [ ] `tests/linguistica/gramatica.test.js › realização intenção → frame → sintaxe → morfologia`
-  - [ ] `tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva`
-  - [ ] `tests/linguistica/gramatica.test.js › moldes só como fallback controlado`
+  - [x] `tests/linguistica/gramatica.test.js › realização intenção → frame → sintaxe → morfologia`
+  - [x] `tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva`
+  - [x] `tests/linguistica/gramatica.test.js › moldes só como fallback controlado`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-035 maioria das ações sai da gramática composicional` (2026-12-24)
+  - [x] teste: `tests/linguistica/gramatica.test.js › realização intenção → frame → sintaxe → morfologia` (2026-12-24)
+  - [x] teste: `tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva` (2026-12-24)
+  - [x] teste: `tests/linguistica/gramatica.test.js › moldes só como fallback controlado` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):**
   - v4.62 (BUG-028): a saturação de longo prazo depende de ampliar o espaço de geração — benchmark em /docs/desenvolvimento/PROGRESSO.md (incremento 62): 4-gramas novos 81,2%→51,2% entre a 1ª e a 4ª década de capítulos.
 
@@ -9299,9 +9305,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P09-B-03 · moldes só como fallback controlado
+#### [x] P09-B-03 · moldes só como fallback controlado
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P09-B-03`
 - **Tipo:** subtarefa
 - **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
@@ -9317,15 +9323,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/sintaxe.js`, `engine/src/prosa.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] proporção de frases por gramática medida e crescente
-  - [ ] molde não decide fato
+  - [x] proporção de frases por gramática medida e crescente
+  - [x] molde não decide fato
 - **Testes obrigatórios:**
-  - [ ] `tests/linguistica/gramatica.test.js › moldes só como fallback controlado`
+  - [x] `tests/linguistica/gramatica.test.js › moldes só como fallback controlado`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/linguistica/gramatica.test.js › moldes só como fallback controlado` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P09-C · Morfologia, léxico e desambiguação
@@ -9341,7 +9348,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 6
 - **Seções da especificação mestra:** 82, 84, 85
 - **Descrição:** Morfologia, léxico e desambiguação — requisitos: MORFOLOGIA E SINTAXE DO PORTUGUÊS; DESAMBIGUAÇÃO DE SENTIDOS; LÉXICO COMBINATÓRIO
-- **Dependências:** `P09-B` (pendente), `P09-C-01` (pendente), `P09-C-02` (pendente)
+- **Dependências:** `P09-B` (concluída), `P09-C-01` (pendente), `P09-C-02` (pendente)
 - **Subtarefas:** `P09-C-01`, `P09-C-02`
 - **Requisitos:** `REQ-SEC-082`, `REQ-SEC-084`, `REQ-SEC-085`
 - **Arquivos afetados:** `engine/src/morfologia.js`
@@ -9371,7 +9378,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Morfologia, léxico e desambiguação: concordância e regência estruturais (não por regex).
-- **Dependências:** `P09-B` (pendente)
+- **Dependências:** `P09-B` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-082`, `REQ-SEC-084`, `REQ-SEC-085`
 - **Arquivos afetados:** `engine/src/morfologia.js`
@@ -9400,7 +9407,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Morfologia, léxico e desambiguação: desambiguação de sentidos com identificadores.
-- **Dependências:** `P09-B` (pendente), `P09-C-01` (pendente)
+- **Dependências:** `P09-B` (concluída), `P09-C-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-082`, `REQ-SEC-084`, `REQ-SEC-085`
 - **Arquivos afetados:** `engine/src/morfologia.js`
@@ -9517,7 +9524,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 87
 - **Descrição:** Correferência (Centering) — requisitos: CORREFERÊNCIA
-- **Dependências:** `P08-B` (concluída), `P09-B` (pendente), `P09-E-01` (pendente)
+- **Dependências:** `P08-B` (concluída), `P09-B` (concluída), `P09-E-01` (pendente)
 - **Subtarefas:** `P09-E-01`
 - **Requisitos:** `REQ-SEC-087`
 - **Arquivos afetados:** `engine/src/discurso.js`
@@ -9546,7 +9553,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Correferência (Centering): Centering: escolha de pronome, nome ou sujeito oculto.
-- **Dependências:** `P08-B` (concluída), `P09-B` (pendente)
+- **Dependências:** `P08-B` (concluída), `P09-B` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-087`
 - **Arquivos afetados:** `engine/src/discurso.js`
@@ -9576,7 +9583,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 5
 - **Seções da especificação mestra:** 88
 - **Descrição:** Estilo literário configurável — requisitos: ESTILO LITERÁRIO
-- **Dependências:** `P09-B` (pendente), `P09-D` (pendente), `P09-F-01` (pendente), `P09-F-02` (pendente)
+- **Dependências:** `P09-B` (concluída), `P09-D` (pendente), `P09-F-01` (pendente), `P09-F-02` (pendente)
 - **Subtarefas:** `P09-F-01`, `P09-F-02`
 - **Requisitos:** `REQ-SEC-088`
 - **Arquivos afetados:** —
@@ -9606,7 +9613,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Estilo literário configurável: perfis de estilo por gênero com parâmetros.
-- **Dependências:** `P09-B` (pendente), `P09-D` (pendente)
+- **Dependências:** `P09-B` (concluída), `P09-D` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-088`
 - **Arquivos afetados:** —
@@ -9634,7 +9641,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Estilo literário configurável: estilo como preferência, não cota.
-- **Dependências:** `P09-B` (pendente), `P09-D` (pendente), `P09-F-01` (pendente)
+- **Dependências:** `P09-B` (concluída), `P09-D` (pendente), `P09-F-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-088`
 - **Arquivos afetados:** —
@@ -9742,7 +9749,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P10
 
-**DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA** — 7 de 12 tarefas concluídas.
+**DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA** — 9 de 12 tarefas concluídas.
 
 ### [x] P10-A · Conversação proposicional
 
@@ -9929,9 +9936,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P10-C · Pragmática e subtexto
+### [x] P10-C · Pragmática e subtexto
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P10-C`
 - **Tipo:** macrotarefa
 - **Fase:** P10 — DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA
@@ -9942,22 +9949,24 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 5
 - **Seções da especificação mestra:** 93
 - **Descrição:** Pragmática e subtexto — requisitos: SUBTEXTO E PRAGMÁTICA
-- **Dependências:** `P05-E` (concluída), `P10-B` (concluída), `P10-C-01` (concluída), `P10-C-02` (pendente)
+- **Dependências:** `P05-E` (concluída), `P10-B` (concluída), `P10-C-01` (concluída), `P10-C-02` (concluída)
 - **Subtarefas:** `P10-C-01`, `P10-C-02`
 - **Requisitos:** `REQ-SEC-093`
 - **Arquivos afetados:** `engine/src/dialogo.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/subtexto.test.js › literal × intenção × emoção demonstrada`
-  - [ ] `tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado`
+  - [x] `tests/integracao/subtexto.test.js › literal × intenção × emoção demonstrada`
+  - [x] `tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/subtexto.test.js › literal × intenção × emoção demonstrada` (2026-12-24)
+  - [x] teste: `tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P10-C-01 · literal × intenção × emoção demonstrada
@@ -9989,9 +9998,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/integracao/subtexto.test.js › literal × intenção × emoção demonstrada` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P10-C-02 · silêncio e comunicação não verbal com significado
+#### [x] P10-C-02 · silêncio e comunicação não verbal com significado
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P10-C-02`
 - **Tipo:** subtarefa
 - **Fase:** P10 — DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA
@@ -10007,14 +10016,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/dialogo.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] silêncio registrado como ato com efeito
+  - [x] silêncio registrado como ato com efeito
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado`
+  - [x] `tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P10-D · Voz individual adaptativa
@@ -10377,7 +10387,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 7
 - **Seções da especificação mestra:** 101
 - **Descrição:** Reescrita dramática e estrutural — requisitos: REESCRITA REAL EM MÚLTIPLOS NÍVEIS
-- **Dependências:** `P08-C` (concluída), `P10-C` (pendente), `P11-D-01` (pendente), `P11-D-02` (pendente)
+- **Dependências:** `P08-C` (concluída), `P10-C` (concluída), `P11-D-01` (pendente), `P11-D-02` (pendente)
 - **Subtarefas:** `P11-D-01`, `P11-D-02`
 - **Requisitos:** `REQ-SEC-101`
 - **Arquivos afetados:** `engine/src/revisao.js`
@@ -10407,7 +10417,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Reescrita dramática e estrutural: revisão discursiva (ordem, foco, transições).
-- **Dependências:** `P08-C` (concluída), `P10-C` (pendente)
+- **Dependências:** `P08-C` (concluída), `P10-C` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-101`
 - **Arquivos afetados:** `engine/src/revisao.js`
@@ -10435,7 +10445,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Reescrita dramática e estrutural: revisão dramática e estrutural com replanejamento.
-- **Dependências:** `P08-C` (concluída), `P10-C` (pendente), `P11-D-01` (pendente)
+- **Dependências:** `P08-C` (concluída), `P10-C` (concluída), `P11-D-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-101`
 - **Arquivos afetados:** `engine/src/revisao.js`
@@ -10855,7 +10865,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P13
 
-**UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO** — 10 de 13 tarefas concluídas.
+**UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO** — 11 de 13 tarefas concluídas.
 
 ### [x] P13-A · Eliminar dependência do piloto
 
@@ -11106,9 +11116,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/integracao/premissas.test.js › texto livre interpretado dentro da cobertura` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P13-D · Multiverso completo (inventário e objetivos influenciam)
+### [x] P13-D · Multiverso completo (inventário e objetivos influenciam)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P13-D`
 - **Tipo:** macrotarefa
 - **Fase:** P13 — UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO
@@ -11125,17 +11135,20 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/multiverso.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
   - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-022`
-  - [ ] `tests/integracao/multiverso.test.js › inventário e objetivos importados influenciam cenas`
-  - [ ] `tests/integracao/multiverso.test.js › compatibilidade e conversão entre universos`
+  - [x] `tests/integracao/multiverso.test.js › inventário e objetivos importados influenciam cenas`
+  - [x] `tests/integracao/multiverso.test.js › compatibilidade e conversão entre universos`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-022 inventário do viajante influencia a geração: chegada, posse no núcleo, gestos nas cenas, próxima travessia` (2026-12-24)
+  - [x] teste: `tests/integracao/multiverso.test.js › inventário e objetivos importados influenciam cenas` (2026-12-24)
+  - [x] teste: `tests/integracao/multiverso.test.js › compatibilidade e conversão entre universos` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P13-D-01 · inventário e objetivos importados influenciam cenas
@@ -11209,7 +11222,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 4
 - **Seções da especificação mestra:** 112
 - **Descrição:** Cânone e divergências com recálculo — requisitos: CÂNONE E DIVERGÊNCIAS; Divergências canônicas alteram dependentes
-- **Dependências:** `P06-C` (concluída), `P13-D` (pendente), `P13-E-01` (pendente)
+- **Dependências:** `P06-C` (concluída), `P13-D` (concluída), `P13-E-01` (pendente)
 - **Subtarefas:** `P13-E-01`
 - **Requisitos:** `REQ-SEC-112`, `REQ-INV-12`
 - **Arquivos afetados:** `engine/src/multiverso.js`
@@ -11239,7 +11252,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Cânone e divergências com recálculo: eventos canônicos com dependências.
-- **Dependências:** `P06-C` (concluída), `P13-D` (pendente), `P01-BUG-028` (concluída)
+- **Dependências:** `P06-C` (concluída), `P13-D` (concluída), `P01-BUG-028` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-112`, `REQ-INV-12`
 - **Arquivos afetados:** `engine/src/multiverso.js`
@@ -14566,8 +14579,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P08-E` ✓, `P04-E` ✓
 - [x] **REQ-SEC-080** (seção 80) FOCALIZAÇÃO REAL — obrigatório
   - tarefas: `P08-D` ✓
-- [ ] **REQ-SEC-081** (seção 81) GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL — obrigatório
-  - tarefas: `P09-B` (pendente)
+- [x] **REQ-SEC-081** (seção 81) GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL — obrigatório
+  - tarefas: `P09-B` ✓
 - [ ] **REQ-SEC-082** (seção 82) MORFOLOGIA E SINTAXE DO PORTUGUÊS — obrigatório
   - tarefas: `P09-C` (pendente)
 - [x] **REQ-SEC-083** (seção 83) FRAMES SEMÂNTICOS — obrigatório
@@ -14590,8 +14603,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P10-A` ✓
 - [x] **REQ-SEC-092** (seção 92) ATOS DE FALA — obrigatório
   - tarefas: `P10-B` ✓
-- [ ] **REQ-SEC-093** (seção 93) SUBTEXTO E PRAGMÁTICA — obrigatório
-  - tarefas: `P10-C` (pendente)
+- [x] **REQ-SEC-093** (seção 93) SUBTEXTO E PRAGMÁTICA — obrigatório
+  - tarefas: `P10-C` ✓
 - [ ] **REQ-SEC-094** (seção 94) VOZ INDIVIDUAL — obrigatório
   - tarefas: `P10-D` (pendente)
 - [x] **REQ-SEC-095** (seção 95) REFORMULAÇÃO DOS CRÍTICOS — obrigatório
@@ -14627,7 +14640,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] **REQ-SEC-110** (seção 110) GERAÇÃO A PARTIR DE INFORMAÇÕES PRÉ-ESTABELECIDAS — obrigatório
   - tarefas: `P13-C` ✓
 - [ ] **REQ-SEC-111** (seção 111) MULTIVERSO COMPLETO — obrigatório
-  - tarefas: `P13-D` (pendente), `P16-G` (pendente)
+  - tarefas: `P13-D` ✓, `P16-G` (pendente)
 - [ ] **REQ-SEC-112** (seção 112) CÂNONE E DIVERGÊNCIAS — obrigatório
   - tarefas: `P13-E` (pendente)
 - [x] **REQ-SEC-113** (seção 113) EXPANSÃO LINGUÍSTICA — obrigatório
@@ -14932,7 +14945,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - v4.63 (BUG-033): a tensão medida por capítulo varia pouco (desvio ~0,07) — o controlador de ritmo precisa de uma medida mais rica para acompanhar o alvo.
 - [x] `P08-A` Separação fábula × discurso
   - v4.49: módulo isolado; a obra continua contando em ordem cronológica — ligar o plano de discurso à obra muda o texto e exige A/B.
-- [ ] `P09-B` Gramática composicional como caminho principal
+- [x] `P09-B` Gramática composicional como caminho principal
   - v4.62 (BUG-028): a saturação de longo prazo depende de ampliar o espaço de geração — benchmark em /docs/desenvolvimento/PROGRESSO.md (incremento 62): 4-gramas novos 81,2%→51,2% entre a 1ª e a 4ª década de capítulos.
 - [x] `P10-A` Conversação proposicional
   - v4.50: conversação proposicional; texto do piloto idêntico.
@@ -17030,11 +17043,19 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P08-D` — teste: `tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito`
 - [x] `P08-D` — teste: `tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada`
 - [x] `P08-D-02` — teste: `tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada`
+- [x] `P09-B` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-035 maioria das ações sai da gramática composicional`
+- [x] `P09-B` — teste: `tests/linguistica/gramatica.test.js › realização intenção → frame → sintaxe → morfologia`
+- [x] `P09-B` — teste: `tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva`
+- [x] `P09-B` — teste: `tests/linguistica/gramatica.test.js › moldes só como fallback controlado`
 - [x] `P09-B-02` — teste: `tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva`
+- [x] `P09-B-03` — teste: `tests/linguistica/gramatica.test.js › moldes só como fallback controlado`
 - [x] `P10-B` — teste: `tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos`
 - [x] `P10-B` — teste: `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional`
 - [x] `P10-B-02` — teste: `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional`
+- [x] `P10-C` — teste: `tests/integracao/subtexto.test.js › literal × intenção × emoção demonstrada`
+- [x] `P10-C` — teste: `tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado`
 - [x] `P10-C-01` — teste: `tests/integracao/subtexto.test.js › literal × intenção × emoção demonstrada`
+- [x] `P10-C-02` — teste: `tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado`
 - [x] `P11-C` — teste: `tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências`
 - [x] `P11-C` — teste: `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos`
 - [x] `P11-C-02` — teste: `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos`
@@ -17046,6 +17067,9 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P13-C` — teste: `tests/integracao/premissas.test.js › texto livre interpretado dentro da cobertura`
 - [x] `P13-C-01` — teste: `tests/integracao/premissas.test.js › importação de premissa em JSON validada`
 - [x] `P13-C-02` — teste: `tests/integracao/premissas.test.js › texto livre interpretado dentro da cobertura`
+- [x] `P13-D` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-022 inventário do viajante influencia a geração: chegada, posse no núcleo, gestos nas cenas, próxima travessia`
+- [x] `P13-D` — teste: `tests/integracao/multiverso.test.js › inventário e objetivos importados influenciam cenas`
+- [x] `P13-D` — teste: `tests/integracao/multiverso.test.js › compatibilidade e conversão entre universos`
 - [x] `P13-D-01` — teste: `tests/integracao/multiverso.test.js › inventário e objetivos importados influenciam cenas`
 - [x] `P13-D-02` — teste: `tests/integracao/multiverso.test.js › compatibilidade e conversão entre universos`
 - [x] `P14-A` — teste: `tests/integracao/aprendizado.test.js › bandits e atualização bayesiana de estratégias`

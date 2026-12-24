@@ -2,6 +2,37 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 138 · 2026-12-24 · v5.38.0 · P13-D fechado; P10-C-02 (silêncio com significado) e P09-B-03 (moldes só como fallback)
+
+### Bloco fechado
+
+P13-D (multiverso completo): as subtarefas e o BUG-022 estavam concluídos, com os testes passando.
+
+### P10-C-02 · silêncio e comunicação não verbal com significado
+
+- **`subtexto.silenciar(...)`:** registra o silêncio como ato da conversa. O significado sai da situação:
+  - **recusa muda:** pergunta aberta sobre algo que o falante quer esconder. A pergunta continua aberta, e o ouvinte empático passa a suspeitar.
+  - **ressentimento:** calar com mágoa ou raiva. A relação esfria.
+  - **cumplicidade:** os dois sabem e cada um sabe que o outro sabe (teoria da mente). A relação se aproxima.
+  - **consentimento tácito:** nos outros casos. A pergunta aberta conta como respondida.
+- **Gesto e percepção:** o gesto carrega o significado. Quem tem empatia ≥ 0,5 entende; quem não tem fica com "não entendeu por quê".
+- **Teste:** `tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado`.
+
+### P09-B-03 · moldes só como fallback controlado
+
+- **Medida nova na obra:** `linguagem.gramatica`. Por capítulo, conta as frases de ação, quantas saíram da gramática composicional e a proporção. Também conta quantas frases de molde decidiram um fato, isto é, criaram um acontecimento por conta própria (`evOrigem: 'propria'`) em vez de realizar um do plano ou da cena.
+- **Linha de base (v5.38):**
+  - Jujutsu r1, 6 capítulos: 67,8% das ações pela gramática.
+  - Ilhas de Sal r2: 57,8%.
+  - Nenhum molde decidiu um fato.
+- **Teste:** `tests/linguistica/gramatica.test.js › moldes só como fallback controlado`. Usa essa linha de base como piso, de modo que a proporção só pode crescer, e exige zero moldes com fato.
+- **Achado:** o experimento `semLinguagem` não baixa a proporção (ela sobe para 0,75), porque ele desliga as frases compostas, não a gramática das ações. A asserção que eu tinha escrito supondo o contrário foi retirada.
+
+### Comum
+
+- **Texto:** idêntico (hashes 7e9a7f316c27, 6e65cb8ef11e; piloto cdfc5529). A medida só observa.
+- **Suíte:** 609 passaram, mais 2 falhas esperadas.
+
 ## Incremento 137 · 2026-12-24 · v5.37.0 · P14-A e P15-E fechados; P13-D-02 (conversão entre universos) e P10-C-01 (subtexto pela teoria da mente)
 
 ### Blocos fechados

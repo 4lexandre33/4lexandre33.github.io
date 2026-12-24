@@ -18,7 +18,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '5.37.0';
+export const VERSAO_CHECKPOINT = '5.38.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -658,7 +658,7 @@ export function* gerarObra(opcoes = {}) {
   const DLG = criarDialogo({ P, rnd: RNG('dialogo'), AG, AF, rel: (a, b) => P[a]?.rel?.[b], lm: LM });
   const DIV = criarDiversidade({ janela: 8 });
   const FOC = criarFocalizacao({ narrador: opcoes.narrador === 'onisciente' ? 'onisciente' : 'limitado', focalizador: 'G', distancia: opcoes.distanciaNarrativa ?? 0.4, rnd: RNG('focal'), nomesFocal: [P.G.nome, ...(P.G.apelidos || [])] });
-  const LING = { colocacoes: {}, sintaxe: 0, sintaxeTentativas: 0 };
+  const LING = { colocacoes: {}, sintaxe: 0, sintaxeTentativas: 0, porCap: [], moldesFato: [], totAcoes: 0, totGram: 0, totMoldesFato: 0 };
   // Fase 7: crítica e autorrevisão
   const CRIT = { fora: { n: 0, total: 0, antes: 0, comTeto: 0, dimensoes: {}, porCritico: {}, porCodigo: {} }, barradas: {}, capitulos: [], candidatos: { decisoes: 0, gerados: 0 }, revisao: { edicoes: {}, rodadas: 0, revertidas: 0, convergiu: 0, palavrasRemovidas: 0, porCodigo: {} } };
   // v4.0 · observabilidade: tempo por fase, memória, candidatos rejeitados com o motivo (diferença dos contadores)
@@ -1887,6 +1887,10 @@ export function* gerarObra(opcoes = {}) {
     if (!EXP.planoQuente && c >= 2) plano[c - 2] = null; // v4.18 · BUG-031-05: o plano de capítulos passados não é mais lido (o capítulo guarda as cenas)
     if (!EXP.usoMoldeEterno && (c + 1) % (EXP.geracaoMolde ?? GERACAO_MOLDE) === 0) { usoMoldeVelho.clear(); for (const [k, v] of usoMolde) usoMoldeVelho.set(k, v); usoMolde.clear(); }
     const necessidade = +(['B2', 'B', 'M'].reduce((a0, x) => a0 + (P.G.rel[x]?.confianca || 0), 0) / 3).toFixed(2);
+    { /* v5.38 · P09-B-03: quanto da ação saiu da gramática, e se algum molde decidiu um fato (evento criado pela própria frase) */
+      const acoes = frases.filter((f) => f.tipo === 'acao'); const gram = acoes.filter((f) => f.sintaxe).length; const moldesFato = frases.filter((f) => f.tipo === 'acao' && !f.sintaxe && f.evOrigem === 'propria');
+      LING.porCap.push({ cap: c + 1, acoes: acoes.length, gramatica: gram, proporcao: acoes.length ? +(gram / acoes.length).toFixed(3) : 0, moldesQueDecidemFato: moldesFato.length }); if (LING.porCap.length > 200) LING.porCap.shift();
+      for (const f of moldesFato) if (LING.moldesFato.length < 10) LING.moldesFato.push({ cap: c + 1, texto: f.texto, fonte: f.fonte ?? null }); LING.totAcoes += acoes.length; LING.totGram += gram; LING.totMoldesFato += moldesFato.length; }
     capitulos.push({ ...(EXP.eventoAntes ? { elipticos, coberturaPorCena: coberturaDeEventos({ frases, elipticos }) } : {}), ...(DEC ? { roteiro: roteiroLog } : {}), necessidade, arco: pc.arco || null, numero: c + 1, titulo, plano: pc.cenas, central: pc.central, propp: [...new Set(pc.cenas.map((t) => PROPP[t]).filter(Boolean))], frases, palavras, texto });
     sincObjetivos(E.O); { const obs = ARC.observar(c + 1, E.O, { questoes: RD.questoes, focoId: (pc.saga ? SG.arco?.gId : E.foco(pc.arco)?.id) ?? null }); if (!EXP.abandonoPorPrazo) for (const f of obs.fechadas) RD.fechar(RD.questoes.find((q) => q.id === f.questao), f.desfecho, c + 1); } PAR?.observar(c + 1, ARC.exportar().arcos); /* v4.74 · P07-A-03: o desfecho do arco responde as perguntas dele; v4.84 · P07-G-02: pares de arcos */ MEM.consolidar(c + 1); // Fase 3: consolidação estruturada do capítulo (índice para os eventos)
     { // Fase 5: ritmo medido, promessas no registro de preparações, estado do leitor, revisão das janelas
@@ -2029,7 +2033,7 @@ export function* gerarObra(opcoes = {}) {
   const CF0 = CRIT.fora; const nCrit = CF0.n + CRIT.capitulos.length; // v4.4: o acumulado dos capítulos que saíram da memória + os da janela
   const media0 = (k) => +(CRIT.capitulos.reduce((a, x) => a + x[k], CF0[k]) / Math.max(1, nCrit)).toFixed(2);
   const critica = { versaoCalibracao: VERSAO_CALIBRACAO, pesos: PESOS_CRIT, pesosIniciais: PESOS_INICIAIS, notaMedia: media0('total'), notaAntesDaRevisao: media0('antes'), dimensoesMedias: Object.fromEntries(Object.keys(PESOS_INICIAIS).map((d) => [d, +(CRIT.capitulos.reduce((a, x) => a + x.dimensoes[d], CF0.dimensoes[d] || 0) / Math.max(1, nCrit)).toFixed(1)])), capitulosComTeto: CF0.comTeto + CRIT.capitulos.filter((x) => x.teto < 100).length, ocorrenciasPorCritico: CRIT.capitulos.reduce((m, x) => { for (const [k, v] of Object.entries(x.criticas.porCritico)) m[k] = (m[k] || 0) + v; return m; }, { ...CF0.porCritico }), ocorrenciasPorCodigo: CRIT.capitulos.reduce((m, x) => { for (const [k, v] of Object.entries(x.criticas.porCodigo)) m[k] = (m[k] || 0) + v; return m; }, { ...CF0.porCodigo }), barradasNaGeracao: { ...CRIT.barradas, 'TEMP-RETROCESSO': REL.retrocessosEvitados }, revisao: CRIT.revisao, candidatos: { ...CRIT.candidatos, ligada: SELECAO, media: +(CRIT.candidatos.gerados / Math.max(1, CRIT.candidatos.decisoes)).toFixed(2) }, porCapitulo: CRIT.capitulos.slice(-40).map(({ motivos, ...x }) => ({ ...x, criticas: { total: x.criticas.total, duras: x.criticas.duras, impactoPorMil: x.criticas.impactoPorMil } })), motivosUltimo: CRIT.capitulos[CRIT.capitulos.length - 1]?.motivos || null };
-  const linguagem = { discurso: DISC.stats, dialogo: DLG.exportar(), diversidade: DIV.stats, repeticaoSemantica: repeticaoSemantica(capitulos.flatMap((cc) => (cc.compacto ? [] : cc.frases))), colocacoes: LING.colocacoes, frasesPelaGramatica: LING.sintaxe, tentativasPelaGramatica: LING.sintaxeTentativas, focalizacao: FOC.stats, narrador: FOC.narrador, distanciaNarrativa: FOC.distancia, modeloDeLinguagem: LM ? LM.tamanho() : null };
+  const linguagem = { discurso: DISC.stats, dialogo: DLG.exportar(), diversidade: DIV.stats, repeticaoSemantica: repeticaoSemantica(capitulos.flatMap((cc) => (cc.compacto ? [] : cc.frases))), colocacoes: LING.colocacoes, frasesPelaGramatica: LING.sintaxe, tentativasPelaGramatica: LING.sintaxeTentativas, gramatica: { acoes: LING.totAcoes, comGramatica: LING.totGram, proporcao: LING.totAcoes ? +(LING.totGram / LING.totAcoes).toFixed(3) : 0, porCapitulo: LING.porCap.map((x) => ({ ...x })), moldesQueDecidemFato: LING.totMoldesFato, exemplosMoldesComFato: LING.moldesFato.map((x) => ({ ...x })) }, focalizacao: FOC.stats, narrador: FOC.narrador, distanciaNarrativa: FOC.distancia, modeloDeLinguagem: LM ? LM.tamanho() : null };
   const criatividade = { figurantesNomeados: CRIA ? CRIA.gerados.map(({ nome, genero, oficio, funcao, origem, regras }) => ({ nome, genero, oficio, funcao, origem, regras })) : null, ideias: compor({ P, U, rnd: gerador(String(opcoes.semente ?? 'obra') + '|ideias'), n: 3 }) };
   const aprendizado = APR ? { versao: APR.versao, construcoesRejeitadas: APR.rejeitadas, regras: APR.regras, ...APR.stats } : null;
   const totMs = OBS.porCapitulo.reduce((x, y) => x + y.ms, 0);

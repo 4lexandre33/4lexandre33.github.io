@@ -1959,9 +1959,30 @@
    "P09-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-035 maioria das ações sai da gramática composicional",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/linguistica/gramatica.test.js › realização intenção → frame → sintaxe → morfologia",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/linguistica/gramatica.test.js › moldes só como fallback controlado",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-082",
@@ -2125,9 +2146,20 @@
    "P10-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/subtexto.test.js › literal × intenção × emoção demonstrada",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-094",
@@ -2419,10 +2451,26 @@
    "P16-G"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-022 inventário do viajante influencia a geração: chegada, posse no núcleo, gestos nas cenas, próxima travessia",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/multiverso.test.js › inventário e objetivos importados influenciam cenas",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/multiverso.test.js › compatibilidade e conversão entre universos",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-112",

@@ -1083,6 +1083,7 @@ var MotorNarrativo = (() => {
     segmentar: () => segmentar,
     selecionar: () => selecionar,
     semelhancaForma: () => semelhancaForma,
+    silenciar: () => silenciar,
     sinonimosFlexionados: () => sinonimosFlexionados,
     softmax: () => softmax,
     sorteAlvo: () => sorteAlvo,
@@ -3927,7 +3928,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.37.0";
+  var VERSAO = "5.38.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -29049,7 +29050,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.37.0";
+  var VERSAO_CHECKPOINT = "5.38.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -29860,7 +29861,7 @@ estudar de perto||peq fixo
     const DLG = criarDialogo({ P: P5, rnd: RNG("dialogo"), AG: AG2, AF, rel: (a, b) => P5[a]?.rel?.[b], lm: LM });
     const DIV = criarDiversidade({ janela: 8 });
     const FOC = criarFocalizacao({ narrador: opcoes.narrador === "onisciente" ? "onisciente" : "limitado", focalizador: "G", distancia: opcoes.distanciaNarrativa ?? 0.4, rnd: RNG("focal"), nomesFocal: [P5.G.nome, ...P5.G.apelidos || []] });
-    const LING = { colocacoes: {}, sintaxe: 0, sintaxeTentativas: 0 };
+    const LING = { colocacoes: {}, sintaxe: 0, sintaxeTentativas: 0, porCap: [], moldesFato: [], totAcoes: 0, totGram: 0, totMoldesFato: 0 };
     const CRIT = { fora: { n: 0, total: 0, antes: 0, comTeto: 0, dimensoes: {}, porCritico: {}, porCodigo: {} }, barradas: {}, capitulos: [], candidatos: { decisoes: 0, gerados: 0 }, revisao: { edicoes: {}, rodadas: 0, revertidas: 0, convergiu: 0, palavrasRemovidas: 0, porCodigo: {} } };
     const OBS = {
       inspetor: [],
@@ -32788,6 +32789,17 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         usoMolde.clear();
       }
       const necessidade = +(["B2", "B", "M"].reduce((a0, x) => a0 + (P5.G.rel[x]?.confianca || 0), 0) / 3).toFixed(2);
+      {
+        const acoes = frases.filter((f) => f.tipo === "acao");
+        const gram = acoes.filter((f) => f.sintaxe).length;
+        const moldesFato = frases.filter((f) => f.tipo === "acao" && !f.sintaxe && f.evOrigem === "propria");
+        LING.porCap.push({ cap: c2 + 1, acoes: acoes.length, gramatica: gram, proporcao: acoes.length ? +(gram / acoes.length).toFixed(3) : 0, moldesQueDecidemFato: moldesFato.length });
+        if (LING.porCap.length > 200) LING.porCap.shift();
+        for (const f of moldesFato) if (LING.moldesFato.length < 10) LING.moldesFato.push({ cap: c2 + 1, texto: f.texto, fonte: f.fonte ?? null });
+        LING.totAcoes += acoes.length;
+        LING.totGram += gram;
+        LING.totMoldesFato += moldesFato.length;
+      }
       capitulos.push({ ...EXP.eventoAntes ? { elipticos, coberturaPorCena: cobertura({ frases, elipticos }) } : {}, ...DEC2 ? { roteiro: roteiroLog } : {}, necessidade, arco: pc.arco || null, numero: c2 + 1, titulo, plano: pc.cenas, central: pc.central, propp: [...new Set(pc.cenas.map((t3) => PROPP[t3]).filter(Boolean))], frases, palavras: palavras5, texto });
       sincObjetivos(E2.O);
       {
@@ -33101,7 +33113,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       for (const [k, v2] of Object.entries(x.criticas.porCodigo)) m[k] = (m[k] || 0) + v2;
       return m;
     }, { ...CF0.porCodigo }), barradasNaGeracao: { ...CRIT.barradas, "TEMP-RETROCESSO": REL2.retrocessosEvitados }, revisao: CRIT.revisao, candidatos: { ...CRIT.candidatos, ligada: SELECAO, media: +(CRIT.candidatos.gerados / Math.max(1, CRIT.candidatos.decisoes)).toFixed(2) }, porCapitulo: CRIT.capitulos.slice(-40).map(({ motivos, ...x }) => ({ ...x, criticas: { total: x.criticas.total, duras: x.criticas.duras, impactoPorMil: x.criticas.impactoPorMil } })), motivosUltimo: CRIT.capitulos[CRIT.capitulos.length - 1]?.motivos || null };
-    const linguagem = { discurso: DISC.stats, dialogo: DLG.exportar(), diversidade: DIV.stats, repeticaoSemantica: repeticaoSemantica(capitulos.flatMap((cc) => cc.compacto ? [] : cc.frases)), colocacoes: LING.colocacoes, frasesPelaGramatica: LING.sintaxe, tentativasPelaGramatica: LING.sintaxeTentativas, focalizacao: FOC.stats, narrador: FOC.narrador, distanciaNarrativa: FOC.distancia, modeloDeLinguagem: LM ? LM.tamanho() : null };
+    const linguagem = { discurso: DISC.stats, dialogo: DLG.exportar(), diversidade: DIV.stats, repeticaoSemantica: repeticaoSemantica(capitulos.flatMap((cc) => cc.compacto ? [] : cc.frases)), colocacoes: LING.colocacoes, frasesPelaGramatica: LING.sintaxe, tentativasPelaGramatica: LING.sintaxeTentativas, gramatica: { acoes: LING.totAcoes, comGramatica: LING.totGram, proporcao: LING.totAcoes ? +(LING.totGram / LING.totAcoes).toFixed(3) : 0, porCapitulo: LING.porCap.map((x) => ({ ...x })), moldesQueDecidemFato: LING.totMoldesFato, exemplosMoldesComFato: LING.moldesFato.map((x) => ({ ...x })) }, focalizacao: FOC.stats, narrador: FOC.narrador, distanciaNarrativa: FOC.distancia, modeloDeLinguagem: LM ? LM.tamanho() : null };
     const criatividade = { figurantesNomeados: CRIA ? CRIA.gerados.map(({ nome, genero, oficio, funcao, origem, regras }) => ({ nome, genero, oficio, funcao, origem, regras })) : null, ideias: compor({ P: P5, U, rnd: gerador(String(opcoes.semente ?? "obra") + "|ideias"), n: 3 }) };
     const aprendizado = APR ? { versao: APR.versao, construcoesRejeitadas: APR.rejeitadas, regras: APR.regras, ...APR.stats } : null;
     const totMs = OBS.porCapitulo.reduce((x, y) => x + y.ms, 0);
@@ -37446,6 +37458,37 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     if (e === "admissao") return "queria esconder, mas acredita que o outro já sabe";
     if (e === "ironia") return "os dois sabem, e cada um sabe que o outro sabe";
     return c2.outroSabe ? "acredita que o outro já sabe: só confirma" : "quer que o outro saiba";
+  }
+  var GESTOS2 = { recusa: "desviou os olhos e não respondeu", ressentimento: "apertou a mandíbula e ficou quieto", cumplicidade: "trocou um olhar e um meio sorriso", consentimento: "baixou a cabeça, sem objeção" };
+  function silenciar({ tom = null, estado: estado2 = null, falante, ouvinte, fato = null, interesse = "nenhum", emocao = "calma", empatiaDoOuvinte = 0.5, cap: cap6 = null } = {}) {
+    const e = estado2 ? JSON.parse(JSON.stringify(estado2)) : { compromissos: [], obrigacoes: [], medos: {}, crencas: [], perguntas: [], relacoes: {}, tema: null, historico: [] };
+    const pergunta = [...e.perguntas || []].reverse().find((q) => q.para === falante && q.estado === "aberta");
+    const ambosSabem = tom && fato ? tom.cre([falante, ouvinte], fato).valor === "sabe" && tom.cre([falante, ouvinte, falante], fato).valor === "sabe" : false;
+    const significado = pergunta && interesse === "esconder" ? "recusa" : ["magoa", "mágoa", "raiva"].includes(emocao) ? "ressentimento" : ambosSabem ? "cumplicidade" : "consentimento";
+    const percebido = empatiaDoOuvinte >= 0.5;
+    const efeitos = [];
+    const rel2 = (dim, d2) => {
+      var _a, _b;
+      const r = (_b = (_a = e.relacoes)[ouvinte] || (_a[ouvinte] = {}))[falante] || (_b[falante] = {});
+      r[dim] = +((r[dim] || 0) + d2).toFixed(2);
+      efeitos.push(`${ouvinte} → ${falante}: ${dim} ${d2 > 0 ? "+" : ""}${d2}`);
+    };
+    if (significado === "recusa") {
+      pergunta.silencio = cap6;
+      efeitos.push("a pergunta continua aberta");
+      if (percebido) rel2("suspeita", 1);
+    }
+    if (significado === "ressentimento" && percebido) rel2("afeto", -1);
+    if (significado === "cumplicidade") rel2("afeto", 1);
+    if (significado === "consentimento" && pergunta) {
+      pergunta.estado = "respondida";
+      pergunta.silencio = cap6;
+      efeitos.push("o silêncio respondeu como sim");
+    }
+    e.crencas.push({ quem: ouvinte, fato: percebido ? `${falante} ficou calado por ${significado}` : `${falante} ficou calado (não entendeu por quê)`, fonte: falante, verdadeira: true, desde: cap6, naoVerbal: true });
+    e.historico.push({ ato: "silenciar", falante, ouvinte, cap: cap6, intencao: significado });
+    if (e.historico.length > 50) e.historico.shift();
+    return { ato: "silenciar", significado, gesto: GESTOS2[significado], percebido, efeitos, estado: e };
   }
 
   // engine/src/index.js

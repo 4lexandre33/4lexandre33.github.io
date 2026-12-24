@@ -7,8 +7,8 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 140 |
-| Linhas dos módulos | 16.650 | 27.550 |
-| Tamanho de obra.js | 175 KB | 302.7 KB |
+| Linhas dos módulos | 16.650 | 27.584 |
+| Tamanho de obra.js | 175 KB | 303.9 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 80 |
 
 Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, avaliacao-humana.js, biblioteca.js, camadas.js, casar.js, catalogo.js, catalogos/bibliotecas.js, classes.js, combinacoes.js, composicao-dados.js, composicao.js, conceitos-novos.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, dados/camadas-composicao.js, dados/valencias.js, detectores/index.js, emocoes-multitemporais.js, emocoes.js, entidades.js, estrutura.js, eventos.js, fabula-discurso.js, ficha.js, fora-de-cena.js, frames.js, gramatica.js, htn-niveis.js, index.js, inferencia.js, intencoes.js, ipocl.js, kb-conceitos.js, leitorseres.js, lexico-grande.js, lexico.js, lotes.js, memoria-contratos.js, memoria-leitor.js, mente-motivacional.js, observabilidade.js, operadores-criativos.js, perfis-piloto.js, personagens.js, planejador.js, preprocessar.js, re.js, recuperacao-hibrida.js, registro.js, reparo.js, replanejamento.js, segmentar.js, sentido.js, subtexto.js, sugestoes.js, taxonomia3.js, valencia.js.
@@ -17,7 +17,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 
 | Módulo | Linhas | KB | Exportações | Importado por | Na geração | Responsabilidade declarada |
 |---|---:|---:|---:|---:|---|---|
-| obra.js | 2095 | 302.7 | 6 | 4 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
+| obra.js | 2099 | 303.9 | 6 | 4 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
 | prosa.js | 951 | 67.1 | 30 | 8 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
 | agentes.js | 927 | 104.2 | 8 | 5 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
@@ -127,6 +127,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | intencoes.js | 67 | 4.5 | 1 | 2 | não | Motor narrativo — v1.8 · Leitor de intenções (objetivos em qualquer texto). |
 | replanejamento.js | 66 | 5.5 | 2 | 1 | não | Motor narrativo — v4.40 · P06-E: replanejamento autônomo (seção 59). |
 | focalizacao.js | 64 | 5.7 | 2 | 3 | sim | Fase 6 · ponto de vista de verdade (seção 45): o focalizador decide o que pode ser narrado, e o pensamento do |
+| subtexto.js | 64 | 5.7 | 3 | 1 | não | Motor narrativo — v5.37 · P10-C-01: literal × intenção × emoção demonstrada, com evasiva e ironia decididas pela teoria da mente. |
 | orcamentos.js | 63 | 4.3 | 5 | 2 | sim | Motor narrativo — v5.27 · P15-D-01: orçamentos adaptativos por subsistema, com comportamento seguro. |
 | registro.js | 62 | 1.7 | 3 | 2 | não | T7 · Registro de detectores. |
 | tempo.js | 59 | 4.5 | 5 | 3 | sim | Motor narrativo — v2.3 · Relógio da história e distâncias (Parte 27, T1–T6, P1). |
@@ -145,7 +146,6 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | correspondencia.js | 39 | 2.4 | 3 | 3 | sim | Motor narrativo — v4.26 · P03-G-03 · correspondência entre texto e eventos. |
 | estaticos.js | 38 | 1.9 | 1 | 1 | sim | Motor narrativo — v4.3 · Dados do motor (tabelas, catálogos, léxicos) que o estado de uma obra referencia por identidade. |
 | piloto.js | 35 | 3.4 | 7 | 3 | sim | Motor narrativo — v4.46 · P13-A-02: o esqueleto do piloto, isolado do núcleo. |
-| subtexto.js | 34 | 2.7 | 2 | 1 | não | Motor narrativo — v5.37 · P10-C-01: literal × intenção × emoção demonstrada, com evasiva e ironia decididas pela teoria da mente. |
 | universos.js | 29 | 1.8 | 2 | 2 | sim | Motor narrativo — v1.6 · Bancos por universo (dados). |
 | matematica.js | 23 | 2.2 | 7 | 5 | sim | Motor narrativo — v4.1 · utilidades numéricas seguras (P15-B, seção 121). |
 | valencia.js | 20 | 1.6 | 3 | 1 | não | v5.31 · KB-B-01: valência e frames verbais. Junta a regência escrita à mão em `sintaxe.VALENCIA` (que manda quando |
@@ -220,7 +220,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P08-D | Focalização real (1ª pessoa, não confiável…) | parcial | concluida |
 | P08-E | Informação do leitor | parcial | concluida |
 | P09-A | Frames semânticos | superficial | concluida |
-| P09-B | Gramática composicional como caminho principal | parcial | pendente |
+| P09-B | Gramática composicional como caminho principal | parcial | concluida |
 | P09-C | Morfologia, léxico e desambiguação | parcial | pendente |
 | P09-D | Modelos estatísticos não neurais | parcial | pendente |
 | P09-E | Correferência (Centering) | parcial | pendente |
@@ -228,7 +228,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P09-G | Diversidade semântica multinível | parcial | pendente |
 | P10-A | Conversação proposicional | superficial | concluida |
 | P10-B | Atos de fala com conteúdo | parcial | concluida |
-| P10-C | Pragmática e subtexto | parcial | pendente |
+| P10-C | Pragmática e subtexto | parcial | concluida |
 | P10-D | Voz individual adaptativa | parcial | pendente |
 | P11-A | Críticos estruturados com semântica | parcial | concluida |
 | P11-B | Cobertura: válido/inválido/desconhecido/não aplicável | inexistente | concluida |
@@ -243,7 +243,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P13-A | Eliminar dependência do piloto | incorreto | concluida |
 | P13-B | Pacotes independentes e composição | parcial | concluida |
 | P13-C | Importação de premissas | inexistente | concluida |
-| P13-D | Multiverso completo (inventário e objetivos influenciam) | parcial | pendente |
+| P13-D | Multiverso completo (inventário e objetivos influenciam) | parcial | concluida |
 | P13-E | Cânone e divergências com recálculo | parcial | pendente |
 | KB-A | Auditoria das bases existentes | inexistente | concluida |
 | KB-B | Recursos linguísticos | parcial | concluida |

@@ -81,7 +81,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-078 | DESCRIÇÃO CONTEXTUAL | P08-C | concluida | sim | tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância; tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança; tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações |
 | REQ-SEC-079 | CONTROLE DE INFORMAÇÃO DO LEITOR | P08-E, P04-E | concluida, concluida | sim | tests/integracao/informacao-leitor.test.js › controle do que o leitor sabe decide revelações; tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas; tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada |
 | REQ-SEC-080 | FOCALIZAÇÃO REAL | P08-D | concluida | sim | tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito; tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada |
-| REQ-SEC-081 | GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL | P09-B | pendente | não | — |
+| REQ-SEC-081 | GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL | P09-B | concluida | sim | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-035 maioria das ações sai da gramática composicional; tests/linguistica/gramatica.test.js › realização intenção → frame → sintaxe → morfologia; tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva |
 | REQ-SEC-082 | MORFOLOGIA E SINTAXE DO PORTUGUÊS | P09-C | pendente | não | — |
 | REQ-SEC-083 | FRAMES SEMÂNTICOS | P09-A | concluida | sim | tests/linguistica/frames.test.js › biblioteca de frames com papéis tipados e construções; tests/linguistica/frames.test.js › herança e composição de frames |
 | REQ-SEC-084 | DESAMBIGUAÇÃO DE SENTIDOS | P09-C | pendente | não | — |
@@ -93,7 +93,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-090 | CORREÇÃO DO PROBLEMA CONVERSACIONAL | P10-A | concluida | sim | tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado |
 | REQ-SEC-091 | GERENCIADOR PROPOSICIONAL DE CONVERSAS | P10-A | concluida | sim | tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado |
 | REQ-SEC-092 | ATOS DE FALA | P10-B | concluida | sim | tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos; tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional |
-| REQ-SEC-093 | SUBTEXTO E PRAGMÁTICA | P10-C | pendente | não | — |
+| REQ-SEC-093 | SUBTEXTO E PRAGMÁTICA | P10-C | concluida | sim | tests/integracao/subtexto.test.js › literal × intenção × emoção demonstrada; tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado |
 | REQ-SEC-094 | VOZ INDIVIDUAL | P10-D | pendente | não | — |
 | REQ-SEC-095 | REFORMULAÇÃO DOS CRÍTICOS | P11-A | concluida | sim | tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície |
 | REQ-SEC-096 | AUSÊNCIA DE EVIDÊNCIA NÃO É VALIDAÇÃO | P11-B | concluida | sim | tests/integracao/cobertura.test.js › válido/inválido/desconhecido/não aplicável em todos os críticos |
@@ -111,7 +111,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-108 | ELIMINAÇÃO DA DEPENDÊNCIA DO PILOTO | P13-A | concluida | sim | tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo |
 | REQ-SEC-109 | PACOTES INDEPENDENTES | P13-B | concluida | sim | tests/integracao/pacotes.test.js › pastas generos/, premissas/, sistemas/ e estilos/ |
 | REQ-SEC-110 | GERAÇÃO A PARTIR DE INFORMAÇÕES PRÉ-ESTABELECIDAS | P13-C | concluida | sim | tests/integracao/premissas.test.js › importação de premissa em JSON validada; tests/integracao/premissas.test.js › texto livre interpretado dentro da cobertura |
-| REQ-SEC-111 | MULTIVERSO COMPLETO | P13-D, P16-G | pendente, pendente | não | — |
+| REQ-SEC-111 | MULTIVERSO COMPLETO | P13-D, P16-G | concluida, pendente | não | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-022 inventário do viajante influencia a geração: chegada, posse no núcleo, gestos nas cenas, próxima travessia; tests/integracao/multiverso.test.js › inventário e objetivos importados influenciam cenas; tests/integracao/multiverso.test.js › compatibilidade e conversão entre universos |
 | REQ-SEC-112 | CÂNONE E DIVERGÊNCIAS | P13-E | pendente | não | — |
 | REQ-SEC-113 | EXPANSÃO LINGUÍSTICA | KB-B, KB-A | concluida, concluida | sim | tests/integracao/bases.test.js › valência e frames verbais a partir das bases existentes; tests/integracao/bases.test.js › inventário das bases com origem, licença e cobertura |
 | REQ-SEC-114 | RECURSOS EXTERNOS CANDIDATOS | KB-B, KB-C | concluida, concluida | sim | tests/integracao/bases.test.js › valência e frames verbais a partir das bases existentes; tests/integracao/bases.test.js › relações conceituais integradas à recuperação e à desambiguação |

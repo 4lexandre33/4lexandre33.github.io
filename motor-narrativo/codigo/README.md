@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.38 · Silêncio com significado e moldes medidos (especificação mestra v6, incremento 138)
+
+- O silêncio de um personagem tem significado: recusa, ressentimento, cumplicidade ou consentimento, conforme a situação. Ele muda a conversa (a pergunta continua aberta, a relação esfria ou aproxima).
+- A obra mede quanto das ações sai da gramática (hoje 58% a 68%) e confere que nenhuma frase de molde inventa um fato. O texto das obras não mudou.
+
 ## v5.37 · Conversão entre universos e subtexto (especificação mestra v6, incremento 137)
 
 - Na travessia entre universos, cada item passa por uma regra: o destino pode converter (o isqueiro vira pederneira) ou bloquear (o amuleto amaldiçoado). Um item que depende de tecnologia ausente não funciona.

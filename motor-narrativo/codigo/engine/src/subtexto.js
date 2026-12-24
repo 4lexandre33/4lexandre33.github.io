@@ -31,3 +31,33 @@ function porqueDe(e, c) {
   if (e === 'ironia') return 'os dois sabem, e cada um sabe que o outro sabe';
   return c.outroSabe ? 'acredita que o outro já sabe: só confirma' : 'quer que o outro saiba';
 }
+
+/**
+ * v5.38 · P10-C-02: silêncio e comunicação não verbal com significado.
+ *
+ * silenciar({ tom, estado, falante, ouvinte, fato, interesse, emocao, empatiaDoOuvinte, cap }) registra o silêncio como
+ * um ato da conversa, e não como ausência de fala. O significado é decidido pela situação:
+ * - diante de uma pergunta aberta sobre algo que o falante quer esconder: recusa muda (a pergunta continua aberta e o
+ *   ouvinte, se perceber, passa a suspeitar);
+ * - com mágoa ou raiva: ressentimento (a relação esfria);
+ * - quando os dois sabem e cada um sabe que o outro sabe: cumplicidade (a relação se aproxima);
+ * - nos outros casos: consentimento tácito (a pergunta aberta conta como respondida).
+ * O gesto que acompanha o silêncio carrega o significado. Quem tem empatia ≥ 0,5 entende; quem não tem só vê o gesto,
+ * e no modelo dele fica "não entendeu por quê". → { ato: 'silenciar', significado, gesto, percebido, efeitos, estado }
+ */
+const GESTOS = { recusa: 'desviou os olhos e não respondeu', ressentimento: 'apertou a mandíbula e ficou quieto', cumplicidade: 'trocou um olhar e um meio sorriso', consentimento: 'baixou a cabeça, sem objeção' };
+export function silenciar({ tom = null, estado = null, falante, ouvinte, fato = null, interesse = 'nenhum', emocao = 'calma', empatiaDoOuvinte = 0.5, cap = null } = {}) {
+  const e = estado ? JSON.parse(JSON.stringify(estado)) : { compromissos: [], obrigacoes: [], medos: {}, crencas: [], perguntas: [], relacoes: {}, tema: null, historico: [] };
+  const pergunta = [...(e.perguntas || [])].reverse().find((q) => q.para === falante && q.estado === 'aberta');
+  const ambosSabem = tom && fato ? tom.cre([falante, ouvinte], fato).valor === 'sabe' && tom.cre([falante, ouvinte, falante], fato).valor === 'sabe' : false;
+  const significado = pergunta && interesse === 'esconder' ? 'recusa' : ['magoa', 'mágoa', 'raiva'].includes(emocao) ? 'ressentimento' : ambosSabem ? 'cumplicidade' : 'consentimento';
+  const percebido = empatiaDoOuvinte >= 0.5; const efeitos = [];
+  const rel = (dim, d) => { const r = ((e.relacoes[ouvinte] ||= {})[falante] ||= {}); r[dim] = +((r[dim] || 0) + d).toFixed(2); efeitos.push(`${ouvinte} → ${falante}: ${dim} ${d > 0 ? '+' : ''}${d}`); };
+  if (significado === 'recusa') { pergunta.silencio = cap; efeitos.push('a pergunta continua aberta'); if (percebido) rel('suspeita', 1); }
+  if (significado === 'ressentimento' && percebido) rel('afeto', -1);
+  if (significado === 'cumplicidade') rel('afeto', 1);
+  if (significado === 'consentimento' && pergunta) { pergunta.estado = 'respondida'; pergunta.silencio = cap; efeitos.push('o silêncio respondeu como sim'); }
+  e.crencas.push({ quem: ouvinte, fato: percebido ? `${falante} ficou calado por ${significado}` : `${falante} ficou calado (não entendeu por quê)`, fonte: falante, verdadeira: true, desde: cap, naoVerbal: true });
+  e.historico.push({ ato: 'silenciar', falante, ouvinte, cap, intencao: significado }); if (e.historico.length > 50) e.historico.shift();
+  return { ato: 'silenciar', significado, gesto: GESTOS[significado], percebido, efeitos, estado: e };
+}

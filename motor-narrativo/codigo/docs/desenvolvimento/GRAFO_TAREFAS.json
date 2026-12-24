@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-24T03:52:29.882Z",
+ "gerado": "2026-12-24T04:44:01.185Z",
  "estados": [
   "pendente",
   "pronta",
@@ -3417,8 +3417,29 @@
    "estimativaComplexidade": 6
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-035 maioria das ações sai da gramática composicional",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/gramatica.test.js › realização intenção → frame → sintaxe → morfologia",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/gramatica.test.js › moldes só como fallback controlado",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P09-B",
    "fase": "P09",
    "titulo": "Gramática composicional como caminho principal",
@@ -3792,8 +3813,19 @@
    "estimativaComplexidade": 6
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/subtexto.test.js › literal × intenção × emoção demonstrada",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P10-C",
    "fase": "P10",
    "titulo": "Pragmática e subtexto",
@@ -4518,8 +4550,24 @@
    "estimativaComplexidade": 6
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-022 inventário do viajante influencia a geração: chegada, posse no núcleo, gestos nas cenas, próxima travessia",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/multiverso.test.js › inventário e objetivos importados influenciam cenas",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/multiverso.test.js › compatibilidade e conversão entre universos",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P13-D",
    "fase": "P13",
    "titulo": "Multiverso completo (inventário e objetivos influenciam)",
@@ -15487,8 +15535,14 @@
    "estimativaComplexidade": 4
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/gramatica.test.js › moldes só como fallback controlado",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P09-B-03",
    "fase": "P09",
    "titulo": "moldes só como fallback controlado",
@@ -16072,8 +16126,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P10-C-02",
    "fase": "P10",
    "titulo": "silêncio e comunicação não verbal com significado",

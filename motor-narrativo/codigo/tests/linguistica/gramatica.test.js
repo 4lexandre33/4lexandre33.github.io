@@ -60,5 +60,18 @@ describe('gramática', () => {
     expect(SX.passiva({ paciente: N('carta', 'f', { pl: true }), lema: 'ver', tempo: 'futuro' }).texto()).toBe('as cartas serão vistas'); // sem agente
     expect(SX.passiva({ paciente: shoko, lema: 'ferir', agente: N('maldição', 'f') }).texto()).toBe('Shoko foi ferida pela maldição');
   });
+
+  it('moldes só como fallback controlado', () => {
+    // a proporção de ações ditas pela gramática é medida por capítulo; a linha de base registrada (v5.38) é o piso:
+    // a proporção só pode crescer de versão para versão (Jujutsu r1: 0,678; Ilhas de Sal r2: 0,578)
+    const BASE = { jujutsu: 0.678, 'ilhas-de-sal': 0.578 };
+    for (const [u, s] of [['jujutsu', 'r1'], ['ilhas-de-sal', 'r2']]) {
+      const g = M.escreverObra({ capitulos: 6, semente: s, universo: u, palavras: 900 }).linguagem.gramatica;
+      expect(g.porCapitulo).toHaveLength(6); for (const x of g.porCapitulo) { expect(x.gramatica).toBeLessThanOrEqual(x.acoes); expect(Math.abs(x.proporcao - (x.acoes ? x.gramatica / x.acoes : 0))).toBeLessThanOrEqual(0.0006); }
+      expect(g.acoes).toBe(g.porCapitulo.reduce((a, x) => a + x.acoes, 0)); expect(g.proporcao, u).toBeGreaterThanOrEqual(BASE[u]);
+      // o molde não decide fato: nenhuma frase de molde criou um acontecimento por conta própria (todo fato vem do plano ou da cena)
+      expect(g.moldesQueDecidemFato, u).toBe(0); expect(g.exemplosMoldesComFato).toEqual([]);
+    }
+  }, 600000);
 });
 
