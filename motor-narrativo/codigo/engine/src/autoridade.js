@@ -44,3 +44,18 @@ export function origemDe(N, id) {
   if (e.fonte || e.intencao) return { tipo: 'regra', ref: e.fonte ?? null, intencao: e.intencao ?? null };
   return null;
 }
+
+/**
+ * MN-D05 · conservação: item com no máximo um dono e um lugar, destruído que não volta, recurso que não fica negativo.
+ * `recursos` são os atributos numéricos que não podem ficar abaixo de zero.
+ */
+export function conferirConservacao(N, { recursos = ['energia', 'dinheiro', 'municao', 'mana'] } = {}) {
+  const E = N.estadoInterno; const problemas = [];
+  const destruidos = new Set(Object.entries(E.estado || {}).filter(([, v]) => v?.destruido).map(([k]) => k));
+  for (const d of destruidos) { if (E.posse?.[d]) problemas.push({ tipo: 'destruido_com_dono', entidade: d }); if (E.contido?.[d]) problemas.push({ tipo: 'destruido_contido', entidade: d }); }
+  const evs = [...(N.eventos || [])].sort((a, b) => a.seq - b.seq); const morto = new Map();
+  for (const e of evs) for (const f of e.efeitos || []) { if (f.tipo === 'destruido') morto.set(f.sujeito, e.seq); else if (['dono', 'esta_em', 'contido'].includes(f.tipo) && morto.has(f.sujeito) && e.seq > morto.get(f.sujeito)) problemas.push({ tipo: 'destruido_reaparece', entidade: f.sujeito, evento: e.id }); }
+  for (const [k, v] of Object.entries(E.estado || {})) for (const r of recursos) if (typeof v?.[r] === 'number' && v[r] < 0) problemas.push({ tipo: 'recurso_negativo', entidade: k, recurso: r, valor: v[r] });
+  for (const [obj, dono] of Object.entries(E.posse || {})) if (Array.isArray(dono)) problemas.push({ tipo: 'dois_donos', entidade: obj });
+  return { itens: Object.keys(E.posse || {}).length, destruidos: destruidos.size, problemas };
+}

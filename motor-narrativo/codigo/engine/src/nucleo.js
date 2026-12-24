@@ -84,7 +84,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   const snapshots = [{ seq: 0, E: structuredClone(E) }];
   const relacoes = new Map(); // v4.4 · BUG-031: nº da relação → relação (as encerradas há muito saem da memória)
   const idxS = new Map(), idxP = new Map(), idxO = new Map(); const abertaPor = new Map();
-  const DURAS = new Set(['vivo', 'ferido', 'existe', 'portador', 'cabe', 'lei', 'membro', 'caixa', 'apoio_faccao', 'saldo']); // v4.36: coletivos // v4.10: lei do universo também é impossibilidade // impossibilidades físicas (posse alheia continua aviso)
+  const DURAS = new Set(['vivo', 'ferido', 'existe', 'portador', 'cabe', 'lei', 'membro', 'caixa', 'apoio_faccao', 'saldo', 'recurso']); /* MN-D05: recurso insuficiente é impossibilidade */ // v4.36: coletivos // v4.10: lei do universo também é impossibilidade // impossibilidades físicas (posse alheia continua aviso)
   const violacoes = []; const rejeitados = []; const AUD = { violacoes: 0, rejeitados: 0, porTipo: {}, exemplos: [] }; const entidadesFora = new Map(); // id → nome das entidades arquivadas (objetivos encerrados) // v4.12 · BUG-031: o que já saiu da RAM (contagens e os primeiros exemplos) // tentativas recusadas pela autoridade do núcleo (não entram no histórico)
   const ops = new Map(Object.entries({ ...ACOES, ...ACOES_ESPACO_TEMPO, ...ACOES_COLETIVAS, ...ACOES_ACORDO })); // operadores conhecidos desta obra (BUG-009); v4.24: espaço e tempo
   let entTx = []; // entidades criadas pela transação aberta (BUG-005: descartar apaga)
@@ -156,7 +156,8 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
       case 'parte_acordo': case 'acordo_estado': return checarAcordo(E, c.tipo, s, o, resolver(c.valor, papeis)); // P18-E-01 // v4.36 · P05-G
       case 'lei': return false; // v4.10 · P03-D-06: o universo proíbe o operador (a lei vem do pacote)
       case 'maximo': return (Number(estadoTx(s)[o]) || 0) <= Number(resolver(c.valor, papeis)); // v4.10 · P03-D-02: fome, sono… abaixo do limite
-      case 'minimo': return (Number(estadoTx(s)[o]) || 0) >= Number(resolver(c.valor, papeis)); // v4.10: o mínimo pode vir de um papel ($custo)
+      case 'minimo': return (Number(estadoTx(s)[o]) || 0) >= Number(resolver(c.valor, papeis));
+      case 'recurso': return (Number(estadoTx(s)[o]) || 0) >= Number(resolver(c.valor, papeis)); // MN-D05: como minimo, mas recusa o evento // v4.10: o mínimo pode vir de um papel ($custo)
       case 'sabe': return !!(E.saber[o] || []).includes(s) || pend.some((ev) => ev.efeitos.some((x) => x.tipo === 'sabe' && x.sujeito === s && x.objeto === o));
       case 'no_lugar': { const ls = localTx(s); const lo = entidades.get(o)?.classe === 'lugar' ? o : (localTx(o) || E.lugarDe[o]); return !ls || !lo || ls === lo; }
       case 'nao_ferido': return !fisicoTx(s).ferido;

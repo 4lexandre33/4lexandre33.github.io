@@ -1,10 +1,11 @@
+import { validarConfiguracao } from './obra-configuracao.js';
 import { gerador } from './escritor.js';
 import { exporEstado, escalarRng, criarCheckpointer, fabricar } from './serializacao.js';
 import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena } from './acoes.js';
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '5.49.0';
+export const VERSAO_CHECKPOINT = '5.50.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -86,9 +87,7 @@ import { paragrafos, VAZIAS2, cap, contrair, contar, POS_RX, NEG_RX, VERBOS_DO_M
 export { medirCapitulo, paragrafos } from './obra-base.js';
 
 export function* gerarObra(opcoes = {}) {
-  // MN-B01: paginar a RAM sem destino descartaria texto em silêncio. Exige destino (arquivar ou armazenamento) ou efemero:true
-  // (o chamador guarda o texto de cada capítulo que recebe), e recusa antes do capítulo 1.
-  if (opcoes.limites?.capitulosEmMemoria > 0 && !opcoes.arquivar && !opcoes.armazenamento && opcoes.efemero !== true) throw new Error(`limites.capitulosEmMemoria=${opcoes.limites.capitulosEmMemoria} tiraria da memória o texto dos capítulos antigos sem lugar para guardá-lo: passe arquivar (função), armazenamento, ou efemero: true se você mesmo guarda o texto de cada capítulo recebido`);
+  validarConfiguracao(opcoes); // MN-A06: configuração em obra-configuracao.js
   const __ob = { opcoes, $VERSAO_CHECKPOINT: VERSAO_CHECKPOINT, $SUBSISTEMAS_DECISAO: SUBSISTEMAS_DECISAO }; // v5.47 · P15-A-01: o escopo de gerarObra vira o contexto da obra
   instalarFuncoes1(__ob);
   preparar1(__ob);
@@ -105,12 +104,17 @@ export function* gerarObra(opcoes = {}) {
     capitulo1(__ob, __cap);
 
     if (__ob.CTRL?.parar) { const p = __ob.aguardarEscritas(); p.catch(() => {}); __ob.CTRL.persistido = p; return; } // MN-B02: rejeita se alguma escrita falhou
+    try {
     capitulo2(__ob, __cap);
     capitulo3(__ob, __cap);
     capitulo4(__ob, __cap);
     capitulo5(__ob, __cap);
     capitulo6(__ob, __cap);
     capitulo7(__ob, __cap);
+    } catch (e) { // MN-D07: exceção no meio de uma cena restaura o marco da cena (estado de todos os subsistemas e sorteios) antes de subir
+      if (__ob.opcoes.transacaoCena && __ob.$marcoCena) { const m = __ob.$marcoCena; const hashNaFalha = __ob.CKP.exportar({ capitulo: __cap.c, cena: m.cena }).hash; __ob.CKP.restaurar(m.estado); e.restaurado = { cap: m.cap, cena: m.cena, hashMarco: m.estado.hash, hashNaFalha, hashDepois: __ob.CKP.exportar({ capitulo: __cap.c, cena: m.cena }).hash }; }
+      throw e;
+    }
 
     yield __ob.capitulos[__ob.capitulos.length - 1];
     capitulo8(__ob, __cap);

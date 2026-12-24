@@ -17,7 +17,7 @@ const JANELA = 6; // capítulos recentes que o salvo leva com o texto
  * @param aoCapitulo (cap) => void, chamado a cada capítulo gerado (o texto não fica guardado aqui)
  * @returns { salvo, gerados: [{ numero, hash, palavras }], de, ate, fim }
  */
-export async function gerarLote(opcoes, { salvo = null, tamanho, armazenamento, frio = null, versaoMotor = '', aoCapitulo = null, ceder = true }) {
+export async function gerarLote(opcoes, { salvo = null, tamanho, armazenamento, frio = null, versaoMotor = '', aoCapitulo = null, ceder = true, limiteEscritas = 32 }) {
   if (!(tamanho >= 1)) throw new Error('lote: informe o tamanho (capítulos por lote)');
   if (!armazenamento) throw new Error('lote: informe o armazenamento (os textos dos capítulos ficam nele entre os lotes)');
   if (salvo && salvo.capitulosPlanejados !== opcoes.capitulos) throw new Error(`lote: o salvo planeja ${salvo.capitulosPlanejados} capítulos e as opções, ${opcoes.capitulos}`);
@@ -33,6 +33,7 @@ export async function gerarLote(opcoes, { salvo = null, tamanho, armazenamento, 
     recentes.push({ numero: c.numero, titulo: c.titulo, texto: c.texto, palavras: c.palavras }); if (recentes.length > JANELA) recentes.shift();
     if (c.numero === ate && ate < total) { controle.parar = true; controle.checkpoint = true; }
     if (ceder) await new Promise((res) => setTimeout(res, 0)); // as escritas do armazenamento andam enquanto o lote gera
+    while (limiteEscritas > 0 && controle.escritasPendentes?.() > limiteEscritas) await controle.umaEscrita(); /* MN-B06: contrapressão: com armazenamento lento, o lote espera a fila baixar antes de gerar mais */
   }
   if (gerados.length && gerados[0].numero !== de) throw new Error(`lote: esperava começar no capítulo ${de} e começou no ${gerados[0].numero}`);
   if (ate < total) {

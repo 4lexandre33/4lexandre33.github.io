@@ -6,6 +6,7 @@
  */
 import { comporSituacao, gerador } from './obra-base.js';
 export const CONTRATO = Object.freeze({"responsabilidade":"v4.56: entre capítulos não há frase candidata nem cena: o diário do mundo fecha, e as decisões; v5.2 · P12-A-01 (seção 104): a primeira conversa genérica do plano vira a cena de uma situação composta d; Fase 4: o mundo anda antes do capítulo; quem o plano do capítulo traz é simulado em detalhe","modulo":"obra-capitulo-01","funcoes":["capitulo1","capitulo2"],"obra":["AG","ARM","C0","CAS","CKA","CTRL","DEC","DEC_CENA","DIARIO","E","EXP","EXPR","LIM","MEMP","MW","NI","NUC","OBS","ORC","P","SATURACAO","SIT","THM","U","alvoPalavras","chamadasDec","checkpoint","dentroDeTentativa","gravarArm","opcoes","pad","planejar","ressemear"],"capitulo":["c","garantirMisterio","idxEvCap","marcar","pc","tFase"]});
+export const CAMADA = 'planejamento'; // MN-A06
 
 export function capitulo1(__ob, __cap) {
     // v4.56: entre capítulos não há frase candidata nem cena: o diário do mundo fecha, e as decisões do capítulo (plano,

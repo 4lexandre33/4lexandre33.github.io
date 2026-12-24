@@ -690,6 +690,13 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.50.0 · Programa MN: tempo, conservação, memória em níveis e formato 2
+
+- `criarValidadorTemporal`, `conferirConservacao`, operador `usar_tecnica` com custo, `criarAgendaDiferida`.
+- `opcoes.transacaoCena`: exceção no meio de uma cena restaura o estado e os sorteios.
+- Índices do diário no SQLite (termos, agenda, texto com sinônimos) e do arquivo frio; `criarMemoriaNiveis`.
+- Formato 2 do pacote de universo (`converterPacoteV1`, `validarPacoteV2`).
+
 ## v5.49.0 · Programa MN: lotes que sobrevivem à queda
 
 - `gerarLoteDuravel(opcoes, { A, dir, obra, tamanho, gerarObra })`: texto, eventos, checkpoint e manifesto numa transação do SQLite; retoma do último lote confirmado.

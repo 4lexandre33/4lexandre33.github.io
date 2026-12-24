@@ -116,6 +116,13 @@ export const MIGRACOES_SQLITE = Object.freeze([
     CREATE TABLE IF NOT EXISTS projecoes (obra TEXT NOT NULL, ramo TEXT NOT NULL, nome TEXT NOT NULL, chave TEXT NOT NULL, revisao INTEGER NOT NULL, valor TEXT NOT NULL, PRIMARY KEY (obra, ramo, nome, chave), FOREIGN KEY (obra, ramo) REFERENCES ramos (obra, ramo)) WITHOUT ROWID;
     CREATE INDEX IF NOT EXISTS ix_eventos_cap ON eventos (obra, ramo, cap);
     CREATE INDEX IF NOT EXISTS ix_causas_causa ON causas (obra, ramo, causa);` },
+  // MN-M04: índices de consulta. termos = (participante, testemunha, causa, fato, posse) → posição do evento; agenda por
+  // prazo; texto em FTS5 (sem acento, unicode). Tempo usa ix_eventos_cap; ID usa a restrição UNIQUE (obra, ramo, id).
+  { versao: 3, descricao: 'índices de termos, agenda por prazo e texto (FTS5)', sql: `
+    CREATE TABLE IF NOT EXISTS termos (obra TEXT NOT NULL, ramo TEXT NOT NULL, termo TEXT NOT NULL, pos INTEGER NOT NULL, PRIMARY KEY (obra, ramo, termo, pos)) WITHOUT ROWID;
+    CREATE TABLE IF NOT EXISTS agenda (obra TEXT NOT NULL, ramo TEXT NOT NULL, id TEXT NOT NULL, vence INTEGER NOT NULL, estado TEXT NOT NULL DEFAULT 'pendente', dados TEXT NOT NULL DEFAULT '{}', PRIMARY KEY (obra, ramo, id)) WITHOUT ROWID;
+    CREATE INDEX IF NOT EXISTS ix_agenda_vence ON agenda (obra, ramo, estado, vence);
+    CREATE VIRTUAL TABLE IF NOT EXISTS textos USING fts5(obra UNINDEXED, ramo UNINDEXED, chave UNINDEXED, texto, tokenize = 'unicode61 remove_diacritics 2');` },
 ]);
 export async function armazenamentoSqlite(caminho, { migracoes = MIGRACOES_SQLITE, tempoEsperaMs = 5000 } = {}) {
   let mod; try { mod = await import(['node', 'sqlite'].join(':')); } catch { throw new Error(`armazenamento SQLite exige Node ≥ 22.5 (módulo node:sqlite); este é ${globalThis.process?.version || 'outro ambiente'}`); }
@@ -150,6 +157,16 @@ export async function armazenamentoSqlite(caminho, { migracoes = MIGRACOES_SQLIT
   A.diario = criarDiarioSqlite(db, vivo); return A;
 }
 
+const Q = Object.freeze({
+  porId: 'SELECT seq, dados FROM eventos WHERE obra = ? AND ramo = ? AND id = ?',
+  porTermo: 'SELECT e.seq, e.dados FROM termos t JOIN eventos e ON e.obra = t.obra AND e.ramo = t.ramo AND e.seq = t.pos WHERE t.obra = ? AND t.ramo = ? AND t.termo = ? AND t.pos <= ?',
+  porCapitulos: 'SELECT seq, dados FROM eventos WHERE obra = ? AND ramo = ? AND cap BETWEEN ? AND ?', /* limite de herança filtrado depois: o planejador usa ix_eventos_cap */
+  texto: 'SELECT chave FROM textos WHERE textos MATCH ? AND obra = ? AND ramo = ? ORDER BY rank',
+  devidos: "SELECT id, vence, dados FROM agenda WHERE obra = ? AND ramo = ? AND estado = 'pendente' AND vence <= ? ORDER BY vence, id",
+});
+/** MN-M04 · termos de um evento para o índice: participante, testemunha, causa, fato (soube ou creu) e posse */
+export function termosDoEvento(e) { const t = new Set(); for (const p of e.participantes || []) t.add('ent:' + p.id); if (e.agente) t.add('ent:' + e.agente); for (const x of e.testemunhas || []) t.add('test:' + x);
+  for (const c of e.causas || []) t.add('causa:' + (typeof c === 'string' ? c : c.id)); for (const f of e.efeitos || []) { if (['sabe', 'cre'].includes(f.tipo) && f.objeto) t.add('fato:' + f.objeto); if (f.tipo === 'dono' && f.sujeito) t.add('posse:' + f.sujeito); } return [...t]; }
 /** MN-M02 · diário e projeções sobre a mesma conexão. Todos os métodos são síncronos por dentro e devolvem Promise. */
 function criarDiarioSqlite(db, vivo) {
   const tem = () => db.prepare("SELECT 1 FROM sqlite_master WHERE name = 'eventos'").get();
@@ -165,7 +182,8 @@ function criarDiarioSqlite(db, vivo) {
     _anexarEm(obra, r, eventos) { { const rr = ramo(obra, r); if (!rr) throw Object.assign(new Error(`ramo inexistente: ${obra}/${r}`), { codigo: 'ORFA' }); const rev = rr.revisao + 1;
       const ult = db.prepare('SELECT MAX(seq) AS s FROM eventos WHERE obra = ? AND ramo = ?').get(obra, r).s ?? (rr.divergencia ?? 0); // posições começam em 1
       let pos = ult; const ins = db.prepare('INSERT INTO eventos VALUES (?, ?, ?, ?, ?, ?, ?)'); const ic = db.prepare('INSERT INTO causas VALUES (?, ?, ?, ?, ?)');
-      for (const e of eventos) { pos++; ins.run(obra, r, pos, e.id, rev, e.instante?.cap ?? null, JSON.stringify(e)); } // posição no diário = ordem de confirmação (a seq do núcleo vai nos dados)
+      const temTermos = !!db.prepare("SELECT 1 FROM sqlite_master WHERE name = 'termos'").get(); const it = temTermos ? db.prepare('INSERT OR IGNORE INTO termos VALUES (?, ?, ?, ?)') : null;
+      for (const e of eventos) { pos++; ins.run(obra, r, pos, e.id, rev, e.instante?.cap ?? null, JSON.stringify(e)); if (it) for (const t of termosDoEvento(e)) it.run(obra, r, t, pos); } // posição no diário = ordem de confirmação (a seq do núcleo vai nos dados)
       const visivel = (id) => linhagem(obra, r).some(({ ramo: x, ate }) => db.prepare('SELECT 1 FROM eventos WHERE obra = ? AND ramo = ? AND id = ? AND seq <= ?').get(obra, x, id, Number.isFinite(ate) ? ate : 9e15));
       for (const e of eventos) for (const c of e.causas || []) { const cid = typeof c === 'string' ? c : c.id; if (!visivel(cid)) throw Object.assign(new Error(`referência órfã recusada: causa ${cid} de ${e.id} não existe no ramo ${r}`), { codigo: 'ORFA' }); }
       for (const e of eventos) for (const c of e.causas || []) ic.run(obra, r, e.id, typeof c === 'string' ? c : c.id, typeof c === 'string' ? 'causa' : c.tipo || 'causa');
@@ -177,6 +195,19 @@ function criarDiarioSqlite(db, vivo) {
     async gravarProjecao(obra, r, nome, chave, valor) { vivo(); tx(() => { const rr = ramo(obra, r); if (!rr) throw Object.assign(new Error(`ramo inexistente: ${obra}/${r}`), { codigo: 'ORFA' }); db.prepare('INSERT INTO projecoes VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (obra, ramo, nome, chave) DO UPDATE SET revisao = excluded.revisao, valor = excluded.valor').run(obra, r, nome, String(chave), rr.revisao, JSON.stringify(valor)); }); },
     async lerProjecao(obra, r, nome, chave) { vivo(); const l = db.prepare('SELECT revisao, valor FROM projecoes WHERE obra = ? AND ramo = ? AND nome = ? AND chave = ?').get(obra, r, nome, String(chave)); return l ? { revisao: l.revisao, valor: JSON.parse(l.valor) } : undefined; },
     async revisao(obra, r) { vivo(); return ramo(obra, r)?.revisao ?? null; },
+    // MN-M04: consultas indexadas (cada uma tem o seu plano em planosDeConsulta)
+    async porId(obra, r, id) { vivo(); for (const { ramo: x, ate } of linhagem(obra, r)) { const l = db.prepare(Q.porId).get(obra, x, id); if (l && l.seq <= (Number.isFinite(ate) ? ate : 9e15)) return { ...JSON.parse(l.dados), pos: l.seq }; } return null; },
+    async porTermo(obra, r, termo) { vivo(); const out = []; for (const { ramo: x, ate } of linhagem(obra, r)) out.push(...db.prepare(Q.porTermo).all(obra, x, termo, Number.isFinite(ate) ? ate : 9e15).map((l) => ({ ...JSON.parse(l.dados), pos: l.seq }))); return out.sort((a, b) => a.pos - b.pos); },
+    async porCapitulos(obra, r, de, ate0) { vivo(); const out = []; for (const { ramo: x, ate } of linhagem(obra, r)) out.push(...db.prepare(Q.porCapitulos).all(obra, x, de, ate0).filter((l) => l.seq <= (Number.isFinite(ate) ? ate : 9e15)).map((l) => ({ ...JSON.parse(l.dados), pos: l.seq }))); return out.sort((a, b) => a.pos - b.pos); },
+    async indexarTexto(obra, r, chave, texto) { vivo(); tx(() => { db.prepare('DELETE FROM textos WHERE obra = ? AND ramo = ? AND chave = ?').run(obra, r, String(chave)); db.prepare('INSERT INTO textos (obra, ramo, chave, texto) VALUES (?, ?, ?, ?)').run(obra, r, String(chave), texto); }); },
+    /** busca de texto: cada palavra da consulta vale ela OU seus sinônimos; todas as palavras precisam aparecer */
+    async buscarTexto(obra, r, consulta, { sinonimos = {} } = {}) { vivo(); const pal = String(consulta).toLowerCase().match(/[\p{L}\p{N}]+/gu) || []; if (!pal.length) return [];
+      const q = pal.map((w) => '(' + [w, ...(sinonimos[w] || [])].map((x) => '"' + x.replace(/"/g, '') + '"').join(' OR ') + ')').join(' AND ');
+      return db.prepare(Q.texto).all(q, obra, r).map((l) => l.chave); },
+    async agendar(obra, r, { id, vence, dados = {} }) { vivo(); db.prepare('INSERT INTO agenda VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (obra, ramo, id) DO NOTHING').run(obra, r, id, vence, 'pendente', JSON.stringify(dados)); },
+    async devidos(obra, r, ate) { vivo(); return db.prepare(Q.devidos).all(obra, r, ate).map((l) => ({ id: l.id, vence: l.vence, ...JSON.parse(l.dados) })); },
+    planosDeConsulta() { vivo(); const ex = (sql, ps) => db.prepare('EXPLAIN QUERY PLAN ' + sql).all(...ps).map((l) => l.detail).join(' | ');
+      return { porId: ex(Q.porId, ['o', 'r', 'x']), porTermo: ex(Q.porTermo, ['o', 'r', 't', 1]), porCapitulos: ex(Q.porCapitulos, ['o', 'r', 1, 2]), texto: ex(Q.texto, ['x', 'o', 'r']), devidos: ex(Q.devidos, ['o', 'r', 1]) }; },
   };
   return api;
 }

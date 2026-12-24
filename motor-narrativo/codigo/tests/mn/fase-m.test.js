@@ -76,4 +76,51 @@ describe('MN-M', () => {
       await A.fechar();
     }
   }, 180000);
+  it('MN-M04 Plano de consulta documentado e busca por ID, sinônimo e prazo aferida separadamente', async () => {
+    const { writeFileSync } = await import('node:fs');
+    const dir = mkdtempSync(join(tmpdir(), 'mn-m04-')); const A = await M.armazenamentoSqlite(join(dir, 'o.sqlite')); const D = A.diario; await D.criarObra('o');
+    const evs = []; const o = M.escreverObra({ semente: 'mn-m04', capitulos: 6, palavras: 700, aoEventosDoCapitulo: (n, xs) => { for (const e of xs) { const x = M.eventoDoNucleo(e); x.efeitos = e.efeitos; x.agente = e.agente; evs.push(x); } } });
+    await D.anexar('o', 'principal', evs); for (const c of o.capitulos) await D.indexarTexto('o', 'principal', c.numero, c.texto);
+    for (let d = 1; d <= 40; d++) await D.agendar('o', 'principal', { id: 'p' + d, vence: d, dados: { o: 'prazo ' + d } });
+    // cada busca devolve o mesmo que a varredura direta
+    const alvo = evs[Math.floor(evs.length / 2)]; expect((await D.porId('o', 'principal', alvo.id)).id).toBe(alvo.id); expect(await D.porId('o', 'principal', 'ev_inexistente')).toBeNull();
+    const ent = alvo.participantes[0].id; expect((await D.porTermo('o', 'principal', 'ent:' + ent)).map((e) => e.id)).toEqual(evs.filter((e) => M.termosDoEvento(e).includes('ent:' + ent)).map((e) => e.id));
+    const comPosse = evs.find((e) => (e.efeitos || []).some((f) => f.tipo === 'dono')); const obj = comPosse.efeitos.find((f) => f.tipo === 'dono').sujeito;
+    expect((await D.porTermo('o', 'principal', 'posse:' + obj)).map((e) => e.id)).toEqual(evs.filter((e) => (e.efeitos || []).some((f) => f.tipo === 'dono' && f.sujeito === obj)).map((e) => e.id));
+    expect((await D.porCapitulos('o', 'principal', 2, 3)).map((e) => e.id)).toEqual(evs.filter((e) => e.instante.cap >= 2 && e.instante.cap <= 3).map((e) => e.id));
+    // sinônimo: a palavra que não está no texto acha pelo sinônimo; sem o sinônimo, não acha
+    const palavra = (o.capitulos[2].texto.match(/[a-zà-ú]{7,}/gi) || [])[0].toLowerCase(); const caps = o.capitulos.filter((c) => c.texto.toLowerCase().includes(palavra)).map((c) => String(c.numero));
+    expect(await D.buscarTexto('o', 'principal', 'xyzpalavrainventada')).toEqual([]);
+    expect((await D.buscarTexto('o', 'principal', 'xyzpalavrainventada', { sinonimos: { xyzpalavrainventada: [palavra] } })).sort()).toEqual(caps.sort());
+    expect((await D.devidos('o', 'principal', 5)).map((x) => x.id)).toEqual(['p1', 'p2', 'p3', 'p4', 'p5']); // prazo
+    // planos de consulta: todas usam índice (nenhuma varre a tabela inteira)
+    const P = D.planosDeConsulta(); expect(P.porCapitulos).toMatch(/ix_eventos_cap/); expect(P.devidos).toMatch(/ix_agenda_vence/); for (const [k, v] of Object.entries(P)) { expect(v, k).toMatch(/USING (COVERING )?INDEX|USING PRIMARY KEY|VIRTUAL TABLE INDEX/); expect(v, k).not.toMatch(/^SCAN (eventos|termos|agenda)( |$)/); }
+    // tempo por tipo de busca, medido separadamente (p50 e p95 em ms) e registrado com o plano
+    const medir = async (f, n = 60) => { const t = []; for (let i = 0; i < n; i++) { const t0 = performance.now(); await f(i); t.push(performance.now() - t0); } t.sort((a, b) => a - b); return { p50: +t[Math.floor(n / 2)].toFixed(3), p95: +t[Math.floor(n * 0.95)].toFixed(3) }; };
+    const tempos = { porId: await medir((i) => D.porId('o', 'principal', evs[i % evs.length].id)), porTermo: await medir(() => D.porTermo('o', 'principal', 'ent:' + ent)), sinonimo: await medir(() => D.buscarTexto('o', 'principal', 'xyzpalavrainventada', { sinonimos: { xyzpalavrainventada: [palavra] } })), prazo: await medir((i) => D.devidos('o', 'principal', i % 40)) };
+    for (const v of Object.values(tempos)) expect(v.p95).toBeLessThan(200);
+    writeFileSync('docs/desenvolvimento/mn/CONSULTAS_SQLITE.json', JSON.stringify({ eventos: evs.length, planos: P, temposMs: tempos, nota: 'medido na máquina onde o teste rodou' }, null, 1));
+    await A.fechar();
+  }, 240000);
+  it('MN-M05 Expulsar cache inteiro e repetir consulta obrigatória com mesma resposta e fonte', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'mn-m05-')); const A = await M.armazenamentoSqlite(join(dir, 'o.sqlite')); await A.diario.criarObra('o');
+    const evs = []; M.escreverObra({ semente: 'mn-m05', capitulos: 5, palavras: 600, aoEventosDoCapitulo: (n, xs) => { for (const e of xs) { const x = M.eventoDoNucleo(e); x.efeitos = e.efeitos; x.agente = e.agente; evs.push(x); } } });
+    await A.diario.anexar('o', 'principal', evs);
+    const MEM = M.criarMemoriaNiveis({ diario: A.diario, obra: 'o', permanente: { regras: { energia: { tipo: 'amaldiçoada' } } }, limiteAtiva: 4 });
+    const termos = [...new Set(evs.flatMap((e) => M.termosDoEvento(e)))].filter((t) => /^(ent|posse|fato):/.test(t)).slice(0, 10); expect(termos.length).toBeGreaterThan(5);
+    const primeira = {}; for (const t of termos) { const r = await MEM.consultar(t); expect(r.nivel).toBe('historica'); primeira[t] = r; }
+    // de novo, sem expulsar: os recentes vêm da memória ativa (limitada a 4), os antigos já foram expulsos
+    const r2 = await MEM.consultar(termos.at(-1)); expect(r2.nivel).toBe('ativa'); expect((await MEM.consultar(termos[0])).nivel).toBe('historica');
+    // trazidos para a cena: vêm da memória de trabalho
+    await MEM.trazerParaCena(termos[1]); expect((await MEM.consultar(termos[1])).nivel).toBe('trabalho');
+    // expulsar tudo e repetir: mesma resposta e mesma fonte, vindas do disco
+    MEM.expulsarTudo(); expect(MEM.estatisticas().ativa0 + MEM.estatisticas().trabalho0).toBe(0);
+    for (const t of termos) { const r = await MEM.consultar(t); expect(r.nivel).toBe('historica'); expect(r.eventos).toEqual(primeira[t].eventos); expect(r.fonte).toEqual(primeira[t].fonte); }
+    // até num processo novo (diário reaberto), a resposta é a mesma
+    await A.fechar(); const B = await M.armazenamentoSqlite(join(dir, 'o.sqlite')); const MEM2 = M.criarMemoriaNiveis({ diario: B.diario, obra: 'o' });
+    for (const t of termos) expect((await MEM2.consultar(t)).fonte).toEqual(primeira[t].fonte);
+    // permanente: regra do universo, com a fonte no pacote, imune à expulsão
+    MEM.expulsarTudo(); expect(MEM.permanenteDe('regras.energia.tipo')).toEqual({ valor: 'amaldiçoada', fonte: 'pacote:regras.energia.tipo', nivel: 'permanente' });
+    expect(M.NIVEIS_MEMORIA).toEqual(['trabalho', 'ativa', 'historica', 'permanente']); await B.fechar();
+  }, 240000);
 });

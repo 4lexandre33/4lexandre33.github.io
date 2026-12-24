@@ -5035,7 +5035,7 @@
    "concluida",
    "pendente",
    "concluida",
-   "pendente",
+   "concluida",
    "concluida"
   ],
   "evidencias": [
@@ -5057,6 +5057,11 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-a.test.js › MN-A05 Validadores rejeitam argumento inexistente, tempo inválido e perspectiva ausente",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-a.test.js › MN-A06 Refatoração sem mudança de texto ou projeção nas sementes de controle",
     "data": "2026-12-24"
    },
    {
@@ -5087,8 +5092,8 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
    "pendente",
    "pendente",
    "pendente"
@@ -5118,6 +5123,16 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-b.test.js › MN-B05 Reenviar lote não duplica eventos e dois escritores não sobrescrevem a mesma revisão",
     "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-b.test.js › MN-B06 Com armazenamento lento aplicar contrapressão e não liberar páginas pendentes",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-b.test.js › MN-B07 Consulta ao capítulo 1 após reinício encontra mesma origem que busca integral",
+    "data": "2026-12-24"
    }
   ]
  },
@@ -5135,7 +5150,7 @@
    "MN-C08"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5144,7 +5159,13 @@
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-c.test.js › MN-C01 Ambos os pacotes atuais convertem com lista explícita de campos sem equivalente",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-D",
@@ -5165,10 +5186,10 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
    "pendente",
    "pendente",
    "pendente"
@@ -5187,6 +5208,26 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-d.test.js › MN-D03 Toda mudança material tem origem consultável e efeitos de falha explícitos",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-d.test.js › MN-D04 Rejeitar presença impossível e distinguir lembrança de ação no presente",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-d.test.js › MN-D05 Item único não aparece duas vezes e técnica esgotada falha com motivo",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-d.test.js › MN-D06 Consequência vence uma vez mesmo depois de salvar ou repetir o lote",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-d.test.js › MN-D07 Rejeição ou exceção restaura estado e RNG, revisão que muda ação recalcula efeitos",
     "data": "2026-12-24"
    }
   ]
@@ -5422,8 +5463,8 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5443,6 +5484,16 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-m.test.js › MN-M03 Falha em cada etapa deixa manifesto antigo ou novo completo, nunca combinação parcial",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-m.test.js › MN-M04 Plano de consulta documentado e busca por ID, sinônimo e prazo aferida separadamente",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-m.test.js › MN-M05 Expulsar cache inteiro e repetir consulta obrigatória com mesma resposta e fonte",
     "data": "2026-12-24"
    }
   ]
@@ -5635,13 +5686,18 @@
   ],
   "estados": [
    "concluida",
-   "pendente",
+   "concluida",
    "pendente"
   ],
   "evidencias": [
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-b.test.js › MN-B05 Reenviar lote não duplica eventos e dois escritores não sobrescrevem a mesma revisão",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-d.test.js › MN-D06 Consequência vence uma vez mesmo depois de salvar ou repetir o lote",
     "data": "2026-12-24"
    }
   ]
@@ -5727,9 +5783,15 @@
   ],
   "estados": [
    "pendente",
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-d.test.js › MN-D07 Rejeição ou exceção restaura estado e RNG, revisão que muda ação recalcula efeitos",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-CR-08",

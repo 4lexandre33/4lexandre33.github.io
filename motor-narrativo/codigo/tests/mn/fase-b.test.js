@@ -91,3 +91,41 @@ describe('MN-B05', () => {
     const vencedor = rs.findIndex((r) => r.ok) === 0 ? 'p1' : 'p2'; expect((await B.get('capitulos', 'o@principal:000000003')).texto).toBe('escrito por ' + vencedor); await B.fechar();
   }, 60000);
 });
+
+describe('MN-B06', () => {
+  it('MN-B06 Com armazenamento lento aplicar contrapressão e não liberar páginas pendentes', async () => {
+    const lento = (ms, falhar = null) => { const A = M.armazenamentoMemoria(); let voo = 0, max = 0; return { A: { ...A, get: A.get.bind(A), listar: A.listar.bind(A), async put(c, k, v) { voo++; max = Math.max(max, voo); try { await new Promise((r) => setTimeout(r, ms)); if (falhar && falhar(c, k)) throw new Error('disco recusou'); return await A.put(c, k, v); } finally { voo--; } } }, max: () => max }; };
+    const op = { semente: 'mn-b06', capitulos: 8, palavras: 500, limites: { capitulosEmMemoria: 1 } };
+    // contrapressão: com limite de fila, o lote espera; sem limite, a fila cresce com os capítulos
+    const sem = lento(800); await M.gerarLote(op, { tamanho: 8, armazenamento: sem.A, limiteEscritas: 0 });
+    const com = lento(800); await M.gerarLote(op, { tamanho: 8, armazenamento: com.A, limiteEscritas: 1 });
+    expect(com.max()).toBeLessThan(sem.max()); expect(com.max()).toBeLessThanOrEqual(3);
+    // páginas pendentes não saem da memória: a geração terminou, a escrita ainda não confirmou, e o texto continua lá
+    const l = lento(60); const o = M.escreverObra({ ...op, capitulos: 3, armazenamento: l.A });
+    const c1 = o.capitulos[0]; expect(c1.arquivado).toBe(true); expect(c1.pendente).toBe(true); expect(c1.texto.length).toBeGreaterThan(300);
+    await o.persistir(); expect(c1.texto).toBe(''); expect(c1.pendente).toBeUndefined(); // confirmada a escrita, a página é liberada
+    expect(M.hashTexto((await l.A.get('capitulos', '000000001')).texto)).toBe(o.observabilidade.hashes[0]);
+    // escrita que falha: o texto continua na memória (nada se perde) e persistir rejeita
+    const f = lento(10, (c, k) => c === 'capitulos' && k === '000000001'); const o2 = M.escreverObra({ ...op, capitulos: 3, armazenamento: f.A });
+    await expect(o2.persistir()).rejects.toThrow(/capitulos\/000000001/); expect(o2.capitulos[0].texto.length).toBeGreaterThan(300); expect(o2.capitulos[0].pendente).toBe(true);
+  }, 240000);
+});
+
+describe('MN-B07', () => {
+  it('MN-B07 Consulta ao capítulo 1 após reinício encontra mesma origem que busca integral', async () => {
+    const { mkdtempSync, writeFileSync } = await import('node:fs'); const { tmpdir } = await import('node:os'); const { join } = await import('node:path'); const { execFileSync } = await import('node:child_process');
+    const dir = mkdtempSync(join(tmpdir(), 'mn-b07-')); const arq = join(dir, 'obra.frio'); const F = M.criarFrio(await M.baseFrioArquivo(arq), { paginaIndice: 16 }); const I = M.criarIndiceFrio(F, { bloco: 8 });
+    const todos = []; M.escreverObra({ semente: 'mn-b07', capitulos: 6, palavras: 700, aoEventosDoCapitulo: (n, evs) => { for (const e of evs) { const x = M.eventoDoNucleo(e); x.efeitos = e.efeitos; x.agente = e.agente; I.indexar(x); todos.push(x); } } });
+    expect(todos.length).toBeGreaterThan(200);
+    writeFileSync(join(dir, 'estado.json'), JSON.stringify(M.exportarEstadoFrio(F, I))); F._estado(); // o processo de geração termina aqui
+    // busca integral (varre todos os eventos, sem índice) para as mesmas perguntas
+    const envolve = (e, ent) => I.termosDe(e).includes('ent:' + ent); const ents = [...new Set(todos.flatMap((e) => I.termosDe(e).filter((t) => t.startsWith('ent:')).map((t) => t.slice(4))))].slice(0, 12);
+    const fatos = [...new Set(todos.flatMap((e) => I.termosDe(e).filter((t) => t.startsWith('fato:')).map((t) => t.slice(5))))].slice(0, 4);
+    const consultas = [...ents.map((x) => ({ origem: x, op: { de: 1, ate: 1 } })), ...ents.slice(0, 4).map((x) => ({ entidade: x, de: 2, ate: 4 })), ...fatos.map((f) => ({ fato: f }))];
+    const integral = consultas.map((q) => (q.origem ? todos.find((e) => e.instante.cap === 1 && envolve(e, q.origem))?.id ?? null : todos.filter((e) => (!q.entidade || envolve(e, q.entidade)) && (!q.fato || I.termosDe(e).includes('fato:' + q.fato)) && (q.de == null || (e.instante.cap >= q.de && e.instante.cap <= q.ate))).map((e) => e.id)));
+    writeFileSync(join(dir, 'q.json'), JSON.stringify(consultas));
+    const doOutroProcesso = JSON.parse(execFileSync(process.execPath, ['tools/mn/consulta-frio-filho.mjs', arq, join(dir, 'estado.json'), join(dir, 'q.json')], { encoding: 'utf8' }));
+    expect(doOutroProcesso).toEqual(integral); // mesma origem e mesmos conjuntos, depois de reiniciar
+    expect(integral.filter((x) => x).length).toBeGreaterThan(8); expect(integral.slice(0, ents.length).filter(Boolean).length).toBeGreaterThan(3); // perguntas com resposta de verdade
+  }, 240000);
+});

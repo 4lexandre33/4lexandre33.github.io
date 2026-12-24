@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-24 · v5.50.0 · Programa MN, 29 de 149: o tempo, as coisas e a memória
+
+O motor ganhou um verificador de tempo: ninguém age num lugar sem ter ido até lá, ninguém está em dois lugares ao mesmo tempo, ninguém se cura de um ferimento no mesmo dia sem um meio, e uma lembrança não muda o mundo do presente. Técnicas com custo falham quando falta energia, e um objeto destruído não volta. Consequências marcadas para depois acontecem uma vez só, mesmo salvando e retomando. Uma cena que quebra no meio desfaz tudo o que tinha feito. A memória foi dividida em quatro níveis, e esvaziar os níveis rápidos não muda nenhuma resposta. E o formato dos universos ganhou uma versão 2, que separa o universo da estrutura do enredo piloto.
+
 ## 2026-12-24 · v5.49.0 · Programa MN, 19 de 149: matar o processo não perde nada
 
 O motor agora grava cada lote de capítulos de um jeito que sobrevive a uma queda. Testamos matando o processo à força em cinco momentos diferentes da gravação: em todos, ao reabrir, a obra estava exatamente no último ponto completo, e ao continuar saiu a mesma história, palavra por palavra, que sairia sem a queda. Dois programas tentando gravar ao mesmo tempo não se atropelam: um grava, o outro é avisado. Também ficou registrado quem é dono de cada informação (posse, lugar, corpo, relações) e que mentira, boato, hipótese, intenção, previsão e negação são coisas que alguém acredita, nunca a verdade do mundo.

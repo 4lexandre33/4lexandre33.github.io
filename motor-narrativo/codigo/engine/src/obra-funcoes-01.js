@@ -6,6 +6,7 @@
  */
 import { valorEmocional } from './obra-base.js';
 export const CONTRATO = Object.freeze({"responsabilidade":"instala as funções auditarFontes, compactarAte","modulo":"obra-funcoes-01","funcoes":["instalarFuncoes1"],"obra":["AF","AG","CRIT","DLG","DO_VIAJANTE","E","EXP","FONTES","FRIO","GC","HASHES","MEM","MEMP","MW","NI","NUC","OB","OBS","P","RD","REGISTRO_VIAJANTE","arquivarPagina","auditarFontes","capitulos","compactadosAte","compactarAte","gravarArm","objLidos","opcoes","pad","registro","saberes"],"capitulo":[]});
+export const CAMADA = 'execucao'; // MN-A06
 
 export function instalarFuncoes1(__ob) {
   __ob.auditarFontes = function auditarFontes(cap) {

@@ -57,13 +57,14 @@ export const ACOES = {
   // v4.34 · P05-I: progressão — habilidade (prática, ensino), dinheiro, posto e influência só mudam por evento
   praticar_habilidade: { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [{ tipo: 'habilidade', sujeito: '$agente', objeto: '$habilidade', valor: '$intensidade' }] },
   ensinar_habilidade: { pre: [{ tipo: 'vivo', sujeito: '$agente' }, { tipo: 'vivo', sujeito: '$paciente' }], efe: [{ tipo: 'ensino', sujeito: '$paciente', objeto: '$habilidade', valor: '$agente' }] },
+  usar_tecnica: { pre: [{ tipo: 'vivo', sujeito: '$agente' }, { tipo: 'recurso', sujeito: '$agente', objeto: '$recurso', valor: '$custo' }], efe: [{ tipo: 'incrementa', sujeito: '$agente', objeto: '$recurso', valor: '$custo', fator: -1 }] }, // MN-D05: técnica com custo; sem recurso suficiente, falha com o motivo
   pagar: { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [{ tipo: 'incrementa', sujeito: '$agente', objeto: 'dinheiro', valor: '$valor', fator: -1 }, { tipo: 'incrementa', sujeito: '$paciente', objeto: 'dinheiro', valor: '$valor' }] },
   receber_renda: { pre: [], efe: [{ tipo: 'incrementa', sujeito: '$paciente', objeto: 'dinheiro', valor: '$valor' }] },
   mudar_posto: { pre: [], efe: [{ tipo: 'estado', sujeito: '$paciente', objeto: 'posto', valor: '$posto' }] },
   ganhar_influencia: { pre: [], efe: [{ tipo: 'incrementa', sujeito: '$paciente', objeto: 'influencia', valor: '$valor' }] },
 };
 
-export const CONDICOES = new Set(['vivo', 'ferido', 'livre_ou_dono', 'existe', 'cabe', 'portador', 'estado_igual', 'minimo', 'sabe', 'no_lugar', 'nao_ferido', 'maximo', 'lei', 'membro', 'caixa', 'apoio_faccao', 'saldo', 'parte_acordo', 'acordo_estado']);
+export const CONDICOES = new Set(['vivo', 'ferido', 'livre_ou_dono', 'existe', 'cabe', 'portador', 'estado_igual', 'minimo', 'sabe', 'no_lugar', 'nao_ferido', 'maximo', 'lei', 'membro', 'caixa', 'apoio_faccao', 'saldo', 'parte_acordo', 'acordo_estado', 'recurso']);
 
 export const EFEITOS = new Set(['esta_em', 'dono', 'estado', 'fisico', 'sabe', 'cre', 'revisa', 'refuta', 'relacao', 'objetivo', 'tentou', 'contido', 'proprietario', 'devolve', 'destruido', 'incrementa', 'tempo_corpo', 'et', 'segredo', 'habilidade', 'ensino', 'org', 'acordo']);
 

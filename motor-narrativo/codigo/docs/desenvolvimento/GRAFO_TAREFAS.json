@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-24T18:24:12.313Z",
+ "gerado": "2026-12-24T19:35:07.223Z",
  "estados": [
   "pendente",
   "pronta",
@@ -21995,9 +21995,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": "obra.js foi dividido em 12 módulos na v5.47 (codemod, texto idêntico), mas pela posição no fluxo e não pelas cinco responsabilidades pedidas.",
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.50: persistência extraída para obra-persistencia.js e configuração para obra-configuracao.js; cada módulo da obra declara a sua camada; texto, estado e eventos idênticos (projeção 1602acf4257e8226).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-a.test.js › MN-A06 Refatoração sem mudança de texto ou projeção nas sementes de controle",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-A"
@@ -22329,9 +22335,15 @@
    "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e migrar ou recusar o salvo antigo com mensagem clara",
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.50: página arquivada só sai da memória depois que a escrita confirma (se falhar, fica); gerarLote aplica contrapressão (limiteEscritas).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-b.test.js › MN-B06 Com armazenamento lento aplicar contrapressão e não liberar páginas pendentes",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-B"
@@ -22377,9 +22389,15 @@
    "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e migrar ou recusar o salvo antigo com mensagem clara",
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.50: criarIndiceFrio (entidade, fato, capítulo, causa) gravado no próprio frio; exportarEstadoFrio/restaurarFrio; consulta em outro processo igual à busca integral.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-b.test.js › MN-B07 Consulta ao capítulo 1 após reinício encontra mesma origem que busca integral",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-B"
@@ -22572,9 +22590,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.50: formato 2 do pacote (docs/desenvolvimento/mn/esquema-pacote-v2.json) e converterPacoteV1; os dois pilotos convertem; sem equivalente: plano, termos e técnicas por papel do piloto (para adaptadores.piloto) e a cena dos marcos; lacunas: tipo, participantes e resultado dos marcos e as fontes.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-c.test.js › MN-C01 Ambos os pacotes atuais convertem com lista explícita de campos sem equivalente",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-C"
@@ -23128,9 +23152,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.50: criarValidadorTemporal confere relógio, presença física, viagem (quando o universo dá a rota), simultaneidade, recuperação e idade; lembrança, flashback e sonho não mudam o mundo. Zero falso positivo em 1.382 eventos reais. Ainda não é chamado pelo gerador.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-d.test.js › MN-D04 Rejeitar presença impossível e distinguir lembrança de ação no presente",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-D"
@@ -23176,9 +23206,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.50: operador usar_tecnica com condição rígida \"recurso\" (técnica esgotada é recusada com o motivo); conferirConservacao (dono único, destruído não volta, recurso não negativo).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-d.test.js › MN-D05 Item único não aparece duas vezes e técnica esgotada falha com motivo",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [
     "Entidade destruída não reaparece sem causa",
     "Objetos transportados mantêm relações"
@@ -23228,9 +23264,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.50: criarAgendaDiferida (ID estável causa+chave, vence uma vez, serializável, cascata limitada por profundidade e por causa, consequência impossível fica frustrada). Ainda não ligada ao gerador.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-d.test.js › MN-D06 Consequência vence uma vez mesmo depois de salvar ou repetir o lote",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-D",
@@ -23279,9 +23321,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": "confirmacao.js (revisarEConfirmar) existe, mas o gerador não a chama: a revisão do texto ainda acontece depois da confirmação dos eventos.",
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.50: opcoes.transacaoCena marca cada cena pelo checkpointer e restaura estado e sorteios numa exceção (hash igual ao do marco); revisarEConfirmar aceita revisão que muda a ação (descarta pendentes e emite os novos).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-d.test.js › MN-D07 Rejeição ou exceção restaura estado e RNG, revisão que muda ação recalcula efeitos",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [
     "Evento rejeitado não modifica o estado confirmado",
     "Revisão semântica atualiza dependências"
@@ -26448,9 +26496,15 @@
    "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e migrar ou recusar o salvo antigo com mensagem clara",
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.50: migração 3 (termos, agenda por prazo, texto FTS5); planos de consulta todos com índice; tempos p50/p95 em docs/desenvolvimento/mn/CONSULTAS_SQLITE.json.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-m.test.js › MN-M04 Plano de consulta documentado e busca por ID, sinônimo e prazo aferida separadamente",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-M"
@@ -26497,9 +26551,15 @@
    "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e migrar ou recusar o salvo antigo com mensagem clara",
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.50: criarMemoriaNiveis (trabalho, ativa limitada, histórica no diário, permanente no pacote); depois de expulsar tudo, mesma resposta e fonte.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-m.test.js › MN-M05 Expulsar cache inteiro e repetir consulta obrigatória com mesma resposta e fonte",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-M"

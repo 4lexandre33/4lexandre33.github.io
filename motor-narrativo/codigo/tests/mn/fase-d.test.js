@@ -66,3 +66,104 @@ describe('MN-D03', () => {
     for (const n of [3, 4]) expect(sig(b, n)).toEqual(sig(a, n));
   }, 240000);
 });
+
+describe('MN-D04', () => {
+  it('MN-D04 Rejeitar presença impossível e distinguir lembrança de ação no presente', () => {
+    // obras reais (piloto, Ilhas de Sal e universo livre) não disparam nada
+    for (const op of [{ semente: 'mn-d04', capitulos: 6, palavras: 800 }, { semente: 'mn-d04', capitulos: 6, palavras: 800, universo: 'ilhas-de-sal' }, { semente: 'mn-d04', capitulos: 4, palavras: 600, pacote: pacoteMaresDeVidro(M) }])
+      expect(M.validarLinhaDoTempo([...M.escreverObra(op).nucleoAPI.eventos]).falhas).toEqual([]);
+    const ev = (id, tipo, dia, m, extra = {}) => ({ id, tipo, agente: 'ana', instante: { dia, m }, efeitos: [], papeis: {}, ...extra });
+    const rotas = { 'casa>porto': 60, 'porto>casa': 60 }; const V = () => M.criarValidadorTemporal({ tempoViagem: (a, b) => rotas[a + '>' + b] ?? null, idadeInicial: { ana: 5 } });
+    // presença impossível: agir no porto estando em casa, sem mover
+    let v = V(); expect(v.conferir(ev('e1', 'pegar', 1, 0, { local: 'casa' }))).toEqual([]);
+    expect(v.conferir(ev('e2', 'abrir', 1, 5, { local: 'porto' }))[0]).toMatch(/presença impossível/);
+    // viagem mais rápida que a rota é recusada; respeitando o tempo, passa e a ação no porto fica possível
+    expect(v.conferir(ev('e3', 'mover', 1, 10, { local: 'porto' }))[0]).toMatch(/viagem impossível: casa → porto em 10, mínimo 60/);
+    expect(v.conferir(ev('e4', 'mover', 1, 70, { local: 'porto' }))).toEqual([]); expect(v.conferir(ev('e5', 'abrir', 1, 75, { local: 'porto' }))).toEqual([]);
+    // simultaneidade: mesma pessoa, mesmo instante, outro lugar
+    v = V(); v.conferir(ev('s1', 'pegar', 2, 0, { local: 'casa' })); expect(v.verificar(ev('s2', 'abrir', 2, 0, { local: 'porto' })).join()).toMatch(/simultaneidade|presença impossível/);
+    // relógio do presente não volta; a lembrança pode ter instante anterior, mas não muda o mundo
+    v = V(); v.conferir(ev('r1', 'pegar', 5, 0, { local: 'casa' })); expect(v.conferir(ev('r2', 'abrir', 3, 0, { local: 'casa' }))[0]).toMatch(/relógio voltou/);
+    expect(v.conferir(ev('r3', 'pegar', 1, 0, { local: 'porto', relato: 'lembranca' }))).toEqual([]); // lembrar do porto não é estar no porto
+    expect(v.conferir(ev('r4', 'abrir', 5, 1, { local: 'casa' }))).toEqual([]); // e o presente continua em casa
+    expect(v.conferir(ev('r5', 'morrer', 1, 0, { relato: 'flashback', efeitos: [{ tipo: 'fisico', sujeito: 'ana', objeto: 'vivo', valor: false }] }))[0]).toMatch(/flashback com efeito material/);
+    // lesão e recuperação: cura no mesmo dia, sem meio, é rápida demais; com técnica declarada ou depois do prazo, passa
+    v = V(); v.conferir(ev('f1', 'ferir', 1, 0, { agente: null, efeitos: [{ tipo: 'fisico', sujeito: 'bia', objeto: 'ferido', valor: true }] }));
+    expect(v.verificar(ev('f2', 'curar', 1, 30, { papeis: { paciente: 'bia' } }))[0]).toMatch(/recuperação rápida/);
+    expect(v.verificar(ev('f3', 'curar', 1, 30, { papeis: { paciente: 'bia', tecnica: 'reversa' } }))).toEqual([]); expect(v.verificar(ev('f4', 'curar', 3, 0, { papeis: { paciente: 'bia' } }))).toEqual([]);
+    // idade física: criança de cinco anos (mesmo com vida anterior) não cumpre exigência de adulto
+    v = V(); expect(v.conferir(ev('i1', 'assinar', 10, 0, { papeis: { idadeMinima: 18 } }))[0]).toMatch(/idade física 5\.0 abaixo da exigida \(18\)/); expect(v.idadeEm('ana', { dia: 365 * 13 })).toBe(18);
+  }, 240000);
+});
+
+describe('MN-D05', () => {
+  it('MN-D05 Item único não aparece duas vezes e técnica esgotada falha com motivo', () => {
+    // obras reais conservam itens e recursos
+    for (const op of [{ semente: 'mn-d05', capitulos: 6, palavras: 800 }, { semente: 'mn-d05', capitulos: 6, palavras: 800, universo: 'ilhas-de-sal' }]) { const c = M.conferirConservacao(M.escreverObra(op).nucleoAPI); expect(c.itens).toBeGreaterThan(3); expect(c.problemas).toEqual([]); }
+    const N = M.criarNucleo({ personagens: { A: { nome: 'Ana' }, B: { nome: 'Beto' } } }); const a = N.pers('A');
+    // técnica com custo: paga enquanto há recurso; esgotada, é recusada com o motivo e o recurso não fica negativo
+    N.emitir('mudar_estado', { objeto: a, atributo: 'energia', valor: 10 });
+    expect(N.emitir('usar_tecnica', { agente: 'A', recurso: 'energia', custo: 6 })).toMatch(/^ev_/); expect(N.estado.estado[a].energia).toBe(4);
+    expect(N.emitir('usar_tecnica', { agente: 'A', recurso: 'energia', custo: 6 })).toBeNull();
+    expect(N.violacoes.at(-1)).toMatchObject({ tipo: 'usar_tecnica', falhas: ['recurso'], recusado: true }); expect(N.estado.estado[a].energia).toBe(4);
+    // item único: uma moeda só tem um dono por vez; destruída, não pode ser pega de novo nem reaparecer
+    const moeda = N.criarEntidade({ classe: 'objeto', nome: 'moeda', lugar: 'mesa' }); N.emitir('pegar', { agente: 'A', objeto: moeda }); expect(N.estado.posse[moeda]).toBe(a);
+    N.emitir('pegar', { agente: 'B', objeto: moeda }); expect(Object.values(N.estado.posse).filter((x, i) => Object.keys(N.estado.posse)[i] === moeda)).toHaveLength(1); // passou de mão, não duplicou
+    N.emitir('destruir', { agente: 'B', objeto: moeda }); expect(N.estado.estado[moeda]?.destruido).toBe(true);
+    expect(N.emitir('pegar', { agente: 'A', objeto: moeda })).toBeNull(); expect(M.conferirConservacao(N).problemas).toEqual([]);
+    // adulterar (devolver dono ao item destruído, recurso negativo) é apanhado
+    N.estadoInterno.posse[moeda] = a; N.estadoInterno.estado[a].energia = -1;
+    expect(M.conferirConservacao(N).problemas.map((p) => p.tipo).sort()).toEqual(['destruido_com_dono', 'recurso_negativo']);
+  }, 240000);
+});
+
+describe('MN-D06', () => {
+  it('MN-D06 Consequência vence uma vez mesmo depois de salvar ou repetir o lote', () => {
+    const N = M.criarNucleo({ personagens: { A: { nome: 'Ana' }, B: { nome: 'Beto' } } }); const emitir = (ev) => N.emitir(ev.tipo, ev.papeis);
+    const causa = N.emitir('ferir', { paciente: 'B' }); const G = M.criarAgendaDiferida({ profundidadeMaxima: 1, porCausaMaxima: 3 });
+    expect(G.agendar({ causa, chave: 'vinganca', vence: 5, evento: { tipo: 'mudar_relacao', papeis: { agente: 'B', paciente: 'A', delta: -3 } } }).estado).toBe('pendente');
+    expect(G.agendar({ causa, chave: 'vinganca', vence: 9, evento: { tipo: 'mudar_relacao', papeis: {} } }).estado).toBe('ja_agendado'); // mesma causa e chave: um só
+    expect(G.vencer(4, emitir)).toEqual([]); // antes do prazo nada acontece
+    const salvo = JSON.parse(JSON.stringify(G.exportar())); // salvar antes do vencimento
+    const venc = G.vencer(5, emitir); expect(venc).toEqual([`${causa}#vinganca`]); const n1 = N.eventos.filter((e) => e.papeis?.diferido).length; expect(n1).toBe(1);
+    expect(G.vencer(5, emitir)).toEqual([]); expect(G.vencer(30, emitir)).toEqual([]); // repetir o lote ou avançar não emite de novo
+    const salvo2 = JSON.parse(JSON.stringify(G.exportar())); const G2 = M.importarAgendaDiferida(salvo2); expect(G2.vencer(30, emitir)).toEqual([]); // retomado depois do vencimento
+    expect(N.eventos.filter((e) => e.papeis?.diferido).length).toBe(1);
+    // retomar do salvo de antes do vencimento num núcleo novo (outra sessão): vence uma vez lá
+    const N2 = M.criarNucleo({ personagens: { A: { nome: 'Ana' }, B: { nome: 'Beto' } } }); const G3 = M.importarAgendaDiferida(salvo);
+    expect(G3.vencer(5, (ev) => N2.emitir(ev.tipo, ev.papeis))).toHaveLength(1); expect(G3.vencer(5, (ev) => N2.emitir(ev.tipo, ev.papeis))).toHaveLength(0);
+    // cascata limitada por profundidade e por causa, com o motivo
+    const id1 = `${causa}#vinganca`; expect(G.agendar({ causa: 'evx', chave: 'eco', vence: 6, evento: { tipo: 'pressao', papeis: {} }, de: id1 }).estado).toBe('pendente');
+    expect(G.agendar({ causa: 'evy', chave: 'eco2', vence: 7, evento: { tipo: 'pressao', papeis: {} }, de: 'evx#eco' })).toMatchObject({ estado: 'recusado', motivo: expect.stringMatching(/profundidade 1/) });
+    expect(G.agendar({ causa, chave: 'c3', vence: 8, evento: { tipo: 'pressao', papeis: {} } }).estado).toBe('pendente');
+    expect(G.agendar({ causa, chave: 'c4', vence: 8, evento: { tipo: 'pressao', papeis: {} } })).toMatchObject({ estado: 'recusado', motivo: expect.stringMatching(/já gerou 3/) });
+    // consequência impossível na hora do prazo fica frustrada, com registro, sem tentar de novo
+    const Nm = M.criarNucleo({ personagens: { A: { nome: 'Ana' } } }); Nm.emitir('morrer', { paciente: 'A' }); const Gm = M.criarAgendaDiferida();
+    Gm.agendar({ causa: 'ev_m', chave: 'fuga', vence: 1, evento: { tipo: 'mover', papeis: { agente: 'A', local: 'porto' } } }); expect(Gm.vencer(1, (ev) => Nm.emitir(ev.tipo, ev.papeis))).toEqual([]);
+    expect(Gm.item('ev_m#fuga').estado).toBe('frustrado'); expect(Gm.vencer(9, (ev) => Nm.emitir(ev.tipo, ev.papeis))).toEqual([]);
+  });
+});
+
+describe('MN-D07', () => {
+  it('MN-D07 Rejeição ou exceção restaura estado e RNG, revisão que muda ação recalcula efeitos', () => {
+    // a transação por cena não muda a obra quando nada falha
+    const op = { semente: 'mn-d07', capitulos: 3, palavras: 800 }; const ref = M.escreverObra(op);
+    expect(M.escreverObra({ ...op, transacaoCena: true }).observabilidade.hashes).toEqual(ref.observabilidade.hashes);
+    // exceção no meio da cena 1 do capítulo 2: o estado de todos os subsistemas e sorteios volta ao marco da cena
+    for (const alvo of [{ cap: 2, cena: 1 }, { cap: 3, cena: 0 }]) {
+      let e = null; try { M.escreverObra({ ...op, transacaoCena: true, _falharNaCena: alvo }); } catch (x) { e = x; }
+      expect(e?.simulada, JSON.stringify(alvo)).toBe(true); expect(e.restaurado).toMatchObject(alvo);
+      expect(e.restaurado.hashNaFalha).not.toBe(e.restaurado.hashMarco); // a cena mexeu no estado antes de cair
+      expect(e.restaurado.hashDepois).toBe(e.restaurado.hashMarco); // e tudo voltou, inclusive os sorteios (estão no estado exportado)
+    }
+    // rejeição de candidato já não deixa rastro (núcleo transacional): descartar devolve o estado
+    const N = M.criarNucleo({ personagens: { A: { nome: 'Ana' } } }); const antes = JSON.stringify(N.estado); N.emitir('ferir', { paciente: 'A' }, { transacional: true }); N.descartar(); expect(JSON.stringify(N.estado)).toBe(antes);
+    // revisão que muda a ação: o evento pendente antigo é descartado e o novo é emitido e confirmado (efeitos recalculados)
+    const Nr = M.criarNucleo({ personagens: { A: { nome: 'Ana' } } }); const faca = Nr.criarEntidade({ classe: 'objeto', nome: 'faca', lugar: 'casa' }); const chave = Nr.criarEntidade({ classe: 'objeto', nome: 'chave', lugar: 'casa' });
+    const rasc = (obj, texto) => ({ texto, eventos: [['pegar', { agente: 'A', objeto: obj }]] }); const emitirEventos = (n, r) => { for (const [t, p] of r.eventos) n.emitir(t, p, { transacional: true }); };
+    const validar = (t) => ({ contradicoes: /faca/.test(t) ? ['a faca não podia estar ali'] : [] });
+    const r = M.revisarEConfirmar({ nucleo: Nr, rascunho: rasc(faca, 'Ana pegou a faca.'), emitirEventos, validar, revisar: () => ({ rascunho: rasc(chave, 'Ana pegou a chave.') }) });
+    expect(r.estado).toBe('confirmado'); expect(r.texto).toBe('Ana pegou a chave.'); expect(r.rodadas.some((x) => x.acaoMudou)).toBe(true);
+    expect(Nr.estado.posse[chave]).toBe(Nr.pers('A')); expect(Nr.estado.posse[faca]).toBeUndefined();
+  }, 240000);
+});

@@ -82,3 +82,18 @@ describe('MN-A02', () => {
     expect(pkg.engines.node).toBe('>=22');
   });
 });
+
+describe('MN-A06', () => {
+  it('MN-A06 Refatoração sem mudança de texto ou projeção nas sementes de controle', async () => {
+    const { readdirSync } = await import('node:fs'); const { execFileSync } = await import('node:child_process');
+    // as cinco responsabilidades existem e cada parte da obra declara a sua
+    const SRC = 'engine/src/'; const partes = readdirSync(SRC).filter((f) => /^obra-(preparo|capitulo|fecho|funcoes|capitulo-funcoes|persistencia|configuracao)/.test(f));
+    const camadas = {}; for (const f of partes) { const m = readFileSync(SRC + f, 'utf8').match(/export const CAMADA = '(\w+)'/); expect(m, f).toBeTruthy(); (camadas[m[1]] ||= []).push(f); }
+    expect(Object.keys(camadas).sort()).toEqual(['configuracao', 'execucao', 'persistencia', 'planejamento', 'realizacao']);
+    // a persistência e a configuração saíram de onde estavam: só os módulos próprios as definem
+    for (const f of [...partes, 'obra.js']) { const t = readFileSync(SRC + f, 'utf8'); const def = /__ob\.(gravarArm|aguardarEscritas|checkpoint|manifestoObra|arquivarPagina) = /.test(t); expect(def, f).toBe(f === 'obra-persistencia.js'); }
+    expect(readFileSync(SRC + 'obra.js', 'utf8')).not.toMatch(/capitulosEmMemoria > 0/); expect(readFileSync(SRC + 'obra-configuracao.js', 'utf8')).toMatch(/capitulosEmMemoria > 0/);
+    // texto, estado exportado do núcleo e eventos idênticos aos de antes da extração (sementes de controle p1 e p2)
+    expect(execFileSync(process.execPath, ['tools/mn/projecao-controle.mjs', new URL('../../engine/src/index.js', import.meta.url).href], { encoding: 'utf8' }).trim()).toBe('1602acf4257e8226');
+  }, 240000);
+});

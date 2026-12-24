@@ -806,7 +806,7 @@ import { rastrear as rastrear0 } from './observabilidade.js';
 export const rastrear = (obra, capitulo, i) => rastrear0(obra, capitulo, i, { analisar });
 export { maxDe, minDe, normalizar, softmax, sortear } from './matematica.js';
 export { restaurarNucleo, ESTADOS_ACAO, CONDICOES as CONDICOES_NUCLEO, EFEITOS as EFEITOS_NUCLEO } from './nucleo.js';
-export { armazenamentoMemoria, armazenamentoArquivos, armazenamentoIndexedDB, armazenamentoSqlite, MIGRACOES_SQLITE, criarCacheLRU, SemEspaco } from './armazenamento.js';
+export { armazenamentoMemoria, armazenamentoArquivos, armazenamentoIndexedDB, armazenamentoSqlite, MIGRACOES_SQLITE, termosDoEvento, criarCacheLRU, SemEspaco } from './armazenamento.js';
 export { codificar, decodificar, criarCheckpointer, mapaDeIdentidade, fabricar, exporEstado, FORMATO_CHECKPOINT, verificarCheckpoint, lerCheckpoint } from './serializacao.js';
 export { VERSAO_CHECKPOINT, SUBSISTEMAS_DECISAO } from './obra.js';
 export { criarFrio, baseMemoria as baseFrioMemoria, baseArquivo as baseFrioArquivo, baseOPFS } from './frio.js';
@@ -866,5 +866,10 @@ export { ESQUEMAS, TIPOS_FORMAIS, validarTipo } from './tipos.js'; // P15-A-02
 export { MODALIDADES as MODALIDADES_FATO, NIVEIS_PLANO, DOMINIOS, validarDominio, eventoDoNucleo, cenasDoCapitulo, capituloDoMotor } from './contratos-mn.js'; // MN-A05
 export { REGRA_CONTAGEM, corpoDoCapitulo, contarPalavrasCorpo } from './contagem.js'; // MN-H11
 export { ETAPAS_LOTE, ETAPAS_LOTE_GERADO, gravarLoteDuravel, gerarLoteDuravel, lerManifesto, arquivosOrfaos } from './lote-duravel.js'; // MN-M03, MN-B04
-export { AUTORIDADE_CAMPOS, conferirPosse, conferirAutoridade, EFEITOS_MATERIAIS, origemDe } from './autoridade.js'; // MN-D01, MN-D03
+export { AUTORIDADE_CAMPOS, conferirPosse, conferirAutoridade, EFEITOS_MATERIAIS, origemDe, conferirConservacao } from './autoridade.js'; // MN-D01, MN-D03, MN-D05
 export { CATEGORIAS_EPISTEMICAS, OPERADOR_DA_CATEGORIA, estatutoEpistemico } from './epistemico.js'; // MN-D02
+export { TIPOS_ABSTRATOS, MODOS_RELATO, criarValidadorTemporal, validarLinhaDoTempo } from './temporal.js'; // MN-D04
+export { criarAgendaDiferida, importarAgendaDiferida } from './diferidos.js'; // MN-D06
+export { criarIndiceFrio, exportarEstadoFrio, restaurarFrio } from './indice-frio.js'; // MN-B07
+export { NIVEIS_MEMORIA, criarMemoriaNiveis } from './memoria-niveis.js'; // MN-M05
+export { FORMATO_PACOTE, converterPacoteV1, validarPacoteV2 } from './pacote-v2.js'; // MN-C01

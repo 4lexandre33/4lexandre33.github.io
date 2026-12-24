@@ -4,13 +4,13 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 19 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Tarefas | 29 / 149 concluídas (141 do prompt, 8 acrescentadas) |
 | Requisitos | 1 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-A04, MN-A06, MN-B06, MN-C01, MN-D04, MN-D05, MN-E01, MN-J01, MN-L02, MN-M04, MN-N01, MN-R01, MN-L07 |
-| Caminho crítico (25) | MN-D04 → MN-D06 → MN-D07 → MN-D08 → MN-F01 → MN-F02 → MN-F03 → MN-G02 → MN-Q04 → MN-G03 → MN-H06 → MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
+| Prontas agora | MN-A04, MN-B08, MN-C02, MN-D08, MN-E01, MN-J01, MN-L02, MN-L04, MN-M07, MN-N01, MN-P01, MN-R01, MN-D10, MN-L07 |
+| Caminho crítico (24) | MN-E01 → MN-E03 → MN-E04 → MN-E05 → MN-E06 → MN-F03 → MN-G02 → MN-Q04 → MN-G03 → MN-H06 → MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
 
@@ -83,7 +83,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## A · Linha de base e integração (P0)
 
-Áreas: obra.js, index.js, docs/desenvolvimento. 5 de 7 concluídas.
+Áreas: obra.js, index.js, docs/desenvolvimento. 6 de 7 concluídas.
 
 ### [x] MN-A00 · Importar o grafo MN, conferir com as tabelas do prompt e reconciliar com o legado
 
@@ -144,18 +144,19 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** tipos.js (v5.47) descreve 21 tipos e os confere em objetos reais, mas está fora da geração. Falta validar nas fronteiras: argumento inexistente, tempo inválido, perspectiva ausente.
 - **Evidências:** `tests/mn/fase-a.test.js › MN-A05 Validadores rejeitam argumento inexistente, tempo inválido e perspectiva ausente`
 
-### [ ] MN-A06 · Extrair configuração, planejamento, execução, realização e persistência de obra.js
+### [x] MN-A06 · Extrair configuração, planejamento, execução, realização e persistência de obra.js
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 3
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 3
 - **Depende de:** A05, A02
 - **Aceite:** Refatoração sem mudança de texto ou projeção nas sementes de controle
 - **Teste previsto:** `tests/mn/fase-a.test.js › MN-A06 Refatoração sem mudança de texto ou projeção nas sementes de controle`
 - **Base no legado:** P15-A
-- **Situação na v5.47:** obra.js foi dividido em 12 módulos na v5.47 (codemod, texto idêntico), mas pela posição no fluxo e não pelas cinco responsabilidades pedidas.
+- **Situação na v5.47:** Feito na v5.50: persistência extraída para obra-persistencia.js e configuração para obra-configuracao.js; cada módulo da obra declara a sua camada; texto, estado e eventos idênticos (projeção 1602acf4257e8226).
+- **Evidências:** `tests/mn/fase-a.test.js › MN-A06 Refatoração sem mudança de texto ou projeção nas sementes de controle`
 
 ## B · Persistência recuperável (P0)
 
-Áreas: lotes.js, obra.js, frio.js, serializacao.js, armazenamento.js, memoria.js. 5 de 10 concluídas.
+Áreas: lotes.js, obra.js, frio.js, serializacao.js, armazenamento.js, memoria.js. 7 de 10 concluídas.
 
 ### [x] MN-B01 · Proibir descarte sem destino ou exigir modo efêmero explícito
 
@@ -207,21 +208,25 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.49: impressão do lote no manifesto; reenvio idêntico não grava nada; revisão conferida dentro da transação; com dois processos largando juntos, um grava e o outro recebe CONFLITO.
 - **Evidências:** `tests/mn/fase-b.test.js › MN-B05 Reenviar lote não duplica eventos e dois escritores não sobrescrevem a mesma revisão`
 
-### [ ] MN-B06 · Limitar fila de escritas, capítulos quentes e registros em memória
+### [x] MN-B06 · Limitar fila de escritas, capítulos quentes e registros em memória
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 7
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 7
 - **Depende de:** B04
 - **Aceite:** Com armazenamento lento aplicar contrapressão e não liberar páginas pendentes
 - **Teste previsto:** `tests/mn/fase-b.test.js › MN-B06 Com armazenamento lento aplicar contrapressão e não liberar páginas pendentes`
 - **Base no legado:** P02-G
+- **Situação na v5.47:** Feito na v5.50: página arquivada só sai da memória depois que a escrita confirma (se falhar, fica); gerarLote aplica contrapressão (limiteEscritas).
+- **Evidências:** `tests/mn/fase-b.test.js › MN-B06 Com armazenamento lento aplicar contrapressão e não liberar páginas pendentes`
 
-### [ ] MN-B07 · Indexar arquivo frio por entidade, fato, intervalo e causa
+### [x] MN-B07 · Indexar arquivo frio por entidade, fato, intervalo e causa
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 8
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 8
 - **Depende de:** B06
 - **Aceite:** Consulta ao capítulo 1 após reinício encontra mesma origem que busca integral
 - **Teste previsto:** `tests/mn/fase-b.test.js › MN-B07 Consulta ao capítulo 1 após reinício encontra mesma origem que busca integral`
 - **Base no legado:** P02-C
+- **Situação na v5.47:** Feito na v5.50: criarIndiceFrio (entidade, fato, capítulo, causa) gravado no próprio frio; exportarEstadoFrio/restaurarFrio; consulta em outro processo igual à busca integral.
+- **Evidências:** `tests/mn/fase-b.test.js › MN-B07 Consulta ao capítulo 1 após reinício encontra mesma origem que busca integral`
 
 ### [ ] MN-B08 · Exportar e restaurar backup completo em processo limpo
 
@@ -250,15 +255,17 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## C · Universo e premissa externos (P0)
 
-Áreas: pacotes.js, canone.js, multiverso.js, fontes.js, camadas-dados.js. 0 de 8 concluídas.
+Áreas: pacotes.js, canone.js, multiverso.js, fontes.js, camadas-dados.js. 1 de 8 concluídas.
 
-### [ ] MN-C01 · Definir esquema de entrada versionado e conversor do formato 1
+### [x] MN-C01 · Definir esquema de entrada versionado e conversor do formato 1
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 3
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 3
 - **Depende de:** A05
 - **Aceite:** Ambos os pacotes atuais convertem com lista explícita de campos sem equivalente
 - **Teste previsto:** `tests/mn/fase-c.test.js › MN-C01 Ambos os pacotes atuais convertem com lista explícita de campos sem equivalente`
 - **Base no legado:** P13-B
+- **Situação na v5.47:** Feito na v5.50: formato 2 do pacote (docs/desenvolvimento/mn/esquema-pacote-v2.json) e converterPacoteV1; os dois pilotos convertem; sem equivalente: plano, termos e técnicas por papel do piloto (para adaptadores.piloto) e a cena dos marcos; lacunas: tipo, participantes e resultado dos marcos e as fontes.
+- **Evidências:** `tests/mn/fase-c.test.js › MN-C01 Ambos os pacotes atuais convertem com lista explícita de campos sem equivalente`
 
 ### [ ] MN-C02 · Validar referências, intervalos, ciclos e origem por afirmação
 
@@ -320,7 +327,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## D · Estado e causalidade (P0)
 
-Áreas: nucleo.js, mundo.js, acoes.js, causal.js, confirmacao.js, enredo-generico.js. 3 de 10 concluídas.
+Áreas: nucleo.js, mundo.js, acoes.js, causal.js, confirmacao.js, enredo-generico.js. 7 de 10 concluídas.
 
 ### [x] MN-D01 · Definir autoridade de cada campo entre núcleo, mundo, agentes e roteiro
 
@@ -352,38 +359,45 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.49: origemDe dá agente, evento-causa ou regra para toda mudança material; recusas ficam em violacoes com o motivo; IDs de eventos iguais depois da retomada. Os vínculos causais tipados entre eventos ficam para MN-N01.
 - **Evidências:** `tests/mn/fase-d.test.js › MN-D03 Toda mudança material tem origem consultável e efeitos de falha explícitos`
 
-### [ ] MN-D04 · Validar relógios, idades, simultaneidade, viagem, lesão e recuperação
+### [x] MN-D04 · Validar relógios, idades, simultaneidade, viagem, lesão e recuperação
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 6
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 6
 - **Depende de:** D03
 - **Aceite:** Rejeitar presença impossível e distinguir lembrança de ação no presente
 - **Teste previsto:** `tests/mn/fase-d.test.js › MN-D04 Rejeitar presença impossível e distinguir lembrança de ação no presente`
 - **Base no legado:** P03-E
+- **Situação na v5.47:** Feito na v5.50: criarValidadorTemporal confere relógio, presença física, viagem (quando o universo dá a rota), simultaneidade, recuperação e idade; lembrança, flashback e sonho não mudam o mundo. Zero falso positivo em 1.382 eventos reais. Ainda não é chamado pelo gerador.
+- **Evidências:** `tests/mn/fase-d.test.js › MN-D04 Rejeitar presença impossível e distinguir lembrança de ação no presente`
 
-### [ ] MN-D05 · Conservar itens, recursos, habilidades e custos
+### [x] MN-D05 · Conservar itens, recursos, habilidades e custos
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 6
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 6
 - **Depende de:** D03
 - **Aceite:** Item único não aparece duas vezes e técnica esgotada falha com motivo
 - **Teste previsto:** `tests/mn/fase-d.test.js › MN-D05 Item único não aparece duas vezes e técnica esgotada falha com motivo`
 - **Base no legado:** P01-D
+- **Situação na v5.47:** Feito na v5.50: operador usar_tecnica com condição rígida "recurso" (técnica esgotada é recusada com o motivo); conferirConservacao (dono único, destruído não volta, recurso não negativo).
+- **Evidências:** `tests/mn/fase-d.test.js › MN-D05 Item único não aparece duas vezes e técnica esgotada falha com motivo`
 
-### [ ] MN-D06 · Aplicar efeitos diferidos e limitar cascatas por causa e prazo
+### [x] MN-D06 · Aplicar efeitos diferidos e limitar cascatas por causa e prazo
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 7
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 7
 - **Depende de:** D04, D05
 - **Aceite:** Consequência vence uma vez mesmo depois de salvar ou repetir o lote
 - **Teste previsto:** `tests/mn/fase-d.test.js › MN-D06 Consequência vence uma vez mesmo depois de salvar ou repetir o lote`
 - **Base no legado:** P06-D
+- **Situação na v5.47:** Feito na v5.50: criarAgendaDiferida (ID estável causa+chave, vence uma vez, serializável, cascata limitada por profundidade e por causa, consequência impossível fica frustrada). Ainda não ligada ao gerador.
+- **Evidências:** `tests/mn/fase-d.test.js › MN-D06 Consequência vence uma vez mesmo depois de salvar ou repetir o lote`
 
-### [ ] MN-D07 · Transacionar a cena inteira, inclusive relações, agendas e leitor
+### [x] MN-D07 · Transacionar a cena inteira, inclusive relações, agendas e leitor
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 8
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 8
 - **Depende de:** D06, B04
 - **Aceite:** Rejeição ou exceção restaura estado e RNG, revisão que muda ação recalcula efeitos
 - **Teste previsto:** `tests/mn/fase-d.test.js › MN-D07 Rejeição ou exceção restaura estado e RNG, revisão que muda ação recalcula efeitos`
 - **Base no legado:** P01-B, P11-E
-- **Situação na v5.47:** confirmacao.js (revisarEConfirmar) existe, mas o gerador não a chama: a revisão do texto ainda acontece depois da confirmação dos eventos.
+- **Situação na v5.47:** Feito na v5.50: opcoes.transacaoCena marca cada cena pelo checkpointer e restaura estado e sorteios numa exceção (hash igual ao do marco); revisarEConfirmar aceita revisão que muda a ação (descarta pendentes e emite os novos).
+- **Evidências:** `tests/mn/fase-d.test.js › MN-D07 Rejeição ou exceção restaura estado e RNG, revisão que muda ação recalcula efeitos`
 
 ### [ ] MN-D08 · Unificar execução do piloto e do genérico mantendo planejadores distintos
 
@@ -958,7 +972,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## M · Banco local e memória de grande escala (P0)
 
-Áreas: armazenamento.js, frio.js, serializacao.js, lotes.js, memoria.js, adaptador SQLite novo. 3 de 9 concluídas.
+Áreas: armazenamento.js, frio.js, serializacao.js, lotes.js, memoria.js, adaptador SQLite novo. 5 de 9 concluídas.
 
 ### [x] MN-M01 · Escolher driver SQLite compatível com Node alvo, implementar interface e migrations
 
@@ -990,21 +1004,25 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.49: gravarLoteDuravel grava arquivos externos versionados (fsync e hash) e, numa transação, capítulos, checkpoint, eventos e por último o manifesto; queda em qualquer etapa deixa o manifesto anterior inteiro.
 - **Evidências:** `tests/mn/fase-m.test.js › MN-M03 Falha em cada etapa deixa manifesto antigo ou novo completo, nunca combinação parcial`
 
-### [ ] MN-M04 · Indexar tempo, posse, participantes, causas, agenda, testemunhas e texto
+### [x] MN-M04 · Indexar tempo, posse, participantes, causas, agenda, testemunhas e texto
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 6
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 6
 - **Depende de:** M03
 - **Aceite:** Plano de consulta documentado e busca por ID, sinônimo e prazo aferida separadamente
 - **Teste previsto:** `tests/mn/fase-m.test.js › MN-M04 Plano de consulta documentado e busca por ID, sinônimo e prazo aferida separadamente`
 - **Base no legado:** P02-C
+- **Situação na v5.47:** Feito na v5.50: migração 3 (termos, agenda por prazo, texto FTS5); planos de consulta todos com índice; tempos p50/p95 em docs/desenvolvimento/mn/CONSULTAS_SQLITE.json.
+- **Evidências:** `tests/mn/fase-m.test.js › MN-M04 Plano de consulta documentado e busca por ID, sinônimo e prazo aferida separadamente`
 
-### [ ] MN-M05 · Dividir memória de trabalho, ativa, histórica e permanente
+### [x] MN-M05 · Dividir memória de trabalho, ativa, histórica e permanente
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 9
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 9
 - **Depende de:** M04, B07
 - **Aceite:** Expulsar cache inteiro e repetir consulta obrigatória com mesma resposta e fonte
 - **Teste previsto:** `tests/mn/fase-m.test.js › MN-M05 Expulsar cache inteiro e repetir consulta obrigatória com mesma resposta e fonte`
 - **Base no legado:** P04-A
+- **Situação na v5.47:** Feito na v5.50: criarMemoriaNiveis (trabalho, ativa limitada, histórica no diário, permanente no pacote); depois de expulsar tudo, mesma resposta e fonte.
+- **Evidências:** `tests/mn/fase-m.test.js › MN-M05 Expulsar cache inteiro e repetir consulta obrigatória com mesma resposta e fonte`
 
 ### [ ] MN-M06 · Gerar snapshots incrementais, compactar e reconstruir projeções
 

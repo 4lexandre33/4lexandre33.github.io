@@ -2,6 +2,25 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 151 · 2026-12-24 · v5.50.0 · programa MN: 29/149 (tempo, conservação, efeitos diferidos, transação de cena, índices, memória em níveis, formato 2)
+
+### Tarefas concluídas nesta rodada (10)
+
+- **MN-D04** validador temporal (`engine/src/temporal.js`): relógio, presença física, viagem com rota, simultaneidade, recuperação e idade física; lembrança, flashback e sonho não mudam o mundo. Zero falso positivo em 1.382 eventos de quatro obras reais.
+- **MN-D05** `usar_tecnica` com a condição rígida nova `recurso` (`minimo` continua aviso, porque também serve a domínio de habilidade); `conferirConservacao`.
+- **MN-D06** `criarAgendaDiferida`: consequência vence uma vez (salvar, retomar ou repetir o lote não repete), cascata limitada por profundidade e por causa.
+- **MN-D07** `opcoes.transacaoCena`: marco por cena via checkpointer; exceção no meio da cena restaura estado e sorteios (hash igual ao do marco, e diferente do momento da falha). `revisarEConfirmar` aceita revisão que muda a ação.
+- **MN-B06** página arquivada só sai da RAM depois da escrita confirmada (falha mantém o texto); contrapressão em `gerarLote` (fila máxima 3 com limite contra 7 sem limite).
+- **MN-B07** índice do frio por entidade, fato, capítulo e causa; consulta noutro processo igual à busca integral.
+- **MN-M04** migração 3 (termos, agenda, FTS5); todos os planos de consulta usam índice (a busca por capítulos foi corrigida para usar `ix_eventos_cap`); p95 abaixo de 0,3 ms nesta máquina.
+- **MN-M05** memória em quatro níveis; depois de expulsar tudo, mesma resposta e fonte, inclusive noutro processo.
+- **MN-A06** persistência em `obra-persistencia.js`, configuração em `obra-configuracao.js`, camada declarada em cada parte; projeção de controle idêntica.
+- **MN-C01** formato 2 do pacote e conversor do formato 1 (`engine/src/pacote-v2.js`, esquema em `docs/desenvolvimento/mn/esquema-pacote-v2.json`).
+
+### Limitações honestas desta rodada
+
+D04 e D06 são mecanismos com teste; o gerador ainda não os chama (a integração vem com D08 e os testes de escala). A transação de cena (D07) é opcional e marca o estado inteiro pelo checkpointer, que custa caro por cena.
+
 ## Incremento 150 · 2026-12-24 · v5.49.0 · programa MN: 19/149 e o primeiro requisito (nenhuma perda silenciosa)
 
 ### Tarefas concluídas nesta rodada

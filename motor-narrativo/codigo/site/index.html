@@ -542,6 +542,7 @@ var MotorNarrativo = (() => {
     FORMATO_ANOTADO: () => FORMATO_ANOTADO,
     FORMATO_APRENDIZADO: () => FORMATO_APRENDIZADO,
     FORMATO_CHECKPOINT: () => FORMATO_CHECKPOINT,
+    FORMATO_PACOTE: () => FORMATO_PACOTE,
     FRAMES_VERBAIS: () => FRAMES_VERBAIS,
     FUNCAO_DO_TIPO: () => FUNCAO_DO_TIPO,
     FUNCAO_SERVE: () => FUNCAO_SERVE,
@@ -575,6 +576,7 @@ var MotorNarrativo = (() => {
     MODALIDADES: () => MODALIDADES,
     MODALIDADES_FATO: () => MODALIDADES2,
     MODELOS_PAPEL: () => MODELOS_PAPEL,
+    MODOS_RELATO: () => MODOS_RELATO,
     MOMENTOS: () => MOMENTOS,
     MUDANCAS_DE_VONTADE: () => MUDANCAS_DE_VONTADE,
     MUTABILIDADES: () => MUTABILIDADES,
@@ -583,6 +585,7 @@ var MotorNarrativo = (() => {
     NIVEIS_ARCO: () => NIVEIS_ARCO,
     NIVEIS_HABILIDADE: () => NIVEIS_HABILIDADE,
     NIVEIS_HTN: () => NIVEIS_HTN,
+    NIVEIS_MEMORIA: () => NIVEIS_MEMORIA,
     NIVEIS_PLANO: () => NIVEIS_PLANO,
     NIVEL_MAXIMO: () => NIVEL_MAXIMO,
     NOMES_ATOS_DE_FALA: () => NOMES_ATOS_DE_FALA,
@@ -666,6 +669,7 @@ var MotorNarrativo = (() => {
     TENSAO_ARCO: () => TENSAO_ARCO,
     TENSAO_CENA: () => TENSAO_CENA,
     TENSAO_FASE: () => TENSAO_FASE,
+    TIPOS_ABSTRATOS: () => TIPOS_ABSTRATOS,
     TIPOS_ARCO: () => TIPOS_ARCO,
     TIPOS_CAMADA: () => TIPOS_CAMADA,
     TIPOS_CRENCA: () => TIPOS_CRENCA,
@@ -824,6 +828,7 @@ var MotorNarrativo = (() => {
     concordarAdj: () => concordarAdj,
     conferirAutoridade: () => conferirAutoridade,
     conferirCamadas: () => conferirCamadas,
+    conferirConservacao: () => conferirConservacao,
     conferirPosse: () => conferirPosse,
     configVazia: () => configVazia,
     conflitoInterno: () => conflitoInterno,
@@ -845,8 +850,10 @@ var MotorNarrativo = (() => {
     contradizEvento: () => contradiz,
     contrairPrep: () => contrairPrep,
     contratoDoPlano: () => contratoDoPlano,
+    converterPacoteV1: () => converterPacoteV1,
     corpoDoCapitulo: () => corpoDoCapitulo,
     criarAfeto: () => criarAfeto,
+    criarAgendaDiferida: () => criarAgendaDiferida,
     criarAgentes: () => criarAgentes,
     criarAjustadorDeVoz: () => criarAjustadorDeVoz,
     criarAplicador: () => criarAplicador,
@@ -879,6 +886,7 @@ var MotorNarrativo = (() => {
     criarFrio: () => criarFrio,
     criarGrafoCausal: () => criarGrafoCausal,
     criarIndiceDePorques: () => criarIndiceDePorques,
+    criarIndiceFrio: () => criarIndiceFrio,
     criarInferencia: () => criarInferencia,
     criarIntencaoAutoral: () => criarIntencaoAutoral,
     criarLRU: () => criarLRU,
@@ -886,6 +894,7 @@ var MotorNarrativo = (() => {
     criarMemoria: () => criarMemoria,
     criarMemoriaDePreparacoes: () => criarMemoriaDePreparacoes,
     criarMemoriaDoLeitor: () => criarMemoriaDoLeitor,
+    criarMemoriaNiveis: () => criarMemoriaNiveis,
     criarMenteMotivacional: () => criarMenteMotivacional,
     criarMetas: () => criarMetas,
     criarModeloDoLeitor: () => criarModeloDoLeitor,
@@ -914,6 +923,7 @@ var MotorNarrativo = (() => {
     criarTemas: () => criarTemas,
     criarTempoDoDiscurso: () => criarTempoDoDiscurso,
     criarTeoriaDaMente: () => criarTeoriaDaMente,
+    criarValidadorTemporal: () => criarValidadorTemporal,
     criarVocabulario: () => criarVocabulario,
     criseDoArco: () => criseDoArco,
     criteriosDoDiretor: () => criteriosDoDiretor,
@@ -978,6 +988,7 @@ var MotorNarrativo = (() => {
     explicarCombinacao: () => explicarCombinacao,
     exporEstado: () => exporEstado,
     exportarAnotado: () => exportarAnotado,
+    exportarEstadoFrio: () => exportarEstadoFrio,
     exportarMundo: () => exportarMundo,
     exportarTextoCompleto: () => exportarTextoCompleto,
     exportarTextoPara: () => exportarTextoPara,
@@ -1022,6 +1033,7 @@ var MotorNarrativo = (() => {
     historiaCanonica: () => historiaCanonica,
     identificarPersonagens: () => identificarPersonagens,
     impactoDeRemover: () => impactoDeRemover,
+    importarAgendaDiferida: () => importarAgendaDiferida,
     importarPremissa: () => importarPremissa,
     impressaoDosParametros: () => impressaoDosParametros,
     inserirDepois: () => inserirDepois,
@@ -1171,6 +1183,7 @@ var MotorNarrativo = (() => {
     resolverFrame: () => resolverFrame,
     responderPergunta: () => responderPergunta,
     respostaCompativel: () => respostaCompativel,
+    restaurarFrio: () => restaurarFrio,
     restaurarNucleo: () => restaurarNucleo,
     resumirCapitulo: () => resumirCapitulo,
     resumirCriticas: () => resumirCriticas,
@@ -1206,6 +1219,7 @@ var MotorNarrativo = (() => {
     temAnacronismo: () => temAnacronismo,
     temasDoPerfil: () => temasDoPerfil,
     tempoEPessoa: () => tempoEPessoa,
+    termosDoEvento: () => termosDoEvento,
     termosDoUniverso: () => termosDoUniverso,
     termosPara: () => termosPara,
     tipoAceita: () => tipoAceita,
@@ -1241,9 +1255,11 @@ var MotorNarrativo = (() => {
     validarFrame: () => validarFrame,
     validarHistorico: () => validarHistorico,
     validarLimites: () => validarLimites,
+    validarLinhaDoTempo: () => validarLinhaDoTempo,
     validarOperador: () => validarOperador,
     validarOrcamentos: () => validarOrcamentos,
     validarPacote: () => validarPacote,
+    validarPacoteV2: () => validarPacoteV2,
     validarPlanoHTN: () => validarPlanoHTN,
     validarProposicao: () => validarProposicao,
     validarSaber: () => validarSaber,
@@ -4048,7 +4064,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.49.0";
+  var VERSAO = "5.50.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -12379,6 +12395,11 @@ N11.extincao 0.5: sumir desaparecer
     return { mapa: Object.fromEntries(mapa), ligacoes: unicas };
   }
 
+  // engine/src/obra-configuracao.js
+  function validarConfiguracao(opcoes) {
+    if (opcoes.limites?.capitulosEmMemoria > 0 && !opcoes.arquivar && !opcoes.armazenamento && opcoes.efemero !== true) throw new Error(`limites.capitulosEmMemoria=${opcoes.limites.capitulosEmMemoria} tiraria da memória o texto dos capítulos antigos sem lugar para guardá-lo: passe arquivar (função), armazenamento, ou efemero: true se você mesmo guarda o texto de cada capítulo recebido`);
+  }
+
   // engine/src/nucleo.js
   var nucleo_exports = {};
   __export(nucleo_exports, {
@@ -13476,12 +13497,14 @@ N11.extincao 0.5: sumir desaparecer
     // v4.34 · P05-I: progressão — habilidade (prática, ensino), dinheiro, posto e influência só mudam por evento
     praticar_habilidade: { pre: [{ tipo: "vivo", sujeito: "$agente" }], efe: [{ tipo: "habilidade", sujeito: "$agente", objeto: "$habilidade", valor: "$intensidade" }] },
     ensinar_habilidade: { pre: [{ tipo: "vivo", sujeito: "$agente" }, { tipo: "vivo", sujeito: "$paciente" }], efe: [{ tipo: "ensino", sujeito: "$paciente", objeto: "$habilidade", valor: "$agente" }] },
+    usar_tecnica: { pre: [{ tipo: "vivo", sujeito: "$agente" }, { tipo: "recurso", sujeito: "$agente", objeto: "$recurso", valor: "$custo" }], efe: [{ tipo: "incrementa", sujeito: "$agente", objeto: "$recurso", valor: "$custo", fator: -1 }] },
+    // MN-D05: técnica com custo; sem recurso suficiente, falha com o motivo
     pagar: { pre: [{ tipo: "vivo", sujeito: "$agente" }], efe: [{ tipo: "incrementa", sujeito: "$agente", objeto: "dinheiro", valor: "$valor", fator: -1 }, { tipo: "incrementa", sujeito: "$paciente", objeto: "dinheiro", valor: "$valor" }] },
     receber_renda: { pre: [], efe: [{ tipo: "incrementa", sujeito: "$paciente", objeto: "dinheiro", valor: "$valor" }] },
     mudar_posto: { pre: [], efe: [{ tipo: "estado", sujeito: "$paciente", objeto: "posto", valor: "$posto" }] },
     ganhar_influencia: { pre: [], efe: [{ tipo: "incrementa", sujeito: "$paciente", objeto: "influencia", valor: "$valor" }] }
   };
-  var CONDICOES = /* @__PURE__ */ new Set(["vivo", "ferido", "livre_ou_dono", "existe", "cabe", "portador", "estado_igual", "minimo", "sabe", "no_lugar", "nao_ferido", "maximo", "lei", "membro", "caixa", "apoio_faccao", "saldo", "parte_acordo", "acordo_estado"]);
+  var CONDICOES = /* @__PURE__ */ new Set(["vivo", "ferido", "livre_ou_dono", "existe", "cabe", "portador", "estado_igual", "minimo", "sabe", "no_lugar", "nao_ferido", "maximo", "lei", "membro", "caixa", "apoio_faccao", "saldo", "parte_acordo", "acordo_estado", "recurso"]);
   var EFEITOS = /* @__PURE__ */ new Set(["esta_em", "dono", "estado", "fisico", "sabe", "cre", "revisa", "refuta", "relacao", "objetivo", "tentou", "contido", "proprietario", "devolve", "destruido", "incrementa", "tempo_corpo", "et", "segredo", "habilidade", "ensino", "org", "acordo"]);
   var congelar = (o) => {
     if (o && typeof o === "object" && !Object.isFrozen(o)) {
@@ -13812,7 +13835,7 @@ N11.extincao 0.5: sumir desaparecer
     const relacoes = /* @__PURE__ */ new Map();
     const idxS = /* @__PURE__ */ new Map(), idxP = /* @__PURE__ */ new Map(), idxO = /* @__PURE__ */ new Map();
     const abertaPor = /* @__PURE__ */ new Map();
-    const DURAS2 = /* @__PURE__ */ new Set(["vivo", "ferido", "existe", "portador", "cabe", "lei", "membro", "caixa", "apoio_faccao", "saldo"]);
+    const DURAS2 = /* @__PURE__ */ new Set(["vivo", "ferido", "existe", "portador", "cabe", "lei", "membro", "caixa", "apoio_faccao", "saldo", "recurso"]);
     const violacoes = [];
     const rejeitados = [];
     const AUD = { violacoes: 0, rejeitados: 0, porTipo: {}, exemplos: [] };
@@ -13997,7 +14020,9 @@ N11.extincao 0.5: sumir desaparecer
         // v4.10 · P03-D-02: fome, sono… abaixo do limite
         case "minimo":
           return (Number(estadoTx(s)[o]) || 0) >= Number(resolver2(c2.valor, papeis));
-        // v4.10: o mínimo pode vir de um papel ($custo)
+        case "recurso":
+          return (Number(estadoTx(s)[o]) || 0) >= Number(resolver2(c2.valor, papeis));
+        // MN-D05: como minimo, mas recusa o evento // v4.10: o mínimo pode vir de um papel ($custo)
         case "sabe":
           return !!(E2.saber[o] || []).includes(s) || pend.some((ev) => ev.efeitos.some((x) => x.tipo === "sabe" && x.sujeito === s && x.objeto === o));
         case "no_lugar": {
@@ -15274,7 +15299,7 @@ N11.extincao 0.5: sumir desaparecer
   function narrarTransicao(t3, nomes, esc2) {
     const S = nomes[t3.dono] || "alguém";
     const d2 = t3.descricao;
-    const Q = nomes[t3.quem] || "outra pessoa";
+    const Q2 = nomes[t3.quem] || "outra pessoa";
     const F = {
       ativo: t3.tipo === "promessa" ? [`${S} prometeu${t3.paraNome ? " a " + t3.paraNome : ""} ${d2}.`, `Ficou combinado${t3.paraNome ? " com " + t3.paraNome : ""}: ${S} ia ${d2}.`] : t3.tipo === "ameaca" ? [`A ameaça estava feita: ${d2}.`] : [`${S} decidiu ${d2}.`, `A partir dali, ${S} tinha um objetivo claro: ${d2}.`, `Foi assim que ${S} resolveu ${d2}.`],
       suspenso: [`${cap12(d2)} teria de esperar: ${t3.causa}.`, `${S} deixou de lado, por enquanto, a ideia de ${d2}; ${t3.causa}.`],
@@ -15284,7 +15309,7 @@ N11.extincao 0.5: sumir desaparecer
       frustrado: t3.tipo === "promessa" ? [`A promessa de ${S} venceu sem ser cumprida: ${d2}.`] : [`O prazo passou, e ${S} não conseguiu ${d2}.`],
       abandonado: [`${S} desistiu de ${d2}; custava mais do que valia.`],
       impossivel: [`Já não havia como ${d2}: ${t3.causa}.`],
-      cumpridoPorOutro: [`${Q} fez o que ${S} queria: ${d2}.`],
+      cumpridoPorOutro: [`${Q2} fez o que ${S} queria: ${d2}.`],
       substituido: [`${cap12(d2)} ficou para trás, trocado por algo mais urgente.`],
       expirado: [`A vontade de ${d2} passou junto com o que a sustentava.`, `${cap12(d2)} já não fazia sentido: ${t3.causa}.`]
     }[t3.para] || [];
@@ -30121,6 +30146,93 @@ estudar de perto||peq fixo
     __ob.idDeEnt = (ent) => Object.keys(__ob.P).find((k) => __ob.NUC.pers(k) === ent) || null;
   }
 
+  // engine/src/obra-persistencia.js
+  function instalarEscritas(__ob) {
+    __ob.ARM = __ob.opcoes.armazenamento || null;
+    __ob.pad = (n) => String(n).padStart(9, "0");
+    __ob.PENDENTES = /* @__PURE__ */ new Set();
+    __ob.NESCRITAS = 0;
+    __ob.FALHAS_ESCRITA = [];
+    __ob.aguardarEscritas = async () => {
+      await Promise.all(__ob.ESCRITAS.todas);
+      if (__ob.FALHAS_ESCRITA.length) {
+        const f = __ob.FALHAS_ESCRITA;
+        const e = new Error(`armazenamento: ${f.length} escrita(s) falharam; a primeira foi ${f[0].colecao}/${f[0].chave}: ${f[0].erro}`);
+        e.falhas = f.map((x) => ({ ...x }));
+        throw e;
+      }
+    };
+    __ob.ESCRITAS = { get todas() {
+      return [...__ob.PENDENTES];
+    } };
+    __ob.gravarArm = (col, k, v2) => {
+      if (!__ob.ARM) return null;
+      __ob.NESCRITAS++;
+      __ob.OBS.filaMaxima = Math.max(__ob.OBS.filaMaxima || 0, __ob.PENDENTES.size + 1);
+      const p = Promise.resolve().then(() => __ob.ARM.put(col, k, v2)).then(() => true, (e) => {
+        __ob.OBS.errosArmazenamento = (__ob.OBS.errosArmazenamento || 0) + 1;
+        __ob.OBS.ultimoErroArmazenamento = e.message;
+        __ob.FALHAS_ESCRITA.push({ colecao: col, chave: k, erro: e.message });
+        return false;
+      }).finally(() => __ob.PENDENTES.delete(p));
+      __ob.PENDENTES.add(p);
+      return p;
+    };
+  }
+  function instalarCheckpoint(__ob) {
+    __ob.CKA = Math.max(0, Math.floor(Number(__ob.opcoes.checkpointACada) || 0));
+    __ob.CTRL = __ob.opcoes.controle || null;
+    if (__ob.CTRL) {
+      __ob.CTRL.escritasPendentes = () => __ob.PENDENTES.size;
+      __ob.CTRL.umaEscrita = () => __ob.PENDENTES.size ? Promise.race([...__ob.PENDENTES]) : Promise.resolve();
+    }
+    __ob.CKP = !(__ob.CKA || __ob.opcoes.retomar || __ob.CTRL || __ob.opcoes.transacaoCena) ? null : criarCheckpointer({ sistemas: __ob.SISTEMAS, estaticos: dadosDoMotor(), classes: { Objetivos }, versao: __ob.$VERSAO_CHECKPOINT, referencias: { classe: resolver }, fabricas: { ...__ob.FAB, ...__ob.E.FABRICAS, ...__ob.SG.FABRICAS, ...__ob.AG.FABRICAS, ...__ob.NI.FABRICAS } });
+    __ob.manifestoObra = () => ({ obraId: __ob.opcoes.obraId ?? null, ramo: __ob.opcoes.ramo ?? "principal", semente: __ob.opcoes.semente ?? null, palavras: __ob.opcoes.palavras ?? null, universo: __ob.U0.id ?? null, versaoPacote: __ob.U0.versao ?? __ob.U0.manifesto?.versao ?? null, pacote: __ob.opcoes.pacote ? hashTexto(JSON.stringify(__ob.opcoes.pacote)) : null, viajante: __ob.opcoes.viajante ? hashTexto(JSON.stringify(__ob.opcoes.viajante)) : null, motor: __ob.$VERSAO_CHECKPOINT });
+    __ob.checkpoint = (c2) => __ob.CKP.exportar({ capitulo: c2, capitulosPlanejados: __ob.nCap, semente: __ob.opcoes.semente ?? null, hashes: [...__ob.HASHES], manifesto: __ob.manifestoObra() });
+    __ob.JANELA_MEM = __ob.LIM.historicoEmMemoria && (__ob.ARM || __ob.opcoes.arquivarHistorico) ? Math.max(__ob.LIM.historicoEmMemoria, 3 + Math.max(0, ...__ob.REGRAS_CASCATA.map((r) => r.atraso || 0))) : 0;
+    __ob.arquivarPagina = (colecao, chave5, pagina) => {
+      const pg = JSON.parse(JSON.stringify(pagina));
+      __ob.gravarArm(colecao, chave5, pg);
+      __ob.opcoes.arquivarHistorico?.({ colecao, chave: chave5, ...pg });
+      __ob.OBS.paginas = (__ob.OBS.paginas || 0) + 1;
+    };
+  }
+  function retomarDoCheckpoint(__ob) {
+    __ob.C0 = 0;
+    if (__ob.opcoes.retomar) {
+      const v2 = __ob.CKP.verificar(__ob.opcoes.retomar);
+      if (!v2.ok) {
+        const e = new Error(v2.erro);
+        e.motivo = v2.motivo;
+        e.versaoCheckpoint = v2.versao;
+        throw e;
+      }
+      const m0 = __ob.opcoes.retomar.meta;
+      if (m0.capitulosPlanejados !== __ob.nCap) {
+        const e = new Error(`checkpoint de uma obra com ${m0.capitulosPlanejados} capítulos; pedida com ${__ob.nCap}`);
+        e.motivo = "obra";
+        throw e;
+      }
+      const ma = m0.manifesto;
+      if (ma) {
+        const mb = __ob.manifestoObra();
+        const NOMES2 = { semente: "semente", palavras: "alvo de palavras", universo: "universo", versaoPacote: "versão do pacote", pacote: "pacote", viajante: "viajante", obraId: "obra" };
+        const dif = Object.keys(NOMES2).filter((k) => JSON.stringify(ma[k] ?? null) !== JSON.stringify(mb[k] ?? null));
+        if (dif.length && mb.ramo === ma.ramo) {
+          const e = new Error(`retomada recusada: ${dif.map((k) => `${NOMES2[k]} ${JSON.stringify(ma[k] ?? null)} no checkpoint, ${JSON.stringify(mb[k] ?? null)} pedido`).join("; ")}. Para continuar com outra configuração, declare um ramo novo (opcoes.ramo).`);
+          e.motivo = "manifesto";
+          e.campos = dif;
+          throw e;
+        }
+        if (dif.length) __ob.$ramificadoDe = { ramo: ma.ramo, capitulo: m0.capitulo, campos: dif };
+      }
+      const meta = __ob.CKP.restaurar(__ob.opcoes.retomar);
+      __ob.C0 = meta.capitulo;
+      __ob.OBS.retomadaEm = __ob.C0;
+      if (__ob.$ramificadoDe) __ob.OBS.ramificadoDe = __ob.$ramificadoDe;
+    }
+  }
+
   // engine/src/obra-preparo-02.js
   var CONTRATO5 = Object.freeze({ "responsabilidade": "Fase 6: linguagem — discurso e correferência, diálogo com estado e voz, diversidade semântica, c; Fase 7: crítica e autorrevisão; v4.0 · observabilidade: tempo por fase, memória, candidatos rejeitados com o motivo (diferença; v4.2 · P02-B: armazenamento persistente opcional — capítulos arquivados e salvamentos vão para o adapt; v4.68 · P02-G-01: só as escritas pendentes ficam guardadas (antes, toda promessa ficava no array para semp; v4.0 · desfecho: o último capítulo fecha cada fio pelo estado real do mundo (texto próprio, va", "modulo": "obra-preparo-02", "funcoes": ["preparar3", "preparar4", "preparar5"], "obra": ["$VERSAO_CHECKPOINT", "$ramificadoDe", "AF", "AG", "APR", "ARC", "ARCO", "ARCO_POR_TIPO", "ARM", "ATO", "AUT", "C0", "CAS", "CKA", "CKP", "COL", "CRIA", "CRIT", "CTRL", "DEC", "DIARIO", "DICENDI2", "DIM", "DIRETOR", "DISC", "DIV", "DLG", "E", "ESCRITAS", "ESTADO_OBRA", "EXP", "EXP0", "FAB", "FALHAS_ESCRITA", "FOC", "FONTES", "FRIO", "G", "GC", "HASHES", "HOOKS_PROSA", "HR", "IA", "INT_CENA", "JANELA_MEM", "LI", "LIM", "LING", "LM", "MEM", "MEMP", "MOT", "MOTIVO_NARRADO", "MT", "MW", "NARR", "NARRADOR", "NESCRITAS", "NI", "NUC", "NUC_ACOES", "OB", "OBS", "ORC", "P", "PAR", "PENDENTES", "PESO", "PESOS_CRIT", "PMEM", "PN", "RASTRO", "RD", "REGISTRO_VIAJANTE", "REGRAS_CASCATA", "REL", "RE_NOMES", "RNG", "RNGS", "SATURACAO", "SEGREDOS", "SELECAO", "SEM_LING", "SG", "SISTEMAS", "SIT", "THM", "TOM", "TRACO_LUGAR", "U", "U0", "achaQueSabe", "adaptacoes", "agenda", "aguardarEscritas", "arquivadosAte", "arquivarPagina", "avaliarPedido", "barradosK3", "capAtual", "capCompleto", "capitulos", "checkpoint", "compactadosAte", "cont", "dentroDeTentativa", "desfechoFinal", "emissoesEmTentativa", "emitir", "envolverDecisao", "escolhasPelaCrenca", "escolher", "exposicaoDe", "exposicaoLugar", "fem", "figuranteDe", "fonteFisica", "fonteRelacoes", "generoLugar", "gravarArm", "idDeEnt", "local", "manifestoObra", "nCap", "nomeSuspeito", "objLidos", "opcoes", "pad", "pensadosObra", "plano", "plantarPrep", "protegidos", "realizarEvento", "registro", "relExtras", "relPares", "resumoFrases", "rnd", "rndDe", "saberes", "sincronizarHora", "sitRef", "textoLembranca", "titulosUsados", "ultimoPorPai", "ultimosArcos", "usadas", "usoMolde", "usoMoldeVelho", "vistoCap"], "capitulo": [] });
   function preparar3(__ob) {
@@ -30318,33 +30430,7 @@ estudar de perto||peq fixo
       }
     };
     __ob.HASHES = [];
-    __ob.ARM = __ob.opcoes.armazenamento || null;
-    __ob.pad = (n) => String(n).padStart(9, "0");
-    __ob.PENDENTES = /* @__PURE__ */ new Set();
-    __ob.NESCRITAS = 0;
-    __ob.FALHAS_ESCRITA = [];
-    __ob.aguardarEscritas = async () => {
-      await Promise.all(__ob.ESCRITAS.todas);
-      if (__ob.FALHAS_ESCRITA.length) {
-        const f = __ob.FALHAS_ESCRITA;
-        const e = new Error(`armazenamento: ${f.length} escrita(s) falharam; a primeira foi ${f[0].colecao}/${f[0].chave}: ${f[0].erro}`);
-        e.falhas = f.map((x) => ({ ...x }));
-        throw e;
-      }
-    };
-    __ob.ESCRITAS = { get todas() {
-      return [...__ob.PENDENTES];
-    } };
-    __ob.gravarArm = (col, k, v2) => {
-      if (!__ob.ARM) return;
-      __ob.NESCRITAS++;
-      const p = Promise.resolve().then(() => __ob.ARM.put(col, k, v2)).catch((e) => {
-        __ob.OBS.errosArmazenamento = (__ob.OBS.errosArmazenamento || 0) + 1;
-        __ob.OBS.ultimoErroArmazenamento = e.message;
-        __ob.FALHAS_ESCRITA.push({ colecao: col, chave: k, erro: e.message });
-      }).finally(() => __ob.PENDENTES.delete(p));
-      __ob.PENDENTES.add(p);
-    };
+    instalarEscritas(__ob);
     __ob.desfechoFinal = () => {
       const m = __ob.E.mundo;
       const g = __ob.P.G.nome;
@@ -30579,53 +30665,10 @@ estudar de perto||peq fixo
       ...Object.fromEntries(Object.entries(__ob.RNGS).map(([k, r]) => ["rng:" + k, escalarRng(r)]))
     });
     __ob.SISTEMAS = { NUC: __ob.NUC, MEM: __ob.MEM, AG: __ob.AG, NI: __ob.NI, GC: __ob.GC, CAS: __ob.CAS, E: __ob.E, AF: __ob.AF, MOT: __ob.MOT, OB: __ob.OB, SG: __ob.SG, ARC: __ob.ARC, DIM: __ob.DIM, LI: __ob.LI, PN: __ob.PN, MOTIVO_NARRADO: __ob.MOTIVO_NARRADO, ...__ob.THM ? { THM: __ob.THM } : {}, ...__ob.PAR ? { PAR: __ob.PAR } : {}, ...__ob.HR ? { HR: __ob.HR } : {}, ...__ob.PMEM ? { MEMP: __ob.MEMP, PMEM: __ob.PMEM } : {}, DISC: __ob.DISC, DLG: __ob.DLG, DIV: __ob.DIV, FOC: __ob.FOC, G: __ob.G, MW: __ob.MW, REL: __ob.REL, RD: __ob.RD, MT: __ob.MT, ...__ob.APR ? { APR: __ob.APR } : {}, ...__ob.FRIO ? { FRIO: __ob.FRIO } : {}, ...__ob.ORC ? { ORC: __ob.ORC } : {}, OBRA: __ob.ESTADO_OBRA };
-    __ob.CKA = Math.max(0, Math.floor(Number(__ob.opcoes.checkpointACada) || 0));
-    __ob.CTRL = __ob.opcoes.controle || null;
-    __ob.CKP = !(__ob.CKA || __ob.opcoes.retomar || __ob.CTRL) ? null : criarCheckpointer({ sistemas: __ob.SISTEMAS, estaticos: dadosDoMotor(), classes: { Objetivos }, versao: __ob.$VERSAO_CHECKPOINT, referencias: { classe: resolver }, fabricas: { ...__ob.FAB, ...__ob.E.FABRICAS, ...__ob.SG.FABRICAS, ...__ob.AG.FABRICAS, ...__ob.NI.FABRICAS } });
-    __ob.manifestoObra = () => ({ obraId: __ob.opcoes.obraId ?? null, ramo: __ob.opcoes.ramo ?? "principal", semente: __ob.opcoes.semente ?? null, palavras: __ob.opcoes.palavras ?? null, universo: __ob.U0.id ?? null, versaoPacote: __ob.U0.versao ?? __ob.U0.manifesto?.versao ?? null, pacote: __ob.opcoes.pacote ? hashTexto(JSON.stringify(__ob.opcoes.pacote)) : null, viajante: __ob.opcoes.viajante ? hashTexto(JSON.stringify(__ob.opcoes.viajante)) : null, motor: __ob.$VERSAO_CHECKPOINT });
-    __ob.checkpoint = (c2) => __ob.CKP.exportar({ capitulo: c2, capitulosPlanejados: __ob.nCap, semente: __ob.opcoes.semente ?? null, hashes: [...__ob.HASHES], manifesto: __ob.manifestoObra() });
-    __ob.JANELA_MEM = __ob.LIM.historicoEmMemoria && (__ob.ARM || __ob.opcoes.arquivarHistorico) ? Math.max(__ob.LIM.historicoEmMemoria, 3 + Math.max(0, ...__ob.REGRAS_CASCATA.map((r) => r.atraso || 0))) : 0;
-    __ob.arquivarPagina = (colecao, chave5, pagina) => {
-      const pg = JSON.parse(JSON.stringify(pagina));
-      __ob.gravarArm(colecao, chave5, pg);
-      __ob.opcoes.arquivarHistorico?.({ colecao, chave: chave5, ...pg });
-      __ob.OBS.paginas = (__ob.OBS.paginas || 0) + 1;
-    };
+    instalarCheckpoint(__ob);
   }
   function preparar5(__ob) {
-    __ob.C0 = 0;
-    if (__ob.opcoes.retomar) {
-      const v2 = __ob.CKP.verificar(__ob.opcoes.retomar);
-      if (!v2.ok) {
-        const e = new Error(v2.erro);
-        e.motivo = v2.motivo;
-        e.versaoCheckpoint = v2.versao;
-        throw e;
-      }
-      const m0 = __ob.opcoes.retomar.meta;
-      if (m0.capitulosPlanejados !== __ob.nCap) {
-        const e = new Error(`checkpoint de uma obra com ${m0.capitulosPlanejados} capítulos; pedida com ${__ob.nCap}`);
-        e.motivo = "obra";
-        throw e;
-      }
-      const ma = m0.manifesto;
-      if (ma) {
-        const mb = __ob.manifestoObra();
-        const NOMES2 = { semente: "semente", palavras: "alvo de palavras", universo: "universo", versaoPacote: "versão do pacote", pacote: "pacote", viajante: "viajante", obraId: "obra" };
-        const dif = Object.keys(NOMES2).filter((k) => JSON.stringify(ma[k] ?? null) !== JSON.stringify(mb[k] ?? null));
-        if (dif.length && mb.ramo === ma.ramo) {
-          const e = new Error(`retomada recusada: ${dif.map((k) => `${NOMES2[k]} ${JSON.stringify(ma[k] ?? null)} no checkpoint, ${JSON.stringify(mb[k] ?? null)} pedido`).join("; ")}. Para continuar com outra configuração, declare um ramo novo (opcoes.ramo).`);
-          e.motivo = "manifesto";
-          e.campos = dif;
-          throw e;
-        }
-        if (dif.length) __ob.$ramificadoDe = { ramo: ma.ramo, capitulo: m0.capitulo, campos: dif };
-      }
-      const meta = __ob.CKP.restaurar(__ob.opcoes.retomar);
-      __ob.C0 = meta.capitulo;
-      __ob.OBS.retomadaEm = __ob.C0;
-      if (__ob.$ramificadoDe) __ob.OBS.ramificadoDe = __ob.$ramificadoDe;
-    }
+    retomarDoCheckpoint(__ob);
   }
 
   // engine/src/obra-fecho-01.js
@@ -30906,7 +30949,7 @@ estudar de perto||peq fixo
   }
 
   // engine/src/obra-capitulo-02.js
-  var CONTRATO8 = Object.freeze({ "responsabilidade": "v4.55: com decisaoSeparada, uma frase pronta (sentença inteira) não volta mais de duas vezes na; v2.6 · transação: a frase aprovada confirma o que o texto dela mexeu no mundo; a rejeitada des; v2.6 · 48: críticos antes de aceitar — concordância e elemento repetido rejeitam o candidato (ou co; v4.61 · BUG-027: o que a cena já sabe para fundamentar uma expressão de importância; v4.56: com decisaoSeparada, o acontecimento decidido que a frase anterior acabou de contar fica; v4.2 · P01-B: auditoria de transação — com opcoes.auditarTransacoes, compara a pegada de cada subsiste", "modulo": "obra-capitulo-02", "funcoes": ["capitulo3"], "obra": ["AF", "AG", "APR", "CAS", "CRIA", "CRIT", "DEC", "DIARIO", "DISC", "DIV", "DLG", "E", "EXP", "EXPR", "FOC", "G", "HOOKS_PROSA", "HR", "JANELA", "LM", "MT", "MW", "NARR", "NI", "NOMES_RX", "NUC", "OBS", "P", "PESO", "REL", "RE_NOMES", "SATURACAO", "SEGREDOS", "TOM", "U", "VIAJ", "achaQueSabe", "capAtual", "chaveMolde", "cont", "dentroDeTentativa", "emitir", "escolher", "local", "mudarRel", "opcoes", "pensadosObra", "planejando", "ressemear", "rnd", "rndDe", "sincronizarHora", "usadas", "usoMolde", "usoMoldeVelho"], "capitulo": ["ATOS_DA_CENA", "AUD", "AVULSO", "CONSEQ_NEG", "CTX_LIVRE", "GD", "JANELA_SAT", "LIM_SAT", "PAUTA", "REACAO", "RET", "ROT", "SAT", "SEG_REP", "SLOT", "TX_PROSA", "aceita", "antConteudo", "ausentes0", "c", "cenaAtual", "cenaEv", "checar", "checarParte", "comMarco", "comecos", "comoPlano", "composta", "contar3", "contar3ok", "contar4", "conteudo", "contextoRetorico", "copiarCtx", "criticar0", "ctx", "dramatizarAto", "elipticos", "ensinar", "escolhaDaFala", "faixaAlvo", "fecharPauta", "fecharRoteiro", "frase", "frase0", "frases", "itemRoteiro", "ligarUltima", "longa", "marcar", "marcarFrase", "marcarSaturacao", "minus", "montarPauta", "montarRoteiro", "mortosNoInicio", "muitoLonga", "nTam", "noticiasCap", "novosDesde", "palavras", "pctx", "pegadas", "pparte", "reaplicarPlanoNaPosse", "recentes", "ref", "reforcarLonga", "rej0", "restaurarCtx", "roteiroLog", "sabe", "saturada", "somaTam", "sortearFaixa", "tentar", "toks", "ultimaFala", "usoReacao", "vezesFrase", "vistos3", "vistos4"] });
+  var CONTRATO8 = Object.freeze({ "responsabilidade": "v4.55: com decisaoSeparada, uma frase pronta (sentença inteira) não volta mais de duas vezes na; v2.6 · transação: a frase aprovada confirma o que o texto dela mexeu no mundo; a rejeitada des; v2.6 · 48: críticos antes de aceitar — concordância e elemento repetido rejeitam o candidato (ou co; v4.61 · BUG-027: o que a cena já sabe para fundamentar uma expressão de importância; v4.56: com decisaoSeparada, o acontecimento decidido que a frase anterior acabou de contar fica; v4.2 · P01-B: auditoria de transação — com opcoes.auditarTransacoes, compara a pegada de cada subsiste", "modulo": "obra-capitulo-02", "funcoes": ["capitulo3"], "obra": ["$falharDepois", "AF", "AG", "APR", "CAS", "CRIA", "CRIT", "DEC", "DIARIO", "DISC", "DIV", "DLG", "E", "EXP", "EXPR", "FOC", "G", "HOOKS_PROSA", "HR", "JANELA", "LM", "MT", "MW", "NARR", "NI", "NOMES_RX", "NUC", "OBS", "P", "PESO", "REL", "RE_NOMES", "SATURACAO", "SEGREDOS", "TOM", "U", "VIAJ", "achaQueSabe", "capAtual", "chaveMolde", "cont", "dentroDeTentativa", "emitir", "escolher", "local", "mudarRel", "opcoes", "pensadosObra", "planejando", "ressemear", "rnd", "rndDe", "sincronizarHora", "usadas", "usoMolde", "usoMoldeVelho"], "capitulo": ["ATOS_DA_CENA", "AUD", "AVULSO", "CONSEQ_NEG", "CTX_LIVRE", "GD", "JANELA_SAT", "LIM_SAT", "PAUTA", "REACAO", "RET", "ROT", "SAT", "SEG_REP", "SLOT", "TX_PROSA", "aceita", "antConteudo", "ausentes0", "c", "cenaAtual", "cenaEv", "checar", "checarParte", "comMarco", "comecos", "comoPlano", "composta", "contar3", "contar3ok", "contar4", "conteudo", "contextoRetorico", "copiarCtx", "criticar0", "ctx", "dramatizarAto", "elipticos", "ensinar", "escolhaDaFala", "faixaAlvo", "fecharPauta", "fecharRoteiro", "frase", "frase0", "frases", "itemRoteiro", "ligarUltima", "longa", "marcar", "marcarFrase", "marcarSaturacao", "minus", "montarPauta", "montarRoteiro", "mortosNoInicio", "muitoLonga", "nTam", "noticiasCap", "novosDesde", "palavras", "pctx", "pegadas", "pparte", "reaplicarPlanoNaPosse", "recentes", "ref", "reforcarLonga", "rej0", "restaurarCtx", "roteiroLog", "sabe", "saturada", "somaTam", "sortearFaixa", "tentar", "toks", "ultimaFala", "usoReacao", "vezesFrase", "vistos3", "vistos4"] });
   function capitulo3(__ob, __cap) {
     var _a, _b;
     __cap.noticiasCap = /* @__PURE__ */ new Set();
@@ -31295,6 +31338,10 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       __cap.recentes.push(ini);
       __cap.somaTam += w.length;
       __cap.nTam++;
+      if (__ob.$falharDepois != null && --__ob.$falharDepois <= 0) {
+        __ob.$falharDepois = null;
+        throw Object.assign(new Error("falha simulada no meio da cena (teste)"), { simulada: true });
+      }
       __cap.frases.push({ texto: t3, ...meta });
       if (__ob.CRIA) for (const w2 of t3.toLowerCase().match(/[\p{L}]+/gu) || []) __ob.CRIA.palavras.add(w2);
       if (__ob.HR && meta.tipo !== "fala" && !/^—/.test(t3)) __ob.HR.narrou(t3, __ob.REL.dia);
@@ -31639,7 +31686,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/obra-capitulo-03.js
-  var CONTRATO9 = Object.freeze({ "responsabilidade": "v4.44 · P03-G-04: um plano por ação da frase — a 2ª oração de uma frase composta planeja a sua própria açã; v4.44 · P03-G-01: frase montada fora de uma tentativa (sem slot) também planeja: o núcleo valida a ação an; Fase 6: ação montada pela gramática (sintagmas com traços → coordenação com elipse ou subordinad; v4.60 · BUG-025: a descrição tem finalidade decidida antes do texto (seção 78), e o detalhe segue a final; v2.6 · 41: par adjacente — pergunta feita a alguém presente recebe resposta, recusa ou desvio na ho; Fase 4: a personalidade decide o primeiro movimento (quem é fechado recusa, quem é pouco honesto", "modulo": "obra-capitulo-03", "funcoes": ["capitulo4"], "obra": ["AF", "AG", "ATO", "CRIT", "DEC", "DIARIO", "DICENDI2", "DIV", "DLG", "E", "EXP", "EXPR", "FIGURANTES", "G", "HOOKS_PROSA", "LIM", "LING", "LM", "MEM", "MOT", "MW", "NI", "NUC", "OB", "P", "PERTENCES", "PESO", "RD", "REL", "RNGS", "SELECAO", "SG", "TOM", "U", "alvoPalavras", "anotar", "barradosK3", "cont", "dentroDeTentativa", "emitir", "escolher", "escolherD", "exposicaoDe", "figuranteDe", "hashSem", "local", "mudarRel", "opcoes", "registro", "rnd", "saberes", "sincObjetivos", "sincronizarHora"], "capitulo": ["AUD", "AVULSO", "GD", "PAUTA", "PESO_MODO", "ROT", "SLOT", "TENSAS", "TX_PROSA", "abrirCena", "acao", "acaoLista", "agirComposto", "alvoCena", "alvoDaCena", "c", "cenaAtual", "cenaParalela", "cenas", "checar", "comMarco", "comecos", "comoPlano", "composta", "conversa", "conversa0", "copiarCtx", "ctx", "ctxAnterior", "doerFerido", "ecoEmocional", "elipticos", "encher", "ensinar", "exporAlgo", "extrasDeFuncao", "faixaAlvo", "falar", "falar0", "falar1", "fatoPara", "fecharSlot", "figurante", "finalidadeDescricao", "foraDaCena", "frase", "frases", "importanciaCena", "itemRoteiro", "lembrar", "longa", "lugarPara", "meta", "modoCena", "montarRoteiro", "muitoLonga", "narrarObjetivos", "outroDe", "palavras", "pc", "pctx", "pegadas", "pensar", "pensarComCausa", "pparte", "reagir", "reagirTransicao", "reaplicarPlanoNaPosse", "ref", "reforcarLonga", "responderPergunta", "restaurarCtx", "roteiroLog", "sabe", "sentir", "sortearFaixa", "sortearFuncao", "tentar", "tentar0", "toks", "ultimaFala", "vistos3"] });
+  var CONTRATO9 = Object.freeze({ "responsabilidade": "v4.44 · P03-G-04: um plano por ação da frase — a 2ª oração de uma frase composta planeja a sua própria açã; v4.44 · P03-G-01: frase montada fora de uma tentativa (sem slot) também planeja: o núcleo valida a ação an; Fase 6: ação montada pela gramática (sintagmas com traços → coordenação com elipse ou subordinad; v4.60 · BUG-025: a descrição tem finalidade decidida antes do texto (seção 78), e o detalhe segue a final; v2.6 · 41: par adjacente — pergunta feita a alguém presente recebe resposta, recusa ou desvio na ho; Fase 4: a personalidade decide o primeiro movimento (quem é fechado recusa, quem é pouco honesto", "modulo": "obra-capitulo-03", "funcoes": ["capitulo4"], "obra": ["$falharDepois", "$marcoCena", "AF", "AG", "ATO", "CKP", "CRIT", "DEC", "DIARIO", "DICENDI2", "DIV", "DLG", "E", "EXP", "EXPR", "FIGURANTES", "G", "HOOKS_PROSA", "LIM", "LING", "LM", "MEM", "MOT", "MW", "NI", "NUC", "OB", "P", "PERTENCES", "PESO", "RD", "REL", "RNGS", "SELECAO", "SG", "TOM", "U", "alvoPalavras", "anotar", "barradosK3", "cont", "dentroDeTentativa", "emitir", "escolher", "escolherD", "exposicaoDe", "figuranteDe", "hashSem", "local", "mudarRel", "opcoes", "registro", "rnd", "saberes", "sincObjetivos", "sincronizarHora"], "capitulo": ["AUD", "AVULSO", "GD", "PAUTA", "PESO_MODO", "ROT", "SLOT", "TENSAS", "TX_PROSA", "abrirCena", "acao", "acaoLista", "agirComposto", "alvoCena", "alvoDaCena", "c", "cenaAtual", "cenaParalela", "cenas", "checar", "comMarco", "comecos", "comoPlano", "composta", "conversa", "conversa0", "copiarCtx", "ctx", "ctxAnterior", "doerFerido", "ecoEmocional", "elipticos", "encher", "ensinar", "exporAlgo", "extrasDeFuncao", "faixaAlvo", "falar", "falar0", "falar1", "fatoPara", "fecharSlot", "figurante", "finalidadeDescricao", "foraDaCena", "frase", "frases", "importanciaCena", "itemRoteiro", "lembrar", "longa", "lugarPara", "meta", "modoCena", "montarRoteiro", "muitoLonga", "narrarObjetivos", "outroDe", "palavras", "pc", "pctx", "pegadas", "pensar", "pensarComCausa", "pparte", "reagir", "reagirTransicao", "reaplicarPlanoNaPosse", "ref", "reforcarLonga", "responderPergunta", "restaurarCtx", "roteiroLog", "sabe", "sentir", "sortearFaixa", "sortearFuncao", "tentar", "tentar0", "toks", "ultimaFala", "vistos3"] });
   function capitulo4(__ob, __cap) {
     if (__ob.EXP.eventoAntes) {
       if (!__ob.EXP.planoVerboFixo) __ob.HOOKS_PROSA.operadorDoVerbo = (inf) => verboDoMundo(inf)?.mundo?.evento || null;
@@ -32277,6 +32324,10 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     });
     __cap.abrirCena = (k, lugar, tipo) => {
       var _a;
+      if (__ob.opcoes.transacaoCena) {
+        __ob.$marcoCena = { cap: __cap.c + 1, cena: k, estado: __ob.CKP.exportar({ capitulo: __cap.c, cena: k }) };
+        if (__ob.opcoes._falharNaCena && __ob.opcoes._falharNaCena.cap === __cap.c + 1 && __ob.opcoes._falharNaCena.cena === k) __ob.$falharDepois = 3;
+      }
       __cap.ctx.ultimo = null;
       if (!__ob.EXP.semLinguagem) __ob.DLG.fechar();
       const novoLugar = lugar.nome !== __ob.local.nome;
@@ -33315,17 +33366,17 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         const cap7 = __cap.c + 1;
         const AC = __ob.ARC.doCapitulo(cap7);
         const PESO2 = { volume: 1.5, arco: 1, subarco: 0.6 };
-        const Q = { abertasPeso: 0, abertas: 0, abertasTotal: 0, respondidas: 0, perdidas: 0, respondidasAntigas: 0 };
+        const Q2 = { abertasPeso: 0, abertas: 0, abertasTotal: 0, respondidas: 0, perdidas: 0, respondidasAntigas: 0 };
         for (const q of __ob.RD.questoes) {
           if (!q.desfecho) {
-            Q.abertasTotal++;
-            Q.abertasPeso += q.arco && AC.niveis[q.arco] ? PESO2[AC.niveis[q.arco]] || 0.6 : 0.4;
-            if (q.cap === cap7) Q.abertas++;
+            Q2.abertasTotal++;
+            Q2.abertasPeso += q.arco && AC.niveis[q.arco] ? PESO2[AC.niveis[q.arco]] || 0.6 : 0.4;
+            if (q.cap === cap7) Q2.abertas++;
           } else if (q.fechou === cap7) {
-            if (q.desfecho === "abandonada" || q.desfecho === "perdida") Q.perdidas++;
+            if (q.desfecho === "abandonada" || q.desfecho === "perdida") Q2.perdidas++;
             else {
-              Q.respondidas++;
-              if (q.cap < cap7) Q.respondidasAntigas++;
+              Q2.respondidas++;
+              if (q.cap < cap7) Q2.respondidasAntigas++;
             }
           }
         }
@@ -33362,7 +33413,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         const SEG = __ob.ARC.faseParaRitmo(cap7);
         __ob.DIM.medirCapitulo(cap7, { frases: cc.frases || [], eventos: __ob.NUC.eventosDoCapitulo(cap7) || [], palavras: cc.palavras, arcosMovidos: AC.movidos, seguido: SEG, cenasPlano: cc.plano || [], ctx: {
           arcos: AC,
-          questoes: Q,
+          questoes: Q2,
           prazosProximos: __ob.E.O.lista.filter((g) => g.escala !== "curto" && g.prazo != null && !["concluido", "frustrado", "abandonado", "impossivel", "cumpridoPorOutro", "substituido"].includes(g.estado) && g.prazo - cap7 >= 0 && g.prazo - cap7 <= 2).length,
           misteriosAbertos: MI.filter((m) => !m.revelacaoFinal).length,
           misteriosComPista: MI.filter((m) => !m.revelacaoFinal && m.pistasVerdadeiras.some((x) => x.narrada)).length,
@@ -33454,13 +33505,24 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       const x = __ob.capitulos[k];
       if (x.arquivado) continue;
       __ob.opcoes.arquivar?.({ numero: x.numero, titulo: x.titulo, texto: x.texto, frases: x.frases, palavras: x.palavras });
-      __ob.gravarArm("capitulos", __ob.pad(x.numero), { numero: x.numero, titulo: x.titulo, texto: x.texto, frases: x.frases, palavras: x.palavras, hash: __ob.HASHES[k] });
+      const pg = __ob.gravarArm("capitulos", __ob.pad(x.numero), { numero: x.numero, titulo: x.titulo, texto: x.texto, frases: x.frases, palavras: x.palavras, hash: __ob.HASHES[k] });
       x.hash = __ob.HASHES[k];
       x.resumo = x.texto.slice(x.titulo.length + 1, x.titulo.length + 241).trim();
-      x.texto = "";
-      x.frases = [];
       x.arquivado = true;
       __ob.OBS.arquivados++;
+      if (pg && !__ob.opcoes.arquivar && !__ob.opcoes.efemero) {
+        x.pendente = true;
+        pg.then((ok) => {
+          if (ok) {
+            x.texto = "";
+            x.frases = [];
+            delete x.pendente;
+          }
+        });
+      } else {
+        x.texto = "";
+        x.frases = [];
+      }
     }
     for (const f of __ob.capitulos[__ob.capitulos.length - 1].frases) {
       const R3 = __ob.resumoFrases;
@@ -33697,7 +33759,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.49.0";
+  var VERSAO_CHECKPOINT = "5.50.0";
   function escreverObra(opcoes = {}) {
     const it = gerarObra(opcoes);
     let r;
@@ -33706,7 +33768,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
   var SUBSISTEMAS_DECISAO = Object.freeze(["enredo", "afeto", "saga", "rede", "metas", "planoCena", "relogio"]);
   function* gerarObra(opcoes = {}) {
-    if (opcoes.limites?.capitulosEmMemoria > 0 && !opcoes.arquivar && !opcoes.armazenamento && opcoes.efemero !== true) throw new Error(`limites.capitulosEmMemoria=${opcoes.limites.capitulosEmMemoria} tiraria da memória o texto dos capítulos antigos sem lugar para guardá-lo: passe arquivar (função), armazenamento, ou efemero: true se você mesmo guarda o texto de cada capítulo recebido`);
+    validarConfiguracao(opcoes);
     const __ob = { opcoes, $VERSAO_CHECKPOINT: VERSAO_CHECKPOINT, $SUBSISTEMAS_DECISAO: SUBSISTEMAS_DECISAO };
     instalarFuncoes12(__ob);
     preparar1(__ob);
@@ -33729,12 +33791,22 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         __ob.CTRL.persistido = p;
         return;
       }
-      capitulo2(__ob, __cap);
-      capitulo3(__ob, __cap);
-      capitulo4(__ob, __cap);
-      capitulo5(__ob, __cap);
-      capitulo6(__ob, __cap);
-      capitulo7(__ob, __cap);
+      try {
+        capitulo2(__ob, __cap);
+        capitulo3(__ob, __cap);
+        capitulo4(__ob, __cap);
+        capitulo5(__ob, __cap);
+        capitulo6(__ob, __cap);
+        capitulo7(__ob, __cap);
+      } catch (e) {
+        if (__ob.opcoes.transacaoCena && __ob.$marcoCena) {
+          const m = __ob.$marcoCena;
+          const hashNaFalha = __ob.CKP.exportar({ capitulo: __cap.c, cena: m.cena }).hash;
+          __ob.CKP.restaurar(m.estado);
+          e.restaurado = { cap: m.cap, cena: m.cena, hashMarco: m.estado.hash, hashNaFalha, hashDepois: __ob.CKP.exportar({ capitulo: __cap.c, cena: m.cena }).hash };
+        }
+        throw e;
+      }
       yield __ob.capitulos[__ob.capitulos.length - 1];
       capitulo8(__ob, __cap);
     }
@@ -36767,7 +36839,14 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     CREATE TABLE IF NOT EXISTS causas (obra TEXT NOT NULL, ramo TEXT NOT NULL, efeito TEXT NOT NULL, causa TEXT NOT NULL, tipo TEXT NOT NULL DEFAULT 'causa', PRIMARY KEY (obra, ramo, efeito, causa), FOREIGN KEY (obra, ramo, efeito) REFERENCES eventos (obra, ramo, id)) WITHOUT ROWID;
     CREATE TABLE IF NOT EXISTS projecoes (obra TEXT NOT NULL, ramo TEXT NOT NULL, nome TEXT NOT NULL, chave TEXT NOT NULL, revisao INTEGER NOT NULL, valor TEXT NOT NULL, PRIMARY KEY (obra, ramo, nome, chave), FOREIGN KEY (obra, ramo) REFERENCES ramos (obra, ramo)) WITHOUT ROWID;
     CREATE INDEX IF NOT EXISTS ix_eventos_cap ON eventos (obra, ramo, cap);
-    CREATE INDEX IF NOT EXISTS ix_causas_causa ON causas (obra, ramo, causa);` }
+    CREATE INDEX IF NOT EXISTS ix_causas_causa ON causas (obra, ramo, causa);` },
+    // MN-M04: índices de consulta. termos = (participante, testemunha, causa, fato, posse) → posição do evento; agenda por
+    // prazo; texto em FTS5 (sem acento, unicode). Tempo usa ix_eventos_cap; ID usa a restrição UNIQUE (obra, ramo, id).
+    { versao: 3, descricao: "índices de termos, agenda por prazo e texto (FTS5)", sql: `
+    CREATE TABLE IF NOT EXISTS termos (obra TEXT NOT NULL, ramo TEXT NOT NULL, termo TEXT NOT NULL, pos INTEGER NOT NULL, PRIMARY KEY (obra, ramo, termo, pos)) WITHOUT ROWID;
+    CREATE TABLE IF NOT EXISTS agenda (obra TEXT NOT NULL, ramo TEXT NOT NULL, id TEXT NOT NULL, vence INTEGER NOT NULL, estado TEXT NOT NULL DEFAULT 'pendente', dados TEXT NOT NULL DEFAULT '{}', PRIMARY KEY (obra, ramo, id)) WITHOUT ROWID;
+    CREATE INDEX IF NOT EXISTS ix_agenda_vence ON agenda (obra, ramo, estado, vence);
+    CREATE VIRTUAL TABLE IF NOT EXISTS textos USING fts5(obra UNINDEXED, ramo UNINDEXED, chave UNINDEXED, texto, tokenize = 'unicode61 remove_diacritics 2');` }
   ]);
   async function armazenamentoSqlite(caminho, { migracoes = MIGRACOES_SQLITE, tempoEsperaMs = 5e3 } = {}) {
     let mod;
@@ -36894,6 +36973,26 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     A.diario = criarDiarioSqlite(db, vivo3);
     return A;
   }
+  var Q = Object.freeze({
+    porId: "SELECT seq, dados FROM eventos WHERE obra = ? AND ramo = ? AND id = ?",
+    porTermo: "SELECT e.seq, e.dados FROM termos t JOIN eventos e ON e.obra = t.obra AND e.ramo = t.ramo AND e.seq = t.pos WHERE t.obra = ? AND t.ramo = ? AND t.termo = ? AND t.pos <= ?",
+    porCapitulos: "SELECT seq, dados FROM eventos WHERE obra = ? AND ramo = ? AND cap BETWEEN ? AND ?",
+    /* limite de herança filtrado depois: o planejador usa ix_eventos_cap */
+    texto: "SELECT chave FROM textos WHERE textos MATCH ? AND obra = ? AND ramo = ? ORDER BY rank",
+    devidos: "SELECT id, vence, dados FROM agenda WHERE obra = ? AND ramo = ? AND estado = 'pendente' AND vence <= ? ORDER BY vence, id"
+  });
+  function termosDoEvento(e) {
+    const t3 = /* @__PURE__ */ new Set();
+    for (const p of e.participantes || []) t3.add("ent:" + p.id);
+    if (e.agente) t3.add("ent:" + e.agente);
+    for (const x of e.testemunhas || []) t3.add("test:" + x);
+    for (const c2 of e.causas || []) t3.add("causa:" + (typeof c2 === "string" ? c2 : c2.id));
+    for (const f of e.efeitos || []) {
+      if (["sabe", "cre"].includes(f.tipo) && f.objeto) t3.add("fato:" + f.objeto);
+      if (f.tipo === "dono" && f.sujeito) t3.add("posse:" + f.sujeito);
+    }
+    return [...t3];
+  }
   function criarDiarioSqlite(db, vivo3) {
     const tem2 = () => db.prepare("SELECT 1 FROM sqlite_master WHERE name = 'eventos'").get();
     const tx = (f) => {
@@ -36948,9 +37047,12 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
           let pos = ult;
           const ins = db.prepare("INSERT INTO eventos VALUES (?, ?, ?, ?, ?, ?, ?)");
           const ic = db.prepare("INSERT INTO causas VALUES (?, ?, ?, ?, ?)");
+          const temTermos = !!db.prepare("SELECT 1 FROM sqlite_master WHERE name = 'termos'").get();
+          const it = temTermos ? db.prepare("INSERT OR IGNORE INTO termos VALUES (?, ?, ?, ?)") : null;
           for (const e of eventos) {
             pos++;
             ins.run(obra, r, pos, e.id, rev, e.instante?.cap ?? null, JSON.stringify(e));
+            if (it) for (const t3 of termosDoEvento(e)) it.run(obra, r, t3, pos);
           }
           const visivel = (id) => linhagem2(obra, r).some(({ ramo: x, ate }) => db.prepare("SELECT 1 FROM eventos WHERE obra = ? AND ramo = ? AND id = ? AND seq <= ?").get(obra, x, id, Number.isFinite(ate) ? ate : 9e15));
           for (const e of eventos) for (const c2 of e.causas || []) {
@@ -36994,6 +37096,55 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       async revisao(obra, r) {
         vivo3();
         return ramo(obra, r)?.revisao ?? null;
+      },
+      // MN-M04: consultas indexadas (cada uma tem o seu plano em planosDeConsulta)
+      async porId(obra, r, id) {
+        vivo3();
+        for (const { ramo: x, ate } of linhagem2(obra, r)) {
+          const l = db.prepare(Q.porId).get(obra, x, id);
+          if (l && l.seq <= (Number.isFinite(ate) ? ate : 9e15)) return { ...JSON.parse(l.dados), pos: l.seq };
+        }
+        return null;
+      },
+      async porTermo(obra, r, termo) {
+        vivo3();
+        const out = [];
+        for (const { ramo: x, ate } of linhagem2(obra, r)) out.push(...db.prepare(Q.porTermo).all(obra, x, termo, Number.isFinite(ate) ? ate : 9e15).map((l) => ({ ...JSON.parse(l.dados), pos: l.seq })));
+        return out.sort((a, b) => a.pos - b.pos);
+      },
+      async porCapitulos(obra, r, de, ate0) {
+        vivo3();
+        const out = [];
+        for (const { ramo: x, ate } of linhagem2(obra, r)) out.push(...db.prepare(Q.porCapitulos).all(obra, x, de, ate0).filter((l) => l.seq <= (Number.isFinite(ate) ? ate : 9e15)).map((l) => ({ ...JSON.parse(l.dados), pos: l.seq })));
+        return out.sort((a, b) => a.pos - b.pos);
+      },
+      async indexarTexto(obra, r, chave5, texto2) {
+        vivo3();
+        tx(() => {
+          db.prepare("DELETE FROM textos WHERE obra = ? AND ramo = ? AND chave = ?").run(obra, r, String(chave5));
+          db.prepare("INSERT INTO textos (obra, ramo, chave, texto) VALUES (?, ?, ?, ?)").run(obra, r, String(chave5), texto2);
+        });
+      },
+      /** busca de texto: cada palavra da consulta vale ela OU seus sinônimos; todas as palavras precisam aparecer */
+      async buscarTexto(obra, r, consulta, { sinonimos = {} } = {}) {
+        vivo3();
+        const pal2 = String(consulta).toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+        if (!pal2.length) return [];
+        const q = pal2.map((w) => "(" + [w, ...sinonimos[w] || []].map((x) => '"' + x.replace(/"/g, "") + '"').join(" OR ") + ")").join(" AND ");
+        return db.prepare(Q.texto).all(q, obra, r).map((l) => l.chave);
+      },
+      async agendar(obra, r, { id, vence, dados = {} }) {
+        vivo3();
+        db.prepare("INSERT INTO agenda VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (obra, ramo, id) DO NOTHING").run(obra, r, id, vence, "pendente", JSON.stringify(dados));
+      },
+      async devidos(obra, r, ate) {
+        vivo3();
+        return db.prepare(Q.devidos).all(obra, r, ate).map((l) => ({ id: l.id, vence: l.vence, ...JSON.parse(l.dados) }));
+      },
+      planosDeConsulta() {
+        vivo3();
+        const ex = (sql, ps) => db.prepare("EXPLAIN QUERY PLAN " + sql).all(...ps).map((l) => l.detail).join(" | ");
+        return { porId: ex(Q.porId, ["o", "r", "x"]), porTermo: ex(Q.porTermo, ["o", "r", "t", 1]), porCapitulos: ex(Q.porCapitulos, ["o", "r", 1, 2]), texto: ex(Q.texto, ["x", "o", "r"]), devidos: ex(Q.devidos, ["o", "r", 1]) };
       }
     };
     return api;
@@ -37469,7 +37620,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
 
   // engine/src/lotes.js
   var JANELA = 6;
-  async function gerarLote(opcoes, { salvo = null, tamanho, armazenamento, frio = null, versaoMotor = "", aoCapitulo = null, ceder = true }) {
+  async function gerarLote(opcoes, { salvo = null, tamanho, armazenamento, frio = null, versaoMotor = "", aoCapitulo = null, ceder = true, limiteEscritas = 32 }) {
     if (!(tamanho >= 1)) throw new Error("lote: informe o tamanho (capítulos por lote)");
     if (!armazenamento) throw new Error("lote: informe o armazenamento (os textos dos capítulos ficam nele entre os lotes)");
     if (salvo && salvo.capitulosPlanejados !== opcoes.capitulos) throw new Error(`lote: o salvo planeja ${salvo.capitulosPlanejados} capítulos e as opções, ${opcoes.capitulos}`);
@@ -37497,6 +37648,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         controle.checkpoint = true;
       }
       if (ceder) await new Promise((res2) => setTimeout(res2, 0));
+      while (limiteEscritas > 0 && controle.escritasPendentes?.() > limiteEscritas) await controle.umaEscrita();
     }
     if (gerados.length && gerados[0].numero !== de) throw new Error(`lote: esperava começar no capítulo ${de} e começou no ${gerados[0].numero}`);
     if (ate < total) {
@@ -39638,7 +39790,14 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     let v2 = validar(texto2, rascunho);
     rodadas.push({ rodada: 0, contradicoes: v2.contradicoes });
     for (let k = 1; v2.contradicoes.length && k <= orcamento; k++) {
-      texto2 = revisar2(texto2, v2.contradicoes, k);
+      const r = revisar2(texto2, v2.contradicoes, k, rascunho);
+      if (r && typeof r === "object" && r.rascunho) {
+        nucleo.descartar();
+        rascunho = r.rascunho;
+        emitirEventos(nucleo, rascunho);
+        texto2 = r.rascunho.texto;
+        rodadas.push({ rodada: k, acaoMudou: true });
+      } else texto2 = r;
       v2 = validar(texto2, rascunho);
       rodadas.push({ rodada: k, contradicoes: v2.contradicoes });
     }
@@ -40037,6 +40196,24 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     if (e.fonte || e.intencao) return { tipo: "regra", ref: e.fonte ?? null, intencao: e.intencao ?? null };
     return null;
   }
+  function conferirConservacao(N, { recursos = ["energia", "dinheiro", "municao", "mana"] } = {}) {
+    const E2 = N.estadoInterno;
+    const problemas = [];
+    const destruidos = new Set(Object.entries(E2.estado || {}).filter(([, v2]) => v2?.destruido).map(([k]) => k));
+    for (const d2 of destruidos) {
+      if (E2.posse?.[d2]) problemas.push({ tipo: "destruido_com_dono", entidade: d2 });
+      if (E2.contido?.[d2]) problemas.push({ tipo: "destruido_contido", entidade: d2 });
+    }
+    const evs = [...N.eventos || []].sort((a, b) => a.seq - b.seq);
+    const morto = /* @__PURE__ */ new Map();
+    for (const e of evs) for (const f of e.efeitos || []) {
+      if (f.tipo === "destruido") morto.set(f.sujeito, e.seq);
+      else if (["dono", "esta_em", "contido"].includes(f.tipo) && morto.has(f.sujeito) && e.seq > morto.get(f.sujeito)) problemas.push({ tipo: "destruido_reaparece", entidade: f.sujeito, evento: e.id });
+    }
+    for (const [k, v2] of Object.entries(E2.estado || {})) for (const r of recursos) if (typeof v2?.[r] === "number" && v2[r] < 0) problemas.push({ tipo: "recurso_negativo", entidade: k, recurso: r, valor: v2[r] });
+    for (const [obj, dono2] of Object.entries(E2.posse || {})) if (Array.isArray(dono2)) problemas.push({ tipo: "dois_donos", entidade: obj });
+    return { itens: Object.keys(E2.posse || {}).length, destruidos: destruidos.size, problemas };
+  }
 
   // engine/src/epistemico.js
   var CATEGORIAS_EPISTEMICAS = Object.freeze(["fato", "relato", "crenca", "hipotese", "intencao", "previsao", "negacao"]);
@@ -40047,6 +40224,333 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     const sabem = E2.saber?.[fato] || [];
     const r = N.crencaDe(id, fato);
     return { fato, verdadeNoMundo: sabem.length > 0, sabe: sabem.includes(id), registro: r ? { tipo: r.tipo, fonte: r.fonte, confianca: r.confianca, estado: r.estado } : null };
+  }
+
+  // engine/src/temporal.js
+  var TIPOS_ABSTRATOS = Object.freeze(/* @__PURE__ */ new Set(["objetivo", "escolher", "saber", "mudar_relacao", "aposta", "consequencia", "pressao", "decisao_coletiva", "resolver_cena", "iniciar_cena", "mudar_estado", "fundar_organizacao", "admitir_membro", "nomear_conselheiro", "agir_fora_de_cena", "viver_fora_de_cena", "relatar", "supor", "pretender", "prever", "negar", "mentir", "rumor", "desmentir", "evidencia_contraria", "interferir", "org", "tecnica_amaldicoada"]));
+  var MODOS_RELATO = Object.freeze(["presente", "lembranca", "flashback", "sonho"]);
+  var MATERIAIS = /* @__PURE__ */ new Set(["dono", "esta_em", "fisico", "estado", "contido", "proprietario", "devolve", "destruido"]);
+  function criarValidadorTemporal({ momentosPorDia = 1440, tempoViagem = () => null, recuperacaoMinimaDias = 1, idadeInicial = {}, curasImediatas = ["tecnica", "magia", "meio"] } = {}) {
+    const t3 = (i) => (i?.dia || 0) * momentosPorDia + (i?.m || 0);
+    let ultimo = null;
+    const onde2 = /* @__PURE__ */ new Map();
+    const ferido = /* @__PURE__ */ new Map();
+    const ocupado = /* @__PURE__ */ new Map();
+    const idadeEm = (ag, inst) => idadeInicial[ag] == null ? null : idadeInicial[ag] + (inst?.dia || 0) / 365;
+    function verificar(ev) {
+      const falhas = [];
+      const modo = ev.relato || ev.papeis?.relato || "presente";
+      if (!MODOS_RELATO.includes(modo)) falhas.push(`modo de relato desconhecido: ${modo}`);
+      if (modo !== "presente") {
+        if ((ev.efeitos || []).some((f) => MATERIAIS.has(f.tipo))) falhas.push(`${modo} com efeito material: lembrança não muda o mundo`);
+        return falhas;
+      }
+      const tt = t3(ev.instante);
+      if (ultimo != null && tt < ultimo) falhas.push(`relógio voltou: instante ${tt} depois de ${ultimo}`);
+      const ag = ev.agente;
+      const fisico = ag && ev.local && !TIPOS_ABSTRATOS.has(ev.tipo);
+      if (fisico) {
+        const o = onde2.get(ag);
+        if (ev.tipo === "mover") {
+          if (o && o.local !== ev.local) {
+            const min = tempoViagem(o.local, ev.local);
+            if (min != null && tt - o.t < min) falhas.push(`viagem impossível: ${o.local} → ${ev.local} em ${tt - o.t}, mínimo ${min}`);
+          }
+        } else if (o && o.local !== ev.local) falhas.push(`presença impossível: ${ag} agiu em ${ev.local} estando em ${o.local}`);
+        const oc2 = ocupado.get(ag + "@" + tt);
+        if (oc2 && oc2 !== ev.local && ev.tipo !== "mover") falhas.push(`simultaneidade: ${ag} em ${oc2} e ${ev.local} no instante ${tt}`);
+      }
+      if (ev.tipo === "curar") {
+        const pac = ev.papeis?.paciente;
+        const desde = ferido.get(pac);
+        const meio = curasImediatas.some((k) => ev.papeis?.[k]);
+        if (desde != null && !meio && tt - desde < recuperacaoMinimaDias * momentosPorDia) falhas.push(`recuperação rápida demais: ${pac} curado ${tt - desde} depois do ferimento, sem meio declarado`);
+      }
+      const req = ev.papeis?.idadeMinima;
+      if (req != null && ag) {
+        const id = idadeEm(ag, ev.instante);
+        if (id != null && id < req) falhas.push(`idade física ${id.toFixed(1)} abaixo da exigida (${req})`);
+      }
+      return falhas;
+    }
+    function aplicar(ev) {
+      const modo = ev.relato || ev.papeis?.relato || "presente";
+      if (modo !== "presente") return;
+      const tt = t3(ev.instante);
+      ultimo = Math.max(ultimo ?? tt, tt);
+      const ag = ev.agente;
+      if (ag && ev.local && !TIPOS_ABSTRATOS.has(ev.tipo)) {
+        onde2.set(ag, { local: ev.local, t: tt });
+        ocupado.set(ag + "@" + tt, ev.local);
+      }
+      for (const f of ev.efeitos || []) {
+        if (f.tipo === "esta_em" && f.sujeito) onde2.set(f.sujeito, { local: f.objeto, t: tt });
+        if (f.tipo === "fisico" && f.objeto === "ferido") {
+          if (f.valor) ferido.set(f.sujeito, tt);
+          else ferido.delete(f.sujeito);
+        }
+      }
+    }
+    return { verificar, aplicar, idadeEm, instante: t3, conferir(ev) {
+      const f = verificar(ev);
+      if (!f.length) aplicar(ev);
+      return f;
+    } };
+  }
+  function validarLinhaDoTempo(eventos, op2) {
+    const V = criarValidadorTemporal(op2);
+    const falhas = [];
+    for (const e of eventos) {
+      const f = V.conferir(e);
+      if (f.length) falhas.push({ evento: e.id, tipo: e.tipo, falhas: f });
+    }
+    return { eventos: eventos.length, falhas };
+  }
+
+  // engine/src/diferidos.js
+  function criarAgendaDiferida({ profundidadeMaxima = 3, porCausaMaxima = 8, itens = [] } = {}) {
+    const A = new Map(itens.map((x) => [x.id, { ...x }]));
+    const porCausa = (c2) => [...A.values()].filter((x) => x.raiz === c2).length;
+    function agendar({ causa, chave: chave5, vence, evento, de = null }) {
+      if (!causa || !chave5 || !Number.isFinite(vence)) throw new Error("agendar: informe causa, chave e prazo (dia)");
+      const id = `${causa}#${chave5}`;
+      if (A.has(id)) return { id, estado: "ja_agendado" };
+      const pai = de ? A.get(de) : null;
+      const profundidade = pai ? pai.profundidade + 1 : 0;
+      const raiz4 = pai ? pai.raiz : causa;
+      if (profundidade > profundidadeMaxima) return { id, estado: "recusado", motivo: `cascata além da profundidade ${profundidadeMaxima}` };
+      if (porCausa(raiz4) >= porCausaMaxima) return { id, estado: "recusado", motivo: `causa ${raiz4} já gerou ${porCausaMaxima} consequências` };
+      A.set(id, { id, causa, raiz: raiz4, chave: chave5, vence, evento, profundidade, estado: "pendente", emitido: null });
+      return { id, estado: "pendente" };
+    }
+    function vencer(dia, emitir) {
+      const devidas = [...A.values()].filter((x) => x.estado === "pendente" && x.vence <= dia).sort((a, b) => a.vence - b.vence || (a.id < b.id ? -1 : 1));
+      const feitos = [];
+      for (const x of devidas) {
+        const r = emitir({ ...x.evento, papeis: { ...x.evento.papeis || {}, diferidoDe: x.causa, diferido: x.id } });
+        if (r) {
+          x.estado = "vencido";
+          x.emitido = r;
+          x.venceuEm = dia;
+          feitos.push(x.id);
+        } else {
+          x.estado = "frustrado";
+          x.venceuEm = dia;
+        }
+      }
+      return feitos;
+    }
+    return { agendar, vencer, pendentes: () => [...A.values()].filter((x) => x.estado === "pendente").map((x) => ({ ...x })), item: (id) => A.has(id) ? { ...A.get(id) } : null, exportar: () => ({ profundidadeMaxima, porCausaMaxima, itens: [...A.values()].map((x) => ({ ...x })) }) };
+  }
+  var importarAgendaDiferida = (estado2) => criarAgendaDiferida(estado2);
+
+  // engine/src/indice-frio.js
+  function criarIndiceFrio(frio, { bloco = 128, contagem = {} } = {}) {
+    const C2 = { ...contagem };
+    const termosDe = (e) => {
+      const t3 = /* @__PURE__ */ new Set();
+      for (const x of [e.agente, ...Object.values(e.papeis || {}), ...e.testemunhas || []]) if (typeof x === "string" && x.startsWith("ent_")) t3.add("ent:" + x);
+      for (const f of e.efeitos || []) {
+        if (["sabe", "cre"].includes(f.tipo) && typeof f.objeto === "string") t3.add("fato:" + f.objeto);
+        if (typeof f.sujeito === "string" && f.sujeito.startsWith("ent_")) t3.add("ent:" + f.sujeito);
+      }
+      if (e.instante?.cap != null) t3.add("cap:" + e.instante.cap);
+      for (const c2 of e.causas || []) t3.add("causa:" + (typeof c2 === "string" ? c2 : c2.id));
+      return [...t3];
+    };
+    function indexar2(e) {
+      frio.gravar("evf", e.id, e);
+      for (const t3 of termosDe(e)) {
+        const c2 = C2[t3] || (C2[t3] = { blocos: 1, ultimo: 0 });
+        if (c2.ultimo >= bloco) {
+          c2.blocos++;
+          c2.ultimo = 0;
+        }
+        const k = `${t3}#${c2.blocos}`;
+        const l = frio.ler("idx", k) || [];
+        l.push(e.id);
+        frio.gravar("idx", k, l);
+        c2.ultimo = l.length;
+      }
+    }
+    const lista6 = (t3) => {
+      const c2 = C2[t3];
+      if (!c2) return [];
+      const out = [];
+      for (let b = 1; b <= c2.blocos; b++) out.push(...frio.ler("idx", `${t3}#${b}`) || []);
+      return out;
+    };
+    function buscar({ entidade, fato, de, ate, causa } = {}) {
+      const conj2 = [];
+      if (entidade) conj2.push(lista6("ent:" + entidade));
+      if (fato) conj2.push(lista6("fato:" + fato));
+      if (causa) conj2.push(lista6("causa:" + causa));
+      if (de != null || ate != null) {
+        const ids = [];
+        for (let c2 = de ?? 1; c2 <= (ate ?? de ?? 1); c2++) ids.push(...lista6("cap:" + c2));
+        conj2.push(ids);
+      }
+      if (!conj2.length) return [];
+      const [p, ...r] = conj2;
+      const sets = r.map((x) => new Set(x));
+      return p.filter((id) => sets.every((s) => s.has(id))).map((id) => frio.ler("evf", id));
+    }
+    const origemDe2 = (entidade, op2 = {}) => buscar({ entidade, ...op2 })[0] || null;
+    return { indexar: indexar2, buscar, origemDe: origemDe2, termosDe, estado: () => ({ bloco, contagem: JSON.parse(JSON.stringify(C2)) }) };
+  }
+  function exportarEstadoFrio(frio, indice5 = null) {
+    const e = frio._estado();
+    return { frio: codificar({ indice: e.pinos.indice, segs: e.pinos.segs, st: e.pinos.st, ...e.ler() }), indice: indice5?.estado() ?? null };
+  }
+  function restaurarFrio(frio, salvo) {
+    const e = frio._estado();
+    const d2 = decodificar(salvo.frio);
+    e.pinos.indice.clear();
+    for (const [k, v2] of d2.indice) e.pinos.indice.set(k, v2);
+    e.pinos.segs.splice(0, e.pinos.segs.length, ...d2.segs);
+    Object.assign(e.pinos.st, d2.st);
+    e.escrever({ tamanho: d2.tamanho, digital: d2.digital, ...d2.texto != null ? { texto: d2.texto } : {} });
+    return salvo.indice ? criarIndiceFrio(frio, salvo.indice) : null;
+  }
+
+  // engine/src/memoria-niveis.js
+  var NIVEIS_MEMORIA = Object.freeze(["trabalho", "ativa", "historica", "permanente"]);
+  function criarMemoriaNiveis({ diario, obra, ramo = "principal", permanente = {}, limiteAtiva = 256 } = {}) {
+    if (!diario) throw new Error("memória em níveis: informe o diário (memória histórica)");
+    const trabalho = /* @__PURE__ */ new Map();
+    const ativa = /* @__PURE__ */ new Map();
+    const st = { trabalho: 0, ativa: 0, historica: 0, permanente: 0, expulsoes: 0 };
+    const lembrar = (k, v2) => {
+      ativa.delete(k);
+      ativa.set(k, v2);
+      while (ativa.size > limiteAtiva) {
+        ativa.delete(ativa.keys().next().value);
+        st.expulsoes++;
+      }
+    };
+    async function consultar(termo) {
+      const k = "termo:" + termo;
+      if (trabalho.has(k)) {
+        st.trabalho++;
+        return { ...trabalho.get(k), nivel: "trabalho" };
+      }
+      if (ativa.has(k)) {
+        st.ativa++;
+        const v3 = ativa.get(k);
+        lembrar(k, v3);
+        return { ...v3, nivel: "ativa" };
+      }
+      st.historica++;
+      const evs = await diario.porTermo(obra, ramo, termo);
+      const v2 = { termo, eventos: evs.map((e) => e.id), fonte: evs.map((e) => ({ id: e.id, pos: e.pos })) };
+      lembrar(k, v2);
+      return { ...v2, nivel: "historica" };
+    }
+    function permanenteDe(caminho) {
+      st.permanente++;
+      const v2 = caminho.split(".").reduce((o, p) => o == null ? o : o[p], permanente);
+      return { valor: v2 === void 0 ? null : JSON.parse(JSON.stringify(v2)), fonte: "pacote:" + caminho, nivel: "permanente" };
+    }
+    return {
+      consultar,
+      permanenteDe,
+      /** traz para a cena (memória de trabalho) o resultado de uma consulta */
+      async trazerParaCena(termo) {
+        const r = await consultar(termo);
+        const { nivel, ...v2 } = r;
+        trabalho.set("termo:" + termo, v2);
+        return r;
+      },
+      fecharCena() {
+        trabalho.clear();
+      },
+      expulsarTudo() {
+        st.expulsoes += trabalho.size + ativa.size;
+        trabalho.clear();
+        ativa.clear();
+      },
+      estatisticas: () => ({ ...st, trabalho0: trabalho.size, ativa0: ativa.size })
+    };
+  }
+
+  // engine/src/pacote-v2.js
+  var FORMATO_PACOTE = 2;
+  var MAPA_V1 = {
+    manifesto: { para: "manifesto" },
+    personagens: { para: "personagens" },
+    lugares: { para: "lugares" },
+    entidades: { para: "entidades" },
+    faccoes: { para: "faccoes" },
+    regras: { para: "regras" },
+    acoes: { para: "acoes" },
+    perfis: { para: "perfis" },
+    poderes: { para: "poderes", parcial: { "poderes.tecnicas": "técnicas indexadas pelos papéis do piloto (G, A, A2, inimigo), sem papel genérico: vão para adaptadores.piloto.tecnicasPorPapel" } },
+    vocabulario: { para: "vocabulario", parcial: { "vocabulario.termos": "termos de adaptação do piloto (nome do piloto → nome do universo): vão para adaptadores.piloto.termos" } },
+    cronologia: { para: null, parcial: { "cronologia.plano": "plano de capítulos do planejador piloto: vai para adaptadores.piloto.plano" } },
+    /* cronologia.misterio tem equivalente: misterios[0] */
+    "eventos-canonicos": { para: "marcos", parcial: { "eventos-canonicos[].cena": "tipo de cena do plano não identifica o acontecimento: vira marcos[].cenaDoPlano (só sinal de planejamento)" } }
+  };
+  var MARCO_LACUNAS = ["tipo", "participantes", "resultadoEsperado", "precondicoes"];
+  function converterPacoteV1(v1) {
+    var _a;
+    if (!v1 || typeof v1 !== "object") throw new Error("pacote do formato 1 ausente");
+    const fmt2 = v1.manifesto?.formato ?? 1;
+    if (fmt2 !== 1) throw new Error(`conversor do formato 1 recebeu formato ${fmt2}`);
+    const p = { manifesto: { ...v1.manifesto, formato: FORMATO_PACOTE, convertidoDe: 1 }, adaptadores: {} };
+    const semEquivalente = [];
+    const lacunas = [];
+    for (const [k, v2] of Object.entries(v1)) {
+      const m = MAPA_V1[k];
+      if (!m) {
+        semEquivalente.push({ caminho: k, destino: "adaptadores.desconhecido." + k, motivo: "campo desconhecido do formato 1" });
+        ((_a = p.adaptadores).desconhecido || (_a.desconhecido = {}))[k] = structuredClone(v2);
+        continue;
+      }
+      if (m.para && k !== "manifesto") p[m.para] = structuredClone(v2);
+      for (const [cam, motivo] of Object.entries(m.parcial || {})) {
+        const [raiz4, sub2] = cam.replace("[]", "").split(".");
+        const tem2 = Array.isArray(v2) ? v2.some((x) => x?.[sub2] !== void 0) : v2?.[sub2] !== void 0;
+        if (tem2) semEquivalente.push({ caminho: cam, motivo });
+      }
+    }
+    const pil = p.adaptadores.piloto = {};
+    if (v1.cronologia?.plano !== void 0) pil.plano = structuredClone(v1.cronologia.plano);
+    if (v1.vocabulario?.termos !== void 0) {
+      pil.termos = structuredClone(v1.vocabulario.termos);
+      delete p.vocabulario.termos;
+    }
+    if (v1.poderes?.tecnicas !== void 0) {
+      pil.tecnicasPorPapel = structuredClone(v1.poderes.tecnicas);
+      delete p.poderes.tecnicas;
+    }
+    p.misterios = v1.cronologia?.misterio ? [structuredClone(v1.cronologia.misterio)] : [];
+    p.marcos = (v1["eventos-canonicos"] || []).map((e) => ({ id: e.id, descricao: e.descricao, janela: { cap: e.cap }, politica: e.obrigatorio ? "obrigatorio" : "alteravel", cenaDoPlano: e.cena ?? null, tipo: null, participantes: [], precondicoes: [], resultadoEsperado: [] }));
+    for (const m of p.marcos) lacunas.push({ caminho: `marcos[${m.id}]`, faltam: MARCO_LACUNAS, motivo: "o formato 1 só diz a cena do plano; sem tipo, participantes e resultado o marco não pode ser confirmado (MN-C06)" });
+    if (!v1.fontes) lacunas.push({ caminho: "fontes", faltam: ["fontes"], motivo: "o formato 1 não registra a origem de cada afirmação (obra, edição, referência)" });
+    p.fontes = v1.fontes ? structuredClone(v1.fontes) : [];
+    if (!Object.keys(pil).length) delete p.adaptadores.piloto;
+    return { pacote: p, semEquivalente, lacunas };
+  }
+  function validarPacoteV2(p) {
+    const E2 = [];
+    const e = (caminho, mensagem) => E2.push({ caminho, mensagem });
+    if (p?.manifesto?.formato !== FORMATO_PACOTE) e("manifesto.formato", `esperado ${FORMATO_PACOTE}`);
+    for (const k of ["id", "nome", "versao", "enredo"]) if (!p?.manifesto?.[k]) e("manifesto." + k, "obrigatório");
+    for (const k of ["personagens", "lugares", "entidades", "marcos", "misterios", "fontes"]) if (!Array.isArray(p?.[k])) e(k, "lista obrigatória");
+    if (!p?.regras || typeof p.regras !== "object") e("regras", "objeto obrigatório");
+    const ids = /* @__PURE__ */ new Set();
+    for (const [i, x] of (p?.personagens || []).entries()) {
+      if (!x?.id) e(`personagens[${i}].id`, "obrigatório");
+      else if (ids.has(x.id)) e(`personagens[${i}].id`, `repetido: ${x.id}`);
+      else ids.add(x.id);
+    }
+    for (const [i, m] of (p?.marcos || []).entries()) {
+      if (!m?.id) e(`marcos[${i}].id`, "obrigatório");
+      if (!["obrigatorio", "alteravel", "proibido"].includes(m?.politica)) e(`marcos[${i}].politica`, `inválida: ${m?.politica}`);
+      if (!Number.isInteger(m?.janela?.cap) || m.janela.cap < 1) e(`marcos[${i}].janela.cap`, "capítulo inválido");
+      for (const k of MARCO_LACUNAS) if (!(k in (m || {}))) e(`marcos[${i}].${k}`, "campo ausente");
+    }
+    return E2;
   }
 
   // engine/src/index.js

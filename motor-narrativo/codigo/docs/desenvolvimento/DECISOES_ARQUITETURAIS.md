@@ -238,3 +238,7 @@
 235. **Causa de um evento pode ser herdada do ramo-pai** (MN-M02): o efeito pertence ao ramo (chave estrangeira); a causa precisa ser visível no ramo, conferida na mesma transação.
 236. **Manifesto por último, arquivos externos antes e versionados** (MN-M03): nenhum arquivo em uso é sobrescrito; o manifesto só aponta para a versão nova se o commit acontecer. Sobras ficam listadas, nunca apagadas automaticamente.
 237. **Concorrência por revisão esperada dentro da transação** (MN-B05): BEGIN IMMEDIATE dá um escritor por vez; a revisão base é conferida já dentro dele. Lote idêntico ao último confirmado é operação vazia.
+238. **Custo de técnica é impossibilidade; domínio mínimo continua aviso** (MN-D05): condição nova `recurso` entra nas impossibilidades; mudar `minimo` mudaria as histórias.
+239. **Transação de cena pelo checkpointer** (MN-D07): em vez de reescrever o laço de cenas, o marco da cena é o estado exportado de todos os subsistemas (sorteios incluídos). É opcional pelo custo.
+240. **Página sai da memória só com escrita confirmada** (MN-B06): com armazenamento como único destino, o texto fica até o put confirmar; se falhar, fica.
+241. **Pacote formato 2 separa universo de planejador** (MN-C01): o que é estrutura do piloto vai para `adaptadores.piloto`; marcos canônicos viram contratos (tipo, participantes, resultado), ainda vazios na conversão e listados como lacunas.

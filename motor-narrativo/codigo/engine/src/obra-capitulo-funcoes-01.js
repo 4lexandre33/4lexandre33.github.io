@@ -6,6 +6,7 @@
  */
 import { PISTAS, executarAcao, fabricar } from './obra-base.js';
 export const CONTRATO = Object.freeze({"responsabilidade":"instala as funções garantirMisterio","modulo":"obra-capitulo-funcoes-01","funcoes":["instalarFuncoesDoCapitulo1"],"obra":["AG","E","EXP","FAB","NI","NUC","P"],"capitulo":["garantirMisterio"]});
+export const CAMADA = 'planejamento'; // MN-A06
 
 export function instalarFuncoesDoCapitulo1(__ob, __cap) {
     __cap.garantirMisterio = function garantirMisterio() { if (__ob.NI.misterios.some((m) => m.id === 'mandante') || !(__ob.E.O.lista.some((g) => g.chave === 'mandante') || (__ob.E.mundo.pistas || 0) > 0)) return; // o mistério nasce com a pergunta (ou com a primeira pista)

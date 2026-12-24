@@ -1,0 +1,29 @@
+{
+ "eventos": 284,
+ "planos": {
+  "porId": "SEARCH eventos USING INDEX sqlite_autoindex_eventos_2 (obra=? AND ramo=? AND id=?)",
+  "porTermo": "SEARCH t USING PRIMARY KEY (obra=? AND ramo=? AND termo=? AND pos<?) | SEARCH e USING PRIMARY KEY (obra=? AND ramo=? AND seq=?)",
+  "porCapitulos": "SEARCH eventos USING INDEX ix_eventos_cap (obra=? AND ramo=? AND cap>? AND cap<?)",
+  "texto": "SCAN textos VIRTUAL TABLE INDEX 32:M4",
+  "devidos": "SEARCH agenda USING INDEX ix_agenda_vence (obra=? AND ramo=? AND estado=? AND vence<?)"
+ },
+ "temposMs": {
+  "porId": {
+   "p50": 0.038,
+   "p95": 0.077
+  },
+  "porTermo": {
+   "p50": 0.094,
+   "p95": 0.194
+  },
+  "sinonimo": {
+   "p50": 0.108,
+   "p95": 0.197
+  },
+  "prazo": {
+   "p50": 0.041,
+   "p95": 0.079
+  }
+ },
+ "nota": "medido na máquina onde o teste rodou"
+}

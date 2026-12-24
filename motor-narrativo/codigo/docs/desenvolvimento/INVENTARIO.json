@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-24T18:59:10.388Z",
+ "gerado": "2026-12-24T20:14:04.298Z",
  "totais": {
-  "modulos": 190,
-  "linhas": 29996,
-  "kb": 2796,
-  "obraKB": 7.5,
-  "naGeracao": 100,
+  "modulos": 197,
+  "linhas": 30296,
+  "kb": 2827,
+  "obraKB": 7.6,
+  "naGeracao": 102,
   "foraDaGeracao": [
    "ablacao.js",
    "analiseobra.js",
@@ -42,6 +42,7 @@
    "dados/valencias-2.js",
    "dados/valencias.js",
    "detectores/index.js",
+   "diferidos.js",
    "diversidade-niveis.js",
    "dramaturgia.js",
    "emocoes-multitemporais.js",
@@ -59,6 +60,7 @@
    "gramatica.js",
    "htn-niveis.js",
    "index.js",
+   "indice-frio.js",
    "inferencia.js",
    "intencoes.js",
    "ipocl.js",
@@ -70,10 +72,12 @@
    "lotes.js",
    "memoria-contratos.js",
    "memoria-leitor.js",
+   "memoria-niveis.js",
    "mente-motivacional.js",
    "ngramas-kn.js",
    "observabilidade.js",
    "operadores-criativos.js",
+   "pacote-v2.js",
    "pcfg.js",
    "perfil-linguistico.js",
    "perfis-estilo.js",
@@ -93,6 +97,7 @@
    "subtexto.js",
    "sugestoes.js",
    "taxonomia3.js",
+   "temporal.js",
    "tipos.js",
    "valencia.js",
    "verificadores.js",
@@ -359,9 +364,9 @@
    "exposto": true
   },
   "armazenamento.js": {
-   "linhas": 183,
-   "kb": 21.7,
-   "exportacoes": 5,
+   "linhas": 214,
+   "kb": 26.7,
+   "exportacoes": 6,
    "imports": [],
    "importadoPor": [
     "index.js"
@@ -428,9 +433,9 @@
    "exposto": true
   },
   "autoridade.js": {
-   "linhas": 47,
-   "kb": 4.2,
-   "exportacoes": 5,
+   "linhas": 62,
+   "kb": 5.7,
+   "exportacoes": 6,
    "imports": [],
    "importadoPor": [
     "index.js"
@@ -861,8 +866,8 @@
    "exposto": true
   },
   "confirmacao.js": {
-   "linhas": 19,
-   "kb": 1.7,
+   "linhas": 26,
+   "kb": 2.3,
    "exportacoes": 1,
    "imports": [],
    "importadoPor": [
@@ -1262,6 +1267,19 @@
    "responsabilidade": "Fase 6 · diálogos com estado, voz individual e subtexto (seções 41, 42 e 43).",
    "mencoesTeste": 3,
    "naGeracao": true,
+   "exposto": true
+  },
+  "diferidos.js": {
+   "linhas": 28,
+   "kb": 2.6,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-D06: efeitos diferidos. Uma consequência é agendada com causa (evento que a gera), prazo (dia do",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "dimensoes.js": {
@@ -1747,8 +1765,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 871,
-   "kb": 54.8,
+   "linhas": 876,
+   "kb": 55.3,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1929,11 +1947,31 @@
     "contagem.js",
     "lote-duravel.js",
     "autoridade.js",
-    "epistemico.js"
+    "epistemico.js",
+    "temporal.js",
+    "diferidos.js",
+    "indice-frio.js",
+    "memoria-niveis.js",
+    "pacote-v2.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
    "mencoesTeste": 7,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "indice-frio.js": {
+   "linhas": 36,
+   "kb": 3.5,
+   "exportacoes": 3,
+   "imports": [
+    "serializacao.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-B07: índice secundário do arquivo frio. Cada evento arquivado vai para o frio (coleção `evf`) e",
+   "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
   },
@@ -2119,8 +2157,8 @@
    "exposto": true
   },
   "lotes.js": {
-   "linhas": 46,
-   "kb": 3.4,
+   "linhas": 47,
+   "kb": 3.6,
    "exportacoes": 0,
    "imports": [
     "obra.js",
@@ -2174,6 +2212,19 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — v4.33 · P04-E: memória do leitor.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "memoria-niveis.js": {
+   "linhas": 32,
+   "kb": 2.6,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-M05: memória em quatro níveis. Trabalho (a cena: o que está sendo usado agora), ativa (cache",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -2357,8 +2408,8 @@
    "exposto": true
   },
   "nucleo-tabelas.js": {
-   "linhas": 193,
-   "kb": 21.2,
+   "linhas": 194,
+   "kb": 21.5,
    "exportacoes": 14,
    "imports": [
     "serializacao.js",
@@ -2376,8 +2427,8 @@
    "exposto": true
   },
   "nucleo.js": {
-   "linhas": 387,
-   "kb": 46.1,
+   "linhas": 388,
+   "kb": 46.3,
    "exportacoes": 2,
    "imports": [
     "serializacao.js",
@@ -2507,6 +2558,7 @@
     "obra-capitulo-funcoes-01.js",
     "obra-fecho-01.js",
     "obra-funcoes-01.js",
+    "obra-persistencia.js",
     "obra-preparo-01.js",
     "obra-preparo-02.js",
     "obra.js",
@@ -2518,9 +2570,9 @@
    "exposto": true
   },
   "obra-capitulo-01.js": {
-   "linhas": 38,
+   "linhas": 39,
    "kb": 6.1,
-   "exportacoes": 3,
+   "exportacoes": 4,
    "imports": [
     "obra-base.js"
    ],
@@ -2533,9 +2585,9 @@
    "exposto": true
   },
   "obra-capitulo-02.js": {
-   "linhas": 315,
-   "kb": 47.4,
-   "exportacoes": 2,
+   "linhas": 317,
+   "kb": 47.7,
+   "exportacoes": 3,
    "imports": [
     "obra-base.js"
    ],
@@ -2548,9 +2600,9 @@
    "exposto": true
   },
   "obra-capitulo-03.js": {
-   "linhas": 329,
-   "kb": 52,
-   "exportacoes": 2,
+   "linhas": 331,
+   "kb": 52.5,
+   "exportacoes": 3,
    "imports": [
     "obra-base.js"
    ],
@@ -2563,9 +2615,9 @@
    "exposto": true
   },
   "obra-capitulo-04.js": {
-   "linhas": 137,
+   "linhas": 138,
    "kb": 27.6,
-   "exportacoes": 2,
+   "exportacoes": 3,
    "imports": [
     "obra-base.js"
    ],
@@ -2578,9 +2630,9 @@
    "exposto": true
   },
   "obra-capitulo-05.js": {
-   "linhas": 258,
-   "kb": 49.6,
-   "exportacoes": 2,
+   "linhas": 259,
+   "kb": 49.7,
+   "exportacoes": 3,
    "imports": [
     "obra-base.js"
    ],
@@ -2593,9 +2645,9 @@
    "exposto": true
   },
   "obra-capitulo-06.js": {
-   "linhas": 90,
-   "kb": 15.6,
-   "exportacoes": 3,
+   "linhas": 91,
+   "kb": 16,
+   "exportacoes": 4,
    "imports": [
     "obra-base.js"
    ],
@@ -2608,9 +2660,9 @@
    "exposto": true
   },
   "obra-capitulo-funcoes-01.js": {
-   "linhas": 20,
+   "linhas": 21,
    "kb": 2.3,
-   "exportacoes": 2,
+   "exportacoes": 3,
    "imports": [
     "obra-base.js"
    ],
@@ -2622,10 +2674,23 @@
    "naGeracao": true,
    "exposto": true
   },
-  "obra-fecho-01.js": {
-   "linhas": 109,
-   "kb": 22.5,
+  "obra-configuracao.js": {
+   "linhas": 12,
+   "kb": 0.9,
    "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-A06: configuração da obra (extraída de obra.js). Confere as opções antes de qualquer capítulo.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "obra-fecho-01.js": {
+   "linhas": 110,
+   "kb": 22.6,
+   "exportacoes": 3,
    "imports": [
     "obra-base.js"
    ],
@@ -2638,9 +2703,9 @@
    "exposto": true
   },
   "obra-funcoes-01.js": {
-   "linhas": 58,
-   "kb": 9.7,
-   "exportacoes": 2,
+   "linhas": 59,
+   "kb": 9.8,
+   "exportacoes": 3,
    "imports": [
     "obra-base.js"
    ],
@@ -2652,10 +2717,25 @@
    "naGeracao": true,
    "exposto": true
   },
+  "obra-persistencia.js": {
+   "linhas": 45,
+   "kb": 6,
+   "exportacoes": 4,
+   "imports": [
+    "obra-base.js"
+   ],
+   "importadoPor": [
+    "obra-preparo-02.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-A06: persistência da obra (extraída de obra-preparo-02.js, sem mudar o comportamento).",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
   "obra-preparo-01.js": {
-   "linhas": 300,
-   "kb": 44.1,
-   "exportacoes": 3,
+   "linhas": 301,
+   "kb": 44.2,
+   "exportacoes": 4,
    "imports": [
     "obra-base.js"
    ],
@@ -2668,10 +2748,11 @@
    "exposto": true
   },
   "obra-preparo-02.js": {
-   "linhas": 229,
-   "kb": 44.1,
-   "exportacoes": 4,
+   "linhas": 207,
+   "kb": 39.5,
+   "exportacoes": 5,
    "imports": [
+    "obra-persistencia.js",
     "obra-base.js"
    ],
    "importadoPor": [
@@ -2683,10 +2764,11 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 123,
-   "kb": 7.5,
+   "linhas": 127,
+   "kb": 7.6,
    "exportacoes": 4,
    "imports": [
+    "obra-configuracao.js",
     "escritor.js",
     "serializacao.js",
     "acoes.js",
@@ -2845,6 +2927,19 @@
    "responsabilidade": "Motor narrativo — v5.27 · P15-D-01: orçamentos adaptativos por subsistema, com comportamento seguro.",
    "mencoesTeste": 0,
    "naGeracao": true,
+   "exposto": true
+  },
+  "pacote-v2.js": {
+   "linhas": 51,
+   "kb": 5.5,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-C01: formato 2 do pacote de universo (entrada externa versionada) e conversor do formato 1.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "pacotes.js": {
@@ -3488,6 +3583,7 @@
     "enredo.js",
     "focalizacao.js",
     "index.js",
+    "indice-frio.js",
     "leitor-informacional.js",
     "memoria.js",
     "metas.js",
@@ -3615,6 +3711,19 @@
    "responsabilidade": "Motor narrativo — v2.3 · Relógio da história e distâncias (Parte 27, T1–T6, P1).",
    "mencoesTeste": 1,
    "naGeracao": true,
+   "exposto": true
+  },
+  "temporal.js": {
+   "linhas": 41,
+   "kb": 4.6,
+   "exportacoes": 4,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-D04: validação temporal incremental. Confere cada evento contra o que já aconteceu:",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "teoria-mente.js": {
