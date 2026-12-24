@@ -4,13 +4,13 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 34 / 149 concluídas (141 do prompt, 8 acrescentadas) |
-| Requisitos | 2 / 28 satisfeitos |
+| Tarefas | 50 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Requisitos | 3 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-A04, MN-B08, MN-C04, MN-C06, MN-E02, MN-E03, MN-F02, MN-J01, MN-L02, MN-L04, MN-M07, MN-N01, MN-O01, MN-P01, MN-P04, MN-R01, MN-D10, MN-L07 |
-| Caminho crítico (23) | MN-E03 → MN-E04 → MN-E05 → MN-E06 → MN-F03 → MN-G02 → MN-Q04 → MN-G03 → MN-H06 → MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
+| Prontas agora | MN-A04, MN-B08, MN-C04, MN-C06, MN-F04, MN-F05, MN-G01, MN-H02, MN-J01, MN-L02, MN-L04, MN-M07, MN-N04, MN-N05, MN-O03, MN-O05, MN-P01, MN-P04, MN-Q01, MN-R01, MN-D10, MN-L07 |
+| Caminho crítico (18) | MN-G01 → MN-G04 → MN-G05 → MN-G06 → MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
 
@@ -76,7 +76,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 | REQ-MN-CR-02 | Nenhuma duplicação de efeito | B05, D06, N05 | não |
 | REQ-MN-CR-03 | Restauração em processo limpo | B08, L05 | não |
 | REQ-MN-CR-04 | Estado e texto esperados pela versão | A01, D08 | sim |
-| REQ-MN-CR-05 | Isolamento de obras e ramos | M02, E04 | não |
+| REQ-MN-CR-05 | Isolamento de obras e ramos | M02, E04 | sim |
 | REQ-MN-CR-06 | Nenhum capítulo publicado abaixo do piso | H09, H11, Q06 | não |
 | REQ-MN-CR-07 | Nenhuma violação conhecida de invariantes | J01, D07 | não |
 | REQ-MN-CR-08 | Nenhuma falsa confirmação nos gabaritos | C06, J01, Q07 | não |
@@ -431,7 +431,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## E · Memória individual e informação (P0)
 
-Áreas: memoria.js, recuperacao-hibrida.js, leitor-informacional.js, teoria-mente.js. 1 de 7 concluídas.
+Áreas: memoria.js, recuperacao-hibrida.js, leitor-informacional.js, teoria-mente.js. 6 de 7 concluídas.
 
 ### [x] MN-E01 · Registrar testemunhas, canal, fonte, confiança e tempo de aquisição
 
@@ -443,47 +443,55 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.51: com epistemicaEstrita, o núcleo infere testemunhas de eventos visíveis, a testemunha aprende o fato com canal e evidência e contar exige que quem conta saiba (condição sabe_fato). Sem a opção, nada muda (piloto igual); ligar por padrão exige A/B.
 - **Evidências:** `tests/mn/fase-e.test.js › MN-E01 Espectador ausente não sabe segredo sem cadeia de transmissão`
 
-### [ ] MN-E02 · Separar visão de mundo, personagem, narrador, leitor e autor
+### [x] MN-E02 · Separar visão de mundo, personagem, narrador, leitor e autor
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 6
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 6
 - **Depende de:** E01
 - **Aceite:** Focalização limitada não revela informação exclusiva do autor
 - **Teste previsto:** `tests/mn/fase-e.test.js › MN-E02 Focalização limitada não revela informação exclusiva do autor`
 - **Base no legado:** P08-D, P08-E
+- **Situação na v5.47:** Feito na v5.52: perspectivas.js (criarPerspectivas/VISOES) — a focalização limitada só enxerga o que o focalizador sabe; informação exclusiva do autor não aparece.
+- **Evidências:** `tests/mn/fase-e.test.js › MN-E02 Focalização limitada não revela informação exclusiva do autor`
 
-### [ ] MN-E03 · Reservar fatos obrigatórios antes de ranquear lembranças
+### [x] MN-E03 · Reservar fatos obrigatórios antes de ranquear lembranças
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 9
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 9
 - **Depende de:** E01, B07
 - **Aceite:** Dívida de 900 capítulos reaparece mesmo sem termos em comum
 - **Teste previsto:** `tests/mn/fase-e.test.js › MN-E03 Dívida de 900 capítulos reaparece mesmo sem termos em comum`
 - **Base no legado:** P04-B, P01-BUG-011
-- **Situação na v5.47:** Base no legado: promessa antiga recuperada (BUG-011). Falta a prova com 900 capítulos e arquivo frio depois de reiniciar o processo.
+- **Situação na v5.47:** Feito na v5.52: recuperacao-cena.js (obrigacoesAbertas, recuperarParaCena) — dívida aberta 900 capítulos antes volta à cena pela agenda, sem depender de termos em comum.
+- **Evidências:** `tests/mn/fase-e.test.js › MN-E03 Dívida de 900 capítulos reaparece mesmo sem termos em comum`
 
-### [ ] MN-E04 · Integrar busca lexical, por papel, entidade e causalidade com filtro de acesso
+### [x] MN-E04 · Integrar busca lexical, por papel, entidade e causalidade com filtro de acesso
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 10
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 10
 - **Depende de:** E03
 - **Aceite:** Consultas com sinônimos recuperam fonte e nunca cruzam ramos ou donos indevidos
 - **Teste previsto:** `tests/mn/fase-e.test.js › MN-E04 Consultas com sinônimos recuperam fonte e nunca cruzam ramos ou donos indevidos`
 - **Base no legado:** P04-B, P02-F
-- **Situação na v5.47:** recuperacao-hibrida.js existe, mas não é importado por obra.js.
+- **Situação na v5.47:** Feito na v5.52: busca-hibrida.js — sinônimos recuperam a fonte e o filtro por ramo e dono nunca cruza ramos ou donos indevidos.
+- **Evidências:** `tests/mn/fase-e.test.js › MN-E04 Consultas com sinônimos recuperam fonte e nunca cruzam ramos ou donos indevidos`
 
-### [ ] MN-E05 · Consolidar resumos reversíveis e distinguir esquecimento de perda
+### [x] MN-E05 · Consolidar resumos reversíveis e distinguir esquecimento de perda
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 11
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 11
 - **Depende de:** E04
 - **Aceite:** Esquecer pista não apaga evento e resumo conserva polaridade e fonte
 - **Teste previsto:** `tests/mn/fase-e.test.js › MN-E05 Esquecer pista não apaga evento e resumo conserva polaridade e fonte`
 - **Base no legado:** P04-C
+- **Situação na v5.47:** Feito na v5.52: resumos-reversiveis.js (consolidarReversivel, expandirResumo, criarLembrancas) — esquecer a pista não apaga o evento e o resumo conserva polaridade e fonte.
+- **Evidências:** `tests/mn/fase-e.test.js › MN-E05 Esquecer pista não apaga evento e resumo conserva polaridade e fonte`
 
-### [ ] MN-E06 · Condicionar escolha, fala e lembrança ao conjunto acessível
+### [x] MN-E06 · Condicionar escolha, fala e lembrança ao conjunto acessível
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 12
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 12
 - **Depende de:** E02, E05, D08
 - **Aceite:** Trocar somente testemunha altera decisão posterior com justificativa rastreável
 - **Teste previsto:** `tests/mn/fase-e.test.js › MN-E06 Trocar somente testemunha altera decisão posterior com justificativa rastreável`
 - **Base no legado:** P05-E, P18-F
+- **Situação na v5.47:** Feito na v5.52: decisao-acessivel.js (decidirComAcesso) e, com epistemicaEstrita, agente e testemunhas aprendem o fato; trocar só a testemunha muda a decisão posterior, com a justificativa rastreável.
+- **Evidências:** `tests/mn/fase-e.test.js › MN-E06 Trocar somente testemunha altera decisão posterior com justificativa rastreável`
 
 ### [ ] MN-E07 · Separar lembrança da vida anterior de previsão sobre o ramo
 
@@ -495,7 +503,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## F · Planejamento e personagens (P1)
 
-Áreas: narrativa.js, agentes.js, arcos-narrativos.js, htn-niveis.js, ipocl.js, saga.js. 1 de 9 concluídas.
+Áreas: narrativa.js, agentes.js, arcos-narrativos.js, htn-niveis.js, ipocl.js, saga.js. 3 de 9 concluídas.
 
 ### [x] MN-F01 · Representar final desejado, condições de derrota e limites autorais
 
@@ -507,21 +515,25 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.51: criarFinalAutoral (final, derrota, limites, irreversíveis); conflitos e impossibilidades explicados sem inventar saída. Nota: um módulo do legado (intencao-autoral.js) foi sobrescrito por engano e restaurado idêntico da cópia publicada.
 - **Evidências:** `tests/mn/fase-f.test.js › MN-F01 Planejador explica quando metas são incompatíveis sem inventar saída`
 
-### [ ] MN-F02 · Planejar obra, volume, arco, capítulo, cena e mudança dramática
+### [x] MN-F02 · Planejar obra, volume, arco, capítulo, cena e mudança dramática
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 12
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 12
 - **Depende de:** F01
 - **Aceite:** Cada cena serve objetivo rastreável e horizonte distante aceita alternativas
 - **Teste previsto:** `tests/mn/fase-f.test.js › MN-F02 Cada cena serve objetivo rastreável e horizonte distante aceita alternativas`
 - **Base no legado:** P06-A, P07-A
+- **Situação na v5.47:** Feito na v5.52: plano-hierarquico.js (criarPlanoHierarquico) — cada cena aponta objetivo rastreável até a condição final; horizonte distante guarda alternativas abertas.
+- **Evidências:** `tests/mn/fase-f.test.js › MN-F02 Cada cena serve objetivo rastreável e horizonte distante aceita alternativas`
 
-### [ ] MN-F03 · Gerar alternativas por objetivo, intenção, crença e custo do agente
+### [x] MN-F03 · Gerar alternativas por objetivo, intenção, crença e custo do agente
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 13
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 13
 - **Depende de:** F02, E06, O02
 - **Aceite:** Dois agentes com informação diferente escolhem planos explicáveis
 - **Teste previsto:** `tests/mn/fase-f.test.js › MN-F03 Dois agentes com informação diferente escolhem planos explicáveis`
 - **Base no legado:** P05-B, P18-D
+- **Situação na v5.47:** Feito na v5.52: gerarAlternativas — maneira sem crença na premissa não é gerada (naoConsiderou), sem requisito é infactível, intenção dá bônus declarado; plano leva objetivo → maneira → crença → conta.
+- **Evidências:** `tests/mn/fase-f.test.js › MN-F03 Dois agentes com informação diferente escolhem planos explicáveis`
 
 ### [ ] MN-F04 · Resolver planos concorrentes, conflitos e efeitos fora de cena
 
@@ -573,7 +585,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## G · Tensão, emoção e interesse (P1)
 
-Áreas: dimensoes.js, emocoes-multitemporais.js, afeto.js, perguntas-narrativas.js, diversidade-niveis.js. 0 de 9 concluídas.
+Áreas: dimensoes.js, emocoes-multitemporais.js, afeto.js, perguntas-narrativas.js, diversidade-niveis.js. 2 de 9 concluídas.
 
 ### [ ] MN-G01 · Planejar curvas por gênero, arco e cena com recuperação
 
@@ -583,22 +595,25 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Teste previsto:** `tests/mn/fase-g.test.js › MN-G01 Dois gêneros mudam sequência dramática além dos nomes e das notas`
 - **Base no legado:** P07-C
 
-### [ ] MN-G02 · Calcular emoção por expectativa, valor, controle e responsabilidade
+### [x] MN-G02 · Calcular emoção por expectativa, valor, controle e responsabilidade
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 14
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 14
 - **Depende de:** F03
 - **Aceite:** A mesma perda afeta aliados e adversários de modos explicáveis
 - **Teste previsto:** `tests/mn/fase-g.test.js › MN-G02 A mesma perda afeta aliados e adversários de modos explicáveis`
 - **Base no legado:** P05-D
+- **Situação na v5.47:** Feito na v5.52: emocao-avaliada.js — a mesma perda avaliada por cada um que sabe (OCC de P05-D): valor, afeto com a vítima (pena/regozijo), expectativa da ficha, responsável e controle; quem não sabe fica sem emoção, registrado.
+- **Evidências:** `tests/mn/fase-g.test.js › MN-G02 A mesma perda afeta aliados e adversários de modos explicáveis`
 
-### [ ] MN-G03 · Persistir humor, luto, trauma, confiança e reconciliação gradual
+### [x] MN-G03 · Persistir humor, luto, trauma, confiança e reconciliação gradual
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 16
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 16
 - **Depende de:** G02, Q04
 - **Aceite:** Traição altera escolhas posteriores e uma fala casual não a desfaz
 - **Teste previsto:** `tests/mn/fase-g.test.js › MN-G03 Traição altera escolhas posteriores e uma fala casual não a desfaz`
 - **Base no legado:** P05-D, P05-F
-- **Situação na v5.47:** emocoes-multitemporais.js existe, mas não é importado por obra.js.
+- **Situação na v5.47:** Feito na v5.52: confianca-gradual.js — traição abre ferida; fala sem custo no máximo +1 uma vez; reparo custoso com teto por capítulo e abaixo do valor anterior até a ferida fechar; requisito confia no deliberarBDI; exporta/importa.
+- **Evidências:** `tests/mn/fase-g.test.js › MN-G03 Traição altera escolhas posteriores e uma fala casual não a desfaz`
 
 ### [ ] MN-G04 · Controlar suspense, curiosidade, surpresa e ironia dramática
 
@@ -652,15 +667,17 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## H · Linguagem escrita e montagem (P1)
 
-Áreas: sintaxe.js, morfologia.js, discurso.js, dialogo.js, prosa.js, revisao.js, obra.js. 1 de 11 concluídas.
+Áreas: sintaxe.js, morfologia.js, discurso.js, dialogo.js, prosa.js, revisao.js, obra.js. 2 de 11 concluídas.
 
-### [ ] MN-H01 · Compilar evento em proposições com polaridade, modalidade, tempo e foco
+### [x] MN-H01 · Compilar evento em proposições com polaridade, modalidade, tempo e foco
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 7
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 7
 - **Depende de:** D03, E02
 - **Aceite:** Negação, tentativa e sucesso produzem três leituras distintas
 - **Teste previsto:** `tests/mn/fase-h.test.js › MN-H01 Negação, tentativa e sucesso produzem três leituras distintas`
 - **Base no legado:** P03-G, P09-A
+- **Situação na v5.47:** Feito na v5.52: proposicoes.js — principal com polaridade/modalidade/tempo relativo à narração/foco; efeitos (Fato) só quando realizado; leitura em português distingue sucesso, tentativa, fracasso e negação; concordância de gênero só quando informado.
+- **Evidências:** `tests/mn/fase-h.test.js › MN-H01 Negação, tentativa e sucesso produzem três leituras distintas`
 
 ### [ ] MN-H02 · Vincular cada frase a fato, fala, interioridade ou descrição autorizada
 
@@ -1066,31 +1083,37 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## N · Explicação causal e história individual (P0)
 
-Áreas: nucleo.js, causal.js, porques.js, anotacao.js, memoria-contratos.js, leitor-informacional.js. 0 de 8 concluídas.
+Áreas: nucleo.js, causal.js, porques.js, anotacao.js, memoria-contratos.js, leitor-informacional.js. 3 de 8 concluídas.
 
-### [ ] MN-N01 · Tipar vínculos de origem, gatilho, motivo, intenção, meio, obstáculo, resultado e efeito
+### [x] MN-N01 · Tipar vínculos de origem, gatilho, motivo, intenção, meio, obstáculo, resultado e efeito
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 6
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 6
 - **Depende de:** D03
 - **Aceite:** Admitir múltiplas causas e ausência de prova sem fabricar raiz única
 - **Teste previsto:** `tests/mn/fase-n.test.js › MN-N01 Admitir múltiplas causas e ausência de prova sem fabricar raiz única`
 - **Base no legado:** P06-C
+- **Situação na v5.47:** Feito na v5.52: TIPOS_VINCULO no diário SQLite (tipo desconhecido recusado, lote inteiro desfeito) e diario.origens com várias raízes e evento sem causa registrada marcado como tal, sem raiz inventada.
+- **Evidências:** `tests/mn/fase-n.test.js › MN-N01 Admitir múltiplas causas e ausência de prova sem fabricar raiz única`
 
-### [ ] MN-N02 · Registrar escolha e alternativas recusadas com utilidade e evidência
+### [x] MN-N02 · Registrar escolha e alternativas recusadas com utilidade e evidência
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 7
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 7
 - **Depende de:** N01, E01
 - **Aceite:** Explicação retrospectiva usa valores da época, sem conhecimento adquirido depois
 - **Teste previsto:** `tests/mn/fase-n.test.js › MN-N02 Explicação retrospectiva usa valores da época, sem conhecimento adquirido depois`
 - **Base no legado:** P18-B
+- **Situação na v5.47:** Feito na v5.52: registrarDecisao grava no evento escolher o retrato da época (alternativas, utilidades, vetos, o que não sabia, valores); explicarDecisao lê esse retrato, não o conhecimento atual.
+- **Evidências:** `tests/mn/fase-n.test.js › MN-N02 Explicação retrospectiva usa valores da época, sem conhecimento adquirido depois`
 
-### [ ] MN-N03 · Implementar consultas de ancestrais, descendentes e dependências
+### [x] MN-N03 · Implementar consultas de ancestrais, descendentes e dependências
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 7
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 7
 - **Depende de:** N01, M04
 - **Aceite:** Consultar por evento ou pessoa com paginação e proteção contra ciclo, retornar caminhos até a fonte
 - **Teste previsto:** `tests/mn/fase-n.test.js › MN-N03 Consultar por evento ou pessoa com paginação e proteção contra ciclo, retornar caminhos até a fonte`
 - **Base no legado:** P06-C
+- **Situação na v5.47:** Feito na v5.52: diario.consultaCausal por evento ou pessoa, ancestrais/descendentes/dependentes, paginada, com caminho até a origem, ciclos devolvidos sem travar e truncamento por profundidade informado; respeita ramos.
+- **Evidências:** `tests/mn/fase-n.test.js › MN-N03 Consultar por evento ou pessoa com paginação e proteção contra ciclo, retornar caminhos até a fonte`
 
 ### [ ] MN-N04 · Responder quem sabia, acreditava, testemunhou, contou ou ocultou um fato
 
@@ -1135,23 +1158,27 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## O · Agentes, simulação seletiva e futuros (P1)
 
-Áreas: agentes.js, deliberador.js, coletivos.js, fora-de-cena.js, mente-motivacional.js, teoria-mente.js. 0 de 10 concluídas.
+Áreas: agentes.js, deliberador.js, coletivos.js, fora-de-cena.js, mente-motivacional.js, teoria-mente.js. 2 de 10 concluídas.
 
-### [ ] MN-O01 · Formalizar ficha individual, valores, metas, memória, capacidades e conflitos
+### [x] MN-O01 · Formalizar ficha individual, valores, metas, memória, capacidades e conflitos
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 6
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 6
 - **Depende de:** D02, E01
 - **Aceite:** Duas instâncias com mesma classe têm estados independentes e serializáveis
 - **Teste previsto:** `tests/mn/fase-o.test.js › MN-O01 Duas instâncias com mesma classe têm estados independentes e serializáveis`
 - **Base no legado:** P18-I
+- **Situação na v5.47:** Feito na v5.52: ficha-personagem.js — 25 campos com tipo e faixa, classe (molde) e instâncias independentes, alterar exige motivo e registra histórico, exportar/importar JSON.
+- **Evidências:** `tests/mn/fase-o.test.js › MN-O01 Duas instâncias com mesma classe têm estados independentes e serializáveis`
 
-### [ ] MN-O02 · Aplicar BDI e utilidade somente a alternativas factíveis
+### [x] MN-O02 · Aplicar BDI e utilidade somente a alternativas factíveis
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 8
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 8
 - **Depende de:** O01, N02
 - **Aceite:** Mentira, negociação, recusa, espera e confronto explicam requisitos, ganho, risco e preço
 - **Teste previsto:** `tests/mn/fase-o.test.js › MN-O02 Mentira, negociação, recusa, espera e confronto explicam requisitos, ganho, risco e preço`
 - **Base no legado:** P05-A, P18-D
+- **Situação na v5.47:** Feito na v5.52: deliberacao-bdi.js — infactíveis saem com o requisito que faltou; factíveis com ganho por desejo pesado pelos valores, risco esperado (aversão pelo autocontrole) e preço.
+- **Evidências:** `tests/mn/fase-o.test.js › MN-O02 Mentira, negociação, recusa, espera e confronto explicam requisitos, ganho, risco e preço`
 
 ### [ ] MN-O03 · Integrar busca limitada por objetivos, decomposição hierárquica e vínculos de intenção
 
@@ -1289,7 +1316,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## Q · Prosa, linguagem e interesse mensurável (P1)
 
-Áreas: prosa.js, dialogo.js, anotacao.js, semantica.js, dimensoes.js, linguística e narratologia. 0 de 8 concluídas.
+Áreas: prosa.js, dialogo.js, anotacao.js, semantica.js, dimensoes.js, linguística e narratologia. 1 de 8 concluídas.
 
 ### [ ] MN-Q01 · Montar suíte de pares mínimos em português escrito
 
@@ -1315,13 +1342,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Teste previsto:** `tests/mn/fase-q.test.js › MN-Q03 Ouvir mentira não torna fato verdadeiro e suspeita não vira conhecimento`
 - **Base no legado:** P10-B, P10-C
 
-### [ ] MN-Q04 · Unir reação, emoção, humor, estado persistente e traço duradouro
+### [x] MN-Q04 · Unir reação, emoção, humor, estado persistente e traço duradouro
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 15
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 15
 - **Depende de:** G02, O01
 - **Aceite:** Reativar luto por gatilho específico, testar decaimento no tempo ficcional e mascaramento social
 - **Teste previsto:** `tests/mn/fase-q.test.js › MN-Q04 Reativar luto por gatilho específico, testar decaimento no tempo ficcional e mascaramento social`
 - **Base no legado:** P05-D
+- **Situação na v5.47:** Feito na v5.52: vida-emocional.js — gatilho específico reativa a emoção, enfraquecendo com o tempo ficcional; mascaramento em público pelo autocontrole; emoção acima do limiar vira trauma na ficha com motivo.
+- **Evidências:** `tests/mn/fase-q.test.js › MN-Q04 Reativar luto por gatilho específico, testar decaimento no tempo ficcional e mascaramento social`
 
 ### [ ] MN-Q05 · Medir ritmo, revelação, custo e interesse por janelas e gênero
 

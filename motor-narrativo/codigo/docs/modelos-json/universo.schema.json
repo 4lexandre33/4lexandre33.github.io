@@ -1,0 +1,243 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "motor-narrativo/pacote/2",
+ "title": "Pacote de universo, formato 2 (MN-C01)",
+ "type": "object",
+ "required": [
+  "manifesto",
+  "personagens",
+  "lugares",
+  "entidades",
+  "regras",
+  "marcos",
+  "misterios",
+  "fontes"
+ ],
+ "properties": {
+  "manifesto": {
+   "type": "object",
+   "required": [
+    "id",
+    "nome",
+    "versao",
+    "formato",
+    "enredo"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "nome": {
+     "type": "string"
+    },
+    "versao": {
+     "type": "string"
+    },
+    "formato": {
+     "const": 2
+    },
+    "enredo": {
+     "enum": [
+      "piloto",
+      "generico"
+     ]
+    },
+    "energia": {
+     "type": "string"
+    },
+    "idioma": {
+     "type": "string"
+    },
+    "obraDeOrigem": {
+     "type": "string"
+    },
+    "edicao": {
+     "type": "string"
+    },
+    "pontoDeCorte": {
+     "type": "string"
+    },
+    "convertidoDe": {
+     "type": "integer"
+    }
+   }
+  },
+  "personagens": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "nome"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "nome": {
+      "type": "string"
+     },
+     "genero": {
+      "type": "string"
+     },
+     "papel": {
+      "type": "string"
+     },
+     "tracos": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "metas": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "voz": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "lugares": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "nome"
+    ]
+   }
+  },
+  "entidades": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "nome",
+     "tipo"
+    ]
+   }
+  },
+  "faccoes": {
+   "type": "array"
+  },
+  "regras": {
+   "type": "object"
+  },
+  "acoes": {
+   "type": "object"
+  },
+  "poderes": {
+   "type": "object"
+  },
+  "vocabulario": {
+   "type": "object"
+  },
+  "perfis": {
+   "type": "object"
+  },
+  "misterios": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "pergunta"
+    ]
+   }
+  },
+  "marcos": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "janela",
+     "politica",
+     "tipo",
+     "participantes",
+     "precondicoes",
+     "resultadoEsperado"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "descricao": {
+      "type": "string"
+     },
+     "janela": {
+      "type": "object",
+      "required": [
+       "cap"
+      ],
+      "properties": {
+       "cap": {
+        "type": "integer",
+        "minimum": 1
+       }
+      }
+     },
+     "politica": {
+      "enum": [
+       "obrigatorio",
+       "alteravel",
+       "proibido"
+      ]
+     },
+     "tipo": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "participantes": {
+      "type": "array"
+     },
+     "precondicoes": {
+      "type": "array"
+     },
+     "resultadoEsperado": {
+      "type": "array"
+     },
+     "cenaDoPlano": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "fontes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "obra": {
+      "type": "string"
+     },
+     "edicao": {
+      "type": "string"
+     },
+     "referencia": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "adaptadores": {
+   "type": "object",
+   "description": "estrutura de um planejador específico (ex.: piloto: plano, termos, tecnicasPorPapel); fora do núcleo do universo"
+  }
+ }
+}

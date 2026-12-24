@@ -1,0 +1,234 @@
+{
+ "manifesto": {
+  "id": "mares-de-vidro",
+  "nome": "Mares de Vidro",
+  "versao": "1.0.0",
+  "formato": 1,
+  "enredo": "generico",
+  "energia": "brilho",
+  "convertidoDe": 1
+ },
+ "adaptadores": {},
+ "personagens": [
+  {
+   "id": "L",
+   "nome": "Lara",
+   "genero": "f",
+   "papel": "protagonista",
+   "tracos": [
+    "teimosa"
+   ],
+   "metas": [
+    "achar o irmão",
+    "aprender a navegar sozinha"
+   ],
+   "voz": "seco"
+  },
+  {
+   "id": "N",
+   "nome": "Nádia",
+   "genero": "f",
+   "papel": "protagonista",
+   "tracos": [
+    "calma"
+   ],
+   "metas": [
+    "pagar a dívida do barco"
+   ],
+   "voz": "calmo"
+  },
+  {
+   "id": "V",
+   "nome": "Orestes",
+   "genero": "m",
+   "papel": "antagonista",
+   "tracos": [
+    "frio"
+   ],
+   "metas": [
+    "ficar com o porto"
+   ],
+   "voz": "frio"
+  },
+  {
+   "id": "C",
+   "nome": "Caetano",
+   "genero": "m",
+   "papel": "aliado",
+   "tracos": [
+    "falante"
+   ],
+   "metas": [
+    "abrir uma taverna"
+   ],
+   "voz": "debochado"
+  }
+ ],
+ "lugares": [
+  {
+   "nome": "o cais de vidro",
+   "amb": [
+    "porto"
+   ],
+   "som": [
+    "o tilintar das tábuas transparentes"
+   ],
+   "cheiro": [
+    "sal e resina"
+   ],
+   "luz": [
+    "o sol quebrado na água"
+   ],
+   "tato": [
+    "a madeira fria e lisa"
+   ]
+  },
+  {
+   "nome": "a casa de Lara",
+   "amb": [
+    "casa"
+   ],
+   "som": [
+    "a chaleira chiando"
+   ],
+   "cheiro": [
+    "pão dormido"
+   ],
+   "luz": [
+    "uma vela só"
+   ],
+   "tato": [
+    "o chão de pedra gasto"
+   ]
+  },
+  {
+   "nome": "o farol apagado",
+   "amb": [
+    "ruína"
+   ],
+   "som": [
+    "o vento nas frestas"
+   ],
+   "cheiro": [
+    "óleo velho"
+   ],
+   "luz": [
+    "a lanterna morta lá em cima"
+   ],
+   "tato": [
+    "a escada úmida"
+   ]
+  }
+ ],
+ "regras": {
+  "energia": {
+   "tipo": "comum"
+  },
+  "magia": {
+   "tipo": "comum"
+  },
+  "fisica": {
+   "tipo": "comum"
+  },
+  "biologia": {
+   "tipo": "comum"
+  },
+  "tecnologia": {
+   "tipo": "comum"
+  },
+  "cosmologia": {
+   "tipo": "comum"
+  },
+  "dimensoes": {
+   "tipo": "comum"
+  },
+  "cronologia": {
+   "tipo": "comum"
+  }
+ },
+ "entidades": [
+  {
+   "id": "mapa",
+   "nome": "o mapa rasgado",
+   "tipo": "objeto",
+   "origem": "o farol apagado",
+   "funcao": "pista"
+  },
+  {
+   "id": "chave",
+   "nome": "a chave de cobre",
+   "tipo": "objeto",
+   "origem": "a casa de Orestes",
+   "funcao": "revelação"
+  }
+ ],
+ "misterios": [],
+ "marcos": [
+  {
+   "id": "m-divida",
+   "tipo": "cobrar",
+   "descricao": "Orestes cobra a dívida do barco de Nádia",
+   "participantes": [
+    "ninguem"
+   ],
+   "resultadoEsperado": "Nádia fica devendo mais",
+   "janela": {
+    "cap": 2,
+    "ate": 4
+   },
+   "precondicoes": [],
+   "politica": "alteravel",
+   "fonte": "autor"
+  },
+  {
+   "id": "m-irmao",
+   "tipo": "revelar",
+   "descricao": "Lara descobre que o irmão está vivo",
+   "participantes": [
+    "L"
+   ],
+   "resultadoEsperado": "Lara sabe que o irmão vive",
+   "janela": {
+    "cap": 8,
+    "ate": 12
+   },
+   "precondicoes": [
+    {
+     "tipo": "vivo",
+     "sujeito": "L"
+    }
+   ],
+   "politica": "obrigatorio",
+   "dependencias": [
+    "m-divida"
+   ],
+   "fonte": "autor"
+  }
+ ],
+ "fontes": [
+  {
+   "id": "autor",
+   "obra": "Mares de Vidro (original)",
+   "edicao": "decisões do autor",
+   "referencia": "caderno, 2026-12"
+  }
+ ],
+ "afirmacoes": [
+  {
+   "sujeito": "C",
+   "predicado": "deve_a",
+   "valor": "V",
+   "polaridade": true,
+   "modalidade": "realizado",
+   "fonte": "autor"
+  },
+  {
+   "sujeito": "V",
+   "predicado": "sabe_do_irmao",
+   "valor": true,
+   "polaridade": true,
+   "modalidade": "crido",
+   "fonte": "autor"
+  }
+ ]
+}

@@ -2,6 +2,15 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 153 · 2026-12-24 · v5.52.0 · programa MN: 50/149 e 3/28 requisitos (agentes que decidem pelo que sabem)
+
+Feitas e marcadas com evidência: E02, E03, E04, E05, E06, F02, O01, N01, N02, O02, F03, G02, Q04, G03, N03, H01.
+- Ficha formal do personagem (25 campos, classe e instâncias independentes, alteração só com motivo) e deliberação por crenças, desejos e intenções: alternativas geradas só se o agente acredita na premissa, infactíveis com o requisito que faltou, utilidade com ganho, risco e preço.
+- Emoção por avaliação de cada um que soube (pena, regozijo, culpa, raiva, impotência), vida emocional com gatilho, decaimento no tempo ficcional e mascaramento social, e confiança com ferida, teto de reparo por capítulo e fala casual sem efeito real.
+- Diário causal com vínculos tipados, origens múltiplas sem raiz inventada e consulta paginada por evento ou pessoa com proteção contra ciclo; decisão gravada com o retrato da época.
+- Compilação de evento em proposições (polaridade, modalidade, tempo relativo, foco) com leitura distinta para sucesso, tentativa, fracasso e negação.
+- Os textos das duas obras de controle não mudaram (hashes 7e9a7f316c27 e 6e65cb8ef11e; projeção 1602acf4257e8226): os módulos novos ainda não entram no texto gerado. Entrar exige A/B.
+
 ## Incremento 152 · 2026-12-24 · v5.51.0 · programa MN: 34/149 e 2/28 requisitos (o universo livre retoma igual ao piloto)
 
 ### Tarefas concluídas nesta rodada (5)

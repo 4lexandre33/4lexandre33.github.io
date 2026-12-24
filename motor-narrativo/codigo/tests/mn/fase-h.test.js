@@ -16,3 +16,24 @@ describe('MN-H', () => {
     for (const c of caps) { const a = M.contarPalavrasCorpo(c.texto, c.titulo); expect(a, `cap ${c.numero}`).toBe(contarIndependente(c.texto, c.titulo)); expect(a).toBeGreaterThan(100); }
   }, 240000);
 });
+
+describe('MN-H01', () => {
+  it('MN-H01 Negação, tentativa e sucesso produzem três leituras distintas', () => {
+    const N = M.criarNucleo({ personagens: { A: { nome: 'Ana' } } }); N.emitir('mover', { agente: 'A', local: 'sala' }); N.definirInstante({ cap: 2, cena: 1 });
+    const id = N.emitir('pegar', { agente: 'A', objeto: { lugar: 'sala', nome: 'chave' } }); const ev = N.eventoPorId(id);
+    const leituras = ['sucesso', 'tentativa', 'negado'].map((r) => M.compilarEvento(N, ev, { resultado: r }));
+    const frases = leituras.map((x) => M.lerProposicao(x.principal)); expect(new Set(frases).size).toBe(3);
+    expect(frases).toEqual(['Ana pegou chave.', 'Ana tentou pegar chave.', 'Ana não pegou chave.']);
+    expect(leituras.map((x) => [x.principal.polaridade, x.principal.modalidade])).toEqual([[true, 'realizado'], [true, 'tentado'], [false, 'negado']]);
+    // só o sucesso vira fato no mundo; tentativa, fracasso e negação não
+    expect(leituras[0].efeitos).toHaveLength(1); expect(leituras[0].efeitos[0]).toMatchObject({ sujeito: 'chave', predicado: 'dono', valor: 'Ana', modalidade: 'realizado', fonte: id });
+    expect(M.validarDominio('Fato', leituras[0].efeitos[0]).ok ?? M.validarDominio('Fato', leituras[0].efeitos[0]).length === 0).toBeTruthy();
+    expect(leituras[1].efeitos).toEqual([]); expect(leituras[2].efeitos).toEqual([]); const fr = M.compilarEvento(N, ev, { resultado: 'falha' }); expect(fr.efeitos).toEqual([]); expect(M.lerProposicao(fr.principal)).toBe('Ana tentou pegar chave, sem conseguir.');
+    // tempo relativo à narração: narrado de antes (prolepse) vira futuro; narrado de depois, passado
+    const fut = M.compilarEvento(N, ev, { narracao: { cap: 1, cena: 0 } }); expect(fut.principal.tempo.relacao).toBe('posterior'); expect(M.lerProposicao(fut.principal)).toBe('Ana vai pegar chave.');
+    expect(M.compilarEvento(N, ev, { narracao: { cap: 5, cena: 0 } }).principal.tempo.relacao).toBe('anterior');
+    // foco no objeto troca a ordem (voz passiva) sem trocar o fato
+    const pas = M.compilarEvento(N, ev, { foco: 'paciente', generos: { chave: 'f' } }); expect(M.lerProposicao(pas.principal)).toBe('Chave foi pega por Ana.'); expect(M.lerProposicao(M.compilarEvento(N, ev, { foco: 'paciente' }).principal)).toBe('Chave foi pego por Ana.'); /* sem gênero informado, masculino (limitação registrada) */ expect(pas.efeitos).toEqual(leituras[0].efeitos);
+    expect(() => M.compilarEvento(N, ev, { resultado: 'talvez' })).toThrow(/resultado/);
+  });
+});

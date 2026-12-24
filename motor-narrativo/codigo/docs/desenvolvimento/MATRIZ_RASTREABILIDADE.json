@@ -5261,17 +5261,42 @@
   ],
   "estados": [
    "concluida",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
    "pendente"
   ],
   "evidencias": [
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-e.test.js › MN-E01 Espectador ausente não sabe segredo sem cadeia de transmissão",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-e.test.js › MN-E02 Focalização limitada não revela informação exclusiva do autor",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-e.test.js › MN-E03 Dívida de 900 capítulos reaparece mesmo sem termos em comum",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-e.test.js › MN-E04 Consultas com sinônimos recuperam fonte e nunca cruzam ramos ou donos indevidos",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-e.test.js › MN-E05 Esquecer pista não apaga evento e resumo conserva polaridade e fonte",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-e.test.js › MN-E06 Trocar somente testemunha altera decisão posterior com justificativa rastreável",
     "data": "2026-12-24"
    }
   ]
@@ -5292,8 +5317,8 @@
   ],
   "estados": [
    "concluida",
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5305,6 +5330,16 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-f.test.js › MN-F01 Planejador explica quando metas são incompatíveis sem inventar saída",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-f.test.js › MN-F02 Cada cena serve objetivo rastreável e horizonte distante aceita alternativas",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-f.test.js › MN-F03 Dois agentes com informação diferente escolhem planos explicáveis",
     "data": "2026-12-24"
    }
   ]
@@ -5325,8 +5360,8 @@
   ],
   "estados": [
    "pendente",
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5334,7 +5369,18 @@
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-g.test.js › MN-G02 A mesma perda afeta aliados e adversários de modos explicáveis",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-g.test.js › MN-G03 Traição altera escolhas posteriores e uma fala casual não a desfaz",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-H",
@@ -5353,7 +5399,7 @@
    "MN-H11"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5366,6 +5412,11 @@
    "concluida"
   ],
   "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-h.test.js › MN-H01 Negação, tentativa e sucesso produzem três leituras distintas",
+    "data": "2026-12-24"
+   },
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-h.test.js › MN-H11 Hifens, numerais, cabeçalhos e diálogos têm regra escrita; dois contadores independentes dão o mesmo número em 50 capítulos",
@@ -5539,16 +5590,32 @@
    "MN-N08"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-n.test.js › MN-N01 Admitir múltiplas causas e ausência de prova sem fabricar raiz única",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-n.test.js › MN-N02 Explicação retrospectiva usa valores da época, sem conhecimento adquirido depois",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-n.test.js › MN-N03 Consultar por evento ou pessoa com paginação e proteção contra ciclo, retornar caminhos até a fonte",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-O",
@@ -5566,8 +5633,8 @@
    "MN-O10"
   ],
   "estados": [
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5577,7 +5644,18 @@
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-o.test.js › MN-O01 Duas instâncias com mesma classe têm estados independentes e serializáveis",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-o.test.js › MN-O02 Mentira, negociação, recusa, espera e confronto explicam requisitos, ganho, risco e preço",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-P",
@@ -5621,13 +5699,19 @@
    "pendente",
    "pendente",
    "pendente",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-q.test.js › MN-Q04 Reativar luto por gatilho específico, testar decaimento no tempo ficcional e mascaramento social",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-R",
@@ -5775,12 +5859,17 @@
   ],
   "estados": [
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-m.test.js › MN-M02 Dois ramos com IDs locais iguais permanecem isolados, referência órfã recusada",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-e.test.js › MN-E04 Consultas com sinônimos recuperam fonte e nunca cruzam ramos ou donos indevidos",
     "data": "2026-12-24"
    }
   ]

@@ -164,6 +164,8 @@ const Q = Object.freeze({
   texto: 'SELECT chave FROM textos WHERE textos MATCH ? AND obra = ? AND ramo = ? ORDER BY rank',
   devidos: "SELECT id, vence, dados FROM agenda WHERE obra = ? AND ramo = ? AND estado = 'pendente' AND vence <= ? ORDER BY vence, id",
 });
+/** MN-N01 · tipos de vínculo causal. 'causa' é o genérico (formato antigo); os demais dizem o papel da causa. */
+export const TIPOS_VINCULO = Object.freeze(['causa', 'origem', 'gatilho', 'motivo', 'intencao', 'meio', 'obstaculo', 'resultado', 'efeito', 'habilitadora', 'inibidora', 'conjunta']);
 /** MN-M04 · termos de um evento para o índice: participante, testemunha, causa, fato (soube ou creu) e posse */
 export function termosDoEvento(e) { const t = new Set(); for (const p of e.participantes || []) t.add('ent:' + p.id); if (e.agente) t.add('ent:' + e.agente); for (const x of e.testemunhas || []) t.add('test:' + x);
   for (const c of e.causas || []) t.add('causa:' + (typeof c === 'string' ? c : c.id)); for (const f of e.efeitos || []) { if (['sabe', 'cre'].includes(f.tipo) && f.objeto) t.add('fato:' + f.objeto); if (f.tipo === 'dono' && f.sujeito) t.add('posse:' + f.sujeito); } return [...t]; }
@@ -184,6 +186,7 @@ function criarDiarioSqlite(db, vivo) {
       let pos = ult; const ins = db.prepare('INSERT INTO eventos VALUES (?, ?, ?, ?, ?, ?, ?)'); const ic = db.prepare('INSERT INTO causas VALUES (?, ?, ?, ?, ?)');
       const temTermos = !!db.prepare("SELECT 1 FROM sqlite_master WHERE name = 'termos'").get(); const it = temTermos ? db.prepare('INSERT OR IGNORE INTO termos VALUES (?, ?, ?, ?)') : null;
       for (const e of eventos) { pos++; ins.run(obra, r, pos, e.id, rev, e.instante?.cap ?? null, JSON.stringify(e)); if (it) for (const t of termosDoEvento(e)) it.run(obra, r, t, pos); } // posição no diário = ordem de confirmação (a seq do núcleo vai nos dados)
+      for (const e of eventos) for (const c of e.causas || []) { const t = typeof c === 'string' ? 'causa' : c.tipo || 'causa'; if (!TIPOS_VINCULO.includes(t)) throw Object.assign(new Error(`tipo de vínculo desconhecido: ${t} (em ${e.id})`), { codigo: 'VINCULO' }); } // MN-N01
       const visivel = (id) => linhagem(obra, r).some(({ ramo: x, ate }) => db.prepare('SELECT 1 FROM eventos WHERE obra = ? AND ramo = ? AND id = ? AND seq <= ?').get(obra, x, id, Number.isFinite(ate) ? ate : 9e15));
       for (const e of eventos) for (const c of e.causas || []) { const cid = typeof c === 'string' ? c : c.id; if (!visivel(cid)) throw Object.assign(new Error(`referência órfã recusada: causa ${cid} de ${e.id} não existe no ramo ${r}`), { codigo: 'ORFA' }); }
       for (const e of eventos) for (const c of e.causas || []) ic.run(obra, r, e.id, typeof c === 'string' ? c : c.id, typeof c === 'string' ? 'causa' : c.tipo || 'causa');
@@ -206,6 +209,27 @@ function criarDiarioSqlite(db, vivo) {
       return db.prepare(Q.texto).all(q, obra, r).map((l) => l.chave); },
     async agendar(obra, r, { id, vence, dados = {} }) { vivo(); db.prepare('INSERT INTO agenda VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (obra, ramo, id) DO NOTHING').run(obra, r, id, vence, 'pendente', JSON.stringify(dados)); },
     async devidos(obra, r, ate) { vivo(); return db.prepare(Q.devidos).all(obra, r, ate).map((l) => ({ id: l.id, vence: l.vence, ...JSON.parse(l.dados) })); },
+    /** MN-N03 · efeitos diretos de um evento (quem o tem como causa), visíveis no ramo */
+    async efeitosDe(obra, r, id) { vivo(); const out = []; for (const { ramo: x, ate } of linhagem(obra, r)) for (const l of db.prepare('SELECT c.efeito, c.tipo FROM causas c JOIN eventos e ON e.obra = c.obra AND e.ramo = c.ramo AND e.id = c.efeito WHERE c.obra = ? AND c.ramo = ? AND c.causa = ? AND e.seq <= ?').all(obra, x, id, Number.isFinite(ate) ? ate : 9e15)) out.push({ id: l.efeito, tipo: l.tipo }); return out; },
+    /**
+     * MN-N03 · consulta causal paginada por evento ou por pessoa. direcao: 'ancestrais' (causas até a fonte),
+     * 'descendentes' (efeitos) ou 'dependentes' (o que perde sustentação se o evento sumir = descendentes transitivos).
+     * Busca em largura com conjunto de visitados: ciclo não trava, é devolvido em `ciclos`. Cada nó traz o caminho até a
+     * origem da consulta e a distância. Ordem estável (distância, depois posição no diário).
+     */
+    async consultaCausal(obra, r, { evento = null, pessoa = null, direcao = 'ancestrais', maxProfundidade = 1000, pagina = 1, porPagina = 50 } = {}) { vivo();
+      const inicio = evento ? [evento] : (await api.porTermo(obra, r, 'ent:' + pessoa)).map((e) => e.id); const passo = direcao === 'ancestrais' ? (id) => api.causasDe(obra, r, id) : (id) => api.efeitosDe(obra, r, id);
+      const vistos = new Map(inicio.map((id) => [id, { id, distancia: 0, caminho: [id] }])); const ciclos = []; let fila = [...inicio];
+      for (let d = 1; fila.length && d <= maxProfundidade; d++) { const prox = []; for (const id of fila) for (const v of await passo(id)) { const ant = vistos.get(id);
+        if (vistos.has(v.id)) { if (ant.caminho.includes(v.id)) ciclos.push([...ant.caminho, v.id]); continue; } vistos.set(v.id, { id: v.id, distancia: d, vinculo: v.tipo, caminho: [...ant.caminho, v.id] }); prox.push(v.id); } fila = prox; }
+      const pos = new Map((await api.eventos(obra, r)).map((e) => [e.id, e.pos])); const nos = [...vistos.values()].filter((x) => x.distancia > 0).sort((a, b) => a.distancia - b.distancia || (pos.get(a.id) ?? 0) - (pos.get(b.id) ?? 0));
+      const total = nos.length; const ini = (pagina - 1) * porPagina;
+      return { origem: inicio, direcao, total, pagina, porPagina, nos: nos.slice(ini, ini + porPagina), proximaPagina: ini + porPagina < total ? pagina + 1 : null, ciclos, truncadoEmProfundidade: fila.length > 0 }; },
+    /** MN-N01 · ancestrais de um evento por vínculos tipados: todas as raízes (eventos sem causa registrada) e os caminhos; sem causa registrada não vira raiz inventada */
+    async origens(obra, r, id, { maxProfundidade = 64 } = {}) { vivo(); const caminhos = []; const raizes = new Map(); const visitados = new Set();
+      const andar = async (atual, caminho, prof) => { if (visitados.has(atual + '|' + caminho.length) || prof > maxProfundidade) return; visitados.add(atual + '|' + caminho.length); const cs = await api.causasDe(obra, r, atual);
+        if (!cs.length) { raizes.set(atual, { id: atual, semCausaRegistrada: true }); caminhos.push([...caminho, atual]); return; } for (const c of cs) await andar(c.id, [...caminho, atual + ' ←' + c.tipo], prof + 1); };
+      await andar(id, [], 0); return { evento: id, raizes: [...raizes.values()], caminhos, multiplas: raizes.size > 1 }; },
     planosDeConsulta() { vivo(); const ex = (sql, ps) => db.prepare('EXPLAIN QUERY PLAN ' + sql).all(...ps).map((l) => l.detail).join(' | ');
       return { porId: ex(Q.porId, ['o', 'r', 'x']), porTermo: ex(Q.porTermo, ['o', 'r', 't', 1]), porCapitulos: ex(Q.porCapitulos, ['o', 'r', 1, 2]), texto: ex(Q.texto, ['x', 'o', 'r']), devidos: ex(Q.devidos, ['o', 'r', 1]) }; },
   };

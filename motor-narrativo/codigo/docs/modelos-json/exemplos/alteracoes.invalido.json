@@ -1,0 +1,29 @@
+{
+ "formato": 1,
+ "pacote": {
+  "id": "mares-de-vidro",
+  "versao": "1.0.0"
+ },
+ "ramo": "x",
+ "alteracoes": [
+  {
+   "id": "alt-1",
+   "op": "remover",
+   "alvo": "marco:m-irmao",
+   "motivo": "sem autorização"
+  },
+  {
+   "id": "alt-2",
+   "op": "apagar",
+   "alvo": "personagem:L",
+   "motivo": "operação e alvo desconhecidos"
+  },
+  {
+   "id": "alt-3",
+   "op": "substituir",
+   "alvo": "marco:nao-existe",
+   "valor": {},
+   "motivo": "alvo inexistente"
+  }
+ ]
+}

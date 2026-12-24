@@ -1,0 +1,26 @@
+{
+ "formato": 1,
+ "pacote": {
+  "id": "mares-de-vidro",
+  "versao": "1.0.0"
+ },
+ "ramo": "sem-divida",
+ "alteracoes": [
+  {
+   "id": "alt-1",
+   "op": "remover",
+   "alvo": "marco:m-divida",
+   "motivo": "neste ramo Nádia já quitou o barco"
+  },
+  {
+   "id": "alt-2",
+   "op": "substituir",
+   "alvo": "marco:m-irmao",
+   "valor": {
+    "descricao": "Lara descobre que o irmão está vivo e preso em outra ilha"
+   },
+   "autorizada": true,
+   "motivo": "marco obrigatório alterado com autorização do autor"
+  }
+ ]
+}

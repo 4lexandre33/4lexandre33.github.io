@@ -1,0 +1,32 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "motor-narrativo/premissa/1",
+ "title": "Premissa (camada de composição, P13-C)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "nome"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9-]+$"
+  },
+  "nome": {
+   "type": "string"
+  },
+  "descricao": {
+   "type": "string"
+  },
+  "metaDoProtagonista": {
+   "type": "string"
+  },
+  "metaDoAntagonista": {
+   "type": "string"
+  },
+  "tema": {
+   "type": "string"
+  }
+ }
+}

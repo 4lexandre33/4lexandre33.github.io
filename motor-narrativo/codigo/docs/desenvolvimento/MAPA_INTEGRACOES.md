@@ -27,6 +27,7 @@ Quem importa quem (gerado do código).
 | benchmark-agencia.js | dados/validacao-humana.js | index.js |
 | benchmark-literario.js | qualidade.js, calibracao-humana.js | index.js |
 | biblioteca.js | — | casar.js, classes.js, index.js |
+| busca-hibrida.js | — | index.js |
 | calibracao-humana.js | — | benchmark-literario.js, index.js |
 | camadas-canone.js | memoria.js | index.js |
 | camadas-dados.js | — | camadas-tabelas-lexico.js, camadas-tabelas.js, camadas.js, escritor-tabelas.js, escritor.js, estrutura.js, sentido.js |
@@ -49,6 +50,7 @@ Quem importa quem (gerado do código).
 | composicao-dados.js | dados/camadas-composicao.js, composicao.js, dados/pacotes.js | index.js |
 | composicao.js | pacotes.js, dimensoes.js | composicao-dados.js, index.js |
 | conceitos-novos.js | pacotes.js | index.js |
+| confianca-gradual.js | — | index.js |
 | confirmacao.js | — | index.js |
 | conjugar.js | — | camadas-tabelas-lexico.js, camadas-tabelas.js, camadas.js, casar.js, classes.js, eventos.js, lexico-grande.js |
 | consolidacao.js | — | index.js, obra-base.js, obra.js |
@@ -71,6 +73,8 @@ Quem importa quem (gerado do código).
 | dados/valencias-2.js | — | dados/valencias.js |
 | dados/valencias.js | dados/valencias-2.js | valencia.js |
 | dados/validacao-humana.js | — | benchmark-agencia.js, index.js, pontuacao.js |
+| decisao-acessivel.js | — | index.js |
+| deliberacao-bdi.js | — | index.js |
 | deliberador.js | criterios.js | agentes-base.js, agentes.js, diretor.js, index.js |
 | detectores/index.js | detectores/re.js, detectores/registro.js, detectores/lexico.js | index.js, index.js |
 | dialogo.js | atos-fala.js, prosa.js, agentes.js, serializacao.js | atributos.js, estaticos.js, index.js, obra-base.js, obra.js, reparo.js |
@@ -80,7 +84,8 @@ Quem importa quem (gerado do código).
 | discurso.js | morfologia.js, serializacao.js | criticas.js, estaticos.js, index.js, obra-base.js, obra.js |
 | diversidade-niveis.js | — | index.js |
 | dramaturgia.js | — | index.js, viradas-obra.js |
-| emocoes-multitemporais.js | — | index.js |
+| emocao-avaliada.js | emocoes-multitemporais.js | index.js |
+| emocoes-multitemporais.js | — | emocao-avaliada.js, index.js, vida-emocional.js |
 | emocoes.js | — | index.js, index.js |
 | enredo-generico.js | nucleo.js, cenas.js, prosa.js, serializacao.js, memoria.js | obra-base.js, obra.js |
 | enredo.js | piloto.js, objetivos.js, serializacao.js, serializacao.js | estaticos.js, index.js, obra-base.js, obra-base.js, obra.js, obra.js |
@@ -94,6 +99,7 @@ Quem importa quem (gerado do código).
 | estrutura.js | camadas-dados.js | index.js, index.js |
 | eventos.js | conjugar.js, preprocessar.js, re.js, lexico-grande.js | index.js |
 | fabula-discurso.js | — | index.js |
+| ficha-personagem.js | — | index.js |
 | ficha.js | dados/atributos.js, diretor.js | index.js |
 | fidelidade.js | — | index.js |
 | final-autoral.js | — | index.js |
@@ -104,7 +110,7 @@ Quem importa quem (gerado do código).
 | frio.js | — | index.js, obra-base.js, obra.js |
 | gramatica.js | morfologia.js, acoes.js | index.js |
 | htn-niveis.js | — | index.js |
-| index.js | intencoes.js, emocoes.js, schema.js, segmentar.js, preprocessar.js, personagens.js, casar.js, entidades.js, classes.js, catalogo.js, biblioteca.js, re.js, sugestoes.js, taxonomia3.js, eventos.js, lexico-grande.js, registro.js, detectores/index.js, schema.js, camadas.js, sentido.js, escritor.js, estrutura.js, continuidade.js, correferencia.js, correferencia.js, obra.js, piloto.js, universos.js, continuidade.js, estrutura.js, camadas.js, segmentar.js, registro.js, detectores/index.js, lexico.js, preprocessar.js, qualidade.js, analiseobra.js, intencoes.js, emocoes.js, afeto.js, motivos.js, perfis-piloto.js, obstaculos.js, analiseobra.js, catalogos/index.js, saga.js, mundo.js, seres.js, leitorseres.js, tempo.js, seres.js, mundo.js, arcos.js, objetivos.js, enredo.js, obra.js, rede.js, combinacoes.js, metas.js, nucleo.js, acoes.js, memoria.js, inferencia.js, memoria.js, agentes.js, atributos.js, dados/atributos.js, acordos.js, mente-motivacional.js, diretor.js, intencao-autoral.js, ficha.js, deliberador.js, criterios.js, fontes.js, porques.js, narrativa.js, causal.js, consolidacao.js, memoria-leitor.js, coletivos.js, coletivos.js, replanejamento.js, teoria-mente.js, emocoes-multitemporais.js, fora-de-cena.js, fabula-discurso.js, cenas.js, ipocl.js, htn-niveis.js, frames.js, psicologia.js, recuperacao-hibrida.js, morfologia.js, sintaxe.js, discurso.js, dialogo.js, semantica.js, focalizacao.js, criticas.js, pontuacao.js, revisao.js, dados/calibracao.js, dados/calibracao.js, dados/validacao-humana.js, avaliacao-humana.js, pacotes.js, dados/pacotes.js, multiverso.js, aprendizado.js, criatividade.js, limites.js, observabilidade.js, matematica.js, nucleo.js, armazenamento.js, serializacao.js, obra.js, frio.js, contratos.js, memoria-contratos.js, planejador.js, espaco-tempo.js, correspondencia.js, retorica.js, lotes.js, arcos-narrativos.js, dimensoes.js, leitor-informacional.js, perguntas-narrativas.js, temas.js, paralelos.js, pragmatica.js, preparacoes-memoria.js, pontuacao.js, orcamentos.js, atos-fala.js, operadores-criativos.js, composicao.js, composicao-dados.js, gramatica.js, valencia.js, kb-conceitos.js, catalogos/bibliotecas.js, pontuacao.js, reparo.js, conceitos-novos.js, aprendizado.js, multiverso.js, subtexto.js, canone.js, escala-semantica.js, dramaturgia.js, centering.js, arvore.js, sentidos.js, ngramas-kn.js, pcfg.js, perfis-estilo.js, calibracao-humana.js, perfil-linguistico.js, anotacao.js, viradas-obra.js, benchmark-agencia.js, benchmark-literario.js, fidelidade.js, verificadores.js, revisao-discursiva.js, confirmacao.js, diversidade-niveis.js, ablacao.js, tipos.js, contratos-mn.js, contagem.js, lote-duravel.js, autoridade.js, epistemico.js, temporal.js, diferidos.js, indice-frio.js, memoria-niveis.js, pacote-v2.js, camadas-canone.js, final-autoral.js | — |
+| index.js | intencoes.js, emocoes.js, schema.js, segmentar.js, preprocessar.js, personagens.js, casar.js, entidades.js, classes.js, catalogo.js, biblioteca.js, re.js, sugestoes.js, taxonomia3.js, eventos.js, lexico-grande.js, registro.js, detectores/index.js, schema.js, camadas.js, sentido.js, escritor.js, estrutura.js, continuidade.js, correferencia.js, correferencia.js, obra.js, piloto.js, universos.js, continuidade.js, estrutura.js, camadas.js, segmentar.js, registro.js, detectores/index.js, lexico.js, preprocessar.js, qualidade.js, analiseobra.js, intencoes.js, emocoes.js, afeto.js, motivos.js, perfis-piloto.js, obstaculos.js, analiseobra.js, catalogos/index.js, saga.js, mundo.js, seres.js, leitorseres.js, tempo.js, seres.js, mundo.js, arcos.js, objetivos.js, enredo.js, obra.js, rede.js, combinacoes.js, metas.js, nucleo.js, acoes.js, memoria.js, inferencia.js, memoria.js, agentes.js, atributos.js, dados/atributos.js, acordos.js, mente-motivacional.js, diretor.js, intencao-autoral.js, ficha.js, deliberador.js, criterios.js, fontes.js, porques.js, narrativa.js, causal.js, consolidacao.js, memoria-leitor.js, coletivos.js, coletivos.js, replanejamento.js, teoria-mente.js, emocoes-multitemporais.js, fora-de-cena.js, fabula-discurso.js, cenas.js, ipocl.js, htn-niveis.js, frames.js, psicologia.js, recuperacao-hibrida.js, morfologia.js, sintaxe.js, discurso.js, dialogo.js, semantica.js, focalizacao.js, criticas.js, pontuacao.js, revisao.js, dados/calibracao.js, dados/calibracao.js, dados/validacao-humana.js, avaliacao-humana.js, pacotes.js, dados/pacotes.js, multiverso.js, aprendizado.js, criatividade.js, limites.js, observabilidade.js, matematica.js, nucleo.js, armazenamento.js, serializacao.js, obra.js, frio.js, contratos.js, memoria-contratos.js, planejador.js, espaco-tempo.js, correspondencia.js, retorica.js, lotes.js, arcos-narrativos.js, dimensoes.js, leitor-informacional.js, perguntas-narrativas.js, temas.js, paralelos.js, pragmatica.js, preparacoes-memoria.js, pontuacao.js, orcamentos.js, atos-fala.js, operadores-criativos.js, composicao.js, composicao-dados.js, gramatica.js, valencia.js, kb-conceitos.js, catalogos/bibliotecas.js, pontuacao.js, reparo.js, conceitos-novos.js, aprendizado.js, multiverso.js, subtexto.js, canone.js, escala-semantica.js, dramaturgia.js, centering.js, arvore.js, sentidos.js, ngramas-kn.js, pcfg.js, perfis-estilo.js, calibracao-humana.js, perfil-linguistico.js, anotacao.js, viradas-obra.js, benchmark-agencia.js, benchmark-literario.js, fidelidade.js, verificadores.js, revisao-discursiva.js, confirmacao.js, diversidade-niveis.js, ablacao.js, tipos.js, contratos-mn.js, contagem.js, lote-duravel.js, autoridade.js, epistemico.js, temporal.js, diferidos.js, indice-frio.js, memoria-niveis.js, pacote-v2.js, camadas-canone.js, final-autoral.js, recuperacao-cena.js, perspectivas.js, busca-hibrida.js, resumos-reversiveis.js, decisao-acessivel.js, plano-hierarquico.js, ficha-personagem.js, deliberacao-bdi.js, emocao-avaliada.js, vida-emocional.js, confianca-gradual.js, proposicoes.js | — |
 | indice-frio.js | serializacao.js | index.js |
 | inferencia.js | — | index.js |
 | intencao-autoral.js | — | index.js, obra-base.js, obra.js |
@@ -162,23 +168,28 @@ Quem importa quem (gerado do código).
 | perfis-piloto.js | dados/pacotes.js | index.js |
 | perguntas-narrativas.js | serializacao.js | index.js, obra-base.js, obra.js |
 | personagens.js | lexico.js, preprocessar.js, catalogo.js | index.js |
+| perspectivas.js | — | index.js |
 | piloto.js | — | enredo.js, index.js, obra-base.js, obra.js |
 | planejador.js | acoes.js | index.js |
+| plano-hierarquico.js | — | index.js |
 | pontuacao.js | dados/validacao-humana.js, qualidade.js, criticas.js, semantica.js | index.js, index.js, index.js, obra-base.js, obra.js, revisao.js |
 | porques.js | causal.js, serializacao.js | agentes-base.js, agentes.js, index.js, obra-base.js, obra.js |
 | pragmatica.js | — | index.js, obra-base.js, obra.js |
 | preparacoes-memoria.js | serializacao.js | index.js, obra-base.js, obra.js |
 | preprocessar.js | lexico.js | camadas-tabelas-lexico.js, camadas-tabelas.js, camadas.js, classes.js, eventos.js, index.js, index.js, personagens.js |
+| proposicoes.js | — | index.js |
 | prosa-tabelas.js | serializacao.js, sintaxe.js, morfologia.js, seres.js | prosa.js, prosa.js |
 | prosa.js | serializacao.js, sintaxe.js, morfologia.js, seres.js, prosa-tabelas.js, prosa-tabelas.js | criticos.js, dialogo.js, enredo-generico.js, estaticos.js, leitorseres.js, multiverso.js, obra-base.js, obra-base.js, obra.js, obra.js |
 | psicologia.js | — | agentes-base.js, agentes.js, atributos.js, index.js |
 | qualidade.js | criticos.js | analiseobra.js, benchmark-literario.js, criticas.js, index.js, intencoes.js, pontuacao.js |
 | re.js | — | camadas-tabelas-lexico.js, camadas-tabelas.js, camadas.js, eventos.js, index.js, lexico.js, segmentar.js |
+| recuperacao-cena.js | — | index.js |
 | recuperacao-hibrida.js | lexico-grande.js | index.js |
 | rede.js | serializacao.js | estaticos.js, index.js, obra-base.js, obra.js |
 | registro.js | — | index.js, index.js |
 | reparo.js | dialogo.js, atos-fala.js | index.js |
 | replanejamento.js | — | index.js |
+| resumos-reversiveis.js | — | index.js |
 | retorica.js | serializacao.js | index.js, obra-base.js, obra.js |
 | revisao-discursiva.js | centering.js | index.js |
 | revisao.js | criticas.js, pontuacao.js, correspondencia.js | index.js, obra-base.js, obra.js |
@@ -202,4 +213,5 @@ Quem importa quem (gerado do código).
 | universos.js | dados/pacotes.js, pacotes.js | index.js, obra-base.js, obra.js |
 | valencia.js | sintaxe.js, dados/valencias.js | index.js |
 | verificadores.js | morfologia.js, arvore.js | index.js |
+| vida-emocional.js | emocoes-multitemporais.js | index.js |
 | viradas-obra.js | dramaturgia.js | index.js |

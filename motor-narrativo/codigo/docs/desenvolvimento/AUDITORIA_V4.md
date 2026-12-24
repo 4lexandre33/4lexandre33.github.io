@@ -6,18 +6,18 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
-| Módulos JavaScript | — | 199 |
-| Linhas dos módulos | 16.650 | 30.433 |
+| Módulos JavaScript | — | 211 |
+| Linhas dos módulos | 16.650 | 30.868 |
 | Tamanho de obra.js | 175 KB | 7.5 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 102 |
 
-Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): ablacao.js, analiseobra.js, armazenamento.js, arvore.js, autoridade.js, avaliacao-humana.js, benchmark-agencia.js, benchmark-literario.js, biblioteca.js, calibracao-humana.js, camadas-canone.js, camadas-tabelas-lexico.js, camadas-tabelas.js, camadas.js, canone.js, casar.js, catalogo.js, catalogos/bibliotecas.js, centering.js, classes.js, combinacoes.js, composicao-dados.js, composicao.js, conceitos-novos.js, confirmacao.js, conjugar.js, contagem.js, continuidade.js, contratos-mn.js, contratos.js, correferencia.js, dados/calibracao-humana.js, dados/camadas-composicao.js, dados/valencias-2.js, dados/valencias.js, detectores/index.js, diferidos.js, diversidade-niveis.js, dramaturgia.js, emocoes-multitemporais.js, emocoes.js, entidades.js, epistemico.js, escala-semantica.js, estrutura.js, eventos.js, fabula-discurso.js, ficha.js, fidelidade.js, final-autoral.js, fora-de-cena.js, frames.js, gramatica.js, htn-niveis.js, index.js, indice-frio.js, inferencia.js, intencoes.js, ipocl.js, kb-conceitos.js, leitorseres.js, lexico-grande.js, lexico.js, lote-duravel.js, lotes.js, memoria-contratos.js, memoria-leitor.js, memoria-niveis.js, mente-motivacional.js, ngramas-kn.js, observabilidade.js, operadores-criativos.js, pacote-v2.js, pcfg.js, perfil-linguistico.js, perfis-estilo.js, perfis-piloto.js, personagens.js, planejador.js, preprocessar.js, re.js, recuperacao-hibrida.js, registro.js, reparo.js, replanejamento.js, revisao-discursiva.js, segmentar.js, sentido.js, sentidos.js, subtexto.js, sugestoes.js, taxonomia3.js, temporal.js, tipos.js, valencia.js, verificadores.js, viradas-obra.js.
+Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): ablacao.js, analiseobra.js, armazenamento.js, arvore.js, autoridade.js, avaliacao-humana.js, benchmark-agencia.js, benchmark-literario.js, biblioteca.js, busca-hibrida.js, calibracao-humana.js, camadas-canone.js, camadas-tabelas-lexico.js, camadas-tabelas.js, camadas.js, canone.js, casar.js, catalogo.js, catalogos/bibliotecas.js, centering.js, classes.js, combinacoes.js, composicao-dados.js, composicao.js, conceitos-novos.js, confianca-gradual.js, confirmacao.js, conjugar.js, contagem.js, continuidade.js, contratos-mn.js, contratos.js, correferencia.js, dados/calibracao-humana.js, dados/camadas-composicao.js, dados/valencias-2.js, dados/valencias.js, decisao-acessivel.js, deliberacao-bdi.js, detectores/index.js, diferidos.js, diversidade-niveis.js, dramaturgia.js, emocao-avaliada.js, emocoes-multitemporais.js, emocoes.js, entidades.js, epistemico.js, escala-semantica.js, estrutura.js, eventos.js, fabula-discurso.js, ficha-personagem.js, ficha.js, fidelidade.js, final-autoral.js, fora-de-cena.js, frames.js, gramatica.js, htn-niveis.js, index.js, indice-frio.js, inferencia.js, intencoes.js, ipocl.js, kb-conceitos.js, leitorseres.js, lexico-grande.js, lexico.js, lote-duravel.js, lotes.js, memoria-contratos.js, memoria-leitor.js, memoria-niveis.js, mente-motivacional.js, ngramas-kn.js, observabilidade.js, operadores-criativos.js, pacote-v2.js, pcfg.js, perfil-linguistico.js, perfis-estilo.js, perfis-piloto.js, personagens.js, perspectivas.js, planejador.js, plano-hierarquico.js, preprocessar.js, proposicoes.js, re.js, recuperacao-cena.js, recuperacao-hibrida.js, registro.js, reparo.js, replanejamento.js, resumos-reversiveis.js, revisao-discursiva.js, segmentar.js, sentido.js, sentidos.js, subtexto.js, sugestoes.js, taxonomia3.js, temporal.js, tipos.js, valencia.js, verificadores.js, vida-emocional.js, viradas-obra.js.
 
 ## Módulos
 
 | Módulo | Linhas | KB | Exportações | Importado por | Na geração | Responsabilidade declarada |
 |---|---:|---:|---:|---:|---|---|
-| index.js | 878 | 55.5 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
+| index.js | 890 | 56.6 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
 | camadas.js | 814 | 47.7 | 1 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
 | camadas-tabelas.js | 786 | 48.2 | 10 | 2 | não | Motor narrativo — v5.47 · P15-A-01: camadas-tabelas.js — declarações de camadas.js que não dependem do resto do módulo |
 | escritor.js | 782 | 49.8 | 17 | 4 | sim | Escritor determinístico: da ficha à história. |
@@ -29,7 +29,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | biblioteca.js | 475 | 32.9 | 2 | 3 | não | L1–L9 · Biblioteca de palavras por função e subtipo. |
 | narrativa.js | 474 | 45.5 | 12 | 5 | sim | Fase 5 · inteligência narrativa (seções 27, 29, 32–35 e 57 da especificação v4). |
 | camadas-dados.js | 436 | 38.6 | 30 | 7 | sim | Norma C · tabelas das 5 camadas da narrativa. |
-| nucleo.js | 391 | 47.2 | 2 | 10 | sim | Fase 2 da especificação v4 · núcleo semântico. |
+| nucleo.js | 391 | 47.5 | 2 | 10 | sim | Fase 2 da especificação v4 · núcleo semântico. |
 | enredo.js | 379 | 38.1 | 2 | 6 | sim | Motor narrativo — v1.8 · Enredo por objetivos (esqueleto do piloto; termos canônicos em piloto.js). |
 | obra-base.js | 358 | 36.1 | 2 | 14 | sim | Motor narrativo — v5.47 · P15-A-01: a base de obra.js (tabelas, moldes e auxiliares do nível do módulo), separada |
 | agentes-fabrica-funcoes-01.js | 347 | 43.9 | 2 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: agentes-fabrica-funcoes-01 — parte de criarAgentes (agentes.js), movida para um módulo próprio. |
@@ -49,6 +49,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | obra-capitulo-05.js | 259 | 49.7 | 3 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: obra-capitulo-05 — parte de gerarObra (obra.js), movida para um módulo próprio. |
 | agentes-fabrica-funcoes-02.js | 255 | 33.9 | 2 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: agentes-fabrica-funcoes-02 — parte de criarAgentes (agentes.js), movida para um módulo próprio. |
 | seres.js | 253 | 23.2 | 23 | 9 | sim | Motor narrativo — v2.2 · Seres e coisas: atributos, comportamentos, herança e polimorfismo (Parte 26). |
+| armazenamento.js | 238 | 30.5 | 7 | 1 | não | Motor narrativo — v4.2 · Armazenamento hierárquico (P02-A/P02-B, seção 24). |
 | saga.js | 238 | 21.5 | 1 | 4 | sim | Saga — motivos decidem o enredo em obras longas (Parte 24, faixas 174–176). |
 | detectores/index.js | 235 | 11.8 | 9 | 2 | não | T8–T15 · Os 8 detectores, um por função do narrador. |
 | dimensoes.js | 234 | 25.1 | 12 | 4 | sim | De onde cada dimensão é calculada (documentação e teste leem daqui). |
@@ -62,7 +63,6 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | aprendizado.js | 216 | 18.1 | 19 | 4 | sim | Motor narrativo — v4.0 · Aprendizado por feedback (Fase 8, seção 52). |
 | criticas.js | 216 | 29.3 | 7 | 6 | sim | Fase 7 · os 24 críticos especializados (seção 48) e a separação entre restrição obrigatória e preferência (seção 49). |
 | agentes-fabrica-01.js | 215 | 17.7 | 20 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: agentes-fabrica-01 — parte de criarAgentes (agentes.js), movida para um módulo próprio. |
-| armazenamento.js | 214 | 26.7 | 6 | 1 | não | Motor narrativo — v4.2 · Armazenamento hierárquico (P02-A/P02-B, seção 24). |
 | discurso.js | 212 | 19 | 11 | 5 | sim | Fase 6 · planejador de discurso e correferência (seções 37 e 40). |
 | multiverso.js | 207 | 17.5 | 10 | 5 | sim | Motor narrativo — v4.0 · Multiverso e fidelidade canônica (Fase 8, seções 62 e 63). |
 | obra-preparo-02.js | 207 | 39.5 | 5 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: obra-preparo-02 — parte de gerarObra (obra.js), movida para um módulo próprio. |
@@ -143,7 +143,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | conceitos-novos.js | 78 | 5.3 | 4 | 1 | não | Motor narrativo — v5.35 · P12-C-01: conceito novo integrado à ontologia e à memória. |
 | composicao.js | 76 | 6.4 | 4 | 2 | não | Motor narrativo — v5.30 · P13-B-01: composição declarativa de universo + gênero + premissa + sistema (+ estilo). |
 | dados/atributos.js | 75 | 8.6 | 2 | 3 | sim | Registro de atributos do agente (seção 152, P18-I-01) — DADOS. |
-| emocoes-multitemporais.js | 72 | 6.7 | 3 | 1 | não | Motor narrativo — v4.41 · P05-D: emoções em quatro escalas de tempo, avaliação OCC e regulação (seção 49). |
+| emocoes-multitemporais.js | 72 | 6.7 | 3 | 3 | não | Motor narrativo — v4.41 · P05-D: emoções em quatro escalas de tempo, avaliação OCC e regulação (seção 49). |
 | operadores-criativos.js | 72 | 9.3 | 3 | 1 | não | Motor narrativo — v5.30 · P12-B-01: os 15 operadores criativos da seção 105, sobre estruturas semânticas. |
 | lote-duravel.js | 70 | 7.9 | 2 | 1 | não | Motor narrativo — MN-M03: lote durável. Arquivos externos são gravados com nome versionado (nunca por cima da versão |
 | intencoes.js | 67 | 4.5 | 1 | 2 | não | Motor narrativo — v1.8 · Leitor de intenções (objetivos em qualquer texto). |
@@ -165,6 +165,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | ipocl.js | 56 | 4.3 | 4 | 1 | não | Motor narrativo — v4.40 · P06-B: intenção do autor × intenção do personagem (princípios do IPOCL, Riedl & Young). |
 | intencao-autoral.js | 54 | 4.5 | 2 | 3 | sim | Intenção autoral × motivação do personagem (seção 150, P18-G-03): o narrador não força ação sem motivo suficiente. |
 | calibracao-humana.js | 53 | 5 | 3 | 2 | não | Motor narrativo — v5.43 · P11-F-01: calibração com textos reais, não só com estragos. |
+| deliberacao-bdi.js | 53 | 5.9 | 4 | 1 | não | Motor narrativo — MN-O02: deliberação por crenças, desejos e intenções com utilidade, só entre alternativas factíveis. |
 | fidelidade.js | 53 | 5.3 | 2 | 1 | não | Motor narrativo — v5.45 · P18-J-04: verificação de fidelidade da pós-edição por IA. |
 | kb-conceitos.js | 53 | 4.1 | 3 | 1 | não | Motor narrativo — v5.32 · KB-C-01: relações conceituais (lexico/relacoes.txt) integradas à recuperação e à |
 | preparacoes-memoria.js | 52 | 3.1 | 3 | 3 | sim | Preparações na memória persistente (seção 70 · P07-F-01). |
@@ -190,17 +191,28 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | estaticos.js | 38 | 1.9 | 1 | 2 | sim | Motor narrativo — v4.3 · Dados do motor (tabelas, catálogos, léxicos) que o estado de uma obra referencia por identidade. |
 | sentidos.js | 38 | 3.3 | 2 | 1 | não | Motor narrativo — v5.42 · P09-C-02: desambiguação de sentidos com identificadores. |
 | benchmark-agencia.js | 37 | 3 | 1 | 1 | não | Motor narrativo — v5.45 · P18-J-03: benchmark de agência. |
+| plano-hierarquico.js | 37 | 3.9 | 1 | 1 | não | Motor narrativo — MN-F02: plano hierárquico obra → volume → arco → capítulo → cena, com horizonte móvel. |
 | ablacao.js | 36 | 3 | 3 | 1 | não | Motor narrativo — v5.47 · P17-A-01: ablação de cada subsistema. |
+| decisao-acessivel.js | 36 | 4.1 | 4 | 1 | não | Motor narrativo — MN-E06: escolha, fala e lembrança condicionadas ao que o personagem pode acessar. |
 | indice-frio.js | 36 | 3.5 | 3 | 1 | não | Motor narrativo — MN-B07: índice secundário do arquivo frio. Cada evento arquivado vai para o frio (coleção `evf`) e |
+| proposicoes.js | 36 | 4.2 | 3 | 1 | não | Motor narrativo — MN-H01: compila um evento confirmado em proposições com polaridade, modalidade, tempo e foco, e |
+| ficha-personagem.js | 35 | 3.5 | 4 | 1 | não | Motor narrativo — MN-O01: ficha formal do personagem (seção 9 do prompt). Vinte e cinco campos, com tipo e faixa; |
 | final-autoral.js | 35 | 3.6 | 1 | 1 | não | Motor narrativo — MN-F01: final autoral em condições de mundo (complementa intencao-autoral.js, P18-G-03). O autor diz o final desejado (condições que devem |
 | piloto.js | 35 | 3.4 | 7 | 4 | sim | Motor narrativo — v4.46 · P13-A-02: o esqueleto do piloto, isolado do núcleo. |
+| vida-emocional.js | 35 | 2.7 | 1 | 1 | não | Motor narrativo — MN-Q04: reação, emoção, humor, estado persistente e traço duradouro num só personagem. |
+| perspectivas.js | 34 | 2.6 | 2 | 1 | não | Motor narrativo — MN-E02: cinco visões separadas do mesmo fato. |
 | benchmark-literario.js | 33 | 2.6 | 3 | 1 | não | Motor narrativo — v5.45 · P16-H-01: benchmark literário com prosa humana de referência. |
 | memoria-niveis.js | 32 | 2.6 | 2 | 1 | não | Motor narrativo — MN-M05: memória em quatro níveis. Trabalho (a cena: o que está sendo usado agora), ativa (cache |
+| emocao-avaliada.js | 31 | 2.5 | 1 | 1 | não | Motor narrativo — MN-G02: emoção calculada por expectativa, valor, controle e responsabilidade, para cada um que |
+| resumos-reversiveis.js | 30 | 2.5 | 2 | 1 | não | Motor narrativo — MN-E05: resumo reversível e esquecimento sem perda. |
 | universos.js | 29 | 1.8 | 2 | 3 | sim | Motor narrativo — v1.6 · Bancos por universo (dados). |
 | diferidos.js | 28 | 2.6 | 2 | 1 | não | Motor narrativo — MN-D06: efeitos diferidos. Uma consequência é agendada com causa (evento que a gera), prazo (dia do |
+| recuperacao-cena.js | 27 | 2.2 | 0 | 1 | não | Motor narrativo — MN-E03: recuperação para a cena em duas fases. Primeiro, as obrigações e fatos obrigatórios por |
 | confirmacao.js | 26 | 2.3 | 1 | 1 | não | Motor narrativo — v5.46 · P11-E: revisão transacional (confirmar depois de validar). |
+| confianca-gradual.js | 24 | 2.9 | 1 | 1 | não | Motor narrativo — MN-G03: confiança persistente com reconciliação gradual. |
 | matematica.js | 23 | 2.2 | 7 | 6 | sim | Motor narrativo — v4.1 · utilidades numéricas seguras (P15-B, seção 121). |
 | escala-semantica.js | 22 | 1.9 | 2 | 1 | não | Motor narrativo — v5.39 · P16-E-01: escala em modo semântico. |
+| busca-hibrida.js | 21 | 2.5 | 0 | 1 | não | Motor narrativo — MN-E04: busca híbrida no diário com filtro de acesso. Junta quatro caminhos — texto (FTS5 com |
 | obra-capitulo-funcoes-01.js | 21 | 2.3 | 3 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: obra-capitulo-funcoes-01 — parte de gerarObra (obra.js), movida para um módulo próprio. |
 | valencia.js | 20 | 1.6 | 3 | 1 | não | v5.31 · KB-B-01: valência e frames verbais. Junta a regência escrita à mão em `sintaxe.VALENCIA` (que manda quando |
 | epistemico.js | 19 | 1.4 | 3 | 1 | não | Motor narrativo — MN-D02: estatuto epistêmico de uma proposição. Fato é o que o mundo registra como verdade |
@@ -376,15 +388,15 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | MN-D08 | Unificar execução do piloto e do genérico mantendo planejadores distintos | undefined | concluida |
 | MN-D09 | Validar cânone no registro confirmado e calcular impacto de retcon | undefined | pendente |
 | MN-E01 | Registrar testemunhas, canal, fonte, confiança e tempo de aquisição | undefined | concluida |
-| MN-E02 | Separar visão de mundo, personagem, narrador, leitor e autor | undefined | pendente |
-| MN-E03 | Reservar fatos obrigatórios antes de ranquear lembranças | undefined | pendente |
-| MN-E04 | Integrar busca lexical, por papel, entidade e causalidade com filtro de acesso | undefined | pendente |
-| MN-E05 | Consolidar resumos reversíveis e distinguir esquecimento de perda | undefined | pendente |
-| MN-E06 | Condicionar escolha, fala e lembrança ao conjunto acessível | undefined | pendente |
+| MN-E02 | Separar visão de mundo, personagem, narrador, leitor e autor | undefined | concluida |
+| MN-E03 | Reservar fatos obrigatórios antes de ranquear lembranças | undefined | concluida |
+| MN-E04 | Integrar busca lexical, por papel, entidade e causalidade com filtro de acesso | undefined | concluida |
+| MN-E05 | Consolidar resumos reversíveis e distinguir esquecimento de perda | undefined | concluida |
+| MN-E06 | Condicionar escolha, fala e lembrança ao conjunto acessível | undefined | concluida |
 | MN-E07 | Separar lembrança da vida anterior de previsão sobre o ramo | undefined | pendente |
 | MN-F01 | Representar final desejado, condições de derrota e limites autorais | undefined | concluida |
-| MN-F02 | Planejar obra, volume, arco, capítulo, cena e mudança dramática | undefined | pendente |
-| MN-F03 | Gerar alternativas por objetivo, intenção, crença e custo do agente | undefined | pendente |
+| MN-F02 | Planejar obra, volume, arco, capítulo, cena e mudança dramática | undefined | concluida |
+| MN-F03 | Gerar alternativas por objetivo, intenção, crença e custo do agente | undefined | concluida |
 | MN-F04 | Resolver planos concorrentes, conflitos e efeitos fora de cena | undefined | pendente |
 | MN-F05 | Planejar encadeamento causal e detectar ameaças a pré-condições | undefined | pendente |
 | MN-F06 | Replanejar localmente com limite de busca e saída de impasse | undefined | pendente |
@@ -392,14 +404,14 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | MN-F08 | Controlar subtramas, elencos, reencontros e sincronização temporal | undefined | pendente |
 | MN-F09 | Encerrar volumes e obra com auditoria das perguntas abertas | undefined | pendente |
 | MN-G01 | Planejar curvas por gênero, arco e cena com recuperação | undefined | pendente |
-| MN-G02 | Calcular emoção por expectativa, valor, controle e responsabilidade | undefined | pendente |
-| MN-G03 | Persistir humor, luto, trauma, confiança e reconciliação gradual | undefined | pendente |
+| MN-G02 | Calcular emoção por expectativa, valor, controle e responsabilidade | undefined | concluida |
+| MN-G03 | Persistir humor, luto, trauma, confiança e reconciliação gradual | undefined | concluida |
 | MN-G04 | Controlar suspense, curiosidade, surpresa e ironia dramática | undefined | pendente |
 | MN-G05 | Rastrear preparação, pista, promessa, prazo e pagamento | undefined | pendente |
 | MN-G06 | Pontuar cenas por risco, custo, informação e consequência | undefined | pendente |
 | MN-G07 | Detectar repetição de situação, estratégia e desfecho por janela | undefined | pendente |
 | MN-G08 | Retroalimentar direção com medidas observadas e limite de correção | undefined | pendente |
-| MN-H01 | Compilar evento em proposições com polaridade, modalidade, tempo e foco | undefined | pendente |
+| MN-H01 | Compilar evento em proposições com polaridade, modalidade, tempo e foco | undefined | concluida |
 | MN-H02 | Vincular cada frase a fato, fala, interioridade ou descrição autorizada | undefined | pendente |
 | MN-H03 | Unificar valência, concordância, regência, modo e contração em PT-BR | undefined | pendente |
 | MN-H04 | Resolver pronomes, elipses, homônimos, dêixis e mudança de foco | undefined | pendente |
@@ -442,15 +454,15 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | MN-M07 | Criar prova mínima de 1 milhão de eventos e 100 mil capítulos lógicos | undefined | pendente |
 | MN-M08 | Medir com eventos completos, índices, anotações e ramos | undefined | pendente |
 | MN-M09 | Manter adaptadores do navegador e intercâmbio desktop | undefined | pendente |
-| MN-N01 | Tipar vínculos de origem, gatilho, motivo, intenção, meio, obstáculo, resultado e efeito | undefined | pendente |
-| MN-N02 | Registrar escolha e alternativas recusadas com utilidade e evidência | undefined | pendente |
-| MN-N03 | Implementar consultas de ancestrais, descendentes e dependências | undefined | pendente |
+| MN-N01 | Tipar vínculos de origem, gatilho, motivo, intenção, meio, obstáculo, resultado e efeito | undefined | concluida |
+| MN-N02 | Registrar escolha e alternativas recusadas com utilidade e evidência | undefined | concluida |
+| MN-N03 | Implementar consultas de ancestrais, descendentes e dependências | undefined | concluida |
 | MN-N04 | Responder quem sabia, acreditava, testemunhou, contou ou ocultou um fato | undefined | pendente |
 | MN-N05 | Gerenciar obrigações futuras e disparadores por condição | undefined | pendente |
 | MN-N06 | Oferecer inspetor por cena, personagem, objeto, relação e arco | undefined | pendente |
 | MN-N07 | Explicar efeitos de desfazer ou substituir um acontecimento | undefined | pendente |
-| MN-O01 | Formalizar ficha individual, valores, metas, memória, capacidades e conflitos | undefined | pendente |
-| MN-O02 | Aplicar BDI e utilidade somente a alternativas factíveis | undefined | pendente |
+| MN-O01 | Formalizar ficha individual, valores, metas, memória, capacidades e conflitos | undefined | concluida |
+| MN-O02 | Aplicar BDI e utilidade somente a alternativas factíveis | undefined | concluida |
 | MN-O03 | Integrar busca limitada por objetivos, decomposição hierárquica e vínculos de intenção | undefined | pendente |
 | MN-O04 | Simular futuros alternativos em estados isolados | undefined | pendente |
 | MN-O05 | Implementar seis níveis de detalhe configuráveis por relevância e urgência | undefined | pendente |
@@ -469,7 +481,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | MN-Q01 | Montar suíte de pares mínimos em português escrito | undefined | pendente |
 | MN-Q02 | Resolver semântica de transferência, posse, direção e referência ambígua | undefined | pendente |
 | MN-Q03 | Modelar compromisso, pergunta, mentira, silêncio e pressuposição | undefined | pendente |
-| MN-Q04 | Unir reação, emoção, humor, estado persistente e traço duradouro | undefined | pendente |
+| MN-Q04 | Unir reação, emoção, humor, estado persistente e traço duradouro | undefined | concluida |
 | MN-Q05 | Medir ritmo, revelação, custo e interesse por janelas e gênero | undefined | pendente |
 | MN-Q06 | Construir perfis de 5 mil e 10 mil com orçamento adaptativo | undefined | pendente |
 | MN-Q07 | Verificar alinhamento semântico pós-edição e ambiguidades | undefined | pendente |

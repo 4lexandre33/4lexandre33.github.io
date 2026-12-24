@@ -1,0 +1,71 @@
+// Programa MN · fase N (explicação causal e história individual)
+import { describe, it, expect } from 'vitest';
+import { mkdtempSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path';
+import * as M from '../../engine/src/index.js';
+
+describe('MN-N', () => {
+  it('MN-N01 Admitir múltiplas causas e ausência de prova sem fabricar raiz única', async () => {
+    const A = await M.armazenamentoSqlite(join(mkdtempSync(join(tmpdir(), 'mn-n01-')), 'o.sqlite')); const D = A.diario; await D.criarObra('o');
+    const ev = (id, causas = []) => ({ id, tipo: 'x', instante: { cap: 1 }, participantes: [], efeitos: [], causas });
+    // traição com duas origens independentes: a humilhação (motivo) e a oportunidade (gatilho), e um meio
+    await D.anexar('o', 'principal', [ev('humilhacao'), ev('ressentimento', [{ id: 'humilhacao', tipo: 'efeito' }]), ev('oportunidade'), ev('veneno'),
+      ev('traicao', [{ id: 'ressentimento', tipo: 'motivo' }, { id: 'oportunidade', tipo: 'gatilho' }, { id: 'veneno', tipo: 'meio' }]), ev('boato_solto')]);
+    const o = await D.origens('o', 'principal', 'traicao');
+    expect(o.multiplas).toBe(true); expect(o.raizes.map((r) => r.id).sort()).toEqual(['humilhacao', 'oportunidade', 'veneno']);
+    expect(o.caminhos).toEqual(expect.arrayContaining([['traicao ←motivo', 'ressentimento ←efeito', 'humilhacao'], ['traicao ←gatilho', 'oportunidade'], ['traicao ←meio', 'veneno']]));
+    expect(await D.causasDe('o', 'principal', 'traicao')).toEqual(expect.arrayContaining([{ id: 'ressentimento', tipo: 'motivo' }, { id: 'oportunidade', tipo: 'gatilho' }]));
+    // ausência de prova: evento sem causa registrada é raiz declarada como tal, não ganha causa inventada
+    const s = await D.origens('o', 'principal', 'boato_solto'); expect(s).toMatchObject({ raizes: [{ id: 'boato_solto', semCausaRegistrada: true }], multiplas: false });
+    // tipos válidos; tipo desconhecido é recusado e nada é gravado
+    expect(M.TIPOS_VINCULO).toEqual(expect.arrayContaining(['origem', 'gatilho', 'motivo', 'intencao', 'meio', 'obstaculo', 'resultado', 'efeito', 'habilitadora', 'inibidora', 'conjunta']));
+    await expect(D.anexar('o', 'principal', [ev('z', [{ id: 'traicao', tipo: 'culpa_do_destino' }])])).rejects.toMatchObject({ codigo: 'VINCULO' });
+    expect(await D.porId('o', 'principal', 'z')).toBeNull();
+    // inibidora também é causa tipada (um obstáculo que atrasou o efeito)
+    await D.anexar('o', 'principal', [ev('tempestade'), ev('fuga', [{ id: 'traicao', tipo: 'conjunta' }, { id: 'tempestade', tipo: 'inibidora' }])]);
+    expect((await D.origens('o', 'principal', 'fuga')).raizes.map((r) => r.id).sort()).toEqual(['humilhacao', 'oportunidade', 'tempestade', 'veneno']); await A.fechar();
+  });
+});
+
+describe('MN-N02', () => {
+  it('MN-N02 Explicação retrospectiva usa valores da época, sem conhecimento adquirido depois', () => {
+    const N = M.criarNucleo({ personagens: { B: { nome: 'Beto' }, C: { nome: 'Caio' } }, epistemicaEstrita: true });
+    N.emitir('mover', { agente: 'C', local: 'sala' }); N.emitir('mover', { agente: 'B', local: 'porto' }); N.definirInstante({ cap: 5, cena: 0 });
+    const roubo = N.emitir('pegar', { agente: 'C', objeto: { lugar: 'sala', nome: 'mapa' }, fato: 'caio_roubou_mapa' });
+    const alts = [{ acao: 'aliar-se a Caio', base: 2, vetam: ['caio_roubou_mapa'] }, { acao: 'seguir sozinho', base: 1 }, { acao: 'denunciar Caio', base: 0, favorecem: { caio_roubou_mapa: 5 } }];
+    N.definirInstante({ cap: 9, cena: 0 }); const d = M.registrarDecisao(N, 'B', alts, { valores: { lealdade: 45, ambicao: 90 } });
+    expect(d.escolhida).toBe('aliar-se a Caio'); expect(d.alternativas.map((a) => [a.acao, a.utilidade])).toEqual([['aliar-se a Caio', 2], ['seguir sozinho', 1], ['denunciar Caio', 0]]);
+    expect(d.naoSabia).toContain('caio_roubou_mapa');
+    // depois Beto descobre (capítulo 12); a explicação no capítulo 20 continua dizendo o que ele sabia no 9
+    N.definirInstante({ cap: 12, cena: 0 }); N.emitir('contar', { agente: 'C', paciente: 'B', fato: 'caio_roubou_mapa' }); N.definirInstante({ cap: 20, cena: 0 });
+    const x = M.explicarDecisao(N, d.id); expect(x.escolhida).toBe('aliar-se a Caio'); expect(x.naoSabia).toContain('caio_roubou_mapa'); expect(x.pesaram).toEqual([]); expect(x.valores).toEqual({ lealdade: 45, ambicao: 90 }); expect(x.capitulo).toBe(9);
+    // a mesma decisão tomada agora (sabendo) seria outra, e a nova registra a evidência do conhecimento
+    const d2 = M.registrarDecisao(N, 'B', alts, { valores: { lealdade: 45, ambicao: 90 } }); expect(d2.escolhida).toBe('denunciar Caio');
+    expect(d2.alternativas.find((a) => a.acao === 'aliar-se a Caio').vetada.fato).toBe('caio_roubou_mapa'); expect(M.explicarDecisao(N, d2.id).causas.length).toBeGreaterThan(0); expect(roubo).toMatch(/^ev_/);
+    expect(M.explicarDecisao(N, roubo)).toBeNull(); // só eventos de decisão têm explicação de escolha
+  });
+});
+
+describe('MN-N03', () => {
+  it('MN-N03 Consultar por evento ou pessoa com paginação e proteção contra ciclo, retornar caminhos até a fonte', async () => {
+    const A = await M.armazenamentoSqlite(join(mkdtempSync(join(tmpdir(), 'mn-n03-')), 'o.sqlite')); const D = A.diario; await D.criarObra('o');
+    const ev = (id, causas = [], quem = []) => ({ id, tipo: 'x', instante: { cap: 1 }, participantes: quem.map((q) => ({ id: q })), efeitos: [], causas });
+    // cadeia longa e1 ← e2 ← ... ← e120, mais um ramo lateral e um ciclo gravado no mesmo lote (c1 ↔ c2)
+    const lote = [ev('e1', [], ['ana'])]; for (let i = 2; i <= 120; i++) lote.push(ev('e' + i, [{ id: 'e' + (i - 1), tipo: 'efeito' }], i === 60 ? ['ana'] : [])); lote.push(ev('lateral', [{ id: 'e5', tipo: 'gatilho' }]));
+    lote.push(ev('c1', [{ id: 'c2', tipo: 'causa' }]), ev('c2', [{ id: 'c1', tipo: 'causa' }])); await D.anexar('o', 'principal', lote);
+    // ancestrais com caminho até a fonte e paginação
+    const p1 = await D.consultaCausal('o', 'principal', { evento: 'e120', porPagina: 50 }); expect(p1.total).toBe(119); expect(p1.nos).toHaveLength(50); expect(p1.proximaPagina).toBe(2);
+    const p3 = await D.consultaCausal('o', 'principal', { evento: 'e120', porPagina: 50, pagina: 3 }); expect(p3.nos).toHaveLength(19); expect(p3.proximaPagina).toBeNull();
+    const fonte = p3.nos.at(-1); expect(fonte).toMatchObject({ id: 'e1', distancia: 119 }); expect(fonte.caminho[0]).toBe('e120'); expect(fonte.caminho.at(-1)).toBe('e1'); expect(fonte.caminho).toHaveLength(120);
+    // descendentes / dependentes de e5: a cadeia toda depois dele e o lateral
+    const dep = await D.consultaCausal('o', 'principal', { evento: 'e5', direcao: 'dependentes', porPagina: 500 }); expect(dep.total).toBe(116); expect(dep.nos.find((n) => n.id === 'lateral')).toMatchObject({ distancia: 1, vinculo: 'gatilho' });
+    // por pessoa: parte dos eventos em que Ana aparece
+    const pa = await D.consultaCausal('o', 'principal', { pessoa: 'ana', direcao: 'descendentes', porPagina: 500 }); expect(pa.origem).toEqual(['e1', 'e60']); expect(pa.total).toBe(119); // e2..e120 e lateral, sem contar e60 (origem)
+    // ciclo: termina e informa
+    const cy = await D.consultaCausal('o', 'principal', { evento: 'c1' }); expect(cy.total).toBe(1); expect(cy.ciclos).toEqual([['c1', 'c2', 'c1']]);
+    // profundidade limitada informa truncamento
+    const t = await D.consultaCausal('o', 'principal', { evento: 'e120', maxProfundidade: 10 }); expect(t.total).toBe(10); expect(t.truncadoEmProfundidade).toBe(true);
+    // ramo: eventos de outro ramo após a divergência não aparecem
+    await D.criarRamo('o', 'alt', { pai: 'principal', divergencia: lote.length }); await D.anexar('o', 'principal', [ev('depois', [{ id: 'e120', tipo: 'efeito' }])]);
+    expect((await D.consultaCausal('o', 'alt', { evento: 'e120', direcao: 'descendentes' })).total).toBe(0); expect((await D.consultaCausal('o', 'principal', { evento: 'e120', direcao: 'descendentes' })).total).toBe(1); await A.fechar();
+  });
+});

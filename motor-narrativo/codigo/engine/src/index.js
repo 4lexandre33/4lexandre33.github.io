@@ -806,7 +806,7 @@ import { rastrear as rastrear0 } from './observabilidade.js';
 export const rastrear = (obra, capitulo, i) => rastrear0(obra, capitulo, i, { analisar });
 export { maxDe, minDe, normalizar, softmax, sortear } from './matematica.js';
 export { restaurarNucleo, ESTADOS_ACAO, CONDICOES as CONDICOES_NUCLEO, EFEITOS as EFEITOS_NUCLEO } from './nucleo.js';
-export { armazenamentoMemoria, armazenamentoArquivos, armazenamentoIndexedDB, armazenamentoSqlite, MIGRACOES_SQLITE, termosDoEvento, criarCacheLRU, SemEspaco } from './armazenamento.js';
+export { armazenamentoMemoria, armazenamentoArquivos, armazenamentoIndexedDB, armazenamentoSqlite, MIGRACOES_SQLITE, termosDoEvento, TIPOS_VINCULO, criarCacheLRU, SemEspaco } from './armazenamento.js';
 export { codificar, decodificar, criarCheckpointer, mapaDeIdentidade, fabricar, exporEstado, FORMATO_CHECKPOINT, verificarCheckpoint, lerCheckpoint } from './serializacao.js';
 export { VERSAO_CHECKPOINT, SUBSISTEMAS_DECISAO } from './obra.js';
 export { criarFrio, baseMemoria as baseFrioMemoria, baseArquivo as baseFrioArquivo, baseOPFS } from './frio.js';
@@ -875,3 +875,15 @@ export { NIVEIS_MEMORIA, criarMemoriaNiveis } from './memoria-niveis.js'; // MN-
 export { FORMATO_PACOTE, converterPacoteV1, validarPacoteV2, validarPacoteProfundo } from './pacote-v2.js'; // MN-C01, MN-C02
 export { criarCamadasDeCanone, impressaoDoCanone } from './camadas-canone.js'; // MN-C03
 export { criarFinalAutoral } from './final-autoral.js'; // MN-F01
+export { obrigacoesAbertas, recuperarParaCena } from './recuperacao-cena.js'; // MN-E03
+export { VISOES, criarPerspectivas } from './perspectivas.js'; // MN-E02
+export { indexarTextoDeEvento, buscaHibrida } from './busca-hibrida.js'; // MN-E04
+export { consolidar as consolidarReversivel, expandir as expandirResumo, criarLembrancas } from './resumos-reversiveis.js'; // MN-E05
+export { decidirComAcesso, falaAcessivel, registrarDecisao, explicarDecisao } from './decisao-acessivel.js'; // MN-E06, MN-N02
+export { criarPlanoHierarquico } from './plano-hierarquico.js'; // MN-F02
+export { CAMPOS_FICHA_MN, validarFichaMN, criarClasseDePersonagem, importarFicha } from './ficha-personagem.js'; // MN-O01
+export { ACOES_SOCIAIS, deliberarBDI, MANEIRAS_PADRAO, gerarAlternativas } from './deliberacao-bdi.js'; // MN-O02, MN-F03
+export { avaliarPerdaParaTodos } from './emocao-avaliada.js'; // MN-G02
+export { criarVidaEmocional } from './vida-emocional.js'; // MN-Q04
+export { criarConfianca } from './confianca-gradual.js'; // MN-G03
+export { LEXICO_VERBOS, compilarEvento, lerProposicao } from './proposicoes.js'; // MN-H01

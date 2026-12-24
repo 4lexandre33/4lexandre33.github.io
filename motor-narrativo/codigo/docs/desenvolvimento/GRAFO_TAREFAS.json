@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-24T20:39:15.541Z",
+ "gerado": "2026-12-24T21:48:31.270Z",
  "estados": [
   "pendente",
   "pronta",
@@ -23554,9 +23554,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.52: perspectivas.js (criarPerspectivas/VISOES) — a focalização limitada só enxerga o que o focalizador sabe; informação exclusiva do autor não aparece.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-e.test.js › MN-E02 Focalização limitada não revela informação exclusiva do autor",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-E"
@@ -23602,9 +23608,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": "Base no legado: promessa antiga recuperada (BUG-011). Falta a prova com 900 capítulos e arquivo frio depois de reiniciar o processo.",
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.52: recuperacao-cena.js (obrigacoesAbertas, recuperarParaCena) — dívida aberta 900 capítulos antes volta à cena pela agenda, sem depender de termos em comum.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-e.test.js › MN-E03 Dívida de 900 capítulos reaparece mesmo sem termos em comum",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [
     "Promessas não desaparecem por envelhecimento"
    ],
@@ -23651,9 +23663,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": "recuperacao-hibrida.js existe, mas não é importado por obra.js.",
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.52: busca-hibrida.js — sinônimos recuperam a fonte e o filtro por ramo e dono nunca cruza ramos ou donos indevidos.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-e.test.js › MN-E04 Consultas com sinônimos recuperam fonte e nunca cruzam ramos ou donos indevidos",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [
     "Promessas não desaparecem por envelhecimento"
    ],
@@ -23700,9 +23718,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.52: resumos-reversiveis.js (consolidarReversivel, expandirResumo, criarLembrancas) — esquecer a pista não apaga o evento e o resumo conserva polaridade e fonte.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-e.test.js › MN-E05 Esquecer pista não apaga evento e resumo conserva polaridade e fonte",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-E"
@@ -23749,9 +23773,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.52: decisao-acessivel.js (decidirComAcesso) e, com epistemicaEstrita, agente e testemunhas aprendem o fato; trocar só a testemunha muda a decisão posterior, com a justificativa rastreável.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-e.test.js › MN-E06 Trocar somente testemunha altera decisão posterior com justificativa rastreável",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-E"
@@ -23902,9 +23932,15 @@
    "migracao": null,
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.52: plano-hierarquico.js (criarPlanoHierarquico) — cada cena aponta objetivo rastreável até a condição final; horizonte distante guarda alternativas abertas.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-f.test.js › MN-F02 Cada cena serve objetivo rastreável e horizonte distante aceita alternativas",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-F"
@@ -23953,9 +23989,15 @@
    "migracao": null,
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.52: gerarAlternativas — maneira sem crença na premissa não é gerada (naoConsiderou), sem requisito é infactível, intenção dá bônus declarado; plano leva objetivo → maneira → crença → conta.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-f.test.js › MN-F03 Dois agentes com informação diferente escolhem planos explicáveis",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-F"
@@ -24343,9 +24385,15 @@
    "migracao": null,
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.52: emocao-avaliada.js — a mesma perda avaliada por cada um que sabe (OCC de P05-D): valor, afeto com a vítima (pena/regozijo), expectativa da ficha, responsável e controle; quem não sabe fica sem emoção, registrado.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-g.test.js › MN-G02 A mesma perda afeta aliados e adversários de modos explicáveis",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-G"
@@ -24392,9 +24440,15 @@
    "migracao": null,
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
-   "notas": "emocoes-multitemporais.js existe, mas não é importado por obra.js.",
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.52: confianca-gradual.js — traição abre ferida; fala sem custo no máximo +1 uma vez; reparo custoso com teto por capítulo e abaixo do valor anterior até a ferida fechar; requisito confia no deliberarBDI; exporta/importa.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-g.test.js › MN-G03 Traição altera escolhas posteriores e uma fala casual não a desfaz",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-G"
@@ -24684,9 +24738,15 @@
    "migracao": null,
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.52: proposicoes.js — principal com polaridade/modalidade/tempo relativo à narração/foco; efeitos (Fato) só quando realizado; leitura em português distingue sucesso, tentativa, fracasso e negação; concordância de gênero só quando informado.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-h.test.js › MN-H01 Negação, tentativa e sucesso produzem três leituras distintas",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-H"
@@ -26832,9 +26892,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.52: TIPOS_VINCULO no diário SQLite (tipo desconhecido recusado, lote inteiro desfeito) e diario.origens com várias raízes e evento sem causa registrada marcado como tal, sem raiz inventada.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-n.test.js › MN-N01 Admitir múltiplas causas e ausência de prova sem fabricar raiz única",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-N"
@@ -26881,9 +26947,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.52: registrarDecisao grava no evento escolher o retrato da época (alternativas, utilidades, vetos, o que não sabia, valores); explicarDecisao lê esse retrato, não o conhecimento atual.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-n.test.js › MN-N02 Explicação retrospectiva usa valores da época, sem conhecimento adquirido depois",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-N"
@@ -26930,9 +27002,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.52: diario.consultaCausal por evento ou pessoa, ancestrais/descendentes/dependentes, paginada, com caminho até a origem, ciclos devolvidos sem travar e truncamento por profundidade informado; respeita ramos.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-n.test.js › MN-N03 Consultar por evento ou pessoa com paginação e proteção contra ciclo, retornar caminhos até a fonte",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-N"
@@ -27178,9 +27256,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.52: ficha-personagem.js — 25 campos com tipo e faixa, classe (molde) e instâncias independentes, alterar exige motivo e registra histórico, exportar/importar JSON.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-o.test.js › MN-O01 Duas instâncias com mesma classe têm estados independentes e serializáveis",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-O"
@@ -27228,9 +27312,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.52: deliberacao-bdi.js — infactíveis saem com o requisito que faltou; factíveis com ganho por desejo pesado pelos valores, risco esperado (aversão pelo autocontrole) e preço.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-o.test.js › MN-O02 Mentira, negociação, recusa, espera e confronto explicam requisitos, ganho, risco e preço",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-O"
@@ -28160,9 +28250,15 @@
    "migracao": null,
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.52: vida-emocional.js — gatilho específico reativa a emoção, enfraquecendo com o tempo ficcional; mascaramento em público pelo autocontrole; emoção acima do limiar vira trauma na ficha com motivo.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-q.test.js › MN-Q04 Reativar luto por gatilho específico, testar decaimento no tempo ficcional e mascaramento social",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-Q"

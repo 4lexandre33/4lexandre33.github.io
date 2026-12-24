@@ -1,0 +1,79 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "motor-narrativo/alteracoes/1",
+ "title": "Sobreposição: alterações do autor sobre o cânone, por ramo (MN-C03)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "formato",
+  "pacote",
+  "ramo",
+  "alteracoes"
+ ],
+ "properties": {
+  "formato": {
+   "const": 1
+  },
+  "pacote": {
+   "type": "object",
+   "required": [
+    "id",
+    "versao"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "versao": {
+     "type": "string"
+    },
+    "impressaoDoCanone": {
+     "type": "string"
+    }
+   }
+  },
+  "ramo": {
+   "type": "string",
+   "minLength": 1
+  },
+  "alteracoes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "op",
+     "alvo",
+     "motivo"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "op": {
+      "enum": [
+       "remover",
+       "substituir",
+       "acrescentar"
+      ]
+     },
+     "alvo": {
+      "type": "string",
+      "pattern": "^(marco|afirmacao):"
+     },
+     "valor": {
+      "type": "object"
+     },
+     "autorizada": {
+      "type": "boolean"
+     },
+     "motivo": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  }
+ }
+}

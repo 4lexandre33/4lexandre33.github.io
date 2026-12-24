@@ -245,3 +245,7 @@
 242. **Execução durável igual nos dois planejadores** (MN-D08): checkpoint, manifesto, retomada, parada e eventos por capítulo têm o mesmo contrato no piloto e no genérico; os capítulos anteriores vão no checkpoint dos dois.
 243. **Epistemologia estrita como opção do núcleo** (MN-E01): testemunhas inferidas, aprendizado por testemunho e `contar` só para quem sabe mudam a difusão do conhecimento e, portanto, o texto; ficam opcionais até um A/B.
 244. **Alteração do autor produz pacote efetivo por ramo** (MN-C03): o cânone nunca muda; a impressão do cânone prova que o original continua reproduzível.
+245. **Crença antes de requisito na geração de alternativas** (MN-F03): uma maneira cuja premissa o agente não acredita nem é pensada (fica em naoConsiderou); a que ele pensa mas não pode executar sai como infactível. Assim dois agentes com informação diferente divergem por razão explicável.
+246. **Decisão grava o retrato da época** (MN-N02): a explicação posterior lê o retrato do evento escolher, nunca o conhecimento atual do personagem.
+247. **Reconciliação é gradual e custosa** (MN-G03): fala sem custo vale no máximo 1 ponto uma vez; reparo tem teto por capítulo e não passa do valor anterior enquanto a ferida não fecha.
+248. **Tentativa e fracasso não viram fato** (MN-H01): as proposições de efeito só existem quando a ação se realizou.

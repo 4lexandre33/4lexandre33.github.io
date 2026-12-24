@@ -216,7 +216,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
     // v6 · P01-A: o núcleo é a autoridade — evento que viola restrição obrigatória não entra no histórico (vira tentativa recusada)
     if (falhas.some((f) => DURAS.has(f))) { rejeitados.push({ tipo, papeis, instante: ev.instante, falhas, estadoAcao: 'rejeitada' }); violacoes.push({ evento: null, tipo, falhas, instante: ev.instante, recusado: true }); return null; }
     confirmarEvento(ev);
-    if (epistemicaEstrita && papeis0.fato && ev.observavel !== 'oculto') for (const t of ev.testemunhas || []) if (t !== ev.agente && !(E.saber[papeis0.fato] || []).includes(t)) emitir('saber', { agente: t, fato: papeis0.fato, metodo: 'testemunhou', evidencia: ev.id }, { fonte: 'testemunho', causas: [ev.id] }); // MN-E01: testemunha aprende o fato do evento, com canal e evidência
+    if (epistemicaEstrita && papeis0.fato && ev.observavel !== 'oculto' && tipo !== 'contar') { if (ev.agente && !(E.saber[papeis0.fato] || []).includes(ev.agente)) emitir('saber', { agente: ev.agente, fato: papeis0.fato, metodo: 'soube', evidencia: ev.id }, { fonte: 'autor da ação', causas: [ev.id] }); for (const t of ev.testemunhas || []) if (t !== ev.agente && !(E.saber[papeis0.fato] || []).includes(t)) emitir('saber', { agente: t, fato: papeis0.fato, metodo: 'testemunhou', evidencia: ev.id }, { fonte: 'testemunho', causas: [ev.id] }); } // MN-E01/E06: quem faz e quem testemunha aprendem o fato do evento, com canal e evidência
     if (ev.efeitos.some((f) => f.tipo === 'et' && f.objeto === 'avancar')) for (const id of prazosVencidos(E)) emitir('prazo_vencido', { prazo: id }, { fonte: 'relógio', causas: [ev.id] }); // v4.24 · P03-E-05
     return ev.id;
   }

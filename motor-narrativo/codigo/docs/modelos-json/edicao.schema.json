@@ -1,0 +1,72 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "motor-narrativo/edicao/1",
+ "title": "Edição de superfície de uma cena (seção 7 do prompt; camada independente)",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "formato",
+  "versaoBase",
+  "cena",
+  "idsOrigem",
+  "textoProposto",
+  "mudancasFactuaisSugeridas"
+ ],
+ "properties": {
+  "formato": {
+   "const": 1
+  },
+  "versaoBase": {
+   "type": "string",
+   "description": "revisão do capítulo/obra que a edição parte"
+  },
+  "cena": {
+   "type": "string"
+  },
+  "idsOrigem": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string"
+   }
+  },
+  "textoProposto": {
+   "type": "string",
+   "minLength": 1
+  },
+  "mudancasFactuaisSugeridas": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "descricao"
+    ],
+    "properties": {
+     "descricao": {
+      "type": "string"
+     },
+     "eventos": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "description": "o que mudaria o enredo: nunca aplicado pela edição; vira proposta de ramo"
+  },
+  "validacao": {
+   "type": "object",
+   "description": "preenchido pelo motor"
+  },
+  "decisao": {
+   "enum": [
+    "pendente",
+    "aceita",
+    "rejeitada",
+    "ramo"
+   ],
+   "description": "decisão editorial"
+  }
+ }
+}

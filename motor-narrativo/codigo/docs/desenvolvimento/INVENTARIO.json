@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-24T21:21:29.233Z",
+ "gerado": "2026-12-24T22:27:44.993Z",
  "totais": {
-  "modulos": 199,
-  "linhas": 30433,
-  "kb": 2844,
+  "modulos": 211,
+  "linhas": 30868,
+  "kb": 2889,
   "obraKB": 7.5,
   "naGeracao": 102,
   "foraDaGeracao": [
@@ -16,6 +16,7 @@
    "benchmark-agencia.js",
    "benchmark-literario.js",
    "biblioteca.js",
+   "busca-hibrida.js",
    "calibracao-humana.js",
    "camadas-canone.js",
    "camadas-tabelas-lexico.js",
@@ -31,6 +32,7 @@
    "composicao-dados.js",
    "composicao.js",
    "conceitos-novos.js",
+   "confianca-gradual.js",
    "confirmacao.js",
    "conjugar.js",
    "contagem.js",
@@ -42,10 +44,13 @@
    "dados/camadas-composicao.js",
    "dados/valencias-2.js",
    "dados/valencias.js",
+   "decisao-acessivel.js",
+   "deliberacao-bdi.js",
    "detectores/index.js",
    "diferidos.js",
    "diversidade-niveis.js",
    "dramaturgia.js",
+   "emocao-avaliada.js",
    "emocoes-multitemporais.js",
    "emocoes.js",
    "entidades.js",
@@ -54,6 +59,7 @@
    "estrutura.js",
    "eventos.js",
    "fabula-discurso.js",
+   "ficha-personagem.js",
    "ficha.js",
    "fidelidade.js",
    "final-autoral.js",
@@ -85,13 +91,18 @@
    "perfis-estilo.js",
    "perfis-piloto.js",
    "personagens.js",
+   "perspectivas.js",
    "planejador.js",
+   "plano-hierarquico.js",
    "preprocessar.js",
+   "proposicoes.js",
    "re.js",
+   "recuperacao-cena.js",
    "recuperacao-hibrida.js",
    "registro.js",
    "reparo.js",
    "replanejamento.js",
+   "resumos-reversiveis.js",
    "revisao-discursiva.js",
    "segmentar.js",
    "sentido.js",
@@ -103,6 +114,7 @@
    "tipos.js",
    "valencia.js",
    "verificadores.js",
+   "vida-emocional.js",
    "viradas-obra.js"
   ]
  },
@@ -366,9 +378,9 @@
    "exposto": true
   },
   "armazenamento.js": {
-   "linhas": 214,
-   "kb": 26.7,
-   "exportacoes": 6,
+   "linhas": 238,
+   "kb": 30.5,
+   "exportacoes": 7,
    "imports": [],
    "importadoPor": [
     "index.js"
@@ -502,6 +514,19 @@
     "index.js"
    ],
    "responsabilidade": "L1–L9 · Biblioteca de palavras por função e subtipo.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "busca-hibrida.js": {
+   "linhas": 21,
+   "kb": 2.5,
+   "exportacoes": 0,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-E04: busca híbrida no diário com filtro de acesso. Junta quatro caminhos — texto (FTS5 com",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -882,6 +907,19 @@
    "naGeracao": false,
    "exposto": true
   },
+  "confianca-gradual.js": {
+   "linhas": 24,
+   "kb": 2.9,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-G03: confiança persistente com reconciliação gradual.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "confirmacao.js": {
    "linhas": 26,
    "kb": 2.3,
@@ -1227,6 +1265,32 @@
    "naGeracao": true,
    "exposto": true
   },
+  "decisao-acessivel.js": {
+   "linhas": 36,
+   "kb": 4.1,
+   "exportacoes": 4,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-E06: escolha, fala e lembrança condicionadas ao que o personagem pode acessar.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "deliberacao-bdi.js": {
+   "linhas": 53,
+   "kb": 5.9,
+   "exportacoes": 4,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-O02: deliberação por crenças, desejos e intenções com utilidade, só entre alternativas factíveis.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "deliberador.js": {
    "linhas": 146,
    "kb": 12.4,
@@ -1383,13 +1447,30 @@
    "naGeracao": false,
    "exposto": true
   },
+  "emocao-avaliada.js": {
+   "linhas": 31,
+   "kb": 2.5,
+   "exportacoes": 1,
+   "imports": [
+    "emocoes-multitemporais.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-G02: emoção calculada por expectativa, valor, controle e responsabilidade, para cada um que",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "emocoes-multitemporais.js": {
    "linhas": 72,
    "kb": 6.7,
    "exportacoes": 3,
    "imports": [],
    "importadoPor": [
-    "index.js"
+    "emocao-avaliada.js",
+    "index.js",
+    "vida-emocional.js"
    ],
    "responsabilidade": "Motor narrativo — v4.41 · P05-D: emoções em quatro escalas de tempo, avaliação OCC e regulação (seção 49).",
    "mencoesTeste": 0,
@@ -1642,6 +1723,19 @@
    "naGeracao": false,
    "exposto": true
   },
+  "ficha-personagem.js": {
+   "linhas": 35,
+   "kb": 3.5,
+   "exportacoes": 4,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-O01: ficha formal do personagem (seção 9 do prompt). Vinte e cinco campos, com tipo e faixa;",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "ficha.js": {
    "linhas": 112,
    "kb": 12.6,
@@ -1797,8 +1891,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 878,
-   "kb": 55.5,
+   "linhas": 890,
+   "kb": 56.6,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1986,7 +2080,19 @@
     "memoria-niveis.js",
     "pacote-v2.js",
     "camadas-canone.js",
-    "final-autoral.js"
+    "final-autoral.js",
+    "recuperacao-cena.js",
+    "perspectivas.js",
+    "busca-hibrida.js",
+    "resumos-reversiveis.js",
+    "decisao-acessivel.js",
+    "plano-hierarquico.js",
+    "ficha-personagem.js",
+    "deliberacao-bdi.js",
+    "emocao-avaliada.js",
+    "vida-emocional.js",
+    "confianca-gradual.js",
+    "proposicoes.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -2464,7 +2570,7 @@
   },
   "nucleo.js": {
    "linhas": 391,
-   "kb": 47.2,
+   "kb": 47.5,
    "exportacoes": 2,
    "imports": [
     "serializacao.js",
@@ -3108,6 +3214,19 @@
    "naGeracao": false,
    "exposto": true
   },
+  "perspectivas.js": {
+   "linhas": 34,
+   "kb": 2.6,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-E02: cinco visões separadas do mesmo fato.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "piloto.js": {
    "linhas": 35,
    "kb": 3.4,
@@ -3136,6 +3255,19 @@
    ],
    "responsabilidade": "Motor narrativo — v4.23 · P05-B · planejador A* sobre os operadores declarativos da linguagem de ações.",
    "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "plano-hierarquico.js": {
+   "linhas": 37,
+   "kb": 3.9,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-F02: plano hierárquico obra → volume → arco → capítulo → cena, com horizonte móvel.",
+   "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
   },
@@ -3233,6 +3365,19 @@
    ],
    "responsabilidade": "T6 · Pré-processamento: palavras, tempos verbais e personagens.",
    "mencoesTeste": 4,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "proposicoes.js": {
+   "linhas": 36,
+   "kb": 4.2,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-H01: compila um evento confirmado em proposições com polaridade, modalidade, tempo e foco, e",
+   "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
   },
@@ -3339,6 +3484,19 @@
    "naGeracao": false,
    "exposto": true
   },
+  "recuperacao-cena.js": {
+   "linhas": 27,
+   "kb": 2.2,
+   "exportacoes": 0,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-E03: recuperação para a cena em duas fases. Primeiro, as obrigações e fatos obrigatórios por",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "recuperacao-hibrida.js": {
    "linhas": 141,
    "kb": 10.1,
@@ -3411,6 +3569,19 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — v4.40 · P06-E: replanejamento autônomo (seção 59).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "resumos-reversiveis.js": {
+   "linhas": 30,
+   "kb": 2.5,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-E05: resumo reversível e esquecimento sem perda.",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -3837,6 +4008,21 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — v5.46 · P16-B-01: verificadores estruturais de concordância, regência, crase e colocação",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "vida-emocional.js": {
+   "linhas": 35,
+   "kb": 2.7,
+   "exportacoes": 1,
+   "imports": [
+    "emocoes-multitemporais.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-Q04: reação, emoção, humor, estado persistente e traço duradouro num só personagem.",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true

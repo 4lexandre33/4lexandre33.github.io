@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-24 · v5.52.0 · Programa MN, 50 de 149: personagens que decidem pelo que sabem
+
+Os personagens agora têm uma ficha completa e decidem olhando para ela. Se Ana sabe da passagem secreta e Bia não, as duas escolhem caminhos diferentes, e o motor sabe dizer por quê: Bia nem pensou na passagem, porque não sabia dela. Uma perda é sentida de um jeito por cada um: quem perdeu sente choque e raiva, a amiga sente pena, o inimigo que causou sente orgulho, e quem não ficou sabendo não sente nada. A confiança quebrada não volta com um "foi mal": só volta aos poucos, com atos que custam. O luto volta quando o personagem reencontra o objeto que o lembra, e vai enfraquecendo com o tempo da história. Nada disso mudou ainda o texto das histórias de controle; vai entrar na escrita mais tarde, sempre comparando antes e depois.
+
 ## 2026-12-24 · v5.51.0 · Programa MN, 34 de 149: universos livres que retomam
 
 Agora um universo criado do zero pode ser interrompido e retomado exatamente como os dois universos piloto: mesma história, palavra por palavra, mesmos acontecimentos. Os pacotes de universo ganharam uma validação que aponta onde está cada erro e, quando duas fontes discordam, mostra as duas. O cânone ficou separado das mudanças do autor, que valem só no ramo escolhido. O autor pode declarar o final que quer e os limites, e o motor explica quando eles não combinam. E quem não viu um segredo só passa a sabê-lo se alguém que sabe contar.

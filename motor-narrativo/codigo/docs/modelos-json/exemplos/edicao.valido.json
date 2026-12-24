@@ -1,0 +1,19 @@
+{
+ "formato": 1,
+ "versaoBase": "cap-3@rev-7",
+ "cena": "c3-s2",
+ "idsOrigem": [
+  "ev_000041",
+  "ev_000042"
+ ],
+ "textoProposto": "Nádia contou as moedas duas vezes antes de entregá-las a Orestes, que não agradeceu.",
+ "mudancasFactuaisSugeridas": [
+  {
+   "descricao": "Orestes poderia recusar o pagamento",
+   "eventos": [
+    "ev_000042"
+   ]
+  }
+ ],
+ "decisao": "pendente"
+}

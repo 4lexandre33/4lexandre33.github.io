@@ -1,13 +1,13 @@
 {
- "gerado": "2026-12-24T20:39:15.647Z",
+ "gerado": "2026-12-24T21:48:31.427Z",
  "requisitos": 234,
- "requisitosSatisfeitos": 208,
- "progressoPorRequisitos": 88.9,
+ "requisitosSatisfeitos": 209,
+ "progressoPorRequisitos": 89.3,
  "tarefas": 566,
- "concluidas": 451,
+ "concluidas": 467,
  "porEstado": {
-  "concluida": 451,
-  "pendente": 115
+  "concluida": 467,
+  "pendente": 99
  },
  "porFase": {
   "P00": {
@@ -132,23 +132,23 @@
   },
   "MN-E": {
    "total": 7,
-   "concluidas": 1,
-   "avancadas": 1
+   "concluidas": 6,
+   "avancadas": 6
   },
   "MN-F": {
    "total": 9,
-   "concluidas": 1,
-   "avancadas": 1
+   "concluidas": 3,
+   "avancadas": 3
   },
   "MN-G": {
    "total": 9,
-   "concluidas": 0,
-   "avancadas": 0
+   "concluidas": 2,
+   "avancadas": 2
   },
   "MN-H": {
    "total": 11,
-   "concluidas": 1,
-   "avancadas": 1
+   "concluidas": 2,
+   "avancadas": 2
   },
   "MN-I": {
    "total": 5,
@@ -177,13 +177,13 @@
   },
   "MN-N": {
    "total": 8,
-   "concluidas": 0,
-   "avancadas": 0
+   "concluidas": 3,
+   "avancadas": 3
   },
   "MN-O": {
    "total": 10,
-   "concluidas": 0,
-   "avancadas": 0
+   "concluidas": 2,
+   "avancadas": 2
   },
   "MN-P": {
    "total": 8,
@@ -192,8 +192,8 @@
   },
   "MN-Q": {
    "total": 8,
-   "concluidas": 0,
-   "avancadas": 0
+   "concluidas": 1,
+   "avancadas": 1
   },
   "MN-R": {
    "total": 6,
@@ -215,9 +215,9 @@
   },
   "MN": {
    "tarefas": 149,
-   "concluidas": 34,
+   "concluidas": 50,
    "requisitos": 28,
-   "requisitosSatisfeitos": 2
+   "requisitosSatisfeitos": 3
   }
  }
 }
