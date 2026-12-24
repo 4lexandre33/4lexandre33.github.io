@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.38.0
+// @version      5.39.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1000,7 +1000,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.38.0";
+  var VERSAO = "5.39.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -10521,6 +10521,7 @@ N11.extincao 0.5: sumir desaparecer
 
   // engine/src/aprendizado.js
   var VAZIAS4 = new Set("a o as os um uma de da do das dos em na no nas nos e que se ele ela eles elas por para com sem mas foi era".split(" "));
+  var ESCOPOS_APRENDIZADO = Object.freeze(["global", "estilo", "obra", "personagem", "usuario"]);
 
   // engine/src/orcamentos.js
   var SUBSISTEMAS_ORCAMENTO = Object.freeze(["agentes", "cascata", "revisao"]);
@@ -11264,6 +11265,9 @@ estudar de perto||peq fixo
 
   // engine/src/subtexto.js
   var ESTRATEGIAS_SUBTEXTO = Object.freeze(["direta", "evasiva", "ironia", "admissao"]);
+
+  // engine/src/escala-semantica.js
+  var ELENCO_ESCALA = Object.freeze({ G: { id: "G", nome: "Gojo", vivo: true, papel: "protagonista" }, A: { id: "A", nome: "Shoko", vivo: true, papel: "aliado" }, X: { id: "X", nome: "Toji", vivo: true, papel: "antagonista" } });
 
   // engine/src/index.js
   function registroPadrao() {

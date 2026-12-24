@@ -690,6 +690,13 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.39 · Aprendizado por escopo, cânone com dependências, escala e conflito (especificação mestra v6, incremento 139)
+
+- O que um usuário ensina vale só para ele. Obra e estilo podem subir para o global quando há evidência, mas usuário e personagem não sobem.
+- Os eventos canônicos podem depender uns dos outros. Adiar um empurra os seguintes. Remover deixa os seguintes pedindo nova causa ou os derruba, conforme a fidelidade escolhida.
+- No modo semântico (só o estado, sem texto), 100.000 capítulos levam cerca de 8 s, e o estado fica estável em torno de 27 KB.
+- Os conflitos (entre personagens, internos e contra o mundo) são lidos dos objetivos, e toda tentativa precisa de uma aposta dita antes dela. O texto das obras não mudou.
+
 ## v5.38 · Silêncio com significado e moldes medidos (especificação mestra v6, incremento 138)
 
 - O silêncio de um personagem tem significado: recusa, ressentimento, cumplicidade ou consentimento, conforme a situação. Ele muda a conversa (a pergunta continua aberta, a relação esfria ou aproxima).

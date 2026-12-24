@@ -449,7 +449,7 @@
   ],
   "estados": [
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -466,6 +466,11 @@
     "tipo": "teste",
     "ref": "tests/persistencia/armazenamento.test.js › lote interrompido é recuperado",
     "data": "2026-12-13"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/escala/progressivo.test.js › escala 10 → 100.000 capítulos em modo semântico",
+    "data": "2026-12-24"
    }
   ]
  },
@@ -476,9 +481,15 @@
    "P16-E"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/escala/progressivo.test.js › escala 10 → 100.000 capítulos em modo semântico",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-023",
@@ -2479,9 +2490,15 @@
    "P13-E"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/canone.test.js › eventos canônicos com dependências",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-113",
@@ -2574,12 +2591,17 @@
   ],
   "estados": [
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
     "tipo": "teste",
     "ref": "tests/integracao/aprendizado.test.js › bandits e atualização bayesiana de estratégias",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/aprendizado.test.js › aprendizado separado por obra, estilo, personagem e usuário",
     "data": "2026-12-24"
    }
   ]
@@ -2779,10 +2801,16 @@
    "P16-I"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/escala/progressivo.test.js › escala 10 → 100.000 capítulos em modo semântico",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-129",
@@ -4428,10 +4456,15 @@
    "P16-A"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "concluida"
   ],
   "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/canone.test.js › eventos canônicos com dependências",
+    "data": "2026-12-24"
+   },
    {
     "tipo": "teste",
     "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",

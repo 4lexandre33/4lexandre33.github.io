@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-24T04:42:24.909Z",
+ "gerado": "2026-12-24T05:32:32.878Z",
  "totais": {
-  "modulos": 140,
-  "linhas": 27584,
-  "kb": 2560,
+  "modulos": 143,
+  "linhas": 27730,
+  "kb": 2573,
   "obraKB": 303.9,
   "naGeracao": 80,
   "foraDaGeracao": [
@@ -12,6 +12,7 @@
    "avaliacao-humana.js",
    "biblioteca.js",
    "camadas.js",
+   "canone.js",
    "casar.js",
    "catalogo.js",
    "catalogos/bibliotecas.js",
@@ -27,9 +28,11 @@
    "dados/camadas-composicao.js",
    "dados/valencias.js",
    "detectores/index.js",
+   "dramaturgia.js",
    "emocoes-multitemporais.js",
    "emocoes.js",
    "entidades.js",
+   "escala-semantica.js",
    "estrutura.js",
    "eventos.js",
    "fabula-discurso.js",
@@ -139,6 +142,7 @@
    "importadoPor": [
     "atributos.js",
     "dialogo.js",
+    "escala-semantica.js",
     "estaticos.js",
     "index.js",
     "obra.js"
@@ -166,9 +170,9 @@
    "exposto": true
   },
   "aprendizado.js": {
-   "linhas": 161,
-   "kb": 13,
-   "exportacoes": 15,
+   "linhas": 185,
+   "kb": 15.3,
+   "exportacoes": 17,
    "imports": [
     "serializacao.js"
    ],
@@ -329,6 +333,19 @@
    ],
    "responsabilidade": "Norma C · reconhecimento das 5 camadas da narrativa.",
    "mencoesTeste": 5,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "canone.js": {
+   "linhas": 45,
+   "kb": 3.8,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.39 · P13-E-01: eventos canônicos com dependências.",
+   "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
   },
@@ -942,6 +959,19 @@
    "naGeracao": true,
    "exposto": true
   },
+  "dramaturgia.js": {
+   "linhas": 52,
+   "kb": 4.6,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.39 · P18-K-01: do motivo ao drama. O conflito nasce de objetivos incompatíveis, e a aposta é dita antes.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "emocoes-multitemporais.js": {
    "linhas": 72,
    "kb": 6.7,
@@ -1021,6 +1051,22 @@
     "index.js"
    ],
    "responsabilidade": "Reconhece o mundo da história: personagens (com e sem nome), criaturas, lugares, objetos,",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "escala-semantica.js": {
+   "linhas": 22,
+   "kb": 1.9,
+   "exportacoes": 2,
+   "imports": [
+    "agentes.js",
+    "nucleo.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.39 · P16-E-01: escala em modo semântico.",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -1269,8 +1315,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 844,
-   "kb": 51.5,
+   "linhas": 847,
+   "kb": 51.8,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1424,7 +1470,10 @@
     "conceitos-novos.js",
     "aprendizado.js",
     "multiverso.js",
-    "subtexto.js"
+    "subtexto.js",
+    "canone.js",
+    "escala-semantica.js",
+    "dramaturgia.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1820,6 +1869,7 @@
     "acoes.js",
     "contratos.js",
     "enredo-generico.js",
+    "escala-semantica.js",
     "estaticos.js",
     "index.js",
     "index.js",

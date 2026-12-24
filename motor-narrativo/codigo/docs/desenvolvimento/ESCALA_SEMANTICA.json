@@ -1,0 +1,43 @@
+{
+  "formato": "motor-narrativo/escala-semantica@1",
+  "geradoEm": "2026-12-24T04:56:20.463Z",
+  "node": "v22.23.5",
+  "maiorTesteRegistrado": 100000,
+  "tabela": [
+    {
+      "capitulos": 10,
+      "ms": 27.3,
+      "msPorCapNoTrecho": 2.7254,
+      "heapMB": 7.9,
+      "estadoKB": 11.5
+    },
+    {
+      "capitulos": 100,
+      "ms": 71.8,
+      "msPorCapNoTrecho": 0.4948,
+      "heapMB": 8,
+      "estadoKB": 24.9
+    },
+    {
+      "capitulos": 1000,
+      "ms": 235.6,
+      "msPorCapNoTrecho": 0.182,
+      "heapMB": 15.3,
+      "estadoKB": 26.6
+    },
+    {
+      "capitulos": 10000,
+      "ms": 1256.2,
+      "msPorCapNoTrecho": 0.1134,
+      "heapMB": 21.3,
+      "estadoKB": 26.9
+    },
+    {
+      "capitulos": 100000,
+      "ms": 8180.3,
+      "msPorCapNoTrecho": 0.0769,
+      "heapMB": 50,
+      "estadoKB": 27.1
+    }
+  ]
+}

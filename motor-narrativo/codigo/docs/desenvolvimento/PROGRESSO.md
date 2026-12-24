@@ -2,6 +2,57 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 139 · 2026-12-24 · v5.39.0 · P14-B-01 (aprendizado por escopo), P13-E-01 (cânone com dependências), P16-E-01 (escala semântica até 100.000) e P18-K-01 (conflito a partir dos objetivos)
+
+### Blocos fechados
+
+Nesta rodada também fecharam P13-E (cânone e divergências), P14-B (preferências e feedback) e P16-E (testes de escala progressivos). Eles só esperavam pelas subtarefas acima, e os testes obrigatórios passam. **Grafo:** 358/417 tarefas, 177/206 requisitos (85,9%).
+
+### P14-B-01 · aprendizado separado por obra, estilo, personagem e usuário
+
+- **`criarAprendizadoEscopado()`:** guarda uma configuração por escopo. O efetivo é a mescla em cascata global ← estilo ← obra ← personagem ← usuário, e as correções do mais específico vêm primeiro.
+- **Promoção ao global:** `promoverAoGlobal` aceita só obra e estilo, com a regra de evidência de `promover` (≥ 2 avaliações). Usuário e personagem são recusados.
+- **Teste:** `tests/integracao/aprendizado.test.js › aprendizado separado por obra, estilo, personagem e usuário`. O "suspirou fundo" que Ana rejeita não aparece para Bia nem no global.
+
+### P13-E-01 · eventos canônicos com dependências
+
+- **`engine/src/canone.js`:** `validarCanone` recusa dependência inexistente, dependência de evento posterior e ciclo. `alterarCanone(eventos, id, mudanca, { fidelidade })` recalcula os dependentes de forma transitiva.
+  - **Adiar:** empurra os dependentes, mantendo a distância.
+  - **Remover:** com fidelidade ≥ 0,5, os dependentes ficam com "precisa de nova causa". Com fidelidade menor, caem junto. O obrigatório nunca cai.
+- **Teste:** `tests/integracao/canone.test.js › eventos canônicos com dependências`.
+
+### P16-E-01 · escala 10 → 100.000 capítulos em modo semântico
+
+- **`simularEmModoSemantico`:** agentes e núcleo andam sem texto. `tools/escala-semantica.mjs` grava `docs/desenvolvimento/ESCALA_SEMANTICA.json`. Medido neste ambiente:
+
+| capítulos | tempo total | ms/cap no trecho | heap | estado |
+|---:|---:|---:|---:|---:|
+| 10 | 27 ms | 2,73 | 7,9 MB | 11,5 KB |
+| 100 | 72 ms | 0,49 | 8,0 MB | 24,9 KB |
+| 1.000 | 236 ms | 0,18 | 15,3 MB | 26,6 KB |
+| 10.000 | 1,26 s | 0,11 | 21,3 MB | 26,9 KB |
+| 100.000 | 8,2 s | 0,077 | 50 MB | 27,1 KB |
+
+- **Leitura:** o tempo é linear e o estado exportado se estabiliza em cerca de 27 KB. O heap cresce devagar, puxado pelo núcleo.
+- **Limite:** isto mede só o estado. A geração com texto continua medida nos testes de memória por capítulo.
+- **Teste:** `tests/escala/progressivo.test.js › escala 10 → 100.000 capítulos em modo semântico`. Roda ao vivo até 10.000 e confere a tabela registrada.
+
+### P18-K-01 · conflito nasce de objetivos incompatíveis, com apostas ditas antes
+
+- **`detectarConflitos(objetivos, { mundo, recursos })`:** encontra três naturezas de conflito, cada uma com motivo.
+  - **Entre agentes:** valores opostos para a mesma chave, recurso exclusivo ou oposição declarada.
+  - **Interno:** o mesmo dono quer valores opostos, ou os custos somados passam dos recursos dele.
+  - **Contra o mundo:** uma pré-condição que o mundo nega.
+- **`criarApostas()`:** recusa a tentativa sem aposta dita num instante anterior, e a aposta válida é a mais recente.
+- **Teste:** `tests/agencia/dramaturgia.test.js › conflito nasce de objetivos incompatíveis, com apostas ditas antes`.
+- **Limite:** o módulo ainda não está ligado à geração. Ligá-lo muda o texto e pede A/B (P18-K-02 em diante).
+
+### Comum
+
+- **Texto:** idêntico (hashes 7e9a7f316c27, 6e65cb8ef11e; piloto cdfc5529).
+- **Invariante 12 (seção 127):** era `it.fails` ("ainda não há eventos canônicos com dependências") e passou a passar na rodada completa. Virou um teste de propriedade de verdade: em 40 cadeias aleatórias, adiar a raiz nunca deixa um dependente antes da causa, e remover com fidelidade 0 derruba ao menos um dependente.
+- **Suíte:** 613 passaram na rodada completa. A única falha foi a invariante 12, que passou quando devia falhar. Depois da conversão, o arquivo foi rodado de novo à parte (18 passaram). Total: 614 passaram, mais 1 falha esperada (antes eram 2).
+
 ## Incremento 138 · 2026-12-24 · v5.38.0 · P13-D fechado; P10-C-02 (silêncio com significado) e P09-B-03 (moldes só como fallback)
 
 ### Bloco fechado

@@ -838,6 +838,9 @@ export { fronteiraDePareto, escolherNaFronteira } from './pontuacao.js'; // P11-
 export { avaliarPar, reparar as repararConversa } from './reparo.js'; // P10-B-02
 export { criarModeloDoLeitor } from "./focalizacao.js"; // P08-D-02
 export { TIPOS_TECNICA, validarConceito, integrarConceito, podeUsar as podeUsarTecnica } from './conceitos-novos.js'; // P12-C-01
-export { criarBanditDeEstrategias } from './aprendizado.js'; // P14-A-01
+export { criarBanditDeEstrategias, ESCOPOS_APRENDIZADO, criarAprendizadoEscopado } from './aprendizado.js'; // P14-A-01, P14-B-01
 export { opcoesComBagagem, adaptarItem } from './multiverso.js'; // P13-D-01, P13-D-02
 export { ESTRATEGIAS_SUBTEXTO, subtextoDaFala, silenciar } from './subtexto.js'; // P10-C-01
+export { validarCanone, alterarCanone } from './canone.js'; // P13-E-01
+export { simularEmModoSemantico, ELENCO_ESCALA } from './escala-semantica.js'; // P16-E-01
+export { detectarConflitos, criarApostas } from './dramaturgia.js'; // P18-K-01

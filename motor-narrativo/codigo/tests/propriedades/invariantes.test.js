@@ -88,8 +88,16 @@ describe('invariantes obrigatórias (seção 127) — propriedades', () => {
     for (let c = 2; c < 400; c++) MEM.gravar('A', { cap: c, oque: 'treino comum ' + c, importancia: 0.2 });
     const r = MEM.recuperar('A', { texto: 'chuva', cap: 400 }, { limite: 5 }); expect(r.some((x) => x.ep.oque.includes('farol'))).toBe(true);
   });
-  it.fails('12 · divergências canônicas alteram acontecimentos dependentes (P13-E: ainda não há eventos canônicos com dependências)', () => {
-    expect(typeof M.alterarCanone).toBe('function');
+  it('12 · divergências canônicas alteram acontecimentos dependentes', () => { // v5.39 · P13-E-01: era it.fails
+    // propriedade: para cadeias aleatórias, adiar a raiz nunca deixa um dependente antes (ou junto) da sua causa
+    let x = 11; const r = () => ((x = (x * 48271) % 2147483647) / 2147483647);
+    for (let k = 0; k < 40; k++) {
+      const n = 3 + Math.floor(r() * 6); const E = []; let cap = 1;
+      for (let i = 0; i < n; i++) { cap += 1 + Math.floor(r() * 3); E.push({ id: 'e' + i, cap, depende: i ? ['e' + Math.floor(r() * i)] : [] }); }
+      const novo = E[0].cap + Math.floor(r() * 20); const R = M.alterarCanone(E, 'e0', { cap: novo }); expect(R.ok).toBe(true);
+      for (const e of R.eventos) for (const d of e.depende) expect(e.cap).toBeGreaterThan(R.eventos.find((y) => y.id === d).cap);
+      const rem = M.alterarCanone(E, 'e0', { removido: true }, { fidelidade: 0 }); expect(rem.eventos.filter((e) => e.removido).length).toBeGreaterThanOrEqual(2); // a raiz e ao menos um dependente
+    }
   });
   it('13 · entidades não são confundidas por nomes iguais', () => {
     const N = M.criarNucleo({ personagens: { A: { nome: 'A' } } }); const x = {}, y = {};

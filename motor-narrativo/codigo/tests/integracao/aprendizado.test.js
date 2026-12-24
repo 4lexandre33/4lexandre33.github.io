@@ -30,4 +30,29 @@ describe('aprendizado', () => {
     expect(B.melhorMedia()).toBe('direta');
     expect(() => M.criarBanditDeEstrategias({ estrategias: [] })).toThrow(/sem estratégias/); expect(() => B.atualizar('outra', true)).toThrow(/desconhecida/);
   });
+
+  it('aprendizado separado por obra, estilo, personagem e usuário', () => {
+    const A = M.criarAprendizadoEscopado();
+    const ruim = (texto) => ({ texto, tipo: 'acao', fonte: 'gesto', nota: -1 }); const bom = (texto) => ({ texto, tipo: 'acao', fonte: 'gesto', nota: 1 });
+    // o usuário Ana detesta "suspirou fundo"; isso vale para ela, não para o global nem para outro usuário
+    A.avaliar('usuario', 'ana', [ruim('Ele suspirou fundo e saiu.'), ruim('Ela suspirou fundo, cansada.')]);
+    A.preferir('usuario', 'ana', { frasesCurtas: true });
+    expect(A.efetivo({ usuario: 'ana' }).bigramas['suspirou fundo']).toEqual({ ruim: 2, bom: 0 }); expect(A.efetivo({ usuario: 'ana' }).preferencias.frasesCurtas).toBe(true);
+    expect(A.efetivo({}).bigramas['suspirou fundo']).toBeUndefined(); expect(A.efetivo({ usuario: 'bia' }).bigramas['suspirou fundo']).toBeUndefined();
+    expect(() => A.promoverAoGlobal('usuario', 'ana')).toThrow(/não é promovido ao global/); expect(A.exportar().global.bigramas['suspirou fundo']).toBeUndefined();
+    // personagem: a voz do Toji pede frases secas — só nas falas dele
+    A.preferir('personagem', 'Toji', { secura: 0.9 }); expect(A.efetivo({ personagem: 'Toji' }).preferencias.secura).toBe(0.9); expect(A.efetivo({ personagem: 'Gojo' }).preferencias?.secura).toBeUndefined();
+    expect(() => A.promoverAoGlobal('personagem', 'Toji')).toThrow();
+    // obra: evidência com repetição é promovida ao global; o que tem só uma avaliação não sobe
+    A.avaliar('obra', 'saga-1', [ruim('Gojo coçou a nuca devagar.'), ruim('Shoko coçou a nuca sem jeito.'), bom('A porta rangeu baixo.')]);
+    A.promoverAoGlobal('obra', 'saga-1'); const G = A.exportar().global;
+    expect(G.bigramas['coçou a'] || G.bigramas['coçou nuca'] || G.bigramas['a nuca']).toBeTruthy(); expect(G.bigramas['porta rangeu']).toBeUndefined();
+    // estilo e a cascata: o mais específico vence nas correções; a evidência se soma
+    A.corrigir('estilo', 'cronica', [{ antes: 'ele olhou pra rua', depois: 'ele olhou para a rua', confirmada: true }]);
+    A.corrigir('usuario', 'ana', [{ antes: 'ele olhou pra rua', depois: 'ele espiou a rua', confirmada: true }]);
+    const ef = A.efetivo({ estilo: 'cronica', usuario: 'ana' }); expect(ef.correcoes[0].para).toBe('espiou a'); expect(ef.correcoes.length).toBeGreaterThanOrEqual(1);
+    expect(A.efetivo({ estilo: 'cronica' }).correcoes[0].para).toBe('para a');
+    expect(() => A.avaliar('planeta', 'x', [])).toThrow(/escopo desconhecido/); expect(() => A.avaliar('obra', null, [])).toThrow(/precisa de id/);
+  });
 });
+

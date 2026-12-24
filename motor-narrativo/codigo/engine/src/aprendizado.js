@@ -158,3 +158,27 @@ export function criarBanditDeEstrategias({ estrategias = [], rnd = Math.random, 
   const exportar = () => ({ escolhas: st.escolhas, exploracoes: st.exploracoes, contidas: st.contidas, fracaoExploracao: st.escolhas ? +(st.exploracoes / st.escolhas).toFixed(3) : 0, estrategias: Object.fromEntries(estrategias.map((e) => [e, { a: B[e].a, b: B[e].b, media: +media(B[e]).toFixed(3), puxadas: B[e].puxadas }])) });
   return exporEstado({ escolher, atualizar, exportar, melhorMedia }, { B, st }, {});
 }
+
+/**
+ * v5.39 · P14-B-01: aprendizado separado por obra, estilo, personagem e usuário.
+ * Cada escopo tem a sua configuração (mesmo formato de configVazia). O efetivo para uma geração é a mescla em cascata
+ * global ← estilo ← obra ← personagem ← usuário (o mais específico vem por último e suas correções valem primeiro).
+ * `promoverAoGlobal` leva ao global só evidência de obra e estilo, nunca de usuário ou personagem: a preferência de um
+ * usuário não contamina o que vale para todos. Devolve objetos novos; nada aqui guarda estado no módulo.
+ */
+export const ESCOPOS_APRENDIZADO = Object.freeze(['global', 'estilo', 'obra', 'personagem', 'usuario']);
+export function criarAprendizadoEscopado(inicial = null) {
+  const E = inicial ? structuredClone(inicial) : { global: configVazia('global'), estilo: {}, obra: {}, personagem: {}, usuario: {} };
+  const pegar = (escopo, id) => { if (!ESCOPOS_APRENDIZADO.includes(escopo)) throw new Error(`escopo desconhecido: ${escopo}`); if (escopo === 'global') return E.global; if (!id) throw new Error(`escopo ${escopo} precisa de id`); return (E[escopo][id] ||= configVazia(`${escopo}:${id}`)); };
+  const por = (escopo, id, cfg) => { if (escopo === 'global') E.global = cfg; else E[escopo][id] = cfg; };
+  return {
+    avaliar(escopo, id, avaliacoes, opts) { por(escopo, id, registrarAvaliacoes(pegar(escopo, id), avaliacoes, opts)); },
+    corrigir(escopo, id, correcoes) { por(escopo, id, registrarCorrecoes(pegar(escopo, id), correcoes)); },
+    preferir(escopo, id, preferencias) { const c = structuredClone(pegar(escopo, id)); c.preferencias = { ...(c.preferencias || {}), ...preferencias }; por(escopo, id, c); },
+    /** a configuração efetiva para quem gera: { estilo, obra, personagem, usuario } (ids; os ausentes são pulados) */
+    efetivo(ctx = {}) { let c = E.global; for (const k of ['estilo', 'obra', 'personagem', 'usuario']) if (ctx[k] && E[k][ctx[k]]) c = mesclar(c, E[k][ctx[k]]); return c; },
+    /** promove uma obra ou um estilo ao global (com a regra de evidência de `promover`); usuário e personagem são recusados */
+    promoverAoGlobal(escopo, id) { if (!['obra', 'estilo'].includes(escopo)) throw new Error(`o escopo ${escopo} não é promovido ao global (preferência local)`); E.global = promover(E.global, pegar(escopo, id)); },
+    exportar: () => structuredClone(E),
+  };
+}

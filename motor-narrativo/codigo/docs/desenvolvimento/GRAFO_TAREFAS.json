@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-24T04:44:01.185Z",
+ "gerado": "2026-12-24T05:38:37.989Z",
  "estados": [
   "pendente",
   "pronta",
@@ -4612,8 +4612,14 @@
    "estimativaComplexidade": 8
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/canone.test.js › eventos canônicos com dependências",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P13-E",
    "fase": "P13",
    "titulo": "Cânone e divergências com recálculo",
@@ -4931,8 +4937,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/aprendizado.test.js › aprendizado separado por obra, estilo, personagem e usuário",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P14-B",
    "fase": "P14",
    "titulo": "Preferências e feedback",
@@ -5520,8 +5532,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/escala/progressivo.test.js › escala 10 → 100.000 capítulos em modo semântico",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P16-E",
    "fase": "P16",
    "titulo": "Testes de escala progressivos",
@@ -17133,8 +17151,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/canone.test.js › eventos canônicos com dependências",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P13-E-01",
    "fase": "P13",
    "titulo": "eventos canônicos com dependências",
@@ -17428,8 +17452,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/aprendizado.test.js › aprendizado separado por obra, estilo, personagem e usuário",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P14-B-01",
    "fase": "P14",
    "titulo": "aprendizado separado por obra, estilo, personagem e usuário",
@@ -18272,8 +18302,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/escala/progressivo.test.js › escala 10 → 100.000 capítulos em modo semântico",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P16-E-01",
    "fase": "P16",
    "titulo": "escala 10 → 100.000 capítulos em modo semântico",
@@ -20025,8 +20061,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/dramaturgia.test.js › conflito nasce de objetivos incompatíveis, com apostas ditas antes",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P18-K-01",
    "fase": "P18",
    "titulo": "conflito nasce de objetivos incompatíveis, com apostas ditas antes",
