@@ -2776,9 +2776,20 @@
    "P15-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/arquitetura.test.js › obra.js dividido por responsabilidade com contratos",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/arquitetura.test.js › tipos formais (seção 120) em JSDoc com validação",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-120",
@@ -2787,9 +2798,20 @@
    "P15-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/arquitetura.test.js › obra.js dividido por responsabilidade com contratos",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/arquitetura.test.js › tipos formais (seção 120) em JSDoc com validação",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-121",
@@ -3061,9 +3083,15 @@
    "P17-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/ablacao.test.js › ablação de cada subsistema mostra influência real",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-135",
@@ -3072,9 +3100,15 @@
    "P17-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/ablacao.test.js › ablação de cada subsistema mostra influência real",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-136",
@@ -3084,10 +3118,21 @@
    "P17-C"
   ],
   "estados": [
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › cobertura de 100% dos requisitos com evidência",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › pendências finais corrigidas ou registradas",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-137",
@@ -3123,9 +3168,15 @@
    "P17-D"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › relatório final com números reproduzíveis",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-139",
@@ -3134,9 +3185,20 @@
    "P15-A"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/arquitetura.test.js › obra.js dividido por responsabilidade com contratos",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/arquitetura.test.js › tipos formais (seção 120) em JSDoc com validação",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-140",
@@ -3216,9 +3278,15 @@
    "P17-D"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/grafo-tarefas.test.js › relatório final com números reproduzíveis",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-144",

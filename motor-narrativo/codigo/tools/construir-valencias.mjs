@@ -30,5 +30,10 @@ for (const v of verbos.slice(0, N)) {
   const frame = predicativo >= 0.15 ? 'ligacao' : direto && (indireto >= 0.008 || regencias.some((x) => x.prep === 'a' && x.p >= 0.1)) ? 'bitransitivo' : direto ? 'transitivo direto' : topo >= 0.12 || regencias.some((x) => x.prep === 'de' && x.p >= 0.08) ? 'transitivo indireto' : 'intransitivo';
   saida[v.lema] = { n: v.n, frame, transitivo, indireto, predicativo, regencias };
 }
-writeFileSync(process.argv[3] || new URL('../engine/src/dados/valencias.js', import.meta.url), `// gerado por tools/construir-valencias.mjs a partir de lexico/combinacoes.txt (só contagens) — não editar à mão\nexport const VALENCIAS_CORPUS = ${JSON.stringify(saida)};\n`);
+// v5.47 · P15-A-01: o arquivo é dividido em dois (nenhum arquivo do motor passa de 60 KB); a ordem das chaves se mantém
+{ const alvo = process.argv[3] || new URL('../engine/src/dados/valencias.js', import.meta.url).pathname; const alvo2 = alvo.replace(/\.js$/, '-2.js');
+  const ks = Object.keys(saida); const meio = Math.ceil(ks.length / 2); const p1 = Object.fromEntries(ks.slice(0, meio).map((k) => [k, saida[k]])), p2 = Object.fromEntries(ks.slice(meio).map((k) => [k, saida[k]]));
+  const cab = '// gerado por tools/construir-valencias.mjs a partir de lexico/combinacoes.txt (só contagens) — não editar à mão\n';
+  writeFileSync(alvo2, `${cab}export const VALENCIAS_CORPUS_2 = ${JSON.stringify(p2)};\n`);
+  writeFileSync(alvo, `${cab}import { VALENCIAS_CORPUS_2 } from './valencias-2.js';\nexport const VALENCIAS_CORPUS = Object.assign(${JSON.stringify(p1)}, VALENCIAS_CORPUS_2);\n`); }
 if (!process.argv[3]) console.log(JSON.stringify({ verbos: Object.keys(saida).length, porFrame: Object.values(saida).reduce((a, x) => ({ ...a, [x.frame]: (a[x.frame] || 0) + 1 }), {}) }));

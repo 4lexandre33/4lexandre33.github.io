@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.46.0
+// @version      5.47.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -279,7 +279,7 @@
     return e?.estado?.aceso ?? (W2?.sit ? W2.sit.hora === "noite" : true);
   }
 
-  // engine/src/prosa.js
+  // engine/src/prosa-tabelas.js
   var NOMES_TXT = `
 m|amuleto|amuletos|peq|casa ruina
 m|relógio de bolso|relógios de bolso|peq met mini|*
@@ -525,6 +525,8 @@ m|guarda-sol|guarda-sóis|fixo tec|rua
 m|copo de papel|copos de papel|peq pap|rua escola
 f|grade de ferro|grades de ferro|fixo met|rua ruina
 `;
+
+  // engine/src/prosa.js
   var NOMES = NOMES_TXT.trim().split("\n").map((l) => {
     const [g, s, p, cl, amb] = l.split("|");
     return { g, s, p, cl: cl.split(" "), amb: amb === "*" ? ["*"] : amb.split(" ") };
@@ -1017,7 +1019,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.46.0";
+  var VERSAO = "5.47.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -4968,17 +4970,17 @@ pousar|pardal libélula corvo vespa
     return Math.max(0, Math.min(1, x));
   }
   function pontuar(sinais) {
-    let soma2 = 0;
+    let soma3 = 0;
     const pistas = [];
     for (const [peso, pista] of sinais) {
       if (peso > 0) {
-        soma2 += peso;
+        soma3 += peso;
         pistas.push(pista);
       } else if (peso < 0) {
-        soma2 += peso;
+        soma3 += peso;
       }
     }
-    return { score: soma2 <= 0 ? 0 : 1 - Math.exp(-soma2), pistas };
+    return { score: soma3 <= 0 ? 0 : 1 - Math.exp(-soma3), pistas };
   }
 
   // engine/src/detectores/index.js
@@ -5122,21 +5124,21 @@ pousar|pardal libélula corvo vespa
     const iPerc = minus.findIndex((w) => PERCEPCAO.has(w));
     let quem = null;
     const pistas = [];
-    let soma2 = 0;
+    let soma3 = 0;
     if (iPerc >= 0) {
       const antes = nomes.filter((n) => n.pos < iPerc && iPerc - n.pos <= 6);
       if (antes.length) {
         quem = antes[antes.length - 1].nome;
-        soma2 += 1.2;
+        soma3 += 1.2;
         pistas.push(`percepção atribuída a ${quem}`);
       } else if (pre.primeiraPessoa > 0 && ctx.narrador.pessoa === 1) {
         quem = "narrador";
-        soma2 += 0.9;
+        soma3 += 0.9;
         pistas.push("percepção do narrador em 1ª pessoa");
       } else if (minus.slice(Math.max(0, iPerc - 3), iPerc).some((w) => PRONOMES_3P.has(w))) {
         const pron = minus.slice(Math.max(0, iPerc - 3), iPerc).find((w) => PRONOMES_3P.has(w));
         quem = ctx.resolverPronome && ctx.resolverPronome(pron) || ctx.focoAtual || ctx.ultimoNome || null;
-        soma2 += quem ? 0.7 : 0.4;
+        soma3 += quem ? 0.7 : 0.4;
         pistas.push("percepção com pronome");
       }
     }
@@ -5144,16 +5146,16 @@ pousar|pardal libélula corvo vespa
       const n = nomes[nomes.length - 1];
       if (n) {
         quem = n.nome;
-        soma2 += 1.5;
+        soma3 += 1.5;
         pistas.push("marca explícita de ponto de vista");
       }
     }
     if (!quem && ctx.depoisDeQuebra && nomes.length && nomes[0].pos <= 1) {
       quem = nomes[0].nome;
-      soma2 += 0.4;
+      soma3 += 0.4;
       pistas.push("personagem abre a cena");
     }
-    const score = soma2 <= 0 ? 0 : 1 - Math.exp(-soma2);
+    const score = soma3 <= 0 ? 0 : 1 - Math.exp(-soma3);
     return { score, pistas, quem, marcado: Boolean(quem) };
   }
   function avaliar(frase, pre) {
@@ -5860,44 +5862,7 @@ N11.extincao 0.5: sumir desaparecer
     "N2.oportunidade": 1
   };
 
-  // engine/src/escritor.js
-  function gerador(semente) {
-    let h2 = 2166136261;
-    for (const c2 of String(semente ?? "mesa")) h2 = Math.imul(h2 ^ c2.charCodeAt(0), 16777619);
-    const r = () => {
-      h2 = h2 + 1831565813 | 0;
-      let t2 = h2;
-      t2 = Math.imul(t2 ^ t2 >>> 15, t2 | 1);
-      t2 ^= t2 + Math.imul(t2 ^ t2 >>> 7, t2 | 61);
-      return ((t2 ^ t2 >>> 14) >>> 0) / 4294967296;
-    };
-    r.escolher = (lst) => lst[Math.floor(r() * lst.length)];
-    Object.defineProperty(r, "estadoRng", { get: () => h2, set: (x) => {
-      h2 = x | 0;
-    } });
-    r.embaralhar = (lst) => {
-      const a = [...lst];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(r() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    };
-    return r;
-  }
-  var FEM_EXTRA = new Set("foice planície prisão mansão ponte torre capital catedral fonte árvore noite paz lei cruz nave chave mão ordem nuvem cidadela base sede rede corte".split(" "));
-  var CEU_COMPOSTO = [
-    ["O vento", ["soprava devagar", "soprava com força", "soprava sem parar", "trazia vozes distantes"]],
-    ["A chuva", ["caía devagar", "caía sem parar", "caía com força", "não parava"]],
-    ["As nuvens", ["cobriam o céu", "vinham do norte", "passavam depressa"]],
-    ["A névoa", ["cobria o chão", "subia devagar", "escondia o horizonte"]],
-    ["O céu", ["estava cinzento", "continuava escuro", "estava limpo"]],
-    ["O frio", ["vinha de todos os lados", "aumentava a cada hora"]],
-    ["O silêncio", ["era quase total", "pesava sobre tudo"]],
-    ["A lua", ["brilhava alta", "iluminava o caminho"]],
-    ["As estrelas", ["brilhavam fracas", "enchiam o céu"]],
-    ["O sol", ["brilhava forte", "se punha devagar", "nasceu pálido"]]
-  ].flatMap(([s, ps]) => ps.map((p) => `${s} ${p}.`));
+  // engine/src/escritor-tabelas.js
   var BEATS = {
     "N1.referencia": { pre: () => true, efeito: () => {
     }, moldes: ["Havia em {L} uma paz que ninguém questionava.", "{L} permanecia igual havia muitos anos.", "Em {L}, todos se conheciam.", "Nada de novo acontecia em {L} havia muito tempo.", "As árvores de {L} cresciam havia séculos.", "As águas de {L} eram calmas naquele tempo."] },
@@ -6001,6 +5966,45 @@ N11.extincao 0.5: sumir desaparecer
     "N11.dissipacao": { pre: () => true, efeito: () => {
     }, moldes: ["Com o passar dos anos, o rancor entre {P} e {A} foi passando.", "Aos poucos, o medo de {P} se dissolveu.", "Com o tempo, a raiva de {P} desapareceu.", "Pouco a pouco, a dor de {P} foi passando."] }
   };
+
+  // engine/src/escritor.js
+  function gerador(semente) {
+    let h2 = 2166136261;
+    for (const c2 of String(semente ?? "mesa")) h2 = Math.imul(h2 ^ c2.charCodeAt(0), 16777619);
+    const r = () => {
+      h2 = h2 + 1831565813 | 0;
+      let t2 = h2;
+      t2 = Math.imul(t2 ^ t2 >>> 15, t2 | 1);
+      t2 ^= t2 + Math.imul(t2 ^ t2 >>> 7, t2 | 61);
+      return ((t2 ^ t2 >>> 14) >>> 0) / 4294967296;
+    };
+    r.escolher = (lst) => lst[Math.floor(r() * lst.length)];
+    Object.defineProperty(r, "estadoRng", { get: () => h2, set: (x) => {
+      h2 = x | 0;
+    } });
+    r.embaralhar = (lst) => {
+      const a = [...lst];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(r() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+    return r;
+  }
+  var FEM_EXTRA = new Set("foice planície prisão mansão ponte torre capital catedral fonte árvore noite paz lei cruz nave chave mão ordem nuvem cidadela base sede rede corte".split(" "));
+  var CEU_COMPOSTO = [
+    ["O vento", ["soprava devagar", "soprava com força", "soprava sem parar", "trazia vozes distantes"]],
+    ["A chuva", ["caía devagar", "caía sem parar", "caía com força", "não parava"]],
+    ["As nuvens", ["cobriam o céu", "vinham do norte", "passavam depressa"]],
+    ["A névoa", ["cobria o chão", "subia devagar", "escondia o horizonte"]],
+    ["O céu", ["estava cinzento", "continuava escuro", "estava limpo"]],
+    ["O frio", ["vinha de todos os lados", "aumentava a cada hora"]],
+    ["O silêncio", ["era quase total", "pesava sobre tudo"]],
+    ["A lua", ["brilhava alta", "iluminava o caminho"]],
+    ["As estrelas", ["brilhavam fracas", "enchiam o céu"]],
+    ["O sol", ["brilhava forte", "se punha devagar", "nasceu pálido"]]
+  ].flatMap(([s, ps]) => ps.map((p) => `${s} ${p}.`));
   var T = (s) => new Set(s.split(" "));
   var TRACOS_LUGAR = {
     coberto: T("castelo cripta masmorra caverna torre templo santuário biblioteca academia taverna palácio estação escola fortaleza cabana catedral mina farol abadia mosteiro prisão quartel moinho mansão teatro igreja celeiro armazém estalagem"),
@@ -6163,87 +6167,7 @@ N11.extincao 0.5: sumir desaparecer
     return { n, chave: melhorPapel, papel: melhorPapel.split(".")[1], confianca: Math.round(vn / tot * 100) / 100, semelhanca: Math.round(viz[0][0] * 100) / 100, vizinhos: viz.slice(0, 3).map(([s, it]) => ({ texto: it.texto, chave: it.chave, s: Math.round(s * 100) / 100 })) };
   }
 
-  // engine/src/camadas.js
-  var LEMAS = /* @__PURE__ */ new Map();
-  var FORMAS = /* @__PURE__ */ new Map();
-  for (const linha of VERBOS_OPERACAO.trim().split("\n")) {
-    const m = linha.match(/^(N\d+)\.(\w+) ([\d.]+): (.+)$/);
-    if (!m) continue;
-    const [, n, papel, peso, vs] = m;
-    for (const v0 of vs.trim().split(/\s+/)) {
-      const v2 = v0.replace(/-se$/, "");
-      if (!LEMAS.has(v2)) LEMAS.set(v2, []);
-      const lst = LEMAS.get(v2);
-      if (!lst.some((x) => x.n === n && x.papel === papel)) lst.push({ n, papel, peso: Number(peso) });
-      for (const f of [v2, ...formas(v2)]) {
-        if (!FORMAS.has(f)) FORMAS.set(f, /* @__PURE__ */ new Set());
-        FORMAS.get(f).add(v2);
-      }
-    }
-  }
-  var semAcento2 = (w) => w.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  var FORMAS_SA = /* @__PURE__ */ new Map();
-  for (const [f, ls] of FORMAS) {
-    const k = semAcento2(f);
-    if (!FORMAS_SA.has(k)) FORMAS_SA.set(k, /* @__PURE__ */ new Set());
-    for (const l of ls) FORMAS_SA.get(k).add(l);
-  }
-  var DERIVADAS = /* @__PURE__ */ new Map();
-  var SEM_HERANCA = new Set("sorrir lembrar recordar esperar perguntar responder conversar falar olhar ver ouvir sentir zumbir soar trazer saltar pular acenar cair subir descer correr andar voar ser estar ter haver ir vir fazer dar ficar poder dever ver olhar dizer falar pensar sentir saber achar parecer pôr colocar deixar levar trazer passar tornar começar continuar voltar chegar entrar sair andar".split(" "));
-  function entradasDe(lema) {
-    if (LEMAS.has(lema)) return LEMAS.get(lema);
-    if (DERIVADAS.has(lema)) return DERIVADAS.get(lema);
-    let out = [];
-    if (relacoesCarregadas() && !SEM_HERANCA.has(lema)) {
-      const r = relacoesDe(lema);
-      if (r) {
-        const best = /* @__PURE__ */ new Map();
-        const campo = analisarPalavra(lema)?.sentido;
-        const mesmoCampo = (v2) => {
-          const s2 = analisarPalavra(v2)?.sentido;
-          return !campo || !s2 || s2 === campo;
-        };
-        for (const [lst, f] of [[r.S, 0.8]]) for (const v2 of (lst || []).filter(mesmoCampo)) for (const e of LEMAS.get(v2) || []) {
-          const k = `${e.n}.${e.papel}`;
-          const w = e.peso * f;
-          if (!best.has(k) || best.get(k).peso < w) best.set(k, { ...e, peso: w, via: v2 });
-        }
-        out = [...best.values()].sort((a, b) => b.peso - a.peso).slice(0, 2);
-      }
-    }
-    DERIVADAS.set(lema, out);
-    return out;
-  }
-  var FORMAS_CAUSA = /* @__PURE__ */ new Map();
-  for (const v2 of VERBOS_CAUSA) for (const f of [v2, ...formas(v2)]) FORMAS_CAUSA.set(f, v2);
-  var NAO_VERBO2 = new Set("cedo logo como entre sobre contra para fora casa canto corte jogo grito volta fim medo nada tanto quanto pouco muito ainda calma luta fuga queda busca ataque golpe salto passo marcha caça".split(" "));
-  function lemasDe(tok) {
-    const w = tok.toLowerCase();
-    if (NAO_VERBO2.has(w)) return [];
-    const out = /* @__PURE__ */ new Set();
-    for (const k of [w, semCliticos(w)]) for (const l of FORMAS.get(k) || []) out.add(l);
-    if (!out.size) {
-      const sa = semAcento2(semCliticos(w));
-      for (const k of [sa, sa.replace(/oi$/, "ui"), sa.replace(/oem$/, "uem")]) for (const l of FORMAS_SA.get(k) || []) out.add(l);
-    }
-    if (!out.size && lexicoCarregado() && w.length > 3) {
-      const a = analisarPalavra(w);
-      if (a && a.lema && /verbo/i.test(a.classe || "") && entradasDe(a.lema).length) out.add(a.lema);
-    }
-    return [...out];
-  }
-  var ehInfinitivo = (w) => {
-    w = w.toLowerCase();
-    if (LEMAS.has(w)) return true;
-    if (!/(ar|er|ir|or)$/.test(w) || w.length < 4) return false;
-    if (NAO_INF.has(w)) return false;
-    if (lexicoCarregado()) {
-      const a = analisarPalavra(w);
-      return !!(a && (a.classe === "verbo" || a.codigo === "V"));
-    }
-    return true;
-  };
-  var NAO_INF = new Set("altar lugar olhar mar par bar colar lar pilar polar solar luar militar familiar mulher colher prazer poder ser dever saber jantar almoço lugar ar cor dor amor flor senhor favor calor valor rumor terror horror temor suor interior exterior anterior posterior superior inferior maior menor melhor pior".split(" "));
+  // engine/src/camadas-tabelas-lexico.js
   var RX = {
     con: u(/\b(por isso|por causa disso|em consequência|como (resultado|consequência)|desde então|portanto|em (razão|decorrência) d|com isso|graças a|o que fez com que|daí em diante|por conta disso|assim,)/i),
     per: u(/\b(de repente|subitamente|de súbito|repentinamente|inesperadamente|sem aviso|até que|foi quando|nesse instante|naquele instante|mas então)\b/i),
@@ -6272,24 +6196,6 @@ N11.extincao 0.5: sumir desaparecer
     pergunta: /\?\s*$/,
     questao: u(/\b(quem|por que|porque|o que|como|onde|será que)\b/i)
   };
-  var MODAIS = /* @__PURE__ */ new Set(["para", "de", "a", "fim", "modo", "ia", "iam", "iria", "iriam", "vai", "vão", "vou", "podia", "podiam", "pode", "poderia", "queria", "queriam", "quis", "precisava", "precisavam", "tentou", "tentaram", "tentava", "pretendia", "devia", "deviam", "deve", "conseguiu", "conseguiram", "em", "viu", "vi", "via", "vê", "ouviu", "ouvia", "sentiu", "sentia", "observou", "assistiu"]);
-  var MODAIS_LEMA = /* @__PURE__ */ new Set(["querer", "precisar", "pretender", "tentar", "desejar", "planejar", "decidir", "conseguir", "começar", "parar", "deixar", "ousar", "jurar", "prometer", "escolher", "optar", "preferir"]);
-  var ehModal = (w) => /^(começou|começaram|parou|pararam|ousou|decidiu|decidiram|resolveu|resolveram|jurou|prometeu|tentando|querendo)$/.test(w);
-  var RX_DUR = u(DURATIVO);
-  var SEM_MIN = 1.1;
-  var CONCESSIVA = u(/\b(por mais que|embora|mesmo que|ainda que|apesar d[eoa]s?)\b/i);
-  var SUBORD = u(/(^|[,;]\s*|\s)(quando|enquanto|assim que|logo que|depois que|antes que|embora|caso|porque|já que|uma vez que|por mais que|mesmo que|ainda que|onde)\s/gi);
-  function emSubordinada(texto, pos) {
-    SUBORD.lastIndex = 0;
-    let m;
-    while (m = SUBORD.exec(texto)) {
-      const ini = m.index + m[0].length;
-      if (ini > pos) break;
-      const fim = texto.indexOf(",", ini);
-      if (fim === -1 ? m.index === 0 || m[1].startsWith(",") : pos < fim) return true;
-    }
-    return false;
-  }
   var EXPRESSOES = [
     [/\b(veio à tona|vieram à tona|veio a público|caiu a ficha|caiu em si|se deu conta|deu-se conta|ligou os pontos|juntou as peças|juntando as peças|juntar as peças|entendeu tudo|entendi tudo|compreendeu tudo)\b/i, "N5", "decifracao", 0.74, "cair a ficha / vir à tona"],
     [/\b(abriu mão|abriram mão|abrir mão|abri mão|desistiu de vez)\b/i, "N6", "veto", 0.74, "abrir mão"],
@@ -6339,6 +6245,85 @@ N11.extincao 0.5: sumir desaparecer
     [/\b(tinha|havia|tinham|haviam) (desaparecido|sumido)\b/i, "N2", "perda", 0.78, "tinha desaparecido"],
     [/\b(a situação|as coisas|tudo) (piorou|ficou pior|se complicou)|\bcomo se não bastasse\b/i, "N2", "escalacao", 0.82, "a situação piorou"]
   ].map(([re2, ...r]) => [u(re2), ...r]);
+
+  // engine/src/camadas-tabelas.js
+  var LEMAS = /* @__PURE__ */ new Map();
+  var FORMAS = /* @__PURE__ */ new Map();
+  var semAcento2 = (w) => w.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  var FORMAS_SA = /* @__PURE__ */ new Map();
+  var DERIVADAS = /* @__PURE__ */ new Map();
+  var SEM_HERANCA = new Set("sorrir lembrar recordar esperar perguntar responder conversar falar olhar ver ouvir sentir zumbir soar trazer saltar pular acenar cair subir descer correr andar voar ser estar ter haver ir vir fazer dar ficar poder dever ver olhar dizer falar pensar sentir saber achar parecer pôr colocar deixar levar trazer passar tornar começar continuar voltar chegar entrar sair andar".split(" "));
+  function entradasDe(lema) {
+    if (LEMAS.has(lema)) return LEMAS.get(lema);
+    if (DERIVADAS.has(lema)) return DERIVADAS.get(lema);
+    let out = [];
+    if (relacoesCarregadas() && !SEM_HERANCA.has(lema)) {
+      const r = relacoesDe(lema);
+      if (r) {
+        const best = /* @__PURE__ */ new Map();
+        const campo = analisarPalavra(lema)?.sentido;
+        const mesmoCampo = (v2) => {
+          const s2 = analisarPalavra(v2)?.sentido;
+          return !campo || !s2 || s2 === campo;
+        };
+        for (const [lst, f] of [[r.S, 0.8]]) for (const v2 of (lst || []).filter(mesmoCampo)) for (const e of LEMAS.get(v2) || []) {
+          const k = `${e.n}.${e.papel}`;
+          const w = e.peso * f;
+          if (!best.has(k) || best.get(k).peso < w) best.set(k, { ...e, peso: w, via: v2 });
+        }
+        out = [...best.values()].sort((a, b) => b.peso - a.peso).slice(0, 2);
+      }
+    }
+    DERIVADAS.set(lema, out);
+    return out;
+  }
+  var FORMAS_CAUSA = /* @__PURE__ */ new Map();
+  var NAO_VERBO2 = new Set("cedo logo como entre sobre contra para fora casa canto corte jogo grito volta fim medo nada tanto quanto pouco muito ainda calma luta fuga queda busca ataque golpe salto passo marcha caça".split(" "));
+  function lemasDe(tok) {
+    const w = tok.toLowerCase();
+    if (NAO_VERBO2.has(w)) return [];
+    const out = /* @__PURE__ */ new Set();
+    for (const k of [w, semCliticos(w)]) for (const l of FORMAS.get(k) || []) out.add(l);
+    if (!out.size) {
+      const sa = semAcento2(semCliticos(w));
+      for (const k of [sa, sa.replace(/oi$/, "ui"), sa.replace(/oem$/, "uem")]) for (const l of FORMAS_SA.get(k) || []) out.add(l);
+    }
+    if (!out.size && lexicoCarregado() && w.length > 3) {
+      const a = analisarPalavra(w);
+      if (a && a.lema && /verbo/i.test(a.classe || "") && entradasDe(a.lema).length) out.add(a.lema);
+    }
+    return [...out];
+  }
+  var ehInfinitivo = (w) => {
+    w = w.toLowerCase();
+    if (LEMAS.has(w)) return true;
+    if (!/(ar|er|ir|or)$/.test(w) || w.length < 4) return false;
+    if (NAO_INF.has(w)) return false;
+    if (lexicoCarregado()) {
+      const a = analisarPalavra(w);
+      return !!(a && (a.classe === "verbo" || a.codigo === "V"));
+    }
+    return true;
+  };
+  var NAO_INF = new Set("altar lugar olhar mar par bar colar lar pilar polar solar luar militar familiar mulher colher prazer poder ser dever saber jantar almoço lugar ar cor dor amor flor senhor favor calor valor rumor terror horror temor suor interior exterior anterior posterior superior inferior maior menor melhor pior".split(" "));
+  var MODAIS = /* @__PURE__ */ new Set(["para", "de", "a", "fim", "modo", "ia", "iam", "iria", "iriam", "vai", "vão", "vou", "podia", "podiam", "pode", "poderia", "queria", "queriam", "quis", "precisava", "precisavam", "tentou", "tentaram", "tentava", "pretendia", "devia", "deviam", "deve", "conseguiu", "conseguiram", "em", "viu", "vi", "via", "vê", "ouviu", "ouvia", "sentiu", "sentia", "observou", "assistiu"]);
+  var MODAIS_LEMA = /* @__PURE__ */ new Set(["querer", "precisar", "pretender", "tentar", "desejar", "planejar", "decidir", "conseguir", "começar", "parar", "deixar", "ousar", "jurar", "prometer", "escolher", "optar", "preferir"]);
+  var ehModal = (w) => /^(começou|começaram|parou|pararam|ousou|decidiu|decidiram|resolveu|resolveram|jurou|prometeu|tentando|querendo)$/.test(w);
+  var RX_DUR = u(DURATIVO);
+  var SEM_MIN = 1.1;
+  var CONCESSIVA = u(/\b(por mais que|embora|mesmo que|ainda que|apesar d[eoa]s?)\b/i);
+  var SUBORD = u(/(^|[,;]\s*|\s)(quando|enquanto|assim que|logo que|depois que|antes que|embora|caso|porque|já que|uma vez que|por mais que|mesmo que|ainda que|onde)\s/gi);
+  function emSubordinada(texto, pos) {
+    SUBORD.lastIndex = 0;
+    let m;
+    while (m = SUBORD.exec(texto)) {
+      const ini = m.index + m[0].length;
+      if (ini > pos) break;
+      const fim = texto.indexOf(",", ini);
+      if (fim === -1 ? m.index === 0 || m[1].startsWith(",") : pos < fim) return true;
+    }
+    return false;
+  }
   var ESTATIVOS = new Set("manter conservar guardar repousar jazer permanecer vigorar existir habitar morar viver residir pertencer manter-se".split(" "));
   var ANTES = u(/\b((anos|séculos|meses|dias|décadas|tempos|gerações) (antes|atrás)|muito tempo atrás|outrora|há (muito|séculos|anos|décadas))\b/i);
   var SER_COMUM = u(/^(o |a )?(capelão|batedor|guarda|soldado|rei|rainha|príncipe|princesa|homem|mulher|menino|menina|velho|velha|mago|bruxa|guerreiro|cavaleiro|monge|padre|sacerdote|juiz|médico|motorista|policial|ladrão|criança|garoto|garota|estranho|estranha|mestre|aluno|aluna|servo|serva|pai|mãe|irmão|irmã|filho|filha|lobo|dragão|demônio|fera|criatura|monstro)\b/i);
@@ -6716,7 +6701,6 @@ N11.extincao 0.5: sumir desaparecer
     return melhor ? melhor.trilha : listas.map(() => "∅");
   }
   var OBJ_CENARIO = /* @__PURE__ */ new Map();
-  for (const o of ["O.E7", "O.E6", "O.E5", "O.E4", "O.E3", "O.E2"]) for (const w of CENARIO[o].split(" ")) if (!OBJ_CENARIO.has(w)) OBJ_CENARIO.set(w, o);
   var PRIOR_SENT = ["noun.person", "noun.animal", "noun.group", "noun.location", "noun.artifact", "noun.object", "noun.substance", "noun.food", "noun.plant", "noun.body"];
   var NAO_NOME = new Set("Garoto Fique Pode Fala Lembre Cuidado Mesmo Todo Engraçado Imagina Vai Respira Pensa Escute Atenção Muito Tá Hum Sério Valeu Obrigado Perdão Jovem Desde Ninguém Acontece Eu Postura Errar Força Nada Passo Relaxa Tenta Isso Quanto Quem Por Precisa Impressionante Alguém Venha Seria Toda Há Os Não Escuta Olha Havia Dava Veja Espera Calma Relaxa Que Quantos Quantas Qual Quem Desde Até Talvez Confesso Fala Vai Vou Bora Mano Foi Era Sem Rápido Devagar Obrigado Sim Não Ah Oh Ei Hm Droga Tchau Ele Ela Eles Elas Mas E Então Depois Quando Se Não Já Ainda Talvez Nunca Sempre Aquele Aquela Isso Aquilo Este Esta Esse Essa Por Para Com Sem Em No Na Nos Nas Um Uma O A Os As De Do Da Ao À Eu Tu Você Nós Vós Vocês Meu Minha Seu Sua Naquela Naquele Nesse Nessa Neste Nesta Enquanto Como Onde Porque Pois Logo Assim Ninguém Alguém Tudo Nada Cada Todo Toda Todos Todas Agora Hoje Ontem Amanhã Sim Lá Aqui Ali Mais Muito Pouco".split(" "));
   var RELACIONAIS = new Set("frente lado meio fundo cima baixo volta redor centro beira perto longe direita esquerda costas vez tempo jeito modo forma maneira parte resto".split(" "));
@@ -6940,6 +6924,30 @@ N11.extincao 0.5: sumir desaparecer
     if (est.ativo && ["quebra", "titulo", "transicao_espaco", "paralela", "moldura", "gancho"].includes(est.subtipo)) out.discursiva = est.subtipo;
     return out;
   }
+
+  // engine/src/camadas.js
+  for (const linha of VERBOS_OPERACAO.trim().split("\n")) {
+    const m = linha.match(/^(N\d+)\.(\w+) ([\d.]+): (.+)$/);
+    if (!m) continue;
+    const [, n, papel, peso, vs] = m;
+    for (const v0 of vs.trim().split(/\s+/)) {
+      const v2 = v0.replace(/-se$/, "");
+      if (!LEMAS.has(v2)) LEMAS.set(v2, []);
+      const lst = LEMAS.get(v2);
+      if (!lst.some((x) => x.n === n && x.papel === papel)) lst.push({ n, papel, peso: Number(peso) });
+      for (const f of [v2, ...formas(v2)]) {
+        if (!FORMAS.has(f)) FORMAS.set(f, /* @__PURE__ */ new Set());
+        FORMAS.get(f).add(v2);
+      }
+    }
+  }
+  for (const [f, ls] of FORMAS) {
+    const k = semAcento2(f);
+    if (!FORMAS_SA.has(k)) FORMAS_SA.set(k, /* @__PURE__ */ new Set());
+    for (const l of ls) FORMAS_SA.get(k).add(l);
+  }
+  for (const v2 of VERBOS_CAUSA) for (const f of [v2, ...formas(v2)]) FORMAS_CAUSA.set(f, v2);
+  for (const o of ["O.E7", "O.E6", "O.E5", "O.E4", "O.E3", "O.E2"]) for (const w of CENARIO[o].split(" ")) if (!OBJ_CENARIO.has(w)) OBJ_CENARIO.set(w, o);
   function calcularCamadas(resultado) {
     const frases = resultado.frases || [];
     const evs = resultado.eventos ? resultado.eventos.eventos : [];
@@ -6949,7 +6957,7 @@ N11.extincao 0.5: sumir desaparecer
       ...entidades.filter((e) => e.categoria === "personagem" || e.categoria === "criatura").map((e) => e.nome)
     ]);
     const idPorNome = new Map(entidades.map((e) => [e.nome, e.id]));
-    NOMES_NO_MEIO = /* @__PURE__ */ new Set();
+    NOMES_NO_MEIO.clear();
     for (const f of frases) for (const tk of tokens3(f.texto).slice(1)) if (/^[\p{Lu}]/u.test(tk.t) && !/[.!?…—:]\s*$/.test(f.texto.slice(0, tk.ini))) NOMES_NO_MEIO.add(tk.t);
     for (const e of entidades) NOMES_NO_MEIO.add(e.nome.split(" ")[0]);
     const elementos = [];
@@ -7572,7 +7580,7 @@ N11.extincao 0.5: sumir desaparecer
       if (!pars.has(f.paragrafo)) pars.set(f.paragrafo, []);
       pars.get(f.paragrafo).push(i);
     });
-    const paragrafos2 = [];
+    const paragrafos3 = [];
     let anterior = null;
     for (const [p, idx] of pars) {
       const els = new Set(idx.flatMap((i) => porFrase[i].c3));
@@ -7584,7 +7592,7 @@ N11.extincao 0.5: sumir desaparecer
       const dom = Object.entries(conta2).sort((a, b) => b[1] - a[1])[0];
       const inter = anterior ? [...els].filter((x) => anterior.has(x)).length : 0;
       const uniao = anterior ? (/* @__PURE__ */ new Set([...els, ...anterior])).size : 0;
-      paragrafos2.push({
+      paragrafos3.push({
         paragrafo: p,
         frases: idx,
         operacao: dom ? dom[0] : null,
@@ -7679,7 +7687,7 @@ N11.extincao 0.5: sumir desaparecer
       c5: { porFuncao: contaD, estabilidade, focalizadores: [...todosFocos] },
       grafo: { nos, arestas, ligacoes },
       coerencia,
-      paragrafos: paragrafos2,
+      paragrafos: paragrafos3,
       resumo: {
         operacoes: operacoes.filter((o) => o.principal).length,
         papeis: Object.keys(contaPapel).length,
@@ -8408,7 +8416,7 @@ N11.extincao 0.5: sumir desaparecer
   function avaliarOpcao(opcao, agente, { criterios = CRITERIOS } = {}) {
     const pesos = pesosDoAgente(agente, criterios);
     const notas = {};
-    let soma2 = 0;
+    let soma3 = 0;
     let pw = 0;
     for (const [id, c2] of Object.entries(criterios)) {
       let res2;
@@ -8420,10 +8428,10 @@ N11.extincao 0.5: sumir desaparecer
       }
       const nota2 = r3(lim(res2.nota));
       notas[id] = { nota: nota2, peso: pesos[id], explicacao: res2.explicacao, nome: c2.nome };
-      soma2 += nota2 * pesos[id];
+      soma3 += nota2 * pesos[id];
       pw += pesos[id];
     }
-    const nota = r3(pw ? soma2 / pw : 0.5);
+    const nota = r3(pw ? soma3 / pw : 0.5);
     const ordem = Object.entries(notas).map(([id, x]) => [id, (x.nota - 0.5) * x.peso]).sort((p, q) => q[1] - p[1] || p[0].localeCompare(q[0]));
     const aFavor = ordem.filter(([, v2]) => v2 > 0.05).slice(0, 2).map(([id]) => id);
     const contra = ordem.filter(([, v2]) => v2 < -0.05).slice(-2).reverse().map(([id]) => id);
@@ -8463,7 +8471,7 @@ N11.extincao 0.5: sumir desaparecer
   var DE = { aceitar: ["proposto"], cumprir: ACORDO_VIGENTES, quebrar: ACORDO_VIGENTES, renegociar: ["proposto", ...ACORDO_VIGENTES], vencer: ACORDO_VIGENTES, recusar: ["proposto"], garantir: ["proposto", ...ACORDO_VIGENTES], aderir: ["proposto", ...ACORDO_VIGENTES] };
   var FONTES_SEM_TROCA = Object.freeze(["benevolencia", "lealdade", "dever"]);
 
-  // engine/src/nucleo.js
+  // engine/src/nucleo-tabelas.js
   var CONDICOES = /* @__PURE__ */ new Set(["vivo", "ferido", "livre_ou_dono", "existe", "cabe", "portador", "estado_igual", "minimo", "sabe", "no_lugar", "nao_ferido", "maximo", "lei", "membro", "caixa", "apoio_faccao", "saldo", "parte_acordo", "acordo_estado"]);
   var EFEITOS = /* @__PURE__ */ new Set(["esta_em", "dono", "estado", "fisico", "sabe", "cre", "revisa", "refuta", "relacao", "objetivo", "tentou", "contido", "proprietario", "devolve", "destruido", "incrementa", "tempo_corpo", "et", "segredo", "habilidade", "ensino", "org", "acordo"]);
 
@@ -8785,8 +8793,8 @@ N11.extincao 0.5: sumir desaparecer
         const [p, k] = ok[Math.floor(rnd() * ok.length)];
         return item(inicio[k] + Math.floor(rnd() * p.n));
       }
-      const soma2 = ok.reduce((s, [p]) => s + p.n, 0);
-      let x = Math.floor(rnd() * soma2);
+      const soma3 = ok.reduce((s, [p]) => s + p.n, 0);
+      let x = Math.floor(rnd() * soma3);
       for (const [p, k] of ok) {
         if (x < p.n) return item(inicio[k] + x);
         x -= p.n;
@@ -8794,7 +8802,7 @@ N11.extincao 0.5: sumir desaparecer
       return null;
     }
     const esquemasDe = (filtro = () => true) => prep.filter((p) => filtro(p.meta || {}, p)).map((p) => ({ id: p.id, gen: p.gen, n: p.n, meta: p.meta }));
-    function contar(chave2) {
+    function contar2(chave2) {
       const por = {};
       for (const p of prep) {
         const k = chave2 ? p.meta?.[chave2] ?? "—" : p.id;
@@ -8802,7 +8810,7 @@ N11.extincao 0.5: sumir desaparecer
       }
       return { total, genericos: prep.length, por };
     }
-    return { nome, total, item, amostrar, sortear: sortear2, esquemasDe, contar, genericos: prep.length };
+    return { nome, total, item, amostrar, sortear: sortear2, esquemasDe, contar: contar2, genericos: prep.length };
   }
 
   // engine/src/motivos.js
@@ -8906,20 +8914,20 @@ N11.extincao 0.5: sumir desaparecer
     const padroes = {};
     const ser = {};
     const serDaMeta = {};
-    const soma2 = (o, k, v2) => {
+    const soma3 = (o, k, v2) => {
       o[k] = Math.max(-10, Math.min(10, (o[k] ?? (o === desejos ? 3 : 0)) + v2));
     };
     for (const t2 of p.tracos || []) {
       const x = DO_TRACO[semAcento3(t2)];
       if (!x) continue;
-      for (const [k, v2] of Object.entries(x.d || {})) soma2(desejos, k, v2);
+      for (const [k, v2] of Object.entries(x.d || {})) soma3(desejos, k, v2);
       for (const [k, v2] of Object.entries(x.p || {})) padroes[k] = Math.max(padroes[k] ?? -10, v2);
     }
     for (const m of p.metas || []) {
       const t2 = semAcento3(m);
       const r = DA_META.find(([re2]) => re2.test(t2));
       if (r) {
-        for (const [k, v2] of Object.entries(r[1])) soma2(desejos, k, v2);
+        for (const [k, v2] of Object.entries(r[1])) soma3(desejos, k, v2);
         if (!ser[r[2]]) ser[r[2]] = SER_TEXTO[r[2]] || "viver para " + m;
         serDaMeta[m] = r[2];
       } else {
@@ -9059,7 +9067,7 @@ N11.extincao 0.5: sumir desaparecer
   }
 
   // engine/src/catalogos/index.js
-  var M = (desejo, orientacao, tipo, dominio, plano, sucesso, fracasso, opostos, lista5) => lista5.map(([gen, alvo], k) => ({ id: `${desejo}.${orientacao}.${k}`, gen, meta: { desejo, camada: DESEJOS[desejo]?.camada, orientacao, tipo, dominio, plano: Array.isArray(plano) ? plano[k] : plano, sucesso, fracasso, opostos, alvo } }));
+  var M = (desejo, orientacao, tipo, dominio, plano, sucesso, fracasso, opostos2, lista5) => lista5.map(([gen, alvo], k) => ({ id: `${desejo}.${orientacao}.${k}`, gen, meta: { desejo, camada: DESEJOS[desejo]?.camada, orientacao, tipo, dominio, plano: Array.isArray(plano) ? plano[k] : plano, sucesso, fracasso, opostos: opostos2, alvo } }));
   var MOTIVOS2 = [
     ...M("familia", "aproximar", "realizacao", "família", ["recuperar", "descobrir", "cumprir", "reunir", "reconciliar", "salvar"], "alegria", "tristeza", ["independencia", "poder"], [
       ["recuperar {posse} {de:parente}", "{posse} {de:parente}"],
@@ -9682,7 +9690,7 @@ N11.extincao 0.5: sumir desaparecer
   function criarFontesAgente(fontes = FONTES, E2 = { at: {}, n: 0 }) {
     const at = E2.at;
     return {
-      atualizar(c2, cap2) {
+      atualizar(c2, cap3) {
         for (const [id, f] of Object.entries(fontes)) {
           let melhor = [0, null];
           const base = intensidadeBase(f, c2.tracos);
@@ -9696,7 +9704,7 @@ N11.extincao 0.5: sumir desaparecer
           const x = at[id];
           if (alvo > 0.05 && (!x || alvo >= x.i)) {
             if (!x || x.i < 0.05) E2.n++;
-            at[id] = { i: alvo, gatilho: melhor[1], desde: x && x.i >= 0.05 ? x.desde : cap2, ultimo: cap2, ...pg ? { pg } : {} };
+            at[id] = { i: alvo, gatilho: melhor[1], desde: x && x.i >= 0.05 ? x.desde : cap3, ultimo: cap3, ...pg ? { pg } : {} };
           } else if (x) {
             x.i = r32(x.i * (1 - f.decaimento));
             if (x.pg) for (const g of Object.keys(x.pg)) x.pg[g][0] = r32(x.pg[g][0] * (1 - f.decaimento));
@@ -9704,12 +9712,12 @@ N11.extincao 0.5: sumir desaparecer
           }
         }
       },
-      satisfazer(categoria, cap2) {
+      satisfazer(categoria, cap3) {
         const apagadas = [];
         for (const [id, f] of Object.entries(fontes)) if (at[id] && f.satisfazem.includes(categoria)) {
           at[id].i = r32(at[id].i * 0.4);
           if (at[id].pg) for (const g of Object.keys(at[id].pg)) at[id].pg[g][0] = r32(at[id].pg[g][0] * 0.4);
-          at[id].satisfeita = cap2;
+          at[id].satisfeita = cap3;
           apagadas.push(id);
         }
         return apagadas;
@@ -9789,56 +9797,56 @@ N11.extincao 0.5: sumir desaparecer
     (_a = base.autocontrole).reserva ?? (_a.reserva = 1);
     (_b = base.estadoPsicologico).estresse ?? (_b.estresse = 0);
     (_c = base.humor).valencia ?? (_c.valencia = 0);
-    function ler(camada, chave2, cap2) {
+    function ler(camada, chave2, cap3) {
       const C2 = CAMADAS_PSIQUE[camada];
       const b = base[camada][chave2] ?? 0;
       const d2 = desvio[camada][chave2] ?? 0;
       if (!d2) return +b.toFixed(4);
-      const t2 = Math.max(0, cap2 - (ultimo[camada][chave2] ?? cap2));
+      const t2 = Math.max(0, cap3 - (ultimo[camada][chave2] ?? cap3));
       const f = C2.meiaVida === Infinity ? 1 : 0.5 ** (t2 / C2.meiaVida);
       return +(b + d2 * f).toFixed(4);
     }
-    function estimular(camada, chave2, delta, cap2, motivo = null) {
+    function estimular(camada, chave2, delta, cap3, motivo = null) {
       const C2 = CAMADAS_PSIQUE[camada];
       if (!C2) throw new Error(`camada desconhecida: ${camada}`);
-      const atual = ler(camada, chave2, cap2) - (base[camada][chave2] ?? 0);
+      const atual = ler(camada, chave2, cap3) - (base[camada][chave2] ?? 0);
       const novo = atual + delta * C2.taxa;
       if (C2.meiaVida === Infinity) {
         base[camada][chave2] = +clamp((base[camada][chave2] ?? 0) + delta * C2.taxa, -1, 1.5).toFixed(4);
         desvio[camada][chave2] = 0;
       } else {
         desvio[camada][chave2] = +novo.toFixed(4);
-        ultimo[camada][chave2] = cap2;
+        ultimo[camada][chave2] = cap3;
       }
-      registro.push({ cap: cap2, camada, chave: chave2, delta: +(delta * C2.taxa).toFixed(4), motivo });
-      return ler(camada, chave2, cap2);
+      registro.push({ cap: cap3, camada, chave: chave2, delta: +(delta * C2.taxa).toFixed(4), motivo });
+      return ler(camada, chave2, cap3);
     }
-    function sentir(emocao, intensidade, cap2, motivo = null) {
-      estimular("emocoes", emocao, intensidade, cap2, motivo);
+    function sentir(emocao, intensidade, cap3, motivo = null) {
+      estimular("emocoes", emocao, intensidade, cap3, motivo);
       const val = ["alegria", "alivio", "orgulho", "esperanca"].includes(emocao) ? 1 : -1;
-      estimular("humor", "valencia", val * intensidade, cap2, `emoção ${emocao}`);
-      if (val < 0) estimular("estadoPsicologico", "estresse", intensidade * 0.6, cap2, `emoção ${emocao}`);
-      if (val < 0 && ler("estadoPsicologico", "estresse", cap2) > 0.8) {
-        estimular("traumas", motivo || emocao, 0.5, cap2, "estresse acumulado");
-        if (ler("traumas", motivo || emocao, cap2) > 0.6) estimular("temperamento", "reatividade", 0.5, cap2, "trauma repetido");
+      estimular("humor", "valencia", val * intensidade, cap3, `emoção ${emocao}`);
+      if (val < 0) estimular("estadoPsicologico", "estresse", intensidade * 0.6, cap3, `emoção ${emocao}`);
+      if (val < 0 && ler("estadoPsicologico", "estresse", cap3) > 0.8) {
+        estimular("traumas", motivo || emocao, 0.5, cap3, "estresse acumulado");
+        if (ler("traumas", motivo || emocao, cap3) > 0.6) estimular("temperamento", "reatividade", 0.5, cap3, "trauma repetido");
       }
-      estimular("memoriaEmocional", motivo || emocao, intensidade * val, cap2, motivo);
+      estimular("memoriaEmocional", motivo || emocao, intensidade * val, cap3, motivo);
     }
-    const traco = (t2, cap2) => ler("personalidade", t2, cap2);
-    const estado2 = (cap2) => Object.fromEntries(Object.keys(CAMADAS_PSIQUE).map((c2) => [c2, Object.fromEntries([.../* @__PURE__ */ new Set([...Object.keys(base[c2]), ...Object.keys(desvio[c2])])].map((k) => [k, ler(c2, k, cap2)]))]));
+    const traco = (t2, cap3) => ler("personalidade", t2, cap3);
+    const estado2 = (cap3) => Object.fromEntries(Object.keys(CAMADAS_PSIQUE).map((c2) => [c2, Object.fromEntries([.../* @__PURE__ */ new Set([...Object.keys(base[c2]), ...Object.keys(desvio[c2])])].map((k) => [k, ler(c2, k, cap3)]))]));
     return { nome, ler, estimular, sentir, traco, estado: estado2, get registro() {
       return registro;
     } };
   }
-  function criticoPsicologico(psi, acao, contexto = {}, cap2 = 0) {
+  function criticoPsicologico(psi, acao, contexto = {}, cap3 = 0) {
     const t2 = acao.contra?.traco;
     if (!t2) return { ok: true, motivo: "a ação não contraria traço" };
-    const forca = Math.abs(psi.traco(t2, cap2) - 0.5) * 2;
+    const forca = Math.abs(psi.traco(t2, cap3) - 0.5) * 2;
     if (forca < 0.4) return { ok: true, motivo: `${t2} é um traço fraco nesta pessoa (${forca.toFixed(2)}): agir contra não é sair do personagem` };
     const f = contexto.fonte;
     const fi = f && f.intensidade > 0 ? f.intensidade : 0;
-    const fonteExp = f && fi ? [[f.deliberada === false ? `${f.nome || f.fonte} (${f.gatilho || "sem gatilho"})` : `motivação: ${f.nome || f.fonte} (${f.gatilho || "sem gatilho"})`, f.deliberada === false ? Math.min(1, fi * (1.15 - psi.ler("autocontrole", "reserva", cap2) * 0.3)) : fi * 0.9]] : [];
-    const explicacao = [...fonteExp, ["motivação", contexto.motivacao || 0], ["emoção do momento", (contexto.emocao || 0) * (1 - psi.ler("autocontrole", "reserva", cap2) * 0.5)], ["pressão social", (contexto.pressao || 0) * psi.traco("sociabilidade", cap2)]].sort((a, b) => b[1] - a[1]);
+    const fonteExp = f && fi ? [[f.deliberada === false ? `${f.nome || f.fonte} (${f.gatilho || "sem gatilho"})` : `motivação: ${f.nome || f.fonte} (${f.gatilho || "sem gatilho"})`, f.deliberada === false ? Math.min(1, fi * (1.15 - psi.ler("autocontrole", "reserva", cap3) * 0.3)) : fi * 0.9]] : [];
+    const explicacao = [...fonteExp, ["motivação", contexto.motivacao || 0], ["emoção do momento", (contexto.emocao || 0) * (1 - psi.ler("autocontrole", "reserva", cap3) * 0.5)], ["pressão social", (contexto.pressao || 0) * psi.traco("sociabilidade", cap3)]].sort((a, b) => b[1] - a[1]);
     const peso = explicacao[0][1] + explicacao.slice(1).reduce((s, x) => s + x[1] * 0.3, 0);
     if (peso >= forca * 0.8) return { ok: true, motivo: `contraria ${t2} (${forca.toFixed(2)}), explicado por ${explicacao[0][0]} (${explicacao[0][1].toFixed(2)})` };
     return { ok: false, codigo: "PSI-FORA-DO-PERSONAGEM", motivo: `contraria ${t2} (${forca.toFixed(2)}) sem motivo no contexto (maior: ${explicacao[0][0]} ${explicacao[0][1].toFixed(2)})` };
@@ -9869,7 +9877,7 @@ N11.extincao 0.5: sumir desaparecer
     curiosidade: "identidade"
   });
 
-  // engine/src/agentes.js
+  // engine/src/agentes-base.js
   var TRACOS = ["ambicao", "curiosidade", "impulsividade", "prudencia", "empatia", "agressividade", "honestidade", "lealdade", "orgulho", "disciplina", "autocontrole", "inteligencia", "criatividade", "risco", "adaptabilidade", "sociabilidade", "paciencia", "competitividade"];
   var ADJ = {
     debochado: { orgulho: 0.2, impulsividade: 0.15, sociabilidade: 0.1, autocontrole: -0.1 },
@@ -9942,6 +9950,15 @@ N11.extincao 0.5: sumir desaparecer
     for (const k of TRACOS) t2[k] = +lim3(t2[k]).toFixed(3);
     return t2;
   }
+
+  // engine/src/agentes-fabrica-01.js
+  var CONTRATO = Object.freeze({ "responsabilidade": "v4.87 · P05-F-01: a fama real de cada um (a soma dos atos públicos, testemunhados ou não) — a reputação pe; v4.88 · P05-F-02: o que A acha que B sente por ele — perc[A][B][dim] estima R[B][A][dim]; a percepção só s; v4.89 · P05-F-03: evolução gradual (por capítulo, cada par e dimensão muda no máximo LIMITE_GRADUAL pelo c; v4.5 · BUG-031: registros só do relatório — o que é de capítulos ≤ ateCap vira contagem (ficam os último; v4.23 · P05-A-01/03: ciclo BDI registrado (perceber → crenças → desejos → intenções → plano → ação → obser; v4.98 · P18-A-03: ação contra um traço forte passa pelo crítico psicológico com a fonte como contexto; imp", "modulo": "agentes-fabrica-01", "funcoes": ["parte1", "parte2", "parte3", "parte4", "parte5", "parte6", "parte7", "parte8", "parte9", "parte10", "parte11", "parte12", "parte13", "parte14", "parte15", "parte16", "parte17", "parte18", "parte19"], "obra": ["A", "AF0", "ARCO_AGENTE", "AVAL", "BDI", "CT", "DELIB", "DEV", "DIM_PERC", "ESCONDIDAS", "EVO", "FABRICAS", "LIMITE_CACHE_GOAP", "LIMITE_GRADUAL", "MOT", "NDG", "OPCOES_RESPOSTA", "P", "PERC", "PERS", "PLN", "PQ", "PQI", "PSI", "R", "RATR", "REAV", "REP", "TIPOS_PERSUASAO", "TRACO_DA_CATEGORIA", "ToM", "acoesLog", "acontecimentoDaAcao", "agenda", "aprendizados", "assinatura", "cacheGOAP", "cicatriz", "custoPara", "decisoesG", "dilemas", "fama", "filaG", "fontes", "fontesParaDeliberar", "gradual", "historicoPerc", "historicoRel", "idDe", "ids", "indicePQ", "inicial", "lidos", "limiarCompromisso", "limiteCacheGOAP", "motiv", "mudarRelacao", "nomeDe", "nucId", "nucleo", "perc", "percDe", "perfis", "presenca", "probPara", "rel", "rnd", "semente", "simulados", "tom", "tr", "transformadosLog", "vistosDev"], "capitulo": [] });
+
+  // engine/src/agentes-fabrica-funcoes-01.js
+  var CONTRATO2 = Object.freeze({ "responsabilidade": "instala as funções compactar, mudarRelacao, reputacao, conviver, fofocar, visibilidade, mudarPercepcao, divergencias, deEnredo, probPara, perceber, registrarCiclo, chancePersuasao, persuadir e mais 24", "modulo": "agentes-fabrica-funcoes-01", "funcoes": ["instalarFuncoes1"], "obra": ["A", "AF0", "AVAL", "BDI", "CT", "DEV", "DIM_PERC", "ESCONDIDAS", "EVO", "LIMITE_GRADUAL", "MOT", "P", "PERC", "PERS", "PLN", "PQ", "PSI", "R", "RATR", "REAV", "REP", "TIPOS_PERSUASAO", "TRACO_DA_CATEGORIA", "acoesLog", "aprender", "aprendizados", "atualizarFontes", "atualizarNecessidades", "candidatos", "chancePersuasao", "cicatriz", "compactar", "contextoFontes", "contraTraco", "conviver", "criterios", "custoDeAbandono", "custoDeAbandonoLigado", "deEnredo", "dilemas", "divergencias", "escolher", "escolher0", "evolucaoRelacional", "fama", "fofocar", "fonteDaEscolha", "fontes", "gradual", "historicoPerc", "historicoRel", "idDe", "ids", "indicePQ", "lidos", "limiarCompromisso", "marcarRelevante", "motiv", "mudarAtributo", "mudarPercepcao", "mudarRelacao", "mudarTraco", "nomeDe", "nucleo", "opcaoPsique", "paraCriterios", "perc", "percDe", "perceber", "perfis", "persuadir", "pesoPsique", "porqueDe", "praticar", "presenca", "probPara", "psiqueDe", "reavaliar", "registrarAtributo", "registrarAvaliacao", "registrarCiclo", "registrarDever", "registrarPlano", "rel", "reputacao", "rnd", "tom", "tr", "transformadosLog", "transmitir", "trocarIntencao", "utilidadePorCriterios", "visibilidade", "vistosDev"], "capitulo": [] });
+
+  // engine/src/agentes-fabrica-funcoes-02.js
+  var CONTRATO3 = Object.freeze({ "responsabilidade": "instala as funções passo, simular, interferenciaPara, devolver, noticiaDe, tendenciaResposta, registrarDeliberacao, decidirArco, deliberarCena, exportar", "modulo": "agentes-fabrica-funcoes-02", "funcoes": ["instalarFuncoes2"], "obra": ["A", "AF0", "ARCO_AGENTE", "AVAL", "BDI", "CT", "DELIB", "DEV", "EVO", "FABRICAS", "LIMITE_CACHE_GOAP", "LIMITE_GRADUAL", "MOT", "NDG", "OPCOES_RESPOSTA", "P", "PERC", "PERS", "PLN", "PQ", "PSI", "R", "RATR", "REAV", "REP", "ToM", "acoesLog", "acontecimentoDaAcao", "agenda", "aprender", "aprendizados", "assinatura", "atualizarFontes", "atualizarNecessidades", "cacheGOAP", "candidatos", "conflitoNaGeracao", "contraTraco", "conviver", "criterios", "custoDeAbandono", "custoDeAbandonoLigado", "custoPara", "decidirArco", "decisoesG", "deliberadorCriterios", "deliberarCena", "devolver", "dilemas", "divergencias", "escolher", "escolher0", "evolucaoRelacional", "exportar", "fama", "fatorPlanejamento", "filaG", "fofocar", "fontes", "fontesParaDeliberar", "historicoPerc", "historicoRel", "ids", "interferenciaPara", "limiarCompromisso", "motiv", "mudarRelacao", "mudarTraco", "nomeDe", "noticiaDe", "nucleo", "opcaoPsique", "paraCriterios", "passo", "perceber", "perfis", "pesoPsique", "planosDeMetas", "porqueDe", "praticar", "probPara", "psiqueDe", "registrarAtributo", "registrarCiclo", "registrarDeliberacao", "registrarPlano", "rnd", "simular", "tendenciaResposta", "tom", "transformadosLog", "trocarIntencao"], "capitulo": [] });
 
   // engine/src/dialogo.js
   var EXPRESSOES3 = { debochado: ["Relaxa.", "Fala sério.", "Que drama.", "Confia."], severo: ["Sem desculpas.", "De novo.", "Concentre-se."], formal: ["Com todo o respeito.", "Convém lembrar.", "Naturalmente."], frio: ["Tanto faz.", "Não importa.", "Trabalho é trabalho."], calmo: ["Calma.", "Tudo tem seu tempo.", "Pense nisso."], seco: ["Hm.", "Certo.", "Que seja."], ironica: ["Que surpresa.", "Claro, claro.", "Ótimo plano."] };
@@ -10435,7 +10452,7 @@ N11.extincao 0.5: sumir desaparecer
   var DET_F2M = Object.fromEntries(Object.entries(DET_M2F).map(([a, b]) => [b, a]));
 
   // engine/src/criatividade.js
-  var PECAS = {
+  var PECAS2 = {
     acoes: {
       investigar: { tipo: "investigacao", precisa: [], lugar: ["ruina", "rua", "mato", "casa"], verbo: "seguir um rastro" },
       proteger: { tipo: "luta", precisa: ["defesa"], lugar: ["rua", "ruina", "mato", "campo"], verbo: "proteger alguém" },
@@ -10458,7 +10475,7 @@ N11.extincao 0.5: sumir desaparecer
   }
   function validarSituacao(s, { P: P5 = {}, U = {}, historico = [] } = {}) {
     const prob = [];
-    const ac = PECAS.acoes[s.acao];
+    const ac = PECAS2.acoes[s.acao];
     if (!ac) prob.push(`ação desconhecida: ${s.acao}`);
     for (const id of [s.agente, s.alvo].filter(Boolean)) {
       if (!P5[id]) prob.push(`personagem inexistente: ${id}`);
@@ -10482,13 +10499,13 @@ N11.extincao 0.5: sumir desaparecer
   }
   function compor({ P: P5, U, historico = [], rnd = Math.random, n = 3, tentativas = 200, agentes = null } = {}) {
     const ids = (agentes || Object.keys(P5)).filter((k) => P5[k]?.vivo !== false);
-    const acoes = Object.keys(PECAS.acoes);
+    const acoes = Object.keys(PECAS2.acoes);
     const ambs = [...new Set((U.lugares || []).flatMap((l) => l.amb))];
     const pick2 = (xs) => xs[Math.floor(rnd() * xs.length)];
     const vistos = [];
     let invalidas = 0;
     for (let i = 0; i < tentativas && vistos.length < n * 4; i++) {
-      const s = { agente: pick2(ids), acao: pick2(acoes), alvo: rnd() < 0.6 ? pick2(ids) : null, amb: pick2(ambs), obstaculo: pick2(PECAS.obstaculos), consequencia: pick2(PECAS.consequencias), origem: "composição" };
+      const s = { agente: pick2(ids), acao: pick2(acoes), alvo: rnd() < 0.6 ? pick2(ids) : null, amb: pick2(ambs), obstaculo: pick2(PECAS2.obstaculos), consequencia: pick2(PECAS2.consequencias), origem: "composição" };
       const prob = validarSituacao(s, { P: P5, U, historico: [...historico, ...vistos] });
       if (prob.length) {
         invalidas++;
@@ -10515,7 +10532,7 @@ N11.extincao 0.5: sumir desaparecer
   }
   function resumir(s, P5 = {}) {
     const nm = (id) => P5[id]?.nome || id;
-    const ac = PECAS.acoes[s.acao];
+    const ac = PECAS2.acoes[s.acao];
     return `${nm(s.agente)} precisa ${ac?.verbo || s.acao}${s.alvo ? ` (com ${nm(s.alvo)})` : ""}, mas ${s.obstaculo}; o resultado traz ${s.consequencia}`;
   }
   var CENA_DA_CATEGORIA = Object.freeze({ cuidado: "conversa", violencia: "conversa", politica: "politica", engano: "segredo", estudo: "investigacao", treino: "treino", trabalho: "conversa", social: "conversa", descanso: "pausa", ideal: "alianca" });
@@ -10685,7 +10702,7 @@ N11.extincao 0.5: sumir desaparecer
   var FASES_ARCO = ["estabelecimento", "incidente", "comprometimento", "desenvolvimento", "complicacao", "escalada", "crise", "climax", "consequencia", "resolucao", "novoEquilibrio"];
   var IFASE = Object.fromEntries(FASES_ARCO.map((f, i) => [f, i]));
 
-  // engine/src/obra.js
+  // engine/src/obra-base.js
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -10758,6 +10775,41 @@ estudar de perto||peq fixo
       determinacao: ["o império que ainda não tinha nome", "as pessoas que queria proteger", "o mundo além daquele mundo", "o dia em que ninguém mandaria nele", "o tipo de líder que não queria ser", "a promessa que tinha feito a si mesmo"]
     }
   };
+
+  // engine/src/obra-preparo-01.js
+  var CONTRATO4 = Object.freeze({ "responsabilidade": "v4.0 · multiverso: um viajante (adaptarViajante) assume o papel de protagonista levando identi; v4.59 · BUG-022: o que o viajante trouxe e ainda funciona: um nome do léxico (ou um nome feito na hora, c; v4.51 · P15-C-01 (caminho A): com `experimento.decisaoSeparada`, cada subsistema de decisão tem o seu gera; v4.3 · funções criadas durante a obra são nomeadas (fábrica + argumentos) para entrar no check; Fase 2: núcleo semântico — IDs, histórico de eventos imutável, projeção, grafo, regras (não usa; v4.6 · BUG-031: armazenamento frio síncrono (opcoes.frio: criarFrio(baseArquivo(...)) no Node, baseOPFS", "modulo": "obra-preparo-01", "funcoes": ["preparar1", "preparar2"], "obra": ["$SUBSISTEMAS_DECISAO", "AF", "AG", "ARC", "ARCO", "ARCO_POR_TIPO", "CAMPOS_REL", "CANONE_PLANO", "CAUSA_FISICA", "CAUSA_REL", "DEC", "DEC_CENA", "DIARIO", "DIM", "DO_VIAJANTE", "E", "EXP", "EXPR", "FAB", "FIGURANTES", "FIM_PREP", "FORMA", "FRIO", "FRIO_PREP", "GC", "GERACAO_MOLDE", "HR", "INT_CENA", "JANELA", "LI", "LIM", "LIMV", "MEM", "MEMP", "MOT", "MOTIVO_NARRADO", "NI", "NIVEL_CANONE", "NOMES_RX", "NUC", "OB", "ORC", "P", "PAR", "PERFIS_ELENCO", "PERTENCES", "PESO", "PMEM", "PN", "RASTRO", "REGISTRO_VIAJANTE", "REL", "RNG", "RNGS", "SATURACAO", "SG", "SIMULADOS", "SIS_PODER", "SIT", "SUBSISTEMAS", "THM", "U", "U0", "VIAJ", "VOC", "adaptacoes", "agenda", "ajustarRel", "alvoPalavras", "anotar", "barradosK3", "capAtual", "capCompleto", "capitulos", "chamadasDec", "chaveMolde", "custoTecnica", "dentroDeTentativa", "diaAgora", "ecos", "emissoesEmTentativa", "emitir", "envolverDecisao", "escolhasPelaCrenca", "escolher", "escolherD", "fonteFisica", "fonteRelacoes", "gastarTecnica", "hashSem", "idDeEnt", "mudarRel", "nCap", "nomeDeOrigem", "objLidos", "opcoes", "pensadosObra", "planejando", "planejar", "plano", "plantarPrep", "protegidos", "raizArco", "registrarRel", "registro", "rel", "relDe", "relDo", "relExtras", "relPares", "ressemear", "revelarMandante", "rnd", "rndD", "rndDe", "rndPC", "saberes", "sincObjetivos", "sitRef", "temCampo", "textoFechamento", "textoFioAberto", "titulosUsados", "ultimoPorPai", "ultimosArcos", "usadas", "usoMolde", "usoMoldeVelho", "vetarResultado", "vistaRel", "vistaSaber", "vistas", "vistoCap"], "capitulo": [] });
+
+  // engine/src/obra-preparo-02.js
+  var CONTRATO5 = Object.freeze({ "responsabilidade": "Fase 6: linguagem — discurso e correferência, diálogo com estado e voz, diversidade semântica, c; Fase 7: crítica e autorrevisão; v4.0 · observabilidade: tempo por fase, memória, candidatos rejeitados com o motivo (diferença; v4.2 · P02-B: armazenamento persistente opcional — capítulos arquivados e salvamentos vão para o adapt; v4.68 · P02-G-01: só as escritas pendentes ficam guardadas (antes, toda promessa ficava no array para semp; v4.0 · desfecho: o último capítulo fecha cada fio pelo estado real do mundo (texto próprio, va", "modulo": "obra-preparo-02", "funcoes": ["preparar3", "preparar4", "preparar5"], "obra": ["$VERSAO_CHECKPOINT", "AF", "AG", "APR", "ARC", "ARCO", "ARCO_POR_TIPO", "ARM", "ATO", "AUT", "C0", "CAS", "CKA", "CKP", "COL", "CRIA", "CRIT", "CTRL", "DEC", "DIARIO", "DICENDI2", "DIM", "DIRETOR", "DISC", "DIV", "DLG", "E", "ESCRITAS", "ESTADO_OBRA", "EXP", "EXP0", "FAB", "FOC", "FONTES", "FRIO", "G", "GC", "HASHES", "HOOKS_PROSA", "HR", "IA", "INT_CENA", "JANELA_MEM", "LI", "LIM", "LING", "LM", "MEM", "MEMP", "MOT", "MOTIVO_NARRADO", "MT", "MW", "NARR", "NARRADOR", "NESCRITAS", "NI", "NUC", "NUC_ACOES", "OB", "OBS", "ORC", "P", "PAR", "PENDENTES", "PESO", "PESOS_CRIT", "PMEM", "PN", "RASTRO", "RD", "REGISTRO_VIAJANTE", "REGRAS_CASCATA", "REL", "RE_NOMES", "RNG", "RNGS", "SATURACAO", "SEGREDOS", "SELECAO", "SEM_LING", "SG", "SISTEMAS", "SIT", "THM", "TOM", "TRACO_LUGAR", "U", "achaQueSabe", "adaptacoes", "agenda", "arquivadosAte", "arquivarPagina", "avaliarPedido", "barradosK3", "capAtual", "capCompleto", "capitulos", "checkpoint", "compactadosAte", "cont", "dentroDeTentativa", "desfechoFinal", "emissoesEmTentativa", "emitir", "envolverDecisao", "escolhasPelaCrenca", "escolher", "exposicaoDe", "exposicaoLugar", "fem", "figuranteDe", "fonteFisica", "fonteRelacoes", "generoLugar", "gravarArm", "idDeEnt", "local", "nCap", "nomeSuspeito", "objLidos", "opcoes", "pad", "pensadosObra", "plano", "plantarPrep", "protegidos", "realizarEvento", "registro", "relExtras", "relPares", "resumoFrases", "rnd", "rndDe", "saberes", "sincronizarHora", "sitRef", "textoLembranca", "titulosUsados", "ultimoPorPai", "ultimosArcos", "usadas", "usoMolde", "usoMoldeVelho", "vistoCap"], "capitulo": [] });
+
+  // engine/src/obra-fecho-01.js
+  var CONTRATO6 = Object.freeze({ "responsabilidade": "v4.72 · BUG-037: fora do piloto, os dados estruturados saem com os termos do universo (o texto dos capítu; v4.27 · P06-C-02: as sete perguntas de um acontecimento (por quê, quem, condições, objetivo, mudança, efei; v4.30 · P04-C: resumos estruturados (cena e capítulo, do histórico pelo índice) e consolidação em arco,", "modulo": "obra-fecho-01", "funcoes": ["preparar6"], "obra": ["AF", "AG", "APR", "ARC", "ARM", "CANONE_PLANO", "CAS", "CF0", "COL", "CRIA", "CRIT", "DIM", "DIRETOR", "DISC", "DIV", "DLG", "E", "ESCRITAS", "EXP", "FOC", "FONTES", "FORMA", "FRIO", "G", "GC", "HASHES", "IA", "JANELA_MEM", "LI", "LIM", "LING", "LM", "MEM", "MOT", "MOTIVO_NARRADO", "MT", "MW", "NARR", "NARRADOR", "NESCRITAS", "NI", "NIVEL_CANONE", "NUC", "OB", "OBS", "OBT", "OLC", "ORC", "P", "PAR", "PESO", "PESOS_CRIT", "PMEM", "PN", "RASTRO", "RD", "REGISTRO_VIAJANTE", "REL", "SELECAO", "SG", "SIT", "THM", "TOM", "U", "VD", "VIAJ", "VOC", "afR", "afeto", "agenda", "agentes", "aliases", "aprendizado", "arco", "barradosK3", "cadeias", "canone", "capitulos", "classesUsadas", "coletivos", "comVoc", "cont", "continuidade", "criatividade", "critica", "emissoesEmTentativa", "escolhasPelaCrenca", "estado", "funcoes", "linguagem", "media0", "memoria", "metas", "multiverso", "mundo", "nCap", "nCrit", "nF", "narrador", "narrativa", "nomeDe", "nucleo", "objetivos", "observabilidade", "opcoes", "pad", "rede", "registro", "resumoFrases", "saberes", "saida", "sincObjetivos", "totMs"], "capitulo": [] });
+
+  // engine/src/obra-capitulo-01.js
+  var CONTRATO7 = Object.freeze({ "responsabilidade": "v4.56: entre capítulos não há frase candidata nem cena: o diário do mundo fecha, e as decisões; v5.2 · P12-A-01 (seção 104): a primeira conversa genérica do plano vira a cena de uma situação composta d; Fase 4: o mundo anda antes do capítulo; quem o plano do capítulo traz é simulado em detalhe", "modulo": "obra-capitulo-01", "funcoes": ["capitulo1", "capitulo2"], "obra": ["AG", "ARM", "C0", "CAS", "CKA", "CTRL", "DEC", "DEC_CENA", "DIARIO", "E", "EXP", "EXPR", "LIM", "MEMP", "MW", "NI", "NUC", "OBS", "ORC", "P", "SATURACAO", "SIT", "THM", "U", "alvoPalavras", "chamadasDec", "checkpoint", "dentroDeTentativa", "gravarArm", "opcoes", "pad", "planejar", "ressemear"], "capitulo": ["c", "garantirMisterio", "idxEvCap", "marcar", "pc", "tFase"] });
+
+  // engine/src/obra-capitulo-02.js
+  var CONTRATO8 = Object.freeze({ "responsabilidade": "v4.55: com decisaoSeparada, uma frase pronta (sentença inteira) não volta mais de duas vezes na; v2.6 · transação: a frase aprovada confirma o que o texto dela mexeu no mundo; a rejeitada des; v2.6 · 48: críticos antes de aceitar — concordância e elemento repetido rejeitam o candidato (ou co; v4.61 · BUG-027: o que a cena já sabe para fundamentar uma expressão de importância; v4.56: com decisaoSeparada, o acontecimento decidido que a frase anterior acabou de contar fica; v4.2 · P01-B: auditoria de transação — com opcoes.auditarTransacoes, compara a pegada de cada subsiste", "modulo": "obra-capitulo-02", "funcoes": ["capitulo3"], "obra": ["AF", "AG", "APR", "CAS", "CRIA", "CRIT", "DEC", "DIARIO", "DISC", "DIV", "DLG", "E", "EXP", "EXPR", "FOC", "G", "HOOKS_PROSA", "HR", "JANELA", "LM", "MT", "MW", "NARR", "NI", "NOMES_RX", "NUC", "OBS", "P", "PESO", "REL", "RE_NOMES", "SATURACAO", "SEGREDOS", "TOM", "U", "VIAJ", "achaQueSabe", "capAtual", "chaveMolde", "cont", "dentroDeTentativa", "emitir", "escolher", "local", "mudarRel", "opcoes", "pensadosObra", "planejando", "ressemear", "rnd", "rndDe", "sincronizarHora", "usadas", "usoMolde", "usoMoldeVelho"], "capitulo": ["ATOS_DA_CENA", "AUD", "AVULSO", "CONSEQ_NEG", "CTX_LIVRE", "GD", "JANELA_SAT", "LIM_SAT", "PAUTA", "REACAO", "RET", "ROT", "SAT", "SEG_REP", "SLOT", "TX_PROSA", "aceita", "antConteudo", "ausentes0", "c", "cenaAtual", "cenaEv", "checar", "checarParte", "comMarco", "comecos", "comoPlano", "composta", "contar3", "contar3ok", "contar4", "conteudo", "contextoRetorico", "copiarCtx", "criticar0", "ctx", "dramatizarAto", "elipticos", "ensinar", "escolhaDaFala", "faixaAlvo", "fecharPauta", "fecharRoteiro", "frase", "frase0", "frases", "itemRoteiro", "ligarUltima", "longa", "marcar", "marcarFrase", "marcarSaturacao", "minus", "montarPauta", "montarRoteiro", "mortosNoInicio", "muitoLonga", "nTam", "noticiasCap", "novosDesde", "palavras", "pctx", "pegadas", "pparte", "reaplicarPlanoNaPosse", "recentes", "ref", "reforcarLonga", "rej0", "restaurarCtx", "roteiroLog", "sabe", "saturada", "somaTam", "sortearFaixa", "tentar", "toks", "ultimaFala", "usoReacao", "vezesFrase", "vistos3", "vistos4"] });
+
+  // engine/src/obra-capitulo-03.js
+  var CONTRATO9 = Object.freeze({ "responsabilidade": "v4.44 · P03-G-04: um plano por ação da frase — a 2ª oração de uma frase composta planeja a sua própria açã; v4.44 · P03-G-01: frase montada fora de uma tentativa (sem slot) também planeja: o núcleo valida a ação an; Fase 6: ação montada pela gramática (sintagmas com traços → coordenação com elipse ou subordinad; v4.60 · BUG-025: a descrição tem finalidade decidida antes do texto (seção 78), e o detalhe segue a final; v2.6 · 41: par adjacente — pergunta feita a alguém presente recebe resposta, recusa ou desvio na ho; Fase 4: a personalidade decide o primeiro movimento (quem é fechado recusa, quem é pouco honesto", "modulo": "obra-capitulo-03", "funcoes": ["capitulo4"], "obra": ["AF", "AG", "ATO", "CRIT", "DEC", "DIARIO", "DICENDI2", "DIV", "DLG", "E", "EXP", "EXPR", "FIGURANTES", "G", "HOOKS_PROSA", "LIM", "LING", "LM", "MEM", "MOT", "MW", "NI", "NUC", "OB", "P", "PERTENCES", "PESO", "RD", "REL", "RNGS", "SELECAO", "SG", "TOM", "U", "alvoPalavras", "anotar", "barradosK3", "cont", "dentroDeTentativa", "emitir", "escolher", "escolherD", "exposicaoDe", "figuranteDe", "hashSem", "local", "mudarRel", "opcoes", "registro", "rnd", "saberes", "sincObjetivos", "sincronizarHora"], "capitulo": ["AUD", "AVULSO", "GD", "PAUTA", "PESO_MODO", "ROT", "SLOT", "TENSAS", "TX_PROSA", "abrirCena", "acao", "acaoLista", "agirComposto", "alvoCena", "alvoDaCena", "c", "cenaAtual", "cenaParalela", "cenas", "checar", "comMarco", "comecos", "comoPlano", "composta", "conversa", "conversa0", "copiarCtx", "ctx", "ctxAnterior", "doerFerido", "ecoEmocional", "elipticos", "encher", "ensinar", "exporAlgo", "extrasDeFuncao", "faixaAlvo", "falar", "falar0", "falar1", "fatoPara", "fecharSlot", "figurante", "finalidadeDescricao", "foraDaCena", "frase", "frases", "importanciaCena", "itemRoteiro", "lembrar", "longa", "lugarPara", "meta", "modoCena", "montarRoteiro", "muitoLonga", "narrarObjetivos", "outroDe", "palavras", "pc", "pctx", "pegadas", "pensar", "pensarComCausa", "pparte", "reagir", "reagirTransicao", "reaplicarPlanoNaPosse", "ref", "reforcarLonga", "responderPergunta", "restaurarCtx", "roteiroLog", "sabe", "sentir", "sortearFaixa", "sortearFuncao", "tentar", "tentar0", "toks", "ultimaFala", "vistos3"] });
+
+  // engine/src/obra-capitulo-04.js
+  var CONTRATO10 = Object.freeze({ "responsabilidade": "v4.55: com decisaoSeparada, as rodadas são da cena; o que falta de texto vem de prosa sem acont; Fase 4: só vira texto a interferência que um opositor de fato executou na simulação (tipo e obje; v4.86 · P07-F-02: preparação relevante que fechou sem pagamento (a janela passou) é dita, não some calada; v4.74 · P07-A-03: a pendência vencida de um arco ainda aberto (ativo ou adormecido) é adiada uma vez, não; Fase 5: a revelação não cai do céu — uma pista vem antes (mistério da mentira); Fase 5: contrato de cena (estado inicial → transformação realizada)", "modulo": "obra-capitulo-04", "funcoes": ["capitulo5"], "obra": ["AF", "AG", "ARC", "AUT", "CAS", "DEC", "E", "EXP", "EXPR", "FAB", "G", "IA", "MOTIVO_NARRADO", "MT", "MW", "NARRADOR", "NI", "NUC", "P", "RD", "REL", "SG", "THM", "TOM", "U", "achaQueSabe", "agenda", "avaliarPedido", "cont", "custoTecnica", "emitir", "escolher", "escolherD", "gastarTecnica", "local", "nomeSuspeito", "opcoes", "plantarPrep", "registrarRel", "registro", "rel", "rnd", "rndPC", "textoFechamento"], "capitulo": ["CENA", "GD", "MUNDO_EVT", "acao", "acaoLista", "c", "cenas", "cenasExtras", "centralFeita", "contarMundo", "continuidadeDoDia", "contratoAtual", "conversa", "ctx", "encher", "estadoNarr", "falar", "fecharContratoAtual", "feridoAoAbrir", "figurante", "frase", "frases", "idxMundo", "meta", "nMundo", "narrarObjetivos", "outroDe", "palavras", "pc", "pensar", "pistasAoAbrir", "pressaoFeita", "ref", "sentir", "tentar"] });
+
+  // engine/src/obra-capitulo-05.js
+  var CONTRATO11 = Object.freeze({ "responsabilidade": "v2.6 · 4.8: se o capítulo vai ficar curto, o diretor acrescenta uma cena com objetivo (desenvolvim; Fase 4: o aliado chega trazendo o que fez fora de cena, ou o dilema que a simulação criou para e; v4.74 · P07-A-03: o arco da pergunta da cena é decidido agora (a janela de memória pode tirar a tarefa da; v4.83 · P07-G-01: o motivo recorrente do tema, quando a cena comporta e já passou tempo desde o último (o; v4.86 · P07-F-02: no último capítulo, o que ficou em aberto é registrado e (no máximo dois fios) nomeado,; v4.85 · P07-F-01: o eco de uma preparação paga, com o que a memória guardou do plantio (experimento ecoPre", "modulo": "obra-capitulo-05", "funcoes": ["capitulo6"], "obra": ["AF", "AG", "ARC", "CAUSA_FISICA", "CRIT", "DEC", "DEC_CENA", "E", "EXP", "EXPR", "FAB", "FIGURANTES", "FIM_PREP", "FRIO", "G", "GC", "GERACAO_MOLDE", "INT_CENA", "JANELA", "JANELA_MEM", "LIM", "LING", "MEM", "MOT", "MT", "MW", "NARRADOR", "NI", "NUC", "OB", "OBS", "ORC", "P", "PAR", "PESOS_CRIT", "PMEM", "RASTRO", "RD", "REL", "RNGS", "SEGREDOS", "SG", "SIT", "SUBSISTEMAS", "THM", "VOC", "adaptacoes", "alvoPalavras", "capitulos", "chamadasDec", "cont", "desfechoFinal", "ecos", "emitir", "escolhasPelaCrenca", "escolher", "escolherD", "exposicaoDe", "exposicaoLugar", "hashSem", "local", "mudarRel", "nCap", "opcoes", "plano", "plantarPrep", "protegidos", "realizarEvento", "registro", "revelarMandante", "rnd", "rndPC", "saberes", "sincObjetivos", "sincronizarHora", "textoFioAberto", "textoLembranca", "ultimoPorPai", "usadas", "usoMolde", "usoMoldeVelho", "vistoCap"], "capitulo": ["CENA", "GD", "PAUTA", "RET", "abrirCena", "acao", "alvoCena", "alvoDaCena", "ausentes0", "c", "cenaEv", "cenaParalela", "cenas", "cenasExtras", "centralFeita", "checar", "contextoRetorico", "continuidadeDoDia", "contratoAtual", "ctx", "doerFerido", "ecoEmocional", "elipticos", "encher", "ensinar", "estadoNarr", "falar", "fecharContratoAtual", "fecharRoteiro", "feridoAoAbrir", "figurante", "frase", "frases", "g0", "garantirMisterio", "importanciaCena", "lembrar", "ligarUltima", "lugarPara", "marcar", "marcarSaturacao", "meta", "modoCena", "montarPauta", "mortosNoInicio", "narrarObjetivos", "necessidade", "noticiasCap", "outroDe", "palavras", "pc", "pensar", "pensarComCausa", "pistasAoAbrir", "pressaoFeita", "proxLuta", "reagir", "ref", "roteiroLog", "sabe", "saturada", "sentir", "sortearFuncao", "tentar", "texto", "titulo"] });
+
+  // engine/src/obra-capitulo-06.js
+  var CONTRATO12 = Object.freeze({ "responsabilidade": "v4.85 · P07-F-01: preparação que deixou de estar aberta procura o plantio na memória e resolve a pendência; v2.6 · 4.7: as estatísticas guardam um resumo mínimo de cada frase ANTES do modo leve descartar os; v4.3/v4.4 · BUG-031: janela de memória — o que pertence a capítulos anteriores aos N últimos s", "modulo": "obra-capitulo-06", "funcoes": ["capitulo7", "capitulo8"], "obra": ["$VERSAO_CHECKPOINT", "AG", "ARC", "ARM", "COL", "DIM", "DIRETOR", "E", "EXP", "FAB", "FIM_PREP", "FRIO", "GC", "HASHES", "JANELA_MEM", "LI", "LIM", "MW", "NARR", "NI", "NUC", "OBS", "P", "PMEM", "PN", "RD", "SG", "arquivadosAte", "auditarFontes", "capitulos", "compactarAte", "diaAgora", "ecos", "gravarArm", "idDeEnt", "nCap", "opcoes", "pad", "plantarPrep", "resumoFrases"], "capitulo": ["c", "frases", "idxEvCap", "marcar", "pc"] });
+
+  // engine/src/obra-funcoes-01.js
+  var CONTRATO13 = Object.freeze({ "responsabilidade": "instala as funções auditarFontes, compactarAte", "modulo": "obra-funcoes-01", "funcoes": ["instalarFuncoes1"], "obra": ["AF", "AG", "CRIT", "DLG", "DO_VIAJANTE", "E", "EXP", "FONTES", "FRIO", "GC", "HASHES", "MEM", "MEMP", "MW", "NI", "NUC", "OB", "OBS", "P", "RD", "REGISTRO_VIAJANTE", "arquivarPagina", "auditarFontes", "capitulos", "compactadosAte", "compactarAte", "gravarArm", "objLidos", "opcoes", "pad", "registro", "saberes"], "capitulo": [] });
+
+  // engine/src/obra-capitulo-funcoes-01.js
+  var CONTRATO14 = Object.freeze({ "responsabilidade": "instala as funções garantirMisterio", "modulo": "obra-capitulo-funcoes-01", "funcoes": ["instalarFuncoesDoCapitulo1"], "obra": ["AG", "E", "EXP", "FAB", "NI", "NUC", "P"], "capitulo": ["garantirMisterio"] });
+
+  // engine/src/obra.js
   var SUBSISTEMAS_DECISAO = Object.freeze(["enredo", "afeto", "saga", "rede", "metas", "planoCena", "relogio"]);
 
   // engine/src/perfis-piloto.js
@@ -11193,7 +11245,7 @@ estudar de perto||peq fixo
       return primeiro(r.map(limpar), b, "composicao", ctx);
     },
     /** transformação: troca a ação, mantendo quem, onde e o obstáculo */
-    transformacao: (b, ctx) => primeiro(embaralhar(Object.keys(PECAS.acoes).filter((a) => a !== b.acao), ctx.rnd).map((acao) => ({ ...b, acao })), b, "transformacao", ctx),
+    transformacao: (b, ctx) => primeiro(embaralhar(Object.keys(PECAS2.acoes).filter((a) => a !== b.acao), ctx.rnd).map((acao) => ({ ...b, acao })), b, "transformacao", ctx),
     /** analogia: a mesma situação com outro personagem de papel análogo */
     analogia: (b, ctx) => {
       const r = analogia(b, { ...ctx, historico: ctx.historico || [] });
@@ -11205,12 +11257,12 @@ estudar de perto||peq fixo
     inversao: (b, ctx) => {
       if (!b.alvo) return null;
       const acao = INVERSO[b.acao] || b.acao;
-      return primeiro([{ ...b, agente: b.alvo, alvo: b.agente, acao }, ...(PECAS.acoes[acao]?.lugar || []).map((amb) => ({ ...b, agente: b.alvo, alvo: b.agente, acao, amb }))], b, "inversao", ctx);
+      return primeiro([{ ...b, agente: b.alvo, alvo: b.agente, acao }, ...(PECAS2.acoes[acao]?.lugar || []).map((amb) => ({ ...b, agente: b.alvo, alvo: b.agente, acao, amb }))], b, "inversao", ctx);
     },
     /** especialização: o obstáculo genérico ganha um responsável concreto */
     especializacao: (b, ctx) => primeiro(embaralhar(vivos(ctx.P).filter((k) => k !== b.agente && k !== b.alvo), ctx.rnd).map((k) => ({ ...b, obstaculo: b.obstaculo === "alguém vigia o lugar" ? `${ctx.P[k].nome} vigia o lugar` : `${b.obstaculo}, por causa de ${ctx.P[k].nome}`, responsavel: k })), b, "especializacao", ctx),
     /** generalização: a situação deixa de depender de um alvo específico */
-    generalizacao: (b, ctx) => b.alvo ? aceitar({ ...b, alvo: null }, b, "generalizacao", ctx) : aceitar({ ...b, obstaculo: pick(PECAS.obstaculos.filter((o) => o !== b.obstaculo), ctx.rnd) }, b, "generalizacao", ctx),
+    generalizacao: (b, ctx) => b.alvo ? aceitar({ ...b, alvo: null }, b, "generalizacao", ctx) : aceitar({ ...b, obstaculo: pick(PECAS2.obstaculos.filter((o) => o !== b.obstaculo), ctx.rnd) }, b, "generalizacao", ctx),
     /** conflito: o alvo passa a ser alguém do lado oposto ao agente */
     conflito: (b, ctx) => primeiro(embaralhar(vivos(ctx.P).filter((k) => k !== b.agente && (OPOSTO[ctx.P[b.agente]?.papel] || []).includes(ctx.P[k].papel)), ctx.rnd).map((alvo) => ({ ...b, alvo, obstaculo: "quem sabe a verdade mente" })), b, "conflito", ctx),
     /** escalada: obstáculo e consequência sobem um degrau de gravidade */
@@ -11220,26 +11272,26 @@ estudar de perto||peq fixo
       return aceitar({ ...b, obstaculo: GRAVIDADE_OBST[Math.min(GRAVIDADE_OBST.length - 1, io + 1)], consequencia: GRAVIDADE_CONSEQ[Math.min(GRAVIDADE_CONSEQ.length - 1, ic + 1)], escalou: true }, b, "escalada", ctx);
     },
     /** complicação: um segundo obstáculo se soma ao primeiro */
-    complicacao: (b, ctx) => primeiro(embaralhar(PECAS.obstaculos.filter((o) => !b.obstaculo.includes(o)), ctx.rnd).map((o) => ({ ...b, obstaculo: `${b.obstaculo}, e ${o}` })), b, "complicacao", ctx),
+    complicacao: (b, ctx) => primeiro(embaralhar(PECAS2.obstaculos.filter((o) => !b.obstaculo.includes(o)), ctx.rnd).map((o) => ({ ...b, obstaculo: `${b.obstaculo}, e ${o}` })), b, "complicacao", ctx),
     /** recontextualização: a mesma ação em outro lugar onde ela cabe */
-    recontextualizacao: (b, ctx) => primeiro(embaralhar((PECAS.acoes[b.acao]?.lugar || []).filter((l) => l !== b.amb), ctx.rnd).map((amb) => ({ ...b, amb })), b, "recontextualizacao", ctx),
+    recontextualizacao: (b, ctx) => primeiro(embaralhar((PECAS2.acoes[b.acao]?.lugar || []).filter((l) => l !== b.amb), ctx.rnd).map((amb) => ({ ...b, amb })), b, "recontextualizacao", ctx),
     /** consequência: a situação seguinte nasce da consequência da base */
     consequencia: (b, ctx) => {
       const acao = ACAO_DA_CONSEQ[b.consequencia];
       if (!acao) return null;
-      return primeiro((PECAS.acoes[acao]?.lugar || []).map((amb) => ({ ...b, acao, amb, alvo: acao === "cuidar" ? b.alvo || b.agente : b.alvo, hipotetico: acao === "cuidar", obstaculo: b.obstaculo, consequencia: pick(PECAS.consequencias.filter((c2) => c2 !== b.consequencia), ctx.rnd), causa: b.consequencia })).map((s) => s.alvo === s.agente ? { ...s, alvo: null } : s), b, "consequencia", ctx);
+      return primeiro((PECAS2.acoes[acao]?.lugar || []).map((amb) => ({ ...b, acao, amb, alvo: acao === "cuidar" ? b.alvo || b.agente : b.alvo, hipotetico: acao === "cuidar", obstaculo: b.obstaculo, consequencia: pick(PECAS2.consequencias.filter((c2) => c2 !== b.consequencia), ctx.rnd), causa: b.consequencia })).map((s) => s.alvo === s.agente ? { ...s, alvo: null } : s), b, "consequencia", ctx);
     },
     /** síntese: quem e onde de uma situação, o que e o obstáculo de outra (ctx.outra, ou uma composta) */
     sintese: (b, ctx) => {
       const o = ctx.outra || limpar(compor({ ...ctx, historico: [...ctx.historico || [], b], n: 1 }).situacoes[0]);
       if (!o) return null;
-      return primeiro([{ ...b, acao: o.acao, obstaculo: o.obstaculo }, ...(PECAS.acoes[o.acao]?.lugar || []).map((amb) => ({ ...b, acao: o.acao, obstaculo: o.obstaculo, amb }))], b, "sintese", ctx);
+      return primeiro([{ ...b, acao: o.acao, obstaculo: o.obstaculo }, ...(PECAS2.acoes[o.acao]?.lugar || []).map((amb) => ({ ...b, acao: o.acao, obstaculo: o.obstaculo, amb }))], b, "sintese", ctx);
     },
     /** adaptação: a situação adaptada ao que o agente sabe fazer no universo (a ação que usa uma técnica dele) */
     adaptacao: (b, ctx) => {
       const tecs = (ctx.U?.tecnicas?.[b.agente] || []).filter((t2) => t2.funciona !== false).map((t2) => t2.tipo);
-      const acoes = Object.entries(PECAS.acoes).filter(([a, x]) => a !== b.acao && x.precisa.length && x.precisa.every((p) => tecs.includes(p))).map(([a]) => a);
-      return primeiro(acoes.flatMap((acao) => PECAS.acoes[acao].lugar.map((amb) => ({ ...b, acao, amb, adaptadoA: tecs }))), b, "adaptacao", ctx);
+      const acoes = Object.entries(PECAS2.acoes).filter(([a, x]) => a !== b.acao && x.precisa.length && x.precisa.every((p) => tecs.includes(p))).map(([a]) => a);
+      return primeiro(acoes.flatMap((acao) => PECAS2.acoes[acao].lugar.map((amb) => ({ ...b, acao, amb, adaptadoA: tecs }))), b, "adaptacao", ctx);
     },
     /** transferência estrutural: a mesma estrutura (ação, obstáculo, consequência) num par novo com a mesma relação de papéis */
     transferencia: (b, ctx) => {
@@ -11248,7 +11300,7 @@ estudar de perto||peq fixo
       const rp = [P5[b.agente]?.papel, P5[b.alvo]?.papel];
       const pares = [];
       for (const x of vivos(P5)) for (const y of vivos(P5)) if (x !== y && x !== b.agente && y !== b.alvo && P5[x].papel === rp[0] && P5[y].papel === rp[1]) pares.push([x, y]);
-      return primeiro(embaralhar(pares, ctx.rnd).flatMap(([x, y]) => [{ ...b, agente: x, alvo: y }, ...(PECAS.acoes[b.acao]?.lugar || []).map((amb) => ({ ...b, agente: x, alvo: y, amb }))]), b, "transferencia", ctx);
+      return primeiro(embaralhar(pares, ctx.rnd).flatMap(([x, y]) => [{ ...b, agente: x, alvo: y }, ...(PECAS2.acoes[b.acao]?.lugar || []).map((amb) => ({ ...b, agente: x, alvo: y, amb }))]), b, "transferencia", ctx);
     },
     /** combinação de conceitos: a consequência de uma situação vira a causa do obstáculo de outra */
     combinacao: (b, ctx) => {
@@ -11260,6 +11312,12 @@ estudar de perto||peq fixo
 
   // engine/src/composicao.js
   var TIPOS_CAMADA = Object.freeze(["generos", "premissas", "sistemas", "estilos"]);
+
+  // engine/src/dados/valencias-2.js
+  var VALENCIAS_CORPUS_2 = { "deslocar": { "n": 393, "frame": "transitivo direto", "transitivo": 0.117, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "para", "p": 0.071 }] }, "convidar": { "n": 392, "frame": "transitivo direto", "transitivo": 0.173, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "para", "p": 0.087 }, { "prep": "a", "p": 0.074 }] }, "derrotar": { "n": 392, "frame": "transitivo direto", "transitivo": 0.14, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.122 }, { "prep": "em", "p": 0.12 }] }, "montar": { "n": 388, "frame": "transitivo direto", "transitivo": 0.173, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.08 }] }, "custar": { "n": 385, "frame": "intransitivo", "transitivo": 0.099, "indireto": 0.016, "predicativo": 0, "regencias": [] }, "expor": { "n": 383, "frame": "transitivo indireto", "transitivo": 0.159, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.217 }, { "prep": "em", "p": 0.068 }] }, "sentar": { "n": 382, "frame": "transitivo indireto", "transitivo": 0.034, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.257 }, { "prep": "a", "p": 0.249 }] }, "obrigar": { "n": 380, "frame": "bitransitivo", "transitivo": 0.129, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.126 }] }, "conceder": { "n": 378, "frame": "bitransitivo", "transitivo": 0.164, "indireto": 0.085, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.095 }] }, "afastar": { "n": 377, "frame": "transitivo direto", "transitivo": 0.18, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.138 }] }, "avançar": { "n": 377, "frame": "intransitivo", "transitivo": 0.027, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.119 }] }, "facilitar": { "n": 377, "frame": "transitivo direto", "transitivo": 0.316, "indireto": 0, "predicativo": 0, "regencias": [] }, "somar": { "n": 375, "frame": "transitivo direto", "transitivo": 0.232, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.067 }] }, "aprender": { "n": 374, "frame": "transitivo direto", "transitivo": 0.104, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "com", "p": 0.075 }] }, "dominar": { "n": 371, "frame": "transitivo direto", "transitivo": 0.216, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.1 }, { "prep": "a", "p": 0.065 }] }, "notar": { "n": 370, "frame": "bitransitivo", "transitivo": 0.122, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.143 }, { "prep": "em", "p": 0.081 }] }, "gastar": { "n": 366, "frame": "transitivo direto", "transitivo": 0.216, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.112 }] }, "integrar": { "n": 366, "frame": "transitivo direto", "transitivo": 0.221, "indireto": 0, "predicativo": 0, "regencias": [] }, "destruir": { "n": 363, "frame": "transitivo direto", "transitivo": 0.218, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.085 }, { "prep": "em", "p": 0.066 }] }, "lutar": { "n": 362, "frame": "intransitivo", "transitivo": 0.039, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.069 }] }, "transferir": { "n": 361, "frame": "transitivo indireto", "transitivo": 0.089, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "para", "p": 0.177 }, { "prep": "a", "p": 0.072 }] }, "desejar": { "n": 358, "frame": "bitransitivo", "transitivo": 0.137, "indireto": 0.022, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.064 }] }, "finalizar": { "n": 357, "frame": "transitivo direto", "transitivo": 0.213, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "com", "p": 0.199 }] }, "contratar": { "n": 355, "frame": "transitivo direto", "transitivo": 0.166, "indireto": 0, "predicativo": 0, "regencias": [] }, "emitir": { "n": 354, "frame": "transitivo direto", "transitivo": 0.136, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.102 }, { "prep": "em", "p": 0.065 }] }, "acrescentar": { "n": 353, "frame": "bitransitivo", "transitivo": 0.153, "indireto": 0.011, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.062 }] }, "denominar": { "n": 353, "frame": "transitivo direto", "transitivo": 0.147, "indireto": 0, "predicativo": 0.108, "regencias": [{ "prep": "de", "p": 0.093 }] }, "destinar": { "n": 353, "frame": "transitivo indireto", "transitivo": 0.071, "indireto": 0.045, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.204 }, { "prep": "para", "p": 0.071 }] }, "gravar": { "n": 353, "frame": "transitivo direto", "transitivo": 0.161, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.164 }] }, "inaugurar": { "n": 353, "frame": "transitivo direto", "transitivo": 0.19, "indireto": 0, "predicativo": 0, "regencias": [] }, "transmitir": { "n": 348, "frame": "bitransitivo", "transitivo": 0.172, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.147 }, { "prep": "por", "p": 0.078 }] }, "carregar": { "n": 346, "frame": "transitivo direto", "transitivo": 0.104, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.104 }, { "prep": "com", "p": 0.061 }] }, "liderar": { "n": 346, "frame": "transitivo direto", "transitivo": 0.205, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.098 }] }, "abordar": { "n": 344, "frame": "transitivo direto", "transitivo": 0.14, "indireto": 0, "predicativo": 0.012, "regencias": [] }, "ampliar": { "n": 343, "frame": "transitivo direto", "transitivo": 0.239, "indireto": 0, "predicativo": 0, "regencias": [] }, "deter": { "n": 340, "frame": "transitivo direto", "transitivo": 0.156, "indireto": 0, "predicativo": 0, "regencias": [] }, "ajustar": { "n": 337, "frame": "intransitivo", "transitivo": 0.059, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.083 }] }, "elaborar": { "n": 337, "frame": "transitivo direto", "transitivo": 0.119, "indireto": 0, "predicativo": 0, "regencias": [] }, "quebrar": { "n": 335, "frame": "bitransitivo", "transitivo": 0.275, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.125 }] }, "criticar": { "n": 334, "frame": "transitivo direto", "transitivo": 0.266, "indireto": 0, "predicativo": 0, "regencias": [] }, "questionar": { "n": 333, "frame": "transitivo direto", "transitivo": 0.144, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "sobre", "p": 0.069 }] }, "reforçar": { "n": 333, "frame": "transitivo direto", "transitivo": 0.285, "indireto": 0, "predicativo": 0, "regencias": [] }, "comandar": { "n": 332, "frame": "transitivo direto", "transitivo": 0.214, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.111 }, { "prep": "em", "p": 0.087 }] }, "contemplar": { "n": 332, "frame": "bitransitivo", "transitivo": 0.301, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.205 }] }, "refletir": { "n": 329, "frame": "transitivo direto", "transitivo": 0.283, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.085 }] }, "acertar": { "n": 327, "frame": "transitivo direto", "transitivo": 0.18, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.083 }] }, "apertar": { "n": 327, "frame": "transitivo indireto", "transitivo": 0.284, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.44 }] }, "introduzir": { "n": 327, "frame": "transitivo indireto", "transitivo": 0.122, "indireto": 0, "predicativo": 0.018, "regencias": [{ "prep": "em", "p": 0.177 }, { "prep": "por", "p": 0.064 }] }, "organizar": { "n": 327, "frame": "transitivo direto", "transitivo": 0.199, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.098 }, { "prep": "por", "p": 0.061 }] }, "atirar": { "n": 326, "frame": "transitivo indireto", "transitivo": 0.12, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.325 }, { "prep": "em", "p": 0.074 }] }, "comer": { "n": 326, "frame": "transitivo direto", "transitivo": 0.248, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.092 }] }, "cuidar": { "n": 326, "frame": "transitivo indireto", "transitivo": 0.058, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.371 }] }, "caber": { "n": 321, "frame": "transitivo indireto", "transitivo": 0.1, "indireto": 0.087, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.215 }, { "prep": "em", "p": 0.065 }] }, "dormir": { "n": 321, "frame": "intransitivo", "transitivo": 0.081, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.087 }] }, "ressaltar": { "n": 321, "frame": "intransitivo", "transitivo": 0.078, "indireto": 0, "predicativo": 0, "regencias": [] }, "suspender": { "n": 318, "frame": "transitivo direto", "transitivo": 0.182, "indireto": 0, "predicativo": 0.013, "regencias": [{ "prep": "a", "p": 0.06 }] }, "dedicar": { "n": 317, "frame": "transitivo indireto", "transitivo": 0.136, "indireto": 0.044, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.199 }] }, "eliminar": { "n": 315, "frame": "transitivo direto", "transitivo": 0.175, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.127 }, { "prep": "por", "p": 0.063 }] }, "unir": { "n": 315, "frame": "bitransitivo", "transitivo": 0.171, "indireto": 0.019, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.117 }, { "prep": "em", "p": 0.063 }] }, "recolher": { "n": 312, "frame": "bitransitivo", "transitivo": 0.183, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.224 }] }, "reagir": { "n": 311, "frame": "transitivo indireto", "transitivo": 0, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "com", "p": 0.141 }] }, "proporcionar": { "n": 310, "frame": "bitransitivo", "transitivo": 0.248, "indireto": 0.039, "predicativo": 0, "regencias": [] }, "selecionar": { "n": 310, "frame": "transitivo direto", "transitivo": 0.129, "indireto": 0, "predicativo": 0, "regencias": [] }, "abandonar": { "n": 309, "frame": "transitivo direto", "transitivo": 0.227, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.074 }] }, "salvar": { "n": 309, "frame": "bitransitivo", "transitivo": 0.278, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.201 }] }, "atrair": { "n": 308, "frame": "transitivo direto", "transitivo": 0.269, "indireto": 0, "predicativo": 0, "regencias": [] }, "explorar": { "n": 308, "frame": "transitivo direto", "transitivo": 0.162, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.062 }] }, "agradecer": { "n": 305, "frame": "transitivo indireto", "transitivo": 0.138, "indireto": 0.066, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.282 }] }, "ceder": { "n": 303, "frame": "transitivo indireto", "transitivo": 0.175, "indireto": 0.02, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.274 }] }, "acumular": { "n": 302, "frame": "transitivo direto", "transitivo": 0.152, "indireto": 0, "predicativo": 0, "regencias": [] }, "impor": { "n": 301, "frame": "bitransitivo", "transitivo": 0.209, "indireto": 0.02, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.123 }] }, "atacar": { "n": 300, "frame": "transitivo direto", "transitivo": 0.2, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.083 }] }, "manifestar": { "n": 300, "frame": "transitivo direto", "transitivo": 0.14, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.083 }, { "prep": "por", "p": 0.063 }] }, "mencionar": { "n": 298, "frame": "transitivo direto", "transitivo": 0.121, "indireto": 0, "predicativo": 0, "regencias": [] }, "dissolver": { "n": 297, "frame": "intransitivo", "transitivo": 0.04, "indireto": 0, "predicativo": 0, "regencias": [] }, "cruzar": { "n": 296, "frame": "transitivo direto", "transitivo": 0.226, "indireto": 0, "predicativo": 0, "regencias": [] }, "consultar": { "n": 295, "frame": "transitivo direto", "transitivo": 0.261, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.078 }] }, "recusar": { "n": 293, "frame": "bitransitivo", "transitivo": 0.198, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.14 }] }, "cometer": { "n": 292, "frame": "transitivo direto", "transitivo": 0.301, "indireto": 0, "predicativo": 0, "regencias": [] }, "demorar": { "n": 292, "frame": "transitivo direto", "transitivo": 0.134, "indireto": 0, "predicativo": 0, "regencias": [] }, "possibilitar": { "n": 292, "frame": "transitivo direto", "transitivo": 0.274, "indireto": 0, "predicativo": 0, "regencias": [] }, "segurar": { "n": 292, "frame": "transitivo direto", "transitivo": 0.264, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.079 }, { "prep": "a", "p": 0.062 }] }, "adaptar": { "n": 291, "frame": "bitransitivo", "transitivo": 0.113, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.124 }, { "prep": "a", "p": 0.113 }, { "prep": "para", "p": 0.079 }] }, "optar": { "n": 291, "frame": "transitivo indireto", "transitivo": 0.048, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.162 }, { "prep": "em", "p": 0.062 }] }, "comunicar": { "n": 290, "frame": "bitransitivo", "transitivo": 0.131, "indireto": 0.021, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.138 }, { "prep": "por", "p": 0.062 }] }, "denunciar": { "n": 289, "frame": "transitivo direto", "transitivo": 0.152, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.097 }] }, "recuar": { "n": 289, "frame": "intransitivo", "transitivo": 0.076, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.107 }] }, "merecer": { "n": 288, "frame": "bitransitivo", "transitivo": 0.309, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.111 }] }, "concordar": { "n": 287, "frame": "transitivo indireto", "transitivo": 0.042, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "com", "p": 0.129 }, { "prep": "em", "p": 0.066 }] }, "pesar": { "n": 287, "frame": "intransitivo", "transitivo": 0.087, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.091 }] }, "concentrar": { "n": 285, "frame": "transitivo indireto", "transitivo": 0.116, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.267 }] }, "aguardar": { "n": 282, "frame": "transitivo direto", "transitivo": 0.259, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.06 }] }, "escapar": { "n": 282, "frame": "transitivo indireto", "transitivo": 0.067, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.262 }, { "prep": "de", "p": 0.138 }] }, "puxar": { "n": 281, "frame": "transitivo direto", "transitivo": 0.285, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.125 }, { "prep": "para", "p": 0.064 }] }, "comemorar": { "n": 280, "frame": "transitivo direto", "transitivo": 0.246, "indireto": 0, "predicativo": 0, "regencias": [] }, "prometer": { "n": 280, "frame": "transitivo direto", "transitivo": 0.154, "indireto": 0, "predicativo": 0.014, "regencias": [] }, "arrancar": { "n": 279, "frame": "bitransitivo", "transitivo": 0.283, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.183 }, { "prep": "de", "p": 0.176 }] }, "encher": { "n": 279, "frame": "bitransitivo", "transitivo": 0.351, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.265 }, { "prep": "a", "p": 0.165 }] }, "converter": { "n": 278, "frame": "transitivo indireto", "transitivo": 0.151, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.23 }] }, "extrair": { "n": 278, "frame": "transitivo indireto", "transitivo": 0.094, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.14 }] }, "orientar": { "n": 276, "frame": "transitivo direto", "transitivo": 0.145, "indireto": 0, "predicativo": 0, "regencias": [] }, "prejudicar": { "n": 276, "frame": "transitivo direto", "transitivo": 0.275, "indireto": 0, "predicativo": 0, "regencias": [] }, "crer": { "n": 274, "frame": "transitivo indireto", "transitivo": 0.051, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.285 }, { "prep": "a", "p": 0.066 }] }, "executar": { "n": 270, "frame": "transitivo direto", "transitivo": 0.137, "indireto": 0, "predicativo": 0, "regencias": [] }, "proibir": { "n": 270, "frame": "transitivo direto", "transitivo": 0.185, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.067 }] }, "respeitar": { "n": 270, "frame": "transitivo direto", "transitivo": 0.263, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.085 }] }, "roubar": { "n": 266, "frame": "transitivo direto", "transitivo": 0.211, "indireto": 0, "predicativo": 0, "regencias": [] }, "durar": { "n": 265, "frame": "transitivo direto", "transitivo": 0.128, "indireto": 0, "predicativo": 0, "regencias": [] }, "importar": { "n": 264, "frame": "transitivo direto", "transitivo": 0.163, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.087 }] }, "combater": { "n": 263, "frame": "transitivo direto", "transitivo": 0.266, "indireto": 0, "predicativo": 0, "regencias": [] }, "preocupar": { "n": 263, "frame": "transitivo direto", "transitivo": 0.114, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "com", "p": 0.118 }, { "prep": "de", "p": 0.084 }] }, "projetar": { "n": 263, "frame": "transitivo direto", "transitivo": 0.152, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.091 }] }, "rejeitar": { "n": 262, "frame": "transitivo direto", "transitivo": 0.183, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.099 }, { "prep": "a", "p": 0.069 }] }, "praticar": { "n": 261, "frame": "transitivo direto", "transitivo": 0.218, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.065 }] }, "constatar": { "n": 260, "frame": "intransitivo", "transitivo": 0.077, "indireto": 0, "predicativo": 0, "regencias": [] }, "provar": { "n": 260, "frame": "transitivo direto", "transitivo": 0.119, "indireto": 0, "predicativo": 0.031, "regencias": [{ "prep": "a", "p": 0.085 }] }, "necessitar": { "n": 259, "frame": "transitivo indireto", "transitivo": 0.039, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.239 }] }, "lugar": { "n": 257, "frame": "transitivo indireto", "transitivo": 0.086, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.272 }, { "prep": "a", "p": 0.202 }, { "prep": "em", "p": 0.128 }] }, "comprovar": { "n": 254, "frame": "transitivo direto", "transitivo": 0.165, "indireto": 0, "predicativo": 0.016, "regencias": [] }, "misturar": { "n": 254, "frame": "transitivo direto", "transitivo": 0.122, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "com", "p": 0.118 }, { "prep": "a", "p": 0.079 }, { "prep": "em", "p": 0.063 }] }, "descartar": { "n": 253, "frame": "transitivo direto", "transitivo": 0.111, "indireto": 0, "predicativo": 0, "regencias": [] }, "modificar": { "n": 253, "frame": "transitivo direto", "transitivo": 0.115, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.075 }, { "prep": "com", "p": 0.071 }] }, "agitar": { "n": 252, "frame": "transitivo direto", "transitivo": 0.234, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.075 }] }, "espalhar": { "n": 252, "frame": "transitivo direto", "transitivo": 0.127, "indireto": 0, "predicativo": 0, "regencias": [] }, "guardar": { "n": 250, "frame": "bitransitivo", "transitivo": 0.344, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.112 }] }, "posicionar": { "n": 250, "frame": "transitivo indireto", "transitivo": 0.064, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.168 }] }, "proteger": { "n": 250, "frame": "transitivo direto", "transitivo": 0.236, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.08 }] }, "retomar": { "n": 250, "frame": "transitivo direto", "transitivo": 0.216, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.104 }] }, "consumir": { "n": 248, "frame": "transitivo direto", "transitivo": 0.105, "indireto": 0, "predicativo": 0.016, "regencias": [{ "prep": "em", "p": 0.105 }] }, "circular": { "n": 246, "frame": "intransitivo", "transitivo": 0.057, "indireto": 0, "predicativo": 0, "regencias": [] }, "inspirar": { "n": 245, "frame": "bitransitivo", "transitivo": 0.269, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.118 }, { "prep": "em", "p": 0.098 }, { "prep": "por", "p": 0.061 }] }, "devolver": { "n": 244, "frame": "bitransitivo", "transitivo": 0.213, "indireto": 0.041, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.09 }] }, "requerer": { "n": 244, "frame": "transitivo direto", "transitivo": 0.221, "indireto": 0, "predicativo": 0, "regencias": [] }, "agir": { "n": 242, "frame": "transitivo indireto", "transitivo": 0, "indireto": 0, "predicativo": 0.025, "regencias": [{ "prep": "em", "p": 0.124 }] }, "vestir": { "n": 242, "frame": "transitivo direto", "transitivo": 0.26, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.136 }, { "prep": "a", "p": 0.099 }] }, "simular": { "n": 241, "frame": "transitivo direto", "transitivo": 0.207, "indireto": 0, "predicativo": 0, "regencias": [] }, "compensar": { "n": 238, "frame": "transitivo direto", "transitivo": 0.113, "indireto": 0, "predicativo": 0, "regencias": [] }, "fundar": { "n": 238, "frame": "transitivo direto", "transitivo": 0.172, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.21 }, { "prep": "por", "p": 0.08 }] }, "julgar": { "n": 238, "frame": "transitivo direto", "transitivo": 0.147, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.08 }] }, "suportar": { "n": 238, "frame": "bitransitivo", "transitivo": 0.185, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.105 }, { "prep": "em", "p": 0.101 }] }, "capturar": { "n": 237, "frame": "transitivo direto", "transitivo": 0.11, "indireto": 0, "predicativo": 0, "regencias": [] }, "ameaçar": { "n": 236, "frame": "transitivo direto", "transitivo": 0.119, "indireto": 0, "predicativo": 0, "regencias": [] }, "planejar": { "n": 234, "frame": "intransitivo", "transitivo": 0.094, "indireto": 0, "predicativo": 0, "regencias": [] }, "dispor": { "n": 233, "frame": "transitivo indireto", "transitivo": 0.099, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.172 }, { "prep": "a", "p": 0.086 }] }, "estrear": { "n": 233, "frame": "transitivo indireto", "transitivo": 0.069, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.262 }] }, "beneficiar": { "n": 232, "frame": "intransitivo", "transitivo": 0.091, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.069 }, { "prep": "de", "p": 0.069 }] }, "encarar": { "n": 232, "frame": "transitivo direto", "transitivo": 0.284, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.099 }] }, "soltar": { "n": 232, "frame": "transitivo direto", "transitivo": 0.418, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.069 }] }, "deitar": { "n": 231, "frame": "bitransitivo", "transitivo": 0.277, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.277 }, { "prep": "em", "p": 0.104 }] }, "acordar": { "n": 230, "frame": "transitivo direto", "transitivo": 0.139, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.078 }, { "prep": "de", "p": 0.07 }, { "prep": "com", "p": 0.061 }] }, "esclarecer": { "n": 230, "frame": "transitivo direto", "transitivo": 0.113, "indireto": 0, "predicativo": 0, "regencias": [] }, "mover": { "n": 230, "frame": "bitransitivo", "transitivo": 0.222, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.122 }, { "prep": "de", "p": 0.07 }] }, "ensinar": { "n": 229, "frame": "bitransitivo", "transitivo": 0.188, "indireto": 0.052, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.105 }] }, "sorrir": { "n": 229, "frame": "transitivo indireto", "transitivo": 0.057, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "com", "p": 0.166 }, { "prep": "de", "p": 0.114 }, { "prep": "a", "p": 0.109 }] }, "avisar": { "n": 228, "frame": "bitransitivo", "transitivo": 0.105, "indireto": 0.035, "predicativo": 0, "regencias": [] }, "auxiliar": { "n": 227, "frame": "transitivo direto", "transitivo": 0.145, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.15 }] }, "alegar": { "n": 226, "frame": "transitivo direto", "transitivo": 0.133, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.062 }] }, "reverter": { "n": 226, "frame": "transitivo direto", "transitivo": 0.23, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.08 }] }, "valorizar": { "n": 226, "frame": "transitivo direto", "transitivo": 0.15, "indireto": 0, "predicativo": 0, "regencias": [] }, "autorizar": { "n": 225, "frame": "transitivo direto", "transitivo": 0.231, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.062 }] }, "costumar": { "n": 225, "frame": "intransitivo", "transitivo": 0.04, "indireto": 0, "predicativo": 0, "regencias": [] }, "nomear": { "n": 225, "frame": "transitivo direto", "transitivo": 0.142, "indireto": 0, "predicativo": 0.018, "regencias": [{ "prep": "em", "p": 0.111 }] }, "dobrar": { "n": 223, "frame": "bitransitivo", "transitivo": 0.215, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.197 }, { "prep": "de", "p": 0.103 }] }, "favorecer": { "n": 222, "frame": "transitivo direto", "transitivo": 0.266, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.063 }] }, "inserir": { "n": 221, "frame": "transitivo indireto", "transitivo": 0.072, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.308 }] }, "esconder": { "n": 220, "frame": "bitransitivo", "transitivo": 0.327, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.118 }] }, "reclamar": { "n": 220, "frame": "transitivo indireto", "transitivo": 0.032, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.127 }] }, "rir": { "n": 220, "frame": "transitivo indireto", "transitivo": 0.095, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.127 }, { "prep": "com", "p": 0.073 }, { "prep": "a", "p": 0.073 }] }, "administrar": { "n": 219, "frame": "transitivo direto", "transitivo": 0.183, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.073 }] }, "alimentar": { "n": 219, "frame": "transitivo direto", "transitivo": 0.132, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.082 }] }, "depositar": { "n": 219, "frame": "transitivo indireto", "transitivo": 0.05, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.192 }] }, "desprender": { "n": 218, "frame": "transitivo direto", "transitivo": 0.239, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.073 }] }, "derrubar": { "n": 217, "frame": "transitivo direto", "transitivo": 0.281, "indireto": 0, "predicativo": 0, "regencias": [] }, "acionar": { "n": 216, "frame": "intransitivo", "transitivo": 0.074, "indireto": 0, "predicativo": 0, "regencias": [] }, "alertar": { "n": 216, "frame": "transitivo direto", "transitivo": 0.102, "indireto": 0, "predicativo": 0, "regencias": [] }, "jantar": { "n": 216, "frame": "transitivo indireto", "transitivo": 0.065, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.204 }, { "prep": "de", "p": 0.13 }, { "prep": "com", "p": 0.12 }] }, "pertencer": { "n": 215, "frame": "transitivo indireto", "transitivo": 0.088, "indireto": 0.047, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.335 }] }, "monitorar": { "n": 214, "frame": "transitivo direto", "transitivo": 0.159, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.093 }] }, "estimular": { "n": 213, "frame": "transitivo direto", "transitivo": 0.282, "indireto": 0, "predicativo": 0, "regencias": [] }, "armazenar": { "n": 212, "frame": "intransitivo", "transitivo": 0.075, "indireto": 0, "predicativo": 0, "regencias": [] }, "comportar": { "n": 212, "frame": "ligacao", "transitivo": 0.019, "indireto": 0, "predicativo": 0.151, "regencias": [] }, "desaparecer": { "n": 212, "frame": "transitivo direto", "transitivo": 0.104, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.085 }, { "prep": "em", "p": 0.075 }, { "prep": "a", "p": 0.066 }] }, "preencher": { "n": 212, "frame": "transitivo direto", "transitivo": 0.179, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.085 }, { "prep": "com", "p": 0.061 }] }, "resistir": { "n": 211, "frame": "transitivo indireto", "transitivo": 0.028, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.374 }] }, "disparar": { "n": 210, "frame": "intransitivo", "transitivo": 0.076, "indireto": 0, "predicativo": 0, "regencias": [] }, "apreender": { "n": 209, "frame": "transitivo direto", "transitivo": 0.105, "indireto": 0, "predicativo": 0, "regencias": [] }, "surpreender": { "n": 209, "frame": "transitivo direto", "transitivo": 0.177, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.062 }] }, "comparecer": { "n": 208, "frame": "transitivo indireto", "transitivo": 0.034, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.173 }, { "prep": "em", "p": 0.063 }] }, "temer": { "n": 208, "frame": "transitivo direto", "transitivo": 0.163, "indireto": 0, "predicativo": 0, "regencias": [] }, "juntar": { "n": 206, "frame": "bitransitivo", "transitivo": 0.257, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.15 }] }, "percorrer": { "n": 206, "frame": "transitivo direto", "transitivo": 0.257, "indireto": 0, "predicativo": 0, "regencias": [] }, "convocar": { "n": 205, "frame": "intransitivo", "transitivo": 0.088, "indireto": 0, "predicativo": 0, "regencias": [] }, "cancelar": { "n": 204, "frame": "transitivo direto", "transitivo": 0.265, "indireto": 0, "predicativo": 0, "regencias": [] }, "conectar": { "n": 204, "frame": "intransitivo", "transitivo": 0.093, "indireto": 0.02, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.108 }] }, "condicionar": { "n": 202, "frame": "transitivo direto", "transitivo": 0.139, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.089 }, { "prep": "a", "p": 0.069 }] }, "erguer": { "n": 202, "frame": "bitransitivo", "transitivo": 0.371, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.243 }] }, "justificar": { "n": 202, "frame": "transitivo direto", "transitivo": 0.223, "indireto": 0, "predicativo": 0, "regencias": [] }, "ultrapassar": { "n": 202, "frame": "transitivo direto", "transitivo": 0.248, "indireto": 0, "predicativo": 0, "regencias": [] }, "apostar": { "n": 199, "frame": "transitivo indireto", "transitivo": 0.075, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.251 }] }, "aquecer": { "n": 199, "frame": "transitivo direto", "transitivo": 0.141, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.07 }] }, "beijar": { "n": 199, "frame": "transitivo indireto", "transitivo": 0.261, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.417 }] }, "desviar": { "n": 199, "frame": "transitivo direto", "transitivo": 0.397, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.08 }, { "prep": "a", "p": 0.075 }] }, "incentivar": { "n": 198, "frame": "transitivo direto", "transitivo": 0.232, "indireto": 0, "predicativo": 0, "regencias": [] }, "interferir": { "n": 198, "frame": "transitivo indireto", "transitivo": 0, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.263 }] }, "postar": { "n": 198, "frame": "transitivo direto", "transitivo": 0.152, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.162 }] }, "governar": { "n": 197, "frame": "transitivo direto", "transitivo": 0.223, "indireto": 0, "predicativo": 0, "regencias": [] }, "desempenhar": { "n": 196, "frame": "transitivo direto", "transitivo": 0.255, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.077 }, { "prep": "por", "p": 0.071 }] }, "apurar": { "n": 195, "frame": "transitivo direto", "transitivo": 0.262, "indireto": 0, "predicativo": 0, "regencias": [] }, "ignorar": { "n": 195, "frame": "bitransitivo", "transitivo": 0.246, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.118 }] }, "lidar": { "n": 195, "frame": "transitivo indireto", "transitivo": 0.031, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "com", "p": 0.308 }] }, "solicitar": { "n": 195, "frame": "bitransitivo", "transitivo": 0.169, "indireto": 0.031, "predicativo": 0, "regencias": [] }, "abraçar": { "n": 193, "frame": "bitransitivo", "transitivo": 0.311, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.15 }] }, "coletar": { "n": 193, "frame": "intransitivo", "transitivo": 0.098, "indireto": 0, "predicativo": 0, "regencias": [] }, "recorrer": { "n": 193, "frame": "transitivo indireto", "transitivo": 0.021, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.249 }, { "prep": "de", "p": 0.093 }] }, "sustentar": { "n": 193, "frame": "transitivo direto", "transitivo": 0.192, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.067 }] }, "assegurar": { "n": 192, "frame": "bitransitivo", "transitivo": 0.177, "indireto": 0.031, "predicativo": 0, "regencias": [] }, "ferir": { "n": 192, "frame": "transitivo direto", "transitivo": 0.193, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.13 }, { "prep": "a", "p": 0.089 }] }, "brincar": { "n": 190, "frame": "transitivo indireto", "transitivo": 0.032, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "com", "p": 0.174 }] }, "sonhar": { "n": 190, "frame": "transitivo indireto", "transitivo": 0.074, "indireto": 0, "predicativo": 0.021, "regencias": [{ "prep": "com", "p": 0.168 }, { "prep": "a", "p": 0.079 }] }, "ilustrar": { "n": 189, "frame": "transitivo direto", "transitivo": 0.217, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.127 }] }, "assassinar": { "n": 187, "frame": "intransitivo", "transitivo": 0.064, "indireto": 0, "predicativo": 0, "regencias": [] }, "evidenciar": { "n": 187, "frame": "transitivo direto", "transitivo": 0.139, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.123 }] }, "traduzir": { "n": 187, "frame": "transitivo direto", "transitivo": 0.16, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.112 }, { "prep": "por", "p": 0.07 }] }, "fixar": { "n": 186, "frame": "transitivo direto", "transitivo": 0.161, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.124 }] }, "combinar": { "n": 185, "frame": "transitivo direto", "transitivo": 0.184, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "com", "p": 0.173 }] }, "conservar": { "n": 185, "frame": "bitransitivo", "transitivo": 0.265, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.303 }, { "prep": "em", "p": 0.081 }] }, "implantar": { "n": 184, "frame": "transitivo direto", "transitivo": 0.12, "indireto": 0, "predicativo": 0, "regencias": [] }, "processar": { "n": 184, "frame": "transitivo direto", "transitivo": 0.158, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.071 }] }, "atrapalhar": { "n": 183, "frame": "transitivo direto", "transitivo": 0.268, "indireto": 0, "predicativo": 0, "regencias": [] }, "bastar": { "n": 183, "frame": "bitransitivo", "transitivo": 0.137, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.153 }, { "prep": "para", "p": 0.06 }] }, "dispersar": { "n": 183, "frame": "intransitivo", "transitivo": 0.027, "indireto": 0, "predicativo": 0, "regencias": [] }, "resumir": { "n": 183, "frame": "bitransitivo", "transitivo": 0.191, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.109 }, { "prep": "em", "p": 0.082 }] }, "aderir": { "n": 182, "frame": "transitivo indireto", "transitivo": 0.038, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.253 }] }, "caminhar": { "n": 181, "frame": "transitivo indireto", "transitivo": 0.044, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "para", "p": 0.166 }, { "prep": "a", "p": 0.061 }] }, "brigar": { "n": 180, "frame": "transitivo indireto", "transitivo": 0.022, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.139 }, { "prep": "com", "p": 0.089 }] }, "restar": { "n": 179, "frame": "transitivo indireto", "transitivo": 0.128, "indireto": 0.022, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.168 }, { "prep": "de", "p": 0.078 }] }, "restringir": { "n": 179, "frame": "bitransitivo", "transitivo": 0.184, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.151 }] }, "colher": { "n": 178, "frame": "transitivo direto", "transitivo": 0.219, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.073 }, { "prep": "de", "p": 0.073 }] }, "convencer": { "n": 178, "frame": "transitivo direto", "transitivo": 0.213, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.079 }] }, "treinar": { "n": 178, "frame": "transitivo indireto", "transitivo": 0.067, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.135 }] }, "arrastar": { "n": 176, "frame": "transitivo direto", "transitivo": 0.216, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.097 }, { "prep": "a", "p": 0.085 }] }, "pressionar": { "n": 176, "frame": "transitivo direto", "transitivo": 0.131, "indireto": 0, "predicativo": 0, "regencias": [] }, "elogiar": { "n": 175, "frame": "transitivo direto", "transitivo": 0.331, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.063 }] }, "comprometer": { "n": 174, "frame": "transitivo direto", "transitivo": 0.218, "indireto": 0, "predicativo": 0, "regencias": [] }, "disponibilizar": { "n": 174, "frame": "transitivo direto", "transitivo": 0.126, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "para", "p": 0.08 }, { "prep": "em", "p": 0.069 }] }, "distinguir": { "n": 174, "frame": "transitivo direto", "transitivo": 0.31, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.092 }, { "prep": "por", "p": 0.063 }] }, "efetuar": { "n": 174, "frame": "transitivo direto", "transitivo": 0.155, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.08 }] }, "expulsar": { "n": 173, "frame": "transitivo direto", "transitivo": 0.133, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.104 }] }, "recordar": { "n": 173, "frame": "bitransitivo", "transitivo": 0.301, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.139 }, { "prep": "de", "p": 0.121 }] }, "corrigir": { "n": 172, "frame": "bitransitivo", "transitivo": 0.285, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.116 }] }, "direcionar": { "n": 172, "frame": "intransitivo", "transitivo": 0.058, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "para", "p": 0.116 }, { "prep": "a", "p": 0.081 }] }, "baixar": { "n": 171, "frame": "transitivo direto", "transitivo": 0.31, "indireto": 0, "predicativo": 0, "regencias": [] }, "exprimir": { "n": 171, "frame": "transitivo indireto", "transitivo": 0.181, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.24 }, { "prep": "em", "p": 0.117 }] }, "preservar": { "n": 171, "frame": "transitivo direto", "transitivo": 0.263, "indireto": 0, "predicativo": 0, "regencias": [] }, "concorrer": { "n": 170, "frame": "transitivo indireto", "transitivo": 0.018, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.147 }, { "prep": "em", "p": 0.094 }] }, "dificultar": { "n": 170, "frame": "transitivo direto", "transitivo": 0.276, "indireto": 0, "predicativo": 0, "regencias": [] }, "firmar": { "n": 170, "frame": "transitivo direto", "transitivo": 0.188, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "com", "p": 0.106 }, { "prep": "em", "p": 0.088 }] }, "relatar": { "n": 169, "frame": "bitransitivo", "transitivo": 0.172, "indireto": 0.024, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.118 }] }, "render": { "n": 169, "frame": "transitivo direto", "transitivo": 0.178, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.077 }, { "prep": "a", "p": 0.065 }] }, "lavar": { "n": 168, "frame": "transitivo direto", "transitivo": 0.22, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.113 }, { "prep": "com", "p": 0.06 }, { "prep": "a", "p": 0.06 }] }, "confiar": { "n": 167, "frame": "transitivo indireto", "transitivo": 0.114, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.251 }, { "prep": "em", "p": 0.18 }, { "prep": "de", "p": 0.132 }] }, "expressar": { "n": 167, "frame": "transitivo direto", "transitivo": 0.216, "indireto": 0, "predicativo": 0, "regencias": [] }, "fortalecer": { "n": 167, "frame": "transitivo direto", "transitivo": 0.293, "indireto": 0, "predicativo": 0, "regencias": [] }, "adsorver": { "n": 166, "frame": "intransitivo", "transitivo": 0.048, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.108 }] }, "recobrir": { "n": 166, "frame": "transitivo direto", "transitivo": 0.145, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.133 }, { "prep": "em", "p": 0.06 }] }, "admirar": { "n": 165, "frame": "bitransitivo", "transitivo": 0.273, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.242 }, { "prep": "de", "p": 0.103 }] }, "arriscar": { "n": 164, "frame": "bitransitivo", "transitivo": 0.171, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.152 }] }, "empurrar": { "n": 163, "frame": "transitivo direto", "transitivo": 0.215, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "para", "p": 0.141 }, { "prep": "a", "p": 0.08 }] }, "coincidir": { "n": 162, "frame": "transitivo indireto", "transitivo": 0.086, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "com", "p": 0.216 }] }, "expandir": { "n": 162, "frame": "transitivo direto", "transitivo": 0.216, "indireto": 0, "predicativo": 0, "regencias": [] }, "resgatar": { "n": 162, "frame": "transitivo direto", "transitivo": 0.222, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.062 }] }, "suceder": { "n": 162, "frame": "transitivo indireto", "transitivo": 0.142, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.198 }, { "prep": "por", "p": 0.08 }] }, "celebrar": { "n": 161, "frame": "bitransitivo", "transitivo": 0.236, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.124 }, { "prep": "em", "p": 0.112 }] }, "obedecer": { "n": 161, "frame": "transitivo indireto", "transitivo": 0, "indireto": 0.062, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.366 }] }, "cercar": { "n": 160, "frame": "transitivo direto", "transitivo": 0.181, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.131 }, { "prep": "de", "p": 0.063 }] }, "corroborar": { "n": 160, "frame": "transitivo direto", "transitivo": 0.287, "indireto": 0, "predicativo": 0, "regencias": [] }, "supor": { "n": 160, "frame": "bitransitivo", "transitivo": 0.319, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.106 }] }, "errar": { "n": 159, "frame": "intransitivo", "transitivo": 0.088, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.119 }] }, "examinar": { "n": 158, "frame": "bitransitivo", "transitivo": 0.354, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.19 }] }, "induzir": { "n": 158, "frame": "transitivo direto", "transitivo": 0.108, "indireto": 0, "predicativo": 0, "regencias": [] }, "interagir": { "n": 158, "frame": "transitivo indireto", "transitivo": 0, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "com", "p": 0.241 }] }, "confundir": { "n": 157, "frame": "bitransitivo", "transitivo": 0.178, "indireto": 0.038, "predicativo": 0, "regencias": [{ "prep": "com", "p": 0.159 }] }, "implicar": { "n": 157, "frame": "transitivo direto", "transitivo": 0.159, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.121 }] }, "insistir": { "n": 156, "frame": "transitivo indireto", "transitivo": 0.109, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.244 }] }, "confessar": { "n": 152, "frame": "bitransitivo", "transitivo": 0.224, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.191 }] }, "equivaler": { "n": 152, "frame": "transitivo indireto", "transitivo": 0.039, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.263 }] }, "travar": { "n": 151, "frame": "transitivo direto", "transitivo": 0.199, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.192 }] }, "bloquear": { "n": 150, "frame": "transitivo direto", "transitivo": 0.147, "indireto": 0, "predicativo": 0, "regencias": [] }, "chorar": { "n": 150, "frame": "intransitivo", "transitivo": 0.067, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.1 }, { "prep": "de", "p": 0.073 }, { "prep": "por", "p": 0.06 }] }, "renovar": { "n": 150, "frame": "transitivo direto", "transitivo": 0.213, "indireto": 0, "predicativo": 0, "regencias": [] }, "antecipar": { "n": 149, "frame": "transitivo direto", "transitivo": 0.195, "indireto": 0, "predicativo": 0, "regencias": [] }, "beber": { "n": 149, "frame": "bitransitivo", "transitivo": 0.275, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.134 }, { "prep": "em", "p": 0.074 }] }, "forçar": { "n": 149, "frame": "transitivo direto", "transitivo": 0.188, "indireto": 0, "predicativo": 0, "regencias": [] }, "impulsionar": { "n": 149, "frame": "transitivo direto", "transitivo": 0.221, "indireto": 0, "predicativo": 0, "regencias": [] }, "inventar": { "n": 149, "frame": "transitivo direto", "transitivo": 0.389, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.094 }, { "prep": "por", "p": 0.067 }] }, "reproduzir": { "n": 149, "frame": "bitransitivo", "transitivo": 0.228, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.141 }, { "prep": "em", "p": 0.107 }] }, "minimizar": { "n": 148, "frame": "transitivo direto", "transitivo": 0.311, "indireto": 0, "predicativo": 0, "regencias": [] }, "motivar": { "n": 148, "frame": "transitivo direto", "transitivo": 0.162, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.135 }] }, "penetrar": { "n": 148, "frame": "intransitivo", "transitivo": 0.041, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.074 }] }, "isolar": { "n": 147, "frame": "intransitivo", "transitivo": 0.088, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.061 }] } };
+
+  // engine/src/dados/valencias.js
+  var VALENCIAS_CORPUS = Object.assign({ "ser": { "n": 38764, "frame": "ligacao", "transitivo": 0.017, "indireto": 0, "predicativo": 0.482, "regencias": [] }, "ter": { "n": 22381, "frame": "transitivo direto", "transitivo": 0.263, "indireto": 0, "predicativo": 9e-3, "regencias": [] }, "estar": { "n": 15807, "frame": "ligacao", "transitivo": 0.016, "indireto": 0, "predicativo": 0.375, "regencias": [{ "prep": "em", "p": 0.074 }] }, "fazer": { "n": 12855, "frame": "transitivo direto", "transitivo": 0.242, "indireto": 3e-3, "predicativo": 5e-3, "regencias": [{ "prep": "em", "p": 0.06 }] }, "dizer": { "n": 10377, "frame": "bitransitivo", "transitivo": 0.125, "indireto": 0.01, "predicativo": 7e-3, "regencias": [{ "prep": "a", "p": 0.083 }] }, "poder": { "n": 8942, "frame": "intransitivo", "transitivo": 0.011, "indireto": 0, "predicativo": 0.03, "regencias": [] }, "haver": { "n": 8178, "frame": "transitivo direto", "transitivo": 0.305, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.082 }] }, "dar": { "n": 7377, "frame": "bitransitivo", "transitivo": 0.295, "indireto": 0.033, "predicativo": 4e-3, "regencias": [{ "prep": "a", "p": 0.119 }] }, "ficar": { "n": 7296, "frame": "ligacao", "transitivo": 0.018, "indireto": 1e-3, "predicativo": 0.245, "regencias": [] }, "apresentar": { "n": 6591, "frame": "transitivo direto", "transitivo": 0.204, "indireto": 5e-3, "predicativo": 5e-3, "regencias": [{ "prep": "em", "p": 0.107 }] }, "ir": { "n": 5700, "frame": "intransitivo", "transitivo": 0.011, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.101 }] }, "ver": { "n": 5180, "frame": "transitivo direto", "transitivo": 0.26, "indireto": 0, "predicativo": 7e-3, "regencias": [{ "prep": "a", "p": 0.089 }, { "prep": "em", "p": 0.077 }] }, "utilizar": { "n": 4592, "frame": "intransitivo", "transitivo": 0.098, "indireto": 0, "predicativo": 0.021, "regencias": [{ "prep": "em", "p": 0.11 }] }, "passar": { "n": 4423, "frame": "intransitivo", "transitivo": 0.095, "indireto": 2e-3, "predicativo": 9e-3, "regencias": [{ "prep": "por", "p": 0.079 }, { "prep": "a", "p": 0.064 }] }, "realizar": { "n": 3981, "frame": "intransitivo", "transitivo": 0.086, "indireto": 0, "predicativo": 0, "regencias": [] }, "dever": { "n": 3853, "frame": "intransitivo", "transitivo": 0.012, "indireto": 3e-3, "predicativo": 0.029, "regencias": [] }, "chegar": { "n": 3763, "frame": "transitivo indireto", "transitivo": 0.039, "indireto": 2e-3, "predicativo": 5e-3, "regencias": [{ "prep": "a", "p": 0.24 }] }, "levar": { "n": 3719, "frame": "bitransitivo", "transitivo": 0.198, "indireto": 4e-3, "predicativo": 2e-3, "regencias": [{ "prep": "a", "p": 0.146 }] }, "ocorrer": { "n": 3514, "frame": "intransitivo", "transitivo": 7e-3, "indireto": 0, "predicativo": 0, "regencias": [] }, "receber": { "n": 3451, "frame": "transitivo direto", "transitivo": 0.269, "indireto": 2e-3, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.076 }] }, "mostrar": { "n": 3298, "frame": "transitivo direto", "transitivo": 0.198, "indireto": 7e-3, "predicativo": 0.018, "regencias": [{ "prep": "em", "p": 0.073 }] }, "encontrar": { "n": 3243, "frame": "transitivo indireto", "transitivo": 0.123, "indireto": 0, "predicativo": 0.012, "regencias": [{ "prep": "em", "p": 0.175 }] }, "entrar": { "n": 3185, "frame": "transitivo indireto", "transitivo": 0.037, "indireto": 0, "predicativo": 3e-3, "regencias": [{ "prep": "em", "p": 0.364 }] }, "deixar": { "n": 3138, "frame": "transitivo direto", "transitivo": 0.209, "indireto": 3e-3, "predicativo": 0.043, "regencias": [{ "prep": "a", "p": 0.074 }] }, "saber": { "n": 3056, "frame": "intransitivo", "transitivo": 0.094, "indireto": 0, "predicativo": 1e-3, "regencias": [{ "prep": "de", "p": 0.074 }] }, "usar": { "n": 2842, "frame": "transitivo direto", "transitivo": 0.151, "indireto": 0, "predicativo": 0.012, "regencias": [{ "prep": "em", "p": 0.082 }] }, "querer": { "n": 2828, "frame": "intransitivo", "transitivo": 0.081, "indireto": 0, "predicativo": 5e-3, "regencias": [] }, "falar": { "n": 2786, "frame": "transitivo indireto", "transitivo": 0.063, "indireto": 7e-3, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.163 }, { "prep": "em", "p": 0.083 }, { "prep": "a", "p": 0.079 }] }, "vir": { "n": 2784, "frame": "transitivo indireto", "transitivo": 0.058, "indireto": 0, "predicativo": 4e-3, "regencias": [{ "prep": "de", "p": 0.081 }, { "prep": "a", "p": 0.075 }] }, "observar": { "n": 2756, "frame": "transitivo indireto", "transitivo": 0.071, "indireto": 0, "predicativo": 3e-3, "regencias": [{ "prep": "em", "p": 0.153 }] }, "conseguir": { "n": 2729, "frame": "intransitivo", "transitivo": 0.067, "indireto": 0, "predicativo": 4e-3, "regencias": [] }, "obter": { "n": 2701, "frame": "transitivo direto", "transitivo": 0.103, "indireto": 0, "predicativo": 1e-3, "regencias": [{ "prep": "em", "p": 0.064 }] }, "sair": { "n": 2538, "frame": "transitivo indireto", "transitivo": 0.043, "indireto": 0, "predicativo": 8e-3, "regencias": [{ "prep": "de", "p": 0.248 }] }, "tornar": { "n": 2496, "frame": "ligacao", "transitivo": 0.086, "indireto": 0, "predicativo": 0.282, "regencias": [] }, "afirmar": { "n": 2464, "frame": "intransitivo", "transitivo": 0.01, "indireto": 3e-3, "predicativo": 2e-3, "regencias": [] }, "perder": { "n": 2423, "frame": "transitivo direto", "transitivo": 0.267, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.088 }, { "prep": "em", "p": 0.072 }] }, "começar": { "n": 2373, "frame": "intransitivo", "transitivo": 0.072, "indireto": 0, "predicativo": 5e-3, "regencias": [{ "prep": "em", "p": 0.092 }] }, "considerar": { "n": 2354, "frame": "transitivo direto", "transitivo": 0.106, "indireto": 0, "predicativo": 0.118, "regencias": [] }, "for": { "n": 2283, "frame": "bitransitivo", "transitivo": 0.282, "indireto": 0, "predicativo": 9e-3, "regencias": [{ "prep": "a", "p": 0.261 }] }, "voltar": { "n": 2267, "frame": "transitivo indireto", "transitivo": 0.052, "indireto": 0, "predicativo": 6e-3, "regencias": [{ "prep": "a", "p": 0.152 }, { "prep": "para", "p": 0.111 }] }, "representar": { "n": 2212, "frame": "transitivo direto", "transitivo": 0.202, "indireto": 0, "predicativo": 2e-3, "regencias": [{ "prep": "em", "p": 0.107 }, { "prep": "por", "p": 0.064 }] }, "manter": { "n": 2193, "frame": "transitivo direto", "transitivo": 0.201, "indireto": 0, "predicativo": 0.025, "regencias": [] }, "conhecer": { "n": 2056, "frame": "transitivo direto", "transitivo": 0.215, "indireto": 0, "predicativo": 0.045, "regencias": [{ "prep": "a", "p": 0.087 }] }, "parecer": { "n": 2054, "frame": "ligacao", "transitivo": 0.07, "indireto": 5e-3, "predicativo": 0.368, "regencias": [] }, "possuir": { "n": 2054, "frame": "transitivo direto", "transitivo": 0.33, "indireto": 0, "predicativo": 2e-3, "regencias": [] }, "pedir": { "n": 2022, "frame": "bitransitivo", "transitivo": 0.227, "indireto": 0.02, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.179 }] }, "achar": { "n": 1994, "frame": "transitivo direto", "transitivo": 0.193, "indireto": 0, "predicativo": 0.036, "regencias": [{ "prep": "em", "p": 0.1 }, { "prep": "a", "p": 0.072 }] }, "abrir": { "n": 1992, "frame": "bitransitivo", "transitivo": 0.289, "indireto": 5e-3, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.16 }] }, "produzir": { "n": 1975, "frame": "transitivo direto", "transitivo": 0.145, "indireto": 0, "predicativo": 2e-3, "regencias": [{ "prep": "em", "p": 0.079 }] }, "cair": { "n": 1945, "frame": "transitivo indireto", "transitivo": 0.064, "indireto": 2e-3, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.195 }, { "prep": "de", "p": 0.062 }] }, "acontecer": { "n": 1926, "frame": "intransitivo", "transitivo": 0.012, "indireto": 0, "predicativo": 2e-3, "regencias": [] }, "contar": { "n": 1920, "frame": "bitransitivo", "transitivo": 0.145, "indireto": 8e-3, "predicativo": 0, "regencias": [{ "prep": "com", "p": 0.12 }, { "prep": "a", "p": 0.09 }] }, "aumentar": { "n": 1914, "frame": "transitivo direto", "transitivo": 0.192, "indireto": 0, "predicativo": 0, "regencias": [] }, "chamar": { "n": 1867, "frame": "bitransitivo", "transitivo": 0.181, "indireto": 9e-3, "predicativo": 0.061, "regencias": [{ "prep": "de", "p": 0.086 }, { "prep": "a", "p": 0.083 }] }, "precisar": { "n": 1866, "frame": "transitivo indireto", "transitivo": 0.024, "indireto": 0, "predicativo": 0.011, "regencias": [{ "prep": "de", "p": 0.089 }] }, "colocar": { "n": 1821, "frame": "transitivo direto", "transitivo": 0.175, "indireto": 2e-3, "predicativo": 2e-3, "regencias": [{ "prep": "em", "p": 0.176 }] }, "ganhar": { "n": 1814, "frame": "transitivo direto", "transitivo": 0.234, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.095 }] }, "fechar": { "n": 1774, "frame": "bitransitivo", "transitivo": 0.208, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.16 }, { "prep": "em", "p": 0.069 }, { "prep": "com", "p": 0.063 }] }, "formar": { "n": 1727, "frame": "transitivo direto", "transitivo": 0.17, "indireto": 0, "predicativo": 7e-3, "regencias": [{ "prep": "por", "p": 0.107 }, { "prep": "em", "p": 0.063 }] }, "trazer": { "n": 1712, "frame": "bitransitivo", "transitivo": 0.311, "indireto": 0.011, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.147 }] }, "indicar": { "n": 1693, "frame": "transitivo direto", "transitivo": 0.174, "indireto": 7e-3, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.105 }] }, "esperar": { "n": 1678, "frame": "transitivo direto", "transitivo": 0.139, "indireto": 4e-3, "predicativo": 6e-3, "regencias": [] }, "seguir": { "n": 1673, "frame": "transitivo direto", "transitivo": 0.141, "indireto": 0, "predicativo": 5e-3, "regencias": [{ "prep": "em", "p": 0.063 }] }, "continuar": { "n": 1670, "frame": "intransitivo", "transitivo": 0.083, "indireto": 0, "predicativo": 0.083, "regencias": [{ "prep": "a", "p": 0.062 }] }, "comprar": { "n": 1666, "frame": "transitivo direto", "transitivo": 0.207, "indireto": 0, "predicativo": 0, "regencias": [] }, "tomar": { "n": 1666, "frame": "transitivo direto", "transitivo": 0.284, "indireto": 0, "predicativo": 2e-3, "regencias": [{ "prep": "a", "p": 0.067 }] }, "tratar": { "n": 1656, "frame": "transitivo indireto", "transitivo": 0.092, "indireto": 0, "predicativo": 4e-3, "regencias": [{ "prep": "de", "p": 0.244 }] }, "trabalhar": { "n": 1655, "frame": "transitivo indireto", "transitivo": 0.023, "indireto": 2e-3, "predicativo": 2e-3, "regencias": [{ "prep": "em", "p": 0.126 }, { "prep": "com", "p": 0.081 }] }, "subir": { "n": 1580, "frame": "intransitivo", "transitivo": 0.05, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.106 }] }, "tentar": { "n": 1579, "frame": "intransitivo", "transitivo": 0.039, "indireto": 0, "predicativo": 6e-3, "regencias": [] }, "permitir": { "n": 1576, "frame": "bitransitivo", "transitivo": 0.158, "indireto": 0.015, "predicativo": 0, "regencias": [] }, "partir": { "n": 1550, "frame": "transitivo indireto", "transitivo": 0.026, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.226 }] }, "ouvir": { "n": 1530, "frame": "bitransitivo", "transitivo": 0.286, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.173 }] }, "atingir": { "n": 1521, "frame": "transitivo direto", "transitivo": 0.237, "indireto": 0, "predicativo": 0, "regencias": [] }, "criar": { "n": 1515, "frame": "transitivo direto", "transitivo": 0.232, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.074 }] }, "acabar": { "n": 1504, "frame": "intransitivo", "transitivo": 0.08, "indireto": 0, "predicativo": 0.01, "regencias": [{ "prep": "a", "p": 0.087 }] }, "explicar": { "n": 1500, "frame": "transitivo direto", "transitivo": 0.147, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.087 }] }, "descrever": { "n": 1434, "frame": "transitivo indireto", "transitivo": 0.093, "indireto": 0, "predicativo": 0.013, "regencias": [{ "prep": "em", "p": 0.138 }] }, "existir": { "n": 1420, "frame": "intransitivo", "transitivo": 0.099, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.092 }] }, "pagar": { "n": 1416, "frame": "transitivo direto", "transitivo": 0.206, "indireto": 4e-3, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.071 }] }, "reduzir": { "n": 1370, "frame": "transitivo direto", "transitivo": 0.228, "indireto": 7e-3, "predicativo": 0, "regencias": [] }, "sofrer": { "n": 1338, "frame": "transitivo direto", "transitivo": 0.218, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.072 }] }, "analisar": { "n": 1334, "frame": "intransitivo", "transitivo": 0.097, "indireto": 0, "predicativo": 0, "regencias": [] }, "lançar": { "n": 1316, "frame": "transitivo direto", "transitivo": 0.174, "indireto": 2e-3, "predicativo": 3e-3, "regencias": [{ "prep": "em", "p": 0.183 }, { "prep": "a", "p": 0.07 }] }, "marcar": { "n": 1312, "frame": "transitivo direto", "transitivo": 0.155, "indireto": 0, "predicativo": 3e-3, "regencias": [{ "prep": "por", "p": 0.083 }, { "prep": "em", "p": 0.073 }] }, "mudar": { "n": 1282, "frame": "transitivo direto", "transitivo": 0.146, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.144 }] }, "romper": { "n": 1263, "frame": "transitivo direto", "transitivo": 0.13, "indireto": 0, "predicativo": 0, "regencias": [] }, "associar": { "n": 1244, "frame": "transitivo indireto", "transitivo": 0.036, "indireto": 0, "predicativo": 3e-3, "regencias": [{ "prep": "a", "p": 0.297 }] }, "desenvolver": { "n": 1242, "frame": "transitivo direto", "transitivo": 0.134, "indireto": 0, "predicativo": 5e-3, "regencias": [{ "prep": "em", "p": 0.098 }] }, "participar": { "n": 1238, "frame": "transitivo indireto", "transitivo": 0.058, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.207 }, { "prep": "em", "p": 0.061 }] }, "aplicar": { "n": 1236, "frame": "intransitivo", "transitivo": 0.077, "indireto": 6e-3, "predicativo": 5e-3, "regencias": [{ "prep": "em", "p": 0.114 }, { "prep": "a", "p": 0.07 }] }, "anunciar": { "n": 1232, "frame": "transitivo direto", "transitivo": 0.2, "indireto": 0, "predicativo": 2e-3, "regencias": [] }, "registrar": { "n": 1222, "frame": "transitivo direto", "transitivo": 0.152, "indireto": 0, "predicativo": 3e-3, "regencias": [] }, "jogar": { "n": 1214, "frame": "transitivo direto", "transitivo": 0.124, "indireto": 0, "predicativo": 3e-3, "regencias": [{ "prep": "em", "p": 0.106 }] }, "tirar": { "n": 1199, "frame": "bitransitivo", "transitivo": 0.384, "indireto": 8e-3, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.133 }, { "prep": "a", "p": 0.104 }] }, "definir": { "n": 1190, "frame": "transitivo direto", "transitivo": 0.138, "indireto": 0, "predicativo": 0.045, "regencias": [] }, "informar": { "n": 1189, "frame": "intransitivo", "transitivo": 0.034, "indireto": 0.017, "predicativo": 0, "regencias": [] }, "morrer": { "n": 1188, "frame": "transitivo indireto", "transitivo": 0.051, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.098 }, { "prep": "a", "p": 0.062 }] }, "aparecer": { "n": 1169, "frame": "transitivo indireto", "transitivo": 0.103, "indireto": 0, "predicativo": 0.015, "regencias": [{ "prep": "em", "p": 0.2 }] }, "escrever": { "n": 1164, "frame": "transitivo direto", "transitivo": 0.241, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.104 }, { "prep": "a", "p": 0.094 }] }, "preparar": { "n": 1159, "frame": "transitivo direto", "transitivo": 0.141, "indireto": 0, "predicativo": 3e-3, "regencias": [{ "prep": "com", "p": 0.119 }] }, "gerar": { "n": 1154, "frame": "transitivo direto", "transitivo": 0.206, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.087 }] }, "ajudar": { "n": 1153, "frame": "transitivo direto", "transitivo": 0.159, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.072 }] }, "olhar": { "n": 1149, "frame": "transitivo indireto", "transitivo": 0.091, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "para", "p": 0.292 }, { "prep": "de", "p": 0.101 }] }, "conter": { "n": 1140, "frame": "transitivo direto", "transitivo": 0.277, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.112 }] }, "ler": { "n": 1139, "frame": "bitransitivo", "transitivo": 0.291, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.148 }, { "prep": "em", "p": 0.126 }] }, "viver": { "n": 1136, "frame": "transitivo direto", "transitivo": 0.123, "indireto": 0, "predicativo": 4e-3, "regencias": [{ "prep": "de", "p": 0.072 }] }, "publicar": { "n": 1117, "frame": "transitivo indireto", "transitivo": 0.126, "indireto": 0, "predicativo": 4e-3, "regencias": [{ "prep": "em", "p": 0.257 }] }, "vencer": { "n": 1113, "frame": "transitivo direto", "transitivo": 0.199, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.106 }, { "prep": "por", "p": 0.064 }] }, "responder": { "n": 1107, "frame": "bitransitivo", "transitivo": 0.165, "indireto": 6e-3, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.171 }, { "prep": "com", "p": 0.077 }] }, "acompanhar": { "n": 1095, "frame": "transitivo direto", "transitivo": 0.253, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.064 }] }, "pensar": { "n": 1092, "frame": "transitivo indireto", "transitivo": 0.071, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.198 }] }, "buscar": { "n": 1089, "frame": "transitivo direto", "transitivo": 0.254, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.062 }] }, "vender": { "n": 1080, "frame": "transitivo direto", "transitivo": 0.152, "indireto": 0, "predicativo": 0, "regencias": [] }, "incluir": { "n": 1064, "frame": "transitivo direto", "transitivo": 0.333, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.077 }] }, "andar": { "n": 1037, "frame": "ligacao", "transitivo": 0.036, "indireto": 0, "predicativo": 0.24, "regencias": [{ "prep": "de", "p": 0.086 }, { "prep": "em", "p": 0.075 }, { "prep": "a", "p": 0.064 }] }, "bater": { "n": 1028, "frame": "transitivo indireto", "transitivo": 0.155, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.2 }] }, "compor": { "n": 1028, "frame": "transitivo direto", "transitivo": 0.157, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.132 }, { "prep": "de", "p": 0.071 }] }, "divulgar": { "n": 1027, "frame": "transitivo direto", "transitivo": 0.115, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.072 }] }, "estudar": { "n": 1020, "frame": "transitivo direto", "transitivo": 0.141, "indireto": 0, "predicativo": 4e-3, "regencias": [{ "prep": "em", "p": 0.075 }] }, "servir": { "n": 1010, "frame": "transitivo indireto", "transitivo": 0.068, "indireto": 8e-3, "predicativo": 0.014, "regencias": [{ "prep": "de", "p": 0.202 }, { "prep": "a", "p": 0.087 }] }, "causar": { "n": 1001, "frame": "bitransitivo", "transitivo": 0.227, "indireto": 0.01, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.088 }] }, "conferir": { "n": 1e3, "frame": "bitransitivo", "transitivo": 0.434, "indireto": 0.018, "predicativo": 0, "regencias": [] }, "sugerir": { "n": 996, "frame": "transitivo direto", "transitivo": 0.155, "indireto": 0, "predicativo": 4e-3, "regencias": [] }, "lembrar": { "n": 994, "frame": "bitransitivo", "transitivo": 0.144, "indireto": 0.01, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.165 }, { "prep": "a", "p": 0.09 }] }, "oferecer": { "n": 979, "frame": "bitransitivo", "transitivo": 0.248, "indireto": 0.037, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.077 }] }, "procurar": { "n": 975, "frame": "transitivo direto", "transitivo": 0.203, "indireto": 0, "predicativo": 6e-3, "regencias": [] }, "resultar": { "n": 969, "frame": "transitivo indireto", "transitivo": 0.025, "indireto": 0, "predicativo": 4e-3, "regencias": [{ "prep": "em", "p": 0.161 }, { "prep": "de", "p": 0.072 }] }, "entender": { "n": 968, "frame": "transitivo direto", "transitivo": 0.163, "indireto": 0, "predicativo": 4e-3, "regencias": [] }, "escolher": { "n": 967, "frame": "transitivo direto", "transitivo": 0.172, "indireto": 0, "predicativo": 8e-3, "regencias": [] }, "constituir": { "n": 966, "frame": "transitivo direto", "transitivo": 0.138, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.126 }] }, "sentir": { "n": 962, "frame": "bitransitivo", "transitivo": 0.247, "indireto": 0, "predicativo": 0.04, "regencias": [{ "prep": "a", "p": 0.105 }] }, "evitar": { "n": 959, "frame": "transitivo direto", "transitivo": 0.251, "indireto": 0, "predicativo": 4e-3, "regencias": [] }, "determinar": { "n": 944, "frame": "transitivo direto", "transitivo": 0.149, "indireto": 0, "predicativo": 4e-3, "regencias": [] }, "enfrentar": { "n": 943, "frame": "transitivo direto", "transitivo": 0.258, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.128 }] }, "garantir": { "n": 923, "frame": "bitransitivo", "transitivo": 0.217, "indireto": 0.017, "predicativo": 0, "regencias": [] }, "ligar": { "n": 921, "frame": "transitivo indireto", "transitivo": 0.113, "indireto": 0.013, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.161 }] }, "levantar": { "n": 918, "frame": "bitransitivo", "transitivo": 0.331, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.158 }] }, "aceitar": { "n": 902, "frame": "bitransitivo", "transitivo": 0.229, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.155 }] }, "identificar": { "n": 897, "frame": "transitivo direto", "transitivo": 0.148, "indireto": 0, "predicativo": 7e-3, "regencias": [{ "prep": "em", "p": 0.089 }] }, "iniciar": { "n": 891, "frame": "transitivo direto", "transitivo": 0.177, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.131 }] }, "separar": { "n": 881, "frame": "transitivo direto", "transitivo": 0.16, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.101 }, { "prep": "em", "p": 0.077 }] }, "depender": { "n": 870, "frame": "transitivo indireto", "transitivo": 0.041, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.305 }] }, "atuar": { "n": 863, "frame": "transitivo indireto", "transitivo": 0.021, "indireto": 0, "predicativo": 0.028, "regencias": [{ "prep": "em", "p": 0.168 }] }, "assumir": { "n": 858, "frame": "transitivo direto", "transitivo": 0.244, "indireto": 0, "predicativo": 0, "regencias": [] }, "crescer": { "n": 858, "frame": "intransitivo", "transitivo": 0.048, "indireto": 0, "predicativo": 0, "regencias": [] }, "confirmar": { "n": 855, "frame": "transitivo direto", "transitivo": 0.161, "indireto": 5e-3, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.071 }] }, "decidir": { "n": 845, "frame": "intransitivo", "transitivo": 0.057, "indireto": 0, "predicativo": 0.013, "regencias": [] }, "interpretar": { "n": 845, "frame": "intransitivo", "transitivo": 0.084, "indireto": 0, "predicativo": 0.08, "regencias": [{ "prep": "em", "p": 0.088 }] }, "localizar": { "n": 844, "frame": "intransitivo", "transitivo": 0.012, "indireto": 0, "predicativo": 9e-3, "regencias": [] }, "construir": { "n": 841, "frame": "transitivo direto", "transitivo": 0.176, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.101 }] }, "prever": { "n": 835, "frame": "transitivo direto", "transitivo": 0.18, "indireto": 0, "predicativo": 0, "regencias": [] }, "dividir": { "n": 832, "frame": "transitivo indireto", "transitivo": 0.135, "indireto": 0, "predicativo": 5e-3, "regencias": [{ "prep": "em", "p": 0.183 }] }, "enviar": { "n": 825, "frame": "bitransitivo", "transitivo": 0.13, "indireto": 0.022, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.105 }] }, "acreditar": { "n": 820, "frame": "transitivo indireto", "transitivo": 0.035, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.14 }] }, "caracterizar": { "n": 820, "frame": "transitivo indireto", "transitivo": 0.1, "indireto": 0, "predicativo": 0.015, "regencias": [{ "prep": "por", "p": 0.167 }] }, "cumprir": { "n": 817, "frame": "transitivo direto", "transitivo": 0.214, "indireto": 0, "predicativo": 0, "regencias": [] }, "defender": { "n": 813, "frame": "transitivo direto", "transitivo": 0.273, "indireto": 0, "predicativo": 0, "regencias": [] }, "correr": { "n": 811, "frame": "bitransitivo", "transitivo": 0.182, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.136 }, { "prep": "em", "p": 0.078 }, { "prep": "de", "p": 0.062 }] }, "corresponder": { "n": 808, "frame": "transitivo indireto", "transitivo": 0.036, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.313 }] }, "descobrir": { "n": 800, "frame": "transitivo direto", "transitivo": 0.193, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.101 }, { "prep": "a", "p": 0.061 }] }, "envolver": { "n": 797, "frame": "transitivo direto", "transitivo": 0.28, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.13 }] }, "permanecer": { "n": 795, "frame": "intransitivo", "transitivo": 0.021, "indireto": 0, "predicativo": 0.093, "regencias": [] }, "comparar": { "n": 776, "frame": "bitransitivo", "transitivo": 0.165, "indireto": 0.013, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.146 }, { "prep": "com", "p": 0.086 }] }, "propor": { "n": 771, "frame": "transitivo direto", "transitivo": 0.134, "indireto": 5e-3, "predicativo": 5e-3, "regencias": [{ "prep": "por", "p": 0.086 }, { "prep": "em", "p": 0.07 }] }, "revelar": { "n": 769, "frame": "transitivo direto", "transitivo": 0.176, "indireto": 0, "predicativo": 0.018, "regencias": [{ "prep": "em", "p": 0.065 }] }, "terminar": { "n": 769, "frame": "transitivo indireto", "transitivo": 0.103, "indireto": 0, "predicativo": 5e-3, "regencias": [{ "prep": "em", "p": 0.174 }, { "prep": "com", "p": 0.061 }] }, "parar": { "n": 768, "frame": "transitivo direto", "transitivo": 0.105, "indireto": 0, "predicativo": 0, "regencias": [] }, "apontar": { "n": 764, "frame": "transitivo direto", "transitivo": 0.123, "indireto": 0, "predicativo": 0.024, "regencias": [{ "prep": "para", "p": 0.073 }, { "prep": "em", "p": 0.071 }] }, "gostar": { "n": 764, "frame": "transitivo indireto", "transitivo": 0.05, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.255 }] }, "reunir": { "n": 760, "frame": "transitivo direto", "transitivo": 0.208, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.147 }] }, "disputar": { "n": 758, "frame": "transitivo direto", "transitivo": 0.202, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.124 }] }, "alcançar": { "n": 755, "frame": "transitivo direto", "transitivo": 0.207, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.085 }] }, "ocupar": { "n": 755, "frame": "transitivo direto", "transitivo": 0.226, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.069 }] }, "aprovar": { "n": 750, "frame": "transitivo direto", "transitivo": 0.184, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.087 }, { "prep": "por", "p": 0.073 }, { "prep": "a", "p": 0.06 }] }, "demonstrar": { "n": 749, "frame": "transitivo direto", "transitivo": 0.17, "indireto": 4e-3, "predicativo": 0.021, "regencias": [] }, "pegar": { "n": 743, "frame": "transitivo direto", "transitivo": 0.168, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.198 }, { "prep": "de", "p": 0.124 }] }, "destacar": { "n": 742, "frame": "transitivo direto", "transitivo": 0.124, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.069 }] }, "concluir": { "n": 740, "frame": "transitivo direto", "transitivo": 0.134, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.062 }] }, "atender": { "n": 739, "frame": "bitransitivo", "transitivo": 0.115, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.112 }] }, "perguntar": { "n": 733, "frame": "bitransitivo", "transitivo": 0.192, "indireto": 0.05, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.21 }] }, "afetar": { "n": 732, "frame": "transitivo direto", "transitivo": 0.198, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.06 }] }, "entregar": { "n": 732, "frame": "bitransitivo", "transitivo": 0.19, "indireto": 0.044, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.152 }] }, "perceber": { "n": 726, "frame": "intransitivo", "transitivo": 0.098, "indireto": 0, "predicativo": 0, "regencias": [] }, "estender": { "n": 725, "frame": "transitivo indireto", "transitivo": 0.124, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.29 }] }, "avaliar": { "n": 723, "frame": "transitivo direto", "transitivo": 0.17, "indireto": 0, "predicativo": 0, "regencias": [] }, "variar": { "n": 720, "frame": "transitivo indireto", "transitivo": 0.042, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.128 }, { "prep": "em", "p": 0.063 }] }, "relacionar": { "n": 696, "frame": "transitivo indireto", "transitivo": 0.063, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.178 }, { "prep": "com", "p": 0.088 }] }, "verificar": { "n": 693, "frame": "transitivo direto", "transitivo": 0.1, "indireto": 0, "predicativo": 0, "regencias": [] }, "votar": { "n": 693, "frame": "transitivo indireto", "transitivo": 0.059, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.153 }] }, "adicionar": { "n": 691, "frame": "intransitivo", "transitivo": 0.052, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.096 }, { "prep": "a", "p": 0.069 }] }, "diminuir": { "n": 683, "frame": "transitivo direto", "transitivo": 0.224, "indireto": 0, "predicativo": 0, "regencias": [] }, "adotar": { "n": 668, "frame": "transitivo direto", "transitivo": 0.162, "indireto": 0, "predicativo": 0.021, "regencias": [{ "prep": "em", "p": 0.064 }] }, "discutir": { "n": 664, "frame": "transitivo direto", "transitivo": 0.205, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.065 }] }, "resolver": { "n": 661, "frame": "transitivo direto", "transitivo": 0.138, "indireto": 0, "predicativo": 0, "regencias": [] }, "promover": { "n": 660, "frame": "transitivo direto", "transitivo": 0.235, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.073 }] }, "valer": { "n": 656, "frame": "bitransitivo", "transitivo": 0.143, "indireto": 9e-3, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.067 }] }, "conquistar": { "n": 655, "frame": "transitivo direto", "transitivo": 0.238, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.131 }] }, "virar": { "n": 651, "frame": "transitivo direto", "transitivo": 0.161, "indireto": 0, "predicativo": 0.124, "regencias": [] }, "basear": { "n": 649, "frame": "transitivo indireto", "transitivo": 0.04, "indireto": 5e-3, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.324 }] }, "investir": { "n": 646, "frame": "intransitivo", "transitivo": 0.076, "indireto": 0.012, "predicativo": 0, "regencias": [] }, "prender": { "n": 639, "frame": "transitivo direto", "transitivo": 0.167, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.114 }, { "prep": "a", "p": 0.066 }] }, "declarar": { "n": 638, "frame": "intransitivo", "transitivo": 0.089, "indireto": 0.013, "predicativo": 0.05, "regencias": [{ "prep": "em", "p": 0.071 }, { "prep": "a", "p": 0.063 }] }, "retirar": { "n": 635, "frame": "transitivo direto", "transitivo": 0.135, "indireto": 6e-3, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.082 }] }, "matar": { "n": 629, "frame": "transitivo direto", "transitivo": 0.261, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.078 }] }, "reconhecer": { "n": 629, "frame": "transitivo direto", "transitivo": 0.124, "indireto": 0, "predicativo": 0.01, "regencias": [{ "prep": "em", "p": 0.072 }, { "prep": "a", "p": 0.068 }] }, "estabelecer": { "n": 622, "frame": "transitivo direto", "transitivo": 0.19, "indireto": 0, "predicativo": 0, "regencias": [] }, "fornecer": { "n": 621, "frame": "bitransitivo", "transitivo": 0.233, "indireto": 0.024, "predicativo": 5e-3, "regencias": [{ "prep": "por", "p": 0.071 }] }, "surgir": { "n": 619, "frame": "intransitivo", "transitivo": 0.044, "indireto": 0, "predicativo": 0.023, "regencias": [] }, "referir": { "n": 616, "frame": "transitivo indireto", "transitivo": 0.083, "indireto": 0, "predicativo": 6e-3, "regencias": [{ "prep": "a", "p": 0.278 }] }, "substituir": { "n": 616, "frame": "transitivo direto", "transitivo": 0.187, "indireto": 6e-3, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.123 }, { "prep": "em", "p": 0.068 }] }, "nascer": { "n": 604, "frame": "transitivo indireto", "transitivo": 0.068, "indireto": 0, "predicativo": 7e-3, "regencias": [{ "prep": "em", "p": 0.227 }, { "prep": "de", "p": 0.084 }] }, "conversar": { "n": 603, "frame": "transitivo indireto", "transitivo": 0.066, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "com", "p": 0.189 }, { "prep": "de", "p": 0.071 }] }, "injetar": { "n": 603, "frame": "transitivo indireto", "transitivo": 0.017, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.163 }] }, "repetir": { "n": 602, "frame": "bitransitivo", "transitivo": 0.248, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.203 }] }, "mandar": { "n": 601, "frame": "bitransitivo", "transitivo": 0.255, "indireto": 0.01, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.103 }, { "prep": "para", "p": 0.063 }] }, "por": { "n": 601, "frame": "bitransitivo", "transitivo": 0.314, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.251 }, { "prep": "em", "p": 0.236 }, { "prep": "de", "p": 0.08 }] }, "calcular": { "n": 598, "frame": "transitivo direto", "transitivo": 0.119, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.065 }] }, "citar": { "n": 596, "frame": "transitivo direto", "transitivo": 0.24, "indireto": 0, "predicativo": 0.017, "regencias": [{ "prep": "em", "p": 0.069 }] }, "pretender": { "n": 591, "frame": "intransitivo", "transitivo": 0.037, "indireto": 0, "predicativo": 0, "regencias": [] }, "acusar": { "n": 590, "frame": "transitivo direto", "transitivo": 0.151, "indireto": 7e-3, "predicativo": 5e-3, "regencias": [{ "prep": "de", "p": 0.081 }] }, "estimar": { "n": 588, "frame": "intransitivo", "transitivo": 0.077, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.088 }] }, "impedir": { "n": 587, "frame": "transitivo direto", "transitivo": 0.232, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.066 }] }, "tender": { "n": 587, "frame": "intransitivo", "transitivo": 0, "indireto": 0, "predicativo": 0.043, "regencias": [] }, "faltar": { "n": 586, "frame": "bitransitivo", "transitivo": 0.128, "indireto": 0.017, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.109 }] }, "funcionar": { "n": 584, "frame": "intransitivo", "transitivo": 7e-3, "indireto": 0, "predicativo": 0.017, "regencias": [] }, "retornar": { "n": 584, "frame": "transitivo indireto", "transitivo": 7e-3, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.151 }] }, "provocar": { "n": 581, "frame": "transitivo direto", "transitivo": 0.234, "indireto": 7e-3, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.072 }] }, "recuperar": { "n": 578, "frame": "transitivo direto", "transitivo": 0.163, "indireto": 0, "predicativo": 0, "regencias": [] }, "aproveitar": { "n": 571, "frame": "bitransitivo", "transitivo": 0.233, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.133 }] }, "encaminhar": { "n": 568, "frame": "transitivo indireto", "transitivo": 0.067, "indireto": 0.028, "predicativo": 0, "regencias": [{ "prep": "para", "p": 0.136 }, { "prep": "a", "p": 0.118 }] }, "submeter": { "n": 566, "frame": "transitivo indireto", "transitivo": 0.069, "indireto": 0, "predicativo": 7e-3, "regencias": [{ "prep": "a", "p": 0.189 }] }, "tocar": { "n": 560, "frame": "transitivo direto", "transitivo": 0.179, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.152 }, { "prep": "a", "p": 0.061 }] }, "trocar": { "n": 559, "frame": "bitransitivo", "transitivo": 0.247, "indireto": 0.021, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.081 }, { "prep": "de", "p": 0.073 }] }, "dirigir": { "n": 535, "frame": "bitransitivo", "transitivo": 0.163, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.181 }, { "prep": "para", "p": 0.067 }, { "prep": "por", "p": 0.065 }] }, "atribuir": { "n": 534, "frame": "transitivo indireto", "transitivo": 0.172, "indireto": 0.049, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.266 }] }, "invadir": { "n": 527, "frame": "transitivo direto", "transitivo": 0.184, "indireto": 0, "predicativo": 0, "regencias": [] }, "transportar": { "n": 526, "frame": "transitivo direto", "transitivo": 0.127, "indireto": 0, "predicativo": 0, "regencias": [] }, "classificar": { "n": 525, "frame": "transitivo direto", "transitivo": 0.112, "indireto": 0, "predicativo": 0.061, "regencias": [{ "prep": "em", "p": 0.086 }] }, "melhorar": { "n": 525, "frame": "transitivo direto", "transitivo": 0.192, "indireto": 0, "predicativo": 0, "regencias": [] }, "medir": { "n": 522, "frame": "transitivo direto", "transitivo": 0.136, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.086 }] }, "assinar": { "n": 519, "frame": "transitivo direto", "transitivo": 0.185, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.094 }] }, "cortar": { "n": 519, "frame": "transitivo direto", "transitivo": 0.264, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.069 }, { "prep": "em", "p": 0.06 }] }, "testar": { "n": 519, "frame": "transitivo direto", "transitivo": 0.15, "indireto": 0, "predicativo": 8e-3, "regencias": [{ "prep": "em", "p": 0.108 }] }, "exigir": { "n": 518, "frame": "bitransitivo", "transitivo": 0.232, "indireto": 8e-3, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.06 }, { "prep": "a", "p": 0.06 }] }, "transformar": { "n": 513, "frame": "transitivo indireto", "transitivo": 0.183, "indireto": 0.023, "predicativo": 8e-3, "regencias": [{ "prep": "em", "p": 0.244 }] }, "completar": { "n": 512, "frame": "transitivo direto", "transitivo": 0.25, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.082 }] }, "controlar": { "n": 512, "frame": "transitivo direto", "transitivo": 0.141, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "por", "p": 0.121 }] }, "encerrar": { "n": 511, "frame": "transitivo direto", "transitivo": 0.186, "indireto": 0, "predicativo": 0, "regencias": [] }, "investigar": { "n": 498, "frame": "transitivo direto", "transitivo": 0.171, "indireto": 0, "predicativo": 0, "regencias": [] }, "interromper": { "n": 496, "frame": "bitransitivo", "transitivo": 0.194, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.141 }] }, "operar": { "n": 486, "frame": "transitivo indireto", "transitivo": 0.07, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.165 }] }, "superar": { "n": 486, "frame": "transitivo direto", "transitivo": 0.237, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.082 }] }, "distribuir": { "n": 483, "frame": "bitransitivo", "transitivo": 0.159, "indireto": 0.017, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.128 }] }, "negociar": { "n": 483, "frame": "transitivo direto", "transitivo": 0.137, "indireto": 0, "predicativo": 0, "regencias": [] }, "negar": { "n": 482, "frame": "transitivo direto", "transitivo": 0.193, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.098 }] }, "contribuir": { "n": 479, "frame": "transitivo indireto", "transitivo": 0.042, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "para", "p": 0.182 }] }, "apoiar": { "n": 475, "frame": "transitivo direto", "transitivo": 0.255, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.069 }] }, "significar": { "n": 473, "frame": "transitivo direto", "transitivo": 0.19, "indireto": 0, "predicativo": 8e-3, "regencias": [] }, "liberar": { "n": 462, "frame": "transitivo direto", "transitivo": 0.141, "indireto": 0, "predicativo": 0, "regencias": [] }, "limitar": { "n": 460, "frame": "bitransitivo", "transitivo": 0.117, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.12 }, { "prep": "por", "p": 0.1 }] }, "alterar": { "n": 459, "frame": "transitivo direto", "transitivo": 0.231, "indireto": 0, "predicativo": 0, "regencias": [] }, "atravessar": { "n": 459, "frame": "bitransitivo", "transitivo": 0.307, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.163 }] }, "condenar": { "n": 459, "frame": "transitivo direto", "transitivo": 0.126, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.092 }, { "prep": "por", "p": 0.078 }] }, "fugir": { "n": 459, "frame": "transitivo indireto", "transitivo": 0.052, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "de", "p": 0.166 }, { "prep": "a", "p": 0.157 }] }, "viajar": { "n": 459, "frame": "intransitivo", "transitivo": 7e-3, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.089 }, { "prep": "para", "p": 0.081 }] }, "visar": { "n": 458, "frame": "transitivo direto", "transitivo": 0.114, "indireto": 0, "predicativo": 0, "regencias": [] }, "aproximar": { "n": 454, "frame": "transitivo indireto", "transitivo": 0.139, "indireto": 0, "predicativo": 0.011, "regencias": [{ "prep": "de", "p": 0.198 }] }, "elevar": { "n": 454, "frame": "transitivo direto", "transitivo": 0.203, "indireto": 0, "predicativo": 0, "regencias": [] }, "exercer": { "n": 453, "frame": "transitivo direto", "transitivo": 0.227, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.075 }] }, "visitar": { "n": 453, "frame": "transitivo direto", "transitivo": 0.285, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.075 }] }, "remover": { "n": 449, "frame": "transitivo direto", "transitivo": 0.102, "indireto": 0, "predicativo": 0, "regencias": [] }, "morar": { "n": 446, "frame": "intransitivo", "transitivo": 0.025, "indireto": 0, "predicativo": 0, "regencias": [] }, "influenciar": { "n": 445, "frame": "transitivo direto", "transitivo": 0.126, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.088 }, { "prep": "por", "p": 0.081 }] }, "recomendar": { "n": 444, "frame": "transitivo direto", "transitivo": 0.207, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.072 }] }, "amar": { "n": 443, "frame": "bitransitivo", "transitivo": 0.23, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.237 }] }, "casar": { "n": 443, "frame": "transitivo indireto", "transitivo": 0.088, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "com", "p": 0.312 }, { "prep": "a", "p": 0.07 }] }, "assistir": { "n": 442, "frame": "transitivo indireto", "transitivo": 0.104, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.324 }] }, "esquecer": { "n": 442, "frame": "bitransitivo", "transitivo": 0.29, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.17 }, { "prep": "de", "p": 0.063 }] }, "instalar": { "n": 441, "frame": "intransitivo", "transitivo": 0.086, "indireto": 0, "predicativo": 0, "regencias": [] }, "cobrir": { "n": 434, "frame": "transitivo direto", "transitivo": 0.205, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.069 }, { "prep": "de", "p": 0.067 }] }, "compreender": { "n": 434, "frame": "bitransitivo", "transitivo": 0.253, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.221 }] }, "fossar": { "n": 433, "frame": "bitransitivo", "transitivo": 0.321, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.249 }, { "prep": "de", "p": 0.083 }] }, "situar": { "n": 430, "frame": "intransitivo", "transitivo": 0.023, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.102 }] }, "adquirir": { "n": 428, "frame": "transitivo direto", "transitivo": 0.187, "indireto": 0, "predicativo": 0, "regencias": [] }, "cobrar": { "n": 425, "frame": "bitransitivo", "transitivo": 0.195, "indireto": 0.014, "predicativo": 0, "regencias": [] }, "cantar": { "n": 424, "frame": "transitivo direto", "transitivo": 0.224, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.106 }, { "prep": "a", "p": 0.083 }] }, "exibir": { "n": 421, "frame": "transitivo direto", "transitivo": 0.166, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.121 }] }, "consistir": { "n": 419, "frame": "transitivo indireto", "transitivo": 0.01, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.258 }] }, "descer": { "n": 415, "frame": "transitivo indireto", "transitivo": 0.128, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.246 }, { "prep": "de", "p": 0.108 }] }, "imaginar": { "n": 411, "frame": "transitivo direto", "transitivo": 0.333, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.09 }] }, "conduzir": { "n": 410, "frame": "transitivo direto", "transitivo": 0.132, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.083 }] }, "eleger": { "n": 406, "frame": "transitivo direto", "transitivo": 0.128, "indireto": 0, "predicativo": 0.03, "regencias": [] }, "admitir": { "n": 402, "frame": "transitivo direto", "transitivo": 0.112, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.075 }, { "prep": "a", "p": 0.067 }] }, "empregar": { "n": 402, "frame": "transitivo indireto", "transitivo": 0.122, "indireto": 0, "predicativo": 0.01, "regencias": [{ "prep": "em", "p": 0.201 }] }, "pôr": { "n": 402, "frame": "bitransitivo", "transitivo": 0.271, "indireto": 0.015, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.184 }, { "prep": "a", "p": 0.112 }] }, "comentar": { "n": 400, "frame": "transitivo direto", "transitivo": 0.168, "indireto": 0, "predicativo": 0, "regencias": [] }, "meter": { "n": 397, "frame": "bitransitivo", "transitivo": 0.282, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "em", "p": 0.332 }, { "prep": "a", "p": 0.222 }] }, "preferir": { "n": 397, "frame": "bitransitivo", "transitivo": 0.174, "indireto": 0, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.159 }] }, "prestar": { "n": 396, "frame": "bitransitivo", "transitivo": 0.222, "indireto": 0.051, "predicativo": 0, "regencias": [{ "prep": "a", "p": 0.096 }] } }, VALENCIAS_CORPUS_2);
 
   // engine/src/valencia.js
   var FRAMES_VERBAIS = Object.freeze(["intransitivo", "transitivo direto", "transitivo indireto", "bitransitivo", "ligacao"]);
@@ -11468,6 +11526,51 @@ estudar de perto||peq fixo
 
   // engine/src/diversidade-niveis.js
   var JANELAS_NIVEL = Object.freeze({ acao: 6, cena: 4, conflito: 3, arco: 3 });
+
+  // engine/src/ablacao.js
+  var soma2 = (o) => Object.values(o || {}).reduce((a, b) => a + b, 0);
+  var SUBSISTEMAS = Object.freeze([
+    { flag: "semRevisao", nome: "revisão de capítulo", medida: "edições da revisão", mede: (o) => soma2(o.critica?.revisao?.edicoes), espera: "zera" },
+    { flag: "semNucleo", nome: "núcleo de eventos", medida: "eventos no núcleo", mede: (o) => o.nucleo?.eventos ?? 0, espera: "cai" },
+    { flag: "semRelogio", nome: "relógio do mundo", medida: "dias passados", mede: (o) => o.continuidade?.relogio?.dia ?? 0, espera: "cai" },
+    { flag: "semRede", nome: "rede de perguntas", medida: "tamanho da rede exportada", mede: (o) => JSON.stringify(o.rede || {}).length, espera: "cai" },
+    { flag: "semMetas", nome: "metas", medida: "tamanho das metas exportadas", mede: (o) => JSON.stringify(o.metas || {}).length, espera: "cai" },
+    { flag: "semLinguagem", nome: "camada linguística", medida: "palavras da obra", mede: (o) => o.palavras, espera: "muda" },
+    { flag: "semNarrativa", nome: "inteligência narrativa", medida: "eventos no núcleo", mede: (o) => o.nucleo?.eventos ?? 0, espera: "muda" },
+    { flag: "semAgentes", nome: "agentes fora de cena", medida: "tamanho das metas exportadas", mede: (o) => JSON.stringify(o.metas || {}).length, espera: "muda" },
+    { flag: "semCritica", nome: "críticos", medida: "edições da revisão", mede: (o) => soma2(o.critica?.revisao?.edicoes), espera: "zera" }
+  ]);
+  var SUBSISTEMAS_JANELA = Object.freeze([
+    { flag: "semSaturacao", nome: "memória de saturação", medida: "frases recusadas por saturação", mede: (o) => o.continuidade?.saturacao?.recusadas ?? 0, espera: "zera" },
+    { flag: "semMentiras", nome: "mentiras", medida: "mentiras contadas", mede: (o) => (o.continuidade?.mentiras || []).length, espera: "zera" },
+    { flag: "semDiversidade", nome: "diversidade semântica", medida: "frases barradas por repetição de sentido", mede: (o) => o.linguagem?.diversidade?.barradas ?? 0, espera: "zera" }
+  ]);
+
+  // engine/src/tipos.js
+  var ESQUEMAS = Object.freeze({
+    WorldState: { instante: "object", personagens: "array", pendencias: "any", eventos: "number|array" },
+    WorldSnapshot: { entidades: "number", porClasse: "object", eventos: "number" },
+    NarrativeEvent: { id: "string", tipo: "string", agente: "string|null", papeis: "object", instante: "object", precondicoes: "array", efeitos: "array", causas: "array", testemunhas: "array" },
+    EventDelta: { tipo: "string", sujeito: "any?", objeto: "any?", valor: "any?" },
+    SemanticFrame: { lema: "string", tempoDoModelo: "string", constituintes: "array" },
+    Proposition: { predicado: "string", argumentos: "object|array", polaridade: "boolean", modalidade: "string" },
+    AgentState: { id: "string", nome: "string", papel: "string", tracos: "object", necessidades: "object", objetivos: "array" },
+    AgentBelief: { fato: "any", confianca: "number?" },
+    AgentGoal: { id: "string", estado: "string", dono: "string", descricao: "string", tipo: "string", prioridade: "number" },
+    ActionPlan: { plano: "array", custo: "number", expansoes: "number" },
+    NarrativePlan: { planos: "any", metodos: "any", replanejamentos: "any" },
+    ArcState: { id: "any", tipo: "string", fase: "string" },
+    ScenePlan: { cap: "number", cena: "number", verbo: "string", evento: "string", quem: "string" },
+    BeatPlan: { moldes: "array" },
+    DiscoursePlan: { frases: "array", mudou: "boolean", coesaoAntes: "number", coesaoDepois: "number", focos: "array" },
+    DialogueState: { compromissos: "any", obrigacoes: "any", perguntas: "any", historico: "array" },
+    LinguisticCandidate: { texto: "string", tipo: "string", funcao: "string?" },
+    ValidationResult: { ok: "boolean", erros: "array" },
+    MemoryRecord: { ep: "object", R: "number", comp: "object" },
+    MemoryQuery: { dono: "string", contexto: "object" },
+    StoryCheckpoint: { formato: "string", versao: "any", meta: "object", hash: "string", dados: "object" }
+  });
+  var TIPOS_FORMAIS = Object.freeze(Object.keys(ESQUEMAS));
 
   // engine/src/index.js
   function registroPadrao() {
@@ -11915,11 +12018,11 @@ estudar de perto||peq fixo
       if (!ligadas.has(nome)) continue;
       const subs = porFuncao[nome] || {};
       const nAchados = lex.achados.filter((x) => x.chave.startsWith(nome + ".") && x.tipo !== "x").length;
-      const soma2 = nome === "descrever" && nAchados < 2 ? 0 : forca[nome] || 0;
+      const soma3 = nome === "descrever" && nAchados < 2 ? 0 : forca[nome] || 0;
       const indiretoLivre = funcoes.interiorizar.ativo && funcoes.interiorizar.modo === 2;
       const pode2 = (f.tipo === "narracao" || f.tipo === "dialogo" && nome === "representar") && nome !== "focalizar" && nome !== "estruturar" && !(nome === "avaliar" && indiretoLivre);
-      if (pode2 && soma2 > 0 && fn.score > 0.12) {
-        fn.score = 1 - (1 - fn.score) * Math.exp(-0.22 * Math.min(soma2, 3));
+      if (pode2 && soma3 > 0 && fn.score > 0.12) {
+        fn.score = 1 - (1 - fn.score) * Math.exp(-0.22 * Math.min(soma3, 3));
         fn.ativo = fn.score >= (limiares[nome] ?? limiar);
       }
       const loc = lex.achados.filter((a) => a.chave.startsWith(nome + ".") && a.tipo === "l" && (nome !== "estruturar" || a.pos <= 1 || a.chave === "estruturar.prolepse")).reduce((s, a) => s + a.peso, 0);

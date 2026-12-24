@@ -1,4 +1,29 @@
-# Limitações conhecidas (v4.0.0)
+# Limitações conhecidas
+
+Situação na v5.47. Cada item tem **dono** (quem decide ou faz o próximo passo) e **próximo passo**. O histórico das versões anteriores continua no fim, sem edição.
+
+## Atuais
+
+- **Peças prontas que ainda não decidem o texto.** Dramaturgia (P18-K: escalada, cena e sequela, arco interno, viradas, subtramas), Centering, voz por personagem e por interlocutor, gramática ponderada, Kneser-Ney modificado, verificadores estruturais, revisão discursiva, editor dramático e confirmação após validar funcionam e têm teste, mas a geração ainda usa os caminhos antigos. Ligar cada uma muda o texto. — **Dono:** motor. **Próximo passo:** ligar uma por vez atrás de experimento e manter só a que passar no A/B (melhorar sem piorar).
+- **O livro gerado não chega a um clímax.** O relatório de viradas (P18-J-01) acha incidente, ponto sem volta, ponto médio, reversão, reconhecimento e às vezes crise, mas não o confronto final. — **Dono:** motor. **Próximo passo:** ligar `detectarViradas`, `planejarEscalada` e `resolverClimax` ao planejamento do enredo, com A/B.
+- **Avaliação humana pendente (h1).** O protocolo e a página existem, mas nenhum leitor avaliou. A calibração usa estragos e 40 trechos de Machado. — **Dono:** Alexandre. **Próximo passo:** rodar `tools/avaliacao-humana/gerar-pagina.mjs`, colher as respostas e `analisar.mjs`.
+- **Os pesos revistos com prosa humana não são o padrão.** A AUC humano × motor sobe de 0,59 para 0,68 fora da amostra, mas os pesos só valem quando passados explicitamente. — **Dono:** motor. **Próximo passo:** A/B com os pesos revistos na revisão.
+- **O custo por capítulo da obra com texto cresce.** Vai de 170 ms no início a cerca de 518 ms perto do capítulo 2.000; o estado semântico não cresce. — **Dono:** motor. **Próximo passo:** perfilar a geração com texto entre os capítulos 1.000 e 2.000 para achar a estrutura que cresce.
+- **100.000 capítulos com texto não foram gerados de uma vez.** Levariam mais de 10 h. Foram feitos o semântico completo e uma obra de 2.000 capítulos com amostras. — **Dono:** ambiente. **Próximo passo:** rodar `tools/cem-mil.mjs 100000` numa máquina sem limite de tempo, depois de resolver o crescimento acima.
+- **`gerarObra` não parte de um estado semântico pronto.** — **Dono:** motor. **Próximo passo:** aceitar um salvo semântico como ponto de partida (um capítulo amostrado no ponto 100.000).
+- **Duas falhas de crase na validação do corpus.** São "chegaram a cidade baixa" e "entregou a carta a ele". — **Dono:** motor. **Próximo passo:** usar a árvore (artigo × preposição) em vez da sequência de palavras.
+- **O texto gerado fica fora da faixa humana em 3 de 12 medidas.** Repete mais trigramas, tem menos falas e cola narração em 69% das falas, contra 30% em Machado. — **Dono:** motor. **Próximo passo:** usar essas três medidas como meta do diretor de linguagem, com A/B.
+- **Vozes parecidas no texto de hoje.** 4 de 6 pares do elenco principal ficam abaixo do limiar; o ajuste por ficha separa todas, mas não está ligado. — **Dono:** motor. **Próximo passo:** ligar `criarAjustadorDeVoz` às falas, com A/B.
+- **Objetivos esquecidos.** São de 1 a 3 por obra de 12 capítulos (benchmark de agência). — **Dono:** motor. **Próximo passo:** fazer o diretor cobrar o objetivo parado há 6 capítulos.
+- **Saturação e diversidade, nesta amostra, recusam frases mas o texto sai igual.** Os substitutos são equivalentes. — **Dono:** motor. **Próximo passo:** medir o efeito em obras de 24 capítulos ou mais (como o BUG-028).
+- **Os módulos divididos (P15-A) usam contexto explícito (`__ob`, `__cap`, `__ag`)** em vez de nomes locais. É fiel ao comportamento antigo, mas o código lê mais pesado, e os nomes dos módulos são por fase, não por assunto. — **Dono:** motor. **Próximo passo:** renomear e agrupar as funções por assunto ao mexer em cada parte (o `CONTRATO` mostra o que cada uma usa).
+- **Bases externas indisponíveis daqui** (FrameNet Brasil, ConceptNet, Wikidata). — **Dono:** ambiente. **Próximo passo:** baixar fora deste ambiente e converter com as ferramentas de `tools/`.
+- **Pico de memória no navegador.** Uma obra de 6 capítulos no Chrome tem pico transitório de 5 a 6 GB; o heap retido é de cerca de 60 MB. — **Dono:** motor. **Próximo passo:** medir alocações por fase no navegador.
+- **Explicação da falsa pista com o nome do piloto nas Ilhas de Sal** (v5.2: `PROTAGONISTA_PILOTO` em `enredo.js`). — **Dono:** motor. **Próximo passo:** trocar pelo protagonista do universo, com A/B (muda o texto das Ilhas).
+- **Ritmo:** com os coletivos na trama, o controle de ritmo por arco empata com o antigo (1,761 × 1,756). — **Dono:** motor. **Próximo passo:** recalibrar o alvo de tensão com os coletivos ligados.
+- **Experimentos que não passaram no A/B continuam desligados.** São eles: psicologia na decisão, teoria da mente na fala, diretor nas funções, planos de metas, seleção entre candidatos e figurantes com nome. — **Dono:** motor. **Próximo passo:** revisitar quando as peças de dramaturgia estiverem ligadas.
+
+## Histórico (versões anteriores, sem edição)
 
 - **O avaliador ainda é automático.** A nota nova pune os erros que os críticos sabem achar (concordância predicativa, diálogo sem resposta ou em eco, elemento repetido, acúmulo de orações). Não mede relevância de cena, coerência psicológica nem qualidade literária. Não houve avaliação humana cega.
 - **Crítico de concordância:** cobre sujeito com artigo + nome (+ locução com preposição) + verbo de ligação + adjetivo biforme conhecido. Concordância em outras posições não é verificada.

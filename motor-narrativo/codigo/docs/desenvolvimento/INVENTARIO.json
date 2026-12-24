@@ -1,12 +1,13 @@
 {
- "gerado": "2026-12-24T12:54:44.857Z",
+ "gerado": "2026-12-24T14:51:10.584Z",
  "totais": {
-  "modulos": 161,
-  "linhas": 28898,
-  "kb": 2672,
-  "obraKB": 304.4,
-  "naGeracao": 81,
+  "modulos": 185,
+  "linhas": 29651,
+  "kb": 2756,
+  "obraKB": 6.9,
+  "naGeracao": 100,
   "foraDaGeracao": [
+   "ablacao.js",
    "analiseobra.js",
    "armazenamento.js",
    "arvore.js",
@@ -15,6 +16,8 @@
    "benchmark-literario.js",
    "biblioteca.js",
    "calibracao-humana.js",
+   "camadas-tabelas-lexico.js",
+   "camadas-tabelas.js",
    "camadas.js",
    "canone.js",
    "casar.js",
@@ -33,6 +36,7 @@
    "correferencia.js",
    "dados/calibracao-humana.js",
    "dados/camadas-composicao.js",
+   "dados/valencias-2.js",
    "dados/valencias.js",
    "detectores/index.js",
    "diversidade-niveis.js",
@@ -84,12 +88,26 @@
    "subtexto.js",
    "sugestoes.js",
    "taxonomia3.js",
+   "tipos.js",
    "valencia.js",
    "verificadores.js",
    "viradas-obra.js"
   ]
  },
  "modulos": {
+  "ablacao.js": {
+   "linhas": 36,
+   "kb": 3,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P17-A-01: ablação de cada subsistema.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "acoes.js": {
    "linhas": 270,
    "kb": 35.3,
@@ -101,6 +119,7 @@
     "gramatica.js",
     "index.js",
     "mundo.js",
+    "obra-base.js",
     "obra.js",
     "pacotes.js",
     "planejador.js"
@@ -116,8 +135,10 @@
    "exportacoes": 20,
    "imports": [],
    "importadoPor": [
+    "agentes-base.js",
     "agentes.js",
     "index.js",
+    "nucleo-tabelas.js",
     "nucleo.js"
    ],
    "responsabilidade": "Acordos como entidade do núcleo (seção 148, P18-E-01).",
@@ -135,6 +156,7 @@
    "importadoPor": [
     "estaticos.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Afeto — emoção, humor e temperamento de cada personagem (Parte 23, faixa 159).",
@@ -142,10 +164,10 @@
    "naGeracao": true,
    "exposto": true
   },
-  "agentes.js": {
-   "linhas": 931,
-   "kb": 105.1,
-   "exportacoes": 8,
+  "agentes-base.js": {
+   "linhas": 161,
+   "kb": 14,
+   "exportacoes": 7,
    "imports": [
     "motivos.js",
     "criterios.js",
@@ -157,15 +179,92 @@
     "serializacao.js"
    ],
    "importadoPor": [
+    "agentes-fabrica-01.js",
+    "agentes-fabrica-funcoes-01.js",
+    "agentes-fabrica-funcoes-02.js",
+    "agentes.js",
+    "agentes.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-01: a base de agentes.js (tabelas e auxiliares do nível do módulo), separada",
+   "mencoesTeste": 5,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "agentes-fabrica-01.js": {
+   "linhas": 215,
+   "kb": 17.7,
+   "exportacoes": 20,
+   "imports": [
+    "agentes-base.js"
+   ],
+   "importadoPor": [
+    "agentes.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-01: agentes-fabrica-01 — parte de criarAgentes (agentes.js), movida para um módulo próprio.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "agentes-fabrica-funcoes-01.js": {
+   "linhas": 347,
+   "kb": 43.9,
+   "exportacoes": 2,
+   "imports": [
+    "agentes-base.js"
+   ],
+   "importadoPor": [
+    "agentes.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-01: agentes-fabrica-funcoes-01 — parte de criarAgentes (agentes.js), movida para um módulo próprio.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "agentes-fabrica-funcoes-02.js": {
+   "linhas": 255,
+   "kb": 33.9,
+   "exportacoes": 2,
+   "imports": [
+    "agentes-base.js"
+   ],
+   "importadoPor": [
+    "agentes.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-01: agentes-fabrica-funcoes-02 — parte de criarAgentes (agentes.js), movida para um módulo próprio.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "agentes.js": {
+   "linhas": 60,
+   "kb": 8.8,
+   "exportacoes": 1,
+   "imports": [
+    "motivos.js",
+    "criterios.js",
+    "deliberador.js",
+    "acordos.js",
+    "fontes.js",
+    "psicologia.js",
+    "porques.js",
+    "serializacao.js",
+    "agentes-fabrica-01.js",
+    "agentes-fabrica-funcoes-01.js",
+    "agentes-fabrica-funcoes-02.js",
+    "agentes-base.js",
+    "agentes-base.js"
+   ],
+   "importadoPor": [
     "atributos.js",
     "dialogo.js",
     "escala-semantica.js",
     "estaticos.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
-   "responsabilidade": "Fase 4 · agentes (seções 19–26 da especificação v4).",
-   "mencoesTeste": 6,
+   "responsabilidade": "P18-I-03",
+   "mencoesTeste": 1,
    "naGeracao": true,
    "exposto": true
   },
@@ -193,6 +292,7 @@
    "imports": [],
    "importadoPor": [
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Motor narrativo — v5.44 · P18-J-02: exportação anotada para pós-edição com IA.",
@@ -210,6 +310,7 @@
    "importadoPor": [
     "index.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Motor narrativo — v4.0 · Aprendizado por feedback (Fase 8, seção 52).",
@@ -226,6 +327,7 @@
    ],
    "importadoPor": [
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Motor narrativo — v4.71 · P07-A-01: arcos narrativos simultâneos, de vários tipos e escalas (seções 62 e 63).",
@@ -243,6 +345,7 @@
    "importadoPor": [
     "estaticos.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Motor narrativo — v2.1 · As seis formas de arco emocional.",
@@ -310,6 +413,7 @@
    ],
    "importadoPor": [
     "index.js",
+    "obra-base.js",
     "obra.js",
     "pacotes.js"
    ],
@@ -397,7 +501,10 @@
    "exportacoes": 30,
    "imports": [],
    "importadoPor": [
+    "camadas-tabelas-lexico.js",
+    "camadas-tabelas.js",
     "camadas.js",
+    "escritor-tabelas.js",
     "escritor.js",
     "estrutura.js",
     "sentido.js"
@@ -407,10 +514,10 @@
    "naGeracao": true,
    "exposto": true
   },
-  "camadas.js": {
-   "linhas": 1519,
-   "kb": 105.4,
-   "exportacoes": 12,
+  "camadas-tabelas-lexico.js": {
+   "linhas": 119,
+   "kb": 12.7,
+   "exportacoes": 1,
    "imports": [
     "conjugar.js",
     "sentido.js",
@@ -420,11 +527,57 @@
     "camadas-dados.js"
    ],
    "importadoPor": [
+    "camadas-tabelas.js",
+    "camadas-tabelas.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-01: camadas-tabelas-lexico.js — declarações de camadas-tabelas.js que não dependem do resto do módulo",
+   "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "camadas-tabelas.js": {
+   "linhas": 786,
+   "kb": 48.2,
+   "exportacoes": 10,
+   "imports": [
+    "conjugar.js",
+    "sentido.js",
+    "preprocessar.js",
+    "re.js",
+    "lexico-grande.js",
+    "camadas-dados.js",
+    "camadas-tabelas-lexico.js",
+    "camadas-tabelas-lexico.js"
+   ],
+   "importadoPor": [
+    "camadas.js",
+    "camadas.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-01: camadas-tabelas.js — declarações de camadas.js que não dependem do resto do módulo",
+   "mencoesTeste": 4,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "camadas.js": {
+   "linhas": 814,
+   "kb": 47.7,
+   "exportacoes": 1,
+   "imports": [
+    "conjugar.js",
+    "sentido.js",
+    "preprocessar.js",
+    "re.js",
+    "lexico-grande.js",
+    "camadas-dados.js",
+    "camadas-tabelas.js",
+    "camadas-tabelas.js"
+   ],
+   "importadoPor": [
     "index.js",
     "index.js"
    ],
    "responsabilidade": "Norma C · reconhecimento das 5 camadas da narrativa.",
-   "mencoesTeste": 5,
+   "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
   },
@@ -514,6 +667,7 @@
    "importadoPor": [
     "estaticos.js",
     "index.js",
+    "obra-base.js",
     "obra.js",
     "saga.js"
    ],
@@ -546,6 +700,7 @@
    "importadoPor": [
     "estaticos.js",
     "index.js",
+    "obra-base.js",
     "obra.js",
     "porques.js"
    ],
@@ -613,7 +768,9 @@
    "importadoPor": [
     "index.js",
     "index.js",
+    "nucleo-tabelas.js",
     "nucleo.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Motor narrativo — v4.36 · P05-G: agentes coletivos (organizações, clãs, conselhos, facções).",
@@ -704,6 +861,8 @@
    "exportacoes": 3,
    "imports": [],
    "importadoPor": [
+    "camadas-tabelas-lexico.js",
+    "camadas-tabelas.js",
     "camadas.js",
     "casar.js",
     "classes.js",
@@ -722,6 +881,7 @@
    "imports": [],
    "importadoPor": [
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Motor narrativo — v4.30 · P04-C: consolidação em níveis (cena → capítulo → arco → saga → obra).",
@@ -779,6 +939,7 @@
    "imports": [],
    "importadoPor": [
     "index.js",
+    "obra-base.js",
     "obra.js",
     "revisao.js"
    ],
@@ -797,6 +958,7 @@
    "importadoPor": [
     "estaticos.js",
     "index.js",
+    "obra-base.js",
     "obra.js",
     "operadores-criativos.js"
    ],
@@ -811,12 +973,14 @@
    "exportacoes": 7,
    "imports": [],
    "importadoPor": [
+    "agentes-base.js",
     "agentes.js",
     "atributos.js",
     "coletivos.js",
     "deliberador.js",
     "diretor.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Critérios de avaliação (seção 144, P18-A-02) — separados das fontes motivacionais.",
@@ -839,6 +1003,7 @@
    ],
    "importadoPor": [
     "index.js",
+    "obra-base.js",
     "obra.js",
     "observabilidade.js",
     "pontuacao.js",
@@ -859,6 +1024,7 @@
    "importadoPor": [
     "criticas.js",
     "estaticos.js",
+    "obra-base.js",
     "obra.js",
     "qualidade.js"
    ],
@@ -901,6 +1067,7 @@
    "importadoPor": [
     "index.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "",
@@ -951,11 +1118,26 @@
    "naGeracao": true,
    "exposto": true
   },
-  "dados/valencias.js": {
+  "dados/valencias-2.js": {
    "linhas": 3,
-   "kb": 79.3,
+   "kb": 39.7,
    "exportacoes": 1,
    "imports": [],
+   "importadoPor": [
+    "dados/valencias.js"
+   ],
+   "responsabilidade": "",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "dados/valencias.js": {
+   "linhas": 4,
+   "kb": 39.8,
+   "exportacoes": 1,
+   "imports": [
+    "dados/valencias-2.js"
+   ],
    "importadoPor": [
     "valencia.js"
    ],
@@ -987,6 +1169,7 @@
     "criterios.js"
    ],
    "importadoPor": [
+    "agentes-base.js",
     "agentes.js",
     "diretor.js",
     "index.js"
@@ -1028,6 +1211,7 @@
     "atributos.js",
     "estaticos.js",
     "index.js",
+    "obra-base.js",
     "obra.js",
     "reparo.js"
    ],
@@ -1046,6 +1230,7 @@
    "importadoPor": [
     "composicao.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "De onde cada dimensão é calculada (documentação e teste leem daqui).",
@@ -1064,6 +1249,7 @@
    "importadoPor": [
     "ficha.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "O narrador como diretor dramático (seção 150, P18-G-01).",
@@ -1083,6 +1269,7 @@
     "criticas.js",
     "estaticos.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Fase 6 · planejador de discurso e correferência (seções 37 e 40).",
@@ -1154,6 +1341,7 @@
     "prosa.js"
    ],
    "importadoPor": [
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Motor narrativo — v4.45 · BUG-024: enredo genérico, sem o esqueleto do piloto.",
@@ -1174,6 +1362,8 @@
    "importadoPor": [
     "estaticos.js",
     "index.js",
+    "obra-base.js",
+    "obra-base.js",
     "obra.js",
     "obra.js"
    ],
@@ -1216,16 +1406,36 @@
    "naGeracao": false,
    "exposto": true
   },
-  "escritor.js": {
-   "linhas": 818,
-   "kb": 60.9,
-   "exportacoes": 18,
+  "escritor-tabelas.js": {
+   "linhas": 51,
+   "kb": 11.6,
+   "exportacoes": 1,
    "imports": [
     "matematica.js",
     "camadas-dados.js"
    ],
    "importadoPor": [
+    "escritor.js",
+    "escritor.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-01: escritor-tabelas.js — declarações de escritor.js que não dependem do resto do módulo",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "escritor.js": {
+   "linhas": 782,
+   "kb": 49.8,
+   "exportacoes": 17,
+   "imports": [
+    "matematica.js",
+    "camadas-dados.js",
+    "escritor-tabelas.js",
+    "escritor-tabelas.js"
+   ],
+   "importadoPor": [
     "index.js",
+    "obra-base.js",
     "obra.js",
     "sentido.js"
    ],
@@ -1241,6 +1451,7 @@
    "imports": [],
    "importadoPor": [
     "index.js",
+    "nucleo-tabelas.js",
     "nucleo.js"
    ],
    "responsabilidade": "Motor narrativo — v4.24 · P03-E · espaço e tempo no núcleo.",
@@ -1282,6 +1493,7 @@
     "dados/colocacoes.js"
    ],
    "importadoPor": [
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Motor narrativo — v4.3 · Dados do motor (tabelas, catálogos, léxicos) que o estado de uma obra referencia por identidade.",
@@ -1376,6 +1588,7 @@
    "importadoPor": [
     "estaticos.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Fase 6 · ponto de vista de verdade (seção 45): o focalizador decide o que pode ser narrado, e o pensamento do",
@@ -1391,9 +1604,12 @@
     "motivos.js"
    ],
    "importadoPor": [
+    "agentes-base.js",
     "agentes.js",
     "atributos.js",
     "index.js",
+    "obra-base.js",
+    "obra-base.js",
     "obra.js",
     "obra.js",
     "pacotes.js"
@@ -1436,6 +1652,7 @@
    "imports": [],
    "importadoPor": [
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Motor narrativo — v4.6 · Armazenamento frio síncrono (BUG-031).",
@@ -1473,8 +1690,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 864,
-   "kb": 54,
+   "linhas": 866,
+   "kb": 54.1,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1648,7 +1865,9 @@
     "verificadores.js",
     "revisao-discursiva.js",
     "confirmacao.js",
-    "diversidade-niveis.js"
+    "diversidade-niveis.js",
+    "ablacao.js",
+    "tipos.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1676,6 +1895,7 @@
    "imports": [],
    "importadoPor": [
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Intenção autoral × motivação do personagem (seção 150, P18-G-03): o narrador não força ação sem motivo suficiente.",
@@ -1736,6 +1956,7 @@
    ],
    "importadoPor": [
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "O que o leitor espera de uma tentativa em cada fase do arco (antes de ver o que acontece nele).",
@@ -1767,6 +1988,8 @@
     "conjugar.js"
    ],
    "importadoPor": [
+    "camadas-tabelas-lexico.js",
+    "camadas-tabelas.js",
     "camadas.js",
     "casar.js",
     "classes.js",
@@ -1812,6 +2035,7 @@
    "imports": [],
    "importadoPor": [
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Motor narrativo — v4.0 · Controle de explosão combinatória e de orçamento (Fase 8, seções 67 e 68).",
@@ -1844,6 +2068,7 @@
     "analiseobra.js",
     "arcos.js",
     "criatividade.js",
+    "escritor-tabelas.js",
     "escritor.js",
     "index.js"
    ],
@@ -1890,6 +2115,8 @@
     "index.js",
     "index.js",
     "lotes.js",
+    "obra-base.js",
+    "obra-base.js",
     "obra.js",
     "obra.js"
    ],
@@ -1921,6 +2148,7 @@
    "importadoPor": [
     "estaticos.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Parte 29 · objetivos com peso, aposta e urgência; oposição com papéis e objetivos próprios; ponto de vista.",
@@ -1941,8 +2169,10 @@
     "focalizacao.js",
     "gramatica.js",
     "index.js",
+    "obra-base.js",
     "obra.js",
     "pacotes.js",
+    "prosa-tabelas.js",
     "prosa.js",
     "semantica.js",
     "sintaxe.js",
@@ -1961,11 +2191,14 @@
     "serializacao.js"
    ],
    "importadoPor": [
+    "agentes-base.js",
     "agentes.js",
     "atributos.js",
     "estaticos.js",
     "fontes.js",
     "index.js",
+    "obra-base.js",
+    "obra-base.js",
     "obra.js",
     "obra.js",
     "saga.js"
@@ -1987,6 +2220,7 @@
     "estaticos.js",
     "index.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Motor narrativo — v4.0 · Multiverso e fidelidade canônica (Fase 8, seções 62 e 63).",
@@ -2007,6 +2241,7 @@
     "estaticos.js",
     "index.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25).",
@@ -2025,6 +2260,7 @@
     "criticas.js",
     "estaticos.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Fase 5 · inteligência narrativa (seções 27, 29, 32–35 e 57 da especificação v4).",
@@ -2045,15 +2281,36 @@
    "naGeracao": false,
    "exposto": true
   },
-  "nucleo.js": {
-   "linhas": 519,
-   "kb": 65.2,
-   "exportacoes": 16,
+  "nucleo-tabelas.js": {
+   "linhas": 187,
+   "kb": 20.2,
+   "exportacoes": 14,
    "imports": [
     "serializacao.js",
     "coletivos.js",
     "acordos.js",
     "espaco-tempo.js"
+   ],
+   "importadoPor": [
+    "nucleo.js",
+    "nucleo.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-01: nucleo-tabelas.js — declarações de nucleo.js que não dependem do resto do módulo",
+   "mencoesTeste": 2,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "nucleo.js": {
+   "linhas": 387,
+   "kb": 46.1,
+   "exportacoes": 2,
+   "imports": [
+    "serializacao.js",
+    "coletivos.js",
+    "acordos.js",
+    "espaco-tempo.js",
+    "nucleo-tabelas.js",
+    "nucleo-tabelas.js"
    ],
    "importadoPor": [
     "acoes.js",
@@ -2063,11 +2320,12 @@
     "estaticos.js",
     "index.js",
     "index.js",
+    "obra-base.js",
     "obra.js",
     "pacotes.js"
    ],
    "responsabilidade": "Fase 2 da especificação v4 · núcleo semântico.",
-   "mencoesTeste": 3,
+   "mencoesTeste": 1,
    "naGeracao": true,
    "exposto": true
   },
@@ -2080,6 +2338,7 @@
     "enredo.js",
     "estaticos.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Motor narrativo — v1.8 · Objetivos (o que cada um quer, precisa, prometeu) e o ciclo de vida deles.",
@@ -2087,10 +2346,10 @@
    "naGeracao": true,
    "exposto": true
   },
-  "obra.js": {
-   "linhas": 2102,
-   "kb": 304.4,
-   "exportacoes": 6,
+  "obra-base.js": {
+   "linhas": 358,
+   "kb": 36.1,
+   "exportacoes": 2,
    "imports": [
     "escritor.js",
     "serializacao.js",
@@ -2164,13 +2423,287 @@
     "catalogos/index.js"
    ],
    "importadoPor": [
+    "obra-capitulo-01.js",
+    "obra-capitulo-02.js",
+    "obra-capitulo-03.js",
+    "obra-capitulo-04.js",
+    "obra-capitulo-05.js",
+    "obra-capitulo-06.js",
+    "obra-capitulo-funcoes-01.js",
+    "obra-fecho-01.js",
+    "obra-funcoes-01.js",
+    "obra-preparo-01.js",
+    "obra-preparo-02.js",
+    "obra.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-01: a base de obra.js (tabelas, moldes e auxiliares do nível do módulo), separada",
+   "mencoesTeste": 2,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "obra-capitulo-01.js": {
+   "linhas": 38,
+   "kb": 6.1,
+   "exportacoes": 3,
+   "imports": [
+    "obra-base.js"
+   ],
+   "importadoPor": [
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-01: obra-capitulo-01 — parte de gerarObra (obra.js), movida para um módulo próprio.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "obra-capitulo-02.js": {
+   "linhas": 315,
+   "kb": 47.4,
+   "exportacoes": 2,
+   "imports": [
+    "obra-base.js"
+   ],
+   "importadoPor": [
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-01: obra-capitulo-02 — parte de gerarObra (obra.js), movida para um módulo próprio.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "obra-capitulo-03.js": {
+   "linhas": 329,
+   "kb": 52,
+   "exportacoes": 2,
+   "imports": [
+    "obra-base.js"
+   ],
+   "importadoPor": [
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-01: obra-capitulo-03 — parte de gerarObra (obra.js), movida para um módulo próprio.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "obra-capitulo-04.js": {
+   "linhas": 137,
+   "kb": 27.6,
+   "exportacoes": 2,
+   "imports": [
+    "obra-base.js"
+   ],
+   "importadoPor": [
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-01: obra-capitulo-04 — parte de gerarObra (obra.js), movida para um módulo próprio.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "obra-capitulo-05.js": {
+   "linhas": 258,
+   "kb": 49.6,
+   "exportacoes": 2,
+   "imports": [
+    "obra-base.js"
+   ],
+   "importadoPor": [
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-01: obra-capitulo-05 — parte de gerarObra (obra.js), movida para um módulo próprio.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "obra-capitulo-06.js": {
+   "linhas": 89,
+   "kb": 15.2,
+   "exportacoes": 3,
+   "imports": [
+    "obra-base.js"
+   ],
+   "importadoPor": [
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-01: obra-capitulo-06 — parte de gerarObra (obra.js), movida para um módulo próprio.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "obra-capitulo-funcoes-01.js": {
+   "linhas": 20,
+   "kb": 2.3,
+   "exportacoes": 2,
+   "imports": [
+    "obra-base.js"
+   ],
+   "importadoPor": [
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-01: obra-capitulo-funcoes-01 — parte de gerarObra (obra.js), movida para um módulo próprio.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "obra-fecho-01.js": {
+   "linhas": 109,
+   "kb": 22.4,
+   "exportacoes": 2,
+   "imports": [
+    "obra-base.js"
+   ],
+   "importadoPor": [
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-01: obra-fecho-01 — parte de gerarObra (obra.js), movida para um módulo próprio.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "obra-funcoes-01.js": {
+   "linhas": 58,
+   "kb": 9.7,
+   "exportacoes": 2,
+   "imports": [
+    "obra-base.js"
+   ],
+   "importadoPor": [
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-01: obra-funcoes-01 — parte de gerarObra (obra.js), movida para um módulo próprio.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "obra-preparo-01.js": {
+   "linhas": 300,
+   "kb": 44.1,
+   "exportacoes": 3,
+   "imports": [
+    "obra-base.js"
+   ],
+   "importadoPor": [
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-01: obra-preparo-01 — parte de gerarObra (obra.js), movida para um módulo próprio.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "obra-preparo-02.js": {
+   "linhas": 221,
+   "kb": 41.9,
+   "exportacoes": 4,
+   "imports": [
+    "obra-base.js"
+   ],
+   "importadoPor": [
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-01: obra-preparo-02 — parte de gerarObra (obra.js), movida para um módulo próprio.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "obra.js": {
+   "linhas": 120,
+   "kb": 6.9,
+   "exportacoes": 4,
+   "imports": [
+    "escritor.js",
+    "serializacao.js",
+    "acoes.js",
+    "objetivos.js",
+    "estaticos.js",
+    "frio.js",
+    "universos.js",
+    "pacotes.js",
+    "enredo-generico.js",
+    "piloto.js",
+    "aprendizado.js",
+    "anotacao.js",
+    "limites.js",
+    "orcamentos.js",
+    "memoria.js",
+    "criatividade.js",
+    "multiverso.js",
+    "enredo.js",
+    "mundo.js",
+    "rede.js",
+    "metas.js",
+    "criticos.js",
+    "teoria-mente.js",
+    "diretor.js",
+    "intencao-autoral.js",
+    "coletivos.js",
+    "fontes.js",
+    "nucleo.js",
+    "memoria.js",
+    "agentes.js",
+    "narrativa.js",
+    "causal.js",
+    "consolidacao.js",
+    "enredo.js",
+    "discurso.js",
+    "criterios.js",
+    "motivos.js",
+    "fontes.js",
+    "porques.js",
+    "atributos.js",
+    "dialogo.js",
+    "semantica.js",
+    "focalizacao.js",
+    "morfologia.js",
+    "sintaxe.js",
+    "revisao.js",
+    "retorica.js",
+    "pontuacao.js",
+    "criticas.js",
+    "dados/calibracao.js",
+    "semantica.js",
+    "prosa.js",
+    "seres.js",
+    "tempo.js",
+    "arcos.js",
+    "correspondencia.js",
+    "prosa.js",
+    "afeto.js",
+    "motivos.js",
+    "obstaculos.js",
+    "saga.js",
+    "arcos-narrativos.js",
+    "dimensoes.js",
+    "leitor-informacional.js",
+    "perguntas-narrativas.js",
+    "temas.js",
+    "paralelos.js",
+    "pragmatica.js",
+    "preparacoes-memoria.js",
+    "catalogos/index.js",
+    "obra-preparo-01.js",
+    "obra-preparo-02.js",
+    "obra-fecho-01.js",
+    "obra-capitulo-01.js",
+    "obra-capitulo-02.js",
+    "obra-capitulo-03.js",
+    "obra-capitulo-04.js",
+    "obra-capitulo-05.js",
+    "obra-capitulo-06.js",
+    "obra-funcoes-01.js",
+    "obra-capitulo-funcoes-01.js",
+    "obra-base.js",
+    "obra-base.js"
+   ],
+   "importadoPor": [
     "index.js",
     "index.js",
     "index.js",
     "lotes.js"
    ],
-   "responsabilidade": "Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa).",
-   "mencoesTeste": 4,
+   "responsabilidade": "",
+   "mencoesTeste": 2,
    "naGeracao": true,
    "exposto": true
   },
@@ -2199,6 +2732,7 @@
    "importadoPor": [
     "estaticos.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Obstáculos passivos, oposição ativa e gatilhos (Parte 23, faixas 156–158).",
@@ -2230,6 +2764,7 @@
    ],
    "importadoPor": [
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Motor narrativo — v5.27 · P15-D-01: orçamentos adaptativos por subsistema, com comportamento seguro.",
@@ -2253,6 +2788,7 @@
     "conceitos-novos.js",
     "index.js",
     "multiverso.js",
+    "obra-base.js",
     "obra.js",
     "universos.js"
    ],
@@ -2270,6 +2806,7 @@
    ],
    "importadoPor": [
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Paralelismos e contrastes entre arcos (seção 71 · P07-G-02).",
@@ -2340,6 +2877,7 @@
    ],
    "importadoPor": [
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Atualiza o registro depois do capítulo `cap`. `arcos`: os do registro de arcos (exportados, com perguntas); `objetivo(id)`:",
@@ -2372,6 +2910,7 @@
    "importadoPor": [
     "enredo.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Motor narrativo — v4.46 · P13-A-02: o esqueleto do piloto, isolado do núcleo.",
@@ -2408,6 +2947,7 @@
     "index.js",
     "index.js",
     "index.js",
+    "obra-base.js",
     "obra.js",
     "revisao.js"
    ],
@@ -2425,8 +2965,10 @@
     "serializacao.js"
    ],
    "importadoPor": [
+    "agentes-base.js",
     "agentes.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Cadeias de porquês (seção 145, P18-B-01): toda intenção voluntária tem um motivo, e todo motivo tem motivo, até uma raiz.",
@@ -2441,6 +2983,7 @@
    "imports": [],
    "importadoPor": [
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Plausibilidade pragmática das ações (seção 76 · P08-C-03).",
@@ -2457,6 +3000,7 @@
    ],
    "importadoPor": [
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Preparações na memória persistente (seção 70 · P07-F-01).",
@@ -2472,6 +3016,8 @@
     "lexico.js"
    ],
    "importadoPor": [
+    "camadas-tabelas-lexico.js",
+    "camadas-tabelas.js",
     "camadas.js",
     "classes.js",
     "eventos.js",
@@ -2484,15 +3030,36 @@
    "naGeracao": false,
    "exposto": true
   },
-  "prosa.js": {
-   "linhas": 951,
-   "kb": 67.1,
-   "exportacoes": 30,
+  "prosa-tabelas.js": {
+   "linhas": 290,
+   "kb": 17.8,
+   "exportacoes": 1,
    "imports": [
     "serializacao.js",
     "sintaxe.js",
     "morfologia.js",
     "seres.js"
+   ],
+   "importadoPor": [
+    "prosa.js",
+    "prosa.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-01: prosa-tabelas.js — declarações de prosa.js que não dependem do resto do módulo",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "prosa.js": {
+   "linhas": 680,
+   "kb": 49.9,
+   "exportacoes": 29,
+   "imports": [
+    "serializacao.js",
+    "sintaxe.js",
+    "morfologia.js",
+    "seres.js",
+    "prosa-tabelas.js",
+    "prosa-tabelas.js"
    ],
    "importadoPor": [
     "criticos.js",
@@ -2501,6 +3068,8 @@
     "estaticos.js",
     "leitorseres.js",
     "multiverso.js",
+    "obra-base.js",
+    "obra-base.js",
     "obra.js",
     "obra.js"
    ],
@@ -2515,6 +3084,7 @@
    "exportacoes": 10,
    "imports": [],
    "importadoPor": [
+    "agentes-base.js",
     "agentes.js",
     "atributos.js",
     "index.js"
@@ -2550,6 +3120,8 @@
    "exportacoes": 1,
    "imports": [],
    "importadoPor": [
+    "camadas-tabelas-lexico.js",
+    "camadas-tabelas.js",
     "camadas.js",
     "eventos.js",
     "index.js",
@@ -2586,6 +3158,7 @@
    "importadoPor": [
     "estaticos.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Parte 28 · a rede: a camada 1 (operações narrativas) dentro do gerador.",
@@ -2645,6 +3218,7 @@
    ],
    "importadoPor": [
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "v4.61 · BUG-027 / seção 77 — intensidade retórica fundamentada.",
@@ -2678,6 +3252,7 @@
    ],
    "importadoPor": [
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Fase 7 · autorrevisão em várias passagens (seção 51), reescrita controlada e seleção de candidatos (seção 47).",
@@ -2697,6 +3272,7 @@
    "importadoPor": [
     "estaticos.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Saga — motivos decidem o enredo em obras longas (Parte 24, faixas 174–176).",
@@ -2750,6 +3326,8 @@
     "criticas.js",
     "estaticos.js",
     "index.js",
+    "obra-base.js",
+    "obra-base.js",
     "obra.js",
     "obra.js",
     "pontuacao.js"
@@ -2770,6 +3348,8 @@
     "lexico-grande.js"
    ],
    "importadoPor": [
+    "camadas-tabelas-lexico.js",
+    "camadas-tabelas.js",
     "camadas.js",
     "index.js"
    ],
@@ -2804,7 +3384,9 @@
     "index.js",
     "leitorseres.js",
     "mundo.js",
+    "obra-base.js",
     "obra.js",
+    "prosa-tabelas.js",
     "prosa.js"
    ],
    "responsabilidade": "Motor narrativo — v2.2 · Seres e coisas: atributos, comportamentos, herança e polimorfismo (Parte 26).",
@@ -2819,6 +3401,7 @@
    "imports": [],
    "importadoPor": [
     "afeto.js",
+    "agentes-base.js",
     "agentes.js",
     "aprendizado.js",
     "arcos-narrativos.js",
@@ -2836,7 +3419,9 @@
     "motivos.js",
     "mundo.js",
     "narrativa.js",
+    "nucleo-tabelas.js",
     "nucleo.js",
+    "obra-base.js",
     "obra.js",
     "obstaculos.js",
     "orcamentos.js",
@@ -2844,6 +3429,7 @@
     "perguntas-narrativas.js",
     "porques.js",
     "preparacoes-memoria.js",
+    "prosa-tabelas.js",
     "prosa.js",
     "rede.js",
     "retorica.js",
@@ -2866,7 +3452,9 @@
    ],
    "importadoPor": [
     "index.js",
+    "obra-base.js",
     "obra.js",
+    "prosa-tabelas.js",
     "prosa.js",
     "valencia.js"
    ],
@@ -2930,6 +3518,7 @@
    "importadoPor": [
     "atributos.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Temas e motivos (seção 71 · P07-G-01).",
@@ -2945,6 +3534,7 @@
    "importadoPor": [
     "estaticos.js",
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Motor narrativo — v2.3 · Relógio da história e distâncias (Parte 27, T1–T6, P1).",
@@ -2959,11 +3549,25 @@
    "imports": [],
    "importadoPor": [
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Motor narrativo — v4.41 · P05-E: teoria da mente configurável (crenças sobre crenças, seção 50).",
    "mencoesTeste": 0,
    "naGeracao": true,
+   "exposto": true
+  },
+  "tipos.js": {
+   "linhas": 65,
+   "kb": 5.2,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.47 · P15-A-02: tipos formais da seção 120, em JSDoc, com validação de esquema.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "universos.js": {
@@ -2976,6 +3580,7 @@
    ],
    "importadoPor": [
     "index.js",
+    "obra-base.js",
     "obra.js"
    ],
    "responsabilidade": "Motor narrativo — v1.6 · Bancos por universo (dados).",

@@ -690,6 +690,14 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.47 · Grafo concluído: ablação, arquivos divididos, tipos formais e relatório final (especificação mestra v6, incremento 147)
+
+- O grafo de tarefas da especificação mestra está completo: 417/417 tarefas e 206/206 requisitos, com evidência de teste para cada um. O relatório final (`docs/desenvolvimento/RELATORIO_FINAL.md`) traz cada número com o comando que o reproduz.
+
+- Desligar cada um de 12 subsistemas muda exatamente a medida que ele deveria mudar. Por exemplo: sem núcleo, os eventos caem de 223 para 43; sem revisão, as edições vão a zero.
+- Nenhum arquivo do motor passa mais de 60 KB. O gerador da obra, que era uma função de 273 KB, agora é um arquivo de 7 KB que chama 11 módulos, cada um com um contrato do que lê e escreve. A divisão foi feita por uma ferramenta de reescrita automática, e o texto das obras continua idêntico, byte a byte.
+- Os 21 tipos formais da especificação estão documentados e são conferidos contra objetos reais do motor.
+
 ## v5.46 · 100.000 capítulos, corpus linguístico, revisão transacional e diversidade (especificação mestra v6, incremento 146)
 
 - O estado do mundo atravessa 100.000 capítulos em 9 segundos. Com texto, a obra foi até 2.000 capítulos, com amostras completas. Achado: com texto, o custo por capítulo ainda cresce, e isso está registrado para investigar.

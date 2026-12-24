@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-24T12:59:46.825Z",
+ "gerado": "2026-12-24T14:50:22.832Z",
  "estados": [
   "pendente",
   "pronta",
@@ -5131,8 +5131,19 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/arquitetura.test.js › obra.js dividido por responsabilidade com contratos",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/arquitetura.test.js › tipos formais (seção 120) em JSDoc com validação",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P15-A",
    "fase": "P15",
    "titulo": "Refatoração arquitetural de obra.js",
@@ -5873,8 +5884,14 @@
    "estimativaComplexidade": 5
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/ablacao.test.js › ablação de cada subsistema mostra influência real",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P17-A",
    "fase": "P17",
    "titulo": "Auditoria de integração e ablação",
@@ -5913,8 +5930,14 @@
    "estimativaComplexidade": 4
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/grafo-tarefas.test.js › cobertura de 100% dos requisitos com evidência",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P17-B",
    "fase": "P17",
    "titulo": "Verificação de cobertura",
@@ -5950,8 +5973,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/grafo-tarefas.test.js › pendências finais corrigidas ou registradas",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P17-C",
    "fase": "P17",
    "titulo": "Correção de pendências finais",
@@ -5987,8 +6016,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/grafo-tarefas.test.js › relatório final com números reproduzíveis",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P17-D",
    "fase": "P17",
    "titulo": "Relatório final",
@@ -17826,8 +17861,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/arquitetura.test.js › obra.js dividido por responsabilidade com contratos",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P15-A-01",
    "fase": "P15",
    "titulo": "obra.js dividido por responsabilidade com contratos",
@@ -17862,8 +17903,14 @@
    "estimativaComplexidade": 5
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/arquitetura.test.js › tipos formais (seção 120) em JSDoc com validação",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P15-A-02",
    "fase": "P15",
    "titulo": "tipos formais (seção 120) em JSDoc com validação",
@@ -18816,8 +18863,14 @@
    "estimativaComplexidade": 5
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/ablacao.test.js › ablação de cada subsistema mostra influência real",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P17-A-01",
    "fase": "P17",
    "titulo": "ablação de cada subsistema mostra influência real",
@@ -18852,8 +18905,14 @@
    "estimativaComplexidade": 4
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/grafo-tarefas.test.js › cobertura de 100% dos requisitos com evidência",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P17-B-01",
    "fase": "P17",
    "titulo": "cobertura de 100% dos requisitos com evidência",
@@ -18885,8 +18944,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/grafo-tarefas.test.js › pendências finais corrigidas ou registradas",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P17-C-01",
    "fase": "P17",
    "titulo": "pendências finais corrigidas ou registradas",
@@ -18918,8 +18983,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/grafo-tarefas.test.js › relatório final com números reproduzíveis",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P17-D-01",
    "fase": "P17",
    "titulo": "relatório final com números reproduzíveis",

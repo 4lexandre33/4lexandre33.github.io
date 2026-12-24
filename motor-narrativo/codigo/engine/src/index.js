@@ -861,3 +861,5 @@ export { verificarConcordancia, verificarRegencia, verificarCrase, verificarColo
 export { centrosDe, coesaoDoParagrafo, reordenarParagrafo, avaliarCenaDramatica, criarEditorDramatico } from './revisao-discursiva.js'; // P11-D-01, P11-D-02
 export { revisarEConfirmar } from './confirmacao.js'; // P11-E-01, P11-E-02
 export { assinaturaDeNivel, JANELAS_NIVEL, repeticaoPorNivel, itensDaObra } from './diversidade-niveis.js'; // P09-G-01
+export { SUBSISTEMAS, SUBSISTEMAS_JANELA, ablar } from './ablacao.js'; // P17-A-01
+export { ESQUEMAS, TIPOS_FORMAIS, validarTipo } from './tipos.js'; // P15-A-02

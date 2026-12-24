@@ -119,8 +119,8 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-116 | PIPELINE DE CONSTRUÇÃO DE CONHECIMENTO | KB-E | concluida | sim | tests/integracao/bases.test.js › pipeline importar → validar → deduplicar → indexar → versionar |
 | REQ-SEC-117 | APRENDIZADO ESTATÍSTICO | P14-A, P14-B | concluida, concluida | sim | tests/integracao/aprendizado.test.js › bandits e atualização bayesiana de estratégias; tests/integracao/aprendizado.test.js › aprendizado separado por obra, estilo, personagem e usuário |
 | REQ-SEC-118 | SEPARAÇÃO DO APRENDIZADO | P14-C | concluida | sim | tests/integracao/aprendizado.test.js › parâmetros versionados e congeláveis |
-| REQ-SEC-119 | REFATORAÇÃO DE OBRA.JS | P15-A | pendente | não | — |
-| REQ-SEC-120 | CONTRATOS E TIPAGEM | P15-A | pendente | não | — |
+| REQ-SEC-119 | REFATORAÇÃO DE OBRA.JS | P15-A | concluida | sim | tests/integracao/arquitetura.test.js › obra.js dividido por responsabilidade com contratos; tests/integracao/arquitetura.test.js › tipos formais (seção 120) em JSDoc com validação |
+| REQ-SEC-120 | CONTRATOS E TIPAGEM | P15-A | concluida | sim | tests/integracao/arquitetura.test.js › obra.js dividido por responsabilidade com contratos; tests/integracao/arquitetura.test.js › tipos formais (seção 120) em JSDoc com validação |
 | REQ-SEC-121 | AUDITORIA MATEMÁTICA COMPLETA | P15-B | concluida | sim | tests/propriedades/matematica.test.js › softmax soma 1; tests/propriedades/matematica.test.js › máximo e mínimo de 1 milhão; tests/propriedades/matematica.test.js › auditoria de todas as fórmulas listadas na seção 121 |
 | REQ-SEC-122 | DETERMINISMO E RNG | P15-C | concluida | sim | tests/persistencia/checkpoint.test.js › retomar do checkpoint produz exatamente os capítulos restantes, sem regenerar os anteriores; tests/regressao/determinismo.test.js › RNG separado por subsistema com semente derivada da decisão |
 | REQ-SEC-123 | CONTROLE DE EXPLOSÃO COMBINATÓRIA | P15-D | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-015; tests/escala/combinatoria.test.js › orçamentos adaptativos por subsistema com comportamento seguro |
@@ -134,16 +134,16 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-131 | TESTES LINGUÍSTICOS | P16-B | concluida | sim | tests/linguistica/corpus.test.js › corpus de casos linguísticos difíceis |
 | REQ-SEC-132 | BENCHMARK DE QUALIDADE LITERÁRIA | P16-H | concluida | sim | tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência |
 | REQ-SEC-133 | BENCHMARKS HISTÓRICOS | P16-H | concluida | sim | tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência |
-| REQ-SEC-134 | AUDITORIA DE INTEGRAÇÃO | P17-A | pendente | não | — |
-| REQ-SEC-135 | REMOÇÃO DE IMPLEMENTAÇÕES SUPERFICIAIS | P17-A | pendente | não | — |
-| REQ-SEC-136 | CRITÉRIOS FINAIS DE ACEITAÇÃO | P17-B, P17-C | pendente, pendente | não | — |
+| REQ-SEC-134 | AUDITORIA DE INTEGRAÇÃO | P17-A | concluida | sim | tests/integracao/ablacao.test.js › ablação de cada subsistema mostra influência real |
+| REQ-SEC-135 | REMOÇÃO DE IMPLEMENTAÇÕES SUPERFICIAIS | P17-A | concluida | sim | tests/integracao/ablacao.test.js › ablação de cada subsistema mostra influência real |
+| REQ-SEC-136 | CRITÉRIOS FINAIS DE ACEITAÇÃO | P17-B, P17-C | concluida, concluida | sim | tests/integracao/grafo-tarefas.test.js › cobertura de 100% dos requisitos com evidência; tests/integracao/grafo-tarefas.test.js › pendências finais corrigidas ou registradas |
 | REQ-SEC-137 | IDENTIFICADORES E DEPENDÊNCIAS INICIAIS | P00-B | concluida | sim | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
-| REQ-SEC-138 | MODELO FUNCIONAL DE UM ESCRITOR ARTIFICIAL | P17-D | pendente | não | — |
-| REQ-SEC-139 | ARQUITETURA FINAL | P15-A | pendente | não | — |
+| REQ-SEC-138 | MODELO FUNCIONAL DE UM ESCRITOR ARTIFICIAL | P17-D | concluida | sim | tests/integracao/grafo-tarefas.test.js › relatório final com números reproduzíveis |
+| REQ-SEC-139 | ARQUITETURA FINAL | P15-A | concluida | sim | tests/integracao/arquitetura.test.js › obra.js dividido por responsabilidade com contratos; tests/integracao/arquitetura.test.js › tipos formais (seção 120) em JSDoc com validação |
 | REQ-SEC-140 | EXEMPLO DE COMPORTAMENTO ESPERADO | P16-C | concluida | sim | tests/narratologia/dramaturgia.test.js › testes de arco, clímax e pagamento |
 | REQ-SEC-141 | seção 141 | P00-B | concluida | sim | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
 | REQ-SEC-142 | RELATÓRIO DE CADA INCREMENTO | P00-B | concluida | sim | tests/integracao/grafo-tarefas.test.js › grafo sem ciclos; tests/integracao/grafo-tarefas.test.js › cobertura documental de 100% das seções; tests/integracao/grafo-tarefas.test.js › a ferramenta recusa concluir |
-| REQ-SEC-143 | OBJETIVO DEFINITIVO | P17-D | pendente | não | — |
+| REQ-SEC-143 | OBJETIVO DEFINITIVO | P17-D | concluida | sim | tests/integracao/grafo-tarefas.test.js › relatório final com números reproduzíveis |
 | REQ-SEC-144 | TAXONOMIA DE FONTES MOTIVACIONAIS E CRITÉRIOS DE AVALIAÇÃO | P18-A | concluida | sim | tests/agencia/motivos.test.js › catálogo de fontes motivacionais com definição operacional; tests/agencia/motivos.test.js › critérios de avaliação separados das fontes; tests/agencia/motivos.test.js › impulso, hábito e compulsão como fontes explícitas |
 | REQ-SEC-145 | CADEIAS DE PORQUÊS (GRAFO MOTIVACIONAL EM CAMADAS) | P18-B | concluida | sim | tests/agencia/porques.test.js › toda intenção voluntária com cadeia de motivos até a raiz; tests/agencia/porques.test.js › níveis SER a AÇÃO para todos os agentes de qualquer universo; tests/agencia/porques.test.js › consultas por quê e para quê ligadas ao grafo causal |
 | REQ-SEC-146 | OBJETIVOS COM DURABILIDADE, MUTABILIDADE E REAVALIAÇÃO CONTÍNUA | P18-C | concluida | sim | tests/agencia/objetivos-duraveis.test.js › durabilidade e mutabilidade dos objetivos; tests/agencia/objetivos-duraveis.test.js › reavaliação contínua com compromisso e custo de abandono; tests/agencia/objetivos-duraveis.test.js › transformações de objetivo com motivo |

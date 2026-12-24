@@ -21,6 +21,7 @@ const DECL = {
   'engine/src/dados/calibracao.js': { origem: 'gerado por tools/calibrar.mjs (estragos sintéticos)', licenca: 'próprio', funcao: 'pesos calibrados do avaliador' },
   'engine/src/dados/validacao-humana.js': { origem: 'gerado por tools/avaliacao-humana/analisar.mjs (respostas de avaliadores humanos; hoje nenhuma)', licenca: 'próprio', funcao: 'estado da validação humana do avaliador' },
   'engine/src/dados/valencias.js': { origem: 'gerado de lexico/combinacoes.txt por tools/construir-valencias.mjs (só contagens de dependências)', licenca: 'CC BY-SA 4.0 (contagens das UD) e domínio público (Machado de Assis)', funcao: 'valência e regência dos 600 verbos mais usados (KB-B-01)' },
+  'engine/src/dados/valencias-2.js': { origem: 'gerado de lexico/combinacoes.txt por tools/construir-valencias.mjs (só contagens de dependências)', licenca: 'CC BY-SA 4.0 (contagens das UD) e domínio público (Machado de Assis)', funcao: '(segunda metade) valência e regência dos 600 verbos mais usados (KB-B-01)' },
   'engine/src/dados/camadas-composicao.js': { origem: 'gerado de generos/, premissas/, sistemas/ e estilos/ por tools/construir-pacotes.mjs', licenca: 'próprio (escrito para o motor)', funcao: 'camadas da composição declarativa (gênero, premissa, sistema, estilo)' },
   'engine/src/dados/calibracao-humana.js': { origem: 'gerado por tools/calibrar-humano.mjs a partir de docs/desenvolvimento/validacao/prosa-humana.json (trechos de Machado de Assis) e de capítulos do motor', licenca: 'próprio (números); trechos em domínio público', funcao: 'pesos de naturalidade e diálogo revistos com prosa humana (não usados por padrão)' },
   'engine/src/dados/pacotes.js': { origem: 'gerado de universos/<id>/*.json por tools/construir-pacotes.mjs', licenca: 'próprio (frases originais)', funcao: 'universos (elenco, lugares, poderes, regras, ações)' },
@@ -31,7 +32,7 @@ const contarLinhas = (txt) => { let n = 0; for (let i = 0; i < txt.length; i++) 
 function cabecalho(txt) { const h = {}; for (const l of txt.slice(0, 20000).split('\n')) { if (!l.startsWith('#')) continue; const [k, ...v] = l.slice(1).split(' '); if (k && !(k in h)) h[k] = v.join(' ').slice(0, 300); } return h; }
 function quemUsa(nome) {
   const base = nome.split('/').pop(); const usa = [];
-  for (const dir of ['engine/src', 'tools', 'userscript']) { const p = RAIZ + dir; if (!existsSync(p)) continue;
+  for (const dir of ['engine/src', 'engine/src/dados', 'tools', 'userscript']) /* v5.47: um gerado pode ser importado por outro (valencias-2) */ { const p = RAIZ + dir; if (!existsSync(p)) continue;
     for (const f of readdirSync(p)) { if (!/\.(m?js)$/.test(f)) continue; const t = readFileSync(join(p, f), 'utf8'); if (t.includes(base.replace(/\.js$/, '.js')) || t.includes(base.replace(/\.js$/, ''))) usa.push(`${dir}/${f}`); } }
   return usa.filter((u) => !u.endsWith(nome) && !u.includes('inventario-bases'));
 }

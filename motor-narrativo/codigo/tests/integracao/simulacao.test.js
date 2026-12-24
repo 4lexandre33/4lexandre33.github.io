@@ -1,15 +1,15 @@
 // v4.9 · P03-D — simulação do mundo pela linguagem de ações
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import * as M from '../../engine/src/index.js';
 import { PACOTES } from '../../engine/src/dados/pacotes.js';
 
 describe('simulação universal do mundo (P03-D)', () => {
   it('mundo executa os verbos pela linguagem de ações', () => {
     // nenhuma tabela própria de verbo → efeito sobrou no mundo nem na obra: os dois leem o operador declarado
-    const mundo = readFileSync(new URL('../../engine/src/mundo.js', import.meta.url), 'utf8'), obra = readFileSync(new URL('../../engine/src/obra.js', import.meta.url), 'utf8');
+    const mundo = readFileSync(new URL('../../engine/src/mundo.js', import.meta.url), 'utf8'), obra = readdirSync(new URL('../../engine/src/', import.meta.url)).filter((f) => /^obra(-.*)?\.js$/.test(f)).map((f) => readFileSync(new URL('../../engine/src/' + f, import.meta.url), 'utf8')).join('\n'); // v5.47: obra.js dividido em módulos
     expect(mundo).not.toMatch(/\/\^\(pegar\|segurar/); expect(obra).not.toMatch(/VERBO_EVENTO/);
-    expect(obra).toMatch(/executarAcao\(NUC_ACOES/);
+    expect(obra).toMatch(/executarAcao\((__ob\.)?NUC_ACOES/);
     // numa obra real, todo evento vindo de um verbo da prosa é o evento do operador que declara aquele verbo
     const r = M.escreverObra({ capitulos: 3, semente: 'sim1', universo: 'ilhas-de-sal', palavras: 1200 }); const N = r.nucleoAPI;
     const deVerbo = N.eventos.filter((e) => e.fonte && M.verboDoMundo(e.fonte));

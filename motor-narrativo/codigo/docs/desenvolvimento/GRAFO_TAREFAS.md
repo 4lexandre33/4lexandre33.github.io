@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.46.0
+- **Versão do motor:** 5.47.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-24T12:59:46.825Z
+- **Grafo gerado em:** 2026-12-24T14:50:22.832Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 406 de 417
-- **Requisitos:** 206, satisfeitos 198 (96,1%)
-- **Por estado:** concluida 406 · pendente 11
+- **Concluídas:** 417 de 417
+- **Requisitos:** 206, satisfeitos 206 (100%)
+- **Por estado:** concluida 417
 
 ## Como usar (Claude Code)
 
@@ -41,15 +41,14 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 8 |
 | [x] | [P13](#fase-p13) | UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO | 13 | 13 |
 | [x] | [P14](#fase-p14) | APRENDIZADO E ADAPTAÇÃO | 6 | 6 |
-| [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 15 |
+| [x] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 18 |
 | [x] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 19 |
-| [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
+| [x] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 8 |
 | [x] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 51 |
 
 ## Próximas tarefas prontas
 
-- [ ] `P17-A-01` (P0) ablação de cada subsistema mostra influência real
-- [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
+—
 
 # Fases, macrotarefas e subtarefas
 
@@ -11488,11 +11487,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P15
 
-**ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO** — 15 de 18 tarefas concluídas.
+**ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO** — 18 de 18 tarefas concluídas.
 
-### [ ] P15-A · Refatoração arquitetural de obra.js
+### [x] P15-A · Refatoração arquitetural de obra.js
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P15-A`
 - **Tipo:** macrotarefa
 - **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
@@ -11503,27 +11502,29 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 8
 - **Seções da especificação mestra:** 119, 120, 139
 - **Descrição:** Refatoração arquitetural de obra.js — requisitos: REFATORAÇÃO DE OBRA.JS; CONTRATOS E TIPAGEM; ARQUITETURA FINAL
-- **Dependências:** `P15-A-01` (pendente), `P15-A-02` (pendente)
+- **Dependências:** `P15-A-01` (concluída), `P15-A-02` (concluída)
 - **Subtarefas:** `P15-A-01`, `P15-A-02`
 - **Requisitos:** `REQ-SEC-119`, `REQ-SEC-120`, `REQ-SEC-139`
 - **Arquivos afetados:** `engine/src/obra.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/arquitetura.test.js › obra.js dividido por responsabilidade com contratos`
-  - [ ] `tests/integracao/arquitetura.test.js › tipos formais (seção 120) em JSDoc com validação`
+  - [x] `tests/integracao/arquitetura.test.js › obra.js dividido por responsabilidade com contratos`
+  - [x] `tests/integracao/arquitetura.test.js › tipos formais (seção 120) em JSDoc com validação`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/arquitetura.test.js › obra.js dividido por responsabilidade com contratos` (2026-12-24)
+  - [x] teste: `tests/integracao/arquitetura.test.js › tipos formais (seção 120) em JSDoc com validação` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P15-A-01 · obra.js dividido por responsabilidade com contratos
+#### [x] P15-A-01 · obra.js dividido por responsabilidade com contratos
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P15-A-01`
 - **Tipo:** subtarefa
 - **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
@@ -11539,20 +11540,21 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/obra.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] nenhum arquivo do motor acima de 60 KB
-  - [ ] módulos conversam por contratos
+  - [x] nenhum arquivo do motor acima de 60 KB
+  - [x] módulos conversam por contratos
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/arquitetura.test.js › obra.js dividido por responsabilidade com contratos`
+  - [x] `tests/integracao/arquitetura.test.js › obra.js dividido por responsabilidade com contratos`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/arquitetura.test.js › obra.js dividido por responsabilidade com contratos` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P15-A-02 · tipos formais (seção 120) em JSDoc com validação
+#### [x] P15-A-02 · tipos formais (seção 120) em JSDoc com validação
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P15-A-02`
 - **Tipo:** subtarefa
 - **Fase:** P15 — ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO
@@ -11562,20 +11564,21 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Refatoração arquitetural de obra.js: tipos formais (seção 120) em JSDoc com validação.
-- **Dependências:** `P15-A-01` (pendente)
+- **Dependências:** `P15-A-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-119`, `REQ-SEC-120`, `REQ-SEC-139`
 - **Arquivos afetados:** `engine/src/obra.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] WorldState, NarrativeEvent, ScenePlan… validados em tempo de teste
+  - [x] WorldState, NarrativeEvent, ScenePlan… validados em tempo de teste
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/arquitetura.test.js › tipos formais (seção 120) em JSDoc com validação`
+  - [x] `tests/integracao/arquitetura.test.js › tipos formais (seção 120) em JSDoc com validação`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/arquitetura.test.js › tipos formais (seção 120) em JSDoc com validação` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [x] P15-B · Auditoria matemática (NaN, overflow, spreads)
@@ -12647,11 +12650,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P17
 
-**AUDITORIA FINAL E CONCLUSÃO INTEGRAL** — 0 de 8 tarefas concluídas.
+**AUDITORIA FINAL E CONCLUSÃO INTEGRAL** — 8 de 8 tarefas concluídas.
 
-### [ ] P17-A · Auditoria de integração e ablação
+### [x] P17-A · Auditoria de integração e ablação
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P17-A`
 - **Tipo:** macrotarefa
 - **Fase:** P17 — AUDITORIA FINAL E CONCLUSÃO INTEGRAL
@@ -12662,26 +12665,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 4
 - **Seções da especificação mestra:** 134, 135
 - **Descrição:** Auditoria de integração e ablação — requisitos: AUDITORIA DE INTEGRAÇÃO; REMOÇÃO DE IMPLEMENTAÇÕES SUPERFICIAIS
-- **Dependências:** `P16-H` (concluída), `P16-I` (concluída), `P18-J` (concluída), `P17-A-01` (pendente)
+- **Dependências:** `P16-H` (concluída), `P16-I` (concluída), `P18-J` (concluída), `P17-A-01` (concluída)
 - **Subtarefas:** `P17-A-01`
 - **Requisitos:** `REQ-SEC-134`, `REQ-SEC-135`
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/ablacao.test.js › ablação de cada subsistema mostra influência real`
+  - [x] `tests/integracao/ablacao.test.js › ablação de cada subsistema mostra influência real`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/ablacao.test.js › ablação de cada subsistema mostra influência real` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P17-A-01 · ablação de cada subsistema mostra influência real
+#### [x] P17-A-01 · ablação de cada subsistema mostra influência real
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P17-A-01`
 - **Tipo:** subtarefa
 - **Fase:** P17 — AUDITORIA FINAL E CONCLUSÃO INTEGRAL
@@ -12697,19 +12701,20 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] desligar subsistema muda a medida que ele deveria mudar
+  - [x] desligar subsistema muda a medida que ele deveria mudar
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/ablacao.test.js › ablação de cada subsistema mostra influência real`
+  - [x] `tests/integracao/ablacao.test.js › ablação de cada subsistema mostra influência real`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/ablacao.test.js › ablação de cada subsistema mostra influência real` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P17-B · Verificação de cobertura
+### [x] P17-B · Verificação de cobertura
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P17-B`
 - **Tipo:** macrotarefa
 - **Fase:** P17 — AUDITORIA FINAL E CONCLUSÃO INTEGRAL
@@ -12720,26 +12725,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 2
 - **Seções da especificação mestra:** 136
 - **Descrição:** Verificação de cobertura — requisitos: CRITÉRIOS FINAIS DE ACEITAÇÃO
-- **Dependências:** `P17-A` (pendente), `P17-B-01` (pendente)
+- **Dependências:** `P17-A` (concluída), `P17-B-01` (concluída)
 - **Subtarefas:** `P17-B-01`
 - **Requisitos:** `REQ-SEC-136`
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/grafo-tarefas.test.js › cobertura de 100% dos requisitos com evidência`
+  - [x] `tests/integracao/grafo-tarefas.test.js › cobertura de 100% dos requisitos com evidência`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/grafo-tarefas.test.js › cobertura de 100% dos requisitos com evidência` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P17-B-01 · cobertura de 100% dos requisitos com evidência
+#### [x] P17-B-01 · cobertura de 100% dos requisitos com evidência
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P17-B-01`
 - **Tipo:** subtarefa
 - **Fase:** P17 — AUDITORIA FINAL E CONCLUSÃO INTEGRAL
@@ -12749,25 +12755,26 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Verificação de cobertura: cobertura de 100% dos requisitos com evidência.
-- **Dependências:** `P17-A` (pendente)
+- **Dependências:** `P17-A` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-136`
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] verificar-conclusao sem pendência
+  - [x] verificar-conclusao sem pendência
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/grafo-tarefas.test.js › cobertura de 100% dos requisitos com evidência`
+  - [x] `tests/integracao/grafo-tarefas.test.js › cobertura de 100% dos requisitos com evidência`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/grafo-tarefas.test.js › cobertura de 100% dos requisitos com evidência` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P17-C · Correção de pendências finais
+### [x] P17-C · Correção de pendências finais
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P17-C`
 - **Tipo:** macrotarefa
 - **Fase:** P17 — AUDITORIA FINAL E CONCLUSÃO INTEGRAL
@@ -12778,26 +12785,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 2
 - **Seções da especificação mestra:** 136
 - **Descrição:** Correção de pendências finais — requisitos: CRITÉRIOS FINAIS DE ACEITAÇÃO
-- **Dependências:** `P17-B` (pendente), `P17-C-01` (pendente)
+- **Dependências:** `P17-B` (concluída), `P17-C-01` (concluída)
 - **Subtarefas:** `P17-C-01`
 - **Requisitos:** `REQ-SEC-136`
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/grafo-tarefas.test.js › pendências finais corrigidas ou registradas`
+  - [x] `tests/integracao/grafo-tarefas.test.js › pendências finais corrigidas ou registradas`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/grafo-tarefas.test.js › pendências finais corrigidas ou registradas` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P17-C-01 · pendências finais corrigidas ou registradas
+#### [x] P17-C-01 · pendências finais corrigidas ou registradas
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P17-C-01`
 - **Tipo:** subtarefa
 - **Fase:** P17 — AUDITORIA FINAL E CONCLUSÃO INTEGRAL
@@ -12807,25 +12815,26 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Correção de pendências finais: pendências finais corrigidas ou registradas.
-- **Dependências:** `P17-B` (pendente)
+- **Dependências:** `P17-B` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-136`
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] BLOQUEIOS.md e LIMITACOES sem item sem dono
+  - [x] BLOQUEIOS.md e LIMITACOES sem item sem dono
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/grafo-tarefas.test.js › pendências finais corrigidas ou registradas`
+  - [x] `tests/integracao/grafo-tarefas.test.js › pendências finais corrigidas ou registradas`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/grafo-tarefas.test.js › pendências finais corrigidas ou registradas` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P17-D · Relatório final
+### [x] P17-D · Relatório final
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P17-D`
 - **Tipo:** macrotarefa
 - **Fase:** P17 — AUDITORIA FINAL E CONCLUSÃO INTEGRAL
@@ -12836,26 +12845,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 2
 - **Seções da especificação mestra:** 138, 143
 - **Descrição:** Relatório final — requisitos: MODELO FUNCIONAL DE UM ESCRITOR ARTIFICIAL; OBJETIVO DEFINITIVO
-- **Dependências:** `P17-C` (pendente), `P17-D-01` (pendente)
+- **Dependências:** `P17-C` (concluída), `P17-D-01` (concluída)
 - **Subtarefas:** `P17-D-01`
 - **Requisitos:** `REQ-SEC-138`, `REQ-SEC-143`
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/grafo-tarefas.test.js › relatório final com números reproduzíveis`
+  - [x] `tests/integracao/grafo-tarefas.test.js › relatório final com números reproduzíveis`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/grafo-tarefas.test.js › relatório final com números reproduzíveis` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P17-D-01 · relatório final com números reproduzíveis
+#### [x] P17-D-01 · relatório final com números reproduzíveis
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P17-D-01`
 - **Tipo:** subtarefa
 - **Fase:** P17 — AUDITORIA FINAL E CONCLUSÃO INTEGRAL
@@ -12865,20 +12875,21 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Relatório final: relatório final com números reproduzíveis.
-- **Dependências:** `P17-C` (pendente)
+- **Dependências:** `P17-C` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-138`, `REQ-SEC-143`
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] RELATORIO_FINAL.md com comandos que reproduzem cada número
+  - [x] RELATORIO_FINAL.md com comandos que reproduzem cada número
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/grafo-tarefas.test.js › relatório final com números reproduzíveis`
+  - [x] `tests/integracao/grafo-tarefas.test.js › relatório final com números reproduzíveis`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/grafo-tarefas.test.js › relatório final com números reproduzíveis` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 
@@ -14722,10 +14733,10 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P14-A` ✓, `P14-B` ✓
 - [x] **REQ-SEC-118** (seção 118) SEPARAÇÃO DO APRENDIZADO — obrigatório
   - tarefas: `P14-C` ✓
-- [ ] **REQ-SEC-119** (seção 119) REFATORAÇÃO DE OBRA.JS — obrigatório
-  - tarefas: `P15-A` (pendente)
-- [ ] **REQ-SEC-120** (seção 120) CONTRATOS E TIPAGEM — obrigatório
-  - tarefas: `P15-A` (pendente)
+- [x] **REQ-SEC-119** (seção 119) REFATORAÇÃO DE OBRA.JS — obrigatório
+  - tarefas: `P15-A` ✓
+- [x] **REQ-SEC-120** (seção 120) CONTRATOS E TIPAGEM — obrigatório
+  - tarefas: `P15-A` ✓
 - [x] **REQ-SEC-121** (seção 121) AUDITORIA MATEMÁTICA COMPLETA — obrigatório
   - tarefas: `P15-B` ✓
 - [x] **REQ-SEC-122** (seção 122) DETERMINISMO E RNG — obrigatório
@@ -14752,26 +14763,26 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P16-H` ✓
 - [x] **REQ-SEC-133** (seção 133) BENCHMARKS HISTÓRICOS — obrigatório
   - tarefas: `P16-H` ✓
-- [ ] **REQ-SEC-134** (seção 134) AUDITORIA DE INTEGRAÇÃO — obrigatório
-  - tarefas: `P17-A` (pendente)
-- [ ] **REQ-SEC-135** (seção 135) REMOÇÃO DE IMPLEMENTAÇÕES SUPERFICIAIS — obrigatório
-  - tarefas: `P17-A` (pendente)
-- [ ] **REQ-SEC-136** (seção 136) CRITÉRIOS FINAIS DE ACEITAÇÃO — obrigatório
-  - tarefas: `P17-B` (pendente), `P17-C` (pendente)
+- [x] **REQ-SEC-134** (seção 134) AUDITORIA DE INTEGRAÇÃO — obrigatório
+  - tarefas: `P17-A` ✓
+- [x] **REQ-SEC-135** (seção 135) REMOÇÃO DE IMPLEMENTAÇÕES SUPERFICIAIS — obrigatório
+  - tarefas: `P17-A` ✓
+- [x] **REQ-SEC-136** (seção 136) CRITÉRIOS FINAIS DE ACEITAÇÃO — obrigatório
+  - tarefas: `P17-B` ✓, `P17-C` ✓
 - [x] **REQ-SEC-137** (seção 137) IDENTIFICADORES E DEPENDÊNCIAS INICIAIS — obrigatório
   - tarefas: `P00-B` ✓
-- [ ] **REQ-SEC-138** (seção 138) MODELO FUNCIONAL DE UM ESCRITOR ARTIFICIAL — obrigatório
-  - tarefas: `P17-D` (pendente)
-- [ ] **REQ-SEC-139** (seção 139) ARQUITETURA FINAL — obrigatório
-  - tarefas: `P15-A` (pendente)
+- [x] **REQ-SEC-138** (seção 138) MODELO FUNCIONAL DE UM ESCRITOR ARTIFICIAL — obrigatório
+  - tarefas: `P17-D` ✓
+- [x] **REQ-SEC-139** (seção 139) ARQUITETURA FINAL — obrigatório
+  - tarefas: `P15-A` ✓
 - [x] **REQ-SEC-140** (seção 140) EXEMPLO DE COMPORTAMENTO ESPERADO — obrigatório
   - tarefas: `P16-C` ✓
 - [x] **REQ-SEC-141** (seção 141) seção 141 — obrigatório
   - tarefas: `P00-B` ✓
 - [x] **REQ-SEC-142** (seção 142) RELATÓRIO DE CADA INCREMENTO — obrigatório
   - tarefas: `P00-B` ✓
-- [ ] **REQ-SEC-143** (seção 143) OBJETIVO DEFINITIVO — obrigatório
-  - tarefas: `P17-D` (pendente)
+- [x] **REQ-SEC-143** (seção 143) OBJETIVO DEFINITIVO — obrigatório
+  - tarefas: `P17-D` ✓
 - [x] **REQ-SEC-144** (seção 144) TAXONOMIA DE FONTES MOTIVACIONAIS E CRITÉRIOS DE AVALIAÇÃO — obrigatório
   - tarefas: `P18-A` ✓
 - [x] **REQ-SEC-145** (seção 145) CADEIAS DE PORQUÊS (GRAFO MOTIVACIONAL EM CAMADAS) — obrigatório
@@ -17182,6 +17193,10 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P14-B-01` — teste: `tests/integracao/aprendizado.test.js › aprendizado separado por obra, estilo, personagem e usuário`
 - [x] `P14-C` — teste: `tests/integracao/aprendizado.test.js › parâmetros versionados e congeláveis`
 - [x] `P14-C-01` — teste: `tests/integracao/aprendizado.test.js › parâmetros versionados e congeláveis`
+- [x] `P15-A` — teste: `tests/integracao/arquitetura.test.js › obra.js dividido por responsabilidade com contratos`
+- [x] `P15-A` — teste: `tests/integracao/arquitetura.test.js › tipos formais (seção 120) em JSDoc com validação`
+- [x] `P15-A-01` — teste: `tests/integracao/arquitetura.test.js › obra.js dividido por responsabilidade com contratos`
+- [x] `P15-A-02` — teste: `tests/integracao/arquitetura.test.js › tipos formais (seção 120) em JSDoc com validação`
 - [x] `P15-E` — teste: `tests/escala/paralelismo.test.js › avaliação de candidatos em workers determinística`
 - [x] `P15-E-01` — teste: `tests/escala/paralelismo.test.js › avaliação de candidatos em workers determinística`
 - [x] `P16-B` — teste: `tests/linguistica/corpus.test.js › corpus de casos linguísticos difíceis`
@@ -17194,6 +17209,14 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P16-H-01` — teste: `tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência`
 - [x] `P16-I` — teste: `tests/longa-duracao/cem-mil.test.js › 100.000+ capítulos com amostragem integral`
 - [x] `P16-I-01` — teste: `tests/longa-duracao/cem-mil.test.js › 100.000+ capítulos com amostragem integral`
+- [x] `P17-A` — teste: `tests/integracao/ablacao.test.js › ablação de cada subsistema mostra influência real`
+- [x] `P17-A-01` — teste: `tests/integracao/ablacao.test.js › ablação de cada subsistema mostra influência real`
+- [x] `P17-B` — teste: `tests/integracao/grafo-tarefas.test.js › cobertura de 100% dos requisitos com evidência`
+- [x] `P17-B-01` — teste: `tests/integracao/grafo-tarefas.test.js › cobertura de 100% dos requisitos com evidência`
+- [x] `P17-C` — teste: `tests/integracao/grafo-tarefas.test.js › pendências finais corrigidas ou registradas`
+- [x] `P17-C-01` — teste: `tests/integracao/grafo-tarefas.test.js › pendências finais corrigidas ou registradas`
+- [x] `P17-D` — teste: `tests/integracao/grafo-tarefas.test.js › relatório final com números reproduzíveis`
+- [x] `P17-D-01` — teste: `tests/integracao/grafo-tarefas.test.js › relatório final com números reproduzíveis`
 - [x] `P18-J` — teste: `tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero`
 - [x] `P18-J` — teste: `tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA`
 - [x] `P18-J` — teste: `tests/agencia/json-ao-livro.test.js › benchmark de agência`

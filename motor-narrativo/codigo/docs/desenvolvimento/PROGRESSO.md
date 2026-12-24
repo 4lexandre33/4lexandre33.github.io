@@ -2,6 +2,85 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 147 · 2026-12-24 · v5.47.0 · grafo concluído: P17 (ablação, cobertura, pendências, relatório final) e P15-A (arquivos < 60 KB, tipos formais)
+
+### Grafo concluído
+
+**417/417 tarefas e 206/206 requisitos (100%).** `verificar-conclusao.mjs` diz "concluído: todos os requisitos obrigatórios satisfeitos", `verificar-evidencias.mjs` acha 0 evidências ausentes, e `gerar-relatorio-final.mjs --verificar` confere. Os testes do grafo foram rodados de novo com o estado final e passam (8/8).
+
+**Ajuste depois de fechar o grafo:** o teste "a ferramenta recusa concluir tarefa sem evidência" usava P17-D como exemplo de tarefa sem evidência. Com P17-D concluída, o exemplo deixou de valer, e a ferramenta aceitava, corretamente, porque a tarefa já tem evidência. O teste passou a conferir a recusa com uma evidência que não existe. Depois do ajuste, o arquivo passa (8/8).
+
+### P17-A-01 · ablação de cada subsistema
+
+- **`ablar` (`engine/src/ablacao.js`):** 12 subsistemas desligados, um por vez. Em todos, a medida esperada mudou no sentido esperado:
+
+| desligado | medida | com → sem |
+|---|---|---|
+| revisão | edições da revisão | 3 → 0 |
+| núcleo | eventos | 223 → 43 |
+| relógio | dias passados | 11 → 6 |
+| rede | tamanho da rede | 2.745 → 520 |
+| metas | tamanho das metas | 1.874 → 1.747 |
+| linguagem | palavras | 4.891 → 5.246 |
+| narrativa | eventos | 223 → 219 |
+| agentes | metas | 1.874 → 1.747 |
+| críticos | edições | 3 → 0 |
+| saturação (8 cap.) | recusas por saturação | 2 → 0 |
+| mentiras (8 cap.) | mentiras contadas | 1 → 0 |
+| diversidade (8 cap.) | barradas por repetição de sentido | 8 → 0 |
+
+- **Achado:** sem saturação ou sem diversidade, o texto nesta amostra sai igual, porque as frases recusadas foram trocadas por equivalentes. As medidas mudam, mas o efeito no texto só aparece com mais capítulos (o BUG-028 mostra isso em 24).
+
+### P15-A-01 · obra.js dividido por responsabilidade com contratos
+
+- **Codemod com acorn, eslint-scope e magic-string** (`tools/refatoracao/`, dependências fora do `package.json`):
+  - `gerarObra` (273 KB numa função só) virou um `obra.js` de 7 KB, que chama, em ordem, 11 módulos: `obra-preparo-01/02`, `obra-funcoes-01`, `obra-capitulo-funcoes-01`, `obra-capitulo-01…06` e `obra-fecho-01`, além de `obra-base.js` com as tabelas.
+  - O escopo da obra virou o contexto `__ob`, e o de cada capítulo, `__cap`.
+  - `criarAgentes` (91 KB) foi dividido da mesma forma: `agentes-fabrica-01`, `-funcoes-01/02` e `agentes-base`.
+  - `camadas`, `prosa`, `nucleo` e `escritor` tiveram as declarações-folha tiradas para `*-tabelas.js`, sem ciclo.
+  - `dados/valencias.js` (81 KB) passou a ser gerado em duas metades. A pipeline das bases confere as duas juntas e continua reproduzível.
+- **Contratos:** cada módulo dividido exporta `CONTRATO` (responsabilidade, funções, campos de `__ob`/`__cap`/`__ag`). O teste confere que todo campo usado no código está declarado e que nenhuma parte importa de volta o módulo de origem.
+- **Comportamento conferido:**
+  - **Texto idêntico:** hashes 7e9a7f316c27 e 6e65cb8ef11e, piloto cdfc5529, e mais dois hashes calculados antes da divisão no teste novo.
+  - **Exportações iguais** às de antes nos seis módulos.
+  - **Tempo de geração igual:** 2,07 s contra 2,06 s.
+- **Dois defeitos achados e corrigidos durante a divisão:**
+  1. Uma variável de módulo reatribuída (`NOMES_NO_MEIO`, em `camadas.js`) não podia ser movida para outro módulo. Agora ela é limpa com `clear()`, sem reatribuição.
+  2. Uma versão intermediária do codemod repetia instalações de funções. Foi conferido por aviso do esbuild e corrigido; os avisos do build voltaram a ser os mesmos de antes.
+- **Maior arquivo do motor agora:** 52 KB.
+- **Teste:** `tests/integracao/arquitetura.test.js › obra.js dividido por responsabilidade com contratos`.
+
+### P15-A-02 · tipos formais (seção 120) em JSDoc com validação
+
+- **`engine/src/tipos.js`:** traz os 21 tipos da seção 120 (WorldState, NarrativeEvent, ScenePlan, StoryCheckpoint…), com `@typedef` e esquema.
+- **Teste:** passa pelo esquema um objeto real de cada sistema (retrato do núcleo, evento, efeito, frame da gramática, proposição, agente, objetivo, plano GOAP, arco, roteiro de cena, beat, plano de discurso, conversa, frase candidata, resultado de validação, lembrança, consulta e checkpoint), e todos passam. Também confirma que o validador recusa o que não bate.
+
+### P17-B-01 · cobertura de 100% dos requisitos com evidência
+
+- **`tests/integracao/grafo-tarefas.test.js`** confere quatro coisas:
+  - todas as evidências registradas apontam para testes que existem (`verificar-evidencias.mjs`: 0 ausentes);
+  - toda tarefa concluída tem evidência;
+  - todo teste obrigatório existe ou está registrado como cumprido por um teste com outro nome;
+  - todo requisito obrigatório está satisfeito.
+- **Achado honesto:** 52 testes obrigatórios previstos na decomposição nunca existiram com aquele nome. As tarefas foram cumpridas por testes com outro nome, já registrados como evidência (por exemplo, P03-E-01 pelo teste "lugar tem pai; estar no cômodo é estar no edifício…"). A lista completa, com as evidências de cada um, está em `docs/desenvolvimento/EVIDENCIAS_COM_OUTRO_NOME.json`.
+
+### P17-C-01 · pendências finais corrigidas ou registradas
+
+- **`LIMITACOES_CONHECIDAS.md` reescrito** para a v5.47: 18 itens atuais, cada um com dono e próximo passo. O histórico ficou no fim, sem edição. O que a v5.47 resolveu ("obra.js continua grande") saiu da lista de atuais.
+- **`BLOQUEIOS.md`:** 3 atuais, cada um com dono e próximo passo, e 2 resolvidos.
+
+### P17-D-01 · relatório final com números reproduzíveis
+
+- **`tools/desenvolvimento/gerar-relatorio-final.mjs`** gera `docs/desenvolvimento/RELATORIO_FINAL.md` a partir dos arquivos de estado. São 9 números, cada um com o comando que o reproduz e o arquivo de origem; `--verificar` confere o arquivo contra o estado.
+
+### Comum
+
+- **Texto:** idêntico.
+- **Procedimento:**
+  - o número da versão de checkpoint agora fica na linha 7 de `obra.js` (`VERSAO_CHECKPOINT`);
+  - antes da suíte, rodar `node tools/benchmark-literario.mjs` para registrar a versão.
+- **Suíte:** 648 passaram na rodada completa. A única falha foi o benchmark literário, porque eu não tinha gravado a entrada da 5.47.0 antes de rodar (passo esquecido). Gravei, rodei o arquivo de novo e passou. Total: 649 passaram, mais 1 falha esperada. **Rodada final**, com os testes de P17 e o grafo em 411/417: 652 passaram, mais 1 falha esperada.
+
 ## Incremento 146 · 2026-12-24 · v5.46.0 · P16-I-01 (100.000+), P16-B-01 (corpus linguístico), P11-D e P11-E (reescrita e confirmação transacional) e P09-G (diversidade multinível)
 
 ### Blocos fechados

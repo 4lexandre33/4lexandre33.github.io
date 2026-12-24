@@ -48,6 +48,9 @@
    "usadaPor": [
     "engine/src/combinacoes.js",
     "engine/src/valencia.js",
+    "engine/src/dados/colocacoes.js",
+    "engine/src/dados/valencias-2.js",
+    "engine/src/dados/valencias.js",
     "tools/build-site.mjs",
     "tools/construir-colocacoes.mjs",
     "tools/construir-combinacoes.mjs",
@@ -159,12 +162,14 @@
    "funcao": "registro de atributos do agente em dez famílias, com efeito causal declarado",
    "cobertura": {},
    "usadaPor": [
-    "engine/src/agentes.js",
+    "engine/src/agentes-fabrica-funcoes-02.js",
     "engine/src/atributos.js",
     "engine/src/entidades.js",
     "engine/src/ficha.js",
     "engine/src/index.js",
     "engine/src/mundo.js",
+    "engine/src/obra-base.js",
+    "engine/src/obra-fecho-01.js",
     "engine/src/obra.js",
     "engine/src/pacotes.js",
     "engine/src/prosa.js",
@@ -200,7 +205,9 @@
    "usadaPor": [
     "engine/src/benchmark-literario.js",
     "engine/src/index.js",
+    "engine/src/obra-base.js",
     "engine/src/obra.js",
+    "engine/src/dados/calibracao-humana.js",
     "tools/benchmark.mjs",
     "tools/calibrar-humano.mjs",
     "tools/calibrar.mjs"
@@ -233,7 +240,8 @@
    "cobertura": {},
    "usadaPor": [
     "engine/src/estaticos.js",
-    "engine/src/obra.js",
+    "engine/src/obra-fecho-01.js",
+    "engine/src/obra-preparo-02.js",
     "engine/src/semantica.js",
     "tools/construir-colocacoes.mjs"
    ],
@@ -254,18 +262,36 @@
     "engine/src/conceitos-novos.js",
     "engine/src/index.js",
     "engine/src/multiverso.js",
+    "engine/src/obra-base.js",
     "engine/src/obra.js",
     "engine/src/perfis-piloto.js",
     "engine/src/seres.js",
     "engine/src/universos.js",
+    "engine/src/dados/camadas-composicao.js",
     "tools/construir-pacotes.mjs"
    ],
    "usadaNoMotor": true
   },
   {
-   "arquivo": "engine/src/dados/valencias.js",
-   "bytes": 81255,
+   "arquivo": "engine/src/dados/valencias-2.js",
+   "bytes": 40705,
    "linhas": 2,
+   "origem": "gerado de lexico/combinacoes.txt por tools/construir-valencias.mjs (só contagens de dependências)",
+   "licenca": "CC BY-SA 4.0 (contagens das UD) e domínio público (Machado de Assis)",
+   "fontesNoArquivo": null,
+   "funcao": "(segunda metade) valência e regência dos 600 verbos mais usados (KB-B-01)",
+   "cobertura": {},
+   "usadaPor": [
+    "engine/src/dados/valencias.js",
+    "tools/construir-valencias.mjs",
+    "tools/pipeline-bases.mjs"
+   ],
+   "usadaNoMotor": true
+  },
+  {
+   "arquivo": "engine/src/dados/valencias.js",
+   "bytes": 40796,
+   "linhas": 3,
    "origem": "gerado de lexico/combinacoes.txt por tools/construir-valencias.mjs (só contagens de dependências)",
    "licenca": "CC BY-SA 4.0 (contagens das UD) e domínio público (Machado de Assis)",
    "fontesNoArquivo": null,
@@ -273,6 +299,7 @@
    "cobertura": {},
    "usadaPor": [
     "engine/src/valencia.js",
+    "engine/src/dados/valencias-2.js",
     "tools/construir-valencias.mjs",
     "tools/pipeline-bases.mjs"
    ],
@@ -327,6 +354,6 @@
    "usadaNoMotor": true
   }
  ],
- "totalBytes": 24883005,
+ "totalBytes": 24883251,
  "problemas": []
 }

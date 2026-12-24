@@ -66,8 +66,8 @@
     {
       "arquivo": "engine/src/dados/valencias.js",
       "de": "lexico/combinacoes.txt",
-      "sha256": "291db99cc7ae3bcc1065d68bfa26fde3dbc4ca42b6d05d731e8edf17fb479bf1",
-      "reconstruido": "291db99cc7ae3bcc1065d68bfa26fde3dbc4ca42b6d05d731e8edf17fb479bf1",
+      "sha256": "fbf80aefd8ade0d0d4139c572a0b66019d09c95d9ee020989703f0559c754308",
+      "reconstruido": "fbf80aefd8ade0d0d4139c572a0b66019d09c95d9ee020989703f0559c754308",
       "reproduzivel": true
     }
   ],

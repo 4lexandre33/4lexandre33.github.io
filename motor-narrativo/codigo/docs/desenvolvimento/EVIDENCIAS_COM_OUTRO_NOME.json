@@ -1,0 +1,404 @@
+{
+ "formato": "motor-narrativo/evidencias-com-outro-nome@1",
+ "nota": "Testes obrigatórios do planejamento (nomes previstos na decomposição) que foram cumpridos por testes com outro nome. Cada item lista as evidências registradas na tarefa; verificar-evidencias.mjs confere que elas existem.",
+ "itens": [
+  {
+   "tarefa": "P02-B",
+   "obrigatorio": "tests/persistencia/armazenamento.test.js › site grava o checkpoint em OPFS quando disponível e em IndexedDB senão",
+   "cumpridoPor": [
+    "tests/persistencia/armazenamento.test.js › obra persiste capítulos arquivados e checkpoints",
+    "tests/adversariais/defeitos-v4-arquiteturais.test.js › P02-B parcial: janela de memória — histórico, relações, grafo causal, capítulos, crítica e contratos saem da RAM; obra e resumo idênticos",
+    "tests/persistencia/frio.test.js › grava, lê, regrava e apaga; o checkpoint corta o arquivo e o índice volta ao instante salvo",
+    "tests/persistencia/frio.test.js › obra com janela e frio em arquivo: texto idêntico, episódios e memórias antigas fora da RAM, retomada idêntica com o mesmo arquivo",
+    "tests/persistencia/frio-processos.test.js › frio em arquivo sobrevive a reinício do processo",
+    "tests/escala/memoria-por-capitulo.test.js › (ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura"
+   ]
+  },
+  {
+   "tarefa": "P03-E",
+   "obrigatorio": "tests/integracao/espaco-tempo.test.js › hierarquia espacial (universo → cômodo) no núcleo",
+   "cumpridoPor": [
+    "tests/integracao/espaco-tempo.test.js › lugar tem pai; estar no cômodo é estar no edifício, na cidade, na região e no universo"
+   ]
+  },
+  {
+   "tarefa": "P03-E",
+   "obrigatorio": "tests/integracao/espaco-tempo.test.js › conexões, rotas e tempo de viagem",
+   "cumpridoPor": [
+    "tests/integracao/espaco-tempo.test.js › lugar tem pai; estar no cômodo é estar no edifício, na cidade, na região e no universo"
+   ]
+  },
+  {
+   "tarefa": "P03-E",
+   "obrigatorio": "tests/integracao/espaco-tempo.test.js › calendário e relógio por universo com tempo absoluto",
+   "cumpridoPor": [
+    "tests/integracao/espaco-tempo.test.js › lugar tem pai; estar no cômodo é estar no edifício, na cidade, na região e no universo"
+   ]
+  },
+  {
+   "tarefa": "P03-E",
+   "obrigatorio": "tests/integracao/espaco-tempo.test.js › percepção espacial: visibilidade e alcance auditivo",
+   "cumpridoPor": [
+    "tests/integracao/espaco-tempo.test.js › lugar tem pai; estar no cômodo é estar no edifício, na cidade, na região e no universo"
+   ]
+  },
+  {
+   "tarefa": "P03-E",
+   "obrigatorio": "tests/integracao/espaco-tempo.test.js › prazos, compromissos e efeitos temporários",
+   "cumpridoPor": [
+    "tests/integracao/espaco-tempo.test.js › lugar tem pai; estar no cômodo é estar no edifício, na cidade, na região e no universo"
+   ]
+  },
+  {
+   "tarefa": "P03-E",
+   "obrigatorio": "tests/integracao/espaco-tempo.test.js › custo e duração dos operadores consumidos pelo tempo e pela energia",
+   "cumpridoPor": [
+    "tests/integracao/espaco-tempo.test.js › lugar tem pai; estar no cômodo é estar no edifício, na cidade, na região e no universo"
+   ]
+  },
+  {
+   "tarefa": "P03-E",
+   "obrigatorio": "tests/integracao/espaco-tempo.test.js › tempo da história separado do tempo do discurso",
+   "cumpridoPor": [
+    "tests/integracao/espaco-tempo.test.js › lugar tem pai; estar no cômodo é estar no edifício, na cidade, na região e no universo"
+   ]
+  },
+  {
+   "tarefa": "P04-A",
+   "obrigatorio": "tests/integracao/memoria-camadas.test.js › contrato de cada uma das 15 camadas de memória",
+   "cumpridoPor": [
+    "tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato",
+    "tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada"
+   ]
+  },
+  {
+   "tarefa": "P04-A",
+   "obrigatorio": "tests/integracao/memoria-camadas.test.js › memória de trabalho e curto prazo separadas da episódica",
+   "cumpridoPor": [
+    "tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato",
+    "tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada"
+   ]
+  },
+  {
+   "tarefa": "P04-A",
+   "obrigatorio": "tests/integracao/memoria-camadas.test.js › memória prospectiva (intenções futuras)",
+   "cumpridoPor": [
+    "tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato",
+    "tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada"
+   ]
+  },
+  {
+   "tarefa": "P04-A",
+   "obrigatorio": "tests/integracao/memoria-camadas.test.js › memória procedural (como fazer)",
+   "cumpridoPor": [
+    "tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato",
+    "tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada"
+   ]
+  },
+  {
+   "tarefa": "P04-A",
+   "obrigatorio": "tests/integracao/memoria-camadas.test.js › esquecimento psicológico sem apagar a realidade",
+   "cumpridoPor": [
+    "tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato",
+    "tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada"
+   ]
+  },
+  {
+   "tarefa": "P04-D",
+   "obrigatorio": "tests/integracao/epistemologia.test.js › informação com fonte, evidência, confiança, data e método",
+   "cumpridoPor": [
+    "tests/integracao/epistemologia.test.js › numa obra, nenhuma fala usa fato que o falante não tem (e as falas com fato existem)"
+   ]
+  },
+  {
+   "tarefa": "P04-D",
+   "obrigatorio": "tests/integracao/epistemologia.test.js › crença, suspeita, hipótese, rumor e mentira distintos",
+   "cumpridoPor": [
+    "tests/integracao/epistemologia.test.js › numa obra, nenhuma fala usa fato que o falante não tem (e as falas com fato existem)"
+   ]
+  },
+  {
+   "tarefa": "P04-D",
+   "obrigatorio": "tests/integracao/epistemologia.test.js › revisão de crença com histórico",
+   "cumpridoPor": [
+    "tests/integracao/epistemologia.test.js › numa obra, nenhuma fala usa fato que o falante não tem (e as falas com fato existem)"
+   ]
+  },
+  {
+   "tarefa": "P04-D",
+   "obrigatorio": "tests/integracao/epistemologia.test.js › personagem não usa o que não sabe",
+   "cumpridoPor": [
+    "tests/integracao/epistemologia.test.js › numa obra, nenhuma fala usa fato que o falante não tem (e as falas com fato existem)"
+   ]
+  },
+  {
+   "tarefa": "P05-A",
+   "obrigatorio": "tests/integracao/bdi.test.js › ciclo BDI completo por agente",
+   "cumpridoPor": [
+    "tests/integracao/bdi.test.js › as escolhas do protagonista saem do BDI, com o enredo como pressão (e não roteiro)"
+   ]
+  },
+  {
+   "tarefa": "P05-A",
+   "obrigatorio": "tests/integracao/bdi.test.js › protagonista sob o mesmo ciclo",
+   "cumpridoPor": [
+    "tests/integracao/bdi.test.js › as escolhas do protagonista saem do BDI, com o enredo como pressão (e não roteiro)"
+   ]
+  },
+  {
+   "tarefa": "P05-A",
+   "obrigatorio": "tests/integracao/bdi.test.js › intenção persistente com compromisso e abandono justificado",
+   "cumpridoPor": [
+    "tests/integracao/bdi.test.js › as escolhas do protagonista saem do BDI, com o enredo como pressão (e não roteiro)"
+   ]
+  },
+  {
+   "tarefa": "P05-B",
+   "obrigatorio": "tests/integracao/goap.test.js › GOAP sobre os operadores da linguagem de ações",
+   "cumpridoPor": [
+    "tests/integracao/planejador.test.js › o agente acha uma cadeia de 4+ operadores que não está escrita em lugar nenhum do código"
+   ]
+  },
+  {
+   "tarefa": "P05-B",
+   "obrigatorio": "tests/integracao/goap.test.js › A* com heurística admissível, memoização e poda",
+   "cumpridoPor": [
+    "tests/integracao/planejador.test.js › o agente acha uma cadeia de 4+ operadores que não está escrita em lugar nenhum do código"
+   ]
+  },
+  {
+   "tarefa": "P05-B",
+   "obrigatorio": "tests/integracao/goap.test.js › metas concorrentes e planos interrompidos",
+   "cumpridoPor": [
+    "tests/integracao/planejador.test.js › o agente acha uma cadeia de 4+ operadores que não está escrita em lugar nenhum do código"
+   ]
+  },
+  {
+   "tarefa": "P05-B",
+   "obrigatorio": "tests/integracao/goap.test.js › planos não escritos como sequência",
+   "cumpridoPor": [
+    "tests/integracao/planejador.test.js › o agente acha uma cadeia de 4+ operadores que não está escrita em lugar nenhum do código"
+   ]
+  },
+  {
+   "tarefa": "P16-A",
+   "obrigatorio": "tests/propriedades/invariantes.test.js › as 18 invariantes da seção 127 em testes de propriedade",
+   "cumpridoPor": [
+    "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",
+    "tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro"
+   ]
+  },
+  {
+   "tarefa": "P02-B-03",
+   "obrigatorio": "tests/persistencia/armazenamento.test.js › site grava o checkpoint em OPFS quando disponível e em IndexedDB senão",
+   "cumpridoPor": [
+    "tools/testar-site.mjs › v4.10 checkpoint"
+   ]
+  },
+  {
+   "tarefa": "P03-E-01",
+   "obrigatorio": "tests/integracao/espaco-tempo.test.js › hierarquia espacial (universo → cômodo) no núcleo",
+   "cumpridoPor": [
+    "tests/integracao/espaco-tempo.test.js › lugar tem pai; estar no cômodo é estar no edifício, na cidade, na região e no universo"
+   ]
+  },
+  {
+   "tarefa": "P03-E-02",
+   "obrigatorio": "tests/integracao/espaco-tempo.test.js › conexões, rotas e tempo de viagem",
+   "cumpridoPor": [
+    "tests/integracao/espaco-tempo.test.js › caminho mínimo entre lugares",
+    "tests/integracao/espaco-tempo.test.js › a viagem consome o tempo da rota e o meio de transporte muda a duração"
+   ]
+  },
+  {
+   "tarefa": "P03-E-03",
+   "obrigatorio": "tests/integracao/espaco-tempo.test.js › calendário e relógio por universo com tempo absoluto",
+   "cumpridoPor": [
+    "tests/integracao/espaco-tempo.test.js › o instante absoluto vira data do calendário e volta",
+    "tests/integracao/espaco-tempo.test.js › universos com taxas temporais diferentes"
+   ]
+  },
+  {
+   "tarefa": "P03-E-04",
+   "obrigatorio": "tests/integracao/espaco-tempo.test.js › percepção espacial: visibilidade e alcance auditivo",
+   "cumpridoPor": [
+    "tests/integracao/espaco-tempo.test.js › testemunha só quem está ao alcance",
+    "tests/integracao/espaco-tempo.test.js › porta fechada bloqueia a visão (e o som normal); aberta, quem está no corredor vê"
+   ]
+  },
+  {
+   "tarefa": "P03-E-05",
+   "obrigatorio": "tests/integracao/espaco-tempo.test.js › prazos, compromissos e efeitos temporários",
+   "cumpridoPor": [
+    "tests/integracao/espaco-tempo.test.js › o efeito expira no instante certo",
+    "tests/integracao/espaco-tempo.test.js › prazo vencido gera evento (e prazo cumprido não)"
+   ]
+  },
+  {
+   "tarefa": "P03-E-06",
+   "obrigatorio": "tests/integracao/espaco-tempo.test.js › custo e duração dos operadores consumidos pelo tempo e pela energia",
+   "cumpridoPor": [
+    "tests/integracao/espaco-tempo.test.js › executar operador com duração avança o relógio da cena, e a energia do agente cai pelo custo"
+   ]
+  },
+  {
+   "tarefa": "P03-E-07",
+   "obrigatorio": "tests/integracao/espaco-tempo.test.js › tempo da história separado do tempo do discurso",
+   "cumpridoPor": [
+    "tests/integracao/espaco-tempo.test.js › flashback e elipse não mudam o instante da fábula; a ordem narrativa difere da cronológica nos metadados"
+   ]
+  },
+  {
+   "tarefa": "P04-A-01",
+   "obrigatorio": "tests/integracao/memoria-camadas.test.js › contrato de cada uma das 15 camadas de memória",
+   "cumpridoPor": [
+    "tests/integracao/memoria-camadas.test.js › as 15 camadas da seção 37 declaram função, retenção, recuperação e contrato",
+    "tests/integracao/memoria-camadas.test.js › o validador recusa camada incompleta",
+    "tests/integracao/memoria-camadas.test.js › a saída real das camadas do protagonista numa obra segue a forma declarada"
+   ]
+  },
+  {
+   "tarefa": "P04-A-02",
+   "obrigatorio": "tests/integracao/memoria-camadas.test.js › memória de trabalho e curto prazo separadas da episódica",
+   "cumpridoPor": [
+    "tests/integracao/memoria-camadas.test.js › a memória de trabalho tem capacidade limitada (4) e o menos ativo sai",
+    "tests/integracao/memoria-camadas.test.js › decaimento próprio: a ativação cai a cada cena e o item sai abaixo do piso, sem mexer nos episódios",
+    "tests/integracao/memoria-camadas.test.js › curto prazo: os últimos 8 eventos vividos, e o que tem mais de um capítulo sai"
+   ]
+  },
+  {
+   "tarefa": "P04-A-03",
+   "obrigatorio": "tests/integracao/memoria-camadas.test.js › memória prospectiva (intenções futuras)",
+   "cumpridoPor": [
+    "tests/integracao/memoria-camadas.test.js › a intenção com gatilho dispara só no contexto certo",
+    "tests/integracao/memoria-camadas.test.js › não envelhece antes do prazo e vence depois dele"
+   ]
+  },
+  {
+   "tarefa": "P04-A-04",
+   "obrigatorio": "tests/integracao/memoria-camadas.test.js › memória procedural (como fazer)",
+   "cumpridoPor": [
+    "tests/integracao/memoria-camadas.test.js › a habilidade praticada reduz o custo do operador",
+    "tests/integracao/memoria-camadas.test.js › esquecimento lento: sem prática o domínio cai devagar (metade em 120 capítulos), nunca de uma vez"
+   ]
+  },
+  {
+   "tarefa": "P04-A-05",
+   "obrigatorio": "tests/integracao/memoria-camadas.test.js › esquecimento psicológico sem apagar a realidade",
+   "cumpridoPor": [
+    "tests/integracao/memoria-camadas.test.js › o personagem esquece; o núcleo e os registros de continuidade mantêm o fato"
+   ]
+  },
+  {
+   "tarefa": "P04-D-01",
+   "obrigatorio": "tests/integracao/epistemologia.test.js › informação com fonte, evidência, confiança, data e método",
+   "cumpridoPor": [
+    "tests/integracao/epistemologia.test.js › cada saber do núcleo tem os campos, com o método certo para cada origem",
+    "tests/integracao/epistemologia.test.js › numa obra, todo saber do núcleo passa no validador do contrato",
+    "tests/integracao/epistemologia.test.js › o validador recusa registro incompleto"
+   ]
+  },
+  {
+   "tarefa": "P04-D-02",
+   "obrigatorio": "tests/integracao/epistemologia.test.js › crença, suspeita, hipótese, rumor e mentira distintos",
+   "cumpridoPor": [
+    "tests/integracao/epistemologia.test.js › rumor propagado perde confiança a cada boca",
+    "tests/integracao/epistemologia.test.js › mentira, suspeita e hipótese ficam registradas como tais e não mudam a verdade"
+   ]
+  },
+  {
+   "tarefa": "P04-D-03",
+   "obrigatorio": "tests/integracao/epistemologia.test.js › revisão de crença com histórico",
+   "cumpridoPor": [
+    "tests/integracao/epistemologia.test.js › evidência contrária reduz a confiança e registra a revisão; abaixo de 0,2 a crença é abandonada"
+   ]
+  },
+  {
+   "tarefa": "P04-D-04",
+   "obrigatorio": "tests/integracao/epistemologia.test.js › personagem não usa o que não sabe",
+   "cumpridoPor": [
+    "tests/integracao/epistemologia.test.js › o crítico epistemológico acusa fala apoiada em fato não adquirido, e só ela",
+    "tests/propriedades/invariantes.test.js › 5 · personagens não utilizam conhecimentos não adquiridos"
+   ]
+  },
+  {
+   "tarefa": "P05-A-01",
+   "obrigatorio": "tests/integracao/bdi.test.js › ciclo BDI completo por agente",
+   "cumpridoPor": [
+    "tests/integracao/bdi.test.js › cada ciclo registra perceber → crenças → desejos → intenção → plano → ação → observação"
+   ]
+  },
+  {
+   "tarefa": "P05-A-02",
+   "obrigatorio": "tests/integracao/bdi.test.js › protagonista sob o mesmo ciclo",
+   "cumpridoPor": [
+    "tests/integracao/bdi.test.js › as escolhas do protagonista saem do BDI, com o enredo como pressão (e não roteiro)",
+    "tests/integracao/protagonista-deliberacao.test.js › o arco escolhido segue a urgência, mas os traços do protagonista desempatam"
+   ]
+  },
+  {
+   "tarefa": "P05-A-03",
+   "obrigatorio": "tests/integracao/bdi.test.js › intenção persistente com compromisso e abandono justificado",
+   "cumpridoPor": [
+    "tests/integracao/bdi.test.js › nenhuma intenção é trocada ou abandonada sem razão registrada",
+    "tests/integracao/bdi.test.js › o compromisso segura a intenção: só troca quando o novo objetivo vale claramente mais, e a desistência diz por quê"
+   ]
+  },
+  {
+   "tarefa": "P05-B-01",
+   "obrigatorio": "tests/integracao/goap.test.js › GOAP sobre os operadores da linguagem de ações",
+   "cumpridoPor": [
+    "tests/integracao/planejador.test.js › planeja com operadores declarativos e o estado do núcleo, e o plano executa de verdade",
+    "tests/integracao/planejador.test.js › sem variáveis do piloto: o planejador só importa a linguagem de ações"
+   ]
+  },
+  {
+   "tarefa": "P05-B-02",
+   "obrigatorio": "tests/integracao/goap.test.js › A* com heurística admissível, memoização e poda",
+   "cumpridoPor": [
+    "tests/integracao/planejador.test.js › acha o plano de menor custo, não o de menos passos",
+    "tests/integracao/planejador.test.js › respeita o limite de nós e memoiza a mesma pergunta"
+   ]
+  },
+  {
+   "tarefa": "P05-B-03",
+   "obrigatorio": "tests/integracao/goap.test.js › metas concorrentes e planos interrompidos",
+   "cumpridoPor": [
+    "tests/integracao/planejador.test.js › a meta mais urgente interrompe o plano, e o plano interrompido é retomado depois"
+   ]
+  },
+  {
+   "tarefa": "P05-B-04",
+   "obrigatorio": "tests/integracao/goap.test.js › planos não escritos como sequência",
+   "cumpridoPor": [
+    "tests/integracao/planejador.test.js › o agente acha uma cadeia de 4+ operadores que não está escrita em lugar nenhum do código"
+   ]
+  },
+  {
+   "tarefa": "P16-A-01",
+   "obrigatorio": "tests/propriedades/invariantes.test.js › as 18 invariantes da seção 127 em testes de propriedade",
+   "cumpridoPor": [
+    "tests/propriedades/invariantes.test.js › 1 · evento rejeitado não modifica o estado confirmado",
+    "tests/propriedades/invariantes.test.js › 6 · o histórico reconstrói o estado autoritativo",
+    "tests/propriedades/invariantes.test.js › 15 · objetos transportados mantêm relações apropriadas",
+    "tests/propriedades/invariantes.test.js › 18 · planos impossíveis são rejeitados ou recalculados"
+   ]
+  },
+  {
+   "tarefa": "P01-BUG-031-06",
+   "obrigatorio": "tests/escala/memoria-por-capitulo.test.js › crescimento total abaixo de 3 KB por capítulo",
+   "cumpridoPor": [
+    "tests/escala/memoria-por-capitulo.test.js › (ck[300] − ck[150]) / 150 < 3 KB, com o registro por estrutura",
+    "tests/persistencia/frio.test.js › índice em segmentos com filtro de Bloom: regravar, apagar, ausentes e restauração no meio",
+    "tests/persistencia/frio.test.js › codificador: só objeto compartilhado ganha $id; listas e mapas de objetos simples viram tabela; a volta é idêntica"
+   ]
+  },
+  {
+   "tarefa": "P01-BUG-031-07",
+   "obrigatorio": "tests/escala/memoria-por-capitulo.test.js › inventário de lugares fora de cena no frio, carregado ao voltar",
+   "cumpridoPor": [
+    "tests/escala/memoria-por-capitulo.test.js › coisas de lugares não visitados há 6 capítulos saem da RAM e a obra (texto, núcleo, mundo, retomada) fica idêntica"
+   ]
+  }
+ ]
+}

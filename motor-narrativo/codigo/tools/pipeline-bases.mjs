@@ -36,10 +36,10 @@ for (const arq of BASES) {
 }
 // reconstrução reproduzível: as valências geradas a partir de combinacoes.txt
 const dir = mkdtempSync(join(tmpdir(), 'bases-')); try {
-  const alvo = new URL('engine/src/dados/valencias.js', RAIZ); const antes = readFileSync(alvo);
+  const alvo = new URL('engine/src/dados/valencias.js', RAIZ); const antes = Buffer.concat([readFileSync(alvo), readFileSync(new URL('engine/src/dados/valencias-2.js', RAIZ))]); /* v5.47: o gerado são dois arquivos; o sha é dos dois juntos */
   const copia = join(dir, 'valencias.js');
   execFileSync(process.execPath, [new URL('tools/construir-valencias.mjs', RAIZ).pathname, '600', copia], { stdio: 'pipe' });
-  const novo = readFileSync(copia); const ok = sha(novo) === sha(antes);
+  const novo = Buffer.concat([readFileSync(copia), readFileSync(copia.replace(/\.js$/, '-2.js'))]); const ok = sha(novo) === sha(antes);
   manifesto.gerados.push({ arquivo: 'engine/src/dados/valencias.js', de: 'lexico/combinacoes.txt', sha256: sha(antes), reconstruido: sha(novo), reproduzivel: ok });
   if (!ok) manifesto.problemas.push('engine/src/dados/valencias.js: a reconstrução não bate com o arquivo do repositório');
 } finally { rmSync(dir, { recursive: true, force: true }); }
