@@ -6,22 +6,22 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
-| Módulos JavaScript | — | 152 |
-| Linhas dos módulos | 16.650 | 28.435 |
-| Tamanho de obra.js | 175 KB | 303.9 KB |
-| Módulos no caminho da geração (alcançáveis de obra.js) | — | 80 |
+| Módulos JavaScript | — | 155 |
+| Linhas dos módulos | 16.650 | 28.571 |
+| Tamanho de obra.js | 175 KB | 304.4 KB |
+| Módulos no caminho da geração (alcançáveis de obra.js) | — | 81 |
 
-Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, arvore.js, avaliacao-humana.js, biblioteca.js, calibracao-humana.js, camadas.js, canone.js, casar.js, catalogo.js, catalogos/bibliotecas.js, centering.js, classes.js, combinacoes.js, composicao-dados.js, composicao.js, conceitos-novos.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, dados/calibracao-humana.js, dados/camadas-composicao.js, dados/valencias.js, detectores/index.js, dramaturgia.js, emocoes-multitemporais.js, emocoes.js, entidades.js, escala-semantica.js, estrutura.js, eventos.js, fabula-discurso.js, ficha.js, fora-de-cena.js, frames.js, gramatica.js, htn-niveis.js, index.js, inferencia.js, intencoes.js, ipocl.js, kb-conceitos.js, leitorseres.js, lexico-grande.js, lexico.js, lotes.js, memoria-contratos.js, memoria-leitor.js, mente-motivacional.js, ngramas-kn.js, observabilidade.js, operadores-criativos.js, pcfg.js, perfil-linguistico.js, perfis-estilo.js, perfis-piloto.js, personagens.js, planejador.js, preprocessar.js, re.js, recuperacao-hibrida.js, registro.js, reparo.js, replanejamento.js, segmentar.js, sentido.js, sentidos.js, subtexto.js, sugestoes.js, taxonomia3.js, valencia.js.
+Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, arvore.js, avaliacao-humana.js, benchmark-agencia.js, biblioteca.js, calibracao-humana.js, camadas.js, canone.js, casar.js, catalogo.js, catalogos/bibliotecas.js, centering.js, classes.js, combinacoes.js, composicao-dados.js, composicao.js, conceitos-novos.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, dados/calibracao-humana.js, dados/camadas-composicao.js, dados/valencias.js, detectores/index.js, dramaturgia.js, emocoes-multitemporais.js, emocoes.js, entidades.js, escala-semantica.js, estrutura.js, eventos.js, fabula-discurso.js, ficha.js, fora-de-cena.js, frames.js, gramatica.js, htn-niveis.js, index.js, inferencia.js, intencoes.js, ipocl.js, kb-conceitos.js, leitorseres.js, lexico-grande.js, lexico.js, lotes.js, memoria-contratos.js, memoria-leitor.js, mente-motivacional.js, ngramas-kn.js, observabilidade.js, operadores-criativos.js, pcfg.js, perfil-linguistico.js, perfis-estilo.js, perfis-piloto.js, personagens.js, planejador.js, preprocessar.js, re.js, recuperacao-hibrida.js, registro.js, reparo.js, replanejamento.js, segmentar.js, sentido.js, sentidos.js, subtexto.js, sugestoes.js, taxonomia3.js, valencia.js, viradas-obra.js.
 
 ## Módulos
 
 | Módulo | Linhas | KB | Exportações | Importado por | Na geração | Responsabilidade declarada |
 |---|---:|---:|---:|---:|---|---|
-| obra.js | 2099 | 303.9 | 6 | 4 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
+| obra.js | 2102 | 304.4 | 6 | 4 | sim | Motor narrativo — v1.6 · A obra: capítulos longos escritos pelo próprio algoritmo (sem IA na prosa). |
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
 | prosa.js | 951 | 67.1 | 30 | 8 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
-| agentes.js | 927 | 104.2 | 8 | 6 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
-| index.js | 855 | 53 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
+| agentes.js | 931 | 105.1 | 8 | 6 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
+| index.js | 857 | 53.2 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
 | escritor.js | 818 | 60.9 | 18 | 3 | sim | Escritor determinístico: da ficha à história. |
 | lexico-grande.js | 675 | 35.5 | 27 | 12 | não | Léxico grande: mais de 300 mil verbetes do português com classe gramatical e categoria de sentido. |
 | mundo.js | 582 | 52.7 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
@@ -37,7 +37,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | sugestoes.js | 321 | 19 | 3 | 1 | não | Sugestões durante a escrita, por regra (sem IA, instantâneas). |
 | estrutura.js | 294 | 18.5 | 2 | 2 | não | Motor narrativo — v1.4 · Estrutura em níveis: arco ⊃ ato ⊃ sequência ⊃ cena ⊃ beat. |
 | continuidade.js | 281 | 19.3 | 5 | 2 | não | Motor narrativo — v1.5 · Continuidade: o mundo da história como entidades com componentes (modelo ECS). |
-| dramaturgia.js | 271 | 20.6 | 18 | 1 | não | Motor narrativo — v5.39 · P18-K-01: do motivo ao drama. O conflito nasce de objetivos incompatíveis, e a aposta é dita antes. |
+| dramaturgia.js | 272 | 20.8 | 18 | 2 | não | Motor narrativo — v5.39 · P18-K-01: do motivo ao drama. O conflito nasce de objetivos incompatíveis, e a aposta é dita antes. |
 | acoes.js | 270 | 35.3 | 16 | 6 | sim | Motor narrativo — v4.8 · Linguagem universal de ações (P03-B, seção 33 da especificação mestra). |
 | dialogo.js | 264 | 27 | 9 | 5 | sim | Fase 6 · diálogos com estado, voz individual e subtexto (seções 41, 42 e 43). |
 | catalogos/index.js | 260 | 33.2 | 10 | 4 | sim | Catálogos do abstrato ao concreto (Parte 24, faixas 167–173). Todos os esquemas foram escritos para o motor. |
@@ -149,12 +149,15 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | centering.js | 47 | 3.7 | 5 | 1 | não | Motor narrativo — v5.40 · P09-E-01: correferência pela teoria do Centering (Grosz, Joshi e Weinstein). |
 | reparo.js | 47 | 3.4 | 2 | 1 | não | Motor narrativo — v5.33 · P10-B-02: pares adjacentes e reparação conversacional. |
 | lotes.js | 46 | 3.4 | 0 | 1 | não | Gera o próximo lote de uma obra. |
+| viradas-obra.js | 46 | 3.9 | 2 | 1 | não | Motor narrativo — v5.44 · P18-J-01: relatório dos motivos de cada virada de uma obra gerada. |
 | canone.js | 45 | 3.8 | 2 | 1 | não | Motor narrativo — v5.39 · P13-E-01: eventos canônicos com dependências. |
 | composicao-dados.js | 45 | 3.5 | 2 | 1 | não | v5.30 · P13-B-01: a composição com as camadas embutidas (geradas de generos/, premissas/, sistemas/, estilos/). |
 | limites.js | 44 | 3.3 | 3 | 2 | sim | Motor narrativo — v4.0 · Controle de explosão combinatória e de orçamento (Fase 8, seções 67 e 68). |
+| anotacao.js | 43 | 3.6 | 3 | 2 | sim | Motor narrativo — v5.44 · P18-J-02: exportação anotada para pós-edição com IA. |
 | correspondencia.js | 39 | 2.4 | 3 | 3 | sim | Motor narrativo — v4.26 · P03-G-03 · correspondência entre texto e eventos. |
 | estaticos.js | 38 | 1.9 | 1 | 1 | sim | Motor narrativo — v4.3 · Dados do motor (tabelas, catálogos, léxicos) que o estado de uma obra referencia por identidade. |
 | sentidos.js | 38 | 3.3 | 2 | 1 | não | Motor narrativo — v5.42 · P09-C-02: desambiguação de sentidos com identificadores. |
+| benchmark-agencia.js | 37 | 3 | 1 | 0 | não | Motor narrativo — v5.45 · P18-J-03: benchmark de agência. |
 | piloto.js | 35 | 3.4 | 7 | 3 | sim | Motor narrativo — v4.46 · P13-A-02: o esqueleto do piloto, isolado do núcleo. |
 | universos.js | 29 | 1.8 | 2 | 2 | sim | Motor narrativo — v1.6 · Bancos por universo (dados). |
 | matematica.js | 23 | 2.2 | 7 | 5 | sim | Motor narrativo — v4.1 · utilidades numéricas seguras (P15-B, seção 121). |
@@ -168,7 +171,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | dados/camadas-composicao.js | 3 | 1.9 | 1 | 1 | não |  |
 | dados/pacotes.js | 3 | 30.2 | 1 | 4 | sim |  |
 | dados/valencias.js | 3 | 79.3 | 1 | 1 | não |  |
-| dados/validacao-humana.js | 3 | 0.4 | 1 | 2 | sim |  |
+| dados/validacao-humana.js | 3 | 0.4 | 1 | 3 | sim |  |
 
 ## Classificação dos sistemas (seção 2)
 

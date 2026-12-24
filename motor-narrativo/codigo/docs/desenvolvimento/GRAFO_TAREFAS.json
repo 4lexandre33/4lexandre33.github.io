@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-24T09:31:07.280Z",
+ "gerado": "2026-12-24T10:31:40.008Z",
  "estados": [
   "pendente",
   "pronta",
@@ -20060,8 +20060,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P18-J-01",
    "fase": "P18",
    "titulo": "premissa e fichas em JSON geram obra completa em outro gênero",
@@ -20102,8 +20108,14 @@
    "estimativaComplexidade": 5
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P18-J-02",
    "fase": "P18",
    "titulo": "exportação anotada para pós-edição com IA",

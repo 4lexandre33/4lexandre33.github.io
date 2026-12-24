@@ -1,16 +1,17 @@
 {
- "gerado": "2026-12-24T09:25:18.654Z",
+ "gerado": "2026-12-24T10:26:44.242Z",
  "totais": {
-  "modulos": 152,
-  "linhas": 28435,
-  "kb": 2630,
-  "obraKB": 303.9,
-  "naGeracao": 80,
+  "modulos": 155,
+  "linhas": 28571,
+  "kb": 2643,
+  "obraKB": 304.4,
+  "naGeracao": 81,
   "foraDaGeracao": [
    "analiseobra.js",
    "armazenamento.js",
    "arvore.js",
    "avaliacao-humana.js",
+   "benchmark-agencia.js",
    "biblioteca.js",
    "calibracao-humana.js",
    "camadas.js",
@@ -78,7 +79,8 @@
    "subtexto.js",
    "sugestoes.js",
    "taxonomia3.js",
-   "valencia.js"
+   "valencia.js",
+   "viradas-obra.js"
   ]
  },
  "modulos": {
@@ -135,8 +137,8 @@
    "exposto": true
   },
   "agentes.js": {
-   "linhas": 927,
-   "kb": 104.2,
+   "linhas": 931,
+   "kb": 105.1,
    "exportacoes": 8,
    "imports": [
     "motivos.js",
@@ -176,6 +178,20 @@
    "responsabilidade": "Motor narrativo — v1.7 · Análise da obra (forma + narratologia).",
    "mencoesTeste": 3,
    "naGeracao": false,
+   "exposto": true
+  },
+  "anotacao.js": {
+   "linhas": 43,
+   "kb": 3.6,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.44 · P18-J-02: exportação anotada para pós-edição com IA.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
    "exposto": true
   },
   "aprendizado.js": {
@@ -307,6 +323,19 @@
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
+  },
+  "benchmark-agencia.js": {
+   "linhas": 37,
+   "kb": 3,
+   "exportacoes": 1,
+   "imports": [
+    "dados/validacao-humana.js"
+   ],
+   "importadoPor": [],
+   "responsabilidade": "Motor narrativo — v5.45 · P18-J-03: benchmark de agência.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": false
   },
   "biblioteca.js": {
    "linhas": 475,
@@ -901,6 +930,7 @@
    "exportacoes": 1,
    "imports": [],
    "importadoPor": [
+    "benchmark-agencia.js",
     "index.js",
     "pontuacao.js"
    ],
@@ -1021,12 +1051,13 @@
    "exposto": true
   },
   "dramaturgia.js": {
-   "linhas": 271,
-   "kb": 20.6,
+   "linhas": 272,
+   "kb": 20.8,
    "exportacoes": 18,
    "imports": [],
    "importadoPor": [
-    "index.js"
+    "index.js",
+    "viradas-obra.js"
    ],
    "responsabilidade": "Motor narrativo — v5.39 · P18-K-01: do motivo ao drama. O conflito nasce de objetivos incompatíveis, e a aposta é dita antes.",
    "mencoesTeste": 0,
@@ -1376,8 +1407,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 855,
-   "kb": 53,
+   "linhas": 857,
+   "kb": 53.2,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1542,7 +1573,9 @@
     "pcfg.js",
     "perfis-estilo.js",
     "calibracao-humana.js",
-    "perfil-linguistico.js"
+    "perfil-linguistico.js",
+    "anotacao.js",
+    "viradas-obra.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1981,8 +2014,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 2099,
-   "kb": 303.9,
+   "linhas": 2102,
+   "kb": 304.4,
    "exportacoes": 6,
    "imports": [
     "escritor.js",
@@ -1996,6 +2029,7 @@
     "enredo-generico.js",
     "piloto.js",
     "aprendizado.js",
+    "anotacao.js",
     "limites.js",
     "orcamentos.js",
     "memoria.js",
@@ -2871,6 +2905,21 @@
     "index.js"
    ],
    "responsabilidade": "v5.31 · KB-B-01: valência e frames verbais. Junta a regência escrita à mão em `sintaxe.VALENCIA` (que manda quando",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "viradas-obra.js": {
+   "linhas": 46,
+   "kb": 3.9,
+   "exportacoes": 2,
+   "imports": [
+    "dramaturgia.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.44 · P18-J-01: relatório dos motivos de cada virada de uma obra gerada.",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true

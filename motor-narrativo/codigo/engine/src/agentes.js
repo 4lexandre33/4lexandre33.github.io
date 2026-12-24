@@ -918,6 +918,10 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = perfisDo
      * (ou pela dada), e as fontes que bastam sem troca. `termos`: { recebe, custa, prob? }. */
     perfilDe: (id) => (perfis[id] ? { padroes: { ...(perfis[id].padroes || {}) }, desejos: { ...(perfis[id].desejos || {}) } } : null), /* P18-H-02 */
     persuadir, chancePersuasao, TIPOS_PERSUASAO,
+    /** v5.44 · P18-J-02: as ações de um capítulo (só leitura; cópia), para a exportação anotada. */
+    acoesDoCapitulo: (cap) => acoesLog.filter((x) => x.cap === cap).map((x) => ({ ...x })),
+    /** v5.44 · P18-J-02: cadeia de motivos da intenção corrente (pura: não conta nas estatísticas de porquês). */
+    cadeiaDaIntencao: (id, acao = 'agir') => { const ag = A[id]; const it = ag?.intencao; if (!it?.descricao) return null; const cad = construirCadeia({ acao, objetivo: { id: it.objetivo, descricao: it.descricao, categoria: it.categoria, origem: it.origem }, fonte: it.fonte ? (typeof it.fonte === 'string' ? { fonte: it.fonte, gatilho: it.gatilho } : it.fonte) : motiv(id).fonteDe(it.categoria || 'meta', { meta: true }), agente: { nome: ag.nome, papel: ag.papel, ser: perfis[id]?.ser, serDaMeta: perfis[id]?.serDaMeta } }); return validarCadeia(cad).ok ? lerCadeia(cad) : null; },
     /** P18-G-03: uma cena preparada pelo narrador dá um motivo (acende a fonte com o gatilho). */
     motivar: (id, fonte, gatilho, cap, intensidade = null) => { const ag = A[id]; if (!ag || !fontes[fonte]) return false; const at = ((ag.motivacao ||= { at: {}, n: 0 }).at); at[fonte] = { i: Math.max(at[fonte]?.i || 0, intensidade ?? Math.max(0.6, fontes[fonte].intensidade ?? 0.6)), gatilho, desde: at[fonte]?.desde ?? cap, ultimo: cap }; marcarRelevante(id, 'algo mudou de vez: ' + gatilho, cap); return true; },
     perfilParaAcordo: (id, outro) => ({ confianca: +Math.max(0, Math.min(1, 0.5 + (R[id]?.[outro]?.confianca || 0) / 20)).toFixed(3), fontes: Object.fromEntries(FONTES_SEM_TROCA.map((f) => [f, motiv(id).ler(f)?.intensidade ?? 0])) }),

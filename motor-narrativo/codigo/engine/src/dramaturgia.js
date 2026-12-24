@@ -181,8 +181,9 @@ export function criarOposicao(opositores = []) {
 
 /**
  * v5.40 · P18-K-03: viradas por condição e clímax pela escolha do protagonista.
- * As viradas não caem em capítulos fixos: cada uma é reconhecida quando a sua condição aparece no estado, e na ordem em
- * que uma depende da anterior.
+ * As viradas não caem em capítulos fixos: cada uma é reconhecida quando a sua condição aparece no estado, na ordem em
+ * que uma depende da anterior, e cada uma num capítulo depois da anterior (v5.44; a reversão é a exceção, porque
+ * acompanha a curva da sorte).
  * - incidente: o primeiro conflito;
  * - ponto de não retorno: um compromisso que não se desfaz;
  * - ponto médio: uma revelação que muda o entendimento do objetivo;
@@ -203,8 +204,8 @@ export function detectarViradas(capitulos = []) {
     else if (V.naoRetorno && !V.pontoMedio && c.revelacao?.muda) V.pontoMedio = { cap: c.cap, motivo: 'revelação muda o objetivo' };
     if (V.incidente && fortAnt != null && c.fortuna != null && Math.sign(c.fortuna) !== Math.sign(fortAnt) && Math.abs(c.fortuna - fortAnt) >= 0.5) reversoes.push({ cap: c.cap, de: fortAnt, para: c.fortuna });
     if (c.fortuna != null) fortAnt = c.fortuna;
-    if (V.pontoMedio && !V.reconhecimento && c.descobre) V.reconhecimento = { cap: c.cap, motivo: `descobre: ${c.descobre}` };
-    if (V.reconhecimento && !V.crise && (c.opcoes || []).length >= 2 && c.opcoes.every((o) => (o.custo || 0) > 0)) V.crise = { cap: c.cap, motivo: 'toda saída custa' };
+    if (V.pontoMedio && !V.reconhecimento && c.cap > V.pontoMedio.cap && c.descobre) V.reconhecimento = { cap: c.cap, motivo: `descobre: ${c.descobre}` };
+    if (V.reconhecimento && !V.crise && c.cap > V.reconhecimento.cap && (c.opcoes || []).length >= 2 && c.opcoes.every((o) => (o.custo || 0) > 0)) V.crise = { cap: c.cap, motivo: 'toda saída custa' };
     else if (V.crise && !V.climax && c.cap > V.crise.cap && c.confronto) V.climax = { cap: c.cap, motivo: 'confronto final' };
   }
   const posMedio = reversoes.filter((r) => V.pontoMedio && r.cap >= V.pontoMedio.cap); if (posMedio.length) V.reversao = { cap: posMedio[0].cap, motivo: `a sorte vira de ${posMedio[0].de} para ${posMedio[0].para}` };

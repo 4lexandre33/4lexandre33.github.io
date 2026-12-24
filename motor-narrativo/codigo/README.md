@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.44 · Exportação anotada e livro em outro gênero só com JSON (especificação mestra v6, incremento 144)
+
+- Com `anotar: true`, cada frase vem com o que aconteceu, a intenção, a cadeia de motivos, a função do narrador e quem sabe. Esse é o material para uma IA pós-editar o texto sem contradizer a história, e o texto não muda.
+- Um livro de mistério com premissa de vingança, montado só com arquivos JSON, sai inteiro (12 capítulos) e vem com o relatório dos motivos de cada virada. O relatório mostra também o que ainda falta: o clímax.
+
 ## v5.43 · Calibração com Machado de Assis e voz de cada personagem (especificação mestra v6, incremento 143)
 
 - O avaliador foi calibrado também contra prosa humana: 40 trechos dos romances de Machado. Com os pesos revistos, ele separa melhor o texto humano do texto do motor (AUC de 0,59 para 0,68, fora da amostra).

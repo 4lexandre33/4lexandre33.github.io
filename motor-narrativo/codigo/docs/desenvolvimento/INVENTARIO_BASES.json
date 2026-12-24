@@ -286,6 +286,7 @@
    "funcao": "estado da validação humana do avaliador",
    "cobertura": {},
    "usadaPor": [
+    "engine/src/benchmark-agencia.js",
     "engine/src/index.js",
     "engine/src/pontuacao.js"
    ],

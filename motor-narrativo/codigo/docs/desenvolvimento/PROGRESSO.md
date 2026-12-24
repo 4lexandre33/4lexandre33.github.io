@@ -2,6 +2,49 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 144 · 2026-12-24 · v5.44.0 · P18-J-02 (exportação anotada) e P18-J-01 (premissa e fichas em JSON → livro em outro gênero)
+
+**Grafo:** 386/417 tarefas, 187/206 requisitos (90,8%).
+
+### P18-J-02 · exportação anotada para pós-edição com IA
+
+- **`gerarObra({ anotar: true })`:** cada capítulo ganha `anotacoes`, alinhadas frase a frase. Cada anotação traz:
+  - acontecimento: os eventos do núcleo, com tipo e agente;
+  - intenção: o ato de fala, a intenção do evento ou a intenção corrente do agente;
+  - cadeia de motivos: a da ação do agente no capítulo ou, para o protagonista, a da intenção corrente, por `AG.cadeiaDaIntencao`, que é pura;
+  - função do narrador;
+  - quem sabe: o agente e as testemunhas.
+- **`exportarAnotado`:** monta o pacote `motor-narrativo/anotado@1`, com os campos documentados e a regra de edição, e também uma versão em JSONL.
+- **Texto:** idêntico com e sem anotação.
+- **Cobertura em 3 capítulos:**
+  - mais de 70% das frases com acontecimento e com quem sabe;
+  - mais de 90% com função;
+  - mais de 70% das frases com personagem têm cadeia até uma raiz conhecida.
+- **Teste:** `tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA`.
+
+### P18-J-01 · premissa e fichas em JSON geram obra completa em outro gênero
+
+- **Composição só com JSON:** as fichas de Ilhas de Sal, mais o gênero mistério, a premissa vingança e o sistema sem poderes, geram 12 capítulos com mais de 500 palavras cada, sem código novo.
+- **`relatorioDeViradas(obra)`:** lê as viradas do que a obra registra e, para cada uma, dá a condição, o motivo e a intenção do protagonista. Na obra de teste (semente j3):
+
+| virada | cap. | motivo |
+|---|---:|---|
+| incidente | 4 | luta no plano; funções investigação, deslocamento, combate |
+| não retorno | 6 | função deslocamento |
+| ponto médio | 7 | investigação no plano |
+| reversão | 8 | a sorte vira de 0,23 para −0,38 |
+| reconhecimento | 8 | o que a investigação mostrou |
+| crise | 12 | dilema de Anselmo |
+
+- **Achado honesto:** o clímax (confronto depois da crise) não acontece. Com outras sementes, faltam crise e clímax. É mais um sinal de que a dramaturgia (P18-K) precisa ser ligada à geração, com A/B.
+- **Ajuste em `detectarViradas`:** reconhecimento e crise agora exigem um capítulo depois da virada anterior. Os 8 testes de dramaturgia continuam passando.
+- **Teste:** `tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero`.
+
+### Comum
+
+- **Texto:** idêntico (hashes 7e9a7f316c27, 6e65cb8ef11e; piloto cdfc5529).
+- **Suíte:** 634 passaram, mais 1 falha esperada.
+
 ## Incremento 143 · 2026-12-24 · v5.43.0 · P11-F-01 (calibração com prosa humana) e P10-D-01 (perfil linguístico por personagem)
 
 ### Bloco fechado

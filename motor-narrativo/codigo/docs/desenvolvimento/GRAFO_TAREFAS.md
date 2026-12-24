@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.43.0
+- **Versão do motor:** 5.44.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-24T09:31:07.280Z
+- **Grafo gerado em:** 2026-12-24T10:31:40.008Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 384 de 417
+- **Concluídas:** 386 de 417
 - **Requisitos:** 206, satisfeitos 187 (90,8%)
-- **Por estado:** concluida 384 · pendente 33
+- **Por estado:** concluida 386 · pendente 31
 
 ## Como usar (Claude Code)
 
@@ -44,12 +44,12 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 15 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 13 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 46 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 48 |
 
 ## Próximas tarefas prontas
 
-- [ ] `P18-J-01` (P0) premissa e fichas em JSON geram obra completa em outro gênero
-- [ ] `P18-J-02` (P0) exportação anotada para pós-edição com IA
+- [ ] `P18-J-03` (P0) benchmark de agência
+- [ ] `P18-J-04` (P0) verificação de fidelidade da pós-edição por IA
 - [ ] `P11-D-01` (P1) revisão discursiva (ordem, foco, transições)
 - [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
 - [ ] `P16-B-01` (P1) corpus de casos linguísticos difíceis
@@ -12869,7 +12869,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 46 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 48 de 51 tarefas concluídas.
 
 ### [x] P18-A · Fontes motivacionais e critérios de avaliação
 
@@ -14043,7 +14043,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 14
 - **Seções da especificação mestra:** 153
 - **Descrição:** Do JSON ao livro, pronto para revisão — requisitos: DO JSON AO LIVRO, PRONTO PARA REVISÃO
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (concluída), `P13-C` (concluída), `P18-J-01` (pendente), `P18-J-02` (pendente), `P18-J-03` (pendente), `P18-J-04` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (concluída), `P13-C` (concluída), `P18-J-01` (concluída), `P18-J-02` (concluída), `P18-J-03` (pendente), `P18-J-04` (pendente)
 - **Subtarefas:** `P18-J-01`, `P18-J-02`, `P18-J-03`, `P18-J-04`
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14063,9 +14063,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-J-01 · premissa e fichas em JSON geram obra completa em outro gênero
+#### [x] P18-J-01 · premissa e fichas em JSON geram obra completa em outro gênero
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-J-01`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -14081,20 +14081,21 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/obra.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] premissa de exemplo de gênero diferente do piloto gera livro inteiro sem código novo
-  - [ ] relatório dos motivos de cada virada
+  - [x] premissa de exemplo de gênero diferente do piloto gera livro inteiro sem código novo
+  - [x] relatório dos motivos de cada virada
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero`
+  - [x] `tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-J-02 · exportação anotada para pós-edição com IA
+#### [x] P18-J-02 · exportação anotada para pós-edição com IA
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-J-02`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -14110,15 +14111,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/obra.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] texto + anotações alinhadas frase a frase (acontecimento, intenção, cadeia de motivos, função do narrador, quem sabe)
-  - [ ] formato documentado
+  - [x] texto + anotações alinhadas frase a frase (acontecimento, intenção, cadeia de motivos, função do narrador, quem sabe)
+  - [x] formato documentado
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA`
+  - [x] `tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [ ] P18-J-03 · benchmark de agência
@@ -14133,7 +14135,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Do JSON ao livro, pronto para revisão: benchmark de agência.
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (concluída), `P13-C` (concluída), `P18-J-02` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (concluída), `P13-C` (concluída), `P18-J-02` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14162,7 +14164,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Do JSON ao livro, pronto para revisão: verificação de fidelidade da pós-edição por IA.
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (concluída), `P13-C` (concluída), `P18-J-02` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (concluída), `P13-C` (concluída), `P18-J-02` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -17148,6 +17150,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P16-E-01` — teste: `tests/escala/progressivo.test.js › escala 10 → 100.000 capítulos em modo semântico`
 - [x] `P16-G` — teste: `tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)`
 - [x] `P16-G-01` — teste: `tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)`
+- [x] `P18-J-01` — teste: `tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero`
+- [x] `P18-J-02` — teste: `tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA`
 - [x] `P18-K` — teste: `tests/agencia/dramaturgia.test.js › conflito nasce de objetivos incompatíveis, com apostas ditas antes`
 - [x] `P18-K` — teste: `tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho`
 - [x] `P18-K` — teste: `tests/agencia/dramaturgia.test.js › viradas por condição e clímax pela escolha do protagonista`
@@ -17234,4 +17238,6 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 202. **Viradas por condição, em ordem de dependência** (P18-K-03): cada virada exige a anterior, e deslocar o estado desloca as viradas. O clímax é resolvido pela escolha do protagonista, com recursos preparados antes; coincidência só é aceita contra ele.
 203. **Investimento, surpresa e previsibilidade medidos** (P18-K-07): o investimento soma desejo com porquê, vulnerabilidade e competência mostrada em cena. A surpresa é justa quando há pistas antes e nenhuma a desmente. A previsibilidade é a taxa de acerto de quem aposta no desfecho mais frequente.
 204. **Subtrama comenta a principal e converge no clímax** (P18-K-08): por paralelo, por contraste ou por uma ponte declarada. Ela termina no clímax ou entrega algo que o clímax usa.
+212. **Anotação frase a frase opcional, sem mudar o texto** (P18-J-02): `gerarObra({ anotar: true })` alinha a cada frase o acontecimento, a intenção, a cadeia de motivos, a função do narrador e quem sabe. A cadeia da intenção corrente é calculada por um método puro, que não entra nas estatísticas de porquês. O formato motor-narrativo/anotado@1 é documentado, e a exportação também sai em JSONL.
+213. **Viradas lidas do que a obra já registra** (P18-J-01): plano, funções de Propp, curva do arco, dilemas e mistérios viram estado por capítulo, que `detectarViradas` lê. Cada virada passa a exigir um capítulo depois da anterior (a reversão fica de fora, porque segue a curva). O relatório lista o que falta em vez de completar.
 

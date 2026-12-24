@@ -18,12 +18,13 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '5.43.0';
+export const VERSAO_CHECKPOINT = '5.44.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
 import { UNIVERSO_PADRAO, PROTAGONISTA_PILOTO, FAMILIA_PILOTO, TERMOS_DO_PROTAGONISTA, TERMOS_DA_FAMILIA, NOMES_PILOTO, PLANO_PILOTO } from './piloto.js';
 import { criarAplicador } from './aprendizado.js';
+import { anotarFrases } from './anotacao.js';
 import { validarLimites } from './limites.js';
 import { criarOrcamentos } from './orcamentos.js';
 import { hashTexto, VERSAO_SALVO } from './memoria.js';
@@ -1949,6 +1950,8 @@ export function* gerarObra(opcoes = {}) {
       if ((c + 1) % 25 === 0 && typeof process !== 'undefined' && process.memoryUsage) OBS.memoriaMB.push({ cap: c + 1, heapMB: Math.round(process.memoryUsage().heapUsed / 1e6) });
       COL.decidir(c + 1, { presentes: [...(MW.sit.presentes || [])] }); /* P18-H-01: os coletivos decidem antes do retrato do capítulo (o salvo inclui as decisões) */
       if (LIM.snapshotACada && (c + 1) % LIM.snapshotACada === 0 && (opcoes.aoSnapshot || ARM)) { OBS.snapshots++; const salvoLeve = ({ tipo: 'motor-narrativo/obra', versaoSalvo: VERSAO_SALVO, versaoMotor: VERSAO_CHECKPOINT, salvoEm: null, leve: true, opcoes: JSON.parse(JSON.stringify(Object.fromEntries(Object.entries(opcoes).filter(([k, v]) => typeof v !== 'function' && !['armazenamento', 'modeloLinguagem', 'retomar', 'controle', '_ecoCheckpoint', 'frio'].includes(k) && !(v && typeof v === 'object' && typeof v.pontuar === 'function'))))), capitulosPlanejados: nCap, capitulosGerados: c + 1, hashes: [...HASHES], capitulos: [] }); opcoes.aoSnapshot?.(salvoLeve); if (ARM) { gravarArm('salvos', pad(c + 1), salvoLeve); gravarArm('nucleo', pad(c + 1), NUC.exportarEstado()); } } }
+    if (opcoes.anotar) { const ult = capitulos[capitulos.length - 1]; /* v5.44 · P18-J-02: anotação frase a frase (opcional; não muda o texto) */
+      ult.anotacoes = anotarFrases(ult.frases || [], { eventoPorId: (id) => NUC.eventoPorId(id), nomeDe: (x) => NUC.entidadePorId?.(x)?.nome || P[x]?.nome || x, acoes: AG.acoesDoCapitulo(c + 1), intencaoDe: (q) => AG.A[q]?.intencao?.descricao || null, cadeiaDe: (q, acao) => AG.cadeiaDaIntencao(q, acao) }); }
     yield capitulos[capitulos.length - 1];
     if (LIM.capitulosEmMemoria) for (let k = arquivadosAte; k < capitulos.length - LIM.capitulosEmMemoria; k++, arquivadosAte = k) { const x = capitulos[k]; if (x.arquivado) continue; opcoes.arquivar?.({ numero: x.numero, titulo: x.titulo, texto: x.texto, frases: x.frases, palavras: x.palavras }); gravarArm('capitulos', pad(x.numero), { numero: x.numero, titulo: x.titulo, texto: x.texto, frases: x.frases, palavras: x.palavras, hash: HASHES[k] }); x.hash = HASHES[k]; x.resumo = x.texto.slice(x.titulo.length + 1, x.titulo.length + 241).trim(); x.texto = ''; x.frases = []; x.arquivado = true; OBS.arquivados++; } // v4.0 · paginação
     // Z2: modo leve (obras muito longas): depois de entregue, o capítulo guarda só o texto e as frases de núcleo

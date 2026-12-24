@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.43.0
+// @version      5.44.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1000,7 +1000,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.43.0";
+  var VERSAO = "5.44.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -10522,6 +10522,23 @@ N11.extincao 0.5: sumir desaparecer
   // engine/src/aprendizado.js
   var VAZIAS4 = new Set("a o as os um uma de da do das dos em na no nas nos e que se ele ela eles elas por para com sem mas foi era".split(" "));
   var ESCOPOS_APRENDIZADO = Object.freeze(["global", "estilo", "obra", "personagem", "usuario"]);
+
+  // engine/src/anotacao.js
+  var FORMATO_ANOTADO = Object.freeze({
+    formato: "motor-narrativo/anotado@1",
+    campos: {
+      i: "índice da frase no capítulo",
+      texto: "a frase como saiu",
+      tipo: "acao | fala | interior | descricao | …",
+      quem: "id do personagem focal da frase",
+      acontecimento: "[{ id, tipo, agente }] eventos do núcleo narrados pela frase (vazio = frase sem evento: descrição, interior)",
+      intencao: "o que a frase ou o agente pretende (evento, ato de fala, ou intenção corrente do agente)",
+      cadeiaDeMotivos: "ação ← objetivo ← … ← raiz (valor, identidade, necessidade básica, instinto, pressão externa), ou null",
+      funcaoDoNarrador: "função da frase (representar, enunciar, interiorizar, …)",
+      quemSabe: "nomes de quem sabe do acontecimento (agente e testemunhas)"
+    },
+    regra: "editar o texto sem contradizer acontecimento, intenção, cadeia de motivos ou quem sabe; a anotação é a fonte da verdade"
+  });
 
   // engine/src/orcamentos.js
   var SUBSISTEMAS_ORCAMENTO = Object.freeze(["agentes", "cascata", "revisao"]);
