@@ -36,4 +36,29 @@ describe('gramática', () => {
     expect(M.realizarPelaGramatica('viajar', { agente: 'Gojo', destino: 'Quioto' }).texto).toBe('Gojo viajou até Quioto.');
     expect(M.realizarPelaGramatica('voar_sem_asas', { agente: 'Gojo' })).toBeNull();
   });
+
+  it('subordinação, coordenação, elipse e voz passiva', () => {
+    const { SX } = M; const N = (n, g = 'm', o = {}) => SX.SN({ nucleo: n, g, proprio: /^\p{Lu}/u.test(n), ...o });
+    const O = (suj, lema, tempo, compl = {}) => SX.ORACAO({ sujeito: suj, sv: SX.sv({ lema, tempo, compl }) });
+    const gojo = N('Gojo'), shoko = N('Shoko', 'f');
+    // subordinação: cada conjunção com o modo que ela pede
+    expect(SX.subordinar(O(gojo, 'abrir', 'perfeito', { obj: N('porta', 'f') }), O(shoko, 'chegar', 'perfeito'), 'temporal')).toBe('Gojo abriu a porta, quando Shoko chegou.');
+    expect(SX.subordinar(O(gojo, 'sair', 'perfeito'), O(shoko, 'pedir', 'perfeito', { obj: N('calma', 'f', { det: 'nenhum' }) }), 'concessiva')).toBe('Gojo saiu, embora Shoko pedisse calma.'); // passado → subjuntivo imperfeito
+    expect(SX.subordinar(O(gojo, 'sair', 'futuro'), O(shoko, 'pedir', 'presente', { obj: N('ajuda', 'f', { det: 'nenhum' }) }), 'condicional')).toBe('Gojo sairá, se Shoko pedir ajuda.'); // futuro → subjuntivo futuro
+    expect(SX.subordinar(O(gojo, 'treinar', 'perfeito'), O(gojo, 'vencer', 'perfeito', { obj: N('Toji') }), 'final')).toBe('Gojo treinou para vencer Toji.'); // mesmo sujeito → infinitivo
+    expect(SX.subordinar(O(gojo, 'treinar', 'perfeito'), O(shoko, 'dormir', 'perfeito'), 'causal', { antes: true })).toBe('Porque Shoko dormiu, Gojo treinou.');
+    // coordenação: aditiva, adversativa, ternária — com elipse do sujeito repetido
+    expect(SX.coordenar([O(gojo, 'abrir', 'perfeito', { obj: N('porta', 'f') }), O(gojo, 'sair', 'perfeito')])).toBe('Gojo abriu a porta e saiu.');
+    expect(SX.coordenar([O(gojo, 'chamar', 'perfeito', { obj: shoko }), O(shoko, 'responder', 'perfeito')], 'mas')).toBe('Gojo chamou Shoko, mas Shoko respondeu.');
+    expect(SX.coordenar([O(gojo, 'abrir', 'perfeito', { obj: N('porta', 'f') }), O(gojo, 'olhar', 'perfeito', { alvo: N('rua', 'f') }), O(gojo, 'sair', 'perfeito')])).toBe('Gojo abriu a porta, olhou para a rua e saiu.');
+    // elipse do verbo (gapping): mesmo verbo e tempo, sujeitos diferentes
+    expect(SX.coordenarComElipse(O(gojo, 'pegar', 'perfeito', { obj: N('espada', 'f') }), O(shoko, 'pegar', 'perfeito', { obj: N('arco') }))).toBe('Gojo pegou a espada, e Shoko, o arco.');
+    expect(SX.coordenarComElipse(O(gojo, 'pegar', 'perfeito', { obj: N('espada', 'f') }), O(shoko, 'abrir', 'perfeito', { obj: N('porta', 'f') }))).toBe('Gojo pegou a espada e Shoko abriu a porta.'); // verbos diferentes: sem elipse
+    // voz passiva: "ser" concorda com o paciente, o particípio em gênero e número, o agente com "por" contraído
+    expect(SX.passiva({ paciente: N('porta', 'f'), lema: 'abrir', agente: N('mestre') }).texto()).toBe('a porta foi aberta pelo mestre');
+    expect(SX.passiva({ paciente: N('selo', 'm', { pl: true }), lema: 'quebrar', tempo: 'imperfeito', agente: N('Toji') }).texto()).toBe('os selos eram quebrados por Toji');
+    expect(SX.passiva({ paciente: N('carta', 'f', { pl: true }), lema: 'ver', tempo: 'futuro' }).texto()).toBe('as cartas serão vistas'); // sem agente
+    expect(SX.passiva({ paciente: shoko, lema: 'ferir', agente: N('maldição', 'f') }).texto()).toBe('Shoko foi ferida pela maldição');
+  });
 });
+

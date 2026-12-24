@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-24T00:34:22.730Z",
+ "gerado": "2026-12-24T01:19:25.825Z",
  "estados": [
   "pendente",
   "pronta",
@@ -15156,8 +15156,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P08-D-02",
    "fase": "P08",
    "titulo": "narrador não confiável com distância controlada",
@@ -15364,8 +15370,14 @@
    "estimativaComplexidade": 5
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P09-B-02",
    "fase": "P09",
    "titulo": "subordinação, coordenação, elipse e voz passiva",

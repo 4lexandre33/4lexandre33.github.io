@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-24 · v5.34.0 · Especificação mestra v6, incremento 134 (frases passivas e narradores que mentem)
+
+A gramática do motor agora sabe pôr a frase na voz passiva ("a porta foi aberta pelo mestre", com tudo concordando) e omitir o verbo repetido ("Gojo pegou a espada, e Shoko, o arco"). E o narrador pode ser alguém em quem não se pode confiar totalmente. Quando ele diz algo falso, o motor guarda isso como "o que o narrador acredita", e não como verdade da história. O quanto o texto denuncia depende da distância: bem colado no narrador, o leitor tem que desconfiar sozinho; mais distante, vem um "pelo menos era nisso que ele preferia acreditar". As histórias atuais continuam iguais.
+
 ## 2026-12-23 · v5.33.0 · Especificação mestra v6, incremento 133 (escolher bem, importar premissas, consertar conversas)
 
 Três peças novas. Na escolha entre versões igualmente corretas, o motor joga fora a versão que perde em tudo para outra antes de pesar as qualidades. Uma premissa escrita num arquivo (o que o protagonista e o vilão querem) é conferida campo a campo, com cada erro apontado, e vira uma história em qualquer universo. Nas conversas, quando alguém responde outra coisa ("Onde você estava?" / "Foi o Geto"), quem perguntou diz "Não foi isso que eu perguntei". Quando a pergunta é vaga, quem ouviu pede "Como assim?". Dez etapas do plano que já tinham todas as partes prontas foram fechadas. As histórias atuais continuam iguais.

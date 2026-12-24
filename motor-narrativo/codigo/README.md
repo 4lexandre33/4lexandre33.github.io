@@ -690,6 +690,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.34 · Voz passiva e narrador não confiável (especificação mestra v6, incremento 134)
+
+- A gramática ganhou a voz passiva ("os selos eram quebrados por Toji") e a elipse do verbo ("Gojo pegou a espada, e Shoko, o arco").
+- O narrador pode ser não confiável: o que ele afirma de falso fica registrado como crença dele, e a distância narrativa decide se o texto deixa isso explícito ou se o leitor precisa perceber sozinho. O texto das obras não mudou.
+
 ## v5.33 · Pareto, premissa importada e reparo de conversa (especificação mestra v6, incremento 133)
 
 - Entre versões igualmente corretas de uma frase, o motor descarta as que perdem em tudo para outra (fronteira de Pareto) antes de escolher.

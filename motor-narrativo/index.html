@@ -825,6 +825,7 @@ var MotorNarrativo = (() => {
     criarMemoriaDoLeitor: () => criarMemoriaDoLeitor,
     criarMenteMotivacional: () => criarMenteMotivacional,
     criarMetas: () => criarMetas,
+    criarModeloDoLeitor: () => criarModeloDoLeitor,
     criarModeloNgramas: () => criarModeloNgramas,
     criarMotivos: () => criarMotivos,
     criarMundo: () => criarMundo,
@@ -1617,7 +1618,9 @@ var MotorNarrativo = (() => {
     VALENCIA: () => VALENCIA,
     aposto: () => aposto,
     coordenar: () => coordenar,
+    coordenarComElipse: () => coordenarComElipse,
     oracaoPronta: () => oracaoPronta,
+    passiva: () => passiva,
     reduzidaGerundio: () => reduzidaGerundio,
     semPonto: () => semPonto,
     subordinar: () => subordinar,
@@ -2031,6 +2034,20 @@ var MotorNarrativo = (() => {
   }
   var svOpcoes = (sv2) => sv2.opcoes || { lema: sv2.lema, tempo: sv2.tempo };
   var aposto = (sn2, ap) => ({ ...sn2, texto: () => `${sn2.texto()}, ${typeof ap === "string" ? ap : ap.texto()},` });
+  function passiva({ paciente, lema, tempo = "perfeito", agente = null, adjuntos = [] }) {
+    const tr = { p: 3, n: "sg", g: "m", ...paciente?.tr || {} };
+    const part = concordarAdj(conjugar(lema, "particípio"), tr.g, tr.n === "pl");
+    const sv2 = { cat: "SV", lema: "ser", tempo, passiva: true, realizar: (t3) => [conjugar("ser", tempo, idxPessoa(t3)), part, agente ? contrairPrep("por", agente.texto()) : "", ...adjuntos].filter(Boolean).join(" ") };
+    return ORACAO({ sujeito: paciente, sv: sv2 });
+  }
+  function coordenarComElipse(o1, o2, conj2 = "e") {
+    if (o1.sv?.lema && o1.sv.lema === o2.sv?.lema && o1.sv.tempo === o2.sv.tempo && o2.sujeito && !mesmoSujeito(o1, o2)) {
+      const v2 = conjugar(o2.sv.lema.replace(/-se$/, ""), o2.sv.tempo, idxPessoa(o2.tr));
+      const resto = o2.sv.realizar(o2.tr).replace(new RegExp(`^(não |se )*${v2}\\s*`), "");
+      if (resto) return `${cap(o1.texto())}, ${conj2} ${o2.sujeito.texto()}, ${resto}.`;
+    }
+    return coordenar([o1, o2], conj2);
+  }
   function sv(opcoes) {
     const x = SV(opcoes);
     x.opcoes = opcoes;
@@ -3900,7 +3917,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.33.0";
+  var VERSAO = "5.34.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -23426,10 +23443,11 @@ N11.extincao 0.5: sumir desaparecer
   // engine/src/focalizacao.js
   var focalizacao_exports = {};
   __export(focalizacao_exports, {
-    criarFocalizacao: () => criarFocalizacao
+    criarFocalizacao: () => criarFocalizacao,
+    criarModeloDoLeitor: () => criarModeloDoLeitor
   });
   var INTERNOS = /* @__PURE__ */ new Set(["nomeada", "corpo"]);
-  function criarFocalizacao({ narrador = "limitado", focalizador = "G", distancia: distancia2 = 0.4, rnd, nomesFocal = [], sabe: sabe2 = null }) {
+  function criarFocalizacao({ narrador = "limitado", focalizador = "G", distancia: distancia2 = 0.4, rnd, nomesFocal = [], sabe: sabe2 = null, confiavel = true }) {
     const stats = { barradas: 0, porModo: {}, pensamentos: { livre: 0, direto: 0, indireto: 0 } };
     const refFocal = new RegExp(`(?<![\\p{L}])(${["ele", "ela", "dele", "dela", "nele", "nela", "lhe", ...nomesFocal].join("|")})(?![\\p{L}])`, "iu");
     const barrar = (modo) => {
@@ -23491,8 +23509,25 @@ N11.extincao 0.5: sumir desaparecer
       stats.pensamentos.livre++;
       return { texto, modo: "livre" };
     }
-    return exporEstado({ pode: pode2, pensamento, recuar, stats, narrador, distancia: distancia2 }, { stats }, {});
+    function afirmar(proposicao, { verdadeira = true, modelo = null, cap: cap6 = null } = {}) {
+      if (!verdadeira && confiavel) {
+        stats.barradas++;
+        stats.porModo.falsoConfiavel = (stats.porModo.falsoConfiavel || 0) + 1;
+        return { aceita: false, motivo: "narrador confiável não afirma o que é falso" };
+      }
+      const marca = verdadeira ? null : distancia2 <= 0.3 ? null : distancia2 < 0.7 ? "ou assim lhe parecia" : "pelo menos era nisso que ele preferia acreditar";
+      if (modelo) {
+        if (verdadeira) modelo.fatos.push({ proposicao, cap: cap6 });
+        else modelo.crencasDoNarrador.push({ proposicao, cap: cap6, marcada: !!marca, distancia: distancia2 });
+      }
+      if (!verdadeira) {
+        stats.naoConfiavel = (stats.naoConfiavel || 0) + 1;
+      }
+      return { aceita: true, marca, comoFato: verdadeira };
+    }
+    return exporEstado({ pode: pode2, pensamento, recuar, afirmar, stats, narrador, distancia: distancia2, confiavel }, { stats }, {});
   }
+  var criarModeloDoLeitor = () => ({ fatos: [], crencasDoNarrador: [] });
 
   // engine/src/multiverso.js
   var multiverso_exports = {};
@@ -28940,7 +28975,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.33.0";
+  var VERSAO_CHECKPOINT = "5.34.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`

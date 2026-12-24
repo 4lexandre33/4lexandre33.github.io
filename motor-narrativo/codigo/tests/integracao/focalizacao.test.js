@@ -31,4 +31,23 @@ describe('focalização', () => {
     const antigo = criarFocalizacao({ narrador: 'limitado', focalizador: 'G', rnd });
     expect(antigo.pode(segredo)).toBe(true); expect(antigo.pode({ quem: 'B', tipo: 'emocao', modo: 'nomeada' })).toBe(false);
   });
+
+  it('narrador não confiável com distância controlada', async () => {
+    const { criarModeloDoLeitor } = await import('../../engine/src/focalizacao.js');
+    // o narrador confiável não afirma o falso
+    const conf = criarFocalizacao({ narrador: 'limitado', rnd, confiavel: true }); const m0 = criarModeloDoLeitor();
+    expect(conf.afirmar('Toji está morto', { verdadeira: false, modelo: m0 })).toEqual({ aceita: false, motivo: 'narrador confiável não afirma o que é falso' }); expect(m0.crencasDoNarrador).toEqual([]);
+    // o não confiável afirma; o falso entra no modelo do leitor como crença dele, não como fato; o verdadeiro entra como fato
+    for (const [dist, marca] of [[0.1, null], [0.5, 'ou assim lhe parecia'], [0.9, 'pelo menos era nisso que ele preferia acreditar']]) {
+      const F = criarFocalizacao({ narrador: 'primeira', rnd, confiavel: false, distancia: dist }); const m = criarModeloDoLeitor();
+      const r = F.afirmar('Toji está morto', { verdadeira: false, modelo: m, cap: 3 }); expect(r).toEqual({ aceita: true, marca, comoFato: false });
+      expect(m.crencasDoNarrador).toEqual([{ proposicao: 'Toji está morto', cap: 3, marcada: marca !== null, distancia: dist }]); expect(m.fatos).toEqual([]);
+      expect(F.afirmar('a barreira caiu', { verdadeira: true, modelo: m, cap: 3 })).toEqual({ aceita: true, marca: null, comoFato: true }); expect(m.fatos).toEqual([{ proposicao: 'a barreira caiu', cap: 3 }]);
+      expect(F.stats.naoConfiavel).toBe(1);
+    }
+    // a distância controla quanto o texto denuncia: colado no narrador, nenhuma marca (o leitor precisa inferir); longe, ironia explícita
+    const perto = criarFocalizacao({ rnd, confiavel: false, distancia: 0 }).afirmar('x', { verdadeira: false }); const longe = criarFocalizacao({ rnd, confiavel: false, distancia: 1 }).afirmar('x', { verdadeira: false });
+    expect(perto.marca).toBeNull(); expect(longe.marca).toMatch(/preferia acreditar/);
+  });
 });
+

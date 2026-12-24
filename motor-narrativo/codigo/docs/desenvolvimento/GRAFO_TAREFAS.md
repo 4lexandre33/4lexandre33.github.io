@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.33.0
+- **Versão do motor:** 5.34.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-24T00:34:22.730Z
+- **Grafo gerado em:** 2026-12-24T01:19:25.825Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 327 de 417
+- **Concluídas:** 329 de 417
 - **Requisitos:** 206, satisfeitos 161 (78,2%)
-- **Por estado:** concluida 327 · pendente 90
+- **Por estado:** concluida 329 · pendente 88
 
 ## Como usar (Claude Code)
 
@@ -34,8 +34,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P05](#fase-p05) | AGENTES, PSICOLOGIA E SOCIEDADES | 37 | 37 |
 | [x] | [P06](#fase-p06) | PLANEJAMENTO NARRATIVO EMERGENTE | 20 | 20 |
 | [x] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 22 |
-| [ ] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 14 |
-| [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 4 |
+| [ ] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 15 |
+| [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 5 |
 | [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 5 |
 | [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 7 |
 | [ ] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 5 |
@@ -50,14 +50,13 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 - [ ] `P18-K-01` (P0) conflito nasce de objetivos incompatíveis, com apostas ditas antes
 - [ ] `P18-K-05` (P0) arco interno para qualquer universo
-- [ ] `P08-D-02` (P1) narrador não confiável com distância controlada
 - [ ] `P13-C-02` (P1) texto livre interpretado dentro da cobertura
 - [ ] `P13-D-01` (P1) inventário e objetivos importados influenciam cenas
 - [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
 - [ ] `P15-E-01` (P1) avaliação de candidatos em workers determinística
 - [ ] `P16-E-01` (P1) escala 10 → 100.000 capítulos em modo semântico
 - [ ] `KB-E-01` (P2) pipeline importar → validar → deduplicar → indexar → versionar
-- [ ] `P09-B-02` (P2) subordinação, coordenação, elipse e voz passiva
+- [ ] `P09-B-03` (P2) moldes só como fallback controlado
 - [ ] `P12-C-01` (P2) conceito novo integrado à ontologia e à memória
 
 # Fases, macrotarefas e subtarefas
@@ -8612,7 +8611,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P08
 
-**NARRADOR, DISCURSO E DRAMATIZAÇÃO** — 14 de 16 tarefas concluídas.
+**NARRADOR, DISCURSO E DRAMATIZAÇÃO** — 15 de 16 tarefas concluídas.
 
 ### [x] P08-A · Separação fábula × discurso
 
@@ -8970,7 +8969,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 6
 - **Seções da especificação mestra:** 80
 - **Descrição:** Focalização real (1ª pessoa, não confiável…) — requisitos: FOCALIZAÇÃO REAL
-- **Dependências:** `P04-D` (concluída), `P08-B` (concluída), `P08-D-01` (concluída), `P08-D-02` (pendente)
+- **Dependências:** `P04-D` (concluída), `P08-B` (concluída), `P08-D-01` (concluída), `P08-D-02` (concluída)
 - **Subtarefas:** `P08-D-01`, `P08-D-02`
 - **Requisitos:** `REQ-SEC-080`
 - **Arquivos afetados:** `engine/src/focalizacao.js`
@@ -9017,9 +9016,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P08-D-02 · narrador não confiável com distância controlada
+#### [x] P08-D-02 · narrador não confiável com distância controlada
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P08-D-02`
 - **Tipo:** subtarefa
 - **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
@@ -9035,14 +9034,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/focalizacao.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] afirmação falsa do narrador marcada como crença dele no modelo do leitor
+  - [x] afirmação falsa do narrador marcada como crença dele no modelo do leitor
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada`
+  - [x] `tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [x] P08-E · Informação do leitor
@@ -9108,7 +9108,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P09
 
-**GERAÇÃO DE LINGUAGEM NATURAL** — 4 de 21 tarefas concluídas.
+**GERAÇÃO DE LINGUAGEM NATURAL** — 5 de 21 tarefas concluídas.
 
 ### [x] P09-A · Frames semânticos
 
@@ -9218,7 +9218,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 14
 - **Seções da especificação mestra:** 81
 - **Descrição:** Gramática composicional como caminho principal — requisitos: GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL
-- **Dependências:** `P09-A` (concluída), `P01-BUG-035` (concluída), `P09-B-01` (concluída), `P09-B-02` (pendente), `P09-B-03` (pendente)
+- **Dependências:** `P09-A` (concluída), `P01-BUG-035` (concluída), `P09-B-01` (concluída), `P09-B-02` (concluída), `P09-B-03` (pendente)
 - **Subtarefas:** `P01-BUG-035`, `P09-B-01`, `P09-B-02`, `P09-B-03`
 - **Requisitos:** `REQ-SEC-081`
 - **Arquivos afetados:** `engine/src/sintaxe.js`, `engine/src/prosa.js`
@@ -9268,9 +9268,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/linguistica/gramatica.test.js › realização intenção → frame → sintaxe → morfologia` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P09-B-02 · subordinação, coordenação, elipse e voz passiva
+#### [x] P09-B-02 · subordinação, coordenação, elipse e voz passiva
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P09-B-02`
 - **Tipo:** subtarefa
 - **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
@@ -9286,14 +9286,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/sintaxe.js`, `engine/src/prosa.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cada construção gerada corretamente em teste próprio
+  - [x] cada construção gerada corretamente em teste próprio
 - **Testes obrigatórios:**
-  - [ ] `tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva`
+  - [x] `tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [ ] P09-B-03 · moldes só como fallback controlado
@@ -9308,7 +9309,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Gramática composicional como caminho principal: moldes só como fallback controlado.
-- **Dependências:** `P09-A` (concluída), `P09-B-02` (pendente)
+- **Dependências:** `P09-A` (concluída), `P09-B-02` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-081`
 - **Arquivos afetados:** `engine/src/sintaxe.js`, `engine/src/prosa.js`
@@ -17005,6 +17006,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 
 ### 2026-12-24
 
+- [x] `P08-D-02` — teste: `tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada`
+- [x] `P09-B-02` — teste: `tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva`
 - [x] `P10-B-02` — teste: `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional`
 - [x] `P11-C-02` — teste: `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos`
 - [x] `P12-D-01` — teste: `tests/integracao/exploracao.test.js › softmax estável com temperatura e invalidez zerada`

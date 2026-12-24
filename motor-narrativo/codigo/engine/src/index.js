@@ -836,3 +836,4 @@ export { vizinhanca as vizinhancaConceitual, desambiguar as desambiguarPorRelaco
 export { BIBLIOTECAS, SITUACOES as SITUACOES_BIBLIOTECA, CONFLITOS as CONFLITOS_BIBLIOTECA, DILEMAS as DILEMAS_BIBLIOTECA, FUNCOES_NARRATIVAS, aplicaveis, instanciar as instanciarEntrada, validarEntrada } from './catalogos/bibliotecas.js'; // KB-D-01
 export { fronteiraDePareto, escolherNaFronteira } from './pontuacao.js'; // P11-C-02
 export { avaliarPar, reparar as repararConversa } from './reparo.js'; // P10-B-02
+export { criarModeloDoLeitor } from "./focalizacao.js"; // P08-D-02

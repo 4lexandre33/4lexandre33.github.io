@@ -107,6 +107,28 @@ const svOpcoes = (sv) => sv.opcoes || { lema: sv.lema, tempo: sv.tempo };
 /** Aposto explicativo depois de um SN ("Shoko, a médica da casa, ..."). */
 export const aposto = (sn, ap) => ({ ...sn, texto: () => `${sn.texto()}, ${typeof ap === 'string' ? ap : ap.texto()},` });
 
+/**
+ * v5.33 · P09-B-02: voz passiva analítica. O paciente vira sujeito; o verbo vira "ser" no tempo pedido, concordando com o
+ * paciente, mais o particípio concordando em gênero e número; o agente, se houver, entra com "por" (contraído:
+ * "pelo mestre"). passiva({ paciente: SN, lema, tempo, agente: SN|null }) → oração
+ */
+export function passiva({ paciente, lema, tempo = 'perfeito', agente = null, adjuntos = [] }) {
+  const tr = { p: 3, n: 'sg', g: 'm', ...(paciente?.tr || {}) }; const part = concordarAdj(conjugar(lema, 'particípio'), tr.g, tr.n === 'pl');
+  const sv = { cat: 'SV', lema: 'ser', tempo, passiva: true, realizar: (t) => [conjugar('ser', tempo, idxPessoa(t)), part, agente ? contrairPrep('por', agente.texto()) : '', ...adjuntos].filter(Boolean).join(' ') };
+  return ORACAO({ sujeito: paciente, sv });
+}
+/**
+ * v5.33 · P09-B-02: coordenação com elipse do verbo (gapping). Quando as orações têm o mesmo verbo no mesmo tempo, a
+ * segunda perde o verbo e ganha vírgula no lugar: "Gojo pegou a espada, e Shoko, o arco." Com sujeitos iguais, cai o
+ * sujeito (como em `coordenar`). Com verbos diferentes, é a coordenação comum.
+ */
+export function coordenarComElipse(o1, o2, conj = 'e') {
+  if (o1.sv?.lema && o1.sv.lema === o2.sv?.lema && o1.sv.tempo === o2.sv.tempo && o2.sujeito && !mesmoSujeito(o1, o2)) {
+    const v = conjugar(o2.sv.lema.replace(/-se$/, ''), o2.sv.tempo, idxPessoa(o2.tr)); const resto = o2.sv.realizar(o2.tr).replace(new RegExp(`^(não |se )*${v}\\s*`), '');
+    if (resto) return `${cap(o1.texto())}, ${conj} ${o2.sujeito.texto()}, ${resto}.`;
+  }
+  return coordenar([o1, o2], conj);
+}
 /** Monta SV guardando as opções (para a subordinação poder refazer em outro modo). */
 export function sv(opcoes) { const x = SV(opcoes); x.opcoes = opcoes; return x; }
 

@@ -2,6 +2,34 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 134 · 2026-12-24 · v5.34.0 · P09-B-02 (subordinação, coordenação, elipse e voz passiva) e P08-D-02 (narrador não confiável)
+
+### P09-B-02
+
+- **Antes:** `sintaxe.js` já tinha a subordinação (cada conjunção com o modo que pede) e a coordenação com elipse do sujeito. Faltavam a voz passiva e a elipse do verbo.
+- **O que foi feito em `sintaxe.js`:**
+  - **`passiva({ paciente, lema, tempo, agente })`:** o paciente vira sujeito; "ser" vai no tempo pedido e concorda com ele; o particípio concorda em gênero e número; o agente entra com "por" contraído ("a porta foi aberta pelo mestre", "os selos eram quebrados por Toji").
+  - **`coordenarComElipse(o1, o2)`:** com o mesmo verbo e tempo e sujeitos diferentes, a segunda oração perde o verbo ("Gojo pegou a espada, e Shoko, o arco"). Com verbos diferentes, fica a coordenação comum.
+- **Teste:** `tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva`, com cada construção em asserção própria:
+  - temporal; concessiva no passado (subjuntivo imperfeito); condicional no futuro (subjuntivo futuro); final com o mesmo sujeito (infinitivo); causal anteposta;
+  - aditiva, adversativa e ternária com elipse do sujeito;
+  - elipse do verbo;
+  - quatro passivas.
+
+### P08-D-02
+
+- **O que foi feito em `focalizacao.js`:** `criarFocalizacao({ confiavel, distancia })` ganha `afirmar(proposicao, { verdadeira, modelo })`.
+  - **Narrador confiável:** não afirma o falso; a afirmação é recusada com motivo.
+  - **Narrador não confiável:** afirma, mas o falso entra no modelo do leitor (`criarModeloDoLeitor`) como **crença do narrador**, nunca como fato.
+  - **A distância decide a marca no texto:** colado (≤ 0,3), nenhuma marca, e o leitor precisa inferir; no meio, "ou assim lhe parecia"; longe (≥ 0,7), ironia explícita.
+- **Teste:** `tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada`.
+
+### Comum
+
+- **Texto:** idêntico (hashes 7e9a7f316c27, 6e65cb8ef11e; piloto cdfc5529).
+- **Limitação:** a obra ainda não usa a voz passiva, a elipse do verbo nem o narrador não confiável (o narrador da obra é confiável). Ligar qualquer um muda o texto e pede A/B.
+- **Suíte:** 599 passaram, mais 2 falhas esperadas.
+
 ## Incremento 133 · 2026-12-23 · v5.33.0 · dez blocos fechados e P12-D-01, P11-C-02, P13-C-01, P10-B-02
 
 ### Blocos fechados

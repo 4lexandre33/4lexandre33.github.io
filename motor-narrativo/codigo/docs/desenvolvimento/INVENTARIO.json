@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-24T00:29:19.984Z",
+ "gerado": "2026-12-24T01:16:21.662Z",
  "totais": {
   "modulos": 138,
-  "linhas": 27292,
-  "kb": 2536,
+  "linhas": 27332,
+  "kb": 2539,
   "obraKB": 302.7,
   "naGeracao": 80,
   "foraDaGeracao": [
@@ -1144,9 +1144,9 @@
    "exposto": true
   },
   "focalizacao.js": {
-   "linhas": 47,
-   "kb": 4.2,
-   "exportacoes": 1,
+   "linhas": 64,
+   "kb": 5.7,
+   "exportacoes": 2,
    "imports": [
     "morfologia.js",
     "serializacao.js"
@@ -1251,7 +1251,7 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 839,
+   "linhas": 840,
    "kb": 51.1,
    "exportacoes": 10,
    "imports": [
@@ -2525,9 +2525,9 @@
    "exposto": true
   },
   "sintaxe.js": {
-   "linhas": 120,
-   "kb": 9.5,
-   "exportacoes": 14,
+   "linhas": 142,
+   "kb": 11.1,
+   "exportacoes": 16,
    "imports": [
     "morfologia.js"
    ],
@@ -2538,7 +2538,7 @@
     "valencia.js"
    ],
    "responsabilidade": "Fase 6 · gramática composicional (seção 36): a frase sai de estruturas com traços, não de um molde fechado.",
-   "mencoesTeste": 6,
+   "mencoesTeste": 7,
    "naGeracao": true,
    "exposto": true
   },
