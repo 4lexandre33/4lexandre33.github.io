@@ -690,6 +690,13 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.48.0 · Programa MN: linha de base e nada perdido em silêncio
+
+- Paginar a RAM sem destino é recusado (`arquivar`, `armazenamento` ou `efemero: true`); falha de gravação rejeita `persistir()` e o lote, com coleção e chave.
+- Retomada confere o manifesto da obra (semente, alvo, universo, pacote); outra configuração exige `opcoes.ramo` novo.
+- `armazenamentoSqlite(caminho)` (Node ≥ 22.5), `validarDominio` para os contratos de domínio, `contarPalavrasCorpo` com a regra escrita.
+- `node tools/gerar.mjs --saida <pasta>`: gera obras pela linha de comando, sem rede.
+
 ## v5.47 · Grafo concluído: ablação, arquivos divididos, tipos formais e relatório final (especificação mestra v6, incremento 147)
 
 - O grafo de tarefas da especificação mestra está completo: 417/417 tarefas e 206/206 requisitos, com evidência de teste para cada um. O relatório final (`docs/desenvolvimento/RELATORIO_FINAL.md`) traz cada número com o comando que o reproduz.

@@ -1,0 +1,635 @@
+{
+ "versao": "5.47.0",
+ "semente": "auditoria-546",
+ "node": "v22.23.5",
+ "regraPalavras": "corpo sem título; blocos separados por espaço com letra ou número",
+ "regraRepeticao": "registros de frase idênticos (aparados) já vistos em capítulo anterior da mesma execução, sobre os registros não vazios do capítulo 2 em diante",
+ "casos": {
+  "jujutsu-5000": {
+   "id": "jujutsu-5000",
+   "universo": "jujutsu",
+   "piso": 5000,
+   "capitulos": 24,
+   "ms": 117936,
+   "por": [
+    {
+     "numero": 1,
+     "palavras": 5072,
+     "frases": 412,
+     "repetidas": 0,
+     "hash": "3d62c0fa"
+    },
+    {
+     "numero": 2,
+     "palavras": 5263,
+     "frases": 407,
+     "repetidas": 8,
+     "hash": "6153a039"
+    },
+    {
+     "numero": 3,
+     "palavras": 5286,
+     "frases": 386,
+     "repetidas": 9,
+     "hash": "782b4425"
+    },
+    {
+     "numero": 4,
+     "palavras": 5213,
+     "frases": 404,
+     "repetidas": 9,
+     "hash": "afe975d7"
+    },
+    {
+     "numero": 5,
+     "palavras": 5272,
+     "frases": 403,
+     "repetidas": 8,
+     "hash": "084e2593"
+    },
+    {
+     "numero": 6,
+     "palavras": 5124,
+     "frases": 400,
+     "repetidas": 8,
+     "hash": "cfb5d4c5"
+    },
+    {
+     "numero": 7,
+     "palavras": 5128,
+     "frases": 369,
+     "repetidas": 8,
+     "hash": "41b9103d"
+    },
+    {
+     "numero": 8,
+     "palavras": 5210,
+     "frases": 386,
+     "repetidas": 9,
+     "hash": "eaa639a8"
+    },
+    {
+     "numero": 9,
+     "palavras": 4983,
+     "frases": 376,
+     "repetidas": 11,
+     "hash": "472a8f07"
+    },
+    {
+     "numero": 10,
+     "palavras": 4924,
+     "frases": 372,
+     "repetidas": 10,
+     "hash": "79f6f764"
+    },
+    {
+     "numero": 11,
+     "palavras": 5155,
+     "frases": 382,
+     "repetidas": 8,
+     "hash": "33c79985"
+    },
+    {
+     "numero": 12,
+     "palavras": 4930,
+     "frases": 374,
+     "repetidas": 9,
+     "hash": "45c97b2e"
+    },
+    {
+     "numero": 13,
+     "palavras": 5299,
+     "frases": 414,
+     "repetidas": 37,
+     "hash": "5cb50e44"
+    },
+    {
+     "numero": 14,
+     "palavras": 5141,
+     "frases": 376,
+     "repetidas": 46,
+     "hash": "4346ef0a"
+    },
+    {
+     "numero": 15,
+     "palavras": 5049,
+     "frases": 373,
+     "repetidas": 34,
+     "hash": "59bad02a"
+    },
+    {
+     "numero": 16,
+     "palavras": 5318,
+     "frases": 389,
+     "repetidas": 41,
+     "hash": "d0b55f29"
+    },
+    {
+     "numero": 17,
+     "palavras": 5136,
+     "frases": 382,
+     "repetidas": 40,
+     "hash": "08c8b083"
+    },
+    {
+     "numero": 18,
+     "palavras": 4952,
+     "frases": 355,
+     "repetidas": 31,
+     "hash": "9c843cea"
+    },
+    {
+     "numero": 19,
+     "palavras": 5107,
+     "frases": 375,
+     "repetidas": 41,
+     "hash": "a5631df8"
+    },
+    {
+     "numero": 20,
+     "palavras": 4959,
+     "frases": 387,
+     "repetidas": 45,
+     "hash": "4ac9ab1f"
+    },
+    {
+     "numero": 21,
+     "palavras": 5159,
+     "frases": 378,
+     "repetidas": 37,
+     "hash": "b47a81b9"
+    },
+    {
+     "numero": 22,
+     "palavras": 5212,
+     "frases": 409,
+     "repetidas": 60,
+     "hash": "de19e539"
+    },
+    {
+     "numero": 23,
+     "palavras": 4896,
+     "frases": 372,
+     "repetidas": 42,
+     "hash": "cfed868f"
+    },
+    {
+     "numero": 24,
+     "palavras": 5149,
+     "frases": 379,
+     "repetidas": 45,
+     "hash": "dff64073"
+    }
+   ],
+   "minimo": 4896,
+   "media": 5122,
+   "maximo": 5318,
+   "repeticao": 6.7,
+   "atingiram": 18,
+   "retomada": {
+    "estado": "executada",
+    "capitulos": 2,
+    "iguais": 2,
+    "checkpointMB": 7.16
+   },
+   "divergencias": []
+  },
+  "ilhas-de-sal-5000": {
+   "id": "ilhas-de-sal-5000",
+   "universo": "ilhas-de-sal",
+   "piso": 5000,
+   "capitulos": 12,
+   "ms": 60517,
+   "por": [
+    {
+     "numero": 1,
+     "palavras": 5190,
+     "frases": 429,
+     "repetidas": 0,
+     "hash": "61a28565"
+    },
+    {
+     "numero": 2,
+     "palavras": 5226,
+     "frases": 399,
+     "repetidas": 8,
+     "hash": "b0433c86"
+    },
+    {
+     "numero": 3,
+     "palavras": 5437,
+     "frases": 397,
+     "repetidas": 8,
+     "hash": "9ab728a2"
+    },
+    {
+     "numero": 4,
+     "palavras": 5274,
+     "frases": 411,
+     "repetidas": 9,
+     "hash": "bee63284"
+    },
+    {
+     "numero": 5,
+     "palavras": 5201,
+     "frases": 388,
+     "repetidas": 8,
+     "hash": "b76eaa84"
+    },
+    {
+     "numero": 6,
+     "palavras": 5124,
+     "frases": 389,
+     "repetidas": 9,
+     "hash": "5697581a"
+    },
+    {
+     "numero": 7,
+     "palavras": 5265,
+     "frases": 382,
+     "repetidas": 8,
+     "hash": "df334a78"
+    },
+    {
+     "numero": 8,
+     "palavras": 5313,
+     "frases": 401,
+     "repetidas": 9,
+     "hash": "f2f7aa32"
+    },
+    {
+     "numero": 9,
+     "palavras": 5255,
+     "frases": 392,
+     "repetidas": 10,
+     "hash": "787c0697"
+    },
+    {
+     "numero": 10,
+     "palavras": 4863,
+     "frases": 357,
+     "repetidas": 11,
+     "hash": "7436746d"
+    },
+    {
+     "numero": 11,
+     "palavras": 5162,
+     "frases": 395,
+     "repetidas": 9,
+     "hash": "8587acde"
+    },
+    {
+     "numero": 12,
+     "palavras": 5171,
+     "frases": 382,
+     "repetidas": 8,
+     "hash": "e222327c"
+    }
+   ],
+   "minimo": 4863,
+   "media": 5207,
+   "maximo": 5437,
+   "repeticao": 2.3,
+   "atingiram": 11,
+   "retomada": {
+    "estado": "executada",
+    "capitulos": 2,
+    "iguais": 2,
+    "checkpointMB": 3.84
+   },
+   "divergencias": []
+  },
+  "jujutsu-10000": {
+   "id": "jujutsu-10000",
+   "universo": "jujutsu",
+   "piso": 10000,
+   "capitulos": 6,
+   "ms": 96201,
+   "por": [
+    {
+     "numero": 1,
+     "palavras": 8115,
+     "frases": 794,
+     "repetidas": 0,
+     "hash": "ee39a0c2"
+    },
+    {
+     "numero": 2,
+     "palavras": 7679,
+     "frases": 717,
+     "repetidas": 13,
+     "hash": "39948571"
+    },
+    {
+     "numero": 3,
+     "palavras": 7733,
+     "frases": 690,
+     "repetidas": 13,
+     "hash": "fd313510"
+    },
+    {
+     "numero": 4,
+     "palavras": 7744,
+     "frases": 670,
+     "repetidas": 15,
+     "hash": "79b3da52"
+    },
+    {
+     "numero": 5,
+     "palavras": 7329,
+     "frases": 642,
+     "repetidas": 18,
+     "hash": "e2981c16"
+    },
+    {
+     "numero": 6,
+     "palavras": 7494,
+     "frases": 662,
+     "repetidas": 16,
+     "hash": "0e988540"
+    }
+   ],
+   "minimo": 7329,
+   "media": 7682,
+   "maximo": 8115,
+   "repeticao": 2.2,
+   "atingiram": 0,
+   "retomada": {
+    "estado": "executada",
+    "capitulos": 2,
+    "iguais": 2,
+    "checkpointMB": 2.93
+   },
+   "divergencias": []
+  },
+  "ilhas-de-sal-10000": {
+   "id": "ilhas-de-sal-10000",
+   "universo": "ilhas-de-sal",
+   "piso": 10000,
+   "capitulos": 6,
+   "ms": 105499,
+   "por": [
+    {
+     "numero": 1,
+     "palavras": 7998,
+     "frases": 761,
+     "repetidas": 0,
+     "hash": "7f2b7049"
+    },
+    {
+     "numero": 2,
+     "palavras": 7707,
+     "frases": 721,
+     "repetidas": 10,
+     "hash": "849bac0d"
+    },
+    {
+     "numero": 3,
+     "palavras": 7955,
+     "frases": 719,
+     "repetidas": 11,
+     "hash": "9107111c"
+    },
+    {
+     "numero": 4,
+     "palavras": 7742,
+     "frases": 669,
+     "repetidas": 11,
+     "hash": "e4a16983"
+    },
+    {
+     "numero": 5,
+     "palavras": 7449,
+     "frases": 658,
+     "repetidas": 14,
+     "hash": "8ac55fef"
+    },
+    {
+     "numero": 6,
+     "palavras": 7438,
+     "frases": 652,
+     "repetidas": 15,
+     "hash": "1b75bc8b"
+    }
+   ],
+   "minimo": 7438,
+   "media": 7715,
+   "maximo": 7998,
+   "repeticao": 1.8,
+   "atingiram": 0,
+   "retomada": {
+    "estado": "executada",
+    "capitulos": 2,
+    "iguais": 2,
+    "checkpointMB": 2.92
+   },
+   "divergencias": []
+  },
+  "mares-5000": {
+   "id": "mares-5000",
+   "universo": "mares",
+   "piso": 5000,
+   "capitulos": 12,
+   "ms": 49,
+   "por": [
+    {
+     "numero": 1,
+     "palavras": 1210,
+     "frases": 132,
+     "repetidas": 0,
+     "hash": "1f330679"
+    },
+    {
+     "numero": 2,
+     "palavras": 1113,
+     "frases": 133,
+     "repetidas": 50,
+     "hash": "7f36c87f"
+    },
+    {
+     "numero": 3,
+     "palavras": 1049,
+     "frases": 131,
+     "repetidas": 105,
+     "hash": "3577cf42"
+    },
+    {
+     "numero": 4,
+     "palavras": 1076,
+     "frases": 130,
+     "repetidas": 117,
+     "hash": "1acae32f"
+    },
+    {
+     "numero": 5,
+     "palavras": 1093,
+     "frases": 132,
+     "repetidas": 119,
+     "hash": "bca54d48"
+    },
+    {
+     "numero": 6,
+     "palavras": 1107,
+     "frases": 134,
+     "repetidas": 123,
+     "hash": "398c207d"
+    },
+    {
+     "numero": 7,
+     "palavras": 1073,
+     "frases": 132,
+     "repetidas": 123,
+     "hash": "c0eeb46f"
+    },
+    {
+     "numero": 8,
+     "palavras": 1104,
+     "frases": 132,
+     "repetidas": 124,
+     "hash": "e20c6dee"
+    },
+    {
+     "numero": 9,
+     "palavras": 1099,
+     "frases": 132,
+     "repetidas": 122,
+     "hash": "106d0a29"
+    },
+    {
+     "numero": 10,
+     "palavras": 1096,
+     "frases": 130,
+     "repetidas": 128,
+     "hash": "cab33067"
+    },
+    {
+     "numero": 11,
+     "palavras": 1096,
+     "frases": 136,
+     "repetidas": 126,
+     "hash": "fcfe6603"
+    },
+    {
+     "numero": 12,
+     "palavras": 1065,
+     "frases": 131,
+     "repetidas": 125,
+     "hash": "c0b2cbaf"
+    }
+   ],
+   "minimo": 1049,
+   "media": 1098,
+   "maximo": 1210,
+   "repeticao": 86.9,
+   "atingiram": 0,
+   "retomada": {
+    "estado": "recusada",
+    "motivo": "enredo genérico: checkpoint e retomada ainda não existem (refaça a obra, é barato)"
+   },
+   "divergencias": []
+  },
+  "mares-10000": {
+   "id": "mares-10000",
+   "universo": "mares",
+   "piso": 10000,
+   "capitulos": 12,
+   "ms": 44,
+   "por": [
+    {
+     "numero": 1,
+     "palavras": 1210,
+     "frases": 132,
+     "repetidas": 0,
+     "hash": "1f330679"
+    },
+    {
+     "numero": 2,
+     "palavras": 1113,
+     "frases": 133,
+     "repetidas": 50,
+     "hash": "7f36c87f"
+    },
+    {
+     "numero": 3,
+     "palavras": 1049,
+     "frases": 131,
+     "repetidas": 105,
+     "hash": "3577cf42"
+    },
+    {
+     "numero": 4,
+     "palavras": 1076,
+     "frases": 130,
+     "repetidas": 117,
+     "hash": "1acae32f"
+    },
+    {
+     "numero": 5,
+     "palavras": 1093,
+     "frases": 132,
+     "repetidas": 119,
+     "hash": "bca54d48"
+    },
+    {
+     "numero": 6,
+     "palavras": 1107,
+     "frases": 134,
+     "repetidas": 123,
+     "hash": "398c207d"
+    },
+    {
+     "numero": 7,
+     "palavras": 1073,
+     "frases": 132,
+     "repetidas": 123,
+     "hash": "c0eeb46f"
+    },
+    {
+     "numero": 8,
+     "palavras": 1104,
+     "frases": 132,
+     "repetidas": 124,
+     "hash": "e20c6dee"
+    },
+    {
+     "numero": 9,
+     "palavras": 1099,
+     "frases": 132,
+     "repetidas": 122,
+     "hash": "106d0a29"
+    },
+    {
+     "numero": 10,
+     "palavras": 1096,
+     "frases": 130,
+     "repetidas": 128,
+     "hash": "cab33067"
+    },
+    {
+     "numero": 11,
+     "palavras": 1096,
+     "frases": 136,
+     "repetidas": 126,
+     "hash": "fcfe6603"
+    },
+    {
+     "numero": 12,
+     "palavras": 1065,
+     "frases": 131,
+     "repetidas": 125,
+     "hash": "c0b2cbaf"
+    }
+   ],
+   "minimo": 1049,
+   "media": 1098,
+   "maximo": 1210,
+   "repeticao": 86.9,
+   "atingiram": 0,
+   "retomada": {
+    "estado": "recusada",
+    "motivo": "enredo genérico: checkpoint e retomada ainda não existem (refaça a obra, é barato)"
+   },
+   "divergencias": []
+  }
+ }
+}

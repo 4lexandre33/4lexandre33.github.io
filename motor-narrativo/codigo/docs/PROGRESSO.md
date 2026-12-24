@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-24 · v5.48.0 · Programa MN, 12 de 149: nada se perde em silêncio
+
+Refizemos os seis ensaios da auditoria e todos deram exatamente os mesmos números, o que confirma o ponto de partida. Depois fechamos as falhas que podiam perder texto: o motor agora se recusa a tirar capítulos da memória sem ter onde guardá-los, avisa quando uma gravação falha (dizendo qual), e não deixa retomar uma obra com outra semente ou outro tamanho de capítulo sem declarar que é um ramo novo. Ganhou também armazenamento em SQLite, uma linha de comando que funciona sem internet, uma regra única para contar palavras e uma medição de memória e tempo.
+
 ## 2026-12-24 · v5.47.0 · Programa MN: o novo grafo de tarefas
 
 Entrou um grafo novo de 149 tarefas para transformar o motor num simulador local que guarda tudo e se recupera de qualquer interrupção. Ele vem da auditoria da v5.46 e do plano que o Alexandre trouxe, conferido linha por linha. Antes de aceitar cada problema apontado, conferimos na versão atual: o descarte de capítulos sem destino e a falsa confirmação do cânone continuam acontecendo, e viraram testes que vão passar quando forem corrigidos. O grafo antigo continua concluído. A próxima tarefa é a MN-A01, a linha de base.

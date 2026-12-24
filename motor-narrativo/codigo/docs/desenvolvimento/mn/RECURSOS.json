@@ -1,0 +1,49 @@
+{
+ "maquina": {
+  "referencia": true,
+  "nota": "medido na máquina onde o comando rodou; não vale como medida de outro computador",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "nucleos": 2,
+  "memoriaTotalMB": 8023.5,
+  "node": "v22.23.5",
+  "plataforma": "linux 6.18.44-fc-v5705"
+ },
+ "obra": {
+  "universo": "jujutsu",
+  "semente": "mn-l03",
+  "capitulos": 5,
+  "palavras": 5000,
+  "palavrasGeradas": 26105
+ },
+ "cpu": {
+  "usuarioMs": 18556,
+  "sistemaMs": 120
+ },
+ "memoriaMB": {
+  "rssPico": 185.4,
+  "heapPico": 62.5,
+  "externaPico": 1.7,
+  "buffersPico": 0,
+  "rssInicial": 78.2
+ },
+ "latenciaCapituloMs": {
+  "p50": 3341,
+  "p95": 4077,
+  "maximo": 4077,
+  "total": 16419
+ },
+ "etapasMs": {
+  "estadoEPlano": 50,
+  "prosa": 15330,
+  "revisao": 882,
+  "fecho": 39,
+  "gravacao": 8,
+  "esperaFinalGravacao": 3
+ },
+ "escrita": {
+  "registros": 4,
+  "bytes": 369179,
+  "bytesPorCapitulo": 73836,
+  "filaMaxima": 1
+ }
+}

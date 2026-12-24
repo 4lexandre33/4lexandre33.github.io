@@ -5030,15 +5030,35 @@
    "MN-A00"
   ],
   "estados": [
+   "concluida",
+   "concluida",
+   "concluida",
    "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
+   "concluida",
    "pendente",
    "concluida"
   ],
   "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-a.test.js › MN-A01 Reproduzir os casos do kit e registrar divergências por capítulo",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-a.test.js › MN-A02 Instalação limpa com lockfile, Vitest, build e testes do site registrados",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-a.test.js › MN-A03 Para cada requisito separar unidade, integração, efeito medido e pendência",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-a.test.js › MN-A05 Validadores rejeitam argumento inexistente, tempo inválido e perspectiva ausente",
+    "data": "2026-12-24"
+   },
    {
     "tipo": "teste",
     "ref": "tests/integracao/grafo-mn.test.js › o grafo MN corresponde às tabelas do prompt",
@@ -5062,9 +5082,9 @@
    "MN-B10"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5073,7 +5093,23 @@
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-b.test.js › MN-B01 Com janela 1 e sem destino, conservar texto ou recusar antes do capítulo 1",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-b.test.js › MN-B02 Falha no put impede avanço do manifesto e identifica coleção e chave",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-b.test.js › MN-B03 Troca de semente, alvo ou pacote exige nova ramificação ou recusa legível",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-C",
@@ -5233,9 +5269,15 @@
    "pendente",
    "pendente",
    "pendente",
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-h.test.js › MN-H11 Hifens, numerais, cabeçalhos e diálogos têm regra escrita; dois contadores independentes dão o mesmo número em 50 capítulos",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-I",
@@ -5314,16 +5356,27 @@
    "MN-L08"
   ],
   "estados": [
+   "concluida",
    "pendente",
-   "pendente",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-l.test.js › MN-L01 Gerar por CLI sem rede, GPU, WebGPU, credenciais ou pesos de modelos externos",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-l.test.js › MN-L03 Relatório separa máquina real de referência, custo de estado, prosa, revisão e I/O",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-M",
@@ -5340,7 +5393,7 @@
    "MN-M09"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5350,7 +5403,13 @@
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-m.test.js › MN-M01 Criar, reabrir e migrar base temporária sem rede ou servidor e documentar suporte mínimo",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-N",
@@ -5502,12 +5561,23 @@
    "MN-M03"
   ],
   "estados": [
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-b.test.js › MN-B01 Com janela 1 e sem destino, conservar texto ou recusar antes do capítulo 1",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-b.test.js › MN-B02 Falha no put impede avanço do manifesto e identifica coleção e chave",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-CR-02",
@@ -5545,10 +5615,16 @@
    "MN-D08"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-a.test.js › MN-A01 Reproduzir os casos do kit e registrar divergências por capítulo",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-CR-05",
@@ -5573,10 +5649,16 @@
   ],
   "estados": [
    "pendente",
-   "pendente",
+   "concluida",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-h.test.js › MN-H11 Hifens, numerais, cabeçalhos e diálogos têm regra escrita; dois contadores independentes dão o mesmo número em 50 capítulos",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-CR-07",

@@ -1733,7 +1733,7 @@ describe('v4.0 · motor universal (Fase 8)', async () => {
     const ref = M8.escreverObra({ capitulos: 3, semente: 'l40' });
     expect(o.observabilidade.hashes).toEqual(ref.observabilidade.hashes);
     expect(arq).toEqual([1, 2]); expect(o.capitulos[0].arquivado).toBe(true); expect(snaps.length).toBe(1);
-    const it2 = M8.retomarObra(snaps[0], M8.gerarObra); let r, n = 0; while (!(r = it2.next()).done) n++; expect(n).toBe(1);
+    const it2 = M8.retomarObra(snaps[0], M8.gerarObra, { arquivar: (c) => arq.push(c.numero) }); let r, n = 0; /* MN-B01: a função de destino não vai no salvo; quem retoma informa de novo */ while (!(r = it2.next()).done) n++; expect(n).toBe(1);
     const i = ref.capitulos[1].frases.findIndex((f) => f.ev && f.quem);
     const t = M8.rastrear(ref, 2, i); expect(t.eventos.length).toBeGreaterThan(0); expect(t.agente).toBeTruthy(); expect(t.realizacao.tipo).toBeTruthy();
     expect(Object.keys(ref.observabilidade.rejeicoesPorMotivo).length).toBeGreaterThan(2);

@@ -1,6 +1,26 @@
 # Progresso da implementação da especificação mestra (v4.0 → v6.0+)
 
-O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
+O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
+
+## Incremento 149 · 2026-12-24 · v5.48.0 · programa MN: 12/149 (linha de base, perda de dados, retomada, SQLite, contagem, recursos)
+
+### Tarefas concluídas (11 nesta rodada, além de MN-A00)
+
+- **MN-A01** linha de base: `tools/mn/linha-de-base.mjs` refez os seis ensaios da auditoria (semente auditoria-546). Os seis bateram com a tabela da auditoria, **0 divergências** (por exemplo jujutsu 5000: mín. 4.896, média 5.122, 18/24 no piso, repetição 6,7%; Mares de Vidro: média 1.098 e repetição 86,9% nos dois alvos). Retomada: 4/4 pilotos reproduzem os 2 capítulos finais; genérico recusa (MN-D08). Registro por capítulo em `docs/desenvolvimento/mn/LINHA_DE_BASE.json`.
+- **MN-A02** instalação limpa (npm ci do lockfile, testes, build, site). Achado: `puppeteer-core` era usado pelo teste do site e não estava declarado; fixado em 26.1.0. `engines.node >= 22`.
+- **MN-A03** reconciliação do legado: dos 206 requisitos, 156 têm teste que roda o gerador, 92 têm efeito demonstrado na geração, 150 são reabertos por tarefas MN e só 10 ficam sem pendência (`docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`). Cabeçalho do PROGRESSO corrigido.
+- **MN-A05** contratos de domínio (`engine/src/contratos-mn.js`): Evento, Estado, Cena, Plano, Fato, Capítulo e Salvo com `validarDominio`; recusam entidade ou evento inexistente, tempo inválido e perspectiva ausente; objetos reais do piloto e do genérico passam.
+- **MN-B01** paginar a RAM sem destino é recusado antes do capítulo 1 (antes: capítulos 1 e 2 voltavam vazios). `efemero: true` declara que o chamador guarda o texto.
+- **MN-B02** falha de escrita propaga com coleção e chave: `controle.persistido` e `persistir()` rejeitam; `gerarLote` não devolve salvo.
+- **MN-B03** manifesto no checkpoint; retomar com outra semente, alvo, universo ou pacote é recusado com mensagem legível, ou aceito como ramo novo (`opcoes.ramo`), registrado em `observabilidade.ramificadoDe`.
+- **MN-H11** regra de contagem escrita (`engine/src/contagem.js`) e contador independente caractere a caractere: iguais em 50 capítulos.
+- **MN-L01** CLI offline `tools/gerar.mjs`; teste roda num processo que proíbe rede, DNS, subprocesso e GPU (`tools/mn/sem-rede.mjs`).
+- **MN-L03** medição de recursos (`tools/mn/medir-recursos.mjs`); referência 5 × 5.000 nesta máquina: RSS de pico 185 MB, heap 63 MB, p50 3,3 s por capítulo, prosa 96% do tempo.
+- **MN-M01** `armazenamentoSqlite` (node:sqlite, migrações, WAL/FULL, lote transacional).
+
+### Texto
+
+Hashes de regressão inalterados (jujutsu 7e9a7f316c27, ilhas-de-sal 6e65cb8ef11e). VERSAO_CHECKPOINT 5.48.0: o checkpoint ganhou o manifesto.
 
 ## Incremento 148 · 2026-12-24 · v5.47.0 · programa MN importado: novo grafo de tarefas (149 tarefas, sem mudança no motor)
 

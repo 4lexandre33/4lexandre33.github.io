@@ -27,7 +27,8 @@ describe('grafo MN', () => {
   });
   it('todo vínculo legado existe e nenhuma tarefa MN herda a conclusão do legado', () => {
     for (const t of MN) { expect(t.refPrompt in LEGADO, t.id).toBe(true); for (const l of t.legado) expect(por.has(l), `${t.id} → ${l}`).toBe(true); }
-    expect(MN.filter((t) => t.estado === 'concluida').map((t) => t.id).every((id) => id === 'MN-A00')).toBe(true);
+    // tarefa MN concluída tem evidência própria: um teste cujo nome começa pelo ID dela (A00: a conferência do grafo)
+    for (const t of MN.filter((x) => x.estado === 'concluida')) expect(t.evidencias.some((e) => (e.ref.split(' › ')[1] || '').startsWith(t.id) || t.id === 'MN-A00'), t.id).toBe(true);
   });
   it('tarefas acrescentadas têm justificativa e entram nas dependências das entregas', () => {
     for (const [id, , , , , , entraEm, justificativa] of ADICOES) {

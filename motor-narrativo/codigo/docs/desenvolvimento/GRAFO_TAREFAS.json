@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-24T15:51:29.907Z",
+ "gerado": "2026-12-24T17:40:38.713Z",
  "estados": [
   "pendente",
   "pronta",
@@ -21744,8 +21744,14 @@
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
    "notas": "A referência auditada é a v5.46; a linha de base passa a ser a v5.47 (hashes de regressão jujutsu 7e9a7f316c27 e ilhas-de-sal 6e65cb8ef11e). O kit da auditoria não veio: recriar os ensaios a partir do prompt.",
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-a.test.js › MN-A01 Reproduzir os casos do kit e registrar divergências por capítulo",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-A",
@@ -21787,9 +21793,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": "No ambiente de desenvolvimento a suíte roda (Vitest instalado; 652 testes aprovados e 1 falha esperada na v5.47). A auditoria não rodou porque o zip publicado não leva node_modules: falta instalação limpa documentada a partir do lockfile.",
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.48: instalação limpa (npm ci do lockfile, testes, build, build do site e teste do site) registrada em docs/desenvolvimento/mn/INSTALACAO_LIMPA.json. Achado: puppeteer-core era usado pelo teste do site e não estava declarado; fixado em 26.1.0.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-a.test.js › MN-A02 Instalação limpa com lockfile, Vitest, build e testes do site registrados",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-A"
@@ -21834,8 +21846,14 @@
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
    "notas": "O grafo legado terminou em 417/417 e 206/206 na v5.47, mas pelos critérios dele. Separar, por requisito, unidade, integração, efeito medido e pendência.",
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-a.test.js › MN-A03 Para cada requisito separar unidade, integração, efeito medido e pendência",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-A"
@@ -21926,8 +21944,14 @@
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
    "notas": "tipos.js (v5.47) descreve 21 tipos e os confere em objetos reais, mas está fora da geração. Falta validar nas fronteiras: argumento inexistente, tempo inválido, perspectiva ausente.",
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-a.test.js › MN-A05 Validadores rejeitam argumento inexistente, tempo inválido e perspectiva ausente",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-A"
@@ -22020,9 +22044,15 @@
    "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e migrar ou recusar o salvo antigo com mensagem clara",
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": "Reproduzido na v5.47: com capitulosEmMemoria=1, 3 capítulos e sem destino, os capítulos 1 e 2 voltam com 0 caracteres e marcados como arquivados (obra-capitulo-06.js:72). Teste it.fails em tests/mn/auditoria-546.test.js.",
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Corrigido na v5.48: paginar a RAM sem destino é recusado antes do capítulo 1; com arquivar ou armazenamento o texto chega inteiro; efemero: true declara que o chamador guarda o texto. (Reproduzido na v5.47: capítulos 1 e 2 voltavam com 0 caracteres.)",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-b.test.js › MN-B01 Com janela 1 e sem destino, conservar texto ou recusar antes do capítulo 1",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [
     "Modo leve preserva significado"
    ],
@@ -22072,9 +22102,15 @@
    "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e migrar ou recusar o salvo antigo com mensagem clara",
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": "Confirmado por leitura na v5.47: gravarArm (obra-preparo-02.js:62) captura o erro do put e só incrementa OBS.errosArmazenamento; lotes.js espera controle.persistido sem comprovante por item.",
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Corrigido na v5.48: falha de put fica registrada com coleção e chave; controle.persistido e persistir() rejeitam, e gerarLote não devolve salvo para o próximo lote.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-b.test.js › MN-B02 Falha no put impede avanço do manifesto e identifica coleção e chave",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-B",
@@ -22122,9 +22158,15 @@
    "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e migrar ou recusar o salvo antigo com mensagem clara",
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": "Por leitura: a retomada direta compara pino e tamanho do plano, mas não semente nem alvo de palavras (auditoria). Não reexecutado na v5.47.",
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Corrigido na v5.48: o checkpoint leva o manifesto (obra, ramo, semente, alvo, universo, versão do pacote, pacote, viajante, motor); retomar com outro valor é recusado com o campo, o antigo e o pedido, a menos que se declare opcoes.ramo novo.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-b.test.js › MN-B03 Troca de semente, alvo ou pacote exige nova ramificação ou recusa legível",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [
     "Retomada preserva estado e sorteios"
    ],
@@ -25905,8 +25947,14 @@
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
    "notas": "Por leitura: a geração já não usa rede, GPU nem pesos externos; falta o perfil formal e o teste que comprova isso pela CLI.",
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-l.test.js › MN-L01 Gerar por CLI sem rede, GPU, WebGPU, credenciais ou pesos de modelos externos",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-L"
@@ -26000,8 +26048,14 @@
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
    "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-l.test.js › MN-L03 Relatório separa máquina real de referência, custo de estado, prosa, revisão e I/O",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-L"
@@ -26195,9 +26249,15 @@
    "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e migrar ou recusar o salvo antigo com mensagem clara",
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": "node:sqlite existe no Node 22 do ambiente (experimental, sem dependência nativa). Decidir entre ele e um driver com versão mínima do Node do usuário.",
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.48: armazenamentoSqlite com node:sqlite (Node ≥ 22.5), migrações numeradas, WAL com synchronous=FULL e lote em BEGIN IMMEDIATE. Ver docs/desenvolvimento/mn/SQLITE.md.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-m.test.js › MN-M01 Criar, reabrir e migrar base temporária sem rede ou servidor e documentar suporte mínimo",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-M"
@@ -28739,8 +28799,14 @@
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
    "notas": "Acrescentada na reconciliação: Critério rígido da seção 11 (\"fixe a regra de contagem… e teste com contador independente\"); a auditoria mostrou que piloto e genérico contam diferente.",
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-h.test.js › MN-H11 Hifens, numerais, cabeçalhos e diálogos têm regra escrita; dois contadores independentes dão o mesmo número em 50 capítulos",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-H",

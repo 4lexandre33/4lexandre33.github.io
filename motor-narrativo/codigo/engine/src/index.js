@@ -806,7 +806,7 @@ import { rastrear as rastrear0 } from './observabilidade.js';
 export const rastrear = (obra, capitulo, i) => rastrear0(obra, capitulo, i, { analisar });
 export { maxDe, minDe, normalizar, softmax, sortear } from './matematica.js';
 export { restaurarNucleo, ESTADOS_ACAO, CONDICOES as CONDICOES_NUCLEO, EFEITOS as EFEITOS_NUCLEO } from './nucleo.js';
-export { armazenamentoMemoria, armazenamentoArquivos, armazenamentoIndexedDB, criarCacheLRU, SemEspaco } from './armazenamento.js';
+export { armazenamentoMemoria, armazenamentoArquivos, armazenamentoIndexedDB, armazenamentoSqlite, MIGRACOES_SQLITE, criarCacheLRU, SemEspaco } from './armazenamento.js';
 export { codificar, decodificar, criarCheckpointer, mapaDeIdentidade, fabricar, exporEstado, FORMATO_CHECKPOINT, verificarCheckpoint, lerCheckpoint } from './serializacao.js';
 export { VERSAO_CHECKPOINT, SUBSISTEMAS_DECISAO } from './obra.js';
 export { criarFrio, baseMemoria as baseFrioMemoria, baseArquivo as baseFrioArquivo, baseOPFS } from './frio.js';
@@ -863,3 +863,5 @@ export { revisarEConfirmar } from './confirmacao.js'; // P11-E-01, P11-E-02
 export { assinaturaDeNivel, JANELAS_NIVEL, repeticaoPorNivel, itensDaObra } from './diversidade-niveis.js'; // P09-G-01
 export { SUBSISTEMAS, SUBSISTEMAS_JANELA, ablar } from './ablacao.js'; // P17-A-01
 export { ESQUEMAS, TIPOS_FORMAIS, validarTipo } from './tipos.js'; // P15-A-02
+export { MODALIDADES as MODALIDADES_FATO, NIVEIS_PLANO, DOMINIOS, validarDominio, eventoDoNucleo, cenasDoCapitulo, capituloDoMotor } from './contratos-mn.js'; // MN-A05
+export { REGRA_CONTAGEM, corpoDoCapitulo, contarPalavrasCorpo } from './contagem.js'; // MN-H11

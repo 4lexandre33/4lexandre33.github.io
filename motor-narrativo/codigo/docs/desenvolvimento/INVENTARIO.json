@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-24T16:31:46.461Z",
+ "gerado": "2026-12-24T17:40:58.826Z",
  "totais": {
-  "modulos": 185,
-  "linhas": 29651,
-  "kb": 2756,
-  "obraKB": 6.9,
+  "modulos": 187,
+  "linhas": 29798,
+  "kb": 2773,
+  "obraKB": 7.5,
   "naGeracao": 100,
   "foraDaGeracao": [
    "ablacao.js",
@@ -31,7 +31,9 @@
    "conceitos-novos.js",
    "confirmacao.js",
    "conjugar.js",
+   "contagem.js",
    "continuidade.js",
+   "contratos-mn.js",
    "contratos.js",
    "correferencia.js",
    "dados/calibracao-humana.js",
@@ -354,9 +356,9 @@
    "exposto": true
   },
   "armazenamento.js": {
-   "linhas": 99,
-   "kb": 9.6,
-   "exportacoes": 4,
+   "linhas": 131,
+   "kb": 13.6,
+   "exportacoes": 5,
    "imports": [],
    "importadoPor": [
     "index.js"
@@ -889,6 +891,19 @@
    "naGeracao": true,
    "exposto": true
   },
+  "contagem.js": {
+   "linhas": 15,
+   "kb": 1.3,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-H11: regra de contagem do corpo do capítulo (a mesma da auditoria v5.46).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "continuidade.js": {
    "linhas": 281,
    "kb": 19.3,
@@ -900,6 +915,19 @@
    ],
    "responsabilidade": "Motor narrativo — v1.5 · Continuidade: o mundo da história como entidades com componentes (modelo ECS).",
    "mencoesTeste": 2,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "contratos-mn.js": {
+   "linhas": 87,
+   "kb": 8.6,
+   "exportacoes": 7,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-A05: contratos de domínio (Evento, Estado, Cena, Plano, Fato, Capítulo, Salvo) com validação de",
+   "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
   },
@@ -1690,8 +1718,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 866,
-   "kb": 54.1,
+   "linhas": 868,
+   "kb": 54.4,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1867,7 +1895,9 @@
     "confirmacao.js",
     "diversidade-niveis.js",
     "ablacao.js",
-    "tipos.js"
+    "tipos.js",
+    "contratos-mn.js",
+    "contagem.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -2549,7 +2579,7 @@
   },
   "obra-fecho-01.js": {
    "linhas": 109,
-   "kb": 22.4,
+   "kb": 22.5,
    "exportacoes": 2,
    "imports": [
     "obra-base.js"
@@ -2593,8 +2623,8 @@
    "exposto": true
   },
   "obra-preparo-02.js": {
-   "linhas": 221,
-   "kb": 41.9,
+   "linhas": 229,
+   "kb": 44.1,
    "exportacoes": 4,
    "imports": [
     "obra-base.js"
@@ -2608,8 +2638,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 120,
-   "kb": 6.9,
+   "linhas": 123,
+   "kb": 7.5,
    "exportacoes": 4,
    "imports": [
     "escritor.js",

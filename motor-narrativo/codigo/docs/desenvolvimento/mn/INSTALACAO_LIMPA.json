@@ -1,0 +1,70 @@
+{
+ "data": "2026-12-24",
+ "node": "v22.23.5",
+ "npm": "10.9.9",
+ "versoesInstaladas": {
+  "vitest": "5.1.2",
+  "esbuild": "0.28.2",
+  "jsdom": "31.0.1"
+ },
+ "passos": [
+  {
+   "nome": "instalar exatamente o lockfile",
+   "comando": "npm ci --no-audit --no-fund",
+   "codigo": 0,
+   "ms": 2567,
+   "final": [
+    "added 92 packages in 2s"
+   ]
+  },
+  {
+   "nome": "testes de unidade e do programa MN",
+   "comando": "npx vitest run tests/unidade tests/mn",
+   "codigo": 0,
+   "ms": 11588,
+   "final": [
+    " Test Files  4 passed (4)",
+    "      Tests  7 passed | 1 expected fail (8)",
+    "   Start at  13:54:53",
+    "   Duration  10.93s (tests 62%, transform 22%, import 16%)"
+   ]
+  },
+  {
+   "nome": "build da biblioteca",
+   "comando": "npm run build",
+   "codigo": 0,
+   "ms": 906,
+   "final": [
+    "",
+    "    engine/src/agentes-fabrica-funcoes-01.js:315:153:",
+    "      315 │ ...tilho: fm?.gatilho ?? null, porque: escolhido ? __ag.porqueDe(...",
+    "          ╵                                ~~~~~~"
+   ]
+  },
+  {
+   "nome": "build do site",
+   "comando": "npm run build:site",
+   "codigo": 0,
+   "ms": 906,
+   "final": [
+    "",
+    "    engine/src/agentes-fabrica-funcoes-01.js:315:153:",
+    "      315 │ ...tilho: fm?.gatilho ?? null, porque: escolhido ? __ag.porqueDe(...",
+    "          ╵                                ~~~~~~"
+   ]
+  },
+  {
+   "nome": "teste do site",
+   "comando": "node tools/testar-site.mjs",
+   "codigo": 0,
+   "ms": 332767,
+   "final": [
+    "v4.10 checkpoint (indexeddb) depois de recarregar: checkpoint em IndexedDB · retomada IDÊNTICA à obra contínua",
+    "erros: [",
+    "  'console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED'",
+    "]"
+   ]
+  }
+ ],
+ "ok": true
+}

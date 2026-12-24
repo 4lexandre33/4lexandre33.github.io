@@ -38,7 +38,7 @@ describe('estado unificado (P03-C)', () => {
     expect(ev.length).toBeGreaterThan(0);
     expect(r.personagens?.G?.energia ?? N.estadoDe('G', 'energia')).toBe(N.estadoDe('G', 'energia'));
     // checkpoint: energia, saber e coisas vivem no núcleo — retomar dá o mesmo texto
-    const op = { capitulos: 8, semente: 'ckun', palavras: 1200, limites: { capitulosEmMemoria: 3 } }; const K = 4; let ck = null; const hs = [];
+    const op = { capitulos: 8, semente: 'ckun', palavras: 1200, efemero: true, limites: { capitulosEmMemoria: 3 } }; /* MN-B01: o teste guarda o texto de cada capítulo recebido */ const K = 4; let ck = null; const hs = [];
     for (const cap of gerarObra({ ...op, checkpointACada: K, aoCheckpoint: (c) => { if (c.meta.capitulo === K) ck = JSON.parse(JSON.stringify(c)); } })) hs.push(hashTexto(cap.texto));
     const hr = []; for (const cap of gerarObra({ ...op, retomar: ck })) hr.push(hashTexto(cap.texto));
     expect(hr).toEqual(hs.slice(K));

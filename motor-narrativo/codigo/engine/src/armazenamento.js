@@ -96,3 +96,35 @@ export function criarCacheLRU(base, max = 64) {
     async estatisticas() { return { ...(await base.estatisticas()), cache: { tamanho: m.size, max, acertos, falhas } }; },
   };
 }
+
+/**
+ * MN-M01 · adaptador SQLite (Node ≥ 22.5, módulo embutido node:sqlite, sem servidor nem dependência nativa). Um arquivo
+ * por obra; migrações numeradas em `_migracoes`; WAL com synchronous=FULL (commit confirmado sobrevive a queda do
+ * processo); `lote` numa transação BEGIN IMMEDIATE (todas ou nenhuma, e um segundo escritor espera ou falha).
+ * `migracoes` permite acrescentar migrações (testes e versões futuras); as já aplicadas não rodam de novo.
+ */
+export const MIGRACOES_SQLITE = Object.freeze([
+  { versao: 1, descricao: 'registros por coleção e chave', sql: 'CREATE TABLE IF NOT EXISTS registros (colecao TEXT NOT NULL, chave TEXT NOT NULL, valor TEXT NOT NULL, PRIMARY KEY (colecao, chave)) WITHOUT ROWID' },
+]);
+export async function armazenamentoSqlite(caminho, { migracoes = MIGRACOES_SQLITE, tempoEsperaMs = 5000 } = {}) {
+  let mod; try { mod = await import(['node', 'sqlite'].join(':')); } catch { throw new Error(`armazenamento SQLite exige Node ≥ 22.5 (módulo node:sqlite); este é ${globalThis.process?.version || 'outro ambiente'}`); }
+  const db = new mod.DatabaseSync(caminho);
+  db.exec(`PRAGMA busy_timeout = ${Math.max(0, tempoEsperaMs | 0)}; PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL; PRAGMA foreign_keys = ON;`);
+  db.exec('CREATE TABLE IF NOT EXISTS _migracoes (versao INTEGER PRIMARY KEY, descricao TEXT NOT NULL, aplicada TEXT NOT NULL)');
+  const feitas = new Set(db.prepare('SELECT versao FROM _migracoes').all().map((r) => r.versao));
+  const ordem = [...migracoes].sort((a, b) => a.versao - b.versao); const aplicadas = [];
+  for (const m of ordem) { if (feitas.has(m.versao)) continue; db.exec('BEGIN IMMEDIATE'); try { db.exec(m.sql); db.prepare('INSERT INTO _migracoes VALUES (?, ?, ?)').run(m.versao, m.descricao, new Date().toISOString()); db.exec('COMMIT'); aplicadas.push(m.versao); } catch (e) { db.exec('ROLLBACK'); throw new Error(`migração ${m.versao} (${m.descricao}) falhou: ${e.message}`); } }
+  const sGet = db.prepare('SELECT valor FROM registros WHERE colecao = ? AND chave = ?'); const sPut = db.prepare('INSERT INTO registros (colecao, chave, valor) VALUES (?, ?, ?) ON CONFLICT (colecao, chave) DO UPDATE SET valor = excluded.valor');
+  const sDel = db.prepare('DELETE FROM registros WHERE colecao = ? AND chave = ?'); const sList = db.prepare('SELECT chave FROM registros WHERE colecao = ? ORDER BY chave');
+  let escritas = 0, leituras = 0, aberto = true; const vivo = () => { if (!aberto) throw new Error('armazenamento SQLite fechado'); };
+  return {
+    tipo: 'sqlite', caminho, migracoesAplicadas: aplicadas, versaoEsquema: () => db.prepare('SELECT MAX(versao) AS v FROM _migracoes').get().v,
+    async get(c, k) { vivo(); validarNome(c, 'coleção'); leituras++; const r = sGet.get(c, String(k)); return r ? JSON.parse(r.valor) : undefined; },
+    async put(c, k, v) { vivo(); validarNome(c, 'coleção'); escritas++; sPut.run(c, String(k), JSON.stringify(v)); },
+    async del(c, k) { vivo(); sDel.run(c, String(k)); },
+    async listar(c, { de = null, ate = null, prefixo = null } = {}) { vivo(); return sList.all(c).map((r) => r.chave).filter((k) => (!prefixo || k.startsWith(prefixo)) && (de == null || k >= de) && (ate == null || k <= ate)); },
+    async lote(ops) { vivo(); for (const o of ops) validarNome(o.colecao, 'coleção'); db.exec('BEGIN IMMEDIATE'); try { for (const o of ops) { if (o.tipo === 'del') sDel.run(o.colecao, String(o.chave)); else { if (o.valor === undefined) throw new Error(`lote: valor ausente em ${o.colecao}/${o.chave}`); sPut.run(o.colecao, String(o.chave), JSON.stringify(o.valor)); } } db.exec('COMMIT'); escritas += ops.length; } catch (e) { db.exec('ROLLBACK'); throw e; } },
+    async estatisticas() { vivo(); const n = db.prepare('SELECT COUNT(*) AS n FROM registros').get().n; const pg = db.prepare('PRAGMA page_count').get().page_count * db.prepare('PRAGMA page_size').get().page_size; return { tipo: 'sqlite', registros: n, bytes: pg, escritas, leituras, versaoEsquema: this.versaoEsquema() }; },
+    async fechar() { if (aberto) { aberto = false; db.close(); } },
+  };
+}

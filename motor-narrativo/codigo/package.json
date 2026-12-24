@@ -1,6 +1,6 @@
 {
   "name": "motor-narrativo",
-  "version": "5.47.0",
+  "version": "5.48.0",
   "description": "Motor de análise das 8 funções do narrador, frase a frase, com userscript para Spirit Fanfics e AO3",
   "type": "module",
   "main": "engine/src/index.js",
@@ -12,12 +12,17 @@
     "build:site": "node tools/build.mjs && node tools/build-site.mjs",
     "testar:site": "node tools/testar-site.mjs",
     "pacotes": "node tools/construir-pacotes.mjs",
-    "paralelo": "node tools/paralelo.mjs"
+    "paralelo": "node tools/paralelo.mjs",
+    "gerar": "node tools/gerar.mjs"
   },
   "license": "MIT",
   "devDependencies": {
     "esbuild": "^0.28.2",
     "jsdom": "^31.0.1",
+    "puppeteer-core": "26.1.0",
     "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

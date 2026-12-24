@@ -4,7 +4,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '5.47.0';
+export const VERSAO_CHECKPOINT = '5.48.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -86,6 +86,9 @@ import { paragrafos, VAZIAS2, cap, contrair, contar, POS_RX, NEG_RX, VERBOS_DO_M
 export { medirCapitulo, paragrafos } from './obra-base.js';
 
 export function* gerarObra(opcoes = {}) {
+  // MN-B01: paginar a RAM sem destino descartaria texto em silêncio. Exige destino (arquivar ou armazenamento) ou efemero:true
+  // (o chamador guarda o texto de cada capítulo que recebe), e recusa antes do capítulo 1.
+  if (opcoes.limites?.capitulosEmMemoria > 0 && !opcoes.arquivar && !opcoes.armazenamento && opcoes.efemero !== true) throw new Error(`limites.capitulosEmMemoria=${opcoes.limites.capitulosEmMemoria} tiraria da memória o texto dos capítulos antigos sem lugar para guardá-lo: passe arquivar (função), armazenamento, ou efemero: true se você mesmo guarda o texto de cada capítulo recebido`);
   const __ob = { opcoes, $VERSAO_CHECKPOINT: VERSAO_CHECKPOINT, $SUBSISTEMAS_DECISAO: SUBSISTEMAS_DECISAO }; // v5.47 · P15-A-01: o escopo de gerarObra vira o contexto da obra
   instalarFuncoes1(__ob);
   preparar1(__ob);
@@ -101,7 +104,7 @@ export function* gerarObra(opcoes = {}) {
     instalarFuncoesDoCapitulo1(__ob, __cap);
     capitulo1(__ob, __cap);
 
-    if (__ob.CTRL?.parar) { __ob.CTRL.persistido = Promise.all(__ob.ESCRITAS.todas); return; }
+    if (__ob.CTRL?.parar) { const p = __ob.aguardarEscritas(); p.catch(() => {}); __ob.CTRL.persistido = p; return; } // MN-B02: rejeita se alguma escrita falhou
     capitulo2(__ob, __cap);
     capitulo3(__ob, __cap);
     capitulo4(__ob, __cap);

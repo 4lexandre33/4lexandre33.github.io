@@ -1,0 +1,4089 @@
+{
+ "regra": "ver cabeçalho de tools/mn/reconciliar-legado.mjs",
+ "totais": {
+  "requisitos": 206,
+  "comUnidade": 60,
+  "comIntegracao": 156,
+  "comEfeitoNaGeracao": 92,
+  "comModuloForaDaGeracao": 2,
+  "reabertosPorMN": 150,
+  "semPendencia": 10
+ },
+ "requisitos": [
+  {
+   "requisito": "REQ-SEC-004",
+   "titulo": "CRIAÇÃO OBRIGATÓRIA DE UM GRAFO COMPLETO DE TAREFAS",
+   "tarefas": [
+    "P00-B"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-A00",
+    "MN-A03"
+   ],
+   "pendencias": [
+    "reaberto por MN-A00, MN-A03",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-005",
+   "titulo": "ESTRUTURA DE ARQUIVOS DO GRAFO",
+   "tarefas": [
+    "P00-B"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-A00",
+    "MN-A03"
+   ],
+   "pendencias": [
+    "reaberto por MN-A00, MN-A03",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-006",
+   "titulo": "ESTRUTURA OBRIGATÓRIA DE CADA TAREFA",
+   "tarefas": [
+    "P00-B"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-A00",
+    "MN-A03"
+   ],
+   "pendencias": [
+    "reaberto por MN-A00, MN-A03",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-007",
+   "titulo": "ESTADOS DAS TAREFAS",
+   "tarefas": [
+    "P00-B"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-A00",
+    "MN-A03"
+   ],
+   "pendencias": [
+    "reaberto por MN-A00, MN-A03",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-008",
+   "titulo": "MATRIZ DE RASTREABILIDADE",
+   "tarefas": [
+    "P00-B"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-A00",
+    "MN-A03"
+   ],
+   "pendencias": [
+    "reaberto por MN-A00, MN-A03",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-009",
+   "titulo": "VISUALIZAÇÃO DO GRAFO",
+   "tarefas": [
+    "P00-B"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-A00",
+    "MN-A03"
+   ],
+   "pendencias": [
+    "reaberto por MN-A00, MN-A03",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-010",
+   "titulo": "PROCESSO DE EXECUÇÃO AUTÔNOMA",
+   "tarefas": [
+    "P00-B"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-A00",
+    "MN-A03"
+   ],
+   "pendencias": [
+    "reaberto por MN-A00, MN-A03",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-011",
+   "titulo": "INVENTÁRIO DO PROJETO",
+   "tarefas": [
+    "P00-A"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-012",
+   "titulo": "MÓDULOS QUE DEVEM SER AUDITADOS",
+   "tarefas": [
+    "P00-A"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-013",
+   "titulo": "REPRODUÇÃO DOS RESULTADOS DA AUDITORIA ANTERIOR",
+   "tarefas": [
+    "P00-C"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-A01",
+    "MN-R01"
+   ],
+   "pendencias": [
+    "reaberto por MN-A01, MN-R01",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-014",
+   "titulo": "INVENTÁRIO OBRIGATÓRIO DOS DEFEITOS REPRODUZIDOS",
+   "tarefas": [
+    "P01-G",
+    "P00-D"
+   ],
+   "unidade": 0,
+   "integracao": 3,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-015",
+   "titulo": "NÚCLEO SEMÂNTICO AUTORITATIVO",
+   "tarefas": [
+    "P01-A"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "nucleo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": []
+  },
+  {
+   "requisito": "REQ-SEC-016",
+   "titulo": "TRANSAÇÕES REALMENTE ATÔMICAS",
+   "tarefas": [
+    "P01-B"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "nucleo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D07"
+   ],
+   "pendencias": [
+    "reaberto por MN-D07"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-017",
+   "titulo": "HISTÓRICO IMUTÁVEL",
+   "tarefas": [
+    "P01-E"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "nucleo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-M02"
+   ],
+   "pendencias": [
+    "reaberto por MN-M02"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-018",
+   "titulo": "IDENTIDADE ÚNICA DE ENTIDADES",
+   "tarefas": [
+    "P01-C"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "nucleo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": []
+  },
+  {
+   "requisito": "REQ-SEC-019",
+   "titulo": "INVENTÁRIO E PROPRIEDADE",
+   "tarefas": [
+    "P01-D"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "nucleo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D05",
+    "MN-Q02"
+   ],
+   "pendencias": [
+    "reaberto por MN-D05, MN-Q02"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-020",
+   "titulo": "EPISTEMOLOGIA CONSISTENTE",
+   "tarefas": [
+    "P01-F"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "nucleo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D02"
+   ],
+   "pendencias": [
+    "reaberto por MN-D02"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-021",
+   "titulo": "META DE ESCALA EXTREMA",
+   "tarefas": [
+    "P02-A",
+    "P16-E"
+   ],
+   "unidade": 1,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-J04",
+    "MN-M08",
+    "MN-O09"
+   ],
+   "pendencias": [
+    "reaberto por MN-J04, MN-M08, MN-O09",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-022",
+   "titulo": "RESULTADOS DO TESTE DE ESCALA ANTERIOR",
+   "tarefas": [
+    "P16-E"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-J04",
+    "MN-M08",
+    "MN-O09"
+   ],
+   "pendencias": [
+    "reaberto por MN-J04, MN-M08, MN-O09",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-023",
+   "titulo": "REMOÇÃO DO LIMITE DE 1.000 CAPÍTULOS",
+   "tarefas": [
+    "P02-G"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "obra.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-B06",
+    "MN-B09",
+    "MN-L07"
+   ],
+   "pendencias": [
+    "reaberto por MN-B06, MN-B09, MN-L07"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-024",
+   "titulo": "ARQUITETURA DE ARMAZENAMENTO HIERÁRQUICO",
+   "tarefas": [
+    "P02-A",
+    "P02-B"
+   ],
+   "unidade": 0,
+   "integracao": 6,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-B02",
+    "MN-B10",
+    "MN-M01",
+    "MN-M02",
+    "MN-M03",
+    "MN-M09"
+   ],
+   "pendencias": [
+    "reaberto por MN-B02, MN-B10, MN-M01, MN-M02, MN-M03, MN-M09",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-025",
+   "titulo": "COMPLEXIDADE ALGORÍTMICA",
+   "tarefas": [
+    "P02-C"
+   ],
+   "unidade": 1,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-B07",
+    "MN-M04"
+   ],
+   "pendencias": [
+    "reaberto por MN-B07, MN-M04",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-026",
+   "titulo": "CORREÇÃO DA FALHA DE 150 MIL EPISÓDIOS",
+   "tarefas": [
+    "P02-F"
+   ],
+   "unidade": 2,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "memoria.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-E04"
+   ],
+   "pendencias": [
+    "reaberto por MN-E04"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-027",
+   "titulo": "CHECKPOINTS REAIS",
+   "tarefas": [
+    "P02-D",
+    "P16-D"
+   ],
+   "unidade": 0,
+   "integracao": 5,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "memoria.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-B02",
+    "MN-B03",
+    "MN-B04",
+    "MN-B05",
+    "MN-B08",
+    "MN-M06"
+   ],
+   "pendencias": [
+    "reaberto por MN-B02, MN-B03, MN-B04, MN-B05, MN-B08, MN-M06"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-028",
+   "titulo": "CORREÇÃO DO SALVAMENTO DE OBRAS PAGINADAS",
+   "tarefas": [
+    "P02-E"
+   ],
+   "unidade": 0,
+   "integracao": 3,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "obra.js",
+    "memoria.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-B01",
+    "MN-I05"
+   ],
+   "pendencias": [
+    "reaberto por MN-B01, MN-I05"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-029",
+   "titulo": "TRANSFORMAÇÃO ARQUITETURAL CENTRAL",
+   "tarefas": [
+    "P03-G"
+   ],
+   "unidade": 0,
+   "integracao": 4,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "obra.js",
+    "prosa.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-H01",
+    "MN-H02"
+   ],
+   "pendencias": [
+    "reaberto por MN-H01, MN-H02"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-030",
+   "titulo": "CINCO SISTEMAS COOPERATIVOS",
+   "tarefas": [
+    "P03-C"
+   ],
+   "unidade": 0,
+   "integracao": 3,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "obra.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D01"
+   ],
+   "pendencias": [
+    "reaberto por MN-D01"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-031",
+   "titulo": "REPRESENTAÇÃO SEMÂNTICA UNIVERSAL",
+   "tarefas": [
+    "P03-A"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-032",
+   "titulo": "UNIFICAÇÃO DAS FONTES DE VERDADE",
+   "tarefas": [
+    "P03-C"
+   ],
+   "unidade": 0,
+   "integracao": 3,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "obra.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D01"
+   ],
+   "pendencias": [
+    "reaberto por MN-D01"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-033",
+   "titulo": "LINGUAGEM UNIVERSAL DE AÇÕES",
+   "tarefas": [
+    "P03-B"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "nucleo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D03"
+   ],
+   "pendencias": [
+    "reaberto por MN-D03",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-034",
+   "titulo": "SIMULAÇÃO UNIVERSAL DO MUNDO",
+   "tarefas": [
+    "P03-D"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "mundo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": []
+  },
+  {
+   "requisito": "REQ-SEC-035",
+   "titulo": "SISTEMA ESPACIAL E TEMPORAL",
+   "tarefas": [
+    "P03-E"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "tempo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D04"
+   ],
+   "pendencias": [
+    "reaberto por MN-D04",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-036",
+   "titulo": "MOTOR DE INFERÊNCIA",
+   "tarefas": [
+    "P03-F"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-037",
+   "titulo": "MEMÓRIA HIERÁRQUICA INTEGRAL",
+   "tarefas": [
+    "P04-A"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "memoria.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-M05"
+   ],
+   "pendencias": [
+    "reaberto por MN-M05"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-038",
+   "titulo": "SEPARAÇÃO MATEMÁTICA DAS PROPRIEDADES DA MEMÓRIA",
+   "tarefas": [
+    "P04-A"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "memoria.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-M05"
+   ],
+   "pendencias": [
+    "reaberto por MN-M05"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-039",
+   "titulo": "RECUPERAÇÃO SEMÂNTICA E ASSOCIATIVA",
+   "tarefas": [
+    "P04-B"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "memoria.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-E03",
+    "MN-E04",
+    "MN-N05"
+   ],
+   "pendencias": [
+    "reaberto por MN-E03, MN-E04, MN-N05"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-040",
+   "titulo": "RECUPERAÇÃO POR RELEVÂNCIA",
+   "tarefas": [
+    "P04-B"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "memoria.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-E03",
+    "MN-E04",
+    "MN-N05"
+   ],
+   "pendencias": [
+    "reaberto por MN-E03, MN-E04, MN-N05"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-041",
+   "titulo": "CONSOLIDAÇÃO AUTOMÁTICA",
+   "tarefas": [
+    "P04-C"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "memoria.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-E05"
+   ],
+   "pendencias": [
+    "reaberto por MN-E05"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-042",
+   "titulo": "REGISTROS DE CONTINUIDADE ABSOLUTA",
+   "tarefas": [
+    "P04-A"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "memoria.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-M05"
+   ],
+   "pendencias": [
+    "reaberto por MN-M05"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-043",
+   "titulo": "SISTEMA EPISTEMOLÓGICO COMPLETO",
+   "tarefas": [
+    "P04-D"
+   ],
+   "unidade": 0,
+   "integracao": 3,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "agentes.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D02",
+    "MN-E01",
+    "MN-N04"
+   ],
+   "pendencias": [
+    "reaberto por MN-D02, MN-E01, MN-N04"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-044",
+   "titulo": "AUTORIDADE REAL DOS AGENTES BDI",
+   "tarefas": [
+    "P05-A"
+   ],
+   "unidade": 0,
+   "integracao": 3,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "agentes.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-O02"
+   ],
+   "pendencias": [
+    "reaberto por MN-O02"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-045",
+   "titulo": "GOAP UNIVERSAL",
+   "tarefas": [
+    "P05-B"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "agentes.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-F03",
+    "MN-O03"
+   ],
+   "pendencias": [
+    "reaberto por MN-F03, MN-O03",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-046",
+   "titulo": "SEPARAÇÃO ENTRE INTENÇÃO AUTORAL E INTENÇÃO DO PERSONAGEM",
+   "tarefas": [
+    "P06-B"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-F01",
+    "MN-O03"
+   ],
+   "pendencias": [
+    "reaberto por MN-F01, MN-O03",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-047",
+   "titulo": "PSICOLOGIA COMPUTACIONAL MULTICAMADAS",
+   "tarefas": [
+    "P05-C"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "agentes.js",
+    "motivos.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-O08"
+   ],
+   "pendencias": [
+    "reaberto por MN-O08"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-048",
+   "titulo": "CONFLITOS INTERNOS",
+   "tarefas": [
+    "P05-C"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "agentes.js",
+    "motivos.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-O08"
+   ],
+   "pendencias": [
+    "reaberto por MN-O08"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-049",
+   "titulo": "SISTEMA EMOCIONAL MULTITEMPORAL",
+   "tarefas": [
+    "P05-D"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "afeto.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-G02",
+    "MN-G03",
+    "MN-Q04"
+   ],
+   "pendencias": [
+    "reaberto por MN-G02, MN-G03, MN-Q04",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-050",
+   "titulo": "TEORIA DA MENTE",
+   "tarefas": [
+    "P05-E"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "agentes.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-E06"
+   ],
+   "pendencias": [
+    "reaberto por MN-E06",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-051",
+   "titulo": "RELACIONAMENTOS PROFUNDOS",
+   "tarefas": [
+    "P05-F"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "agentes.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-G03"
+   ],
+   "pendencias": [
+    "reaberto por MN-G03"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-052",
+   "titulo": "AGENTES COLETIVOS",
+   "tarefas": [
+    "P05-G"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-F04",
+    "MN-O07"
+   ],
+   "pendencias": [
+    "reaberto por MN-F04, MN-O07",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-053",
+   "titulo": "SIMULAÇÃO FORA DE CENA",
+   "tarefas": [
+    "P05-H"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "agentes.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-F08",
+    "MN-O05",
+    "MN-O06"
+   ],
+   "pendencias": [
+    "reaberto por MN-F08, MN-O05, MN-O06",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-054",
+   "titulo": "SISTEMA UNIVERSAL DE PROGRESSÃO",
+   "tarefas": [
+    "P05-I"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "enredo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-F07"
+   ],
+   "pendencias": [
+    "reaberto por MN-F07"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-055",
+   "titulo": "PLANEJAMENTO HIERÁRQUICO",
+   "tarefas": [
+    "P06-A"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "narrativa.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-F02"
+   ],
+   "pendencias": [
+    "reaberto por MN-F02",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-056",
+   "titulo": "ALGORITMOS DE BUSCA E PLANEJAMENTO",
+   "tarefas": [
+    "P06-A"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "narrativa.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-F02"
+   ],
+   "pendencias": [
+    "reaberto por MN-F02",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-057",
+   "titulo": "GRAFO CAUSAL COMPLETO",
+   "tarefas": [
+    "P06-C"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "causal.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D03",
+    "MN-F05",
+    "MN-N01",
+    "MN-N03"
+   ],
+   "pendencias": [
+    "reaberto por MN-D03, MN-F05, MN-N01, MN-N03"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-058",
+   "titulo": "CONSEQUÊNCIAS EM CASCATA",
+   "tarefas": [
+    "P06-D"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "causal.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D06",
+    "MN-N07"
+   ],
+   "pendencias": [
+    "reaberto por MN-D06, MN-N07"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-059",
+   "titulo": "REPLANEJAMENTO AUTÔNOMO",
+   "tarefas": [
+    "P06-E"
+   ],
+   "unidade": 1,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "narrativa.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-F05",
+    "MN-F06"
+   ],
+   "pendencias": [
+    "reaberto por MN-F05, MN-F06"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-060",
+   "titulo": "CENAS FUNCIONAIS",
+   "tarefas": [
+    "P06-F"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "narrativa.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-H08",
+    "MN-H09",
+    "MN-Q06"
+   ],
+   "pendencias": [
+    "reaberto por MN-H08, MN-H09, MN-Q06"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-061",
+   "titulo": "REMOÇÃO DA CURVA GLOBAL SIMPLISTA DE RITMO",
+   "tarefas": [
+    "P07-C"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "narrativa.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-G01",
+    "MN-Q05"
+   ],
+   "pendencias": [
+    "reaberto por MN-G01, MN-Q05"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-062",
+   "titulo": "ARCOS NARRATIVOS HIERÁRQUICOS E FRACTAIS",
+   "tarefas": [
+    "P07-A"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "saga.js",
+    "arcos.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-F02"
+   ],
+   "pendencias": [
+    "reaberto por MN-F02"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-063",
+   "titulo": "CICLO DE VIDA DOS ARCOS",
+   "tarefas": [
+    "P07-A"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "saga.js",
+    "arcos.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-F02"
+   ],
+   "pendencias": [
+    "reaberto por MN-F02"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-064",
+   "titulo": "DIRETOR NARRATIVO MULTIDIMENSIONAL",
+   "tarefas": [
+    "P07-B"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "narrativa.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-G08"
+   ],
+   "pendencias": [
+    "reaberto por MN-G08"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-065",
+   "titulo": "CONTROLADOR ADAPTATIVO DE RITMO",
+   "tarefas": [
+    "P07-C"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "narrativa.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-G01",
+    "MN-Q05"
+   ],
+   "pendencias": [
+    "reaberto por MN-G01, MN-Q05"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-066",
+   "titulo": "SUSPENSE, CURIOSIDADE E SURPRESA",
+   "tarefas": [
+    "P07-D"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-G04"
+   ],
+   "pendencias": [
+    "reaberto por MN-G04",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-067",
+   "titulo": "PERGUNTAS NARRATIVAS PERSISTENTES",
+   "tarefas": [
+    "P07-E"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "narrativa.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-F09"
+   ],
+   "pendencias": [
+    "reaberto por MN-F09"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-068",
+   "titulo": "OPERADORES NARRATOLÓGICOS ESPECIALIZADOS",
+   "tarefas": [
+    "P07-B"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "narrativa.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-G08"
+   ],
+   "pendencias": [
+    "reaberto por MN-G08"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-069",
+   "titulo": "MISTÉRIOS, SEGREDOS E REVELAÇÕES",
+   "tarefas": [
+    "P07-E"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "narrativa.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-F09"
+   ],
+   "pendencias": [
+    "reaberto por MN-F09"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-070",
+   "titulo": "PREPARAÇÃO E PAGAMENTO",
+   "tarefas": [
+    "P07-F"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "narrativa.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-G05",
+    "MN-N05"
+   ],
+   "pendencias": [
+    "reaberto por MN-G05, MN-N05"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-071",
+   "titulo": "TEMAS, MOTIVOS E SIMBOLISMOS",
+   "tarefas": [
+    "P07-G"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-072",
+   "titulo": "FUNDAMENTAÇÃO NARRATOLÓGICA OBRIGATÓRIA",
+   "tarefas": [
+    "P16-C"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-073",
+   "titulo": "SEPARAÇÃO ENTRE FÁBULA E DISCURSO",
+   "tarefas": [
+    "P08-A"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "discurso.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-H07"
+   ],
+   "pendencias": [
+    "reaberto por MN-H07",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-074",
+   "titulo": "PLANEJAMENTO DISCURSIVO",
+   "tarefas": [
+    "P08-B"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "discurso.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-H07"
+   ],
+   "pendencias": [
+    "reaberto por MN-H07"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-075",
+   "titulo": "DRAMATIZAÇÃO",
+   "tarefas": [
+    "P08-C"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-G06"
+   ],
+   "pendencias": [
+    "reaberto por MN-G06",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-076",
+   "titulo": "PLAUSIBILIDADE PRAGMÁTICA",
+   "tarefas": [
+    "P08-C"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-G06"
+   ],
+   "pendencias": [
+    "reaberto por MN-G06",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-077",
+   "titulo": "INTENSIDADE RETÓRICA FUNDAMENTADA",
+   "tarefas": [
+    "P08-C"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-G06"
+   ],
+   "pendencias": [
+    "reaberto por MN-G06",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-078",
+   "titulo": "DESCRIÇÃO CONTEXTUAL",
+   "tarefas": [
+    "P08-C"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-G06"
+   ],
+   "pendencias": [
+    "reaberto por MN-G06",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-079",
+   "titulo": "CONTROLE DE INFORMAÇÃO DO LEITOR",
+   "tarefas": [
+    "P08-E",
+    "P04-E"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "narrativa.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-E02"
+   ],
+   "pendencias": [
+    "reaberto por MN-E02"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-080",
+   "titulo": "FOCALIZAÇÃO REAL",
+   "tarefas": [
+    "P08-D"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "focalizacao.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-E02"
+   ],
+   "pendencias": [
+    "reaberto por MN-E02",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-081",
+   "titulo": "GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL",
+   "tarefas": [
+    "P09-B"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "sintaxe.js",
+    "prosa.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-H03"
+   ],
+   "pendencias": [
+    "reaberto por MN-H03"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-082",
+   "titulo": "MORFOLOGIA E SINTAXE DO PORTUGUÊS",
+   "tarefas": [
+    "P09-C"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "morfologia.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-H03"
+   ],
+   "pendencias": [
+    "reaberto por MN-H03",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-083",
+   "titulo": "FRAMES SEMÂNTICOS",
+   "tarefas": [
+    "P09-A"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "sintaxe.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-H01"
+   ],
+   "pendencias": [
+    "reaberto por MN-H01",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-084",
+   "titulo": "DESAMBIGUAÇÃO DE SENTIDOS",
+   "tarefas": [
+    "P09-C"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "morfologia.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-H03"
+   ],
+   "pendencias": [
+    "reaberto por MN-H03",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-085",
+   "titulo": "LÉXICO COMBINATÓRIO",
+   "tarefas": [
+    "P09-C"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "morfologia.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-H03"
+   ],
+   "pendencias": [
+    "reaberto por MN-H03",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-086",
+   "titulo": "MODELOS ESTATÍSTICOS NÃO NEURAIS",
+   "tarefas": [
+    "P09-D"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "semantica.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-K03",
+    "MN-S01"
+   ],
+   "pendencias": [
+    "reaberto por MN-K03, MN-S01"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-087",
+   "titulo": "CORREFERÊNCIA",
+   "tarefas": [
+    "P09-E"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "discurso.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-H04"
+   ],
+   "pendencias": [
+    "reaberto por MN-H04",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-088",
+   "titulo": "ESTILO LITERÁRIO",
+   "tarefas": [
+    "P09-F"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-089",
+   "titulo": "DIVERSIDADE SEMÂNTICA",
+   "tarefas": [
+    "P09-G"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "semantica.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-G07"
+   ],
+   "pendencias": [
+    "reaberto por MN-G07"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-090",
+   "titulo": "CORREÇÃO DO PROBLEMA CONVERSACIONAL",
+   "tarefas": [
+    "P10-A"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "dialogo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-H05"
+   ],
+   "pendencias": [
+    "reaberto por MN-H05"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-091",
+   "titulo": "GERENCIADOR PROPOSICIONAL DE CONVERSAS",
+   "tarefas": [
+    "P10-A"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "dialogo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-H05"
+   ],
+   "pendencias": [
+    "reaberto por MN-H05"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-092",
+   "titulo": "ATOS DE FALA",
+   "tarefas": [
+    "P10-B"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "dialogo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-H05",
+    "MN-Q03"
+   ],
+   "pendencias": [
+    "reaberto por MN-H05, MN-Q03",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-093",
+   "titulo": "SUBTEXTO E PRAGMÁTICA",
+   "tarefas": [
+    "P10-C"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "dialogo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-H06",
+    "MN-Q03"
+   ],
+   "pendencias": [
+    "reaberto por MN-H06, MN-Q03",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-094",
+   "titulo": "VOZ INDIVIDUAL",
+   "tarefas": [
+    "P10-D"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "dialogo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-H06"
+   ],
+   "pendencias": [
+    "reaberto por MN-H06"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-095",
+   "titulo": "REFORMULAÇÃO DOS CRÍTICOS",
+   "tarefas": [
+    "P11-A"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "criticas.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-H10",
+    "MN-I03",
+    "MN-Q07"
+   ],
+   "pendencias": [
+    "reaberto por MN-H10, MN-I03, MN-Q07"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-096",
+   "titulo": "AUSÊNCIA DE EVIDÊNCIA NÃO É VALIDAÇÃO",
+   "tarefas": [
+    "P11-B"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "pontuacao.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": []
+  },
+  {
+   "requisito": "REQ-SEC-097",
+   "titulo": "CRÍTICOS ESPECIALIZADOS COMPLETOS",
+   "tarefas": [
+    "P11-A"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "criticas.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-H10",
+    "MN-I03",
+    "MN-Q07"
+   ],
+   "pendencias": [
+    "reaberto por MN-H10, MN-I03, MN-Q07"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-098",
+   "titulo": "RESTRIÇÕES OBRIGATÓRIAS E PREFERÊNCIAS",
+   "tarefas": [
+    "P11-C"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "pontuacao.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-G06"
+   ],
+   "pendencias": [
+    "reaberto por MN-G06",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-099",
+   "titulo": "REVISÃO DA CALIBRAÇÃO MATEMÁTICA",
+   "tarefas": [
+    "P11-F"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "pontuacao.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": []
+  },
+  {
+   "requisito": "REQ-SEC-100",
+   "titulo": "AVALIAÇÃO MULTIOBJETIVO",
+   "tarefas": [
+    "P11-C"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "pontuacao.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-G06"
+   ],
+   "pendencias": [
+    "reaberto por MN-G06",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-101",
+   "titulo": "REESCRITA REAL EM MÚLTIPLOS NÍVEIS",
+   "tarefas": [
+    "P11-D"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "revisao.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-102",
+   "titulo": "CONFIRMAÇÃO APÓS VALIDAÇÃO",
+   "tarefas": [
+    "P11-E"
+   ],
+   "unidade": 1,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "obra.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D07",
+    "MN-I04"
+   ],
+   "pendencias": [
+    "reaberto por MN-D07, MN-I04"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-103",
+   "titulo": "SATURAÇÃO NARRATIVA IDENTIFICADA",
+   "tarefas": [
+    "P12-A",
+    "P09-G"
+   ],
+   "unidade": 0,
+   "integracao": 3,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "criatividade.js",
+    "semantica.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-G07",
+    "MN-O10"
+   ],
+   "pendencias": [
+    "reaberto por MN-G07, MN-O10"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-104",
+   "titulo": "COMPOSIÇÃO DE SITUAÇÕES",
+   "tarefas": [
+    "P12-A"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "criatividade.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-O10"
+   ],
+   "pendencias": [
+    "reaberto por MN-O10"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-105",
+   "titulo": "OPERADORES DE CRIATIVIDADE",
+   "tarefas": [
+    "P12-B"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "criatividade.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-106",
+   "titulo": "GERAÇÃO DE CONCEITOS NOVOS",
+   "tarefas": [
+    "P12-C"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "criatividade.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": []
+  },
+  {
+   "requisito": "REQ-SEC-107",
+   "titulo": "EXPLORAÇÃO PROBABILÍSTICA CONTROLADA",
+   "tarefas": [
+    "P12-D"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-108",
+   "titulo": "ELIMINAÇÃO DA DEPENDÊNCIA DO PILOTO",
+   "tarefas": [
+    "P13-A"
+   ],
+   "unidade": 0,
+   "integracao": 3,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "pacotes.js",
+    "enredo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D08",
+    "MN-Q08"
+   ],
+   "pendencias": [
+    "reaberto por MN-D08, MN-Q08"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-109",
+   "titulo": "PACOTES INDEPENDENTES",
+   "tarefas": [
+    "P13-B"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "pacotes.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-C01"
+   ],
+   "pendencias": [
+    "reaberto por MN-C01"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-110",
+   "titulo": "GERAÇÃO A PARTIR DE INFORMAÇÕES PRÉ-ESTABELECIDAS",
+   "tarefas": [
+    "P13-C"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-C02",
+    "MN-C08",
+    "MN-P01"
+   ],
+   "pendencias": [
+    "reaberto por MN-C02, MN-C08, MN-P01",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-111",
+   "titulo": "MULTIVERSO COMPLETO",
+   "tarefas": [
+    "P13-D",
+    "P16-G"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "multiverso.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-C04",
+    "MN-C05",
+    "MN-P02",
+    "MN-P03"
+   ],
+   "pendencias": [
+    "reaberto por MN-C04, MN-C05, MN-P02, MN-P03"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-112",
+   "titulo": "CÂNONE E DIVERGÊNCIAS",
+   "tarefas": [
+    "P13-E"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "multiverso.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-C03",
+    "MN-C06",
+    "MN-C07",
+    "MN-D09",
+    "MN-E07",
+    "MN-P06"
+   ],
+   "pendencias": [
+    "reaberto por MN-C03, MN-C06, MN-C07, MN-D09, MN-E07, MN-P06",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-113",
+   "titulo": "EXPANSÃO LINGUÍSTICA",
+   "tarefas": [
+    "KB-B",
+    "KB-A"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-114",
+   "titulo": "RECURSOS EXTERNOS CANDIDATOS",
+   "tarefas": [
+    "KB-B",
+    "KB-C"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-115",
+   "titulo": "BIBLIOTECAS NARRATOLÓGICAS PRÓPRIAS",
+   "tarefas": [
+    "KB-D"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-116",
+   "titulo": "PIPELINE DE CONSTRUÇÃO DE CONHECIMENTO",
+   "tarefas": [
+    "KB-E"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-117",
+   "titulo": "APRENDIZADO ESTATÍSTICO",
+   "tarefas": [
+    "P14-A",
+    "P14-B"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "aprendizado.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-K01"
+   ],
+   "pendencias": [
+    "reaberto por MN-K01"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-118",
+   "titulo": "SEPARAÇÃO DO APRENDIZADO",
+   "tarefas": [
+    "P14-C"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "aprendizado.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": []
+  },
+  {
+   "requisito": "REQ-SEC-119",
+   "titulo": "REFATORAÇÃO DE OBRA.JS",
+   "tarefas": [
+    "P15-A"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "obra.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-A05",
+    "MN-A06",
+    "MN-K04"
+   ],
+   "pendencias": [
+    "reaberto por MN-A05, MN-A06, MN-K04"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-120",
+   "titulo": "CONTRATOS E TIPAGEM",
+   "tarefas": [
+    "P15-A"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "obra.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-A05",
+    "MN-A06",
+    "MN-K04"
+   ],
+   "pendencias": [
+    "reaberto por MN-A05, MN-A06, MN-K04"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-121",
+   "titulo": "AUDITORIA MATEMÁTICA COMPLETA",
+   "tarefas": [
+    "P15-B"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-122",
+   "titulo": "DETERMINISMO E RNG",
+   "tarefas": [
+    "P15-C"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "obra.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D10"
+   ],
+   "pendencias": [
+    "reaberto por MN-D10"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-123",
+   "titulo": "CONTROLE DE EXPLOSÃO COMBINATÓRIA",
+   "tarefas": [
+    "P15-D"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "limites.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-L04"
+   ],
+   "pendencias": [
+    "reaberto por MN-L04"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-124",
+   "titulo": "PARALELISMO",
+   "tarefas": [
+    "P15-E"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-L05"
+   ],
+   "pendencias": [
+    "reaberto por MN-L05",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-125",
+   "titulo": "OBSERVABILIDADE COMPLETA",
+   "tarefas": [
+    "P15-F"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [
+    "observabilidade.js"
+   ],
+   "reabertoPor": [
+    "MN-A04",
+    "MN-L03",
+    "MN-L06"
+   ],
+   "pendencias": [
+    "fora da geração: observabilidade.js",
+    "reaberto por MN-A04, MN-L03, MN-L06",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-126",
+   "titulo": "ESTRATÉGIA COMPLETA DE TESTES",
+   "tarefas": [
+    "P16-A"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-J01"
+   ],
+   "pendencias": [
+    "reaberto por MN-J01",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-127",
+   "titulo": "INVARIANTES OBRIGATÓRIAS",
+   "tarefas": [
+    "P16-A"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-J01"
+   ],
+   "pendencias": [
+    "reaberto por MN-J01",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-128",
+   "titulo": "TESTES DE ESCALA",
+   "tarefas": [
+    "P16-E",
+    "P16-I"
+   ],
+   "unidade": 1,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-J04",
+    "MN-J06",
+    "MN-J07",
+    "MN-J08",
+    "MN-M08",
+    "MN-O09",
+    "MN-R02",
+    "MN-R03",
+    "MN-R04"
+   ],
+   "pendencias": [
+    "reaberto por MN-J04, MN-J06, MN-J07, MN-J08, MN-M08, MN-O09, MN-R02, MN-R03, MN-R04",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-129",
+   "titulo": "TESTE DE MEMÓRIA LONGÍNQUA",
+   "tarefas": [
+    "P16-F"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-M07",
+    "MN-N08"
+   ],
+   "pendencias": [
+    "reaberto por MN-M07, MN-N08",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-130",
+   "titulo": "TESTES DE ARCOS E DRAMATURGIA",
+   "tarefas": [
+    "P16-C"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-131",
+   "titulo": "TESTES LINGUÍSTICOS",
+   "tarefas": [
+    "P16-B"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-Q01"
+   ],
+   "pendencias": [
+    "reaberto por MN-Q01",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-132",
+   "titulo": "BENCHMARK DE QUALIDADE LITERÁRIA",
+   "tarefas": [
+    "P16-H"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-J03",
+    "MN-J05"
+   ],
+   "pendencias": [
+    "reaberto por MN-J03, MN-J05",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-133",
+   "titulo": "BENCHMARKS HISTÓRICOS",
+   "tarefas": [
+    "P16-H"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-J03",
+    "MN-J05"
+   ],
+   "pendencias": [
+    "reaberto por MN-J03, MN-J05",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-134",
+   "titulo": "AUDITORIA DE INTEGRAÇÃO",
+   "tarefas": [
+    "P17-A"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-A04",
+    "MN-S01"
+   ],
+   "pendencias": [
+    "reaberto por MN-A04, MN-S01",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-135",
+   "titulo": "REMOÇÃO DE IMPLEMENTAÇÕES SUPERFICIAIS",
+   "tarefas": [
+    "P17-A"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-A04",
+    "MN-S01"
+   ],
+   "pendencias": [
+    "reaberto por MN-A04, MN-S01",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-136",
+   "titulo": "CRITÉRIOS FINAIS DE ACEITAÇÃO",
+   "tarefas": [
+    "P17-B",
+    "P17-C"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-A03"
+   ],
+   "pendencias": [
+    "reaberto por MN-A03",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-137",
+   "titulo": "IDENTIFICADORES E DEPENDÊNCIAS INICIAIS",
+   "tarefas": [
+    "P00-B"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-A00",
+    "MN-A03"
+   ],
+   "pendencias": [
+    "reaberto por MN-A00, MN-A03",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-138",
+   "titulo": "MODELO FUNCIONAL DE UM ESCRITOR ARTIFICIAL",
+   "tarefas": [
+    "P17-D"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-J09",
+    "MN-R06",
+    "MN-S03"
+   ],
+   "pendencias": [
+    "reaberto por MN-J09, MN-R06, MN-S03",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-139",
+   "titulo": "ARQUITETURA FINAL",
+   "tarefas": [
+    "P15-A"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "obra.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-A05",
+    "MN-A06",
+    "MN-K04"
+   ],
+   "pendencias": [
+    "reaberto por MN-A05, MN-A06, MN-K04"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-140",
+   "titulo": "EXEMPLO DE COMPORTAMENTO ESPERADO",
+   "tarefas": [
+    "P16-C"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-141",
+   "titulo": "seção 141",
+   "tarefas": [
+    "P00-B"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-A00",
+    "MN-A03"
+   ],
+   "pendencias": [
+    "reaberto por MN-A00, MN-A03",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-142",
+   "titulo": "RELATÓRIO DE CADA INCREMENTO",
+   "tarefas": [
+    "P00-B"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-A00",
+    "MN-A03"
+   ],
+   "pendencias": [
+    "reaberto por MN-A00, MN-A03",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-143",
+   "titulo": "OBJETIVO DEFINITIVO",
+   "tarefas": [
+    "P17-D"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-J09",
+    "MN-R06",
+    "MN-S03"
+   ],
+   "pendencias": [
+    "reaberto por MN-J09, MN-R06, MN-S03",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-144",
+   "titulo": "TAXONOMIA DE FONTES MOTIVACIONAIS E CRITÉRIOS DE AVALIAÇÃO",
+   "tarefas": [
+    "P18-A"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "motivos.js",
+    "agentes.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": []
+  },
+  {
+   "requisito": "REQ-SEC-145",
+   "titulo": "CADEIAS DE PORQUÊS (GRAFO MOTIVACIONAL EM CAMADAS)",
+   "tarefas": [
+    "P18-B"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "motivos.js",
+    "causal.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-N02"
+   ],
+   "pendencias": [
+    "reaberto por MN-N02"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-146",
+   "titulo": "OBJETIVOS COM DURABILIDADE, MUTABILIDADE E REAVALIAÇÃO CONTÍNUA",
+   "tarefas": [
+    "P18-C"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "objetivos.js",
+    "metas.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": []
+  },
+  {
+   "requisito": "REQ-SEC-147",
+   "titulo": "DELIBERAÇÃO UNIFICADA",
+   "tarefas": [
+    "P18-D"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "agentes.js",
+    "psicologia.js"
+   ],
+   "modulosForaDaGeracao": [
+    "planejador.js",
+    "htn-niveis.js",
+    "replanejamento.js"
+   ],
+   "reabertoPor": [
+    "MN-F03",
+    "MN-O02"
+   ],
+   "pendencias": [
+    "fora da geração: planejador.js, htn-niveis.js, replanejamento.js",
+    "reaberto por MN-F03, MN-O02"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-148",
+   "titulo": "ACORDOS, RECIPROCIDADE E NEGOCIAÇÃO",
+   "tarefas": [
+    "P18-E"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "nucleo.js",
+    "agentes.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-149",
+   "titulo": "TEORIA DA MENTE MOTIVACIONAL",
+   "tarefas": [
+    "P18-F"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "teoria-mente.js",
+    "dialogo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-E06"
+   ],
+   "pendencias": [
+    "reaberto por MN-E06"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-150",
+   "titulo": "O NARRADOR COMO DIRETOR DRAMÁTICO",
+   "tarefas": [
+    "P18-G"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "narrativa.js",
+    "escritor.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": []
+  },
+  {
+   "requisito": "REQ-SEC-151",
+   "titulo": "AGENTES COLETIVOS MOTIVADOS",
+   "tarefas": [
+    "P18-H"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "coletivos.js",
+    "agentes.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-F04",
+    "MN-O07"
+   ],
+   "pendencias": [
+    "reaberto por MN-F04, MN-O07"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-152",
+   "titulo": "PERFIL DE AGENTE EXTENSÍVEL",
+   "tarefas": [
+    "P18-I"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "agentes.js",
+    "schema.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-O01"
+   ],
+   "pendencias": [
+    "reaberto por MN-O01"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-153",
+   "titulo": "DO JSON AO LIVRO, PRONTO PARA REVISÃO",
+   "tarefas": [
+    "P18-J"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "obra.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-C08",
+    "MN-I01",
+    "MN-I02",
+    "MN-J02",
+    "MN-P07"
+   ],
+   "pendencias": [
+    "reaberto por MN-C08, MN-I01, MN-I02, MN-J02, MN-P07"
+   ]
+  },
+  {
+   "requisito": "REQ-SEC-154",
+   "titulo": "DRAMATURGIA: DO MOTIVO AO DRAMA",
+   "tarefas": [
+    "P18-K"
+   ],
+   "unidade": 1,
+   "integracao": 0,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [
+    "narrativa.js",
+    "enredo.js",
+    "metas.js",
+    "objetivos.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-G09"
+   ],
+   "pendencias": [
+    "reaberto por MN-G09",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-001",
+   "titulo": "Personagem morto tenta se mover",
+   "tarefas": [
+    "P01-BUG-001"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-002",
+   "titulo": "Personagem morto tenta abrir porta",
+   "tarefas": [
+    "P01-BUG-002"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-003",
+   "titulo": "Morrer e mover na mesma transação",
+   "tarefas": [
+    "P01-BUG-003"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-004",
+   "titulo": "Ferir e curar na mesma transação",
+   "tarefas": [
+    "P01-BUG-004"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-005",
+   "titulo": "Criar entidade e descartar candidato",
+   "tarefas": [
+    "P01-BUG-005"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-006",
+   "titulo": "Dois objetos iguais no mesmo lugar",
+   "tarefas": [
+    "P01-BUG-006"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-007",
+   "titulo": "Transportar objeto entre lugares",
+   "tarefas": [
+    "P01-BUG-007"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-008",
+   "titulo": "Revelar verdade somente para A",
+   "tarefas": [
+    "P01-BUG-008"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-009",
+   "titulo": "Evento desconhecido aceito",
+   "tarefas": [
+    "P01-BUG-009"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-010",
+   "titulo": "Modificar histórico externamente",
+   "tarefas": [
+    "P01-BUG-010"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-011",
+   "titulo": "Promessa antiga pendente não recuperada",
+   "tarefas": [
+    "P01-BUG-011"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-E03",
+    "MN-N05"
+   ],
+   "pendencias": [
+    "reaberto por MN-E03, MN-N05",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-012",
+   "titulo": "Recuperar entre 150 mil episódios",
+   "tarefas": [
+    "P01-BUG-012"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-013",
+   "titulo": "Salvamento inconsistente considerado válido",
+   "tarefas": [
+    "P01-BUG-013"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-B04"
+   ],
+   "pendencias": [
+    "reaberto por MN-B04",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-014",
+   "titulo": "Salvar obra paginada",
+   "tarefas": [
+    "P01-BUG-014"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-B01"
+   ],
+   "pendencias": [
+    "reaberto por MN-B01",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-015",
+   "titulo": "Limites inteiros recebem frações",
+   "tarefas": [
+    "P01-BUG-015"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-016",
+   "titulo": "Limite de 1.000 capítulos",
+   "tarefas": [
+    "P01-BUG-016"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-B09"
+   ],
+   "pendencias": [
+    "reaberto por MN-B09",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-017",
+   "titulo": "Meta de palavras com excesso",
+   "tarefas": [
+    "P01-BUG-017"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-H08",
+    "MN-H09"
+   ],
+   "pendencias": [
+    "reaberto por MN-H08, MN-H09",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-018",
+   "titulo": "Antônimos de entidades diferentes",
+   "tarefas": [
+    "P01-BUG-018"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-019",
+   "titulo": "Contradição sem metadados com nota máxima",
+   "tarefas": [
+    "P01-BUG-019"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-020",
+   "titulo": "Revisão textual após confirmação de eventos",
+   "tarefas": [
+    "P01-BUG-020"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-021",
+   "titulo": "Vazamento epistemológico por presença",
+   "tarefas": [
+    "P01-BUG-021"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-022",
+   "titulo": "Inventário multiversal não influencia geração",
+   "tarefas": [
+    "P01-BUG-022"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-023",
+   "titulo": "Protagonista fora da autoridade do GOAP",
+   "tarefas": [
+    "P01-BUG-023"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-024",
+   "titulo": "Universos dependentes do piloto",
+   "tarefas": [
+    "P01-BUG-024"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D08"
+   ],
+   "pendencias": [
+    "reaberto por MN-D08",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-025",
+   "titulo": "Descrições e ações sem finalidade",
+   "tarefas": [
+    "P01-BUG-025"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-026",
+   "titulo": "Diálogos sem correspondência proposicional",
+   "tarefas": [
+    "P01-BUG-026"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-027",
+   "titulo": "Retórica de importância sem acontecimento",
+   "tarefas": [
+    "P01-BUG-027"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-028",
+   "titulo": "Saturação de padrões ao longo dos capítulos",
+   "tarefas": [
+    "P01-BUG-028"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-G07"
+   ],
+   "pendencias": [
+    "reaberto por MN-G07",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-029",
+   "titulo": "Recuperação e ordenação integral de episódios",
+   "tarefas": [
+    "P01-BUG-029"
+   ],
+   "unidade": 1,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-030",
+   "titulo": "Retomada por regeneração integral",
+   "tarefas": [
+    "P01-BUG-030"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-031",
+   "titulo": "Crescimento contínuo do heap",
+   "tarefas": [
+    "P01-BUG-031"
+   ],
+   "unidade": 0,
+   "integracao": 3,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-032",
+   "titulo": "Múltiplas representações mutáveis do mundo",
+   "tarefas": [
+    "P01-BUG-032"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D01"
+   ],
+   "pendencias": [
+    "reaberto por MN-D01",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-033",
+   "titulo": "Ritmo global periódico",
+   "tarefas": [
+    "P01-BUG-033"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-034",
+   "titulo": "Avaliadores superficiais e mal calibrados",
+   "tarefas": [
+    "P01-BUG-034"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-035",
+   "titulo": "Gramática composicional com cobertura parcial",
+   "tarefas": [
+    "P01-BUG-035"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [],
+   "pendencias": [
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-036",
+   "titulo": "Evento criado depois da frase",
+   "tarefas": [
+    "P01-BUG-036"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-H02"
+   ],
+   "pendencias": [
+    "reaberto por MN-H02",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-BUG-037",
+   "titulo": "Texto de objetivos do piloto em outros universos",
+   "tarefas": [
+    "P01-BUG-037"
+   ],
+   "unidade": 0,
+   "integracao": 1,
+   "efeitoNaGeracao": false,
+   "modulosNaGeracao": [],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-Q08"
+   ],
+   "pendencias": [
+    "reaberto por MN-Q08",
+    "efeito na geração não demonstrado"
+   ]
+  },
+  {
+   "requisito": "REQ-INV-01",
+   "titulo": "Evento rejeitado não modifica o estado confirmado",
+   "tarefas": [
+    "P01-B",
+    "P16-A"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "nucleo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D07",
+    "MN-J01"
+   ],
+   "pendencias": [
+    "reaberto por MN-D07, MN-J01"
+   ]
+  },
+  {
+   "requisito": "REQ-INV-02",
+   "titulo": "Entidade possui identidade estável",
+   "tarefas": [
+    "P01-C",
+    "P16-A"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "nucleo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-J01"
+   ],
+   "pendencias": [
+    "reaberto por MN-J01"
+   ]
+  },
+  {
+   "requisito": "REQ-INV-03",
+   "titulo": "Entidade destruída não reaparece sem causa",
+   "tarefas": [
+    "P01-D",
+    "P16-A"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "nucleo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D05",
+    "MN-J01",
+    "MN-Q02"
+   ],
+   "pendencias": [
+    "reaberto por MN-D05, MN-J01, MN-Q02"
+   ]
+  },
+  {
+   "requisito": "REQ-INV-04",
+   "titulo": "Ação exige pré-condições satisfeitas",
+   "tarefas": [
+    "P01-A",
+    "P16-A"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "nucleo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-J01"
+   ],
+   "pendencias": [
+    "reaberto por MN-J01"
+   ]
+  },
+  {
+   "requisito": "REQ-INV-05",
+   "titulo": "Personagens não usam conhecimento não adquirido",
+   "tarefas": [
+    "P04-D",
+    "P16-A"
+   ],
+   "unidade": 0,
+   "integracao": 3,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "agentes.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D02",
+    "MN-E01",
+    "MN-J01",
+    "MN-N04"
+   ],
+   "pendencias": [
+    "reaberto por MN-D02, MN-E01, MN-J01, MN-N04"
+   ]
+  },
+  {
+   "requisito": "REQ-INV-06",
+   "titulo": "Histórico reconstrói o estado autoritativo",
+   "tarefas": [
+    "P01-E",
+    "P16-A"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "nucleo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-J01",
+    "MN-M02"
+   ],
+   "pendencias": [
+    "reaberto por MN-J01, MN-M02"
+   ]
+  },
+  {
+   "requisito": "REQ-INV-07",
+   "titulo": "Retomada preserva estado e sorteios",
+   "tarefas": [
+    "P02-D",
+    "P16-A"
+   ],
+   "unidade": 0,
+   "integracao": 5,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "memoria.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-B03",
+    "MN-B04",
+    "MN-J01",
+    "MN-M06"
+   ],
+   "pendencias": [
+    "reaberto por MN-B03, MN-B04, MN-J01, MN-M06"
+   ]
+  },
+  {
+   "requisito": "REQ-INV-08",
+   "titulo": "Modo leve preserva significado",
+   "tarefas": [
+    "P02-E",
+    "P16-A"
+   ],
+   "unidade": 0,
+   "integracao": 4,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "obra.js",
+    "memoria.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-B01",
+    "MN-I05",
+    "MN-J01"
+   ],
+   "pendencias": [
+    "reaberto por MN-B01, MN-I05, MN-J01"
+   ]
+  },
+  {
+   "requisito": "REQ-INV-09",
+   "titulo": "Texto não contradiz os acontecimentos",
+   "tarefas": [
+    "P11-A",
+    "P16-A"
+   ],
+   "unidade": 0,
+   "integracao": 3,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "criticas.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-H10",
+    "MN-I03",
+    "MN-J01",
+    "MN-Q07"
+   ],
+   "pendencias": [
+    "reaberto por MN-H10, MN-I03, MN-J01, MN-Q07"
+   ]
+  },
+  {
+   "requisito": "REQ-INV-10",
+   "titulo": "Revisão semântica atualiza dependências",
+   "tarefas": [
+    "P11-E",
+    "P16-A"
+   ],
+   "unidade": 1,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "obra.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D07",
+    "MN-I04",
+    "MN-J01"
+   ],
+   "pendencias": [
+    "reaberto por MN-D07, MN-I04, MN-J01"
+   ]
+  },
+  {
+   "requisito": "REQ-INV-11",
+   "titulo": "Promessas não desaparecem por envelhecimento",
+   "tarefas": [
+    "P04-B",
+    "P16-A"
+   ],
+   "unidade": 0,
+   "integracao": 3,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "memoria.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-E03",
+    "MN-E04",
+    "MN-J01",
+    "MN-N05"
+   ],
+   "pendencias": [
+    "reaberto por MN-E03, MN-E04, MN-J01, MN-N05"
+   ]
+  },
+  {
+   "requisito": "REQ-INV-12",
+   "titulo": "Divergências canônicas alteram dependentes",
+   "tarefas": [
+    "P13-E",
+    "P16-A"
+   ],
+   "unidade": 1,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "multiverso.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-C03",
+    "MN-C06",
+    "MN-C07",
+    "MN-D09",
+    "MN-E07",
+    "MN-J01",
+    "MN-P06"
+   ],
+   "pendencias": [
+    "reaberto por MN-C03, MN-C06, MN-C07, MN-D09, MN-E07, MN-J01, MN-P06"
+   ]
+  },
+  {
+   "requisito": "REQ-INV-13",
+   "titulo": "Entidades não confundidas por nomes iguais",
+   "tarefas": [
+    "P01-C",
+    "P16-A"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "nucleo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-J01"
+   ],
+   "pendencias": [
+    "reaberto por MN-J01"
+   ]
+  },
+  {
+   "requisito": "REQ-INV-14",
+   "titulo": "Crenças falsas não alteram a verdade",
+   "tarefas": [
+    "P01-F",
+    "P16-A"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "nucleo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D02",
+    "MN-J01"
+   ],
+   "pendencias": [
+    "reaberto por MN-D02, MN-J01"
+   ]
+  },
+  {
+   "requisito": "REQ-INV-15",
+   "titulo": "Objetos transportados mantêm relações",
+   "tarefas": [
+    "P01-D",
+    "P16-A"
+   ],
+   "unidade": 0,
+   "integracao": 2,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "nucleo.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D05",
+    "MN-J01",
+    "MN-Q02"
+   ],
+   "pendencias": [
+    "reaberto por MN-D05, MN-J01, MN-Q02"
+   ]
+  },
+  {
+   "requisito": "REQ-INV-16",
+   "titulo": "Informação desconhecida não recebe validação máxima",
+   "tarefas": [
+    "P11-B",
+    "P16-A"
+   ],
+   "unidade": 0,
+   "integracao": 3,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "pontuacao.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-J01"
+   ],
+   "pendencias": [
+    "reaberto por MN-J01"
+   ]
+  },
+  {
+   "requisito": "REQ-INV-17",
+   "titulo": "Alteração linguística não corrompe o mundo",
+   "tarefas": [
+    "P15-C",
+    "P16-A"
+   ],
+   "unidade": 0,
+   "integracao": 3,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "obra.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-D10",
+    "MN-J01"
+   ],
+   "pendencias": [
+    "reaberto por MN-D10, MN-J01"
+   ]
+  },
+  {
+   "requisito": "REQ-INV-18",
+   "titulo": "Planos impossíveis são rejeitados ou recalculados",
+   "tarefas": [
+    "P06-E",
+    "P16-A"
+   ],
+   "unidade": 1,
+   "integracao": 1,
+   "efeitoNaGeracao": true,
+   "modulosNaGeracao": [
+    "narrativa.js"
+   ],
+   "modulosForaDaGeracao": [],
+   "reabertoPor": [
+    "MN-F05",
+    "MN-F06",
+    "MN-J01"
+   ],
+   "pendencias": [
+    "reaberto por MN-F05, MN-F06, MN-J01"
+   ]
+  }
+ ]
+}
