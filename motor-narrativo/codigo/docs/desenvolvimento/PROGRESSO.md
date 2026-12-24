@@ -2,6 +2,43 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 143 · 2026-12-24 · v5.43.0 · P11-F-01 (calibração com prosa humana) e P10-D-01 (perfil linguístico por personagem)
+
+### Bloco fechado
+
+P11-F (calibração revista), com BUG-034 e o teste novo. **Grafo:** 384/417 tarefas, 187/206 requisitos (90,8%).
+
+### P11-F-01 · calibração com textos reais, não só estragos
+
+- **Conjunto de validação humano:** `docs/desenvolvimento/validacao/prosa-humana.json` tem 40 trechos de cerca de 1.000 palavras (4 por romance) dos dez romances de Machado de Assis, em domínio público. O corpus é o "machado" do NLTK, montado por `tools/construir-prosa-humana.mjs`. O arquivo está em windows-1252, e só lido assim o travessão das falas aparece.
+- **`engine/src/calibracao-humana.js`:** traz `auc`, `medirDialogoTexto` (medidas de diálogo sem metadados) e `calibrarComProsaHumana`.
+- **`tools/calibrar-humano.mjs`:** calibra numa metade (20 trechos e 12 capítulos) e valida na outra.
+- **Resultado da naturalidade:**
+  - AUC humano × motor fora da amostra: **0,59 → 0,68**.
+  - Ganham peso a variedade de vocabulário (mattr) e o peso das palavras mais usadas (topo10).
+  - Perdem peso tamanho médio, nomes repetidos e eco, que não separam humano de motor (AUC ≤ 0,5).
+- **Resultado do diálogo:**
+  - "Perguntas respondidas", o que a dimensão de diálogo pontua, não separa humano de motor (AUC 0,49). O peso dessa dimensão cai de 2,28 para 1,14.
+  - Separam bem a proporção de falas (Machado 53%, motor 33%) e a narração colada na fala (motor 69%, Machado 30%).
+- **Limite:** os pesos revistos só valem quando passados (`avaliarQualidade(t, { pesos })`). A geração não muda até haver A/B.
+- **Teste:** `tests/integracao/calibracao.test.js`. Reproduz as AUCs gravadas e exige ganho > 0,05 fora da amostra.
+
+### P10-D-01 · perfil linguístico por personagem
+
+- **`engine/src/perfil-linguistico.js`:** mede formalidade, variedade, tamanho da palavra e extensão só no trecho falado.
+  - `vozesDistintas` aponta os pares parecidos.
+  - `ajustarFalaAVoz` ajusta a fala à voz da ficha.
+- **Achado:** no texto gerado hoje (Jujutsu, 6 capítulos), 4 dos 6 pares do elenco principal têm vozes parecidas.
+- **Com o ajuste:** nenhum par fica parecido. O formal (Toji) é mais formal que o debochado (Gojo), e o seco (Megumi) fala menos que o severo (Yaga).
+- **Limite:** o ajuste não está ligado à geração, porque mudaria o texto e precisa de A/B.
+- **Correção:** o `\b` do JavaScript não funciona com letras acentuadas ("tá", "né"). Troquei por limites Unicode.
+- **Teste:** `tests/integracao/voz.test.js`.
+
+### Comum
+
+- **Texto:** idêntico (hashes 7e9a7f316c27, 6e65cb8ef11e; piloto cdfc5529).
+- **Suíte:** 632 passaram, mais 1 falha esperada.
+
 ## Incremento 142 · 2026-12-24 · v5.42.0 · P09-C (árvore e sentidos), P09-D (Kneser-Ney e PCFG) e P09-F (perfis de estilo)
 
 ### Blocos fechados

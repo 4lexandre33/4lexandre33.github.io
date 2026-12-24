@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.42.0
+// @version      5.43.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -758,8 +758,8 @@ pousar|pardal libélula corvo vespa
     fs.forEach((f, i) => {
       const dn = f.match(nomesRe);
       if (dn) ultimoDono = dn[1];
-      for (const [re, estado2] of DESFECHOS) {
-        if (!re.test(f)) continue;
+      for (const [re2, estado2] of DESFECHOS) {
+        if (!re2.test(f)) continue;
         const k = chaves(f);
         let alvo = null;
         for (let j = abertos.length - 1; j >= 0 && !alvo; j--) {
@@ -1000,7 +1000,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.42.0";
+  var VERSAO = "5.43.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -1009,9 +1009,9 @@ pousar|pardal libélula corvo vespa
   // engine/src/re.js
   var L = "[\\p{L}\\p{N}_]";
   var FRONTEIRA = `(?:(?<!${L})(?=${L})|(?<=${L})(?!${L}))`;
-  function u(re) {
-    const flags = re.flags.includes("u") ? re.flags : re.flags + "u";
-    return new RegExp(re.source.replaceAll("\\b", FRONTEIRA), flags);
+  function u(re2) {
+    const flags = re2.flags.includes("u") ? re2.flags : re2.flags + "u";
+    return new RegExp(re2.source.replaceAll("\\b", FRONTEIRA), flags);
   }
 
   // engine/src/lexico.js
@@ -1137,9 +1137,9 @@ pousar|pardal libélula corvo vespa
   var FECHA_ASPAS = '"”»';
   function paragrafos(texto) {
     const lista5 = [];
-    const re = /[^\n]+/g;
+    const re2 = /[^\n]+/g;
     let m;
-    while (m = re.exec(texto)) {
+    while (m = re2.exec(texto)) {
       const bruto = m[0];
       const ini = m.index + (bruto.length - bruto.trimStart().length);
       const conteudo = bruto.trim();
@@ -1155,9 +1155,9 @@ pousar|pardal libélula corvo vespa
     }
     const out = [];
     let ini = 0;
-    const re = /[.!?…]+["”»)]?\s+/g;
+    const re2 = /[.!?…]+["”»)]?\s+/g;
     let m;
-    while (m = re.exec(texto)) {
+    while (m = re2.exec(texto)) {
       out.push({ inicio: ini, fim: m.index + m[0].length });
       ini = m.index + m[0].length;
     }
@@ -1189,13 +1189,13 @@ pousar|pardal libélula corvo vespa
   }
   function cortarNosTravessoes(texto, segs) {
     const out = [];
-    const re = /[.!?…]["”»]?\s+(?=[—–-]\s*[A-ZÀ-Ý"“«])/g;
+    const re2 = /[.!?…]["”»]?\s+(?=[—–-]\s*[A-ZÀ-Ý"“«])/g;
     for (const s of segs) {
       const trecho = texto.slice(s.inicio, s.fim);
       let ini = 0;
       let m;
-      re.lastIndex = 0;
-      while (m = re.exec(trecho)) {
+      re2.lastIndex = 0;
+      while (m = re2.exec(trecho)) {
         const corte = m.index + m[0].length;
         if (corte > ini && corte < trecho.length) {
           out.push({ inicio: s.inicio + ini, fim: s.inicio + corte });
@@ -1240,7 +1240,7 @@ pousar|pardal libélula corvo vespa
   }
   function tipoDoParagrafo(texto) {
     if (QUEBRA_CENA.test(texto)) return "quebra";
-    if (POV_CABECALHO.some((re) => re.test(texto)) && texto.length < 60) return "titulo";
+    if (POV_CABECALHO.some((re2) => re2.test(texto)) && texto.length < 60) return "titulo";
     if (TITULO.test(texto)) return "titulo";
     return null;
   }
@@ -1325,8 +1325,8 @@ pousar|pardal libélula corvo vespa
     for (const f of frases) {
       if (f.tipo === "quebra") continue;
       if (f.tipo === "titulo") {
-        for (const re of POV_CABECALHO) {
-          const m = f.texto.match(re);
+        for (const re2 of POV_CABECALHO) {
+          const m = f.texto.match(re2);
           if (m) {
             for (const w of m[1].split(/\s+/)) if (!canonico.has(w.toLowerCase())) canonico.set(w.toLowerCase(), m[1].split(/\s+/)[0]);
           }
@@ -1674,8 +1674,8 @@ pousar|pardal libélula corvo vespa
     frases.forEach((f, iFrase) => {
       if (f.tipo === "quebra") return;
       if (f.tipo === "titulo") {
-        for (const re of POV_CABECALHO) {
-          const m = f.texto.match(re);
+        for (const re2 of POV_CABECALHO) {
+          const m = f.texto.match(re2);
           if (m) {
             const nome = canon(m[1]) || m[1].split(/\s+/)[0];
             const r = reg(nome);
@@ -2558,8 +2558,8 @@ pousar|pardal libélula corvo vespa
     return null;
   }
   function trocarComConcordancia(texto, de, para) {
-    const re = new RegExp(`(^|[^\\p{L}])(${de.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![\\p{L}])`, "u");
-    const m = re.exec(texto);
+    const re2 = new RegExp(`(^|[^\\p{L}])(${de.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![\\p{L}])`, "u");
+    const m = re2.exec(texto);
     if (!m) return null;
     const ini = m.index + m[1].length;
     let antes = texto.slice(0, ini);
@@ -3649,10 +3649,10 @@ pousar|pardal libélula corvo vespa
   function anatomia(texto, nomes = /* @__PURE__ */ new Map()) {
     const I = indice2();
     const out = [];
-    const re = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
+    const re2 = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
     let m;
     let i = 0;
-    while (m = re.exec(texto)) {
+    while (m = re2.exec(texto)) {
       const t2 = m[0];
       const w = t2.toLowerCase();
       const b = semCliticos(w);
@@ -3766,9 +3766,9 @@ pousar|pardal libélula corvo vespa
   }
   function tokensComPos(texto) {
     const out = [];
-    const re = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
+    const re2 = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
     let m;
-    while (m = re.exec(texto)) out.push({ t: m[0], w: m[0].toLowerCase(), ini: m.index, fim: m.index + m[0].length });
+    while (m = re2.exec(texto)) out.push({ t: m[0], w: m[0].toLowerCase(), ini: m.index, fim: m.index + m[0].length });
     return out;
   }
   function reconhecerMundo(frases, ident, narrador) {
@@ -4621,9 +4621,9 @@ pousar|pardal libélula corvo vespa
   }
   function tokens2(texto) {
     const out = [];
-    const re = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
+    const re2 = /[A-Za-zÀ-ÿ]+(?:['’-][A-Za-zÀ-ÿ]+)*/g;
     let m;
-    while (m = re.exec(texto)) out.push({ t: m[0], w: m[0].toLowerCase(), ini: m.index, fim: m.index + m[0].length });
+    while (m = re2.exec(texto)) out.push({ t: m[0], w: m[0].toLowerCase(), ini: m.index, fim: m.index + m[0].length });
     return out;
   }
   function trechosDeFala(texto, tipo) {
@@ -4985,8 +4985,8 @@ pousar|pardal libélula corvo vespa
   }
   function expor(frase, pre) {
     if (frase.tipo === "dialogo" || frase.tipo === "quebra" || frase.tipo === "titulo") return { score: 0, pistas: [] };
-    const sinais = EXPOSICAO.map((re, i) => [
-      re.test(frase.texto) ? [0.7, 0.45, 0.8, 0.4, 0.9, 0.45][i] : 0,
+    const sinais = EXPOSICAO.map((re2, i) => [
+      re2.test(frase.texto) ? [0.7, 0.45, 0.8, 0.4, 0.9, 0.45][i] : 0,
       ["marca de passado anterior", "explicação causal", "regra ou funcionamento", "generalização", "mais-que-perfeito composto", "fonte da informação"][i]
     ]);
     sinais[3][0] = sinais[3][0] ? 0.45 : 0;
@@ -5091,8 +5091,8 @@ pousar|pardal libélula corvo vespa
   function focalizar(frase, pre, ctx) {
     if (frase.tipo === "quebra") return { score: 0, pistas: [], quem: null, marcado: false };
     if (frase.tipo === "titulo") {
-      for (const re of POV_CABECALHO) {
-        const m = frase.texto.match(re);
+      for (const re2 of POV_CABECALHO) {
+        const m = frase.texto.match(re2);
         if (m) {
           const nome = ctx.personagens.get(m[1].toLowerCase()) || m[1];
           return { score: 1, pistas: ["cabeçalho de ponto de vista"], quem: nome, marcado: true };
@@ -6321,7 +6321,7 @@ N11.extincao 0.5: sumir desaparecer
     [/\bmas perdeu muito\b|\bcustou caro\b/i, "N8", "custo", 0.78, "custou caro"],
     [/\b(tinha|havia|tinham|haviam) (desaparecido|sumido)\b/i, "N2", "perda", 0.78, "tinha desaparecido"],
     [/\b(a situação|as coisas|tudo) (piorou|ficou pior|se complicou)|\bcomo se não bastasse\b/i, "N2", "escalacao", 0.82, "a situação piorou"]
-  ].map(([re, ...r]) => [u(re), ...r]);
+  ].map(([re2, ...r]) => [u(re2), ...r]);
   var ESTATIVOS = new Set("manter conservar guardar repousar jazer permanecer vigorar existir habitar morar viver residir pertencer manter-se".split(" "));
   var ANTES = u(/\b((anos|séculos|meses|dias|décadas|tempos|gerações) (antes|atrás)|muito tempo atrás|outrora|há (muito|séculos|anos|décadas))\b/i);
   var SER_COMUM = u(/^(o |a )?(capelão|batedor|guarda|soldado|rei|rainha|príncipe|princesa|homem|mulher|menino|menina|velho|velha|mago|bruxa|guerreiro|cavaleiro|monge|padre|sacerdote|juiz|médico|motorista|policial|ladrão|criança|garoto|garota|estranho|estranha|mestre|aluno|aluna|servo|serva|pai|mãe|irmão|irmã|filho|filha|lobo|dragão|demônio|fera|criatura|monstro)\b/i);
@@ -6346,9 +6346,9 @@ N11.extincao 0.5: sumir desaparecer
   var VAZIO = 0.3;
   var tokens3 = (texto) => {
     const out = [];
-    const re = /[\p{L}][\p{L}'-]*/gu;
+    const re2 = /[\p{L}][\p{L}'-]*/gu;
     let m;
-    while (m = re.exec(texto)) out.push({ t: m[0], ini: m.index, fim: m.index + m[0].length });
+    while (m = re2.exec(texto)) out.push({ t: m[0], ini: m.index, fim: m.index + m[0].length });
     return out;
   };
   var cap = (s) => s ? s[0].toUpperCase() + s.slice(1) : s;
@@ -6381,7 +6381,7 @@ N11.extincao 0.5: sumir desaparecer
     return t2.trim();
   }
   function atoDeFala(texto) {
-    for (const [cod2, re] of ATOS_DE_FALA) if (u(re).test(texto)) return cod2;
+    for (const [cod2, re2] of ATOS_DE_FALA) if (u(re2).test(texto)) return cod2;
     if (/\?\s*$/.test(texto)) return "D5.2";
     return "D5.1";
   }
@@ -6600,7 +6600,7 @@ N11.extincao 0.5: sumir desaparecer
     if (u(/\b(como recompensa|em recompensa|como prêmio|em troca|recompensou|premiou)\b/i).test(texto)) add2("N8", "recompensa", 0.76, "recompensa");
     if (u(/\b(de propósito|propositalmente|falsificad|forjad|adulterad|era falso|era falsa)/i).test(texto)) add2("N9", "mentira", 0.62, "falsidade deliberada");
     if (f.tipo === "dialogo" && u(/\b(fui eu|era eu|eu (matei|menti|roubei|traí|escondi|fiz isso)|a verdade é|confesso|tenho que (te |lhe )?contar)\b/i).test(texto.slice(0, fimFala))) add2("N5", "segredo", 0.76, "confissão na fala");
-    for (const [re, n, papel, peso, nome] of EXPRESSOES) if (re.test(texto)) add2(n, papel, peso, `expressão: ${nome}`);
+    for (const [re2, n, papel, peso, nome] of EXPRESSOES) if (re2.test(texto)) add2(n, papel, peso, `expressão: ${nome}`);
     if (CONCESSIVA.test(texto) && (/\b(não|nunca|nem)\b/i.test(texto) || RX.falha.test(texto))) add2("N4", "obstaculo", 0.68, "por mais que… não");
     if (u(/\b(separava|separavam|bloqueava|bloqueavam|isolava|isolavam|barrava|barravam)\b/i).test(texto)) add2("N4", "barramento", 0.66, "algo se interpõe");
     if (u(/\b(tinha|tinham|tenho|temos|tive) (que|de) \p{L}+r\b|\b(precisava|precisavam|precisava de)\b/i).test(texto) && f.tipo === "narracao" && !/\?\s*$/.test(texto)) add2("N3", "objetivo", 0.6, "tinha que / precisava");
@@ -6805,8 +6805,8 @@ N11.extincao 0.5: sumir desaparecer
     if (ap) out.push({ codigo: "O.R1", marca: "aposto", a: ap[1], b: ap[2].trim(), aId: null, bId: null });
     const tem = RX_LIG.test(f.texto) || /\b(pertenc|comand|lider|obedec|represent|simboliz|signific|possu|ligava|ligavam|conectava|jurisdi)/i.test(f.texto);
     if (!tem) return out;
-    for (const [cod2, re] of PADROES_RELACAO) {
-      const m = u(re).exec(f.texto);
+    for (const [cod2, re2] of PADROES_RELACAO) {
+      const m = u(re2).exec(f.texto);
       if (!m) continue;
       if (cod2 === "O.R8" && menc.length < 2 && !/separad|entre/i.test(m[0])) continue;
       const a = menc[0] || null;
@@ -6820,8 +6820,8 @@ N11.extincao 0.5: sumir desaparecer
   function regrasDa(f) {
     const out = [];
     if (f.tipo === "quebra" || f.tipo === "titulo") return out;
-    for (const [cod2, re] of PADROES_REGRA) {
-      const m = u(re).exec(f.texto);
+    for (const [cod2, re2] of PADROES_REGRA) {
+      const m = u(re2).exec(f.texto);
       if (!m) continue;
       if (f.tipo === "dialogo" && cod2 !== "O.G6") continue;
       out.push({ codigo: cod2, marca: m[0] });
@@ -8072,8 +8072,8 @@ N11.extincao 0.5: sumir desaparecer
       const objs = objetosDa(i);
       if (!objs.length) return;
       const t2 = f.texto;
-      for (const [re, subtipo, lema] of POSSE2) {
-        const m = t2.match(re);
+      for (const [re2, subtipo, lema] of POSSE2) {
+        const m = t2.match(re2);
         if (!m) continue;
         if (evs.some((e) => e.frase === i && e.tipo === "posse" && e.subtipo === subtipo)) break;
         const seres = (f.entidades || []).filter((x) => SERES.has(x.categoria) || SERES.has(cat.get(norm(x.nome))));
@@ -8242,14 +8242,14 @@ N11.extincao 0.5: sumir desaparecer
       if (f.tipo === "quebra" || f.tipo === "titulo") return;
       const t2 = f.texto;
       for (const [forma2, nome] of mapa) {
-        const re = new RegExp(`(^|[^\\p{L}])(${forma2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![\\p{L}])`, "iu");
-        const m = t2.match(re);
+        const re2 = new RegExp(`(^|[^\\p{L}])(${forma2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![\\p{L}])`, "iu");
+        const m = t2.match(re2);
         if (m && !/^\p{Lu}/u.test(forma2)) ligacoes.push({ frase: i, texto: m[2], refere: nome, motivo: "apelido declarado" });
       }
       for (const m of t2.matchAll(/(?:^|[^\p{L}])([oOaA])\s+(\p{Ll}+)/gu)) {
         const nomeAg = m[2];
         m[1] = m[1].toLowerCase();
-        const regra = AGENTE_DE.find(([re]) => re.test(nomeAg));
+        const regra = AGENTE_DE.find(([re2]) => re2.test(nomeAg));
         if (!regra || mapa.has(norm2(`${m[1]} ${nomeAg}`))) continue;
         const g = m[1] === "a" ? "f" : "m";
         const ato = [...atos].reverse().find((x) => regra[1].test(x.texto) && (genero.get(x.nome) || g) === g);
@@ -8900,7 +8900,7 @@ N11.extincao 0.5: sumir desaparecer
     }
     for (const m of p.metas || []) {
       const t2 = semAcento3(m);
-      const r = DA_META.find(([re]) => re.test(t2));
+      const r = DA_META.find(([re2]) => re2.test(t2));
       if (r) {
         for (const [k, v2] of Object.entries(r[1])) soma2(desejos, k, v2);
         if (!ser[r[2]]) ser[r[2]] = SER_TEXTO[r[2]] || "viver para " + m;
@@ -11336,6 +11336,12 @@ estudar de perto||peq fixo
     romance: { frase: { media: 17, desvio: 6 }, dialogo: 0.4, descricao: 0.25, acao: 0.35, fraseParagrafo: 4 }
   });
 
+  // engine/src/perfil-linguistico.js
+  var B0 = "(?<!\\p{L})";
+  var B1 = "(?!\\p{L})";
+  var re = (x) => new RegExp(x, "giu");
+  var PADRAO2 = [[re(`${B0}pra${B1}`), "para"], [re(`${B0}pro${B1}`), "para o"], [re(`${B0}tá${B1}`), "está"], [re(`${B0}tô${B1}`), "estou"], [re(`,?\\s*${B0}né${B1}`), ""], [re(`${B0}hm+[.,]?\\s*`), ""]];
+
   // engine/src/index.js
   function registroPadrao() {
     const r = criarRegistro();
@@ -12151,7 +12157,7 @@ canvas{display:block;cursor:crosshair}
 `;
 
   // userscript/src/config.js
-  var PADRAO2 = {
+  var PADRAO3 = {
     personagens: [],
     // "Gojo|Satoru" = apelidos do mesmo personagem
     limiar: 0.35,
@@ -12170,8 +12176,8 @@ canvas{display:block;cursor:crosshair}
     } catch {
       bruto = null;
     }
-    const c2 = { ...PADRAO2, ...bruto || {} };
-    c2.ia = { ...PADRAO2.ia, ...bruto?.ia || {} };
+    const c2 = { ...PADRAO3, ...bruto || {} };
+    c2.ia = { ...PADRAO3.ia, ...bruto?.ia || {} };
     return c2;
   }
   function salvarConfig(c2) {
@@ -12826,11 +12832,11 @@ canvas{display:block;cursor:crosshair}
         estado2.config = {
           ...c2,
           personagens: pers.value.split("\n").map((s) => s.trim()).filter(Boolean),
-          limiar: Math.min(0.9, Math.max(0.1, Number(limiar.value) || PADRAO2.limiar)),
+          limiar: Math.min(0.9, Math.max(0.1, Number(limiar.value) || PADRAO3.limiar)),
           funcoes: caixas.filter(([, cb]) => cb.checked).map(([n]) => n),
           seletor: seletor.value.trim(),
           autoAnalisar: auto.checked,
-          ia: { ...c2.ia, ligada: iaLig.checked, chave: iaChave.value.trim(), modelo: iaModelo.value.trim() || PADRAO2.ia.modelo }
+          ia: { ...c2.ia, ligada: iaLig.checked, chave: iaChave.value.trim(), modelo: iaModelo.value.trim() || PADRAO3.ia.modelo }
         };
         salvarConfig(estado2.config);
         modal.hidden = true;

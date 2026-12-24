@@ -173,6 +173,21 @@
    "usadaNoMotor": true
   },
   {
+   "arquivo": "engine/src/dados/calibracao-humana.js",
+   "bytes": 1204,
+   "linhas": 3,
+   "origem": "gerado por tools/calibrar-humano.mjs a partir de docs/desenvolvimento/validacao/prosa-humana.json (trechos de Machado de Assis) e de capítulos do motor",
+   "licenca": "próprio (números); trechos em domínio público",
+   "fontesNoArquivo": null,
+   "funcao": "pesos de naturalidade e diálogo revistos com prosa humana (não usados por padrão)",
+   "cobertura": {},
+   "usadaPor": [
+    "engine/src/index.js",
+    "tools/calibrar-humano.mjs"
+   ],
+   "usadaNoMotor": true
+  },
+  {
    "arquivo": "engine/src/dados/calibracao.js",
    "bytes": 2094,
    "linhas": 7,
@@ -185,6 +200,7 @@
     "engine/src/index.js",
     "engine/src/obra.js",
     "tools/benchmark.mjs",
+    "tools/calibrar-humano.mjs",
     "tools/calibrar.mjs"
    ],
    "usadaNoMotor": true
@@ -308,6 +324,6 @@
    "usadaNoMotor": true
   }
  ],
- "totalBytes": 24881801,
+ "totalBytes": 24883005,
  "problemas": []
 }

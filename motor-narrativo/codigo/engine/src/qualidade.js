@@ -107,7 +107,7 @@ export function medirTexto(texto) {
 export const FAIXA_HUMANA = {"rep4":[0.16,0.91],"rep3":[1.19,2.98],"mattr":[0.5589,0.5914],"tamMedio":[13.63,19.83],"tamVariacao":[0.734,0.933],"inicioRep":[8.05,19.19],"inicioMax":[4,14],"eco":[3.31,5.22],"nomes":[1.97,3.91],"topo10":[5.17,10.06],"fala":[15.8,44.2]};
 
 /** Quanto cada medida pesa e qual é a tolerância de leitura (fora da faixa, quanto até zerar). */
-const MEDIDAS = {
+export const MEDIDAS = {
   rep4: { peso: 3, nome: 'trechos de 4 palavras repetidos', menorMelhor: true },
   rep3: { peso: 1, nome: 'trechos de 3 palavras repetidos', menorMelhor: true },
   mattr: { peso: 2, nome: 'variedade de vocabulário' },
@@ -150,7 +150,7 @@ function nota1(v, [lo, hi], menorMelhor) {
 /**
  * Nota de qualidade de 0 a 100.
  * @param texto o capítulo
- * @param extras { avisosContinuidade?: number }
+ * @param extras { avisosContinuidade?: number, semCriticos?: boolean, pesos?: { medida: peso } }
  */
 export function avaliarQualidade(texto, extras = {}) {
   const m = medirTexto(texto);
@@ -160,7 +160,7 @@ export function avaliarQualidade(texto, extras = {}) {
     const faixa = FAIXA_HUMANA[k];
     const n = nota1(m[k], faixa, cfg.menorMelhor);
     itens.push({ medida: k, nome: cfg.nome, valor: m[k], faixa, nota: +(n * 100).toFixed(0) });
-    soma += n * cfg.peso; pesos += cfg.peso;
+    const pk = extras.pesos?.[k] ?? cfg.peso; /* v5.43 · P11-F-01: pesos revistos com prosa humana, só quando pedidos */ soma += n * pk; pesos += pk;
   }
   const base = (100 * soma) / pesos;
   const erros = errosDeForma(texto);

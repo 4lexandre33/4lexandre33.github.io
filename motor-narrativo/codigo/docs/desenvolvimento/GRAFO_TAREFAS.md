@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.42.0
+- **Versão do motor:** 5.43.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-24T08:30:32.501Z
+- **Grafo gerado em:** 2026-12-24T09:31:07.280Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 381 de 417
-- **Requisitos:** 206, satisfeitos 186 (90,3%)
-- **Por estado:** concluida 381 · pendente 36
+- **Concluídas:** 384 de 417
+- **Requisitos:** 206, satisfeitos 187 (90,8%)
+- **Por estado:** concluida 384 · pendente 33
 
 ## Como usar (Claude Code)
 
@@ -36,8 +36,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 22 |
 | [x] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 16 |
 | [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 18 |
-| [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 9 |
-| [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 8 |
+| [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 10 |
+| [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 10 |
 | [x] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 8 |
 | [x] | [P13](#fase-p13) | UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO | 13 | 13 |
 | [x] | [P14](#fase-p14) | APRENDIZADO E ADAPTAÇÃO | 6 | 6 |
@@ -51,13 +51,13 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - [ ] `P18-J-01` (P0) premissa e fichas em JSON geram obra completa em outro gênero
 - [ ] `P18-J-02` (P0) exportação anotada para pós-edição com IA
 - [ ] `P11-D-01` (P1) revisão discursiva (ordem, foco, transições)
-- [ ] `P11-F-01` (P1) calibração com textos reais, não só estragos
 - [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
 - [ ] `P16-B-01` (P1) corpus de casos linguísticos difíceis
+- [ ] `P16-H-01` (P1) benchmark literário com prosa humana de referência
 - [ ] `P16-I-01` (P1) 100.000+ capítulos com amostragem integral
 - [ ] `P09-G-01` (P2) repetição semântica por nível (ação, cena, conflito, arco)
 - [ ] `P09-G-02` (P2) recuperar a perda de diversidade da v4.8
-- [ ] `P10-D-01` (P2) perfil linguístico por personagem
+- [ ] `P10-D-02` (P2) voz se adapta a interlocutor e emoção
 
 # Fases, macrotarefas e subtarefas
 
@@ -9763,7 +9763,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P10
 
-**DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA** — 9 de 12 tarefas concluídas.
+**DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA** — 10 de 12 tarefas concluídas.
 
 ### [x] P10-A · Conversação proposicional
 
@@ -10054,7 +10054,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 6
 - **Seções da especificação mestra:** 94
 - **Descrição:** Voz individual adaptativa — requisitos: VOZ INDIVIDUAL
-- **Dependências:** `P05-C` (concluída), `P09-F` (concluída), `P10-D-01` (pendente), `P10-D-02` (pendente)
+- **Dependências:** `P05-C` (concluída), `P09-F` (concluída), `P10-D-01` (concluída), `P10-D-02` (pendente)
 - **Subtarefas:** `P10-D-01`, `P10-D-02`
 - **Requisitos:** `REQ-SEC-094`
 - **Arquivos afetados:** `engine/src/dialogo.js`
@@ -10072,9 +10072,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P10-D-01 · perfil linguístico por personagem
+#### [x] P10-D-01 · perfil linguístico por personagem
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P10-D-01`
 - **Tipo:** subtarefa
 - **Fase:** P10 — DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA
@@ -10090,14 +10090,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/dialogo.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] formalidade, vocabulário e extensão medidos e distintos
+  - [x] formalidade, vocabulário e extensão medidos e distintos
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/voz.test.js › perfil linguístico por personagem`
+  - [x] `tests/integracao/voz.test.js › perfil linguístico por personagem`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/voz.test.js › perfil linguístico por personagem` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [ ] P10-D-02 · voz se adapta a interlocutor e emoção
@@ -10112,7 +10113,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Voz individual adaptativa: voz se adapta a interlocutor e emoção.
-- **Dependências:** `P05-C` (concluída), `P09-F` (concluída), `P10-D-01` (pendente)
+- **Dependências:** `P05-C` (concluída), `P09-F` (concluída), `P10-D-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-094`
 - **Arquivos afetados:** `engine/src/dialogo.js`
@@ -10132,7 +10133,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P11
 
-**CRÍTICA, AVALIAÇÃO E REESCRITA** — 8 de 16 tarefas concluídas.
+**CRÍTICA, AVALIAÇÃO E REESCRITA** — 10 de 16 tarefas concluídas.
 
 ### [x] P11-A · Críticos estruturados com semântica
 
@@ -10567,9 +10568,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P11-F · Calibração revista (não só estragos)
+### [x] P11-F · Calibração revista (não só estragos)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P11-F`
 - **Tipo:** macrotarefa
 - **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
@@ -10580,27 +10581,29 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 5
 - **Seções da especificação mestra:** 99
 - **Descrição:** Calibração revista (não só estragos) — requisitos: REVISÃO DA CALIBRAÇÃO MATEMÁTICA
-- **Dependências:** `P11-C` (concluída), `P01-BUG-034` (concluída), `P11-F-01` (pendente)
+- **Dependências:** `P11-C` (concluída), `P01-BUG-034` (concluída), `P11-F-01` (concluída)
 - **Subtarefas:** `P01-BUG-034`, `P11-F-01`
 - **Requisitos:** `REQ-SEC-099`
 - **Arquivos afetados:** `engine/src/pontuacao.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
   - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-034`
-  - [ ] `tests/integracao/calibracao.test.js › calibração com textos reais, não só estragos`
+  - [x] `tests/integracao/calibracao.test.js › calibração com textos reais, não só estragos`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-034 avaliação com humanos na calibração` (2026-12-24)
+  - [x] teste: `tests/integracao/calibracao.test.js › calibração com textos reais, não só estragos` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P11-F-01 · calibração com textos reais, não só estragos
+#### [x] P11-F-01 · calibração com textos reais, não só estragos
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P11-F-01`
 - **Tipo:** subtarefa
 - **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
@@ -10616,15 +10619,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/pontuacao.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] conjunto de validação com prosa humana
-  - [ ] pesos de naturalidade e diálogo revistos
+  - [x] conjunto de validação com prosa humana
+  - [x] pesos de naturalidade e diálogo revistos
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/calibracao.test.js › calibração com textos reais, não só estragos`
+  - [x] `tests/integracao/calibracao.test.js › calibração com textos reais, não só estragos`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/calibracao.test.js › calibração com textos reais, não só estragos` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 
@@ -12520,7 +12524,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 132, 133
 - **Descrição:** Benchmark literário integral — requisitos: BENCHMARK DE QUALIDADE LITERÁRIA; BENCHMARKS HISTÓRICOS
-- **Dependências:** `P11-F` (pendente), `P13-E` (concluída), `P16-H-01` (pendente)
+- **Dependências:** `P11-F` (concluída), `P13-E` (concluída), `P16-H-01` (pendente)
 - **Subtarefas:** `P16-H-01`
 - **Requisitos:** `REQ-SEC-132`, `REQ-SEC-133`
 - **Arquivos afetados:** `tools/benchmark.mjs`
@@ -12549,7 +12553,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Benchmark literário integral: benchmark literário com prosa humana de referência.
-- **Dependências:** `P11-F` (pendente), `P13-E` (concluída)
+- **Dependências:** `P11-F` (concluída), `P13-E` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-132`, `REQ-SEC-133`
 - **Arquivos afetados:** `tools/benchmark.mjs`
@@ -14655,8 +14659,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P11-A` ✓
 - [x] **REQ-SEC-098** (seção 98) RESTRIÇÕES OBRIGATÓRIAS E PREFERÊNCIAS — obrigatório
   - tarefas: `P11-C` ✓
-- [ ] **REQ-SEC-099** (seção 99) REVISÃO DA CALIBRAÇÃO MATEMÁTICA — obrigatório
-  - tarefas: `P11-F` (pendente)
+- [x] **REQ-SEC-099** (seção 99) REVISÃO DA CALIBRAÇÃO MATEMÁTICA — obrigatório
+  - tarefas: `P11-F` ✓
 - [x] **REQ-SEC-100** (seção 100) AVALIAÇÃO MULTIOBJETIVO — obrigatório
   - tarefas: `P11-C` ✓
 - [ ] **REQ-SEC-101** (seção 101) REESCRITA REAL EM MÚLTIPLOS NÍVEIS — obrigatório
@@ -17110,9 +17114,13 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P10-C` — teste: `tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado`
 - [x] `P10-C-01` — teste: `tests/integracao/subtexto.test.js › literal × intenção × emoção demonstrada`
 - [x] `P10-C-02` — teste: `tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado`
+- [x] `P10-D-01` — teste: `tests/integracao/voz.test.js › perfil linguístico por personagem`
 - [x] `P11-C` — teste: `tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências`
 - [x] `P11-C` — teste: `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos`
 - [x] `P11-C-02` — teste: `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos`
+- [x] `P11-F` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-034 avaliação com humanos na calibração`
+- [x] `P11-F` — teste: `tests/integracao/calibracao.test.js › calibração com textos reais, não só estragos`
+- [x] `P11-F-01` — teste: `tests/integracao/calibracao.test.js › calibração com textos reais, não só estragos`
 - [x] `P12-C` — teste: `tests/integracao/conceitos.test.js › conceito novo integrado à ontologia e à memória`
 - [x] `P12-C-01` — teste: `tests/integracao/conceitos.test.js › conceito novo integrado à ontologia e à memória`
 - [x] `P12-D` — teste: `tests/integracao/exploracao.test.js › softmax estável com temperatura e invalidez zerada`

@@ -2324,9 +2324,20 @@
    "P11-F"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-034 avaliação com humanos na calibração",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/calibracao.test.js › calibração com textos reais, não só estragos",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-100",

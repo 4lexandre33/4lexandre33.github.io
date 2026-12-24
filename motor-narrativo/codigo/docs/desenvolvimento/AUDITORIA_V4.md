@@ -6,12 +6,12 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
-| Módulos JavaScript | — | 149 |
-| Linhas dos módulos | 16.650 | 28.314 |
+| Módulos JavaScript | — | 152 |
+| Linhas dos módulos | 16.650 | 28.435 |
 | Tamanho de obra.js | 175 KB | 303.9 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 80 |
 
-Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, arvore.js, avaliacao-humana.js, biblioteca.js, camadas.js, canone.js, casar.js, catalogo.js, catalogos/bibliotecas.js, centering.js, classes.js, combinacoes.js, composicao-dados.js, composicao.js, conceitos-novos.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, dados/camadas-composicao.js, dados/valencias.js, detectores/index.js, dramaturgia.js, emocoes-multitemporais.js, emocoes.js, entidades.js, escala-semantica.js, estrutura.js, eventos.js, fabula-discurso.js, ficha.js, fora-de-cena.js, frames.js, gramatica.js, htn-niveis.js, index.js, inferencia.js, intencoes.js, ipocl.js, kb-conceitos.js, leitorseres.js, lexico-grande.js, lexico.js, lotes.js, memoria-contratos.js, memoria-leitor.js, mente-motivacional.js, ngramas-kn.js, observabilidade.js, operadores-criativos.js, pcfg.js, perfis-estilo.js, perfis-piloto.js, personagens.js, planejador.js, preprocessar.js, re.js, recuperacao-hibrida.js, registro.js, reparo.js, replanejamento.js, segmentar.js, sentido.js, sentidos.js, subtexto.js, sugestoes.js, taxonomia3.js, valencia.js.
+Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): analiseobra.js, armazenamento.js, arvore.js, avaliacao-humana.js, biblioteca.js, calibracao-humana.js, camadas.js, canone.js, casar.js, catalogo.js, catalogos/bibliotecas.js, centering.js, classes.js, combinacoes.js, composicao-dados.js, composicao.js, conceitos-novos.js, conjugar.js, continuidade.js, contratos.js, correferencia.js, dados/calibracao-humana.js, dados/camadas-composicao.js, dados/valencias.js, detectores/index.js, dramaturgia.js, emocoes-multitemporais.js, emocoes.js, entidades.js, escala-semantica.js, estrutura.js, eventos.js, fabula-discurso.js, ficha.js, fora-de-cena.js, frames.js, gramatica.js, htn-niveis.js, index.js, inferencia.js, intencoes.js, ipocl.js, kb-conceitos.js, leitorseres.js, lexico-grande.js, lexico.js, lotes.js, memoria-contratos.js, memoria-leitor.js, mente-motivacional.js, ngramas-kn.js, observabilidade.js, operadores-criativos.js, pcfg.js, perfil-linguistico.js, perfis-estilo.js, perfis-piloto.js, personagens.js, planejador.js, preprocessar.js, re.js, recuperacao-hibrida.js, registro.js, reparo.js, replanejamento.js, segmentar.js, sentido.js, sentidos.js, subtexto.js, sugestoes.js, taxonomia3.js, valencia.js.
 
 ## Módulos
 
@@ -21,7 +21,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
 | prosa.js | 951 | 67.1 | 30 | 8 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
 | agentes.js | 927 | 104.2 | 8 | 6 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
-| index.js | 853 | 52.8 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
+| index.js | 855 | 53 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
 | escritor.js | 818 | 60.9 | 18 | 3 | sim | Escritor determinístico: da ficha à história. |
 | lexico-grande.js | 675 | 35.5 | 27 | 12 | não | Léxico grande: mais de 300 mil verbetes do português com classe gramatical e categoria de sentido. |
 | mundo.js | 582 | 52.7 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
@@ -66,7 +66,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | criatividade.js | 186 | 15.5 | 14 | 4 | sim | Motor narrativo — v4.0 · Criatividade combinatória e conteúdo novo (Fase 8, seções 55 e 56). |
 | personagens.js | 185 | 11.8 | 1 | 1 | não | Identificação de personagens. |
 | cenas.js | 179 | 17.8 | 11 | 2 | sim | Motor narrativo — v4.43 · P06-F: cenas funcionais (seção 60) — contrato de cena, funções de cena e beats. |
-| qualidade.js | 179 | 9.2 | 8 | 5 | sim | Qualidade do texto (v1.7): medidas objetivas comparadas a uma faixa de prosa humana. |
+| qualidade.js | 179 | 9.4 | 9 | 5 | sim | Qualidade do texto (v1.7): medidas objetivas comparadas a uma faixa de prosa humana. |
 | temas.js | 177 | 12.2 | 4 | 3 | sim | Temas e motivos (seção 71 · P07-G-01). |
 | fora-de-cena.js | 173 | 13.7 | 1 | 1 | não | Motor narrativo — v4.42 · P05-H: simulação fora de cena com agendamento (seção 53). |
 | criterios.js | 170 | 14.1 | 7 | 7 | sim | Critérios de avaliação (seção 144, P18-A-02) — separados das fontes motivacionais. |
@@ -131,6 +131,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | subtexto.js | 64 | 5.7 | 3 | 1 | não | Motor narrativo — v5.37 · P10-C-01: literal × intenção × emoção demonstrada, com evasiva e ironia decididas pela teoria da mente. |
 | orcamentos.js | 63 | 4.3 | 5 | 2 | sim | Motor narrativo — v5.27 · P15-D-01: orçamentos adaptativos por subsistema, com comportamento seguro. |
 | ngramas-kn.js | 62 | 4.7 | 3 | 1 | não | Motor narrativo — v5.42 · P09-D-01: n-gramas com Kneser-Ney modificado (Chen e Goodman) para escolher realizações. |
+| perfil-linguistico.js | 62 | 5.2 | 5 | 1 | não | Motor narrativo — v5.43 · P10-D-01: perfil linguístico por personagem. |
 | registro.js | 62 | 1.7 | 3 | 2 | não | T7 · Registro de detectores. |
 | tempo.js | 59 | 4.5 | 5 | 3 | sim | Motor narrativo — v2.3 · Relógio da história e distâncias (Parte 27, T1–T6, P1). |
 | arvore.js | 57 | 4.2 | 5 | 1 | não | Motor narrativo — v5.42 · P09-C-01: concordância e regência pela árvore (não por regex). |
@@ -138,6 +139,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | leitorseres.js | 57 | 4.9 | 1 | 1 | não | Motor narrativo — v2.2 · Leitor de comportamentos (Parte 26): confere num texto qualquer se cada coisa faz o que a |
 | ipocl.js | 56 | 4.3 | 4 | 1 | não | Motor narrativo — v4.40 · P06-B: intenção do autor × intenção do personagem (princípios do IPOCL, Riedl & Young). |
 | intencao-autoral.js | 54 | 4.5 | 2 | 2 | sim | Intenção autoral × motivação do personagem (seção 150, P18-G-03): o narrador não força ação sem motivo suficiente. |
+| calibracao-humana.js | 53 | 5 | 3 | 1 | não | Motor narrativo — v5.43 · P11-F-01: calibração com textos reais, não só com estragos. |
 | kb-conceitos.js | 53 | 4.1 | 3 | 1 | não | Motor narrativo — v5.32 · KB-C-01: relações conceituais (lexico/relacoes.txt) integradas à recuperação e à |
 | preparacoes-memoria.js | 52 | 3.1 | 3 | 2 | sim | Preparações na memória persistente (seção 70 · P07-F-01). |
 | pcfg.js | 50 | 3.9 | 3 | 1 | não | Motor narrativo — v5.42 · P09-D-02: gramática ponderada (PCFG) para escolher estruturas. |
@@ -162,6 +164,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | dados/calibracao.js | 8 | 2 | 5 | 3 | sim |  |
 | dados/colocacoes.js | 6 | 32.2 | 3 | 2 | sim |  |
 | perfis-piloto.js | 5 | 0.2 | 1 | 1 | não | Compatibilidade: os perfis do elenco do piloto, lidos dos dados do universo (universos/jujutsu/perfis.json). |
+| dados/calibracao-humana.js | 4 | 1.2 | 1 | 0 | não |  |
 | dados/camadas-composicao.js | 3 | 1.9 | 1 | 1 | não |  |
 | dados/pacotes.js | 3 | 30.2 | 1 | 4 | sim |  |
 | dados/valencias.js | 3 | 79.3 | 1 | 1 | não |  |
@@ -244,7 +247,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P11-C | Avaliação multiobjetivo lexicográfica | parcial | concluida |
 | P11-D | Reescrita dramática e estrutural | superficial | pendente |
 | P11-E | Revisão transacional (confirmar após validar) | incorreto | pendente |
-| P11-F | Calibração revista (não só estragos) | insuficiente | pendente |
+| P11-F | Calibração revista (não só estragos) | insuficiente | concluida |
 | P12-A | Composição de situações integrada | nao_integrado | concluida |
 | P12-B | Operadores criativos | superficial | concluida |
 | P12-C | Conceitos novos integrados à ontologia | parcial | concluida |

@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-24T08:30:32.501Z",
+ "gerado": "2026-12-24T09:31:07.280Z",
  "estados": [
   "pendente",
   "pronta",
@@ -4207,8 +4207,19 @@
    "estimativaComplexidade": 7
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-034 avaliação com humanos na calibração",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/calibracao.test.js › calibração com textos reais, não só estragos",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P11-F",
    "fase": "P11",
    "titulo": "Calibração revista (não só estragos)",
@@ -16321,8 +16332,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/voz.test.js › perfil linguístico por personagem",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P10-D-01",
    "fase": "P10",
    "titulo": "perfil linguístico por personagem",
@@ -16781,8 +16798,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/calibracao.test.js › calibração com textos reais, não só estragos",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P11-F-01",
    "fase": "P11",
    "titulo": "calibração com textos reais, não só estragos",

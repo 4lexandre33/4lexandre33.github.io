@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-24T08:26:15.191Z",
+ "gerado": "2026-12-24T09:25:18.654Z",
  "totais": {
-  "modulos": 149,
-  "linhas": 28314,
-  "kb": 2618,
+  "modulos": 152,
+  "linhas": 28435,
+  "kb": 2630,
   "obraKB": 303.9,
   "naGeracao": 80,
   "foraDaGeracao": [
@@ -12,6 +12,7 @@
    "arvore.js",
    "avaliacao-humana.js",
    "biblioteca.js",
+   "calibracao-humana.js",
    "camadas.js",
    "canone.js",
    "casar.js",
@@ -27,6 +28,7 @@
    "continuidade.js",
    "contratos.js",
    "correferencia.js",
+   "dados/calibracao-humana.js",
    "dados/camadas-composicao.js",
    "dados/valencias.js",
    "detectores/index.js",
@@ -59,6 +61,7 @@
    "observabilidade.js",
    "operadores-criativos.js",
    "pcfg.js",
+   "perfil-linguistico.js",
    "perfis-estilo.js",
    "perfis-piloto.js",
    "personagens.js",
@@ -316,6 +319,19 @@
     "index.js"
    ],
    "responsabilidade": "L1–L9 · Biblioteca de palavras por função e subtipo.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "calibracao-humana.js": {
+   "linhas": 53,
+   "kb": 5,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.43 · P11-F-01: calibração com textos reais, não só com estragos.",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -796,6 +812,17 @@
    "mencoesTeste": 0,
    "naGeracao": true,
    "exposto": true
+  },
+  "dados/calibracao-humana.js": {
+   "linhas": 4,
+   "kb": 1.2,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [],
+   "responsabilidade": "",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": false
   },
   "dados/calibracao.js": {
    "linhas": 8,
@@ -1349,8 +1376,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 853,
-   "kb": 52.8,
+   "linhas": 855,
+   "kb": 53,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1513,7 +1540,9 @@
     "sentidos.js",
     "ngramas-kn.js",
     "pcfg.js",
-    "perfis-estilo.js"
+    "perfis-estilo.js",
+    "calibracao-humana.js",
+    "perfil-linguistico.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -2153,6 +2182,19 @@
    "naGeracao": false,
    "exposto": true
   },
+  "perfil-linguistico.js": {
+   "linhas": 62,
+   "kb": 5.2,
+   "exportacoes": 5,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.43 · P10-D-01: perfil linguístico por personagem.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "perfis-estilo.js": {
    "linhas": 48,
    "kb": 4,
@@ -2376,8 +2418,8 @@
   },
   "qualidade.js": {
    "linhas": 179,
-   "kb": 9.2,
-   "exportacoes": 8,
+   "kb": 9.4,
+   "exportacoes": 9,
    "imports": [
     "criticos.js"
    ],

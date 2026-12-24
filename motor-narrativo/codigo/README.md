@@ -690,6 +690,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.43 · Calibração com Machado de Assis e voz de cada personagem (especificação mestra v6, incremento 143)
+
+- O avaliador foi calibrado também contra prosa humana: 40 trechos dos romances de Machado. Com os pesos revistos, ele separa melhor o texto humano do texto do motor (AUC de 0,59 para 0,68, fora da amostra).
+- A dimensão de diálogo perde peso, porque o que ela mede não distingue humano de motor. O que distingue é que Machado põe mais falas e cola menos narração nelas.
+- Cada personagem tem um perfil de fala medido (formalidade, vocabulário, extensão). Hoje as vozes saem parecidas; com o ajuste pela ficha, ficam distintas. Isso ainda não muda o texto das obras.
+
 ## v5.42 · Árvore sintática, sentidos, Kneser-Ney, PCFG e perfis de estilo (especificação mestra v6, incremento 142)
 
 - A concordância e a regência saem da árvore da frase, e não de buscas no texto. Exemplos: "Shoko e Gojo ficaram cansados", "a gente ficou cansada", "obedeceu às ordens".

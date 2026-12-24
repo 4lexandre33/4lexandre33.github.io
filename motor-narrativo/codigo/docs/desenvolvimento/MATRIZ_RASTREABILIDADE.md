@@ -99,7 +99,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-096 | AUSÊNCIA DE EVIDÊNCIA NÃO É VALIDAÇÃO | P11-B | concluida | sim | tests/integracao/cobertura.test.js › válido/inválido/desconhecido/não aplicável em todos os críticos |
 | REQ-SEC-097 | CRÍTICOS ESPECIALIZADOS COMPLETOS | P11-A | concluida | sim | tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície |
 | REQ-SEC-098 | RESTRIÇÕES OBRIGATÓRIAS E PREFERÊNCIAS | P11-C | concluida | sim | tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências; tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos |
-| REQ-SEC-099 | REVISÃO DA CALIBRAÇÃO MATEMÁTICA | P11-F | pendente | não | — |
+| REQ-SEC-099 | REVISÃO DA CALIBRAÇÃO MATEMÁTICA | P11-F | concluida | sim | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-034 avaliação com humanos na calibração; tests/integracao/calibracao.test.js › calibração com textos reais, não só estragos |
 | REQ-SEC-100 | AVALIAÇÃO MULTIOBJETIVO | P11-C | concluida | sim | tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências; tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos |
 | REQ-SEC-101 | REESCRITA REAL EM MÚLTIPLOS NÍVEIS | P11-D | pendente | não | — |
 | REQ-SEC-102 | CONFIRMAÇÃO APÓS VALIDAÇÃO | P11-E | pendente | não | — |

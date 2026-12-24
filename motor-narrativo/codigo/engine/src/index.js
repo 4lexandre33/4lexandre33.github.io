@@ -850,3 +850,5 @@ export { SENTIDOS, desambiguarSentido } from './sentidos.js'; // P09-C-02
 export { criarModeloKN, perplexidadeDe, frasesDe } from './ngramas-kn.js'; // P09-D-01
 export { LUGARES, criarPCFG, estimarPCFG } from './pcfg.js'; // P09-D-02
 export { PERFIS_ESTILO, planejarEstilo, medirEstilo, preencherPorPreferencia } from './perfis-estilo.js'; // P09-F-01, P09-F-02
+export { auc, medirDialogoTexto, calibrarComProsaHumana } from './calibracao-humana.js'; // P11-F-01
+export { perfilLinguistico, perfisPorPersonagem, distanciaDeVoz, vozesDistintas, ajustarFalaAVoz } from './perfil-linguistico.js'; // P10-D-01
