@@ -134,3 +134,28 @@ export function aplicarCanoneAoPlano(plano, eventosCanonicos, nivel = 0.5) {
   }
   return { plano, inseridos: n };
 }
+
+/**
+ * v5.36 · P13-D-01: o inventário e os objetivos trazidos de outro universo entram nas decisões.
+ * opcoesComBagagem(opcoes, viajanteAdaptado) → opções novas (as originais não mudam). Para cada opção:
+ * - com `usa: [nome do item]`: se o viajante trouxe o item e ele funciona no destino, a falta de recursos some
+ *   (recursos 0, caminho aberto) e a chance sobe 0,15; sem o item, ou com o item sem funcionar, a opção fica como estava;
+ * - com `serve: texto`: se o texto aparece num objetivo trazido, o benefício sobe 0,2 e a opção ganha a identidade
+ *   "o que veio de antes".
+ * Cada mudança deixa o motivo em `bagagem`. O agente decide com os mesmos critérios de sempre (compararOpcoes).
+ */
+export function opcoesComBagagem(opcoes = [], v = null) {
+  const itens = (v?.inventario || []).map((x) => (typeof x === 'string' ? { nome: x, funciona: true } : x));
+  const objetivos = (v?.objetivos || []).map((o) => String(o.descricao || o.chave || '').toLowerCase());
+  const origem = v?.origem?.nome || 'outro universo';
+  return opcoes.map((o) => {
+    const x = { ...o, bagagem: [] };
+    for (const nome of o.usa || []) {
+      const it = itens.find((i) => i.nome.toLowerCase() === String(nome).toLowerCase());
+      if (it && it.funciona !== false) { x.recursos = 0; x.caminho = true; x.chance = Math.min(1, (o.chance ?? 0.5) + 0.15); x.bagagem.push(`usa ${it.nome}, trazido de ${origem}`); }
+      else if (it) x.bagagem.push(`${it.nome} não funciona aqui`);
+    }
+    if (o.serve && objetivos.some((d) => d.includes(String(o.serve).toLowerCase()))) { x.beneficio = Math.min(1, (o.beneficio ?? 0.5) + 0.2); x.identidade = [...(o.identidade || []), 'o que veio de antes']; x.bagagem.push(`serve ao objetivo trazido: ${o.serve}`); }
+    return x;
+  });
+}

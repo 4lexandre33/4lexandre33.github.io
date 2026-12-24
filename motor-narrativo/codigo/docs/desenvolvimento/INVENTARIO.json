@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-24T02:05:38.827Z",
+ "gerado": "2026-12-24T02:57:36.514Z",
  "totais": {
   "modulos": 139,
-  "linhas": 27445,
-  "kb": 2547,
+  "linhas": 27496,
+  "kb": 2551,
   "obraKB": 302.7,
   "naGeracao": 80,
   "foraDaGeracao": [
@@ -165,13 +165,14 @@
    "exposto": true
   },
   "aprendizado.js": {
-   "linhas": 137,
-   "kb": 11,
-   "exportacoes": 14,
+   "linhas": 161,
+   "kb": 13,
+   "exportacoes": 15,
    "imports": [
     "serializacao.js"
    ],
    "importadoPor": [
+    "index.js",
     "index.js",
     "obra.js"
    ],
@@ -1267,8 +1268,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 841,
-   "kb": 51.3,
+   "linhas": 843,
+   "kb": 51.4,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1419,7 +1420,9 @@
     "catalogos/bibliotecas.js",
     "pontuacao.js",
     "reparo.js",
-    "conceitos-novos.js"
+    "conceitos-novos.js",
+    "aprendizado.js",
+    "multiverso.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1745,15 +1748,16 @@
    "exposto": true
   },
   "multiverso.js": {
-   "linhas": 137,
-   "kb": 11.6,
-   "exportacoes": 7,
+   "linhas": 162,
+   "kb": 13.4,
+   "exportacoes": 8,
    "imports": [
     "prosa.js",
     "pacotes.js"
    ],
    "importadoPor": [
     "estaticos.js",
+    "index.js",
     "index.js",
     "obra.js"
    ],

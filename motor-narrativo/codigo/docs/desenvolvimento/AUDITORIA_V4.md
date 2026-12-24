@@ -7,7 +7,7 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 139 |
-| Linhas dos módulos | 16.650 | 27.445 |
+| Linhas dos módulos | 16.650 | 27.496 |
 | Tamanho de obra.js | 175 KB | 302.7 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 80 |
 
@@ -21,7 +21,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
 | prosa.js | 951 | 67.1 | 30 | 8 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
 | agentes.js | 927 | 104.2 | 8 | 5 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
-| index.js | 841 | 51.3 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
+| index.js | 843 | 51.4 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
 | escritor.js | 818 | 60.9 | 18 | 3 | sim | Escritor determinístico: da ficha à história. |
 | lexico-grande.js | 675 | 35.5 | 27 | 12 | não | Léxico grande: mais de 300 mil verbetes do português com classe gramatical e categoria de sentido. |
 | mundo.js | 582 | 52.7 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
@@ -71,7 +71,9 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | emocoes.js | 167 | 13.5 | 2 | 2 | não | Leitor de emoções, motivos, gatilhos, oposição, obstáculos e necessidade em QUALQUER texto (Parte 23, faixa 161). |
 | catalogo.js | 166 | 15.5 | 4 | 4 | não | Catálogo do mundo narrativo: o que existe na história, por categoria e subtipo. |
 | pontuacao.js | 165 | 17.8 | 10 | 5 | sim | Fase 7 · pontuação multidimensional (seção 50), restrições obrigatórias (49) e calibração das métricas. |
+| multiverso.js | 162 | 13.4 | 8 | 4 | sim | Motor narrativo — v4.0 · Multiverso e fidelidade canônica (Fase 8, seções 62 e 63). |
 | analiseobra.js | 161 | 10.1 | 4 | 2 | não | Motor narrativo — v1.7 · Análise da obra (forma + narratologia). |
+| aprendizado.js | 161 | 13 | 15 | 3 | sim | Motor narrativo — v4.0 · Aprendizado por feedback (Fase 8, seção 52). |
 | fabula-discurso.js | 159 | 14.1 | 6 | 1 | não | Motor narrativo — v4.49 · P08-A: separação entre fábula e discurso (seção 73). |
 | lexico.js | 159 | 9.6 | 24 | 6 | não | Listas de palavras usadas pelas heurísticas (português do Brasil). |
 | casar.js | 158 | 6.2 | 4 | 1 | não | Casa uma frase com a biblioteca: palavras, formas verbais e locuções de várias palavras. |
@@ -81,8 +83,6 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | sintaxe.js | 142 | 11.1 | 16 | 4 | sim | Fase 6 · gramática composicional (seção 36): a frase sai de estruturas com traços, não de um molde fechado. |
 | recuperacao-hibrida.js | 141 | 10.1 | 5 | 1 | não | Motor narrativo — v4.31 · P04-B: recuperação associativa híbrida (léxica, semântica, estrutural e causal). |
 | leitor-informacional.js | 139 | 12.4 | 9 | 2 | sim | O que o leitor espera de uma tentativa em cada fase do arco (antes de ver o que acontece nele). |
-| aprendizado.js | 137 | 11 | 14 | 2 | sim | Motor narrativo — v4.0 · Aprendizado por feedback (Fase 8, seção 52). |
-| multiverso.js | 137 | 11.6 | 7 | 3 | sim | Motor narrativo — v4.0 · Multiverso e fidelidade canônica (Fase 8, seções 62 e 63). |
 | diretor.js | 134 | 11.1 | 10 | 3 | sim | O narrador como diretor dramático (seção 150, P18-G-01). |
 | obstaculos.js | 128 | 13.4 | 5 | 3 | sim | Obstáculos passivos, oposição ativa e gatilhos (Parte 23, faixas 156–158). |
 | porques.js | 128 | 8.8 | 9 | 3 | sim | Cadeias de porquês (seção 145, P18-B-01): toda intenção voluntária tem um motivo, e todo motivo tem motivo, até uma raiz. |
@@ -237,18 +237,18 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P11-F | Calibração revista (não só estragos) | insuficiente | pendente |
 | P12-A | Composição de situações integrada | nao_integrado | concluida |
 | P12-B | Operadores criativos | superficial | concluida |
-| P12-C | Conceitos novos integrados à ontologia | parcial | pendente |
+| P12-C | Conceitos novos integrados à ontologia | parcial | concluida |
 | P12-D | Probabilidades adaptativas (softmax estável) | inexistente | concluida |
 | P13-A | Eliminar dependência do piloto | incorreto | concluida |
 | P13-B | Pacotes independentes e composição | parcial | concluida |
-| P13-C | Importação de premissas | inexistente | pendente |
+| P13-C | Importação de premissas | inexistente | concluida |
 | P13-D | Multiverso completo (inventário e objetivos influenciam) | parcial | pendente |
 | P13-E | Cânone e divergências com recálculo | parcial | pendente |
 | KB-A | Auditoria das bases existentes | inexistente | concluida |
 | KB-B | Recursos linguísticos | parcial | concluida |
 | KB-C | Recursos semânticos | parcial | concluida |
 | KB-D | Bibliotecas narratológicas | parcial | concluida |
-| KB-E | Pipeline de conhecimento | parcial | pendente |
+| KB-E | Pipeline de conhecimento | parcial | concluida |
 | P14-A | Aprendizado estatístico | parcial | pendente |
 | P14-B | Preferências e feedback | parcial | pendente |
 | P14-C | Versionamento e congelamento de parâmetros | parcial | pendente |

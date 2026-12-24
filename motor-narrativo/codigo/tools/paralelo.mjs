@@ -1,23 +1,31 @@
 /**
- * Fase 8 · seção 69: gera várias obras em paralelo com worker_threads (uma semente por tarefa) e confere que o
- * resultado é idêntico ao serial, seja qual for a ordem em que os workers terminam (cada obra depende só da semente;
- * o resultado é ordenado pela semente). Uso: node tools/paralelo.mjs [sementes=p,gojo,s5,s6] [capitulos=4] [workers=2]
+ * v5.36 · P15-E-01: avaliação de candidatos em workers, determinística.
+ *
+ * `avaliarEmParalelo(candidatos, { workers })` divide os candidatos em blocos contíguos por índice, avalia cada bloco num
+ * worker_thread com a mesma função pura (a nota de qualidade do motor, `avaliarQualidade`), junta as notas na ordem dos
+ * índices e escolhe o melhor com desempate determinístico: maior nota; se empatar, o menor índice. O resultado não
+ * depende do número de workers nem de qual termina primeiro. Com workers = 1, roda tudo na thread principal.
  */
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
-import { availableParallelism } from 'node:os';
-if (!isMainThread) {
-  const M = await import('../engine/src/index.js');
-  const o = M.escreverObra(workerData.opcoes);
-  parentPort.postMessage({ semente: workerData.opcoes.semente, hashes: o.observabilidade.hashes, palavras: o.palavras });
-} else {
-  const [, , SEM = 'p,gojo,s5,s6', CAPS = '4', W = String(Math.min(2, availableParallelism()))] = process.argv;
-  const sementes = SEM.split(','); const caps = +CAPS; const nW = +W;
-  const t0 = Date.now(); const fila = [...sementes]; const res = [];
-  await Promise.all(Array.from({ length: nW }, async () => { while (fila.length) { const s = fila.shift(); res.push(await new Promise((ok, erro) => { const w = new Worker(new URL(import.meta.url), { workerData: { opcoes: { capitulos: caps, semente: s } } }); w.once('message', ok); w.once('error', erro); })); } }));
-  const tPar = Date.now() - t0; res.sort((a, b) => a.semente.localeCompare(b.semente));
-  const M = await import('../engine/src/index.js'); const t1 = Date.now();
-  const ser = sementes.map((s) => { const o = M.escreverObra({ capitulos: caps, semente: s }); return { semente: s, hashes: o.observabilidade.hashes }; }).sort((a, b) => a.semente.localeCompare(b.semente));
-  const tSer = Date.now() - t1; const iguais = JSON.stringify(ser.map((x) => x.hashes)) === JSON.stringify(res.map((x) => x.hashes));
-  console.log(JSON.stringify({ sementes: sementes.length, capitulos: caps, workers: nW, msParalelo: tPar, msSerial: tSer, aceleracao: +(tSer / tPar).toFixed(2), iguaisAoSerial: iguais }));
-  if (!iguais) process.exit(1);
+import { fileURLToPath } from 'node:url';
+
+const MOTOR = new URL('../engine/src/qualidade.js', import.meta.url).href;
+const avaliarBloco = async (bloco) => { const { avaliarQualidade } = await import(MOTOR); return bloco.map(([i, t]) => [i, avaliarQualidade(String(t)).nota]); };
+
+if (!isMainThread && workerData?.bloco) { avaliarBloco(workerData.bloco).then((r) => parentPort.postMessage(r)); }
+
+/** escolhe o melhor: maior nota, desempate pelo menor índice */
+export function escolherDeterministico(notas) { let b = -1; for (let i = 0; i < notas.length; i++) if (b < 0 || notas[i] > notas[b]) b = i; return b; }
+
+export async function avaliarEmParalelo(candidatos, { workers = 1 } = {}) {
+  const pares = candidatos.map((t, i) => [i, t]); const n = Math.max(1, Math.min(workers, pares.length || 1));
+  let resultados;
+  if (n === 1) resultados = await avaliarBloco(pares);
+  else {
+    const tam = Math.ceil(pares.length / n); const blocos = []; for (let k = 0; k < pares.length; k += tam) blocos.push(pares.slice(k, k + tam));
+    const partes = await Promise.all(blocos.map((bloco) => new Promise((ok, falha) => { const w = new Worker(fileURLToPath(import.meta.url), { workerData: { bloco } }); w.once('message', (r) => { ok(r); w.terminate(); }); w.once('error', falha); })));
+    resultados = partes.flat();
+  }
+  const notas = new Array(candidatos.length); for (const [i, v] of resultados) notas[i] = v; // na ordem dos índices, não na ordem de chegada
+  return { notas, melhor: escolherDeterministico(notas), workers: n };
 }

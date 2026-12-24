@@ -106,17 +106,17 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-103 | SATURAÇÃO NARRATIVA IDENTIFICADA | P12-A, P09-G | concluida, pendente | não | tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito |
 | REQ-SEC-104 | COMPOSIÇÃO DE SITUAÇÕES | P12-A | concluida | sim | tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito |
 | REQ-SEC-105 | OPERADORES DE CRIATIVIDADE | P12-B | concluida | sim | tests/integracao/operadores-criativos.test.js › 15 operadores criativos sobre estruturas semânticas |
-| REQ-SEC-106 | GERAÇÃO DE CONCEITOS NOVOS | P12-C | pendente | não | — |
+| REQ-SEC-106 | GERAÇÃO DE CONCEITOS NOVOS | P12-C | concluida | sim | tests/integracao/conceitos.test.js › conceito novo integrado à ontologia e à memória |
 | REQ-SEC-107 | EXPLORAÇÃO PROBABILÍSTICA CONTROLADA | P12-D | concluida | sim | tests/integracao/exploracao.test.js › softmax estável com temperatura e invalidez zerada |
 | REQ-SEC-108 | ELIMINAÇÃO DA DEPENDÊNCIA DO PILOTO | P13-A | concluida | sim | tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo |
 | REQ-SEC-109 | PACOTES INDEPENDENTES | P13-B | concluida | sim | tests/integracao/pacotes.test.js › pastas generos/, premissas/, sistemas/ e estilos/ |
-| REQ-SEC-110 | GERAÇÃO A PARTIR DE INFORMAÇÕES PRÉ-ESTABELECIDAS | P13-C | pendente | não | — |
+| REQ-SEC-110 | GERAÇÃO A PARTIR DE INFORMAÇÕES PRÉ-ESTABELECIDAS | P13-C | concluida | sim | tests/integracao/premissas.test.js › importação de premissa em JSON validada; tests/integracao/premissas.test.js › texto livre interpretado dentro da cobertura |
 | REQ-SEC-111 | MULTIVERSO COMPLETO | P13-D, P16-G | pendente, pendente | não | — |
 | REQ-SEC-112 | CÂNONE E DIVERGÊNCIAS | P13-E | pendente | não | — |
 | REQ-SEC-113 | EXPANSÃO LINGUÍSTICA | KB-B, KB-A | concluida, concluida | sim | tests/integracao/bases.test.js › valência e frames verbais a partir das bases existentes; tests/integracao/bases.test.js › inventário das bases com origem, licença e cobertura |
 | REQ-SEC-114 | RECURSOS EXTERNOS CANDIDATOS | KB-B, KB-C | concluida, concluida | sim | tests/integracao/bases.test.js › valência e frames verbais a partir das bases existentes; tests/integracao/bases.test.js › relações conceituais integradas à recuperação e à desambiguação |
 | REQ-SEC-115 | BIBLIOTECAS NARRATOLÓGICAS PRÓPRIAS | KB-D | concluida | sim | tests/integracao/bases.test.js › bibliotecas de situações, conflitos e dilemas com pré-condições |
-| REQ-SEC-116 | PIPELINE DE CONSTRUÇÃO DE CONHECIMENTO | KB-E | pendente | não | — |
+| REQ-SEC-116 | PIPELINE DE CONSTRUÇÃO DE CONHECIMENTO | KB-E | concluida | sim | tests/integracao/bases.test.js › pipeline importar → validar → deduplicar → indexar → versionar |
 | REQ-SEC-117 | APRENDIZADO ESTATÍSTICO | P14-A, P14-B | pendente, pendente | não | — |
 | REQ-SEC-118 | SEPARAÇÃO DO APRENDIZADO | P14-C | pendente | não | — |
 | REQ-SEC-119 | REFATORAÇÃO DE OBRA.JS | P15-A | pendente | não | — |

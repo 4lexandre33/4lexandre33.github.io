@@ -795,6 +795,7 @@ var MotorNarrativo = (() => {
     criarAplicador: () => criarAplicador,
     criarArcos: () => criarArcos,
     criarAvaliadorDeAcordos: () => criarAvaliadorDeAcordos,
+    criarBanditDeEstrategias: () => criarBanditDeEstrategias,
     criarCacheLRU: () => criarCacheLRU,
     criarCalendario: () => criarCalendario,
     criarCascata: () => criarCascata,
@@ -993,6 +994,7 @@ var MotorNarrativo = (() => {
     novidade: () => novidade,
     opcaoDaFuncao: () => opcaoDaFuncao,
     opcaoDoObjetivo: () => opcaoDoObjetivo,
+    opcoesComBagagem: () => opcoesComBagagem,
     operacaoDe: () => operacaoDe,
     operador: () => operador,
     ordenarPorColocacao: () => ordenarPorColocacao,
@@ -3922,7 +3924,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.35.0";
+  var VERSAO = "5.36.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -23543,7 +23545,8 @@ N11.extincao 0.5: sumir desaparecer
     avaliarCanone: () => avaliarCanone,
     compatibilidade: () => compatibilidade,
     exportarViajante: () => exportarViajante,
-    frasesDeChegada: () => frasesDeChegada
+    frasesDeChegada: () => frasesDeChegada,
+    opcoesComBagagem: () => opcoesComBagagem
   });
 
   // engine/src/dados/atributos.js
@@ -24325,6 +24328,29 @@ N11.extincao 0.5: sumir desaparecer
       n++;
     }
     return { plano, inseridos: n };
+  }
+  function opcoesComBagagem(opcoes = [], v2 = null) {
+    const itens = (v2?.inventario || []).map((x) => typeof x === "string" ? { nome: x, funciona: true } : x);
+    const objetivos = (v2?.objetivos || []).map((o) => String(o.descricao || o.chave || "").toLowerCase());
+    const origem = v2?.origem?.nome || "outro universo";
+    return opcoes.map((o) => {
+      const x = { ...o, bagagem: [] };
+      for (const nome of o.usa || []) {
+        const it = itens.find((i) => i.nome.toLowerCase() === String(nome).toLowerCase());
+        if (it && it.funciona !== false) {
+          x.recursos = 0;
+          x.caminho = true;
+          x.chance = Math.min(1, (o.chance ?? 0.5) + 0.15);
+          x.bagagem.push(`usa ${it.nome}, trazido de ${origem}`);
+        } else if (it) x.bagagem.push(`${it.nome} não funciona aqui`);
+      }
+      if (o.serve && objetivos.some((d2) => d2.includes(String(o.serve).toLowerCase()))) {
+        x.beneficio = Math.min(1, (o.beneficio ?? 0.5) + 0.2);
+        x.identidade = [...o.identidade || [], "o que veio de antes"];
+        x.bagagem.push(`serve ao objetivo trazido: ${o.serve}`);
+      }
+      return x;
+    });
   }
 
   // engine/src/criatividade.js
@@ -25364,6 +25390,34 @@ ${corpo.join("\n\n")}`;
       return { ok: true, texto };
     }
     return exporEstado({ filtrar, stats: st, rejeitadas: [...rej], regras: regras.map(({ re, ...r }) => r), versao: cfg.versao }, { st }, {});
+  }
+  function criarBanditDeEstrategias({ estrategias = [], rnd = Math.random, exploracaoMax = 0.2, prior = {} } = {}) {
+    if (!estrategias.length) throw new Error("bandit sem estratégias");
+    const B = Object.fromEntries(estrategias.map((e) => [e, { a: prior[e]?.a ?? 1, b: prior[e]?.b ?? 1, puxadas: 0 }]));
+    const st = { escolhas: 0, exploracoes: 0, contidas: 0 };
+    const media2 = (x) => x.a / (x.a + x.b);
+    const melhorMedia = () => estrategias.reduce((m, e) => media2(B[e]) > media2(B[m]) ? e : m);
+    function escolher2() {
+      const amostras = estrategias.map((e) => [e, amostraBeta(B[e].a, B[e].b, rnd)]);
+      let [esc2] = amostras.reduce((m, x) => x[1] > m[1] ? x : m);
+      const top = melhorMedia();
+      if (esc2 !== top) {
+        if (st.escolhas > 0 && (st.exploracoes + 1) / (st.escolhas + 1) > exploracaoMax) {
+          esc2 = top;
+          st.contidas++;
+        } else st.exploracoes++;
+      }
+      st.escolhas++;
+      B[esc2].puxadas++;
+      return esc2;
+    }
+    function atualizar(e, sucesso) {
+      if (!B[e]) throw new Error(`estratégia desconhecida: ${e}`);
+      if (sucesso) B[e].a++;
+      else B[e].b++;
+    }
+    const exportar = () => ({ escolhas: st.escolhas, exploracoes: st.exploracoes, contidas: st.contidas, fracaoExploracao: st.escolhas ? +(st.exploracoes / st.escolhas).toFixed(3) : 0, estrategias: Object.fromEntries(estrategias.map((e) => [e, { a: B[e].a, b: B[e].b, media: +media2(B[e]).toFixed(3), puxadas: B[e].puxadas }])) });
+    return exporEstado({ escolher: escolher2, atualizar, exportar, melhorMedia }, { B, st }, {});
   }
 
   // engine/src/limites.js
@@ -28980,7 +29034,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.35.0";
+  var VERSAO_CHECKPOINT = "5.36.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`

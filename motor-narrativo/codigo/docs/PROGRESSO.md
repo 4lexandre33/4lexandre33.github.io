@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-24 · v5.36.0 · Especificação mestra v6, incremento 136 (aprender, dividir o trabalho, usar o que trouxe)
+
+Três peças novas. O motor ganhou um jeito de aprender qual estratégia dá mais certo: ele tenta, conta os acertos e passa a preferir a melhor, sem deixar de experimentar as outras de vez em quando (mas com limite). A avaliação de muitas frases candidatas pode ser dividida entre vários processadores, e o resultado é exatamente o mesmo de quando um só faz tudo. E quem atravessa de um universo para outro agora usa o que trouxe para decidir: com uma lanterna na mochila, ele entra na gruta escura em vez de esperar na praia. Um celular sem eletricidade no mundo novo não serve de nada. As histórias atuais continuam iguais.
+
 ## 2026-12-24 · v5.35.0 · Especificação mestra v6, incremento 135 (técnicas novas, premissas em texto, bases conferidas)
 
 Agora dá para inventar uma técnica nova para um personagem: o nome, quanto custa, quantas vezes por capítulo ele pode usar, de que distância, o que acontece se ele estiver ferido. O motor confere tudo e a técnica passa a existir no universo e na memória do personagem. Também dá para descrever a história em texto livre ("O protagonista quer descobrir quem traiu o colégio. Quero um mistério com magia de sangue."). O motor entende o que sabe usar e devolve uma lista do que não entendeu, em vez de inventar. Por fim, as bases de palavras ganharam uma conferência com uma "impressão digital" de cada arquivo. As histórias atuais continuam iguais.

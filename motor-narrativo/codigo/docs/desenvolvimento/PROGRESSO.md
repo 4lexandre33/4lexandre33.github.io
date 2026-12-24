@@ -2,6 +2,47 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 136 · 2026-12-24 · v5.36.0 · KB-E, P12-C e P13-C fechados; P14-A-01, P15-E-01, P13-D-01
+
+### Blocos fechados
+
+KB-E, P12-C e P13-C tinham as subtarefas concluídas e os testes obrigatórios passando na suíte da v5.35.
+
+### P14-A-01 · bandits e atualização bayesiana de estratégias
+
+- **`aprendizado.criarBanditDeEstrategias({ estrategias, rnd, exploracaoMax, prior })`:**
+  - **Posteriores:** cada estratégia tem uma Beta(a, b), e a escolha é por amostra de Thompson.
+  - **Exploração limitada:** se a escolha não é a de maior média e a fração de explorações já chegou ao limite, fica a de maior média, e esse caso é contado.
+  - **Atualização:** `atualizar(estrategia, sucesso)` soma em a ou em b.
+- **Teste:** `tests/integracao/aprendizado.test.js › bandits e atualização bayesiana de estratégias`. Com taxas reais de 0,2, 0,5 e 0,8 em 2000 rodadas:
+  - a melhor estratégia fica com mais de 80% das últimas 500 escolhas;
+  - a média posterior dela fica perto de 0,8;
+  - a exploração fica dentro do limite (0,2, e também 0,1 e 0,05);
+  - com a mesma semente, o resultado é o mesmo;
+  - o prior desloca o começo;
+  - quando a realidade muda, a evidência nova muda a escolha.
+
+### P15-E-01 · avaliação de candidatos em workers determinística
+
+- **`tools/paralelo.mjs` (novo):** `avaliarEmParalelo(candidatos, { workers })` divide os candidatos em blocos contíguos por índice. Cada bloco é avaliado num worker_thread com a nota de qualidade do motor (`avaliarQualidade`, pura). As notas são juntadas na ordem dos índices, não na ordem de chegada.
+- **Desempate:** maior nota, e no empate o menor índice.
+- **Teste:** `tests/escala/paralelismo.test.js › avaliação de candidatos em workers determinística`. Com 63 frases reais de uma obra, incluindo duplicatas para forçar empates, 1, 2, 3 e 4 workers dão as mesmas notas e o mesmo escolhido.
+
+### P13-D-01 · inventário e objetivos importados influenciam as decisões
+
+- **`multiverso.opcoesComBagagem(opcoes, viajanteAdaptado)`:**
+  - **Item que funciona no destino:** tira a falta de recursos da opção que o usa e sobe a chance.
+  - **Item que não funciona** (o celular nas Ilhas de Sal): não muda nada.
+  - **Objetivo trazido:** pesa na opção que serve a ele.
+  - **Motivos:** cada mudança deixa o motivo em `bagagem`, e o agente decide com os critérios de sempre (`compararOpcoes`).
+- **Teste:** `tests/integracao/multiverso.test.js › inventário e objetivos importados influenciam cenas`. Com um viajante exportado de uma obra real, sem bagagem ele espera a maré na praia. Com a lanterna a óleo trazida do Jujutsu, entra na gruta: o item decidiu.
+
+### Comum
+
+- **Texto:** idêntico (hashes 7e9a7f316c27, 6e65cb8ef11e; piloto cdfc5529).
+- **Limitação:** a obra com viajante ainda usa o inventário só nos gestos e na posse (v4.59), não nas decisões. Ligar `opcoesComBagagem` às decisões da obra muda o texto e pede A/B.
+- **Suíte:** 605 passaram, mais 2 falhas esperadas.
+
 ## Incremento 135 · 2026-12-24 · v5.35.0 · P08-D, P10-B, P11-C e P12-D fechados; P12-C-01, P13-C-02, KB-E-01
 
 ### Blocos fechados

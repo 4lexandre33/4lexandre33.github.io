@@ -134,3 +134,27 @@ export function criarAplicador(cfg, { rnd = Math.random, nomes = [], reparar = f
   }
   return exporEstado({ filtrar, stats: st, rejeitadas: [...rej], regras: regras.map(({ re, ...r }) => r), versao: cfg.versao }, { st }, {});
 }
+
+/**
+ * v5.36 · P14-A-01: bandit de estratégias com atualização bayesiana (Beta-Bernoulli) e Thompson sampling, com exploração
+ * limitada. Cada estratégia (um modo de abrir cena, uma família de frase, um método de plano…) tem uma Beta(a, b), que
+ * começa em (1, 1) ou no prior dado. `escolher()` sorteia de cada posterior e fica com a maior amostra. Se essa
+ * escolha não for a de maior média e a fração de explorações já tiver chegado a `exploracaoMax`, fica com a de maior
+ * média. `atualizar(estrategia, sucesso)` soma 1 em a (sucesso) ou em b (fracasso). O estado é do bandit, não do módulo.
+ */
+export function criarBanditDeEstrategias({ estrategias = [], rnd = Math.random, exploracaoMax = 0.2, prior = {} } = {}) {
+  if (!estrategias.length) throw new Error('bandit sem estratégias');
+  const B = Object.fromEntries(estrategias.map((e) => [e, { a: prior[e]?.a ?? 1, b: prior[e]?.b ?? 1, puxadas: 0 }]));
+  const st = { escolhas: 0, exploracoes: 0, contidas: 0 };
+  const media = (x) => x.a / (x.a + x.b);
+  const melhorMedia = () => estrategias.reduce((m, e) => (media(B[e]) > media(B[m]) ? e : m));
+  function escolher() {
+    const amostras = estrategias.map((e) => [e, amostraBeta(B[e].a, B[e].b, rnd)]);
+    let [esc] = amostras.reduce((m, x) => (x[1] > m[1] ? x : m)); const top = melhorMedia();
+    if (esc !== top) { if (st.escolhas > 0 && (st.exploracoes + 1) / (st.escolhas + 1) > exploracaoMax) { esc = top; st.contidas++; } else st.exploracoes++; }
+    st.escolhas++; B[esc].puxadas++; return esc;
+  }
+  function atualizar(e, sucesso) { if (!B[e]) throw new Error(`estratégia desconhecida: ${e}`); if (sucesso) B[e].a++; else B[e].b++; }
+  const exportar = () => ({ escolhas: st.escolhas, exploracoes: st.exploracoes, contidas: st.contidas, fracaoExploracao: st.escolhas ? +(st.exploracoes / st.escolhas).toFixed(3) : 0, estrategias: Object.fromEntries(estrategias.map((e) => [e, { a: B[e].a, b: B[e].b, media: +media(B[e]).toFixed(3), puxadas: B[e].puxadas }])) });
+  return exporEstado({ escolher, atualizar, exportar, melhorMedia }, { B, st }, {});
+}

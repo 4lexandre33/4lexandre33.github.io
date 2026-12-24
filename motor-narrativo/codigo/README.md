@@ -690,6 +690,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.36 · Aprendizado por bandit, avaliação em paralelo e bagagem do viajante (especificação mestra v6, incremento 136)
+
+- Um bandit bayesiano aprende qual estratégia funciona melhor e passa a usá-la mais, com a exploração limitada.
+- A avaliação de candidatos pode rodar em vários workers, com resultado idêntico ao de um só.
+- O que um viajante traz de outro universo (itens que funcionam, objetivos) muda as decisões no destino: com a lanterna trazida, ele entra na gruta. O texto das obras não mudou.
+
 ## v5.35 · Técnicas novas, premissa em texto livre e versões das bases (especificação mestra v6, incremento 135)
 
 - Uma técnica nova, descrita com custo, limites e regras, entra no universo, no grafo de entidades e na memória do personagem.

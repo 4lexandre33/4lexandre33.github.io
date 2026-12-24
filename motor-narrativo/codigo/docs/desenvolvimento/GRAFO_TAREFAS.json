@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-24T02:11:33.010Z",
+ "gerado": "2026-12-24T03:02:57.014Z",
  "estados": [
   "pendente",
   "pronta",
@@ -4272,8 +4272,14 @@
    "estimativaComplexidade": 4
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/conceitos.test.js › conceito novo integrado à ontologia e à memória",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P12-C",
    "fase": "P12",
    "titulo": "Conceitos novos integrados à ontologia",
@@ -4461,8 +4467,19 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/premissas.test.js › importação de premissa em JSON validada",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/premissas.test.js › texto livre interpretado dentro da cobertura",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P13-C",
    "fase": "P13",
    "titulo": "Importação de premissas",
@@ -4774,8 +4791,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/bases.test.js › pipeline importar → validar → deduplicar → indexar → versionar",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "KB-E",
    "fase": "KB",
    "titulo": "Pipeline de conhecimento",
@@ -16946,8 +16969,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/multiverso.test.js › inventário e objetivos importados influenciam cenas",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P13-D-01",
    "fase": "P13",
    "titulo": "inventário e objetivos importados influenciam cenas",
@@ -17273,8 +17302,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/aprendizado.test.js › bandits e atualização bayesiana de estratégias",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P14-A-01",
    "fase": "P14",
    "titulo": "bandits e atualização bayesiana de estratégias",
@@ -17782,8 +17817,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/escala/paralelismo.test.js › avaliação de candidatos em workers determinística",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P15-E-01",
    "fase": "P15",
    "titulo": "avaliação de candidatos em workers determinística",
