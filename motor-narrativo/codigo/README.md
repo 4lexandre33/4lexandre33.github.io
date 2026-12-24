@@ -690,6 +690,14 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.46 · 100.000 capítulos, corpus linguístico, revisão transacional e diversidade (especificação mestra v6, incremento 146)
+
+- O estado do mundo atravessa 100.000 capítulos em 9 segundos. Com texto, a obra foi até 2.000 capítulos, com amostras completas. Achado: com texto, o custo por capítulo ainda cresce, e isso está registrado para investigar.
+- Novos verificadores de concordância, regência, crase e colocação acertam 24 de 26 casos que não foram usados para ajustá-los.
+- Um parágrafo fora de ordem pode ser reordenado sem quebrar causa e efeito, e um editor rejeita cenas sem conflito ou sem função e pede outro plano.
+- Os acontecimentos só são confirmados depois que o texto revisado passa na validação.
+- A diversidade voltou a ficar acima da v4.7. O texto das obras não mudou.
+
 ## v5.45 · Benchmarks de agência e literário, fidelidade da pós-edição, voz por interlocutor (especificação mestra v6, incremento 145)
 
 - O benchmark de agência mede ações sem motivo, incoerências, acordos sem desfecho e objetivos esquecidos. Hoje dá zero ações sem motivo, um acordo aberto e de 1 a 3 objetivos esquecidos em 12 capítulos.

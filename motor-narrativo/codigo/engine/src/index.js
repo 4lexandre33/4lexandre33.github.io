@@ -857,3 +857,7 @@ export { estadoPorCapitulo, relatorioDeViradas } from './viradas-obra.js'; // P1
 export { benchmarkDeAgencia } from './benchmark-agencia.js'; // P18-J-03
 export { medirParaBenchmark, faixasHumanas, compararComHumanos } from './benchmark-literario.js'; // P16-H-01
 export { verificarFidelidade, alinharRevisao } from './fidelidade.js'; // P18-J-04
+export { verificarConcordancia, verificarRegencia, verificarCrase, verificarColocacao, colocarPronome, VERIFICADORES } from './verificadores.js'; // P16-B-01
+export { centrosDe, coesaoDoParagrafo, reordenarParagrafo, avaliarCenaDramatica, criarEditorDramatico } from './revisao-discursiva.js'; // P11-D-01, P11-D-02
+export { revisarEConfirmar } from './confirmacao.js'; // P11-E-01, P11-E-02
+export { assinaturaDeNivel, JANELAS_NIVEL, repeticaoPorNivel, itensDaObra } from './diversidade-niveis.js'; // P09-G-01

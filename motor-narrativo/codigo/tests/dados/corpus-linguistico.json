@@ -1,0 +1,444 @@
+{
+ "formato": "motor-narrativo/corpus-linguistico@1",
+ "nota": "Casos escritos para o motor; cada um rotulado como certo (erro: false) ou com erro (erro: true). A parte 'desenvolvimento' foi usada para ajustar os verificadores; a parte 'validacao' foi escrita depois e não foi usada para ajustar.",
+ "casos": [
+  {
+   "categoria": "concordancia",
+   "frase": "Os meninos chegaram cedo.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "concordancia",
+   "frase": "Os menino chegaram cedo.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "concordancia",
+   "frase": "As casas velhas caíram.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "concordancia",
+   "frase": "As casas velho caíram.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "concordancia",
+   "frase": "A menina cansada dormiu.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "concordancia",
+   "frase": "A menina cansado dormiu.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "concordancia",
+   "frase": "Os guardas chegou tarde.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "concordancia",
+   "frase": "O guarda chegaram tarde.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "concordancia",
+   "frase": "A gente chegou tarde.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "concordancia",
+   "frase": "A gente chegaram tarde.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "concordancia",
+   "frase": "Eles chegaram juntos.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "concordancia",
+   "frase": "Eles chegou juntos.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "concordancia",
+   "frase": "O ônibus parou.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "concordancia",
+   "frase": "A turma saiu.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "regencia",
+   "frase": "Gojo gostou do filme.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "regencia",
+   "frase": "Gojo gostou o filme.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "regencia",
+   "frase": "Megumi obedeceu ao mestre.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "regencia",
+   "frase": "Megumi obedeceu o mestre.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "regencia",
+   "frase": "Ela confiou no irmão.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "regencia",
+   "frase": "Ela confiou o irmão.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "regencia",
+   "frase": "Toji precisou da espada.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "regencia",
+   "frase": "Toji precisou a espada.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "regencia",
+   "frase": "Shoko encontrou o mapa.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "regencia",
+   "frase": "Eles assistiram ao duelo.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "regencia",
+   "frase": "Eles assistiram o duelo.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "crase",
+   "frase": "Eles foram à escola.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "crase",
+   "frase": "Eles foram a escola.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "crase",
+   "frase": "Ela chegou à vila de manhã.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "crase",
+   "frase": "Ela chegou a vila de manhã.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "crase",
+   "frase": "Ele começou a correr.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "crase",
+   "frase": "Ele começou à correr.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "crase",
+   "frase": "Deu o livro a ela.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "crase",
+   "frase": "Deu o livro à ela.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "crase",
+   "frase": "Foi a pé até o rio.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "crase",
+   "frase": "Foi à pé até o rio.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "crase",
+   "frase": "Voltou a casa cedo.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "crase",
+   "frase": "Obedeceu à ordem do clã.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "colocacao",
+   "frase": "Disse-me a verdade.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "colocacao",
+   "frase": "Me disse a verdade.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "colocacao",
+   "frase": "Ele não me disse nada.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "colocacao",
+   "frase": "Ele não disse-me nada.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "colocacao",
+   "frase": "Ninguém lhe contou o segredo.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "colocacao",
+   "frase": "Ninguém contou-lhe o segredo.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "colocacao",
+   "frase": "Entregou-lhe a carta.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "colocacao",
+   "frase": "Lhe entregou a carta.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "colocacao",
+   "frase": "Já se sabia de tudo.",
+   "erro": false,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "colocacao",
+   "frase": "Já sabia-se de tudo.",
+   "erro": true,
+   "parte": "desenvolvimento"
+  },
+  {
+   "categoria": "concordancia",
+   "frase": "As lanternas apagadas balançavam.",
+   "erro": false,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "concordancia",
+   "frase": "As lanterna apagadas balançavam.",
+   "erro": true,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "concordancia",
+   "frase": "O velho mestre sorriu.",
+   "erro": false,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "concordancia",
+   "frase": "Os velho mestres sorriram.",
+   "erro": true,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "concordancia",
+   "frase": "As irmãs chegaram juntas.",
+   "erro": false,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "concordancia",
+   "frase": "As irmãs chegou juntas.",
+   "erro": true,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "concordancia",
+   "frase": "Uma sombra escura passou.",
+   "erro": false,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "concordancia",
+   "frase": "Uma sombra escuro passou.",
+   "erro": true,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "regencia",
+   "frase": "Yaga desconfiou do aluno.",
+   "erro": false,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "regencia",
+   "frase": "Yaga desconfiou o aluno.",
+   "erro": true,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "regencia",
+   "frase": "Geto insistiu na proposta.",
+   "erro": false,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "regencia",
+   "frase": "Geto insistiu a proposta.",
+   "erro": true,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "regencia",
+   "frase": "Ele pensou no irmão.",
+   "erro": false,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "regencia",
+   "frase": "Ele pensou o irmão.",
+   "erro": true,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "crase",
+   "frase": "Chegaram à cidade baixa.",
+   "erro": false,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "crase",
+   "frase": "Chegaram a cidade baixa.",
+   "erro": true,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "crase",
+   "frase": "Voltou à praça.",
+   "erro": false,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "crase",
+   "frase": "Começaram à discutir.",
+   "erro": true,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "crase",
+   "frase": "Entregou a carta a ele.",
+   "erro": false,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "crase",
+   "frase": "Entregou a carta à ele.",
+   "erro": true,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "colocacao",
+   "frase": "Contou-me tudo.",
+   "erro": false,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "colocacao",
+   "frase": "Te contei tudo.",
+   "erro": true,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "colocacao",
+   "frase": "Nunca se viu nada igual.",
+   "erro": false,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "colocacao",
+   "frase": "Nunca viu-se nada igual.",
+   "erro": true,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "colocacao",
+   "frase": "Quem lhe disse isso?",
+   "erro": false,
+   "parte": "validacao"
+  },
+  {
+   "categoria": "colocacao",
+   "frase": "Quem disse-lhe isso?",
+   "erro": true,
+   "parte": "validacao"
+  }
+ ]
+}

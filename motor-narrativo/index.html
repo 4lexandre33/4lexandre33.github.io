@@ -548,6 +548,7 @@ var MotorNarrativo = (() => {
     GESTOS_POR_EMOCAO: () => GESTOS_POR_EMOCAO,
     GRAUS: () => GRAUS,
     IDEOLOGIA_DO_TIPO: () => IDEOLOGIA_DO_TIPO,
+    JANELAS_NIVEL: () => JANELAS_NIVEL,
     LEITURA_POR_CATEGORIA: () => LEITURA_POR_CATEGORIA,
     LIMIAR_VETO: () => LIMIAR_VETO,
     LIMITES_PADRAO: () => LIMITES_PADRAO,
@@ -676,6 +677,7 @@ var MotorNarrativo = (() => {
     UNIVERSO_PADRAO: () => UNIVERSO_PADRAO,
     VALIDACAO_CALIBRACAO: () => VALIDACAO_CALIBRACAO,
     VALIDACAO_HUMANA: () => VALIDACAO_HUMANA,
+    VERIFICADORES: () => VERIFICADORES,
     VERSAO: () => VERSAO,
     VERSAO_CALIBRACAO: () => VERSAO_CALIBRACAO,
     VERSAO_CHECKPOINT: () => VERSAO_CHECKPOINT,
@@ -742,9 +744,11 @@ var MotorNarrativo = (() => {
     artigo: () => artigo2,
     artigoPB: () => artigo,
     assinatura: () => assinatura,
+    assinaturaDeNivel: () => assinaturaDeNivel,
     auc: () => auc,
     avaliarAcordo: () => avaliarAcordo,
     avaliarCanone: () => avaliarCanone,
+    avaliarCenaDramatica: () => avaliarCenaDramatica,
     avaliarOCC: () => avaliarOCC,
     avaliarOpcao: () => avaliarOpcao,
     avaliarPar: () => avaliarPar,
@@ -774,6 +778,7 @@ var MotorNarrativo = (() => {
     casar: () => casar,
     catalogoDeCombinacoes: () => catalogoDeCombinacoes,
     cbDe: () => cbDe,
+    centrosDe: () => centrosDe,
     chanceDeSucesso: () => chanceDeSucesso,
     checarAcordo: () => checarAcordo,
     classeDe: () => classeDe,
@@ -782,7 +787,9 @@ var MotorNarrativo = (() => {
     coberturaConceitual: () => coberturaConceitual,
     coberturaDeEventos: () => cobertura,
     codificar: () => codificar,
+    coesaoDoParagrafo: () => coesaoDoParagrafo,
     colocacao: () => colocacao,
+    colocarPronome: () => colocarPronome,
     combinacoesCarregadas: () => combinacoesCarregadas,
     combinacoesDe: () => combinacoesDe,
     compararComHumanos: () => compararComHumanos,
@@ -837,6 +844,7 @@ var MotorNarrativo = (() => {
     criarDiretor: () => criarDiretor,
     criarDiscurso: () => criarDiscurso,
     criarDiversidade: () => criarDiversidade,
+    criarEditorDramatico: () => criarEditorDramatico,
     criarEmocional: () => criarEmocional,
     criarEnredo: () => criarEnredo,
     criarExecutorDeMetas: () => criarExecutorDeMetas,
@@ -996,6 +1004,7 @@ var MotorNarrativo = (() => {
     intensidadeBase: () => intensidadeBase,
     interpretarPremissaLivre: () => interpretarPremissaLivre,
     investimentoDoLeitor: () => investimentoDoLeitor,
+    itensDaObra: () => itensDaObra,
     juntar: () => juntar,
     juntarTitulos: () => juntarTitulos,
     leitorDoCapitulo: () => leitorDoCapitulo,
@@ -1122,7 +1131,9 @@ var MotorNarrativo = (() => {
     relacoesDe: () => relacoesDe,
     relatorioDeViradas: () => relatorioDeViradas,
     removerFrase: () => removerFrase,
+    reordenarParagrafo: () => reordenarParagrafo,
     repararConversa: () => reparar,
+    repeticaoPorNivel: () => repeticaoPorNivel,
     repeticaoSemantica: () => repeticaoSemantica,
     resolver: () => resolver,
     resolverClimax: () => resolverClimax,
@@ -1138,6 +1149,7 @@ var MotorNarrativo = (() => {
     resumoDosCatalogos: () => resumoDosCatalogos,
     retomarObra: () => retomarObra,
     revisarCapitulo: () => revisarCapitulo,
+    revisarEConfirmar: () => revisarEConfirmar,
     rotaEntreLugares: () => rota,
     salvarObra: () => salvarObra,
     salvarObraPaginada: () => salvarObraPaginada,
@@ -1213,10 +1225,14 @@ var MotorNarrativo = (() => {
     verboDoMundo: () => verboDoMundo,
     verbosComValencia: () => verbosComValencia,
     verificarCheckpoint: () => verificarCheckpoint,
+    verificarColocacao: () => verificarColocacao,
     verificarComportamentos: () => verificarComportamentos,
+    verificarConcordancia: () => verificarConcordancia,
+    verificarCrase: () => verificarCrase,
     verificarFidelidade: () => verificarFidelidade,
     verificarMolde: () => verificarMolde,
     verificarPragmatica: () => verificarPragmatica,
+    verificarRegencia: () => verificarRegencia,
     vetorDeSentido: () => vetorDeSentido,
     viajarEmSequencia: () => viajarEmSequencia,
     violacoesDe: () => violacoesDe,
@@ -2194,7 +2210,7 @@ var MotorNarrativo = (() => {
     luz: {
       pai: "coisa",
       comportamentos: { iluminar: { verbos: ["brilhava", "iluminava"] }, piscar: { verbos: ["piscou"] } },
-      bloqueios: [{ quando: (e, W) => !acesa(e, W), bloqueia: ["iluminar", "piscar", "tremer a chama"], porque: "apagada" }, { quando: (e) => e.attr.integridade < 30, bloqueia: ["iluminar", "piscar", "tremer a chama"], porque: "quebrada" }]
+      bloqueios: [{ quando: (e, W2) => !acesa(e, W2), bloqueia: ["iluminar", "piscar", "tremer a chama"], porque: "apagada" }, { quando: (e) => e.attr.integridade < 30, bloqueia: ["iluminar", "piscar", "tremer a chama"], porque: "quebrada" }]
     },
     // polimorfismo: a chama treme, gasta cera, se apaga com vento e com chuva; a luz elétrica zumbe e só falha
     "luz.chama": {
@@ -2234,11 +2250,11 @@ var MotorNarrativo = (() => {
       pai: "vivo",
       atributos: { fome: { ini: 20, min: 0, max: 100 } },
       comportamentos: { ler: { verbos: ["leu"] }, mover: { verbos: ["andou", "foi"] }, correr: { verbos: ["correu"], custo: { energia: 8 } }, saltar: { verbos: ["pulou", "saltou"], custo: { energia: 6 } }, escalar: { verbos: ["subiu", "escalou"], custo: { energia: 6 } }, lutar: { verbos: ["lutou"], custo: { energia: 15 } }, falar: { verbos: ["disse"] }, pensar: { verbos: ["pensou"] }, sentir: { verbos: ["sentiu"] }, "emitir som": { verbos: ["suspirou"] }, pegar: { verbos: ["pegou"] } },
-      bloqueios: [{ quando: (e, W) => W?.escuro?.(), bloqueia: ["perceber", "ler"], porque: "escuro" }, { quando: (e) => e.estado.ferido, bloqueia: ["correr", "saltar", "escalar"], porque: "ferido" }, { quando: (e) => e.attr.energia < 15, bloqueia: ["correr", "saltar", "escalar", "lutar"], porque: "sem energia" }]
+      bloqueios: [{ quando: (e, W2) => W2?.escuro?.(), bloqueia: ["perceber", "ler"], porque: "escuro" }, { quando: (e) => e.estado.ferido, bloqueia: ["correr", "saltar", "escalar"], porque: "ferido" }, { quando: (e) => e.attr.energia < 15, bloqueia: ["correr", "saltar", "escalar", "lutar"], porque: "sem energia" }]
     },
     // ── animados não-vivos e criaturas (para outros gêneros; nenhum é usado pelo piloto, todos são testados)
     "nao-vivo": { pai: "animado", comportamentos: { mover: { verbos: ["se moveu"] } } },
-    fantasma: { pai: "nao-vivo", comportamentos: { mover: { verbos: ["flutuou", "atravessou a parede"] }, "atravessar paredes": { verbos: ["atravessou a parede"] }, falar: { verbos: ["sussurrou"] } }, remove: ["pegar"], bloqueios: [{ quando: (e, W) => W?.sit?.hora === "manha", bloqueia: ["mover", "falar"], porque: "some com a luz do dia" }] },
+    fantasma: { pai: "nao-vivo", comportamentos: { mover: { verbos: ["flutuou", "atravessou a parede"] }, "atravessar paredes": { verbos: ["atravessou a parede"] }, falar: { verbos: ["sussurrou"] } }, remove: ["pegar"], bloqueios: [{ quando: (e, W2) => W2?.sit?.hora === "manha", bloqueia: ["mover", "falar"], porque: "some com a luz do dia" }] },
     robo: {
       pai: "nao-vivo",
       atributos: { bateria: { ini: 100, min: 0, max: 100 } },
@@ -2308,8 +2324,8 @@ var MotorNarrativo = (() => {
     if (c2.has("pass")) return "passagem";
     return "coisa";
   }
-  function acesa(e, W) {
-    return e?.estado?.aceso ?? (W?.sit ? W.sit.hora === "noite" : true);
+  function acesa(e, W2) {
+    return e?.estado?.aceso ?? (W2?.sit ? W2.sit.hora === "noite" : true);
   }
   function animar(e, classe) {
     if (e.R) return e;
@@ -2337,15 +2353,15 @@ var MotorNarrativo = (() => {
     }
     return { antes, depois };
   }
-  function pode(e, comportamento, W) {
+  function pode(e, comportamento, W2) {
     if (!e?.R) return { pode: true };
     if (!(comportamento in e.R.comportamentos) && comportamento !== "acender") {
-      const x = acharExcecao(e, comportamento, `${e.classe} não faz isso`, false, W);
+      const x = acharExcecao(e, comportamento, `${e.classe} não faz isso`, false, W2);
       return x ? { pode: true, excecao: x } : { pode: false, porque: `${e.classe} não faz isso` };
     }
     for (const b of e.R.bloqueios) {
-      if (!(b.bloqueia.includes("*") || b.bloqueia.includes(comportamento)) || !b.quando(e, W)) continue;
-      const x = acharExcecao(e, comportamento, b.porque, !!b.estrita, W);
+      if (!(b.bloqueia.includes("*") || b.bloqueia.includes(comportamento)) || !b.quando(e, W2)) continue;
+      const x = acharExcecao(e, comportamento, b.porque, !!b.estrita, W2);
       if (x) return { pode: true, excecao: x };
       return { pode: false, porque: b.porque, estrita: !!b.estrita };
     }
@@ -2355,23 +2371,23 @@ var MotorNarrativo = (() => {
   function cabe(x, comportamento, porque) {
     return (x.permite || []).some((c2) => c2 === "*" || c2 === comportamento) && (!x.contra || x.contra.includes("*") || x.contra.includes(porque));
   }
-  function acharExcecao(e, comportamento, porque, estrita, W) {
+  function acharExcecao(e, comportamento, porque, estrita, W2) {
     const cands = [];
     for (const x of e.excecoes || []) if (cabe(x, comportamento, porque)) cands.push({ ...x, fonte: "indivíduo" });
     for (const x of e.condicoes || []) if ((x.usos ?? 1) > 0 && cabe(x, comportamento, porque)) cands.push({ ...x, fonte: x.narrativa ? "narrativa" : "condição", ref: x });
-    for (const x of W?.excecoesUniverso || []) if ((!x.classe || e.R.linhagem.includes(x.classe)) && cabe(x, comportamento, porque)) cands.push({ ...x, fonte: "universo" });
-    const ok = cands.filter((x) => !estrita || x.estrita).filter((x) => !(x.fonte === "condição" || x.fonte === "narrativa") || !W?.orcamento || W.orcamento.usados < W.orcamento.limite);
+    for (const x of W2?.excecoesUniverso || []) if ((!x.classe || e.R.linhagem.includes(x.classe)) && cabe(x, comportamento, porque)) cands.push({ ...x, fonte: "universo" });
+    const ok = cands.filter((x) => !estrita || x.estrita).filter((x) => !(x.fonte === "condição" || x.fonte === "narrativa") || !W2?.orcamento || W2.orcamento.usados < W2.orcamento.limite);
     if (!ok.length) return null;
     ok.sort((a, b) => (PRECEDENCIA[b.fonte] || 3) - (PRECEDENCIA[a.fonte] || 3));
     return { ...ok[0], regra: porque, comportamento };
   }
-  function usarExcecao(e, x, W, { cap: cap7 = 0, quem = null } = {}) {
+  function usarExcecao(e, x, W2, { cap: cap7 = 0, quem = null } = {}) {
     if (!x) return null;
     for (const [k, v2] of Object.entries(x.custo || {})) afetar(e, k, v2, "custo da exceção: " + x.porque, cap7);
     if (x.ref && x.ref.usos != null) x.ref.usos--;
-    if (W?.orcamento && (x.fonte === "condição" || x.fonte === "narrativa")) W.orcamento.usados++;
+    if (W2?.orcamento && (x.fonte === "condição" || x.fonte === "narrativa")) W2.orcamento.usados++;
     const reg = { cap: cap7, quem, comportamento: x.comportamento, regra: x.regra, fonte: x.fonte, porque: x.porque, custo: x.custo || null, primeira: !x.plantada };
-    if (W?.excecoesUsadas) W.excecoesUsadas.push(reg);
+    if (W2?.excecoesUsadas) W2.excecoesUsadas.push(reg);
     return reg;
   }
   function excecaoNarrativa(e, comportamento, porque, custo = null) {
@@ -3104,8 +3120,8 @@ pousar|pardal libélula corvo vespa
       POSSE2.donos = donos;
       POSSE2.quem = quem;
     };
-    const definirMundo = (W) => {
-      MUNDO.W = W;
+    const definirMundo = (W2) => {
+      MUNDO.W = W2;
     };
     const um = (l, k) => escolher2(l, k);
     const chance = (p) => rnd() < p;
@@ -3251,8 +3267,8 @@ pousar|pardal libélula corvo vespa
     }
     function luz(amb) {
       const l = um(LUZES, "luz");
-      const W = MUNDO.W, dia = W && W.sit.hora !== "noite";
-      const fontes = nomesDe(amb, dia ? ["ilum", "luz", "agua", "fixo"] : ["ilum", "luz", "agua"]).filter((f2) => !(W && f2.cl.includes("luz") && !W.acesa(W.espiar(f2) || {})));
+      const W2 = MUNDO.W, dia = W2 && W2.sit.hora !== "noite";
+      const fontes = nomesDe(amb, dia ? ["ilum", "luz", "agua", "fixo"] : ["ilum", "luz", "agua"]).filter((f2) => !(W2 && f2.cl.includes("luz") && !W2.acesa(W2.espiar(f2) || {})));
       const f = fontes.length ? um(fontes, "luzf" + l.s) : null;
       if (!f) return null;
       const fi = I(f, false);
@@ -3998,7 +4014,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.45.0";
+  var VERSAO = "5.46.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -4991,7 +5007,7 @@ pousar|pardal libélula corvo vespa
     "verb.emotion": "mente.sentimento"
   };
   function carregarLexico(texto) {
-    const lex = /* @__PURE__ */ new Map();
+    const lex2 = /* @__PURE__ */ new Map();
     let classe = "N";
     let prev = "";
     const porClasse = {};
@@ -5052,14 +5068,14 @@ pousar|pardal libélula corvo vespa
       }
       const chave4 = classe === "P" ? w : w.toLowerCase();
       const ent = { c: classe, s, i: inf || void 0, f: fl || void 0, m: mu || void 0, g: gen || void 0, n: n3 || void 0, nf: n3f || void 0 };
-      const ja = lex.get(chave4);
-      if (!ja || classe === "V") lex.set(chave4, ent);
+      const ja = lex2.get(chave4);
+      if (!ja || classe === "V") lex2.set(chave4, ent);
       else if (fl && ja.f !== fl) ja.f = (ja.f || "") + fl;
       if (mu) comMundo++;
       porClasse[classe] = (porClasse[classe] || 0) + 1;
     }
-    LEX = lex;
-    STATS = { verbetes: lex.size, porClasse, comSentido, sentidoPorDerivacao: inferidos, comLugarNoMundo: comMundo, formasGeradas, formasTotal: formasTotal || formasGeradas, comSubSubtipo: comN3, comGenero: [...lex.values()].filter((e) => e.g).length };
+    LEX = lex2;
+    STATS = { verbetes: lex2.size, porClasse, comSentido, sentidoPorDerivacao: inferidos, comLugarNoMundo: comMundo, formasGeradas, formasTotal: formasTotal || formasGeradas, comSubSubtipo: comN3, comGenero: [...lex2.values()].filter((e) => e.g).length };
     POR_N3 = null;
     CACHE.clear();
     return STATS;
@@ -6928,8 +6944,8 @@ pousar|pardal libélula corvo vespa
         }
         if (DET.has(ant) && I.pessoas.has(w) && !(toks[k + 1] && /^[A-ZÀ-Ý]/.test(toks[k + 1].t) && nomeados.has(toks[k + 1].w))) {
           const fem = /^(a|as|uma|aquela|aquelas|esta|essa|essas|da|na|à|pela|das|nas)$/.test(ant);
-          const ehPlural = /s$/.test(w) && w !== "deus";
-          if (ehPlural || I.coletivos.has(w)) add3(k, 1, "personagem", "coletivo", `${fem ? "as" : "os"} ${w}`);
+          const ehPlural2 = /s$/.test(w) && w !== "deus";
+          if (ehPlural2 || I.coletivos.has(w)) add3(k, 1, "personagem", "coletivo", `${fem ? "as" : "os"} ${w}`);
           else add3(k, 1, "personagem", "sem_nome", `${fem ? "a" : "o"} ${w}`);
           continue;
         }
@@ -10673,11 +10689,11 @@ N11.extincao 0.5: sumir desaparecer
         if (k === 0 && !toks[1]) continue;
         const depois = toks[j + 1]?.t || "";
         const lugar = /^(em|no|na|para|de|até)$/i.test(ant) && !/(ou|eu|iu|ava|ia)$/.test(depois);
-        const lex = lexicoCarregado() ? analisarPalavra(tk.t) : null;
-        if (lex && lex.classe && !/nome|próprio|substantivo/.test(lex.classe) && k === 0) continue;
+        const lex2 = lexicoCarregado() ? analisarPalavra(tk.t) : null;
+        if (lex2 && lex2.classe && !/nome|próprio|substantivo/.test(lex2.classe) && k === 0) continue;
         const cab = tipoLexical(tk.t.toLowerCase());
         const comArt = /^(o|a|os|as|um|uma|do|da|no|na|ao|à|pelo|pela)$/.test(ant);
-        const o = lugar || /^lugar/.test(lex?.mundo || "") ? "O.E4" : comArt && cab ? cab.o : "O.E1";
+        const o = lugar || /^lugar/.test(lex2?.mundo || "") ? "O.E4" : comArt && cab ? cab.o : "O.E1";
         out.push({ nome, categoria: o === "O.E1" ? "personagem" : "lugar", subtipo: "novo", o, id: "N:" + nome, ini, fim: f.inicio + toks[j].fim });
         k = j;
         continue;
@@ -13702,8 +13718,8 @@ N11.extincao 0.5: sumir desaparecer
     return h.toString(16).padStart(8, "0");
   };
   function restaurarNucleo(ck, opcoes = {}) {
-    const { hash, ...corpo } = ck;
-    if (hashEstado(JSON.stringify(corpo)) !== hash) throw new Error("checkpoint do núcleo corrompido (hash não confere)");
+    const { hash: hash2, ...corpo } = ck;
+    if (hashEstado(JSON.stringify(corpo)) !== hash2) throw new Error("checkpoint do núcleo corrompido (hash não confere)");
     if (corpo.versaoSchema !== 1) throw new Error(`versão de checkpoint não suportada: ${corpo.versaoSchema}`);
     const c2 = structuredClone(corpo);
     return criarNucleo({ universo: c2.universo, personagens: {}, excecoes: c2.excecoes, ...opcoes, _restaurar: c2 });
@@ -15374,9 +15390,9 @@ N11.extincao 0.5: sumir desaparecer
       tipo: "descoberta",
       papel: "coisa.recipiente",
       pre: (s, o) => !o.estado?.revistado,
-      efeito: (s, o, W) => {
+      efeito: (s, o, W2) => {
         o.estado.revistado = true;
-        W.plantar(o, "guardava uma pista");
+        W2.plantar(o, "guardava uma pista");
       },
       libera: ["investigar-origem"],
       textos: [{ t: "Dentro {de:O}, alguém tinha deixado um bilhete dobrado em quatro, com uma letra que ele não conhecia.", pista: "o bilhete dobrado em quatro" }, { t: "No fundo {de:O} havia uma marca recente, como se alguém tivesse mexido ali pouco antes.", pista: "a marca recente no fundo {de:O}" }]
@@ -15386,7 +15402,7 @@ N11.extincao 0.5: sumir desaparecer
       tipo: "investigação",
       papel: null,
       pre: (s) => s.pistas.length > 0,
-      efeito: (s, o, W) => W.resolverPista(),
+      efeito: (s, o, W2) => W2.resolverPista(),
       libera: [],
       textos: ["Ele voltou {a:pista} e comparou com o que já sabia; as peças ainda não fechavam, mas agora havia uma direção.", "{Pista} não saía da cabeça; perguntou a quem podia e ouviu uma resposta torta, mas útil."]
     },
@@ -15439,9 +15455,9 @@ N11.extincao 0.5: sumir desaparecer
       tipo: "clima",
       papel: null,
       pre: (s) => s.clima !== "chuva" && s.aberto,
-      efeito: (s, o, W) => {
+      efeito: (s, o, W2) => {
         s.clima = "chuva";
-        W.molharTudo();
+        W2.molharTudo();
       },
       libera: ["abrigo"],
       textos: ["As primeiras gotas caíram grossas, e logo a chuva tomou conta de tudo.", "O céu fechou de repente; começou a chover sem cerimônia."]
@@ -15493,7 +15509,7 @@ N11.extincao 0.5: sumir desaparecer
       tipo: "social",
       papel: null,
       pre: (s) => s.ausentes.length > 0,
-      efeito: (s, o, W) => W.chegar(),
+      efeito: (s, o, W2) => W2.chegar(),
       libera: ["conversa-chegada"],
       textos: ["Passos no corredor: {P} apareceu sem avisar.", "{P} chegou bem nessa hora, como quem não queria nada."]
     },
@@ -15545,7 +15561,7 @@ N11.extincao 0.5: sumir desaparecer
       tipo: "pagamento",
       papel: "coisa",
       pre: (s, o) => o.plantado && !o.colhido && s.cap - o.plantado.cap >= 2 && !o.estado.sumiu,
-      efeito: (s, o, W) => W.colher(o),
+      efeito: (s, o, W2) => W2.colher(o),
       libera: [],
       textos: ["{O}, o mesmo de antes, finalmente fez sentido: era exatamente o que faltava para o próximo passo.", "Ele voltou {a:O}; não estava ali por acaso, e agora sabia por quê.", "Foi {O} que resolveu a dúvida que vinha arrastando havia dias."]
     }
@@ -16059,7 +16075,7 @@ N11.extincao 0.5: sumir desaparecer
     }
     let chegando = null;
     const DECISAO = { ativo: false, objetos: null };
-    const W = {
+    const W3 = {
       pistaNova: (p) => sit.pistas.push({ p, cap: sit.cap }),
       resolverPista: () => sit.pistas.shift(),
       chegar: () => {
@@ -16139,8 +16155,8 @@ N11.extincao 0.5: sumir desaparecer
       const ch = chegando;
       return { texto: t3, evento: e.id, objeto: o?.s, quem: ch, commit: () => {
         chegando = ch;
-        e.efeito(sit, o, W);
-        if (pistaTxt) W.pistaNova(pistaTxt);
+        e.efeito(sit, o, W3);
+        if (pistaTxt) W3.pistaNova(pistaTxt);
         for (const l of e.libera) {
           liberados.add(l);
           pendentesCadeia.add(l);
@@ -16253,7 +16269,7 @@ N11.extincao 0.5: sumir desaparecer
         orcamentoExcecoes: { limite: W2.orcamento.limite }
       };
     }
-    return exporEstado({ usoDecidido: (o) => W.usoDecidido(o), definirDecisao: (ativo, objetos = null) => {
+    return exporEstado({ usoDecidido: (o) => W3.usoDecidido(o), definirDecisao: (ativo, objetos = null) => {
       DECISAO.ativo = !!ativo;
       DECISAO.objetos = objetos ? new Set(objetos) : null;
     }, compactar, esfriar, efeitoVerboPlanejado, efeitoVerboValidado, definirAoEfeito: (fn) => {
@@ -16262,7 +16278,7 @@ N11.extincao 0.5: sumir desaparecer
       estadoNucleo = ler;
       aoEstado = escrever2;
       conhecida = conhece;
-    }, registrarDesfazer, confirmarCandidato, desfazerCandidato, marcoCandidato, voltarAoMarcoCandidato, W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa: acesa2, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor: expor2, onde: onde2, exportar, situacao, contagem, avancarHora }, { lugares, sit, linha, LINF, liberados, memorias, memoriasFora, MQ, leitorSabe, contagem, JRN, pessoas, vistosBloq, W2, W, recentes, pendentesCadeia, plantados, liberadoPor, acasoPorCap }, { chegando: [() => chegando, (x) => {
+    }, registrarDesfazer, confirmarCandidato, desfazerCandidato, marcoCandidato, voltarAoMarcoCandidato, W2, pessoa, condicao, registrarExcecao, ambientePode, pessoaPode, acesa: acesa2, exp: null, espiar: (n) => L0()?.inv.get(n.s) || null, sabe: (k) => leitorSabe.has(k), sit, lugares, entrar, aceitaNome, inst, permite, aplicar, possiveis, efeitoVerbo, disponiveis, acontecer, relogio, lembrar, lembrancaPara, ficha, expor: expor2, onde: onde2, exportar, situacao, contagem, avancarHora }, { lugares, sit, linha, LINF, liberados, memorias, memoriasFora, MQ, leitorSabe, contagem, JRN, pessoas, vistosBloq, W2, W: W3, recentes, pendentesCadeia, plantados, liberadoPor, acasoPorCap }, { chegando: [() => chegando, (x) => {
       chegando = x;
     }], memSeq: [() => memSeq, (x) => {
       memSeq = x;
@@ -28533,7 +28549,7 @@ ${corpo.join("\n\n")}`;
   var RES = { nao: 0.7, naoEPior: 1.2, simMas: 0.4, sim: 0.15 };
   function medirTrecho({ frases = [], eventos = [], palavras: palavras5 = 0 }, ctx = {}) {
     const F = frases.filter((f) => f.tipo !== "quebra");
-    const W = Math.max(0.25, (palavras5 || F.reduce((a, f) => a + (f.texto ? f.texto.split(/\s+/).length : 0), 0)) / 1e3);
+    const W2 = Math.max(0.25, (palavras5 || F.reduce((a, f) => a + (f.texto ? f.texto.split(/\s+/).length : 0), 0)) / 1e3);
     const narrados = /* @__PURE__ */ new Set();
     for (const f of F) {
       for (const id of f.ev || []) narrados.add(id);
@@ -28567,10 +28583,10 @@ ${corpo.join("\n\n")}`;
       });
       v2.surpresa = INF ? ctx.cenaInfo != null ? +(1 - Math.exp(-ctx.cenaInfo / 2.5)).toFixed(3) : INF.surpresa : sat((arcos.reversoes || 0) + sum(de("desmentir"), fund) + 1.5 * (ctx.revelados || 0) + sum(contra, (e) => 0.6 * fund(e) * w(e)), 1.5);
     }
-    v2.emocao = sat((sum(emo, (f) => Math.abs(f.valencia)) + sum([...fer, ...cur], (e) => 0.5 * w(e)) + sum(rel2, (e) => 0.2 * Math.abs(e.papeis?.delta ?? 0) * w(e))) / W, 3);
+    v2.emocao = sat((sum(emo, (f) => Math.abs(f.valencia)) + sum([...fer, ...cur], (e) => 0.5 * w(e)) + sum(rel2, (e) => 0.2 * Math.abs(e.papeis?.delta ?? 0) * w(e))) / W2, 3);
     v2.conflitoInterno = sat(sum(de("escolher").filter((e) => e.papeis?.descartada), (e) => 0.4 * w(e)) + ops(/^N4\.dilema/).length + 0.5 * F.filter((f) => f.modo === "regulada").length, 2);
-    v2.acao = sat(sum(E2.filter((e) => FISICOS.has(e.tipo)), w) / W, 9);
-    v2.exposicao = sat((F.filter((f) => /^N1\./.test(f.op || "")).length + 0.5 * de("saber").filter((e) => e.observavel !== "oculto").length) / W, 1.5);
+    v2.acao = sat(sum(E2.filter((e) => FISICOS.has(e.tipo)), w) / W2, 9);
+    v2.exposicao = sat((F.filter((f) => /^N1\./.test(f.op || "")).length + 0.5 * de("saber").filter((e) => e.observavel !== "oculto").length) / W2, 1.5);
     v2.descoberta = sat(sum(de("saber"), w) * 0.5 + ops(/^N5\.(descoberta|pista)/).length * 0.5, 2);
     v2.revelacao = sat(de("desmentir").length + 1.5 * (ctx.revelados || 0) + 0.7 * F.filter((f) => /^N5\.(desmistificacao|segredo)/.test(f.op || "")).length, 1);
     {
@@ -28597,7 +28613,7 @@ ${corpo.join("\n\n")}`;
       v2.__assinatura = [...sig];
     }
     v2.complexidade = sat(new Set(E2.filter((e) => narrados.has(e.id)).map((e) => e.agente).filter(Boolean)).size + 0.5 * (arcos.ativos || 0) + 0.2 * (q.abertasTotal || 0), 8);
-    v2.densidade = sat(E2.filter((e) => narrados.has(e.id) && (e.efeitos && e.efeitos.length || ["resolver_cena", "escolher", "aposta"].includes(e.tipo))).length / W, 12);
+    v2.densidade = sat(E2.filter((e) => narrados.has(e.id) && (e.efeitos && e.efeitos.length || ["resolver_cena", "escolher", "aposta"].includes(e.tipo))).length / W2, 12);
     {
       const ant = ctx.intensosAnteriores || [];
       const agora = Math.max(v2.tensao, v2.acao, v2.emocao) > 0.8 ? 1 : 0;
@@ -29289,7 +29305,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.45.0";
+  var VERSAO_CHECKPOINT = "5.46.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -35957,7 +35973,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       const eps = (memoria?.episodios || []).filter((e) => e && e.dono === dono2 && e.pendente);
       return { promessas: p.promessas, prazos: p.prazos, segredos: p.segredos, episodiosPendentes: eps.map((e) => ({ idx: e.idx, cap: e.cap, oque: e.oque ?? null, evento: e.evento ?? null })), compromissos: memoria?.intencoesAbertas ? memoria.intencoesAbertas(dono2).map((x) => ({ id: x.id, oque: x.oque, prazo: x.prazo })) : [] };
     }
-    function buscar(dono2, consulta = {}, { limite = 5, pesos: W = pesos, canais = ["lexico", "expansao", "estrutura", "causal"], passos = 3, profundidade = 2, orcamento = 40 } = {}) {
+    function buscar(dono2, consulta = {}, { limite = 5, pesos: W2 = pesos, canais = ["lexico", "expansao", "estrutura", "causal"], passos = 3, profundidade = 2, orcamento = 40 } = {}) {
       const por = { lexico: /* @__PURE__ */ new Map(), expansao: /* @__PURE__ */ new Map(), estrutura: /* @__PURE__ */ new Map(), causal: /* @__PURE__ */ new Map() };
       const info = /* @__PURE__ */ new Map();
       const pos = (canal, k, nota, extra) => {
@@ -35993,7 +36009,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       for (const [canal, m] of Object.entries(por)) {
         const mx = Math.max(1e-9, ...m.values());
         for (const [k, v2] of m) {
-          total.set(k, (total.get(k) || 0) + (W[canal] ?? 0) * (v2 / mx));
+          total.set(k, (total.get(k) || 0) + (W2[canal] ?? 0) * (v2 / mx));
           (canaisDe.get(k) || canaisDe.set(k, {}).get(k))[canal] = +(v2 / mx).toFixed(3);
         }
       }
@@ -38895,6 +38911,287 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     return { divergencias: out, frasesOriginal: anotacoes.length, frasesRevisao: rev.filter((x) => x !== void 0).length, fiel: out.length === 0, porTipo: out.reduce((m, d2) => (m[d2.tipo] = (m[d2.tipo] || 0) + 1, m), {}) };
   }
 
+  // engine/src/verificadores.js
+  var W = (t3) => t3.match(/[\p{L}-]+/gu) || [];
+  var ARTIGOS = { o: ["m", "sg"], a: ["f", "sg"], os: ["m", "pl"], as: ["f", "pl"], um: ["m", "sg"], uma: ["f", "sg"], uns: ["m", "pl"], umas: ["f", "pl"] };
+  var ehPlural = (w) => /s$/.test(w) && !/(ês|ás|ós|us|is|lápis|vírus|ônibus|tênis|pires)$/.test(w);
+  var genAdj = (w) => /(a|as)$/.test(w) ? "f" : /(o|os)$/.test(w) ? "m" : null;
+  var pessoaDe = (w) => {
+    const l = lematizar(w.toLowerCase());
+    return l && l.pessoa != null ? l.pessoa : null;
+  };
+  function verificarConcordancia(frase) {
+    const w = W(frase).map((x) => x.toLowerCase());
+    const out = [];
+    for (let i = 0; i < w.length; i++) {
+      const art2 = ARTIGOS[w[i]];
+      if (!art2 || i + 1 >= w.length) continue;
+      const [g, n] = art2;
+      const nome = w[i + 1];
+      if (w[i] === "a" && nome === "gente") {
+        const v2 = w.slice(i + 2).find((x) => pessoaDe(x) != null);
+        if (v2 && pessoaDe(v2) === 5) out.push({ codigo: "CONC-VERBO", evidencia: `a gente ${v2}`, correcao: "verbo no singular" });
+        continue;
+      }
+      if (n === "pl" && !ehPlural(nome)) out.push({ codigo: "CONC-SN-NUMERO", evidencia: `${w[i]} ${nome}` });
+      if (n === "sg" && ehPlural(nome) && !/ês$/.test(nome)) out.push({ codigo: "CONC-SN-NUMERO", evidencia: `${w[i]} ${nome}` });
+      for (let j = i + 2; j < Math.min(w.length, i + 4); j++) {
+        const a = w[j];
+        if (pessoaDe(a) != null || ARTIGOS[a] || /^(de|do|da|que|e|em|no|na)$/.test(a)) break;
+        const ga = genAdj(a);
+        if (ga && ga !== g && !/(ista|ense|nte|z|l|r)$/.test(a)) out.push({ codigo: "CONC-SN-GENERO", evidencia: `${w[i]} ${nome} ${a}` });
+        if (ga && n === "pl" !== ehPlural(a)) out.push({ codigo: "CONC-SN-NUMERO", evidencia: `${nome} ${a}` });
+      }
+      if (i === 0 || /^[.!?]$/.test(w[i - 1] || "")) {
+        const v2 = w.slice(i + 2).find((x) => pessoaDe(x) != null);
+        const p = v2 && pessoaDe(v2);
+        if (p === 2 && n === "pl") out.push({ codigo: "CONC-VERBO", evidencia: `${w[i]} ${nome} … ${v2}`, correcao: "verbo no plural" });
+        if (p === 5 && n === "sg" && !/^(gente)$/.test(nome)) out.push({ codigo: "CONC-VERBO", evidencia: `${w[i]} ${nome} … ${v2}`, correcao: "verbo no singular" });
+      }
+    }
+    const m = /^(eles|elas)\s+(\p{L}+)/iu.exec(frase);
+    if (m && pessoaDe(m[2]) === 2) out.push({ codigo: "CONC-VERBO", evidencia: m[0], correcao: "verbo no plural" });
+    return out;
+  }
+  function verificarRegencia(frase) {
+    const w = W(frase).map((x) => x.toLowerCase());
+    const out = [];
+    for (let i = 0; i + 1 < w.length; i++) {
+      const l = lematizar(w[i]);
+      const lema = l?.lema;
+      const prep = lema && REGENCIA[lema];
+      if (!prep || l.pessoa == null) continue;
+      if (ARTIGOS[w[i + 1]] && !["um", "uma", "uns", "umas"].includes(w[i + 1]) || /^(este|esta|isso|aquilo)$/.test(w[i + 1])) out.push({ codigo: "REG-SEM-PREPOSICAO", evidencia: `${w[i]} ${w[i + 1]}`, correcao: `${lema} ${prep}` });
+    }
+    return out;
+  }
+  var VERBO_A = /^(ir|chegar|voltar|obedecer|assistir|referir|pertencer|resistir|dirigir|entregar)$/;
+  function verificarCrase(frase) {
+    const w = W(frase);
+    const out = [];
+    for (let i = 0; i + 1 < w.length; i++) {
+      const a = w[i].toLowerCase(), b = w[i + 1].toLowerCase();
+      if (a === "à" || a === "às") {
+        if (/(ar|er|ir)$/.test(b) && (lematizar(b)?.lema === b || !lematizar(b) && b.length > 4)) out.push({ codigo: "CRASE-INFINITIVO", evidencia: `${a} ${b}` });
+        else if (/^(ele|ela|você|esta|essa|isso|mim|ti|cada|qualquer)$/.test(b)) out.push({ codigo: "CRASE-PRONOME", evidencia: `${a} ${b}` });
+        else if (/o$/.test(b) || /^(pé|cavalo|mar|sol)$/.test(b)) out.push({ codigo: "CRASE-MASCULINO", evidencia: `${a} ${b}` });
+      }
+      if (a === "a" && i > 0) {
+        const ant = w[i - 1].toLowerCase();
+        const l = /^(foi|foram|fui|fomos|vai|vão|vou|ia|iam|vamos)$/.test(ant) ? { lema: "ir" } : lematizar(ant);
+        if (l && VERBO_A.test(l.lema) && /a$/.test(b) && !/^(casa|terra|cavalo)$/.test(b) && b.length > 2 && lematizar(b)?.pessoa == null) out.push({ codigo: "CRASE-FALTANDO", evidencia: `${w[i - 1]} a ${b}`, correcao: `${w[i - 1]} à ${b}` });
+      }
+    }
+    return out;
+  }
+  var ATONOS = /^(me|te|se|lhe|lhes|nos|vos)$/i;
+  var ATRATORES = /^(não|nunca|jamais|ninguém|nada|que|quem|já|também|sempre|só)$/i;
+  function verificarColocacao(frase) {
+    const out = [];
+    const w = W(frase);
+    if (w.length > 1 && ATONOS.test(w[0]) && /^\p{Lu}/u.test(w[0])) out.push({ codigo: "COLOC-INICIO", evidencia: `${w[0]} ${w[1]}`, correcao: `${w[1].charAt(0).toUpperCase() + w[1].slice(1)}-${w[0].toLowerCase()}` });
+    for (let i = 0; i + 1 < w.length; i++) if (ATRATORES.test(w[i]) && /-(me|te|se|lhe|lhes|nos|vos|o|a|os|as)$/i.test(w[i + 1])) {
+      const [v2, p] = w[i + 1].split("-");
+      out.push({ codigo: "COLOC-ATRATOR", evidencia: `${w[i]} ${w[i + 1]}`, correcao: `${w[i]} ${p} ${v2}` });
+    }
+    return out;
+  }
+  function colocarPronome(verbo, pronome, { atrator = null } = {}) {
+    return atrator ? `${atrator} ${pronome} ${verbo}` : `${verbo.charAt(0).toUpperCase() + verbo.slice(1)}-${pronome}`;
+  }
+  var VERIFICADORES = Object.freeze({ concordancia: verificarConcordancia, regencia: verificarRegencia, crase: verificarCrase, colocacao: verificarColocacao });
+
+  // engine/src/revisao-discursiva.js
+  var VAZIAS8 = new Set("o a os as um uma uns umas de do da dos das em no na nos nas e que se com por para ao à como mas não mais já ele ela eles elas lhe era foi tinha estava".split(" "));
+  var MARCA_TEMPO2 = /^(Depois|Mais tarde|Logo|No dia seguinte|Então|Por fim|Antes|Enquanto isso|Ao amanhecer|À noite)\b/;
+  var lex = (t3) => new Set((t3.toLowerCase().match(/\p{L}{4,}/gu) || []).filter((w) => !VAZIAS8.has(w)).map((w) => w.slice(0, 6)));
+  function centrosDe(texto, P5 = {}) {
+    const ids = Object.keys(P5).filter((k) => new RegExp(`(?<!\\p{L})${P5[k].nome}(?!\\p{L})`, "u").test(texto));
+    return ids.sort((a, b) => texto.indexOf(P5[a].nome) - texto.indexOf(P5[b].nome));
+  }
+  function coesaoDoParagrafo(frases = [], P5 = {}) {
+    if (frases.length < 2) return { coesao: 1, transicoes: [] };
+    const PESO2 = { continuar: 1, reter: 0.7, "mudanca-suave": 0.4, "mudanca-brusca": 0 };
+    let s = 0;
+    const tr = [];
+    for (let i = 1; i < frases.length; i++) {
+      const a = centrosDe(frases[i - 1], P5), b = centrosDe(frases[i], P5);
+      const t3 = a.length || b.length ? transicaoCentering(a, b).transicao : "continuar";
+      const A = lex(frases[i - 1]), B = lex(frases[i]);
+      let inter = 0;
+      for (const x of A) if (B.has(x)) inter++;
+      const lx = A.size && B.size ? inter / Math.min(A.size, B.size) : 0;
+      tr.push(t3);
+      s += 0.6 * PESO2[t3] + 0.4 * Math.min(1, lx * 2);
+    }
+    return { coesao: +(s / (frases.length - 1)).toFixed(4), transicoes: tr };
+  }
+  var permutacoes = function* (xs) {
+    if (xs.length <= 1) {
+      yield xs;
+      return;
+    }
+    for (let i = 0; i < xs.length; i++) for (const r of permutacoes([...xs.slice(0, i), ...xs.slice(i + 1)])) yield [xs[i], ...r];
+  };
+  function reordenarParagrafo(frases = [], { P: P5 = {}, fixas = [], restricoes = [] } = {}) {
+    const n = frases.length;
+    const antes = coesaoDoParagrafo(frases, P5);
+    const presa = (i) => i === 0 || fixas.includes(i) || /^—/.test(frases[i]) || MARCA_TEMPO2.test(frases[i]);
+    const moveis = [...Array(n).keys()].filter((i) => !presa(i));
+    const slots = moveis.slice();
+    const montar2 = (ordem) => {
+      const out = frases.slice();
+      slots.forEach((s, k) => out[s] = frases[ordem[k]]);
+      return out;
+    };
+    const respeita = (arr) => restricoes.every(([a, b]) => arr.indexOf(frases[a]) < arr.indexOf(frases[b]));
+    let melhor = frases, mc = antes.coesao, melhorOrdem = moveis;
+    if (moveis.length <= 7) {
+      for (const o of permutacoes(moveis)) {
+        const m = montar2(o);
+        if (!respeita(m)) continue;
+        const c2 = coesaoDoParagrafo(m, P5).coesao;
+        if (c2 > mc + 1e-9) {
+          mc = c2;
+          melhor = montar2(o);
+          melhorOrdem = o;
+        }
+      }
+    } else {
+      const resto = moveis.slice();
+      const ordem = [];
+      while (resto.length) {
+        let bi = 0, bc = -1;
+        for (let k = 0; k < resto.length; k++) {
+          const tent = montar2([...ordem, resto[k], ...resto.filter((_, j) => j !== k)]);
+          const c3 = coesaoDoParagrafo(tent.slice(0, slots[ordem.length] + 1), P5).coesao;
+          if (c3 > bc) {
+            bc = c3;
+            bi = k;
+          }
+        }
+        ordem.push(resto.splice(bi, 1)[0]);
+      }
+      const c2 = coesaoDoParagrafo(montar2(ordem), P5).coesao;
+      if (c2 > mc && respeita(montar2(ordem))) {
+        mc = c2;
+        melhor = montar2(ordem);
+        melhorOrdem = ordem;
+      }
+    }
+    const mudou = mc - antes.coesao >= 0.05;
+    const fim = mudou ? melhor : frases;
+    const depois = coesaoDoParagrafo(fim, P5);
+    return {
+      frases: fim,
+      mudou,
+      coesaoAntes: antes.coesao,
+      coesaoDepois: depois.coesao,
+      ordem: mudou ? slots.map((s, k) => ({ posicao: s, era: melhorOrdem[k] })) : null,
+      focos: fim.map((f) => centrosDe(f, P5)[0] ?? null),
+      bruscasRestantes: depois.transicoes.map((t3, i) => t3 === "mudanca-brusca" ? i + 1 : null).filter((x) => x != null)
+    };
+  }
+  function avaliarCenaDramatica(cena = {}, { recentes = [] } = {}) {
+    const motivos = [];
+    if (!cena.objetivo) motivos.push("sem objetivo: ninguém quer nada na cena");
+    if (!cena.conflito) motivos.push("sem conflito: nada se opõe ao objetivo");
+    if (!cena.desfecho || cena.desfecho === "nada") motivos.push("sem virada de valor: o desfecho não muda nada");
+    if (!(cena.funcoes || []).length) motivos.push("sem função na obra: não avança arco, não planta nem paga");
+    const assin = `${cena.tipo}|${cena.objetivo}|${cena.desfecho}`;
+    if (recentes.some((r) => `${r.tipo}|${r.objetivo}|${r.desfecho}` === assin)) motivos.push("cena repetida: mesmo tipo, objetivo e desfecho de uma cena recente");
+    return { aceita: motivos.length === 0, motivos };
+  }
+  function criarEditorDramatico({ replanejar, maxTentativas = 3 } = {}) {
+    const registro = [];
+    const recentes = [];
+    return {
+      revisar(cena0) {
+        let cena = cena0;
+        let av = avaliarCenaDramatica(cena, { recentes });
+        let t3 = 0;
+        const passos = [{ tentativa: 0, cena, ...av }];
+        while (!av.aceita && t3 < maxTentativas && replanejar) {
+          t3++;
+          cena = replanejar(cena, av.motivos, t3);
+          av = avaliarCenaDramatica(cena, { recentes });
+          passos.push({ tentativa: t3, cena, ...av });
+        }
+        const r = { cena, aceita: av.aceita, tentativas: t3, motivosEmAberto: av.aceita ? [] : av.motivos, passos };
+        registro.push({ original: cena0.tipo, final: cena.tipo, aceita: av.aceita, tentativas: t3, rejeicoes: passos.filter((p) => !p.aceita).map((p) => p.motivos) });
+        if (av.aceita) {
+          recentes.push(cena);
+          if (recentes.length > 5) recentes.shift();
+        }
+        return r;
+      },
+      registro: () => registro.map((x) => ({ ...x }))
+    };
+  }
+
+  // engine/src/confirmacao.js
+  function revisarEConfirmar({ nucleo, rascunho, emitirEventos, validar, revisar: revisar2, replanejar = null, orcamento = 2 }) {
+    const antes = nucleo.totalEventos();
+    emitirEventos(nucleo, rascunho);
+    if (nucleo.totalEventos() !== antes) throw new Error("emitirEventos precisa emitir com { transacional: true }");
+    let texto = rascunho.texto;
+    const rodadas = [];
+    let v2 = validar(texto, rascunho);
+    rodadas.push({ rodada: 0, contradicoes: v2.contradicoes });
+    for (let k = 1; v2.contradicoes.length && k <= orcamento; k++) {
+      texto = revisar2(texto, v2.contradicoes, k);
+      v2 = validar(texto, rascunho);
+      rodadas.push({ rodada: k, contradicoes: v2.contradicoes });
+    }
+    if (!v2.contradicoes.length) {
+      nucleo.confirmar();
+      return { estado: "confirmado", texto, eventosConfirmados: nucleo.totalEventos() - antes, rodadas };
+    }
+    nucleo.descartar();
+    const novoPlano = replanejar ? replanejar(rascunho, v2.contradicoes) : null;
+    return { estado: "replanejar", texto: null, eventosConfirmados: 0, contradicoesRestantes: v2.contradicoes, novoPlano, rodadas };
+  }
+
+  // engine/src/diversidade-niveis.js
+  var hash = (s) => {
+    let h = 2166136261;
+    for (const c2 of s) h = Math.imul(h ^ c2.charCodeAt(0), 16777619) >>> 0;
+    return h.toString(16).padStart(8, "0");
+  };
+  function assinaturaDeNivel(nivel, x) {
+    const a = nivel === "acao" ? `${x.verbo}|${x.classeObjeto || x.objeto || "-"}|${x.quem || "-"}` : nivel === "cena" ? `${x.tipo}|${[...x.participantes || []].sort().join("+")}|${x.desfecho || "-"}` : nivel === "conflito" ? `${x.tipo}|${[...x.partes || []].sort().join("×")}` : `${(x.sequencia || []).join(">")}`;
+    return { nivel, assinatura: a, hash: hash(`${nivel}:${a}`) };
+  }
+  var JANELAS_NIVEL = Object.freeze({ acao: 6, cena: 4, conflito: 3, arco: 3 });
+  function repeticaoPorNivel(itens = [], { janelas = JANELAS_NIVEL } = {}) {
+    var _a;
+    const por = {};
+    for (const it of itens) (por[_a = it.nivel] || (por[_a] = [])).push(it);
+    const out = {};
+    for (const [nivel, lista5] of Object.entries(por)) {
+      const J = janelas[nivel] ?? 4;
+      const reps = [], intencionais = [];
+      const hs = lista5.map((x) => assinaturaDeNivel(nivel, x).hash);
+      lista5.forEach((x, i) => {
+        const ant = hs.slice(Math.max(0, i - J), i);
+        if (!ant.includes(hs[i])) return;
+        (x.intencional ? intencionais : reps).push({ i, assinatura: assinaturaDeNivel(nivel, x).assinatura, ...x.intencional ? { como: x.intencional } : {} });
+      });
+      out[nivel] = { itens: lista5.length, distintos: new Set(hs).size, repeticoes: reps.length, taxa: +(reps.length / Math.max(1, lista5.length)).toFixed(3), intencionais, exemplos: reps.slice(0, 3) };
+    }
+    return out;
+  }
+  function itensDaObra(obra) {
+    const it = [];
+    for (const c2 of obra.capitulos || []) {
+      for (const r of c2.roteiro || []) it.push({ nivel: "acao", verbo: r.verbo, classeObjeto: r.objeto, quem: r.quem, cap: c2.numero });
+      (c2.plano || []).forEach((tipo, k) => it.push({ nivel: "cena", tipo, participantes: [], desfecho: (c2.propp || [])[k] || null, cap: c2.numero }));
+      for (const f of c2.propp || []) if (/dano|combate|luta|perseguição|proibição/.test(f)) it.push({ nivel: "conflito", tipo: f, partes: ["G"], cap: c2.numero });
+      it.push({ nivel: "arco", sequencia: c2.plano || [], cap: c2.numero });
+    }
+    return it;
+  }
+
   // engine/src/index.js
   function registroPadrao() {
     const r = criarRegistro();
@@ -38960,11 +39257,11 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         const r = ligadas.has(nome) && brutos[nome] ? brutos[nome] : funcaoVazia();
         funcoes[nome] = { ...r, ativo: r.score >= (limiares[nome] ?? limiar) };
       }
-      const lex = f.tipo === "quebra" || f.tipo === "titulo" ? { porSub: {}, achados: [] } : casar(f.texto, extras);
-      votarPorEntidades(lex, mundo2 ? mundo2.mencoesPorFrase[i] : []);
-      aplicarBiblioteca(funcoes, lex, f, pres[i], limiar, limiares, ligadas);
+      const lex2 = f.tipo === "quebra" || f.tipo === "titulo" ? { porSub: {}, achados: [] } : casar(f.texto, extras);
+      votarPorEntidades(lex2, mundo2 ? mundo2.mencoesPorFrase[i] : []);
+      aplicarBiblioteca(funcoes, lex2, f, pres[i], limiar, limiares, ligadas);
       falaLivre(funcoes, f, pres[i], narrador, limiar);
-      reforcoPorTerceiroNivel(funcoes, lex, f, limiar, limiares, ligadas, mundo2 ? mundo2.mencoesPorFrase[i] : []);
+      reforcoPorTerceiroNivel(funcoes, lex2, f, limiar, limiares, ligadas, mundo2 ? mundo2.mencoesPorFrase[i] : []);
       const foc = funcoes.focalizar;
       if (foc.quem && (foc.ativo || !ctx.focoAtual)) {
         ctx.focoAtual = foc.quem;
@@ -38993,9 +39290,9 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       for (const n of FUNCOES) if (!funcoes[n].ativo) funcoes[n].subtipo = null;
       for (const n of FUNCOES) {
         const fn = funcoes[n];
-        if (!fn.ativo || !fn.subtipo || !lex.n3) continue;
+        if (!fn.ativo || !fn.subtipo || !lex2.n3) continue;
         const cont = {};
-        for (const x of lex.n3) if (x.chave3.startsWith(`${n}.${fn.subtipo}.`)) cont[x.chave3] = (cont[x.chave3] || 0) + 1;
+        for (const x of lex2.n3) if (x.chave3.startsWith(`${n}.${fn.subtipo}.`)) cont[x.chave3] = (cont[x.chave3] || 0) + 1;
         const melhor = Object.entries(cont).sort((a, b) => b[1] - a[1])[0];
         if (melhor) fn.subsubtipo = melhor[0].split(".")[2];
       }
@@ -39008,8 +39305,8 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         tipo: f.tipo,
         ...f.italicos ? { italicos: f.italicos } : {},
         funcoes,
-        termos: lex.achados.filter((a) => !a.entidade).slice(0, 12).map((a) => ({ chave: a.chave, termo: a.termo })),
-        ...lex.n3 && lex.n3.length ? { narrativa: [...new Set(lex.n3.map((x) => x.chave3))] } : {},
+        termos: lex2.achados.filter((a) => !a.entidade).slice(0, 12).map((a) => ({ chave: a.chave, termo: a.termo })),
+        ...lex2.n3 && lex2.n3.length ? { narrativa: [...new Set(lex2.n3.map((x) => x.chave3))] } : {},
         entidades: mundo2 ? mundo2.mencoesPorFrase[i].map((m) => ({ nome: m.nome, categoria: m.categoria, subtipo: m.subtipo, ini: m.ini, fim: m.fim })) : [],
         dominante,
         confianca: Math.round(confianca * 100) / 100
@@ -39275,12 +39572,12 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     poder: "expor.regra_mundo",
     grupo: "expor.relacao"
   };
-  function votarPorEntidades(lex, mencoes) {
+  function votarPorEntidades(lex2, mencoes) {
     for (const m of mencoes || []) {
       const ch = VOTO_ENTIDADE[`${m.categoria}.${m.subtipo}`] || VOTO_ENTIDADE[m.categoria];
       if (!ch) continue;
-      lex.porSub[ch] = (lex.porSub[ch] || 0) + 0.3;
-      lex.achados.push({ chave: ch, termo: m.nome, peso: 0.3, tipo: "e", entidade: true });
+      lex2.porSub[ch] = (lex2.porSub[ch] || 0) + 0.3;
+      lex2.achados.push({ chave: ch, termo: m.nome, peso: 0.3, tipo: "e", entidade: true });
     }
   }
   function falaLivre(funcoes, f, pre, narrador, limiar) {
@@ -39329,9 +39626,9 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   };
   var LIGA_ESTADO = u(/\b(estava|estavam|está|estão|ficou|ficaram|ficava|sentia|sentiu|sentiam|parecia|pareciam|andava|tomad[oa]s? de|chei[oa]s? de|de)\s+(\p{L}+\s+)?$/iu);
   var PERGUNTA_A_SI = u(/\b(perguntou-se|perguntava-se|se perguntou|se perguntava|questionou-se|se questionava|indagou-se|se indagava)\b/i);
-  function reforcoPorTerceiroNivel(funcoes, lex, f, limiar, limiares, ligadas, mencoes = []) {
+  function reforcoPorTerceiroNivel(funcoes, lex2, f, limiar, limiares, ligadas, mencoes = []) {
     if (f.tipo !== "narracao" || !ligadas.has("interiorizar")) return;
-    const n3 = lex.n3 || [];
+    const n3 = lex2.n3 || [];
     const toks = [...f.texto.matchAll(/[\p{L}]+(?:-[\p{L}]+)*/gu)];
     const it = funcoes.interiorizar;
     const acende = (sub2, termo, pos, score) => {
@@ -39361,10 +39658,10 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     }
     if (PERGUNTA_A_SI.test(f.texto)) acende("duvida", "pergunta a si mesmo", 0, 0.5);
   }
-  function aplicarBiblioteca(funcoes, lex, f, pre, limiar, limiares, ligadas) {
+  function aplicarBiblioteca(funcoes, lex2, f, pre, limiar, limiares, ligadas) {
     const porFuncao = {};
     const forca = {};
-    for (const a of lex.achados) {
+    for (const a of lex2.achados) {
       const [fn, sub2] = a.chave.split(".");
       (porFuncao[fn] || (porFuncao[fn] = {}))[sub2] = ((porFuncao[fn] || {})[sub2] || 0) + a.peso;
       forca[fn] = (forca[fn] || 0) + a.peso * (a.tipo === "l" ? 1 : a.tipo === "v" ? 0.7 : a.tipo === "x" ? 0.2 : 0.35);
@@ -39373,7 +39670,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       const fn = funcoes[nome];
       if (!ligadas.has(nome)) continue;
       const subs = porFuncao[nome] || {};
-      const nAchados = lex.achados.filter((x) => x.chave.startsWith(nome + ".") && x.tipo !== "x").length;
+      const nAchados = lex2.achados.filter((x) => x.chave.startsWith(nome + ".") && x.tipo !== "x").length;
       const soma2 = nome === "descrever" && nAchados < 2 ? 0 : forca[nome] || 0;
       const indiretoLivre = funcoes.interiorizar.ativo && funcoes.interiorizar.modo === 2;
       const pode2 = (f.tipo === "narracao" || f.tipo === "dialogo" && nome === "representar") && nome !== "focalizar" && nome !== "estruturar" && !(nome === "avaliar" && indiretoLivre);
@@ -39381,7 +39678,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         fn.score = 1 - (1 - fn.score) * Math.exp(-0.22 * Math.min(soma2, 3));
         fn.ativo = fn.score >= (limiares[nome] ?? limiar);
       }
-      const loc = lex.achados.filter((a) => a.chave.startsWith(nome + ".") && a.tipo === "l" && (nome !== "estruturar" || a.pos <= 1 || a.chave === "estruturar.prolepse")).reduce((s, a) => s + a.peso, 0);
+      const loc = lex2.achados.filter((a) => a.chave.startsWith(nome + ".") && a.tipo === "l" && (nome !== "estruturar" || a.pos <= 1 || a.chave === "estruturar.prolepse")).reduce((s, a) => s + a.peso, 0);
       if (f.tipo === "narracao" && loc >= 1.2 && !(nome === "avaliar" && indiretoLivre)) {
         const base2 = 1 - Math.exp(-0.4 * Math.min(loc, 4));
         if (base2 > fn.score) {

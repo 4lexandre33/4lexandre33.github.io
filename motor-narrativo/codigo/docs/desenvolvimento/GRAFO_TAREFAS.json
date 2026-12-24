@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-24T11:29:48.695Z",
+ "gerado": "2026-12-24T12:59:46.825Z",
  "estados": [
   "pendente",
   "pronta",
@@ -3696,8 +3696,24 @@
    "estimativaComplexidade": 5
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-028 memória de saturação: nenhuma frase aparece mais de duas vezes dentro da janela de capítulos",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/diversidade.test.js › repetição semântica por nível (ação, cena, conflito, arco)",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/diversidade.test.js › recuperar a perda de diversidade da v4.8",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P09-G",
    "fase": "P09",
    "titulo": "Diversidade semântica multinível",
@@ -4126,8 +4142,19 @@
    "estimativaComplexidade": 5
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/reescrita.test.js › revisão discursiva (ordem, foco, transições)",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/reescrita.test.js › revisão dramática e estrutural com replanejamento",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P11-D",
    "fase": "P11",
    "titulo": "Reescrita dramática e estrutural",
@@ -4169,8 +4196,24 @@
    "estimativaComplexidade": 7
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-020 revisão reconcilia eventos das frases que corta ou troca",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/confirmar-apos-validar.test.js › confirmação só depois da revisão",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/confirmar-apos-validar.test.js › limite de revisão sem aceitar contradição",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P11-E",
    "fase": "P11",
    "titulo": "Revisão transacional (confirmar após validar)",
@@ -5474,8 +5517,14 @@
    "estimativaComplexidade": 7
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/corpus.test.js › corpus de casos linguísticos difíceis",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P16-B",
    "fase": "P16",
    "titulo": "Testes linguísticos (corpus)",
@@ -5778,8 +5827,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/longa-duracao/cem-mil.test.js › 100.000+ capítulos com amostragem integral",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P16-I",
    "fase": "P16",
    "titulo": "Validação de 100 mil+ capítulos",
@@ -16034,8 +16089,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/diversidade.test.js › repetição semântica por nível (ação, cena, conflito, arco)",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P09-G-01",
    "fase": "P09",
    "titulo": "repetição semântica por nível (ação, cena, conflito, arco)",
@@ -16072,8 +16133,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/diversidade.test.js › recuperar a perda de diversidade da v4.8",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P09-G-02",
    "fase": "P09",
    "titulo": "recuperar a perda de diversidade da v4.8",
@@ -16686,8 +16753,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/reescrita.test.js › revisão discursiva (ordem, foco, transições)",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P11-D-01",
    "fase": "P11",
    "titulo": "revisão discursiva (ordem, foco, transições)",
@@ -16722,8 +16795,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/reescrita.test.js › revisão dramática e estrutural com replanejamento",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P11-D-02",
    "fase": "P11",
    "titulo": "revisão dramática e estrutural com replanejamento",
@@ -16759,8 +16838,14 @@
    "estimativaComplexidade": 4
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/confirmar-apos-validar.test.js › confirmação só depois da revisão",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P11-E-01",
    "fase": "P11",
    "titulo": "confirmação só depois da revisão",
@@ -16802,8 +16887,14 @@
    ]
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/confirmar-apos-validar.test.js › limite de revisão sem aceitar contradição",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P11-E-02",
    "fase": "P11",
    "titulo": "limite de revisão sem aceitar contradição",
@@ -18396,8 +18487,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/corpus.test.js › corpus de casos linguísticos difíceis",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P16-B-01",
    "fase": "P16",
    "titulo": "corpus de casos linguísticos difíceis",
@@ -18676,8 +18773,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/longa-duracao/cem-mil.test.js › 100.000+ capítulos com amostragem integral",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P16-I-01",
    "fase": "P16",
    "titulo": "100.000+ capítulos com amostragem integral",

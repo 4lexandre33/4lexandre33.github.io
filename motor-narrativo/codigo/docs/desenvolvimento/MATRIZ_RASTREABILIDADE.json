@@ -2151,9 +2151,25 @@
    "P09-G"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-028 memória de saturação: nenhuma frase aparece mais de duas vezes dentro da janela de capítulos",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/linguistica/diversidade.test.js › repetição semântica por nível (ação, cena, conflito, arco)",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/linguistica/diversidade.test.js › recuperar a perda de diversidade da v4.8",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-090",
@@ -2379,9 +2395,20 @@
    "P11-D"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/reescrita.test.js › revisão discursiva (ordem, foco, transições)",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/reescrita.test.js › revisão dramática e estrutural com replanejamento",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-102",
@@ -2390,9 +2417,25 @@
    "P11-E"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-020 revisão reconcilia eventos das frases que corta ou troca",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/confirmar-apos-validar.test.js › confirmação só depois da revisão",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/confirmar-apos-validar.test.js › limite de revisão sem aceitar contradição",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-103",
@@ -2403,13 +2446,28 @@
   ],
   "estados": [
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
     "tipo": "teste",
     "ref": "tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito",
     "data": "2026-12-21"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-028 memória de saturação: nenhuma frase aparece mais de duas vezes dentro da janela de capítulos",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/linguistica/diversidade.test.js › repetição semântica por nível (ação, cena, conflito, arco)",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/linguistica/diversidade.test.js › recuperar a perda de diversidade da v4.8",
+    "data": "2026-12-24"
    }
   ]
  },
@@ -2896,12 +2954,17 @@
   ],
   "estados": [
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
     "tipo": "teste",
     "ref": "tests/escala/progressivo.test.js › escala 10 → 100.000 capítulos em modo semântico",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/longa-duracao/cem-mil.test.js › 100.000+ capítulos com amostragem integral",
     "data": "2026-12-24"
    }
   ]
@@ -2947,9 +3010,15 @@
    "P16-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/linguistica/corpus.test.js › corpus de casos linguísticos difíceis",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-132",
@@ -4546,10 +4615,25 @@
    "P16-A"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "concluida"
   ],
   "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-020 revisão reconcilia eventos das frases que corta ou troca",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/confirmar-apos-validar.test.js › confirmação só depois da revisão",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/confirmar-apos-validar.test.js › limite de revisão sem aceitar contradição",
+    "data": "2026-12-24"
+   },
    {
     "tipo": "teste",
     "ref": "tests/propriedades/invariantes.test.js › 2 · entidade possui identidade estável",

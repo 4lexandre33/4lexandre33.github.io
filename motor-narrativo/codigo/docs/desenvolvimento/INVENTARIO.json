@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-24T11:26:55.266Z",
+ "gerado": "2026-12-24T12:54:44.857Z",
  "totais": {
-  "modulos": 157,
-  "linhas": 28692,
-  "kb": 2654,
+  "modulos": 161,
+  "linhas": 28898,
+  "kb": 2672,
   "obraKB": 304.4,
   "naGeracao": 81,
   "foraDaGeracao": [
@@ -26,6 +26,7 @@
    "composicao-dados.js",
    "composicao.js",
    "conceitos-novos.js",
+   "confirmacao.js",
    "conjugar.js",
    "continuidade.js",
    "contratos.js",
@@ -34,6 +35,7 @@
    "dados/camadas-composicao.js",
    "dados/valencias.js",
    "detectores/index.js",
+   "diversidade-niveis.js",
    "dramaturgia.js",
    "emocoes-multitemporais.js",
    "emocoes.js",
@@ -75,6 +77,7 @@
    "registro.js",
    "reparo.js",
    "replanejamento.js",
+   "revisao-discursiva.js",
    "segmentar.js",
    "sentido.js",
    "sentidos.js",
@@ -82,6 +85,7 @@
    "sugestoes.js",
    "taxonomia3.js",
    "valencia.js",
+   "verificadores.js",
    "viradas-obra.js"
   ]
  },
@@ -267,7 +271,8 @@
     "morfologia.js"
    ],
    "importadoPor": [
-    "index.js"
+    "index.js",
+    "verificadores.js"
    ],
    "responsabilidade": "Motor narrativo — v5.42 · P09-C-01: concordância e regência pela árvore (não por regex).",
    "mencoesTeste": 0,
@@ -569,7 +574,8 @@
    "exportacoes": 5,
    "imports": [],
    "importadoPor": [
-    "index.js"
+    "index.js",
+    "revisao-discursiva.js"
    ],
    "responsabilidade": "Motor narrativo — v5.40 · P09-E-01: correferência pela teoria do Centering (Grosz, Joshi e Weinstein).",
    "mencoesTeste": 0,
@@ -675,6 +681,19 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — v5.35 · P12-C-01: conceito novo integrado à ontologia e à memória.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "confirmacao.js": {
+   "linhas": 19,
+   "kb": 1.7,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.46 · P11-E: revisão transacional (confirmar depois de validar).",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -1071,6 +1090,19 @@
    "naGeracao": true,
    "exposto": true
   },
+  "diversidade-niveis.js": {
+   "linhas": 39,
+   "kb": 2.9,
+   "exportacoes": 4,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.46 · P09-G-01: repetição semântica por nível (ação, cena, conflito, arco).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "dramaturgia.js": {
    "linhas": 272,
    "kb": 20.8,
@@ -1441,8 +1473,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 860,
-   "kb": 53.5,
+   "linhas": 864,
+   "kb": 54,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1612,7 +1644,11 @@
     "viradas-obra.js",
     "benchmark-agencia.js",
     "benchmark-literario.js",
-    "fidelidade.js"
+    "fidelidade.js",
+    "verificadores.js",
+    "revisao-discursiva.js",
+    "confirmacao.js",
+    "diversidade-niveis.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1909,7 +1945,8 @@
     "pacotes.js",
     "prosa.js",
     "semantica.js",
-    "sintaxe.js"
+    "sintaxe.js",
+    "verificadores.js"
    ],
    "responsabilidade": "Fase 6 · morfologia do português do Brasil (seção 36: verbos irregulares e particularidades do PB).",
    "mencoesTeste": 8,
@@ -2615,6 +2652,21 @@
    "naGeracao": true,
    "exposto": true
   },
+  "revisao-discursiva.js": {
+   "linhas": 83,
+   "kb": 6.9,
+   "exportacoes": 5,
+   "imports": [
+    "centering.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.46 · P11-D-01: revisão discursiva (ordem, foco, transições).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "revisao.js": {
    "linhas": 100,
    "kb": 10.7,
@@ -2943,6 +2995,22 @@
     "index.js"
    ],
    "responsabilidade": "v5.31 · KB-B-01: valência e frames verbais. Junta a regência escrita à mão em `sintaxe.VALENCIA` (que manda quando",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "verificadores.js": {
+   "linhas": 61,
+   "kb": 6.1,
+   "exportacoes": 6,
+   "imports": [
+    "morfologia.js",
+    "arvore.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.46 · P16-B-01: verificadores estruturais de concordância, regência, crase e colocação",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true

@@ -1,0 +1,137 @@
+{
+ "formato": "motor-narrativo/ab-diversidade@1",
+ "avaliador": "pontuarCapitulo da v5.46.0 (dimensão diversidade)",
+ "protocolo": "8 capítulos × 6 sementes (a1–a6) × 2 universos (jujutsu, ilhas-de-sal); opções padrão",
+ "v47": {
+  "media": 79.67,
+  "por": [
+   {
+    "universo": "jujutsu",
+    "semente": "a1",
+    "media": 83.01
+   },
+   {
+    "universo": "jujutsu",
+    "semente": "a2",
+    "media": 80.69
+   },
+   {
+    "universo": "jujutsu",
+    "semente": "a3",
+    "media": 82.36
+   },
+   {
+    "universo": "jujutsu",
+    "semente": "a4",
+    "media": 78.08
+   },
+   {
+    "universo": "jujutsu",
+    "semente": "a5",
+    "media": 78.92
+   },
+   {
+    "universo": "jujutsu",
+    "semente": "a6",
+    "media": 76.9
+   },
+   {
+    "universo": "ilhas-de-sal",
+    "semente": "a1",
+    "media": 78.65
+   },
+   {
+    "universo": "ilhas-de-sal",
+    "semente": "a2",
+    "media": 77.5
+   },
+   {
+    "universo": "ilhas-de-sal",
+    "semente": "a3",
+    "media": 75.86
+   },
+   {
+    "universo": "ilhas-de-sal",
+    "semente": "a4",
+    "media": 78.09
+   },
+   {
+    "universo": "ilhas-de-sal",
+    "semente": "a5",
+    "media": 81.61
+   },
+   {
+    "universo": "ilhas-de-sal",
+    "semente": "a6",
+    "media": 84.36
+   }
+  ]
+ },
+ "atual": {
+  "versao": "5.46.0",
+  "media": 80.978,
+  "por": [
+   {
+    "universo": "jujutsu",
+    "semente": "a1",
+    "media": 80.08
+   },
+   {
+    "universo": "jujutsu",
+    "semente": "a2",
+    "media": 79.49
+   },
+   {
+    "universo": "jujutsu",
+    "semente": "a3",
+    "media": 80.66
+   },
+   {
+    "universo": "jujutsu",
+    "semente": "a4",
+    "media": 81.85
+   },
+   {
+    "universo": "jujutsu",
+    "semente": "a5",
+    "media": 78.86
+   },
+   {
+    "universo": "jujutsu",
+    "semente": "a6",
+    "media": 80.22
+   },
+   {
+    "universo": "ilhas-de-sal",
+    "semente": "a1",
+    "media": 81.34
+   },
+   {
+    "universo": "ilhas-de-sal",
+    "semente": "a2",
+    "media": 81.74
+   },
+   {
+    "universo": "ilhas-de-sal",
+    "semente": "a3",
+    "media": 81.1
+   },
+   {
+    "universo": "ilhas-de-sal",
+    "semente": "a4",
+    "media": 79.79
+   },
+   {
+    "universo": "ilhas-de-sal",
+    "semente": "a5",
+    "media": 83.23
+   },
+   {
+    "universo": "ilhas-de-sal",
+    "semente": "a6",
+    "media": 83.39
+   }
+  ]
+ },
+ "diferenca": 1.308
+}

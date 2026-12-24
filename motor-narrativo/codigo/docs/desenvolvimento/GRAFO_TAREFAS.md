@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.45.0
+- **Versão do motor:** 5.46.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-24T11:29:48.695Z
+- **Grafo gerado em:** 2026-12-24T12:59:46.825Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 393 de 417
-- **Requisitos:** 206, satisfeitos 191 (92,7%)
-- **Por estado:** concluida 393 · pendente 24
+- **Concluídas:** 406 de 417
+- **Requisitos:** 206, satisfeitos 198 (96,1%)
+- **Por estado:** concluida 406 · pendente 11
 
 ## Como usar (Claude Code)
 
@@ -35,25 +35,21 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P06](#fase-p06) | PLANEJAMENTO NARRATIVO EMERGENTE | 20 | 20 |
 | [x] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 22 |
 | [x] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 16 |
-| [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 18 |
+| [x] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 21 |
 | [x] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 12 |
-| [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 10 |
+| [x] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 16 |
 | [x] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 8 |
 | [x] | [P13](#fase-p13) | UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO | 13 | 13 |
 | [x] | [P14](#fase-p14) | APRENDIZADO E ADAPTAÇÃO | 6 | 6 |
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 15 |
-| [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 15 |
+| [x] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 19 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
 | [x] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 51 |
 
 ## Próximas tarefas prontas
 
-- [ ] `P11-D-01` (P1) revisão discursiva (ordem, foco, transições)
+- [ ] `P17-A-01` (P0) ablação de cada subsistema mostra influência real
 - [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
-- [ ] `P16-B-01` (P1) corpus de casos linguísticos difíceis
-- [ ] `P16-I-01` (P1) 100.000+ capítulos com amostragem integral
-- [ ] `P09-G-01` (P2) repetição semântica por nível (ação, cena, conflito, arco)
-- [ ] `P09-G-02` (P2) recuperar a perda de diversidade da v4.8
 
 # Fases, macrotarefas e subtarefas
 
@@ -9108,7 +9104,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P09
 
-**GERAÇÃO DE LINGUAGEM NATURAL** — 18 de 21 tarefas concluídas.
+**GERAÇÃO DE LINGUAGEM NATURAL** — 21 de 21 tarefas concluídas.
 
 ### [x] P09-A · Frames semânticos
 
@@ -9667,9 +9663,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/linguistica/estilo.test.js › estilo como preferência, não cota` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P09-G · Diversidade semântica multinível
+### [x] P09-G · Diversidade semântica multinível
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P09-G`
 - **Tipo:** macrotarefa
 - **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
@@ -9680,28 +9676,31 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 7
 - **Seções da especificação mestra:** 89, 103
 - **Descrição:** Diversidade semântica multinível — requisitos: DIVERSIDADE SEMÂNTICA; SATURAÇÃO NARRATIVA IDENTIFICADA
-- **Dependências:** `P03-A` (concluída), `P09-F` (concluída), `P01-BUG-028` (concluída), `P09-G-01` (pendente), `P09-G-02` (pendente)
+- **Dependências:** `P03-A` (concluída), `P09-F` (concluída), `P01-BUG-028` (concluída), `P09-G-01` (concluída), `P09-G-02` (concluída)
 - **Subtarefas:** `P01-BUG-028`, `P09-G-01`, `P09-G-02`
 - **Requisitos:** `REQ-SEC-089`, `REQ-SEC-103`
 - **Arquivos afetados:** `engine/src/semantica.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
   - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-028`
-  - [ ] `tests/linguistica/diversidade.test.js › repetição semântica por nível (ação, cena, conflito, arco)`
-  - [ ] `tests/linguistica/diversidade.test.js › recuperar a perda de diversidade da v4.8`
+  - [x] `tests/linguistica/diversidade.test.js › repetição semântica por nível (ação, cena, conflito, arco)`
+  - [x] `tests/linguistica/diversidade.test.js › recuperar a perda de diversidade da v4.8`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-028 memória de saturação: nenhuma frase aparece mais de duas vezes dentro da janela de capítulos` (2026-12-24)
+  - [x] teste: `tests/linguistica/diversidade.test.js › repetição semântica por nível (ação, cena, conflito, arco)` (2026-12-24)
+  - [x] teste: `tests/linguistica/diversidade.test.js › recuperar a perda de diversidade da v4.8` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P09-G-01 · repetição semântica por nível (ação, cena, conflito, arco)
+#### [x] P09-G-01 · repetição semântica por nível (ação, cena, conflito, arco)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P09-G-01`
 - **Tipo:** subtarefa
 - **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
@@ -9717,20 +9716,21 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/semantica.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] assinaturas e hashes estruturais por nível
-  - [ ] repetição intencional marcada não é penalizada
+  - [x] assinaturas e hashes estruturais por nível
+  - [x] repetição intencional marcada não é penalizada
 - **Testes obrigatórios:**
-  - [ ] `tests/linguistica/diversidade.test.js › repetição semântica por nível (ação, cena, conflito, arco)`
+  - [x] `tests/linguistica/diversidade.test.js › repetição semântica por nível (ação, cena, conflito, arco)`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/linguistica/diversidade.test.js › repetição semântica por nível (ação, cena, conflito, arco)` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P09-G-02 · recuperar a perda de diversidade da v4.8
+#### [x] P09-G-02 · recuperar a perda de diversidade da v4.8
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P09-G-02`
 - **Tipo:** subtarefa
 - **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
@@ -9746,14 +9746,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/semantica.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] diversidade ≥ v4.7 no A/B sem reverter a correção de identidade
+  - [x] diversidade ≥ v4.7 no A/B sem reverter a correção de identidade
 - **Testes obrigatórios:**
-  - [ ] `tests/linguistica/diversidade.test.js › recuperar a perda de diversidade da v4.8`
+  - [x] `tests/linguistica/diversidade.test.js › recuperar a perda de diversidade da v4.8`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/linguistica/diversidade.test.js › recuperar a perda de diversidade da v4.8` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 
@@ -10132,7 +10133,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P11
 
-**CRÍTICA, AVALIAÇÃO E REESCRITA** — 10 de 16 tarefas concluídas.
+**CRÍTICA, AVALIAÇÃO E REESCRITA** — 16 de 16 tarefas concluídas.
 
 ### [x] P11-A · Críticos estruturados com semântica
 
@@ -10388,9 +10389,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P11-D · Reescrita dramática e estrutural
+### [x] P11-D · Reescrita dramática e estrutural
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P11-D`
 - **Tipo:** macrotarefa
 - **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
@@ -10401,27 +10402,29 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 7
 - **Seções da especificação mestra:** 101
 - **Descrição:** Reescrita dramática e estrutural — requisitos: REESCRITA REAL EM MÚLTIPLOS NÍVEIS
-- **Dependências:** `P08-C` (concluída), `P10-C` (concluída), `P11-D-01` (pendente), `P11-D-02` (pendente)
+- **Dependências:** `P08-C` (concluída), `P10-C` (concluída), `P11-D-01` (concluída), `P11-D-02` (concluída)
 - **Subtarefas:** `P11-D-01`, `P11-D-02`
 - **Requisitos:** `REQ-SEC-101`
 - **Arquivos afetados:** `engine/src/revisao.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/reescrita.test.js › revisão discursiva (ordem, foco, transições)`
-  - [ ] `tests/integracao/reescrita.test.js › revisão dramática e estrutural com replanejamento`
+  - [x] `tests/integracao/reescrita.test.js › revisão discursiva (ordem, foco, transições)`
+  - [x] `tests/integracao/reescrita.test.js › revisão dramática e estrutural com replanejamento`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/reescrita.test.js › revisão discursiva (ordem, foco, transições)` (2026-12-24)
+  - [x] teste: `tests/integracao/reescrita.test.js › revisão dramática e estrutural com replanejamento` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P11-D-01 · revisão discursiva (ordem, foco, transições)
+#### [x] P11-D-01 · revisão discursiva (ordem, foco, transições)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P11-D-01`
 - **Tipo:** subtarefa
 - **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
@@ -10437,19 +10440,20 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/revisao.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] parágrafo reordenado melhora coesão medida
+  - [x] parágrafo reordenado melhora coesão medida
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/reescrita.test.js › revisão discursiva (ordem, foco, transições)`
+  - [x] `tests/integracao/reescrita.test.js › revisão discursiva (ordem, foco, transições)`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/reescrita.test.js › revisão discursiva (ordem, foco, transições)` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P11-D-02 · revisão dramática e estrutural com replanejamento
+#### [x] P11-D-02 · revisão dramática e estrutural com replanejamento
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P11-D-02`
 - **Tipo:** subtarefa
 - **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
@@ -10459,25 +10463,26 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Reescrita dramática e estrutural: revisão dramática e estrutural com replanejamento.
-- **Dependências:** `P08-C` (concluída), `P10-C` (concluída), `P11-D-01` (pendente)
+- **Dependências:** `P08-C` (concluída), `P10-C` (concluída), `P11-D-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-101`
 - **Arquivos afetados:** `engine/src/revisao.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] editor rejeita cena e pede novo plano
+  - [x] editor rejeita cena e pede novo plano
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/reescrita.test.js › revisão dramática e estrutural com replanejamento`
+  - [x] `tests/integracao/reescrita.test.js › revisão dramática e estrutural com replanejamento`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/reescrita.test.js › revisão dramática e estrutural com replanejamento` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P11-E · Revisão transacional (confirmar após validar)
+### [x] P11-E · Revisão transacional (confirmar após validar)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P11-E`
 - **Tipo:** macrotarefa
 - **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
@@ -10488,29 +10493,32 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 7
 - **Seções da especificação mestra:** 102
 - **Descrição:** Revisão transacional (confirmar após validar) — requisitos: CONFIRMAÇÃO APÓS VALIDAÇÃO; Revisão semântica atualiza dependências
-- **Dependências:** `P01-B` (concluída), `P11-D` (pendente), `P01-BUG-020` (concluída), `P11-E-01` (pendente), `P11-E-02` (pendente)
+- **Dependências:** `P01-B` (concluída), `P11-D` (concluída), `P01-BUG-020` (concluída), `P11-E-01` (concluída), `P11-E-02` (concluída)
 - **Subtarefas:** `P01-BUG-020`, `P11-E-01`, `P11-E-02`
 - **Requisitos:** `REQ-SEC-102`, `REQ-INV-10`
 - **Arquivos afetados:** `engine/src/obra.js`
 - **Invariantes:** 
   - Revisão semântica atualiza dependências
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
   - [ ] `tests/adversariais/defeitos-v4.test.js › BUG-020`
-  - [ ] `tests/integracao/confirmar-apos-validar.test.js › confirmação só depois da revisão`
-  - [ ] `tests/integracao/confirmar-apos-validar.test.js › limite de revisão sem aceitar contradição`
+  - [x] `tests/integracao/confirmar-apos-validar.test.js › confirmação só depois da revisão`
+  - [x] `tests/integracao/confirmar-apos-validar.test.js › limite de revisão sem aceitar contradição`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-020 revisão reconcilia eventos das frases que corta ou troca` (2026-12-24)
+  - [x] teste: `tests/integracao/confirmar-apos-validar.test.js › confirmação só depois da revisão` (2026-12-24)
+  - [x] teste: `tests/integracao/confirmar-apos-validar.test.js › limite de revisão sem aceitar contradição` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P11-E-01 · confirmação só depois da revisão
+#### [x] P11-E-01 · confirmação só depois da revisão
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P11-E-01`
 - **Tipo:** subtarefa
 - **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
@@ -10520,27 +10528,28 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Revisão transacional (confirmar após validar): confirmação só depois da revisão.
-- **Dependências:** `P01-B` (concluída), `P11-D` (pendente), `P01-BUG-020` (concluída)
+- **Dependências:** `P01-B` (concluída), `P11-D` (concluída), `P01-BUG-020` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-102`, `REQ-INV-10`
 - **Arquivos afetados:** `engine/src/obra.js`
 - **Invariantes:** 
   - Revisão semântica atualiza dependências
 - **Critérios de aceitação:**
-  - [ ] eventos confirmados apenas após validar o texto revisado
+  - [x] eventos confirmados apenas após validar o texto revisado
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/confirmar-apos-validar.test.js › confirmação só depois da revisão`
+  - [x] `tests/integracao/confirmar-apos-validar.test.js › confirmação só depois da revisão`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/confirmar-apos-validar.test.js › confirmação só depois da revisão` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):**
   - v4.58: BUG-020 resolvido por reconciliação; falta inverter a ordem (revisão antes de confirmar) — invariante 10 em tests/propriedades/invariantes.test.js.
 
-#### [ ] P11-E-02 · limite de revisão sem aceitar contradição
+#### [x] P11-E-02 · limite de revisão sem aceitar contradição
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P11-E-02`
 - **Tipo:** subtarefa
 - **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
@@ -10550,21 +10559,22 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Revisão transacional (confirmar após validar): limite de revisão sem aceitar contradição.
-- **Dependências:** `P01-B` (concluída), `P11-D` (pendente), `P11-E-01` (pendente)
+- **Dependências:** `P01-B` (concluída), `P11-D` (concluída), `P11-E-01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-102`, `REQ-INV-10`
 - **Arquivos afetados:** `engine/src/obra.js`
 - **Invariantes:** 
   - Revisão semântica atualiza dependências
 - **Critérios de aceitação:**
-  - [ ] fim do orçamento com contradição → replaneja, não confirma
+  - [x] fim do orçamento com contradição → replaneja, não confirma
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/confirmar-apos-validar.test.js › limite de revisão sem aceitar contradição`
+  - [x] `tests/integracao/confirmar-apos-validar.test.js › limite de revisão sem aceitar contradição`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/confirmar-apos-validar.test.js › limite de revisão sem aceitar contradição` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [x] P11-F · Calibração revista (não só estragos)
@@ -12052,7 +12062,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P16
 
-**TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA** — 15 de 19 tarefas concluídas.
+**TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA** — 19 de 19 tarefas concluídas.
 
 ### [x] P16-A · Testes adversariais e de propriedades (invariantes)
 
@@ -12149,9 +12159,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/propriedades/invariantes.test.js › sequências aleatórias de TODOS os operadores nunca quebram as invariantes 1, 2, 6 e 15 nem lançam erro` (2026-12-14)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P16-B · Testes linguísticos (corpus)
+### [x] P16-B · Testes linguísticos (corpus)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P16-B`
 - **Tipo:** macrotarefa
 - **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
@@ -12162,26 +12172,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 131
 - **Descrição:** Testes linguísticos (corpus) — requisitos: TESTES LINGUÍSTICOS
-- **Dependências:** `P09-F` (concluída), `P16-B-01` (pendente)
+- **Dependências:** `P09-F` (concluída), `P16-B-01` (concluída)
 - **Subtarefas:** `P16-B-01`
 - **Requisitos:** `REQ-SEC-131`
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/linguistica/corpus.test.js › corpus de casos linguísticos difíceis`
+  - [x] `tests/linguistica/corpus.test.js › corpus de casos linguísticos difíceis`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/linguistica/corpus.test.js › corpus de casos linguísticos difíceis` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P16-B-01 · corpus de casos linguísticos difíceis
+#### [x] P16-B-01 · corpus de casos linguísticos difíceis
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P16-B-01`
 - **Tipo:** subtarefa
 - **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
@@ -12197,14 +12208,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] concordância, regência, crase e colocação com casos rotulados
+  - [x] concordância, regência, crase e colocação com casos rotulados
 - **Testes obrigatórios:**
-  - [ ] `tests/linguistica/corpus.test.js › corpus de casos linguísticos difíceis`
+  - [x] `tests/linguistica/corpus.test.js › corpus de casos linguísticos difíceis`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/linguistica/corpus.test.js › corpus de casos linguísticos difíceis` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [x] P16-C · Testes narratológicos
@@ -12571,9 +12583,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P16-I · Validação de 100 mil+ capítulos
+### [x] P16-I · Validação de 100 mil+ capítulos
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P16-I`
 - **Tipo:** macrotarefa
 - **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
@@ -12584,26 +12596,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 5
 - **Seções da especificação mestra:** 128
 - **Descrição:** Validação de 100 mil+ capítulos — requisitos: TESTES DE ESCALA
-- **Dependências:** `P16-D` (concluída), `P16-E` (concluída), `P16-F` (concluída), `P16-G` (concluída), `P16-I-01` (pendente)
+- **Dependências:** `P16-D` (concluída), `P16-E` (concluída), `P16-F` (concluída), `P16-G` (concluída), `P16-I-01` (concluída)
 - **Subtarefas:** `P16-I-01`
 - **Requisitos:** `REQ-SEC-128`
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/longa-duracao/cem-mil.test.js › 100.000+ capítulos com amostragem integral`
+  - [x] `tests/longa-duracao/cem-mil.test.js › 100.000+ capítulos com amostragem integral`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/longa-duracao/cem-mil.test.js › 100.000+ capítulos com amostragem integral` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P16-I-01 · 100.000+ capítulos com amostragem integral
+#### [x] P16-I-01 · 100.000+ capítulos com amostragem integral
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P16-I-01`
 - **Tipo:** subtarefa
 - **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
@@ -12619,15 +12632,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] semântico completo + capítulos amostrados realizados por inteiro
-  - [ ] impedimentos registrados
+  - [x] semântico completo + capítulos amostrados realizados por inteiro
+  - [x] impedimentos registrados
 - **Testes obrigatórios:**
-  - [ ] `tests/longa-duracao/cem-mil.test.js › 100.000+ capítulos com amostragem integral`
+  - [x] `tests/longa-duracao/cem-mil.test.js › 100.000+ capítulos com amostragem integral`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/longa-duracao/cem-mil.test.js › 100.000+ capítulos com amostragem integral` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 
@@ -12648,7 +12662,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 4
 - **Seções da especificação mestra:** 134, 135
 - **Descrição:** Auditoria de integração e ablação — requisitos: AUDITORIA DE INTEGRAÇÃO; REMOÇÃO DE IMPLEMENTAÇÕES SUPERFICIAIS
-- **Dependências:** `P16-H` (concluída), `P16-I` (pendente), `P18-J` (concluída), `P17-A-01` (pendente)
+- **Dependências:** `P16-H` (concluída), `P16-I` (concluída), `P18-J` (concluída), `P17-A-01` (pendente)
 - **Subtarefas:** `P17-A-01`
 - **Requisitos:** `REQ-SEC-134`, `REQ-SEC-135`
 - **Arquivos afetados:** —
@@ -12677,7 +12691,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Auditoria de integração e ablação: ablação de cada subsistema mostra influência real.
-- **Dependências:** `P16-H` (concluída), `P16-I` (pendente), `P18-J` (concluída)
+- **Dependências:** `P16-H` (concluída), `P16-I` (concluída), `P18-J` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-134`, `REQ-SEC-135`
 - **Arquivos afetados:** —
@@ -14648,8 +14662,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P09-E` ✓
 - [x] **REQ-SEC-088** (seção 88) ESTILO LITERÁRIO — obrigatório
   - tarefas: `P09-F` ✓
-- [ ] **REQ-SEC-089** (seção 89) DIVERSIDADE SEMÂNTICA — obrigatório
-  - tarefas: `P09-G` (pendente)
+- [x] **REQ-SEC-089** (seção 89) DIVERSIDADE SEMÂNTICA — obrigatório
+  - tarefas: `P09-G` ✓
 - [x] **REQ-SEC-090** (seção 90) CORREÇÃO DO PROBLEMA CONVERSACIONAL — obrigatório
   - tarefas: `P10-A` ✓
 - [x] **REQ-SEC-091** (seção 91) GERENCIADOR PROPOSICIONAL DE CONVERSAS — obrigatório
@@ -14672,12 +14686,12 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P11-F` ✓
 - [x] **REQ-SEC-100** (seção 100) AVALIAÇÃO MULTIOBJETIVO — obrigatório
   - tarefas: `P11-C` ✓
-- [ ] **REQ-SEC-101** (seção 101) REESCRITA REAL EM MÚLTIPLOS NÍVEIS — obrigatório
-  - tarefas: `P11-D` (pendente)
-- [ ] **REQ-SEC-102** (seção 102) CONFIRMAÇÃO APÓS VALIDAÇÃO — obrigatório
-  - tarefas: `P11-E` (pendente)
-- [ ] **REQ-SEC-103** (seção 103) SATURAÇÃO NARRATIVA IDENTIFICADA — obrigatório
-  - tarefas: `P12-A` ✓, `P09-G` (pendente)
+- [x] **REQ-SEC-101** (seção 101) REESCRITA REAL EM MÚLTIPLOS NÍVEIS — obrigatório
+  - tarefas: `P11-D` ✓
+- [x] **REQ-SEC-102** (seção 102) CONFIRMAÇÃO APÓS VALIDAÇÃO — obrigatório
+  - tarefas: `P11-E` ✓
+- [x] **REQ-SEC-103** (seção 103) SATURAÇÃO NARRATIVA IDENTIFICADA — obrigatório
+  - tarefas: `P12-A` ✓, `P09-G` ✓
 - [x] **REQ-SEC-104** (seção 104) COMPOSIÇÃO DE SITUAÇÕES — obrigatório
   - tarefas: `P12-A` ✓
 - [x] **REQ-SEC-105** (seção 105) OPERADORES DE CRIATIVIDADE — obrigatório
@@ -14726,14 +14740,14 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P16-A` ✓
 - [x] **REQ-SEC-127** (seção 127) INVARIANTES OBRIGATÓRIAS — obrigatório
   - tarefas: `P16-A` ✓
-- [ ] **REQ-SEC-128** (seção 128) TESTES DE ESCALA — obrigatório
-  - tarefas: `P16-E` ✓, `P16-I` (pendente)
+- [x] **REQ-SEC-128** (seção 128) TESTES DE ESCALA — obrigatório
+  - tarefas: `P16-E` ✓, `P16-I` ✓
 - [x] **REQ-SEC-129** (seção 129) TESTE DE MEMÓRIA LONGÍNQUA — obrigatório
   - tarefas: `P16-F` ✓
 - [x] **REQ-SEC-130** (seção 130) TESTES DE ARCOS E DRAMATURGIA — obrigatório
   - tarefas: `P16-C` ✓
-- [ ] **REQ-SEC-131** (seção 131) TESTES LINGUÍSTICOS — obrigatório
-  - tarefas: `P16-B` (pendente)
+- [x] **REQ-SEC-131** (seção 131) TESTES LINGUÍSTICOS — obrigatório
+  - tarefas: `P16-B` ✓
 - [x] **REQ-SEC-132** (seção 132) BENCHMARK DE QUALIDADE LITERÁRIA — obrigatório
   - tarefas: `P16-H` ✓
 - [x] **REQ-SEC-133** (seção 133) BENCHMARKS HISTÓRICOS — obrigatório
@@ -14872,8 +14886,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P02-E` ✓, `P16-A` ✓
 - [x] **REQ-INV-09** (seção 127) Texto não contradiz os acontecimentos — obrigatório
   - tarefas: `P11-A` ✓, `P16-A` ✓
-- [ ] **REQ-INV-10** (seção 127) Revisão semântica atualiza dependências — obrigatório
-  - tarefas: `P11-E` (pendente), `P16-A` ✓
+- [x] **REQ-INV-10** (seção 127) Revisão semântica atualiza dependências — obrigatório
+  - tarefas: `P11-E` ✓, `P16-A` ✓
 - [x] **REQ-INV-11** (seção 127) Promessas não desaparecem por envelhecimento — obrigatório
   - tarefas: `P04-B` ✓, `P16-A` ✓
 - [x] **REQ-INV-12** (seção 127) Divergências canônicas alteram dependentes — obrigatório
@@ -16508,7 +16522,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - v4.47: contradicoesDeEstado liga cada adjetivo de estado ao núcleo que ele qualifica (sintagma nominal ou sujeito da cópula), troca o escopo a cada oração com sujeito próprio e ignora estado negado, modal ou separado por marcador de tempo. Folha seca/terra molhada e porta aberta/janela fechada (que o filtro anterior acusava) não geram nada; porta aberta e fechada, copo cheio vazio, casa fria e quente sim. A ocorrência traz a entidade.
 - [x] `P11-B-01` válido/inválido/desconhecido/não aplicável em todos os críticos
   - v4.48: todo crítico de CRITICOS tem resultado (valido, invalido, valido_parcial, desconhecido, nao_aplicavel) e cobertura em todo capítulo; pontuarCapitulo dá estado a cada dimensão — sem dados, desconhecido/não aplicável, nota null e fora do total; o total traz a cobertura (fração do peso verificada). "Ana morreu. Ana comprou pão." sai com continuidade inválida.
-- [ ] `P11-E-01` confirmação só depois da revisão
+- [x] `P11-E-01` confirmação só depois da revisão
   - v4.58: BUG-020 resolvido por reconciliação; falta inverter a ordem (revisão antes de confirmar) — invariante 10 em tests/propriedades/invariantes.test.js.
 - [x] `P13-A-01` elenco livre (sem papéis G/M/B/A obrigatórios)
   - v4.45: elenco livre no enredo genérico — duas protagonistas sem mentor geram obra válida (frases com evento sem violação ou movimento de discurso, função em toda cena, arco que estabelece e resolve, pistas no núcleo, sem nomes do piloto, determinística). O enredo do piloto continua exigindo os seus papéis; levar o elenco livre para o motor completo é a P13-A-02 e a P13-B.
@@ -17116,6 +17130,11 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P09-F` — teste: `tests/linguistica/estilo.test.js › estilo como preferência, não cota`
 - [x] `P09-F-01` — teste: `tests/linguistica/estilo.test.js › perfis de estilo por gênero com parâmetros`
 - [x] `P09-F-02` — teste: `tests/linguistica/estilo.test.js › estilo como preferência, não cota`
+- [x] `P09-G` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-028 memória de saturação: nenhuma frase aparece mais de duas vezes dentro da janela de capítulos`
+- [x] `P09-G` — teste: `tests/linguistica/diversidade.test.js › repetição semântica por nível (ação, cena, conflito, arco)`
+- [x] `P09-G` — teste: `tests/linguistica/diversidade.test.js › recuperar a perda de diversidade da v4.8`
+- [x] `P09-G-01` — teste: `tests/linguistica/diversidade.test.js › repetição semântica por nível (ação, cena, conflito, arco)`
+- [x] `P09-G-02` — teste: `tests/linguistica/diversidade.test.js › recuperar a perda de diversidade da v4.8`
 - [x] `P10-B` — teste: `tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos`
 - [x] `P10-B` — teste: `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional`
 - [x] `P10-B-02` — teste: `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional`
@@ -17130,6 +17149,15 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P11-C` — teste: `tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências`
 - [x] `P11-C` — teste: `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos`
 - [x] `P11-C-02` — teste: `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos`
+- [x] `P11-D` — teste: `tests/integracao/reescrita.test.js › revisão discursiva (ordem, foco, transições)`
+- [x] `P11-D` — teste: `tests/integracao/reescrita.test.js › revisão dramática e estrutural com replanejamento`
+- [x] `P11-D-01` — teste: `tests/integracao/reescrita.test.js › revisão discursiva (ordem, foco, transições)`
+- [x] `P11-D-02` — teste: `tests/integracao/reescrita.test.js › revisão dramática e estrutural com replanejamento`
+- [x] `P11-E` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-020 revisão reconcilia eventos das frases que corta ou troca`
+- [x] `P11-E` — teste: `tests/integracao/confirmar-apos-validar.test.js › confirmação só depois da revisão`
+- [x] `P11-E` — teste: `tests/integracao/confirmar-apos-validar.test.js › limite de revisão sem aceitar contradição`
+- [x] `P11-E-01` — teste: `tests/integracao/confirmar-apos-validar.test.js › confirmação só depois da revisão`
+- [x] `P11-E-02` — teste: `tests/integracao/confirmar-apos-validar.test.js › limite de revisão sem aceitar contradição`
 - [x] `P11-F` — teste: `tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-034 avaliação com humanos na calibração`
 - [x] `P11-F` — teste: `tests/integracao/calibracao.test.js › calibração com textos reais, não só estragos`
 - [x] `P11-F-01` — teste: `tests/integracao/calibracao.test.js › calibração com textos reais, não só estragos`
@@ -17156,12 +17184,16 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P14-C-01` — teste: `tests/integracao/aprendizado.test.js › parâmetros versionados e congeláveis`
 - [x] `P15-E` — teste: `tests/escala/paralelismo.test.js › avaliação de candidatos em workers determinística`
 - [x] `P15-E-01` — teste: `tests/escala/paralelismo.test.js › avaliação de candidatos em workers determinística`
+- [x] `P16-B` — teste: `tests/linguistica/corpus.test.js › corpus de casos linguísticos difíceis`
+- [x] `P16-B-01` — teste: `tests/linguistica/corpus.test.js › corpus de casos linguísticos difíceis`
 - [x] `P16-E` — teste: `tests/escala/progressivo.test.js › escala 10 → 100.000 capítulos em modo semântico`
 - [x] `P16-E-01` — teste: `tests/escala/progressivo.test.js › escala 10 → 100.000 capítulos em modo semântico`
 - [x] `P16-G` — teste: `tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)`
 - [x] `P16-G-01` — teste: `tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)`
 - [x] `P16-H` — teste: `tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência`
 - [x] `P16-H-01` — teste: `tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência`
+- [x] `P16-I` — teste: `tests/longa-duracao/cem-mil.test.js › 100.000+ capítulos com amostragem integral`
+- [x] `P16-I-01` — teste: `tests/longa-duracao/cem-mil.test.js › 100.000+ capítulos com amostragem integral`
 - [x] `P18-J` — teste: `tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero`
 - [x] `P18-J` — teste: `tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA`
 - [x] `P18-J` — teste: `tests/agencia/json-ao-livro.test.js › benchmark de agência`

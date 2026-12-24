@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.45.0
+// @version      5.46.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -153,6 +153,7 @@
     if (tempo === "infinitivo pessoal") return lema + ["", "es", "", "mos", "des", "em"][p];
     return null;
   }
+  var CACHE_LEMA = /* @__PURE__ */ new Map();
   var INDICE = null;
   function indexar(lema) {
     INDICE || (INDICE = /* @__PURE__ */ new Map());
@@ -166,6 +167,22 @@
     if (!INDICE.has(lema)) INDICE.set(lema, { lema, tempo: "infinitivo", pessoa: null });
   }
   for (const l of Object.keys(IRR)) indexar(l);
+  function lematizar(forma2) {
+    const f = String(forma2 || "").toLowerCase();
+    if (CACHE_LEMA.has(f)) return CACHE_LEMA.get(f);
+    let r = INDICE?.get(f) || null;
+    if (!r) {
+      const tenta2 = [[/(ou)$/, "ar", "perfeito", 2], [/(aram)$/, "ar", "perfeito", 5], [/(ava)$/, "ar", "imperfeito", 2], [/(avam)$/, "ar", "imperfeito", 5], [/(eu)$/, "er", "perfeito", 2], [/(iu)$/, "ir", "perfeito", 2], [/(eram)$/, "er", "perfeito", 5], [/(iram)$/, "ir", "perfeito", 5], [/(ando)$/, "ar", "gerúndio", null], [/(endo)$/, "er", "gerúndio", null], [/(indo)$/, "ir", "gerúndio", null]];
+      for (const [re2, c2, t2, p] of tenta2) if (re2.test(f) && f.length > 4) {
+        let rz = f.replace(re2, "");
+        if (c2 === "ar") rz = rz.replace(/qu$/, "c").replace(/gu$/, "g");
+        r = { lema: rz + c2, tempo: t2, pessoa: p, adivinhado: true };
+        break;
+      }
+    }
+    CACHE_LEMA.set(f, r);
+    return r;
+  }
 
   // engine/src/seres.js
   var CLASSES = {
@@ -197,7 +214,7 @@
     luz: {
       pai: "coisa",
       comportamentos: { iluminar: { verbos: ["brilhava", "iluminava"] }, piscar: { verbos: ["piscou"] } },
-      bloqueios: [{ quando: (e, W) => !acesa(e, W), bloqueia: ["iluminar", "piscar", "tremer a chama"], porque: "apagada" }, { quando: (e) => e.attr.integridade < 30, bloqueia: ["iluminar", "piscar", "tremer a chama"], porque: "quebrada" }]
+      bloqueios: [{ quando: (e, W2) => !acesa(e, W2), bloqueia: ["iluminar", "piscar", "tremer a chama"], porque: "apagada" }, { quando: (e) => e.attr.integridade < 30, bloqueia: ["iluminar", "piscar", "tremer a chama"], porque: "quebrada" }]
     },
     // polimorfismo: a chama treme, gasta cera, se apaga com vento e com chuva; a luz elétrica zumbe e só falha
     "luz.chama": {
@@ -237,11 +254,11 @@
       pai: "vivo",
       atributos: { fome: { ini: 20, min: 0, max: 100 } },
       comportamentos: { ler: { verbos: ["leu"] }, mover: { verbos: ["andou", "foi"] }, correr: { verbos: ["correu"], custo: { energia: 8 } }, saltar: { verbos: ["pulou", "saltou"], custo: { energia: 6 } }, escalar: { verbos: ["subiu", "escalou"], custo: { energia: 6 } }, lutar: { verbos: ["lutou"], custo: { energia: 15 } }, falar: { verbos: ["disse"] }, pensar: { verbos: ["pensou"] }, sentir: { verbos: ["sentiu"] }, "emitir som": { verbos: ["suspirou"] }, pegar: { verbos: ["pegou"] } },
-      bloqueios: [{ quando: (e, W) => W?.escuro?.(), bloqueia: ["perceber", "ler"], porque: "escuro" }, { quando: (e) => e.estado.ferido, bloqueia: ["correr", "saltar", "escalar"], porque: "ferido" }, { quando: (e) => e.attr.energia < 15, bloqueia: ["correr", "saltar", "escalar", "lutar"], porque: "sem energia" }]
+      bloqueios: [{ quando: (e, W2) => W2?.escuro?.(), bloqueia: ["perceber", "ler"], porque: "escuro" }, { quando: (e) => e.estado.ferido, bloqueia: ["correr", "saltar", "escalar"], porque: "ferido" }, { quando: (e) => e.attr.energia < 15, bloqueia: ["correr", "saltar", "escalar", "lutar"], porque: "sem energia" }]
     },
     // ── animados não-vivos e criaturas (para outros gêneros; nenhum é usado pelo piloto, todos são testados)
     "nao-vivo": { pai: "animado", comportamentos: { mover: { verbos: ["se moveu"] } } },
-    fantasma: { pai: "nao-vivo", comportamentos: { mover: { verbos: ["flutuou", "atravessou a parede"] }, "atravessar paredes": { verbos: ["atravessou a parede"] }, falar: { verbos: ["sussurrou"] } }, remove: ["pegar"], bloqueios: [{ quando: (e, W) => W?.sit?.hora === "manha", bloqueia: ["mover", "falar"], porque: "some com a luz do dia" }] },
+    fantasma: { pai: "nao-vivo", comportamentos: { mover: { verbos: ["flutuou", "atravessou a parede"] }, "atravessar paredes": { verbos: ["atravessou a parede"] }, falar: { verbos: ["sussurrou"] } }, remove: ["pegar"], bloqueios: [{ quando: (e, W2) => W2?.sit?.hora === "manha", bloqueia: ["mover", "falar"], porque: "some com a luz do dia" }] },
     robo: {
       pai: "nao-vivo",
       atributos: { bateria: { ini: 100, min: 0, max: 100 } },
@@ -258,8 +275,8 @@
   };
   CLASSES.robo.animado = true;
   CLASSES["nao-vivo"].animado = true;
-  function acesa(e, W) {
-    return e?.estado?.aceso ?? (W?.sit ? W.sit.hora === "noite" : true);
+  function acesa(e, W2) {
+    return e?.estado?.aceso ?? (W2?.sit ? W2.sit.hora === "noite" : true);
   }
 
   // engine/src/prosa.js
@@ -1000,7 +1017,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.45.0";
+  var VERSAO = "5.46.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -3838,8 +3855,8 @@ pousar|pardal libélula corvo vespa
         }
         if (DET.has(ant) && I.pessoas.has(w) && !(toks[k + 1] && /^[A-ZÀ-Ý]/.test(toks[k + 1].t) && nomeados.has(toks[k + 1].w))) {
           const fem = /^(a|as|uma|aquela|aquelas|esta|essa|essas|da|na|à|pela|das|nas)$/.test(ant);
-          const ehPlural = /s$/.test(w) && w !== "deus";
-          if (ehPlural || I.coletivos.has(w)) add2(k, 1, "personagem", "coletivo", `${fem ? "as" : "os"} ${w}`);
+          const ehPlural2 = /s$/.test(w) && w !== "deus";
+          if (ehPlural2 || I.coletivos.has(w)) add2(k, 1, "personagem", "coletivo", `${fem ? "as" : "os"} ${w}`);
           else add2(k, 1, "personagem", "sem_nome", `${fem ? "a" : "o"} ${w}`);
           continue;
         }
@@ -11358,6 +11375,99 @@ estudar de perto||peq fixo
   var B1 = "(?!\\p{L})";
   var re = (x) => new RegExp(x, "giu");
   var PADRAO2 = [[re(`${B0}pra${B1}`), "para"], [re(`${B0}pro${B1}`), "para o"], [re(`${B0}tá${B1}`), "está"], [re(`${B0}tô${B1}`), "estou"], [re(`,?\\s*${B0}né${B1}`), ""], [re(`${B0}hm+[.,]?\\s*`), ""]];
+
+  // engine/src/verificadores.js
+  var W = (t2) => t2.match(/[\p{L}-]+/gu) || [];
+  var ARTIGOS = { o: ["m", "sg"], a: ["f", "sg"], os: ["m", "pl"], as: ["f", "pl"], um: ["m", "sg"], uma: ["f", "sg"], uns: ["m", "pl"], umas: ["f", "pl"] };
+  var ehPlural = (w) => /s$/.test(w) && !/(ês|ás|ós|us|is|lápis|vírus|ônibus|tênis|pires)$/.test(w);
+  var genAdj = (w) => /(a|as)$/.test(w) ? "f" : /(o|os)$/.test(w) ? "m" : null;
+  var pessoaDe = (w) => {
+    const l = lematizar(w.toLowerCase());
+    return l && l.pessoa != null ? l.pessoa : null;
+  };
+  function verificarConcordancia(frase) {
+    const w = W(frase).map((x) => x.toLowerCase());
+    const out = [];
+    for (let i = 0; i < w.length; i++) {
+      const art = ARTIGOS[w[i]];
+      if (!art || i + 1 >= w.length) continue;
+      const [g, n] = art;
+      const nome = w[i + 1];
+      if (w[i] === "a" && nome === "gente") {
+        const v2 = w.slice(i + 2).find((x) => pessoaDe(x) != null);
+        if (v2 && pessoaDe(v2) === 5) out.push({ codigo: "CONC-VERBO", evidencia: `a gente ${v2}`, correcao: "verbo no singular" });
+        continue;
+      }
+      if (n === "pl" && !ehPlural(nome)) out.push({ codigo: "CONC-SN-NUMERO", evidencia: `${w[i]} ${nome}` });
+      if (n === "sg" && ehPlural(nome) && !/ês$/.test(nome)) out.push({ codigo: "CONC-SN-NUMERO", evidencia: `${w[i]} ${nome}` });
+      for (let j = i + 2; j < Math.min(w.length, i + 4); j++) {
+        const a = w[j];
+        if (pessoaDe(a) != null || ARTIGOS[a] || /^(de|do|da|que|e|em|no|na)$/.test(a)) break;
+        const ga = genAdj(a);
+        if (ga && ga !== g && !/(ista|ense|nte|z|l|r)$/.test(a)) out.push({ codigo: "CONC-SN-GENERO", evidencia: `${w[i]} ${nome} ${a}` });
+        if (ga && n === "pl" !== ehPlural(a)) out.push({ codigo: "CONC-SN-NUMERO", evidencia: `${nome} ${a}` });
+      }
+      if (i === 0 || /^[.!?]$/.test(w[i - 1] || "")) {
+        const v2 = w.slice(i + 2).find((x) => pessoaDe(x) != null);
+        const p = v2 && pessoaDe(v2);
+        if (p === 2 && n === "pl") out.push({ codigo: "CONC-VERBO", evidencia: `${w[i]} ${nome} … ${v2}`, correcao: "verbo no plural" });
+        if (p === 5 && n === "sg" && !/^(gente)$/.test(nome)) out.push({ codigo: "CONC-VERBO", evidencia: `${w[i]} ${nome} … ${v2}`, correcao: "verbo no singular" });
+      }
+    }
+    const m = /^(eles|elas)\s+(\p{L}+)/iu.exec(frase);
+    if (m && pessoaDe(m[2]) === 2) out.push({ codigo: "CONC-VERBO", evidencia: m[0], correcao: "verbo no plural" });
+    return out;
+  }
+  function verificarRegencia(frase) {
+    const w = W(frase).map((x) => x.toLowerCase());
+    const out = [];
+    for (let i = 0; i + 1 < w.length; i++) {
+      const l = lematizar(w[i]);
+      const lema = l?.lema;
+      const prep = lema && REGENCIA[lema];
+      if (!prep || l.pessoa == null) continue;
+      if (ARTIGOS[w[i + 1]] && !["um", "uma", "uns", "umas"].includes(w[i + 1]) || /^(este|esta|isso|aquilo)$/.test(w[i + 1])) out.push({ codigo: "REG-SEM-PREPOSICAO", evidencia: `${w[i]} ${w[i + 1]}`, correcao: `${lema} ${prep}` });
+    }
+    return out;
+  }
+  var VERBO_A = /^(ir|chegar|voltar|obedecer|assistir|referir|pertencer|resistir|dirigir|entregar)$/;
+  function verificarCrase(frase) {
+    const w = W(frase);
+    const out = [];
+    for (let i = 0; i + 1 < w.length; i++) {
+      const a = w[i].toLowerCase(), b = w[i + 1].toLowerCase();
+      if (a === "à" || a === "às") {
+        if (/(ar|er|ir)$/.test(b) && (lematizar(b)?.lema === b || !lematizar(b) && b.length > 4)) out.push({ codigo: "CRASE-INFINITIVO", evidencia: `${a} ${b}` });
+        else if (/^(ele|ela|você|esta|essa|isso|mim|ti|cada|qualquer)$/.test(b)) out.push({ codigo: "CRASE-PRONOME", evidencia: `${a} ${b}` });
+        else if (/o$/.test(b) || /^(pé|cavalo|mar|sol)$/.test(b)) out.push({ codigo: "CRASE-MASCULINO", evidencia: `${a} ${b}` });
+      }
+      if (a === "a" && i > 0) {
+        const ant = w[i - 1].toLowerCase();
+        const l = /^(foi|foram|fui|fomos|vai|vão|vou|ia|iam|vamos)$/.test(ant) ? { lema: "ir" } : lematizar(ant);
+        if (l && VERBO_A.test(l.lema) && /a$/.test(b) && !/^(casa|terra|cavalo)$/.test(b) && b.length > 2 && lematizar(b)?.pessoa == null) out.push({ codigo: "CRASE-FALTANDO", evidencia: `${w[i - 1]} a ${b}`, correcao: `${w[i - 1]} à ${b}` });
+      }
+    }
+    return out;
+  }
+  var ATONOS = /^(me|te|se|lhe|lhes|nos|vos)$/i;
+  var ATRATORES = /^(não|nunca|jamais|ninguém|nada|que|quem|já|também|sempre|só)$/i;
+  function verificarColocacao(frase) {
+    const out = [];
+    const w = W(frase);
+    if (w.length > 1 && ATONOS.test(w[0]) && /^\p{Lu}/u.test(w[0])) out.push({ codigo: "COLOC-INICIO", evidencia: `${w[0]} ${w[1]}`, correcao: `${w[1].charAt(0).toUpperCase() + w[1].slice(1)}-${w[0].toLowerCase()}` });
+    for (let i = 0; i + 1 < w.length; i++) if (ATRATORES.test(w[i]) && /-(me|te|se|lhe|lhes|nos|vos|o|a|os|as)$/i.test(w[i + 1])) {
+      const [v2, p] = w[i + 1].split("-");
+      out.push({ codigo: "COLOC-ATRATOR", evidencia: `${w[i]} ${w[i + 1]}`, correcao: `${w[i]} ${p} ${v2}` });
+    }
+    return out;
+  }
+  var VERIFICADORES = Object.freeze({ concordancia: verificarConcordancia, regencia: verificarRegencia, crase: verificarCrase, colocacao: verificarColocacao });
+
+  // engine/src/revisao-discursiva.js
+  var VAZIAS8 = new Set("o a os as um uma uns umas de do da dos das em no na nos nas e que se com por para ao à como mas não mais já ele ela eles elas lhe era foi tinha estava".split(" "));
+
+  // engine/src/diversidade-niveis.js
+  var JANELAS_NIVEL = Object.freeze({ acao: 6, cena: 4, conflito: 3, arco: 3 });
 
   // engine/src/index.js
   function registroPadrao() {

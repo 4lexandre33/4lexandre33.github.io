@@ -2,6 +2,57 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 146 · 2026-12-24 · v5.46.0 · P16-I-01 (100.000+), P16-B-01 (corpus linguístico), P11-D e P11-E (reescrita e confirmação transacional) e P09-G (diversidade multinível)
+
+### Blocos fechados
+
+P16-I, P16-B, P11-D, P11-E e P09-G. **Grafo:** 406/417 tarefas, 198/206 requisitos (96,1%).
+
+### P16-I-01 · 100.000+ capítulos com amostragem integral
+
+- **`tools/cem-mil.mjs` grava `docs/desenvolvimento/CEM_MIL.json`:**
+  - **Semântico completo:** 100.000 capítulos em 8,8 s, com o estado em 27,1 KB.
+  - **Obra real com texto:** 2.000 capítulos em modo leve. Os capítulos 1, 10, 100, 500, 1.000 e 2.000 foram realizados por inteiro e guardados (texto, hash, nota de 93,8 a 98,4). O heap ficou em no máximo 326 MB.
+- **Impedimentos registrados:**
+  1. 100.000 capítulos com texto levariam no mínimo cerca de 10 h.
+  2. **Achado:** o custo por capítulo da obra com texto cresce, de 170 ms no início para cerca de 518 ms na segunda metade (até o capítulo 2.000), embora o estado semântico não cresça. Fica para investigação.
+  3. `gerarObra` não parte de um estado semântico pronto.
+- **Reprodutível:** o capítulo 10 amostrado sai com o mesmo hash numa obra nova.
+
+### P16-B-01 · corpus de casos linguísticos difíceis
+
+- **`tests/dados/corpus-linguistico.json`:** 73 casos rotulados de concordância, regência, crase e colocação. São duas partes:
+  - **desenvolvimento** (47 casos): usada para ajustar os verificadores;
+  - **validação** (26 casos): escrita depois e não usada para ajustar.
+- **`engine/src/verificadores.js`:** `verificarConcordancia`, `verificarRegencia`, `verificarCrase`, `verificarColocacao` e `colocarPronome`.
+- **Resultado:** 47/47 no desenvolvimento e **24/26 na validação**. As duas falhas são de crase ("chegaram a cidade baixa", "entregou a carta a ele") e ficam registradas no teste.
+- **Comparação:** o crítico de concordância antigo acerta 7 de 14 casos de concordância; o verificador estrutural acerta os 14.
+
+### P11-D-01 e P11-D-02 · revisão discursiva; revisão dramática com replanejamento
+
+- **`reordenarParagrafo`:**
+  - Num parágrafo embaralhado, a coesão medida sobe de 0,13 para mais de 0,43, respeitando as restrições de causa.
+  - Falas e marcas de tempo não se movem.
+  - O parágrafo que já está bom não muda.
+- **`criarEditorDramatico`:**
+  - Rejeita a cena sem objetivo, conflito, virada de valor ou função, ou a cena repetida, e pede novo plano.
+  - Se o orçamento acabar sem conserto, devolve a cena com os motivos em aberto.
+
+### P11-E-01 e P11-E-02 · confirmar só depois de validar
+
+- **`revisarEConfirmar`:** durante a revisão, o núcleo ainda não tem os eventos. Eles só são confirmados com o texto revisado validado.
+- **Orçamento esgotado com contradição:** descarta a transação (zero eventos) e replaneja.
+
+### P09-G-01 e P09-G-02 · diversidade multinível
+
+- **`repeticaoPorNivel`:** dá assinatura e hash por nível, sem penalizar a repetição intencional marcada. Mede os quatro níveis numa obra real.
+- **A/B contra a v4.7:** a v4.7 saiu do histórico do Pages, e as duas foram avaliadas pelo mesmo avaliador (`pontuarCapitulo` atual), em 8 capítulos × 6 sementes × 2 universos. Diversidade: **79,67 (v4.7) → 80,98 (atual)**, sem reverter a correção de identidade.
+
+### Comum
+
+- **Texto:** idêntico (hashes 7e9a7f316c27, 6e65cb8ef11e; piloto cdfc5529).
+- **Suíte:** 646 passaram, mais 1 falha esperada.
+
 ## Incremento 145 · 2026-12-24 · v5.45.0 · P18-J completo (J-03 benchmark de agência, J-04 fidelidade da pós-edição), P16-H-01 (benchmark literário) e P10-D-02 (voz × interlocutor e emoção)
 
 ### P18-J-03 · benchmark de agência
