@@ -690,6 +690,14 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.52.0 · Programa MN: agentes que decidem pelo que sabem
+
+- Programa MN em 50 de 149 tarefas e 3 de 28 requisitos.
+- Ficha formal do personagem, deliberação por crenças, desejos e intenções com custo, emoção avaliada para cada personagem que soube, vida emocional com gatilhos e mascaramento, confiança com reconciliação gradual.
+- Diário causal com vínculos tipados e consultas paginadas por evento ou pessoa; decisões gravadas com o retrato da época.
+- Eventos compilados em proposições com polaridade, modalidade, tempo e foco.
+- Texto gerado igual ao da v5.51 (as novidades ainda não entram na prosa).
+
 ## v5.51.0 · Programa MN: universo livre retoma como o piloto
 
 - Enredo genérico com checkpoint, retomada (com manifesto), parada a pedido, eventos por capítulo e lote durável.
