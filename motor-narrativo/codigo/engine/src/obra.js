@@ -5,7 +5,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '5.50.0';
+export const VERSAO_CHECKPOINT = '5.51.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -92,7 +92,7 @@ export function* gerarObra(opcoes = {}) {
   instalarFuncoes1(__ob);
   preparar1(__ob);
 
-  if (__ob.U0.enredo === 'generico') { if (__ob.opcoes.retomar || __ob.opcoes.checkpointACada) throw new Error('enredo genérico: checkpoint e retomada ainda não existem (refaça a obra, é barato)'); return yield* gerarObraGenerica(__ob.opcoes, __ob.U0); }
+  if (__ob.U0.enredo === 'generico') return yield* gerarObraGenerica({ ...__ob.opcoes, _versaoCheckpoint: VERSAO_CHECKPOINT }, __ob.U0); // MN-D08: o genérico tem checkpoint, retomada, manifesto, parada e eventos como o piloto
   preparar2(__ob);
   preparar3(__ob);
   preparar4(__ob);

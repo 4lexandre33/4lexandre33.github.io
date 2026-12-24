@@ -5151,8 +5151,8 @@
   ],
   "estados": [
    "concluida",
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5163,6 +5163,16 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-c.test.js › MN-C01 Ambos os pacotes atuais convertem com lista explícita de campos sem equivalente",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-c.test.js › MN-C02 Erro aponta caminho JSON, dois fatos conflitantes e fonte de cada um",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-c.test.js › MN-C03 Alteração permitida afeta um ramo e mantém original reproduzível",
     "data": "2026-12-24"
    }
   ]
@@ -5190,7 +5200,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente"
   ],
@@ -5229,6 +5239,11 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-d.test.js › MN-D07 Rejeição ou exceção restaura estado e RNG, revisão que muda ação recalcula efeitos",
     "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-d.test.js › MN-D08 Mares de Vidro retoma no capítulo seguinte com hashes e eventos iguais",
+    "data": "2026-12-24"
    }
   ]
  },
@@ -5245,7 +5260,7 @@
    "MN-E07"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5253,7 +5268,13 @@
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-e.test.js › MN-E01 Espectador ausente não sabe segredo sem cadeia de transmissão",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-F",
@@ -5270,7 +5291,7 @@
    "MN-F09"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5280,7 +5301,13 @@
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-f.test.js › MN-F01 Planejador explica quando metas são incompatíveis sem inventar saída",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-G",
@@ -5724,12 +5751,17 @@
   ],
   "estados": [
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-a.test.js › MN-A01 Reproduzir os casos do kit e registrar divergências por capítulo",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-d.test.js › MN-D08 Mares de Vidro retoma no capítulo seguinte com hashes e eventos iguais",
     "data": "2026-12-24"
    }
   ]

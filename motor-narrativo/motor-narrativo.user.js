@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.50.0
+// @version      5.51.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1019,7 +1019,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.50.0";
+  var VERSAO = "5.51.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -8472,7 +8472,7 @@ N11.extincao 0.5: sumir desaparecer
   var FONTES_SEM_TROCA = Object.freeze(["benevolencia", "lealdade", "dever"]);
 
   // engine/src/nucleo-tabelas.js
-  var CONDICOES = /* @__PURE__ */ new Set(["vivo", "ferido", "livre_ou_dono", "existe", "cabe", "portador", "estado_igual", "minimo", "sabe", "no_lugar", "nao_ferido", "maximo", "lei", "membro", "caixa", "apoio_faccao", "saldo", "parte_acordo", "acordo_estado", "recurso"]);
+  var CONDICOES = /* @__PURE__ */ new Set(["vivo", "ferido", "livre_ou_dono", "existe", "cabe", "portador", "estado_igual", "minimo", "sabe", "no_lugar", "nao_ferido", "maximo", "lei", "membro", "caixa", "apoio_faccao", "saldo", "parte_acordo", "acordo_estado", "recurso", "sabe_fato"]);
   var EFEITOS = /* @__PURE__ */ new Set(["esta_em", "dono", "estado", "fisico", "sabe", "cre", "revisa", "refuta", "relacao", "objetivo", "tentou", "contido", "proprietario", "devolve", "destruido", "incrementa", "tempo_corpo", "et", "segredo", "habilidade", "ensino", "org", "acordo"]);
 
   // engine/src/acoes.js
@@ -10553,8 +10553,16 @@ N11.extincao 0.5: sumir desaparecer
   // engine/src/universos.js
   var UNIVERSOS = Object.fromEntries(Object.entries(PACOTES).sort(([a], [b]) => a === "jujutsu" ? -1 : b === "jujutsu" ? 1 : a.localeCompare(b)).map(([id, p]) => [id, carregarPacote(p)]));
 
+  // engine/src/memoria.js
+  var PESOS_RELEVANCIA = { sim: 0.3, imp: 0.2, emo: 0.15, ctx: 0.15, rec: 0.1, pend: 0.1 };
+  var PESOS_LEMBRANCA = Object.freeze({ ...PESOS_RELEVANCIA, sim: PESOS_RELEVANCIA.sim + PESOS_RELEVANCIA.rec, rec: 0 });
+  var VAZIAS4 = new Set("a o as os um uma de da do das dos em na no nas nos por pela pelo para com sem e ou que se mais ao à seu sua".split(" "));
+  var B64A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  var B64V = new Int8Array(128).fill(-1);
+  for (let i = 0; i < 64; i++) B64V[B64A.charCodeAt(i)] = i;
+
   // engine/src/aprendizado.js
-  var VAZIAS4 = new Set("a o as os um uma de da do das dos em na no nas nos e que se ele ela eles elas por para com sem mas foi era".split(" "));
+  var VAZIAS5 = new Set("a o as os um uma de da do das dos em na no nas nos e que se ele ela eles elas por para com sem mas foi era".split(" "));
   var ESCOPOS_APRENDIZADO = Object.freeze(["global", "estilo", "obra", "personagem", "usuario"]);
 
   // engine/src/anotacao.js
@@ -10581,14 +10589,6 @@ N11.extincao 0.5: sumir desaparecer
     cascata: ["consequências até o limite do capítulo", "metade das consequências por capítulo", "só 1 consequência por capítulo"],
     revisao: ["todas as rodadas de revisão", "uma rodada a menos", "revisão pulada"]
   });
-
-  // engine/src/memoria.js
-  var PESOS_RELEVANCIA = { sim: 0.3, imp: 0.2, emo: 0.15, ctx: 0.15, rec: 0.1, pend: 0.1 };
-  var PESOS_LEMBRANCA = Object.freeze({ ...PESOS_RELEVANCIA, sim: PESOS_RELEVANCIA.sim + PESOS_RELEVANCIA.rec, rec: 0 });
-  var VAZIAS5 = new Set("a o as os um uma de da do das dos em na no nas nos por pela pelo para com sem e ou que se mais ao à seu sua".split(" "));
-  var B64A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-  var B64V = new Int8Array(128).fill(-1);
-  for (let i = 0; i < 64; i++) B64V[B64A.charCodeAt(i)] = i;
 
   // engine/src/diretor.js
   var OBJETIVOS_DIRETOR = Object.freeze([

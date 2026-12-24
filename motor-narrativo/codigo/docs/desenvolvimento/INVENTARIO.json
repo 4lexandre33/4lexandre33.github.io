@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-24T20:14:04.298Z",
+ "gerado": "2026-12-24T21:21:29.233Z",
  "totais": {
-  "modulos": 197,
-  "linhas": 30296,
-  "kb": 2827,
-  "obraKB": 7.6,
+  "modulos": 199,
+  "linhas": 30433,
+  "kb": 2844,
+  "obraKB": 7.5,
   "naGeracao": 102,
   "foraDaGeracao": [
    "ablacao.js",
@@ -17,6 +17,7 @@
    "benchmark-literario.js",
    "biblioteca.js",
    "calibracao-humana.js",
+   "camadas-canone.js",
    "camadas-tabelas-lexico.js",
    "camadas-tabelas.js",
    "camadas.js",
@@ -55,6 +56,7 @@
    "fabula-discurso.js",
    "ficha.js",
    "fidelidade.js",
+   "final-autoral.js",
    "fora-de-cena.js",
    "frames.js",
    "gramatica.js",
@@ -514,6 +516,21 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — v5.43 · P11-F-01: calibração com textos reais, não só com estragos.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "camadas-canone.js": {
+   "linhas": 39,
+   "kb": 4.2,
+   "exportacoes": 2,
+   "imports": [
+    "memoria.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-C03: camadas do cânone. Quatro camadas que não se misturam:",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -1394,13 +1411,15 @@
    "exposto": true
   },
   "enredo-generico.js": {
-   "linhas": 92,
-   "kb": 8.5,
+   "linhas": 116,
+   "kb": 11.9,
    "exportacoes": 1,
    "imports": [
     "nucleo.js",
     "cenas.js",
-    "prosa.js"
+    "prosa.js",
+    "serializacao.js",
+    "memoria.js"
    ],
    "importadoPor": [
     "obra-base.js",
@@ -1652,6 +1671,19 @@
    "naGeracao": false,
    "exposto": true
   },
+  "final-autoral.js": {
+   "linhas": 35,
+   "kb": 3.6,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-F01: final autoral em condições de mundo (complementa intencao-autoral.js, P18-G-03). O autor diz o final desejado (condições que devem",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "focalizacao.js": {
    "linhas": 64,
    "kb": 5.7,
@@ -1765,8 +1797,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 876,
-   "kb": 55.3,
+   "linhas": 878,
+   "kb": 55.5,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1952,7 +1984,9 @@
     "diferidos.js",
     "indice-frio.js",
     "memoria-niveis.js",
-    "pacote-v2.js"
+    "pacote-v2.js",
+    "camadas-canone.js",
+    "final-autoral.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -2238,6 +2272,8 @@
     "schema.js"
    ],
    "importadoPor": [
+    "camadas-canone.js",
+    "enredo-generico.js",
     "index.js",
     "index.js",
     "lotes.js",
@@ -2409,7 +2445,7 @@
   },
   "nucleo-tabelas.js": {
    "linhas": 194,
-   "kb": 21.5,
+   "kb": 21.6,
    "exportacoes": 14,
    "imports": [
     "serializacao.js",
@@ -2427,8 +2463,8 @@
    "exposto": true
   },
   "nucleo.js": {
-   "linhas": 388,
-   "kb": 46.3,
+   "linhas": 391,
+   "kb": 47.2,
    "exportacoes": 2,
    "imports": [
     "serializacao.js",
@@ -2765,7 +2801,7 @@
   },
   "obra.js": {
    "linhas": 127,
-   "kb": 7.6,
+   "kb": 7.5,
    "exportacoes": 4,
    "imports": [
     "obra-configuracao.js",
@@ -2930,9 +2966,9 @@
    "exposto": true
   },
   "pacote-v2.js": {
-   "linhas": 51,
-   "kb": 5.5,
-   "exportacoes": 3,
+   "linhas": 85,
+   "kb": 9.8,
+   "exportacoes": 4,
    "imports": [],
    "importadoPor": [
     "index.js"
@@ -3579,6 +3615,7 @@
     "dialogo.js",
     "dimensoes.js",
     "discurso.js",
+    "enredo-generico.js",
     "enredo.js",
     "enredo.js",
     "focalizacao.js",

@@ -53,7 +53,7 @@ export const ACOES = {
   // v4.27 · P02-C-04: segredo — quem guarda sabe; fica pendente enquanto só os guardiões sabem
   guardar_segredo: { observavel: 'oculto', pre: [], efe: [{ tipo: 'sabe', sujeito: '$agente', objeto: '$fato' }, { tipo: 'segredo', sujeito: '$agente', objeto: '$fato' }] },
   // v4.41 · P05-E: contar em voz alta — quem ouve passa a saber, e quem está junto também (testemunhas)
-  contar: { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [{ tipo: 'sabe', sujeito: '$agente', objeto: '$fato' }, { tipo: 'sabe', sujeito: '$paciente', objeto: '$fato' }] },
+  contar: { pre: [{ tipo: 'vivo', sujeito: '$agente' }, { tipo: 'sabe_fato', sujeito: '$agente', objeto: '$fato' }], efe: [{ tipo: 'sabe', sujeito: '$agente', objeto: '$fato' }, { tipo: 'sabe', sujeito: '$paciente', objeto: '$fato' }] },
   // v4.34 · P05-I: progressão — habilidade (prática, ensino), dinheiro, posto e influência só mudam por evento
   praticar_habilidade: { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [{ tipo: 'habilidade', sujeito: '$agente', objeto: '$habilidade', valor: '$intensidade' }] },
   ensinar_habilidade: { pre: [{ tipo: 'vivo', sujeito: '$agente' }, { tipo: 'vivo', sujeito: '$paciente' }], efe: [{ tipo: 'ensino', sujeito: '$paciente', objeto: '$habilidade', valor: '$agente' }] },
@@ -64,7 +64,7 @@ export const ACOES = {
   ganhar_influencia: { pre: [], efe: [{ tipo: 'incrementa', sujeito: '$paciente', objeto: 'influencia', valor: '$valor' }] },
 };
 
-export const CONDICOES = new Set(['vivo', 'ferido', 'livre_ou_dono', 'existe', 'cabe', 'portador', 'estado_igual', 'minimo', 'sabe', 'no_lugar', 'nao_ferido', 'maximo', 'lei', 'membro', 'caixa', 'apoio_faccao', 'saldo', 'parte_acordo', 'acordo_estado', 'recurso']);
+export const CONDICOES = new Set(['vivo', 'ferido', 'livre_ou_dono', 'existe', 'cabe', 'portador', 'estado_igual', 'minimo', 'sabe', 'no_lugar', 'nao_ferido', 'maximo', 'lei', 'membro', 'caixa', 'apoio_faccao', 'saldo', 'parte_acordo', 'acordo_estado', 'recurso', 'sabe_fato']);
 
 export const EFEITOS = new Set(['esta_em', 'dono', 'estado', 'fisico', 'sabe', 'cre', 'revisa', 'refuta', 'relacao', 'objetivo', 'tentou', 'contido', 'proprietario', 'devolve', 'destruido', 'incrementa', 'tempo_corpo', 'et', 'segredo', 'habilidade', 'ensino', 'org', 'acordo']);
 

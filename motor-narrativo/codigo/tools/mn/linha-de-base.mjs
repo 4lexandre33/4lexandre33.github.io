@@ -26,12 +26,11 @@ export function medir(caps) {
 }
 export function rodarCaso(id) {
   const [u, piso, n] = AUDITORIA[id]; const op = { semente: SEMENTE, capitulos: n, palavras: piso, ...(u === 'mares' ? { pacote: pacoteMaresDeVidro(M) } : { universo: u }) };
-  const t0 = Date.now(); let ck = null; const generico = u === 'mares';
-  const o = M.escreverObra(generico ? op : { ...op, checkpointACada: n - 2, aoCheckpoint: (c) => { ck = JSON.stringify(c); } });
+  const t0 = Date.now(); let ck = null; /* desde a v5.50 (MN-D08) o genérico também tem checkpoint e retomada */
+  const o = M.escreverObra({ ...op, checkpointACada: n - 2, aoCheckpoint: (c) => { ck = JSON.stringify(c); } });
   const ms = Date.now() - t0; const m = medir(o.capitulos);
   let retomada;
-  if (generico) { try { M.escreverObra({ ...op, checkpointACada: n - 2 }); retomada = { estado: 'aceita (inesperado)' }; } catch (e) { retomada = { estado: 'recusada', motivo: e.message }; } }
-  else { const r = M.escreverObra({ ...op, retomar: JSON.parse(ck) }); const hs = r.capitulos.slice(n - 2).map((c) => M.hashTexto(c.texto)); retomada = { estado: 'executada', capitulos: 2, iguais: hs.filter((h, k) => h === m.por[n - 2 + k].hash).length, checkpointMB: +(ck.length / 1048576).toFixed(2) }; }
+  { const r = M.escreverObra({ ...op, retomar: JSON.parse(ck) }); const hs = r.capitulos.slice(n - 2).map((c) => M.hashTexto(c.texto)); retomada = { estado: 'executada', capitulos: 2, iguais: hs.filter((h, k) => h === m.por[n - 2 + k].hash).length, checkpointMB: +(ck.length / 1048576).toFixed(2) }; }
   const a = AUDITORIA[id]; const atingiram = m.por.filter((x) => x.palavras >= piso).length;
   const divergencias = [];
   for (const [campo, aud, agora] of [['mínimo', a[3], m.minimo], ['média', a[4], m.media], ['máximo', a[5], m.maximo], ['atingiram o piso', a[6], atingiram], ['repetição %', a[7], m.repeticao]]) if (aud !== agora) divergencias.push({ campo, auditoria546: aud, v547: agora });

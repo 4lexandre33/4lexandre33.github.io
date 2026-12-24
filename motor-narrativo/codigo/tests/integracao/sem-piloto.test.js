@@ -43,7 +43,7 @@ describe('P13-A', () => {
     // contrações e determinismo
     expect(texto).not.toMatch(/\b(de o|em a|em o|de a)\b/);
     expect(M.escreverObra({ pacote: pacote(), capitulos: 4, semente: 'livre', palavras: 600 }).capitulos.map((c) => c.texto).join('\n')).toBe(texto);
-    expect(() => M.escreverObra({ pacote: pacote(), capitulos: 2, retomar: {} })).toThrow(/checkpoint e retomada/);
+    expect(() => M.escreverObra({ pacote: pacote(), capitulos: 2, retomar: {} })).toThrow(/formato|checkpoint/); /* MN-D08: o genérico retoma; um checkpoint vazio é recusado como inválido */
   });
 
   it('enredo genérico sem nomes do piloto no núcleo', () => {

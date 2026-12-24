@@ -4,13 +4,13 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 29 / 149 concluídas (141 do prompt, 8 acrescentadas) |
-| Requisitos | 1 / 28 satisfeitos |
+| Tarefas | 34 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Requisitos | 2 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-A04, MN-B08, MN-C02, MN-D08, MN-E01, MN-J01, MN-L02, MN-L04, MN-M07, MN-N01, MN-P01, MN-R01, MN-D10, MN-L07 |
-| Caminho crítico (24) | MN-E01 → MN-E03 → MN-E04 → MN-E05 → MN-E06 → MN-F03 → MN-G02 → MN-Q04 → MN-G03 → MN-H06 → MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
+| Prontas agora | MN-A04, MN-B08, MN-C04, MN-C06, MN-E02, MN-E03, MN-F02, MN-J01, MN-L02, MN-L04, MN-M07, MN-N01, MN-O01, MN-P01, MN-P04, MN-R01, MN-D10, MN-L07 |
+| Caminho crítico (23) | MN-E03 → MN-E04 → MN-E05 → MN-E06 → MN-F03 → MN-G02 → MN-Q04 → MN-G03 → MN-H06 → MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
 
@@ -75,7 +75,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 | REQ-MN-CR-01 | Nenhuma perda silenciosa | B01, B02, B04, M03 | sim |
 | REQ-MN-CR-02 | Nenhuma duplicação de efeito | B05, D06, N05 | não |
 | REQ-MN-CR-03 | Restauração em processo limpo | B08, L05 | não |
-| REQ-MN-CR-04 | Estado e texto esperados pela versão | A01, D08 | não |
+| REQ-MN-CR-04 | Estado e texto esperados pela versão | A01, D08 | sim |
 | REQ-MN-CR-05 | Isolamento de obras e ramos | M02, E04 | não |
 | REQ-MN-CR-06 | Nenhum capítulo publicado abaixo do piso | H09, H11, Q06 | não |
 | REQ-MN-CR-07 | Nenhuma violação conhecida de invariantes | J01, D07 | não |
@@ -255,7 +255,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## C · Universo e premissa externos (P0)
 
-Áreas: pacotes.js, canone.js, multiverso.js, fontes.js, camadas-dados.js. 1 de 8 concluídas.
+Áreas: pacotes.js, canone.js, multiverso.js, fontes.js, camadas-dados.js. 3 de 8 concluídas.
 
 ### [x] MN-C01 · Definir esquema de entrada versionado e conversor do formato 1
 
@@ -267,22 +267,25 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.50: formato 2 do pacote (docs/desenvolvimento/mn/esquema-pacote-v2.json) e converterPacoteV1; os dois pilotos convertem; sem equivalente: plano, termos e técnicas por papel do piloto (para adaptadores.piloto) e a cena dos marcos; lacunas: tipo, participantes e resultado dos marcos e as fontes.
 - **Evidências:** `tests/mn/fase-c.test.js › MN-C01 Ambos os pacotes atuais convertem com lista explícita de campos sem equivalente`
 
-### [ ] MN-C02 · Validar referências, intervalos, ciclos e origem por afirmação
+### [x] MN-C02 · Validar referências, intervalos, ciclos e origem por afirmação
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 4
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 4
 - **Depende de:** C01
 - **Aceite:** Erro aponta caminho JSON, dois fatos conflitantes e fonte de cada um
 - **Teste previsto:** `tests/mn/fase-c.test.js › MN-C02 Erro aponta caminho JSON, dois fatos conflitantes e fonte de cada um`
 - **Base no legado:** P13-C
+- **Situação na v5.47:** Feito na v5.51: validarPacoteProfundo (referências, intervalos, ciclos entre marcos, afirmações conflitantes com as duas fontes, chaves de protótipo).
+- **Evidências:** `tests/mn/fase-c.test.js › MN-C02 Erro aponta caminho JSON, dois fatos conflitantes e fonte de cada um`
 
-### [ ] MN-C03 · Separar cânone, versão da obra, alterações do autor e história realizada
+### [x] MN-C03 · Separar cânone, versão da obra, alterações do autor e história realizada
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 5
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 5
 - **Depende de:** C02
 - **Aceite:** Alteração permitida afeta um ramo e mantém original reproduzível
 - **Teste previsto:** `tests/mn/fase-c.test.js › MN-C03 Alteração permitida afeta um ramo e mantém original reproduzível`
 - **Base no legado:** P13-E
-- **Situação na v5.47:** canone.js (validarCanone, alterarCanone) existe, mas não é importado por obra.js.
+- **Situação na v5.47:** Feito na v5.51: criarCamadasDeCanone (cânone congelado com impressão estável, versão da obra, alterações por ramo com autorização para marco obrigatório, história realizada pelo diário).
+- **Evidências:** `tests/mn/fase-c.test.js › MN-C03 Alteração permitida afeta um ramo e mantém original reproduzível`
 
 ### [ ] MN-C04 · Modelar alma, corpo, identidade social, idade e memória de origem
 
@@ -327,7 +330,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## D · Estado e causalidade (P0)
 
-Áreas: nucleo.js, mundo.js, acoes.js, causal.js, confirmacao.js, enredo-generico.js. 7 de 10 concluídas.
+Áreas: nucleo.js, mundo.js, acoes.js, causal.js, confirmacao.js, enredo-generico.js. 8 de 10 concluídas.
 
 ### [x] MN-D01 · Definir autoridade de cada campo entre núcleo, mundo, agentes e roteiro
 
@@ -399,14 +402,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.50: opcoes.transacaoCena marca cada cena pelo checkpointer e restaura estado e sorteios numa exceção (hash igual ao do marco); revisarEConfirmar aceita revisão que muda a ação (descarta pendentes e emite os novos).
 - **Evidências:** `tests/mn/fase-d.test.js › MN-D07 Rejeição ou exceção restaura estado e RNG, revisão que muda ação recalcula efeitos`
 
-### [ ] MN-D08 · Unificar execução do piloto e do genérico mantendo planejadores distintos
+### [x] MN-D08 · Unificar execução do piloto e do genérico mantendo planejadores distintos
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 10
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 10
 - **Depende de:** D07, A06, C01, M05
 - **Aceite:** Mares de Vidro retoma no capítulo seguinte com hashes e eventos iguais
 - **Teste previsto:** `tests/mn/fase-d.test.js › MN-D08 Mares de Vidro retoma no capítulo seguinte com hashes e eventos iguais`
 - **Base no legado:** P13-A, P01-BUG-024
-- **Situação na v5.47:** Confirmado na v5.47: obra.js:93 recusa checkpoint e retomada no enredo genérico e devolve gerarObraGenerica antes da inicialização dos subsistemas.
+- **Situação na v5.47:** Feito na v5.51: o genérico tem checkpoint com manifesto, retomada, parada a pedido e eventos por capítulo, como o piloto; Mares de Vidro retoma de 1, 3 ou 5 com hashes e eventos iguais e roda no lote durável. Planejadores continuam distintos; o limite de 40 cenas é tarefa da Q06.
+- **Evidências:** `tests/mn/fase-d.test.js › MN-D08 Mares de Vidro retoma no capítulo seguinte com hashes e eventos iguais`
 
 ### [ ] MN-D09 · Validar cânone no registro confirmado e calcular impacto de retcon
 
@@ -427,15 +431,17 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## E · Memória individual e informação (P0)
 
-Áreas: memoria.js, recuperacao-hibrida.js, leitor-informacional.js, teoria-mente.js. 0 de 7 concluídas.
+Áreas: memoria.js, recuperacao-hibrida.js, leitor-informacional.js, teoria-mente.js. 1 de 7 concluídas.
 
-### [ ] MN-E01 · Registrar testemunhas, canal, fonte, confiança e tempo de aquisição
+### [x] MN-E01 · Registrar testemunhas, canal, fonte, confiança e tempo de aquisição
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 5
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 5
 - **Depende de:** D02
 - **Aceite:** Espectador ausente não sabe segredo sem cadeia de transmissão
 - **Teste previsto:** `tests/mn/fase-e.test.js › MN-E01 Espectador ausente não sabe segredo sem cadeia de transmissão`
 - **Base no legado:** P04-D
+- **Situação na v5.47:** Feito na v5.51: com epistemicaEstrita, o núcleo infere testemunhas de eventos visíveis, a testemunha aprende o fato com canal e evidência e contar exige que quem conta saiba (condição sabe_fato). Sem a opção, nada muda (piloto igual); ligar por padrão exige A/B.
+- **Evidências:** `tests/mn/fase-e.test.js › MN-E01 Espectador ausente não sabe segredo sem cadeia de transmissão`
 
 ### [ ] MN-E02 · Separar visão de mundo, personagem, narrador, leitor e autor
 
@@ -489,16 +495,17 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## F · Planejamento e personagens (P1)
 
-Áreas: narrativa.js, agentes.js, arcos-narrativos.js, htn-niveis.js, ipocl.js, saga.js. 0 de 9 concluídas.
+Áreas: narrativa.js, agentes.js, arcos-narrativos.js, htn-niveis.js, ipocl.js, saga.js. 1 de 9 concluídas.
 
-### [ ] MN-F01 · Representar final desejado, condições de derrota e limites autorais
+### [x] MN-F01 · Representar final desejado, condições de derrota e limites autorais
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 11
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 11
 - **Depende de:** D08, C03
 - **Aceite:** Planejador explica quando metas são incompatíveis sem inventar saída
 - **Teste previsto:** `tests/mn/fase-f.test.js › MN-F01 Planejador explica quando metas são incompatíveis sem inventar saída`
 - **Base no legado:** P06-B
-- **Situação na v5.47:** htn-niveis.js e ipocl.js existem, mas não são importados por obra.js.
+- **Situação na v5.47:** Feito na v5.51: criarFinalAutoral (final, derrota, limites, irreversíveis); conflitos e impossibilidades explicados sem inventar saída. Nota: um módulo do legado (intencao-autoral.js) foi sobrescrito por engano e restaurado idêntico da cópia publicada.
+- **Evidências:** `tests/mn/fase-f.test.js › MN-F01 Planejador explica quando metas são incompatíveis sem inventar saída`
 
 ### [ ] MN-F02 · Planejar obra, volume, arco, capítulo, cena e mudança dramática
 

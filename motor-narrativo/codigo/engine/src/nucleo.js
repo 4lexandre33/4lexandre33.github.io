@@ -72,7 +72,7 @@ export function restaurarNucleo(ck, opcoes = {}) {
   const c = structuredClone(corpo); // o checkpoint de quem chamou não é congelado nem compartilhado
   return criarNucleo({ universo: c.universo, personagens: {}, excecoes: c.excecoes, ...opcoes, _restaurar: c });
 }
-export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot = 250, excecoes = [], _restaurar = null, frio = null } = {}) {
+export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot = 250, excecoes = [], _restaurar = null, frio = null, epistemicaEstrita = false } = {}) {
   const entidades = new Map(); // id → entidade
   const porChave = new Map(); // chave externa → id
   let nEnt = 0, nEv = 0, nRel = 0;
@@ -84,7 +84,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   const snapshots = [{ seq: 0, E: structuredClone(E) }];
   const relacoes = new Map(); // v4.4 · BUG-031: nº da relação → relação (as encerradas há muito saem da memória)
   const idxS = new Map(), idxP = new Map(), idxO = new Map(); const abertaPor = new Map();
-  const DURAS = new Set(['vivo', 'ferido', 'existe', 'portador', 'cabe', 'lei', 'membro', 'caixa', 'apoio_faccao', 'saldo', 'recurso']); /* MN-D05: recurso insuficiente é impossibilidade */ // v4.36: coletivos // v4.10: lei do universo também é impossibilidade // impossibilidades físicas (posse alheia continua aviso)
+  const DURAS = new Set(['vivo', 'ferido', 'existe', 'portador', 'cabe', 'lei', 'membro', 'caixa', 'apoio_faccao', 'saldo', 'recurso', 'sabe_fato']); /* MN-D05: recurso insuficiente é impossibilidade */ // v4.36: coletivos // v4.10: lei do universo também é impossibilidade // impossibilidades físicas (posse alheia continua aviso)
   const violacoes = []; const rejeitados = []; const AUD = { violacoes: 0, rejeitados: 0, porTipo: {}, exemplos: [] }; const entidadesFora = new Map(); // id → nome das entidades arquivadas (objetivos encerrados) // v4.12 · BUG-031: o que já saiu da RAM (contagens e os primeiros exemplos) // tentativas recusadas pela autoridade do núcleo (não entram no histórico)
   const ops = new Map(Object.entries({ ...ACOES, ...ACOES_ESPACO_TEMPO, ...ACOES_COLETIVAS, ...ACOES_ACORDO })); // operadores conhecidos desta obra (BUG-009); v4.24: espaço e tempo
   let entTx = []; // entidades criadas pela transação aberta (BUG-005: descartar apaga)
@@ -159,6 +159,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
       case 'minimo': return (Number(estadoTx(s)[o]) || 0) >= Number(resolver(c.valor, papeis));
       case 'recurso': return (Number(estadoTx(s)[o]) || 0) >= Number(resolver(c.valor, papeis)); // MN-D05: como minimo, mas recusa o evento // v4.10: o mínimo pode vir de um papel ($custo)
       case 'sabe': return !!(E.saber[o] || []).includes(s) || pend.some((ev) => ev.efeitos.some((x) => x.tipo === 'sabe' && x.sujeito === s && x.objeto === o));
+      case 'sabe_fato': return !epistemicaEstrita || !!(E.saber[o] || []).includes(s) || pend.some((ev) => ev.efeitos.some((x) => x.tipo === 'sabe' && x.sujeito === s && x.objeto === o)); // MN-E01: com epistemicaEstrita, só conta quem sabe
       case 'no_lugar': { const ls = localTx(s); const lo = entidades.get(o)?.classe === 'lugar' ? o : (localTx(o) || E.lugarDe[o]); return !ls || !lo || ls === lo; }
       case 'nao_ferido': return !fisicoTx(s).ferido;
       default: return true;
@@ -203,6 +204,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
       efeitos: regra.efe.map((c) => ({ ...c, sujeito: resolver(c.sujeito, papeis), objeto: resolver(c.objeto, papeis), valor: resolver(c.valor, papeis), ...(campo ? { campo } : {}) })),
       causas: causas.filter(Boolean), testemunhas: testemunhas.map((t) => (typeof t === 'string' && t.startsWith('ent_') && entidades.has(t) ? t : pers(t))).filter(Boolean), /* v4.24: aceita IDs (a percepção devolve IDs) */ intencao, fonte, observavel: regra.observavel || 'visivel' };
     if (papeis.objeto && entidades.get(papeis.objeto)?.local && !papeis.local) { papeis.local = entidades.get(papeis.objeto).local; ev.local ||= papeis.local; }
+    if (epistemicaEstrita && !opcoesEv.testemunhas && ev.observavel !== 'oculto' && ev.local) { const ag = ev.agente || papeis.agente; ev.testemunhas = (perceptoresET(E, ev.local, {})?.testemunhas || []).filter((x) => x && x !== ag); } /* MN-E01: quem está no lugar de um evento visível o testemunha */
     const falhas = regra.pre.filter((c) => !checar(c, papeis)).map((c) => c.tipo);
     const usadas = regra.pre.filter((c) => c.tipo === 'vivo').map((c) => resolver(c.sujeito, papeis)).filter((x) => x && fisicoTx(x).vivo === false).map((x) => excecaoPara('vivo', x)).filter(Boolean);
     if (usadas.length) ev.excecoes = usadas.map((x) => ({ condicao: x.condicao, marca: x.marca, porque: x.porque || null }));
@@ -214,6 +216,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
     // v6 · P01-A: o núcleo é a autoridade — evento que viola restrição obrigatória não entra no histórico (vira tentativa recusada)
     if (falhas.some((f) => DURAS.has(f))) { rejeitados.push({ tipo, papeis, instante: ev.instante, falhas, estadoAcao: 'rejeitada' }); violacoes.push({ evento: null, tipo, falhas, instante: ev.instante, recusado: true }); return null; }
     confirmarEvento(ev);
+    if (epistemicaEstrita && papeis0.fato && ev.observavel !== 'oculto') for (const t of ev.testemunhas || []) if (t !== ev.agente && !(E.saber[papeis0.fato] || []).includes(t)) emitir('saber', { agente: t, fato: papeis0.fato, metodo: 'testemunhou', evidencia: ev.id }, { fonte: 'testemunho', causas: [ev.id] }); // MN-E01: testemunha aprende o fato do evento, com canal e evidência
     if (ev.efeitos.some((f) => f.tipo === 'et' && f.objeto === 'avancar')) for (const id of prazosVencidos(E)) emitir('prazo_vencido', { prazo: id }, { fonte: 'relógio', causas: [ev.id] }); // v4.24 · P03-E-05
     return ev.id;
   }

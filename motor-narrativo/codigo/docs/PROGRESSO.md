@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-24 · v5.51.0 · Programa MN, 34 de 149: universos livres que retomam
+
+Agora um universo criado do zero pode ser interrompido e retomado exatamente como os dois universos piloto: mesma história, palavra por palavra, mesmos acontecimentos. Os pacotes de universo ganharam uma validação que aponta onde está cada erro e, quando duas fontes discordam, mostra as duas. O cânone ficou separado das mudanças do autor, que valem só no ramo escolhido. O autor pode declarar o final que quer e os limites, e o motor explica quando eles não combinam. E quem não viu um segredo só passa a sabê-lo se alguém que sabe contar.
+
 ## 2026-12-24 · v5.50.0 · Programa MN, 29 de 149: o tempo, as coisas e a memória
 
 O motor ganhou um verificador de tempo: ninguém age num lugar sem ter ido até lá, ninguém está em dois lugares ao mesmo tempo, ninguém se cura de um ferimento no mesmo dia sem um meio, e uma lembrança não muda o mundo do presente. Técnicas com custo falham quando falta energia, e um objeto destruído não volta. Consequências marcadas para depois acontecem uma vez só, mesmo salvando e retomando. Uma cena que quebra no meio desfaz tudo o que tinha feito. A memória foi dividida em quatro níveis, e esvaziar os níveis rápidos não muda nenhuma resposta. E o formato dos universos ganhou uma versão 2, que separa o universo da estrutura do enredo piloto.

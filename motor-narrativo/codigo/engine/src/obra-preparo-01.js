@@ -85,7 +85,7 @@ export function preparar2(__ob) { // v4.45 · BUG-024
   // v4.6 · BUG-031: armazenamento frio síncrono (opcoes.frio: criarFrio(baseArquivo(...)) no Node, baseOPFS no Worker);
   // com janela de memória e sem frio dado, um frio em memória mantém o mesmo comportamento (sem economia)
   __ob.FRIO = __ob.opcoes.frio || (__ob.LIM.historicoEmMemoria ? criarFrio() : null);
-  __ob.NUC = criarNucleo({ universo: __ob.U.nome, personagens: __ob.P, frio: __ob.opcoes.experimento?.entidadesForaQuentes ? null : __ob.FRIO });
+  __ob.NUC = criarNucleo({ universo: __ob.U.nome, personagens: __ob.P, frio: __ob.opcoes.experimento?.entidadesForaQuentes ? null : __ob.FRIO, epistemicaEstrita: !!__ob.opcoes.epistemicaEstrita }); /* MN-E01 */
   __ob.MEM = criarMemoria({ nucleo: __ob.NUC, frio: __ob.FRIO, normalizacaoFixa: __ob.opcoes.experimento?.normalizacaoMaximo ? null : (__ob.opcoes.experimento?.normalizacaoFixa ?? 0.062), consultaSemContexto: !!__ob.opcoes.experimento?.consultaSemContexto, blocosFrios: !__ob.opcoes.experimento?.blocosQuentes }); // v4.16 · BUG-031-09: escala fixa por padrão (A/B: melhor nas 3 amostras) // Fase 3: memória hierárquica sobre o histórico do núcleo
   // Fase 4: agentes BDI (necessidades, personalidade, GOAP, teoria da mente, relações em 18 dimensões, simulação fora de cena)
   __ob.SIMULADOS = __ob.LIM.agentesDetalhados >= 99 ? null : ['A', 'A2', 'X', 'M', 'B', 'B2', ...Object.keys(__ob.P)].filter((k, i, a) => k !== 'G' && __ob.P[k] && a.indexOf(k) === i).slice(0, __ob.LIM.agentesDetalhados);

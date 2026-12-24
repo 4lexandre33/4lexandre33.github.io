@@ -61,9 +61,9 @@ describe('MN-A01', () => {
     for (const [id, c] of Object.entries(B.casos)) { expect(c.por).toHaveLength(AUDITORIA[id][2]); for (const x of c.por) { expect(x.hash).toMatch(/^[0-9a-f]{8}$/); expect(x.palavras).toBeGreaterThan(0); } expect(Array.isArray(c.divergencias)).toBe(true); }
     // retomada: piloto reproduz os dois capítulos finais; genérico recusa (MN-D08 pendente)
     for (const id of ['jujutsu-5000', 'ilhas-de-sal-5000', 'jujutsu-10000', 'ilhas-de-sal-10000']) expect(B.casos[id].retomada).toMatchObject({ estado: 'executada', iguais: 2 });
-    for (const id of ['mares-5000', 'mares-10000']) expect(B.casos[id].retomada.estado).toBe('recusada');
+    for (const id of ['mares-5000', 'mares-10000']) { const r = B.casos[id].retomada; expect(r.estado === 'recusada' || (r.estado === 'executada' && r.iguais === 2), id).toBe(true); } /* v5.47: recusada; desde a v5.50 (MN-D08), executada */
     // reprodução ao vivo do caso barato: os mesmos hashes por capítulo da linha de base
-    const r = rodarCaso('mares-5000'); expect(r.por.map((x) => x.hash)).toEqual(B.casos['mares-5000'].por.map((x) => x.hash)); expect(r.repeticao).toBe(86.9);
+    const r = rodarCaso('mares-5000'); expect(r.por.map((x) => x.hash)).toEqual(B.casos['mares-5000'].por.map((x) => x.hash)); expect(r.repeticao).toBe(86.9); expect(r.retomada).toMatchObject({ estado: 'executada', iguais: 2 });
   }, 120000);
 });
 

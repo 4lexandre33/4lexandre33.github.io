@@ -872,4 +872,6 @@ export { TIPOS_ABSTRATOS, MODOS_RELATO, criarValidadorTemporal, validarLinhaDoTe
 export { criarAgendaDiferida, importarAgendaDiferida } from './diferidos.js'; // MN-D06
 export { criarIndiceFrio, exportarEstadoFrio, restaurarFrio } from './indice-frio.js'; // MN-B07
 export { NIVEIS_MEMORIA, criarMemoriaNiveis } from './memoria-niveis.js'; // MN-M05
-export { FORMATO_PACOTE, converterPacoteV1, validarPacoteV2 } from './pacote-v2.js'; // MN-C01
+export { FORMATO_PACOTE, converterPacoteV1, validarPacoteV2, validarPacoteProfundo } from './pacote-v2.js'; // MN-C01, MN-C02
+export { criarCamadasDeCanone, impressaoDoCanone } from './camadas-canone.js'; // MN-C03
+export { criarFinalAutoral } from './final-autoral.js'; // MN-F01

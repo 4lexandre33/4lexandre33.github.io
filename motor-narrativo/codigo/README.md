@@ -690,6 +690,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.51.0 · Programa MN: universo livre retoma como o piloto
+
+- Enredo genérico com checkpoint, retomada (com manifesto), parada a pedido, eventos por capítulo e lote durável.
+- `validarPacoteProfundo`, `criarCamadasDeCanone`, `criarFinalAutoral`.
+- `epistemicaEstrita`: testemunhas inferidas, aprendizado por testemunho, `contar` só para quem sabe.
+
 ## v5.50.0 · Programa MN: tempo, conservação, memória em níveis e formato 2
 
 - `criarValidadorTemporal`, `conferirConservacao`, operador `usar_tecnica` com custo, `criarAgendaDiferida`.

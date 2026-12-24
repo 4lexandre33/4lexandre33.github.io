@@ -2,6 +2,24 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 152 · 2026-12-24 · v5.51.0 · programa MN: 34/149 e 2/28 requisitos (o universo livre retoma igual ao piloto)
+
+### Tarefas concluídas nesta rodada (5)
+
+- **MN-D08** o enredo genérico ganhou a execução durável do piloto: checkpoint com manifesto, retomada, parada a pedido, eventos por capítulo e lote durável. Mares de Vidro retoma dos capítulos 1, 3 ou 5 com hashes e eventos iguais; recusa outra semente como o piloto. Os planejadores continuam distintos. Texto do genérico e do piloto inalterado.
+- **MN-C02** `validarPacoteProfundo`: referências, intervalos, ciclos entre marcos, afirmações conflitantes (os dois caminhos, os dois valores, as duas fontes) e chaves de protótipo.
+- **MN-C03** `criarCamadasDeCanone`: cânone congelado com impressão estável, versão da obra, alterações do autor por ramo (marco obrigatório só com autorização), história realizada pelo diário.
+- **MN-F01** `criarFinalAutoral`: final, derrota, limites e irreversíveis; explica conflitos e impossibilidades sem inventar saída.
+- **MN-E01** `epistemicaEstrita`: testemunhas inferidas em eventos visíveis, testemunha aprende o fato com canal e evidência, `contar` exige que quem conta saiba. Defeitos achados no núcleo antigo: presentes não viravam testemunhas, e `contar` deixava passar fato que o falante não sabia. Opcional até um A/B.
+
+### Requisitos
+
+REQ-MN-CR-04 (estado e texto esperados pela versão) satisfeito: A01 e D08.
+
+### Erro meu nesta rodada
+
+Ao criar o módulo da F01, sobrescrevi `engine/src/intencao-autoral.js`, do legado (P18-G-03). O erro apareceu como exportação duplicada; restaurei o arquivo idêntico à cópia publicada da v5.50 e conferi que nenhum outro arquivo novo existia na v5.47. O código novo está em `final-autoral.js`, e o CLAUDE.md ganhou a regra de conferir o nome antes de criar.
+
 ## Incremento 151 · 2026-12-24 · v5.50.0 · programa MN: 29/149 (tempo, conservação, efeitos diferidos, transação de cena, índices, memória em níveis, formato 2)
 
 ### Tarefas concluídas nesta rodada (10)

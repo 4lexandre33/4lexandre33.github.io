@@ -167,3 +167,27 @@ describe('MN-D07', () => {
     expect(Nr.estado.posse[chave]).toBe(Nr.pers('A')); expect(Nr.estado.posse[faca]).toBeUndefined();
   }, 240000);
 });
+
+describe('MN-D08', () => {
+  it('MN-D08 Mares de Vidro retoma no capítulo seguinte com hashes e eventos iguais', async () => {
+    const op = { semente: 'mn-d08', capitulos: 6, palavras: 1200, pacote: pacoteMaresDeVidro(M) };
+    const sig = (evs) => evs.map((e) => [e.id, e.tipo, JSON.stringify(e.efeitos)].join('|'));
+    for (const K of [1, 3, 5]) {
+      let ck; const evA = []; const a = M.escreverObra({ ...op, checkpointACada: K, aoCheckpoint: (c) => { if (c.meta.capitulo === K) ck = JSON.parse(JSON.stringify(c)); }, aoEventosDoCapitulo: (n, e) => { if (n > K) evA.push(...e); } });
+      const evB = []; const b = M.escreverObra({ ...op, retomar: ck, aoEventosDoCapitulo: (n, e) => evB.push(...e) });
+      expect(b.observabilidade.retomadaEm).toBe(K); expect(b.capitulos).toHaveLength(6); // a obra inteira, como no piloto
+      expect(b.capitulos.map((c) => M.hashTexto(c.texto))).toEqual(a.capitulos.map((c) => M.hashTexto(c.texto)));
+      expect(sig(evB)).toEqual(sig(evA)); expect(evB.length).toBeGreaterThan(0); // mesmos eventos depois da retomada
+    }
+    // a mesma recusa do piloto para outra configuração, e ramo novo aceito
+    let ck; M.escreverObra({ ...op, checkpointACada: 2, aoCheckpoint: (c) => { if (c.meta.capitulo === 2) ck = JSON.parse(JSON.stringify(c)); } });
+    expect(() => M.escreverObra({ ...op, semente: 'outra', retomar: ck })).toThrow(/retomada recusada: semente/); expect(M.escreverObra({ ...op, semente: 'outra', ramo: 'b', retomar: ck }).observabilidade.ramificadoDe).toMatchObject({ campos: ['semente'] });
+    // a execução durável vale para o genérico: lote com processo morto retoma igual (mesmo caminho do piloto)
+    const { mkdtempSync } = await import('node:fs'); const { tmpdir } = await import('node:os'); const { join } = await import('node:path'); const { gerarObra } = await import('../../engine/src/obra.js');
+    const dir = mkdtempSync(join(tmpdir(), 'mn-d08-')); const A = await M.armazenamentoSqlite(join(dir, 'o.sqlite'));
+    await expect(M.gerarLoteDuravel(op, { A, dir, obra: 'm', tamanho: 2, gerarObra, eventoDoNucleo: M.eventoDoNucleo, aoEtapa: (e) => { if (e === 'eventos') throw new Error('queda'); } })).rejects.toThrow('queda');
+    let r; do { r = await M.gerarLoteDuravel(op, { A, dir, obra: 'm', tamanho: 2, gerarObra, eventoDoNucleo: M.eventoDoNucleo }); } while (!r.fim);
+    const ref = M.escreverObra(op); for (let n = 1; n <= 6; n++) expect(M.hashTexto((await A.get('capitulos', `m@principal:${String(n).padStart(9, '0')}`)).texto)).toBe(M.hashTexto(ref.capitulos[n - 1].texto));
+    await A.fechar();
+  }, 300000);
+});

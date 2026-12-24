@@ -242,3 +242,6 @@
 239. **Transação de cena pelo checkpointer** (MN-D07): em vez de reescrever o laço de cenas, o marco da cena é o estado exportado de todos os subsistemas (sorteios incluídos). É opcional pelo custo.
 240. **Página sai da memória só com escrita confirmada** (MN-B06): com armazenamento como único destino, o texto fica até o put confirmar; se falhar, fica.
 241. **Pacote formato 2 separa universo de planejador** (MN-C01): o que é estrutura do piloto vai para `adaptadores.piloto`; marcos canônicos viram contratos (tipo, participantes, resultado), ainda vazios na conversão e listados como lacunas.
+242. **Execução durável igual nos dois planejadores** (MN-D08): checkpoint, manifesto, retomada, parada e eventos por capítulo têm o mesmo contrato no piloto e no genérico; os capítulos anteriores vão no checkpoint dos dois.
+243. **Epistemologia estrita como opção do núcleo** (MN-E01): testemunhas inferidas, aprendizado por testemunho e `contar` só para quem sabe mudam a difusão do conhecimento e, portanto, o texto; ficam opcionais até um A/B.
+244. **Alteração do autor produz pacote efetivo por ramo** (MN-C03): o cânone nunca muda; a impressão do cânone prova que o original continua reproduzível.
