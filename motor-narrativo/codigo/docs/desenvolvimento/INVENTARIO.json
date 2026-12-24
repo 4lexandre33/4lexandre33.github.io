@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-24T10:26:44.242Z",
+ "gerado": "2026-12-24T11:26:55.266Z",
  "totais": {
-  "modulos": 155,
-  "linhas": 28571,
-  "kb": 2643,
+  "modulos": 157,
+  "linhas": 28692,
+  "kb": 2654,
   "obraKB": 304.4,
   "naGeracao": 81,
   "foraDaGeracao": [
@@ -12,6 +12,7 @@
    "arvore.js",
    "avaliacao-humana.js",
    "benchmark-agencia.js",
+   "benchmark-literario.js",
    "biblioteca.js",
    "calibracao-humana.js",
    "camadas.js",
@@ -42,6 +43,7 @@
    "eventos.js",
    "fabula-discurso.js",
    "ficha.js",
+   "fidelidade.js",
    "fora-de-cena.js",
    "frames.js",
    "gramatica.js",
@@ -331,11 +333,29 @@
    "imports": [
     "dados/validacao-humana.js"
    ],
-   "importadoPor": [],
+   "importadoPor": [
+    "index.js"
+   ],
    "responsabilidade": "Motor narrativo — v5.45 · P18-J-03: benchmark de agência.",
    "mencoesTeste": 0,
    "naGeracao": false,
-   "exposto": false
+   "exposto": true
+  },
+  "benchmark-literario.js": {
+   "linhas": 33,
+   "kb": 2.6,
+   "exportacoes": 3,
+   "imports": [
+    "qualidade.js",
+    "calibracao-humana.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.45 · P16-H-01: benchmark literário com prosa humana de referência.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
   },
   "biblioteca.js": {
    "linhas": 475,
@@ -358,6 +378,7 @@
    "exportacoes": 3,
    "imports": [],
    "importadoPor": [
+    "benchmark-literario.js",
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — v5.43 · P11-F-01: calibração com textos reais, não só com estragos.",
@@ -1299,6 +1320,19 @@
    "naGeracao": false,
    "exposto": true
   },
+  "fidelidade.js": {
+   "linhas": 53,
+   "kb": 5.3,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.45 · P18-J-04: verificação de fidelidade da pós-edição por IA.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "focalizacao.js": {
    "linhas": 64,
    "kb": 5.7,
@@ -1407,8 +1441,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 857,
-   "kb": 53.2,
+   "linhas": 860,
+   "kb": 53.5,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1575,7 +1609,10 @@
     "calibracao-humana.js",
     "perfil-linguistico.js",
     "anotacao.js",
-    "viradas-obra.js"
+    "viradas-obra.js",
+    "benchmark-agencia.js",
+    "benchmark-literario.js",
+    "fidelidade.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -2217,9 +2254,9 @@
    "exposto": true
   },
   "perfil-linguistico.js": {
-   "linhas": 62,
-   "kb": 5.2,
-   "exportacoes": 5,
+   "linhas": 94,
+   "kb": 8.1,
+   "exportacoes": 6,
    "imports": [],
    "importadoPor": [
     "index.js"
@@ -2459,6 +2496,7 @@
    ],
    "importadoPor": [
     "analiseobra.js",
+    "benchmark-literario.js",
     "criticas.js",
     "index.js",
     "intencoes.js",

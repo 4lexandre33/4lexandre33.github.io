@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-24T10:31:40.008Z",
+ "gerado": "2026-12-24T11:29:48.695Z",
  "estados": [
   "pendente",
   "pronta",
@@ -3906,8 +3906,19 @@
    "estimativaComplexidade": 5
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/voz.test.js › perfil linguístico por personagem",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/voz.test.js › voz se adapta a interlocutor e emoção",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P10-D",
    "fase": "P10",
    "titulo": "Voz individual adaptativa",
@@ -5720,8 +5731,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P16-H",
    "fase": "P16",
    "titulo": "Benchmark literário integral",
@@ -6522,8 +6539,29 @@
    "estimativaComplexidade": 10
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/json-ao-livro.test.js › benchmark de agência",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/json-ao-livro.test.js › verificação de fidelidade da pós-edição por IA",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P18-J",
    "fase": "P18",
    "titulo": "Do JSON ao livro, pronto para revisão",
@@ -16374,8 +16412,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/voz.test.js › voz se adapta a interlocutor e emoção",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P10-D-02",
    "fase": "P10",
    "titulo": "voz se adapta a interlocutor e emoção",
@@ -18588,8 +18632,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P16-H-01",
    "fase": "P16",
    "titulo": "benchmark literário com prosa humana de referência",
@@ -20156,8 +20206,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/json-ao-livro.test.js › benchmark de agência",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P18-J-03",
    "fase": "P18",
    "titulo": "benchmark de agência",
@@ -20199,8 +20255,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/json-ao-livro.test.js › verificação de fidelidade da pós-edição por IA",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P18-J-04",
    "fase": "P18",
    "titulo": "verificação de fidelidade da pós-edição por IA",

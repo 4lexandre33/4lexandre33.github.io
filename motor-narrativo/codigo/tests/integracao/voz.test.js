@@ -23,4 +23,24 @@ describe('voz', () => {
     expect(M.ajustarFalaAVoz('— Espere aqui.', 'formal')).toBe('— Espere aqui, por favor.');
     expect(M.ajustarFalaAVoz('Narração sem fala.', 'seco')).toBe('Narração sem fala.');
   }, 300000);
+
+  it('voz se adapta a interlocutor e emoção', () => {
+    const V = M.criarAjustadorDeVoz(); const f = '— Tá, eu vou pra lá agora. Depois a gente conversa — disse Gojo.';
+    const sup = V.ajustar(f, { voz: 'debochado', quem: 'G', com: 'superior' }), ami = V.ajustar(f, { voz: 'debochado', quem: 'G', com: 'amigo' });
+    // o mesmo personagem fala diferente com o superior e com o amigo: mais formal com o superior (medido)
+    expect(sup).not.toBe(ami); expect(sup).toContain('senhor'); expect(sup).not.toMatch(/(?<!\p{L})(pra|tá)(?!\p{L})/iu);
+    expect(M.perfilLinguistico([sup]).formalidade).toBeGreaterThan(M.perfilLinguistico([ami]).formalidade);
+    // com inimigo, corta; com raiva, encurta e firma; com medo, hesita — a narração depois do travessão continua igual
+    expect(V.ajustar(f, { voz: 'calmo', quem: 'A', com: 'inimigo' })).toBe('— Tá, eu vou pra lá agora — disse Gojo.');
+    expect(V.ajustar(f, { voz: 'calmo', quem: 'A', emocao: 'raiva' })).toBe('— Tá, eu vou pra lá agora! — disse Gojo.');
+    expect(V.ajustar(f, { voz: 'calmo', quem: 'A', emocao: 'medo' })).toBe('— Tá... eu vou pra lá agora. Depois a gente conversa — disse Gojo.');
+    expect(V.ajustar('— Espere aqui.', { voz: 'severo', quem: 'M', com: 'amigo' })).toBe('— Espere aqui.');
+    // sem bordão repetido: em 40 falas do debochado, nenhum bordão volta dentro da janela de 5, e nunca duas falas seguidas com bordão
+    const W = M.criarAjustadorDeVoz(); for (let i = 0; i < 40; i++) W.ajustar('— Vamos treinar.', { voz: 'debochado', quem: 'G' });
+    const u = W.bordoesUsados('G'); for (let i = 0; i < u.length; i++) { if (!u[i]) continue; expect(u.slice(Math.max(0, i - 5), i)).not.toContain(u[i]); if (i) expect(u[i - 1]).toBeNull(); }
+    expect(u.filter(Boolean).length).toBeGreaterThan(5); // ainda tem a marca da voz
+    // estado por instância: dois ajustadores não se misturam
+    expect(M.criarAjustadorDeVoz().bordoesUsados('G')).toEqual([]);
+  });
 });
+

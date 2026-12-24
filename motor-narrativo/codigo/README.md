@@ -690,6 +690,13 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.45 · Benchmarks de agência e literário, fidelidade da pós-edição, voz por interlocutor (especificação mestra v6, incremento 145)
+
+- O benchmark de agência mede ações sem motivo, incoerências, acordos sem desfecho e objetivos esquecidos. Hoje dá zero ações sem motivo, um acordo aberto e de 1 a 3 objetivos esquecidos em 12 capítulos.
+- No benchmark literário contra Machado, 9 de 12 medidas ficam dentro da faixa humana. Ficam fora: trigramas repetidos, poucas falas e narração colada demais nas falas.
+- Um texto revisado por outra IA é conferido contra as anotações, e cada contradição sai com a frase.
+- O mesmo personagem fala diferente com o superior e com o amigo, com raiva ou com medo, sem repetir bordão. O texto das obras não mudou.
+
 ## v5.44 · Exportação anotada e livro em outro gênero só com JSON (especificação mestra v6, incremento 144)
 
 - Com `anotar: true`, cada frase vem com o que aconteceu, a intenção, a cadeia de motivos, a função do narrador e quem sabe. Esse é o material para uma IA pós-editar o texto sem contradizer a história, e o texto não muda.

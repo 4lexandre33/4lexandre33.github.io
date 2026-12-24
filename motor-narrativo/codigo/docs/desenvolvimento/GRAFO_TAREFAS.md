@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.44.0
+- **Versão do motor:** 5.45.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-24T10:31:40.008Z
+- **Grafo gerado em:** 2026-12-24T11:29:48.695Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 386 de 417
-- **Requisitos:** 206, satisfeitos 187 (90,8%)
-- **Por estado:** concluida 386 · pendente 31
+- **Concluídas:** 393 de 417
+- **Requisitos:** 206, satisfeitos 191 (92,7%)
+- **Por estado:** concluida 393 · pendente 24
 
 ## Como usar (Claude Code)
 
@@ -36,28 +36,24 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 22 |
 | [x] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 16 |
 | [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 18 |
-| [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 10 |
+| [x] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 12 |
 | [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 10 |
 | [x] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 8 |
 | [x] | [P13](#fase-p13) | UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO | 13 | 13 |
 | [x] | [P14](#fase-p14) | APRENDIZADO E ADAPTAÇÃO | 6 | 6 |
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 15 |
-| [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 13 |
+| [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 15 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 48 |
+| [x] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 51 |
 
 ## Próximas tarefas prontas
 
-- [ ] `P18-J-03` (P0) benchmark de agência
-- [ ] `P18-J-04` (P0) verificação de fidelidade da pós-edição por IA
 - [ ] `P11-D-01` (P1) revisão discursiva (ordem, foco, transições)
 - [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
 - [ ] `P16-B-01` (P1) corpus de casos linguísticos difíceis
-- [ ] `P16-H-01` (P1) benchmark literário com prosa humana de referência
 - [ ] `P16-I-01` (P1) 100.000+ capítulos com amostragem integral
 - [ ] `P09-G-01` (P2) repetição semântica por nível (ação, cena, conflito, arco)
 - [ ] `P09-G-02` (P2) recuperar a perda de diversidade da v4.8
-- [ ] `P10-D-02` (P2) voz se adapta a interlocutor e emoção
 
 # Fases, macrotarefas e subtarefas
 
@@ -9763,7 +9759,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P10
 
-**DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA** — 10 de 12 tarefas concluídas.
+**DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA** — 12 de 12 tarefas concluídas.
 
 ### [x] P10-A · Conversação proposicional
 
@@ -10041,9 +10037,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P10-D · Voz individual adaptativa
+### [x] P10-D · Voz individual adaptativa
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P10-D`
 - **Tipo:** macrotarefa
 - **Fase:** P10 — DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA
@@ -10054,22 +10050,24 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 6
 - **Seções da especificação mestra:** 94
 - **Descrição:** Voz individual adaptativa — requisitos: VOZ INDIVIDUAL
-- **Dependências:** `P05-C` (concluída), `P09-F` (concluída), `P10-D-01` (concluída), `P10-D-02` (pendente)
+- **Dependências:** `P05-C` (concluída), `P09-F` (concluída), `P10-D-01` (concluída), `P10-D-02` (concluída)
 - **Subtarefas:** `P10-D-01`, `P10-D-02`
 - **Requisitos:** `REQ-SEC-094`
 - **Arquivos afetados:** `engine/src/dialogo.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/voz.test.js › perfil linguístico por personagem`
-  - [ ] `tests/integracao/voz.test.js › voz se adapta a interlocutor e emoção`
+  - [x] `tests/integracao/voz.test.js › perfil linguístico por personagem`
+  - [x] `tests/integracao/voz.test.js › voz se adapta a interlocutor e emoção`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/voz.test.js › perfil linguístico por personagem` (2026-12-24)
+  - [x] teste: `tests/integracao/voz.test.js › voz se adapta a interlocutor e emoção` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P10-D-01 · perfil linguístico por personagem
@@ -10101,9 +10099,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/integracao/voz.test.js › perfil linguístico por personagem` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P10-D-02 · voz se adapta a interlocutor e emoção
+#### [x] P10-D-02 · voz se adapta a interlocutor e emoção
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P10-D-02`
 - **Tipo:** subtarefa
 - **Fase:** P10 — DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA
@@ -10119,15 +10117,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/dialogo.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] mesmo personagem fala diferente com superior e com amigo
-  - [ ] sem bordão repetido
+  - [x] mesmo personagem fala diferente com superior e com amigo
+  - [x] sem bordão repetido
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/voz.test.js › voz se adapta a interlocutor e emoção`
+  - [x] `tests/integracao/voz.test.js › voz se adapta a interlocutor e emoção`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/voz.test.js › voz se adapta a interlocutor e emoção` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 
@@ -12053,7 +12052,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P16
 
-**TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA** — 13 de 19 tarefas concluídas.
+**TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA** — 15 de 19 tarefas concluídas.
 
 ### [x] P16-A · Testes adversariais e de propriedades (invariantes)
 
@@ -12511,9 +12510,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P16-H · Benchmark literário integral
+### [x] P16-H · Benchmark literário integral
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P16-H`
 - **Tipo:** macrotarefa
 - **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
@@ -12524,26 +12523,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 132, 133
 - **Descrição:** Benchmark literário integral — requisitos: BENCHMARK DE QUALIDADE LITERÁRIA; BENCHMARKS HISTÓRICOS
-- **Dependências:** `P11-F` (concluída), `P13-E` (concluída), `P16-H-01` (pendente)
+- **Dependências:** `P11-F` (concluída), `P13-E` (concluída), `P16-H-01` (concluída)
 - **Subtarefas:** `P16-H-01`
 - **Requisitos:** `REQ-SEC-132`, `REQ-SEC-133`
 - **Arquivos afetados:** `tools/benchmark.mjs`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência`
+  - [x] `tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P16-H-01 · benchmark literário com prosa humana de referência
+#### [x] P16-H-01 · benchmark literário com prosa humana de referência
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P16-H-01`
 - **Tipo:** subtarefa
 - **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
@@ -12559,15 +12559,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `tools/benchmark.mjs`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] faixas humanas por medida
-  - [ ] relatório comparativo por versão
+  - [x] faixas humanas por medida
+  - [x] relatório comparativo por versão
 - **Testes obrigatórios:**
-  - [ ] `tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência`
+  - [x] `tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P16-I · Validação de 100 mil+ capítulos
@@ -12647,7 +12648,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 4
 - **Seções da especificação mestra:** 134, 135
 - **Descrição:** Auditoria de integração e ablação — requisitos: AUDITORIA DE INTEGRAÇÃO; REMOÇÃO DE IMPLEMENTAÇÕES SUPERFICIAIS
-- **Dependências:** `P16-H` (pendente), `P16-I` (pendente), `P18-J` (pendente), `P17-A-01` (pendente)
+- **Dependências:** `P16-H` (concluída), `P16-I` (pendente), `P18-J` (concluída), `P17-A-01` (pendente)
 - **Subtarefas:** `P17-A-01`
 - **Requisitos:** `REQ-SEC-134`, `REQ-SEC-135`
 - **Arquivos afetados:** —
@@ -12676,7 +12677,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Auditoria de integração e ablação: ablação de cada subsistema mostra influência real.
-- **Dependências:** `P16-H` (pendente), `P16-I` (pendente), `P18-J` (pendente)
+- **Dependências:** `P16-H` (concluída), `P16-I` (pendente), `P18-J` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-134`, `REQ-SEC-135`
 - **Arquivos afetados:** —
@@ -12869,7 +12870,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 48 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 51 de 51 tarefas concluídas.
 
 ### [x] P18-A · Fontes motivacionais e critérios de avaliação
 
@@ -14030,9 +14031,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/agencia/perfil.test.js › evolução de atributos unificada no registro` (2026-12-23)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P18-J · Do JSON ao livro, pronto para revisão
+### [x] P18-J · Do JSON ao livro, pronto para revisão
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-J`
 - **Tipo:** macrotarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -14043,24 +14044,28 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 14
 - **Seções da especificação mestra:** 153
 - **Descrição:** Do JSON ao livro, pronto para revisão — requisitos: DO JSON AO LIVRO, PRONTO PARA REVISÃO
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (concluída), `P13-C` (concluída), `P18-J-01` (concluída), `P18-J-02` (concluída), `P18-J-03` (pendente), `P18-J-04` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (concluída), `P13-C` (concluída), `P18-J-01` (concluída), `P18-J-02` (concluída), `P18-J-03` (concluída), `P18-J-04` (concluída)
 - **Subtarefas:** `P18-J-01`, `P18-J-02`, `P18-J-03`, `P18-J-04`
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero`
-  - [ ] `tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA`
-  - [ ] `tests/agencia/json-ao-livro.test.js › benchmark de agência`
-  - [ ] `tests/agencia/json-ao-livro.test.js › verificação de fidelidade da pós-edição por IA`
+  - [x] `tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero`
+  - [x] `tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA`
+  - [x] `tests/agencia/json-ao-livro.test.js › benchmark de agência`
+  - [x] `tests/agencia/json-ao-livro.test.js › verificação de fidelidade da pós-edição por IA`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero` (2026-12-24)
+  - [x] teste: `tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA` (2026-12-24)
+  - [x] teste: `tests/agencia/json-ao-livro.test.js › benchmark de agência` (2026-12-24)
+  - [x] teste: `tests/agencia/json-ao-livro.test.js › verificação de fidelidade da pós-edição por IA` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P18-J-01 · premissa e fichas em JSON geram obra completa em outro gênero
@@ -14123,9 +14128,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-J-03 · benchmark de agência
+#### [x] P18-J-03 · benchmark de agência
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-J-03`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -14141,20 +14146,21 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/obra.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] ações sem motivo, incoerência, acordos sem desfecho, objetivos esquecidos, motivo citado contra o estado
-  - [ ] métricas + avaliação humana h1
+  - [x] ações sem motivo, incoerência, acordos sem desfecho, objetivos esquecidos, motivo citado contra o estado
+  - [x] métricas + avaliação humana h1
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/json-ao-livro.test.js › benchmark de agência`
+  - [x] `tests/agencia/json-ao-livro.test.js › benchmark de agência`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/json-ao-livro.test.js › benchmark de agência` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-J-04 · verificação de fidelidade da pós-edição por IA
+#### [x] P18-J-04 · verificação de fidelidade da pós-edição por IA
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-J-04`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -14170,15 +14176,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/obra.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] texto revisado analisado de volta e comparado com as anotações (acontecimentos, nomes, quem sabe o quê, vivos, lugares)
-  - [ ] divergência listada com a frase
+  - [x] texto revisado analisado de volta e comparado com as anotações (acontecimentos, nomes, quem sabe o quê, vivos, lugares)
+  - [x] divergência listada com a frase
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/json-ao-livro.test.js › verificação de fidelidade da pós-edição por IA`
+  - [x] `tests/agencia/json-ao-livro.test.js › verificação de fidelidade da pós-edição por IA`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/json-ao-livro.test.js › verificação de fidelidade da pós-edição por IA` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [x] P18-K · Dramaturgia: do motivo ao drama
@@ -14651,8 +14658,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P10-B` ✓
 - [x] **REQ-SEC-093** (seção 93) SUBTEXTO E PRAGMÁTICA — obrigatório
   - tarefas: `P10-C` ✓
-- [ ] **REQ-SEC-094** (seção 94) VOZ INDIVIDUAL — obrigatório
-  - tarefas: `P10-D` (pendente)
+- [x] **REQ-SEC-094** (seção 94) VOZ INDIVIDUAL — obrigatório
+  - tarefas: `P10-D` ✓
 - [x] **REQ-SEC-095** (seção 95) REFORMULAÇÃO DOS CRÍTICOS — obrigatório
   - tarefas: `P11-A` ✓
 - [x] **REQ-SEC-096** (seção 96) AUSÊNCIA DE EVIDÊNCIA NÃO É VALIDAÇÃO — obrigatório
@@ -14727,10 +14734,10 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P16-C` ✓
 - [ ] **REQ-SEC-131** (seção 131) TESTES LINGUÍSTICOS — obrigatório
   - tarefas: `P16-B` (pendente)
-- [ ] **REQ-SEC-132** (seção 132) BENCHMARK DE QUALIDADE LITERÁRIA — obrigatório
-  - tarefas: `P16-H` (pendente)
-- [ ] **REQ-SEC-133** (seção 133) BENCHMARKS HISTÓRICOS — obrigatório
-  - tarefas: `P16-H` (pendente)
+- [x] **REQ-SEC-132** (seção 132) BENCHMARK DE QUALIDADE LITERÁRIA — obrigatório
+  - tarefas: `P16-H` ✓
+- [x] **REQ-SEC-133** (seção 133) BENCHMARKS HISTÓRICOS — obrigatório
+  - tarefas: `P16-H` ✓
 - [ ] **REQ-SEC-134** (seção 134) AUDITORIA DE INTEGRAÇÃO — obrigatório
   - tarefas: `P17-A` (pendente)
 - [ ] **REQ-SEC-135** (seção 135) REMOÇÃO DE IMPLEMENTAÇÕES SUPERFICIAIS — obrigatório
@@ -14769,8 +14776,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P18-H` ✓
 - [x] **REQ-SEC-152** (seção 152) PERFIL DE AGENTE EXTENSÍVEL — obrigatório
   - tarefas: `P18-I` ✓
-- [ ] **REQ-SEC-153** (seção 153) DO JSON AO LIVRO, PRONTO PARA REVISÃO — obrigatório
-  - tarefas: `P18-J` (pendente)
+- [x] **REQ-SEC-153** (seção 153) DO JSON AO LIVRO, PRONTO PARA REVISÃO — obrigatório
+  - tarefas: `P18-J` ✓
 - [x] **REQ-SEC-154** (seção 154) DRAMATURGIA: DO MOTIVO AO DRAMA — obrigatório
   - tarefas: `P18-K` ✓
 - [x] **REQ-BUG-001** (seção 14) Personagem morto tenta se mover — obrigatório
@@ -17116,7 +17123,10 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P10-C` — teste: `tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado`
 - [x] `P10-C-01` — teste: `tests/integracao/subtexto.test.js › literal × intenção × emoção demonstrada`
 - [x] `P10-C-02` — teste: `tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado`
+- [x] `P10-D` — teste: `tests/integracao/voz.test.js › perfil linguístico por personagem`
+- [x] `P10-D` — teste: `tests/integracao/voz.test.js › voz se adapta a interlocutor e emoção`
 - [x] `P10-D-01` — teste: `tests/integracao/voz.test.js › perfil linguístico por personagem`
+- [x] `P10-D-02` — teste: `tests/integracao/voz.test.js › voz se adapta a interlocutor e emoção`
 - [x] `P11-C` — teste: `tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências`
 - [x] `P11-C` — teste: `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos`
 - [x] `P11-C-02` — teste: `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos`
@@ -17150,8 +17160,16 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P16-E-01` — teste: `tests/escala/progressivo.test.js › escala 10 → 100.000 capítulos em modo semântico`
 - [x] `P16-G` — teste: `tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)`
 - [x] `P16-G-01` — teste: `tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)`
+- [x] `P16-H` — teste: `tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência`
+- [x] `P16-H-01` — teste: `tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência`
+- [x] `P18-J` — teste: `tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero`
+- [x] `P18-J` — teste: `tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA`
+- [x] `P18-J` — teste: `tests/agencia/json-ao-livro.test.js › benchmark de agência`
+- [x] `P18-J` — teste: `tests/agencia/json-ao-livro.test.js › verificação de fidelidade da pós-edição por IA`
 - [x] `P18-J-01` — teste: `tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero`
 - [x] `P18-J-02` — teste: `tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA`
+- [x] `P18-J-03` — teste: `tests/agencia/json-ao-livro.test.js › benchmark de agência`
+- [x] `P18-J-04` — teste: `tests/agencia/json-ao-livro.test.js › verificação de fidelidade da pós-edição por IA`
 - [x] `P18-K` — teste: `tests/agencia/dramaturgia.test.js › conflito nasce de objetivos incompatíveis, com apostas ditas antes`
 - [x] `P18-K` — teste: `tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho`
 - [x] `P18-K` — teste: `tests/agencia/dramaturgia.test.js › viradas por condição e clímax pela escolha do protagonista`
@@ -17240,4 +17258,6 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 204. **Subtrama comenta a principal e converge no clímax** (P18-K-08): por paralelo, por contraste ou por uma ponte declarada. Ela termina no clímax ou entrega algo que o clímax usa.
 212. **Anotação frase a frase opcional, sem mudar o texto** (P18-J-02): `gerarObra({ anotar: true })` alinha a cada frase o acontecimento, a intenção, a cadeia de motivos, a função do narrador e quem sabe. A cadeia da intenção corrente é calculada por um método puro, que não entra nas estatísticas de porquês. O formato motor-narrativo/anotado@1 é documentado, e a exportação também sai em JSONL.
 213. **Viradas lidas do que a obra já registra** (P18-J-01): plano, funções de Propp, curva do arco, dilemas e mistérios viram estado por capítulo, que `detectarViradas` lê. Cada virada passa a exigir um capítulo depois da anterior (a reversão fica de fora, porque segue a curva). O relatório lista o que falta em vez de completar.
+214. **Benchmark de agência sobre o que a obra já registra, com a avaliação humana honesta** (P18-J-03): cinco métricas, em número e por 100 ações. O h1 aparece como "pendente" enquanto não houver respostas; nunca é estimado.
+216. **Fidelidade da pós-edição conferida contra as anotações** (P18-J-04): a revisão é alinhada frase a frase (pelo JSONL ou por semelhança no texto corrido). Personagens, agente, quem sabe, vivos e lugares são conferidos, e cada divergência sai com a frase.
 

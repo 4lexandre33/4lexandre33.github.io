@@ -94,7 +94,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-091 | GERENCIADOR PROPOSICIONAL DE CONVERSAS | P10-A | concluida | sim | tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado |
 | REQ-SEC-092 | ATOS DE FALA | P10-B | concluida | sim | tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos; tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional |
 | REQ-SEC-093 | SUBTEXTO E PRAGMÁTICA | P10-C | concluida | sim | tests/integracao/subtexto.test.js › literal × intenção × emoção demonstrada; tests/integracao/subtexto.test.js › silêncio e comunicação não verbal com significado |
-| REQ-SEC-094 | VOZ INDIVIDUAL | P10-D | pendente | não | — |
+| REQ-SEC-094 | VOZ INDIVIDUAL | P10-D | concluida | sim | tests/integracao/voz.test.js › perfil linguístico por personagem; tests/integracao/voz.test.js › voz se adapta a interlocutor e emoção |
 | REQ-SEC-095 | REFORMULAÇÃO DOS CRÍTICOS | P11-A | concluida | sim | tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície |
 | REQ-SEC-096 | AUSÊNCIA DE EVIDÊNCIA NÃO É VALIDAÇÃO | P11-B | concluida | sim | tests/integracao/cobertura.test.js › válido/inválido/desconhecido/não aplicável em todos os críticos |
 | REQ-SEC-097 | CRÍTICOS ESPECIALIZADOS COMPLETOS | P11-A | concluida | sim | tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície |
@@ -132,8 +132,8 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-129 | TESTE DE MEMÓRIA LONGÍNQUA | P16-F | concluida | sim | tests/longa-duracao/memoria-longinqua.test.js › cenário da seção 129 (promessa no cap. 1 paga no 50.000) |
 | REQ-SEC-130 | TESTES DE ARCOS E DRAMATURGIA | P16-C | concluida | sim | tests/narratologia/dramaturgia.test.js › testes de arco, clímax e pagamento |
 | REQ-SEC-131 | TESTES LINGUÍSTICOS | P16-B | pendente | não | — |
-| REQ-SEC-132 | BENCHMARK DE QUALIDADE LITERÁRIA | P16-H | pendente | não | — |
-| REQ-SEC-133 | BENCHMARKS HISTÓRICOS | P16-H | pendente | não | — |
+| REQ-SEC-132 | BENCHMARK DE QUALIDADE LITERÁRIA | P16-H | concluida | sim | tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência |
+| REQ-SEC-133 | BENCHMARKS HISTÓRICOS | P16-H | concluida | sim | tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência |
 | REQ-SEC-134 | AUDITORIA DE INTEGRAÇÃO | P17-A | pendente | não | — |
 | REQ-SEC-135 | REMOÇÃO DE IMPLEMENTAÇÕES SUPERFICIAIS | P17-A | pendente | não | — |
 | REQ-SEC-136 | CRITÉRIOS FINAIS DE ACEITAÇÃO | P17-B, P17-C | pendente, pendente | não | — |
@@ -153,7 +153,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-150 | O NARRADOR COMO DIRETOR DRAMÁTICO | P18-G | concluida | sim | tests/agencia/narrador-agente.test.js › objetivos do diretor dramático sobre a experiência do leitor; tests/agencia/narrador-agente.test.js › as 8 funções do narrador escolhidas por deliberação; tests/agencia/narrador-agente.test.js › nenhuma ação forçada sem motivo |
 | REQ-SEC-151 | AGENTES COLETIVOS MOTIVADOS | P18-H | concluida | sim | tests/agencia/coletivos.test.js › coletivos decidindo na geração; tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo |
 | REQ-SEC-152 | PERFIL DE AGENTE EXTENSÍVEL | P18-I | concluida | sim | tests/agencia/perfil.test.js › ficha de agente em JSON com esquema e arquétipos; tests/agencia/perfil.test.js › evolução de atributos unificada no registro |
-| REQ-SEC-153 | DO JSON AO LIVRO, PRONTO PARA REVISÃO | P18-J | pendente | não | — |
+| REQ-SEC-153 | DO JSON AO LIVRO, PRONTO PARA REVISÃO | P18-J | concluida | sim | tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero; tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA; tests/agencia/json-ao-livro.test.js › benchmark de agência |
 | REQ-SEC-154 | DRAMATURGIA: DO MOTIVO AO DRAMA | P18-K | concluida | sim | tests/agencia/dramaturgia.test.js › conflito nasce de objetivos incompatíveis, com apostas ditas antes; tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho; tests/agencia/dramaturgia.test.js › viradas por condição e clímax pela escolha do protagonista |
 | REQ-BUG-001 | Personagem morto tenta se mover | P01-BUG-001 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-001 |
 | REQ-BUG-002 | Personagem morto tenta abrir porta | P01-BUG-002 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-002 |

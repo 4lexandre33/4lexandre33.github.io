@@ -2240,9 +2240,20 @@
    "P10-D"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/voz.test.js › perfil linguístico por personagem",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/voz.test.js › voz se adapta a interlocutor e emoção",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-095",
@@ -2947,9 +2958,15 @@
    "P16-H"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-133",
@@ -2958,9 +2975,15 @@
    "P16-H"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/regressao/benchmark-literario.test.js › benchmark literário com prosa humana de referência",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-134",
@@ -3378,9 +3401,30 @@
    "P18-J"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/json-ao-livro.test.js › premissa e fichas em JSON geram obra completa em outro gênero",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/json-ao-livro.test.js › exportação anotada para pós-edição com IA",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/json-ao-livro.test.js › benchmark de agência",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/json-ao-livro.test.js › verificação de fidelidade da pós-edição por IA",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-154",

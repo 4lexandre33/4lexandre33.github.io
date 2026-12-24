@@ -2,6 +2,57 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 145 · 2026-12-24 · v5.45.0 · P18-J completo (J-03 benchmark de agência, J-04 fidelidade da pós-edição), P16-H-01 (benchmark literário) e P10-D-02 (voz × interlocutor e emoção)
+
+### P18-J-03 · benchmark de agência
+
+- **`benchmarkDeAgencia(obra)`:** mede ações sem motivo, incoerência, acordos sem desfecho, objetivos esquecidos (seis capítulos sem tentativa) e motivo citado contra o estado, em número e por 100 ações. Traz exemplos.
+- **Medido em 12 capítulos:**
+
+| universo | ações | sem motivo | incoerência | acordos abertos | esquecidos | contra o estado |
+|---|---:|---:|---:|---:|---:|---:|
+| Jujutsu (r1) | 55 | 0 | 0 | 1 | 1 (Kiyoshi: controlar o herdeiro) | 0 |
+| Ilhas de Sal (r2) | 51 | 0 | 0 | 1 | 3 (Tomé: dominar a Calmaria…) | 0 |
+
+- **Avaliação humana h1:** "pendente", porque não há respostas registradas. O benchmark não inventa uma nota.
+- **Defeitos plantados:** cada um é acusado numa obra de mentira.
+
+### P18-J-04 · verificação de fidelidade da pós-edição por IA
+
+- **`verificarFidelidade(anotacoes, revisao)`:** aceita a revisão frase a frase ou em texto corrido; no texto corrido, `alinharRevisao` faz o alinhamento por semelhança.
+- **O que acusa:**
+  - acontecimento sumido;
+  - personagem que entrou;
+  - agente trocado ou removido;
+  - alguém que passa a saber sem estar entre os que sabem;
+  - morto agindo;
+  - lugar novo.
+- **Teste:** cinco defeitos plantados, todos achados com a frase; a revisão fiel não tem divergências.
+
+### Bloco fechado
+
+P18-J (do JSON ao livro), com os 4 testes obrigatórios. Também fecharam P16-H (benchmark literário) e P10-D (voz por personagem). **Grafo:** 393/417 tarefas, 191/206 requisitos (92,7%).
+
+### P16-H-01 · benchmark literário com prosa humana de referência
+
+- **`faixasHumanas` e `compararComHumanos`:** têm 12 medidas, as 9 de texto e 3 de diálogo.
+- **`tools/benchmark-literario.mjs`:** grava `docs/desenvolvimento/BENCHMARK_LITERARIO.json`, uma entrada por versão (5.44.0 e 5.45.0, com texto idêntico).
+- **Resultado:** **9 de 12** medidas dentro da faixa humana. Ficam fora:
+  - repetição de trigramas acima (2,33 contra 0,41–1,09);
+  - proporção de falas abaixo (0,30 contra 0,37–0,69);
+  - narração colada na fala acima (0,69 contra 0–0,58).
+
+### P10-D-02 · voz se adapta a interlocutor e emoção
+
+- **`criarAjustadorDeVoz()`:** com superior, sobe o registro e trata por "senhor"; com amigo, solta; com inimigo, corta; com raiva, encurta e firma; com medo, hesita.
+- **Bordões:** nenhum se repete dentro de 5 falas, e nunca há duas falas seguidas com bordão (salvo alegria).
+- **Limite:** continua fora da geração, à espera de A/B.
+
+### Comum
+
+- **Texto:** idêntico (hashes 7e9a7f316c27, 6e65cb8ef11e; piloto cdfc5529).
+- **Suíte:** 638 passaram, mais 1 falha esperada.
+
 ## Incremento 144 · 2026-12-24 · v5.44.0 · P18-J-02 (exportação anotada) e P18-J-01 (premissa e fichas em JSON → livro em outro gênero)
 
 **Grafo:** 386/417 tarefas, 187/206 requisitos (90,8%).

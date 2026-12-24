@@ -182,6 +182,7 @@
    "funcao": "pesos de naturalidade e diálogo revistos com prosa humana (não usados por padrão)",
    "cobertura": {},
    "usadaPor": [
+    "engine/src/benchmark-literario.js",
     "engine/src/index.js",
     "tools/calibrar-humano.mjs"
    ],
@@ -197,6 +198,7 @@
    "funcao": "pesos calibrados do avaliador",
    "cobertura": {},
    "usadaPor": [
+    "engine/src/benchmark-literario.js",
     "engine/src/index.js",
     "engine/src/obra.js",
     "tools/benchmark.mjs",

@@ -59,3 +59,35 @@ export function ajustarFalaAVoz(texto, voz) {
   f = f.trim(); if (resto && /\.$/.test(f) && !/\.\.\.$/.test(f)) f = f.slice(0, -1); // antes da narração, a fala perde o ponto final
   return `— ${cap(f)}${resto}`;
 }
+
+/**
+ * v5.45 · P10-D-02: a voz se adapta ao interlocutor e à emoção, sem bordão repetido.
+ * `criarAjustadorDeVoz()` guarda, por personagem, os bordões usados nas últimas falas. Isso é estado da instância,
+ * não do módulo. `ajustar(fala, { voz, quem, com, emocao })` age assim:
+ * - com 'superior': o personagem sobe o registro (tira o coloquial e trata por "senhor", se ainda não trata);
+ * - com 'amigo': solta o registro (o severo e o formal perdem o "por favor" e o tratamento);
+ * - com 'inimigo': corta a fala na primeira frase;
+ * - emoção: raiva encurta e firma (ponto vira exclamação na primeira frase); medo hesita (reticências no fim da
+ *   primeira oração); alegria abre com um bordão.
+ * O bordão vem de uma lista por voz. Um bordão usado nas últimas `janela` falas do mesmo personagem não se repete:
+ * se todos estão na janela, a fala fica sem bordão. Fora a alegria, duas falas seguidas nunca levam bordão.
+ */
+const BORDOES = { debochado: ['Hm.', 'Olha só.', 'Tá bom, tá bom.', 'Ah, qual é.'], seco: ['Certo.', 'Hm.'], severo: ['Escute.', 'Atenção.'], formal: ['Pois bem.', 'Com licença.'], calmo: ['Calma.', 'Tudo bem.'], frio: [] };
+export function criarAjustadorDeVoz({ janela = 5 } = {}) {
+  const usados = {};
+  const bordao = (quem, voz, forcar = false) => { const u = (usados[quem] ||= []); if (!forcar && u.length && u[u.length - 1]) { u.push(null); return null; } /* nunca duas falas seguidas com bordão, salvo alegria */ const b = (BORDOES[voz] || []).find((x) => !u.slice(-janela).includes(x)); u.push(b || null); return b || null; };
+  return {
+    ajustar(texto, { voz, quem = '?', com = null, emocao = null } = {}) {
+      let t = ajustarFalaAVoz(texto, voz); const m = /^—\s*(.*?)(\s—\s.*)?$/s.exec(t); if (!m) return t; let f = m[1], resto = m[2] || '';
+      if (com === 'superior') { for (const [re, s] of PADRAO) f = f.replace(re, s); f = f.replace(/^(Hm+|Ah|Olha só|Tá bom, tá bom|Ah, qual é)\.?\s*/iu, ''); if (!/senhor|senhora/i.test(f)) f = f.replace(/([.!?…])?$/, (x) => `, senhor${x || '.'}`); }
+      if (com === 'amigo') f = f.replace(/,\s*(por favor|senhor|senhora)(?=[.!?…]?$)/iu, '');
+      if (com === 'inimigo') { const p = f.match(/^.*?[.!?…](?=\s|$)/u); if (p) f = p[0]; }
+      if (emocao === 'raiva') { const p = f.match(/^.*?[.!?…](?=\s|$)/u); f = (p ? p[0] : f).replace(/[.…]$/, '!'); }
+      if (emocao === 'medo') f = f.replace(/^([^,.;!?]*)[,.;!?]?/, '$1...');
+      const vozBordao = com === 'superior' ? null : voz; if ((emocao === 'alegria' || voz === 'debochado') && vozBordao) { f = f.replace(/^(Hm+|Olha só|Tá bom, tá bom|Ah, qual é)\.?\s*/iu, ''); const b = bordao(quem, vozBordao, emocao === 'alegria'); if (b) f = `${b} ${f.charAt(0).toLowerCase() === f.charAt(0) ? f : f.charAt(0).toUpperCase() + f.slice(1)}`; }
+      f = f.trim(); if (resto && /[^.]\.$/.test(f)) f = f.slice(0, -1);
+      return `— ${cap(f)}${resto}`;
+    },
+    bordoesUsados: (quem) => [...(usados[quem] || [])],
+  };
+}

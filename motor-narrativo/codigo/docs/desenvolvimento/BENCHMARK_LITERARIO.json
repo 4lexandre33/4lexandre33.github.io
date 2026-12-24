@@ -1,0 +1,314 @@
+{
+ "formato": "motor-narrativo/benchmark-literario@1",
+ "referencia": "Machado de Assis, 40 trechos de ~1.000 palavras (docs/desenvolvimento/validacao/prosa-humana.json)",
+ "faixas": {
+  "rep4": {
+   "p10": 0,
+   "mediana": 0.19,
+   "p90": 0.371,
+   "n": 40
+  },
+  "rep3": {
+   "p10": 0.41,
+   "mediana": 0.78,
+   "p90": 1.094,
+   "n": 40
+  },
+  "mattr": {
+   "p10": 0.533,
+   "mediana": 0.562,
+   "p90": 0.587,
+   "n": 40
+  },
+  "tamMedio": {
+   "p10": 10.841,
+   "mediana": 13.58,
+   "p90": 17.441,
+   "n": 40
+  },
+  "tamVariacao": {
+   "p10": 0.637,
+   "mediana": 0.767,
+   "p90": 0.921,
+   "n": 40
+  },
+  "inicioRep": {
+   "p10": 1.251,
+   "mediana": 4.085,
+   "p90": 6.85,
+   "n": 40
+  },
+  "eco": {
+   "p10": 2.551,
+   "mediana": 3.605,
+   "p90": 5.051,
+   "n": 40
+  },
+  "nomes": {
+   "p10": 1.794,
+   "mediana": 2.605,
+   "p90": 3.951,
+   "n": 40
+  },
+  "topo10": {
+   "p10": 9.371,
+   "mediana": 11.065,
+   "p90": 12.918,
+   "n": 40
+  },
+  "proporcaoFalas": {
+   "p10": 0.366,
+   "mediana": 0.52,
+   "p90": 0.69,
+   "n": 23
+  },
+  "tamanhoFala": {
+   "p10": 7.744,
+   "mediana": 15.67,
+   "p90": 23.468,
+   "n": 23
+  },
+  "comNarracao": {
+   "p10": 0,
+   "mediana": 0.292,
+   "p90": 0.582,
+   "n": 23
+  }
+ },
+ "versoes": [
+  {
+   "versao": "5.44.0",
+   "capitulos": 16,
+   "medidas": {
+    "rep4": {
+     "motor": 0.365,
+     "humano": [
+      0,
+      0.371
+     ],
+     "dentro": true,
+     "lado": null
+    },
+    "rep3": {
+     "motor": 2.33,
+     "humano": [
+      0.41,
+      1.094
+     ],
+     "dentro": false,
+     "lado": "acima"
+    },
+    "mattr": {
+     "motor": 0.548,
+     "humano": [
+      0.533,
+      0.587
+     ],
+     "dentro": true,
+     "lado": null
+    },
+    "tamMedio": {
+     "motor": 14.685,
+     "humano": [
+      10.841,
+      17.441
+     ],
+     "dentro": true,
+     "lado": null
+    },
+    "tamVariacao": {
+     "motor": 0.7,
+     "humano": [
+      0.637,
+      0.921
+     ],
+     "dentro": true,
+     "lado": null
+    },
+    "inicioRep": {
+     "motor": 4.095,
+     "humano": [
+      1.251,
+      6.85
+     ],
+     "dentro": true,
+     "lado": null
+    },
+    "eco": {
+     "motor": 3.945,
+     "humano": [
+      2.551,
+      5.051
+     ],
+     "dentro": true,
+     "lado": null
+    },
+    "nomes": {
+     "motor": 2.235,
+     "humano": [
+      1.794,
+      3.951
+     ],
+     "dentro": true,
+     "lado": null
+    },
+    "topo10": {
+     "motor": 11.375,
+     "humano": [
+      9.371,
+      12.918
+     ],
+     "dentro": true,
+     "lado": null
+    },
+    "proporcaoFalas": {
+     "motor": 0.296,
+     "humano": [
+      0.366,
+      0.69
+     ],
+     "dentro": false,
+     "lado": "abaixo"
+    },
+    "tamanhoFala": {
+     "motor": 10.085,
+     "humano": [
+      7.744,
+      23.468
+     ],
+     "dentro": true,
+     "lado": null
+    },
+    "comNarracao": {
+     "motor": 0.691,
+     "humano": [
+      0,
+      0.582
+     ],
+     "dentro": false,
+     "lado": "acima"
+    }
+   },
+   "dentro": 9,
+   "total": 12,
+   "fracaoDentro": 0.75
+  },
+  {
+   "versao": "5.45.0",
+   "capitulos": 16,
+   "medidas": {
+    "rep4": {
+     "motor": 0.365,
+     "humano": [
+      0,
+      0.371
+     ],
+     "dentro": true,
+     "lado": null
+    },
+    "rep3": {
+     "motor": 2.33,
+     "humano": [
+      0.41,
+      1.094
+     ],
+     "dentro": false,
+     "lado": "acima"
+    },
+    "mattr": {
+     "motor": 0.548,
+     "humano": [
+      0.533,
+      0.587
+     ],
+     "dentro": true,
+     "lado": null
+    },
+    "tamMedio": {
+     "motor": 14.685,
+     "humano": [
+      10.841,
+      17.441
+     ],
+     "dentro": true,
+     "lado": null
+    },
+    "tamVariacao": {
+     "motor": 0.7,
+     "humano": [
+      0.637,
+      0.921
+     ],
+     "dentro": true,
+     "lado": null
+    },
+    "inicioRep": {
+     "motor": 4.095,
+     "humano": [
+      1.251,
+      6.85
+     ],
+     "dentro": true,
+     "lado": null
+    },
+    "eco": {
+     "motor": 3.945,
+     "humano": [
+      2.551,
+      5.051
+     ],
+     "dentro": true,
+     "lado": null
+    },
+    "nomes": {
+     "motor": 2.235,
+     "humano": [
+      1.794,
+      3.951
+     ],
+     "dentro": true,
+     "lado": null
+    },
+    "topo10": {
+     "motor": 11.375,
+     "humano": [
+      9.371,
+      12.918
+     ],
+     "dentro": true,
+     "lado": null
+    },
+    "proporcaoFalas": {
+     "motor": 0.296,
+     "humano": [
+      0.366,
+      0.69
+     ],
+     "dentro": false,
+     "lado": "abaixo"
+    },
+    "tamanhoFala": {
+     "motor": 10.085,
+     "humano": [
+      7.744,
+      23.468
+     ],
+     "dentro": true,
+     "lado": null
+    },
+    "comNarracao": {
+     "motor": 0.691,
+     "humano": [
+      0,
+      0.582
+     ],
+     "dentro": false,
+     "lado": "acima"
+    }
+   },
+   "dentro": 9,
+   "total": 12,
+   "fracaoDentro": 0.75
+  }
+ ]
+}
