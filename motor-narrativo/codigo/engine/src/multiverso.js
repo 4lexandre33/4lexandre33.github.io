@@ -64,6 +64,7 @@ export function exportarViajante({ P, AG, E, NUC, U, capitulos = [], registro = 
     habilidades: (U.tecnicas?.[id] || []).map((t) => ({ ...t, sistema: t.sistema || U.regras?.energia?.tipo })), controle: { ...(E?.mundo?.controle || {}) },
     objetivos: (E?.O?.lista || []).filter((g) => g.dono === id && !['concluido', 'abandonado', 'impossivel'].includes(g.estado)).map((g) => ({ chave: g.chave, descricao: g.descricao, escala: g.escala, estado: g.estado })),
     relacoes, memorias, capitulosVividos: capitulos.length,
+    promessas: (E?.O?.lista || []).filter((g) => g.dono === id && g.tipo === 'promessa' && !['concluido', 'abandonado', 'impossivel'].includes(g.estado)).map((g) => ({ chave: g.chave, descricao: g.descricao, para: g.paraNome ?? g.para ?? null, estado: g.estado })), /* v5.40 · P16-G-01 */
   };
 }
 
@@ -177,4 +178,29 @@ export function opcoesComBagagem(opcoes = [], v = null) {
     if (o.serve && objetivos.some((d) => d.includes(String(o.serve).toLowerCase()))) { x.beneficio = Math.min(1, (o.beneficio ?? 0.5) + 0.2); x.identidade = [...(o.identidade || []), 'o que veio de antes']; x.bagagem.push(`serve ao objetivo trazido: ${o.serve}`); }
     return x;
   });
+}
+
+/**
+ * v5.40 · P16-G-01: viagens em sequência com preservação de estado (seção 111).
+ * Cada salto parte do universo onde o viajante está, mas cada recurso é readaptado do original contra as regras do
+ * mundo natal (é de lá que vêm a energia das técnicas e a tecnologia dos itens), então uma
+ * travessia não degrada a seguinte: a técnica bloqueada num mundo volta a funcionar no próximo que a aceita, e o
+ * isqueiro convertido em pederneira volta a ser isqueiro onde há fogo químico. Identidade, inventário (com o nome
+ * original de cada item), ferimentos, promessas e objetivos atravessam intactos, e as relações deixadas para trás se
+ * acumulam como ausentes de cada mundo. O diário traz um relatório por salto.
+ */
+export function viajarEmSequencia(v0, destinos = []) {
+  const base = structuredClone(v0); const tecnicasOriginais = base.habilidades.map((t) => ({ ...(t.original || t) }));
+  const itensOriginais = base.inventario.map((x) => (typeof x === 'string' ? x : x.original || x.nome));
+  const natal = base.origem; let origem = base.origem; let ausentes = []; const diario = [];
+  let atual = null;
+  for (const destino of destinos) {
+    const v = { ...base, origem: natal, habilidades: tecnicasOriginais.map((t) => ({ ...t })), inventario: [...itensOriginais], relacoes: base.relacoes };
+    atual = adaptarViajante(v, destino);
+    ausentes = [...ausentes, ...atual.ausentes.filter((r) => !ausentes.some((a) => a.id === r.id && a.universo === r.universo))];
+    atual = { ...atual, ausentes, promessas: (base.promessas || []).map((p) => ({ ...p })), ferimentos: { ...base.ferimentos }, identidade: { ...base.identidade } };
+    diario.push({ salto: diario.length + 1, de: origem.nome, para: destino.nome, relatorio: atual.relatorio });
+    origem = { id: destino.id, nome: destino.nome, regras: destino.regras, energia: destino.energia }; base.relacoes = [];
+  }
+  return { viajante: atual, diario };
 }

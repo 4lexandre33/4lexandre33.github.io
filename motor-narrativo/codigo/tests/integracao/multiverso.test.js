@@ -52,5 +52,29 @@ describe('multiverso', () => {
     const [op] = M.opcoesComBagagem([{ descricao: 'acender a fogueira na gruta', recursos: 2, usa: ['pederneira'] }], va); expect(op.bagagem[0]).toMatch(/^usa pederneira, trazido de /);
     const [op2] = M.opcoesComBagagem([{ descricao: 'invocar o amuleto', recursos: 2, usa: ['amuleto amaldiçoado'] }], va); expect(op2.bagagem).toEqual(['amuleto amaldiçoado não funciona aqui']); expect(op2.recursos).toBe(2);
   }, 300000);
+
+  it('viagens com preservação de estado (seção 111)', () => {
+    const v0 = M.escreverObra({ capitulos: 1, semente: 'v36', palavras: 500 }).viajante();
+    expect(v0.promessas).toEqual(expect.any(Array)); // o export traz as promessas abertas
+    const J = M.UNIVERSOS.jujutsu, I = M.UNIVERSOS['ilhas-de-sal'];
+    const ilhas = { ...I, conversoes: [{ de: 'isqueiro', para: 'pederneira' }] };
+    const v = { ...v0, inventario: [...v0.inventario, 'isqueiro', 'celular'], ferimentos: { ferido: true, energia: 60 }, promessas: [{ chave: 'voltar', descricao: 'voltar para Shoko', para: 'Shoko', estado: 'ativo' }] };
+    const rota = Array.from({ length: 10 }, (_, i) => (i % 2 ? J : ilhas));
+    const { viajante: f, diario } = M.viajarEmSequencia(v, rota);
+    expect(diario).toHaveLength(10); expect(diario.map((d) => d.para)).toEqual(rota.map((u) => u.nome)); expect(diario[1].de).toBe(I.nome);
+    // identidade, ferimentos, promessas e objetivos intactos depois de 10 viagens
+    expect(f.identidade).toEqual(v.identidade); expect(f.ferimentos).toEqual({ ferido: true, energia: 60 });
+    expect(f.promessas).toEqual(v.promessas); expect(f.objetivos).toEqual(v.objetivos); expect(f.conhecimentos).toEqual(v.conhecimentos);
+    // inventário: nenhum item some; cada um guarda o nome original e é readaptado a partir dele (sem degradar)
+    expect(f.inventario.map((x) => x.original)).toEqual(v.inventario);
+    expect(f.inventario.find((x) => x.original === 'isqueiro')).toMatchObject({ nome: 'isqueiro', estado: 'funciona' }); // o 10º salto é para o Jujutsu
+    const noSalto9 = diario[8].relatorio.inventario.find((x) => x.original === 'isqueiro'); expect(noSalto9).toMatchObject({ nome: 'pederneira', estado: 'convertido' });
+    // as técnicas não se degradam de salto em salto: no 10º (Jujutsu, o mundo natal) tudo volta a funcionar
+    expect(f.habilidades.every((t) => t.estado === 'funciona')).toBe(true); expect(f.habilidades.map((t) => t.nome)).toEqual(v.habilidades.map((t) => t.nome));
+    // uma ida simples e a 9ª ida às ilhas dão o mesmo relatório de habilidades
+    expect(diario[8].relatorio.habilidades).toEqual(M.adaptarViajante(v, ilhas).relatorio.habilidades);
+    // os que ficaram no mundo natal continuam lembrados como ausentes, sem duplicar
+    expect(f.ausentes.length).toBe(v.relacoes.length); expect(new Set(f.ausentes.map((a) => a.id)).size).toBe(f.ausentes.length);
+  }, 120000);
 });
 

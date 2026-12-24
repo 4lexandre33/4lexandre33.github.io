@@ -107,5 +107,56 @@ describe('dramaturgia: do motivo ao drama', () => {
     O2.avancar(2); expect(O2.registro().at(-1)).toMatchObject({ evento: 'objetivo-cumprido', objetivo: 'x' });
     O.avancar(3); O.avancar(4); O.avancar(5); expect(O.registro().some((e) => e.quem === 'X' && e.evento === 'objetivo-cumprido')).toBe(true);
   });
+
+  it('viradas por condição e clímax pela escolha do protagonista', () => {
+    const caps = [
+      { cap: 1, conflitos: 0, fortuna: 0.4 }, { cap: 2, conflitos: 1, fortuna: 0.3 }, { cap: 3, compromisso: true, fortuna: 0.2 },
+      { cap: 4, fortuna: 0.5 }, { cap: 5, revelacao: { muda: true }, fortuna: 0.6 }, { cap: 6, fortuna: -0.4 },
+      { cap: 7, descobre: 'o mestre mentiu', fortuna: -0.6 }, { cap: 8, opcoes: [{ custo: 0 }, { custo: 2 }] }, { cap: 9, opcoes: [{ custo: 1 }, { custo: 3 }] },
+      { cap: 10, confronto: true, fortuna: 0.7 },
+    ];
+    const R = M.detectarViradas(caps);
+    expect(Object.fromEntries(Object.entries(R.viradas).map(([k, v]) => [k, v.cap]))).toEqual({ incidente: 2, naoRetorno: 3, pontoMedio: 5, reversao: 6, reconhecimento: 7, crise: 9, climax: 10 });
+    expect(R.faltando).toEqual([]); expect(R.viradas.crise.motivo).toBe('toda saída custa'); // o cap. 8 tinha uma saída grátis: ainda não é crise
+    // por condição, não por posição: deslocar tudo três capítulos desloca as viradas; sem compromisso, nada depois dele acontece
+    const desl = M.detectarViradas(caps.map((c) => ({ ...c, cap: c.cap + 3 }))); expect(desl.viradas.climax.cap).toBe(13);
+    const semComp = M.detectarViradas(caps.map(({ compromisso, ...c }) => c)); expect(semComp.faltando).toEqual(['naoRetorno', 'pontoMedio', 'reversao', 'reconhecimento', 'crise', 'climax']);
+    // clímax: escolha do protagonista e preparação; coincidência só contra ele
+    expect(M.resolverClimax({ cap: 10, escolha: { quem: 'protagonista', o: 'abrir mão do selo' }, recursos: [{ nome: 'a técnica reversa', preparadoEm: 4 }], coincidencias: [{ descricao: 'a ponte cai', efeito: -1 }] })).toEqual({ valido: true, problemas: [] });
+    expect(M.resolverClimax({ cap: 10, escolha: { quem: 'mentor' }, recursos: [{ nome: 'a espada', preparadoEm: 10 }], coincidencias: [{ descricao: 'um raio atinge o vilão', efeito: 1 }] }).problemas).toEqual([
+      'o clímax não foi resolvido por uma escolha do protagonista', 'sem preparação antes do clímax: a espada', 'coincidência a favor do protagonista: um raio atinge o vilão']);
+  });
+
+  it('investimento do leitor e surpresa justa', () => {
+    const forte = M.investimentoDoLeitor({ desejo: 'proteger Shoko', porque: 'ela foi a única que ficou', podePerder: ['Shoko', 'a escola'], feridas: ['o pai'], competencias: ['Seis Olhos', 'ironia'], competenciasMostradas: ['Seis Olhos'] });
+    const fraco = M.investimentoDoLeitor({ desejo: 'vencer', competencias: ['força'] });
+    expect(forte).toMatchObject({ desejo: 1, vulnerabilidade: 0.8, competencia: 0.75, faltas: [] }); expect(forte.total).toBeGreaterThan(fraco.total);
+    expect(fraco.faltas).toEqual(['desejo sem porquê', 'nada a perder', 'competência só dita, nunca mostrada']);
+    // surpresa justa: pistas antes, nenhuma contra; gratuita: nenhuma pista; desonesta: uma pista anterior desmente
+    const ev = { chave: 'mestre-traidor', cap: 9 };
+    expect(M.surpresaJusta(ev, [{ cap: 2, aponta: 'mestre-traidor' }, { cap: 5, aponta: 'mestre-traidor' }, { cap: 10, aponta: 'mestre-traidor' }])).toEqual({ justa: true, pistas: [2, 5], contra: [], motivo: 'olhando para trás, as pistas apontavam para ela' });
+    expect(M.surpresaJusta(ev, [{ cap: 10, aponta: 'mestre-traidor' }])).toMatchObject({ justa: false, motivo: 'nenhuma pista antes: surpresa gratuita' });
+    expect(M.surpresaJusta(ev, [{ cap: 3, aponta: 'mestre-traidor' }, { cap: 6, desmente: 'mestre-traidor' }]).justa).toBe(false);
+    // previsibilidade: sempre "sim" é totalmente previsível; a escalada sorteada fica bem abaixo
+    expect(M.previsibilidade(['sim', 'sim', 'sim', 'sim'])).toBe(1); expect(M.previsibilidade(['sim'])).toBe(0);
+    const media = Array.from({ length: 100 }, (_, k) => M.previsibilidade(M.planejarEscalada({ tentativas: 10, semente: 'p' + k }).map((t) => t.desfecho))).reduce((a, b) => a + b, 0) / 100;
+    expect(media).toBeLessThan(0.6); expect(media).toBeGreaterThan(0);
+  });
+
+  it('subtramas entrelaçadas que convergem', () => {
+    const principal = { tema: 'confiança', valencia: 1, climax: 12, usaNoClimax: ['a carta da mãe'] };
+    const R = M.entrelacarSubtramas(principal, [
+      { id: 'shoko', tema: 'confiança', valencia: 1, inicio: 3, fim: 12 }, // paralelo, termina no clímax
+      { id: 'geto', tema: 'confiança', valencia: -1, inicio: 2, fim: 9, entrega: 'a carta da mãe' }, // contraste, entrega o que o clímax usa
+      { id: 'torneio', tema: 'glória', valencia: 1, inicio: 4, fim: 12, ponte: 'o torneio é onde Gojo aprende a pedir ajuda' }, // outro tema com ponte
+    ]);
+    expect(R.ok).toBe(true); expect(R.subtramas.map((x) => [x.relacao, x.converge])).toEqual([['paralelo', 'termina no clímax'], ['contraste', 'entrega a carta da mãe ao clímax'], ['ponte', 'termina no clímax']]);
+    const ruim = M.entrelacarSubtramas(principal, [
+      { id: 'pesca', tema: 'comida', valencia: 1, inicio: 1, fim: 5 },
+      { id: 'rival', tema: 'confiança', valencia: -1, inicio: 6, fim: 14 },
+      { id: 'tio', tema: 'confiança', valencia: 1, inicio: 2, fim: 8, entrega: 'um barco' },
+    ]);
+    expect(ruim.problemas).toEqual(['pesca: não comenta a principal (tema comida, sem ponte)', 'pesca: não converge no clímax', 'rival: termina depois do clímax', 'tio: não converge no clímax']);
+  });
 });
 

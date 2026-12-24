@@ -2469,7 +2469,7 @@
   ],
   "estados": [
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -2485,6 +2485,11 @@
    {
     "tipo": "teste",
     "ref": "tests/integracao/multiverso.test.js › compatibilidade e conversão entre universos",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)",
     "data": "2026-12-24"
    }
   ]
@@ -2619,9 +2624,15 @@
    "P14-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/aprendizado.test.js › parâmetros versionados e congeláveis",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-119",
@@ -3312,9 +3323,50 @@
    "P18-K"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/dramaturgia.test.js › conflito nasce de objetivos incompatíveis, com apostas ditas antes",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/dramaturgia.test.js › viradas por condição e clímax pela escolha do protagonista",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/dramaturgia.test.js › cena e sequela",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/dramaturgia.test.js › arco interno para qualquer universo",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/dramaturgia.test.js › oposição com agência",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/dramaturgia.test.js › investimento do leitor e surpresa justa",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/agencia/dramaturgia.test.js › subtramas entrelaçadas que convergem",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-001",

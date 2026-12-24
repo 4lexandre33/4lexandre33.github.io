@@ -678,6 +678,7 @@ var MotorNarrativo = (() => {
     VERSAO_SALVO: () => VERSAO_SALVO,
     VIESES_COGNITIVOS: () => VIESES,
     VINCULOS: () => VINCULOS,
+    VIRADAS: () => VIRADAS,
     VOLUNTARIAS: () => VOLUNTARIAS,
     VOZES_FICHA: () => VOZES_FICHA,
     ablacao: () => ablacao,
@@ -860,6 +861,7 @@ var MotorNarrativo = (() => {
     criarRecuperacaoHibrida: () => criarRecuperacaoHibrida,
     criarRede: () => criarRede,
     criarRegistro: () => criarRegistro,
+    criarRegistroDeParametros: () => criarRegistroDeParametros,
     criarRelogio: () => criarRelogio,
     criarSaga: () => criarSaga,
     criarTemas: () => criarTemas,
@@ -885,12 +887,14 @@ var MotorNarrativo = (() => {
     detectarConflitos: () => detectarConflitos,
     detectarEstrutura: () => detectarEstrutura,
     detectarParalelos: () => detectarParalelos,
+    detectarViradas: () => detectarViradas,
     deveresDe: () => deveresDe,
     distancia: () => distancia,
     dominioEm: () => dominioEm,
     ehContemplativa: () => ehContemplativa,
     ehFem: () => ehFem,
     elencoDasFichas: () => elencoDasFichas,
+    entrelacarSubtramas: () => entrelacarSubtramas,
     entropia: () => entropia,
     errosDeForma: () => errosDeForma,
     escolherLexicografico: () => escolherLexicografico,
@@ -960,6 +964,7 @@ var MotorNarrativo = (() => {
     identificarPersonagens: () => identificarPersonagens,
     impactoDeRemover: () => impactoDeRemover,
     importarPremissa: () => importarPremissa,
+    impressaoDosParametros: () => impressaoDosParametros,
     inserirDepois: () => inserirDepois,
     instalarAcoes: () => instalarAcoes,
     instanciarEntrada: () => instanciar3,
@@ -967,6 +972,7 @@ var MotorNarrativo = (() => {
     integrarConceito: () => integrarConceito,
     intensidadeBase: () => intensidadeBase,
     interpretarPremissaLivre: () => interpretarPremissaLivre,
+    investimentoDoLeitor: () => investimentoDoLeitor,
     juntar: () => juntar,
     juntarTitulos: () => juntarTitulos,
     leitorDoCapitulo: () => leitorDoCapitulo,
@@ -1049,6 +1055,7 @@ var MotorNarrativo = (() => {
     pontuarSequencia: () => pontuarSequencia,
     premissaDaSituacao: () => premissaDaSituacao,
     preverLeitor: () => prever,
+    previsibilidade: () => previsibilidade,
     probabilidadeDeCumprir: () => probabilidadeDeCumprir,
     problemasDeForma: () => problemasDeForma,
     promover: () => promover,
@@ -1084,6 +1091,7 @@ var MotorNarrativo = (() => {
     repararConversa: () => reparar,
     repeticaoSemantica: () => repeticaoSemantica,
     resolver: () => resolver,
+    resolverClimax: () => resolverClimax,
     resolverCorreferencia: () => resolverCorreferencia,
     resolverFrame: () => resolverFrame,
     responderPergunta: () => responderPergunta,
@@ -1116,6 +1124,7 @@ var MotorNarrativo = (() => {
     sugerirInsercao: () => sugerirInsercao,
     sugerirPersonagens: () => sugerirPersonagens,
     surpresaDe: () => surpresaDe,
+    surpresaJusta: () => surpresaJusta,
     tamanhoDaBiblioteca: () => tamanhoDaBiblioteca,
     tamanhoDoLexico: () => tamanhoDoLexico,
     temAnacronismo: () => temAnacronismo,
@@ -1173,6 +1182,7 @@ var MotorNarrativo = (() => {
     verificarMolde: () => verificarMolde,
     verificarPragmatica: () => verificarPragmatica,
     vetorDeSentido: () => vetorDeSentido,
+    viajarEmSequencia: () => viajarEmSequencia,
     violacoesDe: () => violacoesDe,
     vizinhancaConceitual: () => vizinhanca
   });
@@ -3950,7 +3960,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.40.0";
+  var VERSAO = "5.41.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -23573,7 +23583,8 @@ N11.extincao 0.5: sumir desaparecer
     compatibilidade: () => compatibilidade,
     exportarViajante: () => exportarViajante,
     frasesDeChegada: () => frasesDeChegada,
-    opcoesComBagagem: () => opcoesComBagagem
+    opcoesComBagagem: () => opcoesComBagagem,
+    viajarEmSequencia: () => viajarEmSequencia
   });
 
   // engine/src/dados/atributos.js
@@ -24278,7 +24289,9 @@ N11.extincao 0.5: sumir desaparecer
       objetivos: (E2?.O?.lista || []).filter((g) => g.dono === id && !["concluido", "abandonado", "impossivel"].includes(g.estado)).map((g) => ({ chave: g.chave, descricao: g.descricao, escala: g.escala, estado: g.estado })),
       relacoes,
       memorias,
-      capitulosVividos: capitulos.length
+      capitulosVividos: capitulos.length,
+      promessas: (E2?.O?.lista || []).filter((g) => g.dono === id && g.tipo === "promessa" && !["concluido", "abandonado", "impossivel"].includes(g.estado)).map((g) => ({ chave: g.chave, descricao: g.descricao, para: g.paraNome ?? g.para ?? null, estado: g.estado }))
+      /* v5.40 · P16-G-01 */
     };
   }
   function adaptarViajante(v2, destino) {
@@ -24389,6 +24402,26 @@ N11.extincao 0.5: sumir desaparecer
       }
       return x;
     });
+  }
+  function viajarEmSequencia(v0, destinos = []) {
+    const base2 = structuredClone(v0);
+    const tecnicasOriginais = base2.habilidades.map((t3) => ({ ...t3.original || t3 }));
+    const itensOriginais = base2.inventario.map((x) => typeof x === "string" ? x : x.original || x.nome);
+    const natal = base2.origem;
+    let origem = base2.origem;
+    let ausentes = [];
+    const diario = [];
+    let atual = null;
+    for (const destino of destinos) {
+      const v2 = { ...base2, origem: natal, habilidades: tecnicasOriginais.map((t3) => ({ ...t3 })), inventario: [...itensOriginais], relacoes: base2.relacoes };
+      atual = adaptarViajante(v2, destino);
+      ausentes = [...ausentes, ...atual.ausentes.filter((r) => !ausentes.some((a) => a.id === r.id && a.universo === r.universo))];
+      atual = { ...atual, ausentes, promessas: (base2.promessas || []).map((p) => ({ ...p })), ferimentos: { ...base2.ferimentos }, identidade: { ...base2.identidade } };
+      diario.push({ salto: diario.length + 1, de: origem.nome, para: destino.nome, relatorio: atual.relatorio });
+      origem = { id: destino.id, nome: destino.nome, regras: destino.regras, energia: destino.energia };
+      base2.relacoes = [];
+    }
+    return { viajante: atual, diario };
   }
 
   // engine/src/criatividade.js
@@ -25495,6 +25528,60 @@ ${corpo.join("\n\n")}`;
         E2.global = promover(E2.global, pegar(escopo, id));
       },
       exportar: () => structuredClone(E2)
+    };
+  }
+  var ordenado = (v2) => Array.isArray(v2) ? v2.map(ordenado) : v2 && typeof v2 === "object" ? Object.fromEntries(Object.keys(v2).sort().map((k) => [k, ordenado(v2[k])])) : v2;
+  function impressaoDosParametros(cfg) {
+    const { atualizadoEm, ...resto } = cfg || {};
+    const s = JSON.stringify(ordenado(resto));
+    let h1 = 2166136261, h2 = 2654435769;
+    for (let i = 0; i < s.length; i++) {
+      const c2 = s.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c2, 16777619) >>> 0;
+      h2 = Math.imul(h2 ^ c2, 2246822507) >>> 0;
+    }
+    return h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0");
+  }
+  var congelarFundo = (o) => {
+    if (o && typeof o === "object" && !Object.isFrozen(o)) {
+      Object.freeze(o);
+      for (const v2 of Object.values(o)) congelarFundo(v2);
+    }
+    return o;
+  };
+  function criarRegistroDeParametros(inicial = null) {
+    const V = new Map(inicial ? Object.entries(inicial.versoes || {}) : []);
+    const nomes = new Map(inicial ? Object.entries(inicial.nomes || {}) : []);
+    return {
+      registrar(cfg, { nome = null } = {}) {
+        const id = impressaoDosParametros(cfg);
+        if (nome && nomes.has(nome) && nomes.get(nome) !== id && V.get(nomes.get(nome))?.congelada) throw new Error(`a versão "${nome}" está congelada e tem outro conteúdo`);
+        if (!V.has(id)) V.set(id, { id, cfg: structuredClone(cfg), congelada: false, registradaEm: V.size + 1 });
+        if (nome) nomes.set(nome, id);
+        return id;
+      },
+      congelar(idOuNome) {
+        const id = nomes.get(idOuNome) ?? idOuNome;
+        const v2 = V.get(id);
+        if (!v2) throw new Error(`versão desconhecida: ${idOuNome}`);
+        if (!v2.congelada) {
+          v2.congelada = true;
+          congelarFundo(v2.cfg);
+        }
+        return id;
+      },
+      /** cópia dos parâmetros; a versão congelada confere a impressão antes de entregar */
+      obter(idOuNome) {
+        const id = nomes.get(idOuNome) ?? idOuNome;
+        const v2 = V.get(id);
+        if (!v2) return null;
+        const c2 = structuredClone(v2.cfg);
+        if (v2.congelada && impressaoDosParametros(c2) !== id) throw new Error(`a versão ${id} foi corrompida`);
+        return c2;
+      },
+      congelada: (idOuNome) => !!V.get(nomes.get(idOuNome) ?? idOuNome)?.congelada,
+      versoes: () => [...V.values()].map((v2) => ({ id: v2.id, congelada: v2.congelada, nomes: [...nomes].filter(([, i]) => i === v2.id).map(([n]) => n) })),
+      exportar: () => ({ versoes: Object.fromEntries([...V].map(([k, v2]) => [k, { ...v2, cfg: structuredClone(v2.cfg) }])), nomes: Object.fromEntries(nomes) })
     };
   }
 
@@ -29112,7 +29199,7 @@ ${corpo.join("\n\n")}`;
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.40.0";
+  var VERSAO_CHECKPOINT = "5.41.0";
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
   var VERBOS_SO_PROSA = verbosDeTexto(`
@@ -37890,6 +37977,70 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       },
       registro: () => reg.map((x) => ({ ...x }))
     };
+  }
+  var VIRADAS = Object.freeze(["incidente", "naoRetorno", "pontoMedio", "reversao", "reconhecimento", "crise", "climax"]);
+  function detectarViradas(capitulos = []) {
+    const V = {};
+    const reversoes = [];
+    let fortAnt = null;
+    for (const c2 of capitulos) {
+      if (!V.incidente && (c2.conflitos || 0) > 0) V.incidente = { cap: c2.cap, motivo: "primeiro conflito" };
+      else if (V.incidente && !V.naoRetorno && c2.compromisso) V.naoRetorno = { cap: c2.cap, motivo: "compromisso que não se desfaz" };
+      else if (V.naoRetorno && !V.pontoMedio && c2.revelacao?.muda) V.pontoMedio = { cap: c2.cap, motivo: "revelação muda o objetivo" };
+      if (V.incidente && fortAnt != null && c2.fortuna != null && Math.sign(c2.fortuna) !== Math.sign(fortAnt) && Math.abs(c2.fortuna - fortAnt) >= 0.5) reversoes.push({ cap: c2.cap, de: fortAnt, para: c2.fortuna });
+      if (c2.fortuna != null) fortAnt = c2.fortuna;
+      if (V.pontoMedio && !V.reconhecimento && c2.descobre) V.reconhecimento = { cap: c2.cap, motivo: `descobre: ${c2.descobre}` };
+      if (V.reconhecimento && !V.crise && (c2.opcoes || []).length >= 2 && c2.opcoes.every((o) => (o.custo || 0) > 0)) V.crise = { cap: c2.cap, motivo: "toda saída custa" };
+      else if (V.crise && !V.climax && c2.cap > V.crise.cap && c2.confronto) V.climax = { cap: c2.cap, motivo: "confronto final" };
+    }
+    const posMedio = reversoes.filter((r) => V.pontoMedio && r.cap >= V.pontoMedio.cap);
+    if (posMedio.length) V.reversao = { cap: posMedio[0].cap, motivo: `a sorte vira de ${posMedio[0].de} para ${posMedio[0].para}` };
+    return { viradas: V, ordem: VIRADAS.filter((k) => V[k]), faltando: VIRADAS.filter((k) => !V[k]), reversoes };
+  }
+  function resolverClimax({ cap: cap6, escolha = null, recursos = [], coincidencias = [] } = {}) {
+    const problemas = [];
+    if (!escolha || escolha.quem !== "protagonista") problemas.push("o clímax não foi resolvido por uma escolha do protagonista");
+    for (const r of recursos) if (r.preparadoEm == null || r.preparadoEm >= cap6) problemas.push(`sem preparação antes do clímax: ${r.nome}`);
+    for (const c2 of coincidencias) if ((c2.efeito ?? 0) > 0) problemas.push(`coincidência a favor do protagonista: ${c2.descricao}`);
+    return { valido: problemas.length === 0, problemas };
+  }
+  function investimentoDoLeitor(p = {}) {
+    const desejo = (p.desejo ? 0.5 : 0) + (p.desejo && p.porque ? 0.5 : 0);
+    const vulnerabilidade = Math.min(1, (p.podePerder || []).length * 0.3 + (p.feridas || []).length * 0.2);
+    const competencia = Math.min(1, (p.competencias || []).length * 0.25 + (p.competenciasMostradas || []).length * 0.25);
+    const total = +((desejo + vulnerabilidade + competencia) / 3).toFixed(3);
+    const faltas = [!desejo && "desejo não dito", desejo === 0.5 && "desejo sem porquê", !vulnerabilidade && "nada a perder", !(p.competenciasMostradas || []).length && "competência só dita, nunca mostrada"].filter(Boolean);
+    return { desejo, vulnerabilidade: +vulnerabilidade.toFixed(3), competencia: +competencia.toFixed(3), total, faltas };
+  }
+  function surpresaJusta(evento, pistas = []) {
+    const antes = pistas.filter((x) => x.cap < evento.cap && x.aponta === evento.chave);
+    const contra = pistas.filter((x) => x.cap < evento.cap && x.desmente === evento.chave);
+    return { justa: antes.length >= 1 && contra.length === 0, pistas: antes.map((x) => x.cap), contra: contra.map((x) => x.cap), motivo: !antes.length ? "nenhuma pista antes: surpresa gratuita" : contra.length ? "uma pista anterior desmente a surpresa" : "olhando para trás, as pistas apontavam para ela" };
+  }
+  function previsibilidade(desfechos = []) {
+    const n = {};
+    let acertos = 0;
+    desfechos.forEach((d2, i) => {
+      if (i) {
+        const mais = Object.entries(n).sort((a, b) => b[1] - a[1])[0][0];
+        if (mais === d2) acertos++;
+      }
+      n[d2] = (n[d2] || 0) + 1;
+    });
+    return desfechos.length > 1 ? +(acertos / (desfechos.length - 1)).toFixed(3) : 0;
+  }
+  function entrelacarSubtramas(principal, subtramas = []) {
+    const out = subtramas.map((s) => {
+      const mesmoTema = s.tema === principal.tema;
+      const relacao = mesmoTema ? Math.sign(s.valencia) === Math.sign(principal.valencia) ? "paralelo" : "contraste" : s.ponte ? "ponte" : "solta";
+      const converge = s.fim === principal.climax ? "termina no clímax" : s.fim < principal.climax && s.entrega && (principal.usaNoClimax || []).includes(s.entrega) ? `entrega ${s.entrega} ao clímax` : null;
+      const problemas = [];
+      if (relacao === "solta") problemas.push(`${s.id}: não comenta a principal (tema ${s.tema}, sem ponte)`);
+      if (s.fim > principal.climax) problemas.push(`${s.id}: termina depois do clímax`);
+      else if (!converge) problemas.push(`${s.id}: não converge no clímax`);
+      return { id: s.id, relacao, converge, problemas };
+    });
+    return { subtramas: out, problemas: out.flatMap((x) => x.problemas), ok: out.every((x) => !x.problemas.length) };
   }
 
   // engine/src/centering.js

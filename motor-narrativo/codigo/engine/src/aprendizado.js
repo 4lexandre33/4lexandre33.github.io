@@ -182,3 +182,34 @@ export function criarAprendizadoEscopado(inicial = null) {
     exportar: () => structuredClone(E),
   };
 }
+
+/**
+ * v5.40 · P14-C-01: parâmetros versionados e congeláveis.
+ * Cada configuração aprendida que gerou uma obra é registrada pela sua impressão (hash do conteúdo, sem a data). Uma
+ * versão congelada não muda mais: devolve sempre uma cópia, e é recusado tentar gravar outro conteúdo com o mesmo nome.
+ * Com a versão congelada, a obra antiga é reproduzida byte a byte, mesmo depois de o aprendizado ter evoluído.
+ * A obra guarda só a impressão (`impressaoDosParametros`), não os parâmetros.
+ */
+const ordenado = (v) => (Array.isArray(v) ? v.map(ordenado) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, ordenado(v[k])])) : v);
+export function impressaoDosParametros(cfg) {
+  const { atualizadoEm, ...resto } = cfg || {}; const s = JSON.stringify(ordenado(resto)); let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0; h2 = Math.imul(h2 ^ c, 0x85ebca6b) >>> 0; }
+  return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+}
+const congelarFundo = (o) => { if (o && typeof o === 'object' && !Object.isFrozen(o)) { Object.freeze(o); for (const v of Object.values(o)) congelarFundo(v); } return o; };
+export function criarRegistroDeParametros(inicial = null) {
+  const V = new Map(inicial ? Object.entries(inicial.versoes || {}) : []); const nomes = new Map(inicial ? Object.entries(inicial.nomes || {}) : []);
+  return {
+    registrar(cfg, { nome = null } = {}) {
+      const id = impressaoDosParametros(cfg);
+      if (nome && nomes.has(nome) && nomes.get(nome) !== id && V.get(nomes.get(nome))?.congelada) throw new Error(`a versão "${nome}" está congelada e tem outro conteúdo`);
+      if (!V.has(id)) V.set(id, { id, cfg: structuredClone(cfg), congelada: false, registradaEm: V.size + 1 }); if (nome) nomes.set(nome, id); return id;
+    },
+    congelar(idOuNome) { const id = nomes.get(idOuNome) ?? idOuNome; const v = V.get(id); if (!v) throw new Error(`versão desconhecida: ${idOuNome}`); if (!v.congelada) { v.congelada = true; congelarFundo(v.cfg); } return id; },
+    /** cópia dos parâmetros; a versão congelada confere a impressão antes de entregar */
+    obter(idOuNome) { const id = nomes.get(idOuNome) ?? idOuNome; const v = V.get(id); if (!v) return null; const c = structuredClone(v.cfg); if (v.congelada && impressaoDosParametros(c) !== id) throw new Error(`a versão ${id} foi corrompida`); return c; },
+    congelada: (idOuNome) => !!V.get(nomes.get(idOuNome) ?? idOuNome)?.congelada,
+    versoes: () => [...V.values()].map((v) => ({ id: v.id, congelada: v.congelada, nomes: [...nomes].filter(([, i]) => i === v.id).map(([n]) => n) })),
+    exportar: () => ({ versoes: Object.fromEntries([...V].map(([k, v]) => [k, { ...v, cfg: structuredClone(v.cfg) }])), nomes: Object.fromEntries(nomes) }),
+  };
+}

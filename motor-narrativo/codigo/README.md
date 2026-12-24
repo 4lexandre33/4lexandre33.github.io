@@ -690,6 +690,13 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.41 · Viradas, investimento do leitor, subtramas, parâmetros congelados e 10 viagens (especificação mestra v6, incremento 141)
+
+- As viradas da história (incidente, não retorno, ponto médio, reversão, reconhecimento, crise e clímax) são reconhecidas pelo que acontece, não pelo número do capítulo. O clímax precisa sair de uma escolha do protagonista, com o que foi preparado antes.
+- Mede quanto o leitor se importa com o protagonista, se uma surpresa foi preparada por pistas e quão previsível está a história. As subtramas precisam comentar a principal e convergir no clímax.
+- Uma versão congelada do aprendizado reproduz a obra antiga byte a byte.
+- Um viajante pode atravessar 10 mundos sem perder identidade, inventário, ferimentos ou promessas. O texto das obras não mudou.
+
 ## v5.40 · Escalada, cena e sequela, arco interno, oposição e Centering (especificação mestra v6, incremento 140)
 
 - A escalada de um arco segue a fase: mais acertos no começo, mais fracassos e perdas perto da crise, e obstáculo e aposta sempre crescendo até ela.

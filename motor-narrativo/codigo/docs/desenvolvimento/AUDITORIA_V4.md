@@ -7,7 +7,7 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 144 |
-| Linhas dos módulos | 16.650 | 27.907 |
+| Linhas dos módulos | 16.650 | 28.054 |
 | Tamanho de obra.js | 175 KB | 303.9 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 80 |
 
@@ -21,7 +21,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | camadas.js | 1519 | 105.4 | 12 | 2 | não | Norma C · reconhecimento das 5 camadas da narrativa. |
 | prosa.js | 951 | 67.1 | 30 | 8 | sim | Motor narrativo — v1.7 · Gramática de frase (prosa composicional). |
 | agentes.js | 927 | 104.2 | 8 | 6 | sim | Fase 4 · agentes (seções 19–26 da especificação v4). |
-| index.js | 848 | 52.1 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
+| index.js | 848 | 52.3 | 10 | 0 | não | T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional. |
 | escritor.js | 818 | 60.9 | 18 | 3 | sim | Escritor determinístico: da ficha à história. |
 | lexico-grande.js | 675 | 35.5 | 27 | 12 | não | Léxico grande: mais de 300 mil verbetes do português com classe gramatical e categoria de sentido. |
 | mundo.js | 582 | 52.7 | 14 | 4 | sim | Motor narrativo — v2.1 · O mundo como banco de dados (Parte 25). |
@@ -37,6 +37,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | sugestoes.js | 321 | 19 | 3 | 1 | não | Sugestões durante a escrita, por regra (sem IA, instantâneas). |
 | estrutura.js | 294 | 18.5 | 2 | 2 | não | Motor narrativo — v1.4 · Estrutura em níveis: arco ⊃ ato ⊃ sequência ⊃ cena ⊃ beat. |
 | continuidade.js | 281 | 19.3 | 5 | 2 | não | Motor narrativo — v1.5 · Continuidade: o mundo da história como entidades com componentes (modelo ECS). |
+| dramaturgia.js | 271 | 20.6 | 18 | 1 | não | Motor narrativo — v5.39 · P18-K-01: do motivo ao drama. O conflito nasce de objetivos incompatíveis, e a aposta é dita antes. |
 | acoes.js | 270 | 35.3 | 16 | 6 | sim | Motor narrativo — v4.8 · Linguagem universal de ações (P03-B, seção 33 da especificação mestra). |
 | dialogo.js | 264 | 27 | 9 | 5 | sim | Fase 6 · diálogos com estado, voz individual e subtexto (seções 41, 42 e 43). |
 | catalogos/index.js | 260 | 33.2 | 10 | 4 | sim | Catálogos do abstrato ao concreto (Parte 24, faixas 167–173). Todos os esquemas foram escritos para o motor. |
@@ -51,8 +52,10 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | serializacao.js | 222 | 20.8 | 12 | 33 | sim | Motor narrativo — v4.3 · Serialização de grafos de estado (P02-D, BUG-030). |
 | combinacoes.js | 220 | 19.7 | 10 | 1 | não | Parte 29 · léxico combinatório: com quem cada palavra se combina. |
 | entidades.js | 219 | 10.5 | 1 | 1 | não | Reconhece o mundo da história: personagens (com e sem nome), criaturas, lugares, objetos, |
+| aprendizado.js | 216 | 18.1 | 19 | 3 | sim | Motor narrativo — v4.0 · Aprendizado por feedback (Fase 8, seção 52). |
 | criticas.js | 216 | 29.3 | 7 | 5 | sim | Fase 7 · os 24 críticos especializados (seção 48) e a separação entre restrição obrigatória e preferência (seção 49). |
 | discurso.js | 212 | 19 | 11 | 4 | sim | Fase 6 · planejador de discurso e correferência (seções 37 e 40). |
+| multiverso.js | 207 | 17.5 | 10 | 4 | sim | Motor narrativo — v4.0 · Multiverso e fidelidade canônica (Fase 8, seções 62 e 63). |
 | frames.js | 206 | 24 | 13 | 1 | não | Motor narrativo — v4.38 · P09-A: frames semânticos (seção 83). |
 | pacotes.js | 206 | 21.2 | 12 | 6 | sim | Motor narrativo — v4.0 · Pacotes de universo (Fase 8, seção 61). |
 | motivos.js | 202 | 18.2 | 5 | 8 | sim | Motivos — do abstrato ao concreto (Parte 23, faixas 153–155). |
@@ -61,10 +64,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | classes.js | 188 | 13.9 | 3 | 3 | não | Classes de palavras e papel semântico de cada palavra na narração. |
 | segmentar.js | 187 | 6.3 | 3 | 2 | não | T5 · Divide o texto em parágrafos e frases, guardando as posições no texto original. |
 | criatividade.js | 186 | 15.5 | 14 | 4 | sim | Motor narrativo — v4.0 · Criatividade combinatória e conteúdo novo (Fase 8, seções 55 e 56). |
-| aprendizado.js | 185 | 15.3 | 17 | 3 | sim | Motor narrativo — v4.0 · Aprendizado por feedback (Fase 8, seção 52). |
 | personagens.js | 185 | 11.8 | 1 | 1 | não | Identificação de personagens. |
-| dramaturgia.js | 181 | 13.8 | 11 | 1 | não | Motor narrativo — v5.39 · P18-K-01: do motivo ao drama. O conflito nasce de objetivos incompatíveis, e a aposta é dita antes. |
-| multiverso.js | 181 | 15.3 | 9 | 4 | sim | Motor narrativo — v4.0 · Multiverso e fidelidade canônica (Fase 8, seções 62 e 63). |
 | cenas.js | 179 | 17.8 | 11 | 2 | sim | Motor narrativo — v4.43 · P06-F: cenas funcionais (seção 60) — contrato de cena, funções de cena e beats. |
 | qualidade.js | 179 | 9.2 | 8 | 5 | sim | Qualidade do texto (v1.7): medidas objetivas comparadas a uma faixa de prosa humana. |
 | temas.js | 177 | 12.2 | 4 | 3 | sim | Temas e motivos (seção 71 · P07-G-01). |
@@ -256,7 +256,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | KB-E | Pipeline de conhecimento | parcial | concluida |
 | P14-A | Aprendizado estatístico | parcial | concluida |
 | P14-B | Preferências e feedback | parcial | concluida |
-| P14-C | Versionamento e congelamento de parâmetros | parcial | pendente |
+| P14-C | Versionamento e congelamento de parâmetros | parcial | concluida |
 | P15-A | Refatoração arquitetural de obra.js | insuficiente | pendente |
 | P15-B | Auditoria matemática (NaN, overflow, spreads) | inexistente | concluida |
 | P15-C | Determinismo e RNG por subsistema e decisão | parcial | concluida |
@@ -269,7 +269,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P16-D | Testes de persistência e corrupção | parcial | concluida |
 | P16-E | Testes de escala progressivos | parcial | concluida |
 | P16-F | Teste de memória longínqua | inexistente | concluida |
-| P16-G | Testes multiversais | parcial | pendente |
+| P16-G | Testes multiversais | parcial | concluida |
 | P16-H | Benchmark literário integral | insuficiente | pendente |
 | P16-I | Validação de 100 mil+ capítulos | inexistente | pendente |
 | P17-A | Auditoria de integração e ablação | inexistente | pendente |
@@ -286,4 +286,4 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | P18-H | Agentes coletivos motivados na geração | desconectado | concluida |
 | P18-I | Perfil de agente extensível e ficha em JSON | parcial | concluida |
 | P18-J | Do JSON ao livro, pronto para revisão | inexistente | pendente |
-| P18-K | Dramaturgia: do motivo ao drama | superficial | pendente |
+| P18-K | Dramaturgia: do motivo ao drama | superficial | concluida |

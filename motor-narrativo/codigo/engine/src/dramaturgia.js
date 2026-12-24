@@ -178,3 +178,93 @@ export function criarOposicao(opositores = []) {
     registro: () => reg.map((x) => ({ ...x })),
   };
 }
+
+/**
+ * v5.40 · P18-K-03: viradas por condição e clímax pela escolha do protagonista.
+ * As viradas não caem em capítulos fixos: cada uma é reconhecida quando a sua condição aparece no estado, e na ordem em
+ * que uma depende da anterior.
+ * - incidente: o primeiro conflito;
+ * - ponto de não retorno: um compromisso que não se desfaz;
+ * - ponto médio: uma revelação que muda o entendimento do objetivo;
+ * - reversão: a sorte do protagonista troca de sinal com força (|Δ| ≥ 0,5);
+ * - reconhecimento: ele descobre a verdade que desmente a crença;
+ * - crise: todas as opções (pelo menos duas) custam;
+ * - clímax: o confronto final.
+ * `resolverClimax` só aceita a resolução que vem de uma escolha do protagonista, com recursos preparados antes. Uma
+ * coincidência só é aceita se pesa contra ele.
+ * Estado por capítulo: { cap, conflitos, compromisso, revelacao: { muda }, fortuna, descobre, opcoes: [{ custo }], confronto }.
+ */
+export const VIRADAS = Object.freeze(['incidente', 'naoRetorno', 'pontoMedio', 'reversao', 'reconhecimento', 'crise', 'climax']);
+export function detectarViradas(capitulos = []) {
+  const V = {}; const reversoes = []; let fortAnt = null;
+  for (const c of capitulos) {
+    if (!V.incidente && (c.conflitos || 0) > 0) V.incidente = { cap: c.cap, motivo: 'primeiro conflito' };
+    else if (V.incidente && !V.naoRetorno && c.compromisso) V.naoRetorno = { cap: c.cap, motivo: 'compromisso que não se desfaz' };
+    else if (V.naoRetorno && !V.pontoMedio && c.revelacao?.muda) V.pontoMedio = { cap: c.cap, motivo: 'revelação muda o objetivo' };
+    if (V.incidente && fortAnt != null && c.fortuna != null && Math.sign(c.fortuna) !== Math.sign(fortAnt) && Math.abs(c.fortuna - fortAnt) >= 0.5) reversoes.push({ cap: c.cap, de: fortAnt, para: c.fortuna });
+    if (c.fortuna != null) fortAnt = c.fortuna;
+    if (V.pontoMedio && !V.reconhecimento && c.descobre) V.reconhecimento = { cap: c.cap, motivo: `descobre: ${c.descobre}` };
+    if (V.reconhecimento && !V.crise && (c.opcoes || []).length >= 2 && c.opcoes.every((o) => (o.custo || 0) > 0)) V.crise = { cap: c.cap, motivo: 'toda saída custa' };
+    else if (V.crise && !V.climax && c.cap > V.crise.cap && c.confronto) V.climax = { cap: c.cap, motivo: 'confronto final' };
+  }
+  const posMedio = reversoes.filter((r) => V.pontoMedio && r.cap >= V.pontoMedio.cap); if (posMedio.length) V.reversao = { cap: posMedio[0].cap, motivo: `a sorte vira de ${posMedio[0].de} para ${posMedio[0].para}` };
+  return { viradas: V, ordem: VIRADAS.filter((k) => V[k]), faltando: VIRADAS.filter((k) => !V[k]), reversoes };
+}
+export function resolverClimax({ cap, escolha = null, recursos = [], coincidencias = [] } = {}) {
+  const problemas = [];
+  if (!escolha || escolha.quem !== 'protagonista') problemas.push('o clímax não foi resolvido por uma escolha do protagonista');
+  for (const r of recursos) if (r.preparadoEm == null || r.preparadoEm >= cap) problemas.push(`sem preparação antes do clímax: ${r.nome}`);
+  for (const c of coincidencias) if ((c.efeito ?? 0) > 0) problemas.push(`coincidência a favor do protagonista: ${c.descricao}`);
+  return { valido: problemas.length === 0, problemas };
+}
+
+/**
+ * v5.40 · P18-K-07: investimento do leitor e surpresa justa.
+ * `investimentoDoLeitor(p)` mede de 0 a 1:
+ * - desejo compreensível: dito e com um porquê;
+ * - vulnerabilidade: o que pode perder e as feridas;
+ * - competência: o que faz bem, mostrado em cena.
+ * `surpresaJusta(evento, pistas)` diz que a surpresa é justificável quando, olhando para trás, há pistas plantadas antes
+ * que apontam para ela (≥ 1, e nenhuma pista desmente). `previsibilidade(desfechos)` é a fração de desfechos que o
+ * leitor acertaria apostando no mais frequente até ali.
+ */
+export function investimentoDoLeitor(p = {}) {
+  const desejo = (p.desejo ? 0.5 : 0) + (p.desejo && p.porque ? 0.5 : 0);
+  const vulnerabilidade = Math.min(1, ((p.podePerder || []).length * 0.3) + ((p.feridas || []).length * 0.2));
+  const competencia = Math.min(1, ((p.competencias || []).length * 0.25) + ((p.competenciasMostradas || []).length * 0.25));
+  const total = +((desejo + vulnerabilidade + competencia) / 3).toFixed(3);
+  const faltas = [!desejo && 'desejo não dito', desejo === 0.5 && 'desejo sem porquê', !vulnerabilidade && 'nada a perder', !(p.competenciasMostradas || []).length && 'competência só dita, nunca mostrada'].filter(Boolean);
+  return { desejo, vulnerabilidade: +vulnerabilidade.toFixed(3), competencia: +competencia.toFixed(3), total, faltas };
+}
+export function surpresaJusta(evento, pistas = []) {
+  const antes = pistas.filter((x) => x.cap < evento.cap && x.aponta === evento.chave); const contra = pistas.filter((x) => x.cap < evento.cap && x.desmente === evento.chave);
+  return { justa: antes.length >= 1 && contra.length === 0, pistas: antes.map((x) => x.cap), contra: contra.map((x) => x.cap), motivo: !antes.length ? 'nenhuma pista antes: surpresa gratuita' : contra.length ? 'uma pista anterior desmente a surpresa' : 'olhando para trás, as pistas apontavam para ela' };
+}
+export function previsibilidade(desfechos = []) {
+  const n = {}; let acertos = 0;
+  desfechos.forEach((d, i) => { if (i) { const mais = Object.entries(n).sort((a, b) => b[1] - a[1])[0][0]; if (mais === d) acertos++; } n[d] = (n[d] || 0) + 1; });
+  return desfechos.length > 1 ? +(acertos / (desfechos.length - 1)).toFixed(3) : 0;
+}
+
+/**
+ * v5.40 · P18-K-08: subtramas entrelaçadas que convergem.
+ * Uma subtrama comenta a principal por paralelo (mesmo tema, desfecho com o mesmo sinal) ou por contraste (mesmo tema,
+ * sinal oposto). Subtrama de outro tema, sem ponte declarada, fica "solta" e é apontada. Toda subtrama converge no
+ * clímax: termina nele, ou entrega algo que o clímax usa. Uma subtrama que termina depois do clímax, ou antes dele
+ * sem entregar nada, também é apontada.
+ * principal: { tema, valencia, climax: cap, usaNoClimax: [itens] }
+ * subtrama: { id, tema, valencia, inicio, fim, entrega?: item, ponte?: texto }
+ */
+export function entrelacarSubtramas(principal, subtramas = []) {
+  const out = subtramas.map((s) => {
+    const mesmoTema = s.tema === principal.tema;
+    const relacao = mesmoTema ? (Math.sign(s.valencia) === Math.sign(principal.valencia) ? 'paralelo' : 'contraste') : s.ponte ? 'ponte' : 'solta';
+    const converge = s.fim === principal.climax ? 'termina no clímax' : s.fim < principal.climax && s.entrega && (principal.usaNoClimax || []).includes(s.entrega) ? `entrega ${s.entrega} ao clímax` : null;
+    const problemas = [];
+    if (relacao === 'solta') problemas.push(`${s.id}: não comenta a principal (tema ${s.tema}, sem ponte)`);
+    if (s.fim > principal.climax) problemas.push(`${s.id}: termina depois do clímax`);
+    else if (!converge) problemas.push(`${s.id}: não converge no clímax`);
+    return { id: s.id, relacao, converge, problemas };
+  });
+  return { subtramas: out, problemas: out.flatMap((x) => x.problemas), ok: out.every((x) => !x.problemas.length) };
+}

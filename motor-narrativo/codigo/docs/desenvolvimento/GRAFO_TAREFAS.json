@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-24T06:33:22.874Z",
+ "gerado": "2026-12-24T07:30:17.524Z",
  "estados": [
   "pendente",
   "pronta",
@@ -4988,8 +4988,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/aprendizado.test.js › parâmetros versionados e congeláveis",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P14-C",
    "fase": "P14",
    "titulo": "Versionamento e congelamento de parâmetros",
@@ -5627,8 +5633,14 @@
    "estimativaComplexidade": 4
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P16-G",
    "fase": "P16",
    "titulo": "Testes multiversais",
@@ -6520,8 +6532,49 @@
    "estimativaComplexidade": 14
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/dramaturgia.test.js › conflito nasce de objetivos incompatíveis, com apostas ditas antes",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/dramaturgia.test.js › viradas por condição e clímax pela escolha do protagonista",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/dramaturgia.test.js › cena e sequela",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/dramaturgia.test.js › arco interno para qualquer universo",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/dramaturgia.test.js › oposição com agência",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/dramaturgia.test.js › investimento do leitor e surpresa justa",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/dramaturgia.test.js › subtramas entrelaçadas que convergem",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P18-K",
    "fase": "P18",
    "titulo": "Dramaturgia: do motivo ao drama",
@@ -17505,8 +17558,14 @@
    "estimativaComplexidade": 2
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/aprendizado.test.js › parâmetros versionados e congeláveis",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P14-C-01",
    "fase": "P14",
    "titulo": "parâmetros versionados e congeláveis",
@@ -18398,8 +18457,14 @@
    "notas": "v4.35: tests/longa-duracao/memoria-longinqua.test.js — 100.010 capítulos no núcleo + memória + frio (janela de 6, páginas a cada 10; enredo mínimo, sem prosa: a prosa a essa escala não cabe na suíte). Promessa (1), aquisição (100), segredo (500), perda de habilidade por esquecimento (1.000), guardar (2.000) e reencontro (10.000) do artefato, promessa cumprida (50.000, achada pelo canal obrigatório e pela lembrança pendente que volta do frio), decisão (99.999) e consequências (100.001, valendo no 100.010). Verificados: identidades, inventário, conhecimentos, promessas, relações, habilidades, dependências e causas (pelo índice do frio), recuperação e continuidade. Verificado que a decisão depende dos fatos antigos: sem o segredo do 500 vira calar; sem a perda do 1.000 vira confrontar. 12,5 s; 6 eventos em memória no fim. Para caber, o índice do frio ganhou compactação em níveis e segmentos em páginas ordenadas (100 mil capítulos: 200 s → 14 s; antes cada chave nova podia abrir segmentos inteiros por falso positivo). Frio em memória (baseMemoria) no teste; o mesmo índice serve ao arquivo."
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P16-G-01",
    "fase": "P16",
    "titulo": "viagens com preservação de estado (seção 111)",
@@ -20168,8 +20233,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/dramaturgia.test.js › viradas por condição e clímax pela escolha do protagonista",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P18-K-03",
    "fase": "P18",
    "titulo": "viradas por condição e clímax pela escolha do protagonista",
@@ -20354,8 +20425,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/dramaturgia.test.js › investimento do leitor e surpresa justa",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P18-K-07",
    "fase": "P18",
    "titulo": "investimento do leitor e surpresa justa",
@@ -20396,8 +20473,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/dramaturgia.test.js › subtramas entrelaçadas que convergem",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P18-K-08",
    "fase": "P18",
    "titulo": "subtramas entrelaçadas que convergem",

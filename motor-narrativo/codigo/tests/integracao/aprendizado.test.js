@@ -54,5 +54,26 @@ describe('aprendizado', () => {
     expect(A.efetivo({ estilo: 'cronica' }).correcoes[0].para).toBe('para a');
     expect(() => A.avaliar('planeta', 'x', [])).toThrow(/escopo desconhecido/); expect(() => A.avaliar('obra', null, [])).toThrow(/precisa de id/);
   });
+
+  it('parâmetros versionados e congeláveis', () => {
+    const gerar = (aprendizado) => { let t = ''; for (const c of M.gerarObra({ capitulos: 2, semente: 'cong', palavras: 500, aprendizado })) t += c.texto; return t; };
+    const R = M.criarRegistroDeParametros();
+    const v1 = M.registrarCorrecoes(M.configVazia('obra'), [{ antes: 'com uma calma estranha', depois: 'com uma calma esquisita', confirmada: true }]);
+    const id1 = R.registrar(v1, { nome: 'saga-1@1' }); R.congelar('saga-1@1'); const obraAntiga = gerar(R.obter('saga-1@1'));
+    expect(obraAntiga).toContain('calma esquisita');
+    // o aprendizado evolui (outra correção) e muda o texto
+    const v2 = M.registrarCorrecoes(v1, [{ antes: 'de um jeito distraído', depois: 'sem prestar atenção', confirmada: true }]);
+    const id2 = R.registrar(v2, { nome: 'saga-1@2' }); expect(id2).not.toBe(id1); expect(gerar(v2)).not.toBe(obraAntiga);
+    // a versão congelada reproduz a obra antiga byte a byte
+    expect(gerar(R.obter(id1))).toBe(obraAntiga); expect(gerar(R.obter('saga-1@1'))).toBe(obraAntiga);
+    // congelada não muda: gravar outro conteúdo com o mesmo nome é recusado; a cópia entregue não altera o registro
+    expect(() => R.registrar(v2, { nome: 'saga-1@1' })).toThrow('a versão "saga-1@1" está congelada e tem outro conteúdo');
+    const copia = R.obter(id1); copia.correcoes.push({ de: 'x', para: 'y' }); expect(R.obter(id1).correcoes).toHaveLength(1);
+    // a impressão ignora a data de atualização, mas não o conteúdo
+    expect(M.impressaoDosParametros({ ...v1, atualizadoEm: '2030-01-01' })).toBe(id1); expect(R.congelada(id1)).toBe(true); expect(R.congelada(id2)).toBe(false);
+    // o registro exportado e reimportado continua reproduzindo
+    const R2 = M.criarRegistroDeParametros(R.exportar()); expect(gerar(R2.obter('saga-1@1'))).toBe(obraAntiga);
+    expect(R.versoes().map((v) => [v.congelada, v.nomes])).toEqual([[true, ['saga-1@1']], [false, ['saga-1@2']]]);
+  }, 120000);
 });
 

@@ -111,14 +111,14 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-108 | ELIMINAÇÃO DA DEPENDÊNCIA DO PILOTO | P13-A | concluida | sim | tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo |
 | REQ-SEC-109 | PACOTES INDEPENDENTES | P13-B | concluida | sim | tests/integracao/pacotes.test.js › pastas generos/, premissas/, sistemas/ e estilos/ |
 | REQ-SEC-110 | GERAÇÃO A PARTIR DE INFORMAÇÕES PRÉ-ESTABELECIDAS | P13-C | concluida | sim | tests/integracao/premissas.test.js › importação de premissa em JSON validada; tests/integracao/premissas.test.js › texto livre interpretado dentro da cobertura |
-| REQ-SEC-111 | MULTIVERSO COMPLETO | P13-D, P16-G | concluida, pendente | não | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-022 inventário do viajante influencia a geração: chegada, posse no núcleo, gestos nas cenas, próxima travessia; tests/integracao/multiverso.test.js › inventário e objetivos importados influenciam cenas; tests/integracao/multiverso.test.js › compatibilidade e conversão entre universos |
+| REQ-SEC-111 | MULTIVERSO COMPLETO | P13-D, P16-G | concluida, concluida | sim | tests/adversariais/defeitos-v4-arquiteturais.test.js › BUG-022 inventário do viajante influencia a geração: chegada, posse no núcleo, gestos nas cenas, próxima travessia; tests/integracao/multiverso.test.js › inventário e objetivos importados influenciam cenas; tests/integracao/multiverso.test.js › compatibilidade e conversão entre universos |
 | REQ-SEC-112 | CÂNONE E DIVERGÊNCIAS | P13-E | concluida | sim | tests/integracao/canone.test.js › eventos canônicos com dependências |
 | REQ-SEC-113 | EXPANSÃO LINGUÍSTICA | KB-B, KB-A | concluida, concluida | sim | tests/integracao/bases.test.js › valência e frames verbais a partir das bases existentes; tests/integracao/bases.test.js › inventário das bases com origem, licença e cobertura |
 | REQ-SEC-114 | RECURSOS EXTERNOS CANDIDATOS | KB-B, KB-C | concluida, concluida | sim | tests/integracao/bases.test.js › valência e frames verbais a partir das bases existentes; tests/integracao/bases.test.js › relações conceituais integradas à recuperação e à desambiguação |
 | REQ-SEC-115 | BIBLIOTECAS NARRATOLÓGICAS PRÓPRIAS | KB-D | concluida | sim | tests/integracao/bases.test.js › bibliotecas de situações, conflitos e dilemas com pré-condições |
 | REQ-SEC-116 | PIPELINE DE CONSTRUÇÃO DE CONHECIMENTO | KB-E | concluida | sim | tests/integracao/bases.test.js › pipeline importar → validar → deduplicar → indexar → versionar |
 | REQ-SEC-117 | APRENDIZADO ESTATÍSTICO | P14-A, P14-B | concluida, concluida | sim | tests/integracao/aprendizado.test.js › bandits e atualização bayesiana de estratégias; tests/integracao/aprendizado.test.js › aprendizado separado por obra, estilo, personagem e usuário |
-| REQ-SEC-118 | SEPARAÇÃO DO APRENDIZADO | P14-C | pendente | não | — |
+| REQ-SEC-118 | SEPARAÇÃO DO APRENDIZADO | P14-C | concluida | sim | tests/integracao/aprendizado.test.js › parâmetros versionados e congeláveis |
 | REQ-SEC-119 | REFATORAÇÃO DE OBRA.JS | P15-A | pendente | não | — |
 | REQ-SEC-120 | CONTRATOS E TIPAGEM | P15-A | pendente | não | — |
 | REQ-SEC-121 | AUDITORIA MATEMÁTICA COMPLETA | P15-B | concluida | sim | tests/propriedades/matematica.test.js › softmax soma 1; tests/propriedades/matematica.test.js › máximo e mínimo de 1 milhão; tests/propriedades/matematica.test.js › auditoria de todas as fórmulas listadas na seção 121 |
@@ -154,7 +154,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-151 | AGENTES COLETIVOS MOTIVADOS | P18-H | concluida | sim | tests/agencia/coletivos.test.js › coletivos decidindo na geração; tests/agencia/coletivos.test.js › motivos coletivos e conflito membro × grupo |
 | REQ-SEC-152 | PERFIL DE AGENTE EXTENSÍVEL | P18-I | concluida | sim | tests/agencia/perfil.test.js › ficha de agente em JSON com esquema e arquétipos; tests/agencia/perfil.test.js › evolução de atributos unificada no registro |
 | REQ-SEC-153 | DO JSON AO LIVRO, PRONTO PARA REVISÃO | P18-J | pendente | não | — |
-| REQ-SEC-154 | DRAMATURGIA: DO MOTIVO AO DRAMA | P18-K | pendente | não | — |
+| REQ-SEC-154 | DRAMATURGIA: DO MOTIVO AO DRAMA | P18-K | concluida | sim | tests/agencia/dramaturgia.test.js › conflito nasce de objetivos incompatíveis, com apostas ditas antes; tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho; tests/agencia/dramaturgia.test.js › viradas por condição e clímax pela escolha do protagonista |
 | REQ-BUG-001 | Personagem morto tenta se mover | P01-BUG-001 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-001 |
 | REQ-BUG-002 | Personagem morto tenta abrir porta | P01-BUG-002 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-002 |
 | REQ-BUG-003 | Morrer e mover na mesma transação | P01-BUG-003 | concluida | sim | tests/adversariais/defeitos-v4.test.js › BUG-003 |

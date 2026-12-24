@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-24T06:31:53.698Z",
+ "gerado": "2026-12-24T07:26:27.597Z",
  "totais": {
   "modulos": 144,
-  "linhas": 27907,
-  "kb": 2586,
+  "linhas": 28054,
+  "kb": 2598,
   "obraKB": 303.9,
   "naGeracao": 80,
   "foraDaGeracao": [
@@ -171,9 +171,9 @@
    "exposto": true
   },
   "aprendizado.js": {
-   "linhas": 185,
-   "kb": 15.3,
-   "exportacoes": 17,
+   "linhas": 216,
+   "kb": 18.1,
+   "exportacoes": 19,
    "imports": [
     "serializacao.js"
    ],
@@ -974,9 +974,9 @@
    "exposto": true
   },
   "dramaturgia.js": {
-   "linhas": 181,
-   "kb": 13.8,
-   "exportacoes": 11,
+   "linhas": 271,
+   "kb": 20.6,
+   "exportacoes": 18,
    "imports": [],
    "importadoPor": [
     "index.js"
@@ -1330,7 +1330,7 @@
   },
   "index.js": {
    "linhas": 848,
-   "kb": 52.1,
+   "kb": 52.3,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1814,9 +1814,9 @@
    "exposto": true
   },
   "multiverso.js": {
-   "linhas": 181,
-   "kb": 15.3,
-   "exportacoes": 9,
+   "linhas": 207,
+   "kb": 17.5,
+   "exportacoes": 10,
    "imports": [
     "prosa.js",
     "pacotes.js"

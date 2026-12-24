@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.40.0
+- **Versão do motor:** 5.41.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-24T06:33:22.874Z
+- **Grafo gerado em:** 2026-12-24T07:30:17.524Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 364 de 417
-- **Requisitos:** 206, satisfeitos 178 (86,4%)
-- **Por estado:** concluida 364 · pendente 53
+- **Concluídas:** 372 de 417
+- **Requisitos:** 206, satisfeitos 181 (87,9%)
+- **Por estado:** concluida 372 · pendente 45
 
 ## Como usar (Claude Code)
 
@@ -40,21 +40,21 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 8 |
 | [x] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 8 |
 | [x] | [P13](#fase-p13) | UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO | 13 | 13 |
-| [ ] | [P14](#fase-p14) | APRENDIZADO E ADAPTAÇÃO | 6 | 4 |
+| [x] | [P14](#fase-p14) | APRENDIZADO E ADAPTAÇÃO | 6 | 6 |
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 15 |
-| [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 11 |
+| [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 13 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 42 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 46 |
 
 ## Próximas tarefas prontas
 
-- [ ] `P18-K-03` (P0) viradas por condição e clímax pela escolha do protagonista
+- [ ] `P18-J-01` (P0) premissa e fichas em JSON geram obra completa em outro gênero
+- [ ] `P18-J-02` (P0) exportação anotada para pós-edição com IA
 - [ ] `P11-D-01` (P1) revisão discursiva (ordem, foco, transições)
 - [ ] `P11-F-01` (P1) calibração com textos reais, não só estragos
 - [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
-- [ ] `P16-G-01` (P1) viagens com preservação de estado (seção 111)
+- [ ] `P16-I-01` (P1) 100.000+ capítulos com amostragem integral
 - [ ] `P09-C-01` (P2) concordância e regência estruturais (não por regex)
-- [ ] `P14-C-01` (P2) parâmetros versionados e congeláveis
 
 # Fases, macrotarefas e subtarefas
 
@@ -11274,7 +11274,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P14
 
-**APRENDIZADO E ADAPTAÇÃO** — 4 de 6 tarefas concluídas.
+**APRENDIZADO E ADAPTAÇÃO** — 6 de 6 tarefas concluídas.
 
 ### [x] P14-A · Aprendizado estatístico
 
@@ -11397,9 +11397,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/integracao/aprendizado.test.js › aprendizado separado por obra, estilo, personagem e usuário` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P14-C · Versionamento e congelamento de parâmetros
+### [x] P14-C · Versionamento e congelamento de parâmetros
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P14-C`
 - **Tipo:** macrotarefa
 - **Fase:** P14 — APRENDIZADO E ADAPTAÇÃO
@@ -11410,26 +11410,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 2
 - **Seções da especificação mestra:** 118
 - **Descrição:** Versionamento e congelamento de parâmetros — requisitos: SEPARAÇÃO DO APRENDIZADO
-- **Dependências:** `P14-B` (concluída), `P14-C-01` (pendente)
+- **Dependências:** `P14-B` (concluída), `P14-C-01` (concluída)
 - **Subtarefas:** `P14-C-01`
 - **Requisitos:** `REQ-SEC-118`
 - **Arquivos afetados:** `engine/src/aprendizado.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/aprendizado.test.js › parâmetros versionados e congeláveis`
+  - [x] `tests/integracao/aprendizado.test.js › parâmetros versionados e congeláveis`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/aprendizado.test.js › parâmetros versionados e congeláveis` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P14-C-01 · parâmetros versionados e congeláveis
+#### [x] P14-C-01 · parâmetros versionados e congeláveis
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P14-C-01`
 - **Tipo:** subtarefa
 - **Fase:** P14 — APRENDIZADO E ADAPTAÇÃO
@@ -11445,14 +11446,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/aprendizado.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] versão congelada reproduz obra antiga byte a byte
+  - [x] versão congelada reproduz obra antiga byte a byte
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/aprendizado.test.js › parâmetros versionados e congeláveis`
+  - [x] `tests/integracao/aprendizado.test.js › parâmetros versionados e congeláveis`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e recusar ou migrar o antigo com mensagem clara
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/aprendizado.test.js › parâmetros versionados e congeláveis` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 
@@ -12032,7 +12034,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P16
 
-**TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA** — 11 de 19 tarefas concluídas.
+**TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA** — 13 de 19 tarefas concluídas.
 
 ### [x] P16-A · Testes adversariais e de propriedades (invariantes)
 
@@ -12430,9 +12432,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Notas (correções, alterações, reaberturas, auditoria):**
   - v4.35: tests/longa-duracao/memoria-longinqua.test.js — 100.010 capítulos no núcleo + memória + frio (janela de 6, páginas a cada 10; enredo mínimo, sem prosa: a prosa a essa escala não cabe na suíte). Promessa (1), aquisição (100), segredo (500), perda de habilidade por esquecimento (1.000), guardar (2.000) e reencontro (10.000) do artefato, promessa cumprida (50.000, achada pelo canal obrigatório e pela lembrança pendente que volta do frio), decisão (99.999) e consequências (100.001, valendo no 100.010). Verificados: identidades, inventário, conhecimentos, promessas, relações, habilidades, dependências e causas (pelo índice do frio), recuperação e continuidade. Verificado que a decisão depende dos fatos antigos: sem o segredo do 500 vira calar; sem a perda do 1.000 vira confrontar. 12,5 s; 6 eventos em memória no fim. Para caber, o índice do frio ganhou compactação em níveis e segmentos em páginas ordenadas (100 mil capítulos: 200 s → 14 s; antes cada chave nova podia abrir segmentos inteiros por falso positivo). Frio em memória (baseMemoria) no teste; o mesmo índice serve ao arquivo.
 
-### [ ] P16-G · Testes multiversais
+### [x] P16-G · Testes multiversais
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P16-G`
 - **Tipo:** macrotarefa
 - **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
@@ -12443,26 +12445,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 111
 - **Descrição:** Testes multiversais — requisitos: MULTIVERSO COMPLETO
-- **Dependências:** `P13-E` (concluída), `P16-G-01` (pendente)
+- **Dependências:** `P13-E` (concluída), `P16-G-01` (concluída)
 - **Subtarefas:** `P16-G-01`
 - **Requisitos:** `REQ-SEC-111`
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)`
+  - [x] `tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P16-G-01 · viagens com preservação de estado (seção 111)
+#### [x] P16-G-01 · viagens com preservação de estado (seção 111)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P16-G-01`
 - **Tipo:** subtarefa
 - **Fase:** P16 — TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA
@@ -12478,14 +12481,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] identidade, inventário, ferimentos e promessas preservados após 10 viagens
+  - [x] identidade, inventário, ferimentos e promessas preservados após 10 viagens
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)`
+  - [x] `tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P16-H · Benchmark literário integral
@@ -12560,7 +12564,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 5
 - **Seções da especificação mestra:** 128
 - **Descrição:** Validação de 100 mil+ capítulos — requisitos: TESTES DE ESCALA
-- **Dependências:** `P16-D` (concluída), `P16-E` (concluída), `P16-F` (concluída), `P16-G` (pendente), `P16-I-01` (pendente)
+- **Dependências:** `P16-D` (concluída), `P16-E` (concluída), `P16-F` (concluída), `P16-G` (concluída), `P16-I-01` (pendente)
 - **Subtarefas:** `P16-I-01`
 - **Requisitos:** `REQ-SEC-128`
 - **Arquivos afetados:** —
@@ -12589,7 +12593,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Validação de 100 mil+ capítulos: 100.000+ capítulos com amostragem integral.
-- **Dependências:** `P16-D` (concluída), `P16-E` (concluída), `P16-F` (concluída), `P16-G` (pendente)
+- **Dependências:** `P16-D` (concluída), `P16-E` (concluída), `P16-F` (concluída), `P16-G` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-128`
 - **Arquivos afetados:** —
@@ -12846,7 +12850,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 42 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 46 de 51 tarefas concluídas.
 
 ### [x] P18-A · Fontes motivacionais e critérios de avaliação
 
@@ -14020,7 +14024,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 14
 - **Seções da especificação mestra:** 153
 - **Descrição:** Do JSON ao livro, pronto para revisão — requisitos: DO JSON AO LIVRO, PRONTO PARA REVISÃO
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (pendente), `P13-C` (concluída), `P18-J-01` (pendente), `P18-J-02` (pendente), `P18-J-03` (pendente), `P18-J-04` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (concluída), `P13-C` (concluída), `P18-J-01` (pendente), `P18-J-02` (pendente), `P18-J-03` (pendente), `P18-J-04` (pendente)
 - **Subtarefas:** `P18-J-01`, `P18-J-02`, `P18-J-03`, `P18-J-04`
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14052,7 +14056,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Do JSON ao livro, pronto para revisão: premissa e fichas em JSON geram obra completa em outro gênero.
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (pendente), `P13-C` (concluída)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (concluída), `P13-C` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14081,7 +14085,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Do JSON ao livro, pronto para revisão: exportação anotada para pós-edição com IA.
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (pendente), `P13-C` (concluída)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (concluída), `P13-C` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14110,7 +14114,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Do JSON ao livro, pronto para revisão: benchmark de agência.
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (pendente), `P13-C` (concluída), `P18-J-02` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (concluída), `P13-C` (concluída), `P18-J-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14139,7 +14143,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Do JSON ao livro, pronto para revisão: verificação de fidelidade da pós-edição por IA.
-- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (pendente), `P13-C` (concluída), `P18-J-02` (pendente)
+- **Dependências:** `P18-E` (concluída), `P18-F` (concluída), `P18-G` (concluída), `P18-H` (concluída), `P18-I` (concluída), `P18-K` (concluída), `P13-C` (concluída), `P18-J-02` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-153`
 - **Arquivos afetados:** `engine/src/obra.js`
@@ -14156,9 +14160,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P18-K · Dramaturgia: do motivo ao drama
+### [x] P18-K · Dramaturgia: do motivo ao drama
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-K`
 - **Tipo:** macrotarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -14169,28 +14173,36 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 26
 - **Seções da especificação mestra:** 154
 - **Descrição:** Dramaturgia: do motivo ao drama — requisitos: DRAMATURGIA: DO MOTIVO AO DRAMA
-- **Dependências:** `P18-D` (concluída), `P12-A` (concluída), `P07-A` (concluída), `P18-K-01` (concluída), `P18-K-02` (concluída), `P18-K-03` (pendente), `P18-K-04` (concluída), `P18-K-05` (concluída), `P18-K-06` (concluída), `P18-K-07` (pendente), `P18-K-08` (pendente)
+- **Dependências:** `P18-D` (concluída), `P12-A` (concluída), `P07-A` (concluída), `P18-K-01` (concluída), `P18-K-02` (concluída), `P18-K-03` (concluída), `P18-K-04` (concluída), `P18-K-05` (concluída), `P18-K-06` (concluída), `P18-K-07` (concluída), `P18-K-08` (concluída)
 - **Subtarefas:** `P18-K-01`, `P18-K-02`, `P18-K-03`, `P18-K-04`, `P18-K-05`, `P18-K-06`, `P18-K-07`, `P18-K-08`
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/dramaturgia.test.js › conflito nasce de objetivos incompatíveis, com apostas ditas antes`
-  - [ ] `tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho`
-  - [ ] `tests/agencia/dramaturgia.test.js › viradas por condição e clímax pela escolha do protagonista`
-  - [ ] `tests/agencia/dramaturgia.test.js › cena e sequela`
-  - [ ] `tests/agencia/dramaturgia.test.js › arco interno para qualquer universo`
-  - [ ] `tests/agencia/dramaturgia.test.js › oposição com agência`
-  - [ ] `tests/agencia/dramaturgia.test.js › investimento do leitor e surpresa justa`
-  - [ ] `tests/agencia/dramaturgia.test.js › subtramas entrelaçadas que convergem`
+  - [x] `tests/agencia/dramaturgia.test.js › conflito nasce de objetivos incompatíveis, com apostas ditas antes`
+  - [x] `tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho`
+  - [x] `tests/agencia/dramaturgia.test.js › viradas por condição e clímax pela escolha do protagonista`
+  - [x] `tests/agencia/dramaturgia.test.js › cena e sequela`
+  - [x] `tests/agencia/dramaturgia.test.js › arco interno para qualquer universo`
+  - [x] `tests/agencia/dramaturgia.test.js › oposição com agência`
+  - [x] `tests/agencia/dramaturgia.test.js › investimento do leitor e surpresa justa`
+  - [x] `tests/agencia/dramaturgia.test.js › subtramas entrelaçadas que convergem`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/dramaturgia.test.js › conflito nasce de objetivos incompatíveis, com apostas ditas antes` (2026-12-24)
+  - [x] teste: `tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho` (2026-12-24)
+  - [x] teste: `tests/agencia/dramaturgia.test.js › viradas por condição e clímax pela escolha do protagonista` (2026-12-24)
+  - [x] teste: `tests/agencia/dramaturgia.test.js › cena e sequela` (2026-12-24)
+  - [x] teste: `tests/agencia/dramaturgia.test.js › arco interno para qualquer universo` (2026-12-24)
+  - [x] teste: `tests/agencia/dramaturgia.test.js › oposição com agência` (2026-12-24)
+  - [x] teste: `tests/agencia/dramaturgia.test.js › investimento do leitor e surpresa justa` (2026-12-24)
+  - [x] teste: `tests/agencia/dramaturgia.test.js › subtramas entrelaçadas que convergem` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P18-K-01 · conflito nasce de objetivos incompatíveis, com apostas ditas antes
@@ -14253,9 +14265,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-K-03 · viradas por condição e clímax pela escolha do protagonista
+#### [x] P18-K-03 · viradas por condição e clímax pela escolha do protagonista
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-K-03`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -14271,15 +14283,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] incidente, ponto de não retorno, ponto médio, reversão, reconhecimento, crise e clímax por condição
-  - [ ] clímax resolvido por escolha e preparação, coincidência só contra o protagonista
+  - [x] incidente, ponto de não retorno, ponto médio, reversão, reconhecimento, crise e clímax por condição
+  - [x] clímax resolvido por escolha e preparação, coincidência só contra o protagonista
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/dramaturgia.test.js › viradas por condição e clímax pela escolha do protagonista`
+  - [x] `tests/agencia/dramaturgia.test.js › viradas por condição e clímax pela escolha do protagonista`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/dramaturgia.test.js › viradas por condição e clímax pela escolha do protagonista` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P18-K-04 · cena e sequela
@@ -14372,9 +14385,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/agencia/dramaturgia.test.js › oposição com agência` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-K-07 · investimento do leitor e surpresa justa
+#### [x] P18-K-07 · investimento do leitor e surpresa justa
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-K-07`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -14384,26 +14397,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Dramaturgia: do motivo ao drama: investimento do leitor e surpresa justa.
-- **Dependências:** `P18-D` (concluída), `P12-A` (concluída), `P07-A` (concluída), `P18-K-03` (pendente)
+- **Dependências:** `P18-D` (concluída), `P12-A` (concluída), `P07-A` (concluída), `P18-K-03` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] desejo compreensível, vulnerabilidade e competência medidos
-  - [ ] surpresa justificável olhando para trás; previsibilidade medida
+  - [x] desejo compreensível, vulnerabilidade e competência medidos
+  - [x] surpresa justificável olhando para trás; previsibilidade medida
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/dramaturgia.test.js › investimento do leitor e surpresa justa`
+  - [x] `tests/agencia/dramaturgia.test.js › investimento do leitor e surpresa justa`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/dramaturgia.test.js › investimento do leitor e surpresa justa` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-K-08 · subtramas entrelaçadas que convergem
+#### [x] P18-K-08 · subtramas entrelaçadas que convergem
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-K-08`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -14413,21 +14427,22 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Dramaturgia: do motivo ao drama: subtramas entrelaçadas que convergem.
-- **Dependências:** `P18-D` (concluída), `P12-A` (concluída), `P07-A` (concluída), `P18-K-03` (pendente)
+- **Dependências:** `P18-D` (concluída), `P12-A` (concluída), `P07-A` (concluída), `P18-K-03` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] subtramas comentam a principal por paralelo ou contraste
-  - [ ] convergem no clímax
+  - [x] subtramas comentam a principal por paralelo ou contraste
+  - [x] convergem no clímax
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/dramaturgia.test.js › subtramas entrelaçadas que convergem`
+  - [x] `tests/agencia/dramaturgia.test.js › subtramas entrelaçadas que convergem`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/dramaturgia.test.js › subtramas entrelaçadas que convergem` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 
@@ -14649,8 +14664,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P13-B` ✓
 - [x] **REQ-SEC-110** (seção 110) GERAÇÃO A PARTIR DE INFORMAÇÕES PRÉ-ESTABELECIDAS — obrigatório
   - tarefas: `P13-C` ✓
-- [ ] **REQ-SEC-111** (seção 111) MULTIVERSO COMPLETO — obrigatório
-  - tarefas: `P13-D` ✓, `P16-G` (pendente)
+- [x] **REQ-SEC-111** (seção 111) MULTIVERSO COMPLETO — obrigatório
+  - tarefas: `P13-D` ✓, `P16-G` ✓
 - [x] **REQ-SEC-112** (seção 112) CÂNONE E DIVERGÊNCIAS — obrigatório
   - tarefas: `P13-E` ✓
 - [x] **REQ-SEC-113** (seção 113) EXPANSÃO LINGUÍSTICA — obrigatório
@@ -14663,8 +14678,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `KB-E` ✓
 - [x] **REQ-SEC-117** (seção 117) APRENDIZADO ESTATÍSTICO — obrigatório
   - tarefas: `P14-A` ✓, `P14-B` ✓
-- [ ] **REQ-SEC-118** (seção 118) SEPARAÇÃO DO APRENDIZADO — obrigatório
-  - tarefas: `P14-C` (pendente)
+- [x] **REQ-SEC-118** (seção 118) SEPARAÇÃO DO APRENDIZADO — obrigatório
+  - tarefas: `P14-C` ✓
 - [ ] **REQ-SEC-119** (seção 119) REFATORAÇÃO DE OBRA.JS — obrigatório
   - tarefas: `P15-A` (pendente)
 - [ ] **REQ-SEC-120** (seção 120) CONTRATOS E TIPAGEM — obrigatório
@@ -14735,8 +14750,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P18-I` ✓
 - [ ] **REQ-SEC-153** (seção 153) DO JSON AO LIVRO, PRONTO PARA REVISÃO — obrigatório
   - tarefas: `P18-J` (pendente)
-- [ ] **REQ-SEC-154** (seção 154) DRAMATURGIA: DO MOTIVO AO DRAMA — obrigatório
-  - tarefas: `P18-K` (pendente)
+- [x] **REQ-SEC-154** (seção 154) DRAMATURGIA: DO MOTIVO AO DRAMA — obrigatório
+  - tarefas: `P18-K` ✓
 - [x] **REQ-BUG-001** (seção 14) Personagem morto tenta se mover — obrigatório
   - tarefas: `P01-BUG-001` ✓
 - [x] **REQ-BUG-002** (seção 14) Personagem morto tenta abrir porta — obrigatório
@@ -17090,15 +17105,30 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P14-A-01` — teste: `tests/integracao/aprendizado.test.js › bandits e atualização bayesiana de estratégias`
 - [x] `P14-B` — teste: `tests/integracao/aprendizado.test.js › aprendizado separado por obra, estilo, personagem e usuário`
 - [x] `P14-B-01` — teste: `tests/integracao/aprendizado.test.js › aprendizado separado por obra, estilo, personagem e usuário`
+- [x] `P14-C` — teste: `tests/integracao/aprendizado.test.js › parâmetros versionados e congeláveis`
+- [x] `P14-C-01` — teste: `tests/integracao/aprendizado.test.js › parâmetros versionados e congeláveis`
 - [x] `P15-E` — teste: `tests/escala/paralelismo.test.js › avaliação de candidatos em workers determinística`
 - [x] `P15-E-01` — teste: `tests/escala/paralelismo.test.js › avaliação de candidatos em workers determinística`
 - [x] `P16-E` — teste: `tests/escala/progressivo.test.js › escala 10 → 100.000 capítulos em modo semântico`
 - [x] `P16-E-01` — teste: `tests/escala/progressivo.test.js › escala 10 → 100.000 capítulos em modo semântico`
+- [x] `P16-G` — teste: `tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)`
+- [x] `P16-G-01` — teste: `tests/integracao/multiverso.test.js › viagens com preservação de estado (seção 111)`
+- [x] `P18-K` — teste: `tests/agencia/dramaturgia.test.js › conflito nasce de objetivos incompatíveis, com apostas ditas antes`
+- [x] `P18-K` — teste: `tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho`
+- [x] `P18-K` — teste: `tests/agencia/dramaturgia.test.js › viradas por condição e clímax pela escolha do protagonista`
+- [x] `P18-K` — teste: `tests/agencia/dramaturgia.test.js › cena e sequela`
+- [x] `P18-K` — teste: `tests/agencia/dramaturgia.test.js › arco interno para qualquer universo`
+- [x] `P18-K` — teste: `tests/agencia/dramaturgia.test.js › oposição com agência`
+- [x] `P18-K` — teste: `tests/agencia/dramaturgia.test.js › investimento do leitor e surpresa justa`
+- [x] `P18-K` — teste: `tests/agencia/dramaturgia.test.js › subtramas entrelaçadas que convergem`
 - [x] `P18-K-01` — teste: `tests/agencia/dramaturgia.test.js › conflito nasce de objetivos incompatíveis, com apostas ditas antes`
 - [x] `P18-K-02` — teste: `tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho`
+- [x] `P18-K-03` — teste: `tests/agencia/dramaturgia.test.js › viradas por condição e clímax pela escolha do protagonista`
 - [x] `P18-K-04` — teste: `tests/agencia/dramaturgia.test.js › cena e sequela`
 - [x] `P18-K-05` — teste: `tests/agencia/dramaturgia.test.js › arco interno para qualquer universo`
 - [x] `P18-K-06` — teste: `tests/agencia/dramaturgia.test.js › oposição com agência`
+- [x] `P18-K-07` — teste: `tests/agencia/dramaturgia.test.js › investimento do leitor e surpresa justa`
+- [x] `P18-K-08` — teste: `tests/agencia/dramaturgia.test.js › subtramas entrelaçadas que convergem`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 
@@ -17166,4 +17196,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 196. **Sequela é obrigatória entre cenas, e a decisão vira o objetivo seguinte** (P18-K-04): trocar de objetivo sem dizer por quê é recusado.
 197. **Arco interno sai da ficha, não do piloto** (P18-K-05): o traço dá a crença falsa e a verdade; sem traço conhecido, a regra geral usa a meta. A crise é um dilema entre o que o personagem quer (confirmando a crença) e o que precisa (abandonando-a).
 198. **Oposição com plano próprio e reação** (P18-K-06): os opositores andam fora de cena um passo por capítulo. Uma ação do protagonista que tira um recurso de que eles precisam força um replanejamento (o contra-ataque custa um capítulo e sobe a hostilidade); uma ação que os ajuda é aproveitada.
+202. **Viradas por condição, em ordem de dependência** (P18-K-03): cada virada exige a anterior, e deslocar o estado desloca as viradas. O clímax é resolvido pela escolha do protagonista, com recursos preparados antes; coincidência só é aceita contra ele.
+203. **Investimento, surpresa e previsibilidade medidos** (P18-K-07): o investimento soma desejo com porquê, vulnerabilidade e competência mostrada em cena. A surpresa é justa quando há pistas antes e nenhuma a desmente. A previsibilidade é a taxa de acerto de quem aposta no desfecho mais frequente.
+204. **Subtrama comenta a principal e converge no clímax** (P18-K-08): por paralelo, por contraste ou por uma ponte declarada. Ela termina no clímax ou entrega algo que o clímax usa.
 

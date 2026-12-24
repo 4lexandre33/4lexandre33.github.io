@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.40.0
+// @version      5.41.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1000,7 +1000,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.40.0";
+  var VERSAO = "5.41.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -11295,6 +11295,7 @@ estudar de perto||peq fixo
     curioso: ["saber tudo me deixa a salvo", "há coisas que só se entende vivendo, não sabendo"],
     justo: ["a regra vale mais que a pessoa", "a justiça que esquece a pessoa vira crueldade"]
   });
+  var VIRADAS = Object.freeze(["incidente", "naoRetorno", "pontoMedio", "reversao", "reconhecimento", "crise", "climax"]);
 
   // engine/src/centering.js
   var TRANSICOES_CENTERING = Object.freeze(["continuar", "reter", "mudanca-suave", "mudanca-brusca"]);

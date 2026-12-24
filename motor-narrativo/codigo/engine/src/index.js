@@ -797,7 +797,7 @@ export { PROTOCOLO_HUMANO, montarPacote, analisarAvaliacoes, estadoValidacao, al
 // Fase 8 · motor universal (4.0)
 export { validarPacote, carregarPacote, criarVocabulario, termosDoUniverso, PacoteInvalido, PAPEIS_PILOTO, ARQUIVOS_PACOTE, EIXOS_REGRAS, AMBIENTES, VERSAO_FORMATO_PACOTE } from './pacotes.js';
 export { PACOTES } from './dados/pacotes.js';
-export { compatibilidade, adaptarTecnica, exportarViajante, adaptarViajante, frasesDeChegada, avaliarCanone, aplicarCanoneAoPlano } from './multiverso.js';
+export { compatibilidade, adaptarTecnica, exportarViajante, adaptarViajante, frasesDeChegada, avaliarCanone, aplicarCanoneAoPlano, viajarEmSequencia } from './multiverso.js';
 export { configVazia, registrarAvaliacoes, registrarCorrecoes, registrarCriticas, mesclar, promover, construcoesRejeitadas, regrasValidas, criarAplicador, bigramas, bracoDe, trechoTrocado, amostraBeta, FORMATO_APRENDIZADO } from './aprendizado.js';
 export { compor, analogia, novidade, validarSituacao, gerarNome, gerarPersonagem, gerarLugar, gerarObjeto, resumir as resumirSituacao, PECAS, comporSituacao, premissaDaSituacao, CENA_DA_CATEGORIA, CONSEQ_DO_CONFLITO } from './criatividade.js';
 export { LIMITES_PADRAO, validarLimites, criarLRU } from './limites.js';
@@ -838,10 +838,10 @@ export { fronteiraDePareto, escolherNaFronteira } from './pontuacao.js'; // P11-
 export { avaliarPar, reparar as repararConversa } from './reparo.js'; // P10-B-02
 export { criarModeloDoLeitor } from "./focalizacao.js"; // P08-D-02
 export { TIPOS_TECNICA, validarConceito, integrarConceito, podeUsar as podeUsarTecnica } from './conceitos-novos.js'; // P12-C-01
-export { criarBanditDeEstrategias, ESCOPOS_APRENDIZADO, criarAprendizadoEscopado } from './aprendizado.js'; // P14-A-01, P14-B-01
+export { criarBanditDeEstrategias, ESCOPOS_APRENDIZADO, criarAprendizadoEscopado, impressaoDosParametros, criarRegistroDeParametros } from './aprendizado.js'; // P14-A-01, P14-B-01, P14-C-01
 export { opcoesComBagagem, adaptarItem } from './multiverso.js'; // P13-D-01, P13-D-02
 export { ESTRATEGIAS_SUBTEXTO, subtextoDaFala, silenciar } from './subtexto.js'; // P10-C-01
 export { validarCanone, alterarCanone } from './canone.js'; // P13-E-01
 export { simularEmModoSemantico, ELENCO_ESCALA } from './escala-semantica.js'; // P16-E-01
-export { detectarConflitos, criarApostas, FASES_ARCO as FASES_ESCALADA, PESOS_DESFECHO, faseDaTentativa, planejarEscalada, criarCenaESequela, CRENCAS_POR_TRACO, arcoInterno, criseDoArco, criarOposicao } from './dramaturgia.js'; // P18-K-01, K-02, K-04, K-05, K-06
+export { detectarConflitos, criarApostas, FASES_ARCO as FASES_ESCALADA, PESOS_DESFECHO, faseDaTentativa, planejarEscalada, criarCenaESequela, CRENCAS_POR_TRACO, arcoInterno, criseDoArco, criarOposicao, VIRADAS, detectarViradas, resolverClimax, investimentoDoLeitor, surpresaJusta, previsibilidade, entrelacarSubtramas } from './dramaturgia.js'; // P18-K-01…K-08
 export { TRANSICOES_CENTERING, cbDe, transicaoCentering, escolherReferencia, avaliarReferencias } from './centering.js'; // P09-E-01

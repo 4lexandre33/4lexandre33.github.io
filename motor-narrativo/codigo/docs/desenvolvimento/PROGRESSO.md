@@ -2,6 +2,53 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 141 · 2026-12-24 · v5.41.0 · P18-K completo (K-03, K-07, K-08), P14-C-01 (parâmetros congeláveis) e P16-G-01 (10 viagens)
+
+### P18-K-03 · viradas por condição e clímax pela escolha do protagonista
+
+- **`detectarViradas(capitulos)`:** reconhece cada virada pela sua condição no estado, em ordem de dependência: incidente, não retorno, ponto médio, reversão, reconhecimento, crise e clímax.
+  - Deslocar o estado três capítulos desloca as viradas.
+  - Sem o compromisso, nenhuma virada posterior acontece.
+- **`resolverClimax`:** recusa o clímax que não sai de uma escolha do protagonista, recurso sem preparação anterior e coincidência a favor dele.
+
+### P18-K-07 · investimento do leitor e surpresa justa
+
+- **`investimentoDoLeitor`:** mede desejo com porquê, vulnerabilidade e competência mostrada.
+- **`surpresaJusta`:** exige pistas antes e nenhuma que desminta.
+- **`previsibilidade`:** é a taxa de acerto de quem aposta no desfecho mais frequente. Na escalada sorteada de 10 tentativas, a média em 100 arcos ficou abaixo de 0,6.
+
+### P18-K-08 · subtramas entrelaçadas que convergem
+
+- **`entrelacarSubtramas`:** classifica cada subtrama como paralelo, contraste ou ponte declarada e aponta a solta. A convergência pede que ela termine no clímax ou entregue algo que o clímax usa.
+
+### Bloco fechado
+
+P18-K (dramaturgia: do motivo ao drama), com os 8 testes obrigatórios em `tests/agencia/dramaturgia.test.js`. Também fecharam P14-C (versionamento e congelamento de parâmetros) e P16-G (testes multiversais). **Grafo:** 372/417 tarefas, 181/206 requisitos (87,9%).
+
+### P14-C-01 · parâmetros versionados e congeláveis
+
+- **`criarRegistroDeParametros`:** cada versão é identificada pela impressão do conteúdo, sem a data. A versão congelada é imutável e conferida.
+- **Teste:**
+  - com a correção "calma estranha → calma esquisita" congelada, a obra de 2 capítulos sai byte a byte igual;
+  - a reprodução vale mesmo depois de o aprendizado ganhar outra correção que muda o texto;
+  - vale também depois de exportar e reimportar o registro.
+
+### P16-G-01 · viagens com preservação de estado (seção 111)
+
+- **`viajarEmSequencia(viajante, destinos)`:** cada recurso é readaptado do original contra o mundo natal, então nenhuma travessia degrada a seguinte.
+- **Teste com 10 saltos alternando Ilhas de Sal e Jujutsu:**
+  - identidade, ferimentos, promessas, objetivos e conhecimentos intactos;
+  - nenhum item some, e o isqueiro vira pederneira nas ilhas e volta a ser isqueiro no Jujutsu;
+  - as técnicas voltam a funcionar em casa;
+  - os ausentes não duplicam.
+- **`exportarViajante`:** passou a exportar também as promessas abertas.
+
+### Comum
+
+- **Limite:** como antes, a dramaturgia ainda não está ligada à geração.
+- **Texto:** idêntico (hashes 7e9a7f316c27, 6e65cb8ef11e; piloto cdfc5529).
+- **Suíte:** 624 passaram, mais 1 falha esperada.
+
 ## Incremento 140 · 2026-12-24 · v5.40.0 · P18-K-02, P18-K-04, P18-K-05 e P18-K-06 (dramaturgia) e P09-E-01 (Centering)
 
 ### Bloco fechado
