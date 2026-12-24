@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-24 · v5.35.0 · Especificação mestra v6, incremento 135 (técnicas novas, premissas em texto, bases conferidas)
+
+Agora dá para inventar uma técnica nova para um personagem: o nome, quanto custa, quantas vezes por capítulo ele pode usar, de que distância, o que acontece se ele estiver ferido. O motor confere tudo e a técnica passa a existir no universo e na memória do personagem. Também dá para descrever a história em texto livre ("O protagonista quer descobrir quem traiu o colégio. Quero um mistério com magia de sangue."). O motor entende o que sabe usar e devolve uma lista do que não entendeu, em vez de inventar. Por fim, as bases de palavras ganharam uma conferência com uma "impressão digital" de cada arquivo. As histórias atuais continuam iguais.
+
 ## 2026-12-24 · v5.34.0 · Especificação mestra v6, incremento 134 (frases passivas e narradores que mentem)
 
 A gramática do motor agora sabe pôr a frase na voz passiva ("a porta foi aberta pelo mestre", com tudo concordando) e omitir o verbo repetido ("Gojo pegou a espada, e Shoko, o arco"). E o narrador pode ser alguém em quem não se pode confiar totalmente. Quando ele diz algo falso, o motor guarda isso como "o que o narrador acredita", e não como verdade da história. O quanto o texto denuncia depende da distância: bem colado no narrador, o leitor tem que desconfiar sozinho; mais distante, vem um "pelo menos era nisso que ele preferia acreditar". As histórias atuais continuam iguais.

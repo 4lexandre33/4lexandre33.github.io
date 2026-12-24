@@ -84,5 +84,20 @@ describe('bases de conhecimento (KB)', () => {
     // o estado muda, a aplicabilidade muda: curada Shoko, o socorro deixa de valer
     const E2 = { personagens: { ...E.personagens, B: { ...E.personagens.B, ferido: false } } }; expect(ids(M.SITUACOES_BIBLIOTECA)).toContain('pedido-de-socorro'); expect(M.aplicaveis(M.SITUACOES_BIBLIOTECA, E2, { limite: 500 }).some((x) => x.id === 'pedido-de-socorro')).toBe(false);
   });
+
+  it('pipeline importar → validar → deduplicar → indexar → versionar', () => {
+    const rodar = () => JSON.parse(execFileSync(process.execPath, [RAIZ + 'tools/pipeline-bases.mjs', '--verificar'], { encoding: 'utf8' }).trim().split('\n').pop());
+    const a = rodar(), b = rodar();
+    expect(a.problemas).toEqual([]); expect(a.bases).toBe(5); expect(b.hash).toBe(a.hash); // a reconstrução é reproduzível: o manifesto sai igual, byte a byte
+    const man = JSON.parse(readFileSync(RAIZ + 'docs/desenvolvimento/BASES_VERSOES.json', 'utf8'));
+    for (const x of man.bases) {
+      expect(x.nome, x.arquivo).toBeTruthy(); expect(x.versao).toBeGreaterThan(0); expect(x.erros).toEqual([]); // validado
+      expect(x.entradas).toBeGreaterThan(1000); expect(x.chavesDistintas).toBeGreaterThan(0); expect(x.chavesDistintas).toBeLessThanOrEqual(x.entradas); // indexado
+      expect(x.linhasIdenticasRepetidas).toBeGreaterThanOrEqual(0); expect(x.chavesRepetidas).toBeGreaterThanOrEqual(0); // deduplicação medida
+      expect(x.sha256).toMatch(/^[0-9a-f]{64}$/); // versionado
+    }
+    expect(man.gerados).toEqual([expect.objectContaining({ arquivo: 'engine/src/dados/valencias.js', reproduzivel: true })]);
+    expect(man.gerados[0].sha256).toBe(man.gerados[0].reconstruido);
+  }, 300000);
 });
 

@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.34.0
+- **Versão do motor:** 5.35.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-24T01:19:25.825Z
+- **Grafo gerado em:** 2026-12-24T02:11:33.010Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 329 de 417
-- **Requisitos:** 206, satisfeitos 161 (78,2%)
-- **Por estado:** concluida 329 · pendente 88
+- **Concluídas:** 336 de 417
+- **Requisitos:** 206, satisfeitos 166 (80,6%)
+- **Por estado:** concluida 336 · pendente 81
 
 ## Como usar (Claude Code)
 
@@ -25,7 +25,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 | | Fase | Título | Tarefas | Concluídas |
 |---|---|---|---|---|
-| [ ] | [KB](#fase-kb) | — | 10 | 8 |
+| [ ] | [KB](#fase-kb) | — | 10 | 9 |
 | [x] | [P00](#fase-p00) | AUDITORIA INTEGRAL DA VERSÃO 4.0 | 4 | 4 |
 | [x] | [P01](#fase-p01) | CORREÇÃO DE TODAS AS FALHAS CRÍTICAS | 53 | 53 |
 | [x] | [P02](#fase-p02) | ESCALABILIDADE, ARMAZENAMENTO E PERSISTÊNCIA | 22 | 22 |
@@ -34,12 +34,12 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P05](#fase-p05) | AGENTES, PSICOLOGIA E SOCIEDADES | 37 | 37 |
 | [x] | [P06](#fase-p06) | PLANEJAMENTO NARRATIVO EMERGENTE | 20 | 20 |
 | [x] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 22 |
-| [ ] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 15 |
+| [x] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 16 |
 | [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 5 |
-| [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 5 |
-| [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 7 |
-| [ ] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 5 |
-| [ ] | [P13](#fase-p13) | UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO | 13 | 6 |
+| [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 6 |
+| [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 8 |
+| [ ] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 7 |
+| [ ] | [P13](#fase-p13) | UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO | 13 | 7 |
 | [ ] | [P14](#fase-p14) | APRENDIZADO E ADAPTAÇÃO | 6 | 0 |
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 13 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 9 |
@@ -50,20 +50,20 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 - [ ] `P18-K-01` (P0) conflito nasce de objetivos incompatíveis, com apostas ditas antes
 - [ ] `P18-K-05` (P0) arco interno para qualquer universo
-- [ ] `P13-C-02` (P1) texto livre interpretado dentro da cobertura
+- [ ] `P11-F-01` (P1) calibração com textos reais, não só estragos
 - [ ] `P13-D-01` (P1) inventário e objetivos importados influenciam cenas
 - [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
 - [ ] `P15-E-01` (P1) avaliação de candidatos em workers determinística
 - [ ] `P16-E-01` (P1) escala 10 → 100.000 capítulos em modo semântico
-- [ ] `KB-E-01` (P2) pipeline importar → validar → deduplicar → indexar → versionar
 - [ ] `P09-B-03` (P2) moldes só como fallback controlado
-- [ ] `P12-C-01` (P2) conceito novo integrado à ontologia e à memória
+- [ ] `P10-C-01` (P2) literal × intenção × emoção demonstrada
+- [ ] `P14-A-01` (P2) bandits e atualização bayesiana de estratégias
 
 # Fases, macrotarefas e subtarefas
 
 ## Fase KB
 
-**KB** — 8 de 10 tarefas concluídas.
+**KB** — 9 de 10 tarefas concluídas.
 
 ### [x] KB-A · Auditoria das bases existentes
 
@@ -319,7 +319,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 116
 - **Descrição:** Pipeline de conhecimento — requisitos: PIPELINE DE CONSTRUÇÃO DE CONHECIMENTO
-- **Dependências:** `KB-B` (concluída), `KB-C` (concluída), `KB-D` (concluída), `KB-E-01` (pendente)
+- **Dependências:** `KB-B` (concluída), `KB-C` (concluída), `KB-D` (concluída), `KB-E-01` (concluída)
 - **Subtarefas:** `KB-E-01`
 - **Requisitos:** `REQ-SEC-116`
 - **Arquivos afetados:** `tools/`
@@ -336,9 +336,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] KB-E-01 · pipeline importar → validar → deduplicar → indexar → versionar
+#### [x] KB-E-01 · pipeline importar → validar → deduplicar → indexar → versionar
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `KB-E-01`
 - **Tipo:** subtarefa
 - **Fase:** KB
@@ -354,14 +354,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `tools/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] reconstrução das bases reproduzível com hash
+  - [x] reconstrução das bases reproduzível com hash
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/bases.test.js › pipeline importar → validar → deduplicar → indexar → versionar`
+  - [x] `tests/integracao/bases.test.js › pipeline importar → validar → deduplicar → indexar → versionar`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/bases.test.js › pipeline importar → validar → deduplicar → indexar → versionar` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 
@@ -8611,7 +8612,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P08
 
-**NARRADOR, DISCURSO E DRAMATIZAÇÃO** — 15 de 16 tarefas concluídas.
+**NARRADOR, DISCURSO E DRAMATIZAÇÃO** — 16 de 16 tarefas concluídas.
 
 ### [x] P08-A · Separação fábula × discurso
 
@@ -8956,9 +8957,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/integracao/dramatizacao.test.js › intensidade retórica com pré-condição` (2026-12-20)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P08-D · Focalização real (1ª pessoa, não confiável…)
+### [x] P08-D · Focalização real (1ª pessoa, não confiável…)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P08-D`
 - **Tipo:** macrotarefa
 - **Fase:** P08 — NARRADOR, DISCURSO E DRAMATIZAÇÃO
@@ -8975,16 +8976,18 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/focalizacao.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito`
-  - [ ] `tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada`
+  - [x] `tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito`
+  - [x] `tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito` (2026-12-24)
+  - [x] teste: `tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P08-D-01 · primeira pessoa e terceira limitada restringem o que é dito
@@ -9740,7 +9743,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P10
 
-**DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA** — 5 de 12 tarefas concluídas.
+**DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA** — 6 de 12 tarefas concluídas.
 
 ### [x] P10-A · Conversação proposicional
 
@@ -9836,9 +9839,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Notas (correções, alterações, reaberturas, auditoria):**
   - v4.50: responderPergunta dá resposta do tipo pedido (lugar recebe lugar), recusa, mentira coerente (outro valor do mesmo tipo, nunca a verdade; sem alternativa, recusa), "não sei" ou pedido de esclarecimento; respostaCompativel confere. A obra ainda não gera as falas por aqui — ligar muda o texto e exige A/B.
 
-### [ ] P10-B · Atos de fala com conteúdo
+### [x] P10-B · Atos de fala com conteúdo
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P10-B`
 - **Tipo:** macrotarefa
 - **Fase:** P10 — DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA
@@ -9855,16 +9858,18 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/dialogo.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos`
-  - [ ] `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional`
+  - [x] `tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos`
+  - [x] `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos` (2026-12-24)
+  - [x] teste: `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P10-B-01 · 26 atos de fala com conteúdo, intenção e efeitos
@@ -9938,7 +9943,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 5
 - **Seções da especificação mestra:** 93
 - **Descrição:** Pragmática e subtexto — requisitos: SUBTEXTO E PRAGMÁTICA
-- **Dependências:** `P05-E` (concluída), `P10-B` (pendente), `P10-C-01` (pendente), `P10-C-02` (pendente)
+- **Dependências:** `P05-E` (concluída), `P10-B` (concluída), `P10-C-01` (pendente), `P10-C-02` (pendente)
 - **Subtarefas:** `P10-C-01`, `P10-C-02`
 - **Requisitos:** `REQ-SEC-093`
 - **Arquivos afetados:** `engine/src/dialogo.js`
@@ -9968,7 +9973,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Pragmática e subtexto: literal × intenção × emoção demonstrada.
-- **Dependências:** `P05-E` (concluída), `P10-B` (pendente)
+- **Dependências:** `P05-E` (concluída), `P10-B` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-093`
 - **Arquivos afetados:** `engine/src/dialogo.js`
@@ -9996,7 +10001,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Pragmática e subtexto: silêncio e comunicação não verbal com significado.
-- **Dependências:** `P05-E` (concluída), `P10-B` (pendente), `P10-C-01` (pendente)
+- **Dependências:** `P05-E` (concluída), `P10-B` (concluída), `P10-C-01` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-093`
 - **Arquivos afetados:** `engine/src/dialogo.js`
@@ -10103,7 +10108,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P11
 
-**CRÍTICA, AVALIAÇÃO E REESCRITA** — 7 de 16 tarefas concluídas.
+**CRÍTICA, AVALIAÇÃO E REESCRITA** — 8 de 16 tarefas concluídas.
 
 ### [x] P11-A · Críticos estruturados com semântica
 
@@ -10268,9 +10273,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Notas (correções, alterações, reaberturas, auditoria):**
   - v4.48: todo crítico de CRITICOS tem resultado (valido, invalido, valido_parcial, desconhecido, nao_aplicavel) e cobertura em todo capítulo; pontuarCapitulo dá estado a cada dimensão — sem dados, desconhecido/não aplicável, nota null e fora do total; o total traz a cobertura (fração do peso verificada). "Ana morreu. Ana comprou pão." sai com continuidade inválida.
 
-### [ ] P11-C · Avaliação multiobjetivo lexicográfica
+### [x] P11-C · Avaliação multiobjetivo lexicográfica
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P11-C`
 - **Tipo:** macrotarefa
 - **Fase:** P11 — CRÍTICA, AVALIAÇÃO E REESCRITA
@@ -10287,16 +10292,18 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/pontuacao.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências`
-  - [ ] `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos`
+  - [x] `tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências`
+  - [x] `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências` (2026-12-24)
+  - [x] teste: `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P11-C-01 · seleção lexicográfica: restrições antes de preferências
@@ -10549,7 +10556,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 5
 - **Seções da especificação mestra:** 99
 - **Descrição:** Calibração revista (não só estragos) — requisitos: REVISÃO DA CALIBRAÇÃO MATEMÁTICA
-- **Dependências:** `P11-C` (pendente), `P01-BUG-034` (concluída), `P11-F-01` (pendente)
+- **Dependências:** `P11-C` (concluída), `P01-BUG-034` (concluída), `P11-F-01` (pendente)
 - **Subtarefas:** `P01-BUG-034`, `P11-F-01`
 - **Requisitos:** `REQ-SEC-099`
 - **Arquivos afetados:** `engine/src/pontuacao.js`
@@ -10579,7 +10586,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Calibração revista (não só estragos): calibração com textos reais, não só estragos.
-- **Dependências:** `P11-C` (pendente)
+- **Dependências:** `P11-C` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-099`
 - **Arquivos afetados:** `engine/src/pontuacao.js`
@@ -10599,7 +10606,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P12
 
-**CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES** — 5 de 8 tarefas concluídas.
+**CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES** — 7 de 8 tarefas concluídas.
 
 ### [x] P12-A · Composição de situações integrada
 
@@ -10736,7 +10743,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 106
 - **Descrição:** Conceitos novos integrados à ontologia — requisitos: GERAÇÃO DE CONCEITOS NOVOS
-- **Dependências:** `P03-D` (concluída), `P12-B` (concluída), `P12-C-01` (pendente)
+- **Dependências:** `P03-D` (concluída), `P12-B` (concluída), `P12-C-01` (concluída)
 - **Subtarefas:** `P12-C-01`
 - **Requisitos:** `REQ-SEC-106`
 - **Arquivos afetados:** `engine/src/criatividade.js`
@@ -10753,9 +10760,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P12-C-01 · conceito novo integrado à ontologia e à memória
+#### [x] P12-C-01 · conceito novo integrado à ontologia e à memória
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P12-C-01`
 - **Tipo:** subtarefa
 - **Fase:** P12 — CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES
@@ -10771,20 +10778,21 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/criatividade.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] técnica nova tem regras, limites e entra no grafo
-  - [ ] esquema declarativo
+  - [x] técnica nova tem regras, limites e entra no grafo
+  - [x] esquema declarativo
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/conceitos.test.js › conceito novo integrado à ontologia e à memória`
+  - [x] `tests/integracao/conceitos.test.js › conceito novo integrado à ontologia e à memória`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/conceitos.test.js › conceito novo integrado à ontologia e à memória` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P12-D · Probabilidades adaptativas (softmax estável)
+### [x] P12-D · Probabilidades adaptativas (softmax estável)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P12-D`
 - **Tipo:** macrotarefa
 - **Fase:** P12 — CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES
@@ -10801,15 +10809,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/exploracao.test.js › softmax estável com temperatura e invalidez zerada`
+  - [x] `tests/integracao/exploracao.test.js › softmax estável com temperatura e invalidez zerada`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/exploracao.test.js › softmax estável com temperatura e invalidez zerada` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [x] P12-D-01 · softmax estável com temperatura e invalidez zerada
@@ -10845,7 +10854,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P13
 
-**UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO** — 6 de 13 tarefas concluídas.
+**UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO** — 7 de 13 tarefas concluídas.
 
 ### [x] P13-A · Eliminar dependência do piloto
 
@@ -11017,7 +11026,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 6
 - **Seções da especificação mestra:** 110
 - **Descrição:** Importação de premissas — requisitos: GERAÇÃO A PARTIR DE INFORMAÇÕES PRÉ-ESTABELECIDAS
-- **Dependências:** `P13-B` (concluída), `P13-C-01` (concluída), `P13-C-02` (pendente)
+- **Dependências:** `P13-B` (concluída), `P13-C-01` (concluída), `P13-C-02` (concluída)
 - **Subtarefas:** `P13-C-01`, `P13-C-02`
 - **Requisitos:** `REQ-SEC-110`
 - **Arquivos afetados:** —
@@ -11065,9 +11074,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/integracao/premissas.test.js › importação de premissa em JSON validada` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P13-C-02 · texto livre interpretado dentro da cobertura
+#### [x] P13-C-02 · texto livre interpretado dentro da cobertura
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P13-C-02`
 - **Tipo:** subtarefa
 - **Fase:** P13 — UNIVERSALIZAÇÃO, FANFICS E MULTIVERSO
@@ -11083,14 +11092,15 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** —
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] o que não foi entendido é listado, não inventado
+  - [x] o que não foi entendido é listado, não inventado
 - **Testes obrigatórios:**
-  - [ ] `tests/integracao/premissas.test.js › texto livre interpretado dentro da cobertura`
+  - [x] `tests/integracao/premissas.test.js › texto livre interpretado dentro da cobertura`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/integracao/premissas.test.js › texto livre interpretado dentro da cobertura` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P13-D · Multiverso completo (inventário e objetivos influenciam)
@@ -11260,7 +11270,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 117
 - **Descrição:** Aprendizado estatístico — requisitos: APRENDIZADO ESTATÍSTICO
-- **Dependências:** `P11-C` (pendente), `P14-A-01` (pendente)
+- **Dependências:** `P11-C` (concluída), `P14-A-01` (pendente)
 - **Subtarefas:** `P14-A-01`
 - **Requisitos:** `REQ-SEC-117`
 - **Arquivos afetados:** `engine/src/aprendizado.js`
@@ -11289,7 +11299,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Aprendizado estatístico: bandits e atualização bayesiana de estratégias.
-- **Dependências:** `P11-C` (pendente)
+- **Dependências:** `P11-C` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-117`
 - **Arquivos afetados:** `engine/src/aprendizado.js`
@@ -14545,8 +14555,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P08-C` ✓
 - [x] **REQ-SEC-079** (seção 79) CONTROLE DE INFORMAÇÃO DO LEITOR — obrigatório
   - tarefas: `P08-E` ✓, `P04-E` ✓
-- [ ] **REQ-SEC-080** (seção 80) FOCALIZAÇÃO REAL — obrigatório
-  - tarefas: `P08-D` (pendente)
+- [x] **REQ-SEC-080** (seção 80) FOCALIZAÇÃO REAL — obrigatório
+  - tarefas: `P08-D` ✓
 - [ ] **REQ-SEC-081** (seção 81) GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL — obrigatório
   - tarefas: `P09-B` (pendente)
 - [ ] **REQ-SEC-082** (seção 82) MORFOLOGIA E SINTAXE DO PORTUGUÊS — obrigatório
@@ -14569,8 +14579,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P10-A` ✓
 - [x] **REQ-SEC-091** (seção 91) GERENCIADOR PROPOSICIONAL DE CONVERSAS — obrigatório
   - tarefas: `P10-A` ✓
-- [ ] **REQ-SEC-092** (seção 92) ATOS DE FALA — obrigatório
-  - tarefas: `P10-B` (pendente)
+- [x] **REQ-SEC-092** (seção 92) ATOS DE FALA — obrigatório
+  - tarefas: `P10-B` ✓
 - [ ] **REQ-SEC-093** (seção 93) SUBTEXTO E PRAGMÁTICA — obrigatório
   - tarefas: `P10-C` (pendente)
 - [ ] **REQ-SEC-094** (seção 94) VOZ INDIVIDUAL — obrigatório
@@ -14581,12 +14591,12 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P11-B` ✓
 - [x] **REQ-SEC-097** (seção 97) CRÍTICOS ESPECIALIZADOS COMPLETOS — obrigatório
   - tarefas: `P11-A` ✓
-- [ ] **REQ-SEC-098** (seção 98) RESTRIÇÕES OBRIGATÓRIAS E PREFERÊNCIAS — obrigatório
-  - tarefas: `P11-C` (pendente)
+- [x] **REQ-SEC-098** (seção 98) RESTRIÇÕES OBRIGATÓRIAS E PREFERÊNCIAS — obrigatório
+  - tarefas: `P11-C` ✓
 - [ ] **REQ-SEC-099** (seção 99) REVISÃO DA CALIBRAÇÃO MATEMÁTICA — obrigatório
   - tarefas: `P11-F` (pendente)
-- [ ] **REQ-SEC-100** (seção 100) AVALIAÇÃO MULTIOBJETIVO — obrigatório
-  - tarefas: `P11-C` (pendente)
+- [x] **REQ-SEC-100** (seção 100) AVALIAÇÃO MULTIOBJETIVO — obrigatório
+  - tarefas: `P11-C` ✓
 - [ ] **REQ-SEC-101** (seção 101) REESCRITA REAL EM MÚLTIPLOS NÍVEIS — obrigatório
   - tarefas: `P11-D` (pendente)
 - [ ] **REQ-SEC-102** (seção 102) CONFIRMAÇÃO APÓS VALIDAÇÃO — obrigatório
@@ -14599,8 +14609,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P12-B` ✓
 - [ ] **REQ-SEC-106** (seção 106) GERAÇÃO DE CONCEITOS NOVOS — obrigatório
   - tarefas: `P12-C` (pendente)
-- [ ] **REQ-SEC-107** (seção 107) EXPLORAÇÃO PROBABILÍSTICA CONTROLADA — obrigatório
-  - tarefas: `P12-D` (pendente)
+- [x] **REQ-SEC-107** (seção 107) EXPLORAÇÃO PROBABILÍSTICA CONTROLADA — obrigatório
+  - tarefas: `P12-D` ✓
 - [x] **REQ-SEC-108** (seção 108) ELIMINAÇÃO DA DEPENDÊNCIA DO PILOTO — obrigatório
   - tarefas: `P13-A` ✓
 - [x] **REQ-SEC-109** (seção 109) PACOTES INDEPENDENTES — obrigatório
@@ -17006,12 +17016,22 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 
 ### 2026-12-24
 
+- [x] `KB-E-01` — teste: `tests/integracao/bases.test.js › pipeline importar → validar → deduplicar → indexar → versionar`
+- [x] `P08-D` — teste: `tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito`
+- [x] `P08-D` — teste: `tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada`
 - [x] `P08-D-02` — teste: `tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada`
 - [x] `P09-B-02` — teste: `tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva`
+- [x] `P10-B` — teste: `tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos`
+- [x] `P10-B` — teste: `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional`
 - [x] `P10-B-02` — teste: `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional`
+- [x] `P11-C` — teste: `tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências`
+- [x] `P11-C` — teste: `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos`
 - [x] `P11-C-02` — teste: `tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos`
+- [x] `P12-C-01` — teste: `tests/integracao/conceitos.test.js › conceito novo integrado à ontologia e à memória`
+- [x] `P12-D` — teste: `tests/integracao/exploracao.test.js › softmax estável com temperatura e invalidez zerada`
 - [x] `P12-D-01` — teste: `tests/integracao/exploracao.test.js › softmax estável com temperatura e invalidez zerada`
 - [x] `P13-C-01` — teste: `tests/integracao/premissas.test.js › importação de premissa em JSON validada`
+- [x] `P13-C-02` — teste: `tests/integracao/premissas.test.js › texto livre interpretado dentro da cobertura`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 

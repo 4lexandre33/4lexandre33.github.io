@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.34.0
+// @version      5.35.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1000,7 +1000,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.34.0";
+  var VERSAO = "5.35.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -11258,6 +11258,9 @@ estudar de perto||peq fixo
     { id: "dever-ou-desejo", parametros: { a: P4(), m: P4(), b: P4() }, precondicoes: [["papel", "m", "mentor"], ["relacao", "a", "b", "afeto", ">=", 3], ["objetivo", "a", "dever"]], opcoes: [{ escolha: "cumprir o dever", efeitos: [["relacao", "a", "b", "afeto", -1]] }, { escolha: "seguir o desejo", efeitos: [["relacao", "a", "m", "confianca", -2]] }], funcao: "decidir" }
   ]);
   var BIBLIOTECAS = Object.freeze({ situacoes: SITUACOES, conflitos: CONFLITOS2, dilemas: DILEMAS2 });
+
+  // engine/src/conceitos-novos.js
+  var TIPOS_TECNICA = Object.freeze(["ataque", "defesa", "percepcao", "cura", "movimento"]);
 
   // engine/src/index.js
   function registroPadrao() {

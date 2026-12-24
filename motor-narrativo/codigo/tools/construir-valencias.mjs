@@ -30,5 +30,5 @@ for (const v of verbos.slice(0, N)) {
   const frame = predicativo >= 0.15 ? 'ligacao' : direto && (indireto >= 0.008 || regencias.some((x) => x.prep === 'a' && x.p >= 0.1)) ? 'bitransitivo' : direto ? 'transitivo direto' : topo >= 0.12 || regencias.some((x) => x.prep === 'de' && x.p >= 0.08) ? 'transitivo indireto' : 'intransitivo';
   saida[v.lema] = { n: v.n, frame, transitivo, indireto, predicativo, regencias };
 }
-writeFileSync(new URL('../engine/src/dados/valencias.js', import.meta.url), `// gerado por tools/construir-valencias.mjs a partir de lexico/combinacoes.txt (só contagens) — não editar à mão\nexport const VALENCIAS_CORPUS = ${JSON.stringify(saida)};\n`);
-console.log(JSON.stringify({ verbos: Object.keys(saida).length, porFrame: Object.values(saida).reduce((a, x) => ({ ...a, [x.frame]: (a[x.frame] || 0) + 1 }), {}) }));
+writeFileSync(process.argv[3] || new URL('../engine/src/dados/valencias.js', import.meta.url), `// gerado por tools/construir-valencias.mjs a partir de lexico/combinacoes.txt (só contagens) — não editar à mão\nexport const VALENCIAS_CORPUS = ${JSON.stringify(saida)};\n`);
+if (!process.argv[3]) console.log(JSON.stringify({ verbos: Object.keys(saida).length, porFrame: Object.values(saida).reduce((a, x) => ({ ...a, [x.frame]: (a[x.frame] || 0) + 1 }), {}) }));

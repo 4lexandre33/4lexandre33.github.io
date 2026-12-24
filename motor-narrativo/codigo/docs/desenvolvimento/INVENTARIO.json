@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-24T01:16:21.662Z",
+ "gerado": "2026-12-24T02:05:38.827Z",
  "totais": {
-  "modulos": 138,
-  "linhas": 27332,
-  "kb": 2539,
+  "modulos": 139,
+  "linhas": 27445,
+  "kb": 2547,
   "obraKB": 302.7,
   "naGeracao": 80,
   "foraDaGeracao": [
@@ -19,6 +19,7 @@
    "combinacoes.js",
    "composicao-dados.js",
    "composicao.js",
+   "conceitos-novos.js",
    "conjugar.js",
    "continuidade.js",
    "contratos.js",
@@ -511,9 +512,9 @@
    "exposto": true
   },
   "composicao-dados.js": {
-   "linhas": 11,
-   "kb": 0.7,
-   "exportacoes": 1,
+   "linhas": 45,
+   "kb": 3.5,
+   "exportacoes": 2,
    "imports": [
     "dados/camadas-composicao.js",
     "composicao.js",
@@ -540,6 +541,21 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — v5.30 · P13-B-01: composição declarativa de universo + gênero + premissa + sistema (+ estilo).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "conceitos-novos.js": {
+   "linhas": 78,
+   "kb": 5.3,
+   "exportacoes": 4,
+   "imports": [
+    "pacotes.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.35 · P12-C-01: conceito novo integrado à ontologia e à memória.",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -1251,8 +1267,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 840,
-   "kb": 51.1,
+   "linhas": 841,
+   "kb": 51.3,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1402,7 +1418,8 @@
     "kb-conceitos.js",
     "catalogos/bibliotecas.js",
     "pontuacao.js",
-    "reparo.js"
+    "reparo.js",
+    "conceitos-novos.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -1986,6 +2003,7 @@
    ],
    "importadoPor": [
     "composicao.js",
+    "conceitos-novos.js",
     "index.js",
     "multiverso.js",
     "obra.js",

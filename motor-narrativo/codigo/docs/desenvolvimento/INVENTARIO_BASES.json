@@ -23,7 +23,8 @@
     "tools/continuidade.mjs",
     "tools/estresse.mjs",
     "tools/estrutura-mao.mjs",
-    "tools/estrutura.mjs"
+    "tools/estrutura.mjs",
+    "tools/pipeline-bases.mjs"
    ],
    "usadaNoMotor": true
   },
@@ -50,7 +51,8 @@
     "tools/build-site.mjs",
     "tools/construir-colocacoes.mjs",
     "tools/construir-combinacoes.mjs",
-    "tools/construir-valencias.mjs"
+    "tools/construir-valencias.mjs",
+    "tools/pipeline-bases.mjs"
    ],
    "usadaNoMotor": true
   },
@@ -91,7 +93,8 @@
     "tools/estresse.mjs",
     "tools/estrutura-mao.mjs",
     "tools/estrutura.mjs",
-    "tools/gerar-palavras.mjs"
+    "tools/gerar-palavras.mjs",
+    "tools/pipeline-bases.mjs"
    ],
    "usadaNoMotor": true
   },
@@ -111,7 +114,8 @@
    "usadaPor": [
     "engine/src/semantica.js",
     "tools/build-site.mjs",
-    "tools/construir-ngramas.mjs"
+    "tools/construir-ngramas.mjs",
+    "tools/pipeline-bases.mjs"
    ],
    "usadaNoMotor": true
   },
@@ -139,7 +143,8 @@
     "tools/continuidade.mjs",
     "tools/estresse.mjs",
     "tools/estrutura-mao.mjs",
-    "tools/estrutura.mjs"
+    "tools/estrutura.mjs",
+    "tools/pipeline-bases.mjs"
    ],
    "usadaNoMotor": true
   },
@@ -227,6 +232,7 @@
    "usadaPor": [
     "engine/src/composicao-dados.js",
     "engine/src/composicao.js",
+    "engine/src/conceitos-novos.js",
     "engine/src/index.js",
     "engine/src/multiverso.js",
     "engine/src/obra.js",
@@ -248,7 +254,8 @@
    "cobertura": {},
    "usadaPor": [
     "engine/src/valencia.js",
-    "tools/construir-valencias.mjs"
+    "tools/construir-valencias.mjs",
+    "tools/pipeline-bases.mjs"
    ],
    "usadaNoMotor": true
   },

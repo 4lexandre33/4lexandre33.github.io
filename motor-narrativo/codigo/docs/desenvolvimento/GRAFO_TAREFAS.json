@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-24T01:19:25.825Z",
+ "gerado": "2026-12-24T02:11:33.010Z",
  "estados": [
   "pendente",
   "pronta",
@@ -3264,8 +3264,19 @@
    "estimativaComplexidade": 16
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P08-D",
    "fase": "P08",
    "titulo": "Focalização real (1ª pessoa, não confiável…)",
@@ -3728,8 +3739,19 @@
    "estimativaComplexidade": 9
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P10-B",
    "fase": "P10",
    "titulo": "Atos de fala com conteúdo",
@@ -3968,8 +3990,19 @@
    "estimativaComplexidade": 4
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências",
+     "data": "2026-12-24"
+    },
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P11-C",
    "fase": "P11",
    "titulo": "Avaliação multiobjetivo lexicográfica",
@@ -4279,8 +4312,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/exploracao.test.js › softmax estável com temperatura e invalidez zerada",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P12-D",
    "fase": "P12",
    "titulo": "Probabilidades adaptativas (softmax estável)",
@@ -16609,8 +16648,14 @@
    "estimativaComplexidade": 4
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/conceitos.test.js › conceito novo integrado à ontologia e à memória",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P12-C-01",
    "fase": "P12",
    "titulo": "conceito novo integrado à ontologia e à memória",
@@ -16861,8 +16906,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/premissas.test.js › texto livre interpretado dentro da cobertura",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P13-C-02",
    "fase": "P13",
    "titulo": "texto livre interpretado dentro da cobertura",
@@ -17179,8 +17230,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/integracao/bases.test.js › pipeline importar → validar → deduplicar → indexar → versionar",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "KB-E-01",
    "fase": "KB",
    "titulo": "pipeline importar → validar → deduplicar → indexar → versionar",

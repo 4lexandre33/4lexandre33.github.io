@@ -829,7 +829,7 @@ export { compararLexicografico, escolherLexicografico, aceitaRevisao } from './p
 export { SUBSISTEMAS_ORCAMENTO, DEGRADACAO, NIVEL_MAXIMO, validarOrcamentos, criarOrcamentos } from './orcamentos.js'; // P15-D-01
 export { ATOS_DE_FALA, NOMES_ATOS_DE_FALA, aplicarAto, estadoDeConversaVazio } from './atos-fala.js'; // P10-B-01
 export { NOMES_OPERADORES as NOMES_OPERADORES_CRIATIVOS, OPERADORES_CRIATIVOS, aplicarOperador } from './operadores-criativos.js'; // P12-B-01
-export { TIPOS_CAMADA, validarCamada as validarCamadaComposicao, comporUniverso, importarPremissa } from './composicao.js'; export { CAMADAS as CAMADAS_COMPOSICAO, comporObra } from './composicao-dados.js'; // P13-B-01
+export { TIPOS_CAMADA, validarCamada as validarCamadaComposicao, comporUniverso, importarPremissa } from './composicao.js'; export { CAMADAS as CAMADAS_COMPOSICAO, comporObra, interpretarPremissaLivre } from './composicao-dados.js'; // P13-B-01
 export { realizarPelaGramatica, frameDoModelo } from './gramatica.js'; // P09-B-01
 export { FRAMES_VERBAIS, valenciaDe, verbosComValencia } from './valencia.js'; // KB-B-01
 export { vizinhanca as vizinhancaConceitual, desambiguar as desambiguarPorRelacoes, coberturaConceitual } from './kb-conceitos.js'; // KB-C-01
@@ -837,3 +837,4 @@ export { BIBLIOTECAS, SITUACOES as SITUACOES_BIBLIOTECA, CONFLITOS as CONFLITOS_
 export { fronteiraDePareto, escolherNaFronteira } from './pontuacao.js'; // P11-C-02
 export { avaliarPar, reparar as repararConversa } from './reparo.js'; // P10-B-02
 export { criarModeloDoLeitor } from "./focalizacao.js"; // P08-D-02
+export { TIPOS_TECNICA, validarConceito, integrarConceito, podeUsar as podeUsarTecnica } from './conceitos-novos.js'; // P12-C-01

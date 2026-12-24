@@ -1937,9 +1937,20 @@
    "P08-D"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-081",
@@ -2092,9 +2103,20 @@
    "P10-B"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-093",
@@ -2176,9 +2198,20 @@
    "P11-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-099",
@@ -2198,9 +2231,20 @@
    "P11-C"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-101",
@@ -2295,9 +2339,15 @@
    "P12-D"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/integracao/exploracao.test.js › softmax estável com temperatura e invalidez zerada",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-108",

@@ -21,4 +21,23 @@ describe('premissas', () => {
     // premissa inválida não compõe
     expect(M.comporObra({ universo: 'jujutsu', premissa: { id: 'p', nome: 'p' } }).erros).toEqual(['premissas/p: metaDoProtagonista: obrigatório']);
   }, 300000);
+
+  it('texto livre interpretado dentro da cobertura', () => {
+    const texto = 'O protagonista quer descobrir quem traiu o colégio. O vilão quer apagar as provas da traição. O tema é a verdade. Quero um mistério com magia de sangue. Narração intimista. Tem um dragão de cristal que fala com os mortos. O final deve ser agridoce.';
+    const r = M.interpretarPremissaLivre(texto);
+    expect(r.premissa).toMatchObject({ metaDoProtagonista: 'descobrir quem traiu o colégio', metaDoAntagonista: 'apagar as provas da traição', tema: 'verdade' });
+    expect([r.genero, r.sistema, r.estilo, r.tema]).toEqual(['misterio', 'magia-de-sangue', 'intimista', 'verdade']);
+    // o que não foi entendido é listado, não inventado: nada do dragão nem do final aparece na premissa
+    expect(r.naoEntendido).toEqual(['Tem um dragão de cristal que fala com os mortos', 'O final deve ser agridoce']);
+    expect(r.premissa.metaDoProtagonista + (r.premissa.metaDoAntagonista || '')).not.toMatch(/dragão|agridoce/);
+    expect(r.entendido.map((x) => x.como)).toEqual(['meta do protagonista', 'meta do antagonista', 'tema verdade', 'genero misterio', 'sistema magia-de-sangue', 'estilo intimista']);
+    // e a obra sai do que foi entendido
+    const c = M.comporObra({ universo: 'jujutsu', premissa: r.premissa, genero: r.genero, sistema: r.sistema, estilo: r.estilo }); expect(c.erros).toEqual([]);
+    expect(M.escreverObra({ ...c.opcoes, capitulos: 1, semente: 'r1', palavras: 500 }).capitulos).toHaveLength(1);
+    // sem a meta do protagonista não há premissa: o que falta é dito; tema desconhecido e "primeira pessoa" (fora da cobertura) vão para a lista
+    const v = M.interpretarPremissaLivre('O tema é a saudade. Narrado em primeira pessoa. Uma aventura.');
+    expect(v).toMatchObject({ premissa: null, genero: 'aventura', faltando: ['metaDoProtagonista'], naoEntendido: ['O tema é a saudade', 'Narrado em primeira pessoa'] });
+    expect(M.interpretarPremissaLivre('')).toMatchObject({ premissa: null, entendido: [], naoEntendido: [], faltando: ['metaDoProtagonista'] });
+  }, 300000);
 });
+

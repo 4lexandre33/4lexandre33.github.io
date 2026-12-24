@@ -80,7 +80,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-077 | INTENSIDADE RETÓRICA FUNDAMENTADA | P08-C | concluida | sim | tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância; tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança; tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações |
 | REQ-SEC-078 | DESCRIÇÃO CONTEXTUAL | P08-C | concluida | sim | tests/integracao/dramatizacao.test.js › decisão mostrar/resumir/omitir por importância; tests/integracao/dramatizacao.test.js › dramatização intenção → fala → reação → mudança; tests/integracao/dramatizacao.test.js › plausibilidade pragmática das ações |
 | REQ-SEC-079 | CONTROLE DE INFORMAÇÃO DO LEITOR | P08-E, P04-E | concluida, concluida | sim | tests/integracao/informacao-leitor.test.js › controle do que o leitor sabe decide revelações; tests/integracao/memoria-leitor.test.js › modelo do leitor: fatos conhecidos, sugeridos, pistas e perguntas; tests/integracao/memoria-leitor.test.js › repetição de informação sem finalidade detectada |
-| REQ-SEC-080 | FOCALIZAÇÃO REAL | P08-D | pendente | não | — |
+| REQ-SEC-080 | FOCALIZAÇÃO REAL | P08-D | concluida | sim | tests/integracao/focalizacao.test.js › primeira pessoa e terceira limitada restringem o que é dito; tests/integracao/focalizacao.test.js › narrador não confiável com distância controlada |
 | REQ-SEC-081 | GRAMÁTICA COMPOSICIONAL COMO CAMINHO PRINCIPAL | P09-B | pendente | não | — |
 | REQ-SEC-082 | MORFOLOGIA E SINTAXE DO PORTUGUÊS | P09-C | pendente | não | — |
 | REQ-SEC-083 | FRAMES SEMÂNTICOS | P09-A | concluida | sim | tests/linguistica/frames.test.js › biblioteca de frames com papéis tipados e construções; tests/linguistica/frames.test.js › herança e composição de frames |
@@ -92,22 +92,22 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-089 | DIVERSIDADE SEMÂNTICA | P09-G | pendente | não | — |
 | REQ-SEC-090 | CORREÇÃO DO PROBLEMA CONVERSACIONAL | P10-A | concluida | sim | tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado |
 | REQ-SEC-091 | GERENCIADOR PROPOSICIONAL DE CONVERSAS | P10-A | concluida | sim | tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado |
-| REQ-SEC-092 | ATOS DE FALA | P10-B | pendente | não | — |
+| REQ-SEC-092 | ATOS DE FALA | P10-B | concluida | sim | tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos; tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional |
 | REQ-SEC-093 | SUBTEXTO E PRAGMÁTICA | P10-C | pendente | não | — |
 | REQ-SEC-094 | VOZ INDIVIDUAL | P10-D | pendente | não | — |
 | REQ-SEC-095 | REFORMULAÇÃO DOS CRÍTICOS | P11-A | concluida | sim | tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície |
 | REQ-SEC-096 | AUSÊNCIA DE EVIDÊNCIA NÃO É VALIDAÇÃO | P11-B | concluida | sim | tests/integracao/cobertura.test.js › válido/inválido/desconhecido/não aplicável em todos os críticos |
 | REQ-SEC-097 | CRÍTICOS ESPECIALIZADOS COMPLETOS | P11-A | concluida | sim | tests/integracao/criticos.test.js › críticos semânticos sem regex de superfície |
-| REQ-SEC-098 | RESTRIÇÕES OBRIGATÓRIAS E PREFERÊNCIAS | P11-C | pendente | não | — |
+| REQ-SEC-098 | RESTRIÇÕES OBRIGATÓRIAS E PREFERÊNCIAS | P11-C | concluida | sim | tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências; tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos |
 | REQ-SEC-099 | REVISÃO DA CALIBRAÇÃO MATEMÁTICA | P11-F | pendente | não | — |
-| REQ-SEC-100 | AVALIAÇÃO MULTIOBJETIVO | P11-C | pendente | não | — |
+| REQ-SEC-100 | AVALIAÇÃO MULTIOBJETIVO | P11-C | concluida | sim | tests/integracao/multiobjetivo.test.js › seleção lexicográfica: restrições antes de preferências; tests/integracao/multiobjetivo.test.js › fronteira de Pareto entre candidatos válidos |
 | REQ-SEC-101 | REESCRITA REAL EM MÚLTIPLOS NÍVEIS | P11-D | pendente | não | — |
 | REQ-SEC-102 | CONFIRMAÇÃO APÓS VALIDAÇÃO | P11-E | pendente | não | — |
 | REQ-SEC-103 | SATURAÇÃO NARRATIVA IDENTIFICADA | P12-A, P09-G | concluida, pendente | não | tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito |
 | REQ-SEC-104 | COMPOSIÇÃO DE SITUAÇÕES | P12-A | concluida | sim | tests/integracao/situacoes.test.js › situação = agentes + objetivos + recursos + restrições + conflito |
 | REQ-SEC-105 | OPERADORES DE CRIATIVIDADE | P12-B | concluida | sim | tests/integracao/operadores-criativos.test.js › 15 operadores criativos sobre estruturas semânticas |
 | REQ-SEC-106 | GERAÇÃO DE CONCEITOS NOVOS | P12-C | pendente | não | — |
-| REQ-SEC-107 | EXPLORAÇÃO PROBABILÍSTICA CONTROLADA | P12-D | pendente | não | — |
+| REQ-SEC-107 | EXPLORAÇÃO PROBABILÍSTICA CONTROLADA | P12-D | concluida | sim | tests/integracao/exploracao.test.js › softmax estável com temperatura e invalidez zerada |
 | REQ-SEC-108 | ELIMINAÇÃO DA DEPENDÊNCIA DO PILOTO | P13-A | concluida | sim | tests/integracao/sem-piloto.test.js › enredo genérico sem nomes do piloto no núcleo |
 | REQ-SEC-109 | PACOTES INDEPENDENTES | P13-B | concluida | sim | tests/integracao/pacotes.test.js › pastas generos/, premissas/, sistemas/ e estilos/ |
 | REQ-SEC-110 | GERAÇÃO A PARTIR DE INFORMAÇÕES PRÉ-ESTABELECIDAS | P13-C | pendente | não | — |

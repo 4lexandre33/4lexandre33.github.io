@@ -690,6 +690,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.35 · Técnicas novas, premissa em texto livre e versões das bases (especificação mestra v6, incremento 135)
+
+- Uma técnica nova, descrita com custo, limites e regras, entra no universo, no grafo de entidades e na memória do personagem.
+- Uma premissa em texto livre é lida dentro do que o motor entende, e o resto é listado sem inventar ("Tem um dragão de cristal…" → não entendido).
+- As bases de texto passam por um pipeline com versão por hash, e o que é gerado delas é reconstruído e conferido. O texto das obras não mudou.
+
 ## v5.34 · Voz passiva e narrador não confiável (especificação mestra v6, incremento 134)
 
 - A gramática ganhou a voz passiva ("os selos eram quebrados por Toji") e a elipse do verbo ("Gojo pegou a espada, e Shoko, o arco").

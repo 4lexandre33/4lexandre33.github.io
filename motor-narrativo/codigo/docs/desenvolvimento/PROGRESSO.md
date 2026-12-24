@@ -2,6 +2,43 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 135 · 2026-12-24 · v5.35.0 · P08-D, P10-B, P11-C e P12-D fechados; P12-C-01, P13-C-02, KB-E-01
+
+### Blocos fechados
+
+P08-D, P10-B, P11-C e P12-D tinham todas as subtarefas concluídas, com os testes obrigatórios passando na suíte da v5.34.
+
+### P12-C-01 · conceito novo integrado à ontologia e à memória
+
+- **`engine/src/conceitos-novos.js` (novo):**
+  - **Esquema declarativo de técnica:** dono, tipo, custo, efeito, sistema, limites (usos por capítulo, alcance, estados exigidos) e regras "quando → então".
+  - **`validarConceito`:** recusa campo desconhecido e valores fora da faixa, com motivo.
+  - **`integrarConceito`:** põe a técnica no pacote, que continua passando por `validarPacote`; cria a entidade no núcleo (classe conceito, com marcas de tipo, dono e limites); grava na memória do dono o episódio de ter aprendido.
+  - **`podeUsar`:** aplica os limites e as regras a cada uso.
+- **Teste:** `tests/integracao/conceitos.test.js › conceito novo integrado à ontologia e à memória`. Inclui uma obra gerada com o pacote que tem a técnica nova.
+
+### P13-C-02 · texto livre interpretado dentro da cobertura
+
+- **`composicao-dados.interpretarPremissaLivre(texto)`:** lê frases curtas e reconhece só o que o motor cobre: meta do protagonista, meta do vilão, tema (dos 6 que o motor conhece), gênero, sistema e estilo das camadas embutidas. Uma frase pode trazer mais de uma coisa.
+- **O que não foi entendido:** é listado frase a frase. Exemplos: o dragão de cristal, "o final deve ser agridoce", um tema desconhecido, "primeira pessoa" (a composição só tem narrador limitado ou onisciente). Nada é completado por palpite; sem a meta do protagonista, não há premissa e o que falta é dito.
+- **Teste:** `tests/integracao/premissas.test.js › texto livre interpretado dentro da cobertura`.
+
+### KB-E-01 · pipeline das bases
+
+- **`tools/pipeline-bases.mjs` (novo):** para as 5 bases de `lexico/`, faz cada etapa e grava o manifesto `docs/desenvolvimento/BASES_VERSOES.json`, sem data:
+  - **importar:** lê o arquivo;
+  - **validar:** confere o cabeçalho com nome e versão e as linhas de dados;
+  - **deduplicar:** mede as linhas idênticas e as chaves repetidas;
+  - **indexar:** conta as entradas e as chaves distintas;
+  - **versionar:** calcula o sha256.
+- **Reconstrução:** a ferramenta reconstrói as valências numa pasta temporária e confere que o hash bate com o do repositório.
+- **Teste:** `tests/integracao/bases.test.js › pipeline importar → validar → deduplicar → indexar → versionar`. Duas rodadas dão o mesmo hash de manifesto.
+
+### Comum
+
+- **Texto:** idêntico (hashes 7e9a7f316c27, 6e65cb8ef11e; piloto cdfc5529).
+- **Suíte:** 602 passaram, mais 2 falhas esperadas.
+
 ## Incremento 134 · 2026-12-24 · v5.34.0 · P09-B-02 (subordinação, coordenação, elipse e voz passiva) e P08-D-02 (narrador não confiável)
 
 ### P09-B-02
