@@ -41,7 +41,8 @@ describe('P04-D-02: crença, suspeita, hipótese, rumor e mentira distintos', ()
     M.executarAcao(N, 'suspeitar', { agente: 'C', paciente: 'A', fato: 'Ana mente' });
     N.emitir('rumor', { agente: 'C', paciente: 'B', fato: 'Ana mente', tipoCrenca: 'hipotese' });
     expect(N.crencaDe('B', 'o cofre tem ouro').tipo).toBe('mentira'); expect(N.crencaDe('C', 'Ana mente').tipo).toBe('suspeita'); expect(N.crencaDe('B', 'Ana mente').tipo).toBe('hipotese');
-    expect(new Set(M.TIPOS_CRENCA)).toEqual(new Set(['crenca', 'suspeita', 'hipotese', 'rumor', 'mentira']));
+    expect(M.TIPOS_CRENCA).toEqual(expect.arrayContaining(['crenca', 'suspeita', 'hipotese', 'rumor', 'mentira'])); /* MN-D02 acrescentou relato, previsão, negação e intenção */
+    expect(M.TIPOS_CRENCA).toEqual(expect.arrayContaining(['relato', 'previsao', 'negacao', 'intencao']));
     expect(JSON.stringify(N.estadoInterno.saber)).toBe(antes); // nenhuma delas virou saber
   });
 });

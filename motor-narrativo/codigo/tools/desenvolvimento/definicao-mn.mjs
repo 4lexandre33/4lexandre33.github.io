@@ -71,6 +71,13 @@ export const LEGADO = {
 
 // ── situação na v5.47, conferida em 2026-12-24 (reproduzido = executado agora; por leitura = lido no código atual)
 export const SITUACAO = {
+  B05: 'Feito na v5.49: impressão do lote no manifesto; reenvio idêntico não grava nada; revisão conferida dentro da transação; com dois processos largando juntos, um grava e o outro recebe CONFLITO.',
+  B04: 'Feito na v5.49: gerarLoteDuravel retoma do manifesto; teste mata o processo (SIGKILL) em cinco etapas e a retomada produz o mesmo texto e os mesmos eventos da geração contínua.',
+  M03: 'Feito na v5.49: gravarLoteDuravel grava arquivos externos versionados (fsync e hash) e, numa transação, capítulos, checkpoint, eventos e por último o manifesto; queda em qualquer etapa deixa o manifesto anterior inteiro.',
+  M02: 'Feito na v5.49: diário no SQLite (obras, ramos com herança até a divergência, eventos na ordem de confirmação, causas e projeções por ramo); referência órfã e ID duplicado recusados.',
+  D03: 'Feito na v5.49: origemDe dá agente, evento-causa ou regra para toda mudança material; recusas ficam em violacoes com o motivo; IDs de eventos iguais depois da retomada. Os vínculos causais tipados entre eventos ficam para MN-N01.',
+  D02: 'Feito na v5.49: relatar, supor, pretender, prever e negar entram no núcleo ao lado de mentir e rumor; estatutoEpistemico separa verdade do mundo, saber e registro próprio (tipo, fonte, confiança).',
+  D01: 'Feito na v5.49: AUTORIDADE_CAMPOS declara a fonte da verdade de cada campo; replay dos eventos "dono" reconstrói exatamente a posse do núcleo (piloto, Ilhas de Sal e genérico) e as auditorias de projeção não divergem.',
   A00: 'Feito nesta reconciliação: fontes em docs/desenvolvimento/fontes, conferência por `definicao-mn.mjs --verificar`.',
   A01: 'A referência auditada é a v5.46; a linha de base passa a ser a v5.47 (hashes de regressão jujutsu 7e9a7f316c27 e ilhas-de-sal 6e65cb8ef11e). O kit da auditoria não veio: recriar os ensaios a partir do prompt.',
   A02: 'Feito na v5.48: instalação limpa (npm ci do lockfile, testes, build, build do site e teste do site) registrada em docs/desenvolvimento/mn/INSTALACAO_LIMPA.json. Achado: puppeteer-core era usado pelo teste do site e não estava declarado; fixado em 26.1.0.',

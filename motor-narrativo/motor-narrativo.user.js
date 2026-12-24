@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.48.0
+// @version      5.49.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1019,7 +1019,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.48.0";
+  var VERSAO = "5.49.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -10801,7 +10801,7 @@ estudar de perto||peq fixo
   var CONTRATO11 = Object.freeze({ "responsabilidade": "v2.6 · 4.8: se o capítulo vai ficar curto, o diretor acrescenta uma cena com objetivo (desenvolvim; Fase 4: o aliado chega trazendo o que fez fora de cena, ou o dilema que a simulação criou para e; v4.74 · P07-A-03: o arco da pergunta da cena é decidido agora (a janela de memória pode tirar a tarefa da; v4.83 · P07-G-01: o motivo recorrente do tema, quando a cena comporta e já passou tempo desde o último (o; v4.86 · P07-F-02: no último capítulo, o que ficou em aberto é registrado e (no máximo dois fios) nomeado,; v4.85 · P07-F-01: o eco de uma preparação paga, com o que a memória guardou do plantio (experimento ecoPre", "modulo": "obra-capitulo-05", "funcoes": ["capitulo6"], "obra": ["AF", "AG", "ARC", "CAUSA_FISICA", "CRIT", "DEC", "DEC_CENA", "E", "EXP", "EXPR", "FAB", "FIGURANTES", "FIM_PREP", "FRIO", "G", "GC", "GERACAO_MOLDE", "INT_CENA", "JANELA", "JANELA_MEM", "LIM", "LING", "MEM", "MOT", "MT", "MW", "NARRADOR", "NI", "NUC", "OB", "OBS", "ORC", "P", "PAR", "PESOS_CRIT", "PMEM", "RASTRO", "RD", "REL", "RNGS", "SEGREDOS", "SG", "SIT", "SUBSISTEMAS", "THM", "VOC", "adaptacoes", "alvoPalavras", "capitulos", "chamadasDec", "cont", "desfechoFinal", "ecos", "emitir", "escolhasPelaCrenca", "escolher", "escolherD", "exposicaoDe", "exposicaoLugar", "hashSem", "local", "mudarRel", "nCap", "opcoes", "plano", "plantarPrep", "protegidos", "realizarEvento", "registro", "revelarMandante", "rnd", "rndPC", "saberes", "sincObjetivos", "sincronizarHora", "textoFioAberto", "textoLembranca", "ultimoPorPai", "usadas", "usoMolde", "usoMoldeVelho", "vistoCap"], "capitulo": ["CENA", "GD", "PAUTA", "RET", "abrirCena", "acao", "alvoCena", "alvoDaCena", "ausentes0", "c", "cenaEv", "cenaParalela", "cenas", "cenasExtras", "centralFeita", "checar", "contextoRetorico", "continuidadeDoDia", "contratoAtual", "ctx", "doerFerido", "ecoEmocional", "elipticos", "encher", "ensinar", "estadoNarr", "falar", "fecharContratoAtual", "fecharRoteiro", "feridoAoAbrir", "figurante", "frase", "frases", "g0", "garantirMisterio", "importanciaCena", "lembrar", "ligarUltima", "lugarPara", "marcar", "marcarSaturacao", "meta", "modoCena", "montarPauta", "mortosNoInicio", "narrarObjetivos", "necessidade", "noticiasCap", "outroDe", "palavras", "pc", "pensar", "pensarComCausa", "pistasAoAbrir", "pressaoFeita", "proxLuta", "reagir", "ref", "roteiroLog", "sabe", "saturada", "sentir", "sortearFuncao", "tentar", "texto", "titulo"] });
 
   // engine/src/obra-capitulo-06.js
-  var CONTRATO12 = Object.freeze({ "responsabilidade": "v4.85 · P07-F-01: preparação que deixou de estar aberta procura o plantio na memória e resolve a pendência; v2.6 · 4.7: as estatísticas guardam um resumo mínimo de cada frase ANTES do modo leve descartar os; v4.3/v4.4 · BUG-031: janela de memória — o que pertence a capítulos anteriores aos N últimos s", "modulo": "obra-capitulo-06", "funcoes": ["capitulo7", "capitulo8"], "obra": ["$VERSAO_CHECKPOINT", "AG", "ARC", "ARM", "COL", "DIM", "DIRETOR", "E", "EXP", "FAB", "FIM_PREP", "FRIO", "GC", "HASHES", "JANELA_MEM", "LI", "LIM", "MW", "NARR", "NI", "NUC", "OBS", "P", "PMEM", "PN", "RD", "SG", "arquivadosAte", "auditarFontes", "capitulos", "compactarAte", "diaAgora", "ecos", "gravarArm", "idDeEnt", "nCap", "opcoes", "pad", "plantarPrep", "resumoFrases"], "capitulo": ["c", "frases", "idxEvCap", "marcar", "pc"] });
+  var CONTRATO12 = Object.freeze({ "responsabilidade": "v4.85 · P07-F-01: preparação que deixou de estar aberta procura o plantio na memória e resolve a pendência; v2.6 · 4.7: as estatísticas guardam um resumo mínimo de cada frase ANTES do modo leve descartar os; v4.3/v4.4 · BUG-031: janela de memória — o que pertence a capítulos anteriores aos N últimos s", "modulo": "obra-capitulo-06", "funcoes": ["capitulo7", "capitulo8"], "obra": ["$VERSAO_CHECKPOINT", "$idxLote", "AG", "ARC", "ARM", "C0", "COL", "DIM", "DIRETOR", "E", "EXP", "FAB", "FIM_PREP", "FRIO", "GC", "HASHES", "JANELA_MEM", "LI", "LIM", "MW", "NARR", "NI", "NUC", "OBS", "P", "PMEM", "PN", "RD", "SG", "arquivadosAte", "auditarFontes", "capitulos", "compactarAte", "diaAgora", "ecos", "gravarArm", "idDeEnt", "nCap", "opcoes", "pad", "plantarPrep", "resumoFrases"], "capitulo": ["c", "frases", "idxEvCap", "marcar", "pc"] });
 
   // engine/src/obra-funcoes-01.js
   var CONTRATO13 = Object.freeze({ "responsabilidade": "instala as funções auditarFontes, compactarAte", "modulo": "obra-funcoes-01", "funcoes": ["instalarFuncoes1"], "obra": ["AF", "AG", "CRIT", "DLG", "DO_VIAJANTE", "E", "EXP", "FONTES", "FRIO", "GC", "HASHES", "MEM", "MEMP", "MW", "NI", "NUC", "OB", "OBS", "P", "RD", "REGISTRO_VIAJANTE", "arquivarPagina", "auditarFontes", "capitulos", "compactadosAte", "compactarAte", "gravarArm", "objLidos", "opcoes", "pad", "registro", "saberes"], "capitulo": [] });
@@ -11061,7 +11061,18 @@ estudar de perto||peq fixo
 
   // engine/src/armazenamento.js
   var MIGRACOES_SQLITE = Object.freeze([
-    { versao: 1, descricao: "registros por coleção e chave", sql: "CREATE TABLE IF NOT EXISTS registros (colecao TEXT NOT NULL, chave TEXT NOT NULL, valor TEXT NOT NULL, PRIMARY KEY (colecao, chave)) WITHOUT ROWID" }
+    { versao: 1, descricao: "registros por coleção e chave", sql: "CREATE TABLE IF NOT EXISTS registros (colecao TEXT NOT NULL, chave TEXT NOT NULL, valor TEXT NOT NULL, PRIMARY KEY (colecao, chave)) WITHOUT ROWID" },
+    // MN-M02: diário de eventos e projeções por obra, ramo, revisão e sequência. Um ramo filho herda do pai os eventos até a
+    // divergência. O efeito pertence ao ramo (chave estrangeira); a causa tem de ser um evento visível no ramo (próprio ou herdado até a
+    // divergência), conferido na mesma transação: referência órfã é recusada.
+    { versao: 2, descricao: "diário de eventos, ramos, vínculos causais e projeções", sql: `
+    CREATE TABLE IF NOT EXISTS obras (obra TEXT PRIMARY KEY, criada TEXT NOT NULL, dados TEXT NOT NULL DEFAULT '{}');
+    CREATE TABLE IF NOT EXISTS ramos (obra TEXT NOT NULL REFERENCES obras (obra), ramo TEXT NOT NULL, pai TEXT, divergencia INTEGER, revisao INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (obra, ramo), FOREIGN KEY (obra, pai) REFERENCES ramos (obra, ramo)) WITHOUT ROWID;
+    CREATE TABLE IF NOT EXISTS eventos (obra TEXT NOT NULL, ramo TEXT NOT NULL, seq INTEGER NOT NULL, id TEXT NOT NULL, revisao INTEGER NOT NULL, cap INTEGER, dados TEXT NOT NULL, PRIMARY KEY (obra, ramo, seq), UNIQUE (obra, ramo, id), FOREIGN KEY (obra, ramo) REFERENCES ramos (obra, ramo)) WITHOUT ROWID;
+    CREATE TABLE IF NOT EXISTS causas (obra TEXT NOT NULL, ramo TEXT NOT NULL, efeito TEXT NOT NULL, causa TEXT NOT NULL, tipo TEXT NOT NULL DEFAULT 'causa', PRIMARY KEY (obra, ramo, efeito, causa), FOREIGN KEY (obra, ramo, efeito) REFERENCES eventos (obra, ramo, id)) WITHOUT ROWID;
+    CREATE TABLE IF NOT EXISTS projecoes (obra TEXT NOT NULL, ramo TEXT NOT NULL, nome TEXT NOT NULL, chave TEXT NOT NULL, revisao INTEGER NOT NULL, valor TEXT NOT NULL, PRIMARY KEY (obra, ramo, nome, chave), FOREIGN KEY (obra, ramo) REFERENCES ramos (obra, ramo)) WITHOUT ROWID;
+    CREATE INDEX IF NOT EXISTS ix_eventos_cap ON eventos (obra, ramo, cap);
+    CREATE INDEX IF NOT EXISTS ix_causas_causa ON causas (obra, ramo, causa);` }
   ]);
 
   // engine/src/memoria-contratos.js
@@ -11584,6 +11595,29 @@ estudar de perto||peq fixo
 
   // engine/src/contagem.js
   var REGRA_CONTAGEM = Object.freeze({ corpo: "texto sem o título", palavra: "bloco separado por espaço com letra ou dígito", hifen: "não separa", numeral: "1 por bloco", travessaoSozinho: "não conta" });
+
+  // engine/src/lote-duravel.js
+  var ETAPAS_LOTE = Object.freeze(["arquivo-escrito", "arquivo-verificado", "inicio", "registros", "eventos", "manifesto"]);
+  var ETAPAS_LOTE_GERADO = Object.freeze(["inicio", "registros", "eventos", "manifesto", "confirmado"]);
+
+  // engine/src/autoridade.js
+  var AUTORIDADE_CAMPOS = Object.freeze({
+    posse: { autoridade: "nucleo", campo: "estadoInterno.posse", efeito: "dono", projecoes: ["mundo: inventário dos lugares", "agentes: fichas"], auditoria: "posse" },
+    local: { autoridade: "nucleo", campo: "estadoInterno.lugarDe", efeito: "esta_em", projecoes: ["mundo: lugar da instância"], auditoria: "local" },
+    fisico: { autoridade: "nucleo", campo: "estadoInterno.fisico", efeito: "estado", projecoes: ["agentes: corpo e ferimentos"], auditoria: "fisico" },
+    relacao: { autoridade: "nucleo", campo: "estadoInterno.rel", efeito: "relacao", projecoes: ["agentes: afeto e confiança"], auditoria: "relacao" },
+    saber: { autoridade: "nucleo", campo: "estadoInterno.saber", efeito: "sabe", projecoes: ["agentes: fichas (o que sabem)"], auditoria: "saber" },
+    coisas: { autoridade: "nucleo", campo: "estadoInterno.estado", efeito: "estado", projecoes: ["mundo: aceso, aberto e atributos"], auditoria: "coisas" },
+    energia: { autoridade: "nucleo", campo: "estadoInterno.estado", efeito: "tempo_corpo", projecoes: ["agentes: energia"], auditoria: "energia" },
+    objetivos: { autoridade: "agentes", campo: "estadoInterno.objetivos", efeito: "objetivo", projecoes: ["narrativa: arcos e fios"], auditoria: null },
+    organizacoes: { autoridade: "nucleo", campo: "estadoInterno.orgs", efeito: "org", projecoes: ["coletivos"], auditoria: null },
+    plano: { autoridade: "roteiro", campo: "capitulo.roteiro", efeito: null, projecoes: [], auditoria: null, nota: "o roteiro propõe o que tentar; o resultado só existe quando o núcleo confirma o evento" }
+  });
+  var EFEITOS_MATERIAIS = Object.freeze(["dono", "esta_em", "fisico", "estado", "contido", "proprietario", "devolve", "tempo_corpo"]);
+
+  // engine/src/epistemico.js
+  var CATEGORIAS_EPISTEMICAS = Object.freeze(["fato", "relato", "crenca", "hipotese", "intencao", "previsao", "negacao"]);
+  var OPERADOR_DA_CATEGORIA = Object.freeze({ fato: "saber", relato: "relatar", crenca: "rumor", hipotese: "supor", intencao: "pretender", previsao: "prever", negacao: "negar", mentira: "mentir" });
 
   // engine/src/index.js
   function registroPadrao() {

@@ -50,3 +50,44 @@ describe('MN-B03', () => {
     expect(b.observabilidade.ramificadoDe).toMatchObject({ ramo: 'principal', capitulo: 2, campos: ['semente'] });
   }, 240000);
 });
+
+describe('MN-B04', () => {
+  it('MN-B04 Interromper antes e depois de cada gravação deixa exatamente último estado completo', async () => {
+    const { mkdtempSync } = await import('node:fs'); const { tmpdir } = await import('node:os'); const { join } = await import('node:path'); const { spawnSync } = await import('node:child_process');
+    const op = { semente: 'mn-b04', capitulos: 6, palavras: 600 }; const evRef = []; const ref = M.escreverObra({ ...op, aoEventosDoCapitulo: (n, evs) => evRef.push(evs.length) }); // referência contínua com o mesmo gancho
+    expect(evRef).toHaveLength(6); const filho = (dir, queda) => spawnSync(process.execPath, ['--no-warnings', 'tools/mn/lote-filho.mjs', '--dir', dir, '--semente', op.semente, '--capitulos', '6', '--palavras', '600', '--tamanho', '2', ...(queda ? ['--queda', queda] : [])], { encoding: 'utf8' });
+    const conferir = async (dir, ate) => { const A = await M.armazenamentoSqlite(join(dir, 'obra.sqlite')); const m = await M.lerManifesto(A, 'o');
+      expect(m.capitulosAte).toBe(ate); expect(m.capitulos).toEqual(Array.from({ length: ate }, (_, i) => i + 1));
+      for (let n = 1; n <= 6; n++) { const c = await A.get('capitulos', `o@principal:${String(n).padStart(9, '0')}`); if (n <= ate) expect(M.hashTexto(c.texto), `cap ${n}`).toBe(ref.observabilidade.hashes[n - 1]); else expect(c, `cap ${n}`).toBeUndefined(); }
+      const evs = await A.diario.eventos('o', 'principal'); expect(evs.length).toBe(evRef.slice(0, ate).reduce((x, y) => x + y, 0)); expect(new Set(evs.map((e) => e.id)).size).toBe(evs.length); expect(evs.map((e) => e.pos)).toEqual(evs.map((_, i) => i + 1));
+      expect((await A.get('checkpoints', 'o@principal'))?.meta.capitulo ?? null).toBe(ate < 6 ? ate : 4); await A.fechar(); };
+    for (const etapa of M.ETAPAS_LOTE_GERADO) {
+      const dir = mkdtempSync(join(tmpdir(), 'mn-b04-')); const r1 = filho(dir, `2:${etapa}`);
+      expect(r1.signal, `${etapa}: ${r1.stderr}`).toBe('SIGKILL'); // o processo morreu de verdade nessa etapa
+      await conferir(dir, etapa === 'confirmado' ? 4 : 2); // antes do commit: o lote 1 inteiro; depois do commit: o lote 2 inteiro
+      const r2 = filho(dir); expect(r2.status, r2.stderr).toBe(0); await conferir(dir, 6); // retoma e termina com a mesma obra da geração contínua
+    }
+  }, 300000);
+});
+
+describe('MN-B05', () => {
+  it('MN-B05 Reenviar lote não duplica eventos e dois escritores não sobrescrevem a mesma revisão', async () => {
+    const { mkdtempSync, writeFileSync } = await import('node:fs'); const { tmpdir } = await import('node:os'); const { join } = await import('node:path'); const { spawn } = await import('node:child_process');
+    const dir = mkdtempSync(join(tmpdir(), 'mn-b05-')); const A = await M.armazenamentoSqlite(join(dir, 'o.sqlite')); await A.diario.criarObra('o');
+    const lote = (n, id) => ({ obra: 'o', capitulos: [{ numero: n, titulo: 'T', texto: 'cap ' + n }], eventos: [{ id, seq: n, instante: { cap: n } }] });
+    const m1 = await M.gravarLoteDuravel(A, dir, { ...lote(1, 'ev_a'), revisaoBase: 0 });
+    // reenvio do mesmo lote (a resposta se perdeu, o chamador manda de novo): nada é duplicado e a resposta é a mesma
+    const m1b = await M.gravarLoteDuravel(A, dir, { ...lote(1, 'ev_a'), revisaoBase: 0 }); expect(m1b).toEqual(m1);
+    expect((await A.diario.eventos('o', 'principal')).map((e) => e.id)).toEqual(['ev_a']);
+    // outro lote sobre a mesma revisão base, com conteúdo diferente: conflito, nada gravado
+    await expect(M.gravarLoteDuravel(A, dir, { ...lote(1, 'ev_x'), revisaoBase: 0 })).rejects.toMatchObject({ codigo: 'CONFLITO', esperada: 0, atual: 1 });
+    const m2 = await M.gravarLoteDuravel(A, dir, { ...lote(2, 'ev_b'), revisaoBase: 1 }); expect(m2.revisao).toBe(2); await A.fechar();
+    // dois processos escritores largam juntos sobre a revisão 2: exatamente um grava, o outro recebe CONFLITO
+    const largada = join(dir, 'largada'); const corre = (tag) => new Promise((ok) => { const p = spawn(process.execPath, ['--no-warnings', 'tools/mn/escritor-filho.mjs', '--dir', dir, '--tag', tag, '--base', '2', '--largada', largada]); let out = ''; p.stdout.on('data', (d) => (out += d)); p.on('close', () => ok(JSON.parse(out.trim()))); });
+    const ps = [corre('p1'), corre('p2')]; await new Promise((r) => setTimeout(r, 300)); writeFileSync(largada, 'já');
+    const rs = await Promise.all(ps); expect(rs.filter((r) => r.ok).map((r) => r.revisao)).toEqual([3]); expect(rs.filter((r) => !r.ok).map((r) => r.codigo)).toEqual(['CONFLITO']);
+    const B = await M.armazenamentoSqlite(join(dir, 'o.sqlite')); const m = await M.lerManifesto(B, 'o'); expect(m.revisao).toBe(3);
+    const evs = (await B.diario.eventos('o', 'principal')).map((e) => e.id); expect(evs.slice(0, 2)).toEqual(['ev_a', 'ev_b']); expect(evs).toHaveLength(3); // um só vencedor no diário
+    const vencedor = rs.findIndex((r) => r.ok) === 0 ? 'p1' : 'p2'; expect((await B.get('capitulos', 'o@principal:000000003')).texto).toBe('escrito por ' + vencedor); await B.fechar();
+  }, 60000);
+});

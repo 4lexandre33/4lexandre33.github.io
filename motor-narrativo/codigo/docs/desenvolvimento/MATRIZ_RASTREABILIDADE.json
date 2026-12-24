@@ -5085,8 +5085,8 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5107,6 +5107,16 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-b.test.js › MN-B03 Troca de semente, alvo ou pacote exige nova ramificação ou recusa legível",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-b.test.js › MN-B04 Interromper antes e depois de cada gravação deixa exatamente último estado completo",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-b.test.js › MN-B05 Reenviar lote não duplica eventos e dois escritores não sobrescrevem a mesma revisão",
     "data": "2026-12-24"
    }
   ]
@@ -5152,9 +5162,9 @@
    "MN-D10"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5163,7 +5173,23 @@
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-d.test.js › MN-D01 Uma mudança de dono tem um evento e todas as projeções concordam",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-d.test.js › MN-D02 Mentira muda crença de quem acredita, sem alterar verdade do mundo",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-d.test.js › MN-D03 Toda mudança material tem origem consultável e efeitos de falha explícitos",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-E",
@@ -5394,8 +5420,8 @@
   ],
   "estados": [
    "concluida",
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5407,6 +5433,16 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-m.test.js › MN-M01 Criar, reabrir e migrar base temporária sem rede ou servidor e documentar suporte mínimo",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-m.test.js › MN-M02 Dois ramos com IDs locais iguais permanecem isolados, referência órfã recusada",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-m.test.js › MN-M03 Falha em cada etapa deixa manifesto antigo ou novo completo, nunca combinação parcial",
     "data": "2026-12-24"
    }
   ]
@@ -5563,8 +5599,8 @@
   "estados": [
    "concluida",
    "concluida",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida"
   ],
   "evidencias": [
    {
@@ -5575,6 +5611,16 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-b.test.js › MN-B02 Falha no put impede avanço do manifesto e identifica coleção e chave",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-b.test.js › MN-B04 Interromper antes e depois de cada gravação deixa exatamente último estado completo",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-m.test.js › MN-M03 Falha em cada etapa deixa manifesto antigo ou novo completo, nunca combinação parcial",
     "data": "2026-12-24"
    }
   ]
@@ -5588,11 +5634,17 @@
    "MN-N05"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-b.test.js › MN-B05 Reenviar lote não duplica eventos e dois escritores não sobrescrevem a mesma revisão",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-CR-03",
@@ -5634,10 +5686,16 @@
    "MN-E04"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-m.test.js › MN-M02 Dois ramos com IDs locais iguais permanecem isolados, referência órfã recusada",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-CR-06",

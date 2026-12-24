@@ -25,6 +25,12 @@ export const ACOES = {
   // v4.22 · P04-D-02/03: rumor (crença que chega de boca em boca, perdendo confiança) e evidência contrária (revisa a crença)
   iniciar_cena: { pre: [], efe: [] }, // v4.25 · BUG-036: a cena planejada, antes da primeira frase
   rumor: { observavel: 'oculto', pre: [], efe: [{ tipo: 'cre', sujeito: '$paciente', objeto: '$fato' }] },
+  // MN-D02: relato de terceiro, previsão, negação e intenção também são registros do ouvinte ou do agente (provCre), nunca verdade
+  relatar: { observavel: 'visivel', pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [{ tipo: 'cre', sujeito: '$paciente', objeto: '$fato' }] },
+  prever: { observavel: 'oculto', pre: [], efe: [{ tipo: 'cre', sujeito: '$agente', objeto: '$fato' }] },
+  supor: { observavel: 'oculto', pre: [], efe: [{ tipo: 'cre', sujeito: '$agente', objeto: '$fato' }] },
+  negar: { observavel: 'visivel', pre: [], efe: [{ tipo: 'cre', sujeito: '$paciente', objeto: '$fato' }] },
+  pretender: { observavel: 'oculto', pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [{ tipo: 'cre', sujeito: '$agente', objeto: '$fato' }] },
   evidencia_contraria: { observavel: 'oculto', pre: [], efe: [{ tipo: 'revisa', sujeito: '$paciente', objeto: '$fato', valor: '$peso' }] },
   desmentir: { pre: [], efe: [{ tipo: 'refuta', sujeito: '$paciente', objeto: '$falso' }, { tipo: 'sabe', sujeito: '$paciente', objeto: '$fato' }] },
   mudar_relacao: { pre: [], efe: [{ tipo: 'relacao', sujeito: '$agente', objeto: '$paciente', valor: '$delta' }] },
@@ -78,11 +84,11 @@ export function proveniencia(E, s, o, ev, forcado = null) {
   (E.prov ||= {})[s + '|' + o] = { fonte, evidencia: pp.evidencia ?? ev.id ?? null, confianca, data: ev.instante?.cap ?? null, metodo };
 }
 
-export const TIPOS_CRENCA = ['crenca', 'suspeita', 'hipotese', 'rumor', 'mentira'];
+export const TIPOS_CRENCA = ['crenca', 'suspeita', 'hipotese', 'rumor', 'mentira', 'relato', 'previsao', 'negacao', 'intencao'];
 
 export function registrarCrenca(E, s, o, ev) {
-  const pp = ev.papeis || {}; const P = (E.provCre ||= {}); const tipo = pp.tipoCrenca || (ev.tipo === 'mentir' ? 'mentira' : ev.tipo === 'suspeitar' ? 'suspeita' : ev.tipo === 'rumor' ? 'rumor' : ['deduzir', 'supor', 'hipotese'].includes(ev.tipo) ? 'hipotese' : 'crenca');
-  let confianca = { crenca: 0.8, suspeita: 0.4, hipotese: 0.5, rumor: 0.5, mentira: 0.6 }[tipo];
+  const pp = ev.papeis || {}; const P = (E.provCre ||= {}); const tipo = pp.tipoCrenca || (ev.tipo === 'mentir' ? 'mentira' : ev.tipo === 'suspeitar' ? 'suspeita' : ev.tipo === 'rumor' ? 'rumor' : ev.tipo === 'relatar' ? 'relato' : ev.tipo === 'prever' ? 'previsao' : ev.tipo === 'negar' ? 'negacao' : ev.tipo === 'pretender' ? 'intencao' : ['deduzir', 'supor', 'hipotese'].includes(ev.tipo) ? 'hipotese' : 'crenca');
+  let confianca = { crenca: 0.8, suspeita: 0.4, hipotese: 0.5, rumor: 0.5, mentira: 0.6, relato: 0.6, previsao: 0.5, negacao: 0.6, intencao: 1 }[tipo];
   if (tipo === 'rumor') { const a = pp.agente; const base = a == null ? 0.6 : P[a + '|' + o]?.confianca ?? (E.saber[o]?.includes(a) ? E.prov?.[a + '|' + o]?.confianca ?? 0.85 : 0.6); confianca = +(base * 0.7).toFixed(4); } // cada boca a mais tira 30%
   if (pp.confianca != null) confianca = Number(pp.confianca);
   const velho = P[s + '|' + o]; if (velho && velho.estado !== 'abandonada' && velho.confianca >= confianca) return;

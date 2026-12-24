@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-24 · v5.49.0 · Programa MN, 19 de 149: matar o processo não perde nada
+
+O motor agora grava cada lote de capítulos de um jeito que sobrevive a uma queda. Testamos matando o processo à força em cinco momentos diferentes da gravação: em todos, ao reabrir, a obra estava exatamente no último ponto completo, e ao continuar saiu a mesma história, palavra por palavra, que sairia sem a queda. Dois programas tentando gravar ao mesmo tempo não se atropelam: um grava, o outro é avisado. Também ficou registrado quem é dono de cada informação (posse, lugar, corpo, relações) e que mentira, boato, hipótese, intenção, previsão e negação são coisas que alguém acredita, nunca a verdade do mundo.
+
 ## 2026-12-24 · v5.48.0 · Programa MN, 12 de 149: nada se perde em silêncio
 
 Refizemos os seis ensaios da auditoria e todos deram exatamente os mesmos números, o que confirma o ponto de partida. Depois fechamos as falhas que podiam perder texto: o motor agora se recusa a tirar capítulos da memória sem ter onde guardá-los, avisa quando uma gravação falha (dizendo qual), e não deixa retomar uma obra com outra semente ou outro tamanho de capítulo sem declarar que é um ramo novo. Ganhou também armazenamento em SQLite, uma linha de comando que funciona sem internet, uma regra única para contar palavras e uma medição de memória e tempo.

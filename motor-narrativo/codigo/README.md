@@ -690,6 +690,13 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.49.0 · Programa MN: lotes que sobrevivem à queda
+
+- `gerarLoteDuravel(opcoes, { A, dir, obra, tamanho, gerarObra })`: texto, eventos, checkpoint e manifesto numa transação do SQLite; retoma do último lote confirmado.
+- Diário de eventos por obra e ramo (`armazenamentoSqlite(...).diario`), com herança até a divergência e recusa de referência órfã.
+- Concorrência: revisão esperada conferida dentro da transação; reenvio idêntico não duplica.
+- `AUTORIDADE_CAMPOS`, `conferirPosse`, `origemDe`, `estatutoEpistemico`; operadores `relatar`, `supor`, `pretender`, `prever` e `negar` no núcleo.
+
 ## v5.48.0 · Programa MN: linha de base e nada perdido em silêncio
 
 - Paginar a RAM sem destino é recusado (`arquivar`, `armazenamento` ou `efemero: true`); falha de gravação rejeita `persistir()` e o lote, com coleção e chave.

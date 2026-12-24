@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-24T17:40:38.713Z",
+ "gerado": "2026-12-24T18:24:12.313Z",
  "estados": [
   "pendente",
   "pronta",
@@ -22217,9 +22217,15 @@
    "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e migrar ou recusar o salvo antigo com mensagem clara",
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.49: gerarLoteDuravel retoma do manifesto; teste mata o processo (SIGKILL) em cinco etapas e a retomada produz o mesmo texto e os mesmos eventos da geração contínua.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-b.test.js › MN-B04 Interromper antes e depois de cada gravação deixa exatamente último estado completo",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [
     "Retomada preserva estado e sorteios"
    ],
@@ -22268,9 +22274,15 @@
    "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e migrar ou recusar o salvo antigo com mensagem clara",
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.49: impressão do lote no manifesto; reenvio idêntico não grava nada; revisão conferida dentro da transação; com dois processos largando juntos, um grava e o outro recebe CONFLITO.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-b.test.js › MN-B05 Reenviar lote não duplica eventos e dois escritores não sobrescrevem a mesma revisão",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-B",
@@ -22949,9 +22961,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.49: AUTORIDADE_CAMPOS declara a fonte da verdade de cada campo; replay dos eventos \"dono\" reconstrói exatamente a posse do núcleo (piloto, Ilhas de Sal e genérico) e as auditorias de projeção não divergem.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-d.test.js › MN-D01 Uma mudança de dono tem um evento e todas as projeções concordam",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-D"
@@ -22998,9 +23016,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.49: relatar, supor, pretender, prever e negar entram no núcleo ao lado de mentir e rumor; estatutoEpistemico separa verdade do mundo, saber e registro próprio (tipo, fonte, confiança).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-d.test.js › MN-D02 Mentira muda crença de quem acredita, sem alterar verdade do mundo",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [
     "Crenças falsas não alteram a verdade",
     "Personagens não usam conhecimento não adquirido"
@@ -23050,9 +23074,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.49: origemDe dá agente, evento-causa ou regra para toda mudança material; recusas ficam em violacoes com o motivo; IDs de eventos iguais depois da retomada. Os vínculos causais tipados entre eventos ficam para MN-N01.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-d.test.js › MN-D03 Toda mudança material tem origem consultável e efeitos de falha explícitos",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-D"
@@ -26305,9 +26335,15 @@
    "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e migrar ou recusar o salvo antigo com mensagem clara",
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.49: diário no SQLite (obras, ramos com herança até a divergência, eventos na ordem de confirmação, causas e projeções por ramo); referência órfã e ID duplicado recusados.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-m.test.js › MN-M02 Dois ramos com IDs locais iguais permanecem isolados, referência órfã recusada",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [
     "Histórico reconstrói o estado autoritativo"
    ],
@@ -26357,9 +26393,15 @@
    "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e migrar ou recusar o salvo antigo com mensagem clara",
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.49: gravarLoteDuravel grava arquivos externos versionados (fsync e hash) e, numa transação, capítulos, checkpoint, eventos e por último o manifesto; queda em qualquer etapa deixa o manifesto anterior inteiro.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-m.test.js › MN-M03 Falha em cada etapa deixa manifesto antigo ou novo completo, nunca combinação parcial",
+     "data": "2026-12-24"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-M",

@@ -865,3 +865,6 @@ export { SUBSISTEMAS, SUBSISTEMAS_JANELA, ablar } from './ablacao.js'; // P17-A-
 export { ESQUEMAS, TIPOS_FORMAIS, validarTipo } from './tipos.js'; // P15-A-02
 export { MODALIDADES as MODALIDADES_FATO, NIVEIS_PLANO, DOMINIOS, validarDominio, eventoDoNucleo, cenasDoCapitulo, capituloDoMotor } from './contratos-mn.js'; // MN-A05
 export { REGRA_CONTAGEM, corpoDoCapitulo, contarPalavrasCorpo } from './contagem.js'; // MN-H11
+export { ETAPAS_LOTE, ETAPAS_LOTE_GERADO, gravarLoteDuravel, gerarLoteDuravel, lerManifesto, arquivosOrfaos } from './lote-duravel.js'; // MN-M03, MN-B04
+export { AUTORIDADE_CAMPOS, conferirPosse, conferirAutoridade, EFEITOS_MATERIAIS, origemDe } from './autoridade.js'; // MN-D01, MN-D03
+export { CATEGORIAS_EPISTEMICAS, OPERADOR_DA_CATEGORIA, estatutoEpistemico } from './epistemico.js'; // MN-D02

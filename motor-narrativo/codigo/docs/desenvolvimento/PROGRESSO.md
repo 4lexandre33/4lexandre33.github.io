@@ -2,6 +2,26 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 150 · 2026-12-24 · v5.49.0 · programa MN: 19/149 e o primeiro requisito (nenhuma perda silenciosa)
+
+### Tarefas concluídas nesta rodada
+
+- **MN-D01** autoridade de cada campo (`engine/src/autoridade.js`): replay dos eventos "dono" reconstrói exatamente a posse do núcleo; auditorias de projeção (posse, local, físico, relação, saber) sem divergência; adulterar a posse sem evento é apanhado.
+- **MN-M02** diário no SQLite (migração 2): obras, ramos com herança até a divergência, eventos na ordem de confirmação (posição própria; a seq do núcleo é a de criação do candidato e não serve de ordem), causas e projeções por ramo. Referência órfã e ID duplicado recusados.
+- **MN-M03** lote durável (`engine/src/lote-duravel.js`): arquivos externos versionados com fsync e hash; capítulos, checkpoint, eventos e manifesto numa transação. Queda em cada uma das seis etapas deixa o manifesto anterior inteiro; a versão nova do arquivo fica listada como órfã, sem ser apagada.
+- **MN-B04** `gerarLoteDuravel`: o teste mata o processo com SIGKILL em cinco etapas (antes e depois do commit); a retomada produz o mesmo texto e exatamente os mesmos eventos da geração contínua. Gancho novo `aoEventosDoCapitulo` (eventos confirmados desde o capítulo anterior, inclusive os da preparação).
+- **MN-B05** impressão do lote no manifesto e revisão conferida dentro da transação: reenvio idêntico não duplica; com dois processos largando juntos, um grava e o outro recebe CONFLITO (estável em 4 rodadas).
+- **MN-D02** relatar, supor, pretender, prever e negar no núcleo; `estatutoEpistemico` separa verdade do mundo, saber e registro próprio.
+- **MN-D03** `origemDe` (agente, evento-causa ou regra) para toda mudança material; IDs iguais depois da retomada.
+
+### Requisitos
+
+REQ-MN-CR-01 (nenhuma perda silenciosa) satisfeito: B01, B02, B04 e M03 concluídas.
+
+### Erros meus nesta rodada
+
+Pela segunda vez, um comentário `//` no meio de uma linha engoliu código (a gravação dos registros no lote). Os testes pegaram na hora. Conferi todas as linhas do motor com comentário MN: nenhuma outra tem código depois do comentário.
+
 ## Incremento 149 · 2026-12-24 · v5.48.0 · programa MN: 12/149 (linha de base, perda de dados, retomada, SQLite, contagem, recursos)
 
 ### Tarefas concluídas (11 nesta rodada, além de MN-A00)

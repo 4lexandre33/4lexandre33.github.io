@@ -4,13 +4,13 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 12 / 149 concluídas (141 do prompt, 8 acrescentadas) |
-| Requisitos | 0 / 28 satisfeitos |
+| Tarefas | 19 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Requisitos | 1 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-A04, MN-A06, MN-C01, MN-D01, MN-J01, MN-L02, MN-R01, MN-L07 |
-| Caminho crítico (29) | MN-D01 → MN-M02 → MN-M03 → MN-B04 → MN-B06 → MN-B07 → MN-M05 → MN-D08 → MN-F01 → MN-F02 → MN-F03 → MN-G02 → MN-Q04 → MN-G03 → MN-H06 → MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
+| Prontas agora | MN-A04, MN-A06, MN-B06, MN-C01, MN-D04, MN-D05, MN-E01, MN-J01, MN-L02, MN-M04, MN-N01, MN-R01, MN-L07 |
+| Caminho crítico (25) | MN-D04 → MN-D06 → MN-D07 → MN-D08 → MN-F01 → MN-F02 → MN-F03 → MN-G02 → MN-Q04 → MN-G03 → MN-H06 → MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
 
@@ -72,7 +72,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 | REQ-MN-Q | Prosa, linguagem e interesse mensurável (P1) | Q01, Q02, Q03, Q04, Q05, Q06, Q07, Q08 | não |
 | REQ-MN-R | Escala extrema e entrega verificável (P1) | R01, R02, R03, R04, R05, R06 | não |
 | REQ-MN-S | Experimentos de baixo custo e encerramento (P2) | S01, S02, S03 | não |
-| REQ-MN-CR-01 | Nenhuma perda silenciosa | B01, B02, B04, M03 | não |
+| REQ-MN-CR-01 | Nenhuma perda silenciosa | B01, B02, B04, M03 | sim |
 | REQ-MN-CR-02 | Nenhuma duplicação de efeito | B05, D06, N05 | não |
 | REQ-MN-CR-03 | Restauração em processo limpo | B08, L05 | não |
 | REQ-MN-CR-04 | Estado e texto esperados pela versão | A01, D08 | não |
@@ -155,7 +155,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## B · Persistência recuperável (P0)
 
-Áreas: lotes.js, obra.js, frio.js, serializacao.js, armazenamento.js, memoria.js. 3 de 10 concluídas.
+Áreas: lotes.js, obra.js, frio.js, serializacao.js, armazenamento.js, memoria.js. 5 de 10 concluídas.
 
 ### [x] MN-B01 · Proibir descarte sem destino ou exigir modo efêmero explícito
 
@@ -187,21 +187,25 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Corrigido na v5.48: o checkpoint leva o manifesto (obra, ramo, semente, alvo, universo, versão do pacote, pacote, viajante, motor); retomar com outro valor é recusado com o campo, o antigo e o pedido, a menos que se declare opcoes.ramo novo.
 - **Evidências:** `tests/mn/fase-b.test.js › MN-B03 Troca de semente, alvo ou pacote exige nova ramificação ou recusa legível`
 
-### [ ] MN-B04 · Gravar texto, eventos, índices, RNG e checkpoint por geração com ponteiro final
+### [x] MN-B04 · Gravar texto, eventos, índices, RNG e checkpoint por geração com ponteiro final
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 6
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 6
 - **Depende de:** B01, B03, M03
 - **Aceite:** Interromper antes e depois de cada gravação deixa exatamente último estado completo
 - **Teste previsto:** `tests/mn/fase-b.test.js › MN-B04 Interromper antes e depois de cada gravação deixa exatamente último estado completo`
 - **Base no legado:** P02-D, P01-BUG-013
+- **Situação na v5.47:** Feito na v5.49: gerarLoteDuravel retoma do manifesto; teste mata o processo (SIGKILL) em cinco etapas e a retomada produz o mesmo texto e os mesmos eventos da geração contínua.
+- **Evidências:** `tests/mn/fase-b.test.js › MN-B04 Interromper antes e depois de cada gravação deixa exatamente último estado completo`
 
-### [ ] MN-B05 · Garantir idempotência e exclusão de escritas concorrentes
+### [x] MN-B05 · Garantir idempotência e exclusão de escritas concorrentes
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 7
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 7
 - **Depende de:** B04
 - **Aceite:** Reenviar lote não duplica eventos e dois escritores não sobrescrevem a mesma revisão
 - **Teste previsto:** `tests/mn/fase-b.test.js › MN-B05 Reenviar lote não duplica eventos e dois escritores não sobrescrevem a mesma revisão`
 - **Base no legado:** P16-D
+- **Situação na v5.47:** Feito na v5.49: impressão do lote no manifesto; reenvio idêntico não grava nada; revisão conferida dentro da transação; com dois processos largando juntos, um grava e o outro recebe CONFLITO.
+- **Evidências:** `tests/mn/fase-b.test.js › MN-B05 Reenviar lote não duplica eventos e dois escritores não sobrescrevem a mesma revisão`
 
 ### [ ] MN-B06 · Limitar fila de escritas, capítulos quentes e registros em memória
 
@@ -316,31 +320,37 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## D · Estado e causalidade (P0)
 
-Áreas: nucleo.js, mundo.js, acoes.js, causal.js, confirmacao.js, enredo-generico.js. 0 de 10 concluídas.
+Áreas: nucleo.js, mundo.js, acoes.js, causal.js, confirmacao.js, enredo-generico.js. 3 de 10 concluídas.
 
-### [ ] MN-D01 · Definir autoridade de cada campo entre núcleo, mundo, agentes e roteiro
+### [x] MN-D01 · Definir autoridade de cada campo entre núcleo, mundo, agentes e roteiro
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 3
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 3
 - **Depende de:** A05
 - **Aceite:** Uma mudança de dono tem um evento e todas as projeções concordam
 - **Teste previsto:** `tests/mn/fase-d.test.js › MN-D01 Uma mudança de dono tem um evento e todas as projeções concordam`
 - **Base no legado:** P03-C, P01-BUG-032
+- **Situação na v5.47:** Feito na v5.49: AUTORIDADE_CAMPOS declara a fonte da verdade de cada campo; replay dos eventos "dono" reconstrói exatamente a posse do núcleo (piloto, Ilhas de Sal e genérico) e as auditorias de projeção não divergem.
+- **Evidências:** `tests/mn/fase-d.test.js › MN-D01 Uma mudança de dono tem um evento e todas as projeções concordam`
 
-### [ ] MN-D02 · Separar fato, relato, crença, hipótese, intenção, previsão e negação
+### [x] MN-D02 · Separar fato, relato, crença, hipótese, intenção, previsão e negação
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 4
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 4
 - **Depende de:** D01
 - **Aceite:** Mentira muda crença de quem acredita, sem alterar verdade do mundo
 - **Teste previsto:** `tests/mn/fase-d.test.js › MN-D02 Mentira muda crença de quem acredita, sem alterar verdade do mundo`
 - **Base no legado:** P01-F, P04-D
+- **Situação na v5.47:** Feito na v5.49: relatar, supor, pretender, prever e negar entram no núcleo ao lado de mentir e rumor; estatutoEpistemico separa verdade do mundo, saber e registro próprio (tipo, fonte, confiança).
+- **Evidências:** `tests/mn/fase-d.test.js › MN-D02 Mentira muda crença de quem acredita, sem alterar verdade do mundo`
 
-### [ ] MN-D03 · Registrar pré-condições, resultado, efeitos e causas com IDs estáveis
+### [x] MN-D03 · Registrar pré-condições, resultado, efeitos e causas com IDs estáveis
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 5
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 5
 - **Depende de:** D02
 - **Aceite:** Toda mudança material tem origem consultável e efeitos de falha explícitos
 - **Teste previsto:** `tests/mn/fase-d.test.js › MN-D03 Toda mudança material tem origem consultável e efeitos de falha explícitos`
 - **Base no legado:** P03-B, P06-C
+- **Situação na v5.47:** Feito na v5.49: origemDe dá agente, evento-causa ou regra para toda mudança material; recusas ficam em violacoes com o motivo; IDs de eventos iguais depois da retomada. Os vínculos causais tipados entre eventos ficam para MN-N01.
+- **Evidências:** `tests/mn/fase-d.test.js › MN-D03 Toda mudança material tem origem consultável e efeitos de falha explícitos`
 
 ### [ ] MN-D04 · Validar relógios, idades, simultaneidade, viagem, lesão e recuperação
 
@@ -948,7 +958,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## M · Banco local e memória de grande escala (P0)
 
-Áreas: armazenamento.js, frio.js, serializacao.js, lotes.js, memoria.js, adaptador SQLite novo. 1 de 9 concluídas.
+Áreas: armazenamento.js, frio.js, serializacao.js, lotes.js, memoria.js, adaptador SQLite novo. 3 de 9 concluídas.
 
 ### [x] MN-M01 · Escolher driver SQLite compatível com Node alvo, implementar interface e migrations
 
@@ -960,21 +970,25 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.48: armazenamentoSqlite com node:sqlite (Node ≥ 22.5), migrações numeradas, WAL com synchronous=FULL e lote em BEGIN IMMEDIATE. Ver docs/desenvolvimento/mn/SQLITE.md.
 - **Evidências:** `tests/mn/fase-m.test.js › MN-M01 Criar, reabrir e migrar base temporária sem rede ou servidor e documentar suporte mínimo`
 
-### [ ] MN-M02 · Persistir diário e projeções com chaves por obra, ramo, revisão e sequência
+### [x] MN-M02 · Persistir diário e projeções com chaves por obra, ramo, revisão e sequência
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 4
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 4
 - **Depende de:** M01, D01
 - **Aceite:** Dois ramos com IDs locais iguais permanecem isolados, referência órfã recusada
 - **Teste previsto:** `tests/mn/fase-m.test.js › MN-M02 Dois ramos com IDs locais iguais permanecem isolados, referência órfã recusada`
 - **Base no legado:** P02-B, P01-E
+- **Situação na v5.47:** Feito na v5.49: diário no SQLite (obras, ramos com herança até a divergência, eventos na ordem de confirmação, causas e projeções por ramo); referência órfã e ID duplicado recusados.
+- **Evidências:** `tests/mn/fase-m.test.js › MN-M02 Dois ramos com IDs locais iguais permanecem isolados, referência órfã recusada`
 
-### [ ] MN-M03 · Transacionar lote no SQLite incluindo versão dos arquivos externos
+### [x] MN-M03 · Transacionar lote no SQLite incluindo versão dos arquivos externos
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 5
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 5
 - **Depende de:** M02, B03
 - **Aceite:** Falha em cada etapa deixa manifesto antigo ou novo completo, nunca combinação parcial
 - **Teste previsto:** `tests/mn/fase-m.test.js › MN-M03 Falha em cada etapa deixa manifesto antigo ou novo completo, nunca combinação parcial`
 - **Base no legado:** P02-B
+- **Situação na v5.47:** Feito na v5.49: gravarLoteDuravel grava arquivos externos versionados (fsync e hash) e, numa transação, capítulos, checkpoint, eventos e por último o manifesto; queda em qualquer etapa deixa o manifesto anterior inteiro.
+- **Evidências:** `tests/mn/fase-m.test.js › MN-M03 Falha em cada etapa deixa manifesto antigo ou novo completo, nunca combinação parcial`
 
 ### [ ] MN-M04 · Indexar tempo, posse, participantes, causas, agenda, testemunhas e texto
 

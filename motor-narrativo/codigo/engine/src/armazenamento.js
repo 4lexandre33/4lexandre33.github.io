@@ -105,6 +105,17 @@ export function criarCacheLRU(base, max = 64) {
  */
 export const MIGRACOES_SQLITE = Object.freeze([
   { versao: 1, descricao: 'registros por coleção e chave', sql: 'CREATE TABLE IF NOT EXISTS registros (colecao TEXT NOT NULL, chave TEXT NOT NULL, valor TEXT NOT NULL, PRIMARY KEY (colecao, chave)) WITHOUT ROWID' },
+  // MN-M02: diário de eventos e projeções por obra, ramo, revisão e sequência. Um ramo filho herda do pai os eventos até a
+  // divergência. O efeito pertence ao ramo (chave estrangeira); a causa tem de ser um evento visível no ramo (próprio ou herdado até a
+  // divergência), conferido na mesma transação: referência órfã é recusada.
+  { versao: 2, descricao: 'diário de eventos, ramos, vínculos causais e projeções', sql: `
+    CREATE TABLE IF NOT EXISTS obras (obra TEXT PRIMARY KEY, criada TEXT NOT NULL, dados TEXT NOT NULL DEFAULT '{}');
+    CREATE TABLE IF NOT EXISTS ramos (obra TEXT NOT NULL REFERENCES obras (obra), ramo TEXT NOT NULL, pai TEXT, divergencia INTEGER, revisao INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (obra, ramo), FOREIGN KEY (obra, pai) REFERENCES ramos (obra, ramo)) WITHOUT ROWID;
+    CREATE TABLE IF NOT EXISTS eventos (obra TEXT NOT NULL, ramo TEXT NOT NULL, seq INTEGER NOT NULL, id TEXT NOT NULL, revisao INTEGER NOT NULL, cap INTEGER, dados TEXT NOT NULL, PRIMARY KEY (obra, ramo, seq), UNIQUE (obra, ramo, id), FOREIGN KEY (obra, ramo) REFERENCES ramos (obra, ramo)) WITHOUT ROWID;
+    CREATE TABLE IF NOT EXISTS causas (obra TEXT NOT NULL, ramo TEXT NOT NULL, efeito TEXT NOT NULL, causa TEXT NOT NULL, tipo TEXT NOT NULL DEFAULT 'causa', PRIMARY KEY (obra, ramo, efeito, causa), FOREIGN KEY (obra, ramo, efeito) REFERENCES eventos (obra, ramo, id)) WITHOUT ROWID;
+    CREATE TABLE IF NOT EXISTS projecoes (obra TEXT NOT NULL, ramo TEXT NOT NULL, nome TEXT NOT NULL, chave TEXT NOT NULL, revisao INTEGER NOT NULL, valor TEXT NOT NULL, PRIMARY KEY (obra, ramo, nome, chave), FOREIGN KEY (obra, ramo) REFERENCES ramos (obra, ramo)) WITHOUT ROWID;
+    CREATE INDEX IF NOT EXISTS ix_eventos_cap ON eventos (obra, ramo, cap);
+    CREATE INDEX IF NOT EXISTS ix_causas_causa ON causas (obra, ramo, causa);` },
 ]);
 export async function armazenamentoSqlite(caminho, { migracoes = MIGRACOES_SQLITE, tempoEsperaMs = 5000 } = {}) {
   let mod; try { mod = await import(['node', 'sqlite'].join(':')); } catch { throw new Error(`armazenamento SQLite exige Node ≥ 22.5 (módulo node:sqlite); este é ${globalThis.process?.version || 'outro ambiente'}`); }
@@ -117,7 +128,7 @@ export async function armazenamentoSqlite(caminho, { migracoes = MIGRACOES_SQLIT
   const sGet = db.prepare('SELECT valor FROM registros WHERE colecao = ? AND chave = ?'); const sPut = db.prepare('INSERT INTO registros (colecao, chave, valor) VALUES (?, ?, ?) ON CONFLICT (colecao, chave) DO UPDATE SET valor = excluded.valor');
   const sDel = db.prepare('DELETE FROM registros WHERE colecao = ? AND chave = ?'); const sList = db.prepare('SELECT chave FROM registros WHERE colecao = ? ORDER BY chave');
   let escritas = 0, leituras = 0, aberto = true; const vivo = () => { if (!aberto) throw new Error('armazenamento SQLite fechado'); };
-  return {
+  const A = {
     tipo: 'sqlite', caminho, migracoesAplicadas: aplicadas, versaoEsquema: () => db.prepare('SELECT MAX(versao) AS v FROM _migracoes').get().v,
     async get(c, k) { vivo(); validarNome(c, 'coleção'); leituras++; const r = sGet.get(c, String(k)); return r ? JSON.parse(r.valor) : undefined; },
     async put(c, k, v) { vivo(); validarNome(c, 'coleção'); escritas++; sPut.run(c, String(k), JSON.stringify(v)); },
@@ -126,5 +137,46 @@ export async function armazenamentoSqlite(caminho, { migracoes = MIGRACOES_SQLIT
     async lote(ops) { vivo(); for (const o of ops) validarNome(o.colecao, 'coleção'); db.exec('BEGIN IMMEDIATE'); try { for (const o of ops) { if (o.tipo === 'del') sDel.run(o.colecao, String(o.chave)); else { if (o.valor === undefined) throw new Error(`lote: valor ausente em ${o.colecao}/${o.chave}`); sPut.run(o.colecao, String(o.chave), JSON.stringify(o.valor)); } } db.exec('COMMIT'); escritas += ops.length; } catch (e) { db.exec('ROLLBACK'); throw e; } },
     async estatisticas() { vivo(); const n = db.prepare('SELECT COUNT(*) AS n FROM registros').get().n; const pg = db.prepare('PRAGMA page_count').get().page_count * db.prepare('PRAGMA page_size').get().page_size; return { tipo: 'sqlite', registros: n, bytes: pg, escritas, leituras, versaoEsquema: this.versaoEsquema() }; },
     async fechar() { if (aberto) { aberto = false; db.close(); } },
+    diario: null,
+    /**
+     * MN-M03 · grava um lote numa transação só: registros (capítulos, checkpoint…), eventos do diário e, por último, o
+     * manifesto. `etapa(nome)` é chamado entre as etapas (testes de queda); se lançar, nada do lote fica.
+     */
+    async loteCompleto({ registros = [], eventos = null, manifesto, etapa = () => {}, antesDeGravar = null }) { vivo(); if (!manifesto?.chave) throw new Error('lote: manifesto obrigatório');
+      return this.diario._tx(() => { const atual = sGet.get('manifestos', manifesto.chave); if (antesDeGravar) { const r = antesDeGravar(atual ? JSON.parse(atual.valor) : null); if (r && r.pular) return { pulado: true }; } etapa('inicio'); /* MN-B05: a revisão é conferida dentro da transação (escritor exclusivo) */ for (const o of registros) { validarNome(o.colecao, 'coleção'); sPut.run(o.colecao, String(o.chave), JSON.stringify(o.valor)); } etapa('registros');
+        let rev = null; if (eventos?.lista?.length) rev = this.diario._anexarEm(eventos.obra, eventos.ramo, eventos.lista); etapa('eventos');
+        sPut.run('manifestos', manifesto.chave, JSON.stringify({ ...manifesto.valor, revisaoDiario: rev })); etapa('manifesto'); escritas += registros.length + 1; return rev; }); },
   };
+  A.diario = criarDiarioSqlite(db, vivo); return A;
+}
+
+/** MN-M02 · diário e projeções sobre a mesma conexão. Todos os métodos são síncronos por dentro e devolvem Promise. */
+function criarDiarioSqlite(db, vivo) {
+  const tem = () => db.prepare("SELECT 1 FROM sqlite_master WHERE name = 'eventos'").get();
+  const tx = (f) => { db.exec('BEGIN IMMEDIATE'); try { const r = f(); db.exec('COMMIT'); return r; } catch (e) { db.exec('ROLLBACK'); throw traduzir(e); } };
+  const traduzir = (e) => (/FOREIGN KEY/.test(e.message) ? Object.assign(new Error('referência órfã recusada: ' + e.message), { codigo: 'ORFA' }) : /UNIQUE|PRIMARY KEY/.test(e.message) ? Object.assign(new Error('registro duplicado recusado: ' + e.message), { codigo: 'DUPLICADO' }) : e);
+  const ramo = (obra, r) => db.prepare('SELECT * FROM ramos WHERE obra = ? AND ramo = ?').get(obra, r);
+  const linhagem = (obra, r) => { const L = []; let x = ramo(obra, r); let ate = Infinity; while (x) { L.push({ ramo: x.ramo, ate }); ate = Math.min(ate, x.divergencia ?? Infinity); x = x.pai ? ramo(obra, x.pai) : null; } return L; };
+  const api = {
+    async criarObra(obra, dados = {}) { vivo(); if (!tem()) throw new Error('diário indisponível: esquema anterior à migração 2'); tx(() => { db.prepare('INSERT INTO obras VALUES (?, ?, ?)').run(obra, new Date().toISOString(), JSON.stringify(dados)); db.prepare('INSERT INTO ramos (obra, ramo) VALUES (?, ?)').run(obra, 'principal'); }); },
+    async criarRamo(obra, novo, { pai = 'principal', divergencia }) { vivo(); if (!Number.isInteger(divergencia) || divergencia < 0) throw new Error('ramo: informe a posição de divergência no diário do pai'); tx(() => db.prepare('INSERT INTO ramos (obra, ramo, pai, divergencia) VALUES (?, ?, ?, ?)').run(obra, novo, pai, divergencia)); },
+    /** anexa eventos (com seq crescente) e seus vínculos causais numa transação; devolve a nova revisão do ramo */
+    async anexar(obra, r, eventos) { vivo(); return tx(() => api._anexarEm(obra, r, eventos)); },
+    _anexarEm(obra, r, eventos) { { const rr = ramo(obra, r); if (!rr) throw Object.assign(new Error(`ramo inexistente: ${obra}/${r}`), { codigo: 'ORFA' }); const rev = rr.revisao + 1;
+      const ult = db.prepare('SELECT MAX(seq) AS s FROM eventos WHERE obra = ? AND ramo = ?').get(obra, r).s ?? (rr.divergencia ?? 0); // posições começam em 1
+      let pos = ult; const ins = db.prepare('INSERT INTO eventos VALUES (?, ?, ?, ?, ?, ?, ?)'); const ic = db.prepare('INSERT INTO causas VALUES (?, ?, ?, ?, ?)');
+      for (const e of eventos) { pos++; ins.run(obra, r, pos, e.id, rev, e.instante?.cap ?? null, JSON.stringify(e)); } // posição no diário = ordem de confirmação (a seq do núcleo vai nos dados)
+      const visivel = (id) => linhagem(obra, r).some(({ ramo: x, ate }) => db.prepare('SELECT 1 FROM eventos WHERE obra = ? AND ramo = ? AND id = ? AND seq <= ?').get(obra, x, id, Number.isFinite(ate) ? ate : 9e15));
+      for (const e of eventos) for (const c of e.causas || []) { const cid = typeof c === 'string' ? c : c.id; if (!visivel(cid)) throw Object.assign(new Error(`referência órfã recusada: causa ${cid} de ${e.id} não existe no ramo ${r}`), { codigo: 'ORFA' }); }
+      for (const e of eventos) for (const c of e.causas || []) ic.run(obra, r, e.id, typeof c === 'string' ? c : c.id, typeof c === 'string' ? 'causa' : c.tipo || 'causa');
+      db.prepare('UPDATE ramos SET revisao = ? WHERE obra = ? AND ramo = ?').run(rev, obra, r); return rev; } },
+    _tx: tx,
+    /** eventos visíveis no ramo: os próprios mais os herdados dos ancestrais até cada divergência, na ordem do diário (campo pos; a seq do núcleo continua em seq) */
+    async eventos(obra, r, { de = -Infinity, ate = Infinity } = {}) { vivo(); const out = []; for (const { ramo: x, ate: lim } of linhagem(obra, r)) out.push(...db.prepare('SELECT seq, dados FROM eventos WHERE obra = ? AND ramo = ? AND seq <= ?').all(obra, x, Number.isFinite(lim) ? lim : 9e15).map((l) => ({ ...JSON.parse(l.dados), pos: l.seq }))); return out.filter((e) => e.pos >= de && e.pos <= ate).sort((a, b) => a.pos - b.pos); },
+    async causasDe(obra, r, id) { vivo(); for (const { ramo: x } of linhagem(obra, r)) { const l = db.prepare('SELECT causa, tipo FROM causas WHERE obra = ? AND ramo = ? AND efeito = ?').all(obra, x, id); if (l.length) return l.map((c) => ({ id: c.causa, tipo: c.tipo })); } return []; },
+    async gravarProjecao(obra, r, nome, chave, valor) { vivo(); tx(() => { const rr = ramo(obra, r); if (!rr) throw Object.assign(new Error(`ramo inexistente: ${obra}/${r}`), { codigo: 'ORFA' }); db.prepare('INSERT INTO projecoes VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (obra, ramo, nome, chave) DO UPDATE SET revisao = excluded.revisao, valor = excluded.valor').run(obra, r, nome, String(chave), rr.revisao, JSON.stringify(valor)); }); },
+    async lerProjecao(obra, r, nome, chave) { vivo(); const l = db.prepare('SELECT revisao, valor FROM projecoes WHERE obra = ? AND ramo = ? AND nome = ? AND chave = ?').get(obra, r, nome, String(chave)); return l ? { revisao: l.revisao, valor: JSON.parse(l.valor) } : undefined; },
+    async revisao(obra, r) { vivo(); return ramo(obra, r)?.revisao ?? null; },
+  };
+  return api;
 }

@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-24T17:40:58.826Z",
+ "gerado": "2026-12-24T18:59:10.388Z",
  "totais": {
-  "modulos": 187,
-  "linhas": 29798,
-  "kb": 2773,
+  "modulos": 190,
+  "linhas": 29996,
+  "kb": 2796,
   "obraKB": 7.5,
   "naGeracao": 100,
   "foraDaGeracao": [
@@ -11,6 +11,7 @@
    "analiseobra.js",
    "armazenamento.js",
    "arvore.js",
+   "autoridade.js",
    "avaliacao-humana.js",
    "benchmark-agencia.js",
    "benchmark-literario.js",
@@ -46,6 +47,7 @@
    "emocoes-multitemporais.js",
    "emocoes.js",
    "entidades.js",
+   "epistemico.js",
    "escala-semantica.js",
    "estrutura.js",
    "eventos.js",
@@ -64,6 +66,7 @@
    "leitorseres.js",
    "lexico-grande.js",
    "lexico.js",
+   "lote-duravel.js",
    "lotes.js",
    "memoria-contratos.js",
    "memoria-leitor.js",
@@ -356,8 +359,8 @@
    "exposto": true
   },
   "armazenamento.js": {
-   "linhas": 131,
-   "kb": 13.6,
+   "linhas": 183,
+   "kb": 21.7,
    "exportacoes": 5,
    "imports": [],
    "importadoPor": [
@@ -422,6 +425,19 @@
    "responsabilidade": "Registro de atributos em famílias, declarado em dados (seção 152, P18-I-01).",
    "mencoesTeste": 1,
    "naGeracao": true,
+   "exposto": true
+  },
+  "autoridade.js": {
+   "linhas": 47,
+   "kb": 4.2,
+   "exportacoes": 5,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-D01: autoridade de cada campo do estado. Para cada campo: quem é a fonte da verdade (núcleo,",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "avaliacao-humana.js": {
@@ -1418,6 +1434,19 @@
    "naGeracao": false,
    "exposto": true
   },
+  "epistemico.js": {
+   "linhas": 19,
+   "kb": 1.4,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-D02: estatuto epistêmico de uma proposição. Fato é o que o mundo registra como verdade",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "escala-semantica.js": {
    "linhas": 22,
    "kb": 1.9,
@@ -1718,8 +1747,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 868,
-   "kb": 54.4,
+   "linhas": 871,
+   "kb": 54.8,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1897,7 +1926,10 @@
     "ablacao.js",
     "tipos.js",
     "contratos-mn.js",
-    "contagem.js"
+    "contagem.js",
+    "lote-duravel.js",
+    "autoridade.js",
+    "epistemico.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -2071,6 +2103,19 @@
    "responsabilidade": "Motor narrativo — v4.0 · Controle de explosão combinatória e de orçamento (Fase 8, seções 67 e 68).",
    "mencoesTeste": 1,
    "naGeracao": true,
+   "exposto": true
+  },
+  "lote-duravel.js": {
+   "linhas": 70,
+   "kb": 7.9,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-M03: lote durável. Arquivos externos são gravados com nome versionado (nunca por cima da versão",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "lotes.js": {
@@ -2312,8 +2357,8 @@
    "exposto": true
   },
   "nucleo-tabelas.js": {
-   "linhas": 187,
-   "kb": 20.2,
+   "linhas": 193,
+   "kb": 21.2,
    "exportacoes": 14,
    "imports": [
     "serializacao.js",
@@ -2548,8 +2593,8 @@
    "exposto": true
   },
   "obra-capitulo-06.js": {
-   "linhas": 89,
-   "kb": 15.2,
+   "linhas": 90,
+   "kb": 15.6,
    "exportacoes": 3,
    "imports": [
     "obra-base.js"

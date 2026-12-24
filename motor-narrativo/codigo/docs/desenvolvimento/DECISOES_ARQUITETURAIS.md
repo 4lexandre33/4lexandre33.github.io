@@ -234,3 +234,7 @@
 231. **Falha de escrita é erro de quem espera as escritas** (MN-B02): o gerador continua síncrono; a falha fica registrada com coleção e chave e é lançada por `persistido` e `persistir()`, que são as fronteiras assíncronas.
 232. **Manifesto da obra no checkpoint; mudança de configuração é ramo** (MN-B03): semente, alvo, universo, pacote, viajante e motor entram no checkpoint. Retomar com outro valor recusa, a menos que um ramo novo seja declarado.
 233. **SQLite pelo módulo embutido do Node** (MN-M01): `node:sqlite` dispensa dependência nativa e servidor; o preço é exigir Node ≥ 22.5. O adaptador entra por importação dinâmica, e o pacote do navegador não o embute.
+234. **Diário ordenado pela confirmação, não pela seq do núcleo** (MN-M02/B04): a seq de um evento nasce com o candidato e um evento pode ser confirmado depois de outro de seq maior. O diário tem posição própria (1, 2, 3…) e guarda a seq do núcleo como dado.
+235. **Causa de um evento pode ser herdada do ramo-pai** (MN-M02): o efeito pertence ao ramo (chave estrangeira); a causa precisa ser visível no ramo, conferida na mesma transação.
+236. **Manifesto por último, arquivos externos antes e versionados** (MN-M03): nenhum arquivo em uso é sobrescrito; o manifesto só aponta para a versão nova se o commit acontecer. Sobras ficam listadas, nunca apagadas automaticamente.
+237. **Concorrência por revisão esperada dentro da transação** (MN-B05): BEGIN IMMEDIATE dá um escritor por vez; a revisão base é conferida já dentro dele. Lote idêntico ao último confirmado é operação vazia.
