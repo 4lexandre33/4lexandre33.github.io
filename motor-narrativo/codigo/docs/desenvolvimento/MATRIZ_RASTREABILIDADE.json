@@ -2068,9 +2068,15 @@
    "P09-E"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/linguistica/correferencia.test.js › Centering: escolha de pronome, nome ou sujeito oculto",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-SEC-088",

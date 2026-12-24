@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-24T05:38:37.989Z",
+ "gerado": "2026-12-24T06:33:22.874Z",
  "estados": [
   "pendente",
   "pronta",
@@ -3576,8 +3576,14 @@
    "estimativaComplexidade": 6
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/correferencia.test.js › Centering: escolha de pronome, nome ou sujeito oculto",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P09-E",
    "fase": "P09",
    "titulo": "Correferência (Centering)",
@@ -15745,8 +15751,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/linguistica/correferencia.test.js › Centering: escolha de pronome, nome ou sujeito oculto",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P09-E-01",
    "fase": "P09",
    "titulo": "Centering: escolha de pronome, nome ou sujeito oculto",
@@ -20108,8 +20120,14 @@
    "estimativaComplexidade": 4
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P18-K-02",
    "fase": "P18",
    "titulo": "escalada por tentativa e desfecho",
@@ -20192,8 +20210,14 @@
    "estimativaComplexidade": 4
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/dramaturgia.test.js › cena e sequela",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P18-K-04",
    "fase": "P18",
    "titulo": "cena e sequela",
@@ -20234,8 +20258,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/dramaturgia.test.js › arco interno para qualquer universo",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P18-K-05",
    "fase": "P18",
    "titulo": "arco interno para qualquer universo",
@@ -20276,8 +20306,14 @@
    "estimativaComplexidade": 3
   },
   {
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/agencia/dramaturgia.test.js › oposição com agência",
+     "data": "2026-12-24"
+    }
+   ],
    "id": "P18-K-06",
    "fase": "P18",
    "titulo": "oposição com agência",

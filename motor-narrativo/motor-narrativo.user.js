@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.39.0
+// @version      5.40.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1000,7 +1000,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.39.0";
+  var VERSAO = "5.40.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -11268,6 +11268,36 @@ estudar de perto||peq fixo
 
   // engine/src/escala-semantica.js
   var ELENCO_ESCALA = Object.freeze({ G: { id: "G", nome: "Gojo", vivo: true, papel: "protagonista" }, A: { id: "A", nome: "Shoko", vivo: true, papel: "aliado" }, X: { id: "X", nome: "Toji", vivo: true, papel: "antagonista" } });
+
+  // engine/src/dramaturgia.js
+  var FASES_ARCO2 = Object.freeze(["apresentacao", "complicacao", "ponto-medio", "agravamento", "crise", "climax"]);
+  var PESOS_DESFECHO = Object.freeze({
+    apresentacao: { sim: 0.45, simMas: 0.35, nao: 0.15, naoEPior: 0.05 },
+    complicacao: { sim: 0.25, simMas: 0.35, nao: 0.25, naoEPior: 0.15 },
+    "ponto-medio": { sim: 0.3, simMas: 0.3, nao: 0.2, naoEPior: 0.2 },
+    agravamento: { sim: 0.1, simMas: 0.2, nao: 0.35, naoEPior: 0.35 },
+    crise: { sim: 0, simMas: 0.1, nao: 0.3, naoEPior: 0.6 },
+    climax: { sim: 0.6, simMas: 0, nao: 0, naoEPior: 0.4 }
+  });
+  var CRENCAS_POR_TRACO = Object.freeze({
+    debochado: ["se eu não levar nada a sério, nada me fere", "levar a sério quem importa é o que protege"],
+    protetor: ["preciso dar conta de todos sozinho", "deixar que os outros ajudem também é proteger"],
+    severo: ["afeto amolece e quem amolece perde", "a firmeza que não escuta só ensina medo"],
+    orgulhoso: ["pedir ajuda é admitir que não valho nada", "quem pede ajuda continua inteiro"],
+    ambicioso: ["só vou valer alguma coisa no topo", "o que eu valho não está no lugar onde chego"],
+    desconfiado: ["quem se aproxima quer alguma coisa de mim", "confiar é um risco que vale correr com alguns"],
+    impulsivo: ["quem pensa demais perde a chance", "esperar também é agir"],
+    leal: ["ser leal é obedecer sem perguntar", "às vezes a lealdade exige dizer não"],
+    timido: ["se eu aparecer, vão ver que não sou suficiente", "ser visto não me diminui"],
+    cinico: ["ninguém faz nada de graça", "algumas pessoas fazem, e eu posso ser uma delas"],
+    frio: ["sentir é uma fraqueza que os outros usam", "o que eu sinto também é força"],
+    rebelde: ["toda regra existe para me prender", "algumas regras protegem quem eu amo"],
+    curioso: ["saber tudo me deixa a salvo", "há coisas que só se entende vivendo, não sabendo"],
+    justo: ["a regra vale mais que a pessoa", "a justiça que esquece a pessoa vira crueldade"]
+  });
+
+  // engine/src/centering.js
+  var TRANSICOES_CENTERING = Object.freeze(["continuar", "reter", "mudanca-suave", "mudanca-brusca"]);
 
   // engine/src/index.js
   function registroPadrao() {

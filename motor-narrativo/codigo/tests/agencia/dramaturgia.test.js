@@ -39,4 +39,73 @@ describe('dramaturgia: do motivo ao drama', () => {
     expect(AP.log().filter((x) => x.evento === 'tentativa').map((x) => x.aposta)).toEqual(['a casa de Shoko queima se ele falhar', 'a vila inteira']);
     expect(AP.recusas()).toHaveLength(3); expect(() => AP.declarar('o2', { cap: 1 })).toThrow('aposta sem o que se perde');
   });
+
+  it('escalada por tentativa e desfecho', () => {
+    // a distribuição dos desfechos segue a fase do arco (contado em 300 arcos de 10 tentativas)
+    const conta = {}; for (let k = 0; k < 300; k++) for (const t of M.planejarEscalada({ tentativas: 10, semente: 'a' + k })) { const c = (conta[t.fase] ||= { sim: 0, simMas: 0, nao: 0, naoEPior: 0, n: 0 }); c[t.desfecho]++; c.n++; }
+    const bom = (f) => (conta[f].sim + conta[f].simMas) / conta[f].n;
+    expect(bom('apresentacao')).toBeGreaterThan(0.6); expect(bom('agravamento')).toBeLessThan(0.45); expect(bom('crise')).toBeLessThan(0.2);
+    expect(bom('apresentacao')).toBeGreaterThan(bom('complicacao')); expect(bom('complicacao')).toBeGreaterThan(bom('agravamento'));
+    expect(conta.crise.sim).toBe(0); expect(conta.climax.simMas + conta.climax.nao).toBe(0); // no clímax não há meio termo
+    // obstáculos e apostas nunca diminuem até a crise e chegam ao máximo nela
+    for (let k = 0; k < 50; k++) {
+      const E = M.planejarEscalada({ tentativas: 4 + (k % 9), semente: 'b' + k }); const ic = E.findIndex((t) => t.fase === 'crise');
+      for (let i = 1; i <= ic; i++) { expect(E[i].obstaculo).toBeGreaterThanOrEqual(E[i - 1].obstaculo); expect(E[i].aposta).toBeGreaterThanOrEqual(E[i - 1].aposta); }
+      expect(E[ic].obstaculo).toBe(Math.max(...E.map((t) => t.obstaculo))); expect(E[ic].aposta).toBe(Math.max(...E.map((t) => t.aposta)));
+      expect(E.at(-1).fase).toBe('climax');
+    }
+    expect(M.planejarEscalada({ semente: 'x' })).toEqual(M.planejarEscalada({ semente: 'x' })); // determinístico pela semente
+  });
+
+  it('cena e sequela', () => {
+    const S = M.criarCenaESequela();
+    expect(S.sequela({ reacao: 'raiva', dilema: 'a', decisao: 'b' })).toMatchObject({ ok: false, motivo: 'sequela sem cena antes' });
+    expect(S.cena({ objetivo: 'roubar o selo', conflito: 'o guarda acorda', desfecho: 'naoEPior' }).ok).toBe(true);
+    expect(S.cena({ objetivo: 'fugir', conflito: 'x', desfecho: 'sim' })).toMatchObject({ ok: false, motivo: 'cena depois de cena: falta a sequela' });
+    expect(S.sequela({ reacao: 'vergonha', dilema: 'contar a Shoko ou esconder' })).toMatchObject({ ok: false });
+    expect(S.sequela({ reacao: 'vergonha', dilema: 'contar a Shoko ou esconder', decisao: 'pedir ajuda a Shoko' }).sequela.reageA).toBe('naoEPior');
+    expect(S.proximoObjetivo()).toBe('pedir ajuda a Shoko');
+    // a decisão vira o objetivo da cena seguinte; trocar sem motivo é recusado, com motivo dito é aceito
+    expect(S.cena({ objetivo: 'treinar sozinho', conflito: 'x', desfecho: 'sim' })).toMatchObject({ ok: false, motivo: 'o objetivo da cena devia ser a decisão anterior: "pedir ajuda a Shoko"' });
+    expect(S.cena({ objetivo: 'pedir ajuda a Shoko', conflito: 'ela ainda está ferida', desfecho: 'simMas' }).ok).toBe(true);
+    S.sequela({ reacao: 'alívio', dilema: 'esperar ou ir já', decisao: 'ir à ilha à noite' });
+    expect(S.cena({ objetivo: 'esconder o barco', conflito: 'a maré vira', desfecho: 'sim', trocaPorque: 'a guarda costeira apareceu' }).ok).toBe(true);
+    expect(S.sequencia().map((x) => x.tipo)).toEqual(['cena', 'sequela', 'cena', 'sequela', 'cena']); expect(S.recusas()).toHaveLength(4);
+  });
+
+  it('arco interno para qualquer universo', () => {
+    // elencos fora do piloto: Ilhas de Sal (e qualquer pacote com traços ou metas) — todos com meta ganham arco
+    for (const u of Object.keys(M.PACOTES)) for (const p of M.PACOTES[u].personagens || []) {
+      if (!(p.metas || []).length && !(p.tracos || []).length) continue; const a = M.arcoInterno(p);
+      expect(a.quer && a.crencaFalsa && a.verdade && a.precisa).toBeTruthy(); expect(a.crencaFalsa).not.toBe(a.verdade);
+    }
+    const tome = M.PACOTES['ilhas-de-sal'].personagens.find((p) => p.nome === 'Tomé'); const a = M.arcoInterno(tome);
+    expect(a).toMatchObject({ quer: 'ficar mais forte', crencaFalsa: 'se eu não levar nada a sério, nada me fere', verdade: 'levar a sério quem importa é o que protege', origem: 'traço: debochado' });
+    // traço desconhecido: regra geral pela meta
+    expect(M.arcoInterno({ nome: 'Iara', tracos: ['sonhadora'], metas: ['achar a mãe'] })).toMatchObject({ crencaFalsa: 'só vou estar bem quando conseguir achar a mãe', origem: 'regra geral (pela meta)' });
+    expect(M.arcoInterno({ nome: 'ninguém' })).toBeNull();
+    // a crise testa a crença: uma saída a confirma, a outra a abandona
+    const c = M.criseDoArco(a); expect(c.testa).toBe(a.crencaFalsa);
+    expect(c.opcoes.map((o) => [o.escolha, o.crenca])).toEqual([['quer', 'confirmada'], ['precisa', 'abandonada']]); expect(c.dilema).toContain('Tomé pode ficar mais forte');
+  });
+
+  it('oposição com agência', () => {
+    const O = M.criarOposicao([
+      { id: 'X', objetivo: 'abrir o selo do templo', plano: [{ passo: 'roubar a chave', obtem: 'chave' }, { passo: 'reunir o culto', precisa: ['culto'] }, { passo: 'abrir o selo', precisa: ['chave', 'culto'] }] },
+      { id: 'R', objetivo: 'vencer o torneio', plano: [{ passo: 'treinar', precisa: [] }, { passo: 'subornar o juiz', precisa: ['ouro'] }] },
+    ]);
+    // fora de cena, os planos andam sozinhos
+    O.avancar(1); expect(O.estado('X').feito).toEqual(['roubar a chave']); expect(O.estado('R').feito).toEqual(['treinar']);
+    // o protagonista dispersa o culto: X replaneja e endurece; o rival não é afetado
+    const r = O.reagir({ cap: 2, tira: ['culto'], descricao: 'Gojo dispersou o culto' });
+    expect(r).toEqual([{ cap: 2, quem: 'X', evento: 'replanejou', por: 'Gojo dispersou o culto', contra: 'recuperar culto', hostilidade: 2 }]);
+    expect(O.estado('X').plano).toEqual(['recuperar culto', 'reunir o culto', 'abrir o selo']);
+    O.avancar(2); expect(O.registro().filter((e) => e.cap === 2 && e.quem === 'X').map((e) => e.evento)).toEqual(['replanejou', 'barrado']); // a reação custa um capítulo
+    // ação que ajuda sem querer: o rival aproveita
+    const O2 = M.criarOposicao([{ id: 'X', objetivo: 'x', plano: [{ passo: 'achar o mapa', obtem: 'mapa' }, { passo: 'ir à ilha' }] }]);
+    expect(O2.reagir({ cap: 1, da: ['mapa'], descricao: 'Gojo deixou o mapa na taverna' })[0]).toMatchObject({ evento: 'aproveitou', pulou: 'achar o mapa' });
+    O2.avancar(2); expect(O2.registro().at(-1)).toMatchObject({ evento: 'objetivo-cumprido', objetivo: 'x' });
+    O.avancar(3); O.avancar(4); O.avancar(5); expect(O.registro().some((e) => e.quem === 'X' && e.evento === 'objetivo-cumprido')).toBe(true);
+  });
 });
+

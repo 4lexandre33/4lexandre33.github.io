@@ -843,4 +843,5 @@ export { opcoesComBagagem, adaptarItem } from './multiverso.js'; // P13-D-01, P1
 export { ESTRATEGIAS_SUBTEXTO, subtextoDaFala, silenciar } from './subtexto.js'; // P10-C-01
 export { validarCanone, alterarCanone } from './canone.js'; // P13-E-01
 export { simularEmModoSemantico, ELENCO_ESCALA } from './escala-semantica.js'; // P16-E-01
-export { detectarConflitos, criarApostas } from './dramaturgia.js'; // P18-K-01
+export { detectarConflitos, criarApostas, FASES_ARCO as FASES_ESCALADA, PESOS_DESFECHO, faseDaTentativa, planejarEscalada, criarCenaESequela, CRENCAS_POR_TRACO, arcoInterno, criseDoArco, criarOposicao } from './dramaturgia.js'; // P18-K-01, K-02, K-04, K-05, K-06
+export { TRANSICOES_CENTERING, cbDe, transicaoCentering, escolherReferencia, avaliarReferencias } from './centering.js'; // P09-E-01

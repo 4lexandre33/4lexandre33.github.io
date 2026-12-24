@@ -87,7 +87,7 @@ Requisito → tarefas → estado → evidências. Gerada do grafo.
 | REQ-SEC-084 | DESAMBIGUAÇÃO DE SENTIDOS | P09-C | pendente | não | — |
 | REQ-SEC-085 | LÉXICO COMBINATÓRIO | P09-C | pendente | não | — |
 | REQ-SEC-086 | MODELOS ESTATÍSTICOS NÃO NEURAIS | P09-D | pendente | não | — |
-| REQ-SEC-087 | CORREFERÊNCIA | P09-E | pendente | não | — |
+| REQ-SEC-087 | CORREFERÊNCIA | P09-E | concluida | sim | tests/linguistica/correferencia.test.js › Centering: escolha de pronome, nome ou sujeito oculto |
 | REQ-SEC-088 | ESTILO LITERÁRIO | P09-F | pendente | não | — |
 | REQ-SEC-089 | DIVERSIDADE SEMÂNTICA | P09-G | pendente | não | — |
 | REQ-SEC-090 | CORREÇÃO DO PROBLEMA CONVERSACIONAL | P10-A | concluida | sim | tests/integracao/conversa.test.js › resposta sobre o conteúdo perguntado |

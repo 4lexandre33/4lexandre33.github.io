@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-24T05:32:32.878Z",
+ "gerado": "2026-12-24T06:31:53.698Z",
  "totais": {
-  "modulos": 143,
-  "linhas": 27730,
-  "kb": 2573,
+  "modulos": 144,
+  "linhas": 27907,
+  "kb": 2586,
   "obraKB": 303.9,
   "naGeracao": 80,
   "foraDaGeracao": [
@@ -16,6 +16,7 @@
    "casar.js",
    "catalogo.js",
    "catalogos/bibliotecas.js",
+   "centering.js",
    "classes.js",
    "combinacoes.js",
    "composicao-dados.js",
@@ -474,6 +475,19 @@
    "responsabilidade": "Motor narrativo — v4.43 · P06-F: cenas funcionais (seção 60) — contrato de cena, funções de cena e beats.",
    "mencoesTeste": 0,
    "naGeracao": true,
+   "exposto": true
+  },
+  "centering.js": {
+   "linhas": 47,
+   "kb": 3.7,
+   "exportacoes": 5,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.40 · P09-E-01: correferência pela teoria do Centering (Grosz, Joshi e Weinstein).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "classes.js": {
@@ -960,9 +974,9 @@
    "exposto": true
   },
   "dramaturgia.js": {
-   "linhas": 52,
-   "kb": 4.6,
-   "exportacoes": 2,
+   "linhas": 181,
+   "kb": 13.8,
+   "exportacoes": 11,
    "imports": [],
    "importadoPor": [
     "index.js"
@@ -1315,8 +1329,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 847,
-   "kb": 51.8,
+   "linhas": 848,
+   "kb": 52.1,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -1473,7 +1487,8 @@
     "subtexto.js",
     "canone.js",
     "escala-semantica.js",
-    "dramaturgia.js"
+    "dramaturgia.js",
+    "centering.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",

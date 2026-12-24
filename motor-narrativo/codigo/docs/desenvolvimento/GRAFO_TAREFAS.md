@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.39.0
+- **Versão do motor:** 5.40.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-24T05:38:37.989Z
+- **Grafo gerado em:** 2026-12-24T06:33:22.874Z
 - **Tarefas:** 417 (121 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 358 de 417
-- **Requisitos:** 206, satisfeitos 177 (85,9%)
-- **Por estado:** concluida 358 · pendente 59
+- **Concluídas:** 364 de 417
+- **Requisitos:** 206, satisfeitos 178 (86,4%)
+- **Por estado:** concluida 364 · pendente 53
 
 ## Como usar (Claude Code)
 
@@ -35,7 +35,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P06](#fase-p06) | PLANEJAMENTO NARRATIVO EMERGENTE | 20 | 20 |
 | [x] | [P07](#fase-p07) | NARRATOLOGIA E DRAMATURGIA ULTRA-AVANÇADAS | 22 | 22 |
 | [x] | [P08](#fase-p08) | NARRADOR, DISCURSO E DRAMATIZAÇÃO | 16 | 16 |
-| [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 7 |
+| [ ] | [P09](#fase-p09) | GERAÇÃO DE LINGUAGEM NATURAL | 21 | 9 |
 | [ ] | [P10](#fase-p10) | DIÁLOGOS PROPOSICIONAIS E PRAGMÁTICA | 12 | 9 |
 | [ ] | [P11](#fase-p11) | CRÍTICA, AVALIAÇÃO E REESCRITA | 16 | 8 |
 | [x] | [P12](#fase-p12) | CRIATIVIDADE COMBINATÓRIA E PROBABILIDADES | 8 | 8 |
@@ -44,20 +44,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [P15](#fase-p15) | ENGENHARIA, MATEMÁTICA E OTIMIZAÇÃO | 18 | 15 |
 | [ ] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 11 |
 | [ ] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 0 |
-| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 38 |
+| [ ] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 42 |
 
 ## Próximas tarefas prontas
 
-- [ ] `P18-K-02` (P0) escalada por tentativa e desfecho
-- [ ] `P18-K-04` (P0) cena e sequela
-- [ ] `P18-K-05` (P0) arco interno para qualquer universo
-- [ ] `P18-K-06` (P0) oposição com agência
+- [ ] `P18-K-03` (P0) viradas por condição e clímax pela escolha do protagonista
 - [ ] `P11-D-01` (P1) revisão discursiva (ordem, foco, transições)
 - [ ] `P11-F-01` (P1) calibração com textos reais, não só estragos
 - [ ] `P15-A-01` (P1) obra.js dividido por responsabilidade com contratos
 - [ ] `P16-G-01` (P1) viagens com preservação de estado (seção 111)
 - [ ] `P09-C-01` (P2) concordância e regência estruturais (não por regex)
-- [ ] `P09-E-01` (P2) Centering: escolha de pronome, nome ou sujeito oculto
 - [ ] `P14-C-01` (P2) parâmetros versionados e congeláveis
 
 # Fases, macrotarefas e subtarefas
@@ -9113,7 +9109,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P09
 
-**GERAÇÃO DE LINGUAGEM NATURAL** — 7 de 21 tarefas concluídas.
+**GERAÇÃO DE LINGUAGEM NATURAL** — 9 de 21 tarefas concluídas.
 
 ### [x] P09-A · Frames semânticos
 
@@ -9512,9 +9508,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-### [ ] P09-E · Correferência (Centering)
+### [x] P09-E · Correferência (Centering)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P09-E`
 - **Tipo:** macrotarefa
 - **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
@@ -9525,26 +9521,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 3
 - **Seções da especificação mestra:** 87
 - **Descrição:** Correferência (Centering) — requisitos: CORREFERÊNCIA
-- **Dependências:** `P08-B` (concluída), `P09-B` (concluída), `P09-E-01` (pendente)
+- **Dependências:** `P08-B` (concluída), `P09-B` (concluída), `P09-E-01` (concluída)
 - **Subtarefas:** `P09-E-01`
 - **Requisitos:** `REQ-SEC-087`
 - **Arquivos afetados:** `engine/src/discurso.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as subtarefas concluídas com evidência
-  - [ ] requisitos da tarefa satisfeitos
+  - [x] todas as subtarefas concluídas com evidência
+  - [x] requisitos da tarefa satisfeitos
 - **Testes obrigatórios:**
-  - [ ] `tests/linguistica/correferencia.test.js › Centering: escolha de pronome, nome ou sujeito oculto`
+  - [x] `tests/linguistica/correferencia.test.js › Centering: escolha de pronome, nome ou sujeito oculto`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/linguistica/correferencia.test.js › Centering: escolha de pronome, nome ou sujeito oculto` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P09-E-01 · Centering: escolha de pronome, nome ou sujeito oculto
+#### [x] P09-E-01 · Centering: escolha de pronome, nome ou sujeito oculto
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P09-E-01`
 - **Tipo:** subtarefa
 - **Fase:** P09 — GERAÇÃO DE LINGUAGEM NATURAL
@@ -9560,15 +9557,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/discurso.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] referência ambígua evitada
-  - [ ] epítetos repetidos penalizados
+  - [x] referência ambígua evitada
+  - [x] epítetos repetidos penalizados
 - **Testes obrigatórios:**
-  - [ ] `tests/linguistica/correferencia.test.js › Centering: escolha de pronome, nome ou sujeito oculto`
+  - [x] `tests/linguistica/correferencia.test.js › Centering: escolha de pronome, nome ou sujeito oculto`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimento até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/linguistica/correferencia.test.js › Centering: escolha de pronome, nome ou sujeito oculto` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 ### [ ] P09-F · Estilo literário configurável
@@ -12848,7 +12846,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase P18
 
-**AGÊNCIA MOTIVACIONAL UNIFICADA** — 38 de 51 tarefas concluídas.
+**AGÊNCIA MOTIVACIONAL UNIFICADA** — 42 de 51 tarefas concluídas.
 
 ### [x] P18-A · Fontes motivacionais e critérios de avaliação
 
@@ -14171,7 +14169,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Complexidade estimada:** 26
 - **Seções da especificação mestra:** 154
 - **Descrição:** Dramaturgia: do motivo ao drama — requisitos: DRAMATURGIA: DO MOTIVO AO DRAMA
-- **Dependências:** `P18-D` (concluída), `P12-A` (concluída), `P07-A` (concluída), `P18-K-01` (concluída), `P18-K-02` (pendente), `P18-K-03` (pendente), `P18-K-04` (pendente), `P18-K-05` (pendente), `P18-K-06` (pendente), `P18-K-07` (pendente), `P18-K-08` (pendente)
+- **Dependências:** `P18-D` (concluída), `P12-A` (concluída), `P07-A` (concluída), `P18-K-01` (concluída), `P18-K-02` (concluída), `P18-K-03` (pendente), `P18-K-04` (concluída), `P18-K-05` (concluída), `P18-K-06` (concluída), `P18-K-07` (pendente), `P18-K-08` (pendente)
 - **Subtarefas:** `P18-K-01`, `P18-K-02`, `P18-K-03`, `P18-K-04`, `P18-K-05`, `P18-K-06`, `P18-K-07`, `P18-K-08`
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
@@ -14225,9 +14223,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - [x] teste: `tests/agencia/dramaturgia.test.js › conflito nasce de objetivos incompatíveis, com apostas ditas antes` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-K-02 · escalada por tentativa e desfecho
+#### [x] P18-K-02 · escalada por tentativa e desfecho
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-K-02`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -14243,15 +14241,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] sim, não, sim mas, não e pior distribuídos pelo estado do arco
-  - [ ] obstáculos e apostas crescem até a crise
+  - [x] sim, não, sim mas, não e pior distribuídos pelo estado do arco
+  - [x] obstáculos e apostas crescem até a crise
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho`
+  - [x] `tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [ ] P18-K-03 · viradas por condição e clímax pela escolha do protagonista
@@ -14266,7 +14265,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Dramaturgia: do motivo ao drama: viradas por condição e clímax pela escolha do protagonista.
-- **Dependências:** `P18-D` (concluída), `P12-A` (concluída), `P07-A` (concluída), `P18-K-02` (pendente)
+- **Dependências:** `P18-D` (concluída), `P12-A` (concluída), `P07-A` (concluída), `P18-K-02` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-SEC-154`
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
@@ -14283,9 +14282,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:** —
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-K-04 · cena e sequela
+#### [x] P18-K-04 · cena e sequela
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-K-04`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -14301,20 +14300,21 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cena (objetivo, conflito, desfecho) alterna com sequela (reação, dilema, decisão)
-  - [ ] a decisão vira o objetivo da cena seguinte
+  - [x] cena (objetivo, conflito, desfecho) alterna com sequela (reação, dilema, decisão)
+  - [x] a decisão vira o objetivo da cena seguinte
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/dramaturgia.test.js › cena e sequela`
+  - [x] `tests/agencia/dramaturgia.test.js › cena e sequela`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/dramaturgia.test.js › cena e sequela` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-K-05 · arco interno para qualquer universo
+#### [x] P18-K-05 · arco interno para qualquer universo
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-K-05`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -14330,20 +14330,21 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] quer × precisa e crença falsa → verdade gerados para elencos fora do piloto
-  - [ ] a crise testa a crença
+  - [x] quer × precisa e crença falsa → verdade gerados para elencos fora do piloto
+  - [x] a crise testa a crença
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/dramaturgia.test.js › arco interno para qualquer universo`
+  - [x] `tests/agencia/dramaturgia.test.js › arco interno para qualquer universo`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/dramaturgia.test.js › arco interno para qualquer universo` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
-#### [ ] P18-K-06 · oposição com agência
+#### [x] P18-K-06 · oposição com agência
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `P18-K-06`
 - **Tipo:** subtarefa
 - **Fase:** P18 — AGÊNCIA MOTIVACIONAL UNIFICADA
@@ -14359,15 +14360,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/narrativa.js`, `engine/src/enredo.js`, `engine/src/metas.js`, `engine/src/objetivos.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] antagonistas e rivais com objetivos e planos próprios que avançam fora de cena
-  - [ ] a oposição reage ao que o protagonista faz
+  - [x] antagonistas e rivais com objetivos e planos próprios que avançam fora de cena
+  - [x] a oposição reage ao que o protagonista faz
 - **Testes obrigatórios:**
-  - [ ] `tests/agencia/dramaturgia.test.js › oposição com agência`
+  - [x] `tests/agencia/dramaturgia.test.js › oposição com agência`
 - **Riscos:**
   - regressão de desempenho ou de memória: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; dados persistidos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/agencia/dramaturgia.test.js › oposição com agência` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 
 #### [ ] P18-K-07 · investimento do leitor e surpresa justa
@@ -14599,8 +14601,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P09-C` (pendente)
 - [ ] **REQ-SEC-086** (seção 86) MODELOS ESTATÍSTICOS NÃO NEURAIS — obrigatório
   - tarefas: `P09-D` (pendente)
-- [ ] **REQ-SEC-087** (seção 87) CORREFERÊNCIA — obrigatório
-  - tarefas: `P09-E` (pendente)
+- [x] **REQ-SEC-087** (seção 87) CORREFERÊNCIA — obrigatório
+  - tarefas: `P09-E` ✓
 - [ ] **REQ-SEC-088** (seção 88) ESTILO LITERÁRIO — obrigatório
   - tarefas: `P09-F` (pendente)
 - [ ] **REQ-SEC-089** (seção 89) DIVERSIDADE SEMÂNTICA — obrigatório
@@ -17057,6 +17059,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P09-B` — teste: `tests/linguistica/gramatica.test.js › moldes só como fallback controlado`
 - [x] `P09-B-02` — teste: `tests/linguistica/gramatica.test.js › subordinação, coordenação, elipse e voz passiva`
 - [x] `P09-B-03` — teste: `tests/linguistica/gramatica.test.js › moldes só como fallback controlado`
+- [x] `P09-E` — teste: `tests/linguistica/correferencia.test.js › Centering: escolha de pronome, nome ou sujeito oculto`
+- [x] `P09-E-01` — teste: `tests/linguistica/correferencia.test.js › Centering: escolha de pronome, nome ou sujeito oculto`
 - [x] `P10-B` — teste: `tests/integracao/atos-fala.test.js › 26 atos de fala com conteúdo, intenção e efeitos`
 - [x] `P10-B` — teste: `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional`
 - [x] `P10-B-02` — teste: `tests/integracao/atos-fala.test.js › pares adjacentes e reparação conversacional`
@@ -17091,6 +17095,10 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `P16-E` — teste: `tests/escala/progressivo.test.js › escala 10 → 100.000 capítulos em modo semântico`
 - [x] `P16-E-01` — teste: `tests/escala/progressivo.test.js › escala 10 → 100.000 capítulos em modo semântico`
 - [x] `P18-K-01` — teste: `tests/agencia/dramaturgia.test.js › conflito nasce de objetivos incompatíveis, com apostas ditas antes`
+- [x] `P18-K-02` — teste: `tests/agencia/dramaturgia.test.js › escalada por tentativa e desfecho`
+- [x] `P18-K-04` — teste: `tests/agencia/dramaturgia.test.js › cena e sequela`
+- [x] `P18-K-05` — teste: `tests/agencia/dramaturgia.test.js › arco interno para qualquer universo`
+- [x] `P18-K-06` — teste: `tests/agencia/dramaturgia.test.js › oposição com agência`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 
@@ -17154,4 +17162,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 163. **Nenhum atributo muda sozinho** (P18-I-03): toda mudança de atributo de um agente tem um acontecimento que a causa, seja a ação dele ou um evento do núcleo, e fica num registro único, com o valor antes e depois. Uma mudança pedida de fora sem acontecimento é recusada. Assim, quando um personagem fica mais prudente ou perde a empatia, dá para mostrar ao leitor (e ao autor) o que aconteceu. A passagem do tempo nas necessidades não conta como mudança de personalidade e fica fora.
 192. **Cânone como grafo de dependências, com fidelidade explícita** (P13-E-01): mudar um evento recalcula os dependentes em ordem topológica, mantendo as distâncias. Com fidelidade alta, o dependente fica e pede nova causa; com fidelidade baixa, cai junto. O obrigatório nunca cai, e cada recálculo é registrado com o motivo.
 194. **Conflito é lido dos objetivos, e aposta vem antes da tentativa** (P18-K-01): três naturezas (entre agentes, interno, contra o mundo), cada uma com motivo. Uma tentativa sem aposta dita num instante anterior é recusada.
+195. **A escalada é sorteada pela fase do arco** (P18-K-02): cada fase pesa os quatro desfechos. Obstáculo e aposta nunca diminuem até a crise, e a crise é o máximo dos dois. No clímax não há meio-termo.
+196. **Sequela é obrigatória entre cenas, e a decisão vira o objetivo seguinte** (P18-K-04): trocar de objetivo sem dizer por quê é recusado.
+197. **Arco interno sai da ficha, não do piloto** (P18-K-05): o traço dá a crença falsa e a verdade; sem traço conhecido, a regra geral usa a meta. A crise é um dilema entre o que o personagem quer (confirmando a crença) e o que precisa (abandonando-a).
+198. **Oposição com plano próprio e reação** (P18-K-06): os opositores andam fora de cena um passo por capítulo. Uma ação do protagonista que tira um recurso de que eles precisam força um replanejamento (o contra-ataque custa um capítulo e sobe a hostilidade); uma ação que os ajuda é aproveitada.
 

@@ -2,6 +2,47 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` (146 tarefas) e `REQUISITOS.json` (194 requisitos). Os números abaixo saem de `tools/desenvolvimento/calcular-progresso.mjs`; progresso é contado por **requisito satisfeito**, não por tarefa marcada.
 
+## Incremento 140 · 2026-12-24 · v5.40.0 · P18-K-02, P18-K-04, P18-K-05 e P18-K-06 (dramaturgia) e P09-E-01 (Centering)
+
+### Bloco fechado
+
+P09-E (correferência pelo Centering). **Grafo:** 364/417 tarefas, 178/206 requisitos (86,4%).
+
+### P18-K-02 · escalada por tentativa e desfecho
+
+- **`planejarEscalada({ tentativas, semente })`:** as fases vão da apresentação ao clímax, e cada uma pesa os desfechos (`PESOS_DESFECHO`). Obstáculo e aposta nunca diminuem até a crise e chegam ao máximo nela.
+- **Medido em 300 arcos:** a parte de sim e sim-mas cai de mais de 60% na apresentação para menos de 20% na crise. Na crise nunca há "sim", e no clímax não há meio-termo.
+
+### P18-K-04 · cena e sequela
+
+- **`criarCenaESequela()`:** exige cena (objetivo, conflito, desfecho) e sequela (reação, dilema, decisão) alternadas. A decisão vira o objetivo da cena seguinte, e trocar de objetivo exige o motivo.
+
+### P18-K-05 · arco interno para qualquer universo
+
+- **`arcoInterno(ficha)`:** monta quer, crença falsa, verdade e precisa. A crença e a verdade vêm do traço (14 traços na tabela) ou, sem traço conhecido, da regra geral pela meta.
+- **Cobertura:** todos os personagens com meta ou traço de todos os pacotes ganham arco. Exemplo de Ilhas de Sal: Tomé, debochado, acredita que "se eu não levar nada a sério, nada me fere".
+- **`criseDoArco`:** monta o dilema que testa a crença.
+
+### P18-K-06 · oposição com agência
+
+- **`criarOposicao`:** cada opositor tem um plano que anda fora de cena.
+- **Reação ao protagonista:**
+  - se ele tira um recurso de que um passo precisa, o opositor replaneja (põe um contra-ataque antes), perde um capítulo e fica mais hostil;
+  - se ele dá algo sem querer, o opositor aproveita e pula o passo.
+
+### P09-E-01 · Centering: pronome, nome ou sujeito oculto
+
+- **`engine/src/centering.js`:** calcula Cb e Cp e as quatro transições. `escolherReferencia` decide entre oculto, pronome e nome; com rival do mesmo gênero no centro anterior, escolhe o nome.
+- **`avaliarReferencias`:** penaliza pronome ambíguo e epíteto repetido numa janela de 5 frases.
+- **Teste:** `tests/linguistica/correferencia.test.js`.
+
+### Comum
+
+- **Testes:** `tests/agencia/dramaturgia.test.js` (escalada por tentativa e desfecho; cena e sequela; arco interno para qualquer universo; oposição com agência) e `tests/linguistica/correferencia.test.js`.
+- **Limite:** nada disso está ligado à geração ainda. O `refinarReferencia` atual continua decidindo a correferência no texto. Ligar muda o texto e pede A/B.
+- **Texto:** idêntico (hashes 7e9a7f316c27, 6e65cb8ef11e; piloto cdfc5529).
+- **Suíte:** 619 passaram, mais 1 falha esperada.
+
 ## Incremento 139 · 2026-12-24 · v5.39.0 · P14-B-01 (aprendizado por escopo), P13-E-01 (cânone com dependências), P16-E-01 (escala semântica até 100.000) e P18-K-01 (conflito a partir dos objetivos)
 
 ### Blocos fechados

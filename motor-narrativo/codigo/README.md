@@ -690,6 +690,14 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.40 · Escalada, cena e sequela, arco interno, oposição e Centering (especificação mestra v6, incremento 140)
+
+- A escalada de um arco segue a fase: mais acertos no começo, mais fracassos e perdas perto da crise, e obstáculo e aposta sempre crescendo até ela.
+- Cena e sequela se alternam, e a decisão tomada na sequela vira o objetivo da cena seguinte.
+- Qualquer personagem com traço ou meta ganha um arco interno: o que quer, a crença falsa, a verdade e uma crise que testa a crença.
+- Antagonistas e rivais têm planos que andam fora de cena e reagem ao que o protagonista faz.
+- A escolha entre nome, pronome e sujeito oculto pode ser decidida pela teoria do Centering, que evita pronome ambíguo e epíteto repetido. O texto das obras não mudou.
+
 ## v5.39 · Aprendizado por escopo, cânone com dependências, escala e conflito (especificação mestra v6, incremento 139)
 
 - O que um usuário ensina vale só para ele. Obra e estilo podem subir para o global quando há evidência, mas usuário e personagem não sobem.

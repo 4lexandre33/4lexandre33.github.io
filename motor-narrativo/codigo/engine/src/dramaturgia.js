@@ -49,3 +49,132 @@ export function criarApostas() {
     log: () => log.map((x) => ({ ...x })), recusas: () => recusas.map((x) => ({ ...x })),
   };
 }
+
+const rndDe = (semente) => { let h = 0x811c9dc5; for (const ch of String(semente)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; } let a = h || 1; return () => { a = (Math.imul(a ^ (a >>> 15), 0x2c1b3c6d) + 0x6d2b79f5) >>> 0; a ^= a >>> 12; return (a >>> 0) / 4294967296; }; };
+
+/**
+ * v5.40 · P18-K-02: escalada por tentativa e desfecho.
+ * O arco tem fases. Cada fase pesa os quatro desfechos de um jeito: no começo predominam o "sim" e o "sim, mas"; no
+ * agravamento e na crise, o "não" e o "não, e pior"; no clímax decide a escolha (sim ou não e pior, sem meio termo).
+ * `planejarEscalada({ tentativas, semente })` sorteia os desfechos pela fase de cada tentativa. Obstáculo e aposta nunca
+ * diminuem até a crise e chegam ao máximo nela; o clímax mantém o tamanho da crise.
+ */
+export const FASES_ARCO = Object.freeze(['apresentacao', 'complicacao', 'ponto-medio', 'agravamento', 'crise', 'climax']);
+export const PESOS_DESFECHO = Object.freeze({
+  apresentacao: { sim: 0.45, simMas: 0.35, nao: 0.15, naoEPior: 0.05 },
+  complicacao: { sim: 0.25, simMas: 0.35, nao: 0.25, naoEPior: 0.15 },
+  'ponto-medio': { sim: 0.3, simMas: 0.3, nao: 0.2, naoEPior: 0.2 },
+  agravamento: { sim: 0.1, simMas: 0.2, nao: 0.35, naoEPior: 0.35 },
+  crise: { sim: 0.0, simMas: 0.1, nao: 0.3, naoEPior: 0.6 },
+  climax: { sim: 0.6, simMas: 0, nao: 0, naoEPior: 0.4 },
+});
+export const faseDaTentativa = (i, n) => (n <= 1 ? 'climax' : i === n - 1 ? 'climax' : i === n - 2 ? 'crise' : FASES_ARCO[Math.min(3, Math.floor((i / Math.max(1, n - 2)) * 4))]);
+export function planejarEscalada({ tentativas = 8, semente = 'arco' } = {}) {
+  const rnd = rndDe(semente + '|escalada'); const out = []; let obst = 1, aposta = 1;
+  for (let i = 0; i < tentativas; i++) {
+    const fase = faseDaTentativa(i, tentativas); const P = PESOS_DESFECHO[fase]; let x = rnd(), desfecho = 'naoEPior';
+    for (const [k, p] of Object.entries(P)) { if (x < p) { desfecho = k; break; } x -= p; }
+    if (fase !== 'climax') { const sobe = desfecho === 'nao' || desfecho === 'naoEPior' ? 2 : 1; obst += sobe; aposta += desfecho === 'naoEPior' ? 2 : 1; }
+    if (fase === 'crise') { obst = Math.max(obst, ...out.map((t) => t.obstaculo)) + 1; aposta = Math.max(aposta, ...out.map((t) => t.aposta)) + 1; }
+    out.push({ tentativa: i + 1, fase, desfecho, obstaculo: obst, aposta });
+  }
+  return out;
+}
+
+/**
+ * v5.40 · P18-K-04: cena e sequela.
+ * A cena (objetivo, conflito, desfecho) alterna com a sequela (reação, dilema, decisão), e a decisão da sequela vira o
+ * objetivo da cena seguinte. `criarCenaESequela()` recusa duas cenas ou duas sequelas seguidas, cena sem as três partes,
+ * e cena cujo objetivo não é a decisão anterior (a não ser que o motivo da troca seja dito).
+ */
+export function criarCenaESequela() {
+  const seq = []; const recusas = []; const ultimo = () => seq.at(-1);
+  const recusar = (motivo) => { recusas.push(motivo); return { ok: false, motivo }; };
+  return {
+    cena({ objetivo, conflito, desfecho, trocaPorque = null } = {}) {
+      if (ultimo()?.tipo === 'cena') return recusar('cena depois de cena: falta a sequela');
+      if (!objetivo || !conflito || !desfecho) return recusar('cena precisa de objetivo, conflito e desfecho');
+      const dec = ultimo()?.decisao; if (dec && dec !== objetivo && !trocaPorque) return recusar(`o objetivo da cena devia ser a decisão anterior: "${dec}"`);
+      const c = { tipo: 'cena', objetivo, conflito, desfecho, ...(trocaPorque ? { trocaPorque } : {}) }; seq.push(c); return { ok: true, cena: c };
+    },
+    sequela({ reacao, dilema, decisao } = {}) {
+      if (ultimo()?.tipo !== 'cena') return recusar('sequela sem cena antes');
+      if (!reacao || !dilema || !decisao) return recusar('sequela precisa de reação, dilema e decisão');
+      const s = { tipo: 'sequela', reacao, dilema, decisao, reageA: ultimo().desfecho }; seq.push(s); return { ok: true, sequela: s };
+    },
+    proximoObjetivo: () => (ultimo()?.tipo === 'sequela' ? ultimo().decisao : null),
+    sequencia: () => seq.map((x) => ({ ...x })), recusas: () => [...recusas],
+  };
+}
+
+/**
+ * v5.40 · P18-K-05: arco interno para qualquer universo.
+ * Do que a ficha já tem (traços, metas, papel) sai o arco: o que quer (a meta), a crença falsa (pelo traço), a verdade
+ * que a desmente e o que precisa (viver a verdade). Traço desconhecido cai na regra geral, a partir da meta, então
+ * nenhum personagem com meta fica sem arco. `criseDoArco` monta a crise que testa a crença: conseguir o que quer pelo
+ * caminho da crença, ou abrir mão para viver a verdade.
+ */
+export const CRENCAS_POR_TRACO = Object.freeze({
+  debochado: ['se eu não levar nada a sério, nada me fere', 'levar a sério quem importa é o que protege'],
+  protetor: ['preciso dar conta de todos sozinho', 'deixar que os outros ajudem também é proteger'],
+  severo: ['afeto amolece e quem amolece perde', 'a firmeza que não escuta só ensina medo'],
+  orgulhoso: ['pedir ajuda é admitir que não valho nada', 'quem pede ajuda continua inteiro'],
+  ambicioso: ['só vou valer alguma coisa no topo', 'o que eu valho não está no lugar onde chego'],
+  desconfiado: ['quem se aproxima quer alguma coisa de mim', 'confiar é um risco que vale correr com alguns'],
+  impulsivo: ['quem pensa demais perde a chance', 'esperar também é agir'],
+  leal: ['ser leal é obedecer sem perguntar', 'às vezes a lealdade exige dizer não'],
+  timido: ['se eu aparecer, vão ver que não sou suficiente', 'ser visto não me diminui'],
+  cinico: ['ninguém faz nada de graça', 'algumas pessoas fazem, e eu posso ser uma delas'],
+  frio: ['sentir é uma fraqueza que os outros usam', 'o que eu sinto também é força'],
+  rebelde: ['toda regra existe para me prender', 'algumas regras protegem quem eu amo'],
+  curioso: ['saber tudo me deixa a salvo', 'há coisas que só se entende vivendo, não sabendo'],
+  justo: ['a regra vale mais que a pessoa', 'a justiça que esquece a pessoa vira crueldade'],
+});
+const semAcento = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+export function arcoInterno(p = {}) {
+  const metas = p.metas || []; const tracos = (p.tracos || []).map(semAcento); if (!metas.length && !tracos.length) return null;
+  const quer = metas[0] || 'ser reconhecido';
+  const t = tracos.find((x) => CRENCAS_POR_TRACO[x]);
+  const [crencaFalsa, verdade] = t ? CRENCAS_POR_TRACO[t] : [`só vou estar bem quando conseguir ${quer}`, `o que me falta não se resolve com ${quer}`];
+  return { quem: p.id ?? p.nome, nome: p.nome, quer, crencaFalsa, verdade, precisa: verdade, origem: t ? `traço: ${t}` : 'regra geral (pela meta)' };
+}
+export function criseDoArco(arco) {
+  if (!arco) return null;
+  return { testa: arco.crencaFalsa, dilema: `${arco.nome} pode ${arco.quer} agindo como sempre (porque ${arco.crencaFalsa}), ou abrir mão disso`,
+    opcoes: [{ escolha: 'quer', consegue: arco.quer, crenca: 'confirmada', custo: 'o que precisa fica para trás' }, { escolha: 'precisa', consegue: arco.precisa, crenca: 'abandonada', custo: `${arco.quer} fica em risco` }] };
+}
+
+/**
+ * v5.40 · P18-K-06: oposição com agência.
+ * Cada antagonista ou rival tem objetivo e plano próprios (passos com o que cada um precisa). `avancar(cap)` anda um passo
+ * de cada plano fora de cena, se ninguém o barrou. `reagir(acao)` olha o que o protagonista fez: se a ação tira algo de que
+ * um passo precisa, o opositor replaneja (põe um passo de contra-ataque antes) e sobe a sua hostilidade; se a ação o ajuda
+ * sem querer, ele aproveita e pula o passo. Tudo vai para o registro, com o capítulo e o motivo.
+ */
+export function criarOposicao(opositores = []) {
+  const O = opositores.map((o) => ({ id: o.id, objetivo: o.objetivo, plano: o.plano.map((p) => ({ ...p })), feito: [], hostilidade: o.hostilidade ?? 1, barrado: null }));
+  const reg = []; const por = (id) => O.find((o) => o.id === id);
+  return {
+    avancar(cap) {
+      for (const o of O) {
+        const p = o.plano[0]; if (!p) continue;
+        if (o.barrado) { reg.push({ cap, quem: o.id, evento: 'barrado', passo: p.passo, motivo: o.barrado }); o.barrado = null; continue; }
+        o.plano.shift(); o.feito.push(p.passo); reg.push({ cap, quem: o.id, evento: 'avancou', passo: p.passo, foraDeCena: true });
+        if (!o.plano.length) reg.push({ cap, quem: o.id, evento: 'objetivo-cumprido', objetivo: o.objetivo });
+      }
+    },
+    reagir({ cap, tira = [], da = [], descricao = '' } = {}) {
+      const out = [];
+      for (const o of O) {
+        const i = o.plano.findIndex((p) => (p.precisa || []).some((r) => tira.includes(r)));
+        if (i >= 0) { const alvo = o.plano[i]; const r = (alvo.precisa || []).find((x) => tira.includes(x)); const contra = { passo: `recuperar ${r}`, precisa: [], contraAtaque: true };
+          o.plano.splice(i, 0, contra); o.hostilidade += 1; o.barrado = `o protagonista tirou ${r}`; const e = { cap, quem: o.id, evento: 'replanejou', por: descricao, contra: contra.passo, hostilidade: o.hostilidade }; reg.push(e); out.push(e); continue; }
+        const j = o.plano.findIndex((p) => p.obtem && da.includes(p.obtem));
+        if (j >= 0) { const p = o.plano.splice(j, 1)[0]; const e = { cap, quem: o.id, evento: 'aproveitou', por: descricao, pulou: p.passo }; reg.push(e); out.push(e); }
+      }
+      return out;
+    },
+    estado: (id) => { const o = por(id); return o && { plano: o.plano.map((p) => p.passo), feito: [...o.feito], hostilidade: o.hostilidade }; },
+    registro: () => reg.map((x) => ({ ...x })),
+  };
+}
