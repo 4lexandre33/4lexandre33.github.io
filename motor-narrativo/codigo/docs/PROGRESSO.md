@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-25 · v5.67.0 · Programa MN, 120 de 149: o que vale a pena ligar
+
+O motor tem sete peças opcionais que ainda não entram na escrita: uma busca de lembranças mais esperta, emoções em várias escalas de tempo, um detector de cenas repetidas com outras palavras, um planejador que usa as ações reais do mundo, um auditor de "por que esse personagem fez isso", um verificador do cânone e uma revisão que só grava depois de validar. Medi cada uma contra a alternativa simples, na mesma situação e com os mesmos limites, contando acertos com resposta conhecida e o tempo de processador. Todas ganharam e custam pouco: quatro ficam marcadas para entrar na geração e três como auditoria. Ligar de fato cada uma à escrita vem nas próximas tarefas, sempre comparando o texto antes e depois.
+
 ## 2026-12-25 · v5.66.0 · Programa MN, 119 de 149: doze capítulos, quatro mundos
 
 Gerei 12 capítulos em quatro mundos: os dois pilotos, Mares de Vidro e um mundo novo, a Cidade dos Relógios (relojoeiros, um mistério sem magia nem luta). No meio de cada geração, matei o programa de propósito; outro programa continuou de onde o último salvamento parou, e os 12 capítulos saíram iguais aos de uma geração sem interrupção. Depois, abrindo o arquivo de novo, o motor achou fatos do começo da obra (quem soube de algo, quem pegou o quê). E cada capítulo foi conferido contra o registro: ninguém aparece antes de existir, quem conduz a cena está no texto, morto não age, e palavras de outro mundo não vazam. Nos quatro mundos, nenhum problema.

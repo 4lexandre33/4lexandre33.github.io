@@ -4,12 +4,12 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 119 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Tarefas | 120 / 149 concluídas (141 do prompt, 8 acrescentadas) |
 | Requisitos | 16 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-H08, MN-S01, MN-L07, MN-G09 |
+| Prontas agora | MN-H08, MN-L07, MN-G09 |
 | Caminho crítico (14) | MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
@@ -1567,15 +1567,17 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## S · Experimentos de baixo custo e encerramento (P2)
 
-Áreas: tools, tests, docs/desenvolvimento. 0 de 3 concluídas.
+Áreas: tools, tests, docs/desenvolvimento. 1 de 3 concluídas.
 
-### [ ] MN-S01 · Comparar técnicas opcionais por benefício e custo em CPU
+### [x] MN-S01 · Comparar técnicas opcionais por benefício e custo em CPU
 
-- **Estado:** pendente · **Prioridade:** P2 · **Onda:** 15
+- **Estado:** concluida · **Prioridade:** P2 · **Onda:** 15
 - **Depende de:** A04, O04
 - **Aceite:** Tabela de aplicabilidade, A/B com mesmos limites e decisão fundamentada para cada família
 - **Teste previsto:** `tests/mn/fase-s.test.js › MN-S01 Tabela de aplicabilidade, A/B com mesmos limites e decisão fundamentada para cada família`
 - **Base no legado:** P09-D, P17-A
+- **Situação na v5.47:** Feito na v5.67: tools/mn/comparar-tecnicas.mjs e docs/desenvolvimento/TECNICAS_OPCIONAIS.md — as sete famílias fora do caminho da geração (recuperação híbrida, emoções em quatro escalas, repetição estrutural, HTN por níveis × com operadores, IPOCL, cânone com dependências, confirmação transacional) rodam A e B na mesma entrada e com os mesmos limites, com métrica de verdade conhecida e tempo de CPU; regra única de decisão (orçamento: 5% do custo medido de um capítulo). Resultado: incorporar recuperação híbrida (lembranças opcionais), emoções multitemporais, HTN com operadores e confirmação transacional; auditar repetição por nível, IPOCL e cânone. São decisões: ligar cada uma à geração continua exigindo A/B do texto (G09, H08 e as próximas).
+- **Evidências:** `tests/mn/fase-s-s01.test.js › MN-S01 Tabela de aplicabilidade, A/B com mesmos limites e decisão fundamentada para cada família`
 
 ### [ ] MN-S02 · Reconciliar interfaces, documentação, testes e compatibilidade
 

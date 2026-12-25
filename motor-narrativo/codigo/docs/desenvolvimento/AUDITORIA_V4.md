@@ -544,7 +544,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | MN-R04 | Homologar perfil extremo progressivamente em 50 mil e 100 mil × 5 mil | undefined | pendente |
 | MN-R05 | Configurar teto exploratório de 100 mil × 10 mil e estimar recursos | undefined | pendente |
 | MN-R06 | Publicar relatório separado de escala extrema com limitações e retomada | undefined | pendente |
-| MN-S01 | Comparar técnicas opcionais por benefício e custo em CPU | undefined | pendente |
+| MN-S01 | Comparar técnicas opcionais por benefício e custo em CPU | undefined | concluida |
 | MN-S02 | Reconciliar interfaces, documentação, testes e compatibilidade | undefined | pendente |
 | MN-S03 | Encerrar programa completo de trabalho | undefined | pendente |
 | MN-A00 | Importar o grafo MN, conferir com as tabelas do prompt e reconciliar com o legado | undefined | concluida |

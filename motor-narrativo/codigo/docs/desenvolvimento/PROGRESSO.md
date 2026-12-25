@@ -2,6 +2,13 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 168 · 2026-12-25 · v5.67.0 · programa MN: 120/149 e 16/28 requisitos (técnicas opcionais)
+
+Feita e marcada com evidência: S01.
+- Comparação de técnicas opcionais (tools/mn/comparar-tecnicas.mjs → docs/desenvolvimento/TECNICAS_OPCIONAIS.md): sete famílias, A e B na mesma entrada e com os mesmos limites, benefício com verdade conhecida e tempo de CPU, regra única de decisão com orçamento de 5% de um capítulo.
+- Decisões: incorporar recuperação híbrida (MRR 0,33 → 1 nas lembranças opcionais), emoções em quatro escalas, HTN com operadores (o obstáculo muda o plano; o esqueleto por níveis não) e confirmação transacional (10 de 10 rascunhos inválidos sem sujar o núcleo); auditar repetição por nível, IPOCL e cânone.
+- Ligar cada técnica à geração continua exigindo A/B do texto; a comparação não altera o gerador.
+
 ## Incremento 167 · 2026-12-25 · v5.66.0 · programa MN: 119/149 e 16/28 requisitos (vertical de 12 capítulos)
 
 Feita e marcada com evidência: J02.

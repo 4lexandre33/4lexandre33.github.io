@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-25T13:33:06.965Z",
+ "gerado": "2026-12-25T14:14:00.750Z",
  "estados": [
   "pendente",
   "pronta",
@@ -29178,9 +29178,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 2,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.67: tools/mn/comparar-tecnicas.mjs e docs/desenvolvimento/TECNICAS_OPCIONAIS.md — as sete famílias fora do caminho da geração (recuperação híbrida, emoções em quatro escalas, repetição estrutural, HTN por níveis × com operadores, IPOCL, cânone com dependências, confirmação transacional) rodam A e B na mesma entrada e com os mesmos limites, com métrica de verdade conhecida e tempo de CPU; regra única de decisão (orçamento: 5% do custo medido de um capítulo). Resultado: incorporar recuperação híbrida (lembranças opcionais), emoções multitemporais, HTN com operadores e confirmação transacional; auditar repetição por nível, IPOCL e cânone. São decisões: ligar cada uma à geração continua exigindo A/B do texto (G09, H08 e as próximas).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-s-s01.test.js › MN-S01 Tabela de aplicabilidade, A/B com mesmos limites e decisão fundamentada para cada família",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-S"

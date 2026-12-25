@@ -690,6 +690,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.67.0 · Programa MN: técnicas opcionais medidas
+
+- Programa MN em 120 de 149 tarefas e 16 de 28 requisitos.
+- Sete técnicas opcionais comparadas por benefício e custo em CPU, com decisão para cada uma (docs/desenvolvimento/TECNICAS_OPCIONAIS.md).
+- Texto gerado igual ao da v5.66.
+
 ## v5.66.0 · Programa MN: vertical de 12 capítulos
 
 - Programa MN em 119 de 149 tarefas e 16 de 28 requisitos.

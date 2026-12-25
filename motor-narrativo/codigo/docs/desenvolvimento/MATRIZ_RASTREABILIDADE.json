@@ -6092,11 +6092,17 @@
    "MN-S03"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-s-s01.test.js › MN-S01 Tabela de aplicabilidade, A/B com mesmos limites e decisão fundamentada para cada família",
+    "data": "2026-12-25"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-CR-01",
