@@ -11729,10 +11729,6 @@ estudar de perto||peq fixo
   // engine/src/backup-obra.js
   var COLECOES_BACKUP = Object.freeze(["capitulos", "checkpoints", "manifestos"]);
 
-  // engine/src/lote-worker.js
-  var import_meta = {};
-  var ALVO = new URL("./lote-worker-alvo.js", import_meta.url);
-
   // engine/src/index.js
   function registroPadrao() {
     const r = criarRegistro();

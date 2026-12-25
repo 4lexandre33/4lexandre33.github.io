@@ -42166,7 +42166,6 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   // engine/src/lote-worker.js
   var import_meta = {};
   var nodeMod = (m) => import("node:" + m);
-  var ALVO = new URL("./lote-worker-alvo.js", import_meta.url);
   async function iniciarLoteEmWorker({ dir, opcoes, obra = "o", tamanho = 2, aoEtapa = null }) {
     const { Worker } = await nodeMod("worker_threads");
     const sinal2 = aoEtapa ? new Int32Array(new SharedArrayBuffer(4)) : null;
@@ -42176,7 +42175,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         Atomics.notify(sinal2, 0);
       }
     };
-    const w = new Worker(ALVO, { workerData: { dir, opcoes, obra, tamanho, sinal: sinal2 } });
+    const w = new Worker(new URL("./lote-worker-alvo.js", import_meta.url), { workerData: { dir, opcoes, obra, tamanho, sinal: sinal2 } });
     const lotes = [];
     let pausar = false;
     let cancelando = false;
