@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-25 · v5.70.0 · Programa MN, 126 de 149: editar sem trocar os fatos
+
+Quando alguém revisa um trecho, o motor agora compara a versão nova com a anterior procurando mudanças de fato, não de estilo: outro personagem, outro número, um "não" que sumiu, outro dia, a mão direita no lugar da esquerda, uma recusa que virou promessa. Se só o jeito de dizer mudou, a edição entra e a versão anterior fica guardada. Se um fato mudou, ela não entra sozinha: o motor mostra o que mudou e o que depende disso na história, e só aplica com aprovação — numa versão paralela da história, sem mexer na original. Dá para ver todas as versões de uma cena, voltar a uma antiga e exportar um volume inteiro na versão original ou na revisada; a exportação confere igual quando feita por outro programa.
+
 ## 2026-12-25 · v5.69.0 · Programa MN, 123 de 149: tamanho mínimo e nada sumindo do texto
 
 Agora dá para pedir um tamanho mínimo por capítulo. O motor conta as palavras do texto final (depois da revisão) e, se o capítulo ficar curto, não o entrega: para e explica quanto faltou e por quê — e, numa geração em lotes, nada é gravado. Nos mundos livres ele tenta crescer acrescentando cenas, mas só enquanto tem coisa nova para contar; quando começa a repetir frases, para e avisa que o mundo precisa de mais enredo, em vez de encher linguiça. Nos dois mundos de teste, que são pequenos, 500 palavras por capítulo passam e 800 já não.

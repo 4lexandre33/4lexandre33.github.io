@@ -5602,9 +5602,9 @@
   "estados": [
    "concluida",
    "concluida",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida"
   ],
   "evidencias": [
    {
@@ -5615,6 +5615,21 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-i.test.js › MN-I02 Rejeitar base vencida, IDs desconhecidos e perda de cena obrigatória",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-i-i03.test.js › MN-I03 Detectar mudança de mão ferida e recusa transformada em promessa",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-i-i04.test.js › MN-I04 Alteração material exige aprovação, recalcula dependentes e preserva texto anterior",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-i-i05.test.js › MN-I05 Restaurar original e edição, conferir ordem e contagem em novo processo",
     "data": "2026-12-25"
    }
   ]

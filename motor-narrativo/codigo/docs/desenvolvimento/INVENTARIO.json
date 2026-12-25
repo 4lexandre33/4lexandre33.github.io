@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-25T16:46:31.932Z",
+ "gerado": "2026-12-25T17:27:05.214Z",
  "totais": {
-  "modulos": 264,
-  "linhas": 32775,
-  "kb": 3096,
+  "modulos": 266,
+  "linhas": 32884,
+  "kb": 3109,
   "obraKB": 9.8,
   "naGeracao": 103,
   "foraDaGeracao": [
@@ -34,6 +34,7 @@
    "centering.js",
    "classes.js",
    "combinacoes.js",
+   "comparar-fatos-texto.js",
    "composicao-dados.js",
    "composicao.js",
    "conceitos-novos.js",
@@ -61,6 +62,7 @@
    "direcao-retroalimentada.js",
    "diversidade-niveis.js",
    "dramaturgia.js",
+   "edicao-ramo.js",
    "emergencia.js",
    "emocao-avaliada.js",
    "emocoes-multitemporais.js",
@@ -979,6 +981,20 @@
    "naGeracao": false,
    "exposto": true
   },
+  "comparar-fatos-texto.js": {
+   "linhas": 50,
+   "kb": 6.6,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "edicao-ramo.js",
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-I03: compara um texto original e uma edição em busca de mudanças de fato, não de estilo:",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "composicao-dados.js": {
    "linhas": 45,
    "kb": 3.5,
@@ -1650,6 +1666,22 @@
    "naGeracao": false,
    "exposto": true
   },
+  "edicao-ramo.js": {
+   "linhas": 57,
+   "kb": 6,
+   "exportacoes": 0,
+   "imports": [
+    "comparar-fatos-texto.js",
+    "previa-impacto.js"
+   ],
+   "importadoPor": [
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-I04: separa edição superficial de alteração factual. Cada cena tem um histórico de versões de",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "emergencia.js": {
    "linhas": 23,
    "kb": 2.2,
@@ -2232,8 +2264,8 @@
    "exposto": true
   },
   "index-mn.js": {
-   "linhas": 78,
-   "kb": 6.9,
+   "linhas": 80,
+   "kb": 7.1,
    "exportacoes": 0,
    "imports": [
     "contratos-mn.js",
@@ -2311,7 +2343,9 @@
     "guarda-canonica.js",
     "confronto-texto.js",
     "obra.js",
-    "equivalencia-texto.js"
+    "equivalencia-texto.js",
+    "comparar-fatos-texto.js",
+    "edicao-ramo.js"
    ],
    "importadoPor": [
     "index.js"
@@ -4065,6 +4099,7 @@
     "retcon.js"
    ],
    "importadoPor": [
+    "edicao-ramo.js",
     "index-mn.js"
    ],
    "responsabilidade": "Motor narrativo — MN-N07: explicar, antes de fazer, o que acontece se um acontecimento for desfeito ou substituído.",

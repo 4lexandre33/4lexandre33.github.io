@@ -772,6 +772,7 @@ var MotorNarrativo = (() => {
     aplicarAcordo: () => aplicarAcordo,
     aplicarAto: () => aplicarAto,
     aplicarCanoneAoPlano: () => aplicarCanoneAoPlano,
+    aplicarEdicao: () => aplicarEdicao,
     aplicarEvento: () => aplicarEvento,
     aplicarOperador: () => aplicarOperador,
     aplicarRetcon: () => aplicarRetcon,
@@ -848,6 +849,7 @@ var MotorNarrativo = (() => {
     combinacoesDe: () => combinacoesDe,
     compararComHumanos: () => compararComHumanos,
     compararEstrutura: () => compararEstrutura,
+    compararFatosTexto: () => compararFatosTexto,
     compararLexicografico: () => compararLexicografico,
     compararOpcoes: () => compararOpcoes,
     compatibilidade: () => compatibilidade,
@@ -1069,6 +1071,7 @@ var MotorNarrativo = (() => {
     exportarTextoCompleto: () => exportarTextoCompleto,
     exportarTextoPara: () => exportarTextoPara,
     exportarViajante: () => exportarViajante,
+    exportarVolume: () => exportarVolume,
     expressoesDe: () => expressoesDe,
     extrairEventos: () => extrairEventos,
     fabricar: () => fabricar,
@@ -1111,6 +1114,7 @@ var MotorNarrativo = (() => {
     hashTexto: () => hashTexto,
     historiaCanonica: () => historiaCanonica,
     historiaDoFato: () => historiaDoFato,
+    historicoDeEdicoes: () => historicoDeEdicoes,
     identificarPersonagens: () => identificarPersonagens,
     impactoDeRemover: () => impactoDeRemover,
     impactoDeRetcon: () => impactoDeRetcon,
@@ -1148,6 +1152,7 @@ var MotorNarrativo = (() => {
     lerProposicao: () => lerProposicao,
     lerSalvo: () => lerSalvo,
     lerSentido: () => lerSentido,
+    lerVersoesDaCena: () => lerVersoesDaCena,
     lexicoCarregado: () => lexicoCarregado,
     ligacoesMotivacionais: () => ligacoesMotivacionais,
     linhagem: () => linhagem,
@@ -1275,6 +1280,7 @@ var MotorNarrativo = (() => {
     registrarCriticas: () => registrarCriticas,
     registrarDecisao: () => registrarDecisao,
     registrarLemas: () => registrarLemas,
+    registrarTextoDaCena: () => registrarTextoDaCena,
     registrarTransferencia: () => registrarTransferencia,
     registroPadrao: () => registroPadrao,
     regrasValidas: () => regrasValidas,
@@ -1298,6 +1304,7 @@ var MotorNarrativo = (() => {
     restaurarBackup: () => restaurarBackup,
     restaurarFrio: () => restaurarFrio,
     restaurarNucleo: () => restaurarNucleo,
+    restaurarVersao: () => restaurarVersao,
     resumirCapitulo: () => resumirCapitulo,
     resumirCriticas: () => resumirCriticas,
     resumirEventos: () => resumirEventos,
@@ -3654,7 +3661,7 @@ pousar|pardal libélula corvo vespa
       const [g, n] = um(ASSUNTOS[tema] || ASSUNTOS.amizade, "topico" + tema);
       return [tema in ASSUNTOS ? tema : "amizade", n, g];
     }
-    function tentarMoldes(moldes, chave6, ctx, cru = false) {
+    function tentarMoldes(moldes, chave7, ctx, cru = false) {
       const idx = moldes.map((_, i) => i);
       for (let i = idx.length - 1; i > 0; i--) {
         const j = Math.floor(rnd() * (i + 1));
@@ -4193,7 +4200,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.69.0";
+  var VERSAO = "5.70.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -5245,10 +5252,10 @@ pousar|pardal libélula corvo vespa
         s = s.slice(0, -1);
         inferidos++;
       }
-      const chave6 = classe === "P" ? w : w.toLowerCase();
+      const chave7 = classe === "P" ? w : w.toLowerCase();
       const ent = { c: classe, s, i: inf || void 0, f: fl || void 0, m: mu || void 0, g: gen || void 0, n: n3 || void 0, nf: n3f || void 0 };
-      const ja = lex2.get(chave6);
-      if (!ja || classe === "V") lex2.set(chave6, ent);
+      const ja = lex2.get(chave7);
+      if (!ja || classe === "V") lex2.set(chave7, ent);
       else if (fl && ja.f !== fl) ja.f = (ja.f || "") + fl;
       if (mu) comMundo++;
       porClasse[classe] = (porClasse[classe] || 0) + 1;
@@ -5674,24 +5681,24 @@ pousar|pardal libélula corvo vespa
   }
   function analisarPalavra(palavra) {
     if (!LEX || !palavra) return null;
-    const chave6 = String(palavra);
-    if (CACHE.has(chave6)) return CACHE.get(chave6);
+    const chave7 = String(palavra);
+    if (CACHE.has(chave7)) return CACHE.get(chave7);
     let r = null;
     if (SFX) {
-      if (/^[A-ZÀ-Ý]/.test(chave6) && LEX.get(chave6)?.c === "P") r = res(chave6, LEX.get(chave6), "nome");
+      if (/^[A-ZÀ-Ý]/.test(chave7) && LEX.get(chave7)?.c === "P") r = res(chave7, LEX.get(chave7), "nome");
       else {
-        const w = chave6.toLowerCase();
+        const w = chave7.toLowerCase();
         let as = analisesDaForma(w);
         if (w.includes("-") && (!as.length || as.every((x) => x.e.c !== "V" || x.flag === null || !CONJ.has(x.flag)))) {
           const rp = analisarComPronome(w);
           if (rp) {
-            CACHE.set(chave6, rp);
+            CACHE.set(chave7, rp);
             return rp;
           }
         } else if (w.includes("-") && as.length) {
           const rp = analisarComPronome(w);
           if (rp) {
-            CACHE.set(chave6, rp);
+            CACHE.set(chave7, rp);
             return rp;
           }
         }
@@ -5703,13 +5710,13 @@ pousar|pardal libélula corvo vespa
         }
       }
     }
-    if (!r) r = analisarHeuristico(chave6);
+    if (!r) r = analisarHeuristico(chave7);
     else if (r.classe === "verbo" && r.traços && /2ª/.test(r.traços.pessoa || "")) {
-      const h = analisarHeuristico(chave6);
+      const h = analisarHeuristico(chave7);
       if (h && h.classe !== "verbo") r = h;
     }
     if (CACHE.size > 5e4) CACHE.clear();
-    CACHE.set(chave6, r);
+    CACHE.set(chave7, r);
     return r;
   }
   var REL = null;
@@ -6679,11 +6686,11 @@ pousar|pardal libélula corvo vespa
   // engine/src/casar.js
   var indice = null;
   var lista = (s) => (s || "").trim().split(/\s+/).filter(Boolean);
-  function especificar(tok2) {
-    if (tok2 === "*") return { qualquer: true };
-    const m = tok2.match(/^\{([^}]+)\}(?:-\w+)?$/);
+  function especificar(tok3) {
+    if (tok3 === "*") return { qualquer: true };
+    const m = tok3.match(/^\{([^}]+)\}(?:-\w+)?$/);
     if (m) return { set: formas(m[1]) };
-    return { set: new Set(tok2.split("|").map((x) => x.toLowerCase())) };
+    return { set: new Set(tok3.split("|").map((x) => x.toLowerCase())) };
   }
   function compilar() {
     const palavras6 = /* @__PURE__ */ new Map();
@@ -6694,20 +6701,20 @@ pousar|pardal libélula corvo vespa
       mapa.get(k).push(v2);
     };
     let nTermos = 0;
-    for (const [chave6, e] of Object.entries(BIBLIOTECA)) {
+    for (const [chave7, e] of Object.entries(BIBLIOTECA)) {
       const peso2 = e.peso ?? 1;
       for (const v2 of lista(e.v)) {
         nTermos++;
-        for (const f of formas(v2)) add3(palavras6, f, { chave: chave6, peso: peso2, termo: v2, verbo: true });
+        for (const f of formas(v2)) add3(palavras6, f, { chave: chave7, peso: peso2, termo: v2, verbo: true });
       }
       for (const p of lista(e.p)) {
         nTermos++;
-        add3(palavras6, p.toLowerCase(), { chave: chave6, peso: peso2 * 0.8, termo: p });
+        add3(palavras6, p.toLowerCase(), { chave: chave7, peso: peso2 * 0.8, termo: p });
       }
       for (const l of e.l || []) {
         nTermos++;
         const specs = l.trim().split(/\s+/).map(especificar);
-        const item = { chave: chave6, peso: Math.max(1, peso2) * 1.2, specs, termo: l };
+        const item = { chave: chave7, peso: Math.max(1, peso2) * 1.2, specs, termo: l };
         if (specs[0].qualquer) locucoesAbertas.push(item);
         else for (const f of specs[0].set) add3(locucoes, f, item);
       }
@@ -6740,9 +6747,9 @@ pousar|pardal libélula corvo vespa
     const porSub = {};
     const achados = [];
     const coberto = /* @__PURE__ */ new Set();
-    const somar2 = (chave6, peso2, termo, tipo, pos) => {
-      porSub[chave6] = (porSub[chave6] || 0) + peso2;
-      achados.push({ chave: chave6, termo, peso: peso2, tipo, pos });
+    const somar2 = (chave7, peso2, termo, tipo, pos) => {
+      porSub[chave7] = (porSub[chave7] || 0) + peso2;
+      achados.push({ chave: chave7, termo, peso: peso2, tipo, pos });
     };
     for (let i = 0; i < toks.length; i++) {
       const cands = [...idx.locucoes.get(toks[i].w) || [], ...toks[i].b !== toks[i].w ? idx.locucoes.get(toks[i].b) || [] : [], ...idx.locucoesAbertas];
@@ -6789,8 +6796,8 @@ pousar|pardal libélula corvo vespa
           return;
         }
         if (!a.sentido || a.inferido) return;
-        const chave6 = SENTIDO_PARA_FUNCAO[a.sentido];
-        if (chave6 && (a.codigo === "V" || a.sentido === "noun.feeling")) somar2(chave6, 0.5, t3.w, "x", i);
+        const chave7 = SENTIDO_PARA_FUNCAO[a.sentido];
+        if (chave7 && (a.codigo === "V" || a.sentido === "noun.feeling")) somar2(chave7, 0.5, t3.w, "x", i);
       });
     }
     for (const ex of extras) {
@@ -6804,8 +6811,8 @@ pousar|pardal libélula corvo vespa
     }
     return { porSub, achados, n3 };
   }
-  function alternativas(chave6, termo, n = 6) {
-    const e = BIBLIOTECA[chave6];
+  function alternativas(chave7, termo, n = 6) {
+    const e = BIBLIOTECA[chave7];
     if (!e) return [];
     const t3 = String(termo).toLowerCase();
     const pool = [
@@ -7308,9 +7315,9 @@ pousar|pardal libélula corvo vespa
     "avaliar.juizo": { positivo: "Juízo positivo", negativo: "Juízo negativo", belo: "Belo", feio: "Feio" },
     "expor.relacao": { parentesco: "Parentesco" }
   };
-  function nome3(chave6) {
-    if (!chave6) return "";
-    const p = chave6.split(".");
+  function nome3(chave7) {
+    if (!chave7) return "";
+    const p = chave7.split(".");
     const t3 = TAXONOMIA3[p[0] + "." + p[1]];
     return t3 && t3[p[2]] || p[2] || "";
   }
@@ -7641,7 +7648,7 @@ pousar|pardal libélula corvo vespa
     }
     if (relacoesCarregadas()) {
       const nomesMap = new Map((r.personagens || []).map((p) => [p.toLowerCase(), p]));
-      const tempos = fr2.map((f) => {
+      const tempos2 = fr2.map((f) => {
         if (!narr(f) || f.funcoes.interiorizar.ativo || f.funcoes.expor.ativo && f.funcoes.expor.subtipo === "regra_mundo") return null;
         let pas = 0, pre = 0;
         for (const x of anatomia(f.texto, nomesMap)) {
@@ -7654,11 +7661,11 @@ pousar|pardal libélula corvo vespa
         return pas > pre ? "passado" : pre > pas ? "presente" : null;
       });
       const cont = { passado: 0, presente: 0 };
-      for (const t3 of tempos) if (t3) cont[t3]++;
+      for (const t3 of tempos2) if (t3) cont[t3]++;
       const base2 = cont.passado >= cont.presente ? "passado" : "presente";
       if (cont[base2] >= 4) {
         let n = 0;
-        tempos.forEach((t3, i) => {
+        tempos2.forEach((t3, i) => {
           if (t3 && t3 !== base2 && n < 4) {
             n++;
             add3({ i, regra: "tempo-verbal", funcao: "estruturar", titulo: `A narração passou para o ${t3}`, detalhe: `O texto é narrado no ${base2}; aqui os verbos estão no ${t3}. Se não for de propósito (presente histórico, um comentário do narrador), volte para o ${base2}.` });
@@ -8265,18 +8272,18 @@ pousar|pardal libélula corvo vespa
   var conta = (lista6, conjunto) => lista6.reduce((n, w) => n + (conjunto.has(w) ? 1 : 0), 0);
   function representar(frase, pre) {
     if (frase.tipo === "quebra" || frase.tipo === "titulo") return { score: 0, pistas: [] };
-    const { tempos, minus: minus2, palavras: palavras6 } = pre;
+    const { tempos: tempos2, minus: minus2, palavras: palavras6 } = pre;
     const verbosFala = conta(minus2, FALA);
     const estados = conta(minus2, ESTADO);
     const mente = conta(minus2, MENTE);
-    const acao = Math.max(0, tempos.perfeito - verbosFala - mente);
+    const acao = Math.max(0, tempos2.perfeito - verbosFala - mente);
     return pontuar([
       [frase.tipo === "dialogo" ? 1.4 : 0, "fala de personagem"],
       [verbosFala ? 0.8 : 0, "verbo de fala"],
       [acao * 0.55, "verbo de ação no perfeito"],
       [pre.curta && acao ? 0.3 : 0, "frase curta de ação"],
       [-0.25 * estados, ""],
-      [-0.3 * tempos.mais_que_perfeito, ""],
+      [-0.3 * tempos2.mais_que_perfeito, ""],
       [palavras6.length > 35 ? -0.3 : 0, ""]
     ]);
   }
@@ -8304,12 +8311,12 @@ pousar|pardal libélula corvo vespa
   }
   function descrever2(frase, pre) {
     if (frase.tipo === "dialogo" || frase.tipo === "quebra" || frase.tipo === "titulo") return { score: 0, pistas: [] };
-    const { minus: minus2, tempos } = pre;
+    const { minus: minus2, tempos: tempos2 } = pre;
     const sensorial = conta(minus2, SENSORIAL);
     const espacial = ESPACIAL.test(frase.texto);
     const estados = Math.max(0, conta(minus2, ESTADO) - (EXPOSICAO[4].test(frase.texto) ? 1 : 0));
     const concreto = sensorial > 0 || espacial;
-    const imperfeitoAcao = Math.max(0, tempos.imperfeito - estados);
+    const imperfeitoAcao = Math.max(0, tempos2.imperfeito - estados);
     return pontuar([
       [estados * (concreto ? 0.5 : 0.15), "verbo de estado"],
       [imperfeitoAcao * 0.35, "imperfeito durativo"],
@@ -8317,13 +8324,13 @@ pousar|pardal libélula corvo vespa
       [espacial ? 0.45 : 0, "posição no espaço"],
       [pre.pergunta || pre.exclamacao ? -0.6 : 0, ""],
       [u(/\bcomo (um|uma|se)\b/i).test(frase.texto) ? 0.35 : 0, "comparação"],
-      [-0.35 * Math.max(0, tempos.perfeito - 1), ""],
+      [-0.35 * Math.max(0, tempos2.perfeito - 1), ""],
       [-0.4 * conta(minus2, MENTE), ""]
     ]);
   }
   function interiorizar(frase, pre, ctx) {
     if (frase.tipo === "quebra" || frase.tipo === "titulo") return { score: 0, pistas: [], quem: null, modo: null };
-    const { minus: minus2, tempos } = pre;
+    const { minus: minus2, tempos: tempos2 } = pre;
     const mente = conta(minus2, MENTE);
     const emocao = conta(minus2, EMOCOES);
     const texto2 = frase.texto;
@@ -8331,11 +8338,11 @@ pousar|pardal libélula corvo vespa
     const narracao = frase.tipo === "narracao";
     const pergExcl = narracao && (pre.pergunta || pre.exclamacao);
     const interj = narracao && INTERJEICOES.test(texto2);
-    const deitico = narracao && DEITICOS.test(texto2) && tempos.imperfeito + tempos.perfeito + tempos.futuro_pret > 0;
-    const semVerbo = tempos.perfeito + tempos.imperfeito + tempos.mais_que_perfeito + tempos.futuro_pret === 0;
-    const fragmento = narracao && pre.palavras.length <= 5 && tempos.perfeito === 0 && !ESTADO_INICIAL.test(texto2) && (semVerbo || pre.palavras.length <= 3) && (ctx.focoAtual || semVerbo && pre.palavras.length <= 3 && ctx.ultimoNome);
+    const deitico = narracao && DEITICOS.test(texto2) && tempos2.imperfeito + tempos2.perfeito + tempos2.futuro_pret > 0;
+    const semVerbo = tempos2.perfeito + tempos2.imperfeito + tempos2.mais_que_perfeito + tempos2.futuro_pret === 0;
+    const fragmento = narracao && pre.palavras.length <= 5 && tempos2.perfeito === 0 && !ESTADO_INICIAL.test(texto2) && (semVerbo || pre.palavras.length <= 3) && (ctx.focoAtual || semVerbo && pre.palavras.length <= 3 && ctx.ultimoNome);
     const tagFinal = narracao && /,\s*(claro|óbvio|né|lógico|pelo visto|aparentemente)[.!?]?$/i.test(texto2);
-    const livre2 = pergExcl || interj || tagFinal || deitico && (mente || tempos.futuro_pret || pre.curta) || fragmento;
+    const livre2 = pergExcl || interj || tagFinal || deitico && (mente || tempos2.futuro_pret || pre.curta) || fragmento;
     const psico = mente > 0 || emocao > 0;
     const r = pontuar([
       [citado ? 1.3 : 0, "pensamento citado"],
@@ -8344,7 +8351,7 @@ pousar|pardal libélula corvo vespa
       [tagFinal ? 0.9 : 0, 'comentário colado ao pensamento ("…, claro.")'],
       [deitico && livre2 ? 0.6 : 0, "agora/aqui com verbo no passado"],
       [fragmento && livre2 ? 0.6 : 0, "fragmento de pensamento"],
-      [tempos.futuro_pret && narracao ? 0.35 : 0, "futuro do pretérito"],
+      [tempos2.futuro_pret && narracao ? 0.35 : 0, "futuro do pretérito"],
       [mente * 0.75, "verbo de pensamento ou memória"],
       [emocao * 0.45, "emoção nomeada"],
       [frase.tipo === "dialogo" && !citado ? -1 : 0, ""]
@@ -9929,11 +9936,11 @@ N11.extincao 0.5: sumir desaparecer
     const id = { ato: 0, seq: 0, cena: 0, beat: 0 };
     let destinoAnterior = null, objeto = ficha.objeto;
     const transicoes = [...TRANSICOES, ...MAIS_TRANSICOES];
-    const novo = (lst, chave6) => {
-      const l = lst.filter((x2) => !usados.has(chave6 + x2));
-      if (!l.length) for (const x2 of lst) usados.delete(chave6 + x2);
+    const novo = (lst, chave7) => {
+      const l = lst.filter((x2) => !usados.has(chave7 + x2));
+      if (!l.length) for (const x2 of lst) usados.delete(chave7 + x2);
       const x = rnd.escolher(l.length ? l : lst);
-      usados.add(chave6 + x);
+      usados.add(chave7 + x);
       return x;
     };
     const P0 = ficha.papel.P;
@@ -10178,13 +10185,13 @@ N11.extincao 0.5: sumir desaparecer
       const t3 = m.replace(/\{a:\w\}/g, "o").replace(/\{ele:\w\}/g, "ele").replace(/\{P\}/g, nomes[0]).replace(/\{A\}/g, nomes[1]).replace(/\{B\}/g, nomes[2]).replace(/\{M\}/g, nomes[3]).replace(/\{O\}/g, "o " + rnd.escolher(BANCO.objetos)).replace(/\{L2?\}/g, "a " + rnd.escolher(BANCO.lugares));
       return { t: t3, nomes };
     };
-    for (const [chave6, b] of Object.entries(BEATS)) for (const m of b.moldes) for (let k = 0; k < 3; k++) {
+    for (const [chave7, b] of Object.entries(BEATS)) for (const m of b.moldes) for (let k = 0; k < 3; k++) {
       const { t: t3, nomes } = preencherMascarado(m);
-      itens.push({ texto: t3, chave: chave6, mascarar: nomes });
+      itens.push({ texto: t3, chave: chave7, mascarar: nomes });
     }
-    for (const [chave6, lst] of Object.entries(MODELOS_PAPEL)) for (const m of lst) for (let k = 0; k < 2; k++) {
+    for (const [chave7, lst] of Object.entries(MODELOS_PAPEL)) for (const m of lst) for (let k = 0; k < 2; k++) {
       const { t: t3, nomes } = preencherMascarado(m);
-      itens.push({ texto: t3, chave: chave6, mascarar: nomes });
+      itens.push({ texto: t3, chave: chave7, mascarar: nomes });
     }
     for (const linha of VERBOS_OPERACAO.trim().split("\n")) {
       const m = linha.match(/^(N\d+)\.(\w+) [\d.]+: (.+)$/);
@@ -10386,8 +10393,8 @@ N11.extincao 0.5: sumir desaparecer
     return LEMAS;
   }
   var NAO_VERBO2 = new Set("cedo logo como entre sobre contra para fora casa canto corte jogo grito volta fim medo nada tanto quanto pouco muito ainda calma luta fuga queda busca ataque golpe salto passo marcha caça".split(" "));
-  function lemasDe(tok2) {
-    const w = tok2.toLowerCase();
+  function lemasDe(tok3) {
+    const w = tok3.toLowerCase();
     if (NAO_VERBO2.has(w)) return [];
     const out = /* @__PURE__ */ new Set();
     for (const k of [w, semCliticos(w)]) for (const l of FORMAS.get(k) || []) out.add(l);
@@ -10805,9 +10812,9 @@ N11.extincao 0.5: sumir desaparecer
           if (e < -8) continue;
           const bonus = s === "∅" ? 0 : 0.8 * (TR[mem]?.[s] || 0);
           const m2 = s === "∅" ? mem : s;
-          const chave6 = `${s}|${m2}`;
+          const chave7 = `${s}|${m2}`;
           const total = v2 + e + bonus;
-          if (!nv.has(chave6) || nv.get(chave6).v < total) nv.set(chave6, { v: total, trilha: [...trilha, s] });
+          if (!nv.has(chave7) || nv.get(chave7).v < total) nv.set(chave7, { v: total, trilha: [...trilha, s] });
         }
       }
       V = new Map([...nv].sort((a, b) => b[1].v - a[1].v).slice(0, 40));
@@ -11059,12 +11066,12 @@ N11.extincao 0.5: sumir desaparecer
       O: comArtigo(perto(["objeto"]) || perto(["natureza"])) || "o objeto"
     };
   }
-  function sugerirInsercao(resultado, i, chave6) {
-    const [n] = chave6.split(".");
+  function sugerirInsercao(resultado, i, chave7) {
+    const [n] = chave7.split(".");
     const ctx = contextoDaCena(resultado, i);
-    const modelos = MODELOS_PAPEL[chave6] || [];
+    const modelos = MODELOS_PAPEL[chave7] || [];
     const preencher2 = (s) => contrair3(s.replace(/\{([ABLO])\}/g, (_, k) => ctx[k])).replace(/^(—\s)?(.)/, (m) => m.toUpperCase());
-    return { chave: chave6, n, papel: nomePapel(n, chave6.split(".")[1]), primitiva: PRIMITIVAS[n]?.nome, contexto: ctx, frases: modelos.map(preencher2) };
+    return { chave: chave7, n, papel: nomePapel(n, chave7.split(".")[1]), primitiva: PRIMITIVAS[n]?.nome, contexto: ctx, frases: modelos.map(preencher2) };
   }
   function inserirDepois(texto2, resultado, i, nova) {
     const f = resultado.frases[i];
@@ -12253,8 +12260,8 @@ N11.extincao 0.5: sumir desaparecer
     const mudar = (e, componente, depois, frase, causa) => {
       if (!e) return;
       const antes = e.comp[componente];
-      const igual2 = JSON.stringify(antes) === JSON.stringify(depois);
-      if (igual2) return;
+      const igual3 = JSON.stringify(antes) === JSON.stringify(depois);
+      if (igual3) return;
       e.comp[componente] = depois;
       mudancas.push({ frase, entidade: e.nome, componente, antes: antes ?? null, depois, causa, natureza: NATUREZA[componente] || "duradouro" });
     };
@@ -14006,16 +14013,16 @@ N11.extincao 0.5: sumir desaparecer
       const v2 = t3[k];
       return typeof v2 === "function" ? v2.bind(logJanela) : v2;
     } });
-    function entidade(chave6, dados = {}) {
-      if (porChave.has(chave6)) {
-        const id2 = porChave.get(chave6);
+    function entidade(chave7, dados = {}) {
+      if (porChave.has(chave7)) {
+        const id2 = porChave.get(chave7);
         if (dados.nome) Object.assign(entidades.get(id2), dados);
         return id2;
       }
       const id = "ent_" + String(++nEnt).padStart(5, "0");
       if (pend.length || emitindoTx) entTx.push(id);
-      entidades.set(id, { id, chave: chave6, classe: dados.classe || chave6.split(":")[0], nome: dados.nome || chave6.split(":").slice(1).join(":"), apelidos: dados.apelidos || [], universo: dados.universo || universo, prototipo: dados.prototipo || null, criadoEm: { ...instanteAtual }, ...dados.tipoObjetivo ? { tipoObjetivo: dados.tipoObjetivo, dono: dados.dono ?? null } : {} });
-      porChave.set(chave6, id);
+      entidades.set(id, { id, chave: chave7, classe: dados.classe || chave7.split(":")[0], nome: dados.nome || chave7.split(":").slice(1).join(":"), apelidos: dados.apelidos || [], universo: dados.universo || universo, prototipo: dados.prototipo || null, criadoEm: { ...instanteAtual }, ...dados.tipoObjetivo ? { tipoObjetivo: dados.tipoObjetivo, dono: dados.dono ?? null } : {} });
+      porChave.set(chave7, id);
       return id;
     }
     let emitindoTx = false;
@@ -14409,12 +14416,12 @@ N11.extincao 0.5: sumir desaparecer
         for (const [cp, ids] of porCap) frio.gravar("icap", String(cp), [...frio.ler("icap", String(cp)) || [], ...ids]);
         for (const [e, m] of porEnt) for (const [cp, ids] of [...m].sort((a, b) => a[0] - b[0])) {
           const ult = ultCapEnt.get(e);
-          const chave6 = e + "@" + cp;
+          const chave7 = e + "@" + cp;
           if (ult === cp) {
-            const r2 = frio.ler("ient", chave6);
-            frio.gravar("ient", chave6, { ids: [...r2.ids, ...ids], ant: r2.ant });
+            const r2 = frio.ler("ient", chave7);
+            frio.gravar("ient", chave7, { ids: [...r2.ids, ...ids], ant: r2.ant });
           } else {
-            frio.gravar("ient", chave6, { ids, ant: ult ?? null });
+            frio.gravar("ient", chave7, { ids, ant: ult ?? null });
             ultCapEnt.set(e, cp);
           }
         }
@@ -15056,7 +15063,7 @@ N11.extincao 0.5: sumir desaparecer
     return E22;
   }
   function planejar2(E0, meta, { operadores = OPERADORES.filter((o) => o.categoria !== "composto"), candidatos: candidatos2 = {}, profundidade = 4, limite = 2e4 } = {}) {
-    const chave6 = (E2) => JSON.stringify([E2.local, E2.posse, E2.estado, E2.saber]);
+    const chave7 = (E2) => JSON.stringify([E2.local, E2.posse, E2.estado, E2.saber]);
     const combos = (o) => {
       const papeis = Object.keys(o.papeis).filter((k) => o.papeis[k].obrigatorio);
       let out = [{}];
@@ -15096,7 +15103,7 @@ N11.extincao 0.5: sumir desaparecer
       }
     };
     let fila = [{ E: E0, plano: [] }];
-    const visto = /* @__PURE__ */ new Set([chave6(E0)]);
+    const visto = /* @__PURE__ */ new Set([chave7(E0)]);
     let n = 0;
     for (let d2 = 0; d2 < profundidade && fila.length; d2++) {
       const prox = [];
@@ -15105,7 +15112,7 @@ N11.extincao 0.5: sumir desaparecer
         if (!o.pre.every((c2) => ok(E2, c2, papeis))) continue;
         const E22 = structuredClone(E2);
         aplicarEvento(E22, { tipo: o.id, papeis, efeitos: o.efe.map((c2) => ({ ...c2, sujeito: res2(c2.sujeito, papeis), objeto: res2(c2.objeto, papeis), valor: res2(c2.valor, papeis) })), testemunhas: [] });
-        const k = chave6(E22);
+        const k = chave7(E22);
         if (visto.has(k)) continue;
         visto.add(k);
         const p2 = [...plano, { op: o.id, papeis }];
@@ -15335,11 +15342,11 @@ N11.extincao 0.5: sumir desaparecer
       }
       return ix.m;
     }
-    porChave(chave6) {
-      return (this._porChave().get(chave6) || []).find((g) => g.chave === chave6 && !FINAIS.has(g.estado));
+    porChave(chave7) {
+      return (this._porChave().get(chave7) || []).find((g) => g.chave === chave7 && !FINAIS.has(g.estado));
     }
-    existeChave(chave6) {
-      return (this._porChave().get(chave6) || []).some((g) => g.chave === chave6);
+    existeChave(chave7) {
+      return (this._porChave().get(chave7) || []).some((g) => g.chave === chave7);
     }
     /* MN-L07: índice dos objetivos abertos, na ordem da lista (= ordem de criação). Estendido com os criados desde a última
        consulta e atualizado em `transicao` (o único lugar que muda o estado de um objetivo); refeito se a lista for trocada
@@ -16545,9 +16552,9 @@ N11.extincao 0.5: sumir desaparecer
       for (const x of lugares.values()) for (const i of x.inv.values()) if (donoDe(i) === id) posses.push(i.s);
       return { tem: { posses, ...extra.tem }, deve: extra.deve || [], precisa: extra.precisa || null, quer: extra.quer || [], lembra: (memorias[id] || []).slice(-8).map((e) => `cap. ${e.cap}, ${e.lugar}: ${e.oque} (${e.resultado || "—"})`), crencas: extra.crencas || [] };
     }
-    function expor2(chave6) {
-      if (leitorSabe.has(chave6)) return false;
-      leitorSabe.add(chave6);
+    function expor2(chave7) {
+      if (leitorSabe.has(chave7)) return false;
+      leitorSabe.add(chave7);
       contagem.exposicoes++;
       return true;
     }
@@ -17420,10 +17427,10 @@ N11.extincao 0.5: sumir desaparecer
       return null;
     }
     const esquemasDe = (filtro = () => true) => prep.filter((p) => filtro(p.meta || {}, p)).map((p) => ({ id: p.id, gen: p.gen, n: p.n, meta: p.meta }));
-    function contar2(chave6) {
+    function contar2(chave7) {
       const por = {};
       for (const p of prep) {
-        const k = chave6 ? p.meta?.[chave6] ?? "—" : p.id;
+        const k = chave7 ? p.meta?.[chave7] ?? "—" : p.id;
         por[k] = (por[k] || 0) + p.n;
       }
       return { total, genericos: prep.length, por };
@@ -17604,9 +17611,9 @@ N11.extincao 0.5: sumir desaparecer
     recrutar: ["mundo", ["idealismo", "contato"]],
     provar: ["mundo", ["idealismo", "poder"]]
   };
-  var serveDe = (chave6) => {
-    if (!chave6) return null;
-    for (const [k, v2] of Object.entries(SERVE)) if (chave6 === k || chave6.startsWith(k)) return v2;
+  var serveDe = (chave7) => {
+    if (!chave7) return null;
+    for (const [k, v2] of Object.entries(SERVE)) if (chave7 === k || chave7.startsWith(k)) return v2;
     return null;
   };
   var SER_DO_DESEJO_G = { familia: "proteger", contato: "proteger", romance: "proteger", aceitacao: "proteger", ordem: "proteger", comer: "proteger", tranquilidade: "proteger", independencia: "livre", curiosidade: "livre", vinganca: "livre", idealismo: "livre", poupanca: "livre", poder: "forte", status: "forte", exercicio: "forte", honra: "forte" };
@@ -17975,7 +17982,7 @@ N11.extincao 0.5: sumir desaparecer
     ...E("surpresa", [["{parte} ~parou|pararam~ de repente {nu:quando}", "pVivo"]]),
     ...E("determinacao", [["{parte} ~se firmou|se firmaram~ {nu:quando}", "pTremor"]])
   ];
-  var D = (tipo, gen, lados) => ({ id: `${tipo}.${gen.slice(0, 14)}`, gen, meta: { tipo, lados } });
+  var D = (tipo, gen, lados2) => ({ id: `${tipo}.${gen.slice(0, 14)}`, gen, meta: { tipo, lados: lados2 } });
   var DILEMAS = [
     D("lealdade × verdade", "contar a verdade {a:grupo} ou proteger {laco}", ["honra", "contato"]),
     D("dever × desejo", "cumprir o dever {com:grupo} ou ir atrás {de:pessoaRomance}", ["ordem", "romance"]),
@@ -18259,9 +18266,9 @@ N11.extincao 0.5: sumir desaparecer
       if (g.central) {
         const D2 = DESFECHO_DA_OPERACAO[g.op] || DESFECHO_DA_OPERACAO._;
         T2.push(lim5(esc3(D2[res2] || DESFECHO_DA_OPERACAO._[res2], "des" + g.op + res2).replace("{S}", S).replace("{X}", g.descricao)));
-        const chave6 = "arco" + livro.n + "." + arco.n;
+        const chave7 = "arco" + livro.n + "." + arco.n;
         if (res2 === "sim" || res2 === "simMas") {
-          m.saga.prog[chave6] = (m.saga.prog[chave6] || 0) + 1;
+          m.saga.prog[chave7] = (m.saga.prog[chave7] || 0) + 1;
           arco.k++;
           if (g.op === "enfrentar" && livro.oponente) OB.adaptar(livro.oponente);
         } else if (++arco.falhas >= 4) {
@@ -19405,29 +19412,29 @@ N11.extincao 0.5: sumir desaparecer
     (_a = base2.autocontrole).reserva ?? (_a.reserva = 1);
     (_b = base2.estadoPsicologico).estresse ?? (_b.estresse = 0);
     (_c = base2.humor).valencia ?? (_c.valencia = 0);
-    function ler(camada, chave6, cap7) {
+    function ler(camada, chave7, cap7) {
       const C2 = CAMADAS_PSIQUE[camada];
-      const b = base2[camada][chave6] ?? 0;
-      const d2 = desvio[camada][chave6] ?? 0;
+      const b = base2[camada][chave7] ?? 0;
+      const d2 = desvio[camada][chave7] ?? 0;
       if (!d2) return +b.toFixed(4);
-      const t3 = Math.max(0, cap7 - (ultimo[camada][chave6] ?? cap7));
+      const t3 = Math.max(0, cap7 - (ultimo[camada][chave7] ?? cap7));
       const f = C2.meiaVida === Infinity ? 1 : 0.5 ** (t3 / C2.meiaVida);
       return +(b + d2 * f).toFixed(4);
     }
-    function estimular(camada, chave6, delta, cap7, motivo = null) {
+    function estimular(camada, chave7, delta, cap7, motivo = null) {
       const C2 = CAMADAS_PSIQUE[camada];
       if (!C2) throw new Error(`camada desconhecida: ${camada}`);
-      const atual = ler(camada, chave6, cap7) - (base2[camada][chave6] ?? 0);
+      const atual = ler(camada, chave7, cap7) - (base2[camada][chave7] ?? 0);
       const novo = atual + delta * C2.taxa;
       if (C2.meiaVida === Infinity) {
-        base2[camada][chave6] = +clamp2((base2[camada][chave6] ?? 0) + delta * C2.taxa, -1, 1.5).toFixed(4);
-        desvio[camada][chave6] = 0;
+        base2[camada][chave7] = +clamp2((base2[camada][chave7] ?? 0) + delta * C2.taxa, -1, 1.5).toFixed(4);
+        desvio[camada][chave7] = 0;
       } else {
-        desvio[camada][chave6] = +novo.toFixed(4);
-        ultimo[camada][chave6] = cap7;
+        desvio[camada][chave7] = +novo.toFixed(4);
+        ultimo[camada][chave7] = cap7;
       }
-      registro.push({ cap: cap7, camada, chave: chave6, delta: +(delta * C2.taxa).toFixed(4), motivo });
-      return ler(camada, chave6, cap7);
+      registro.push({ cap: cap7, camada, chave: chave7, delta: +(delta * C2.taxa).toFixed(4), motivo });
+      return ler(camada, chave7, cap7);
     }
     function sentir(emocao, intensidade, cap7, motivo = null) {
       estimular("emocoes", emocao, intensidade, cap7, motivo);
@@ -19840,8 +19847,8 @@ N11.extincao 0.5: sumir desaparecer
             bloqueadas.ciclo++;
             continue;
           }
-          const chave6 = `${r.id}|${alvo}`;
-          if (dedup.has(chave6) && cap7 - dedup.get(chave6) < janelaDedup) {
+          const chave7 = `${r.id}|${alvo}`;
+          if (dedup.has(chave7) && cap7 - dedup.get(chave7) < janelaDedup) {
             bloqueadas.duplicada++;
             continue;
           }
@@ -19850,7 +19857,7 @@ N11.extincao 0.5: sumir desaparecer
             continue;
           }
           if (r.prob != null && rnd() >= r.prob) continue;
-          dedup.set(chave6, cap7);
+          dedup.set(chave7, cap7);
           pendentes.push({ regra: r, alvo, gatilho: e.id, gat: DESFAZ[e.tipo] ? { tipo: e.tipo, seq: e.seq, papeis: { ...e.papeis } } : null, prof: lin.prof + 1, regras: /* @__PURE__ */ new Set([...lin.regras, r.id]), em: cap7 + (r.atraso || 0), desde: cap7 });
         }
       }
@@ -19999,7 +20006,7 @@ N11.extincao 0.5: sumir desaparecer
     return out;
   }
   function criarIndiceDePorques(E2 = { ultima: {}, desce: {} }, { maxFilhos = 24 } = {}) {
-    const k = (id, chave6) => `${id}|${chave6}`;
+    const k = (id, chave7) => `${id}|${chave7}`;
     return {
       registrar(id, nos) {
         var _a, _b;
@@ -20019,13 +20026,13 @@ N11.extincao 0.5: sumir desaparecer
         return c2 ? c2.map((n) => ({ nivel: n.nivel, descricao: n.descricao, ...n.tipo ? { raiz: n.tipo } : {} })) : null;
       },
       /** Para que serve um nó (objetivo, SER, raiz): a árvore do que ele motiva, até a ação. */
-      paraQue(id, chave6, prof2 = 4) {
+      paraQue(id, chave7, prof2 = 4) {
         const vistos = /* @__PURE__ */ new Set();
         const rec = (c2, d2) => {
           vistos.add(c2);
           return { chave: c2, motiva: d2 <= 0 ? [] : (E2.desce[k(id, c2)] || []).filter((x) => !vistos.has(x)).map((x) => rec(x, d2 - 1)) };
         };
-        return E2.desce[k(id, chave6)] ? rec(chave6, prof2) : null;
+        return E2.desce[k(id, chave7)] ? rec(chave7, prof2) : null;
       },
       estado: () => E2
     };
@@ -20033,8 +20040,8 @@ N11.extincao 0.5: sumir desaparecer
   function criarPoliticaDeMotivo(E2 = { narradas: 0, explicadas: 0, revelados: {}, porMotivo: { primeira: 0, importante: 0 }, subtexto: 0, omitidas: 0, ultimo: {} }, { limite = 0.5, janelaRepeticao = 3 } = {}) {
     return exporEstado({
       decidir({ agente, motivo, importancia = 0 }) {
-        const chave6 = `${agente}|${motivo}`;
-        const primeira = !E2.revelados[chave6];
+        const chave7 = `${agente}|${motivo}`;
+        const primeira = !E2.revelados[chave7];
         const cabe3 = E2.narradas < 2 || (E2.explicadas + 1) / (E2.narradas + 1) <= (primeira ? Math.max(limite, 0.75) : limite);
         return cabe3 && (primeira || importancia >= 0.7);
       },
@@ -20047,13 +20054,13 @@ N11.extincao 0.5: sumir desaparecer
         return calou;
       },
       registrar({ agente, motivo, revelou, cap: cap7 = null }) {
-        const chave6 = `${agente}|${motivo}`;
-        const primeira = !E2.revelados[chave6];
+        const chave7 = `${agente}|${motivo}`;
+        const primeira = !E2.revelados[chave7];
         if (cap7 != null) E2.ultimo[agente] = cap7;
         E2.narradas++;
         if (revelou) {
           E2.explicadas++;
-          E2.revelados[chave6] = true;
+          E2.revelados[chave7] = true;
           E2.porMotivo[primeira ? "primeira" : "importante"]++;
         } else E2.subtexto++;
       },
@@ -20860,10 +20867,10 @@ N11.extincao 0.5: sumir desaparecer
     __ag.aprender = function aprender(id, tipo, texto2, cap7, extra = {}) {
       __ag.aprendizados.push({ cap: cap7, quem: __ag.nomeDe(id), tipo, texto: texto2, ...extra });
     };
-    __ag.registrarAtributo = function registrarAtributo(id, familia, chave6, de, para, causa, cap7, acontecimento) {
+    __ag.registrarAtributo = function registrarAtributo(id, familia, chave7, de, para, causa, cap7, acontecimento) {
       __ag.RATR.n++;
       __ag.RATR.porFamilia[familia] = (__ag.RATR.porFamilia[familia] || 0) + 1;
-      __ag.RATR.ultimas.push({ cap: cap7, quem: __ag.nomeDe(id), familia, chave: chave6, de, para, causa, acontecimento });
+      __ag.RATR.ultimas.push({ cap: cap7, quem: __ag.nomeDe(id), familia, chave: chave7, de, para, causa, acontecimento });
       if (__ag.RATR.ultimas.length > 30) __ag.RATR.ultimas.shift();
     };
     __ag.mudarTraco = function mudarTraco(id, k, d2, causa, cap7, acontecimento) {
@@ -20875,7 +20882,7 @@ N11.extincao 0.5: sumir desaparecer
         __ag.registrarAtributo(id, "tracos", k, antes, t3[k], causa, cap7, acontecimento);
       }
     };
-    __ag.mudarAtributo = function mudarAtributo(id, familia, chave6, d2, { causa = "", cap: cap7 = null, acontecimento = null } = {}) {
+    __ag.mudarAtributo = function mudarAtributo(id, familia, chave7, d2, { causa = "", cap: cap7 = null, acontecimento = null } = {}) {
       if (!__ag.A[id]) return { recusada: true, motivo: "agente desconhecido" };
       if (!acontecimento || !acontecimento.id) {
         __ag.RATR.recusadas++;
@@ -20883,18 +20890,18 @@ N11.extincao 0.5: sumir desaparecer
       }
       if (!causa) causa = acontecimento.descricao || acontecimento.id;
       if (familia === "tracos") {
-        if (!(chave6 in __ag.A[id].tracos)) return { recusada: true, motivo: `traço desconhecido: ${chave6}` };
-        const antes = __ag.A[id].tracos[chave6];
-        __ag.mudarTraco(id, chave6, d2, causa, cap7, acontecimento);
-        return { de: antes, para: __ag.A[id].tracos[chave6] };
+        if (!(chave7 in __ag.A[id].tracos)) return { recusada: true, motivo: `traço desconhecido: ${chave7}` };
+        const antes = __ag.A[id].tracos[chave7];
+        __ag.mudarTraco(id, chave7, d2, causa, cap7, acontecimento);
+        return { de: antes, para: __ag.A[id].tracos[chave7] };
       }
       if (familia === "necessidades") {
         const ns = __ag.A[id].necessidades;
-        if (!(chave6 in ns)) return { recusada: true, motivo: `necessidade desconhecida: ${chave6}` };
-        const antes = ns[chave6];
-        ns[chave6] = +lim3(antes + d2, 0, 1).toFixed(3);
-        if (ns[chave6] !== antes) __ag.registrarAtributo(id, familia, chave6, antes, ns[chave6], causa, cap7, acontecimento);
-        return { de: antes, para: ns[chave6] };
+        if (!(chave7 in ns)) return { recusada: true, motivo: `necessidade desconhecida: ${chave7}` };
+        const antes = ns[chave7];
+        ns[chave7] = +lim3(antes + d2, 0, 1).toFixed(3);
+        if (ns[chave7] !== antes) __ag.registrarAtributo(id, familia, chave7, antes, ns[chave7], causa, cap7, acontecimento);
+        return { de: antes, para: ns[chave7] };
       }
       return { recusada: true, motivo: `família sem mudança direta: ${familia}` };
     };
@@ -21641,7 +21648,7 @@ N11.extincao 0.5: sumir desaparecer
         return { id, nome: ag.nome, papel: ag.papel, objetivo: o ? { descricao: o.descricao, categoria: o.categoria, origem: o.origem, alvo: o.alvo ?? null } : null, recursos: ag.estado.recursos || 0, relG: { ...__ag.R[id]?.G || {} }, fonte: o ? __ag.motiv(id).fonteDe(o.categoria, { meta: o.origem === "meta" }) : null };
       },
       porQue: (id, acao) => __ag.indicePQ().porQue(id, acao),
-      paraQue: (id, chave6, prof2) => __ag.indicePQ().paraQue(id, chave6, prof2),
+      paraQue: (id, chave7, prof2) => __ag.indicePQ().paraQue(id, chave7, prof2),
       /** por quê de um evento do núcleo (agir_fora_de_cena): a cadeia da ação daquele agente */
       porQueEvento: (e) => {
         if (!e || e.tipo !== "agir_fora_de_cena" || !e.agente) return null;
@@ -22839,15 +22846,15 @@ N11.extincao 0.5: sumir desaparecer
       c2.morta = real.length === 0;
       return c2;
     }
-    function preparar7({ tipo, origem, chave: chave6, relevancia = 0.5, janela, resolucoes = ["paga"], dependencias = [], recuperacao = null, descricao, demanda = null, outro = null, alternativas: alternativas2 = null }) {
-      if (preps.has(chave6)) return preps.get(chave6);
+    function preparar7({ tipo, origem, chave: chave7, relevancia = 0.5, janela, resolucoes = ["paga"], dependencias = [], recuperacao = null, descricao, demanda = null, outro = null, alternativas: alternativas2 = null }) {
+      if (preps.has(chave7)) return preps.get(chave7);
       const alt = alternativas2 || ALTERNATIVAS_PREP[tipo] || ALTERNATIVAS_PREP.padrao;
-      const p = { id: `prep_${String(++prepSeq).padStart(4, "0")}`, tipo, origem, chave: chave6, descricao, relevancia, janela, resolucoes, dependencias, recuperacao, estado: "aberta", demanda, outro, criada: janela[0], alternativas: alt };
-      preps.set(chave6, p);
+      const p = { id: `prep_${String(++prepSeq).padStart(4, "0")}`, tipo, origem, chave: chave7, descricao, relevancia, janela, resolucoes, dependencias, recuperacao, estado: "aberta", demanda, outro, criada: janela[0], alternativas: alt };
+      preps.set(chave7, p);
       return p;
     }
-    function pagar(chave6, cap7, como = "paga", detalhe = null) {
-      const p = preps.get(chave6);
+    function pagar(chave7, cap7, como = "paga", detalhe = null) {
+      const p = preps.get(chave7);
       if (p && p.estado === "aberta") {
         p.estado = como;
         p.resolvida = cap7;
@@ -23036,8 +23043,8 @@ N11.extincao 0.5: sumir desaparecer
       if (f.tipo === "pista" || /pista/.test(f.fonte || "")) leitor.pistas.push({ cap: cap7, texto: f.texto.slice(0, 80) });
       if (f.quem) leitor.ultimoVisto.set(f.quem, cap7);
     }
-    const precisaContexto = (chave6, cap7) => {
-      const v2 = leitor.ultimoVisto.get(chave6);
+    const precisaContexto = (chave7, cap7) => {
+      const v2 = leitor.ultimoVisto.get(chave7);
       return v2 != null && cap7 - v2 > 6;
     };
     const CF = { total: 0, cumpridos: 0, mortas: 0, porTransformacao: {} };
@@ -23277,11 +23284,11 @@ N11.extincao 0.5: sumir desaparecer
           } else questoes[k++] = q;
         }
         questoes.length = k;
-        const corta = (l, chave6) => {
+        const corta = (l, chave7) => {
           const n = Math.max(0, l.length - 40);
           let m = 0;
           while (m < n && l[m].cap <= ateCap) m++;
-          QF[chave6] += m;
+          QF[chave7] += m;
           return l.splice(0, m);
         };
         return { questoes: saem, selecoes: corta(selecoes, "nSelecoes"), consequencias: corta(consequencias, "nConsequencias") };
@@ -23565,15 +23572,15 @@ N11.extincao 0.5: sumir desaparecer
       r.historico.push({ cap: cap7, q, dia: r.dia, m: r.m });
       if (r.historico.length > 300) r.historico.shift();
     };
-    r.escolher = (lista6, escolher2, chave6, rnd = Math.random) => {
+    r.escolher = (lista6, escolher2, chave7, rnd = Math.random) => {
       const mesmoDia = lista6.filter((q) => r.cabe(q) && !(MOMENTOS[q]?.dias > 0));
-      if (mesmoDia.length && r.m < 8 && rnd() < 0.8) return escolher2(mesmoDia, chave6 + "m");
-      const q0 = escolher2(lista6, chave6);
+      if (mesmoDia.length && r.m < 8 && rnd() < 0.8) return escolher2(mesmoDia, chave7 + "m");
+      const q0 = escolher2(lista6, chave7);
       if (r.cabe(q0)) return q0;
       r.corrigidas++;
       const mesmo = lista6.filter((q) => r.cabe(q) && !(MOMENTOS[q]?.dias > 0));
       const outro = lista6.filter((q) => MOMENTOS[q]?.dias > 0);
-      return mesmo.length && r.m < 9 ? escolher2(mesmo, chave6 + "c") : escolher2(outro, chave6 + "d");
+      return mesmo.length && r.m < 9 ? escolher2(mesmo, chave7 + "c") : escolher2(outro, chave7 + "d");
     };
     r.viajar = (dist) => {
       r.m += dist * 2;
@@ -23798,7 +23805,7 @@ N11.extincao 0.5: sumir desaparecer
     const U = /* @__PURE__ */ new Map(), B = /* @__PURE__ */ new Map(), T2 = /* @__PURE__ */ new Map();
     let cont = null;
     const add3 = (m, k, c2 = 1) => m.set(k, (m.get(k) || 0) + c2);
-    const tok2 = (s) => s.toLowerCase().replace(/[“”«»]/g, '"').match(/[\p{L}]+(?:-[\p{L}]+)*|[.,;:!?—]/gu) || [];
+    const tok3 = (s) => s.toLowerCase().replace(/[“”«»]/g, '"').match(/[\p{L}]+(?:-[\p{L}]+)*|[.,;:!?—]/gu) || [];
     function recalcular() {
       const contW = /* @__PURE__ */ new Map(), bigramasTipo = B.size || 1, ctx1 = /* @__PURE__ */ new Map(), ctx1Tipos = /* @__PURE__ */ new Map(), ctx2 = /* @__PURE__ */ new Map(), ctx2Tipos = /* @__PURE__ */ new Map(), contMeio = /* @__PURE__ */ new Map(), meioTipos = /* @__PURE__ */ new Map();
       for (const [k, c2] of B) {
@@ -23842,7 +23849,7 @@ N11.extincao 0.5: sumir desaparecer
       treinar(texto2) {
         let n = 0;
         for (const s of texto2.split(/(?<=[.!?])\s+|\n{2,}/)) {
-          const w = ["<s>", ...tok2(s), "</s>"];
+          const w = ["<s>", ...tok3(s), "</s>"];
           if (w.length < 4) continue;
           n++;
           for (let i = 0; i < w.length; i++) {
@@ -23856,7 +23863,7 @@ N11.extincao 0.5: sumir desaparecer
       },
       /** Log-probabilidade média por palavra (quanto maior, mais natural). */
       pontuar(frase) {
-        const w = ["<s>", "<s>", ...tok2(frase), "</s>"];
+        const w = ["<s>", "<s>", ...tok3(frase), "</s>"];
         let s = 0;
         for (let i = 2; i < w.length; i++) s += Math.log(prob(w[i - 2], w[i - 1], w[i]) || 1e-9);
         return s / Math.max(1, w.length - 2);
@@ -24521,21 +24528,21 @@ N11.extincao 0.5: sumir desaparecer
     const recusadas = [];
     const vistos = /* @__PURE__ */ new Set();
     for (const dim of dimensoes) {
-      const chave6 = `${dim?.familia}.${dim?.id}`;
+      const chave7 = `${dim?.familia}.${dim?.id}`;
       const erros = validarDimensao(dim);
-      if (vistos.has(chave6)) erros.push("dimensão repetida");
+      if (vistos.has(chave7)) erros.push("dimensão repetida");
       if (erros.length) {
-        recusadas.push({ chave: chave6, motivo: erros.join("; ") });
+        recusadas.push({ chave: chave7, motivo: erros.join("; ") });
         continue;
       }
       const ab = ablacao(dim);
       if (!ab.efeito) {
         const sem3 = Object.entries(ab.porLugar).filter(([, ok]) => !ok).map(([k]) => k);
-        recusadas.push({ chave: chave6, motivo: `a ablação não mostrou efeito em ${sem3.join(", ")} (${JSON.stringify(ab.neutro)} × ${ab.extremos.map((x) => JSON.stringify(x)).join(", ")} dão o mesmo)` });
+        recusadas.push({ chave: chave7, motivo: `a ablação não mostrou efeito em ${sem3.join(", ")} (${JSON.stringify(ab.neutro)} × ${ab.extremos.map((x) => JSON.stringify(x)).join(", ")} dão o mesmo)` });
         continue;
       }
-      vistos.add(chave6);
-      aceitas.push(Object.freeze({ ...dim, chave: chave6, ablacao: ab }));
+      vistos.add(chave7);
+      aceitas.push(Object.freeze({ ...dim, chave: chave7, ablacao: ab }));
     }
     const porFamilia = {};
     for (const d2 of aceitas) porFamilia[d2.familia] = (porFamilia[d2.familia] || 0) + 1;
@@ -26196,7 +26203,7 @@ N11.extincao 0.5: sumir desaparecer
       absorver();
       const evs = nucleo.eventosDoCapitulo ? nucleo.eventosDoCapitulo(cap7) : nucleo.eventos.filter((ev2) => ev2.instante.cap === cap7);
       const nome = (id) => nucleo.entidadePorId(id)?.nome || id;
-      const chave6 = evs.filter((ev2) => ["resolver_cena", "consequencia", "ferir", "curar", "mentir", "desmentir", "interferir", "morrer"].includes(ev2.tipo) || ev2.tipo === "objetivo" && ["concluido", "frustrado", "abandonado"].includes(ev2.papeis.estado));
+      const chave7 = evs.filter((ev2) => ["resolver_cena", "consequencia", "ferir", "curar", "mentir", "desmentir", "interferir", "morrer"].includes(ev2.tipo) || ev2.tipo === "objetivo" && ["concluido", "frustrado", "abandonado"].includes(ev2.papeis.estado));
       const rels = {};
       for (const ev2 of evs.filter((e) => e.tipo === "mudar_relacao")) {
         const k = `${nome(ev2.papeis.agente)} → ${nome(ev2.papeis.paciente)}`;
@@ -26205,7 +26212,7 @@ N11.extincao 0.5: sumir desaparecer
       const r = {
         cap: cap7,
         eventos: evs.length,
-        chave: chave6.map((ev2) => ev2.id),
+        chave: chave7.map((ev2) => ev2.id),
         desfechos: evs.filter((e) => e.tipo === "resolver_cena").map((e) => ({ objetivo: nome(e.papeis.objetivo), resultado: e.papeis.resultado, evento: e.id })),
         objetivos: evs.filter((e) => e.tipo === "objetivo").map((e) => ({ objetivo: nome(e.papeis.objetivo), estado: e.papeis.estado })),
         saberes: [...new Set(evs.filter((e) => e.tipo === "saber").map((e) => `${nome(e.papeis.agente)}: ${e.papeis.fato}`))].slice(0, 20),
@@ -26226,16 +26233,16 @@ N11.extincao 0.5: sumir desaparecer
     let resumosFora = 0;
     const aggDe = (x) => AGG.get(x) || AGG.set(x, { con: /* @__PURE__ */ new Map(), proc: {}, rel: {}, curto: [] }).get(x);
     const CAP_TRABALHO = 4, DECAI_TRABALHO = 0.5, PISO_TRABALHO = 0.15, CURTO_CAPS = 1;
-    const focar = (id, chave6, tipo, forca = 1) => {
+    const focar = (id, chave7, tipo, forca = 1) => {
       if (!id) return;
       const g = aggDe(id);
       const mt = g.mt || (g.mt = []);
-      const x = mt.find((y) => y.chave === chave6);
+      const x = mt.find((y) => y.chave === chave7);
       if (x) {
         x.ativacao = Math.min(1, +(x.ativacao + forca).toFixed(4));
         return;
       }
-      mt.push({ chave: chave6, tipo, ativacao: forca, desde: trabalho.cap });
+      mt.push({ chave: chave7, tipo, ativacao: forca, desde: trabalho.cap });
       if (mt.length > CAP_TRABALHO) {
         let k = 0;
         for (let j = 1; j < mt.length; j++) if (mt[j].ativacao < mt[k].ativacao) k = j;
@@ -26426,7 +26433,7 @@ N11.extincao 0.5: sumir desaparecer
         Object.assign(trabalho, t3);
         if (muda) decairTrabalho();
       },
-      focar: (persId, chave6, tipo, forca) => focar(nucleo?.pers(persId) ?? persId, chave6, tipo, forca),
+      focar: (persId, chave7, tipo, forca) => focar(nucleo?.pers(persId) ?? persId, chave7, tipo, forca),
       emFoco: (persId) => {
         absorver();
         return (AGG.get(nucleo?.pers(persId) ?? persId)?.mt || []).map((x) => ({ ...x }));
@@ -27436,14 +27443,14 @@ ${corpo.join("\n\n")}`;
     const crencas = /* @__PURE__ */ new Map();
     let lidos = 0;
     const custo = { guardadas: 0, descartadasPorProfundidade: 0, descartadasPorLimite: 0 };
-    const chave6 = (caminho, prop) => caminho.join(">") + "|" + prop;
+    const chave7 = (caminho, prop) => caminho.join(">") + "|" + prop;
     const por = (k) => k == null ? null : N.acharEntidade(k) ?? k;
     function guardar(caminho, prop, evento) {
       if (caminho.length > profundidade) {
         custo.descartadasPorProfundidade++;
         return;
       }
-      const k = chave6(caminho, prop);
+      const k = chave7(caminho, prop);
       if (crencas.has(k)) return;
       if (crencas.size >= limite) {
         custo.descartadasPorLimite++;
@@ -27489,7 +27496,7 @@ ${corpo.join("\n\n")}`;
     }
     const tem2 = (caminho, prop) => {
       atualizar();
-      return crencas.get(chave6(caminho.map(por), prop)) || null;
+      return crencas.get(chave7(caminho.map(por), prop)) || null;
     };
     function cre(caminho, fato, falso = null) {
       if (caminho.length > profundidade) return { valor: "fora da profundidade", profundidade };
@@ -30724,9 +30731,9 @@ estudar de perto||peq fixo
       }
       return h1 * 1048576 + (h2 & 1048575);
     };
-    __ob.escolherD = (lst, chave6, g) => {
+    __ob.escolherD = (lst, chave7, g) => {
       if (!lst.length) return void 0;
-      const kk = "dec:" + chave6;
+      const kk = "dec:" + chave7;
       let m = __ob.usoMolde.get(kk);
       if (!m) __ob.usoMolde.set(kk, m = /* @__PURE__ */ new Map());
       let melhor = null, nMelhor = Infinity;
@@ -30744,13 +30751,13 @@ estudar de perto||peq fixo
       m.set(__ob.chaveMolde(melhor), nMelhor + 1);
       return melhor;
     };
-    __ob.escolher = (lst, chave6, { efemero = false } = {}) => {
-      let m = __ob.usoMolde.get(chave6);
-      if (!m) __ob.usoMolde.set(chave6, m = /* @__PURE__ */ new Map());
+    __ob.escolher = (lst, chave7, { efemero = false } = {}) => {
+      let m = __ob.usoMolde.get(chave7);
+      if (!m) __ob.usoMolde.set(chave7, m = /* @__PURE__ */ new Map());
       if (!lst.length) return void 0;
       let melhor = null, nMelhor = Infinity;
       const t3 = Math.min(lst.length, 5);
-      const mv = __ob.usoMoldeVelho.get(chave6);
+      const mv = __ob.usoMoldeVelho.get(chave7);
       for (let i = 0; i < t3; i++) {
         const x = lst[Math.floor(__ob.rnd() * lst.length)];
         const kx = __ob.chaveMolde(x);
@@ -30811,10 +30818,10 @@ estudar de perto||peq fixo
     __ob.manifestoObra = () => ({ obraId: __ob.opcoes.obraId ?? null, ramo: __ob.opcoes.ramo ?? "principal", semente: __ob.opcoes.semente ?? null, palavras: __ob.opcoes.palavras ?? null, universo: __ob.U0.id ?? null, versaoPacote: __ob.U0.versao ?? __ob.U0.manifesto?.versao ?? null, pacote: __ob.opcoes.pacote ? hashTexto(JSON.stringify(__ob.opcoes.pacote)) : null, viajante: __ob.opcoes.viajante ? hashTexto(JSON.stringify(__ob.opcoes.viajante)) : null, ...__ob.opcoes.sementes ? { sementes: __ob.opcoes.sementes } : {}, motor: __ob.$VERSAO_CHECKPOINT });
     __ob.checkpoint = (c2) => __ob.CKP.exportar({ capitulo: c2, capitulosPlanejados: __ob.nCap, semente: __ob.opcoes.semente ?? null, hashes: [...__ob.HASHES], manifesto: __ob.manifestoObra() });
     __ob.JANELA_MEM = __ob.LIM.historicoEmMemoria && (__ob.ARM || __ob.opcoes.arquivarHistorico) ? Math.max(__ob.LIM.historicoEmMemoria, 3 + Math.max(0, ...__ob.REGRAS_CASCATA.map((r) => r.atraso || 0))) : 0;
-    __ob.arquivarPagina = (colecao, chave6, pagina) => {
+    __ob.arquivarPagina = (colecao, chave7, pagina) => {
       const pg = JSON.parse(JSON.stringify(pagina));
-      __ob.gravarArm(colecao, chave6, pg);
-      __ob.opcoes.arquivarHistorico?.({ colecao, chave: chave6, ...pg });
+      __ob.gravarArm(colecao, chave7, pg);
+      __ob.opcoes.arquivarHistorico?.({ colecao, chave: chave7, ...pg });
       __ob.OBS.paginas = (__ob.OBS.paginas || 0) + 1;
     };
   }
@@ -32649,9 +32656,9 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         return __cap.frase(t3, { tipo: "acao", quem: id, ...cx ? { sintaxe: cx } : {} });
       }
     });
-    __cap.acaoLista = (id, lista6, chave6) => __cap.tentar(() => {
+    __cap.acaoLista = (id, lista6, chave7) => __cap.tentar(() => {
       const s = __cap.ref(id);
-      const v2 = __ob.escolher(lista6, chave6);
+      const v2 = __ob.escolher(lista6, chave7);
       return __cap.frase(`${s} ${v2}${__ob.rnd() < 0.4 ? ", " + __ob.escolher(MODO, "modo2") : ""}.`, { tipo: "acao", quem: id });
     }, 3);
     __cap.narrarObjetivos = () => {
@@ -34456,7 +34463,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.69.0";
+  var VERSAO_CHECKPOINT = "5.70.0";
   function escreverObra(opcoes = {}) {
     const it = gerarObra(opcoes);
     let r;
@@ -35298,7 +35305,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     const custo = { guardadas: 0, recusadasAcimaDoMaximo: 0, descartadasPorProfundidade: 0, descartadasPorLimite: 0 };
     const recusas = [];
     const conflitos = [];
-    const chave6 = (caminho, quer) => caminho.join(">") + "|" + quer;
+    const chave7 = (caminho, quer) => caminho.join(">") + "|" + quer;
     function guardar(caminho, { quer, porque, real = null, evento = null, origem = "declarada", cap: cap7 = null, valor = null }) {
       if (!Array.isArray(caminho) || caminho.length < 2) {
         recusas.push({ caminho, motivo: "é preciso alguém que acredita e alguém sobre quem" });
@@ -35317,7 +35324,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         recusas.push({ caminho: caminho.map(nomeDe2), motivo: "alguém acreditando sobre si mesmo no meio do caminho" });
         return null;
       }
-      const k = chave6(caminho, quer);
+      const k = chave7(caminho, quer);
       const velha = crencas.get(k);
       if (!velha && crencas.size >= limite) {
         custo.descartadasPorLimite++;
@@ -35342,7 +35349,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       return out;
     }
     function contar2({ de: A, para: C2, sobre: B, quer, evento = null, cap: cap7 = null }) {
-      const c2 = crencas.get(chave6([A, B], quer));
+      const c2 = crencas.get(chave7([A, B], quer));
       if (!c2 || C2 === B) return null;
       const nova = guardar([C2, B], { quer, porque: c2.porque, real: c2.real, evento, origem: `ouviu de ${nomeDe2(A)}`, cap: cap7, valor: c2.valor });
       if (profundidade >= 3) {
@@ -35382,7 +35389,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       conflitos.push({ chave: k, evento: ev2, ...erro, delta: d2 });
       return ev2;
     }
-    const estimativa = (A, B, quer, padrao = null) => crencas.get(chave6([A, B], quer))?.valor ?? padrao;
+    const estimativa = (A, B, quer, padrao = null) => crencas.get(chave7([A, B], quer))?.valor ?? padrao;
     return { guardar, observar, contar: contar2, acredita, errosDeLeitura, conflito, estimativa, get custo() {
       return { ...custo };
     }, get recusas() {
@@ -35490,7 +35497,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     }
     return erros;
   }
-  function fichaParaAgente(f, { chave: chave6 = null } = {}) {
+  function fichaParaAgente(f, { chave: chave7 = null } = {}) {
     const erros = validarFicha(f);
     if (erros.length) {
       const e = new Error("ficha inválida: " + erros.map((x) => `${x.campo}: ${x.motivo}`).join("; "));
@@ -35524,7 +35531,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     const competencias = Object.fromEntries(IDS("competencias").map((k2) => [k2, f.competencias?.[k2] ?? 0]));
     const papel = tipo === "criatura" ? "neutro" : de("papel", f.papel, arq.papel, "neutro");
     const voz = tipo === "criatura" ? null : de("voz", f.voz, arq.voz, "seco");
-    const k = chave6 || f.id || f.nome;
+    const k = chave7 || f.id || f.nome;
     const perfil = { padroes, desejos, ser: {}, ...f.crencas || {}, ...f.deveres ? { deveres: [...f.deveres] } : {}, ...f.metas ? { metas: [...f.metas] } : {} };
     return { tipo, chave: k, arquetipo: arqNome, P: { nome: f.nome, papel, voz, ...f.ironia != null ? { ironia: f.ironia } : {}, metas: f.metas ? [...f.metas] : [], tracosNumericos: { ...tracos } }, perfil, tracos, competencias, origem };
   }
@@ -35565,8 +35572,8 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       const mv = meiaVida * (1 + 0.5 * Math.min(6, u2.vezes - 1)) * (0.5 + u2.importancia);
       return Math.exp(-Math.LN2 * Math.max(0, cap7 - u2.ultima.cap) / mv);
     };
-    const retencao = (chave6, cap7) => {
-      const u2 = unidades.get(chave6);
+    const retencao = (chave7, cap7) => {
+      const u2 = unidades.get(chave7);
       return u2 ? +ret(u2, cap7).toFixed(4) : 0;
     };
     function narrar(info, { cap: cap7, i = null, cena = null } = {}) {
@@ -35594,12 +35601,12 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       }
       return { novos, repetidos, penalidade: +repetidos.reduce((s, r) => s + r.penalidade, 0).toFixed(3) };
     }
-    function usar(chave6, cap7) {
-      const u2 = unidades.get(chave6);
+    function usar(chave7, cap7) {
+      const u2 = unidades.get(chave7);
       if (!u2) return { conhecido: false, relembrar: false, lembrete: null };
       const r = ret(u2, cap7);
       const relembrar = r < limiar;
-      return { conhecido: true, retencao: +r.toFixed(4), relembrar, lembrete: relembrar ? { chave: chave6, texto: u2.texto, primeira: { ...u2.primeira }, ultima: { ...u2.ultima }, capitulosDesde: cap7 - u2.ultima.cap } : null };
+      return { conhecido: true, retencao: +r.toFixed(4), relembrar, lembrete: relembrar ? { chave: chave7, texto: u2.texto, primeira: { ...u2.primeira }, ultima: { ...u2.ultima }, capitulosDesde: cap7 - u2.ultima.cap } : null };
     }
     const planejarLembretes = (chaves2, cap7) => chaves2.map((k) => usar(k, cap7)).filter((x) => x.relembrar).map((x) => x.lembrete);
     const estado2 = () => ({ conhecidos: [...unidades.values()].filter((u2) => u2.estado === "conhecido").length, sugeridos: [...unidades.values()].filter((u2) => u2.estado === "sugerido").length, pistas: [...unidades.values()].filter((u2) => u2.tipo === "pista").length, perguntas: [...unidades.values()].filter((u2) => u2.estado === "pergunta").length, total: unidades.size });
@@ -37517,7 +37524,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   function criarCacheLRU(base2, max = 64) {
     const m = /* @__PURE__ */ new Map();
     let acertos = 0, falhas = 0;
-    const chave6 = (c2, k) => c2 + "\0" + k;
+    const chave7 = (c2, k) => c2 + "\0" + k;
     const guardar = (ck, v2) => {
       m.delete(ck);
       m.set(ck, v2);
@@ -37527,7 +37534,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       ...base2,
       tipo: base2.tipo + "+lru",
       async get(c2, k) {
-        const ck = chave6(c2, k);
+        const ck = chave7(c2, k);
         if (m.has(ck)) {
           acertos++;
           const v3 = m.get(ck);
@@ -37541,15 +37548,15 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       },
       async put(c2, k, v2) {
         await base2.put(c2, k, v2);
-        guardar(chave6(c2, k), structuredClone(v2));
+        guardar(chave7(c2, k), structuredClone(v2));
       },
       async del(c2, k) {
         await base2.del(c2, k);
-        m.delete(chave6(c2, k));
+        m.delete(chave7(c2, k));
       },
       async lote(ops) {
         await base2.lote(ops);
-        for (const o of ops) o.tipo === "del" ? m.delete(chave6(o.colecao, o.chave)) : guardar(chave6(o.colecao, String(o.chave)), structuredClone(o.valor));
+        for (const o of ops) o.tipo === "del" ? m.delete(chave7(o.colecao, o.chave)) : guardar(chave7(o.colecao, String(o.chave)), structuredClone(o.valor));
       },
       async estatisticas() {
         return { ...await base2.estatisticas(), cache: { tamanho: m.size, max, acertos, falhas } };
@@ -37820,26 +37827,26 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         }
         return [];
       },
-      async gravarProjecao(obra, r, nome, chave6, valor) {
+      async gravarProjecao(obra, r, nome, chave7, valor) {
         vivo3();
         tx(() => {
           const rr = ramo(obra, r);
           if (!rr) throw Object.assign(new Error(`ramo inexistente: ${obra}/${r}`), { codigo: "ORFA" });
-          db.prepare("INSERT INTO projecoes VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (obra, ramo, nome, chave) DO UPDATE SET revisao = excluded.revisao, valor = excluded.valor").run(obra, r, nome, String(chave6), rr.revisao, JSON.stringify(valor));
+          db.prepare("INSERT INTO projecoes VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (obra, ramo, nome, chave) DO UPDATE SET revisao = excluded.revisao, valor = excluded.valor").run(obra, r, nome, String(chave7), rr.revisao, JSON.stringify(valor));
         });
       },
       /** MN-M06 · apaga uma projeção (dado derivado); eventos nunca são apagados por aqui */
-      async apagarProjecao(obra, r, nome, chave6) {
+      async apagarProjecao(obra, r, nome, chave7) {
         vivo3();
-        tx(() => db.prepare("DELETE FROM projecoes WHERE obra = ? AND ramo = ? AND nome = ? AND chave = ?").run(obra, r, nome, String(chave6)));
+        tx(() => db.prepare("DELETE FROM projecoes WHERE obra = ? AND ramo = ? AND nome = ? AND chave = ?").run(obra, r, nome, String(chave7)));
       },
       async listarProjecoes(obra, r, nome) {
         vivo3();
         return db.prepare("SELECT chave FROM projecoes WHERE obra = ? AND ramo = ? AND nome = ? ORDER BY chave").all(obra, r, nome).map((l) => l.chave);
       },
-      async lerProjecao(obra, r, nome, chave6) {
+      async lerProjecao(obra, r, nome, chave7) {
         vivo3();
-        const l = db.prepare("SELECT revisao, valor FROM projecoes WHERE obra = ? AND ramo = ? AND nome = ? AND chave = ?").get(obra, r, nome, String(chave6));
+        const l = db.prepare("SELECT revisao, valor FROM projecoes WHERE obra = ? AND ramo = ? AND nome = ? AND chave = ?").get(obra, r, nome, String(chave7));
         return l ? { revisao: l.revisao, valor: JSON.parse(l.valor) } : void 0;
       },
       async revisao(obra, r) {
@@ -37867,11 +37874,11 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         for (const { ramo: x, ate } of linhagem2(obra, r)) out.push(...db.prepare(Q.porCapitulos).all(obra, x, de, ate0).filter((l) => l.seq <= (Number.isFinite(ate) ? ate : 9e15)).map((l) => ({ ...JSON.parse(l.dados), pos: l.seq })));
         return out.sort((a, b) => a.pos - b.pos);
       },
-      async indexarTexto(obra, r, chave6, texto2) {
+      async indexarTexto(obra, r, chave7, texto2) {
         vivo3();
         tx(() => {
-          db.prepare("DELETE FROM textos WHERE obra = ? AND ramo = ? AND chave = ?").run(obra, r, String(chave6));
-          db.prepare("INSERT INTO textos (obra, ramo, chave, texto) VALUES (?, ?, ?, ?)").run(obra, r, String(chave6), texto2);
+          db.prepare("DELETE FROM textos WHERE obra = ? AND ramo = ? AND chave = ?").run(obra, r, String(chave7));
+          db.prepare("INSERT INTO textos (obra, ramo, chave, texto) VALUES (?, ?, ?, ?)").run(obra, r, String(chave7), texto2);
         });
       },
       /** busca de texto: cada palavra da consulta vale ela OU seus sinônimos; todas as palavras precisam aparecer */
@@ -39947,11 +39954,11 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
   function estimarPCFG(arvores = [], { base: base2 = [], alfa = 1 } = {}) {
     const cont = /* @__PURE__ */ new Map();
-    const chave6 = (esq, dir) => `${esq} → ${dir.join(" ")}`;
-    for (const r of base2) cont.set(chave6(r.esq, r.dir), { esq: r.esq, dir: r.dir, n: 0 });
+    const chave7 = (esq, dir) => `${esq} → ${dir.join(" ")}`;
+    for (const r of base2) cont.set(chave7(r.esq, r.dir), { esq: r.esq, dir: r.dir, n: 0 });
     for (const a of arvores) for (const s of a.regras || a) {
       const [esq, dir] = s.split(" → ");
-      const k = chave6(esq, dir.split(" "));
+      const k = chave7(esq, dir.split(" "));
       const x = cont.get(k) || { esq, dir: dir.split(" "), n: 0 };
       x.n++;
       cont.set(k, x);
@@ -41247,16 +41254,16 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   function criarAgendaDiferida({ profundidadeMaxima = 3, porCausaMaxima = 8, itens = [] } = {}) {
     const A = new Map(itens.map((x) => [x.id, { ...x }]));
     const porCausa = (c2) => [...A.values()].filter((x) => x.raiz === c2).length;
-    function agendar({ causa, chave: chave6, vence, evento, de = null }) {
-      if (!causa || !chave6 || !Number.isFinite(vence)) throw new Error("agendar: informe causa, chave e prazo (dia)");
-      const id = `${causa}#${chave6}`;
+    function agendar({ causa, chave: chave7, vence, evento, de = null }) {
+      if (!causa || !chave7 || !Number.isFinite(vence)) throw new Error("agendar: informe causa, chave e prazo (dia)");
+      const id = `${causa}#${chave7}`;
       if (A.has(id)) return { id, estado: "ja_agendado" };
       const pai = de ? A.get(de) : null;
       const profundidade = pai ? pai.profundidade + 1 : 0;
       const raiz4 = pai ? pai.raiz : causa;
       if (profundidade > profundidadeMaxima) return { id, estado: "recusado", motivo: `cascata além da profundidade ${profundidadeMaxima}` };
       if (porCausa(raiz4) >= porCausaMaxima) return { id, estado: "recusado", motivo: `causa ${raiz4} já gerou ${porCausaMaxima} consequências` };
-      A.set(id, { id, causa, raiz: raiz4, chave: chave6, vence, evento, profundidade, estado: "pendente", emitido: null });
+      A.set(id, { id, causa, raiz: raiz4, chave: chave7, vence, evento, profundidade, estado: "pendente", emitido: null });
       return { id, estado: "pendente" };
     }
     function vencer(dia, emitir) {
@@ -42926,9 +42933,9 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   function comCota(A, cotaBytes) {
     let usados = 0;
     const medir = (v2) => v2 === void 0 ? 0 : JSON.stringify(v2).length;
-    const cobrar = (colecao, chave6, v2) => {
+    const cobrar = (colecao, chave7, v2) => {
       const n = medir(v2);
-      if (usados + n > cotaBytes) throw Object.assign(new Error(`cota de armazenamento esgotada: ${usados} + ${n} bytes passa de ${cotaBytes} (gravando ${colecao}/${chave6})`), { codigo: "COTA", diagnostico: { usados, pedido: n, cota: cotaBytes, colecao, chave: chave6 } });
+      if (usados + n > cotaBytes) throw Object.assign(new Error(`cota de armazenamento esgotada: ${usados} + ${n} bytes passa de ${cotaBytes} (gravando ${colecao}/${chave7})`), { codigo: "COTA", diagnostico: { usados, pedido: n, cota: cotaBytes, colecao, chave: chave7 } });
       usados += n;
     };
     return new Proxy(A, { get(alvo, p) {
@@ -42993,10 +43000,10 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   function diferencas(a, b, cam = "$", out = []) {
     if (JSON.stringify(a) === JSON.stringify(b)) return out;
     if (a && b && typeof a === "object" && typeof b === "object" && Array.isArray(a) === Array.isArray(b)) {
-      const chave6 = (x, i) => x && typeof x === "object" && x.id != null ? `id=${x.id}` : String(i);
+      const chave7 = (x, i) => x && typeof x === "object" && x.id != null ? `id=${x.id}` : String(i);
       if (Array.isArray(a)) {
-        const ma = new Map(a.map((x, i) => [chave6(x, i), x]));
-        const mb = new Map(b.map((x, i) => [chave6(x, i), x]));
+        const ma = new Map(a.map((x, i) => [chave7(x, i), x]));
+        const mb = new Map(b.map((x, i) => [chave7(x, i), x]));
         for (const [k, x] of mb) if (!ma.has(k)) out.push({ tipo: "entra", caminho: `${cam}[${k}]` });
         else diferencas(ma.get(k), x, `${cam}[${k}]`, out);
         for (const k of ma.keys()) if (!mb.has(k)) out.push({ tipo: "sai", caminho: `${cam}[${k}]` });
@@ -43195,9 +43202,9 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     }
     return out;
   }
-  function resolverDisputa(N, { recurso, lados, semente = "disputa", custoDaLuta = 1 }) {
+  function resolverDisputa(N, { recurso, lados: lados2, semente = "disputa", custoDaLuta = 1 }) {
     const forca = (q) => Number(N.estado.estado?.[N.pers(q)]?.forca) || 0;
-    const [a, b] = lados;
+    const [a, b] = lados2;
     const fa = forca(a), fb = forca(b);
     const desempate = parseInt(hashTexto(`${semente}|${recurso}|${a}|${b}`).slice(0, 6), 16) % 2;
     const vencedor = fa > fb ? a : fb > fa ? b : desempate ? b : a;
@@ -43882,7 +43889,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     situacoes.forEach((s, i) => {
       const a = ass(s);
       const anteriores = situacoes.slice(0, i).filter((x) => s.cap - x.cap <= janela);
-      const igual2 = anteriores.filter((x) => ass(x) === a).at(-1);
+      const igual3 = anteriores.filter((x) => ass(x) === a).at(-1);
       const mesmoMotivo = s.motivo ? anteriores.filter((x) => x.motivo === s.motivo).at(-1) : null;
       if (mesmoMotivo) {
         const evol = [];
@@ -43892,7 +43899,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         out.push(evol.length ? { cap: s.cap, situacao: s.id, veredito: "motivo-com-evolucao", motivo: s.motivo, evolucao: evol, retoma: mesmoMotivo.id } : { cap: s.cap, situacao: s.id, veredito: "repeticao", motivo: `motivo "${s.motivo}" volta sem evolução`, igualA: mesmoMotivo.id });
         return;
       }
-      if (igual2) out.push({ cap: s.cap, situacao: s.id, veredito: "repeticao", motivo: "mesma situação, estratégia e desfecho (nomes trocados não contam)", igualA: igual2.id });
+      if (igual3) out.push({ cap: s.cap, situacao: s.id, veredito: "repeticao", motivo: "mesma situação, estratégia e desfecho (nomes trocados não contam)", igualA: igual3.id });
       else out.push({ cap: s.cap, situacao: s.id, veredito: "nova" });
     });
     return out;
@@ -44475,6 +44482,183 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     const lista6 = [...cenas2.values()].sort((a, b) => a.cena - b.cena);
     for (const c2 of lista6) c2.valida = c2.problemas.length === 0;
     return { capitulo: capitulo.numero, valido: lista6.every((c2) => c2.valida), cenas: lista6, invalidas: lista6.filter((c2) => !c2.valida).map((c2) => c2.cena), eventosVerificados: porEvento.size };
+  }
+
+  // engine/src/comparar-fatos-texto.js
+  var SEP = /(?<=[.!?…])\s+(?=[—A-ZÁÉÍÓÚÂÊÔÃÕÇ"«])/u;
+  var tok2 = (s) => s.toLowerCase().normalize("NFC").match(/[\p{L}\p{N}]+/gu) || [];
+  var NUM_PAL = { um: 1, uma: 1, dois: 2, duas: 2, "três": 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10, onze: 11, doze: 12, vinte: 20, trinta: 30, cem: 100, cento: 100, mil: 1e3, primeiro: 1, primeira: 1, segundo: 2, segunda: 2, terceiro: 3, terceira: 3 };
+  var NEG4 = /* @__PURE__ */ new Set(["não", "nunca", "jamais", "nem", "nenhum", "nenhuma", "ninguém", "nada", "sem"]);
+  var TEMPO2 = ["na manhã seguinte", "no dia seguinte", "na noite seguinte", "naquela noite", "ontem", "hoje", "amanhã", "anteontem", "depois de amanhã", "de manhã", "à tarde", "à noite", "de madrugada", "ao amanhecer", "ao anoitecer", "antes", "depois", "domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "semana passada", "semana que vem", "no ano seguinte"];
+  var LADO = { esquerda: "esquerdo", esquerdo: "esquerdo", direita: "direito", direito: "direito" };
+  var CORPO2 = ["mão", "mãos", "braço", "perna", "pé", "olho", "ombro", "joelho", "costela", "cabeça", "rosto", "dedo"];
+  var ATOS2 = [
+    ["promessa", /\b(prometeu|prometia|prometo|prometera|jurou|juro|garantiu que|deu (a|sua) palavra)\b/u],
+    ["recusa", /\b(recusou|recusava|recuso|negou-se|se negou|não aceitou|disse que não|rejeitou)\b/u],
+    ["ameaca", /\b(ameaçou|ameaça|avisou que (iria|ia) )/u],
+    ["pedido", /\b(pediu|implorou|pedia|rogou)\b/u],
+    ["ordem", /\b(mandou|ordenou)\b/u],
+    ["aceite", /\b(aceitou|concordou|topou)\b/u],
+    ["pergunta", /\?\s*$/u],
+    ["mentira", /\b(mentiu|inventou que)\b/u]
+  ];
+  var atoDe = (f) => ATOS2.find(([, rx]) => rx.test(f.toLowerCase()))?.[0] ?? null;
+  var numeros = (f) => {
+    const out = [];
+    for (const m of f.match(/\d+([.,]\d+)?/g) || []) out.push(Number(m.replace(",", ".")));
+    for (const t3 of tok2(f)) if (t3 in NUM_PAL && !["um", "uma"].includes(t3)) out.push(NUM_PAL[t3]);
+    return out.sort((a, b) => a - b);
+  };
+  var negacoes = (f) => tok2(f).filter((t3) => NEG4.has(t3)).length;
+  var RX_TEMPO = TEMPO2.map((t3) => [t3, new RegExp(`(^|[^\\p{L}])${t3}(?=[^\\p{L}]|$)`, "u")]);
+  var tempos = (f) => {
+    const l = f.toLowerCase();
+    return RX_TEMPO.filter(([, rx]) => rx.test(l)).map(([t3]) => t3).sort();
+  };
+  var futuro = (f) => tok2(f).some((t3) => /^(vai|vão|irá|irão)$/.test(t3) || /(rá|rão|remos)$/.test(t3) && t3.length > 4);
+  var lados = (f) => {
+    const t3 = tok2(f);
+    const r = [];
+    for (let i = 0; i < t3.length; i++) if (CORPO2.includes(t3[i])) {
+      const lado = LADO[t3[i + 1]] || LADO[t3[i + 2]];
+      r.push(`${t3[i]}${lado ? ":" + lado : ""}`);
+    }
+    return r.sort();
+  };
+  var jaccard3 = (a, b) => {
+    const A = new Set(tok2(a)), B = new Set(tok2(b));
+    let i = 0;
+    for (const x of A) if (B.has(x)) i++;
+    return i / Math.max(1, A.size + B.size - i);
+  };
+  var igual2 = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  function compararFatosTexto(original, editado, { entidades = [], declarados = [] } = {}) {
+    const A = String(original).split(SEP).map((s) => s.trim()).filter(Boolean);
+    const B = String(editado).split(SEP).map((s) => s.trim()).filter(Boolean);
+    const pares = [];
+    let j0 = 0;
+    const usadasB = /* @__PURE__ */ new Set();
+    for (const a of A) {
+      let melhor = -1, s = 0;
+      for (let j = j0; j < Math.min(B.length, j0 + 6); j++) {
+        if (usadasB.has(j)) continue;
+        const v2 = jaccard3(a, B[j]);
+        if (v2 > s) {
+          s = v2;
+          melhor = j;
+        }
+      }
+      if (melhor >= 0 && s >= 0.2) {
+        pares.push({ a, b: B[melhor], semelhanca: +s.toFixed(2) });
+        usadasB.add(melhor);
+        j0 = melhor + 1;
+      } else pares.push({ a, b: null, semelhanca: 0 });
+    }
+    const mudancas = [];
+    const add3 = (tipo, antes, depois, p, material2 = true) => mudancas.push({ tipo, antes, depois, frase: p.a, editada: p.b, material: material2 });
+    for (const p of pares) {
+      if (!p.b) {
+        add3("frase-removida", p.a, null, p);
+        continue;
+      }
+      const [aa, ab] = [atoDe(p.a), atoDe(p.b)];
+      if (aa !== ab && (aa || ab)) add3("ato-de-fala", aa, ab, p);
+      const [na, nb] = [numeros(p.a), numeros(p.b)];
+      if (!igual2(na, nb)) add3("numero", na, nb, p);
+      const [ga, gb] = [negacoes(p.a) > 0, negacoes(p.b) > 0];
+      if (ga !== gb) add3("negacao", ga ? "negativa" : "afirmativa", gb ? "negativa" : "afirmativa", p);
+      const [ta, tb] = [tempos(p.a), tempos(p.b)];
+      if (!igual2(ta, tb)) add3("tempo", ta, tb, p);
+      if (futuro(p.a) !== futuro(p.b)) add3("tempo-verbal", futuro(p.a) ? "futuro" : "passado/presente", futuro(p.b) ? "futuro" : "passado/presente", p);
+      const [la, lb] = [lados(p.a).filter((x) => x.includes(":")), lados(p.b).filter((x) => x.includes(":"))];
+      if (!igual2(la, lb)) add3("corpo-lateralidade", la, lb, p);
+      const [ea, eb] = [entidades.filter((e) => p.a.includes(e)).sort(), entidades.filter((e) => p.b.includes(e)).sort()];
+      if (!igual2(ea, eb)) add3("entidade", ea, eb, p);
+    }
+    for (let j = 0; j < B.length; j++) if (!usadasB.has(j)) {
+      const ent = entidades.filter((e) => B[j].includes(e));
+      mudancas.push({ tipo: "frase-nova", antes: null, depois: B[j], frase: null, editada: B[j], material: !!(ent.length || atoDe(B[j]) || numeros(B[j]).length) });
+    }
+    const conflitos = [];
+    for (const d2 of declarados) {
+      const todo = B.join(" ");
+      if (d2.lado) {
+        const lb = lados(todo).filter((x) => x.startsWith(d2.parte));
+        if (!lb.some((x) => x === `${d2.parte}:${d2.lado}`) && lb.some((x) => x.includes(":"))) conflitos.push({ declarado: d2, motivo: `o registro diz ${d2.parte} ${d2.lado}; a edição diz ${lb.join(", ")}` });
+      }
+      if (d2.ato && d2.frase) {
+        const p = pares.find((x) => x.a === d2.frase);
+        if (p?.b && atoDe(p.b) !== d2.ato) conflitos.push({ declarado: d2, motivo: `o registro tem ${d2.ato}; a edição diz ${atoDe(p.b) ?? "outra coisa"}` });
+      }
+    }
+    return { pares: pares.length, mudancas, materiais: mudancas.filter((m) => m.material), conflitos, preservaFatos: !mudancas.some((m) => m.material) && !conflitos.length };
+  }
+
+  // engine/src/edicao-ramo.js
+  var chave6 = (obra, ramo, cena) => `${obra}@${ramo}:${cena}`;
+  async function lerVersoesDaCena(A, obra, ramo, cena) {
+    return (await A.get("textosCena", chave6(obra, ramo, cena)))?.versoes || [];
+  }
+  async function registrarTextoDaCena(A, obra, ramo, cena, texto2, extra = {}) {
+    const vs = await lerVersoesDaCena(A, obra, ramo, cena);
+    const v2 = { versao: vs.length + 1, texto: texto2, quando: extra.quando ?? (/* @__PURE__ */ new Date()).toISOString(), ...extra };
+    await A.put("textosCena", chave6(obra, ramo, cena), { versoes: [...vs, v2] });
+    return v2;
+  }
+  async function aplicarEdicao(A, obra, ramo, e) {
+    const vs = await lerVersoesDaCena(A, obra, ramo, e.cena);
+    if (!vs.length) throw new Error(`cena sem texto registrado: ${e.cena}`);
+    const atual = vs.at(-1);
+    const cmp3 = compararFatosTexto(atual.texto, e.textoProposto, { entidades: e.entidades || [], declarados: e.declarados || [] });
+    if (cmp3.preservaFatos) {
+      const v3 = await registrarTextoDaCena(A, obra, ramo, e.cena, e.textoProposto, { tipo: "superficial", anterior: atual.versao });
+      return { tipo: "superficial", aplicada: true, ramo, versao: v3.versao, preservada: atual.versao, mudancas: cmp3.mudancas };
+    }
+    const D2 = A.diario;
+    const prep = e.evento ? await prepararMudanca(D2, obra, ramo, e.evento, { acao: e.novaVersao ? "substituir" : "desfazer", novaVersao: e.novaVersao, novoRamo: e.ramoNovo }) : null;
+    const relatorio = { tipo: "material", mudancas: cmp3.materiais, conflitos: cmp3.conflitos, previa: prep?.previa ?? null };
+    if (!e.aprovacao?.quem) {
+      await prep?.cancelar();
+      return { ...relatorio, aplicada: false, pendente: true, motivo: "alteração factual precisa de aprovação explícita" };
+    }
+    if (!e.ramoNovo) throw new Error("alteração material aprovada precisa do nome do ramo novo");
+    let ramoCriado = null;
+    if (prep) ramoCriado = await prep.confirmar({ ramoNovo: e.ramoNovo });
+    else {
+      const evs = await D2.eventos(obra, ramo);
+      await D2.criarRamo(obra, e.ramoNovo, { pai: ramo, divergencia: evs.length });
+      ramoCriado = { novoRamo: e.ramoNovo, preservado: ramo };
+    }
+    for (const v3 of vs) await registrarTextoDaCena(A, obra, e.ramoNovo, e.cena, v3.texto, { tipo: v3.tipo ?? "origem", herdadoDe: `${ramo}#${v3.versao}`, quando: v3.quando });
+    const v2 = await registrarTextoDaCena(A, obra, e.ramoNovo, e.cena, e.textoProposto, { tipo: "material", aprovadoPor: e.aprovacao.quem, motivo: e.aprovacao.motivo ?? null, anterior: atual.versao });
+    return { ...relatorio, aplicada: true, ramo: e.ramoNovo, preservado: ramo, versao: v2.versao, aRegenerar: ramoCriado?.aRegenerar ?? prep?.previa.dependentes.map((d2) => d2.id) ?? [], aConferir: ramoCriado?.aConferir ?? prep?.previa.incertezas.map((i) => i.id) ?? [] };
+  }
+  async function historicoDeEdicoes(A, obra, ramo, cena) {
+    return (await lerVersoesDaCena(A, obra, ramo, cena)).map((v2) => ({ versao: v2.versao, tipo: v2.tipo ?? null, quando: v2.quando, aprovadoPor: v2.aprovadoPor ?? null, restaura: v2.restaura ?? null, palavras: (v2.texto.match(/\S+/g) || []).length }));
+  }
+  async function restaurarVersao(A, obra, ramo, cena, versao, { quem: quem2 = null } = {}) {
+    const vs = await lerVersoesDaCena(A, obra, ramo, cena);
+    const alvo = vs.find((v2) => v2.versao === versao);
+    if (!alvo) throw new Error(`versão ${versao} não existe na cena ${cena}`);
+    return registrarTextoDaCena(A, obra, ramo, cena, alvo.texto, { tipo: "restauracao", restaura: versao, quem: quem2 });
+  }
+  async function exportarVolume(A, obra, ramo, { de, ate, versao = "atual", volume = null } = {}) {
+    const pad2 = (n) => String(n).padStart(9, "0");
+    const caps = [];
+    for (let n = de; n <= ate; n++) {
+      const vs = await lerVersoesDaCena(A, obra, ramo, `cap${n}`);
+      const base2 = await A.get("capitulos", `${obra}@${ramo}:${pad2(n)}`);
+      const texto2 = vs.length ? (versao === "original" ? vs[0] : vs.at(-1)).texto : base2?.texto;
+      if (texto2 == null) throw new Error(`volume: capítulo ${n} ausente`);
+      caps.push({ numero: n, versao: vs.length ? versao === "original" ? vs[0].versao : vs.at(-1).versao : "lote", palavras: (texto2.match(/\S+/g) || []).length, texto: texto2 });
+    }
+    const corpo = caps.map((c2) => c2.texto).join("\n\n");
+    let h = 2166136261;
+    for (let i = 0; i < corpo.length; i++) {
+      h ^= corpo.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return { volume: volume ?? `${de}-${ate}`, ramo, versao, capitulos: caps.map(({ texto: texto2, ...r }) => r), ordem: caps.map((c2) => c2.numero), palavras: caps.reduce((t3, c2) => t3 + c2.palavras, 0), impressao: h.toString(16).padStart(8, "0"), texto: corpo };
   }
 
   // engine/src/index.js

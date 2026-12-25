@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.69.0
+- **Versão do motor:** 5.70.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-25T16:07:20.676Z
+- **Grafo gerado em:** 2026-12-25T16:59:06.360Z
 - **Tarefas:** 566 (270 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 540 de 566
-- **Requisitos:** 234, satisfeitos 223 (95,3%)
-- **Por estado:** concluida 540 · pendente 26
+- **Concluídas:** 543 de 566
+- **Requisitos:** 234, satisfeitos 224 (95,7%)
+- **Por estado:** concluida 543 · pendente 23
 
 ## Como usar (Claude Code)
 
@@ -34,7 +34,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [MN-F](#fase-mn-f) | PROGRAMA MN · PLANEJAMENTO E PERSONAGENS (P1) | 9 | 9 |
 | [ ] | [MN-G](#fase-mn-g) | PROGRAMA MN · TENSÃO, EMOÇÃO E INTERESSE (P1) | 9 | 8 |
 | [x] | [MN-H](#fase-mn-h) | PROGRAMA MN · LINGUAGEM ESCRITA E MONTAGEM (P1) | 11 | 11 |
-| [ ] | [MN-I](#fase-mn-i) | PROGRAMA MN · REVISÃO POR IA EXTERNA (P1) | 5 | 2 |
+| [x] | [MN-I](#fase-mn-i) | PROGRAMA MN · REVISÃO POR IA EXTERNA (P1) | 5 | 5 |
 | [ ] | [MN-J](#fase-mn-j) | PROGRAMA MN · PROVAS DE ENTREGA (P1) | 9 | 2 |
 | [ ] | [MN-K](#fase-mn-k) | PROGRAMA MN · MELHORIAS OPCIONAIS APÓS ESTABILIZAÇÃO (P2) | 4 | 0 |
 | [ ] | [MN-L](#fase-mn-l) | PROGRAMA MN · EXECUÇÃO LOCAL E ORÇAMENTO DE RECURSOS (P0) | 8 | 7 |
@@ -3005,7 +3005,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase MN-I
 
-**PROGRAMA MN · REVISÃO POR IA EXTERNA (P1)** — 2 de 5 tarefas concluídas.
+**PROGRAMA MN · REVISÃO POR IA EXTERNA (P1)** — 5 de 5 tarefas concluídas.
 
 ### [x] MN-I01 · Exportar pacote editorial mínimo por cena e perspectiva
 
@@ -3079,9 +3079,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 10
 - **legado:** ["P18-J"]
 
-### [ ] MN-I03 · Comparar entidades, números, negações, tempo e efeitos declarados
+### [x] MN-I03 · Comparar entidades, números, negações, tempo e efeitos declarados
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-I03`
 - **Tipo:** macrotarefa
 - **Fase:** MN-I — PROGRAMA MN · REVISÃO POR IA EXTERNA (P1)
@@ -3098,25 +3098,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Invariantes:** 
   - Texto não contradiz os acontecimentos
 - **Critérios de aceitação:**
-  - [ ] Detectar mudança de mão ferida e recusa transformada em promessa
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Detectar mudança de mão ferida e recusa transformada em promessa
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
   - [ ] `tests/mn/fase-i.test.js › MN-I03 Detectar mudança de mão ferida e recusa transformada em promessa`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-i-i03.test.js › MN-I03 Detectar mudança de mão ferida e recusa transformada em promessa` (2026-12-25)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.70: comparar-fatos-texto.js (compararFatosTexto) — alinha as frases do original e da edição e compara entidades, números, negação (com concordância negativa), tempo, lado do corpo e tipo de ato de fala; efeitos declarados no registro viram âncora (conflito quando a edição contradiz). Detecta mão esquerda → direita e recusa → promessa; paráfrase que preserva os fatos e edição só de pontuação não acusam nada, inclusive num capítulo gerado.
 - **programa:** MN
 - **refPrompt:** I03
 - **origem:** prompt
 - **onda:** 21
 - **legado:** ["P11-A"]
 
-### [ ] MN-I04 · Separar edição superficial de alteração factual em ramo
+### [x] MN-I04 · Separar edição superficial de alteração factual em ramo
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-I04`
 - **Tipo:** macrotarefa
 - **Fase:** MN-I — PROGRAMA MN · REVISÃO POR IA EXTERNA (P1)
@@ -3126,32 +3128,34 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Revisão por IA externa: Separar edição superficial de alteração factual em ramo. Aceite mínimo: Alteração material exige aprovação, recalcula dependentes e preserva texto anterior.
-- **Dependências:** `MN-I03` (pendente), `MN-D09` (concluída)
+- **Dependências:** `MN-I03` (concluída), `MN-D09` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-I`
 - **Arquivos afetados:** `engine/src/anotacao.js`, `engine/src/revisao.js`, `engine/src/verificadores.js`, `site/index.template.html`
 - **Invariantes:** 
   - Revisão semântica atualiza dependências
 - **Critérios de aceitação:**
-  - [ ] Alteração material exige aprovação, recalcula dependentes e preserva texto anterior
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Alteração material exige aprovação, recalcula dependentes e preserva texto anterior
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
   - [ ] `tests/mn/fase-i.test.js › MN-I04 Alteração material exige aprovação, recalcula dependentes e preserva texto anterior`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-i-i04.test.js › MN-I04 Alteração material exige aprovação, recalcula dependentes e preserva texto anterior` (2026-12-25)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.70: edicao-ramo.js (aplicarEdicao, registrarTextoDaCena, lerVersoesDaCena) — histórico de versões por cena; edição superficial entra no mesmo ramo guardando a anterior; alteração material fica pendente sem aprovação explícita, com as mudanças e a prévia de impacto (dependentes recalculados); aprovada, vai para um ramo novo com o acontecimento substituído e o texto novo, e o ramo e o texto anteriores ficam intactos.
 - **programa:** MN
 - **refPrompt:** I04
 - **origem:** prompt
 - **onda:** 22
 - **legado:** ["P11-E"]
 
-### [ ] MN-I05 · Manter histórico de edições e exportar obra por volume
+### [x] MN-I05 · Manter histórico de edições e exportar obra por volume
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-I05`
 - **Tipo:** macrotarefa
 - **Fase:** MN-I — PROGRAMA MN · REVISÃO POR IA EXTERNA (P1)
@@ -3161,23 +3165,25 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Revisão por IA externa: Manter histórico de edições e exportar obra por volume. Aceite mínimo: Restaurar original e edição, conferir ordem e contagem em novo processo.
-- **Dependências:** `MN-I04` (pendente), `MN-B08` (concluída)
+- **Dependências:** `MN-I04` (concluída), `MN-B08` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-I`
 - **Arquivos afetados:** `engine/src/anotacao.js`, `engine/src/revisao.js`, `engine/src/verificadores.js`, `site/index.template.html`
 - **Invariantes:** 
   - Modo leve preserva significado
 - **Critérios de aceitação:**
-  - [ ] Restaurar original e edição, conferir ordem e contagem em novo processo
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Restaurar original e edição, conferir ordem e contagem em novo processo
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
   - [ ] `tests/mn/fase-i.test.js › MN-I05 Restaurar original e edição, conferir ordem e contagem em novo processo`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-i-i05.test.js › MN-I05 Restaurar original e edição, conferir ordem e contagem em novo processo` (2026-12-25)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.70: historicoDeEdicoes, restaurarVersao (restaurar cria versão nova, o histórico guarda a restauração) e exportarVolume (capítulos em ordem, versão original ou atual, contagens e impressão); conferido em outro processo sobre o mesmo banco: mesma ordem, contagens, impressão e histórico.
 - **programa:** MN
 - **refPrompt:** I05
 - **origem:** prompt
@@ -3273,7 +3279,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Provas de entrega: Validar 30 capítulos integrais com três sementes por cenário. Aceite mínimo: Relatar por semente falhas, repetições, custos e capítulos bloqueados.
-- **Dependências:** `MN-J02` (concluída), `MN-H10` (concluída), `MN-G08` (concluída), `MN-I04` (pendente), `MN-F07` (concluída), `MN-Q08` (pendente), `MN-O10` (concluída), `MN-P07` (concluída), `MN-N07` (concluída), `MN-P08` (concluída), `MN-G09` (pendente)
+- **Dependências:** `MN-J02` (concluída), `MN-H10` (concluída), `MN-G08` (concluída), `MN-I04` (concluída), `MN-F07` (concluída), `MN-Q08` (pendente), `MN-O10` (concluída), `MN-P07` (concluída), `MN-N07` (concluída), `MN-P08` (concluída), `MN-G09` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-J`
 - **Arquivos afetados:** `tests`, `tools`, `docs/desenvolvimento`
@@ -3307,7 +3313,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Provas de entrega: Ensaiar 100 capítulos com arquivo frio e ramificação. Aceite mínimo: Retomar em outro processo, alterar ramo e conferir nenhum efeito no original.
-- **Dependências:** `MN-J03` (pendente), `MN-F09` (concluída), `MN-B09` (concluída), `MN-I05` (pendente), `MN-L06` (concluída), `MN-M08` (concluída), `MN-O09` (concluída), `MN-L08` (concluída), `MN-N08` (concluída)
+- **Dependências:** `MN-J03` (pendente), `MN-F09` (concluída), `MN-B09` (concluída), `MN-I05` (concluída), `MN-L06` (concluída), `MN-M08` (concluída), `MN-O09` (concluída), `MN-L08` (concluída), `MN-N08` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-J`
 - **Arquivos afetados:** `tests`, `tools`, `docs/desenvolvimento`
@@ -5451,7 +5457,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Prosa, linguagem e interesse mensurável: Verificar alinhamento semântico pós-edição e ambiguidades. Aceite mínimo: Mutação de número, objeto, locutor, morte ou segredo exige resolução, paráfrase íntegra passa.
-- **Dependências:** `MN-Q02` (concluída), `MN-Q03` (concluída), `MN-H10` (concluída), `MN-I03` (pendente)
+- **Dependências:** `MN-Q02` (concluída), `MN-Q03` (concluída), `MN-H10` (concluída), `MN-I03` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-Q`, `REQ-MN-CR-08`
 - **Arquivos afetados:** `engine/src/prosa.js`, `engine/src/dialogo.js`, `engine/src/anotacao.js`, `engine/src/semantica.js`, `engine/src/dimensoes.js`, `linguística e narratologia`
@@ -20814,8 +20820,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `MN-G01` ✓, `MN-G02` ✓, `MN-G03` ✓, `MN-G04` ✓, `MN-G05` ✓, `MN-G06` ✓, `MN-G07` ✓, `MN-G08` ✓, `MN-G09` (pendente)
 - [x] **REQ-MN-H** (Prompt-Claude-Motor.md · H) Linguagem escrita e montagem (P1) — obrigatório
   - tarefas: `MN-H01` ✓, `MN-H02` ✓, `MN-H03` ✓, `MN-H04` ✓, `MN-H05` ✓, `MN-H06` ✓, `MN-H07` ✓, `MN-H08` ✓, `MN-H09` ✓, `MN-H10` ✓, `MN-H11` ✓
-- [ ] **REQ-MN-I** (Prompt-Claude-Motor.md · I) Revisão por IA externa (P1) — obrigatório
-  - tarefas: `MN-I01` ✓, `MN-I02` ✓, `MN-I03` (pendente), `MN-I04` (pendente), `MN-I05` (pendente)
+- [x] **REQ-MN-I** (Prompt-Claude-Motor.md · I) Revisão por IA externa (P1) — obrigatório
+  - tarefas: `MN-I01` ✓, `MN-I02` ✓, `MN-I03` ✓, `MN-I04` ✓, `MN-I05` ✓
 - [ ] **REQ-MN-J** (Prompt-Claude-Motor.md · J) Provas de entrega (P1) — obrigatório
   - tarefas: `MN-J01` ✓, `MN-J02` ✓, `MN-J03` (pendente), `MN-J04` (pendente), `MN-J05` (pendente), `MN-J06` (pendente), `MN-J07` (pendente), `MN-J08` (pendente), `MN-J09` (pendente)
 - [ ] **REQ-MN-K** (Prompt-Claude-Motor.md · K) Melhorias opcionais após estabilização (P2)
@@ -22659,6 +22665,12 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Feito na v5.57: pacote-editorial.js (exportarPacoteEditorial) — revisão de base, cena, perspectiva, fatos obrigatórios com ID de origem, estilo, âncoras e instrução; sem capítulo futuro, sem o que o focal não sabe, sem reservado; a resposta é um edicao.json válido.
 - [x] `MN-I02` Definir retorno editado por ID de cena e versão base
   - Feito na v5.58: receberRetornosEditados — recusa base vencida, cena e IDs desconhecidos e perda de cena ou fato obrigatório; aceita só superfície, mudanças factuais viram propostas de ramo.
+- [x] `MN-I03` Comparar entidades, números, negações, tempo e efeitos declarados
+  - Feito na v5.70: comparar-fatos-texto.js (compararFatosTexto) — alinha as frases do original e da edição e compara entidades, números, negação (com concordância negativa), tempo, lado do corpo e tipo de ato de fala; efeitos declarados no registro viram âncora (conflito quando a edição contradiz). Detecta mão esquerda → direita e recusa → promessa; paráfrase que preserva os fatos e edição só de pontuação não acusam nada, inclusive num capítulo gerado.
+- [x] `MN-I04` Separar edição superficial de alteração factual em ramo
+  - Feito na v5.70: edicao-ramo.js (aplicarEdicao, registrarTextoDaCena, lerVersoesDaCena) — histórico de versões por cena; edição superficial entra no mesmo ramo guardando a anterior; alteração material fica pendente sem aprovação explícita, com as mudanças e a prévia de impacto (dependentes recalculados); aprovada, vai para um ramo novo com o acontecimento substituído e o texto novo, e o ramo e o texto anteriores ficam intactos.
+- [x] `MN-I05` Manter histórico de edições e exportar obra por volume
+  - Feito na v5.70: historicoDeEdicoes, restaurarVersao (restaurar cria versão nova, o histórico guarda a restauração) e exportarVolume (capítulos em ordem, versão original ou atual, contagens e impressão); conferido em outro processo sobre o mesmo banco: mesma ordem, contagens, impressão e histórico.
 - [x] `MN-J01` Criar testes negativos e gabaritos independentes
   - Feito na v5.54: tools/mn/gabarito-independente.mjs — gabarito que não importa nada do motor, lê o registro exportado e confere o texto: NOME, ORDEM, SEGREDO, CUSTO, POSSE, MORTE e NEGACAO, cada mutação com seu código.
 - [x] `MN-J02` Executar vertical de 12 capítulos em dois mundos livres e pilotos
@@ -23528,6 +23540,9 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `MN-H10` — teste: `tests/mn/fase-h-h10.test.js › MN-H10 Retirar frase de entrega do objeto invalida cena salvo elipse autorizada e rastreada`
 - [x] `MN-I01` — teste: `tests/mn/fase-i.test.js › MN-I01 Inclui fatos obrigatórios, estilo e âncoras sem spoilers desnecessários`
 - [x] `MN-I02` — teste: `tests/mn/fase-i.test.js › MN-I02 Rejeitar base vencida, IDs desconhecidos e perda de cena obrigatória`
+- [x] `MN-I03` — teste: `tests/mn/fase-i-i03.test.js › MN-I03 Detectar mudança de mão ferida e recusa transformada em promessa`
+- [x] `MN-I04` — teste: `tests/mn/fase-i-i04.test.js › MN-I04 Alteração material exige aprovação, recalcula dependentes e preserva texto anterior`
+- [x] `MN-I05` — teste: `tests/mn/fase-i-i05.test.js › MN-I05 Restaurar original e edição, conferir ordem e contagem em novo processo`
 - [x] `MN-J02` — teste: `tests/mn/fase-j-j02.test.js › MN-J02 Reiniciar no meio, consultar fato remoto e confrontar texto com projeção`
 - [x] `MN-L02` — teste: `tests/mn/fase-l-l02.test.js › MN-L02 UI, CLI e Worker informam backend, limites e opções ignoradas, nenhuma perda silenciosa`
 - [x] `MN-L05` — teste: `tests/mn/fase-l-l05.test.js › MN-L05 Interromper enquanto grava e retomar em outro processo sem pular nem repetir um capítulo`

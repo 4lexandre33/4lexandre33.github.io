@@ -2,6 +2,14 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 171 · 2026-12-25 · v5.70.0 · programa MN: 126/149 e 18/28 requisitos (pós-edição)
+
+Feitas e marcadas com evidência: I03, I04, I05. Requisito fechado: REQ-MN-I (pós-edição e alinhamento).
+- Comparação de fatos entre original e edição (comparar-fatos-texto.js): entidades, números, negação, tempo, lado do corpo e ato de fala, com os efeitos do registro como âncora. Mão esquerda → direita e recusa → promessa são acusadas; paráfrase fiel e edição de pontuação, não.
+- Edição em ramo (edicao-ramo.js): superficial entra no mesmo ramo guardando a versão anterior; material fica pendente sem aprovação, com a prévia dos dependentes; aprovada, vai para ramo novo com o acontecimento substituído, sem tocar o ramo e o texto anteriores.
+- Histórico, restauração e exportação por volume, conferidos em outro processo (ordem, contagens, impressão).
+- Achado no caminho: trocar ";" por "," fazia "depois," contar como mudança de tempo (casamento por espaço); agora o tempo é casado por fronteira de palavra.
+
 ## Incremento 170 · 2026-12-25 · v5.69.0 · programa MN: 123/149 e 17/28 requisitos (piso e equivalência)
 
 Feitas e marcadas com evidência: H09, H10. Requisito fechado: REQ-MN-H (linguagem escrita e montagem).

@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-25T16:07:20.676Z",
+ "gerado": "2026-12-25T16:59:06.360Z",
  "estados": [
   "pendente",
   "pronta",
@@ -25547,9 +25547,15 @@
    "migracao": null,
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.70: comparar-fatos-texto.js (compararFatosTexto) — alinha as frases do original e da edição e compara entidades, números, negação (com concordância negativa), tempo, lado do corpo e tipo de ato de fala; efeitos declarados no registro viram âncora (conflito quando a edição contradiz). Detecta mão esquerda → direita e recusa → promessa; paráfrase que preserva os fatos e edição só de pontuação não acusam nada, inclusive num capítulo gerado.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-i-i03.test.js › MN-I03 Detectar mudança de mão ferida e recusa transformada em promessa",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [
     "Texto não contradiz os acontecimentos"
    ],
@@ -25596,9 +25602,15 @@
    "migracao": null,
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.70: edicao-ramo.js (aplicarEdicao, registrarTextoDaCena, lerVersoesDaCena) — histórico de versões por cena; edição superficial entra no mesmo ramo guardando a anterior; alteração material fica pendente sem aprovação explícita, com as mudanças e a prévia de impacto (dependentes recalculados); aprovada, vai para um ramo novo com o acontecimento substituído e o texto novo, e o ramo e o texto anteriores ficam intactos.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-i-i04.test.js › MN-I04 Alteração material exige aprovação, recalcula dependentes e preserva texto anterior",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [
     "Revisão semântica atualiza dependências"
    ],
@@ -25645,9 +25657,15 @@
    "migracao": null,
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.70: historicoDeEdicoes, restaurarVersao (restaurar cria versão nova, o histórico guarda a restauração) e exportarVolume (capítulos em ordem, versão original ou atual, contagens e impressão); conferido em outro processo sobre o mesmo banco: mesma ordem, contagens, impressão e histórico.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-i-i05.test.js › MN-I05 Restaurar original e edição, conferir ordem e contagem em novo processo",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [
     "Modo leve preserva significado"
    ],
