@@ -4,6 +4,12 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-25 · v5.66.0 · Programa MN, 119 de 149: doze capítulos, quatro mundos
+
+Gerei 12 capítulos em quatro mundos: os dois pilotos, Mares de Vidro e um mundo novo, a Cidade dos Relógios (relojoeiros, um mistério sem magia nem luta). No meio de cada geração, matei o programa de propósito; outro programa continuou de onde o último salvamento parou, e os 12 capítulos saíram iguais aos de uma geração sem interrupção. Depois, abrindo o arquivo de novo, o motor achou fatos do começo da obra (quem soube de algo, quem pegou o quê). E cada capítulo foi conferido contra o registro: ninguém aparece antes de existir, quem conduz a cena está no texto, morto não age, e palavras de outro mundo não vazam. Nos quatro mundos, nenhum problema.
+
+Ficou anotado um ponto para a próxima etapa: nos mundos livres os capítulos saem com cerca de 300 palavras quando o pedido é 500.
+
 ## 2026-12-25 · v5.65.0 · Programa MN, 118 de 149: o caso Lara
 
 Rodei o exemplo do prompt do começo ao fim: uma cartógrafa acorda no corpo de Lara e lembra que, no livro que leu, Caetano morria no naufrágio. Ela esconde de onde sabe, salva Caetano, inutiliza o mapa, mente para Nádia, fica sem caminho para achar o irmão, aceita a troca que Caetano oferece (que não lhe obedece só porque ela o salvou) e testa a rota. No capítulo 900, uma carta mostra que a história que ela contou não fecha. Tudo fica gravado em disco; depois de fechar e abrir de novo, o motor ainda responde quem mentiu, para quem, quem estava junto, o que foi dito e por quem a versão passou.

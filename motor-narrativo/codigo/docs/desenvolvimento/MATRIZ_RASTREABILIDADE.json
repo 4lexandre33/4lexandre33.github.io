@@ -5620,7 +5620,7 @@
   ],
   "estados": [
    "concluida",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5634,6 +5634,11 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-j.test.js › MN-J01 Trocar nome, ordem, segredo, custo, posse, morte e negação dispara erro correspondente",
     "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-j-j02.test.js › MN-J02 Reiniciar no meio, consultar fato remoto e confrontar texto com projeção",
+    "data": "2026-12-25"
    }
   ]
  },

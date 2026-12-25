@@ -690,6 +690,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.66.0 · Programa MN: vertical de 12 capítulos
+
+- Programa MN em 119 de 149 tarefas e 16 de 28 requisitos.
+- 12 capítulos em dois mundos livres e nos pilotos, com queda no meio e retomada idêntica, consulta de fato antigo e confronto do texto com o registro.
+- Texto gerado igual ao da v5.65.
+
 ## v5.65.0 · Programa MN: caso Lara
 
 - Programa MN em 118 de 149 tarefas e 16 de 28 requisitos.

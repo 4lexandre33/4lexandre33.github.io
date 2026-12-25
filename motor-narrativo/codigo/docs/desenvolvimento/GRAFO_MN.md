@@ -4,12 +4,12 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 118 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Tarefas | 119 / 149 concluídas (141 do prompt, 8 acrescentadas) |
 | Requisitos | 16 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-H08, MN-J02, MN-S01, MN-L07, MN-G09 |
+| Prontas agora | MN-H08, MN-S01, MN-L07, MN-G09 |
 | Caminho crítico (14) | MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
@@ -867,7 +867,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## J · Provas de entrega (P1)
 
-Áreas: tests, tools, docs/desenvolvimento. 1 de 9 concluídas.
+Áreas: tests, tools, docs/desenvolvimento. 2 de 9 concluídas.
 
 ### [x] MN-J01 · Criar testes negativos e gabaritos independentes
 
@@ -879,13 +879,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.54: tools/mn/gabarito-independente.mjs — gabarito que não importa nada do motor, lê o registro exportado e confere o texto: NOME, ORDEM, SEGREDO, CUSTO, POSSE, MORTE e NEGACAO, cada mutação com seu código.
 - **Evidências:** `tests/mn/fase-j.test.js › MN-J01 Trocar nome, ordem, segredo, custo, posse, morte e negação dispara erro correspondente`
 
-### [ ] MN-J02 · Executar vertical de 12 capítulos em dois mundos livres e pilotos
+### [x] MN-J02 · Executar vertical de 12 capítulos em dois mundos livres e pilotos
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 14
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 14
 - **Depende de:** C08, D08, E07, B10, J01, N06, M09, L05, R01, D10
 - **Aceite:** Reiniciar no meio, consultar fato remoto e confrontar texto com projeção
 - **Teste previsto:** `tests/mn/fase-j.test.js › MN-J02 Reiniciar no meio, consultar fato remoto e confrontar texto com projeção`
 - **Base no legado:** P18-J
+- **Situação na v5.47:** Feito na v5.66: tools/mn/vertical.mjs — 12 capítulos em lotes duráveis em dois mundos livres (Mares de Vidro e o novo Cidade dos Relógios, sem magia nem combate, em tools/mn/fixtures.mjs) e nos dois pilotos; o processo é morto no meio do 2º lote e outro retoma: os 12 textos saem iguais aos da geração contínua e aos da obra em memória; do diário reaberto, um fato do começo (quem soube ou teve o quê) é achado pelo índice; confronto-texto.js compara cada capítulo com a projeção do núcleo (nomeado antes de existir, condutor de cena ausente, morto agindo, vocabulário de outro universo): zero problemas nos quatro mundos, e os casos negativos são achados. Observado: no planejador genérico os capítulos saem com ~300 palavras para alvo 500 (piso é a H09).
+- **Evidências:** `tests/mn/fase-j-j02.test.js › MN-J02 Reiniciar no meio, consultar fato remoto e confrontar texto com projeção`
 
 ### [ ] MN-J03 · Validar 30 capítulos integrais com três sementes por cenário
 

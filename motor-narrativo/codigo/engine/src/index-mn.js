@@ -72,3 +72,4 @@ export { inspecionar, inspecaoEmLinhas } from './inspetor-obra.js'; // MN-N06
 export { prepararMudanca } from './previa-impacto.js'; // MN-N07
 export { TAMANHOS_PROJECAO, ajustarCusto, projetarCusto } from './projecao-custo.js'; // MN-L08
 export { guardaCanonica } from './guarda-canonica.js'; // MN-P08
+export { confrontarTextoComProjecao } from './confronto-texto.js'; // MN-J02

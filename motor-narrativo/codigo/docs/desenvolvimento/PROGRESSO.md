@@ -2,6 +2,14 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 167 · 2026-12-25 · v5.66.0 · programa MN: 119/149 e 16/28 requisitos (vertical de 12 capítulos)
+
+Feita e marcada com evidência: J02.
+- Vertical de 12 capítulos (tools/mn/vertical.mjs) em dois mundos livres — Mares de Vidro e o novo Cidade dos Relógios (sem magia nem combate) — e nos dois pilotos, em lotes duráveis: o processo morre no meio do 2º lote e outro retoma; os textos saem iguais aos da geração contínua e aos da obra em memória.
+- Fato remoto: do diário reaberto, quem soube ou teve o quê no começo da obra, pelo índice.
+- Confronto do texto com a projeção (confronto-texto.js): nomeado antes de existir, condutor de cena ausente, morto agindo e vocabulário de outro universo — zero problemas nos quatro mundos; os casos montados de propósito são achados.
+- Observado (para a H09): no planejador genérico os capítulos saem com ~300 palavras para um alvo de 500.
+
 ## Incremento 166 · 2026-12-25 · v5.65.0 · programa MN: 118/149 e 16/28 requisitos (caso Lara)
 
 Feita e marcada com evidência: P08. Requisito fechado: REQ-MN-P (transmigração e cenários especiais).

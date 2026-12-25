@@ -294,3 +294,4 @@
 291. **Projeção do próprio perfil e pausa antes do lote** (MN-L08): o custo vem de medidas desta máquina e deste perfil (a + b·capítulo, b nunca negativo); o runner confere o disco antes de gerar o lote e salva o cursor, para nunca começar um lote que não caberia.
 292. **Ato de fala não ensina o assunto** (MN-P08): em mentir, negar, relatar, perguntar e suspeitar, o papel "fato" é o assunto da fala; testemunhar a fala não dá saber desse fato. Só fazer ou ver acontecer ensina.
 293. **Divergência vira proibição explícita** (MN-P08): a guarda canônica recusa o acontecimento que realizaria um marco invalidado e explica pela cadeia de dependências; o que não depende da divergência passa.
+294. **Confronto texto × projeção só aponta** (MN-J02): o confronto lê o núcleo e o texto e lista divergências com capítulo e motivo; não corrige nem reescreve. No planejador genérico, que não marca cenas, conta como condutor quem age em cena.
