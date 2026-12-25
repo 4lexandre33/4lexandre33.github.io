@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.71.0
+- **Versão do motor:** 5.72.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-25T17:42:30.233Z
+- **Grafo gerado em:** 2026-12-25T19:31:52.931Z
 - **Tarefas:** 566 (270 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 546 de 566
-- **Requisitos:** 234, satisfeitos 227 (97%)
-- **Por estado:** concluida 546 · pendente 20
+- **Concluídas:** 547 de 566
+- **Requisitos:** 234, satisfeitos 228 (97,4%)
+- **Por estado:** concluida 547 · pendente 19
 
 ## Como usar (Claude Code)
 
@@ -32,7 +32,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [MN-D](#fase-mn-d) | PROGRAMA MN · ESTADO E CAUSALIDADE (P0) | 10 | 10 |
 | [x] | [MN-E](#fase-mn-e) | PROGRAMA MN · MEMÓRIA INDIVIDUAL E INFORMAÇÃO (P0) | 7 | 7 |
 | [x] | [MN-F](#fase-mn-f) | PROGRAMA MN · PLANEJAMENTO E PERSONAGENS (P1) | 9 | 9 |
-| [ ] | [MN-G](#fase-mn-g) | PROGRAMA MN · TENSÃO, EMOÇÃO E INTERESSE (P1) | 9 | 8 |
+| [x] | [MN-G](#fase-mn-g) | PROGRAMA MN · TENSÃO, EMOÇÃO E INTERESSE (P1) | 9 | 9 |
 | [x] | [MN-H](#fase-mn-h) | PROGRAMA MN · LINGUAGEM ESCRITA E MONTAGEM (P1) | 11 | 11 |
 | [x] | [MN-I](#fase-mn-i) | PROGRAMA MN · REVISÃO POR IA EXTERNA (P1) | 5 | 5 |
 | [ ] | [MN-J](#fase-mn-j) | PROGRAMA MN · PROVAS DE ENTREGA (P1) | 9 | 2 |
@@ -2275,7 +2275,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase MN-G
 
-**PROGRAMA MN · TENSÃO, EMOÇÃO E INTERESSE (P1)** — 8 de 9 tarefas concluídas.
+**PROGRAMA MN · TENSÃO, EMOÇÃO E INTERESSE (P1)** — 9 de 9 tarefas concluídas.
 
 ### [x] MN-G01 · Planejar curvas por gênero, arco e cena com recuperação
 
@@ -2565,9 +2565,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 19
 - **legado:** ["P07-B"]
 
-### [ ] MN-G09 · Ligar à geração a dramaturgia da v5.39–5.47 (escalada, viradas, clímax, cena e sequela)
+### [x] MN-G09 · Ligar à geração a dramaturgia da v5.39–5.47 (escalada, viradas, clímax, cena e sequela)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-G09`
 - **Tipo:** macrotarefa
 - **Fase:** MN-G — PROGRAMA MN · TENSÃO, EMOÇÃO E INTERESSE (P1)
@@ -2583,15 +2583,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/dimensoes.js`, `engine/src/emocoes-multitemporais.js`, `engine/src/afeto.js`, `engine/src/perguntas-narrativas.js`, `engine/src/diversidade-niveis.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] Obra de 30 capítulos tem clímax detectado no último ato e A/B com o mesmo avaliador não piora; cada peça ligada tem ablação
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Obra de 30 capítulos tem clímax detectado no último ato e A/B com o mesmo avaliador não piora; cada peça ligada tem ablação
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
   - [ ] `tests/mn/fase-g.test.js › MN-G09 Obra de 30 capítulos tem clímax detectado no último ato e A/B com o mesmo avaliador não piora; cada peça ligada tem ablação`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-g-g09.test.js › MN-G09 Obra de 30 capítulos tem clímax detectado no último ato e A/B com o mesmo avaliador não piora; cada peça ligada tem ablação` (2026-12-25)
 - **Notas (correções, alterações, reaberturas, auditoria):**
   - dramaturgia.js (v5.39–5.47) tem escalada, viradas, clímax, cena e sequela com teste, mas não é importado por obra.js. Acrescentada na reconciliação: Limitação registrada na v5.47: dramaturgia.js existe e tem teste, mas não decide o texto, e o livro não chega a um clímax.
 - **programa:** MN
@@ -3279,7 +3280,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Provas de entrega: Validar 30 capítulos integrais com três sementes por cenário. Aceite mínimo: Relatar por semente falhas, repetições, custos e capítulos bloqueados.
-- **Dependências:** `MN-J02` (concluída), `MN-H10` (concluída), `MN-G08` (concluída), `MN-I04` (concluída), `MN-F07` (concluída), `MN-Q08` (concluída), `MN-O10` (concluída), `MN-P07` (concluída), `MN-N07` (concluída), `MN-P08` (concluída), `MN-G09` (pendente)
+- **Dependências:** `MN-J02` (concluída), `MN-H10` (concluída), `MN-G08` (concluída), `MN-I04` (concluída), `MN-F07` (concluída), `MN-Q08` (concluída), `MN-O10` (concluída), `MN-P07` (concluída), `MN-N07` (concluída), `MN-P08` (concluída), `MN-G09` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-J`
 - **Arquivos afetados:** `tests`, `tools`, `docs/desenvolvimento`
@@ -20821,8 +20822,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `MN-E01` ✓, `MN-E02` ✓, `MN-E03` ✓, `MN-E04` ✓, `MN-E05` ✓, `MN-E06` ✓, `MN-E07` ✓
 - [x] **REQ-MN-F** (Prompt-Claude-Motor.md · F) Planejamento e personagens (P1) — obrigatório
   - tarefas: `MN-F01` ✓, `MN-F02` ✓, `MN-F03` ✓, `MN-F04` ✓, `MN-F05` ✓, `MN-F06` ✓, `MN-F07` ✓, `MN-F08` ✓, `MN-F09` ✓
-- [ ] **REQ-MN-G** (Prompt-Claude-Motor.md · G) Tensão, emoção e interesse (P1) — obrigatório
-  - tarefas: `MN-G01` ✓, `MN-G02` ✓, `MN-G03` ✓, `MN-G04` ✓, `MN-G05` ✓, `MN-G06` ✓, `MN-G07` ✓, `MN-G08` ✓, `MN-G09` (pendente)
+- [x] **REQ-MN-G** (Prompt-Claude-Motor.md · G) Tensão, emoção e interesse (P1) — obrigatório
+  - tarefas: `MN-G01` ✓, `MN-G02` ✓, `MN-G03` ✓, `MN-G04` ✓, `MN-G05` ✓, `MN-G06` ✓, `MN-G07` ✓, `MN-G08` ✓, `MN-G09` ✓
 - [x] **REQ-MN-H** (Prompt-Claude-Motor.md · H) Linguagem escrita e montagem (P1) — obrigatório
   - tarefas: `MN-H01` ✓, `MN-H02` ✓, `MN-H03` ✓, `MN-H04` ✓, `MN-H05` ✓, `MN-H06` ✓, `MN-H07` ✓, `MN-H08` ✓, `MN-H09` ✓, `MN-H10` ✓, `MN-H11` ✓
 - [x] **REQ-MN-I** (Prompt-Claude-Motor.md · I) Revisão por IA externa (P1) — obrigatório
@@ -22798,7 +22799,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Feito na v5.60: cadeia de nove elos 5 → 4800 gravada por um processo no diário SQLite e consultada por outro (reinício); ramo sem traição para na tempestade. O armazenamento frio usado é o diário SQLite durável. Acrescentada na reconciliação: Teste nomeado na seção 10 do prompt e nos textos anexos; nenhuma tarefa das tabelas o executa.
 - [x] `MN-P08` Executar o caso Lara: transmigração em 12 capítulos e carta no capítulo 900
   - Feito na v5.65: tools/mn/caso-lara.mjs (executarCasoLara) — a cartógrafa transmigra para Lara (registro de almas), lembra a morte de Caetano (conhecimento da obra), e o caso roda pelo núcleo com epistemologia estrita gravando cada capítulo no diário SQLite; os seis momentos são conferidos: cap. 1 Nádia desconhece a origem mas testemunha o comportamento e o leitor a recebe; cap. 3 Caetano vivo, mapa ilegível, previsão refutada e funeral proibido (guarda-canonica.js); cap. 4 o dito, a crença de Nádia e o fato em camadas; cap. 7 a perda causa a escolha nova, a dívida do salvamento continua exigível e Caetano recusa obedecer; cap. 12 a pergunta da rota só é paga com a pista; cap. 900, depois de reabrir o banco, evento, testemunhas, versão contada, transmissão e cadeia até a lembrança. Achado e corrigido: com epistemologia estrita, quem testemunhava uma mentira, negação, relato ou pergunta aprendia a verdade escondida (FALA_SOBRE_FATO no núcleo). Acrescentada na reconciliação: Produto mínimo útil descrito no prompt ("Exemplo de divergência em uma transmigração"); só aparecia como exemplo.
-- [ ] `MN-G09` Ligar à geração a dramaturgia da v5.39–5.47 (escalada, viradas, clímax, cena e sequela)
+- [x] `MN-G09` Ligar à geração a dramaturgia da v5.39–5.47 (escalada, viradas, clímax, cena e sequela)
   - dramaturgia.js (v5.39–5.47) tem escalada, viradas, clímax, cena e sequela com teste, mas não é importado por obra.js. Acrescentada na reconciliação: Limitação registrada na v5.47: dramaturgia.js existe e tem teste, mas não decide o texto, e o livro não chega a um clímax.
 
 ## Conclusões com evidência, por data
@@ -23543,6 +23544,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `MN-G06` — teste: `tests/mn/fase-g.test.js › MN-G06 Remover cena sem perda de função dispara corte ou fusão, inclusive cena de ação`
 - [x] `MN-G07` — teste: `tests/mn/fase-g.test.js › MN-G07 Mesma disputa com nomes trocados é marcada e motivo recorrente com evolução é permitido`
 - [x] `MN-G08` — teste: `tests/mn/fase-g.test.js › MN-G08 Platô gera nova escolha válida ou pausa, nunca catástrofe arbitrária`
+- [x] `MN-G09` — teste: `tests/mn/fase-g-g09.test.js › MN-G09 Obra de 30 capítulos tem clímax detectado no último ato e A/B com o mesmo avaliador não piora; cada peça ligada tem ablação`
 - [x] `MN-H06` — teste: `tests/mn/fase-h.test.js › MN-H06 Troca de interlocutor altera expressão sem trocar fatos ou expor segredo`
 - [x] `MN-H08` — teste: `tests/mn/fase-h-h08.test.js › MN-H08 Crescer por decisão, reação e consequência, sem loop de adereços`
 - [x] `MN-H09` — teste: `tests/mn/fase-h-h09.test.js › MN-H09 Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit`

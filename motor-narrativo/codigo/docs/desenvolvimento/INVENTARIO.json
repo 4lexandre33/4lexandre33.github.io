@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-25T18:21:29.817Z",
+ "gerado": "2026-12-25T20:12:49.485Z",
  "totais": {
-  "modulos": 268,
-  "linhas": 32950,
-  "kb": 3117,
+  "modulos": 269,
+  "linhas": 33035,
+  "kb": 3124,
   "obraKB": 9.8,
-  "naGeracao": 103,
+  "naGeracao": 104,
   "foraDaGeracao": [
    "ablacao.js",
    "alinhamento-semantico.js",
@@ -301,8 +301,8 @@
    "exposto": true
   },
   "agentes-fabrica-funcoes-02.js": {
-   "linhas": 255,
-   "kb": 33.9,
+   "linhas": 256,
+   "kb": 34.3,
    "exportacoes": 2,
    "imports": [
     "agentes-base.js"
@@ -343,7 +343,7 @@
     "obra-base.js",
     "obra.js"
    ],
-   "responsabilidade": "P18-I-03",
+   "responsabilidade": "MN-G09",
    "mencoesTeste": 1,
    "naGeracao": true,
    "exposto": true
@@ -1670,6 +1670,20 @@
    "naGeracao": false,
    "exposto": true
   },
+  "dramaturgia-geracao.js": {
+   "linhas": 79,
+   "kb": 6.1,
+   "exportacoes": 6,
+   "imports": [],
+   "importadoPor": [
+    "index-mn.js",
+    "obra-preparo-01.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.72 · MN-G09: a dramaturgia da v5.39–5.47 ligada à geração do piloto.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
   "dramaturgia.js": {
    "linhas": 272,
    "kb": 20.8,
@@ -2282,8 +2296,8 @@
    "exposto": true
   },
   "index-mn.js": {
-   "linhas": 82,
-   "kb": 7.3,
+   "linhas": 83,
+   "kb": 7.4,
    "exportacoes": 0,
    "imports": [
     "contratos-mn.js",
@@ -2365,7 +2379,8 @@
     "comparar-fatos-texto.js",
     "edicao-ramo.js",
     "alinhamento-semantico.js",
-    "perfis-extensos.js"
+    "perfis-extensos.js",
+    "dramaturgia-geracao.js"
    ],
    "importadoPor": [
     "index.js"
@@ -3473,10 +3488,11 @@
    "exposto": true
   },
   "obra-preparo-01.js": {
-   "linhas": 305,
-   "kb": 46.3,
+   "linhas": 308,
+   "kb": 47,
    "exportacoes": 4,
    "imports": [
+    "dramaturgia-geracao.js",
     "obra-base.js"
    ],
    "importadoPor": [
@@ -4273,8 +4289,8 @@
    "exposto": true
   },
   "qualidade.js": {
-   "linhas": 179,
-   "kb": 9.4,
+   "linhas": 180,
+   "kb": 9.6,
    "exportacoes": 9,
    "imports": [
     "criticos.js"

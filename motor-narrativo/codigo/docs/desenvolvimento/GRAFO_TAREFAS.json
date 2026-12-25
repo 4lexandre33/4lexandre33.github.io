@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-25T17:42:30.233Z",
+ "gerado": "2026-12-25T19:31:52.931Z",
  "estados": [
   "pendente",
   "pronta",
@@ -29751,8 +29751,14 @@
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
    "notas": "dramaturgia.js (v5.39–5.47) tem escalada, viradas, clímax, cena e sequela com teste, mas não é importado por obra.js. Acrescentada na reconciliação: Limitação registrada na v5.47: dramaturgia.js existe e tem teste, mas não decide o texto, e o livro não chega a um clímax.",
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-g-g09.test.js › MN-G09 Obra de 30 capítulos tem clímax detectado no último ato e A/B com o mesmo avaliador não piora; cada peça ligada tem ablação",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-G"

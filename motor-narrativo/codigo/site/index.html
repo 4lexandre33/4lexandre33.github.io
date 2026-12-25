@@ -539,6 +539,7 @@ var MotorNarrativo = (() => {
     FAMILIAS_EMOCAO: () => FAMILIAS,
     FAMILIAS_HABILIDADE: () => FAMILIAS_HABILIDADE,
     FASES_ARCO: () => FASES_ARCO,
+    FASES_CAPITULO: () => FASES_CAPITULO,
     FASES_ESCALADA: () => FASES_ARCO2,
     FONTES: () => FONTES,
     FONTES_DIMENSAO: () => FONTES_DIMENSAO,
@@ -623,6 +624,7 @@ var MotorNarrativo = (() => {
     PARES: () => PARES,
     PASSOS_REVISAO: () => PASSOS,
     PECAS: () => PECAS2,
+    PECAS_DRAMATURGIA: () => PECAS_DRAMATURGIA,
     PERFIL_CATEGORIA: () => PERFIL_CATEGORIA,
     PERFIS: () => PERFIS,
     PERFIS_ESTILO: () => PERFIS_ESTILO,
@@ -745,6 +747,7 @@ var MotorNarrativo = (() => {
     afetar: () => afetar,
     affordancesDe: () => affordancesDe,
     afixosCarregados: () => afixosCarregados,
+    ajustarCenasDramaticas: () => ajustarCenasDramaticas,
     ajustarCusto: () => ajustarCusto,
     ajustarFalaAVoz: () => ajustarFalaAVoz,
     alfaKrippendorff: () => alfaKrippendorff,
@@ -1082,6 +1085,7 @@ var MotorNarrativo = (() => {
     falaAcessivel: () => falaAcessivel,
     faltaDaMeta: () => faltaDaMeta,
     faseDaTentativa: () => faseDaTentativa,
+    faseDoCapitulo: () => faseDoCapitulo,
     fatoDaQuebra: () => fatoDaQuebra,
     fatosDoNucleo: () => fatosDoNucleo,
     feminino: () => feminino,
@@ -1141,6 +1145,7 @@ var MotorNarrativo = (() => {
     interpretarPremissaLivre: () => interpretarPremissaLivre,
     investimentoDoLeitor: () => investimentoDoLeitor,
     itensDaObra: () => itensDaObra,
+    janelaDeDilema: () => janelaDeDilema,
     juntar: () => juntar,
     juntarTitulos: () => juntarTitulos,
     leitorDoCapitulo: () => leitorDoCapitulo,
@@ -1192,6 +1197,7 @@ var MotorNarrativo = (() => {
     nomePapel: () => nomePapel,
     nomeRelacao: () => nomeRelacao,
     normalizar: () => normalizar,
+    normalizarDramaturgia: () => normalizarDramaturgia,
     normalizarFicha: () => normalizarFicha,
     novaBiblioteca: () => novaBiblioteca,
     novidade: () => novidade,
@@ -3898,7 +3904,8 @@ pousar|pardal libélula corvo vespa
       ...achar(/\b(\p{L}{3,}) \1\b/giu, "palavra repetida colada"),
       ...(() => {
         const min = new Set(t3.match(/(?<![\p{L}])\p{Ll}[\p{L}]*/gu) || []);
-        const m = [...t3.matchAll(/, (\p{Lu}\p{Ll}+)/gu)].filter((x) => min.has(x[1].toLowerCase()));
+        const nomes = new Set(t3.match(/(?<=\p{Ll} )\p{Lu}\p{Ll}+/gu) || []);
+        const m = [...t3.matchAll(/, (\p{Lu}\p{Ll}+)/gu)].filter((x) => min.has(x[1].toLowerCase()) && !nomes.has(x[1]));
         return m.length ? [{ nome: "maiúscula depois de vírgula", n: m.length, exemplo: m[0][0] }] : [];
       })(),
       ...achar(/\s[,.;:!?]/g, "espaço antes de pontuação"),
@@ -4204,7 +4211,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.71.0";
+  var VERSAO = "5.72.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -21183,7 +21190,7 @@ N11.extincao 0.5: sumir desaparecer
   }
 
   // engine/src/agentes-fabrica-funcoes-02.js
-  var CONTRATO3 = Object.freeze({ "responsabilidade": "instala as funções passo, simular, interferenciaPara, devolver, noticiaDe, tendenciaResposta, registrarDeliberacao, decidirArco, deliberarCena, exportar", "modulo": "agentes-fabrica-funcoes-02", "funcoes": ["instalarFuncoes2"], "obra": ["A", "AF0", "ARCO_AGENTE", "AVAL", "BDI", "CT", "DELIB", "DEV", "EVO", "FABRICAS", "LIMITE_CACHE_GOAP", "LIMITE_GRADUAL", "MOT", "NDG", "OPCOES_RESPOSTA", "P", "PERC", "PERS", "PLN", "PQ", "PSI", "R", "RATR", "REAV", "REP", "ToM", "acoesLog", "acontecimentoDaAcao", "agenda", "aprender", "aprendizados", "assinatura", "atualizarFontes", "atualizarNecessidades", "cacheGOAP", "candidatos", "conflitoNaGeracao", "contraTraco", "conviver", "criterios", "custoDeAbandono", "custoDeAbandonoLigado", "custoPara", "decidirArco", "decisoesG", "deliberadorCriterios", "deliberarCena", "devolver", "dilemas", "divergencias", "escolher", "escolher0", "evolucaoRelacional", "exportar", "fama", "fatorPlanejamento", "filaG", "fofocar", "fontes", "fontesParaDeliberar", "historicoPerc", "historicoRel", "ids", "interferenciaPara", "limiarCompromisso", "motiv", "mudarRelacao", "mudarTraco", "nomeDe", "noticiaDe", "nucleo", "opcaoPsique", "paraCriterios", "passo", "perceber", "perfis", "pesoPsique", "planosDeMetas", "porqueDe", "praticar", "probPara", "psiqueDe", "registrarAtributo", "registrarCiclo", "registrarDeliberacao", "registrarPlano", "rnd", "simular", "tendenciaResposta", "tom", "transformadosLog", "trocarIntencao"], "capitulo": [] });
+  var CONTRATO3 = Object.freeze({ "responsabilidade": "instala as funções passo, simular, interferenciaPara, devolver, noticiaDe, tendenciaResposta, registrarDeliberacao, decidirArco, deliberarCena, exportar", "modulo": "agentes-fabrica-funcoes-02", "funcoes": ["instalarFuncoes2"], "obra": ["A", "AF0", "ARCO_AGENTE", "AVAL", "BDI", "CT", "DELIB", "DEV", "EVO", "FABRICAS", "LIMITE_CACHE_GOAP", "LIMITE_GRADUAL", "MOT", "NDG", "OPCOES_RESPOSTA", "P", "PERC", "PERS", "PLN", "PQ", "PSI", "R", "RATR", "REAV", "REP", "ToM", "acoesLog", "acontecimentoDaAcao", "agenda", "aprender", "aprendizados", "assinatura", "atualizarFontes", "atualizarNecessidades", "cacheGOAP", "candidatos", "conflitoNaGeracao", "contraTraco", "conviver", "criterios", "custoDeAbandono", "custoDeAbandonoLigado", "custoPara", "decidirArco", "decisoesG", "deliberadorCriterios", "deliberarCena", "devolver", "dilemas", "divergencias", "escolher", "escolher0", "evolucaoRelacional", "exportar", "fama", "fatorPlanejamento", "filaG", "fofocar", "fontes", "fontesParaDeliberar", "historicoPerc", "historicoRel", "ids", "interferenciaPara", "janelaDilema", "limiarCompromisso", "motiv", "mudarRelacao", "mudarTraco", "nomeDe", "noticiaDe", "nucleo", "opcaoPsique", "paraCriterios", "passo", "perceber", "perfis", "pesoPsique", "planosDeMetas", "porqueDe", "praticar", "probPara", "psiqueDe", "registrarAtributo", "registrarCiclo", "registrarDeliberacao", "registrarPlano", "rnd", "simular", "tendenciaResposta", "tom", "transformadosLog", "trocarIntencao"], "capitulo": [] });
   function instalarFuncoes2(__ag) {
     __ag.escolher0 = function escolher0(id, cap7, c2) {
       const ag = __ag.A[id];
@@ -21487,8 +21494,11 @@ N11.extincao 0.5: sumir desaparecer
       escolha || (escolha = util[0]);
       const [x, y] = util;
       let dilema = null;
-      if (y && x.v - y.v < 0.12 && opostos(x.cat, y.cat)) {
-        dilema = { cap: cap7, agente: id, quem: ag.nome, opcoes: [x.tipo, y.tipo], categorias: [x.cat, y.cat], utilidades: [x.v, y.v], escolha: escolha.tipo, sacrificio: escolha.tipo === x.tipo ? y.tipo : x.tipo, hesitou: false, narrado: true, protagonista: true };
+      let y2 = y;
+      if (__ag.janelaDilema && !(y && x.v - y.v < 0.12 && opostos(x.cat, y.cat))) y2 = util.slice(1, 4).find((c2) => opostos(x.cat, c2.cat) && x.v - c2.v < __ag.janelaDilema * Math.abs(x.v)) || y;
+      if (y2 && x.v - y2.v < (__ag.janelaDilema ? Math.max(0.12, __ag.janelaDilema * Math.abs(x.v)) : 0.12) && opostos(x.cat, y2.cat)) {
+        const y3 = y2;
+        dilema = { ...y2 !== y3 || x.v - y2.v >= 0.12 ? { forcado: "crise" } : {}, cap: cap7, agente: id, quem: ag.nome, opcoes: [x.tipo, y3.tipo], categorias: [x.cat, y3.cat], utilidades: [x.v, y3.v], escolha: escolha.tipo, sacrificio: escolha.tipo === x.tipo ? y3.tipo : x.tipo, hesitou: false, narrado: true, protagonista: true };
         __ag.dilemas.push(dilema);
       }
       __ag.NDG.n++;
@@ -21640,6 +21650,10 @@ N11.extincao 0.5: sumir desaparecer
     parte18(__ag);
     parte19(__ag);
     return exporEstado({
+      /** MN-G09 */
+      definirJanelaDilema: (j) => {
+        __ag.janelaDilema = j ?? null;
+      },
       /** P18-I-03 */
       mudarAtributo: __ag.mudarAtributo,
       registroDeAtributos: () => ({ n: __ag.RATR.n, porFamilia: { ...__ag.RATR.porFamilia }, recusadas: __ag.RATR.recusadas, ultimas: __ag.RATR.ultimas.map((x) => ({ ...x })) }),
@@ -22545,8 +22559,8 @@ N11.extincao 0.5: sumir desaparecer
     profecia: { caminhos: ["paga"], adiavel: true, fechamento: "adiada para depois" },
     padrao: { caminhos: ["paga"], adiavel: false, fechamento: "abandonada" }
   };
-  function criarNarrativa({ nCap, rnd, genero = "realista", largura = 6, ritmoAntigo = false, forcaRitmo = 3, faseDoCapitulo = null, pesoFase = 1, controleDiretor = null, partes: partes2 = {}, semAlternativasPrep = false } = {}) {
-    const faseDe = (cap7) => faseDoCapitulo ? faseDoCapitulo(cap7) : null;
+  function criarNarrativa({ nCap, rnd, genero = "realista", largura = 6, ritmoAntigo = false, forcaRitmo = 3, faseDoCapitulo: faseDoCapitulo2 = null, pesoFase = 1, controleDiretor = null, partes: partes2 = {}, semAlternativasPrep = false } = {}) {
+    const faseDe = (cap7) => faseDoCapitulo2 ? faseDoCapitulo2(cap7) : null;
     const CTL = { ema: null, descanso: null, decisoes: [] };
     const FABRICAS = {
       niSemImplicacao: () => () => ({}),
@@ -30071,6 +30085,104 @@ ${corpo.join("\n\n")}`;
     return exporEstado({ plantar, lembrar, pagar, exportar }, { est });
   }
 
+  // engine/src/dramaturgia-geracao.js
+  var PECAS_DRAMATURGIA = Object.freeze(["escalada", "viradas", "climax", "sequela"]);
+  var FASES_CAPITULO = Object.freeze(["apresentacao", "complicacao", "ponto-medio", "agravamento", "crise", "climax"]);
+  var TENSAS = /* @__PURE__ */ new Set(["luta", "ameaca", "segredo", "investigacao", "politica"]);
+  var REACAO2 = /* @__PURE__ */ new Set(["interior", "cura", "decisao", "conversa"]);
+  var TROCAVEIS = ["pausa", "viagem", "treino", "percepcao", "conversa", "interior"];
+  function normalizarDramaturgia(op2) {
+    if (op2 == null || op2 === false) return null;
+    if (op2 === true) return Object.fromEntries(PECAS_DRAMATURGIA.map((p) => [p, true]));
+    if (typeof op2 !== "object" || Array.isArray(op2)) {
+      const e = new Error("dramaturgia: use true ou { escalada, viradas, climax, sequela }");
+      e.codigo = "DRAMATURGIA_INVALIDA";
+      throw e;
+    }
+    for (const k of Object.keys(op2)) if (!PECAS_DRAMATURGIA.includes(k)) {
+      const e = new Error(`dramaturgia: peça desconhecida "${k}"`);
+      e.codigo = "DRAMATURGIA_INVALIDA";
+      throw e;
+    }
+    return Object.fromEntries(PECAS_DRAMATURGIA.map((p) => [p, op2[p] !== false]));
+  }
+  function faseDoCapitulo(cap7, n) {
+    if (!(n >= 1) || cap7 >= n) return "climax";
+    if (n >= 3 && cap7 === n - 1) return "crise";
+    if (n >= 5 && cap7 === Math.round(n / 2)) return "ponto-medio";
+    const p = (cap7 - 0.5) / n;
+    return p < 0.1 ? "apresentacao" : p < 0.3 ? "complicacao" : p < 0.75 ? "agravamento" : p < 0.9 ? "crise" : "climax";
+  }
+  var ordemFase = (f) => FASES_CAPITULO.indexOf(f);
+  function trocarCedo(cenas2, nova, evitar = /* @__PURE__ */ new Set()) {
+    const ok = (t3) => TROCAVEIS.includes(t3) && !evitar.has(t3);
+    let i = cenas2.slice(0, 3).findIndex(ok);
+    if (i < 0) i = cenas2.findIndex(ok);
+    if (i < 0) i = Math.min(2, cenas2.length - 1);
+    const de = cenas2[i];
+    cenas2[i] = nova;
+    return { i, de };
+  }
+  function ajustarCenasDramaticas(cenas0, { cap: cap7, n, pecas, anterior = [] } = {}) {
+    const P5 = normalizarDramaturgia(pecas === void 0 ? true : pecas);
+    const cenas2 = [...cenas0];
+    const mudancas = [];
+    const fase = faseDoCapitulo(cap7, n);
+    if (!P5) return { cenas: cenas2, fase, mudancas };
+    const marca = (peca, i, de, para, motivo) => mudancas.push({ peca, i, de, para, motivo });
+    if (P5.climax) {
+      if (ordemFase(fase) < ordemFase("crise")) {
+        for (let i = 0; i < cenas2.length; i++) if (cenas2[i] === "luta") {
+          cenas2[i] = "ameaca";
+          marca("climax", i, "luta", "ameaca", "confronto guardado para a crise e o clímax");
+          if (cenas2[i + 1] === "cura") {
+            cenas2[i + 1] = "interior";
+            marca("climax", i + 1, "cura", "interior", "sem luta, não há o que curar");
+          }
+        }
+      } else if (fase === "climax" && !cenas2.slice(0, 3).includes("luta")) {
+        const { i, de } = trocarCedo(cenas2, "luta");
+        marca("climax", i, de, "luta", "o clímax é o confronto");
+      }
+    }
+    if (P5.escalada) {
+      if (ordemFase(fase) >= ordemFase("agravamento") && !cenas2.slice(0, 3).some((t3) => TENSAS.has(t3))) {
+        const { i, de } = trocarCedo(cenas2, "ameaca");
+        marca("escalada", i, de, "ameaca", "do agravamento em diante o obstáculo não some");
+      }
+      if (fase === "apresentacao") {
+        let vistas = 0;
+        for (let i = 0; i < cenas2.length; i++) if (cenas2[i] === "ameaca" && ++vistas > 1) {
+          cenas2[i] = "percepcao";
+          marca("escalada", i, "ameaca", "percepcao", "na apresentação, uma ameaça basta");
+        }
+      }
+    }
+    if (P5.viradas) {
+      if (fase === "complicacao" && faseDoCapitulo(cap7 - 1, n) === "apresentacao" && !cenas2.slice(0, 3).some((t3) => t3 === "ameaca" || t3 === "luta")) {
+        const { i, de } = trocarCedo(cenas2, "ameaca");
+        marca("viradas", i, de, "ameaca", "incidente: a complicação começa com uma ameaça");
+      }
+      if (fase === "ponto-medio" && !cenas2.slice(0, 3).includes("investigacao")) {
+        const { i, de } = trocarCedo(cenas2, "investigacao", /* @__PURE__ */ new Set(["interior"]));
+        marca("viradas", i, de, "investigacao", "ponto médio: uma revelação");
+      }
+    }
+    if (P5.sequela) {
+      for (let i = 0; i < cenas2.length - 1; i++) if ((cenas2[i] === "luta" || cenas2[i] === "ameaca") && !REACAO2.has(cenas2[i + 1]) && !TENSAS.has(cenas2[i + 1])) {
+        const de = cenas2[i + 1];
+        cenas2[i + 1] = "interior";
+        marca("sequela", i + 1, de, "interior", "depois da cena, a reação");
+      }
+      if (anterior.includes("luta") && !cenas2.includes("decisao")) {
+        const { i, de } = trocarCedo(cenas2, "decisao", /* @__PURE__ */ new Set(["interior"]));
+        marca("sequela", i, de, "decisao", "depois da luta, uma decisão que vira o objetivo seguinte");
+      }
+    }
+    return { cenas: cenas2, fase, mudancas };
+  }
+  var janelaDeDilema = (fase, pecas) => pecas?.viradas && fase === "crise" ? 0.25 : null;
+
   // engine/src/obra-base.js
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
@@ -30240,7 +30352,7 @@ estudar de perto||peq fixo
   }
 
   // engine/src/obra-preparo-01.js
-  var CONTRATO4 = Object.freeze({ "responsabilidade": "v4.0 · multiverso: um viajante (adaptarViajante) assume o papel de protagonista levando identi; v4.59 · BUG-022: o que o viajante trouxe e ainda funciona: um nome do léxico (ou um nome feito na hora, c; v4.51 · P15-C-01 (caminho A): com `experimento.decisaoSeparada`, cada subsistema de decisão tem o seu gera; v4.3 · funções criadas durante a obra são nomeadas (fábrica + argumentos) para entrar no check; Fase 2: núcleo semântico — IDs, histórico de eventos imutável, projeção, grafo, regras (não usa; v4.6 · BUG-031: armazenamento frio síncrono (opcoes.frio: criarFrio(baseArquivo(...)) no Node, baseOPFS", "modulo": "obra-preparo-01", "funcoes": ["preparar1", "preparar2"], "obra": ["$FUNCOES_DE_PROSA", "$SUBSISTEMAS_DECISAO", "AF", "AG", "ARC", "ARCO", "ARCO_POR_TIPO", "CAMPOS_REL", "CANONE_PLANO", "CAUSA_FISICA", "CAUSA_REL", "DEC", "DEC_CENA", "DIARIO", "DIM", "DO_VIAJANTE", "E", "EXP", "EXPR", "FAB", "FIGURANTES", "FIM_PREP", "FORMA", "FRIO", "FRIO_PREP", "GC", "GERACAO_MOLDE", "HR", "INT_CENA", "JANELA", "LI", "LIM", "LIMV", "MEM", "MEMP", "MOT", "MOTIVO_NARRADO", "NI", "NIVEL_CANONE", "NOMES_RX", "NUC", "OB", "ORC", "P", "PAR", "PERFIS_ELENCO", "PERTENCES", "PESO", "PMEM", "PN", "RASTRO", "REGISTRO_VIAJANTE", "REL", "RNG", "RNGP", "RNGS", "SATURACAO", "SEM", "SG", "SIMULADOS", "SIS_PODER", "SIT", "SUBSISTEMAS", "THM", "U", "U0", "VIAJ", "VOC", "adaptacoes", "agenda", "ajustarRel", "alvoPalavras", "anotar", "barradosK3", "capAtual", "capCompleto", "capitulos", "chamadasDec", "chaveMolde", "custoTecnica", "dentroDeTentativa", "diaAgora", "ecos", "emissoesEmTentativa", "emitir", "envolverDecisao", "escolhasPelaCrenca", "escolher", "escolherD", "fonteFisica", "fonteRelacoes", "gastarTecnica", "hashSem", "idDeEnt", "mudarRel", "nCap", "nomeDeOrigem", "objLidos", "opcoes", "pensadosObra", "planejando", "planejar", "plano", "plantarPrep", "protegidos", "raizArco", "registrarRel", "registro", "rel", "relDe", "relDiario", "relDo", "relExtras", "relPares", "ressemear", "revelarMandante", "rnd", "rndD", "rndDe", "rndPC", "saberes", "sincObjetivos", "sitRef", "temCampo", "textoFechamento", "textoFioAberto", "titulosUsados", "ultimoPorPai", "ultimosArcos", "usadas", "usoMolde", "usoMoldeVelho", "vetarResultado", "vistaRel", "vistaSaber", "vistas", "vistoCap"], "capitulo": [] });
+  var CONTRATO4 = Object.freeze({ "responsabilidade": "v4.0 · multiverso: um viajante (adaptarViajante) assume o papel de protagonista levando identi; v4.59 · BUG-022: o que o viajante trouxe e ainda funciona: um nome do léxico (ou um nome feito na hora, c; v4.51 · P15-C-01 (caminho A): com `experimento.decisaoSeparada`, cada subsistema de decisão tem o seu gera; v4.3 · funções criadas durante a obra são nomeadas (fábrica + argumentos) para entrar no check; Fase 2: núcleo semântico — IDs, histórico de eventos imutável, projeção, grafo, regras (não usa; v4.6 · BUG-031: armazenamento frio síncrono (opcoes.frio: criarFrio(baseArquivo(...)) no Node, baseOPFS", "modulo": "obra-preparo-01", "funcoes": ["preparar1", "preparar2"], "obra": ["$FUNCOES_DE_PROSA", "$SUBSISTEMAS_DECISAO", "AF", "AG", "ARC", "ARCO", "ARCO_POR_TIPO", "CAMPOS_REL", "CANONE_PLANO", "CAUSA_FISICA", "CAUSA_REL", "DEC", "DEC_CENA", "DIARIO", "DIM", "DO_VIAJANTE", "DRAM", "E", "EXP", "EXPR", "FAB", "FIGURANTES", "FIM_PREP", "FORMA", "FRIO", "FRIO_PREP", "GC", "GERACAO_MOLDE", "HR", "INT_CENA", "JANELA", "LI", "LIM", "LIMV", "MEM", "MEMP", "MOT", "MOTIVO_NARRADO", "NI", "NIVEL_CANONE", "NOMES_RX", "NUC", "OB", "ORC", "P", "PAR", "PERFIS_ELENCO", "PERTENCES", "PESO", "PMEM", "PN", "RASTRO", "REGISTRO_VIAJANTE", "REL", "RNG", "RNGP", "RNGS", "SATURACAO", "SEM", "SG", "SIMULADOS", "SIS_PODER", "SIT", "SUBSISTEMAS", "THM", "U", "U0", "VIAJ", "VOC", "adaptacoes", "agenda", "ajustarRel", "alvoPalavras", "anotar", "barradosK3", "capAtual", "capCompleto", "capitulos", "chamadasDec", "chaveMolde", "custoTecnica", "dentroDeTentativa", "diaAgora", "ecos", "emissoesEmTentativa", "emitir", "envolverDecisao", "escolhasPelaCrenca", "escolher", "escolherD", "fonteFisica", "fonteRelacoes", "gastarTecnica", "hashSem", "idDeEnt", "mudarRel", "nCap", "nomeDeOrigem", "objLidos", "opcoes", "pensadosObra", "planejando", "planejar", "plano", "plantarPrep", "protegidos", "raizArco", "registrarRel", "registro", "rel", "relDe", "relDiario", "relDo", "relExtras", "relPares", "ressemear", "revelarMandante", "rnd", "rndD", "rndDe", "rndPC", "saberes", "sincObjetivos", "sitRef", "temCampo", "textoFechamento", "textoFioAberto", "titulosUsados", "ultimoPorPai", "ultimosArcos", "usadas", "usoMolde", "usoMoldeVelho", "vetarResultado", "vistaRel", "vistaSaber", "vistas", "vistoCap"], "capitulo": [] });
   function preparar1(__ob) {
     __ob.opcoes = { ...__ob.opcoes };
     __ob.U0 = __ob.opcoes.pacote ? carregarPacote(__ob.opcoes.pacote) : UNIVERSOS[__ob.opcoes.universo || UNIVERSO_PADRAO];
@@ -30295,6 +30407,7 @@ estudar de perto||peq fixo
     __ob.CANONE_PLANO = aplicarCanoneAoPlano(__ob.plano, __ob.U.eventosCanonicos, __ob.NIVEL_CANONE);
     if (__ob.opcoes.capitulos != null && !(Number.isInteger(Number(__ob.opcoes.capitulos)) && Number(__ob.opcoes.capitulos) >= 1 && Number(__ob.opcoes.capitulos) <= 1e7)) throw new Error(`capítulos inválido: ${__ob.opcoes.capitulos} (inteiro de 1 a 10.000.000)`);
     __ob.nCap = Number(__ob.opcoes.capitulos) || __ob.plano.length;
+    __ob.DRAM = normalizarDramaturgia(__ob.opcoes.dramaturgia);
     __ob.rndD = __ob.RNG("diretor");
     __ob.ARCO = [
       { central: "treino", titulos: ["Mais rápido que ontem", "O limite do Infinito", "Disciplina"], cenas: ["treino", "interior", "conversa", "treino", "pausa", "treino", "interior", "conversa", "treino"] },
@@ -30695,6 +30808,7 @@ estudar de perto||peq fixo
       }
       if (!__ob.plano[c2]) {
         __ob.E.definirViesRitmo(__ob.EXP.semNarrativa ? null : __ob.NI.viesArco(c2 + 1));
+        if (__ob.DRAM) __ob.AG.definirJanelaDilema(janelaDeDilema(faseDoCapitulo(c2 + 1, __ob.nCap), __ob.DRAM));
         const tipo = __ob.E.arcoUrgente(__ob.ultimosArcos, __ob.EXP.diretorDecide ? null : (cand) => __ob.AG.decidirArco("G", c2 + 1, cand, { peso: __ob.EXP.pesoDeliberacao ?? 0.6 }));
         __ob.ultimosArcos.push(tipo);
         if (__ob.ultimosArcos.length > 6) __ob.ultimosArcos.shift();
@@ -30724,6 +30838,10 @@ estudar de perto||peq fixo
         const com = tipo === "aliado" ? __ob.E.alvoAliado() : a.com;
         __ob.plano[c2] = { titulo, central: a.central, contra, com, cenas: cenas2, arco: tipo, decisaoArco, ...metodoPlano ? { metodo: metodoPlano } : {} };
         for (const f of __ob.opcoes.fixos || []) if (f.capitulo === c2 + 1) Object.assign(__ob.plano[c2], f);
+      }
+      if (__ob.DRAM && !__ob.plano[c2].dramaturgia) {
+        const r = ajustarCenasDramaticas(__ob.plano[c2].cenas || [], { cap: c2 + 1, n: __ob.nCap, pecas: __ob.DRAM, anterior: __ob.plano[c2 - 1]?.cenas || [] });
+        __ob.plano[c2] = { ...__ob.plano[c2], cenas: r.cenas, dramaturgia: { fase: r.fase, mudancas: r.mudancas } };
       }
       return __ob.plano[c2];
     };
@@ -34483,7 +34601,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.71.0";
+  var VERSAO_CHECKPOINT = "5.72.0";
   function escreverObra(opcoes = {}) {
     const it = gerarObra(opcoes);
     let r;
@@ -42896,7 +43014,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/opcoes-ambiente.js
-  var OPCOES_CONHECIDAS = Object.freeze(["universo", "semDesenvolvimento", "piso", "perfil", "pacote", "capitulos", "palavras", "semente", "protegidos", "decisoes", "arco", "funcoes", "narrador", "genero", "leve", "limites", "distanciaNarrativa", "usarModelo", "fidelidadeCanonica", "aprendizado", "figurantesNomeados", "selecaoCandidatos", "orcamentos", "experimento", "anotar", "efemero"]);
+  var OPCOES_CONHECIDAS = Object.freeze(["universo", "semDesenvolvimento", "piso", "perfil", "dramaturgia", "pacote", "capitulos", "palavras", "semente", "protegidos", "decisoes", "arco", "funcoes", "narrador", "genero", "leve", "limites", "distanciaNarrativa", "usarModelo", "fidelidadeCanonica", "aprendizado", "figurantesNomeados", "selecaoCandidatos", "orcamentos", "experimento", "anotar", "efemero"]);
   var AMBIENTES2 = Object.freeze({
     site: { backends: ["indexeddb", "memoria"], modelo: true, longo: true },
     worker: { backends: ["opfs", "memoria"], modelo: false, longo: true },

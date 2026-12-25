@@ -2,6 +2,16 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 173 · 2026-12-25 · v5.72.0 · programa MN: 130/149 e 22/28 requisitos (dramaturgia ligada à geração)
+
+Feita e marcada com evidência: G09. Requisito fechado: REQ-MN-G (tensão, emoção e interesse).
+- dramaturgia-geracao.js e opção `dramaturgia`, com as peças escalada, viradas, clímax e sequela, cada uma desligável para ablação. Sem a opção, o piloto sai igual (hashes inalterados).
+- Obras de 30 capítulos: com a opção, o clímax cai no último ato em 4 de 4 obras completas e 6 de 6 curtas. Sem ela, 1 de 4 e 0 de 6.
+- A/B com o mesmo avaliador (nota do corpo): Δ −0,08 nas completas e −0,11 em 12 curtas, dentro do ruído. A repetição caiu um pouco. Custo: cerca de 7% a mais de tempo.
+- Ablação: cada peça perde o próprio efeito quando desligada. Tabela em docs/desenvolvimento/AB_G09.md.
+- Avaliador corrigido: nome próprio depois de vírgula que também é palavra comum ("Severo") deixou de contar como erro.
+- A opção não virou padrão: a prosa não melhorou de forma mensurável. Fica para a leitura cega (J05).
+
 ## Incremento 172 · 2026-12-25 · v5.71.0 · programa MN: 129/149 e 21/28 requisitos (perfis longos, alinhamento, matriz)
 
 Feitas e marcadas com evidência: Q06, Q07, Q08. Requisito fechado: REQ-MN-Q (prosa, linguagem e interesse mensurável).

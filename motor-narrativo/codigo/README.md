@@ -690,6 +690,13 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.72.0 · Programa MN: dramaturgia ligada à geração
+
+- Programa MN em 130 de 149 tarefas e 22 de 28 requisitos.
+- Opção `dramaturgia`: escalada, viradas, clímax e sequela no plano dos capítulos; clímax no último ato em obras de 30 capítulos.
+- A/B com o mesmo avaliador dentro do ruído; ablação de cada peça (docs/desenvolvimento/AB_G09.md).
+- Texto do piloto igual ao da v5.71 sem a opção.
+
 ## v5.71.0 · Programa MN: perfis longos, alinhamento semântico, matriz de cenários
 
 - Programa MN em 129 de 149 tarefas e 21 de 28 requisitos.

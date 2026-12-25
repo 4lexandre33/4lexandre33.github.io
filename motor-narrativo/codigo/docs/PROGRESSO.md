@@ -4,6 +4,18 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-25 · v5.72.0 · Programa MN, 130 de 149: a história guarda o clímax para o fim
+
+Em obras de 30 capítulos, o motor costumava gastar o grande confronto no meio: o clímax era detectado por volta do capítulo 17, ou nem aparecia. Agora existe uma opção de dramaturgia. Com ela, cada capítulo sabe em que fase da história está, e o plano das cenas se ajusta a isso:
+- até a crise, as lutas viram ameaças;
+- do meio para o fim, o perigo não some;
+- na crise, o protagonista enfrenta um dilema de verdade;
+- depois de cada cena forte vem a reação, e depois de uma luta, uma decisão.
+
+Com a opção, o clímax caiu no último ato em todas as obras testadas. A qualidade da prosa, medida pelo mesmo avaliador, ficou igual dentro da margem de variação. Desligando cada peça, uma de cada vez, dá para ver o que cada uma faz.
+
+A opção ainda não é o padrão. Isso só muda depois da leitura cega com leitores de verdade.
+
 ## 2026-12-25 · v5.71.0 · Programa MN, 129 de 149: capítulos longos sem encher
 
 Agora há dois perfis de capítulo longo: 5 mil e 10 mil palavras. O motor tenta chegar lá acrescentando só o que tem função — uma decisão, uma reação, uma consequência, uma lembrança — e nunca mais descrição. Se, depois da revisão, o capítulo ficar abaixo do mínimo, ele não é publicado. No piloto, os capítulos de 5 mil saem; os de 10 mil ficam em cerca de 7.900 e são barrados, com a explicação. Nos mundos pequenos de teste, nem 5 mil: falta enredo, e o motor diz isso.

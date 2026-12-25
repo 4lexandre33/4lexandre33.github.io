@@ -128,7 +128,8 @@ export function errosDeForma(texto) {
     ...achar(/\b(\p{L}{3,}) \1\b/giu, 'palavra repetida colada'),
     ...(() => { // maiúscula depois de vírgula só conta se a palavra aparece minúscula em outro ponto (não é nome próprio)
       const min = new Set((t.match(/(?<![\p{L}])\p{Ll}[\p{L}]*/gu) || []));
-      const m = [...t.matchAll(/, (\p{Lu}\p{Ll}+)/gu)].filter((x) => min.has(x[1].toLowerCase()));
+      const nomes = new Set((t.match(/(?<=\p{Ll} )\p{Lu}\p{Ll}+/gu) || [])); /* MN-G09: maiúscula no meio da frase, depois de minúscula, é nome ("Severo" o nome × "severo" o adjetivo) */
+      const m = [...t.matchAll(/, (\p{Lu}\p{Ll}+)/gu)].filter((x) => min.has(x[1].toLowerCase()) && !nomes.has(x[1]));
       return m.length ? [{ nome: 'maiúscula depois de vírgula', n: m.length, exemplo: m[0][0] }] : [];
     })(),
     ...achar(/\s[,.;:!?]/g, 'espaço antes de pontuação'),

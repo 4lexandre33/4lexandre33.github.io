@@ -37,7 +37,7 @@ export function criarAgentes({ P, nucleo = null, semente = '', perfis = perfisDo
   parte19(__ag);
 
 
-  return exporEstado({ /** P18-I-03 */ mudarAtributo: __ag.mudarAtributo, registroDeAtributos: () => ({ n: __ag.RATR.n, porFamilia: { ...__ag.RATR.porFamilia }, recusadas: __ag.RATR.recusadas, ultimas: __ag.RATR.ultimas.map((x) => ({ ...x })) }),
+  return exporEstado({ /** MN-G09 */ definirJanelaDilema: (j) => { __ag.janelaDilema = j ?? null; }, /** P18-I-03 */ mudarAtributo: __ag.mudarAtributo, registroDeAtributos: () => ({ n: __ag.RATR.n, porFamilia: { ...__ag.RATR.porFamilia }, recusadas: __ag.RATR.recusadas, ultimas: __ag.RATR.ultimas.map((x) => ({ ...x })) }),
     /** P12-A-01: o que a composição de situações precisa de um agente (objetivo atual, recursos, relação com G, fonte) */
     paraSituacao: (id) => { const ag = __ag.A[id]; if (!ag || ag.ativo === false) return null; const it = ag.intencao; const o = (it && ag.objetivos.find((x) => x.id === it.objetivo)) || ag.objetivos.find((x) => x.estado === 'ativo'); return { id, nome: ag.nome, papel: ag.papel, objetivo: o ? { descricao: o.descricao, categoria: o.categoria, origem: o.origem, alvo: o.alvo ?? null } : null, recursos: ag.estado.recursos || 0, relG: { ...(__ag.R[id]?.G || {}) }, fonte: o ? __ag.motiv(id).fonteDe(o.categoria, { meta: o.origem === 'meta' }) : null }; },
     porQue: (id, acao) => __ag.indicePQ().porQue(id, acao), paraQue: (id, chave, prof) => __ag.indicePQ().paraQue(id, chave, prof),
