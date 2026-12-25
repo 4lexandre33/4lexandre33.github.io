@@ -2,6 +2,16 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 160 · 2026-12-25 · v5.59.0 · programa MN: 101/149 e 11/28 requisitos (poder, ausências, facções e um milhão de eventos)
+
+Feitas e marcadas com evidência: F07, F08, O07, G06, P05, M07. Nenhum requisito novo fechado.
+- Progressão de poder só por treino ou evento autorizado, com limitações mantidas e consequências irreversíveis.
+- Subtramas sincronizadas e reencontro depois de 50 capítulos respeitando agenda e idade (corrigido o arredondamento acumulado da idade nos níveis de detalhe).
+- Facções com segredos por nível e decisões que mudam com o líder; pontuação de função das cenas com corte e fusão.
+- Limite para conteúdo íntimo adulto por idade física confirmada e consentimento, com tratamento seguro para dados incertos.
+- Prova mínima: 1.000.000 de eventos em 100.000 capítulos lógicos; reaberto o banco, a cadeia 100000 → 97001 → 121 → 5 e a dívida aberta saem em milissegundos.
+- Texto das obras de controle inalterado (7e9a7f316c27, 6e65cb8ef11e; projeção 1602acf4257e8226).
+
 ## Incremento 159 · 2026-12-25 · v5.58.0 · programa MN: 95/149 e 11/28 requisitos (futuros, transferências, viagens, retornos)
 
 Feitas e marcadas com evidência: F06, G05, I02, O04, Q02, P03, O06. Nenhum requisito novo fechado.

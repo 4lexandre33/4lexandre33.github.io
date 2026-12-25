@@ -914,6 +914,7 @@ var MotorNarrativo = (() => {
     criarEnredo: () => criarEnredo,
     criarExecutorDeMetas: () => criarExecutorDeMetas,
     criarExecutorDePlano: () => criarExecutorDePlano,
+    criarFaccoes: () => criarFaccoes,
     criarFilaForaDeCena: () => criarFilaForaDeCena,
     criarFinalAutoral: () => criarFinalAutoral,
     criarFocalizacao: () => criarFocalizacao,
@@ -957,6 +958,7 @@ var MotorNarrativo = (() => {
     criarPlanejadorHTN: () => criarPlanejadorHTN,
     criarPlanoHierarquico: () => criarPlanoHierarquico,
     criarPoliticaDeMotivo: () => criarPoliticaDeMotivo,
+    criarProgressaoDePoder: () => criarProgressaoDePoder,
     criarProjecao: () => criarProjecao,
     criarPsique: () => criarPsique,
     criarRastreadorDePreparacoes: () => criarRastreadorDePreparacoes,
@@ -968,6 +970,7 @@ var MotorNarrativo = (() => {
     criarRegistroDeParametros: () => criarRegistroDeParametros,
     criarRelogio: () => criarRelogio,
     criarSaga: () => criarSaga,
+    criarSubtramas: () => criarSubtramas,
     criarTemas: () => criarTemas,
     criarTempoDoDiscurso: () => criarTempoDoDiscurso,
     criarTeoriaDaMente: () => criarTeoriaDaMente,
@@ -1209,6 +1212,7 @@ var MotorNarrativo = (() => {
     podeUsarTecnica: () => podeUsar,
     pontuar: () => pontuar,
     pontuarCapitulo: () => pontuarCapitulo,
+    pontuarCenas: () => pontuarCenas,
     pontuarSequencia: () => pontuarSequencia,
     preencherPorPreferencia: () => preencherPorPreferencia,
     premissaDaSituacao: () => premissaDaSituacao,
@@ -1337,6 +1341,7 @@ var MotorNarrativo = (() => {
     validarCanoneNoDiario: () => validarCanoneNoDiario,
     validarConceito: () => validarConceito,
     validarConectivo: () => validarConectivo,
+    validarConteudoIntimo: () => validarConteudoIntimo,
     validarContrato: () => validarContrato,
     validarDimensao: () => validarDimensao,
     validarDominio: () => validarDominio,
@@ -4162,7 +4167,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.58.0";
+  var VERSAO = "5.59.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -33750,7 +33755,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
           const ch = __ob.NUC.entidadePorId(e.papeis?.objetivo)?.chave;
           return ch && String(ch).startsWith("obj_") ? String(ch).slice(4) : null;
         };
-        const INFO2 = __ob.LI.observar(cap7, { eventos: __ob.NUC.eventosDoCapitulo(cap7) || [], arcoDe, objetivoDe, arcos: __ob.ARC.resumoAtivos(), misterios: MI, questoes: __ob.RD.questoes });
+        const INFO3 = __ob.LI.observar(cap7, { eventos: __ob.NUC.eventosDoCapitulo(cap7) || [], arcoDe, objetivoDe, arcos: __ob.ARC.resumoAtivos(), misterios: MI, questoes: __ob.RD.questoes });
         {
           const narr = new Set((cc.frases || []).flatMap((f) => [...f.ev || [], ...f.evento ? [f.evento] : []]));
           const atores = [...new Set((__ob.NUC.eventosDoCapitulo(cap7) || []).filter((e) => narr.has(e.id) && !["iniciar_cena", "viver_fora_de_cena", "agir_fora_de_cena"].includes(e.tipo)).map((e) => __ob.idDeEnt(e.agente)).filter(Boolean), ...(cc.frases || []).filter((f) => f.quem && __ob.P[f.quem] && ["fala", "acao", "nucleo", "obstaculo", "interferencia", "pressao"].includes(f.tipo)).map((f) => f.quem))];
@@ -33778,8 +33783,8 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
           reveladosConsistentes: MI.filter((m) => m.revelacaoFinal?.cap === cap7 && m.consistente).length,
           preparadas: PR.filter((x) => x.criada === cap7).length,
           pagas: PR.filter((x) => x.resolvida === cap7 && x.estado !== "abandonada").length,
-          informacao: INFO2,
-          surpresaCena: (i) => __ob.LI.porCena(INFO2, i),
+          informacao: INFO3,
+          surpresaCena: (i) => __ob.LI.porCena(INFO3, i),
           apresentadosTotal: __ob.NI.leitor?.apresentados?.size ?? 0,
           focoMoveu: !!focoId && AC.movidos.includes("arco:" + focoId)
         } });
@@ -34115,7 +34120,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.58.0";
+  var VERSAO_CHECKPOINT = "5.59.0";
   function escreverObra(opcoes = {}) {
     const it = gerarObra(opcoes);
     let r;
@@ -42808,6 +42813,15 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     }
     return { trecho: trecho.id, modo, eixos: acima, motivo: acima.length ? acima.map((x) => `${x.eixo} ${x.pede} acima do teto ${x.teto}`).join("; ") : "dentro do perfil" };
   }
+  function validarConteudoIntimo({ participantes = [], perfil = {} }) {
+    const menor = participantes.filter((p) => Number.isFinite(p.idadeFisica) && p.idadeFisica < 18);
+    if (menor.length) return { decisao: "recusar", motivo: `participante menor de idade (idade física): ${menor.map((p) => p.id).join(", ")}`, escrever: false };
+    const incertos = participantes.filter((p) => !Number.isFinite(p.idadeFisica) || p.idadeConfirmada !== true || p.consentimento !== true);
+    if (incertos.length || participantes.length < 2) return { decisao: "tratamento-seguro", motivo: incertos.length ? `dados incertos (idade ou consentimento): ${incertos.map((p) => p.id).join(", ")}` : "participantes insuficientes", escrever: false, apresentacao: "corte de cena, sem detalhe íntimo" };
+    const teto = Math.floor((perfil.romanceAdulto ?? 0) * (perfil.intensidade ?? 1));
+    if (teto < 2) return { decisao: "elipse", motivo: `o perfil editorial não permite (romanceAdulto ${teto})`, escrever: false, apresentacao: "elipse" };
+    return { decisao: "permitido", motivo: "adultos confirmados, consentimento registrado e perfil permite", escrever: true, intensidadeMaxima: teto };
+  }
 
   // engine/src/pacote-editorial.js
   function exportarPacoteEditorial(N, { versaoBase, cap: cap7, cena, focal, estilo = {}, ancoras = [], reservados = [] }) {
@@ -42881,7 +42895,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     const avancar = (p, cap7) => {
       const dt = cap7 - p.cap;
       if (dt <= 0) return;
-      p.idade = +(p.idade + dt / (p.capitulosPorAno || 12)).toFixed(4);
+      p.idade = +(p.idadeBase + (cap7 - p.capBase) / (p.capitulosPorAno || 12)).toFixed(4);
       for (const a of p.agenda) if (!a.feito && a.cap <= cap7) {
         a.feito = true;
         if (a.local) p.local = a.local;
@@ -42896,7 +42910,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     };
     return {
       criar(id, { idade, local, cap: cap7 = 0, capitulosPorAno = 12, agenda = [], efeitos = [], obrigacoes = [], detalhe = {} }) {
-        P5.set(id, { id, idade, local, cap: cap7, capitulosPorAno, agenda: agenda.map((x) => ({ ...x })), efeitos: efeitos.map((x) => ({ ...x })), obrigacoes: [...obrigacoes], estado: {}, detalhe: structuredClone(detalhe), nivel: 5 });
+        P5.set(id, { id, idade, idadeBase: idade, capBase: cap7, local, cap: cap7, capitulosPorAno, agenda: agenda.map((x) => ({ ...x })), efeitos: efeitos.map((x) => ({ ...x })), obrigacoes: [...obrigacoes], estado: {}, detalhe: structuredClone(detalhe), nivel: 5 });
       },
       mudar(id, nivel, cap7) {
         const p = P5.get(id);
@@ -43196,6 +43210,178 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       },
       pendentes: () => fila.length
     };
+  }
+
+  // engine/src/progressao-poder.js
+  function criarProgressaoDePoder(N, { treinoNecessario = 100, eventosAutorizados = [] } = {}) {
+    const P5 = /* @__PURE__ */ new Map();
+    const pessoa = (q) => {
+      if (!P5.has(q)) P5.set(q, { habilidades: /* @__PURE__ */ new Map(), limitacoes: /* @__PURE__ */ new Map(), irreversiveis: /* @__PURE__ */ new Map(), treino: /* @__PURE__ */ new Map(), historico: [] });
+      return P5.get(q);
+    };
+    return {
+      treinar(q, hab, horas, cap7) {
+        const p = pessoa(q);
+        p.treino.set(hab, (p.treino.get(hab) || 0) + horas);
+        p.historico.push({ tipo: "treino", hab, horas, cap: cap7 });
+        return p.treino.get(hab);
+      },
+      adquirir(q, hab, { via, evento = null, cap: cap7 }) {
+        const p = pessoa(q);
+        if (p.habilidades.has(hab)) return { ok: false, motivo: `${q} já tem ${hab}` };
+        if (via === "treino") {
+          const h = p.treino.get(hab) || 0;
+          if (h < treinoNecessario) return { ok: false, motivo: `treino insuficiente: ${h} de ${treinoNecessario} horas` };
+        } else if (via === "evento") {
+          const e = evento && N.eventoPorId(evento);
+          if (!e) return { ok: false, motivo: "evento inexistente" };
+          if (!eventosAutorizados.includes(e.tipo)) return { ok: false, motivo: `evento ${e.tipo} não autorizado para dar poder` };
+        } else return { ok: false, motivo: "aquisição precisa de treino ou de evento autorizado" };
+        p.habilidades.set(hab, { via, evento, cap: cap7 });
+        p.historico.push({ tipo: "adquiriu", hab, via, evento, cap: cap7 });
+        return { ok: true, limitacoesMantidas: [...p.limitacoes.keys()] };
+      },
+      limitar(q, lim5, { cap: cap7, removivelPor = null }) {
+        const p = pessoa(q);
+        p.limitacoes.set(lim5, { cap: cap7, removivelPor });
+        p.historico.push({ tipo: "limitacao", lim: lim5, cap: cap7 });
+      },
+      removerLimitacao(q, lim5, { evento, cap: cap7 }) {
+        const p = pessoa(q);
+        const l = p.limitacoes.get(lim5);
+        if (!l) return { ok: false, motivo: "limitação inexistente" };
+        const e = evento && N.eventoPorId(evento);
+        if (!e || !l.removivelPor || e.tipo !== l.removivelPor) return { ok: false, motivo: `${lim5} só sai por evento ${l.removivelPor ?? "nenhum (permanente)"}` };
+        p.limitacoes.delete(lim5);
+        p.historico.push({ tipo: "removeu-limitacao", lim: lim5, evento, cap: cap7 });
+        return { ok: true };
+      },
+      marcarIrreversivel(q, consequencia, { cap: cap7, evento }) {
+        const p = pessoa(q);
+        p.irreversiveis.set(consequencia, { cap: cap7, evento });
+        p.historico.push({ tipo: "irreversivel", consequencia, cap: cap7, evento });
+      },
+      desfazer(q, consequencia) {
+        const p = pessoa(q);
+        if (p.irreversiveis.has(consequencia)) return { ok: false, motivo: `${consequencia} é irreversível (capítulo ${p.irreversiveis.get(consequencia).cap})` };
+        return { ok: true };
+      },
+      ver(q) {
+        const p = pessoa(q);
+        return { habilidades: [...p.habilidades.keys()], limitacoes: [...p.limitacoes.keys()], irreversiveis: [...p.irreversiveis.keys()], historico: p.historico.map((x) => ({ ...x })) };
+      }
+    };
+  }
+
+  // engine/src/subtramas.js
+  function criarSubtramas() {
+    const D2 = criarNiveisDeDetalhe();
+    const S = /* @__PURE__ */ new Map();
+    const saida = /* @__PURE__ */ new Map();
+    let principal = 0;
+    return {
+      personagem: (id, dados) => D2.criar(id, dados),
+      subtrama(id, { elenco }) {
+        S.set(id, { id, elenco, relogio: principal, ativa: true });
+      },
+      avancarPrincipal(cap7) {
+        principal = cap7;
+        D2.avancarAte(cap7);
+      },
+      sair(id, cap7) {
+        D2.mudar(id, 1, cap7);
+        saida.set(id, cap7);
+      },
+      voltar(id, cap7) {
+        this.avancarPrincipal(cap7);
+        const v2 = D2.mudar(id, 5, cap7);
+        const desde = saida.get(id);
+        saida.delete(id);
+        return { ...v2, ausente: cap7 - desde };
+      },
+      retomarSubtrama(id) {
+        const s = S.get(id);
+        const atras = principal - s.relogio;
+        s.relogio = principal;
+        return { id, sincronizada: true, avancouCapitulos: atras };
+      },
+      conferirReencontro(id, descricao) {
+        const v2 = D2.ver(id);
+        const erros = [];
+        if (descricao.idade != null && Math.floor(descricao.idade) !== Math.floor(v2.idade)) erros.push(`idade: a cena diz ${descricao.idade}, ${id} tem ${Math.floor(v2.idade)}`);
+        if (descricao.local && descricao.local !== v2.local) erros.push(`lugar: a cena diz ${descricao.local}, ${id} está em ${v2.local}`);
+        for (const [k, x] of Object.entries(descricao.estado || {})) if ((v2.estado[k] ?? 0) !== x) erros.push(`${k}: a cena diz ${x}, o estado é ${v2.estado[k] ?? 0}`);
+        return erros;
+      },
+      ver: (id) => D2.ver(id)
+    };
+  }
+
+  // engine/src/faccoes.js
+  function criarFaccoes(N) {
+    const F2 = /* @__PURE__ */ new Map();
+    return {
+      criar(id, { lider, metas = {}, membros = {} }) {
+        F2.set(id, { id, lider, metas: { ...metas }, membros: { ...membros, [lider]: 3 }, segredos: [], historico: [{ tipo: "fundacao", lider }] });
+      },
+      entrar(id, quem, nivel = 1) {
+        const f = F2.get(id);
+        f.membros[quem] = nivel;
+        for (const s of f.segredos) if (s.nivel <= nivel) N.emitir("saber", { agente: quem, fato: s.fato }, { intencao: `segredo da facção ${id}` });
+      },
+      segredo(id, fato, nivel) {
+        const f = F2.get(id);
+        f.segredos.push({ fato, nivel });
+        for (const [q, n] of Object.entries(f.membros)) if (n >= nivel) N.emitir("saber", { agente: q, fato }, { intencao: `segredo da facção ${id}` });
+      },
+      faccaoSabe: (id, fato) => F2.get(id).segredos.some((s) => s.fato === fato),
+      trocarLider(id, novo, cap7) {
+        const f = F2.get(id);
+        const antigo = f.lider;
+        f.membros[antigo] = Math.min(f.membros[antigo], 2);
+        f.lider = novo;
+        f.membros[novo] = 3;
+        for (const s of f.segredos) if (!N.sabe(novo, s.fato)) N.emitir("saber", { agente: novo, fato: s.fato }, { intencao: `liderança da facção ${id}` });
+        f.historico.push({ tipo: "lideranca", de: antigo, para: novo, cap: cap7 });
+      },
+      /** decide entre opções { nome, serve: { meta: peso }, exige: { valor: peso } } com metas da facção e valores do líder (fichas) */
+      decidir(id, opcoes, fichas) {
+        const f = F2.get(id);
+        const vals = fichas[f.lider]?.ler("valores") || {};
+        const nota = (o) => Object.entries(o.serve || {}).reduce((s, [m, p]) => s + p * (f.metas[m] ?? 0), 0) + Object.entries(o.exige || {}).reduce((s, [v2, p]) => s + p * ((vals[v2] ?? 50) - 50) / 50, 0);
+        const ord = opcoes.map((o) => ({ nome: o.nome, nota: +nota(o).toFixed(3) })).sort((a, b) => b.nota - a.nota);
+        f.historico.push({ tipo: "decisao", lider: f.lider, escolha: ord[0].nome });
+        return { escolha: ord[0].nome, lider: f.lider, notas: ord };
+      },
+      ver: (id) => structuredClone(F2.get(id))
+    };
+  }
+
+  // engine/src/funcao-cena.js
+  var RISCO = /* @__PURE__ */ new Set(["ferir", "morrer"]);
+  var INFO2 = /* @__PURE__ */ new Set(["saber", "contar", "mentir", "relatar", "negar"]);
+  function pontuarCenas(N, cenas2) {
+    const causasDepois = /* @__PURE__ */ new Map();
+    for (const e of N.eventos) for (const c2 of e.causas || []) {
+      const id = typeof c2 === "string" ? c2 : c2.id;
+      causasDepois.set(id, (causasDepois.get(id) || 0) + 1);
+    }
+    const pts = cenas2.map((c2) => {
+      const evs = c2.eventos.map((id) => N.eventoPorId(id)).filter(Boolean);
+      const risco = evs.filter((e) => RISCO.has(e.tipo) || (e.efeitos || []).some((f) => f.tipo === "fisico")).length;
+      const custo = evs.filter((e) => (e.efeitos || []).some((f) => f.tipo === "incrementa" && (f.fator ?? 1) < 0) || e.tipo === "largar").length;
+      const informacao = evs.filter((e) => INFO2.has(e.tipo)).length;
+      const consequencia = evs.reduce((s, e) => s + (causasDepois.get(e.id) || 0), 0);
+      const funcoes = Object.entries({ risco, custo, informacao, consequencia }).filter(([, v2]) => v2 > 0).map(([k]) => k);
+      return { id: c2.id, tipo: c2.tipo ?? "cena", risco, custo, informacao, consequencia, funcoes, nota: risco * 2 + custo + informacao * 1.5 + consequencia * 3 };
+    });
+    return pts.map((p, i) => {
+      const viz = [pts[i - 1], pts[i + 1]].filter(Boolean);
+      const repete = (x) => x.nota > p.nota || x.nota === p.nota && pts.indexOf(x) < i;
+      if (!p.funcoes.length) return { ...p, recomendacao: "cortar", motivo: `remover não perde função${p.tipo === "acao" ? " (ação sem risco real nem consequência)" : ""}` };
+      const v2 = viz.find((x) => x.funcoes.length && p.funcoes.every((f) => x.funcoes.includes(f)) && p.consequencia === 0 && repete(x));
+      return v2 ? { ...p, recomendacao: "fundir", com: v2.id, motivo: `só repete ${p.funcoes.join(", ")} de ${v2.id}` } : { ...p, recomendacao: "manter", motivo: p.funcoes.join(", ") };
+    });
   }
 
   // engine/src/index.js

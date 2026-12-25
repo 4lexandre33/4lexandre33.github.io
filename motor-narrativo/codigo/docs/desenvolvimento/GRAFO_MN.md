@@ -4,13 +4,13 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 95 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Tarefas | 101 / 149 concluídas (141 do prompt, 8 acrescentadas) |
 | Requisitos | 11 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-F07, MN-F08, MN-G06, MN-L06, MN-M07, MN-M09, MN-N06, MN-O07, MN-O09, MN-P05, MN-S01, MN-L07, MN-G09 |
-| Caminho crítico (15) | MN-G06 → MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
+| Prontas agora | MN-F09, MN-G07, MN-H08, MN-L06, MN-M08, MN-M09, MN-N06, MN-O08, MN-O09, MN-P06, MN-S01, MN-L07, MN-N08, MN-G09 |
+| Caminho crítico (14) | MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
 
@@ -523,7 +523,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## F · Planejamento e personagens (P1)
 
-Áreas: narrativa.js, agentes.js, arcos-narrativos.js, htn-niveis.js, ipocl.js, saga.js. 6 de 9 concluídas.
+Áreas: narrativa.js, agentes.js, arcos-narrativos.js, htn-niveis.js, ipocl.js, saga.js. 8 de 9 concluídas.
 
 ### [x] MN-F01 · Representar final desejado, condições de derrota e limites autorais
 
@@ -585,21 +585,25 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.58: tentarObjetivo (htn-operadores.js) — falha dramática (evento de consequência ligado aos passos que aconteceram), adiamento justificado (requisito que vem depois) ou diagnóstico (sem método ou limite de busca); nunca inventa recurso.
 - **Evidências:** `tests/mn/fase-f.test.js › MN-F06 Objetivo impossível produz falha dramática, adiamento justificado ou diagnóstico`
 
-### [ ] MN-F07 · Controlar progressão de poder e consequências irreversíveis
+### [x] MN-F07 · Controlar progressão de poder e consequências irreversíveis
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 16
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 16
 - **Depende de:** F06
 - **Aceite:** Aquisição exige treino ou evento autorizado e mantém limitações anteriores
 - **Teste previsto:** `tests/mn/fase-f.test.js › MN-F07 Aquisição exige treino ou evento autorizado e mantém limitações anteriores`
 - **Base no legado:** P05-I
+- **Situação na v5.47:** Feito na v5.59: progressao-poder.js — habilidade nova só por treino suficiente ou evento autorizado; limitações anteriores ficam e só saem pelo evento próprio; consequência irreversível não se desfaz.
+- **Evidências:** `tests/mn/fase-f.test.js › MN-F07 Aquisição exige treino ou evento autorizado e mantém limitações anteriores`
 
-### [ ] MN-F08 · Controlar subtramas, elencos, reencontros e sincronização temporal
+### [x] MN-F08 · Controlar subtramas, elencos, reencontros e sincronização temporal
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 16
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 16
 - **Depende de:** F06
 - **Aceite:** Após 50 capítulos de ausência, retorno respeita agenda e idade
 - **Teste previsto:** `tests/mn/fase-f.test.js › MN-F08 Após 50 capítulos de ausência, retorno respeita agenda e idade`
 - **Base no legado:** P05-H
+- **Situação na v5.47:** Feito na v5.59: subtramas.js — subtrama sincroniza com o relógio principal ao ser retomada; quem sai envelhece, cumpre agenda e aplica efeitos pelos níveis de detalhe; reencontro que o descreva como antes é recusado. Corrigido arredondamento acumulado da idade em niveis-detalhe.js.
+- **Evidências:** `tests/mn/fase-f.test.js › MN-F08 Após 50 capítulos de ausência, retorno respeita agenda e idade`
 
 ### [ ] MN-F09 · Encerrar volumes e obra com auditoria das perguntas abertas
 
@@ -611,7 +615,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## G · Tensão, emoção e interesse (P1)
 
-Áreas: dimensoes.js, emocoes-multitemporais.js, afeto.js, perguntas-narrativas.js, diversidade-niveis.js. 5 de 9 concluídas.
+Áreas: dimensoes.js, emocoes-multitemporais.js, afeto.js, perguntas-narrativas.js, diversidade-niveis.js. 6 de 9 concluídas.
 
 ### [x] MN-G01 · Planejar curvas por gênero, arco e cena com recuperação
 
@@ -663,13 +667,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.58: preparacao-pagamento.js — preparação, pista e promessa com prazo; pagamento só aponta preparação anterior e precisa mudar o estado (evento com efeito) ou a compreensão do leitor; deus ex machina recusado, prazo vencido marcado, sem pagar duas vezes.
 - **Evidências:** `tests/mn/fase-g.test.js › MN-G05 Pagamento aponta preparação prévia e muda estado ou compreensão do leitor`
 
-### [ ] MN-G06 · Pontuar cenas por risco, custo, informação e consequência
+### [x] MN-G06 · Pontuar cenas por risco, custo, informação e consequência
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 17
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 17
 - **Depende de:** G03, G05
 - **Aceite:** Remover cena sem perda de função dispara corte ou fusão, inclusive cena de ação
 - **Teste previsto:** `tests/mn/fase-g.test.js › MN-G06 Remover cena sem perda de função dispara corte ou fusão, inclusive cena de ação`
 - **Base no legado:** P11-C, P08-C
+- **Situação na v5.47:** Feito na v5.59: funcao-cena.js (pontuarCenas) — risco, custo, informação e consequência pelos eventos da cena; sem função é corte (inclusive ação sem risco nem consequência), repetição de vizinha é fusão.
+- **Evidências:** `tests/mn/fase-g.test.js › MN-G06 Remover cena sem perda de função dispara corte ou fusão, inclusive cena de ação`
 
 ### [ ] MN-G07 · Detectar repetição de situação, estratégia e desfecho por janela
 
@@ -1051,7 +1057,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## M · Banco local e memória de grande escala (P0)
 
-Áreas: armazenamento.js, frio.js, serializacao.js, lotes.js, memoria.js, adaptador SQLite novo. 6 de 9 concluídas.
+Áreas: armazenamento.js, frio.js, serializacao.js, lotes.js, memoria.js, adaptador SQLite novo. 7 de 9 concluídas.
 
 ### [x] MN-M01 · Escolher driver SQLite compatível com Node alvo, implementar interface e migrations
 
@@ -1113,14 +1119,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.56: projecoes-incrementais.js (criarProjecao) — snapshot, projetar por deltas, compactar (apaga só snapshots) e reconstruir; integral, snapshot + deltas e restauração de backup dão o mesmo estado; snapshot adulterado é pego pelo replay integral.
 - **Evidências:** `tests/mn/fase-m-m06.test.js › MN-M06 Comparar replay integral, snapshot mais deltas e restauração de backup sem apagar eventos`
 
-### [ ] MN-M07 · Criar prova mínima de 1 milhão de eventos e 100 mil capítulos lógicos
+### [x] MN-M07 · Criar prova mínima de 1 milhão de eventos e 100 mil capítulos lógicos
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 7
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 7
 - **Depende de:** M04
 - **Aceite:** Reabrir banco e recuperar cadeia 100000 → 97001 → 121 → 5 e dívida aberta no 5
 - **Teste previsto:** `tests/mn/fase-m.test.js › MN-M07 Reabrir banco e recuperar cadeia 100000 → 97001 → 121 → 5 e dívida aberta no 5`
 - **Base no legado:** P16-F
-- **Situação na v5.47:** A prova de conceito dos anexos (1 milhão de registros, cadeia 100000 → 97001 → 121 → 5) foi feita fora do projeto; refazer dentro dele.
+- **Situação na v5.47:** Feito na v5.59: prova com 1.000.000 de eventos em 100.000 capítulos lógicos no SQLite (cerca de 12 s para gravar, 260 MB); reaberto o banco, a cadeia 100000 → 97001 → 121 → 5 e a dívida aberta no 5 saem por consulta exata em milissegundos.
+- **Evidências:** `tests/mn/fase-m-m07.test.js › MN-M07 Reabrir banco e recuperar cadeia 100000 → 97001 → 121 → 5 e dívida aberta no 5`
 
 ### [ ] MN-M08 · Medir com eventos completos, índices, anotações e ramos
 
@@ -1219,7 +1226,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## O · Agentes, simulação seletiva e futuros (P1)
 
-Áreas: agentes.js, deliberador.js, coletivos.js, fora-de-cena.js, mente-motivacional.js, teoria-mente.js. 6 de 10 concluídas.
+Áreas: agentes.js, deliberador.js, coletivos.js, fora-de-cena.js, mente-motivacional.js, teoria-mente.js. 7 de 10 concluídas.
 
 ### [x] MN-O01 · Formalizar ficha individual, valores, metas, memória, capacidades e conflitos
 
@@ -1281,13 +1288,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.58: fila-fora-de-cena.js — fila por capítulo com atualização preguiçosa, viagem com tempo mínimo e custo, encontro aceito só se os dois chegam a tempo e com recursos.
 - **Evidências:** `tests/mn/fase-o.test.js › MN-O06 Encontro após 500 capítulos respeita eventos, recursos e tempo mínimo de viagem`
 
-### [ ] MN-O07 · Dar metas e informação próprias a grupos, facções e instituições
+### [x] MN-O07 · Dar metas e informação próprias a grupos, facções e instituições
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 15
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 15
 - **Depende de:** O06, F04
 - **Aceite:** Membro não herda todo segredo da facção, mudança de liderança altera decisões futuras
 - **Teste previsto:** `tests/mn/fase-o.test.js › MN-O07 Membro não herda todo segredo da facção, mudança de liderança altera decisões futuras`
 - **Base no legado:** P05-G, P18-H
+- **Situação na v5.47:** Feito na v5.59: faccoes.js — segredos por nível de acesso (membro não herda tudo), conhecimento institucional separado, decisões pelas metas da facção pesadas pelos valores do líder; troca de liderança muda as decisões seguintes sem reescrever as passadas.
+- **Evidências:** `tests/mn/fase-o.test.js › MN-O07 Membro não herda todo segredo da facção, mudança de liderança altera decisões futuras`
 
 ### [ ] MN-O08 · Modelar experiência, medo, confiança e autocontrole na escolha
 
@@ -1315,7 +1324,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## P · Autoria, universos e política editorial (P1)
 
-Áreas: pacotes.js, multiverso.js, canone.js, perfis-estilo.js, site, premissas. 4 de 8 concluídas.
+Áreas: pacotes.js, multiverso.js, canone.js, perfis-estilo.js, site, premissas. 5 de 8 concluídas.
 
 ### [x] MN-P01 · Publicar modelos de JSON de universo, premissa, sobreposição e edição
 
@@ -1357,13 +1366,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.57: perfil-editorial.js — tetos por eixo (violência, terror, linguagem, romance adulto), elipse e intensidade decidem mostrar, atenuar, elipse ou omitir; o perfil nunca emite evento, pune ou mexe em reputação.
 - **Evidências:** `tests/mn/fase-p-p04.test.js › MN-P04 Configurar violência, terror, linguagem, romance adulto, elipse e intensidade sem impor punição moral automática`
 
-### [ ] MN-P05 · Validar limites editoriais e acesso por identidade, idade física e linha temporal
+### [x] MN-P05 · Validar limites editoriais e acesso por identidade, idade física e linha temporal
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 7
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 7
 - **Depende de:** P04, E02
 - **Aceite:** Conteúdo íntimo adulto exige adultos inequívocos e consentimento, dados incertos acionam tratamento seguro
 - **Teste previsto:** `tests/mn/fase-p.test.js › MN-P05 Conteúdo íntimo adulto exige adultos inequívocos e consentimento, dados incertos acionam tratamento seguro`
 - **Base no legado:** sem equivalente
+- **Situação na v5.47:** Feito na v5.59: validarConteudoIntimo — só adultos com idade física confirmada (alma adulta em corpo jovem conta como menor), consentimento registrado e perfil que permite; menor é recusa; dado incerto é tratamento seguro (corte, nada íntimo escrito).
+- **Evidências:** `tests/mn/fase-p-p05.test.js › MN-P05 Conteúdo íntimo adulto exige adultos inequívocos e consentimento, dados incertos acionam tratamento seguro`
 
 ### [ ] MN-P06 · Testar ramo divergente e atualização da confiança nas previsões
 

@@ -5382,8 +5382,8 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
    "pendente"
   ],
   "evidencias": [
@@ -5416,6 +5416,16 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-f.test.js › MN-F06 Objetivo impossível produz falha dramática, adiamento justificado ou diagnóstico",
     "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-f.test.js › MN-F07 Aquisição exige treino ou evento autorizado e mantém limitações anteriores",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-f.test.js › MN-F08 Após 50 capítulos de ausência, retorno respeita agenda e idade",
+    "data": "2026-12-25"
    }
   ]
  },
@@ -5439,7 +5449,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente"
@@ -5468,6 +5478,11 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-g.test.js › MN-G05 Pagamento aponta preparação prévia e muda estado ou compreensão do leitor",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-g.test.js › MN-G06 Remover cena sem perda de função dispara corte ou fusão, inclusive cena de ação",
     "data": "2026-12-25"
    }
   ]
@@ -5696,7 +5711,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente"
   ],
@@ -5729,6 +5744,11 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-m-m06.test.js › MN-M06 Comparar replay integral, snapshot mais deltas e restauração de backup sem apagar eventos",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-m-m07.test.js › MN-M07 Reabrir banco e recuperar cadeia 100000 → 97001 → 121 → 5 e dívida aberta no 5",
     "data": "2026-12-25"
    }
   ]
@@ -5806,7 +5826,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente"
@@ -5841,6 +5861,11 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-o.test.js › MN-O06 Encontro após 500 capítulos respeita eventos, recursos e tempo mínimo de viagem",
     "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-o.test.js › MN-O07 Membro não herda todo segredo da facção, mudança de liderança altera decisões futuras",
+    "data": "2026-12-25"
    }
   ]
  },
@@ -5862,7 +5887,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente"
@@ -5886,6 +5911,11 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-p-p04.test.js › MN-P04 Configurar violência, terror, linguagem, romance adulto, elipse e intensidade sem impor punição moral automática",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-p-p05.test.js › MN-P05 Conteúdo íntimo adulto exige adultos inequívocos e consentimento, dados incertos acionam tratamento seguro",
     "data": "2026-12-25"
    }
   ]

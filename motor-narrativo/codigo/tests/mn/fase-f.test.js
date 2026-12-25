@@ -129,3 +129,41 @@ describe('MN-F06', () => {
     const N4 = base(); N4.emitir('mudar_estado', { objeto: N4.pers('L'), atributo: 'moedas', valor: 5 }); expect(M.tentarObjetivo(N4, M.criarHTN(N4, metodos), 'L', 'obter mapa').resultado).toBe('cumprido');
   });
 });
+
+describe('MN-F07', () => {
+  it('MN-F07 Aquisição exige treino ou evento autorizado e mantém limitações anteriores', () => {
+    const N = M.criarNucleo({ personagens: { L: { nome: 'Lara' }, V: { nome: 'Velho' } } }); N.registrarAcao('pacto', { pre: [], efe: [] }); N.registrarAcao('cura_milagrosa', { pre: [], efe: [] });
+    const P = M.criarProgressaoDePoder(N, { treinoNecessario: 100, eventosAutorizados: ['pacto'] });
+    P.limitar('L', 'não enxerga no escuro', { cap: 1, removivelPor: 'cura_milagrosa' }); P.limitar('L', 'medo de altura', { cap: 1 });
+    // do nada, não
+    expect(P.adquirir('L', 'respirar debaixo d\'água', { via: 'sorte', cap: 2 }).ok).toBe(false);
+    // treino insuficiente, depois suficiente
+    P.treinar('L', 'nadar fundo', 60, 2); expect(P.adquirir('L', 'nadar fundo', { via: 'treino', cap: 3 })).toMatchObject({ ok: false, motivo: 'treino insuficiente: 60 de 100 horas' });
+    P.treinar('L', 'nadar fundo', 50, 5); const t = P.adquirir('L', 'nadar fundo', { via: 'treino', cap: 6 }); expect(t.ok).toBe(true); expect(t.limitacoesMantidas).toEqual(['não enxerga no escuro', 'medo de altura']);
+    // evento: só os autorizados dão poder
+    const milagre = N.emitir('cura_milagrosa', { agente: 'V', paciente: 'L' }); expect(P.adquirir('L', 'voar', { via: 'evento', evento: milagre, cap: 7 }).motivo).toMatch(/não autorizado/);
+    const pacto = N.emitir('pacto', { agente: 'L', paciente: 'V' }); expect(P.adquirir('L', 'ver espíritos', { via: 'evento', evento: pacto, cap: 8 }).ok).toBe(true);
+    // limitações anteriores continuam; só saem pelo evento próprio; a permanente não sai
+    expect(P.ver('L').limitacoes).toEqual(['não enxerga no escuro', 'medo de altura']);
+    expect(P.removerLimitacao('L', 'medo de altura', { evento: pacto, cap: 9 }).motivo).toMatch(/nenhum \(permanente\)/);
+    expect(P.removerLimitacao('L', 'não enxerga no escuro', { evento: pacto, cap: 9 }).ok).toBe(false); expect(P.removerLimitacao('L', 'não enxerga no escuro', { evento: milagre, cap: 9 }).ok).toBe(true);
+    // consequência irreversível
+    P.marcarIrreversivel('L', 'pacto com o Velho', { cap: 8, evento: pacto }); expect(P.desfazer('L', 'pacto com o Velho')).toEqual({ ok: false, motivo: 'pacto com o Velho é irreversível (capítulo 8)' });
+    expect(P.ver('L').habilidades).toEqual(['nadar fundo', 'ver espíritos']); expect(P.ver('L').historico.map((h) => h.tipo)).toContain('irreversivel');
+  });
+});
+
+describe('MN-F08', () => {
+  it('MN-F08 Após 50 capítulos de ausência, retorno respeita agenda e idade', () => {
+    const T = M.criarSubtramas(); T.subtrama('ilha', { elenco: ['caetano'] }); T.subtrama('cais', { elenco: ['lara'] });
+    T.personagem('caetano', { idade: 30, local: 'porto', cap: 10, capitulosPorAno: 12, agenda: [{ o: 'casar com Rita', cap: 30, local: 'vila' }, { o: 'mudar para a ilha', cap: 45, local: 'ilha' }], efeitos: [{ atributo: 'casado', delta: 1, cap: 30 }, { atributo: 'filhos', delta: 1, cap: 52 }] });
+    T.sair('caetano', 10); for (let c = 11; c <= 59; c++) T.avancarPrincipal(c); // a história segue com outros por 50 capítulos
+    const v = T.voltar('caetano', 60); expect(v.ausente).toBe(50); expect(v.idade).toBe(+(30 + 50 / 12).toFixed(4)); expect(v.local).toBe('ilha'); expect(v.estado).toEqual({ casado: 1, filhos: 1 });
+    expect(v.agenda.every((a) => a.feito)).toBe(true);
+    // a subtrama da ilha, parada desde o 0, é sincronizada com o relógio principal ao ser retomada
+    expect(T.retomarSubtrama('ilha')).toEqual({ id: 'ilha', sincronizada: true, avancouCapitulos: 60 });
+    // cena de reencontro que o trate como antes é recusada; a que respeita a ausência passa
+    expect(T.conferirReencontro('caetano', { idade: 30, local: 'porto', estado: { casado: 0 } })).toEqual(['idade: a cena diz 30, caetano tem 34', 'lugar: a cena diz porto, caetano está em ilha', 'casado: a cena diz 0, o estado é 1']);
+    expect(T.conferirReencontro('caetano', { idade: 34, local: 'ilha', estado: { casado: 1, filhos: 1 } })).toEqual([]);
+  });
+});

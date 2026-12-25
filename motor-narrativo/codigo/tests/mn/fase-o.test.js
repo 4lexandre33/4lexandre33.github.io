@@ -135,3 +135,23 @@ describe('MN-O06', () => {
     F.viajar('caetano', 'ilha', { cap: 500 }); F.atualizarAte(600); expect(F.onde('caetano')).toMatchObject({ local: 'capital', emViagem: { para: 'ilha', chega: 620 } }); F.atualizarAte(620); expect(F.onde('caetano').local).toBe('ilha');
   });
 });
+
+describe('MN-O07', () => {
+  it('MN-O07 Membro não herda todo segredo da facção, mudança de liderança altera decisões futuras', () => {
+    const N = M.criarNucleo({ personagens: { O: { nome: 'Orestes' }, R: { nome: 'Rita' }, T: { nome: 'Tomé' }, Z: { nome: 'Zé' } } }); const F = M.criarFaccoes(N);
+    F.criar('guilda', { lider: 'O', metas: { lucro: 1, ordem: 0.5 }, membros: { R: 2 } });
+    F.segredo('guilda', 'rota_do_contrabando', 1); F.segredo('guilda', 'o_prefeito_e_socio', 3);
+    // quem entra como membro comum aprende só o que o nível permite
+    F.entrar('guilda', 'T', 1); expect(N.sabe('T', 'rota_do_contrabando')).toBe(true); expect(N.sabe('T', 'o_prefeito_e_socio')).toBe(false);
+    expect(N.sabe('R', 'o_prefeito_e_socio')).toBe(false); expect(F.faccaoSabe('guilda', 'o_prefeito_e_socio')).toBe(true); expect(N.sabe('Z', 'rota_do_contrabando')).toBe(false); // fora da facção, nada
+    // decisões: metas da facção pesadas pelos valores do líder
+    const molde = M.criarClasseDePersonagem('gente'); const fichas = { O: molde.instanciar('o', { valores: { crueldade: 90, honra: 10 } }), R: molde.instanciar('r', { valores: { crueldade: 10, honra: 90 } }) };
+    const opcoes = [{ nome: 'queimar o barco de Lara', serve: { lucro: 1 }, exige: { crueldade: 1 } }, { nome: 'comprar o barco de Lara', serve: { lucro: 0.8, ordem: 0.5 }, exige: { honra: 1 } }];
+    const antes = F.decidir('guilda', opcoes, fichas); expect(antes).toMatchObject({ escolha: 'queimar o barco de Lara', lider: 'O' });
+    // troca de liderança: Rita assume; a mesma escolha agora sai diferente, e ela passa a saber o que a liderança sabe
+    F.trocarLider('guilda', 'R', 20); expect(N.sabe('R', 'o_prefeito_e_socio')).toBe(true);
+    expect(F.decidir('guilda', opcoes, fichas)).toMatchObject({ escolha: 'comprar o barco de Lara', lider: 'R' });
+    // o passado não é reescrito
+    expect(F.ver('guilda').historico.filter((h) => h.tipo === 'decisao').map((h) => [h.lider, h.escolha])).toEqual([['O', 'queimar o barco de Lara'], ['R', 'comprar o barco de Lara']]);
+  });
+});

@@ -71,6 +71,11 @@ export const LEGADO = {
 
 // ── situação na v5.47, conferida em 2026-12-24 (reproduzido = executado agora; por leitura = lido no código atual)
 export const SITUACAO = {
+  P05: 'Feito na v5.59: validarConteudoIntimo — só adultos com idade física confirmada (alma adulta em corpo jovem conta como menor), consentimento registrado e perfil que permite; menor é recusa; dado incerto é tratamento seguro (corte, nada íntimo escrito).',
+  G06: 'Feito na v5.59: funcao-cena.js (pontuarCenas) — risco, custo, informação e consequência pelos eventos da cena; sem função é corte (inclusive ação sem risco nem consequência), repetição de vizinha é fusão.',
+  O07: 'Feito na v5.59: faccoes.js — segredos por nível de acesso (membro não herda tudo), conhecimento institucional separado, decisões pelas metas da facção pesadas pelos valores do líder; troca de liderança muda as decisões seguintes sem reescrever as passadas.',
+  F08: 'Feito na v5.59: subtramas.js — subtrama sincroniza com o relógio principal ao ser retomada; quem sai envelhece, cumpre agenda e aplica efeitos pelos níveis de detalhe; reencontro que o descreva como antes é recusado. Corrigido arredondamento acumulado da idade em niveis-detalhe.js.',
+  F07: 'Feito na v5.59: progressao-poder.js — habilidade nova só por treino suficiente ou evento autorizado; limitações anteriores ficam e só saem pelo evento próprio; consequência irreversível não se desfaz.',
   O06: 'Feito na v5.58: fila-fora-de-cena.js — fila por capítulo com atualização preguiçosa, viagem com tempo mínimo e custo, encontro aceito só se os dois chegam a tempo e com recursos.',
   P03: 'Feito na v5.58: viagem-mundos.js — relógio por mundo (taxa), custo de passagem, itens rastreados (inertes sem regra, nunca apagados; consumidos continuam consumidos), habilidades pela conversão autorizada, idade pelo tempo vivido fora.',
   Q02: 'Feito na v5.58: transferencia.js — entregar e receber viram o mesmo evento transferir (de → para), sem mudar a posse duas vezes; só quem tem entrega; nome ambíguo não confirma e devolve os candidatos.',
@@ -169,7 +174,7 @@ export const SITUACAO = {
   L01: 'Por leitura: a geração já não usa rede, GPU nem pesos externos; falta o perfil formal e o teste que comprova isso pela CLI.',
   L07: 'Medido na v5.47: no modo com texto o custo sobe de ~170 para ~518 ms por capítulo ao longo da obra.',
   M01: 'Feito na v5.48: armazenamentoSqlite com node:sqlite (Node ≥ 22.5), migrações numeradas, WAL com synchronous=FULL e lote em BEGIN IMMEDIATE. Ver docs/desenvolvimento/mn/SQLITE.md.',
-  M07: 'A prova de conceito dos anexos (1 milhão de registros, cadeia 100000 → 97001 → 121 → 5) foi feita fora do projeto; refazer dentro dele.',
+  M07: 'Feito na v5.59: prova com 1.000.000 de eventos em 100.000 capítulos lógicos no SQLite (cerca de 12 s para gravar, 260 MB); reaberto o banco, a cadeia 100000 → 97001 → 121 → 5 e a dívida aberta no 5 saem por consulta exata em milissegundos.',
   O05: 'Feito na v5.57: niveis-detalhe.js — seis níveis por relevância e urgência (limiares configuráveis); descer resume o detalhe e mantém idade, local, agenda, efeitos e obrigações; em nível baixo o tempo passa (agenda cumprida, efeito aplicado uma vez); subir reconstrói o detalhe.',
   Q06: 'Por leitura: enredo-generico.js:56 limita o capítulo a 40 cenas, o que satura acima de ~1.800 palavras. Na auditoria, 10 mil palavras deram ~7.700 nos pilotos.',
   R02: 'CEM_MIL.json registra 100 mil passos de agentes e núcleo com 3 personagens. Faltam agenda, emoções, leitor e causas.',

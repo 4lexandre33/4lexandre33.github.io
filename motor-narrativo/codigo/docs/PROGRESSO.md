@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-25 · v5.59.0 · Programa MN, 101 de 149: mais da metade do caminho
+
+Um personagem só ganha um poder novo se treinou o bastante ou se aconteceu algo que o autor autorizou — e ganhar poder não apaga as fraquezas que ele já tinha. Quem passa 50 capítulos fora da história volta mais velho, no lugar para onde se mudou e com a vida que levou nesse tempo; uma cena que o trate como antes é recusada. Facções têm segredos que nem todo membro conhece, e trocar o líder muda o que a facção decide. Para cenas íntimas de adultos, o motor exige que todos tenham idade física adulta confirmada e consentimento; na dúvida, corta a cena. E o motor provou que aguenta um milhão de acontecimentos em cem mil capítulos: fecha, abre de novo e acha em milésimos de segundo a dívida do capítulo 5 que leva à vingança do capítulo 97.001.
+
 ## 2026-12-25 · v5.58.0 · Programa MN, 95 de 149: e se?
 
 O motor agora consegue imaginar três caminhos possíveis para uma cena — confrontar, pagar ou fugir — e comparar o que aconteceria em cada um, sem que nada disso vaze para a história de verdade. Quando um personagem tenta algo impossível, a história mostra o fracasso (com o preço), adia com um bom motivo, ou explica por que não dá. Uma pista plantada no começo só pode ser "paga" depois, e o pagamento tem que mudar alguma coisa. "Lara entrega a chave" e "Caetano recebe a chave" são a mesma coisa e só trocam a chave de mão uma vez. Quem vai para o mundo das fadas e passa 70 dias lá volta e descobre que na Terra passaram só 10. E dois personagens só se encontram no capítulo 500 se der tempo de viajar até lá.

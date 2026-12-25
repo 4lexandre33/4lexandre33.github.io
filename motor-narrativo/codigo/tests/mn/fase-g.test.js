@@ -114,3 +114,20 @@ describe('MN-G05', () => {
     expect(R.situacao(11).map((x) => [x.id, x.estado])).toEqual([['faca', 'paga'], ['anel', 'paga'], ['volta', 'vencida'], ['carta', 'aberta']]);
   });
 });
+
+describe('MN-G06', () => {
+  it('MN-G06 Remover cena sem perda de função dispara corte ou fusão, inclusive cena de ação', () => {
+    const N = M.criarNucleo({ personagens: { L: { nome: 'Lara' }, O: { nome: 'Orestes' }, C: { nome: 'Caetano' } } }); N.registrarAcao('lutar', { pre: [], efe: [] }); N.registrarAcao('passear', { pre: [], efe: [] });
+    for (const p of ['L', 'O', 'C']) N.emitir('mover', { agente: p, local: 'cais' });
+    const c1 = [N.emitir('saber', { agente: 'L', fato: 'orestes_furou_o_barco' })]; // informação que terá consequência
+    const c2 = [N.emitir('passear', { agente: 'L' })]; // nada
+    const c3 = [N.emitir('lutar', { agente: 'C', paciente: 'O' })]; // ação sem risco real nem consequência
+    const c4 = [N.emitir('ferir', { agente: 'O', paciente: 'L' }, { causas: [c1[0]] })]; // risco, causado pela informação
+    const c5 = [N.emitir('saber', { agente: 'C', fato: 'lara_ferida' })]; const c6 = [N.emitir('contar', { agente: 'C', paciente: 'O', fato: 'lara_ferida' })]; // c6 repete a informação de c5? (c5 informa; c6 também informa)
+    const r = M.pontuarCenas(N, [{ id: 's1', eventos: c1 }, { id: 's2', eventos: c2 }, { id: 's3', eventos: c3, tipo: 'acao' }, { id: 's4', eventos: c4 }, { id: 's5', eventos: c5 }, { id: 's6', eventos: c6 }]);
+    const rec = Object.fromEntries(r.map((x) => [x.id, x.recomendacao]));
+    expect(rec).toEqual({ s1: 'manter', s2: 'cortar', s3: 'cortar', s4: 'manter', s5: 'manter', s6: 'fundir' });
+    expect(r.find((x) => x.id === 's3').motivo).toMatch(/ação sem risco real nem consequência/); expect(r.find((x) => x.id === 's1')).toMatchObject({ informacao: 1, consequencia: 1 }); expect(r.find((x) => x.id === 's4').risco).toBeGreaterThan(0);
+    expect(r.find((x) => x.id === 's6')).toMatchObject({ com: 's5', motivo: 'só repete informacao de s5' });
+  });
+});

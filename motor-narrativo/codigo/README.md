@@ -690,6 +690,13 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.59.0 · Programa MN: poder, ausências, facções e um milhão de eventos
+
+- Programa MN em 101 de 149 tarefas e 11 de 28 requisitos.
+- Progressão de poder com limites; subtramas e reencontros coerentes; facções com segredos por nível e líder que muda decisões; função das cenas.
+- Limite seguro para conteúdo íntimo adulto; prova com 1 milhão de eventos e 100 mil capítulos.
+- Texto gerado igual ao da v5.58.
+
 ## v5.58.0 · Programa MN: futuros, transferências, viagens, retornos
 
 - Programa MN em 95 de 149 tarefas e 11 de 28 requisitos.

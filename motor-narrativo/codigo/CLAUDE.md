@@ -13,3 +13,4 @@
 
 
 - Módulo só de Node exportado por engine/src/index.js: nada de `import 'node:...'` estático nem `import.meta` no topo do arquivo (o pacote do navegador quebra no carregamento). Use `const nodeMod = (m) => import('node:' + m)` e calcule `import.meta.url` dentro da função. Sempre rodar `npm run build && npm run build:site && node tools/testar-site.mjs` (3 IDÊNTICA) antes de copiar para o Pages — na v5.54 um commit foi ao Pages com o site quebrado por isso e foi corrigido no commit seguinte.
+- Exportações novas do programa MN vão em engine/src/index-mn.js (o index.js reexporta com `export *`); o teste de arquitetura limita cada arquivo de engine/src a 60 KB. Conferir duplicados com um script que leia index.js e index-mn.js juntos (o `export *` descarta nomes repetidos em silêncio).

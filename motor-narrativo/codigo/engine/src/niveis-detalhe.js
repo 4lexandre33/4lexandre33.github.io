@@ -10,12 +10,12 @@ export const NIVEIS_DETALHE = Object.freeze(['estatistico', 'resumo', 'agenda', 
 export function nivelPara({ relevancia = 0, urgencia = 0 }, limiares = [0.1, 0.25, 0.45, 0.65, 0.85]) { const v = Math.max(relevancia, urgencia * 1.1); let n = 0; for (const l of limiares) if (v >= l) n++; return n; }
 export function criarNiveisDeDetalhe() {
   const P = new Map(); const log = [];
-  const avancar = (p, cap) => { const dt = cap - p.cap; if (dt <= 0) return; p.idade = +(p.idade + dt / (p.capitulosPorAno || 12)).toFixed(4);
+  const avancar = (p, cap) => { const dt = cap - p.cap; if (dt <= 0) return; p.idade = +(p.idadeBase + (cap - p.capBase) / (p.capitulosPorAno || 12)).toFixed(4); /* sem arredondamento acumulado */
     for (const a of p.agenda) if (!a.feito && a.cap <= cap) { a.feito = true; if (a.local) p.local = a.local; log.push({ quem: p.id, cumpriu: a.o, cap: a.cap, nivel: p.nivel }); }
     for (const e of p.efeitos) if (!e.aplicado && e.cap <= cap) { e.aplicado = true; p.estado[e.atributo] = (p.estado[e.atributo] ?? 0) + e.delta; log.push({ quem: p.id, efeito: e.atributo, cap: e.cap, nivel: p.nivel }); }
     p.cap = cap; };
   return {
-    criar(id, { idade, local, cap = 0, capitulosPorAno = 12, agenda = [], efeitos = [], obrigacoes = [], detalhe = {} }) { P.set(id, { id, idade, local, cap, capitulosPorAno, agenda: agenda.map((x) => ({ ...x })), efeitos: efeitos.map((x) => ({ ...x })), obrigacoes: [...obrigacoes], estado: {}, detalhe: structuredClone(detalhe), nivel: 5 }); },
+    criar(id, { idade, local, cap = 0, capitulosPorAno = 12, agenda = [], efeitos = [], obrigacoes = [], detalhe = {} }) { P.set(id, { id, idade, idadeBase: idade, capBase: cap, local, cap, capitulosPorAno, agenda: agenda.map((x) => ({ ...x })), efeitos: efeitos.map((x) => ({ ...x })), obrigacoes: [...obrigacoes], estado: {}, detalhe: structuredClone(detalhe), nivel: 5 }); },
     mudar(id, nivel, cap) { const p = P.get(id); avancar(p, cap); const de = p.nivel; p.nivel = nivel; if (nivel <= 1 && p.detalhe) { p.resumo = { humor: p.detalhe.humor ?? null, ultimoPensamento: (p.detalhe.pensamentos || []).at(-1) ?? null }; p.detalhe = null; }
       if (nivel >= 4 && !p.detalhe) p.detalhe = { humor: p.resumo?.humor ?? null, pensamentos: p.resumo?.ultimoPensamento ? [p.resumo.ultimoPensamento] : [], reconstruido: true }; log.push({ quem: id, de, para: nivel, cap }); return this.ver(id); },
     porRelevancia(id, sinais, cap, limiares) { return this.mudar(id, nivelPara(sinais, limiares), cap); },

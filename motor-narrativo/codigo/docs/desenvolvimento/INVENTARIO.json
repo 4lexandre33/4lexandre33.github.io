@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-25T04:37:21.347Z",
+ "gerado": "2026-12-25T05:31:01.056Z",
  "totais": {
-  "modulos": 246,
-  "linhas": 31991,
-  "kb": 3006,
+  "modulos": 250,
+  "linhas": 32106,
+  "kb": 3018,
   "obraKB": 7.8,
   "naGeracao": 103,
   "foraDaGeracao": [
@@ -68,6 +68,7 @@
    "eventos.js",
    "expressao-referencial.js",
    "fabula-discurso.js",
+   "faccoes.js",
    "ficha-personagem.js",
    "ficha.js",
    "fidelidade.js",
@@ -75,6 +76,7 @@
    "final-autoral.js",
    "fora-de-cena.js",
    "frames.js",
+   "funcao-cena.js",
    "futuros-alternativos.js",
    "gramatica.js",
    "historia-fato.js",
@@ -123,6 +125,7 @@
    "preparacao-pagamento.js",
    "preprocessar.js",
    "previsao-transmigrado.js",
+   "progressao-poder.js",
    "projecoes-incrementais.js",
    "proposicoes.js",
    "re.js",
@@ -138,6 +141,7 @@
    "sentido.js",
    "sentidos.js",
    "subtexto.js",
+   "subtramas.js",
    "sugestoes.js",
    "taxonomia3.js",
    "temporal.js",
@@ -1881,6 +1885,19 @@
    "naGeracao": false,
    "exposto": true
   },
+  "faccoes.js": {
+   "linhas": 23,
+   "kb": 2.4,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-O07: grupos, facções e instituições com metas e informação próprias. A facção sabe coisas (o",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "ficha-personagem.js": {
    "linhas": 35,
    "kb": 3.5,
@@ -2032,6 +2049,19 @@
    "naGeracao": true,
    "exposto": true
   },
+  "funcao-cena.js": {
+   "linhas": 21,
+   "kb": 2.5,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-G06: pontuação de cenas por risco, custo, informação e consequência, a partir dos eventos",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "futuros-alternativos.js": {
    "linhas": 18,
    "kb": 1.6,
@@ -2104,8 +2134,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 924,
-   "kb": 59.6,
+   "linhas": 928,
+   "kb": 59.8,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -2339,7 +2369,11 @@
     "futuros-alternativos.js",
     "transferencia.js",
     "viagem-mundos.js",
-    "fila-fora-de-cena.js"
+    "fila-fora-de-cena.js",
+    "progressao-poder.js",
+    "subtramas.js",
+    "faccoes.js",
+    "funcao-cena.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -2860,11 +2894,12 @@
   },
   "niveis-detalhe.js": {
    "linhas": 27,
-   "kb": 3,
+   "kb": 3.1,
    "exportacoes": 3,
    "imports": [],
    "importadoPor": [
-    "index.js"
+    "index.js",
+    "subtramas.js"
    ],
    "responsabilidade": "Motor narrativo — MN-O05: seis níveis de detalhe de simulação por personagem, escolhidos por relevância e urgência.",
    "mencoesTeste": 0,
@@ -3552,9 +3587,9 @@
    "exposto": true
   },
   "perfil-editorial.js": {
-   "linhas": 18,
-   "kb": 2,
-   "exportacoes": 3,
+   "linhas": 34,
+   "kb": 3.7,
+   "exportacoes": 4,
    "imports": [],
    "importadoPor": [
     "index.js"
@@ -3845,6 +3880,19 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — MN-E07: a lembrança da vida anterior (o que o transmigrado leu ou viu da obra) é separada da",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "progressao-poder.js": {
+   "linhas": 25,
+   "kb": 3.2,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-F07: progressão de poder e consequências irreversíveis. Uma habilidade nova só entra por treino",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -4359,6 +4407,21 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — v5.37 · P10-C-01: literal × intenção × emoção demonstrada, com evasiva e ironia decididas pela teoria da mente.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "subtramas.js": {
+   "linhas": 26,
+   "kb": 1.9,
+   "exportacoes": 1,
+   "imports": [
+    "niveis-detalhe.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-F08: subtramas, elencos, reencontros e sincronização temporal. Cada subtrama tem elenco e um",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true

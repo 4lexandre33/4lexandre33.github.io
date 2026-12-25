@@ -273,3 +273,7 @@
 270. **Pagamento sem preparação é recusado** (MN-G05): o rastreador exige preparação anterior e efeito no mundo ou no leitor.
 271. **Transferência é um acontecimento com direção** (MN-Q02): entregar e receber descrevem o mesmo evento; ambiguidade bloqueia.
 272. **Fora de cena é fila preguiçosa** (MN-O06): processada só quando consultada, com tempo mínimo de viagem e custo.
+273. **Idade física decide limites de conteúdo íntimo** (MN-P05): a idade da alma não conta; dado incerto é tratamento seguro.
+274. **Segredo de facção tem nível** (MN-O07): entrar não dá tudo; a liderança herda o que a liderança sabe.
+275. **Idade calculada da base, não por soma de passos** (MN-F08): evita arredondamento acumulado em ausências longas.
+276. **Escala comprovada por consulta exata** (MN-M07): um milhão de eventos sem varredura para recuperar cadeia e dívida.
