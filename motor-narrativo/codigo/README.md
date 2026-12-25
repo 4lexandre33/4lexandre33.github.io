@@ -690,6 +690,13 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.62.0 · Programa MN: interesse por janelas, custo por capítulo
+
+- Programa MN em 113 de 149 tarefas e 14 de 28 requisitos.
+- Interesse medido por janelas e gênero, com estagnação detectada sem forçar luta.
+- Custo por capítulo: de ~4,7× para ~1,2× entre o começo e os capítulos 1.000–2.000 (meta de 1,2 ainda não garantida).
+- Texto gerado igual ao da v5.61.
+
 ## v5.61.0 · Programa MN: direção, emergência, escala de personagens, intercâmbio
 
 - Programa MN em 112 de 149 tarefas e 14 de 28 requisitos.

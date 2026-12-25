@@ -49,6 +49,10 @@ export class Objetivos {
   constructor() { this.lista = []; this.log = []; this.seq = 0; this.baseLog = 0; this.foraPorEstado = {}; this.mudancas = { recusadas: 0, transformadas: 0, expirados: 0, recusas: [] }; this.transformacoes = []; } // v4.12: foraPorEstado = encerrados que saíram da lista // v4.4: log[0] é a transição absoluta nº baseLog
   /** v4.4 · BUG-031: tira da memória as transições já lidas (índice absoluto < lidas) de capítulos ≤ ateCap. */
   /** Objetivo pelo id: a lista está em ordem de criação (o1, o2…), então a busca é binária. */
+  /** MN-L07: o mesmo que lista.find((g) => g.id === id), por busca binária (ids 'o<n>' crescem na ordem da lista); se a
+   * ordem não bater, cai na varredura. */
+  naLista(id) { const n = Number(String(id).slice(1)); if (typeof id === 'string' && id[0] === 'o' && Number.isInteger(n)) { let a = 0, b = this.lista.length - 1; while (a <= b) { const m = (a + b) >> 1; const g = this.lista[m]; const v = Number(g.id.slice(1)); if (v === n) return g.id === id ? g : this.lista.find((x) => x.id === id); if (v < n) a = m + 1; else b = m - 1; } }
+    return this.lista.find((g) => g.id === id); }
   porId(id) { const n = Number(String(id).slice(1)); let a = 0, b = this.lista.length - 1; while (a <= b) { const m = (a + b) >> 1; const v = Number(this.lista[m].id.slice(1)); if (v === n) return this.lista[m]; if (v < n) a = m + 1; else b = m - 1; } return this.lista.find((x) => x.id === id) || null; }
   compactarLog(ateCap, lidas) {
     let n = 0; while (n < this.log.length && this.baseLog + n < lidas && this.log[n].cap <= ateCap) n++; this.baseLog += n; const saem = this.log.splice(0, n);
@@ -84,17 +88,31 @@ export class Objetivos {
       if (!g.frio) { const frioDe = {}; for (const k of Object.keys(g)) if (!QUENTES_OBJ.has(k)) { frioDe[k] = g[k]; delete g[k]; } frio.gravar('obj', g.id, frioDe); g.frio = true; n++; }
       fica.push(g);
     }
-    if (fica.length !== this.lista.length) this.lista.splice(0, this.lista.length, ...fica);
+    if (fica.length !== this.lista.length) this.lista.splice(0, this.lista.length, ...fica); if (this.$ix) this.$ix = null; if (this.$ab) this.$ab = null; if (this.$ce) this.$ce = null;
     return n;
   }
   completo(g, frio) { if (!g?.frio || !frio) return g; const x = frio.ler('obj', g.id); return x?.inteiro ? (({ inteiro, frio: _f, ...y }) => y)(x) : { ...x, ...g }; }
   /** Todos os objetivos da obra em ordem (inclusive os que saíram da lista), inteiros — para o resumo final. */
   todos(frio) { const r = []; const naLista = new Map(this.lista.map((g) => [g.id, g])); for (let k = 1; k <= this.seq; k++) { const id = 'o' + k; const g = naLista.get(id); if (g) r.push(this.completo(g, frio)); else { const x = frio?.ler('obj', id); if (x) { const { inteiro, frio: _f, ...y } = x; r.push(y); } } } return r; }
   /** Quantos objetivos estão (ou terminaram) em cada um destes estados, contando os que já saíram da lista. */
-  contarEstados(estados) { let n = 0; for (const g of this.lista) if (estados.includes(g.estado)) n++; for (const e of estados) n += this.foraPorEstado?.[e] || 0; return n; }
-  porChave(chave) { return this.lista.find((g) => g.chave === chave && !FINAIS.has(g.estado)); }
-  existeChave(chave) { return this.lista.some((g) => g.chave === chave); }
-  abertos(filtro = () => true) { return this.lista.filter((g) => !FINAIS.has(g.estado) && filtro(g)); }
+  /* MN-L07: contagem por estado mantida como o índice de abertos (estendida a cada consulta, atualizada em transicao) */
+  _contagemIx() { let ix = this.$ce; if (!ix || ix.arr !== this.lista || ix.n > this.lista.length) { ix = { arr: this.lista, n: 0, c: new Map() }; Object.defineProperty(this, '$ce', { value: ix, writable: true, configurable: true, enumerable: false }); }
+    for (; ix.n < this.lista.length; ix.n++) { const e = this.lista[ix.n].estado; ix.c.set(e, (ix.c.get(e) || 0) + 1); } return ix; }
+  contarEstados(estados) { let n = 0; const ix = this._contagemIx(); for (const e of new Set(estados)) n += ix.c.get(e) || 0; for (const e of estados) n += this.foraPorEstado?.[e] || 0; return n; }
+  /* MN-L07: índice chave → objetivos (na ordem da lista), estendido a cada consulta com o que foi acrescentado e refeito
+     quando a lista é trocada ou encolhe (esfriar). Não enumerável: não entra em cópias nem no checkpoint. */
+  _porChave() { let ix = this.$ix; if (!ix || ix.arr !== this.lista || ix.n > this.lista.length) { ix = { arr: this.lista, n: 0, m: new Map() }; Object.defineProperty(this, '$ix', { value: ix, writable: true, configurable: true, enumerable: false }); }
+    for (; ix.n < this.lista.length; ix.n++) { const g = this.lista[ix.n]; (ix.m.get(g.chave) || ix.m.set(g.chave, []).get(g.chave)).push(g); } return ix.m; }
+  porChave(chave) { return (this._porChave().get(chave) || []).find((g) => g.chave === chave && !FINAIS.has(g.estado)); }
+  existeChave(chave) { return (this._porChave().get(chave) || []).some((g) => g.chave === chave); }
+  /* MN-L07: índice dos objetivos abertos, na ordem da lista (= ordem de criação). Estendido com os criados desde a última
+     consulta e atualizado em `transicao` (o único lugar que muda o estado de um objetivo); refeito se a lista for trocada
+     ou encolher. A resposta de `abertos` é a mesma da varredura da lista inteira. */
+  _abertosIx() { let ix = this.$ab; if (!ix || ix.arr !== this.lista || ix.n > this.lista.length) { ix = { arr: this.lista, n: 0, m: new Map(), sujo: false }; Object.defineProperty(this, '$ab', { value: ix, writable: true, configurable: true, enumerable: false }); }
+    for (; ix.n < this.lista.length; ix.n++) { const g = this.lista[ix.n]; if (!FINAIS.has(g.estado)) ix.m.set(g, true); }
+    if (ix.sujo) { const pos = new Map(this.lista.map((g, i) => [g, i])); ix.m = new Map([...ix.m.keys()].filter((g) => pos.has(g)).sort((a, b) => pos.get(a) - pos.get(b)).map((g) => [g, true])); ix.sujo = false; }
+    return ix; }
+  abertos(filtro = () => true) { const r = []; for (const g of this._abertosIx().m.keys()) if (!FINAIS.has(g.estado) && filtro(g)) r.push(g); return r; }
   transicao(g, para, cap, causa, extra = {}) {
     if (g.estado === para) return null;
     // P18-C-01: o permanente imutável não muda de vontade (desistir, trocar, mudar de forma) sem um acontecimento transformador
@@ -104,7 +122,9 @@ export class Objetivos {
     }
     if (extra.transformador) (this.mudancas ||= { recusadas: 0, transformadas: 0, expirados: 0, recusas: [] }).transformadas++;
     const t = { cap, id: g.id, chave: g.chave, dono: g.dono, descricao: g.descricao, escala: g.escala, tipo: g.tipo, paraNome: g.paraNome, de: g.estado, para, causa, ...extra };
-    g.estado = para; g.atualizadoEm = cap;
+    const ce = this.$ce && this.$ce.arr === this.lista ? this._contagemIx() : null; if (ce && this.naLista(g.id) === g) { ce.c.set(g.estado, (ce.c.get(g.estado) || 0) - 1); ce.c.set(para, (ce.c.get(para) || 0) + 1); }
+    const ix = this.$ab && this.$ab.arr === this.lista ? this._abertosIx() : null; g.estado = para; g.atualizadoEm = cap;
+    if (ix && ix.n > 0 && this.lista[ix.n - 1] && ix.arr === this.lista) { const era = ix.m.has(g); const aberto = !FINAIS.has(para); if (era && !aberto) ix.m.delete(g); else if (!era && aberto && this.naLista(g.id) === g) { ix.m.set(g, true); ix.sujo = true; } }
     this.log.push(t);
     return t;
   }

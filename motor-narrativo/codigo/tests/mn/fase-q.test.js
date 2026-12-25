@@ -84,3 +84,40 @@ describe('MN-Q02', () => {
     expect(M.transferir(N, { tipo: 'entregar', quem: 'L', para: 'C', objeto: 'espada' })).toMatchObject({ ok: false, motivo: 'L não tem "espada"' });
   });
 });
+
+describe('MN-Q05', () => {
+  /* núcleo mínimo: medirInteresse só lê N.eventos (eventos confirmados com instante, papéis e efeitos) */
+  let seq = 0; const ev = (cap, cena, tipo, papeis = {}, efeitos = []) => ({ id: 'e' + (++seq), tipo, papeis, efeitos, instante: { cap, cena } });
+  it('MN-Q05 Cena tranquila altera expectativa ou relação, estagnação detectada sem forçar luta', () => {
+    const eventos = [
+      ev(1, 1, 'mudar_relacao', { agente: 'L', paciente: 'O', delta: -2 }, [{ tipo: 'relacao', sujeito: 'L', objeto: 'O', valor: -2 }]), /* calma, muda relação */
+      ev(1, 2, 'objetivo', { agente: 'L', estado: 'falhou' }), /* calma, muda expectativa */
+      ev(2, 1, 'ferir', { agente: 'O', paciente: 'L' }, [{ tipo: 'fisico', sujeito: 'L' }]), /* risco */
+      ev(3, 1, 'passear', { agente: 'L' }), ev(3, 2, 'mover', { agente: 'L' }), /* calmas vazias */
+      ev(4, 1, 'passear', { agente: 'O' }), ev(5, 1, 'mover', { agente: 'O' }), ev(6, 1, 'agir_fora_de_cena', { agente: 'C' }),
+      ev(7, 1, 'contar', { agente: 'C', paciente: 'L', fato: 'carta' }, [{ tipo: 'sabe', sujeito: 'L', objeto: 'carta' }]), ev(8, 1, 'mudar_relacao', { agente: 'C', paciente: 'L' }), ev(9, 1, 'passear', { agente: 'C' }),
+    ];
+    const r = M.medirInteresse({ eventos }, { genero: 'romance', janela: 3 });
+    const cls = Object.fromEntries(r.cenas.map((s) => [`${s.cap}:${s.cena}`, s.classe]));
+    expect(cls).toMatchObject({ '1:1': 'tranquila-com-funcao', '1:2': 'tranquila-com-funcao', '2:1': 'risco', '3:1': 'tranquila-vazia' });
+    expect(r.cenas.find((s) => s.cap === 1 && s.cena === 1).funcoes).toEqual(['relacao']); expect(r.cenas.find((s) => s.cap === 1 && s.cena === 2).funcoes).toEqual(['expectativa']);
+    expect(r.cenas.some((s) => s.cap === 6)).toBe(false); /* fora de cena não conta como cena */
+    const [j1, j2, j3] = r.janelas;
+    expect(j1).toMatchObject({ de: 1, ate: 3, estagnada: false }); /* tem risco e calmas com função */
+    expect(j2).toMatchObject({ de: 4, ate: 6, estagnada: true, tranquilasVazias: 2, mudou: [] }); /* o capítulo 6 só tem bastidor */ /* parada */
+    expect(j2.recomendacoes.map((x) => x.alavanca)[0]).toBe('relacao'); /* romance: alavanca de maior peso primeiro */
+    expect(JSON.stringify(j2.recomendacoes)).not.toMatch(/lut|comb|ataq|ferir|briga/i); /* nunca força luta */
+    expect(j3).toMatchObject({ estagnada: false, risco: 0 }); /* negativo: janela calma, sem luta, que muda informação e relação não é estagnada */
+    expect(r.decisoes).toEqual([expect.objectContaining({ janela: '4-6', decisao: 'estagnada', efeito: 'sugerir relacao (sem combate)' })]);
+    /* gênero muda a pesagem: os mesmos eventos de mistério sugerem revelação primeiro, e romance pesa mais a cena de relação */
+    const rm = M.medirInteresse({ eventos }, { genero: 'misterio', janela: 3 }); expect(rm.janelas[1].recomendacoes[0].alavanca).toBe('revelacao');
+    expect(r.cenas[0].interesse).toBeGreaterThan(rm.cenas[0].interesse); expect(M.medirInteresse({ eventos }, { genero: 'inexistente' }).genero).toBe('neutro');
+  });
+  it('MN-Q05 exercício no gerador real: janelas medidas, nenhuma estagnada, custo baixo e determinismo', () => {
+    const o = M.escreverObra({ universo: 'ilhas-de-sal', semente: 'q05', capitulos: 9, palavras: 600 });
+    const t0 = performance.now(); const r = M.medirInteresse(o.nucleoAPI, { genero: 'aventura' }); const ms = performance.now() - t0;
+    expect(r.janelas.map((j) => [j.de, j.ate])).toEqual([[1, 3], [4, 6], [7, 9]]); expect(r.janelas.every((j) => !j.estagnada && j.cenas > 0 && j.ritmo > 0)).toBe(true);
+    expect(r.janelas.reduce((t, j) => t + j.tranquilasComFuncao, 0)).toBeGreaterThan(0); expect(ms).toBeLessThan(200);
+    expect(JSON.stringify(M.medirInteresse(o.nucleoAPI, { genero: 'aventura' }))).toBe(JSON.stringify(r));
+  }, 120000);
+});

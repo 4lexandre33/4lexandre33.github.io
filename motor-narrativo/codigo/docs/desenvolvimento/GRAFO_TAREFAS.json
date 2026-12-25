@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-25T06:48:30.532Z",
+ "gerado": "2026-12-25T09:41:50.435Z",
  "estados": [
   "pendente",
   "pronta",
@@ -28659,9 +28659,15 @@
    "migracao": null,
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.62: interesse-janelas.js (medirInteresse, PESOS_INTERESSE) — ritmo, revelação, custo, relação e expectativa por cena e por janela de capítulos, a partir dos eventos confirmados; cena tranquila com função (muda expectativa, relação ou informação) separada da tranquila vazia; janela estagnada quando nada mudou, com recomendações sem combate na ordem dos pesos do gênero e decisão registrada; no gerador real (Ilhas de Sal, 9 capítulos) nenhuma janela estagnada, custo abaixo de 2 ms. Ainda não liga à geração (medida e diagnóstico).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-q.test.js › MN-Q05 Cena tranquila altera expectativa ou relação, estagnação detectada sem forçar luta",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-Q"

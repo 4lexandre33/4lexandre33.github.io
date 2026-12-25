@@ -4,12 +4,12 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 112 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Tarefas | 113 / 149 concluídas (141 do prompt, 8 acrescentadas) |
 | Requisitos | 14 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-H08, MN-L06, MN-N06, MN-Q05, MN-S01, MN-L07, MN-G09 |
+| Prontas agora | MN-H08, MN-L06, MN-N06, MN-S01, MN-L07, MN-G09 |
 | Caminho crítico (14) | MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
@@ -1423,7 +1423,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## Q · Prosa, linguagem e interesse mensurável (P1)
 
-Áreas: prosa.js, dialogo.js, anotacao.js, semantica.js, dimensoes.js, linguística e narratologia. 4 de 8 concluídas.
+Áreas: prosa.js, dialogo.js, anotacao.js, semantica.js, dimensoes.js, linguística e narratologia. 5 de 8 concluídas.
 
 ### [x] MN-Q01 · Montar suíte de pares mínimos em português escrito
 
@@ -1465,13 +1465,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.52: vida-emocional.js — gatilho específico reativa a emoção, enfraquecendo com o tempo ficcional; mascaramento em público pelo autocontrole; emoção acima do limiar vira trauma na ficha com motivo.
 - **Evidências:** `tests/mn/fase-q.test.js › MN-Q04 Reativar luto por gatilho específico, testar decaimento no tempo ficcional e mascaramento social`
 
-### [ ] MN-Q05 · Medir ritmo, revelação, custo e interesse por janelas e gênero
+### [x] MN-Q05 · Medir ritmo, revelação, custo e interesse por janelas e gênero
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 20
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 20
 - **Depende de:** G08, Q04
 - **Aceite:** Cena tranquila altera expectativa ou relação, estagnação detectada sem forçar luta
 - **Teste previsto:** `tests/mn/fase-q.test.js › MN-Q05 Cena tranquila altera expectativa ou relação, estagnação detectada sem forçar luta`
 - **Base no legado:** P07-C
+- **Situação na v5.47:** Feito na v5.62: interesse-janelas.js (medirInteresse, PESOS_INTERESSE) — ritmo, revelação, custo, relação e expectativa por cena e por janela de capítulos, a partir dos eventos confirmados; cena tranquila com função (muda expectativa, relação ou informação) separada da tranquila vazia; janela estagnada quando nada mudou, com recomendações sem combate na ordem dos pesos do gênero e decisão registrada; no gerador real (Ilhas de Sal, 9 capítulos) nenhuma janela estagnada, custo abaixo de 2 ms. Ainda não liga à geração (medida e diagnóstico).
+- **Evidências:** `tests/mn/fase-q.test.js › MN-Q05 Cena tranquila altera expectativa ou relação, estagnação detectada sem forçar luta`
 
 ### [ ] MN-Q06 · Construir perfis de 5 mil e 10 mil com orçamento adaptativo
 

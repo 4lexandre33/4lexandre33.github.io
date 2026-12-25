@@ -285,3 +285,6 @@
 282. **Emergência = regras gerais + estado inicial** (MN-O10): nenhum roteiro por cenário; o mundo cobra só a troca que acontece.
 283. **Detalhe é opcional, estado material não** (MN-O09): o regime seletivo é exato no material e aproximado só no detalhe, medido.
 284. **Intercâmbio por get/put/listar** (MN-M09): o mesmo pacote serve a todos os adaptadores; versão futura é recusada antes de gravar.
+285. **Interesse medido sobre eventos, não sobre o texto** (MN-Q05): a janela estagnada recebe alavancas sem combate, ordenadas pelos pesos do gênero; uma cena calma que muda relação ou expectativa conta como função.
+286. **Índices incrementais com prova de equivalência** (MN-L07): cada varredura trocada por índice tem de devolver a mesma resposta (teste de equivalência e A/B de 450 capítulos com texto idêntico). Os índices de objetivos ficam como propriedades não enumeráveis, fora de cópias e checkpoints, e são refeitos se a lista for trocada ou encolher.
+287. **Diário de pares de relação nas tentativas** (MN-L07): o par é novo na tentativa se o primeiro registro dele desde o início dela é uma criação; isso substitui a cópia de todas as chaves a cada tentativa, com o mesmo critério de desfazer.

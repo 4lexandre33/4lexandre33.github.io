@@ -319,8 +319,14 @@ export function criarMundo({ U, rnd, NOMES, nomesDe, P, capInv = 999, inicial = 
     return { ...sit, amb: Lx?.amb || [], tem: (rx) => nomes.some((s) => rx.test(s)), temLugar: (rx) => rx.test(sit.lugar || ''), ausentes: Object.keys(P).filter((id) => P[id].vivo !== false && !sit.presentes.includes(id) && id !== 'inimigo') };
   }
   /** V2: a frase pode sair na situação atual? Aplica os efeitos de estado (chuva parou → seco). */
+  /* MN-L07: a mesma situação, com a lista de nomes do inventário do lugar lida só se algum requisito perguntar (o
+     inventário cresce com a obra e permite é chamado a cada frase; aqui a consulta é síncrona, sem mudança no meio) */
+  function situacaoParaRequisitos() {
+    const Lx = L0(); let nomes = null;
+    return { ...sit, amb: Lx?.amb || [], tem: (rx) => (nomes ||= Lx ? [...Lx.inv.keys()] : []).some((s) => rx.test(s)), temLugar: (rx) => rx.test(sit.lugar || ''), get ausentes() { return Object.keys(P).filter((id) => P[id].vivo !== false && !sit.presentes.includes(id) && id !== 'inimigo'); } };
+  }
   function permite(texto) {
-    const s = situacao();
+    const s = situacaoParaRequisitos();
     if (U?.epoca && ANACRONISMOS[U.epoca]?.test(texto)) { contagem.requisitosBarrados++; contagem.barradosPor['anacronismo'] = (contagem.barradosPor['anacronismo'] || 0) + 1; return false; }
     for (const r of REQUISITOS) if (r.rx.test(texto) && !r.ok(s)) { contagem.requisitosBarrados++; contagem.barradosPor[r.por] = (contagem.barradosPor[r.por] || 0) + 1; return false; }
     return true;

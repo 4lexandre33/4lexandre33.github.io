@@ -43,3 +43,30 @@ describe('MN-L03', () => {
     expect(Object.keys(ref)).toEqual(Object.keys(r)); expect(ref.obra).toMatchObject({ capitulos: 5, palavras: 5000 });
   }, 120000);
 });
+
+describe('MN-L07 (parcial)', () => {
+  it('MN-L07 parcial: índices incrementais de objetivos dão a mesma resposta da varredura, inclusive reabertura', () => {
+    const O = new M.Objetivos(); const ref = (o) => ({ ab: o.lista.filter((g) => !['concluido', 'frustrado', 'abandonado', 'impossivel', 'cumpridoPorOutro', 'substituido', 'alterado', 'expirado'].includes(g.estado)).map((g) => g.id),
+      ce: ['ativo', 'andamento', 'concluido', 'suspenso'].map((e) => o.lista.filter((g) => g.estado === e).length) });
+    const gs = []; for (let i = 0; i < 40; i++) gs.push(O.criar({ dono: 'G', escala: 'curto', descricao: 'fazer ' + i, chave: 'k' + (i % 7) }, 1));
+    for (let passo = 0; passo < 300; passo++) { const g = gs[(passo * 13) % gs.length]; const para = ['andamento', 'concluido', 'suspenso', 'ativo', 'frustrado'][passo % 5]; O.transicao(g, para, 2 + passo, 'teste'); /* inclui sair de estado final */
+      if (passo % 37 === 0) gs.push(O.criar({ dono: 'L', escala: 'medio', descricao: 'novo ' + passo, chave: 'k' + (passo % 5) }, passo));
+      expect(O.abertos().map((x) => x.id)).toEqual(ref(O).ab); expect(['ativo', 'andamento', 'concluido', 'suspenso'].map((e) => O.contarEstados([e]))).toEqual(ref(O).ce);
+      expect(O.naLista(g.id)).toBe(O.lista.find((x) => x.id === g.id)); }
+    expect(O.naLista('o9999')).toBeUndefined(); expect(O.contarEstados(['concluido', 'concluido'])).toBe(O.lista.filter((g) => g.estado === 'concluido').length);
+    expect(JSON.stringify(Object.keys(O))).not.toMatch(/\$ab|\$ce|\$ix/); /* índices não enumeráveis: fora de cópias e checkpoints */
+  });
+  it('MN-L07 parcial: paralelos só com os arcos que mudaram dão os mesmos pares novos da varredura completa', () => {
+    const arco = (id, tipo, dono, fases, estado = 'andamento') => ({ id, tipo, dono, titulo: 'arco ' + id, estado, historico: fases.map((f, i) => ({ campo: 'fase', para: f, cap: i + 1 })) });
+    const F = ['apresentacao', 'desenvolvimento', 'escalada', 'crise', 'climax'];
+    const a = M.criarParalelos({ narrar: true }); const b = M.criarParalelos({ narrar: true });
+    let arcos = []; const todosNovosA = []; const todosNovosB = [];
+    for (let cap = 1; cap <= 25; cap++) { arcos = arcos.map((x, i) => (i + cap) % 3 === 0 && x.historico.length < 5 ? { ...x, historico: [...x.historico, { campo: 'fase', para: F[x.historico.length], cap }] } : (i + cap) % 7 === 0 && x.estado === 'andamento' && x.historico.length >= 3 ? { ...x, estado: cap % 2 ? 'concluido' : 'frustrado' } : x);
+      arcos.push(arco('a' + cap, ['busca', 'vinculo'][cap % 2], ['G', 'L'][cap % 3 ? 0 : 1], F.slice(0, 1 + (cap % 3))));
+      todosNovosA.push(...a.observar(cap, arcos)); /* a: incremental */
+      const ref = M.detectarParalelos(arcos); todosNovosB.push(...ref.map((p) => p.a + p.b + p.tipo)); }
+    const novos = todosNovosA.map((p) => p.a + p.b + p.tipo); expect(novos.length).toBeGreaterThan(0);
+    expect(new Set(novos)).toEqual(new Set(todosNovosB)); /* todo par já visto pela varredura aparece uma vez no incremental */
+    expect(M.detectarParalelos(arcos, { cache: new Map() })).toEqual(M.detectarParalelos(arcos));
+  });
+});

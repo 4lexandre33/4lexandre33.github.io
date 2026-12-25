@@ -2,6 +2,13 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 163 · 2026-12-25 · v5.62.0 · programa MN: 113/149 e 14/28 requisitos (interesse por janelas, custo por capítulo)
+
+Feita e marcada com evidência: Q05. Em andamento, sem marcar: L07.
+- Interesse por janelas (interesse-janelas.js): ritmo, revelação, custo, relação e expectativa por cena e por janela, com pesos por gênero; cena tranquila com função separada da vazia; estagnação detectada com recomendações que nunca são luta. Medida sobre os eventos confirmados do gerador real; ainda não altera a geração.
+- Custo por capítulo (L07): em 2.000 capítulos, a janela 1.000–2.000 custava ~4,7 vezes a 1–100. Seis varreduras do histórico que rodavam a cada frase ou tentativa viraram índices incrementais (contexto retórico, paralelos, objetivos abertos, contagem por estado, busca por id, chaves de relação). Mesmo texto: 450 capítulos idênticos à v5.61, hashes de controle e projeção iguais. A razão caiu para 1,20–1,27 conforme a execução; o aceite pede 1,2, então L07 continua aberta. O tempo de CPU por capítulo fica estável; o que resta é coleta de lixo com o heap crescendo (~70 → ~390 MB, ou ~270 MB com histórico e frio em disco) e consultas por capítulo à memória e aos arcos.
+- Testes: MN-Q05 (sintético + gerador real) e dois testes de equivalência dos índices (fase-l, "MN-L07 parcial").
+
 ## Incremento 162 · 2026-12-25 · v5.61.0 · programa MN: 112/149 e 14/28 requisitos (direção, emergência, escala de personagens, intercâmbio)
 
 Feitas e marcadas com evidência: G08, O10, P07, O09, M09. Requisitos fechados: REQ-MN-M (escala) e REQ-MN-O (agentes).

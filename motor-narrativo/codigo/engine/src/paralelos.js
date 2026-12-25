@@ -32,11 +32,19 @@ export function semelhancaForma(x, y) {
  * @param {object[]} arcos arcos exportados (id, tipo, dono, titulo, estado, historico)
  * @param {{ tema?: RegExp, minimo?: number }} o `tema`: chaves do tema principal (os dois arcos tocam o tema → razão a mais)
  */
-export function detectarParalelos(arcos, { tema = null, minimo = 0.6 } = {}) {
-  const F = arcos.map((a) => ({ a, f: formaDoArco(a), tema: !!(tema && tema.test(a.titulo || '')) })).filter((x) => x.f.passos.length >= 3);
+export function detectarParalelos(arcos, { tema = null, minimo = 0.6, cache = null, apenas = null, formas = null } = {}) {
+  const F = arcos.map((a) => ({ a, f: formas?.get(a) ?? formaDoArco(a), tema: !!(tema && tema.test(a.titulo || '')) })).filter((x) => x.f.passos.length >= 3);
   const out = [];
-  for (let i = 0; i < F.length; i++) for (let j = i + 1; j < F.length; j++) {
-    const [p, q] = [F[i], F[j]]; const s = semelhancaForma(p.f.passos, q.f.passos); const mesmoTipo = p.a.tipo === q.a.tipo; const mesmoTema = p.tema && q.tema;
+  /* MN-L07: só pares que podem virar paralelo (mesmo tipo ou os dois no tema) são comparados — os outros nunca geravam
+     saída —, e a semelhança de duas formas (função pura das duas cadeias) fica num cache opcional da obra */
+  const porTipo = new Map(); const doTema = []; F.forEach((x, i) => { (porTipo.get(x.a.tipo) || porTipo.set(x.a.tipo, []).get(x.a.tipo)).push(i); if (x.tema) doTema.push(i); });
+  const sem = (x, y) => { if (!cache) return semelhancaForma(x, y); const k = x + '|' + y; let v = cache.get(k); if (v === undefined) { v = semelhancaForma(x, y); if (cache.size > 50000) cache.clear(); cache.set(k, v); } return v; };
+  /* `apenas` (conjunto de ids): só os pares em que ao menos um dos arcos está nele — os pares entre arcos que não mudaram
+     dão o mesmo resultado de antes */
+  const quer = (i, j) => !apenas || apenas.has(F[i].a.id) || apenas.has(F[j].a.id);
+  for (let i = 0; i < F.length; i++) { const js = new Set(); for (const j of porTipo.get(F[i].a.tipo)) if (j > i && quer(i, j)) js.add(j); if (F[i].tema) for (const j of doTema) if (j > i && quer(i, j)) js.add(j);
+   for (const j of js) {
+    const [p, q] = [F[i], F[j]]; const s = sem(p.f.passos, q.f.passos); const mesmoTipo = p.a.tipo === q.a.tipo; const mesmoTema = p.tema && q.tema;
     const razoes = []; if (mesmoTipo) razoes.push('mesmo tipo: ' + p.a.tipo); if (mesmoTema) razoes.push('mesmo tema'); razoes.push(`forma ${p.f.passos}${p.f.desfecho} × ${q.f.passos}${q.f.desfecho} (${s})`);
     let tipo = null;
     const opostos = p.f.desfecho !== '?' && q.f.desfecho !== '?' && p.f.desfecho !== q.f.desfecho;
@@ -45,7 +53,7 @@ export function detectarParalelos(arcos, { tema = null, minimo = 0.6 } = {}) {
     if (!tipo) continue;
     const forca = +(s + (mesmoTipo ? 0.2 : 0) + (mesmoTema ? 0.3 : 0) + (p.f.desfecho === q.f.desfecho && p.f.desfecho !== '?' ? 0.1 : 0)).toFixed(3);
     out.push({ a: p.a.id, b: q.a.id, tipo, semelhanca: s, forca, razoes });
-  }
+  } }
   return out.sort((x, y) => y.forca - x.forca || x.a.localeCompare(y.a) || x.b.localeCompare(y.b));
 }
 
@@ -64,23 +72,30 @@ const mai = (t) => t.charAt(0).toUpperCase() + t.slice(1);
  * uma reflexão (no máximo uma a cada quatro capítulos; cada arco entra em uma só).
  */
 export function criarParalelos({ tema = null, protagonista = 'G', nomeDe = (x) => x, narrar = true } = {}) {
-  const vistos = new Set(); const decididos = new Set(); const pares = []; const fila = []; const contados = []; const usados = new Set();
+  const cacheSem = new Map(); const assinaturas = new Map(); const vistos = new Set(); const decididos = new Set(); const pares = []; const fila = []; const contados = []; const usados = new Set();
   let total = 0; const porTipoAcum = {}; // total: pares já descartados da janela; contagem acumulada por tipo
   /** No fim do capítulo: pares novos entre os arcos; os que envolvem um arco que acabou de fechar (e o protagonista) vão para a fila. */
   function observar(cap, arcos) {
-    const novos = []; const atuais = detectarParalelos(arcos, { tema });
+    /* MN-L07: só os arcos novos ou que mudaram (forma, tipo, dono, título) têm pares reavaliados. Um par novo sempre
+       envolve um arco que mudou, e o arco que acaba de ser decidido também mudou — o resultado é o mesmo da varredura
+       completa, sem o custo quadrático que crescia com a obra. */
+    const formas = new Map(arcos.map((a) => [a, formaDoArco(a)])); const mudaram = new Set(); const agora = new Map();
+    for (const a of arcos) { const f = formas.get(a); const sg = `${a.tipo}|${a.dono}|${a.titulo}|${f.passos}|${f.desfecho}`; agora.set(a.id, sg); if (assinaturas.get(a.id) !== sg) mudaram.add(a.id); }
+    let sumiu = false; for (const k of assinaturas.keys()) if (!agora.has(k)) { sumiu = true; break; } assinaturas.clear(); for (const [k, v] of agora) assinaturas.set(k, v);
+    const novos = []; const atuais = mudaram.size ? detectarParalelos(arcos, { tema, cache: cacheSem, apenas: mudaram, formas }) : [];
     for (const p of atuais) { const k = p.a + '|' + p.b + '|' + p.tipo; if (vistos.has(k)) continue; vistos.add(k); const r = { ...p, cap }; pares.push(r); novos.push(r); porTipoAcum[p.tipo] = (porTipoAcum[p.tipo] || 0) + 1; }
     const porId = new Map(arcos.map((a) => [a.id, a])); const S = nomeDe(protagonista); const doP = (a) => a.dono === protagonista || a.dono === S;
     // o arco que acabou de ter desfecho procura, entre os pares de agora, o mais forte com outro arco já decidido
     for (const X of arcos) {
-      const fx = formaDoArco(X); if (decididos.has(X.id) || fx.desfecho === '?' || fx.passos.length < 3) continue; decididos.add(X.id); // espera a forma do arco ter três passos
-      const par = atuais.find((p) => (p.a === X.id || p.b === X.id) && [porId.get(p.a), porId.get(p.b)].every((y) => y && formaDoArco(y).desfecho !== '?') && (doP(porId.get(p.a)) || doP(porId.get(p.b))));
+      const fx = formas.get(X); if (decididos.has(X.id) || fx.desfecho === '?' || fx.passos.length < 3) continue; decididos.add(X.id); // espera a forma do arco ter três passos
+      const par = atuais.find((p) => (p.a === X.id || p.b === X.id) && [porId.get(p.a), porId.get(p.b)].every((y) => y && formas.get(y).desfecho !== '?') && (doP(porId.get(p.a)) || doP(porId.get(p.b))));
       if (par && !usados.has(par.a) && !usados.has(par.b)) { const Y = porId.get(par.a === X.id ? par.b : par.a); const ult = (a) => Math.max(0, ...(a.historico || []).map((h) => h.cap)); const [A, B] = ult(Y) > ult(X) ? [X, Y] : [Y, X]; const leve = (a) => ({ id: a.id, dono: a.dono, titulo: a.titulo, f: formaDoArco(a) }); if (narrar) { fila.push({ par: { tipo: par.tipo, forca: par.forca }, A: leve(A), B: leve(B) }); if (fila.length > 5) fila.splice(0, fila.length - 5); } } // B: o que acabou por último
     }
     // memória limitada (BUG-031): os 60 pares mais recentes; vistos e decididos só dos arcos que o registro ainda tem
     if (pares.length > 60) { total += pares.length - 60; pares.splice(0, pares.length - 60); }
-    for (const k of [...vistos]) { const [a, b] = k.split('|'); if (!porId.has(a) || !porId.has(b)) vistos.delete(k); }
-    for (const k of [...decididos]) if (!porId.has(k)) decididos.delete(k);
+    if (sumiu) { /* só há o que limpar quando algum arco saiu do registro */
+      for (const k of [...vistos]) { const [a, b] = k.split('|'); if (!porId.has(a) || !porId.has(b)) vistos.delete(k); }
+      for (const k of [...decididos]) if (!porId.has(k)) decididos.delete(k); }
     return novos;
   }
   /** Reflexão do protagonista sobre o par mais forte da fila (ou nada, se a última foi há menos de quatro capítulos). */

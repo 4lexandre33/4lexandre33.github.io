@@ -66,3 +66,4 @@ export { criarDirecao } from './direcao-retroalimentada.js'; // MN-G08
 export { simularEmergencia } from './emergencia.js'; // MN-O10
 export { exportarLoteEditorial, importarLoteEditorial } from './lote-editorial.js'; // MN-P07
 export { FORMATO_PACOTE_OBRA, exportarPacoteDeObra, importarPacoteDeObra } from './intercambio-obra.js'; // MN-M09
+export { medirInteresse, PESOS_INTERESSE } from './interesse-janelas.js'; // MN-Q05

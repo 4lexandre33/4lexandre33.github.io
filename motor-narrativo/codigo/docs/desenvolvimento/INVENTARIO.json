@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-25T07:30:59.002Z",
+ "gerado": "2026-12-25T10:24:02.665Z",
  "totais": {
-  "modulos": 256,
-  "linhas": 32269,
-  "kb": 3034,
+  "modulos": 257,
+  "linhas": 32382,
+  "kb": 3049,
   "obraKB": 7.8,
   "naGeracao": 103,
   "foraDaGeracao": [
@@ -91,6 +91,7 @@
    "informacao-leitor.js",
    "intencoes.js",
    "intercambio-obra.js",
+   "interesse-janelas.js",
    "ipocl.js",
    "kb-conceitos.js",
    "leitorseres.js",
@@ -2169,8 +2170,8 @@
    "exposto": true
   },
   "index-mn.js": {
-   "linhas": 69,
-   "kb": 6.2,
+   "linhas": 70,
+   "kb": 6.3,
    "exportacoes": 0,
    "imports": [
     "contratos-mn.js",
@@ -2239,7 +2240,8 @@
     "direcao-retroalimentada.js",
     "emergencia.js",
     "lote-editorial.js",
-    "intercambio-obra.js"
+    "intercambio-obra.js",
+    "interesse-janelas.js"
    ],
    "importadoPor": [
     "index.js"
@@ -2519,6 +2521,19 @@
     "index-mn.js"
    ],
    "responsabilidade": "Motor narrativo — MN-M09: pacote de obra para intercâmbio entre os armazenamentos suportados (memória, arquivos,",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "interesse-janelas.js": {
+   "linhas": 51,
+   "kb": 5.5,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-Q05: mede ritmo, revelação, custo e interesse por janelas de capítulos, com pesos por gênero,",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -2928,8 +2943,8 @@
    "exposto": true
   },
   "mundo.js": {
-   "linhas": 582,
-   "kb": 52.7,
+   "linhas": 588,
+   "kb": 53.3,
    "exportacoes": 14,
    "imports": [
     "seres.js",
@@ -3044,8 +3059,8 @@
    "exposto": true
   },
   "objetivos.js": {
-   "linhas": 234,
-   "kb": 19.4,
+   "linhas": 254,
+   "kb": 22.8,
    "exportacoes": 12,
    "imports": [],
    "importadoPor": [
@@ -3173,8 +3188,8 @@
    "exposto": true
   },
   "obra-capitulo-02.js": {
-   "linhas": 317,
-   "kb": 47.7,
+   "linhas": 329,
+   "kb": 49.4,
    "exportacoes": 3,
    "imports": [
     "obra-base.js"
@@ -3188,8 +3203,8 @@
    "exposto": true
   },
   "obra-capitulo-03.js": {
-   "linhas": 331,
-   "kb": 52.5,
+   "linhas": 339,
+   "kb": 53.8,
    "exportacoes": 3,
    "imports": [
     "obra-base.js"
@@ -3322,7 +3337,7 @@
   },
   "obra-preparo-01.js": {
    "linhas": 305,
-   "kb": 45.9,
+   "kb": 46.3,
    "exportacoes": 4,
    "imports": [
     "obra-base.js"
@@ -3646,8 +3661,8 @@
    "exposto": true
   },
   "paralelos.js": {
-   "linhas": 109,
-   "kb": 9.6,
+   "linhas": 124,
+   "kb": 11.6,
    "exportacoes": 5,
    "imports": [
     "serializacao.js"

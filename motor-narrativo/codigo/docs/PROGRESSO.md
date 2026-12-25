@@ -4,6 +4,12 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-25 · v5.62.0 · Programa MN, 113 de 149: medir o interesse, não ficar lento
+
+O motor agora mede, a cada três capítulos, se a história está andando: alguém descobriu algo, uma relação mudou, um plano falhou, algo custou caro. Uma cena tranquila conta se muda alguma dessas coisas. Quando nada muda, ele aponta o problema e sugere o que fazer (revelar um segredo, testar uma relação, apertar um prazo), nunca "coloque uma luta". A sugestão muda com o gênero: num romance, a relação vem primeiro; num mistério, a revelação.
+
+A segunda parte é velocidade. Uma obra de 2.000 capítulos ficava quase cinco vezes mais lenta no fim do que no começo, porque várias partes do motor releem o histórico inteiro a cada frase. Seis dessas releituras viraram índices que só olham o que mudou, e o texto saiu igualzinho. Agora o fim fica cerca de 1,2 vez mais lento que o começo. A meta é no máximo 1,2, e em algumas medições passa um pouco, então a tarefa continua aberta.
+
 ## 2026-12-25 · v5.61.0 · Programa MN, 112 de 149: muita gente, sem roteiro
 
 Quando a história empaca abaixo da tensão planejada, o motor escolhe uma virada que já tinha sido preparada — e se não houver nenhuma, faz uma pausa em vez de jogar um tsunami do nada. Sem roteiro nenhum, só com interesses, dinheiro e o que cada um sabe, duas personagens disputando um mapa chegam a finais diferentes conforme o cenário, e o motor explica por quê. Ele acompanhou 20 mil personagens por 60 capítulos cuidando de perto só de quem importava, sem errar idade, lugar ou dívida de ninguém, gastando uma fração do esforço. E uma obra pode sair do computador para o navegador e voltar, num arquivo só, sem perder nada.
