@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-25 · v5.55.0 · Programa MN, 74 de 149: tudo pelo mesmo caminho
+
+O site, o modo em segundo plano, o modo com modelo de linguagem e a linha de comando agora montam as opções do mesmo jeito, e mostram quando ignoram ou ajustam alguma coisa. Isso corrigiu um defeito antigo: com o modelo de linguagem ligado, o site esquecia o universo carregado, os limites e a fidelidade ao cânone. Uma obra pronta pode ser "fechada" num volume e depois continuada além do fim planejado sem mexer em nada do que já foi escrito. Se o herói salva alguém que morreria na obra original, o funeral e a vingança daquela pessoa deixam de ser esperados. Poderes trazidos de outro mundo só funcionam se houver uma regra dizendo como, e quanto custam. E os arquivos de universo no formato novo agora geram história direto, com uma checagem em etapas antes de qualquer geração.
+
 ## 2026-12-24 · v5.54.0 · Programa MN, 66 de 149: provas que fecham requisitos
 
 Agora dá para fazer cópia de segurança de uma obra inteira num arquivo só e restaurar em outra pasta: a história continua exatamente igual, como se nada tivesse acontecido. Uma promessa feita no capítulo 3 continua valendo no capítulo 100.000, mesmo depois de fechar e abrir de novo, e quando é cumprida não é cumprida duas vezes. Quem reencarnou lembra da obra original, mas quando a história deste mundo muda ele começa a errar as previsões e passa a confiar menos nelas. Se a memória do computador apertar, o motor faz menos coisas opcionais ou espera, mas nunca esquece um fato importante. E ganhou um conferidor feito à parte do motor, que pega troca de nome, de ordem, segredo revelado, preço errado, objeto dado por quem não tinha, morto agindo e frase negada pela metade.

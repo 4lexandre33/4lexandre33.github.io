@@ -23,3 +23,19 @@ export function avaliarContratos(N, marcos) {
   }
   return out;
 }
+
+/**
+ * MN-C07 · propaga a divergência: um marco que não aconteceu (ou ficou impossível) invalida, em cascata, os marcos que
+ * dependem dele (funeral e vingança dependem da morte), cada um com o motivo e a cadeia. Marcos invalidados deixam de
+ * ser cobrados pelo planejador (`ativos`). Se houver conhecimento do transmigrado (criarConhecimentoDaObra), as
+ * previsões são conferidas no mesmo passo. A memória da obra original não é tocada.
+ */
+export function propagarDivergencia(N, marcos, { conhecimento = null } = {}) {
+  const r = new Map(avaliarContratos(N, marcos).map((x) => [x.id, x])); const invalidos = new Map();
+  const divergentes = [...r.values()].filter((x) => ['nao-aconteceu', 'impossivel', 'tipo-sem-resultado'].includes(x.estado)).map((x) => x.id);
+  const fila = [...divergentes.map((d) => ({ id: d, cadeia: [d] }))];
+  while (fila.length) { const { id, cadeia } = fila.shift(); for (const m of marcos) if ((m.dependencias || []).includes(id) && !invalidos.has(m.id) && !divergentes.includes(m.id)) { const c = [...cadeia, m.id]; invalidos.set(m.id, { id: m.id, estado: 'invalidado', motivo: `depende de ${id}, que ${divergentes.includes(id) ? 'divergiu' : 'foi invalidado'}`, cadeia: c }); fila.push({ id: m.id, cadeia: c }); } }
+  const previsoes = conhecimento ? conhecimento.conferir() : [];
+  const estados = marcos.map((m) => invalidos.get(m.id) ?? r.get(m.id));
+  return { estados, divergentes, invalidados: [...invalidos.values()], ativos: estados.filter((x) => !['invalidado', 'nao-aconteceu', 'impossivel', 'tipo-sem-resultado'].includes(x.estado)).map((x) => x.id), previsoes };
+}

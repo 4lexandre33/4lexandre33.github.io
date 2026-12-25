@@ -132,3 +132,71 @@ describe('MN-C04', () => {
     expect(M.criarRegistroDeAlmas({ estadoSalvo: forjado }).conferirConservacao()).toEqual(expect.arrayContaining(['item duplicado: celular', 'alma em dois corpos: alma-joao']));
   });
 });
+
+describe('MN-C07', () => {
+  it('MN-C07 Salvar vítima invalida funeral, vingança e previsão sem apagar memória da obra original', () => {
+    const N = M.criarNucleo({ personagens: { J: { nome: 'João' }, R: { nome: 'Rui' }, A: { nome: 'Ana' }, V: { nome: 'Vítor' } } });
+    N.registrarAcao('enterrar', { pre: [], efe: [] }); N.registrarAcao('vingar', { pre: [], efe: [] }); N.registrarAcao('casar', { pre: [], efe: [] }); N.registrarAcao('salvar', { pre: [{ tipo: 'vivo', sujeito: '$paciente' }], efe: [{ tipo: 'estado', sujeito: '$paciente', objeto: 'salvo', valor: true }] });
+    const marcos = [{ id: 'morte-rui', tipo: 'morrer', participantes: ['R'], janela: { cap: 2, ate: 3 } },
+      { id: 'funeral', tipo: 'enterrar', participantes: ['A', 'R'], janela: { cap: 4, ate: 5 }, dependencias: ['morte-rui'] },
+      { id: 'vinganca', tipo: 'vingar', participantes: ['A', 'V'], janela: { cap: 10, ate: 20 }, dependencias: ['funeral'] },
+      { id: 'casamento-ana', tipo: 'casar', participantes: ['A'], janela: { cap: 30, ate: 40 } }];
+    const lemb = [{ obra: 'Mares', cap: 2, texto: 'Rui morre na emboscada' }, { obra: 'Mares', cap: 12, texto: 'Ana se vinga de Vítor' }];
+    const K = M.criarConhecimentoDaObra(N, 'J', { lembrancas: lemb, marcos });
+    // o transmigrado salva Rui; passa a janela da morte
+    N.definirInstante({ cap: 2, cena: 0 }); N.emitir('salvar', { agente: 'J', paciente: 'R' }); N.definirInstante({ cap: 4, cena: 0 });
+    const p = M.propagarDivergencia(N, marcos, { conhecimento: K });
+    expect(p.divergentes).toEqual(['morte-rui']); expect(p.invalidados.map((x) => [x.id, x.cadeia])).toEqual([['funeral', ['morte-rui', 'funeral']], ['vinganca', ['morte-rui', 'funeral', 'vinganca']]]);
+    expect(p.invalidados[1].motivo).toBe('depende de funeral, que foi invalidado'); expect(p.ativos).toEqual(['casamento-ana']); // o que não depende da morte continua cobrado
+    // previsões do transmigrado: a da morte é refutada; funeral e vingança perdem confiança como dependentes
+    expect(K.previsao('morte-rui').estado).toBe('refutada'); expect(K.previsao('funeral').confianca).toBeLessThan(K.previsao('casamento-ana').confianca);
+    // a memória da obra original continua igual
+    expect(K.lembranca()).toEqual(lemb);
+    // sem divergência nada é invalidado
+    const N2 = M.criarNucleo({ personagens: { R: { nome: 'Rui' }, A: { nome: 'Ana' }, V: { nome: 'Vítor' } } }); N2.definirInstante({ cap: 2, cena: 0 }); N2.emitir('morrer', { paciente: 'R' }); N2.definirInstante({ cap: 3, cena: 0 });
+    const p2 = M.propagarDivergencia(N2, marcos); expect(p2.divergentes).toEqual([]); expect(p2.invalidados).toEqual([]); expect(p2.estados[0].estado).toBe('confirmado');
+  });
+});
+
+describe('MN-C05', () => {
+  it('MN-C05 Poder sem correspondência fica indisponível até haver regra autorizada', () => {
+    const N = M.criarNucleo({ personagens: { G: { nome: 'Gojo' } } }); const g = N.pers('G'); N.emitir('mudar_estado', { objeto: g, atributo: 'brilho', valor: 5 });
+    const C = M.criarConversaoEntreUniversos({ regras: [{ id: 'r1', de: 'jujutsu', para: 'mares', poder: 'energia amaldiçoada', vira: 'brilho concentrado', recurso: 'brilho', custo: 3, autorizadaPor: 'autor' },
+      { id: 'r2', de: 'jujutsu', para: 'mares', poder: 'domínio', proibido: true, motivo: 'domínios não existem neste mundo', autorizadaPor: 'autor' }] });
+    const viajante = { poderes: ['energia amaldiçoada', 'domínio', 'seis olhos'] };
+    expect(C.converter(viajante, 'jujutsu', 'mares').map((x) => [x.poder, x.estado])).toEqual([['energia amaldiçoada', 'disponivel'], ['domínio', 'proibido'], ['seis olhos', 'indisponivel']]);
+    expect(C.converter(viajante, 'jujutsu', 'mares')[2].motivo).toMatch(/sem regra autorizada de jujutsu para mares/);
+    // usar: indisponível e proibido não chegam ao núcleo; o convertido paga o custo e o núcleo recusa sem recurso
+    expect(C.usar(N, 'G', 'seis olhos', 'jujutsu', 'mares')).toMatchObject({ ok: false, estado: 'indisponivel' }); expect(C.usar(N, 'G', 'domínio', 'jujutsu', 'mares')).toMatchObject({ ok: false, estado: 'proibido' });
+    const u = C.usar(N, 'G', 'energia amaldiçoada', 'jujutsu', 'mares'); expect(u).toMatchObject({ ok: true, vira: 'brilho concentrado', custo: 3 }); expect(N.estadoDe?.(g)?.brilho ?? N.estado.estado?.[g]?.brilho).toBe(2);
+    expect(C.usar(N, 'G', 'energia amaldiçoada', 'jujutsu', 'mares').ok).toBe(false); // só 2 de brilho: o núcleo recusa
+    // com regra autorizada, o poder antes indisponível passa a valer; regra sem autor é recusada; outro par de universos não herda a regra
+    expect(() => C.autorizar({ id: 'r3', de: 'jujutsu', para: 'mares', poder: 'seis olhos', vira: 'visão de vidro', recurso: 'brilho', custo: 1 })).toThrow(/sem autorização/);
+    C.autorizar({ id: 'r3', de: 'jujutsu', para: 'mares', poder: 'seis olhos', vira: 'visão de vidro', recurso: 'brilho', custo: 1, autorizadaPor: 'autor' });
+    expect(C.converter(viajante, 'jujutsu', 'mares')[2]).toMatchObject({ estado: 'disponivel', vira: 'visão de vidro' }); expect(C.usar(N, 'G', 'seis olhos', 'jujutsu', 'mares').ok).toBe(true);
+    expect(C.converter(viajante, 'jujutsu', 'ilhas').every((x) => x.estado === 'indisponivel')).toBe(true);
+  });
+});
+
+describe('MN-C08', () => {
+  it('MN-C08 Claude exporta dados sem código executável e erros aparecem antes da geração', async () => {
+    const { readFileSync } = await import('node:fs'); const { pacoteMaresDeVidro } = await import('../../tools/mn/fixtures.mjs');
+    const v1 = pacoteMaresDeVidro(M); const texto = JSON.stringify(v1);
+    // pacote do formato 1 (como uma IA externa exportaria): passa por todas as etapas, inclusive a pré-simulação de um capítulo
+    const r = M.assistenteDeImportacao(texto, { escreverObra: M.escreverObra }); expect(r.erros).toEqual([]); expect(r.etapas).toEqual(['ler', 'sem-codigo', 'validar', 'diferencas', 'pre-simulacao']); expect(r.previa.palavras).toBeGreaterThan(100); expect(r.convertido).not.toBeNull();
+    // diferenças em relação ao pacote atual: personagem novo entra, nome muda
+    const novo = structuredClone(v1); novo.personagens.push({ id: 'Z', nome: 'Zé', genero: 'm', papel: 'aliado', tracos: ['quieto'], metas: ['pescar'], voz: 'calmo' }); novo.personagens[0].nome = 'Larissa';
+    const d = M.assistenteDeImportacao(JSON.stringify(novo), { pacoteAtual: r.pacote, preSimular: false }); expect(d.diferencas).toEqual(expect.arrayContaining([{ tipo: 'entra', caminho: '$.personagens[id=Z]' }, { tipo: 'muda', caminho: '$.personagens[id=L].nome', de: 'Lara', para: 'Larissa' }]));
+    // erros aparecem antes da geração, cada um na sua etapa
+    expect(M.assistenteDeImportacao('{"manifesto": ', {})).toMatchObject({ ok: false, paradoEm: 'ler' });
+    const cod = structuredClone(v1); cod.personagens[0].metas = ['(x) => fetch("http://mal")']; expect(M.assistenteDeImportacao(JSON.stringify(cod))).toMatchObject({ ok: false, paradoEm: 'sem-codigo', erros: [{ caminho: '$.personagens[0].metas[0]' }] });
+    const ref = M.converterPacoteV1(structuredClone(v1)).pacote; ref.fontes = [{ id: 'f', obra: 'x' }]; ref.marcos = [{ id: 'm', tipo: 't', participantes: ['ninguem'], resultadoEsperado: 'x', janela: { cap: 1, ate: 2 }, precondicoes: [], politica: 'alteravel' }];
+    expect(M.assistenteDeImportacao(JSON.stringify(ref))).toMatchObject({ ok: false, paradoEm: 'validar' });
+    let gerou = 0; const quebra = () => { gerou++; throw new Error('pacote sem lugar inicial'); }; expect(M.assistenteDeImportacao(texto, { escreverObra: quebra })).toMatchObject({ ok: false, paradoEm: 'pre-simulacao' }); expect(gerou).toBe(1);
+    // o exemplo válido publicado em docs/modelos-json também passa
+    expect(M.assistenteDeImportacao(readFileSync(new URL('../../docs/modelos-json/exemplos/universo.valido.json', import.meta.url), 'utf8'), { escreverObra: M.escreverObra }).ok).toBe(true);
+    // o carregador do motor lê o formato 2 direto: os dois pilotos convertidos 1 → 2 geram exatamente o mesmo texto
+    for (const u of ['jujutsu', 'ilhas-de-sal']) { const v1u = pacoteDe(u); const a = M.escreverObra({ pacote: v1u, capitulos: 2, palavras: 500, semente: 'rt' }); const b = M.escreverObra({ pacote: M.converterPacoteV1(structuredClone(v1u)).pacote, capitulos: 2, palavras: 500, semente: 'rt' });
+      expect(b.capitulos.map((c) => c.texto), u).toEqual(a.capitulos.map((c) => c.texto)); }
+  });
+});

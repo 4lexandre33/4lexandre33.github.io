@@ -257,3 +257,7 @@
 254. **Obrigação é consulta exata ao diário** (MN-N05): promessa, cumprimento e adiamento são eventos; pagar tem ID derivado da promessa, então não dispara duas vezes.
 255. **Memória apertada degrada o opcional e pausa** (MN-L04): o obrigatório nunca é reduzido; a recuperação é um nível por verificação.
 256. **Backup restaura só em armazenamento vazio** (MN-B08): conferido por impressões antes de gravar; nunca por cima de obra existente.
+257. **Um só caminho de opções** (MN-L02/B10): negociarOpcoes decide backend e ajustes por ambiente e devolve o que ignorou e por quê; nada some em silêncio.
+258. **Horizonte só cresce a partir de volume concluído** (MN-B09): checkpoint no fim da obra, ampliação declarada (estenderHorizonte) e volume selado recusa regravação.
+259. **Formato 2 é lido pelo carregador** (MN-C08): paraFormatoDoMotor faz o caminho inverso do conversor; a prova é texto idêntico nos dois pilotos.
+260. **Retcon é ramo, nunca reescrita** (MN-D09): o ramo novo diverge logo antes do evento mudado.

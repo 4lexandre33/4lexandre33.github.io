@@ -4,12 +4,12 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 66 / 149 concluídas (141 do prompt, 8 acrescentadas) |
-| Requisitos | 7 / 28 satisfeitos |
+| Tarefas | 74 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Requisitos | 10 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-B09, MN-C05, MN-C07, MN-F04, MN-F05, MN-H06, MN-I01, MN-L02, MN-M06, MN-M07, MN-N04, MN-O03, MN-O05, MN-P02, MN-P04, MN-Q01, MN-Q03, MN-R01, MN-D10, MN-L07 |
+| Prontas agora | MN-F04, MN-F05, MN-H06, MN-I01, MN-L06, MN-M06, MN-M07, MN-N04, MN-O03, MN-O05, MN-P02, MN-P04, MN-Q01, MN-Q03, MN-R01, MN-D10, MN-L07 |
 | Caminho crítico (17) | MN-F05 → MN-G05 → MN-G06 → MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
@@ -54,8 +54,8 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 |---|---|---|---|
 | REQ-SEC-155 | PROGRAMA MN: MOTOR PROCEDURAL LOCAL | S03 | não |
 | REQ-MN-A | Linha de base e integração (P0) | A01, A02, A03, A04, A05, A06, A00 | sim |
-| REQ-MN-B | Persistência recuperável (P0) | B01, B02, B03, B04, B05, B06, B07, B08, B09, B10 | não |
-| REQ-MN-C | Universo e premissa externos (P0) | C01, C02, C03, C04, C05, C06, C07, C08 | não |
+| REQ-MN-B | Persistência recuperável (P0) | B01, B02, B03, B04, B05, B06, B07, B08, B09, B10 | sim |
+| REQ-MN-C | Universo e premissa externos (P0) | C01, C02, C03, C04, C05, C06, C07, C08 | sim |
 | REQ-MN-D | Estado e causalidade (P0) | D01, D02, D03, D04, D05, D06, D07, D08, D09, D10 | não |
 | REQ-MN-E | Memória individual e informação (P0) | E01, E02, E03, E04, E05, E06, E07 | sim |
 | REQ-MN-F | Planejamento e personagens (P1) | F01, F02, F03, F04, F05, F06, F07, F08, F09 | não |
@@ -74,7 +74,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 | REQ-MN-S | Experimentos de baixo custo e encerramento (P2) | S01, S02, S03 | não |
 | REQ-MN-CR-01 | Nenhuma perda silenciosa | B01, B02, B04, M03 | sim |
 | REQ-MN-CR-02 | Nenhuma duplicação de efeito | B05, D06, N05 | sim |
-| REQ-MN-CR-03 | Restauração em processo limpo | B08, L05 | não |
+| REQ-MN-CR-03 | Restauração em processo limpo | B08, L05 | sim |
 | REQ-MN-CR-04 | Estado e texto esperados pela versão | A01, D08 | sim |
 | REQ-MN-CR-05 | Isolamento de obras e ramos | M02, E04 | sim |
 | REQ-MN-CR-06 | Nenhum capítulo publicado abaixo do piso | H09, H11, Q06 | não |
@@ -157,7 +157,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## B · Persistência recuperável (P0)
 
-Áreas: lotes.js, obra.js, frio.js, serializacao.js, armazenamento.js, memoria.js. 8 de 10 concluídas.
+Áreas: lotes.js, obra.js, frio.js, serializacao.js, armazenamento.js, memoria.js. 10 de 10 concluídas.
 
 ### [x] MN-B01 · Proibir descarte sem destino ou exigir modo efêmero explícito
 
@@ -239,26 +239,29 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.54: backup-obra.js (exportarBackup, restaurarBackup) — registros, diário, promessas e arquivos com impressões; pasta original apagada, restauração em processo limpo (tools/mn/backup-filho.mjs) continua a geração com textos e eventos iguais aos da original; adulterado e por cima de obra existente recusados.
 - **Evidências:** `tests/mn/fase-b.test.js › MN-B08 Apagar cache, importar e comparar textos, estado, promessas e sequência de sorteio`
 
-### [ ] MN-B09 · Migrar formato, ramificar e ampliar horizonte por volume
+### [x] MN-B09 · Migrar formato, ramificar e ampliar horizonte por volume
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 10
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 10
 - **Depende de:** B08
 - **Aceite:** Estender 100 para 200 sem reescrever volume selado e preservar leitura do salvo antigo
 - **Teste previsto:** `tests/mn/fase-b.test.js › MN-B09 Estender 100 para 200 sem reescrever volume selado e preservar leitura do salvo antigo`
 - **Base no legado:** P02-G, P01-BUG-016
+- **Situação na v5.47:** Feito na v5.55: selarVolume/conferirVolumes e estenderHorizonte — checkpoint também no fim da obra (checkpointNoFim), ampliação só a partir do fim de um volume concluído, capítulos selados recusam regravação (SELADO), manifesto antigo lido sem ser reescrito.
+- **Evidências:** `tests/mn/fase-b.test.js › MN-B09 Estender 100 para 200 sem reescrever volume selado e preservar leitura do salvo antigo`
 
-### [ ] MN-B10 · Unificar opções do site, Worker, modelo opcional e CLI
+### [x] MN-B10 · Unificar opções do site, Worker, modelo opcional e CLI
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 7
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 7
 - **Depende de:** B04, L02
 - **Aceite:** Pacote externo e limites iguais nos quatro caminhos, cota esgotada interrompe com diagnóstico
 - **Teste previsto:** `tests/mn/fase-b.test.js › MN-B10 Pacote externo e limites iguais nos quatro caminhos, cota esgotada interrompe com diagnóstico`
 - **Base no legado:** P02-B
-- **Situação na v5.47:** Por leitura (auditoria): acima de 300 capítulos o site liga o modo leve e histórico 20; a opção de modelo pode retornar antes de aplicar pacote e cânone.
+- **Situação na v5.47:** Feito na v5.55: pacote externo, limites e cânone iguais nos quatro caminhos (o modo com modelo do site voltava antes de aplicar pacote, limites e cânone — corrigido); comCota recusa gravação passada a cota com diagnóstico e o lote durável para no último lote bom.
+- **Evidências:** `tests/mn/fase-l-l02.test.js › MN-B10 Pacote externo e limites iguais nos quatro caminhos, cota esgotada interrompe com diagnóstico`
 
 ## C · Universo e premissa externos (P0)
 
-Áreas: pacotes.js, canone.js, multiverso.js, fontes.js, camadas-dados.js. 5 de 8 concluídas.
+Áreas: pacotes.js, canone.js, multiverso.js, fontes.js, camadas-dados.js. 8 de 8 concluídas.
 
 ### [x] MN-C01 · Definir esquema de entrada versionado e conversor do formato 1
 
@@ -300,13 +303,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.53: alma-corpo.js (criarRegistroDeAlmas) — corpo, alma e identidade social separados; transferir alma (inclusive troca) não copia itens, relações dos outros, idade física nem habilidades físicas; conferirConservacao acusa duplicação.
 - **Evidências:** `tests/mn/fase-c.test.js › MN-C04 Transferir alma sem duplicar itens, relações, idade física ou habilidades`
 
-### [ ] MN-C05 · Definir custo, conversão e proibições entre universos
+### [x] MN-C05 · Definir custo, conversão e proibições entre universos
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 7
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 7
 - **Depende de:** C04
 - **Aceite:** Poder sem correspondência fica indisponível até haver regra autorizada
 - **Teste previsto:** `tests/mn/fase-c.test.js › MN-C05 Poder sem correspondência fica indisponível até haver regra autorizada`
 - **Base no legado:** P13-D
+- **Situação na v5.47:** Feito na v5.55: conversao-universos.js — poder só funciona no destino com regra autorizada (vira, recurso, custo); sem regra fica indisponível, com proibição fica proibido; o uso passa pelo núcleo (usar_tecnica), que cobra o custo e recusa sem recurso.
+- **Evidências:** `tests/mn/fase-c.test.js › MN-C05 Poder sem correspondência fica indisponível até haver regra autorizada`
 
 ### [x] MN-C06 · Transformar marcos canônicos em contratos de evento e resultado
 
@@ -318,25 +323,29 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.53: contratos-canonicos.js (avaliarContratos) — marco confirmado só por evento do tipo certo, com os participantes, na janela e com o resultado; estados pendente, futuro, tipo-sem-resultado, impossível e não aconteceu. avaliarCanone (legado) passou a marcar cena do tipo previsto como cena-sem-prova; o teste da auditoria deixou de ser it.fails.
 - **Evidências:** `tests/mn/fase-c.test.js › MN-C06 Outra luta não confirma resgate e evento futuro ainda é pendente`
 
-### [ ] MN-C07 · Propagar divergência a dependentes e previsões do transmigrado
+### [x] MN-C07 · Propagar divergência a dependentes e previsões do transmigrado
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 7
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 7
 - **Depende de:** C06, D03
 - **Aceite:** Salvar vítima invalida funeral, vingança e previsão sem apagar memória da obra original
 - **Teste previsto:** `tests/mn/fase-c.test.js › MN-C07 Salvar vítima invalida funeral, vingança e previsão sem apagar memória da obra original`
 - **Base no legado:** P13-E
+- **Situação na v5.47:** Feito na v5.55: propagarDivergencia — marco que não aconteceu invalida em cascata os dependentes (com cadeia e motivo), sai dos ativos e as previsões do transmigrado são conferidas; a memória da obra original fica intacta.
+- **Evidências:** `tests/mn/fase-c.test.js › MN-C07 Salvar vítima invalida funeral, vingança e previsão sem apagar memória da obra original`
 
-### [ ] MN-C08 · Criar assistente de importação, diferenças e pré-simulação
+### [x] MN-C08 · Criar assistente de importação, diferenças e pré-simulação
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 8
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 8
 - **Depende de:** C05, C07, P01
 - **Aceite:** Claude exporta dados sem código executável e erros aparecem antes da geração
 - **Teste previsto:** `tests/mn/fase-c.test.js › MN-C08 Claude exporta dados sem código executável e erros aparecem antes da geração`
 - **Base no legado:** P13-C, P18-J
+- **Situação na v5.47:** Feito na v5.55: assistente-importacao.js — ler, sem código, validar, diferenças e pré-simulação em área temporária, parando na etapa do erro; paraFormatoDoMotor faz o carregador ler o formato 2 direto (os dois pilotos convertidos 1 → 2 geram texto idêntico).
+- **Evidências:** `tests/mn/fase-c.test.js › MN-C08 Claude exporta dados sem código executável e erros aparecem antes da geração`
 
 ## D · Estado e causalidade (P0)
 
-Áreas: nucleo.js, mundo.js, acoes.js, causal.js, confirmacao.js, enredo-generico.js. 8 de 10 concluídas.
+Áreas: nucleo.js, mundo.js, acoes.js, causal.js, confirmacao.js, enredo-generico.js. 9 de 10 concluídas.
 
 ### [x] MN-D01 · Definir autoridade de cada campo entre núcleo, mundo, agentes e roteiro
 
@@ -418,13 +427,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.51: o genérico tem checkpoint com manifesto, retomada, parada a pedido e eventos por capítulo, como o piloto; Mares de Vidro retoma de 1, 3 ou 5 com hashes e eventos iguais e roda no lote durável. Planejadores continuam distintos; o limite de 40 cenas é tarefa da Q06.
 - **Evidências:** `tests/mn/fase-d.test.js › MN-D08 Mares de Vidro retoma no capítulo seguinte com hashes e eventos iguais`
 
-### [ ] MN-D09 · Validar cânone no registro confirmado e calcular impacto de retcon
+### [x] MN-D09 · Validar cânone no registro confirmado e calcular impacto de retcon
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 11
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 11
 - **Depende de:** D08, C07
 - **Aceite:** Mudança no capítulo 3 aponta primeira cena afetada e preserva ramo anterior
 - **Teste previsto:** `tests/mn/fase-d.test.js › MN-D09 Mudança no capítulo 3 aponta primeira cena afetada e preserva ramo anterior`
 - **Base no legado:** P13-E
+- **Situação na v5.47:** Feito na v5.55: retcon.js — cânone validado nos eventos confirmados do diário; impacto de retcon com dependentes e primeira cena afetada; aplicar cria ramo antes do evento mudado e preserva o anterior.
+- **Evidências:** `tests/mn/fase-d.test.js › MN-D09 Mudança no capítulo 3 aponta primeira cena afetada e preserva ramo anterior`
 
 ### [ ] MN-D10 · Separar sementes de decisão, de prosa e de ensaio
 
@@ -947,7 +958,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## L · Execução local e orçamento de recursos (P0)
 
-Áreas: package.json, engine/src/limites.js, orcamentos.js, observabilidade.js, site, tools. 3 de 8 concluídas.
+Áreas: package.json, engine/src/limites.js, orcamentos.js, observabilidade.js, site, tools. 5 de 8 concluídas.
 
 ### [x] MN-L01 · Fixar perfil offline CPU e entradas de execução
 
@@ -959,13 +970,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Por leitura: a geração já não usa rede, GPU nem pesos externos; falta o perfil formal e o teste que comprova isso pela CLI.
 - **Evidências:** `tests/mn/fase-l.test.js › MN-L01 Gerar por CLI sem rede, GPU, WebGPU, credenciais ou pesos de modelos externos`
 
-### [ ] MN-L02 · Unificar opções e negociar capacidades por ambiente
+### [x] MN-L02 · Unificar opções e negociar capacidades por ambiente
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 3
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 3
 - **Depende de:** L01, A05
 - **Aceite:** UI, CLI e Worker informam backend, limites e opções ignoradas, nenhuma perda silenciosa
 - **Teste previsto:** `tests/mn/fase-l.test.js › MN-L02 UI, CLI e Worker informam backend, limites e opções ignoradas, nenhuma perda silenciosa`
 - **Base no legado:** sem equivalente
+- **Situação na v5.47:** Feito na v5.55: opcoes-ambiente.js (negociarOpcoes) — site, Worker, modo com modelo e CLI passam pelo mesmo caminho; backend escolhido por capacidade, limites validados, opções ignoradas e ajustes (inclusive o de obra longa, antes silencioso) informados; o site mostra a nota e a CLI grava no manifesto.
+- **Evidências:** `tests/mn/fase-l-l02.test.js › MN-L02 UI, CLI e Worker informam backend, limites e opções ignoradas, nenhuma perda silenciosa`
 
 ### [x] MN-L03 · Medir CPU, RSS, heap, latência, fila, bytes e tempo por etapa
 
@@ -986,14 +999,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.54: orcamento-memoria.js (criarOrcamentoMemoria) e redimensionar no cache LRU — sob pressão reduz o opcional por prioridade, pausa acima do limite rígido, nunca reduz o obrigatório e recupera aos poucos. Busca e simulação entram por callback; ligar ao gerador real fica para a integração.
 - **Evidências:** `tests/mn/fase-l-l04.test.js › MN-L04 RAM sob pressão reduz trabalho opcional ou pausa, nunca perde fatos obrigatórios`
 
-### [ ] MN-L05 · Executar em lotes com Worker, pausa e cancelamento seguro
+### [x] MN-L05 · Executar em lotes com Worker, pausa e cancelamento seguro
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 9
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 9
 - **Depende de:** L04, B10
 - **Aceite:** Interromper enquanto grava e retomar em outro processo sem pular nem repetir um capítulo
 - **Teste previsto:** `tests/mn/fase-l.test.js › MN-L05 Interromper enquanto grava e retomar em outro processo sem pular nem repetir um capítulo`
 - **Base no legado:** P15-E
-- **Situação na v5.47:** Implementado na v5.54, ainda não marcado (depende de MN-B10, aberta): lote-worker.js (iniciarLoteEmWorker) — lotes duráveis num Worker; pausar fecha o lote corrente; cancelar mata o Worker no meio da gravação; retomar em outro processo dá os mesmos capítulos, sem pular nem repetir.
+- **Situação na v5.47:** Feito na v5.55 (implementado na v5.54): lote-worker.js (iniciarLoteEmWorker) — lotes duráveis num Worker; pausar fecha o lote corrente; cancelar mata o Worker no meio da gravação (o Worker espera em cada etapa, então o cancelamento é determinístico); retomar em outro processo dá os mesmos capítulos.
+- **Evidências:** `tests/mn/fase-l-l05.test.js › MN-L05 Interromper enquanto grava e retomar em outro processo sem pular nem repetir um capítulo`
 
 ### [ ] MN-L06 · Adicionar painel e CLI de diagnóstico por obra
 

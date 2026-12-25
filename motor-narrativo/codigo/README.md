@@ -690,6 +690,14 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.55.0 · Programa MN: opções unificadas, volumes, cânone e importação
+
+- Programa MN em 74 de 149 tarefas e 10 de 28 requisitos.
+- Site, Worker, modo com modelo e CLI com o mesmo caminho de opções (e o modo com modelo agora aplica pacote, limites e cânone); cota de armazenamento com diagnóstico.
+- Volumes selados e ampliação do horizonte; lotes em Worker com pausa e cancelamento.
+- Divergência propagada, conversão de poderes entre universos, assistente de importação com pré-simulação, formato 2 lido direto pelo motor, retcon em ramo novo.
+- Texto gerado igual ao da v5.54.
+
 ## v5.54.0 · Programa MN: fechando requisitos
 
 - Programa MN em 66 de 149 tarefas e 7 de 28 requisitos.

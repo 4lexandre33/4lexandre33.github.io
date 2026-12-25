@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-24T23:48:39.617Z",
+ "gerado": "2026-12-25T01:06:04.550Z",
  "estados": [
   "pendente",
   "pronta",
@@ -22506,9 +22506,15 @@
    "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e migrar ou recusar o salvo antigo com mensagem clara",
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.55: selarVolume/conferirVolumes e estenderHorizonte — checkpoint também no fim da obra (checkpointNoFim), ampliação só a partir do fim de um volume concluído, capítulos selados recusam regravação (SELADO), manifesto antigo lido sem ser reescrito.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-b.test.js › MN-B09 Estender 100 para 200 sem reescrever volume selado e preservar leitura do salvo antigo",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-B"
@@ -22555,9 +22561,15 @@
    "migracao": "formato persistido muda: subir VERSAO_CHECKPOINT e migrar ou recusar o salvo antigo com mensagem clara",
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": "Por leitura (auditoria): acima de 300 capítulos o site liga o modo leve e histórico 20; a opção de modelo pode retornar antes de aplicar pacote e cânone.",
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.55: pacote externo, limites e cânone iguais nos quatro caminhos (o modo com modelo do site voltava antes de aplicar pacote, limites e cânone — corrigido); comCota recusa gravação passada a cota com diagnóstico e o lote durável para no último lote bom.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-l-l02.test.js › MN-B10 Pacote externo e limites iguais nos quatro caminhos, cota esgotada interrompe com diagnóstico",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-B"
@@ -22816,9 +22828,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.55: conversao-universos.js — poder só funciona no destino com regra autorizada (vira, recurso, custo); sem regra fica indisponível, com proibição fica proibido; o uso passa pelo núcleo (usar_tecnica), que cobra o custo e recusa sem recurso.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-c.test.js › MN-C05 Poder sem correspondência fica indisponível até haver regra autorizada",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-C"
@@ -22920,9 +22938,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.55: propagarDivergencia — marco que não aconteceu invalida em cascata os dependentes (com cadeia e motivo), sai dos ativos e as previsões do transmigrado são conferidas; a memória da obra original fica intacta.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-c.test.js › MN-C07 Salvar vítima invalida funeral, vingança e previsão sem apagar memória da obra original",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [
     "Divergências canônicas alteram dependentes"
    ],
@@ -22972,9 +22996,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.55: assistente-importacao.js — ler, sem código, validar, diferenças e pré-simulação em área temporária, parando na etapa do erro; paraFormatoDoMotor faz o carregador ler o formato 2 direto (os dois pilotos convertidos 1 → 2 geram texto idêntico).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-c.test.js › MN-C08 Claude exporta dados sem código executável e erros aparecem antes da geração",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-C"
@@ -23475,9 +23505,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.55: retcon.js — cânone validado nos eventos confirmados do diário; impacto de retcon com dependentes e primeira cena afetada; aplicar cria ramo antes do evento mudado e preserva o anterior.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-d.test.js › MN-D09 Mudança no capítulo 3 aponta primeira cena afetada e preserva ramo anterior",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [
     "Divergências canônicas alteram dependentes"
    ],
@@ -26245,9 +26281,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.55: opcoes-ambiente.js (negociarOpcoes) — site, Worker, modo com modelo e CLI passam pelo mesmo caminho; backend escolhido por capacidade, limites validados, opções ignoradas e ajustes (inclusive o de obra longa, antes silencioso) informados; o site mostra a nota e a CLI grava no manifesto.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-l-l02.test.js › MN-L02 UI, CLI e Worker informam backend, limites e opções ignoradas, nenhuma perda silenciosa",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-L"
@@ -26403,9 +26445,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": "Implementado na v5.54, ainda não marcado (depende de MN-B10, aberta): lote-worker.js (iniciarLoteEmWorker) — lotes duráveis num Worker; pausar fecha o lote corrente; cancelar mata o Worker no meio da gravação; retomar em outro processo dá os mesmos capítulos, sem pular nem repetir.",
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.55 (implementado na v5.54): lote-worker.js (iniciarLoteEmWorker) — lotes duráveis num Worker; pausar fecha o lote corrente; cancelar mata o Worker no meio da gravação (o Worker espera em cada etapa, então o cancelamento é determinístico); retomar em outro processo dá os mesmos capítulos.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-l-l05.test.js › MN-L05 Interromper enquanto grava e retomar em outro processo sem pular nem repetir um capítulo",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-L",

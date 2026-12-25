@@ -60,7 +60,7 @@ describe('MN-B04', () => {
       expect(m.capitulosAte).toBe(ate); expect(m.capitulos).toEqual(Array.from({ length: ate }, (_, i) => i + 1));
       for (let n = 1; n <= 6; n++) { const c = await A.get('capitulos', `o@principal:${String(n).padStart(9, '0')}`); if (n <= ate) expect(M.hashTexto(c.texto), `cap ${n}`).toBe(ref.observabilidade.hashes[n - 1]); else expect(c, `cap ${n}`).toBeUndefined(); }
       const evs = await A.diario.eventos('o', 'principal'); expect(evs.length).toBe(evRef.slice(0, ate).reduce((x, y) => x + y, 0)); expect(new Set(evs.map((e) => e.id)).size).toBe(evs.length); expect(evs.map((e) => e.pos)).toEqual(evs.map((_, i) => i + 1));
-      expect((await A.get('checkpoints', 'o@principal'))?.meta.capitulo ?? null).toBe(ate < 6 ? ate : 4); await A.fechar(); };
+      expect((await A.get('checkpoints', 'o@principal'))?.meta.capitulo ?? null).toBe(ate); await A.fechar(); }; /* desde a v5.55 (MN-B09) o último lote também grava checkpoint, para ampliar o horizonte depois */
     for (const etapa of M.ETAPAS_LOTE_GERADO) {
       const dir = mkdtempSync(join(tmpdir(), 'mn-b04-')); const r1 = filho(dir, `2:${etapa}`);
       expect(r1.signal, `${etapa}: ${r1.stderr}`).toBe('SIGKILL'); // o processo morreu de verdade nessa etapa
@@ -151,5 +151,29 @@ describe('MN-B08', () => {
     const ruim = JSON.parse(readFileSync(arq, 'utf8')); ruim.registros[0].valor.texto += ' (mexido)';
     const A3 = await M.armazenamentoSqlite(join(mkdtempSync(join(tmpdir(), 'mn-b08c-')), 'obra.sqlite')); await expect(M.restaurarBackup(ruim, A3, join(tmpdir(), 'mn-b08c-x'))).rejects.toMatchObject({ codigo: 'BACKUP_INVALIDO' });
     await M.restaurarBackup(b, A3, join(tmpdir(), `mn-b08c-${process.pid}`)); await expect(M.restaurarBackup(b, A3, join(tmpdir(), 'mn-b08c-y'))).rejects.toMatchObject({ codigo: 'EXISTE' }); await A3.fechar();
+  }, 300000);
+});
+
+describe('MN-B09', () => {
+  it('MN-B09 Estender 100 para 200 sem reescrever volume selado e preservar leitura do salvo antigo', async () => {
+    const { mkdtempSync } = await import('node:fs'); const { tmpdir } = await import('node:os'); const { join } = await import('node:path'); const { gerarObra } = await import('../../engine/src/obra.js');
+    // escala reduzida (4 → 8 capítulos, mesma mecânica de 100 → 200): o volume 1 é a obra planejada inteira
+    const ate = async (A, dir, capitulos, extra = {}) => { let x; do { x = await M.gerarLoteDuravel({ semente: 'mn-b09', capitulos, palavras: 500, ...extra }, { A, dir, obra: 'o', tamanho: 2, gerarObra, eventoDoNucleo: M.eventoDoNucleo }); } while (!x.fim); };
+    const hashes = async (A) => { const out = []; for (const k of await A.listar('capitulos', { prefixo: 'o@principal' })) out.push(M.hashTexto((await A.get('capitulos', k)).texto)); return out; };
+    const dir = mkdtempSync(join(tmpdir(), 'mn-b09-')); const A = await M.armazenamentoSqlite(join(dir, 'obra.sqlite')); await ate(A, dir, 4);
+    const vol1 = await hashes(A); expect(vol1).toHaveLength(4); const selo = await M.selarVolume(A, { obra: 'o', volume: 1, de: 1, ate: 4 }); expect(selo.impressao).toMatch(/^[0-9a-f]{32}$/);
+    // sem declarar a ampliação, pedir 8 não continua (o checkpoint é de uma obra de 4)
+    await expect(M.gerarLoteDuravel({ semente: 'mn-b09', capitulos: 8, palavras: 500 }, { A, dir, obra: 'o', tamanho: 2, gerarObra, eventoDoNucleo: M.eventoDoNucleo })).rejects.toThrow(/obra com 4 capítulos; pedida com 8/);
+    // ampliar o horizonte: continua do fim do volume 1 até o 8, sem tocar no volume selado
+    await ate(A, dir, 8, { estenderHorizonte: true }); const tudo = await hashes(A); expect(tudo).toHaveLength(8); expect(tudo.slice(0, 4)).toEqual(vol1);
+    expect(await M.conferirVolumes(A, { obra: 'o' })).toEqual([{ volume: 1, de: 1, ate: 4, intacto: true }]); expect((await M.lerManifesto(A, 'o')).capitulos).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    // regravar capítulo de volume selado é recusado
+    await expect(M.gravarLoteDuravel(A, dir, { obra: 'o', capitulos: [{ numero: 2, texto: 'outro' }] })).rejects.toMatchObject({ codigo: 'SELADO' });
+    // a ampliação é determinística: outra obra igual, ampliada do mesmo ponto, dá os mesmos capítulos 5–8
+    const d2 = mkdtempSync(join(tmpdir(), 'mn-b09b-')); const A2 = await M.armazenamentoSqlite(join(d2, 'obra.sqlite')); await ate(A2, d2, 4); await ate(A2, d2, 8, { estenderHorizonte: true }); expect(await hashes(A2)).toEqual(tudo);
+    // salvo antigo: manifesto do formato sem campo formato nem lista de capítulos é lido (migrado na leitura, sem reescrever)
+    const antigo = { obra: 'velha', ramo: 'principal', revisao: 3, capitulosAte: 3, arquivos: [], checkpoint: false }; await A.put('manifestos', 'velha@principal', antigo);
+    expect(await M.lerManifesto(A, 'velha')).toMatchObject({ formato: 2, capitulos: [1, 2, 3], migradoDe: 1, capitulosAte: 3 }); expect(await A.get('manifestos', 'velha@principal')).toEqual(antigo);
+    await A.fechar(); await A2.fechar();
   }, 300000);
 });

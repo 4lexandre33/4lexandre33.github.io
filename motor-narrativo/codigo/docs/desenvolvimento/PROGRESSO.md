@@ -2,6 +2,16 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 156 · 2026-12-25 · v5.55.0 · programa MN: 74/149 e 10/28 requisitos (opções unificadas, volumes, cânone e importação)
+
+Feitas e marcadas com evidência: L02, B10, L05, B09, C05, C07, C08, D09. Requisitos fechados nesta versão: REQ-MN-B, REQ-MN-C e REQ-MN-CR-03.
+- Um só caminho de opções para site, Worker, modo com modelo e CLI, com backend, limites, ignoradas e ajustes informados. Corrigido o defeito da auditoria: o modo com modelo do site voltava antes de aplicar pacote, limites e cânone. Cota de armazenamento esgotada para com diagnóstico, no último lote bom.
+- Lotes num Worker com pausa e cancelamento determinístico (MN-L05, agora marcado).
+- Volumes selados e horizonte ampliado a partir do fim de um volume (checkpoint também no fim da obra); o B04 passou a esperar esse checkpoint final.
+- Divergência propagada aos marcos dependentes e às previsões; conversão de poderes entre universos só com regra autorizada; assistente de importação com etapas e pré-simulação; o carregador do motor lê o formato 2 direto (pilotos convertidos geram texto idêntico).
+- Retcon: cânone validado no diário confirmado, primeira cena afetada e ramo novo sem tocar no anterior.
+- Texto das obras de controle inalterado (7e9a7f316c27, 6e65cb8ef11e; projeção 1602acf4257e8226).
+
 ## Incremento 155 · 2026-12-24 · v5.54.0 · programa MN: 66/149 e 7/28 requisitos (fechando requisitos)
 
 Feitas e marcadas com evidência: E07, A04, N05, J01, B08, L04. Requisitos fechados nesta versão: REQ-MN-A, REQ-MN-E, REQ-MN-CR-02, REQ-MN-CR-07 (CR-01, CR-04 e CR-05 já estavam).

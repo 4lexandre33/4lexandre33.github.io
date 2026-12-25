@@ -1,17 +1,18 @@
 {
- "gerado": "2026-12-25T00:24:15.194Z",
+ "gerado": "2026-12-25T01:47:00.742Z",
  "totais": {
-  "modulos": 227,
-  "linhas": 31377,
-  "kb": 2940,
-  "obraKB": 7.5,
-  "naGeracao": 102,
+  "modulos": 231,
+  "linhas": 31561,
+  "kb": 2962,
+  "obraKB": 7.8,
+  "naGeracao": 103,
   "foraDaGeracao": [
    "ablacao.js",
    "alma-corpo.js",
    "analiseobra.js",
    "armazenamento.js",
    "arvore.js",
+   "assistente-importacao.js",
    "autoridade.js",
    "avaliacao-humana.js",
    "backup-obra.js",
@@ -42,6 +43,7 @@
    "contratos-canonicos.js",
    "contratos-mn.js",
    "contratos.js",
+   "conversao-universos.js",
    "correferencia.js",
    "curvas-genero.js",
    "dados/calibracao-humana.js",
@@ -94,11 +96,11 @@
    "ngramas-kn.js",
    "obrigacoes-futuras.js",
    "observabilidade.js",
+   "opcoes-ambiente.js",
    "operadores-criativos.js",
    "oracao.js",
    "orcamento-memoria.js",
    "ordem-relato.js",
-   "pacote-v2.js",
    "pcfg.js",
    "perfil-linguistico.js",
    "perfis-estilo.js",
@@ -118,6 +120,7 @@
    "reparo.js",
    "replanejamento.js",
    "resumos-reversiveis.js",
+   "retcon.js",
    "revisao-discursiva.js",
    "segmentar.js",
    "sentido.js",
@@ -432,6 +435,21 @@
     "verificadores.js"
    ],
    "responsabilidade": "Motor narrativo — v5.42 · P09-C-01: concordância e regência pela árvore (não por regex).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "assistente-importacao.js": {
+   "linhas": 33,
+   "kb": 4,
+   "exportacoes": 1,
+   "imports": [
+    "pacote-v2.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-C08: assistente de importação de pacote externo (o que o Claude ou o ChatGPT exportam), em",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -1039,9 +1057,9 @@
    "exposto": true
   },
   "contratos-canonicos.js": {
-   "linhas": 26,
-   "kb": 2.4,
-   "exportacoes": 1,
+   "linhas": 42,
+   "kb": 3.9,
+   "exportacoes": 2,
    "imports": [],
    "importadoPor": [
     "index.js",
@@ -1077,6 +1095,19 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — v4.7 · Contratos semânticos (P03-A, seções 31 e 32 da especificação mestra).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "conversao-universos.js": {
+   "linhas": 21,
+   "kb": 2,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-C05: custo, conversão e proibição de poderes entre universos.",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -1976,8 +2007,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 905,
-   "kb": 57.9,
+   "linhas": 909,
+   "kb": 58.4,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -2192,7 +2223,11 @@
     "obrigacoes-futuras.js",
     "backup-obra.js",
     "orcamento-memoria.js",
-    "lote-worker.js"
+    "lote-worker.js",
+    "opcoes-ambiente.js",
+    "conversao-universos.js",
+    "assistente-importacao.js",
+    "retcon.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -2389,7 +2424,8 @@
    "importadoPor": [
     "index.js",
     "obra-base.js",
-    "obra.js"
+    "obra.js",
+    "opcoes-ambiente.js"
    ],
    "responsabilidade": "Motor narrativo — v4.0 · Controle de explosão combinatória e de orçamento (Fase 8, seções 67 e 68).",
    "mencoesTeste": 1,
@@ -2397,8 +2433,8 @@
    "exposto": true
   },
   "lote-duravel.js": {
-   "linhas": 70,
-   "kb": 7.9,
+   "linhas": 77,
+   "kb": 10.1,
    "exportacoes": 2,
    "imports": [],
    "importadoPor": [
@@ -2411,8 +2447,8 @@
    "exposto": true
   },
   "lote-worker-alvo.js": {
-   "linhas": 11,
-   "kb": 1.1,
+   "linhas": 12,
+   "kb": 1.2,
    "exportacoes": 0,
    "imports": [
     "armazenamento.js",
@@ -2427,8 +2463,8 @@
    "exposto": false
   },
   "lote-worker.js": {
-   "linhas": 19,
-   "kb": 1.5,
+   "linhas": 22,
+   "kb": 2.1,
    "exportacoes": 0,
    "imports": [],
    "importadoPor": [
@@ -3020,7 +3056,7 @@
   },
   "obra-persistencia.js": {
    "linhas": 45,
-   "kb": 6,
+   "kb": 6.4,
    "exportacoes": 4,
    "imports": [
     "obra-base.js"
@@ -3065,8 +3101,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 127,
-   "kb": 7.5,
+   "linhas": 128,
+   "kb": 7.8,
    "exportacoes": 4,
    "imports": [
     "obra-configuracao.js",
@@ -3212,6 +3248,21 @@
    "naGeracao": true,
    "exposto": true
   },
+  "opcoes-ambiente.js": {
+   "linhas": 45,
+   "kb": 5.1,
+   "exportacoes": 4,
+   "imports": [
+    "limites.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-L02 e MN-B10: um só caminho de opções para o site, o Worker, o modo com modelo e a CLI.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "operadores-criativos.js": {
    "linhas": 72,
    "kb": 9.3,
@@ -3286,23 +3337,26 @@
    "exposto": true
   },
   "pacote-v2.js": {
-   "linhas": 85,
-   "kb": 9.8,
-   "exportacoes": 4,
+   "linhas": 107,
+   "kb": 12,
+   "exportacoes": 5,
    "imports": [],
    "importadoPor": [
-    "index.js"
+    "assistente-importacao.js",
+    "index.js",
+    "pacotes.js"
    ],
    "responsabilidade": "Motor narrativo — MN-C01: formato 2 do pacote de universo (entrada externa versionada) e conversor do formato 1.",
    "mencoesTeste": 0,
-   "naGeracao": false,
+   "naGeracao": true,
    "exposto": true
   },
   "pacotes.js": {
-   "linhas": 206,
-   "kb": 21.2,
+   "linhas": 208,
+   "kb": 21.3,
    "exportacoes": 12,
    "imports": [
+    "pacote-v2.js",
     "atributos.js",
     "fontes.js",
     "morfologia.js",
@@ -3824,6 +3878,19 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — MN-E05: resumo reversível e esquecimento sem perda.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "retcon.js": {
+   "linhas": 29,
+   "kb": 2.7,
+   "exportacoes": 0,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-D09: cânone validado no registro confirmado (o diário durável, não o estado em memória) e",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true

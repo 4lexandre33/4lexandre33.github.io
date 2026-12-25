@@ -9,7 +9,13 @@ const node = (m) => import(['node', m].join(':'));
 export const ETAPAS_LOTE = Object.freeze(['arquivo-escrito', 'arquivo-verificado', 'inicio', 'registros', 'eventos', 'manifesto']);
 export const ETAPAS_LOTE_GERADO = Object.freeze(['inicio', 'registros', 'eventos', 'manifesto', 'confirmado']); // sem arquivos externos; 'confirmado' é depois do commit
 const chave = (obra, ramo) => `${obra}@${ramo}`;
-export async function lerManifesto(A, obra, ramo = 'principal') { return (await A.get('manifestos', chave(obra, ramo))) || null; }
+/** MN-B09: lê o manifesto de qualquer formato; o antigo (sem formato) é lido como formato 2 sem ser reescrito, e vem marcado */
+export async function lerManifesto(A, obra, ramo = 'principal') { const m = (await A.get('manifestos', chave(obra, ramo))) || null; if (!m) return null; if (m.formato == null) return { ...m, formato: 2, capitulos: m.capitulos ?? Array.from({ length: m.capitulosAte || 0 }, (_, i) => i + 1), migradoDe: 1 }; return m; }
+const chaveSelo = (obra, ramo, volume) => `${obra}@${ramo}:${volume}`;
+async function impressaoDosCapitulos(A, obra, ramo, de, ate) { const { createHash } = await node('crypto'); const pad = (n) => String(n).padStart(9, '0'); const h = createHash('sha256'); for (let n = de; n <= ate; n++) { const c = await A.get('capitulos', `${obra}@${ramo}:${pad(n)}`); if (!c) throw new Error(`volume: capítulo ${n} não existe`); h.update(n + '\u0000' + c.texto + '\u0001'); } return h.digest('hex').slice(0, 32); }
+/** MN-B09 · sela um volume já gravado: os capítulos de..ate não podem mais ser regravados; a impressão prova que não mudaram */
+export async function selarVolume(A, { obra, ramo = 'principal', volume, de, ate }) { const m = await lerManifesto(A, obra, ramo); if (!m || m.capitulosAte < ate) throw new Error(`volume ${volume}: a obra só vai até o capítulo ${m?.capitulosAte ?? 0}`); const selo = { volume, de, ate, impressao: await impressaoDosCapitulos(A, obra, ramo, de, ate), seladoEm: new Date().toISOString() }; await A.put('selos', chaveSelo(obra, ramo, volume), selo); return selo; }
+export async function conferirVolumes(A, { obra, ramo = 'principal' }) { const out = []; for (const k of await A.listar('selos', { prefixo: `${obra}@${ramo}:` })) { const s = await A.get('selos', k); const agora = await impressaoDosCapitulos(A, obra, ramo, s.de, s.ate); out.push({ volume: s.volume, de: s.de, ate: s.ate, intacto: agora === s.impressao }); } return out; }
 /**
  * @param A armazenamento SQLite (armazenamentoSqlite) · @param dir pasta dos arquivos externos
  * @param lote { obra, ramo, capitulos: [{ numero, texto, … }], eventos: [], checkpoint, arquivos: [{ nome, conteudo }] }
@@ -19,6 +25,7 @@ export async function gravarLoteDuravel(A, dir, { obra, ramo = 'principal', capi
   const fs = await node('fs/promises'); const path = await node('path'); const { createHash } = await node('crypto');
   const falha = (e) => { aoEtapa?.(e); if (e === falharEm) throw Object.assign(new Error(`queda simulada em ${e}`), { etapa: e }); };
   const ant = await lerManifesto(A, obra, ramo); await fs.mkdir(dir, { recursive: true });
+  if (typeof A.listar === 'function') for (const k of await A.listar('selos', { prefixo: `${obra}@${ramo}:` })) { const sl = await A.get('selos', k); const dentro = capitulos.filter((c) => c.numero >= sl.de && c.numero <= sl.ate).map((c) => c.numero); if (dentro.length) throw Object.assign(new Error(`volume ${sl.volume} selado (capítulos ${sl.de}–${sl.ate}): recusada a regravação de ${dentro.join(', ')}`), { codigo: 'SELADO' }); } /* MN-B09 */
   // MN-B05: impressão do lote (o que ele grava). Reenviar o mesmo lote já confirmado não grava nada de novo; gravar sobre
   // uma revisão diferente da esperada (outro escritor chegou antes) é recusado com código CONFLITO.
   const impressao = createHash('sha256').update(JSON.stringify([capitulos.map((c) => [c.numero, c.texto]), eventos.map((e) => e.id), checkpoint?.meta?.capitulo ?? checkpoint?.capitulo ?? null, arquivos.map((f) => [f.nome, String(f.conteudo).length])])).digest('hex').slice(0, 32);
@@ -58,7 +65,7 @@ export async function gerarLoteDuravel(opcoes, { A, dir, obra, ramo = 'principal
   const ate = Math.min(total, de - 1 + tamanho); const ck0 = m?.checkpoint ? await A.get('checkpoints', `${obra}@${ramo}`) : null;
   if (de > 1 && !ck0) throw new Error(`lote durável: o manifesto vai até o capítulo ${de - 1} mas não há checkpoint para continuar`);
   const controle = {}; let ck = null; const capitulos = []; const eventos = []; const jaGravados = (await A.diario.eventos(obra, ramo)).length; // retomada: os eventos emitidos depois do último capítulo do lote anterior entram neste
-  const it = gerarObra({ ...opcoes, efemero: true, controle, ...(ck0 ? { retomar: ck0 } : {}), checkpointACada: 0, ...(ck0 ? { indiceEventosInicial: jaGravados } : {}), aoCheckpoint: (c) => { if (c.meta.capitulo === ate) ck = JSON.parse(JSON.stringify(c)); }, aoEventosDoCapitulo: (n, evs) => { for (const e of evs) eventos.push(eventoDoNucleo(e)); } });
+  const it = gerarObra({ ...opcoes, efemero: true, controle, checkpointNoFim: true, ...(ck0 ? { retomar: ck0 } : {}), checkpointACada: 0, ...(ck0 ? { indiceEventosInicial: jaGravados } : {}), aoCheckpoint: (c) => { if (c.meta.capitulo === ate) ck = JSON.parse(JSON.stringify(c)); }, aoEventosDoCapitulo: (n, evs) => { for (const e of evs) eventos.push(eventoDoNucleo(e)); } });
   let r; while (!(r = it.next()).done) { const c = r.value; capitulos.push({ numero: c.numero, titulo: c.titulo, texto: c.texto, palavras: c.palavras }); if (c.numero === ate && ate < total) { controle.parar = true; controle.checkpoint = true; } }
   if (capitulos[0]?.numero !== de) throw new Error(`lote durável: esperava começar no capítulo ${de} e começou no ${capitulos[0]?.numero}`);
   if (ate < total && !ck) throw new Error(`lote durável: o checkpoint do capítulo ${ate} não chegou`);

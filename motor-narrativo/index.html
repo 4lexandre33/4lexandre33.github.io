@@ -456,6 +456,7 @@ var MotorNarrativo = (() => {
     AFFORDANCES: () => AFFORDANCES,
     ALTERNATIVAS_PREP: () => ALTERNATIVAS_PREP,
     AMBIENTES: () => AMBIENTES,
+    AMBIENTES_EXECUCAO: () => AMBIENTES2,
     ANACRONISMOS: () => ANACRONISMOS,
     ARQUETIPOS: () => ARQUETIPOS,
     ARQUIVOS_PACOTE: () => ARQUIVOS_PACOTE,
@@ -604,6 +605,7 @@ var MotorNarrativo = (() => {
     OBSTACULOS: () => OBSTACULOS2,
     ONTOLOGIA: () => ONTOLOGIA,
     ONTOLOGIA_MUNDO: () => ONTOLOGIA2,
+    OPCOES_CONHECIDAS: () => OPCOES_CONHECIDAS,
     OPERACOES: () => OPERACOES,
     OPERADORES: () => OPERADORES,
     OPERADORES_CRIATIVOS: () => OPERADORES_CRIATIVOS,
@@ -764,6 +766,7 @@ var MotorNarrativo = (() => {
     aplicarCanoneAoPlano: () => aplicarCanoneAoPlano,
     aplicarEvento: () => aplicarEvento,
     aplicarOperador: () => aplicarOperador,
+    aplicarRetcon: () => aplicarRetcon,
     aplicaveis: () => aplicaveis,
     apoioDaFaccao: () => apoioDaFaccao,
     arcoDoCapitulo: () => arcoDoCapitulo,
@@ -779,6 +782,7 @@ var MotorNarrativo = (() => {
     artigoPB: () => artigo,
     assinatura: () => assinatura,
     assinaturaDeNivel: () => assinaturaDeNivel,
+    assistenteDeImportacao: () => assistenteDeImportacao,
     auc: () => auc,
     avaliarAcordo: () => avaliarAcordo,
     avaliarCanone: () => avaliarCanone,
@@ -829,6 +833,7 @@ var MotorNarrativo = (() => {
     coesaoDoParagrafo: () => coesaoDoParagrafo,
     colocacao: () => colocacao,
     colocarPronome: () => colocarPronome,
+    comCota: () => comCota,
     combinacoesCarregadas: () => combinacoesCarregadas,
     combinacoesDe: () => combinacoesDe,
     compararComHumanos: () => compararComHumanos,
@@ -848,6 +853,7 @@ var MotorNarrativo = (() => {
     conferirConservacao: () => conferirConservacao,
     conferirPosse: () => conferirPosse,
     conferirRelato: () => conferirRelato,
+    conferirVolumes: () => conferirVolumes,
     configVazia: () => configVazia,
     conflitoInterno: () => conflitoInterno,
     conjAntigo: () => conjAntigo,
@@ -893,6 +899,7 @@ var MotorNarrativo = (() => {
     criarConhecimentoDaObra: () => criarConhecimentoDaObra,
     criarConsequenciasDeQuebra: () => criarConsequenciasDeQuebra,
     criarContrato: () => criarContrato,
+    criarConversaoEntreUniversos: () => criarConversaoEntreUniversos,
     criarDialogo: () => criarDialogo,
     criarDimensoes: () => criarDimensoes,
     criarDiretor: () => criarDiretor,
@@ -1073,6 +1080,7 @@ var MotorNarrativo = (() => {
     historiaCanonica: () => historiaCanonica,
     identificarPersonagens: () => identificarPersonagens,
     impactoDeRemover: () => impactoDeRemover,
+    impactoDeRetcon: () => impactoDeRetcon,
     importarAgendaDiferida: () => importarAgendaDiferida,
     importarFicha: () => importarFicha,
     importarPremissa: () => importarPremissa,
@@ -1133,6 +1141,7 @@ var MotorNarrativo = (() => {
     narrarTransformacao: () => narrarTransformacao,
     narrarTransicao: () => narrarTransicao,
     negociar: () => negociar,
+    negociarOpcoes: () => negociarOpcoes,
     nome3: () => nome3,
     nomePapel: () => nomePapel,
     nomeRelacao: () => nomeRelacao,
@@ -1153,6 +1162,7 @@ var MotorNarrativo = (() => {
     palavrasDe: () => palavrasDe,
     papelDeOposicao: () => papelDeOposicao,
     papelTematico: () => papelTematico,
+    paraFormatoDoMotor: () => paraFormatoDoMotor,
     paraGabarito: () => paraGabarito,
     passarCena: () => passarCena,
     perceptores: () => perceptores,
@@ -1192,6 +1202,7 @@ var MotorNarrativo = (() => {
     problemasDeForma: () => problemasDeForma,
     promover: () => promover,
     promptParaIA: () => promptParaIA,
+    propagarDivergencia: () => propagarDivergencia,
     proposicaoDe: () => proposicaoDe,
     psiqueDoAgente: () => psiqueDoAgente,
     quadrosDeIntencao: () => quadrosDeIntencao,
@@ -1253,6 +1264,7 @@ var MotorNarrativo = (() => {
     salvarObra: () => salvarObra,
     salvarObraPaginada: () => salvarObraPaginada,
     segmentar: () => segmentar,
+    selarVolume: () => selarVolume,
     selecionar: () => selecionar,
     semelhancaForma: () => semelhancaForma,
     silenciar: () => silenciar,
@@ -1300,6 +1312,7 @@ var MotorNarrativo = (() => {
     validarCamadaComposicao: () => validarCamada2,
     validarCamadas: () => validarCamadas,
     validarCanone: () => validarCanone,
+    validarCanoneNoDiario: () => validarCanoneNoDiario,
     validarConceito: () => validarConceito,
     validarConectivo: () => validarConectivo,
     validarContrato: () => validarContrato,
@@ -4126,7 +4139,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.54.0";
+  var VERSAO = "5.55.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -23873,6 +23886,165 @@ N11.extincao 0.5: sumir desaparecer
     viajarEmSequencia: () => viajarEmSequencia
   });
 
+  // engine/src/pacote-v2.js
+  var FORMATO_PACOTE = 2;
+  var MAPA_V1 = {
+    manifesto: { para: "manifesto" },
+    personagens: { para: "personagens" },
+    lugares: { para: "lugares" },
+    entidades: { para: "entidades" },
+    faccoes: { para: "faccoes" },
+    regras: { para: "regras" },
+    acoes: { para: "acoes" },
+    perfis: { para: "perfis" },
+    poderes: { para: "poderes", parcial: { "poderes.tecnicas": "técnicas indexadas pelos papéis do piloto (G, A, A2, inimigo), sem papel genérico: vão para adaptadores.piloto.tecnicasPorPapel" } },
+    vocabulario: { para: "vocabulario", parcial: { "vocabulario.termos": "termos de adaptação do piloto (nome do piloto → nome do universo): vão para adaptadores.piloto.termos" } },
+    cronologia: { para: null, parcial: { "cronologia.plano": "plano de capítulos do planejador piloto: vai para adaptadores.piloto.plano" } },
+    /* cronologia.misterio tem equivalente: misterios[0] */
+    "eventos-canonicos": { para: "marcos", parcial: { "eventos-canonicos[].cena": "tipo de cena do plano não identifica o acontecimento: vira marcos[].cenaDoPlano (só sinal de planejamento)" } }
+  };
+  var MARCO_LACUNAS = ["tipo", "participantes", "resultadoEsperado", "precondicoes"];
+  function converterPacoteV1(v1) {
+    var _a;
+    if (!v1 || typeof v1 !== "object") throw new Error("pacote do formato 1 ausente");
+    const fmt2 = v1.manifesto?.formato ?? 1;
+    if (fmt2 !== 1) throw new Error(`conversor do formato 1 recebeu formato ${fmt2}`);
+    const p = { manifesto: { ...v1.manifesto, formato: FORMATO_PACOTE, convertidoDe: 1 }, adaptadores: {} };
+    const semEquivalente = [];
+    const lacunas = [];
+    for (const [k, v2] of Object.entries(v1)) {
+      const m = MAPA_V1[k];
+      if (!m) {
+        semEquivalente.push({ caminho: k, destino: "adaptadores.desconhecido." + k, motivo: "campo desconhecido do formato 1" });
+        ((_a = p.adaptadores).desconhecido || (_a.desconhecido = {}))[k] = structuredClone(v2);
+        continue;
+      }
+      if (m.para && k !== "manifesto") p[m.para] = structuredClone(v2);
+      for (const [cam, motivo] of Object.entries(m.parcial || {})) {
+        const [raiz4, sub2] = cam.replace("[]", "").split(".");
+        const tem2 = Array.isArray(v2) ? v2.some((x) => x?.[sub2] !== void 0) : v2?.[sub2] !== void 0;
+        if (tem2) semEquivalente.push({ caminho: cam, motivo });
+      }
+    }
+    const pil = p.adaptadores.piloto = {};
+    if (v1.cronologia?.plano !== void 0) pil.plano = structuredClone(v1.cronologia.plano);
+    if (v1.vocabulario?.termos !== void 0) {
+      pil.termos = structuredClone(v1.vocabulario.termos);
+      delete p.vocabulario.termos;
+    }
+    if (v1.poderes?.tecnicas !== void 0) {
+      pil.tecnicasPorPapel = structuredClone(v1.poderes.tecnicas);
+      delete p.poderes.tecnicas;
+    }
+    p.misterios = v1.cronologia?.misterio ? [structuredClone(v1.cronologia.misterio)] : [];
+    p.marcos = (v1["eventos-canonicos"] || []).map((e) => ({ id: e.id, descricao: e.descricao, janela: { cap: e.cap }, politica: e.obrigatorio ? "obrigatorio" : "alteravel", cenaDoPlano: e.cena ?? null, tipo: null, participantes: [], precondicoes: [], resultadoEsperado: [] }));
+    for (const m of p.marcos) lacunas.push({ caminho: `marcos[${m.id}]`, faltam: MARCO_LACUNAS, motivo: "o formato 1 só diz a cena do plano; sem tipo, participantes e resultado o marco não pode ser confirmado (MN-C06)" });
+    if (!v1.fontes) lacunas.push({ caminho: "fontes", faltam: ["fontes"], motivo: "o formato 1 não registra a origem de cada afirmação (obra, edição, referência)" });
+    p.fontes = v1.fontes ? structuredClone(v1.fontes) : [];
+    if (!Object.keys(pil).length) delete p.adaptadores.piloto;
+    return { pacote: p, semEquivalente, lacunas };
+  }
+  function validarPacoteV2(p) {
+    const E2 = [];
+    const e = (caminho, mensagem) => E2.push({ caminho, mensagem });
+    if (p?.manifesto?.formato !== FORMATO_PACOTE) e("manifesto.formato", `esperado ${FORMATO_PACOTE}`);
+    for (const k of ["id", "nome", "versao", "enredo"]) if (!p?.manifesto?.[k]) e("manifesto." + k, "obrigatório");
+    for (const k of ["personagens", "lugares", "entidades", "marcos", "misterios", "fontes"]) if (!Array.isArray(p?.[k])) e(k, "lista obrigatória");
+    if (!p?.regras || typeof p.regras !== "object") e("regras", "objeto obrigatório");
+    const ids = /* @__PURE__ */ new Set();
+    for (const [i, x] of (p?.personagens || []).entries()) {
+      if (!x?.id) e(`personagens[${i}].id`, "obrigatório");
+      else if (ids.has(x.id)) e(`personagens[${i}].id`, `repetido: ${x.id}`);
+      else ids.add(x.id);
+    }
+    for (const [i, m] of (p?.marcos || []).entries()) {
+      if (!m?.id) e(`marcos[${i}].id`, "obrigatório");
+      if (!["obrigatorio", "alteravel", "proibido"].includes(m?.politica)) e(`marcos[${i}].politica`, `inválida: ${m?.politica}`);
+      if (!Number.isInteger(m?.janela?.cap) || m.janela.cap < 1) e(`marcos[${i}].janela.cap`, "capítulo inválido");
+      for (const k of MARCO_LACUNAS) if (!(k in (m || {}))) e(`marcos[${i}].${k}`, "campo ausente");
+    }
+    return E2;
+  }
+  function validarPacoteProfundo(p) {
+    const E2 = [...validarPacoteV2(p)];
+    const e = (caminho, mensagem, extra = {}) => E2.push({ caminho, mensagem, ...extra });
+    const PERIGOSAS = /* @__PURE__ */ new Set(["__proto__", "constructor", "prototype"]);
+    const andar = (v2, cam) => {
+      if (!v2 || typeof v2 !== "object") return;
+      for (const k of Object.keys(v2)) {
+        if (PERIGOSAS.has(k)) e(`${cam}.${k}`, "chave proibida (dado executável ou de protótipo)");
+        andar(v2[k], Array.isArray(v2) ? `${cam}[${k}]` : `${cam}.${k}`);
+      }
+    };
+    andar(p, "$");
+    const ids = /* @__PURE__ */ new Set([...(p.personagens || []).map((x) => x.id), ...(p.entidades || []).map((x) => x.id), ...(p.faccoes || []).map((x) => x.id)]);
+    const lugares = new Set((p.lugares || []).map((l) => l.nome));
+    const fontes = new Set((p.fontes || []).map((f) => f.id));
+    (p.faccoes || []).forEach((f, i) => (f.membros || []).forEach((m, j) => {
+      if (!ids.has(m)) e(`$.faccoes[${i}].membros[${j}]`, `referência a ID inexistente: ${m}`);
+    }));
+    const marcos = new Map((p.marcos || []).map((m) => [m.id, m]));
+    (p.marcos || []).forEach((m, i) => {
+      (m.participantes || []).forEach((x, j) => {
+        const id = typeof x === "string" ? x : x?.id;
+        if (!ids.has(id)) e(`$.marcos[${i}].participantes[${j}]`, `referência a ID inexistente: ${id}`);
+      });
+      if (m.local && !lugares.has(m.local)) e(`$.marcos[${i}].local`, `lugar inexistente: ${m.local}`);
+      if (m.janela?.ate != null && m.janela.ate < m.janela.cap) e(`$.marcos[${i}].janela.ate`, `janela termina (${m.janela.ate}) antes de começar (${m.janela.cap})`);
+      for (const [j, d2] of (m.dependencias || []).entries()) {
+        if (!marcos.has(d2)) e(`$.marcos[${i}].dependencias[${j}]`, `marco inexistente: ${d2}`);
+        else if (marcos.get(d2).janela?.cap > m.janela?.cap) e(`$.marcos[${i}].dependencias[${j}]`, `depende de ${d2}, que vem depois (cap ${marcos.get(d2).janela.cap} > ${m.janela.cap})`);
+      }
+      if (m.fonte && !fontes.has(m.fonte)) e(`$.marcos[${i}].fonte`, `fonte inexistente: ${m.fonte}`);
+    });
+    const cor = /* @__PURE__ */ new Map();
+    const pilha = [];
+    const dfs = (id) => {
+      cor.set(id, 1);
+      pilha.push(id);
+      for (const d2 of marcos.get(id)?.dependencias || []) {
+        if (!marcos.has(d2)) continue;
+        if (cor.get(d2) === 1) {
+          const ciclo = pilha.slice(pilha.indexOf(d2)).concat(d2);
+          e(`$.marcos[${[...marcos.keys()].indexOf(id)}].dependencias`, `ciclo entre marcos: ${ciclo.join(" → ")}`, { ciclo });
+        } else if (!cor.get(d2)) dfs(d2);
+      }
+      pilha.pop();
+      cor.set(id, 2);
+    };
+    for (const id of marcos.keys()) if (!cor.get(id)) dfs(id);
+    const vistos = /* @__PURE__ */ new Map();
+    (p.afirmacoes || []).forEach((a, i) => {
+      const cam = `$.afirmacoes[${i}]`;
+      if (!a.fonte) e(cam + ".fonte", "afirmação sem fonte");
+      else if (!fontes.has(a.fonte)) e(cam + ".fonte", `fonte inexistente: ${a.fonte}`);
+      if (a.sujeito && !ids.has(a.sujeito)) e(cam + ".sujeito", `referência a ID inexistente: ${a.sujeito}`);
+      if (a.validade && a.validade.ate != null && a.validade.ate < a.validade.de) e(cam + ".validade", `validade termina antes de começar (${a.validade.de}..${a.validade.ate})`);
+      const k = `${a.sujeito}|${a.predicado}`;
+      const ant = vistos.get(k);
+      const sobrepoe = (x, y) => (x.validade?.de ?? -Infinity) <= (y.validade?.ate ?? Infinity) && (y.validade?.de ?? -Infinity) <= (x.validade?.ate ?? Infinity);
+      if (ant && JSON.stringify(ant.a.valor) !== JSON.stringify(a.valor) && sobrepoe(ant.a, a) && (a.modalidade ?? "fato") === "fato" && (ant.a.modalidade ?? "fato") === "fato") e(cam, `afirmações conflitantes sobre ${a.sujeito}.${a.predicado}: ${JSON.stringify(ant.a.valor)} (fonte ${ant.a.fonte}) × ${JSON.stringify(a.valor)} (fonte ${a.fonte})`, { conflito: [{ caminho: ant.cam, valor: ant.a.valor, fonte: ant.a.fonte }, { caminho: cam, valor: a.valor, fonte: a.fonte }] });
+      else if (!ant) vistos.set(k, { a, cam });
+    });
+    return E2;
+  }
+  function paraFormatoDoMotor(p2) {
+    if ((p2?.manifesto?.formato ?? 1) !== FORMATO_PACOTE) return p2;
+    const { adaptadores = {}, marcos = [], misterios = [], fontes = [], afirmacoes, manifesto, ...resto } = structuredClone(p2);
+    const { convertidoDe, ...man } = manifesto;
+    const v1 = { manifesto: { ...man, formato: 1 }, ...resto, ...adaptadores.desconhecido || {} };
+    const pil = adaptadores.piloto || {};
+    if (pil.termos !== void 0) v1.vocabulario = { ...v1.vocabulario || {}, termos: pil.termos };
+    if (pil.tecnicasPorPapel !== void 0) v1.poderes = { ...v1.poderes || {}, tecnicas: pil.tecnicasPorPapel };
+    if (pil.plano !== void 0 || misterios.length) v1.cronologia = { ...v1.cronologia || {}, ...pil.plano !== void 0 ? { plano: pil.plano } : {}, ...misterios.length ? { misterio: misterios[0] } : {} };
+    const comCena = marcos.filter((m) => m.cenaDoPlano);
+    if (comCena.length) v1["eventos-canonicos"] = comCena.map((m) => ({ id: m.id, descricao: m.descricao, cap: m.janela?.cap, cena: m.cenaDoPlano, ...m.politica === "obrigatorio" ? { obrigatorio: true } : {} }));
+    const lista6 = Array.isArray(fontes) ? fontes : Object.entries(fontes || {}).map(([id, f]) => ({ id, ...f }));
+    const deSinais = lista6.filter((f) => Array.isArray(f?.gatilhos));
+    if (deSinais.length) v1.fontes = Array.isArray(fontes) ? Object.fromEntries(deSinais.map((f) => [f.id, f])) : fontes;
+    return v1;
+  }
+
   // engine/src/dados/atributos.js
   var t2 = (id, efeitos) => ({ id, familia: "tracos", faixa: [0, 1], neutro: 0.5, sonda: "traco", efeitos });
   var v = (id, efeitos) => ({ id, familia: "valores", faixa: [-10, 10], neutro: 0, sonda: "valor", efeitos });
@@ -24370,6 +24542,7 @@ N11.extincao 0.5: sumir desaparecer
     }
   };
   function carregarPacote(p) {
+    if (p?.manifesto?.formato === 2) p = paraFormatoDoMotor(p);
     const erros = validarPacote(p);
     if (erros.length) throw new PacoteInvalido(p?.manifesto?.id || "?", erros);
     const m = p.manifesto, v2 = p.vocabulario || {};
@@ -30321,7 +30494,7 @@ estudar de perto||peq fixo
       __ob.CTRL.escritasPendentes = () => __ob.PENDENTES.size;
       __ob.CTRL.umaEscrita = () => __ob.PENDENTES.size ? Promise.race([...__ob.PENDENTES]) : Promise.resolve();
     }
-    __ob.CKP = !(__ob.CKA || __ob.opcoes.retomar || __ob.CTRL || __ob.opcoes.transacaoCena) ? null : criarCheckpointer({ sistemas: __ob.SISTEMAS, estaticos: dadosDoMotor(), classes: { Objetivos }, versao: __ob.$VERSAO_CHECKPOINT, referencias: { classe: resolver }, fabricas: { ...__ob.FAB, ...__ob.E.FABRICAS, ...__ob.SG.FABRICAS, ...__ob.AG.FABRICAS, ...__ob.NI.FABRICAS } });
+    __ob.CKP = !(__ob.CKA || __ob.opcoes.retomar || __ob.CTRL || __ob.opcoes.transacaoCena || __ob.opcoes.checkpointNoFim) ? null : criarCheckpointer({ sistemas: __ob.SISTEMAS, estaticos: dadosDoMotor(), classes: { Objetivos }, versao: __ob.$VERSAO_CHECKPOINT, referencias: { classe: resolver }, fabricas: { ...__ob.FAB, ...__ob.E.FABRICAS, ...__ob.SG.FABRICAS, ...__ob.AG.FABRICAS, ...__ob.NI.FABRICAS } });
     __ob.manifestoObra = () => ({ obraId: __ob.opcoes.obraId ?? null, ramo: __ob.opcoes.ramo ?? "principal", semente: __ob.opcoes.semente ?? null, palavras: __ob.opcoes.palavras ?? null, universo: __ob.U0.id ?? null, versaoPacote: __ob.U0.versao ?? __ob.U0.manifesto?.versao ?? null, pacote: __ob.opcoes.pacote ? hashTexto(JSON.stringify(__ob.opcoes.pacote)) : null, viajante: __ob.opcoes.viajante ? hashTexto(JSON.stringify(__ob.opcoes.viajante)) : null, motor: __ob.$VERSAO_CHECKPOINT });
     __ob.checkpoint = (c2) => __ob.CKP.exportar({ capitulo: c2, capitulosPlanejados: __ob.nCap, semente: __ob.opcoes.semente ?? null, hashes: [...__ob.HASHES], manifesto: __ob.manifestoObra() });
     __ob.JANELA_MEM = __ob.LIM.historicoEmMemoria && (__ob.ARM || __ob.opcoes.arquivarHistorico) ? Math.max(__ob.LIM.historicoEmMemoria, 3 + Math.max(0, ...__ob.REGRAS_CASCATA.map((r) => r.atraso || 0))) : 0;
@@ -30343,7 +30516,7 @@ estudar de perto||peq fixo
         throw e;
       }
       const m0 = __ob.opcoes.retomar.meta;
-      if (m0.capitulosPlanejados !== __ob.nCap) {
+      if (m0.capitulosPlanejados !== __ob.nCap && !(__ob.opcoes.estenderHorizonte && m0.capitulosPlanejados < __ob.nCap && m0.capitulo === m0.capitulosPlanejados)) {
         const e = new Error(`checkpoint de uma obra com ${m0.capitulosPlanejados} capítulos; pedida com ${__ob.nCap}`);
         e.motivo = "obra";
         throw e;
@@ -30364,6 +30537,7 @@ estudar de perto||peq fixo
       const meta = __ob.CKP.restaurar(__ob.opcoes.retomar);
       __ob.C0 = meta.capitulo;
       __ob.OBS.retomadaEm = __ob.C0;
+      if (m0.capitulosPlanejados !== __ob.nCap) __ob.OBS.horizonteEstendido = { de: m0.capitulosPlanejados, para: __ob.nCap };
       if (__ob.$ramificadoDe) __ob.OBS.ramificadoDe = __ob.$ramificadoDe;
     }
   }
@@ -33894,7 +34068,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.54.0";
+  var VERSAO_CHECKPOINT = "5.55.0";
   function escreverObra(opcoes = {}) {
     const it = gerarObra(opcoes);
     let r;
@@ -33941,6 +34115,11 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       }
       yield __ob.capitulos[__ob.capitulos.length - 1];
       capitulo8(__ob, __cap);
+    }
+    if (__ob.opcoes.checkpointNoFim && __ob.nCap > __ob.C0) {
+      const ck = __ob.checkpoint(__ob.nCap);
+      __ob.OBS.checkpoints = (__ob.OBS.checkpoints || 0) + 1;
+      __ob.opcoes.aoCheckpoint?.(ck);
     }
     preparar6(__ob);
     return __ob.saida;
@@ -34376,7 +34555,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       return { relacao: r, nome: nomeRelacao(r), total: x.tot, parceiros, sentidos: x.sents.map(([s, v2]) => ({ sentido: s, nome: nomeSentido(s), parte: v2 })), papel: papelTipico, comportamento: COMPORTAMENTO[sA]?.(papelTipico) || null, intencao: INTENCAO3(an.lema, r, papelTipico, x.itens[0]?.b, sA, x.sents[0]?.[0]) };
     });
     const porForma = {};
-    const diferencas = [];
+    const diferencas2 = [];
     const tot = [...e.rel.values()].reduce((s, x) => s + x.tot, 0) || 1;
     for (const [f, m] of e.forma) {
       if (forma2 && f !== forma2) continue;
@@ -34385,10 +34564,10 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       for (const [r, x] of m) {
         const geral = e.rel.get(r)?.tot || 0;
         const a1 = x.tot / tf, a0 = geral / tot;
-        if (x.tot >= 3 && a1 > a0 * 1.8 && a1 > 0.08) diferencas.push({ forma: f, relacao: r, nome: nomeRelacao(r), naForma: +(100 * a1).toFixed(0), noGeral: +(100 * a0).toFixed(0) });
+        if (x.tot >= 3 && a1 > a0 * 1.8 && a1 > 0.08) diferencas2.push({ forma: f, relacao: r, nome: nomeRelacao(r), naForma: +(100 * a1).toFixed(0), noGeral: +(100 * a0).toFixed(0) });
       }
     }
-    diferencas.sort((a, b) => b.naForma / Math.max(1, b.noGeral) - a.naForma / Math.max(1, a.noGeral));
+    diferencas2.sort((a, b) => b.naForma / Math.max(1, b.noGeral) - a.naForma / Math.max(1, a.noGeral));
     const construcoes = [];
     const lig = e.rel.get("liga a");
     if (lig && lig.tot >= 5) construcoes.push({ padrao: `${an.lema} + adjetivo`, exemplo: `${an.lema} ${lig.itens[0]?.b || ""}`.trim(), significado: an.lema === "andar" ? "estado prolongado (andar triste = está triste há um tempo)" : "atribui um estado" });
@@ -34408,7 +34587,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       total: e.total,
       relacoes: rels.sort((a, b) => b.total - a.total),
       porForma,
-      diferencas: diferencas.slice(0, 10),
+      diferencas: diferencas2.slice(0, 10),
       construcoes,
       outrasClasses: outras,
       restricoes: anim != null && suj.tot >= 8 ? [anim >= 0.6 ? `o sujeito costuma ser animado (${Math.round(anim * 100)}%)` : `o sujeito pode ser coisa ou ideia (animado só ${Math.round(anim * 100)}%)`] : []
@@ -40288,7 +40467,38 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   var ETAPAS_LOTE_GERADO = Object.freeze(["inicio", "registros", "eventos", "manifesto", "confirmado"]);
   var chave4 = (obra, ramo) => `${obra}@${ramo}`;
   async function lerManifesto(A, obra, ramo = "principal") {
-    return await A.get("manifestos", chave4(obra, ramo)) || null;
+    const m = await A.get("manifestos", chave4(obra, ramo)) || null;
+    if (!m) return null;
+    if (m.formato == null) return { ...m, formato: 2, capitulos: m.capitulos ?? Array.from({ length: m.capitulosAte || 0 }, (_, i) => i + 1), migradoDe: 1 };
+    return m;
+  }
+  var chaveSelo = (obra, ramo, volume) => `${obra}@${ramo}:${volume}`;
+  async function impressaoDosCapitulos(A, obra, ramo, de, ate) {
+    const { createHash } = await node("crypto");
+    const pad = (n) => String(n).padStart(9, "0");
+    const h = createHash("sha256");
+    for (let n = de; n <= ate; n++) {
+      const c2 = await A.get("capitulos", `${obra}@${ramo}:${pad(n)}`);
+      if (!c2) throw new Error(`volume: capítulo ${n} não existe`);
+      h.update(n + "\0" + c2.texto + "");
+    }
+    return h.digest("hex").slice(0, 32);
+  }
+  async function selarVolume(A, { obra, ramo = "principal", volume, de, ate }) {
+    const m = await lerManifesto(A, obra, ramo);
+    if (!m || m.capitulosAte < ate) throw new Error(`volume ${volume}: a obra só vai até o capítulo ${m?.capitulosAte ?? 0}`);
+    const selo = { volume, de, ate, impressao: await impressaoDosCapitulos(A, obra, ramo, de, ate), seladoEm: (/* @__PURE__ */ new Date()).toISOString() };
+    await A.put("selos", chaveSelo(obra, ramo, volume), selo);
+    return selo;
+  }
+  async function conferirVolumes(A, { obra, ramo = "principal" }) {
+    const out = [];
+    for (const k of await A.listar("selos", { prefixo: `${obra}@${ramo}:` })) {
+      const s = await A.get("selos", k);
+      const agora = await impressaoDosCapitulos(A, obra, ramo, s.de, s.ate);
+      out.push({ volume: s.volume, de: s.de, ate: s.ate, intacto: agora === s.impressao });
+    }
+    return out;
   }
   async function gravarLoteDuravel(A, dir, { obra, ramo = "principal", capitulos = [], eventos = [], checkpoint = null, arquivos = [], revisaoBase = void 0 }, { falharEm = null, aoEtapa = null } = {}) {
     const fs = await node("fs/promises");
@@ -40300,6 +40510,11 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     };
     const ant = await lerManifesto(A, obra, ramo);
     await fs.mkdir(dir, { recursive: true });
+    if (typeof A.listar === "function") for (const k of await A.listar("selos", { prefixo: `${obra}@${ramo}:` })) {
+      const sl = await A.get("selos", k);
+      const dentro = capitulos.filter((c2) => c2.numero >= sl.de && c2.numero <= sl.ate).map((c2) => c2.numero);
+      if (dentro.length) throw Object.assign(new Error(`volume ${sl.volume} selado (capítulos ${sl.de}–${sl.ate}): recusada a regravação de ${dentro.join(", ")}`), { codigo: "SELADO" });
+    }
     const impressao = createHash("sha256").update(JSON.stringify([capitulos.map((c2) => [c2.numero, c2.texto]), eventos.map((e) => e.id), checkpoint?.meta?.capitulo ?? checkpoint?.capitulo ?? null, arquivos.map((f) => [f.nome, String(f.conteudo).length])])).digest("hex").slice(0, 32);
     const base2 = revisaoBase === void 0 ? ant?.revisao || 0 : revisaoBase;
     if (ant && ant.impressao === impressao && ant.revisao === base2 + 1) return ant;
@@ -40369,7 +40584,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     const capitulos = [];
     const eventos = [];
     const jaGravados = (await A.diario.eventos(obra, ramo)).length;
-    const it = gerarObra2({ ...opcoes, efemero: true, controle, ...ck0 ? { retomar: ck0 } : {}, checkpointACada: 0, ...ck0 ? { indiceEventosInicial: jaGravados } : {}, aoCheckpoint: (c2) => {
+    const it = gerarObra2({ ...opcoes, efemero: true, controle, checkpointNoFim: true, ...ck0 ? { retomar: ck0 } : {}, checkpointACada: 0, ...ck0 ? { indiceEventosInicial: jaGravados } : {}, aoCheckpoint: (c2) => {
       if (c2.meta.capitulo === ate) ck = JSON.parse(JSON.stringify(c2));
     }, aoEventosDoCapitulo: (n2, evs) => {
       for (const e of evs) eventos.push(eventoDoNucleo2(e));
@@ -40709,149 +40924,6 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       },
       estatisticas: () => ({ ...st, trabalho0: trabalho.size, ativa0: ativa.size })
     };
-  }
-
-  // engine/src/pacote-v2.js
-  var FORMATO_PACOTE = 2;
-  var MAPA_V1 = {
-    manifesto: { para: "manifesto" },
-    personagens: { para: "personagens" },
-    lugares: { para: "lugares" },
-    entidades: { para: "entidades" },
-    faccoes: { para: "faccoes" },
-    regras: { para: "regras" },
-    acoes: { para: "acoes" },
-    perfis: { para: "perfis" },
-    poderes: { para: "poderes", parcial: { "poderes.tecnicas": "técnicas indexadas pelos papéis do piloto (G, A, A2, inimigo), sem papel genérico: vão para adaptadores.piloto.tecnicasPorPapel" } },
-    vocabulario: { para: "vocabulario", parcial: { "vocabulario.termos": "termos de adaptação do piloto (nome do piloto → nome do universo): vão para adaptadores.piloto.termos" } },
-    cronologia: { para: null, parcial: { "cronologia.plano": "plano de capítulos do planejador piloto: vai para adaptadores.piloto.plano" } },
-    /* cronologia.misterio tem equivalente: misterios[0] */
-    "eventos-canonicos": { para: "marcos", parcial: { "eventos-canonicos[].cena": "tipo de cena do plano não identifica o acontecimento: vira marcos[].cenaDoPlano (só sinal de planejamento)" } }
-  };
-  var MARCO_LACUNAS = ["tipo", "participantes", "resultadoEsperado", "precondicoes"];
-  function converterPacoteV1(v1) {
-    var _a;
-    if (!v1 || typeof v1 !== "object") throw new Error("pacote do formato 1 ausente");
-    const fmt2 = v1.manifesto?.formato ?? 1;
-    if (fmt2 !== 1) throw new Error(`conversor do formato 1 recebeu formato ${fmt2}`);
-    const p = { manifesto: { ...v1.manifesto, formato: FORMATO_PACOTE, convertidoDe: 1 }, adaptadores: {} };
-    const semEquivalente = [];
-    const lacunas = [];
-    for (const [k, v2] of Object.entries(v1)) {
-      const m = MAPA_V1[k];
-      if (!m) {
-        semEquivalente.push({ caminho: k, destino: "adaptadores.desconhecido." + k, motivo: "campo desconhecido do formato 1" });
-        ((_a = p.adaptadores).desconhecido || (_a.desconhecido = {}))[k] = structuredClone(v2);
-        continue;
-      }
-      if (m.para && k !== "manifesto") p[m.para] = structuredClone(v2);
-      for (const [cam, motivo] of Object.entries(m.parcial || {})) {
-        const [raiz4, sub2] = cam.replace("[]", "").split(".");
-        const tem2 = Array.isArray(v2) ? v2.some((x) => x?.[sub2] !== void 0) : v2?.[sub2] !== void 0;
-        if (tem2) semEquivalente.push({ caminho: cam, motivo });
-      }
-    }
-    const pil = p.adaptadores.piloto = {};
-    if (v1.cronologia?.plano !== void 0) pil.plano = structuredClone(v1.cronologia.plano);
-    if (v1.vocabulario?.termos !== void 0) {
-      pil.termos = structuredClone(v1.vocabulario.termos);
-      delete p.vocabulario.termos;
-    }
-    if (v1.poderes?.tecnicas !== void 0) {
-      pil.tecnicasPorPapel = structuredClone(v1.poderes.tecnicas);
-      delete p.poderes.tecnicas;
-    }
-    p.misterios = v1.cronologia?.misterio ? [structuredClone(v1.cronologia.misterio)] : [];
-    p.marcos = (v1["eventos-canonicos"] || []).map((e) => ({ id: e.id, descricao: e.descricao, janela: { cap: e.cap }, politica: e.obrigatorio ? "obrigatorio" : "alteravel", cenaDoPlano: e.cena ?? null, tipo: null, participantes: [], precondicoes: [], resultadoEsperado: [] }));
-    for (const m of p.marcos) lacunas.push({ caminho: `marcos[${m.id}]`, faltam: MARCO_LACUNAS, motivo: "o formato 1 só diz a cena do plano; sem tipo, participantes e resultado o marco não pode ser confirmado (MN-C06)" });
-    if (!v1.fontes) lacunas.push({ caminho: "fontes", faltam: ["fontes"], motivo: "o formato 1 não registra a origem de cada afirmação (obra, edição, referência)" });
-    p.fontes = v1.fontes ? structuredClone(v1.fontes) : [];
-    if (!Object.keys(pil).length) delete p.adaptadores.piloto;
-    return { pacote: p, semEquivalente, lacunas };
-  }
-  function validarPacoteV2(p) {
-    const E2 = [];
-    const e = (caminho, mensagem) => E2.push({ caminho, mensagem });
-    if (p?.manifesto?.formato !== FORMATO_PACOTE) e("manifesto.formato", `esperado ${FORMATO_PACOTE}`);
-    for (const k of ["id", "nome", "versao", "enredo"]) if (!p?.manifesto?.[k]) e("manifesto." + k, "obrigatório");
-    for (const k of ["personagens", "lugares", "entidades", "marcos", "misterios", "fontes"]) if (!Array.isArray(p?.[k])) e(k, "lista obrigatória");
-    if (!p?.regras || typeof p.regras !== "object") e("regras", "objeto obrigatório");
-    const ids = /* @__PURE__ */ new Set();
-    for (const [i, x] of (p?.personagens || []).entries()) {
-      if (!x?.id) e(`personagens[${i}].id`, "obrigatório");
-      else if (ids.has(x.id)) e(`personagens[${i}].id`, `repetido: ${x.id}`);
-      else ids.add(x.id);
-    }
-    for (const [i, m] of (p?.marcos || []).entries()) {
-      if (!m?.id) e(`marcos[${i}].id`, "obrigatório");
-      if (!["obrigatorio", "alteravel", "proibido"].includes(m?.politica)) e(`marcos[${i}].politica`, `inválida: ${m?.politica}`);
-      if (!Number.isInteger(m?.janela?.cap) || m.janela.cap < 1) e(`marcos[${i}].janela.cap`, "capítulo inválido");
-      for (const k of MARCO_LACUNAS) if (!(k in (m || {}))) e(`marcos[${i}].${k}`, "campo ausente");
-    }
-    return E2;
-  }
-  function validarPacoteProfundo(p) {
-    const E2 = [...validarPacoteV2(p)];
-    const e = (caminho, mensagem, extra = {}) => E2.push({ caminho, mensagem, ...extra });
-    const PERIGOSAS = /* @__PURE__ */ new Set(["__proto__", "constructor", "prototype"]);
-    const andar = (v2, cam) => {
-      if (!v2 || typeof v2 !== "object") return;
-      for (const k of Object.keys(v2)) {
-        if (PERIGOSAS.has(k)) e(`${cam}.${k}`, "chave proibida (dado executável ou de protótipo)");
-        andar(v2[k], Array.isArray(v2) ? `${cam}[${k}]` : `${cam}.${k}`);
-      }
-    };
-    andar(p, "$");
-    const ids = /* @__PURE__ */ new Set([...(p.personagens || []).map((x) => x.id), ...(p.entidades || []).map((x) => x.id), ...(p.faccoes || []).map((x) => x.id)]);
-    const lugares = new Set((p.lugares || []).map((l) => l.nome));
-    const fontes = new Set((p.fontes || []).map((f) => f.id));
-    (p.faccoes || []).forEach((f, i) => (f.membros || []).forEach((m, j) => {
-      if (!ids.has(m)) e(`$.faccoes[${i}].membros[${j}]`, `referência a ID inexistente: ${m}`);
-    }));
-    const marcos = new Map((p.marcos || []).map((m) => [m.id, m]));
-    (p.marcos || []).forEach((m, i) => {
-      (m.participantes || []).forEach((x, j) => {
-        const id = typeof x === "string" ? x : x?.id;
-        if (!ids.has(id)) e(`$.marcos[${i}].participantes[${j}]`, `referência a ID inexistente: ${id}`);
-      });
-      if (m.local && !lugares.has(m.local)) e(`$.marcos[${i}].local`, `lugar inexistente: ${m.local}`);
-      if (m.janela?.ate != null && m.janela.ate < m.janela.cap) e(`$.marcos[${i}].janela.ate`, `janela termina (${m.janela.ate}) antes de começar (${m.janela.cap})`);
-      for (const [j, d2] of (m.dependencias || []).entries()) {
-        if (!marcos.has(d2)) e(`$.marcos[${i}].dependencias[${j}]`, `marco inexistente: ${d2}`);
-        else if (marcos.get(d2).janela?.cap > m.janela?.cap) e(`$.marcos[${i}].dependencias[${j}]`, `depende de ${d2}, que vem depois (cap ${marcos.get(d2).janela.cap} > ${m.janela.cap})`);
-      }
-      if (m.fonte && !fontes.has(m.fonte)) e(`$.marcos[${i}].fonte`, `fonte inexistente: ${m.fonte}`);
-    });
-    const cor = /* @__PURE__ */ new Map();
-    const pilha = [];
-    const dfs = (id) => {
-      cor.set(id, 1);
-      pilha.push(id);
-      for (const d2 of marcos.get(id)?.dependencias || []) {
-        if (!marcos.has(d2)) continue;
-        if (cor.get(d2) === 1) {
-          const ciclo = pilha.slice(pilha.indexOf(d2)).concat(d2);
-          e(`$.marcos[${[...marcos.keys()].indexOf(id)}].dependencias`, `ciclo entre marcos: ${ciclo.join(" → ")}`, { ciclo });
-        } else if (!cor.get(d2)) dfs(d2);
-      }
-      pilha.pop();
-      cor.set(id, 2);
-    };
-    for (const id of marcos.keys()) if (!cor.get(id)) dfs(id);
-    const vistos = /* @__PURE__ */ new Map();
-    (p.afirmacoes || []).forEach((a, i) => {
-      const cam = `$.afirmacoes[${i}]`;
-      if (!a.fonte) e(cam + ".fonte", "afirmação sem fonte");
-      else if (!fontes.has(a.fonte)) e(cam + ".fonte", `fonte inexistente: ${a.fonte}`);
-      if (a.sujeito && !ids.has(a.sujeito)) e(cam + ".sujeito", `referência a ID inexistente: ${a.sujeito}`);
-      if (a.validade && a.validade.ate != null && a.validade.ate < a.validade.de) e(cam + ".validade", `validade termina antes de começar (${a.validade.de}..${a.validade.ate})`);
-      const k = `${a.sujeito}|${a.predicado}`;
-      const ant = vistos.get(k);
-      const sobrepoe = (x, y) => (x.validade?.de ?? -Infinity) <= (y.validade?.ate ?? Infinity) && (y.validade?.de ?? -Infinity) <= (x.validade?.ate ?? Infinity);
-      if (ant && JSON.stringify(ant.a.valor) !== JSON.stringify(a.valor) && sobrepoe(ant.a, a) && (a.modalidade ?? "fato") === "fato" && (ant.a.modalidade ?? "fato") === "fato") e(cam, `afirmações conflitantes sobre ${a.sujeito}.${a.predicado}: ${JSON.stringify(ant.a.valor)} (fonte ${ant.a.fonte}) × ${JSON.stringify(a.valor)} (fonte ${a.fonte})`, { conflito: [{ caminho: ant.cam, valor: ant.a.valor, fonte: ant.a.fonte }, { caminho: cam, valor: a.valor, fonte: a.fonte }] });
-      else if (!ant) vistos.set(k, { a, cam });
-    });
-    return E2;
   }
 
   // engine/src/camadas-canone.js
@@ -41900,6 +41972,23 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     }
     return out;
   }
+  function propagarDivergencia(N, marcos, { conhecimento = null } = {}) {
+    const r = new Map(avaliarContratos(N, marcos).map((x) => [x.id, x]));
+    const invalidos = /* @__PURE__ */ new Map();
+    const divergentes = [...r.values()].filter((x) => ["nao-aconteceu", "impossivel", "tipo-sem-resultado"].includes(x.estado)).map((x) => x.id);
+    const fila = [...divergentes.map((d2) => ({ id: d2, cadeia: [d2] }))];
+    while (fila.length) {
+      const { id, cadeia } = fila.shift();
+      for (const m of marcos) if ((m.dependencias || []).includes(id) && !invalidos.has(m.id) && !divergentes.includes(m.id)) {
+        const c2 = [...cadeia, m.id];
+        invalidos.set(m.id, { id: m.id, estado: "invalidado", motivo: `depende de ${id}, que ${divergentes.includes(id) ? "divergiu" : "foi invalidado"}`, cadeia: c2 });
+        fila.push({ id: m.id, cadeia: c2 });
+      }
+    }
+    const previsoes = conhecimento ? conhecimento.conferir() : [];
+    const estados = marcos.map((m) => invalidos.get(m.id) ?? r.get(m.id));
+    return { estados, divergentes, invalidados: [...invalidos.values()], ativos: estados.filter((x) => !["invalidado", "nao-aconteceu", "impossivel", "tipo-sem-resultado"].includes(x.estado)).map((x) => x.id), previsoes };
+  }
 
   // engine/src/alma-corpo.js
   function criarRegistroDeAlmas({ estadoSalvo = null } = {}) {
@@ -42202,6 +42291,220 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       await w.terminate();
     }, terminado };
     return controle;
+  }
+
+  // engine/src/opcoes-ambiente.js
+  var OPCOES_CONHECIDAS = Object.freeze(["universo", "pacote", "capitulos", "palavras", "semente", "protegidos", "decisoes", "arco", "funcoes", "narrador", "genero", "leve", "limites", "distanciaNarrativa", "usarModelo", "fidelidadeCanonica", "aprendizado", "figurantesNomeados", "selecaoCandidatos", "orcamentos", "experimento", "anotar", "efemero"]);
+  var AMBIENTES2 = Object.freeze({
+    site: { backends: ["indexeddb", "memoria"], modelo: true, longo: true },
+    worker: { backends: ["opfs", "memoria"], modelo: false, longo: true },
+    modelo: { backends: ["indexeddb", "memoria"], modelo: true, longo: true },
+    cli: { backends: ["sqlite", "arquivos", "memoria"], modelo: false, longo: false }
+  });
+  var CAP_BACKEND = { indexeddb: "indexedDB", opfs: "opfs", sqlite: "sqlite", arquivos: "fs", memoria: null };
+  function negociarOpcoes(pedidas = {}, { ambiente, capacidades = {} } = {}) {
+    const A = AMBIENTES2[ambiente];
+    if (!A) throw new Error(`ambiente desconhecido: ${ambiente} (conhecidos: ${Object.keys(AMBIENTES2).join(", ")})`);
+    const opcoes = {};
+    const ignoradas = [];
+    const ajustes = [];
+    const erros = [];
+    for (const [k, v3] of Object.entries(pedidas)) {
+      if (v3 === void 0) continue;
+      if (!OPCOES_CONHECIDAS.includes(k)) {
+        ignoradas.push({ opcao: k, motivo: "opção desconhecida pelo motor" });
+        continue;
+      }
+      opcoes[k] = v3;
+    }
+    if (opcoes.pacote && opcoes.universo) {
+      ignoradas.push({ opcao: "universo", motivo: "há pacote externo: o pacote manda" });
+      delete opcoes.universo;
+    }
+    if (opcoes.usarModelo && !(A.modelo && capacidades.modelo)) {
+      ignoradas.push({ opcao: "usarModelo", motivo: A.modelo ? "modelo de linguagem não carregado neste ambiente" : `o ambiente ${ambiente} não roda o modelo de linguagem` });
+      delete opcoes.usarModelo;
+    }
+    if (A.longo && opcoes.capitulos > 300) {
+      if (!opcoes.leve) {
+        ajustes.push({ opcao: "leve", de: opcoes.leve ?? false, para: true, motivo: "obra acima de 300 capítulos no navegador" });
+        opcoes.leve = true;
+      }
+      if (!opcoes.limites?.historicoEmMemoria) {
+        ajustes.push({ opcao: "limites.historicoEmMemoria", de: opcoes.limites?.historicoEmMemoria ?? 0, para: 20, motivo: "obra acima de 300 capítulos no navegador" });
+        opcoes.limites = { ...opcoes.limites || {}, historicoEmMemoria: 20 };
+      }
+    }
+    const v2 = validarLimites(opcoes.limites || {});
+    erros.push(...v2.erros);
+    const backend = A.backends.find((b) => !CAP_BACKEND[b] || capacidades[CAP_BACKEND[b]]);
+    const precisaGuardar = (opcoes.limites?.historicoEmMemoria || 0) > 0 || (opcoes.limites?.capitulosEmMemoria || 0) > 0;
+    if (precisaGuardar && backend === "memoria") {
+      ajustes.push({ opcao: "limites.historicoEmMemoria/capitulosEmMemoria", de: "janela", para: 0, motivo: `sem armazenamento disponível em ${ambiente}: tudo fica na memória` });
+      opcoes.limites = { ...opcoes.limites, historicoEmMemoria: 0, capitulosEmMemoria: 0 };
+    }
+    const estimativaBytes = Math.round((opcoes.capitulos || 0) * (opcoes.palavras || 0) * 7);
+    const avisos = [];
+    if (capacidades.cotaBytes && estimativaBytes > capacidades.cotaBytes) avisos.push(`a obra deve ocupar cerca de ${estimativaBytes} bytes e a cota é ${capacidades.cotaBytes}: a geração para com diagnóstico quando a cota acabar`);
+    return { ambiente, opcoes, backend, limites: validarLimites(opcoes.limites || {}).limites, ignoradas, ajustes, erros, avisos, estimativaBytes };
+  }
+  function comCota(A, cotaBytes) {
+    let usados = 0;
+    const medir = (v2) => v2 === void 0 ? 0 : JSON.stringify(v2).length;
+    const cobrar = (colecao, chave6, v2) => {
+      const n = medir(v2);
+      if (usados + n > cotaBytes) throw Object.assign(new Error(`cota de armazenamento esgotada: ${usados} + ${n} bytes passa de ${cotaBytes} (gravando ${colecao}/${chave6})`), { codigo: "COTA", diagnostico: { usados, pedido: n, cota: cotaBytes, colecao, chave: chave6 } });
+      usados += n;
+    };
+    return new Proxy(A, { get(alvo, p) {
+      if (p === "put") return async (c2, k, v2) => {
+        cobrar(c2, k, v2);
+        return alvo.put(c2, k, v2);
+      };
+      if (p === "loteCompleto") return async (o) => {
+        for (const r of o.registros || []) cobrar(r.colecao, r.chave, r.valor);
+        return alvo.loteCompleto(o);
+      };
+      if (p === "usoDaCota") return () => ({ usados, cota: cotaBytes });
+      const x = alvo[p];
+      return typeof x === "function" ? x.bind(alvo) : x;
+    } });
+  }
+
+  // engine/src/conversao-universos.js
+  function criarConversaoEntreUniversos({ regras = [] } = {}) {
+    const R3 = [];
+    const add3 = (r) => {
+      if (!r?.autorizadaPor) throw new Error(`regra ${r?.id ?? "?"} sem autorização (autorizadaPor)`);
+      if (!r.proibido && (!r.vira || !r.recurso || !(r.custo >= 0))) throw new Error(`regra ${r.id}: conversão precisa de vira, recurso e custo`);
+      R3.push({ ...r });
+    };
+    regras.forEach(add3);
+    function situacao(poder, de, para) {
+      const r = R3.find((x) => x.de === de && x.para === para && x.poder === poder);
+      if (!r) return { poder, estado: "indisponivel", motivo: `sem regra autorizada de ${de} para ${para}` };
+      if (r.proibido) return { poder, estado: "proibido", motivo: r.motivo || "proibido pelo autor", regra: r.id };
+      return { poder, estado: "disponivel", vira: r.vira, recurso: r.recurso, custo: r.custo, regra: r.id };
+    }
+    return {
+      autorizar: add3,
+      converter: (viajante, de, para) => (viajante.poderes || []).map((p) => situacao(p, de, para)),
+      /** usa o poder no núcleo: só se disponível; o núcleo cobra o custo e recusa sem recurso */
+      usar(N, quem, poder, de, para) {
+        const s = situacao(poder, de, para);
+        if (s.estado !== "disponivel") return { ok: false, ...s };
+        try {
+          const id = N.emitir("usar_tecnica", { agente: quem, tecnica: s.vira, recurso: s.recurso, custo: s.custo });
+          return { ok: !!id, evento: id, ...s };
+        } catch (e) {
+          return { ok: false, ...s, estado: "recusado", motivo: e.message };
+        }
+      }
+    };
+  }
+
+  // engine/src/assistente-importacao.js
+  var CODIGO = /\bfunction\s*\(|=>|<\s*script|\beval\s*\(|\bimport\s*\(|\brequire\s*\(|\bnew\s+Function\b/i;
+  function semCodigo(v2, cam, erros) {
+    if (typeof v2 === "string") {
+      if (CODIGO.test(v2)) erros.push({ caminho: cam, mensagem: "valor parece código executável: dados não são executados, remova" });
+      return;
+    }
+    if (v2 && typeof v2 === "object") for (const k of Object.keys(v2)) {
+      if (["__proto__", "constructor", "prototype"].includes(k)) erros.push({ caminho: `${cam}.${k}`, mensagem: "chave proibida" });
+      semCodigo(v2[k], Array.isArray(v2) ? `${cam}[${k}]` : `${cam}.${k}`, erros);
+    }
+  }
+  function diferencas(a, b, cam = "$", out = []) {
+    if (JSON.stringify(a) === JSON.stringify(b)) return out;
+    if (a && b && typeof a === "object" && typeof b === "object" && Array.isArray(a) === Array.isArray(b)) {
+      const chave6 = (x, i) => x && typeof x === "object" && x.id != null ? `id=${x.id}` : String(i);
+      if (Array.isArray(a)) {
+        const ma = new Map(a.map((x, i) => [chave6(x, i), x]));
+        const mb = new Map(b.map((x, i) => [chave6(x, i), x]));
+        for (const [k, x] of mb) if (!ma.has(k)) out.push({ tipo: "entra", caminho: `${cam}[${k}]` });
+        else diferencas(ma.get(k), x, `${cam}[${k}]`, out);
+        for (const k of ma.keys()) if (!mb.has(k)) out.push({ tipo: "sai", caminho: `${cam}[${k}]` });
+        return out;
+      }
+      for (const k of /* @__PURE__ */ new Set([...Object.keys(a), ...Object.keys(b)])) {
+        if (!(k in a)) out.push({ tipo: "entra", caminho: `${cam}.${k}` });
+        else if (!(k in b)) out.push({ tipo: "sai", caminho: `${cam}.${k}` });
+        else diferencas(a[k], b[k], `${cam}.${k}`, out);
+      }
+      return out;
+    }
+    out.push({ tipo: "muda", caminho: cam, de: a, para: b });
+    return out;
+  }
+  function assistenteDeImportacao(texto2, { pacoteAtual = null, escreverObra: escreverObra2 = null, preSimular = true } = {}) {
+    const etapas = [];
+    const fim = (etapa, erros, extra = {}) => ({ ok: !erros.length, paradoEm: erros.length ? etapa : null, etapas, erros, ...extra });
+    let dados;
+    try {
+      dados = typeof texto2 === "string" ? JSON.parse(texto2) : texto2;
+    } catch (e) {
+      return fim("ler", [{ caminho: "$", mensagem: `JSON inválido: ${e.message}` }]);
+    }
+    etapas.push("ler");
+    const ec = [];
+    semCodigo(dados, "$", ec);
+    if (ec.length) return fim("sem-codigo", ec);
+    etapas.push("sem-codigo");
+    let pacote = dados;
+    let convertido = null;
+    if ((dados.manifesto?.formato ?? 1) === 1) {
+      const c2 = converterPacoteV1(dados);
+      pacote = c2.pacote;
+      convertido = { semEquivalente: c2.semEquivalente, lacunas: c2.lacunas };
+    }
+    const ev2 = validarPacoteProfundo(pacote);
+    if (ev2.length) return fim("validar", ev2, { convertido });
+    etapas.push("validar");
+    const difs = pacoteAtual ? diferencas(pacoteAtual, pacote) : [];
+    etapas.push("diferencas");
+    let previa = null;
+    if (preSimular && escreverObra2) {
+      try {
+        const o = escreverObra2({ pacote: dados, capitulos: 1, palavras: 300, semente: "previa", efemero: true });
+        previa = { palavras: o.palavras, eventos: o.nucleo?.eventos ?? null };
+      } catch (e) {
+        return fim("pre-simulacao", [{ caminho: "$", mensagem: `o motor recusou na pré-simulação: ${e.message}` }], { diferencas: difs, convertido });
+      }
+      etapas.push("pre-simulacao");
+    }
+    return fim(null, [], { pacote, diferencas: difs, convertido, previa });
+  }
+
+  // engine/src/retcon.js
+  async function validarCanoneNoDiario(D2, obra, ramo, marcos, { capAtual }) {
+    const evs = await D2.eventos(obra, ramo);
+    const out = [];
+    for (const m of marcos) {
+      const ate = m.janela?.ate ?? m.janela?.cap;
+      const r = m.resultadoEsperado || {};
+      const cand = evs.filter((e) => e.tipo === m.tipo && (m.participantes || []).every((p) => (e.participantes || []).some((x) => x.id === p)));
+      const naJanela = cand.filter((e) => e.instante.cap >= (m.janela?.cap ?? 0) && e.instante.cap <= ate);
+      const cumpre = (e) => !r.atributo || (e.efeitos || []).some((f) => f.sujeito === r.sujeito && [f.atributo, f.objeto, f.tipo].includes(r.atributo) && f.valor === r.valor);
+      const ok = naJanela.find(cumpre);
+      out.push({ id: m.id, estado: ok ? "confirmado" : naJanela.length ? capAtual > ate ? "tipo-sem-resultado" : "pendente" : capAtual < (m.janela?.cap ?? 0) ? "futuro" : capAtual <= ate ? "pendente" : "nao-aconteceu", evidencia: ok?.id ?? null, pos: ok?.pos ?? null });
+    }
+    return out;
+  }
+  async function impactoDeRetcon(D2, obra, ramo, idEvento) {
+    const e = await D2.porId(obra, ramo, idEvento);
+    if (!e) throw Object.assign(new Error(`retcon: evento inexistente ${idEvento}`), { codigo: "ORFA" });
+    const dep = await D2.consultaCausal(obra, ramo, { evento: idEvento, direcao: "dependentes", porPagina: 1e6 });
+    const pos = new Map((await D2.eventos(obra, ramo)).map((x) => [x.id, x]));
+    const afetados = [e, ...dep.nos.map((n) => pos.get(n.id))].sort((a, b) => a.pos - b.pos);
+    const p = afetados[0];
+    return { evento: idEvento, posicao: e.pos, afetados: afetados.map((x) => ({ id: x.id, cap: x.instante.cap, cena: x.instante.cena ?? null })), primeiraCenaAfetada: { evento: p.id, cap: p.instante.cap, cena: p.instante.cena ?? null }, dependentes: dep.nos.length };
+  }
+  async function aplicarRetcon(D2, obra, ramo, idEvento, novaVersao, { novoRamo }) {
+    const imp = await impactoDeRetcon(D2, obra, ramo, idEvento);
+    await D2.criarRamo(obra, novoRamo, { pai: ramo, divergencia: imp.posicao - 1 });
+    await D2.anexar(obra, novoRamo, [{ ...novaVersao, id: novaVersao.id ?? `${idEvento}~retcon` }]);
+    return { ...imp, novoRamo, preservado: ramo };
   }
 
   // engine/src/index.js
@@ -43656,9 +43959,7 @@ function escreverObraTela() {
   $('obOut').innerHTML = '<p class="mut" id="obProg">Planejando a obra…</p>';
   $('obGo').disabled = true;
   // capítulo a capítulo: a página não trava, e dá para ver o progresso
-  if (N > 300) { op.leve = true; op.limites = { ...(op.limites || {}), historicoEmMemoria: 20 }; } // v4.4: obra longa — o passado vai para o IndexedDB
   op.distanciaNarrativa = Number($('obDist')?.value || 0.4);
-  if ($('obLM')?.checked) { op.usarModelo = true; $('obOut').innerHTML = '<p class="mut" id="obProg">Carregando o modelo de linguagem (4 MB)…</p>'; carregarModeloSite().then(() => rodarGerador((x) => gerarComModelo({ ...op, ...x }), op, N, [])); return; }
   // v4.0: pacote carregado, limites, cânone, aprendizado, conteúdo novo, seleção, segundo plano
   const uni = $('obUni').value; if (uni.startsWith('pacote:')) { op.pacote = PACOTES_EXTRA[uni.slice(7)]; delete op.universo; }
   const lim = lerLimites(); if (Object.keys(lim).length) op.limites = { ...(op.limites || {}), ...lim };
@@ -43666,8 +43967,18 @@ function escreverObraTela() {
   if ($('obApr')?.checked) op.aprendizado = aprGlobal();
   if ($('obNomes')?.checked) op.figurantesNomeados = true;
   if ($('obSelCand')?.checked) op.selecaoCandidatos = true;
-  if ($('obWorker')?.checked && gerarNoWorker(op, N)) return;
-  rodarGerador((x) => M.gerarObra({ ...op, ...x }), op, N, []);
+  if ($('obLM')?.checked) op.usarModelo = true;
+  // MN-L02/B10: um só caminho de opções; o que o ambiente ajusta ou ignora aparece, nada some em silêncio.
+  // Antes, o modo com modelo voltava antes de aplicar pacote, limites e cânone; agora as opções são montadas inteiras primeiro.
+  const amb = op.usarModelo ? 'modelo' : $('obWorker')?.checked ? 'worker' : 'site';
+  const neg = M.negociarOpcoes(op, { ambiente: amb, capacidades: { indexedDB: typeof indexedDB !== 'undefined', opfs: !!(navigator.storage && navigator.storage.getDirectory), modelo: amb === 'modelo' } });
+  if (neg.erros.length) { $('obOut').innerHTML = '<p class="mut">Opções recusadas: ' + neg.erros.map(esc).join('; ') + '</p>'; $('obGo').disabled = false; return; }
+  const nota = [...neg.ajustes.map((a) => `${a.opcao}: ${a.de} → ${a.para} (${a.motivo})`), ...neg.ignoradas.map((i) => `${i.opcao} ignorada (${i.motivo})`)];
+  if (nota.length) $('obOut').insertAdjacentHTML('beforeend', '<p class="mut" style="font-size:12px">Ambiente ' + esc(amb) + ' · armazenamento ' + esc(neg.backend) + ' · ' + nota.map(esc).join(' · ') + '</p>');
+  const opN = neg.opcoes;
+  if (amb === 'modelo') { $('obProg').textContent = 'Carregando o modelo de linguagem (4 MB)…'; carregarModeloSite().then(() => rodarGerador((x) => gerarComModelo({ ...opN, ...x }), opN, N, [])); return; }
+  if (amb === 'worker' && gerarNoWorker(opN, N)) return;
+  rodarGerador((x) => M.gerarObra({ ...opN, ...x }), opN, N, []);
 }
 /* Fase 6: modelo de linguagem opcional (trigramas, Kneser-Ney), carregado sob demanda e treinável com um texto do usuário */
 let LMsite = null, lmPromessa = null;

@@ -5,7 +5,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '5.54.0';
+export const VERSAO_CHECKPOINT = '5.55.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -119,6 +119,7 @@ export function* gerarObra(opcoes = {}) {
     yield __ob.capitulos[__ob.capitulos.length - 1];
     capitulo8(__ob, __cap);
   }
+  if (__ob.opcoes.checkpointNoFim && __ob.nCap > __ob.C0) { const ck = __ob.checkpoint(__ob.nCap); __ob.OBS.checkpoints = (__ob.OBS.checkpoints || 0) + 1; __ob.opcoes.aoCheckpoint?.(ck); } /* MN-B09: fim de volume retomável (ampliar o horizonte depois) */
   preparar6(__ob);
  // consultas e reconstrução em memória (não vai para JSON)
   return __ob.saida;

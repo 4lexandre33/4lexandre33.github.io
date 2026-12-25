@@ -1302,9 +1302,7 @@ function escreverObraTela() {
   $('obOut').innerHTML = '<p class="mut" id="obProg">Planejando a obra…</p>';
   $('obGo').disabled = true;
   // capítulo a capítulo: a página não trava, e dá para ver o progresso
-  if (N > 300) { op.leve = true; op.limites = { ...(op.limites || {}), historicoEmMemoria: 20 }; } // v4.4: obra longa — o passado vai para o IndexedDB
   op.distanciaNarrativa = Number($('obDist')?.value || 0.4);
-  if ($('obLM')?.checked) { op.usarModelo = true; $('obOut').innerHTML = '<p class="mut" id="obProg">Carregando o modelo de linguagem (4 MB)…</p>'; carregarModeloSite().then(() => rodarGerador((x) => gerarComModelo({ ...op, ...x }), op, N, [])); return; }
   // v4.0: pacote carregado, limites, cânone, aprendizado, conteúdo novo, seleção, segundo plano
   const uni = $('obUni').value; if (uni.startsWith('pacote:')) { op.pacote = PACOTES_EXTRA[uni.slice(7)]; delete op.universo; }
   const lim = lerLimites(); if (Object.keys(lim).length) op.limites = { ...(op.limites || {}), ...lim };
@@ -1312,8 +1310,18 @@ function escreverObraTela() {
   if ($('obApr')?.checked) op.aprendizado = aprGlobal();
   if ($('obNomes')?.checked) op.figurantesNomeados = true;
   if ($('obSelCand')?.checked) op.selecaoCandidatos = true;
-  if ($('obWorker')?.checked && gerarNoWorker(op, N)) return;
-  rodarGerador((x) => M.gerarObra({ ...op, ...x }), op, N, []);
+  if ($('obLM')?.checked) op.usarModelo = true;
+  // MN-L02/B10: um só caminho de opções; o que o ambiente ajusta ou ignora aparece, nada some em silêncio.
+  // Antes, o modo com modelo voltava antes de aplicar pacote, limites e cânone; agora as opções são montadas inteiras primeiro.
+  const amb = op.usarModelo ? 'modelo' : $('obWorker')?.checked ? 'worker' : 'site';
+  const neg = M.negociarOpcoes(op, { ambiente: amb, capacidades: { indexedDB: typeof indexedDB !== 'undefined', opfs: !!(navigator.storage && navigator.storage.getDirectory), modelo: amb === 'modelo' } });
+  if (neg.erros.length) { $('obOut').innerHTML = '<p class="mut">Opções recusadas: ' + neg.erros.map(esc).join('; ') + '</p>'; $('obGo').disabled = false; return; }
+  const nota = [...neg.ajustes.map((a) => `${a.opcao}: ${a.de} → ${a.para} (${a.motivo})`), ...neg.ignoradas.map((i) => `${i.opcao} ignorada (${i.motivo})`)];
+  if (nota.length) $('obOut').insertAdjacentHTML('beforeend', '<p class="mut" style="font-size:12px">Ambiente ' + esc(amb) + ' · armazenamento ' + esc(neg.backend) + ' · ' + nota.map(esc).join(' · ') + '</p>');
+  const opN = neg.opcoes;
+  if (amb === 'modelo') { $('obProg').textContent = 'Carregando o modelo de linguagem (4 MB)…'; carregarModeloSite().then(() => rodarGerador((x) => gerarComModelo({ ...opN, ...x }), opN, N, [])); return; }
+  if (amb === 'worker' && gerarNoWorker(opN, N)) return;
+  rodarGerador((x) => M.gerarObra({ ...opN, ...x }), opN, N, []);
 }
 /* Fase 6: modelo de linguagem opcional (trigramas, Kneser-Ney), carregado sob demanda e treinável com um texto do usuário */
 let LMsite = null, lmPromessa = null;

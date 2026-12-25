@@ -82,3 +82,25 @@ export function validarPacoteProfundo(p) {
     else if (!ant) vistos.set(k, { a, cam }); });
   return E;
 }
+
+/**
+ * MN-C08 · leva um pacote do formato 2 de volta à forma que o carregador do motor lê (formato 1), para que o pacote
+ * publicado em docs/modelos-json gere obra direto. Faz o caminho inverso de converterPacoteV1: adaptadores do piloto
+ * voltam para cronologia, vocabulário e poderes; marcos viram eventos canônicos; mistérios[0] volta para a cronologia;
+ * fontes (lista) viram o objeto { id: fonte }. Marcos e afirmações continuam disponíveis no pacote 2 para os
+ * contratos (MN-C06) — o carregador antigo só não os usa.
+ */
+export function paraFormatoDoMotor(p2) {
+  if ((p2?.manifesto?.formato ?? 1) !== FORMATO_PACOTE) return p2;
+  const { adaptadores = {}, marcos = [], misterios = [], fontes = [], afirmacoes, manifesto, ...resto } = structuredClone(p2);
+  const { convertidoDe, ...man } = manifesto; const v1 = { manifesto: { ...man, formato: 1 }, ...resto, ...(adaptadores.desconhecido || {}) };
+  const pil = adaptadores.piloto || {};
+  if (pil.termos !== undefined) v1.vocabulario = { ...(v1.vocabulario || {}), termos: pil.termos };
+  if (pil.tecnicasPorPapel !== undefined) v1.poderes = { ...(v1.poderes || {}), tecnicas: pil.tecnicasPorPapel };
+  if (pil.plano !== undefined || misterios.length) v1.cronologia = { ...(v1.cronologia || {}), ...(pil.plano !== undefined ? { plano: pil.plano } : {}), ...(misterios.length ? { misterio: misterios[0] } : {}) };
+  /* só marcos com cena do plano viram eventos canônicos do carregador antigo; os de contrato (tipo, participantes, resultado) são conferidos por avaliarContratos */
+  const comCena = marcos.filter((m) => m.cenaDoPlano); if (comCena.length) v1['eventos-canonicos'] = comCena.map((m) => ({ id: m.id, descricao: m.descricao, cap: m.janela?.cap, cena: m.cenaDoPlano, ...(m.politica === 'obrigatorio' ? { obrigatorio: true } : {}) }));
+  /* 'fontes' do formato 1 são fontes de energia/sinais (com gatilhos); as do formato 2 são referências bibliográficas, que o carregador não usa */
+  const lista = Array.isArray(fontes) ? fontes : Object.entries(fontes || {}).map(([id, f]) => ({ id, ...f })); const deSinais = lista.filter((f) => Array.isArray(f?.gatilhos)); if (deSinais.length) v1.fontes = Array.isArray(fontes) ? Object.fromEntries(deSinais.map((f) => [f.id, f])) : fontes;
+  return v1;
+}

@@ -191,3 +191,25 @@ describe('MN-D08', () => {
     await A.fechar();
   }, 300000);
 });
+
+describe('MN-D09', () => {
+  it('MN-D09 Mudança no capítulo 3 aponta primeira cena afetada e preserva ramo anterior', async () => {
+    const { mkdtempSync } = await import('node:fs'); const { tmpdir } = await import('node:os'); const { join } = await import('node:path');
+    const A = await M.armazenamentoSqlite(join(mkdtempSync(join(tmpdir(), 'mn-d09-')), 'o.sqlite')); const D = A.diario; await D.criarObra('o');
+    const ev = (id, tipo, cap, cena, quem, causas = [], efeitos = []) => ({ id, tipo, instante: { cap, cena }, participantes: quem.map((q) => ({ id: q })), causas, efeitos });
+    await D.anexar('o', 'principal', [ev('e1', 'chegar', 1, 0, ['lara']), ev('e2', 'conhecer', 2, 1, ['lara', 'rui'], ['e1']),
+      ev('e3', 'resgatar', 3, 2, ['ana', 'rui'], ['e2'], [{ tipo: 'estado', sujeito: 'rui', objeto: 'salvo', valor: true }]), ev('e4', 'viver', 3, 3, ['lara']),
+      ev('e5', 'agradecer', 4, 0, ['rui', 'ana'], [{ id: 'e3', tipo: 'efeito' }]), ev('e6', 'casar', 6, 1, ['rui', 'ana'], ['e5'])]);
+    // cânone validado no registro confirmado (diário), não em memória
+    const marcos = [{ id: 'resgate', tipo: 'resgatar', participantes: ['ana', 'rui'], resultadoEsperado: { sujeito: 'rui', atributo: 'salvo', valor: true }, janela: { cap: 2, ate: 4 } }, { id: 'duelo', tipo: 'lutar', participantes: ['ana'], janela: { cap: 5, ate: 5 } }];
+    expect(await M.validarCanoneNoDiario(D, 'o', 'principal', marcos, { capAtual: 6 })).toEqual([{ id: 'resgate', estado: 'confirmado', evidencia: 'e3', pos: 3 }, { id: 'duelo', estado: 'nao-aconteceu', evidencia: null, pos: null }]);
+    // retcon no capítulo 3: o resgate muda; a primeira cena afetada é a do próprio resgate (cap 3, cena 2), e os dependentes são e5 e e6 — e4 não depende
+    const imp = await M.impactoDeRetcon(D, 'o', 'principal', 'e3'); expect(imp.primeiraCenaAfetada).toEqual({ evento: 'e3', cap: 3, cena: 2 }); expect(imp.afetados.map((x) => x.id)).toEqual(['e3', 'e5', 'e6']); expect(imp.dependentes).toBe(2);
+    // aplicar: novo ramo diverge antes do evento mudado; o ramo anterior fica igual
+    const antes = (await D.eventos('o', 'principal')).map((e) => e.id); const r = await M.aplicarRetcon(D, 'o', 'principal', 'e3', ev(undefined, 'resgatar', 3, 2, ['ana', 'rui'], ['e2'], [{ tipo: 'estado', sujeito: 'rui', objeto: 'salvo', valor: false }]), { novoRamo: 'sem-resgate' });
+    expect(r).toMatchObject({ novoRamo: 'sem-resgate', preservado: 'principal' }); expect((await D.eventos('o', 'principal')).map((e) => e.id)).toEqual(antes);
+    expect((await D.eventos('o', 'sem-resgate')).map((e) => e.id)).toEqual(['e1', 'e2', 'e3~retcon']);
+    expect((await M.validarCanoneNoDiario(D, 'o', 'sem-resgate', marcos, { capAtual: 6 }))[0].estado).toBe('tipo-sem-resultado'); // no ramo novo o resgate falhou
+    await expect(M.impactoDeRetcon(D, 'o', 'principal', 'nao-existe')).rejects.toMatchObject({ codigo: 'ORFA' }); await A.fechar();
+  });
+});

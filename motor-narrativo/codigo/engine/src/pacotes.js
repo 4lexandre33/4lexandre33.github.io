@@ -1,3 +1,4 @@
+import { paraFormatoDoMotor } from './pacote-v2.js';
 import { validarDimensao } from './atributos.js';
 import { validarFonte } from './fontes.js';
 /**
@@ -106,6 +107,7 @@ export class PacoteInvalido extends Error { constructor(id, erros) { super(`paco
 
 /** Converte um pacote válido no universo que o motor usa. */
 export function carregarPacote(p) {
+  if (p?.manifesto?.formato === 2) p = paraFormatoDoMotor(p); // MN-C08: o formato 2 (docs/modelos-json) gera direto
   const erros = validarPacote(p); if (erros.length) throw new PacoteInvalido(p?.manifesto?.id || '?', erros);
   const m = p.manifesto, v = p.vocabulario || {};
   return {

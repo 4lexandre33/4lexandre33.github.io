@@ -5100,8 +5100,8 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida"
   ],
   "evidencias": [
    {
@@ -5143,6 +5143,16 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-b.test.js › MN-B08 Apagar cache, importar e comparar textos, estado, promessas e sequência de sorteio",
     "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-b.test.js › MN-B09 Estender 100 para 200 sem reescrever volume selado e preservar leitura do salvo antigo",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-l-l02.test.js › MN-B10 Pacote externo e limites iguais nos quatro caminhos, cota esgotada interrompe com diagnóstico",
+    "data": "2026-12-25"
    }
   ]
  },
@@ -5164,10 +5174,10 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
    "concluida",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida"
   ],
   "evidencias": [
    {
@@ -5192,8 +5202,23 @@
    },
    {
     "tipo": "teste",
+    "ref": "tests/mn/fase-c.test.js › MN-C05 Poder sem correspondência fica indisponível até haver regra autorizada",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
     "ref": "tests/mn/fase-c.test.js › MN-C06 Outra luta não confirma resgate e evento futuro ainda é pendente",
     "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-c.test.js › MN-C07 Salvar vítima invalida funeral, vingança e previsão sem apagar memória da obra original",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-c.test.js › MN-C08 Claude exporta dados sem código executável e erros aparecem antes da geração",
+    "data": "2026-12-25"
    }
   ]
  },
@@ -5221,7 +5246,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
    "pendente"
   ],
   "evidencias": [
@@ -5264,6 +5289,11 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-d.test.js › MN-D08 Mares de Vidro retoma no capítulo seguinte com hashes e eventos iguais",
     "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-d.test.js › MN-D09 Mudança no capítulo 3 aponta primeira cena afetada e preserva ramo anterior",
+    "data": "2026-12-25"
    }
   ]
  },
@@ -5568,10 +5598,10 @@
   ],
   "estados": [
    "concluida",
-   "pendente",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
+   "concluida",
    "pendente",
    "pendente",
    "pendente"
@@ -5584,6 +5614,11 @@
    },
    {
     "tipo": "teste",
+    "ref": "tests/mn/fase-l-l02.test.js › MN-L02 UI, CLI e Worker informam backend, limites e opções ignoradas, nenhuma perda silenciosa",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
     "ref": "tests/mn/fase-l.test.js › MN-L03 Relatório separa máquina real de referência, custo de estado, prosa, revisão e I/O",
     "data": "2026-12-24"
    },
@@ -5591,6 +5626,11 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-l-l04.test.js › MN-L04 RAM sob pressão reduz trabalho opcional ou pausa, nunca perde fatos obrigatórios",
     "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-l-l05.test.js › MN-L05 Interromper enquanto grava e retomar em outro processo sem pular nem repetir um capítulo",
+    "data": "2026-12-25"
    }
   ]
  },
@@ -5909,13 +5949,18 @@
   ],
   "estados": [
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-b.test.js › MN-B08 Apagar cache, importar e comparar textos, estado, promessas e sequência de sorteio",
     "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-l-l05.test.js › MN-L05 Interromper enquanto grava e retomar em outro processo sem pular nem repetir um capítulo",
+    "data": "2026-12-25"
    }
   ]
  },

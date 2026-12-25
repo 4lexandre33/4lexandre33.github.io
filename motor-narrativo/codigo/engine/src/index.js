@@ -865,14 +865,14 @@ export { SUBSISTEMAS, SUBSISTEMAS_JANELA, ablar, instrumentar, diferencasDeEstad
 export { ESQUEMAS, TIPOS_FORMAIS, validarTipo } from './tipos.js'; // P15-A-02
 export { MODALIDADES as MODALIDADES_FATO, NIVEIS_PLANO, DOMINIOS, validarDominio, eventoDoNucleo, cenasDoCapitulo, capituloDoMotor } from './contratos-mn.js'; // MN-A05
 export { REGRA_CONTAGEM, corpoDoCapitulo, contarPalavrasCorpo } from './contagem.js'; // MN-H11
-export { ETAPAS_LOTE, ETAPAS_LOTE_GERADO, gravarLoteDuravel, gerarLoteDuravel, lerManifesto, arquivosOrfaos } from './lote-duravel.js'; // MN-M03, MN-B04
+export { ETAPAS_LOTE, ETAPAS_LOTE_GERADO, gravarLoteDuravel, gerarLoteDuravel, lerManifesto, arquivosOrfaos, selarVolume, conferirVolumes } from './lote-duravel.js'; // MN-M03, MN-B04
 export { AUTORIDADE_CAMPOS, conferirPosse, conferirAutoridade, EFEITOS_MATERIAIS, origemDe, conferirConservacao } from './autoridade.js'; // MN-D01, MN-D03, MN-D05
 export { CATEGORIAS_EPISTEMICAS, OPERADOR_DA_CATEGORIA, estatutoEpistemico } from './epistemico.js'; // MN-D02
 export { TIPOS_ABSTRATOS, MODOS_RELATO, criarValidadorTemporal, validarLinhaDoTempo } from './temporal.js'; // MN-D04
 export { criarAgendaDiferida, importarAgendaDiferida } from './diferidos.js'; // MN-D06
 export { criarIndiceFrio, exportarEstadoFrio, restaurarFrio } from './indice-frio.js'; // MN-B07
 export { NIVEIS_MEMORIA, criarMemoriaNiveis } from './memoria-niveis.js'; // MN-M05
-export { FORMATO_PACOTE, converterPacoteV1, validarPacoteV2, validarPacoteProfundo } from './pacote-v2.js'; // MN-C01, MN-C02
+export { FORMATO_PACOTE, converterPacoteV1, validarPacoteV2, validarPacoteProfundo, paraFormatoDoMotor } from './pacote-v2.js'; // MN-C01, MN-C02
 export { criarCamadasDeCanone, impressaoDoCanone } from './camadas-canone.js'; // MN-C03
 export { criarFinalAutoral } from './final-autoral.js'; // MN-F01
 export { obrigacoesAbertas, recuperarParaCena } from './recuperacao-cena.js'; // MN-E03
@@ -894,7 +894,7 @@ export { responderPergunta as responderOnde } from './pergunta-resposta.js'; // 
 export { criarReferenciador } from './expressao-referencial.js'; // MN-H04
 export { VALENCIAS, concordanciaDoSujeito, realizarOracao as realizarOracaoPT } from './oracao.js'; // MN-H03
 export { planejarRelato, conferirRelato } from './ordem-relato.js'; // MN-H07
-export { avaliarContratos } from './contratos-canonicos.js'; // MN-C06
+export { avaliarContratos, propagarDivergencia } from './contratos-canonicos.js'; // MN-C06, MN-C07
 export { criarRegistroDeAlmas } from './alma-corpo.js'; // MN-C04
 export { criarInformacaoDoLeitor } from './informacao-leitor.js'; // MN-G04
 export { criarConhecimentoDaObra } from './previsao-transmigrado.js'; // MN-E07
@@ -902,3 +902,7 @@ export { abrirObrigacao, situacaoDasObrigacoes, pagarObrigacao, adiarObrigacao }
 export { COLECOES_BACKUP, exportarBackup, restaurarBackup } from './backup-obra.js'; // MN-B08
 export { criarOrcamentoMemoria } from './orcamento-memoria.js'; // MN-L04
 export { iniciarLoteEmWorker } from './lote-worker.js'; // MN-L05
+export { OPCOES_CONHECIDAS, AMBIENTES as AMBIENTES_EXECUCAO, negociarOpcoes, comCota } from './opcoes-ambiente.js'; // MN-L02, MN-B10
+export { criarConversaoEntreUniversos } from './conversao-universos.js'; // MN-C05
+export { assistenteDeImportacao } from './assistente-importacao.js'; // MN-C08
+export { validarCanoneNoDiario, impactoDeRetcon, aplicarRetcon } from './retcon.js'; // MN-D09

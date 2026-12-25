@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.54.0
+// @version      5.55.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1019,7 +1019,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.54.0";
+  var VERSAO = "5.55.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -10060,6 +10060,25 @@ N11.extincao 0.5: sumir desaparecer
   for (const [c2, ws] of Object.entries({ janela: "janela vidraça", porta: "porta portão", vela: "vela lamparina lanterna", livro: "livro caderno diário", copo: "copo xícara caneca", chao: "chão piso assoalho" })) for (const w of ws.split(" ")) CLASSE_NOME[w] = c2;
   var VAZIAS3 = new Set("o a os as um uma uns umas de do da dos das em no na nos nas para pra com por pelo pela ao à e que se ele ela sua seu suas seus lhe mais muito pouco bem mal só já não sem até sobre entre como quando onde".split(" "));
 
+  // engine/src/pacote-v2.js
+  var FORMATO_PACOTE = 2;
+  function paraFormatoDoMotor(p2) {
+    if ((p2?.manifesto?.formato ?? 1) !== FORMATO_PACOTE) return p2;
+    const { adaptadores = {}, marcos = [], misterios = [], fontes = [], afirmacoes, manifesto, ...resto } = structuredClone(p2);
+    const { convertidoDe, ...man } = manifesto;
+    const v1 = { manifesto: { ...man, formato: 1 }, ...resto, ...adaptadores.desconhecido || {} };
+    const pil = adaptadores.piloto || {};
+    if (pil.termos !== void 0) v1.vocabulario = { ...v1.vocabulario || {}, termos: pil.termos };
+    if (pil.tecnicasPorPapel !== void 0) v1.poderes = { ...v1.poderes || {}, tecnicas: pil.tecnicasPorPapel };
+    if (pil.plano !== void 0 || misterios.length) v1.cronologia = { ...v1.cronologia || {}, ...pil.plano !== void 0 ? { plano: pil.plano } : {}, ...misterios.length ? { misterio: misterios[0] } : {} };
+    const comCena = marcos.filter((m) => m.cenaDoPlano);
+    if (comCena.length) v1["eventos-canonicos"] = comCena.map((m) => ({ id: m.id, descricao: m.descricao, cap: m.janela?.cap, cena: m.cenaDoPlano, ...m.politica === "obrigatorio" ? { obrigatorio: true } : {} }));
+    const lista5 = Array.isArray(fontes) ? fontes : Object.entries(fontes || {}).map(([id, f]) => ({ id, ...f }));
+    const deSinais = lista5.filter((f) => Array.isArray(f?.gatilhos));
+    if (deSinais.length) v1.fontes = Array.isArray(fontes) ? Object.fromEntries(deSinais.map((f) => [f.id, f])) : fontes;
+    return v1;
+  }
+
   // engine/src/dados/atributos.js
   var t = (id, efeitos) => ({ id, familia: "tracos", faixa: [0, 1], neutro: 0.5, sonda: "traco", efeitos });
   var v = (id, efeitos) => ({ id, familia: "valores", faixa: [-10, 10], neutro: 0, sonda: "valor", efeitos });
@@ -10417,6 +10436,7 @@ N11.extincao 0.5: sumir desaparecer
     }
   };
   function carregarPacote(p) {
+    if (p?.manifesto?.formato === 2) p = paraFormatoDoMotor(p);
     const erros = validarPacote(p);
     if (erros.length) throw new PacoteInvalido(p?.manifesto?.id || "?", erros);
     const m = p.manifesto, v2 = p.vocabulario || {};
@@ -11728,6 +11748,15 @@ estudar de perto||peq fixo
 
   // engine/src/backup-obra.js
   var COLECOES_BACKUP = Object.freeze(["capitulos", "checkpoints", "manifestos"]);
+
+  // engine/src/opcoes-ambiente.js
+  var OPCOES_CONHECIDAS = Object.freeze(["universo", "pacote", "capitulos", "palavras", "semente", "protegidos", "decisoes", "arco", "funcoes", "narrador", "genero", "leve", "limites", "distanciaNarrativa", "usarModelo", "fidelidadeCanonica", "aprendizado", "figurantesNomeados", "selecaoCandidatos", "orcamentos", "experimento", "anotar", "efemero"]);
+  var AMBIENTES2 = Object.freeze({
+    site: { backends: ["indexeddb", "memoria"], modelo: true, longo: true },
+    worker: { backends: ["opfs", "memoria"], modelo: false, longo: true },
+    modelo: { backends: ["indexeddb", "memoria"], modelo: true, longo: true },
+    cli: { backends: ["sqlite", "arquivos", "memoria"], modelo: false, longo: false }
+  });
 
   // engine/src/index.js
   function registroPadrao() {
