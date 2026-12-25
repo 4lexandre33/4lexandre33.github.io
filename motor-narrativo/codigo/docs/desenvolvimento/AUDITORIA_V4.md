@@ -7,7 +7,7 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 263 |
-| Linhas dos módulos | 16.650 | 32.693 |
+| Linhas dos módulos | 16.650 | 32.721 |
 | Tamanho de obra.js | 175 KB | 7.8 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 103 |
 
@@ -92,6 +92,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | casar.js | 158 | 6.2 | 4 | 1 | não | Casa uma frase com a biblioteca: palavras, formas verbais e locuções de várias palavras. |
 | deliberador.js | 146 | 12.4 | 11 | 4 | sim | Deliberador único (seção 147, P18-D-01): o mesmo caminho de decisão para personagem, criatura, agente coletivo e narrador. |
 | htn-niveis.js | 146 | 13.7 | 5 | 1 | não | Motor narrativo — v4.39 · P06-A: planejamento hierárquico em níveis, com horizonte móvel (seção 55). |
+| enredo-generico.js | 144 | 17.2 | 2 | 2 | sim | Motor narrativo — v4.45 · BUG-024: enredo genérico, sem o esqueleto do piloto. |
 | fontes.js | 143 | 17.7 | 6 | 9 | sim | Fontes motivacionais (seção 144, P18-A-01) — O QUE move o agente; o COMO ele julga fica em criterios.js. |
 | sintaxe.js | 142 | 11.1 | 16 | 6 | sim | Fase 6 · gramática composicional (seção 36): a frase sai de estruturas com traços, não de um molde fechado. |
 | recuperacao-hibrida.js | 141 | 10.1 | 5 | 1 | não | Motor narrativo — v4.31 · P04-B: recuperação associativa híbrida (léxica, semântica, estrutural e causal). |
@@ -106,7 +107,6 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | espaco-tempo.js | 124 | 9.5 | 11 | 3 | sim | Motor narrativo — v4.24 · P03-E · espaço e tempo no núcleo. |
 | paralelos.js | 124 | 11.6 | 5 | 3 | sim | Paralelismos e contrastes entre arcos (seção 71 · P07-G-02). |
 | camadas-tabelas-lexico.js | 119 | 12.7 | 1 | 2 | não | Motor narrativo — v5.47 · P15-A-01: camadas-tabelas-lexico.js — declarações de camadas-tabelas.js que não dependem do resto do módulo |
-| enredo-generico.js | 116 | 11.9 | 1 | 2 | sim | Motor narrativo — v4.45 · BUG-024: enredo genérico, sem o esqueleto do piloto. |
 | frio.js | 116 | 10.2 | 3 | 3 | sim | Motor narrativo — v4.6 · Armazenamento frio síncrono (BUG-031). |
 | mente-motivacional.js | 114 | 8.9 | 5 | 1 | não | Teoria da mente motivacional (seção 149, P18-F-01): o que cada um acredita que os outros QUEREM e POR QUÊ. |
 | semantica.js | 114 | 9 | 6 | 9 | sim | Fase 6 · diversidade semântica, léxico combinatório na seleção e modelo de linguagem não neural (seções 38, 39, 46). |
@@ -470,7 +470,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | MN-H05 | Gerar diálogo por pergunta, conteúdo, objetivo, resposta ou evasão | undefined | concluida |
 | MN-H06 | Adaptar voz, registro, subtexto, ironia e perspectiva | undefined | concluida |
 | MN-H07 | Controlar ordem de relato, flashback, conectivos e transições | undefined | concluida |
-| MN-H08 | Separar orçamento de palavras por função e desenvolvimento da cena | undefined | pendente |
+| MN-H08 | Separar orçamento de palavras por função e desenvolvimento da cena | undefined | concluida |
 | MN-H09 | Contar corpo final após revisão e bloquear entrega curta | undefined | pendente |
 | MN-H10 | Verificar equivalência entre eventos previstos, realizados e narrados | undefined | pendente |
 | MN-I01 | Exportar pacote editorial mínimo por cena e perspectiva | undefined | concluida |

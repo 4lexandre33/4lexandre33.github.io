@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-25T14:54:59.194Z",
+ "gerado": "2026-12-25T15:48:47.882Z",
  "totais": {
   "modulos": 263,
-  "linhas": 32693,
-  "kb": 3084,
+  "linhas": 32721,
+  "kb": 3090,
   "obraKB": 7.8,
   "naGeracao": 103,
   "foraDaGeracao": [
@@ -1709,9 +1709,9 @@
    "exposto": true
   },
   "enredo-generico.js": {
-   "linhas": 116,
-   "kb": 11.9,
-   "exportacoes": 1,
+   "linhas": 144,
+   "kb": 17.2,
+   "exportacoes": 2,
    "imports": [
     "nucleo.js",
     "cenas.js",

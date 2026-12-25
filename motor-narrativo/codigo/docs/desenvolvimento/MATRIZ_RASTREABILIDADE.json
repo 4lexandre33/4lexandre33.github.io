@@ -5526,7 +5526,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "concluida"
@@ -5566,6 +5566,11 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-h.test.js › MN-H07 Causa posterior ao efeito narrado permanece anterior no tempo do mundo",
     "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-h-h08.test.js › MN-H08 Crescer por decisão, reação e consequência, sem loop de adereços",
+    "data": "2026-12-25"
    },
    {
     "tipo": "teste",

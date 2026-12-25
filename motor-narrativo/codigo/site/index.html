@@ -4191,7 +4191,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.67.0";
+  var VERSAO = "5.68.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -12291,8 +12291,8 @@ N11.extincao 0.5: sumir desaparecer
       const m = t3.match(new RegExp(`${obj.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s+(?:de|do|da)\\s+([\\p{Lu}][\\p{L}'-]+)`, "u"));
       return m ? m[1] : null;
     };
-    const ultimaMudanca = (e, comp) => {
-      for (let k = mudancas.length - 1; k >= 0; k--) if (mudancas[k].entidade === e.nome && mudancas[k].componente === comp) return mudancas[k];
+    const ultimaMudanca = (e, comp2) => {
+      for (let k = mudancas.length - 1; k >= 0; k--) if (mudancas[k].entidade === e.nome && mudancas[k].componente === comp2) return mudancas[k];
       return null;
     };
     const cenaDe = (i) => cam?.porFrase?.[i]?.cena ?? 0;
@@ -12454,21 +12454,21 @@ N11.extincao 0.5: sumir desaparecer
   function estadoNaFrase(mundo2, nome, i) {
     const e = mundo2.entidades.find((x) => norm(x.nome) === norm(nome));
     if (!e) return null;
-    const comp = {};
+    const comp2 = {};
     for (const [k, v2] of Object.entries(e.comp)) {
       const primeira = e.historico.find((m) => m.componente === k);
-      comp[k] = primeira ? primeira.antes : v2;
+      comp2[k] = primeira ? primeira.antes : v2;
     }
-    for (const m of e.historico) if (m.frase <= i) comp[m.componente] = m.depois;
-    return comp;
+    for (const m of e.historico) if (m.frase <= i) comp2[m.componente] = m.depois;
+    return comp2;
   }
   function exportarMundo(mundo2) {
     return {
       versao: 1,
       entidades: mundo2.entidades.map((e) => {
-        const comp = {};
-        for (const [k, v2] of Object.entries(e.comp)) if (NATUREZA[k] !== "transitório" && k !== "primeira") comp[k] = v2;
-        return { nome: e.nome, categoria: e.categoria, comp };
+        const comp2 = {};
+        for (const [k, v2] of Object.entries(e.comp)) if (NATUREZA[k] !== "transitório" && k !== "primeira") comp2[k] = v2;
+        return { nome: e.nome, categoria: e.categoria, comp: comp2 };
       })
     };
   }
@@ -16190,12 +16190,12 @@ N11.extincao 0.5: sumir desaparecer
       const Lx = L0();
       if (!Lx) return true;
       const i = Lx.inv.get(n.s) || instanciar4(Lx, n);
-      const comp = AMB_COMP[inf];
-      if (!comp || !i.R) return !i.estado?.sumiu;
-      if (comp === "tremer a chama" && !i.R.linhagem.includes("luz")) return true;
-      if (comp === "emitir som" && i.classe === "luz.eletrica") return pode(i, "zumbir", W2).pode;
-      if (comp !== "mover" && comp !== "emitir som" && !i.R.linhagem.includes("luz")) return true;
-      const r = pode(i, comp, W2);
+      const comp2 = AMB_COMP[inf];
+      if (!comp2 || !i.R) return !i.estado?.sumiu;
+      if (comp2 === "tremer a chama" && !i.R.linhagem.includes("luz")) return true;
+      if (comp2 === "emitir som" && i.classe === "luz.eletrica") return pode(i, "zumbir", W2).pode;
+      if (comp2 !== "mover" && comp2 !== "emitir som" && !i.R.linhagem.includes("luz")) return true;
+      const r = pode(i, comp2, W2);
       if (!r.pode) {
         const k = sit.cena + "|" + n.s + "|" + inf;
         if (vistosBloq.cena !== sit.cena) {
@@ -16226,11 +16226,11 @@ N11.extincao 0.5: sumir desaparecer
     function pessoaPode(id, texto2, Pp) {
       const e = pessoa(id, Pp);
       if (!e) return { pode: true };
-      for (const [rx, comp] of VERBO_COMPORTAMENTO) {
-        if (!["correr", "saltar", "escalar", "falar", "perceber"].includes(comp) || !rx.test(texto2)) continue;
-        const r = pode(e, comp, W2);
-        if (!r.pode) return { pode: false, porque: r.porque, comp };
-        if (r.excecao) return { pode: true, excecao: r.excecao, comp, e };
+      for (const [rx, comp2] of VERBO_COMPORTAMENTO) {
+        if (!["correr", "saltar", "escalar", "falar", "perceber"].includes(comp2) || !rx.test(texto2)) continue;
+        const r = pode(e, comp2, W2);
+        if (!r.pode) return { pode: false, porque: r.porque, comp: comp2 };
+        if (r.excecao) return { pode: true, excecao: r.excecao, comp: comp2, e };
       }
       return { pode: true };
     }
@@ -24900,7 +24900,7 @@ N11.extincao 0.5: sumir desaparecer
   }
   function adaptarViajante(v2, destino) {
     const origem = v2.origem;
-    const comp = compatibilidade(origem, destino);
+    const comp2 = compatibilidade(origem, destino);
     const habilidades = v2.habilidades.map((t3) => adaptarTecnica(t3, origem, destino));
     const tecnologiaFalta = [...tags(origem.regras?.tecnologia)].filter((x) => !tags(destino.regras?.tecnologia).has(x));
     const inventario = v2.inventario.map((nome) => adaptarItem(typeof nome === "string" ? nome : nome.nome, origem, destino));
@@ -24908,7 +24908,7 @@ N11.extincao 0.5: sumir desaparecer
     const relatorio = {
       origem: origem.nome,
       destino: destino.nome,
-      compatibilidade: comp,
+      compatibilidade: comp2,
       habilidades: habilidades.map((t3) => ({ nome: t3.nome, estado: t3.estado, motivo: t3.motivo, custo: t3.custo })),
       inventario,
       tecnologiaAusente: tecnologiaFalta,
@@ -26068,9 +26068,9 @@ N11.extincao 0.5: sumir desaparecer
       const pontuar3 = (e, sim2, maxS2) => {
         const ctx = (e.lugar && e.lugar === contexto2.lugar ? 0.5 : 0) + ((e.com || []).some((x) => (contexto2.presentes || []).includes(x)) ? 0.5 : 0);
         const rec = 1 / (1 + Math.max(0, cap7 - e.cap) / 10);
-        const comp = { sim: escalaFixa ? Math.min(1, sim2 / escalaFixa) : sim2 / maxS2, imp: e.importancia, emo: e.emo, ctx, rec, pend: e.pendente ? 1 : 0 };
-        const R3 = Object.entries(pesosR).reduce((s, [k, w]) => s + w * comp[k], 0) * (0.5 + 0.5 * acessibilidade(e, cap7));
-        return { ep: e, R: +R3.toFixed(4), comp };
+        const comp2 = { sim: escalaFixa ? Math.min(1, sim2 / escalaFixa) : sim2 / maxS2, imp: e.importancia, emo: e.emo, ctx, rec, pend: e.pendente ? 1 : 0 };
+        const R3 = Object.entries(pesosR).reduce((s, [k, w]) => s + w * comp2[k], 0) * (0.5 + 0.5 * acessibilidade(e, cap7));
+        return { ep: e, R: +R3.toFixed(4), comp: comp2 };
       };
       const ix0 = indice5.get(dono2);
       const comTermo = /* @__PURE__ */ new Set();
@@ -26664,6 +26664,55 @@ N11.extincao 0.5: sumir desaparecer
     fim: ["confrontar", "resolver", "transformar", "descansar"]
   };
   var COM_ADVERSARIO = /* @__PURE__ */ new Set(["complicar", "confrontar", "resolver"]);
+  var PESO_FUNCAO = Object.freeze({ estabelecer: 0.9, apresentar: 0.9, desenvolver: 1, investigar: 1, complicar: 1.2, descobrir: 1.15, revelar: 1.3, confrontar: 1.4, descansar: 0.6, recuperar: 0.7, preparar: 0.85, reorientar: 0.85, contextualizar: 0.7, resolver: 1.35, transformar: 1.2 });
+  var ABR = ["", "Naquela hora, ", "Sem pensar duas vezes, ", "Depois de um longo silêncio, ", "Ainda com a voz presa, ", "Quase sem querer, ", "De repente, ", "Por fim, "];
+  var comp = (nucleos) => (...a) => ABR.flatMap((ab) => nucleos.map((f) => {
+    const t3 = f(...a);
+    return ab + t3;
+  })).map((t3) => t3.replace(/^([a-zà-ú])/u, (m) => m.toUpperCase()));
+  var DEV = {
+    decidir: comp([
+      (F2, m) => `${F2} decidiu não esperar mais: ${m}.`,
+      (F2, m) => `${F2} escolheu, de vez: ${m}.`,
+      (F2, m) => `${F2} pesou o que perdia e o que ganhava, e escolheu ${m}.`,
+      (F2, m) => `${F2} resolveu, sem dizer nada a ninguém: ${m}.`,
+      (F2, m) => `${F2} entendeu que, se não fosse agora, não seria nunca: ${m}.`,
+      (F2, m) => `${F2} tomou partido — ${m}.`,
+      (F2, m) => `${F2} riscou as outras saídas e ficou com uma só: ${m}.`,
+      (F2, m) => `${F2} assumiu o risco: ${m}.`
+    ]),
+    reagirContra: comp([
+      (F2, O3) => `${O3} disse a ${F2} que haveria troco.`,
+      (F2, O3) => `${O3} respondeu com um silêncio que pesou mais do que uma ameaça.`,
+      (F2, O3) => `${O3} avisou a ${F2} que aquilo teria preço.`,
+      (F2, O3) => `${O3} riu, mas o riso não chegou aos olhos.`,
+      (F2, O3) => `${O3} deu as costas a ${F2} e saiu batendo a porta.`,
+      (F2, O3) => `${O3} guardou aquilo para cobrar depois, e ${F2} percebeu.`,
+      (F2, O3) => `${O3} zombou de ${F2} na frente de todos.`,
+      (F2, O3) => `${O3} fechou o rosto e não disse mais nenhuma palavra a ${F2}.`
+    ]),
+    reagirFavor: comp([
+      (F2, O3) => `${O3} prometeu a ${F2} ajudar no que pudesse.`,
+      (F2, O3) => `${O3} concordou, ainda que com medo do que viria.`,
+      (F2, O3) => `${O3} quis saber de ${F2} o que viria depois, e ficou para ouvir.`,
+      (F2, O3) => `${O3} segurou o braço de ${F2}, sem disfarçar a preocupação.`,
+      (F2, O3) => `${O3} ofereceu a ${F2} o pouco que tinha guardado.`,
+      (F2, O3) => `${O3} disse que iria junto, e ${F2} não teve coragem de recusar.`,
+      (F2, O3) => `${O3} discordou em voz alta, mas ficou ao lado de ${F2}.`,
+      (F2, O3) => `${O3} ajudou ${F2} a pensar no próximo passo.`
+    ]),
+    consequencia: comp([
+      (F2) => `${F2} teve de refazer os planos do dia seguinte.`,
+      (F2) => `a escolha deixou ${F2} sem caminho de volta.`,
+      (F2) => `o preço veio logo: ${F2} perdeu a chance de recuar.`,
+      (F2) => `ninguém mais olhou para ${F2} do mesmo jeito.`,
+      (F2) => `a notícia da escolha de ${F2} correu pela vizinhança.`,
+      (F2) => `o que ${F2} tinha guardado foi gasto ali mesmo.`,
+      (F2) => `uma porta se abriu para ${F2}, e outra, mais antiga, se fechou.`,
+      (F2) => `${F2} ganhou um aliado e, sem saber, um inimigo.`
+    ])
+  };
+  var contarPalavras = (t3) => (t3.match(/\S+/g) || []).length;
   var SENTIDOS2 = ["som", "cheiro", "luz", "tato"];
   var cap17 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   function* gerarObraGenerica(opcoes, U) {
@@ -26797,9 +26846,38 @@ N11.extincao 0.5: sumir desaparecer
         N.definirInstante({ cap: c2, cena: k });
         const r = realizarCena(contrato, N, { escolher: escolher2 });
         if (!r.ok) continue;
+        const devs = [];
+        if (!opcoes.semDesenvolvimento) {
+          const orc = alvo / nCenas * (PESO_FUNCAO[contrato.funcao] ?? 1);
+          let palavras7 = r.beats.reduce((t3, b) => t3 + contarPalavras(b.texto), 0);
+          let causa = r.eventos.at(-1) ?? null;
+          const passo = (tipo, papeis, forma0, extraCausas = []) => {
+            const forma2 = forma0.filter((t3) => !ditas.get(contrair(t3)));
+            if (!forma2.length) return false;
+            let ev2 = null;
+            try {
+              ev2 = N.emitir(tipo, papeis, { causas: [causa, ...extraCausas].filter(Boolean), testemunhas: contrato.participantes.map((p) => N.pers(p)), intencao: "desenvolvimento: " + contrato.funcao, fonte: "cena " + contrato.id });
+            } catch {
+              ev2 = null;
+            }
+            if (!ev2) return false;
+            const texto3 = escolher2(forma2);
+            devs.push({ texto: texto3, ev: ev2, movimento: tipo === "escolher" ? "decidir" : tipo === "mudar_relacao" ? "reagir" : "consequencia" });
+            palavras7 += contarPalavras(texto3);
+            causa = ev2;
+            return true;
+          };
+          if (causa && palavras7 < orc * 0.85 && !["descansar", "contextualizar"].includes(contrato.funcao)) passo("escolher", { agente: N.pers(foco.id), escolhida: meta, descartada: "esperar" }, DEV.decidir(foco.nome, meta));
+          if (palavras7 < orc * 0.85 && devs.length && outro) {
+            const contra = adv.includes(outro);
+            passo("mudar_relacao", { agente: N.pers(outro.id), paciente: N.pers(foco.id), delta: contra ? -1 : 1 }, (contra ? DEV.reagirContra : DEV.reagirFavor)(foco.nome, outro.nome));
+          }
+          if (palavras7 < orc * 0.85 && devs.length) passo("consequencia", { agente: N.pers(foco.id), papel: "consequencia", resultado: "sim" }, DEV.consequencia(foco.nome), devs.length > 1 ? [devs[0].ev] : []);
+        }
         cenas2.push({ funcao: contrato.funcao, lugar: lugar.nome, foco: foco.nome, beats: r.beats.length, encerrada: r.encerrada });
         plano.push(contrato.funcao);
         for (const b of r.beats) frases.push({ texto: b.texto, tipo: b.modo === "evento" ? "acao" : b.movimento, quem: foco.id, idxCena: k, ev: b.evento ? [b.evento] : null, evOrigem: b.evento ? "plano" : null, movimento: b.movimento ?? null, funcao: contrato.funcao });
+        for (const d2 of devs) frases.push({ texto: d2.texto, tipo: "acao", quem: foco.id, idxCena: k, ev: [d2.ev], evOrigem: "desenvolvimento", movimento: d2.movimento, funcao: contrato.funcao, desenvolvimento: true });
       }
       const corpo = [];
       let cenaAnt = -1, par = [];
@@ -33785,12 +33863,12 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       }
       if (ini.g && __ob.rnd() < 0.4) __cap.frase(__ob.escolher(CODAS, "coda"), { tipo: "coda" }, true);
       __cap.ctx.objCena = null;
-      const comp = ["interior", "decisao", "portal"].includes(tipo) ? null : __cap.ctx.outro || __cap.outroDe(tipo);
+      const comp2 = ["interior", "decisao", "portal"].includes(tipo) ? null : __cap.ctx.outro || __cap.outroDe(tipo);
       __cap.encher(() => {
         const r0 = __ob.rnd();
-        if (comp && r0 < 0.36) {
-          __cap.falar("G", __ob.escolher(["perguntar", "brincar", "provocar"], "xG"), comp);
-          __cap.falar(comp, __ob.escolher(["responder", "comentar"], "xo"), "G");
+        if (comp2 && r0 < 0.36) {
+          __cap.falar("G", __ob.escolher(["perguntar", "brincar", "provocar"], "xG"), comp2);
+          __cap.falar(comp2, __ob.escolher(["responder", "comentar"], "xo"), "G");
         } else if (r0 < 0.42 && __ob.AF.dominante("G", 2) && __ob.rnd() < 0.5) __cap.ecoEmocional();
         else if (r0 < 0.45 && __ob.P.G.ferido) __cap.doerFerido();
         else if (r0 < 0.48) __cap.lembrar();
@@ -34355,7 +34433,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.67.0";
+  var VERSAO_CHECKPOINT = "5.68.0";
   function escreverObra(opcoes = {}) {
     const it = gerarObra(opcoes);
     let r;
@@ -36700,9 +36778,9 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       const p = resolverFrame(f.pai, lib, new Set(visto));
       r = { ...r, categoria: f.categoria ?? p.categoria, papeis: { ...p.papeis }, construcoes: [...p.construcoes], efeitos: [...p.efeitos], linhagem: [nome, ...p.linhagem] };
     }
-    if (f.compoe) for (const [comp, ren] of f.compoe) {
-      const c2 = resolverFrame(comp, lib, new Set(visto));
-      r.componentes.push(comp);
+    if (f.compoe) for (const [comp2, ren] of f.compoe) {
+      const c2 = resolverFrame(comp2, lib, new Set(visto));
+      r.componentes.push(comp2);
       r.categoria ?? (r.categoria = c2.categoria);
       for (const [papel, def] of Object.entries(c2.papeis)) {
         const n = ren[papel] || papel;
@@ -42738,7 +42816,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/opcoes-ambiente.js
-  var OPCOES_CONHECIDAS = Object.freeze(["universo", "pacote", "capitulos", "palavras", "semente", "protegidos", "decisoes", "arco", "funcoes", "narrador", "genero", "leve", "limites", "distanciaNarrativa", "usarModelo", "fidelidadeCanonica", "aprendizado", "figurantesNomeados", "selecaoCandidatos", "orcamentos", "experimento", "anotar", "efemero"]);
+  var OPCOES_CONHECIDAS = Object.freeze(["universo", "semDesenvolvimento", "pacote", "capitulos", "palavras", "semente", "protegidos", "decisoes", "arco", "funcoes", "narrador", "genero", "leve", "limites", "distanciaNarrativa", "usarModelo", "fidelidadeCanonica", "aprendizado", "figurantesNomeados", "selecaoCandidatos", "orcamentos", "experimento", "anotar", "efemero"]);
   var AMBIENTES2 = Object.freeze({
     site: { backends: ["indexeddb", "memoria"], modelo: true, longo: true },
     worker: { backends: ["opfs", "memoria"], modelo: false, longo: true },

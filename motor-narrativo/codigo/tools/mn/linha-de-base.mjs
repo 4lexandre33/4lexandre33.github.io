@@ -24,8 +24,10 @@ export function medir(caps) {
   const p = por.map((x) => x.palavras);
   return { por, minimo: Math.min(...p), media: Math.round(p.reduce((a, b) => a + b, 0) / p.length), maximo: Math.max(...p), repeticao: tot ? +(100 * rep / tot).toFixed(1) : 0 };
 }
-export function rodarCaso(id) {
-  const [u, piso, n] = AUDITORIA[id]; const op = { semente: SEMENTE, capitulos: n, palavras: piso, ...(u === 'mares' ? { pacote: pacoteMaresDeVidro(M) } : { universo: u }) };
+/* desde a v5.67 (MN-H08) o genérico cresce por desenvolvimento; a linha de base continua reproduzindo o comportamento da
+   auditoria (semDesenvolvimento), e a diferença está no A/B documentado da H08 (tools/mn/avaliar-generico.mjs) */
+export function rodarCaso(id, { historico = true } = {}) {
+  const [u, piso, n] = AUDITORIA[id]; const op = { semente: SEMENTE, capitulos: n, palavras: piso, ...(u === 'mares' ? { pacote: pacoteMaresDeVidro(M), ...(historico ? { semDesenvolvimento: true } : {}) } : { universo: u }) };
   const t0 = Date.now(); let ck = null; /* desde a v5.50 (MN-D08) o genérico também tem checkpoint e retomada */
   const o = M.escreverObra({ ...op, checkpointACada: n - 2, aoCheckpoint: (c) => { ck = JSON.stringify(c); } });
   const ms = Date.now() - t0; const m = medir(o.capitulos);

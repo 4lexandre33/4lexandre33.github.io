@@ -36,6 +36,26 @@ const FASES = {
   fim: ['confrontar', 'resolver', 'transformar', 'descansar'],
 };
 const COM_ADVERSARIO = new Set(['complicar', 'confrontar', 'resolver']);
+/* MN-H08: orçamento de palavras por função da cena (peso relativo à média) — confronto e revelação pedem mais espaço,
+   descanso e contexto pedem menos. A cena que fica abaixo do seu orçamento cresce por desenvolvimento: decisão,
+   reação de quem está junto e consequência, cada passo com o seu evento no núcleo e a causa do passo anterior.
+   Nunca cresce por adereço (descrição, objeto, percepção a mais). */
+export const PESO_FUNCAO = Object.freeze({ estabelecer: 0.9, apresentar: 0.9, desenvolver: 1, investigar: 1, complicar: 1.2, descobrir: 1.15, revelar: 1.3, confrontar: 1.4, descansar: 0.6, recuperar: 0.7, preparar: 0.85, reorientar: 0.85, contextualizar: 0.7, resolver: 1.35, transformar: 1.2 });
+/* frases de desenvolvimento compostas de uma abertura e um núcleo: muitas combinações por personagem, para crescer sem
+   repetir (só entra frase ainda não usada na obra) */
+const ABR = ['', 'Naquela hora, ', 'Sem pensar duas vezes, ', 'Depois de um longo silêncio, ', 'Ainda com a voz presa, ', 'Quase sem querer, ', 'De repente, ', 'Por fim, '];
+const comp = (nucleos) => (...a) => ABR.flatMap((ab) => nucleos.map((f) => { const t = f(...a); return ab + t; })) /* os núcleos já começam com nome próprio (maiúscula) ou com minúscula comum */.map((t) => t.replace(/^([a-zà-ú])/u, (m) => m.toUpperCase()));
+const DEV = {
+  decidir: comp([(F, m) => `${F} decidiu não esperar mais: ${m}.`, (F, m) => `${F} escolheu, de vez: ${m}.`, (F, m) => `${F} pesou o que perdia e o que ganhava, e escolheu ${m}.`, (F, m) => `${F} resolveu, sem dizer nada a ninguém: ${m}.`,
+    (F, m) => `${F} entendeu que, se não fosse agora, não seria nunca: ${m}.`, (F, m) => `${F} tomou partido — ${m}.`, (F, m) => `${F} riscou as outras saídas e ficou com uma só: ${m}.`, (F, m) => `${F} assumiu o risco: ${m}.`]),
+  reagirContra: comp([(F, O) => `${O} disse a ${F} que haveria troco.`, (F, O) => `${O} respondeu com um silêncio que pesou mais do que uma ameaça.`, (F, O) => `${O} avisou a ${F} que aquilo teria preço.`, (F, O) => `${O} riu, mas o riso não chegou aos olhos.`,
+    (F, O) => `${O} deu as costas a ${F} e saiu batendo a porta.`, (F, O) => `${O} guardou aquilo para cobrar depois, e ${F} percebeu.`, (F, O) => `${O} zombou de ${F} na frente de todos.`, (F, O) => `${O} fechou o rosto e não disse mais nenhuma palavra a ${F}.`]),
+  reagirFavor: comp([(F, O) => `${O} prometeu a ${F} ajudar no que pudesse.`, (F, O) => `${O} concordou, ainda que com medo do que viria.`, (F, O) => `${O} quis saber de ${F} o que viria depois, e ficou para ouvir.`, (F, O) => `${O} segurou o braço de ${F}, sem disfarçar a preocupação.`,
+    (F, O) => `${O} ofereceu a ${F} o pouco que tinha guardado.`, (F, O) => `${O} disse que iria junto, e ${F} não teve coragem de recusar.`, (F, O) => `${O} discordou em voz alta, mas ficou ao lado de ${F}.`, (F, O) => `${O} ajudou ${F} a pensar no próximo passo.`]),
+  consequencia: comp([(F) => `${F} teve de refazer os planos do dia seguinte.`, (F) => `a escolha deixou ${F} sem caminho de volta.`, (F) => `o preço veio logo: ${F} perdeu a chance de recuar.`, (F) => `ninguém mais olhou para ${F} do mesmo jeito.`,
+    (F) => `a notícia da escolha de ${F} correu pela vizinhança.`, (F) => `o que ${F} tinha guardado foi gasto ali mesmo.`, (F) => `uma porta se abriu para ${F}, e outra, mais antiga, se fechou.`, (F) => `${F} ganhou um aliado e, sem saber, um inimigo.`]),
+};
+const contarPalavras = (t) => (t.match(/\S+/g) || []).length;
 const SENTIDOS = ['som', 'cheiro', 'luz', 'tato'];
 const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -95,8 +115,16 @@ export function* gerarObraGenerica(opcoes, U) {
       if (FUNCOES_CENA[contrato.funcao].exigeOutro && !outro) contrato.funcao = 'descansar';
       N.definirInstante({ cap: c, cena: k });
       const r = realizarCena(contrato, N, { escolher }); if (!r.ok) continue;
+      /* MN-H08: crescer até o orçamento da função por decisão, reação e consequência (no máximo um de cada) */
+      const devs = []; if (!opcoes.semDesenvolvimento) { const orc = (alvo / nCenas) * (PESO_FUNCAO[contrato.funcao] ?? 1); let palavras = r.beats.reduce((t, b) => t + contarPalavras(b.texto), 0); let causa = r.eventos.at(-1) ?? null;
+        const passo = (tipo, papeis, forma0, extraCausas = []) => { const forma = forma0.filter((t) => !ditas.get(contrair(t))); if (!forma.length) return false; /* só frase ainda não usada na obra: crescer nunca aumenta a repetição */ let ev = null; try { ev = N.emitir(tipo, papeis, { causas: [causa, ...extraCausas].filter(Boolean), testemunhas: contrato.participantes.map((p) => N.pers(p)), intencao: 'desenvolvimento: ' + contrato.funcao, fonte: 'cena ' + contrato.id }); } catch { ev = null; }
+          if (!ev) return false; const texto = escolher(forma); devs.push({ texto, ev, movimento: tipo === 'escolher' ? 'decidir' : tipo === 'mudar_relacao' ? 'reagir' : 'consequencia' }); palavras += contarPalavras(texto); causa = ev; return true; };
+        if (causa && palavras < orc * 0.85 && !['descansar', 'contextualizar'].includes(contrato.funcao)) passo('escolher', { agente: N.pers(foco.id), escolhida: meta, descartada: 'esperar' }, DEV.decidir(foco.nome, meta));
+        if (palavras < orc * 0.85 && devs.length && outro) { const contra = adv.includes(outro); passo('mudar_relacao', { agente: N.pers(outro.id), paciente: N.pers(foco.id), delta: contra ? -1 : 1 }, (contra ? DEV.reagirContra : DEV.reagirFavor)(foco.nome, outro.nome)); }
+        if (palavras < orc * 0.85 && devs.length) passo('consequencia', { agente: N.pers(foco.id), papel: 'consequencia', resultado: 'sim' }, DEV.consequencia(foco.nome), devs.length > 1 ? [devs[0].ev] : []); }
       cenas.push({ funcao: contrato.funcao, lugar: lugar.nome, foco: foco.nome, beats: r.beats.length, encerrada: r.encerrada }); plano.push(contrato.funcao);
       for (const b of r.beats) frases.push({ texto: b.texto, tipo: b.modo === 'evento' ? 'acao' : b.movimento, quem: foco.id, idxCena: k, ev: b.evento ? [b.evento] : null, evOrigem: b.evento ? 'plano' : null, movimento: b.movimento ?? null, funcao: contrato.funcao });
+      for (const d of devs) frases.push({ texto: d.texto, tipo: 'acao', quem: foco.id, idxCena: k, ev: [d.ev], evOrigem: 'desenvolvimento', movimento: d.movimento, funcao: contrato.funcao, desenvolvimento: true });
     }
     const corpo = []; let cenaAnt = -1, par = [];
     for (const f of frases) { if (f.idxCena !== cenaAnt && par.length) { corpo.push(par.join(' ')); par = []; } cenaAnt = f.idxCena; par.push(f.texto); }

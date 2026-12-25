@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.67.0
+- **Versão do motor:** 5.68.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-25T14:14:00.750Z
+- **Grafo gerado em:** 2026-12-25T15:10:41.503Z
 - **Tarefas:** 566 (270 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 537 de 566
+- **Concluídas:** 538 de 566
 - **Requisitos:** 234, satisfeitos 222 (94,9%)
-- **Por estado:** concluida 537 · pendente 29
+- **Por estado:** concluida 538 · pendente 28
 
 ## Como usar (Claude Code)
 
@@ -33,7 +33,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [MN-E](#fase-mn-e) | PROGRAMA MN · MEMÓRIA INDIVIDUAL E INFORMAÇÃO (P0) | 7 | 7 |
 | [x] | [MN-F](#fase-mn-f) | PROGRAMA MN · PLANEJAMENTO E PERSONAGENS (P1) | 9 | 9 |
 | [ ] | [MN-G](#fase-mn-g) | PROGRAMA MN · TENSÃO, EMOÇÃO E INTERESSE (P1) | 9 | 8 |
-| [ ] | [MN-H](#fase-mn-h) | PROGRAMA MN · LINGUAGEM ESCRITA E MONTAGEM (P1) | 11 | 8 |
+| [ ] | [MN-H](#fase-mn-h) | PROGRAMA MN · LINGUAGEM ESCRITA E MONTAGEM (P1) | 11 | 9 |
 | [ ] | [MN-I](#fase-mn-i) | PROGRAMA MN · REVISÃO POR IA EXTERNA (P1) | 5 | 2 |
 | [ ] | [MN-J](#fase-mn-j) | PROGRAMA MN · PROVAS DE ENTREGA (P1) | 9 | 2 |
 | [ ] | [MN-K](#fase-mn-k) | PROGRAMA MN · MELHORIAS OPCIONAIS APÓS ESTABILIZAÇÃO (P2) | 4 | 0 |
@@ -2603,7 +2603,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase MN-H
 
-**PROGRAMA MN · LINGUAGEM ESCRITA E MONTAGEM (P1)** — 8 de 11 tarefas concluídas.
+**PROGRAMA MN · LINGUAGEM ESCRITA E MONTAGEM (P1)** — 9 de 11 tarefas concluídas.
 
 ### [x] MN-H01 · Compilar evento em proposições com polaridade, modalidade, tempo e foco
 
@@ -2857,9 +2857,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 13
 - **legado:** ["P08-A","P08-B"]
 
-### [ ] MN-H08 · Separar orçamento de palavras por função e desenvolvimento da cena
+### [x] MN-H08 · Separar orçamento de palavras por função e desenvolvimento da cena
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-H08`
 - **Tipo:** macrotarefa
 - **Fase:** MN-H — PROGRAMA MN · LINGUAGEM ESCRITA E MONTAGEM (P1)
@@ -2875,15 +2875,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/sintaxe.js`, `engine/src/morfologia.js`, `engine/src/discurso.js`, `engine/src/dialogo.js`, `engine/src/prosa.js`, `engine/src/revisao.js`, `engine/src/obra.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] Crescer por decisão, reação e consequência, sem loop de adereços
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Crescer por decisão, reação e consequência, sem loop de adereços
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
   - [ ] `tests/mn/fase-h.test.js › MN-H08 Crescer por decisão, reação e consequência, sem loop de adereços`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-h-h08.test.js › MN-H08 Crescer por decisão, reação e consequência, sem loop de adereços` (2026-12-25)
 - **Notas (correções, alterações, reaberturas, auditoria):**
   - Preenchimento antigo existe só como opção experimental; não reativar como solução.
 - **programa:** MN
@@ -2904,7 +2905,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Linguagem escrita e montagem: Contar corpo final após revisão e bloquear entrega curta. Aceite mínimo: Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit.
-- **Dependências:** `MN-H08` (pendente), `MN-G07` (concluída), `MN-H11` (concluída)
+- **Dependências:** `MN-H08` (concluída), `MN-G07` (concluída), `MN-H11` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-H`, `REQ-MN-CR-06`
 - **Arquivos afetados:** `engine/src/sintaxe.js`, `engine/src/morfologia.js`, `engine/src/discurso.js`, `engine/src/dialogo.js`, `engine/src/prosa.js`, `engine/src/revisao.js`, `engine/src/obra.js`
@@ -20808,7 +20809,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [ ] **REQ-MN-G** (Prompt-Claude-Motor.md · G) Tensão, emoção e interesse (P1) — obrigatório
   - tarefas: `MN-G01` ✓, `MN-G02` ✓, `MN-G03` ✓, `MN-G04` ✓, `MN-G05` ✓, `MN-G06` ✓, `MN-G07` ✓, `MN-G08` ✓, `MN-G09` (pendente)
 - [ ] **REQ-MN-H** (Prompt-Claude-Motor.md · H) Linguagem escrita e montagem (P1) — obrigatório
-  - tarefas: `MN-H01` ✓, `MN-H02` ✓, `MN-H03` ✓, `MN-H04` ✓, `MN-H05` ✓, `MN-H06` ✓, `MN-H07` ✓, `MN-H08` (pendente), `MN-H09` (pendente), `MN-H10` (pendente), `MN-H11` ✓
+  - tarefas: `MN-H01` ✓, `MN-H02` ✓, `MN-H03` ✓, `MN-H04` ✓, `MN-H05` ✓, `MN-H06` ✓, `MN-H07` ✓, `MN-H08` ✓, `MN-H09` (pendente), `MN-H10` (pendente), `MN-H11` ✓
 - [ ] **REQ-MN-I** (Prompt-Claude-Motor.md · I) Revisão por IA externa (P1) — obrigatório
   - tarefas: `MN-I01` ✓, `MN-I02` ✓, `MN-I03` (pendente), `MN-I04` (pendente), `MN-I05` (pendente)
 - [ ] **REQ-MN-J** (Prompt-Claude-Motor.md · J) Provas de entrega (P1) — obrigatório
@@ -22644,7 +22645,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Feito na v5.56: voz-interlocutor.js (adaptarFala) — registro formal, íntimo, hostil e ironia com subtexto, mesmos fatos afirmados; segredo não partilhado vira evasiva e sai dos fatos afirmados.
 - [x] `MN-H07` Controlar ordem de relato, flashback, conectivos e transições
   - Feito na v5.53: ordem-relato.js (planejarRelato, conferirRelato) — cronológica, in medias res ou explícita; o retrospectivo leva mais-que-perfeito e conectivo, o instante do mundo nunca muda e o invariante é conferido.
-- [ ] `MN-H08` Separar orçamento de palavras por função e desenvolvimento da cena
+- [x] `MN-H08` Separar orçamento de palavras por função e desenvolvimento da cena
   - Preenchimento antigo existe só como opção experimental; não reativar como solução.
 - [x] `MN-I01` Exportar pacote editorial mínimo por cena e perspectiva
   - Feito na v5.57: pacote-editorial.js (exportarPacoteEditorial) — revisão de base, cena, perspectiva, fatos obrigatórios com ID de origem, estilo, âncoras e instrução; sem capítulo futuro, sem o que o focal não sabe, sem reservado; a resposta é um edicao.json válido.
@@ -23514,6 +23515,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `MN-G07` — teste: `tests/mn/fase-g.test.js › MN-G07 Mesma disputa com nomes trocados é marcada e motivo recorrente com evolução é permitido`
 - [x] `MN-G08` — teste: `tests/mn/fase-g.test.js › MN-G08 Platô gera nova escolha válida ou pausa, nunca catástrofe arbitrária`
 - [x] `MN-H06` — teste: `tests/mn/fase-h.test.js › MN-H06 Troca de interlocutor altera expressão sem trocar fatos ou expor segredo`
+- [x] `MN-H08` — teste: `tests/mn/fase-h-h08.test.js › MN-H08 Crescer por decisão, reação e consequência, sem loop de adereços`
 - [x] `MN-I01` — teste: `tests/mn/fase-i.test.js › MN-I01 Inclui fatos obrigatórios, estilo e âncoras sem spoilers desnecessários`
 - [x] `MN-I02` — teste: `tests/mn/fase-i.test.js › MN-I02 Rejeitar base vencida, IDs desconhecidos e perda de cena obrigatória`
 - [x] `MN-J02` — teste: `tests/mn/fase-j-j02.test.js › MN-J02 Reiniciar no meio, consultar fato remoto e confrontar texto com projeção`

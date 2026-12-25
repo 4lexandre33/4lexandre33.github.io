@@ -690,6 +690,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.68.0 · Programa MN: cenas que crescem por desenvolvimento
+
+- Programa MN em 121 de 149 tarefas e 16 de 28 requisitos.
+- Mundos livres: orçamento de palavras por função da cena; a cena curta cresce por decisão, reação e consequência (A/B: ~64% → ~90% do alvo, menos repetição, mesmos adereços).
+- Pilotos: texto igual ao da v5.67.
+
 ## v5.67.0 · Programa MN: técnicas opcionais medidas
 
 - Programa MN em 120 de 149 tarefas e 16 de 28 requisitos.

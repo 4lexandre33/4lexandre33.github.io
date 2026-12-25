@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.67.0
+// @version      5.68.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1019,7 +1019,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.67.0";
+  var VERSAO = "5.68.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -8080,8 +8080,8 @@ N11.extincao 0.5: sumir desaparecer
       const m = t2.match(new RegExp(`${obj.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s+(?:de|do|da)\\s+([\\p{Lu}][\\p{L}'-]+)`, "u"));
       return m ? m[1] : null;
     };
-    const ultimaMudanca = (e, comp) => {
-      for (let k = mudancas.length - 1; k >= 0; k--) if (mudancas[k].entidade === e.nome && mudancas[k].componente === comp) return mudancas[k];
+    const ultimaMudanca = (e, comp2) => {
+      for (let k = mudancas.length - 1; k >= 0; k--) if (mudancas[k].entidade === e.nome && mudancas[k].componente === comp2) return mudancas[k];
       return null;
     };
     const cenaDe = (i) => cam?.porFrase?.[i]?.cena ?? 0;
@@ -10581,6 +10581,56 @@ N11.extincao 0.5: sumir desaparecer
   var B64V = new Int8Array(128).fill(-1);
   for (let i = 0; i < 64; i++) B64V[B64A.charCodeAt(i)] = i;
 
+  // engine/src/enredo-generico.js
+  var PESO_FUNCAO = Object.freeze({ estabelecer: 0.9, apresentar: 0.9, desenvolver: 1, investigar: 1, complicar: 1.2, descobrir: 1.15, revelar: 1.3, confrontar: 1.4, descansar: 0.6, recuperar: 0.7, preparar: 0.85, reorientar: 0.85, contextualizar: 0.7, resolver: 1.35, transformar: 1.2 });
+  var ABR = ["", "Naquela hora, ", "Sem pensar duas vezes, ", "Depois de um longo silêncio, ", "Ainda com a voz presa, ", "Quase sem querer, ", "De repente, ", "Por fim, "];
+  var comp = (nucleos) => (...a) => ABR.flatMap((ab) => nucleos.map((f) => {
+    const t2 = f(...a);
+    return ab + t2;
+  })).map((t2) => t2.replace(/^([a-zà-ú])/u, (m) => m.toUpperCase()));
+  var DEV = {
+    decidir: comp([
+      (F2, m) => `${F2} decidiu não esperar mais: ${m}.`,
+      (F2, m) => `${F2} escolheu, de vez: ${m}.`,
+      (F2, m) => `${F2} pesou o que perdia e o que ganhava, e escolheu ${m}.`,
+      (F2, m) => `${F2} resolveu, sem dizer nada a ninguém: ${m}.`,
+      (F2, m) => `${F2} entendeu que, se não fosse agora, não seria nunca: ${m}.`,
+      (F2, m) => `${F2} tomou partido — ${m}.`,
+      (F2, m) => `${F2} riscou as outras saídas e ficou com uma só: ${m}.`,
+      (F2, m) => `${F2} assumiu o risco: ${m}.`
+    ]),
+    reagirContra: comp([
+      (F2, O3) => `${O3} disse a ${F2} que haveria troco.`,
+      (F2, O3) => `${O3} respondeu com um silêncio que pesou mais do que uma ameaça.`,
+      (F2, O3) => `${O3} avisou a ${F2} que aquilo teria preço.`,
+      (F2, O3) => `${O3} riu, mas o riso não chegou aos olhos.`,
+      (F2, O3) => `${O3} deu as costas a ${F2} e saiu batendo a porta.`,
+      (F2, O3) => `${O3} guardou aquilo para cobrar depois, e ${F2} percebeu.`,
+      (F2, O3) => `${O3} zombou de ${F2} na frente de todos.`,
+      (F2, O3) => `${O3} fechou o rosto e não disse mais nenhuma palavra a ${F2}.`
+    ]),
+    reagirFavor: comp([
+      (F2, O3) => `${O3} prometeu a ${F2} ajudar no que pudesse.`,
+      (F2, O3) => `${O3} concordou, ainda que com medo do que viria.`,
+      (F2, O3) => `${O3} quis saber de ${F2} o que viria depois, e ficou para ouvir.`,
+      (F2, O3) => `${O3} segurou o braço de ${F2}, sem disfarçar a preocupação.`,
+      (F2, O3) => `${O3} ofereceu a ${F2} o pouco que tinha guardado.`,
+      (F2, O3) => `${O3} disse que iria junto, e ${F2} não teve coragem de recusar.`,
+      (F2, O3) => `${O3} discordou em voz alta, mas ficou ao lado de ${F2}.`,
+      (F2, O3) => `${O3} ajudou ${F2} a pensar no próximo passo.`
+    ]),
+    consequencia: comp([
+      (F2) => `${F2} teve de refazer os planos do dia seguinte.`,
+      (F2) => `a escolha deixou ${F2} sem caminho de volta.`,
+      (F2) => `o preço veio logo: ${F2} perdeu a chance de recuar.`,
+      (F2) => `ninguém mais olhou para ${F2} do mesmo jeito.`,
+      (F2) => `a notícia da escolha de ${F2} correu pela vizinhança.`,
+      (F2) => `o que ${F2} tinha guardado foi gasto ali mesmo.`,
+      (F2) => `uma porta se abriu para ${F2}, e outra, mais antiga, se fechou.`,
+      (F2) => `${F2} ganhou um aliado e, sem saber, um inimigo.`
+    ])
+  };
+
   // engine/src/aprendizado.js
   var VAZIAS5 = new Set("a o as os um uma de da do das dos em na no nas nos e que se ele ela eles elas por para com sem mas foi era".split(" "));
   var ESCOPOS_APRENDIZADO = Object.freeze(["global", "estilo", "obra", "personagem", "usuario"]);
@@ -11750,7 +11800,7 @@ estudar de perto||peq fixo
   var COLECOES_BACKUP = Object.freeze(["capitulos", "checkpoints", "manifestos"]);
 
   // engine/src/opcoes-ambiente.js
-  var OPCOES_CONHECIDAS = Object.freeze(["universo", "pacote", "capitulos", "palavras", "semente", "protegidos", "decisoes", "arco", "funcoes", "narrador", "genero", "leve", "limites", "distanciaNarrativa", "usarModelo", "fidelidadeCanonica", "aprendizado", "figurantesNomeados", "selecaoCandidatos", "orcamentos", "experimento", "anotar", "efemero"]);
+  var OPCOES_CONHECIDAS = Object.freeze(["universo", "semDesenvolvimento", "pacote", "capitulos", "palavras", "semente", "protegidos", "decisoes", "arco", "funcoes", "narrador", "genero", "leve", "limites", "distanciaNarrativa", "usarModelo", "fidelidadeCanonica", "aprendizado", "figurantesNomeados", "selecaoCandidatos", "orcamentos", "experimento", "anotar", "efemero"]);
   var AMBIENTES2 = Object.freeze({
     site: { backends: ["indexeddb", "memoria"], modelo: true, longo: true },
     worker: { backends: ["opfs", "memoria"], modelo: false, longo: true },

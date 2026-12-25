@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-25 · v5.68.0 · Programa MN, 121 de 149: cenas que andam
+
+Nos mundos livres, os capítulos agora chegam perto do tamanho pedido (antes, uns 64%; agora, uns 90%), e não por encher de descrição: uma cena curta ganha uma decisão do personagem, a reação de quem está com ele e uma consequência — cada uma registrada no mundo como causa da seguinte. Uma cena de confronto tem mais espaço que uma de descanso. Comparei antes e depois com a mesma régua, em dois mundos e três sementes: tudo melhorou e nada piorou (mais frases ligadas a acontecimentos, menos frases repetidas, a mesma quantidade de descrição). No meio do caminho, a comparação pegou duas coisas que pioravam — repetição em capítulos longos e nome próprio que saía com letra minúscula — e as duas foram corrigidas antes de valer. Os pilotos (Jujutsu e Ilhas de Sal) não mudaram.
+
 ## 2026-12-25 · v5.67.0 · Programa MN, 120 de 149: o que vale a pena ligar
 
 O motor tem sete peças opcionais que ainda não entram na escrita: uma busca de lembranças mais esperta, emoções em várias escalas de tempo, um detector de cenas repetidas com outras palavras, um planejador que usa as ações reais do mundo, um auditor de "por que esse personagem fez isso", um verificador do cânone e uma revisão que só grava depois de validar. Medi cada uma contra a alternativa simples, na mesma situação e com os mesmos limites, contando acertos com resposta conhecida e o tempo de processador. Todas ganharam e custam pouco: quatro ficam marcadas para entrar na geração e três como auditoria. Ligar de fato cada uma à escrita vem nas próximas tarefas, sempre comparando o texto antes e depois.

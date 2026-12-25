@@ -2,6 +2,14 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 169 · 2026-12-25 · v5.68.0 · programa MN: 121/149 e 16/28 requisitos (orçamento por função da cena)
+
+Feita e marcada com evidência: H08. Primeira mudança no texto gerado do programa MN — só nos mundos livres (planejador genérico); os pilotos saem iguais.
+- Orçamento de palavras por função da cena; a cena curta cresce por decisão → reação → consequência, cada passo com evento e causa, só com frase nova e sem adereço.
+- A/B com o mesmo avaliador (tools/mn/avaliar-generico.mjs), nenhuma linha piora. Alvo 500: palavras/alvo 0,635 → 0,898; frases com evento 0,31 → 0,48; frases distintas 0,603 → 0,699; adereços iguais. Alvo 1.200: 0,63 → 0,88; distintas 0,35 → 0,49. Caso da auditoria mares-5000: média 1.098 → 1.647 palavras, repetição literal 86,9% → 68,3%.
+- Dois ajustes feitos durante o A/B por terem piorado algo: frases de desenvolvimento repetidas aumentavam a repetição em alvos longos (agora só entra frase nunca usada, compostas de abertura + núcleo) e uma abertura minusculizava nomes próprios.
+- Compatibilidade: opção semDesenvolvimento reproduz o texto anterior; a linha de base da A01 continua reproduzindo a auditoria com ela.
+
 ## Incremento 168 · 2026-12-25 · v5.67.0 · programa MN: 120/149 e 16/28 requisitos (técnicas opcionais)
 
 Feita e marcada com evidência: S01.

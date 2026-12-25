@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-25T14:14:00.750Z",
+ "gerado": "2026-12-25T15:10:41.503Z",
  "estados": [
   "pendente",
   "pronta",
@@ -25274,8 +25274,14 @@
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
    "notas": "Preenchimento antigo existe só como opção experimental; não reativar como solução.",
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-h-h08.test.js › MN-H08 Crescer por decisão, reação e consequência, sem loop de adereços",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-H"

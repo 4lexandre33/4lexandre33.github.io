@@ -4,13 +4,13 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 120 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Tarefas | 121 / 149 concluídas (141 do prompt, 8 acrescentadas) |
 | Requisitos | 16 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-H08, MN-L07, MN-G09 |
-| Caminho crítico (14) | MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
+| Prontas agora | MN-H09, MN-L07, MN-G09 |
+| Caminho crítico (13) | MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
 
@@ -710,7 +710,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## H · Linguagem escrita e montagem (P1)
 
-Áreas: sintaxe.js, morfologia.js, discurso.js, dialogo.js, prosa.js, revisao.js, obra.js. 8 de 11 concluídas.
+Áreas: sintaxe.js, morfologia.js, discurso.js, dialogo.js, prosa.js, revisao.js, obra.js. 9 de 11 concluídas.
 
 ### [x] MN-H01 · Compilar evento em proposições com polaridade, modalidade, tempo e foco
 
@@ -782,14 +782,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.53: ordem-relato.js (planejarRelato, conferirRelato) — cronológica, in medias res ou explícita; o retrospectivo leva mais-que-perfeito e conectivo, o instante do mundo nunca muda e o invariante é conferido.
 - **Evidências:** `tests/mn/fase-h.test.js › MN-H07 Causa posterior ao efeito narrado permanece anterior no tempo do mundo`
 
-### [ ] MN-H08 · Separar orçamento de palavras por função e desenvolvimento da cena
+### [x] MN-H08 · Separar orçamento de palavras por função e desenvolvimento da cena
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 18
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 18
 - **Depende de:** H03, H06, H07, G06
 - **Aceite:** Crescer por decisão, reação e consequência, sem loop de adereços
 - **Teste previsto:** `tests/mn/fase-h.test.js › MN-H08 Crescer por decisão, reação e consequência, sem loop de adereços`
 - **Base no legado:** P06-F, P01-BUG-017
 - **Situação na v5.47:** Preenchimento antigo existe só como opção experimental; não reativar como solução.
+- **Evidências:** `tests/mn/fase-h-h08.test.js › MN-H08 Crescer por decisão, reação e consequência, sem loop de adereços`
 
 ### [ ] MN-H09 · Contar corpo final após revisão e bloquear entrega curta
 
