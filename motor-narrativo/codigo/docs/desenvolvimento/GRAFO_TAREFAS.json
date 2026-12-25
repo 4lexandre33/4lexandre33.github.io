@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-25T12:08:15.027Z",
+ "gerado": "2026-12-25T12:52:21.236Z",
  "estados": [
   "pendente",
   "pronta",
@@ -29629,9 +29629,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": "Acrescentada na reconciliação: Produto mínimo útil descrito no prompt (\"Exemplo de divergência em uma transmigração\"); só aparecia como exemplo.",
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.65: tools/mn/caso-lara.mjs (executarCasoLara) — a cartógrafa transmigra para Lara (registro de almas), lembra a morte de Caetano (conhecimento da obra), e o caso roda pelo núcleo com epistemologia estrita gravando cada capítulo no diário SQLite; os seis momentos são conferidos: cap. 1 Nádia desconhece a origem mas testemunha o comportamento e o leitor a recebe; cap. 3 Caetano vivo, mapa ilegível, previsão refutada e funeral proibido (guarda-canonica.js); cap. 4 o dito, a crença de Nádia e o fato em camadas; cap. 7 a perda causa a escolha nova, a dívida do salvamento continua exigível e Caetano recusa obedecer; cap. 12 a pergunta da rota só é paga com a pista; cap. 900, depois de reabrir o banco, evento, testemunhas, versão contada, transmissão e cadeia até a lembrança. Achado e corrigido: com epistemologia estrita, quem testemunhava uma mentira, negação, relato ou pergunta aprendia a verdade escondida (FALA_SOBRE_FATO no núcleo). Acrescentada na reconciliação: Produto mínimo útil descrito no prompt (\"Exemplo de divergência em uma transmigração\"); só aparecia como exemplo.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-p-p08.test.js › MN-P08 Os seis momentos da tabela do prompt são conferidos no registro confirmado; a consulta do capítulo 900 funciona depois de reiniciar",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-P"

@@ -84,6 +84,9 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
   const snapshots = [{ seq: 0, E: structuredClone(E) }];
   const relacoes = new Map(); // v4.4 · BUG-031: nº da relação → relação (as encerradas há muito saem da memória)
   const idxS = new Map(), idxP = new Map(), idxO = new Map(); const abertaPor = new Map();
+  /* MN-P08: atos de fala cujo papel 'fato' é o assunto, não o que se vê acontecer — quem testemunha uma mentira, uma
+     negação, um relato ou uma pergunta não aprende a verdade escondida (cada um tem o seu efeito de crença próprio) */
+  const FALA_SOBRE_FATO = new Set(['contar', 'mentir', 'negar', 'relatar', 'perguntar', 'suspeitar']);
   const DURAS = new Set(['vivo', 'ferido', 'existe', 'portador', 'cabe', 'lei', 'membro', 'caixa', 'apoio_faccao', 'saldo', 'recurso', 'sabe_fato']); /* MN-D05: recurso insuficiente é impossibilidade */ // v4.36: coletivos // v4.10: lei do universo também é impossibilidade // impossibilidades físicas (posse alheia continua aviso)
   const violacoes = []; const rejeitados = []; const AUD = { violacoes: 0, rejeitados: 0, porTipo: {}, exemplos: [] }; const entidadesFora = new Map(); // id → nome das entidades arquivadas (objetivos encerrados) // v4.12 · BUG-031: o que já saiu da RAM (contagens e os primeiros exemplos) // tentativas recusadas pela autoridade do núcleo (não entram no histórico)
   const ops = new Map(Object.entries({ ...ACOES, ...ACOES_ESPACO_TEMPO, ...ACOES_COLETIVAS, ...ACOES_ACORDO })); // operadores conhecidos desta obra (BUG-009); v4.24: espaço e tempo
@@ -216,7 +219,7 @@ export function criarNucleo({ universo = '', personagens = {}, intervaloSnapshot
     // v6 · P01-A: o núcleo é a autoridade — evento que viola restrição obrigatória não entra no histórico (vira tentativa recusada)
     if (falhas.some((f) => DURAS.has(f))) { rejeitados.push({ tipo, papeis, instante: ev.instante, falhas, estadoAcao: 'rejeitada' }); violacoes.push({ evento: null, tipo, falhas, instante: ev.instante, recusado: true }); return null; }
     confirmarEvento(ev);
-    if (epistemicaEstrita && papeis0.fato && ev.observavel !== 'oculto' && tipo !== 'contar') { if (ev.agente && !(E.saber[papeis0.fato] || []).includes(ev.agente)) emitir('saber', { agente: ev.agente, fato: papeis0.fato, metodo: 'soube', evidencia: ev.id }, { fonte: 'autor da ação', causas: [ev.id] }); for (const t of ev.testemunhas || []) if (t !== ev.agente && !(E.saber[papeis0.fato] || []).includes(t)) emitir('saber', { agente: t, fato: papeis0.fato, metodo: 'testemunhou', evidencia: ev.id }, { fonte: 'testemunho', causas: [ev.id] }); } // MN-E01/E06: quem faz e quem testemunha aprendem o fato do evento, com canal e evidência
+    if (epistemicaEstrita && papeis0.fato && ev.observavel !== 'oculto' && !FALA_SOBRE_FATO.has(tipo)) { if (ev.agente && !(E.saber[papeis0.fato] || []).includes(ev.agente)) emitir('saber', { agente: ev.agente, fato: papeis0.fato, metodo: 'soube', evidencia: ev.id }, { fonte: 'autor da ação', causas: [ev.id] }); for (const t of ev.testemunhas || []) if (t !== ev.agente && !(E.saber[papeis0.fato] || []).includes(t)) emitir('saber', { agente: t, fato: papeis0.fato, metodo: 'testemunhou', evidencia: ev.id }, { fonte: 'testemunho', causas: [ev.id] }); } // MN-E01/E06: quem faz e quem testemunha aprendem o fato do evento, com canal e evidência
     if (ev.efeitos.some((f) => f.tipo === 'et' && f.objeto === 'avancar')) for (const id of prazosVencidos(E)) emitir('prazo_vencido', { prazo: id }, { fonte: 'relógio', causas: [ev.id] }); // v4.24 · P03-E-05
     return ev.id;
   }

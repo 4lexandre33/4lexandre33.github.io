@@ -4,12 +4,12 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 117 / 149 concluídas (141 do prompt, 8 acrescentadas) |
-| Requisitos | 15 / 28 satisfeitos |
+| Tarefas | 118 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Requisitos | 16 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-H08, MN-J02, MN-S01, MN-L07, MN-P08, MN-G09 |
+| Prontas agora | MN-H08, MN-J02, MN-S01, MN-L07, MN-G09 |
 | Caminho crítico (14) | MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
@@ -68,7 +68,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 | REQ-MN-M | Banco local e memória de grande escala (P0) | M01, M02, M03, M04, M05, M06, M07, M08, M09 | sim |
 | REQ-MN-N | Explicação causal e história individual (P0) | N01, N02, N03, N04, N05, N06, N07, N08 | sim |
 | REQ-MN-O | Agentes, simulação seletiva e futuros (P1) | O01, O02, O03, O04, O05, O06, O07, O08, O09, O10 | sim |
-| REQ-MN-P | Autoria, universos e política editorial (P1) | P01, P02, P03, P04, P05, P06, P07, P08 | não |
+| REQ-MN-P | Autoria, universos e política editorial (P1) | P01, P02, P03, P04, P05, P06, P07, P08 | sim |
 | REQ-MN-Q | Prosa, linguagem e interesse mensurável (P1) | Q01, Q02, Q03, Q04, Q05, Q06, Q07, Q08 | não |
 | REQ-MN-R | Escala extrema e entrega verificável (P1) | R01, R02, R03, R04, R05, R06 | não |
 | REQ-MN-S | Experimentos de baixo custo e encerramento (P2) | S01, S02, S03 | não |
@@ -1347,7 +1347,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## P · Autoria, universos e política editorial (P1)
 
-Áreas: pacotes.js, multiverso.js, canone.js, perfis-estilo.js, site, premissas. 7 de 8 concluídas.
+Áreas: pacotes.js, multiverso.js, canone.js, perfis-estilo.js, site, premissas. 8 de 8 concluídas.
 
 ### [x] MN-P01 · Publicar modelos de JSON de universo, premissa, sobreposição e edição
 
@@ -1419,14 +1419,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.61: lote-editorial.js — lote JSON comum só com as cenas autorizadas, instrução copiável, reimportação por versão e impressão, retorno manual (sem IA) aceito, cena não autorizada recusada; sem nenhum código de rede.
 - **Evidências:** `tests/mn/fase-p-p07.test.js › MN-P07 Executar sem IA, exportar só trechos autorizados e reimportar por versão sem enviar nada automaticamente`
 
-### [ ] MN-P08 · Executar o caso Lara: transmigração em 12 capítulos e carta no capítulo 900
+### [x] MN-P08 · Executar o caso Lara: transmigração em 12 capítulos e carta no capítulo 900
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 15 · **acrescentada na reconciliação**
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 15 · **acrescentada na reconciliação**
 - **Depende de:** P06, N06, C07
 - **Aceite:** Os seis momentos da tabela do prompt são conferidos no registro confirmado; a consulta do capítulo 900 funciona depois de reiniciar
 - **Teste previsto:** `tests/mn/fase-p.test.js › MN-P08 Os seis momentos da tabela do prompt são conferidos no registro confirmado; a consulta do capítulo 900 funciona depois de reiniciar`
 - **Base no legado:** sem equivalente
-- **Situação na v5.47:** Acrescentada na reconciliação: Produto mínimo útil descrito no prompt ("Exemplo de divergência em uma transmigração"); só aparecia como exemplo.
+- **Situação na v5.47:** Feito na v5.65: tools/mn/caso-lara.mjs (executarCasoLara) — a cartógrafa transmigra para Lara (registro de almas), lembra a morte de Caetano (conhecimento da obra), e o caso roda pelo núcleo com epistemologia estrita gravando cada capítulo no diário SQLite; os seis momentos são conferidos: cap. 1 Nádia desconhece a origem mas testemunha o comportamento e o leitor a recebe; cap. 3 Caetano vivo, mapa ilegível, previsão refutada e funeral proibido (guarda-canonica.js); cap. 4 o dito, a crença de Nádia e o fato em camadas; cap. 7 a perda causa a escolha nova, a dívida do salvamento continua exigível e Caetano recusa obedecer; cap. 12 a pergunta da rota só é paga com a pista; cap. 900, depois de reabrir o banco, evento, testemunhas, versão contada, transmissão e cadeia até a lembrança. Achado e corrigido: com epistemologia estrita, quem testemunhava uma mentira, negação, relato ou pergunta aprendia a verdade escondida (FALA_SOBRE_FATO no núcleo). Acrescentada na reconciliação: Produto mínimo útil descrito no prompt ("Exemplo de divergência em uma transmigração"); só aparecia como exemplo.
+- **Evidências:** `tests/mn/fase-p-p08.test.js › MN-P08 Os seis momentos da tabela do prompt são conferidos no registro confirmado; a consulta do capítulo 900 funciona depois de reiniciar`
 
 ## Q · Prosa, linguagem e interesse mensurável (P1)
 

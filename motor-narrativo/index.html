@@ -1104,6 +1104,7 @@ var MotorNarrativo = (() => {
     gerarPerfil: () => gerarPerfil,
     gerarPersonagem: () => gerarPersonagem,
     gravarLoteDuravel: () => gravarLoteDuravel,
+    guardaCanonica: () => guardaCanonica,
     hashFabula: () => hashFabula,
     hashHistoria: () => hashHistoria,
     hashTexto: () => hashTexto,
@@ -4189,7 +4190,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.64.0";
+  var VERSAO = "5.65.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -13960,6 +13961,7 @@ N11.extincao 0.5: sumir desaparecer
     const relacoes = /* @__PURE__ */ new Map();
     const idxS = /* @__PURE__ */ new Map(), idxP = /* @__PURE__ */ new Map(), idxO = /* @__PURE__ */ new Map();
     const abertaPor = /* @__PURE__ */ new Map();
+    const FALA_SOBRE_FATO = /* @__PURE__ */ new Set(["contar", "mentir", "negar", "relatar", "perguntar", "suspeitar"]);
     const DURAS2 = /* @__PURE__ */ new Set(["vivo", "ferido", "existe", "portador", "cabe", "lei", "membro", "caixa", "apoio_faccao", "saldo", "recurso", "sabe_fato"]);
     const violacoes = [];
     const rejeitados = [];
@@ -14281,7 +14283,7 @@ N11.extincao 0.5: sumir desaparecer
         return null;
       }
       confirmarEvento(ev2);
-      if (epistemicaEstrita && papeis0.fato && ev2.observavel !== "oculto" && tipo !== "contar") {
+      if (epistemicaEstrita && papeis0.fato && ev2.observavel !== "oculto" && !FALA_SOBRE_FATO.has(tipo)) {
         if (ev2.agente && !(E2.saber[papeis0.fato] || []).includes(ev2.agente)) emitir("saber", { agente: ev2.agente, fato: papeis0.fato, metodo: "soube", evidencia: ev2.id }, { fonte: "autor da ação", causas: [ev2.id] });
         for (const t3 of ev2.testemunhas || []) if (t3 !== ev2.agente && !(E2.saber[papeis0.fato] || []).includes(t3)) emitir("saber", { agente: t3, fato: papeis0.fato, metodo: "testemunhou", evidencia: ev2.id }, { fonte: "testemunho", causas: [ev2.id] });
       }
@@ -34352,7 +34354,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.64.0";
+  var VERSAO_CHECKPOINT = "5.65.0";
   function escreverObra(opcoes = {}) {
     const it = gerarObra(opcoes);
     let r;
@@ -44256,6 +44258,23 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       margemBytes,
       espacoLivreBytes,
       resumo: linhas.map((l) => `${l.capitulos.toLocaleString("pt-BR")} capítulos: ~${fmtT(l.msTotal)} (último capítulo ~${Math.round(l.msUltimoCapitulo)} ms), ~${l.discoMB} MB${l.cabe === false ? " (não cabe com a margem)" : ""}${l.extrapolacao ? " (extrapolação)" : ""}`)
+    };
+  }
+
+  // engine/src/guarda-canonica.js
+  function guardaCanonica(N, marcos) {
+    return {
+      permite(tipo, papeis = {}) {
+        const p = propagarDivergencia(N, marcos);
+        const ids = new Set(Object.values(papeis).filter((v2) => typeof v2 === "string").map((k) => k.startsWith("ent_") ? k : N.entidade("pers:" + k)));
+        for (const inv of p.invalidados) {
+          const m = marcos.find((x) => x.id === inv.id);
+          if (m.tipo !== tipo) continue;
+          const part = (m.participantes || []).map((k) => N.entidade("pers:" + k));
+          if (part.every((x) => ids.has(x))) return { ok: false, marco: m.id, motivo: `${m.id} foi invalidado: ${inv.motivo}`, cadeia: inv.cadeia };
+        }
+        return { ok: true };
+      }
     };
   }
 

@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-25T12:37:55.839Z",
+ "gerado": "2026-12-25T13:22:33.116Z",
  "totais": {
-  "modulos": 261,
-  "linhas": 32642,
-  "kb": 3079,
+  "modulos": 262,
+  "linhas": 32663,
+  "kb": 3081,
   "obraKB": 7.8,
   "naGeracao": 103,
   "foraDaGeracao": [
@@ -82,6 +82,7 @@
    "funcao-cena.js",
    "futuros-alternativos.js",
    "gramatica.js",
+   "guarda-canonica.js",
    "historia-fato.js",
    "htn-niveis.js",
    "htn-operadores.js",
@@ -1118,6 +1119,7 @@
    "exportacoes": 2,
    "imports": [],
    "importadoPor": [
+    "guarda-canonica.js",
     "index-mn.js",
     "previsao-transmigrado.js"
    ],
@@ -2147,6 +2149,21 @@
    "naGeracao": false,
    "exposto": true
   },
+  "guarda-canonica.js": {
+   "linhas": 17,
+   "kb": 1.1,
+   "exportacoes": 1,
+   "imports": [
+    "contratos-canonicos.js"
+   ],
+   "importadoPor": [
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-P08: guarda canônica. Depois de uma divergência, os marcos que dependiam do que não aconteceu",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "historia-fato.js": {
    "linhas": 25,
    "kb": 2.6,
@@ -2187,8 +2204,8 @@
    "exposto": true
   },
   "index-mn.js": {
-   "linhas": 74,
-   "kb": 6.6,
+   "linhas": 75,
+   "kb": 6.7,
    "exportacoes": 0,
    "imports": [
     "contratos-mn.js",
@@ -2262,7 +2279,8 @@
     "diagnostico-obra.js",
     "inspetor-obra.js",
     "previa-impacto.js",
-    "projecao-custo.js"
+    "projecao-custo.js",
+    "guarda-canonica.js"
    ],
    "importadoPor": [
     "index.js"
@@ -3063,8 +3081,8 @@
    "exposto": true
   },
   "nucleo.js": {
-   "linhas": 391,
-   "kb": 47.5,
+   "linhas": 394,
+   "kb": 47.8,
    "exportacoes": 2,
    "imports": [
     "serializacao.js",

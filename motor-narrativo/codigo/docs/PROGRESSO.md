@@ -4,6 +4,12 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-25 · v5.65.0 · Programa MN, 118 de 149: o caso Lara
+
+Rodei o exemplo do prompt do começo ao fim: uma cartógrafa acorda no corpo de Lara e lembra que, no livro que leu, Caetano morria no naufrágio. Ela esconde de onde sabe, salva Caetano, inutiliza o mapa, mente para Nádia, fica sem caminho para achar o irmão, aceita a troca que Caetano oferece (que não lhe obedece só porque ela o salvou) e testa a rota. No capítulo 900, uma carta mostra que a história que ela contou não fecha. Tudo fica gravado em disco; depois de fechar e abrir de novo, o motor ainda responde quem mentiu, para quem, quem estava junto, o que foi dito e por quem a versão passou.
+
+No caminho apareceu um erro de verdade: quem só ouvia Lara mentir passava, por dentro, a "saber" a verdade que ela escondia. Corrigido: ouvir uma mentira, um boato ou uma pergunta não ensina o segredo. E o funeral de Caetano, que no livro vinha depois da morte dele, agora é recusado com a explicação de que ele não morreu.
+
 ## 2026-12-25 · v5.64.0 · Programa MN, 117 de 149: pensar antes de desfazer
 
 Antes de apagar ou trocar um acontecimento da história, o motor agora mostra o que cairia junto: o que depende dele com certeza (porque foi consequência registrada), o que ele mudava no mundo e o que talvez dependa (porque envolve as mesmas pessoas ou coisas, mas sem ligação registrada). Nada muda até você confirmar. Se confirmar, ele cria uma versão nova da história e deixa a antiga intacta. Se a história mudou enquanto você pensava, ele pede para refazer a prévia.

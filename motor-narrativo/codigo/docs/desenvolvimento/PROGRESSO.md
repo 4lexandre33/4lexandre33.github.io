@@ -2,6 +2,13 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 166 · 2026-12-25 · v5.65.0 · programa MN: 118/149 e 16/28 requisitos (caso Lara)
+
+Feita e marcada com evidência: P08. Requisito fechado: REQ-MN-P (transmigração e cenários especiais).
+- Caso Lara (tools/mn/caso-lara.mjs): transmigração em 12 capítulos mais a carta do capítulo 900, rodando pelos módulos do motor e gravando no diário SQLite; os seis momentos da tabela do prompt conferidos no registro confirmado, a consulta do 900 depois de reabrir o banco.
+- Guarda canônica (guarda-canonica.js): recusa um acontecimento que realizaria um marco invalidado pela divergência (o funeral de quem foi salvo), com a cadeia.
+- Defeito achado e corrigido: com epistemologia estrita, quem testemunhava uma mentira, negação, relato ou pergunta passava a saber a verdade escondida (o "fato" do ato de fala). Agora esses atos dão só o efeito de crença próprio. Texto gerado igual (o gerador não usa a epistemologia estrita); 55 testes de epistemologia passam.
+
 ## Incremento 165 · 2026-12-25 · v5.64.0 · programa MN: 117/149 e 15/28 requisitos (prévia de impacto, projeção de custo)
 
 Feitas e marcadas com evidência: N07, L08. Requisito fechado: REQ-MN-N (explicação causal e história individual). L07 continua aberta.
