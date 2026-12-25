@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-25T03:41:14.215Z",
+ "gerado": "2026-12-25T04:37:21.347Z",
  "totais": {
-  "modulos": 241,
-  "linhas": 31833,
-  "kb": 2990,
+  "modulos": 246,
+  "linhas": 31991,
+  "kb": 3006,
   "obraKB": 7.8,
   "naGeracao": 103,
   "foraDaGeracao": [
@@ -71,9 +71,11 @@
    "ficha-personagem.js",
    "ficha.js",
    "fidelidade.js",
+   "fila-fora-de-cena.js",
    "final-autoral.js",
    "fora-de-cena.js",
    "frames.js",
+   "futuros-alternativos.js",
    "gramatica.js",
    "historia-fato.js",
    "htn-niveis.js",
@@ -118,6 +120,7 @@
    "planejador.js",
    "plano-hierarquico.js",
    "planos-concorrentes.js",
+   "preparacao-pagamento.js",
    "preprocessar.js",
    "previsao-transmigrado.js",
    "projecoes-incrementais.js",
@@ -139,8 +142,10 @@
    "taxonomia3.js",
    "temporal.js",
    "tipos.js",
+   "transferencia.js",
    "valencia.js",
    "verificadores.js",
+   "viagem-mundos.js",
    "vida-emocional.js",
    "vinculo-frases.js",
    "viradas-obra.js",
@@ -1748,6 +1753,7 @@
     "escritor-tabelas.js"
    ],
    "importadoPor": [
+    "futuros-alternativos.js",
     "index.js",
     "obra-base.js",
     "obra.js",
@@ -1917,6 +1923,19 @@
    "naGeracao": false,
    "exposto": true
   },
+  "fila-fora-de-cena.js": {
+   "linhas": 26,
+   "kb": 2.8,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-O06: tempo fora de cena por fila, com atualização preguiçosa. Cada personagem fora de cena tem a",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "final-autoral.js": {
    "linhas": 35,
    "kb": 3.6,
@@ -2013,6 +2032,22 @@
    "naGeracao": true,
    "exposto": true
   },
+  "futuros-alternativos.js": {
+   "linhas": 18,
+   "kb": 1.6,
+   "exportacoes": 1,
+   "imports": [
+    "nucleo.js",
+    "escritor.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-O04: simulação de futuros alternativos em estados isolados. Cada opção roda numa cópia do núcleo",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "gramatica.js": {
    "linhas": 100,
    "kb": 7.5,
@@ -2056,9 +2091,9 @@
    "exposto": true
   },
   "htn-operadores.js": {
-   "linhas": 34,
-   "kb": 2.7,
-   "exportacoes": 1,
+   "linhas": 51,
+   "kb": 4.2,
+   "exportacoes": 2,
    "imports": [],
    "importadoPor": [
     "index.js"
@@ -2069,8 +2104,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 919,
-   "kb": 59.1,
+   "linhas": 924,
+   "kb": 59.6,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -2299,7 +2334,12 @@
     "perfil-editorial.js",
     "pacote-editorial.js",
     "niveis-detalhe.js",
-    "htn-operadores.js"
+    "htn-operadores.js",
+    "preparacao-pagamento.js",
+    "futuros-alternativos.js",
+    "transferencia.js",
+    "viagem-mundos.js",
+    "fila-fora-de-cena.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -2684,7 +2724,8 @@
     "camadas-canone.js"
    ],
    "importadoPor": [
-    "index.js"
+    "index.js",
+    "pacote-editorial.js"
    ],
    "responsabilidade": "Motor narrativo — MN-P01: validadores dos modelos de JSON de entrada que ainda não tinham um (sobreposição do autor e",
    "mencoesTeste": 0,
@@ -2867,6 +2908,7 @@
     "enredo-generico.js",
     "escala-semantica.js",
     "estaticos.js",
+    "futuros-alternativos.js",
     "index.js",
     "index.js",
     "obra-base.js",
@@ -3423,11 +3465,12 @@
    "exposto": true
   },
   "pacote-editorial.js": {
-   "linhas": 17,
-   "kb": 1.7,
-   "exportacoes": 1,
+   "linhas": 35,
+   "kb": 3.9,
+   "exportacoes": 2,
    "imports": [
-    "proposicoes.js"
+    "proposicoes.js",
+    "modelos-json.js"
    ],
    "importadoPor": [
     "index.js"
@@ -3737,6 +3780,19 @@
    "responsabilidade": "Plausibilidade pragmática das ações (seção 76 · P08-C-03).",
    "mencoesTeste": 1,
    "naGeracao": true,
+   "exposto": true
+  },
+  "preparacao-pagamento.js": {
+   "linhas": 24,
+   "kb": 2.2,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-G05: preparação, pista, promessa, prazo e pagamento. Cada preparação é plantada num capítulo, com",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "preparacoes-memoria.js": {
@@ -4414,6 +4470,19 @@
    "naGeracao": false,
    "exposto": true
   },
+  "transferencia.js": {
+   "linhas": 26,
+   "kb": 2.4,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-Q02: semântica de transferência, posse e direção. \"Lara entrega a chave a Caetano\" e \"Caetano",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "universos.js": {
    "linhas": 29,
    "kb": 1.8,
@@ -4460,6 +4529,19 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — v5.46 · P16-B-01: verificadores estruturais de concordância, regência, crase e colocação",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "viagem-mundos.js": {
+   "linhas": 24,
+   "kb": 2.5,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-P03: viagem de ida e volta entre mundos, cada um com o seu relógio. Cada mundo tem a razão do seu",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true

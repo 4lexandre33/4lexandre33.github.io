@@ -4,13 +4,13 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 88 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Tarefas | 95 / 149 concluídas (141 do prompt, 8 acrescentadas) |
 | Requisitos | 11 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-F06, MN-G05, MN-I02, MN-L06, MN-M07, MN-M09, MN-N06, MN-O04, MN-O06, MN-P03, MN-P05, MN-Q02, MN-L07 |
-| Caminho crítico (16) | MN-G05 → MN-G06 → MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
+| Prontas agora | MN-F07, MN-F08, MN-G06, MN-L06, MN-M07, MN-M09, MN-N06, MN-O07, MN-O09, MN-P05, MN-S01, MN-L07, MN-G09 |
+| Caminho crítico (15) | MN-G06 → MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
 
@@ -523,7 +523,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## F · Planejamento e personagens (P1)
 
-Áreas: narrativa.js, agentes.js, arcos-narrativos.js, htn-niveis.js, ipocl.js, saga.js. 5 de 9 concluídas.
+Áreas: narrativa.js, agentes.js, arcos-narrativos.js, htn-niveis.js, ipocl.js, saga.js. 6 de 9 concluídas.
 
 ### [x] MN-F01 · Representar final desejado, condições de derrota e limites autorais
 
@@ -575,13 +575,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.56: cadeia-causal.js (criarPlanejadorCausal) — caminhos com pré-condições que precisam valer até o fim; ameaça detectada antes de cada passo; replaneja por outro caminho; nunca emite eventos de outros nem devolve o que se perdeu.
 - **Evidências:** `tests/mn/fase-f.test.js › MN-F05 Perder chave força plano alternativo sem recolocar chave por conveniência`
 
-### [ ] MN-F06 · Replanejar localmente com limite de busca e saída de impasse
+### [x] MN-F06 · Replanejar localmente com limite de busca e saída de impasse
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 15
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 15
 - **Depende de:** F04, F05
 - **Aceite:** Objetivo impossível produz falha dramática, adiamento justificado ou diagnóstico
 - **Teste previsto:** `tests/mn/fase-f.test.js › MN-F06 Objetivo impossível produz falha dramática, adiamento justificado ou diagnóstico`
 - **Base no legado:** P06-E
+- **Situação na v5.47:** Feito na v5.58: tentarObjetivo (htn-operadores.js) — falha dramática (evento de consequência ligado aos passos que aconteceram), adiamento justificado (requisito que vem depois) ou diagnóstico (sem método ou limite de busca); nunca inventa recurso.
+- **Evidências:** `tests/mn/fase-f.test.js › MN-F06 Objetivo impossível produz falha dramática, adiamento justificado ou diagnóstico`
 
 ### [ ] MN-F07 · Controlar progressão de poder e consequências irreversíveis
 
@@ -609,7 +611,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## G · Tensão, emoção e interesse (P1)
 
-Áreas: dimensoes.js, emocoes-multitemporais.js, afeto.js, perguntas-narrativas.js, diversidade-niveis.js. 4 de 9 concluídas.
+Áreas: dimensoes.js, emocoes-multitemporais.js, afeto.js, perguntas-narrativas.js, diversidade-niveis.js. 5 de 9 concluídas.
 
 ### [x] MN-G01 · Planejar curvas por gênero, arco e cena com recuperação
 
@@ -651,13 +653,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.53: informacao-leitor.js — o leitor como conhecedor separado: ironia dramática quando sabe de ameaça que o personagem ignora, curiosidade até a resposta, surpresa justa com pista anterior, e vazamentos acusa personagem que pensa ou diz o que só o leitor sabe.
 - **Evidências:** `tests/mn/fase-g.test.js › MN-G04 Segredo conhecido só pelo leitor gera suspense sem vazamento ao personagem`
 
-### [ ] MN-G05 · Rastrear preparação, pista, promessa, prazo e pagamento
+### [x] MN-G05 · Rastrear preparação, pista, promessa, prazo e pagamento
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 15
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 15
 - **Depende de:** G04, F05
 - **Aceite:** Pagamento aponta preparação prévia e muda estado ou compreensão do leitor
 - **Teste previsto:** `tests/mn/fase-g.test.js › MN-G05 Pagamento aponta preparação prévia e muda estado ou compreensão do leitor`
 - **Base no legado:** P07-F
+- **Situação na v5.47:** Feito na v5.58: preparacao-pagamento.js — preparação, pista e promessa com prazo; pagamento só aponta preparação anterior e precisa mudar o estado (evento com efeito) ou a compreensão do leitor; deus ex machina recusado, prazo vencido marcado, sem pagar duas vezes.
+- **Evidências:** `tests/mn/fase-g.test.js › MN-G05 Pagamento aponta preparação prévia e muda estado ou compreensão do leitor`
 
 ### [ ] MN-G06 · Pontuar cenas por risco, custo, informação e consequência
 
@@ -804,7 +808,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## I · Revisão por IA externa (P1)
 
-Áreas: anotacao.js, revisao.js, verificadores.js, site/index.template.html. 1 de 5 concluídas.
+Áreas: anotacao.js, revisao.js, verificadores.js, site/index.template.html. 2 de 5 concluídas.
 
 ### [x] MN-I01 · Exportar pacote editorial mínimo por cena e perspectiva
 
@@ -816,13 +820,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.57: pacote-editorial.js (exportarPacoteEditorial) — revisão de base, cena, perspectiva, fatos obrigatórios com ID de origem, estilo, âncoras e instrução; sem capítulo futuro, sem o que o focal não sabe, sem reservado; a resposta é um edicao.json válido.
 - **Evidências:** `tests/mn/fase-i.test.js › MN-I01 Inclui fatos obrigatórios, estilo e âncoras sem spoilers desnecessários`
 
-### [ ] MN-I02 · Definir retorno editado por ID de cena e versão base
+### [x] MN-I02 · Definir retorno editado por ID de cena e versão base
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 10
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 10
 - **Depende de:** I01
 - **Aceite:** Rejeitar base vencida, IDs desconhecidos e perda de cena obrigatória
 - **Teste previsto:** `tests/mn/fase-i.test.js › MN-I02 Rejeitar base vencida, IDs desconhecidos e perda de cena obrigatória`
 - **Base no legado:** P18-J
+- **Situação na v5.47:** Feito na v5.58: receberRetornosEditados — recusa base vencida, cena e IDs desconhecidos e perda de cena ou fato obrigatório; aceita só superfície, mudanças factuais viram propostas de ramo.
+- **Evidências:** `tests/mn/fase-i.test.js › MN-I02 Rejeitar base vencida, IDs desconhecidos e perda de cena obrigatória`
 
 ### [ ] MN-I03 · Comparar entidades, números, negações, tempo e efeitos declarados
 
@@ -1213,7 +1219,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## O · Agentes, simulação seletiva e futuros (P1)
 
-Áreas: agentes.js, deliberador.js, coletivos.js, fora-de-cena.js, mente-motivacional.js, teoria-mente.js. 4 de 10 concluídas.
+Áreas: agentes.js, deliberador.js, coletivos.js, fora-de-cena.js, mente-motivacional.js, teoria-mente.js. 6 de 10 concluídas.
 
 ### [x] MN-O01 · Formalizar ficha individual, valores, metas, memória, capacidades e conflitos
 
@@ -1245,13 +1251,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.57: htn-operadores.js (criarHTN) — decomposição por métodos até operadores reais conferidos por N.previa, busca com limite de expansões, intenção ligada à cadeia de tarefas em cada evento, e reparo por outro método quando o núcleo recusa um passo, sem desfazer o que já aconteceu.
 - **Evidências:** `tests/mn/fase-o.test.js › MN-O03 Cada passo do plano pode ser executado pelos operadores reais, bloqueio provoca reparo`
 
-### [ ] MN-O04 · Simular futuros alternativos em estados isolados
+### [x] MN-O04 · Simular futuros alternativos em estados isolados
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 14
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 14
 - **Depende de:** O03, L03
 - **Aceite:** Três opções comparáveis, simulação rejeitada não muda fatos, segredos ou sorteios de produção
 - **Teste previsto:** `tests/mn/fase-o.test.js › MN-O04 Três opções comparáveis, simulação rejeitada não muda fatos, segredos ou sorteios de produção`
 - **Base no legado:** sem equivalente
+- **Situação na v5.47:** Feito na v5.58: futuros-alternativos.js (simularFuturos) — cada opção numa cópia do núcleo com gerador de ensaio próprio e a mesma avaliação; o núcleo de produção (hash), os segredos e os geradores de produção ficam intactos.
+- **Evidências:** `tests/mn/fase-o.test.js › MN-O04 Três opções comparáveis, simulação rejeitada não muda fatos, segredos ou sorteios de produção`
 
 ### [x] MN-O05 · Implementar seis níveis de detalhe configuráveis por relevância e urgência
 
@@ -1263,13 +1271,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.57: niveis-detalhe.js — seis níveis por relevância e urgência (limiares configuráveis); descer resume o detalhe e mantém idade, local, agenda, efeitos e obrigações; em nível baixo o tempo passa (agenda cumprida, efeito aplicado uma vez); subir reconstrói o detalhe.
 - **Evidências:** `tests/mn/fase-o.test.js › MN-O05 Subir e descer de nível preserva idade, localização, agenda, efeitos e obrigações`
 
-### [ ] MN-O06 · Simular tempo fora de cena por fila e atualização sob demanda
+### [x] MN-O06 · Simular tempo fora de cena por fila e atualização sob demanda
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 11
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 11
 - **Depende de:** O05, D06
 - **Aceite:** Encontro após 500 capítulos respeita eventos, recursos e tempo mínimo de viagem
 - **Teste previsto:** `tests/mn/fase-o.test.js › MN-O06 Encontro após 500 capítulos respeita eventos, recursos e tempo mínimo de viagem`
 - **Base no legado:** P05-H
+- **Situação na v5.47:** Feito na v5.58: fila-fora-de-cena.js — fila por capítulo com atualização preguiçosa, viagem com tempo mínimo e custo, encontro aceito só se os dois chegam a tempo e com recursos.
+- **Evidências:** `tests/mn/fase-o.test.js › MN-O06 Encontro após 500 capítulos respeita eventos, recursos e tempo mínimo de viagem`
 
 ### [ ] MN-O07 · Dar metas e informação próprias a grupos, facções e instituições
 
@@ -1305,7 +1315,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## P · Autoria, universos e política editorial (P1)
 
-Áreas: pacotes.js, multiverso.js, canone.js, perfis-estilo.js, site, premissas. 3 de 8 concluídas.
+Áreas: pacotes.js, multiverso.js, canone.js, perfis-estilo.js, site, premissas. 4 de 8 concluídas.
 
 ### [x] MN-P01 · Publicar modelos de JSON de universo, premissa, sobreposição e edição
 
@@ -1327,13 +1337,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.56: reencarnação em corpo de criança (corpo jovem, maturidade só da alma), troca e retorno com criarRegistroDeAlmas; transferência exige motivo explícito; na troca, a alma deslocada também guarda a memória da passagem.
 - **Evidências:** `tests/mn/fase-p-p02.test.js › MN-P02 Corpo criança não herda maturidade física, identidade não duplica e transferência é explícita`
 
-### [ ] MN-P03 · Testar viagem de ida e volta entre mundos com relógios e leis diferentes
+### [x] MN-P03 · Testar viagem de ida e volta entre mundos com relógios e leis diferentes
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 8
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 8
 - **Depende de:** P02, C05
 - **Aceite:** Rastrear item, habilidade incompatível, custo, tempo local e efeito de retorno
 - **Teste previsto:** `tests/mn/fase-p.test.js › MN-P03 Rastrear item, habilidade incompatível, custo, tempo local e efeito de retorno`
 - **Base no legado:** P13-D
+- **Situação na v5.47:** Feito na v5.58: viagem-mundos.js — relógio por mundo (taxa), custo de passagem, itens rastreados (inertes sem regra, nunca apagados; consumidos continuam consumidos), habilidades pela conversão autorizada, idade pelo tempo vivido fora.
+- **Evidências:** `tests/mn/fase-p-p03.test.js › MN-P03 Rastrear item, habilidade incompatível, custo, tempo local e efeito de retorno`
 
 ### [x] MN-P04 · Criar perfil editorial local separado de leis, valores e reputação
 
@@ -1380,7 +1392,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## Q · Prosa, linguagem e interesse mensurável (P1)
 
-Áreas: prosa.js, dialogo.js, anotacao.js, semantica.js, dimensoes.js, linguística e narratologia. 3 de 8 concluídas.
+Áreas: prosa.js, dialogo.js, anotacao.js, semantica.js, dimensoes.js, linguística e narratologia. 4 de 8 concluídas.
 
 ### [x] MN-Q01 · Montar suíte de pares mínimos em português escrito
 
@@ -1392,13 +1404,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.56: dez variantes de matar (realizado, tentado, frustrado, negado, intenção, desejo, relato, sonho, hipótese, possibilidade) com leitura e proposição distintas; só o realizado põe a morte no mundo.
 - **Evidências:** `tests/mn/fase-q.test.js › MN-Q01 Dez variantes de matar separam intenção, negação, relato, sonho, hipótese e resultado`
 
-### [ ] MN-Q02 · Resolver semântica de transferência, posse, direção e referência ambígua
+### [x] MN-Q02 · Resolver semântica de transferência, posse, direção e referência ambígua
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 10
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 10
 - **Depende de:** H04, Q01
 - **Aceite:** Entregar e receber equivalentes atualizam uma vez, nome ambíguo impede confirmação
 - **Teste previsto:** `tests/mn/fase-q.test.js › MN-Q02 Entregar e receber equivalentes atualizam uma vez, nome ambíguo impede confirmação`
 - **Base no legado:** P01-D
+- **Situação na v5.47:** Feito na v5.58: transferencia.js — entregar e receber viram o mesmo evento transferir (de → para), sem mudar a posse duas vezes; só quem tem entrega; nome ambíguo não confirma e devolve os candidatos.
+- **Evidências:** `tests/mn/fase-q.test.js › MN-Q02 Entregar e receber equivalentes atualizam uma vez, nome ambíguo impede confirmação`
 
 ### [x] MN-Q03 · Modelar compromisso, pergunta, mentira, silêncio e pressuposição
 

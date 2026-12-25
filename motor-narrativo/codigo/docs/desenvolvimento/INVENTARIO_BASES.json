@@ -265,6 +265,7 @@
     "engine/src/multiverso.js",
     "engine/src/obra-base.js",
     "engine/src/obra.js",
+    "engine/src/pacote-editorial.js",
     "engine/src/perfis-piloto.js",
     "engine/src/seres.js",
     "engine/src/universos.js",

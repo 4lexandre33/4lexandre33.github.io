@@ -913,6 +913,11 @@ export { detectarConflitos as detectarConflitosDePlanos, resolverDisputa } from 
 export { criarProjecao } from './projecoes-incrementais.js'; // MN-M06
 export { adaptarFala } from './voz-interlocutor.js'; // MN-H06
 export { EIXOS_EDITORIAIS, validarPerfilEditorial, decidirApresentacao } from './perfil-editorial.js'; // MN-P04
-export { exportarPacoteEditorial } from './pacote-editorial.js'; // MN-I01
+export { exportarPacoteEditorial, receberRetornosEditados } from './pacote-editorial.js'; // MN-I01, MN-I02
 export { NIVEIS_DETALHE, nivelPara, criarNiveisDeDetalhe } from './niveis-detalhe.js'; // MN-O05
-export { criarHTN } from './htn-operadores.js'; // MN-O03
+export { criarHTN, tentarObjetivo } from './htn-operadores.js'; // MN-O03, MN-F06
+export { criarRastreadorDePreparacoes } from './preparacao-pagamento.js'; // MN-G05
+export { simularFuturos } from './futuros-alternativos.js'; // MN-O04
+export { registrarTransferencia, transferir } from './transferencia.js'; // MN-Q02
+export { criarViagemEntreMundos } from './viagem-mundos.js'; // MN-P03
+export { criarFilaForaDeCena } from './fila-fora-de-cena.js'; // MN-O06

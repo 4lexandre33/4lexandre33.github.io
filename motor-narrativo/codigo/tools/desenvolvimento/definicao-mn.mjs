@@ -71,6 +71,13 @@ export const LEGADO = {
 
 // ── situação na v5.47, conferida em 2026-12-24 (reproduzido = executado agora; por leitura = lido no código atual)
 export const SITUACAO = {
+  O06: 'Feito na v5.58: fila-fora-de-cena.js — fila por capítulo com atualização preguiçosa, viagem com tempo mínimo e custo, encontro aceito só se os dois chegam a tempo e com recursos.',
+  P03: 'Feito na v5.58: viagem-mundos.js — relógio por mundo (taxa), custo de passagem, itens rastreados (inertes sem regra, nunca apagados; consumidos continuam consumidos), habilidades pela conversão autorizada, idade pelo tempo vivido fora.',
+  Q02: 'Feito na v5.58: transferencia.js — entregar e receber viram o mesmo evento transferir (de → para), sem mudar a posse duas vezes; só quem tem entrega; nome ambíguo não confirma e devolve os candidatos.',
+  O04: 'Feito na v5.58: futuros-alternativos.js (simularFuturos) — cada opção numa cópia do núcleo com gerador de ensaio próprio e a mesma avaliação; o núcleo de produção (hash), os segredos e os geradores de produção ficam intactos.',
+  I02: 'Feito na v5.58: receberRetornosEditados — recusa base vencida, cena e IDs desconhecidos e perda de cena ou fato obrigatório; aceita só superfície, mudanças factuais viram propostas de ramo.',
+  G05: 'Feito na v5.58: preparacao-pagamento.js — preparação, pista e promessa com prazo; pagamento só aponta preparação anterior e precisa mudar o estado (evento com efeito) ou a compreensão do leitor; deus ex machina recusado, prazo vencido marcado, sem pagar duas vezes.',
+  F06: 'Feito na v5.58: tentarObjetivo (htn-operadores.js) — falha dramática (evento de consequência ligado aos passos que aconteceram), adiamento justificado (requisito que vem depois) ou diagnóstico (sem método ou limite de busca); nunca inventa recurso.',
   O03: 'Feito na v5.57: htn-operadores.js (criarHTN) — decomposição por métodos até operadores reais conferidos por N.previa, busca com limite de expansões, intenção ligada à cadeia de tarefas em cada evento, e reparo por outro método quando o núcleo recusa um passo, sem desfazer o que já aconteceu.',
   R01: 'Feito na v5.57: tools/mn/bench-etapas.mjs — conta capítulos planejados, simulados, escritos, verificados, arquivados e reabertos (conferidos por hash), com tempos de planejamento, simulação+realização (o motor as intercala), revisão, armazenamento e reabertura.',
   P04: 'Feito na v5.57: perfil-editorial.js — tetos por eixo (violência, terror, linguagem, romance adulto), elipse e intensidade decidem mostrar, atenuar, elipse ou omitir; o perfil nunca emite evento, pune ou mexe em reputação.',

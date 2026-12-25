@@ -914,6 +914,7 @@ var MotorNarrativo = (() => {
     criarEnredo: () => criarEnredo,
     criarExecutorDeMetas: () => criarExecutorDeMetas,
     criarExecutorDePlano: () => criarExecutorDePlano,
+    criarFilaForaDeCena: () => criarFilaForaDeCena,
     criarFinalAutoral: () => criarFinalAutoral,
     criarFocalizacao: () => criarFocalizacao,
     criarFontesAgente: () => criarFontesAgente,
@@ -958,6 +959,7 @@ var MotorNarrativo = (() => {
     criarPoliticaDeMotivo: () => criarPoliticaDeMotivo,
     criarProjecao: () => criarProjecao,
     criarPsique: () => criarPsique,
+    criarRastreadorDePreparacoes: () => criarRastreadorDePreparacoes,
     criarRecuperacaoHibrida: () => criarRecuperacaoHibrida,
     criarRede: () => criarRede,
     criarReferenciador: () => criarReferenciador,
@@ -970,6 +972,7 @@ var MotorNarrativo = (() => {
     criarTempoDoDiscurso: () => criarTempoDoDiscurso,
     criarTeoriaDaMente: () => criarTeoriaDaMente,
     criarValidadorTemporal: () => criarValidadorTemporal,
+    criarViagemEntreMundos: () => criarViagemEntreMundos,
     criarVidaEmocional: () => criarVidaEmocional,
     criarVocabulario: () => criarVocabulario,
     criseDoArco: () => criseDoArco,
@@ -1232,6 +1235,7 @@ var MotorNarrativo = (() => {
     realizarOracaoPT: () => realizarOracao2,
     realizarPelaGramatica: () => realizarPelaGramatica,
     realizarSN: () => realizarSN,
+    receberRetornosEditados: () => receberRetornosEditados,
     recomendar: () => recomendar,
     reconhecerMundo: () => reconhecerMundo,
     recuperarCurva: () => recuperar,
@@ -1244,6 +1248,7 @@ var MotorNarrativo = (() => {
     registrarCriticas: () => registrarCriticas,
     registrarDecisao: () => registrarDecisao,
     registrarLemas: () => registrarLemas,
+    registrarTransferencia: () => registrarTransferencia,
     registroPadrao: () => registroPadrao,
     regrasValidas: () => regrasValidas,
     relacaoEntre: () => relacaoEntre,
@@ -1283,6 +1288,7 @@ var MotorNarrativo = (() => {
     semelhancaForma: () => semelhancaForma,
     silenciar: () => silenciar,
     simularEmModoSemantico: () => simularEmModoSemantico,
+    simularFuturos: () => simularFuturos,
     sinonimosFlexionados: () => sinonimosFlexionados,
     situacaoDasObrigacoes: () => situacaoDasObrigacoes,
     softmax: () => softmax,
@@ -1302,6 +1308,7 @@ var MotorNarrativo = (() => {
     temAnacronismo: () => temAnacronismo,
     temasDoPerfil: () => temasDoPerfil,
     tempoEPessoa: () => tempoEPessoa,
+    tentarObjetivo: () => tentarObjetivo,
     termosDoEvento: () => termosDoEvento,
     termosDoUniverso: () => termosDoUniverso,
     termosPara: () => termosPara,
@@ -1311,6 +1318,7 @@ var MotorNarrativo = (() => {
     tiposDe: () => tiposDe,
     topK: () => topK,
     tracosDe: () => tracosDe,
+    transferir: () => transferir,
     transformarSituacao: () => transformarSituacao,
     transicaoCentering: () => transicaoCentering,
     trechoTrocado: () => trechoTrocado,
@@ -4154,7 +4162,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.57.0";
+  var VERSAO = "5.58.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -34107,7 +34115,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.57.0";
+  var VERSAO_CHECKPOINT = "5.58.0";
   function escreverObra(opcoes = {}) {
     const it = gerarObra(opcoes);
     let r;
@@ -42828,6 +42836,36 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       instrucao: "Reescreva só a superfície. Preserve os fatos obrigatórios (IDs), a perspectiva e as âncoras. Não acrescente fato. Devolva edicao.json."
     };
   }
+  function receberRetornosEditados(pacotes, retornos, { versaoAtual, obrigatorias = [], exigirTodas = false }) {
+    const porCena = new Map(pacotes.map((p) => [p.cena, p]));
+    const aceitos = [];
+    const recusados = [];
+    const propostasDeRamo = [];
+    for (const r of retornos) {
+      const motivo = [];
+      const v2 = validarEdicao(r);
+      if (v2.length) motivo.push(...v2.map((e) => `${e.caminho}: ${e.mensagem}`));
+      const p = porCena.get(r.cena);
+      if (!p) motivo.push(`cena desconhecida: ${r.cena}`);
+      else {
+        if (r.versaoBase !== (versaoAtual[r.cena] ?? p.versaoBase)) motivo.push(`base vencida: retorno sobre ${r.versaoBase}, a cena está em ${versaoAtual[r.cena]}`);
+        const fora = (r.idsOrigem || []).filter((id) => !p.idsOrigem.includes(id));
+        if (fora.length) motivo.push(`IDs de origem desconhecidos: ${fora.join(", ")}`);
+        const faltam2 = p.idsOrigem.filter((id) => !(r.idsOrigem || []).includes(id));
+        if (faltam2.length && obrigatorias.includes(r.cena)) motivo.push(`perda de fato obrigatório da cena: ${faltam2.join(", ")}`);
+      }
+      if (obrigatorias.includes(r.cena) && !String(r.textoProposto || "").trim()) motivo.push("perda de cena obrigatória: texto vazio");
+      if (motivo.length) recusados.push({ cena: r.cena, motivos: [...new Set(motivo)] });
+      else {
+        aceitos.push({ cena: r.cena, versaoBase: r.versaoBase, texto: r.textoProposto, idsOrigem: r.idsOrigem });
+        for (const m of r.mudancasFactuaisSugeridas || []) propostasDeRamo.push({ cena: r.cena, ...m });
+      }
+    }
+    if (exigirTodas) {
+      for (const c2 of obrigatorias) if (!retornos.some((r) => r.cena === c2)) recusados.push({ cena: c2, motivos: ["perda de cena obrigatória: sem retorno"] });
+    }
+    return { aceitos, recusados, propostasDeRamo, ok: !recusados.length };
+  }
 
   // engine/src/niveis-detalhe.js
   var NIVEIS_DETALHE = Object.freeze(["estatistico", "resumo", "agenda", "agregado", "individual", "cena"]);
@@ -42906,6 +42944,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         for (const s of m.subtarefas) {
           const r = decompor(quem, s, [...cadeia, `${tarefa}:${m.nome}`], excluir);
           if (!r.ok) {
+            if (/^limite/.test(r.motivo)) return r;
             falhou = true;
             break;
           }
@@ -42944,6 +42983,219 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       expansoes = 0;
       return decompor(q, t3);
     }, executar: executar3 };
+  }
+  function tentarObjetivo(N, H, quem, objetivo, { quandoPossivel = null, custoDaFalha = null } = {}) {
+    const r = H.executar(quem, objetivo);
+    if (r.ok) return { resultado: "cumprido", ...r };
+    const aconteceu = r.log.filter((x) => x.evento).map((x) => x.evento);
+    if (aconteceu.length) {
+      const id = N.emitir("consequencia", { agente: quem, objetivo, perda: custoDaFalha ?? "tempo e esforço" }, { causas: aconteceu, intencao: `falha dramática: ${objetivo}` });
+      return { resultado: "falha-dramatica", evento: id, tentativas: r.reparos + 1, passos: aconteceu, motivo: r.motivo };
+    }
+    if (quandoPossivel && !/limite/.test(r.motivo || "")) return { resultado: "adiado", ate: quandoPossivel.quando, motivo: `${r.motivo}; ${quandoPossivel.porque}` };
+    return { resultado: "diagnostico", motivo: r.motivo };
+  }
+
+  // engine/src/preparacao-pagamento.js
+  function criarRastreadorDePreparacoes(N, { leitor = null } = {}) {
+    const P5 = /* @__PURE__ */ new Map();
+    const log = [];
+    return {
+      plantar({ id, tipo, cap: cap7, prepara, prazo = null, texto: texto2 = "" }) {
+        if (!["pista", "promessa", "preparacao"].includes(tipo)) throw new Error(`tipo desconhecido: ${tipo}`);
+        P5.set(id, { id, tipo, cap: cap7, prepara, prazo, texto: texto2, pago: null });
+        leitor?.plantarPista?.(prepara, { cap: cap7, texto: texto2 });
+      },
+      pagar({ id, cap: cap7, evento = null, revela = null }) {
+        const p = P5.get(id);
+        if (!p) {
+          log.push({ recusado: id, motivo: "sem preparação: seria deus ex machina" });
+          return { ok: false, motivo: "sem preparação: seria deus ex machina" };
+        }
+        if (p.pago) return { ok: false, motivo: `já pago no capítulo ${p.pago.cap}` };
+        if (cap7 <= p.cap) return { ok: false, motivo: "o pagamento precisa vir depois da preparação" };
+        let muda = null;
+        if (evento) {
+          const e = N.eventoPorId(evento);
+          if (e && (e.efeitos || []).length) muda = { estado: e.id, efeitos: e.efeitos.length };
+        }
+        if (!muda && revela && leitor) {
+          const r = leitor.revelarAoLeitor(revela, { cap: cap7 });
+          muda = { leitor: revela, tipo: r.tipo };
+        }
+        if (!muda) return { ok: false, motivo: "o pagamento não muda o estado nem a compreensão do leitor" };
+        p.pago = { cap: cap7, ...muda };
+        log.push({ pago: id, de: p.cap, em: cap7, ...muda });
+        return { ok: true, preparacao: { id, tipo: p.tipo, cap: p.cap }, ...muda };
+      },
+      situacao(cap7) {
+        return [...P5.values()].map((p) => ({ id: p.id, tipo: p.tipo, estado: p.pago ? "paga" : p.prazo != null && cap7 > p.prazo ? "vencida" : "aberta", plantadaEm: p.cap, prazo: p.prazo }));
+      },
+      get registro() {
+        return log.map((x) => ({ ...x }));
+      }
+    };
+  }
+
+  // engine/src/futuros-alternativos.js
+  function simularFuturos(N, opcoes, { avaliar: avaliar2, preparar: preparar7 = null, horizonte = null, sementeEnsaio = "ensaio", epistemicaEstrita = false }) {
+    const base2 = N.exportarEstado();
+    const hashAntes = base2.hash;
+    const resultados = opcoes.map((op2) => {
+      const C2 = restaurarNucleo(base2, { epistemicaEstrita });
+      preparar7?.(C2);
+      const rnd = gerador(`${sementeEnsaio}|${op2.nome}`);
+      const recusados = [];
+      for (const ev2 of op2.eventos || []) {
+        const id = C2.emitir(ev2.tipo, ev2.papeis);
+        if (!id) recusados.push(ev2.tipo);
+      }
+      horizonte?.(C2, rnd, op2);
+      return { nome: op2.nome, metricas: avaliar2(C2, op2), recusados, eventosSimulados: C2.totalEventos() - N.totalEventos() };
+    });
+    if (N.exportarEstado().hash !== hashAntes) throw new Error("simulação vazou para o núcleo de produção");
+    return { opcoes: resultados, comparaveis: new Set(resultados.map((r) => Object.keys(r.metricas).sort().join())).size === 1 };
+  }
+
+  // engine/src/transferencia.js
+  function registrarTransferencia(N) {
+    if (!N.$transferenciaRegistrada) {
+      N.registrarAcao("transferir", { pre: [{ tipo: "vivo", sujeito: "$agente" }, { tipo: "vivo", sujeito: "$paciente" }], efe: [{ tipo: "dono", sujeito: "$objeto", objeto: "$paciente" }] });
+      N.$transferenciaRegistrada = true;
+    }
+  }
+  function resolverObjeto(N, dono2, objeto) {
+    if (typeof objeto === "string" && objeto.startsWith("ent_")) return { id: objeto };
+    const id = N.pers(dono2);
+    const meus = Object.entries(N.estado.posse || {}).filter(([o, d2]) => d2 === id && N.entidadePorId(o)?.nome === objeto).map(([o]) => o);
+    if (meus.length === 1) return { id: meus[0] };
+    return { ambiguo: true, candidatos: meus, motivo: meus.length ? `"${objeto}" é ambíguo: ${meus.length} objetos com esse nome` : `${dono2} não tem "${objeto}"` };
+  }
+  function transferir(N, forma2) {
+    registrarTransferencia(N);
+    const { de, para, objeto } = forma2.tipo === "receber" ? { de: forma2.de, para: forma2.quem, objeto: forma2.objeto } : { de: forma2.quem, para: forma2.para, objeto: forma2.objeto };
+    const o = resolverObjeto(N, de, objeto);
+    if (o.ambiguo) return { ok: false, confirmado: false, ...o };
+    const idDe = N.pers(de), idPara = N.pers(para);
+    const inst = N.capAtual();
+    const ja = N.eventos.find((e) => e.tipo === "transferir" && e.papeis.agente === idDe && e.papeis.paciente === idPara && e.papeis.objeto === o.id && e.instante.cap === inst && (forma2.ref == null || e.intencao === `ref:${forma2.ref}`));
+    if (ja) return { ok: true, confirmado: true, evento: ja.id, repetido: true };
+    if (N.estado.posse?.[o.id] !== idDe) return { ok: false, confirmado: false, motivo: `${de} não tem o objeto: a direção não confere` };
+    const id = N.emitir("transferir", { agente: de, paciente: para, objeto: o.id }, forma2.ref != null ? { intencao: `ref:${forma2.ref}` } : {});
+    return { ok: !!id, confirmado: !!id, evento: id, repetido: false };
+  }
+
+  // engine/src/viagem-mundos.js
+  function criarViagemEntreMundos({ mundos, conversao, custo = null }) {
+    const relogio = Object.fromEntries(Object.keys(mundos).map((m) => [m, 0]));
+    const V = /* @__PURE__ */ new Map();
+    const log = [];
+    const passar = (diasRef) => {
+      for (const m of Object.keys(mundos)) relogio[m] = +(relogio[m] + diasRef * mundos[m].taxa).toFixed(3);
+    };
+    return {
+      relogio: () => ({ ...relogio }),
+      criarViajante(id, { mundo: mundo2, idade, itens = [], habilidades = [], recursos = {} }) {
+        V.set(id, { id, mundo: mundo2, idade, itens: itens.map((n) => ({ nome: n, origem: mundo2, estado: "ativo" })), habilidades, recursos: { ...recursos } });
+      },
+      viajar(id, para) {
+        const v2 = V.get(id);
+        const de = v2.mundo;
+        if (custo) {
+          if ((v2.recursos[custo.recurso] ?? 0) < custo.valor) return { ok: false, motivo: `custo da passagem: precisa de ${custo.valor} ${custo.recurso}` };
+          v2.recursos[custo.recurso] -= custo.valor;
+        }
+        v2.mundo = para;
+        for (const it of v2.itens) it.estado = it.estado === "consumido" ? "consumido" : it.origem === para || conversao.converter({ poderes: [`item:${it.nome}`] }, it.origem, para)[0].estado === "disponivel" ? "ativo" : "inerte";
+        const hab = conversao.converter({ poderes: v2.habilidades }, de, para);
+        log.push({ id, de, para, relogio: { ...relogio } });
+        return { ok: true, de, para, itens: v2.itens.map((i) => ({ ...i })), habilidades: hab };
+      },
+      viver(id, diasLocais) {
+        const v2 = V.get(id);
+        const ref2 = diasLocais / mundos[v2.mundo].taxa;
+        passar(ref2);
+        v2.idade = +(v2.idade + diasLocais / 365).toFixed(4);
+      },
+      consumir(id, nome) {
+        const it = V.get(id).itens.find((i) => i.nome === nome && i.estado === "ativo");
+        if (!it) return { ok: false, motivo: `${nome} não está ativo aqui` };
+        it.estado = "consumido";
+        return { ok: true };
+      },
+      ver: (id) => structuredClone(V.get(id)),
+      get registro() {
+        return log.map((x) => ({ ...x }));
+      }
+    };
+  }
+
+  // engine/src/fila-fora-de-cena.js
+  function criarFilaForaDeCena({ rotas, custoPorCapitulo = 1 }) {
+    const dist = (a, b) => a === b ? 0 : rotas[`${a}>${b}`] ?? rotas[`${b}>${a}`] ?? Infinity;
+    const P5 = /* @__PURE__ */ new Map();
+    let fila = [];
+    const log = [];
+    let agora = 0;
+    const agendar = (x) => {
+      fila.push(x);
+      fila.sort((a, b) => a.cap - b.cap || (a.quem < b.quem ? -1 : 1));
+    };
+    return {
+      criar(quem, { local, recursos = 0 }) {
+        P5.set(quem, { quem, local, recursos, emViagem: null });
+      },
+      viajar(quem, para, { cap: cap7 }) {
+        const p = P5.get(quem);
+        const d2 = dist(p.local, para);
+        if (!Number.isFinite(d2)) return { ok: false, motivo: `sem rota de ${p.local} para ${para}` };
+        const c2 = d2 * custoPorCapitulo;
+        if (p.recursos < c2) return { ok: false, motivo: `faltam recursos: precisa de ${c2}, tem ${p.recursos}` };
+        p.recursos -= c2;
+        p.emViagem = { para, chega: cap7 + d2 };
+        agendar({ cap: cap7 + d2, quem, tipo: "chegar", para });
+        return { ok: true, chega: cap7 + d2 };
+      },
+      agendar: (quem, cap7, tipo, dados = {}) => agendar({ cap: cap7, quem, tipo, ...dados }),
+      atualizarAte(cap7) {
+        let n = 0;
+        while (fila.length && fila[0].cap <= cap7) {
+          const x = fila.shift();
+          const p = P5.get(x.quem);
+          if (x.tipo === "chegar") {
+            p.local = x.para;
+            p.emViagem = null;
+          } else if (x.tipo === "ganhar") p.recursos += x.valor;
+          log.push(x);
+          n++;
+        }
+        agora = Math.max(agora, cap7);
+        return n;
+      },
+      onde(quem) {
+        const p = P5.get(quem);
+        return { local: p.local, emViagem: p.emViagem, recursos: p.recursos };
+      },
+      /** encontro em `lugar` no capítulo `cap`: cada um precisa já estar lá, ou conseguir chegar a tempo com os recursos que tem */
+      encontro(a, b, { lugar, cap: cap7 }) {
+        this.atualizarAte(agora);
+        const motivos = [];
+        for (const q of [a, b]) {
+          const p = P5.get(q);
+          const de = p.emViagem ? p.emViagem.para : p.local;
+          const sai = p.emViagem ? p.emViagem.chega : agora;
+          const d2 = dist(de, lugar);
+          if (!Number.isFinite(d2)) motivos.push(`${q}: sem rota até ${lugar}`);
+          else if (sai + d2 > cap7) motivos.push(`${q}: chega no capítulo ${sai + d2}, depois do ${cap7}`);
+          else if (p.recursos < d2 * custoPorCapitulo) motivos.push(`${q}: sem recursos para a viagem`);
+        }
+        return motivos.length ? { ok: false, motivos } : { ok: true };
+      },
+      get registro() {
+        return log.map((x) => ({ ...x }));
+      },
+      pendentes: () => fila.length
+    };
   }
 
   // engine/src/index.js

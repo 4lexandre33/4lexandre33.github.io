@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-25 · v5.58.0 · Programa MN, 95 de 149: e se?
+
+O motor agora consegue imaginar três caminhos possíveis para uma cena — confrontar, pagar ou fugir — e comparar o que aconteceria em cada um, sem que nada disso vaze para a história de verdade. Quando um personagem tenta algo impossível, a história mostra o fracasso (com o preço), adia com um bom motivo, ou explica por que não dá. Uma pista plantada no começo só pode ser "paga" depois, e o pagamento tem que mudar alguma coisa. "Lara entrega a chave" e "Caetano recebe a chave" são a mesma coisa e só trocam a chave de mão uma vez. Quem vai para o mundo das fadas e passa 70 dias lá volta e descobre que na Terra passaram só 10. E dois personagens só se encontram no capítulo 500 se der tempo de viajar até lá.
+
 ## 2026-12-25 · v5.57.0 · Programa MN, 88 de 149: a mesma história, contada de outro jeito
 
 Agora a história tem duas sementes: uma decide o que acontece e outra decide como é contado. Trocando só a segunda, o motor conta os mesmos acontecimentos, cena por cena, com outras palavras — ninguém morre a mais, ninguém ganha ou perde nada por causa do jeito de escrever. Dá também para escolher quanta violência, terror, palavrão e romance adulto mostrar, ou pedir que essas partes virem corte de cena, sem que o motor castigue os personagens por isso. Personagens longe da cena continuam envelhecendo, cumprindo compromissos e pagando dívidas, mesmo sem ser acompanhados de perto. E os planos dos personagens agora se dividem em etapas que o mundo realmente permite; se uma etapa é bloqueada, eles mudam de método.

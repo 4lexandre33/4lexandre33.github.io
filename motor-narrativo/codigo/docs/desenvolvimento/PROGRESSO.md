@@ -2,6 +2,15 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 159 · 2026-12-25 · v5.58.0 · programa MN: 95/149 e 11/28 requisitos (futuros, transferências, viagens, retornos)
+
+Feitas e marcadas com evidência: F06, G05, I02, O04, Q02, P03, O06. Nenhum requisito novo fechado.
+- Objetivo impossível termina em falha dramática, adiamento justificado ou diagnóstico, sem inventar recurso.
+- Preparação e pagamento rastreados (sem deus ex machina, com prazo); retornos editados recusados por base vencida, IDs desconhecidos e perda de cena obrigatória.
+- Futuros alternativos em cópias isoladas do núcleo, sem vazar para a produção; entregar e receber como um evento só, com nome ambíguo bloqueando a confirmação.
+- Viagem de ida e volta entre mundos com relógio próprio, custo, itens rastreados e efeitos de retorno; fila fora de cena com tempo mínimo de viagem e recursos.
+- Texto das obras de controle inalterado (7e9a7f316c27, 6e65cb8ef11e; projeção 1602acf4257e8226).
+
 ## Incremento 158 · 2026-12-25 · v5.57.0 · programa MN: 88/149 e 11/28 requisitos (sementes separadas, planos hierárquicos, editorial)
 
 Feitas e marcadas com evidência: D10, P04, I01, R01, O05, O03. Requisito fechado: REQ-MN-D.

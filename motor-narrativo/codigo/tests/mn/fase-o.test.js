@@ -93,3 +93,45 @@ describe('MN-O03', () => {
     const ciclo = { a: [{ nome: 'x', subtarefas: ['a'] }] }; expect(M.criarHTN(N, ciclo, { limite: 20 }).decompor('L', 'a').motivo).toMatch(/limite de 20|nenhum método/); expect(H.decompor('L', 'voar').ok).toBe(false);
   });
 });
+
+describe('MN-O04', () => {
+  it('MN-O04 Três opções comparáveis, simulação rejeitada não muda fatos, segredos ou sorteios de produção', async () => {
+    const { gerador } = await import('../../engine/src/escritor.js');
+    const N = M.criarNucleo({ personagens: { L: { nome: 'Lara' }, O: { nome: 'Orestes' }, C: { nome: 'Caetano' } }, epistemicaEstrita: true });
+    N.emitir('mover', { agente: 'L', local: 'cais' }); N.emitir('saber', { agente: 'O', fato: 'orestes_furou_o_barco' }); N.emitir('mudar_estado', { objeto: N.pers('L'), atributo: 'moedas', valor: 4 });
+    const producao = gerador('obra|producao'); producao(); const estadoRngAntes = producao.estadoRng; const hashAntes = N.exportarEstado().hash; const totalAntes = N.totalEventos();
+    const opcoes = [{ nome: 'confrontar', eventos: [{ tipo: 'contar', papeis: { agente: 'O', paciente: 'L', fato: 'orestes_furou_o_barco' } }, { tipo: 'ferir', papeis: { agente: 'O', paciente: 'L' } }] },
+      { nome: 'pagar', eventos: [{ tipo: 'mudar_estado', papeis: { objeto: N.pers('L'), atributo: 'moedas', valor: 0 } }] }, { nome: 'fugir', eventos: [{ tipo: 'mover', papeis: { agente: 'L', local: 'farol' } }] }];
+    const avaliar = (C) => ({ laraFerida: !!C.estado.fisico?.[C.pers('L')]?.ferido, moedas: C.estado.estado?.[C.pers('L')]?.moedas ?? 0, laraSabe: C.sabe('L', 'orestes_furou_o_barco'), local: C.entidadePorId(C.estado.local[C.pers('L')])?.nome });
+    const r = M.simularFuturos(N, opcoes, { avaliar, epistemicaEstrita: true, horizonte: (C, rnd) => { if (rnd() < 2) C.emitir('mudar_estado', { objeto: C.pers('C'), atributo: 'humor', valor: Math.floor(rnd() * 10) }); } });
+    expect(r.comparaveis).toBe(true); expect(r.opcoes.map((o) => o.nome)).toEqual(['confrontar', 'pagar', 'fugir']);
+    expect(r.opcoes.map((o) => o.metricas)).toEqual([{ laraFerida: true, moedas: 4, laraSabe: true, local: 'cais' }, { laraFerida: false, moedas: 0, laraSabe: false, local: 'cais' }, { laraFerida: false, moedas: 4, laraSabe: false, local: 'farol' }]);
+    // nada vazou: fatos, segredo (Lara não sabe), contagem de eventos, hash do núcleo e o gerador de produção
+    expect(N.exportarEstado().hash).toBe(hashAntes); expect(N.totalEventos()).toBe(totalAntes); expect(N.sabe('L', 'orestes_furou_o_barco')).toBe(false); expect(producao.estadoRng).toBe(estadoRngAntes);
+    expect(N.estado.fisico?.[N.pers('L')]?.ferido ?? false).toBe(false); expect(N.estado.estado[N.pers('L')].moedas).toBe(4);
+    // o ensaio é reproduzível pela semente de ensaio, e outra semente de ensaio pode dar outro futuro
+    const de = (s) => M.simularFuturos(N, opcoes.slice(2), { avaliar: (C) => ({ humor: C.estado.estado?.[C.pers('C')]?.humor }), sementeEnsaio: s, horizonte: (C, rnd) => C.emitir('mudar_estado', { objeto: C.pers('C'), atributo: 'humor', valor: Math.floor(rnd() * 1000) }) }).opcoes[0].metricas.humor;
+    expect(de('e1')).toBe(de('e1')); expect(de('e1')).not.toBe(de('e2'));
+  });
+});
+
+describe('MN-O06', () => {
+  it('MN-O06 Encontro após 500 capítulos respeita eventos, recursos e tempo mínimo de viagem', () => {
+    const F = M.criarFilaForaDeCena({ rotas: { 'porto>capital': 40, 'capital>ilha': 120, 'porto>ilha': 200 } });
+    F.criar('caetano', { local: 'porto', recursos: 300 }); F.criar('orestes', { local: 'capital', recursos: 10 });
+    // muitas coisas na fila ao longo de 500 capítulos; nada é processado até alguém perguntar
+    for (let c = 10; c <= 500; c += 10) F.agendar('orestes', c, 'ganhar', { valor: 1 }); expect(F.pendentes()).toBe(50);
+    expect(F.viajar('caetano', 'capital', { cap: 100 })).toEqual({ ok: true, chega: 140 }); expect(F.onde('caetano').local).toBe('porto'); // ainda não processado
+    F.atualizarAte(500); expect(F.pendentes()).toBe(0); expect(F.onde('caetano').local).toBe('capital'); expect(F.onde('orestes').recursos).toBe(60);
+    // encontro no capítulo 520 na capital: os dois já estão lá
+    expect(F.encontro('caetano', 'orestes', { lugar: 'capital', cap: 520 })).toEqual({ ok: true });
+    // encontro na ilha no capítulo 560: a viagem capital → ilha leva 120 capítulos; ninguém chega antes do 620
+    const r = F.encontro('caetano', 'orestes', { lugar: 'ilha', cap: 560 }); expect(r.ok).toBe(false); expect(r.motivos).toEqual(['caetano: chega no capítulo 620, depois do 560', 'orestes: chega no capítulo 620, depois do 560']);
+    // no capítulo 700 o tempo basta para os dois, mas Orestes não tem recursos para 120 capítulos de viagem
+    expect(F.encontro('caetano', 'orestes', { lugar: 'ilha', cap: 700 })).toEqual({ ok: false, motivos: ['orestes: sem recursos para a viagem'] });
+    // viagem sem recurso não sai; sem rota, também não
+    expect(F.viajar('orestes', 'ilha', { cap: 500 })).toMatchObject({ ok: false, motivo: 'faltam recursos: precisa de 120, tem 60' }); expect(F.viajar('caetano', 'lua', { cap: 500 }).ok).toBe(false);
+    // enquanto viaja, ainda não chegou
+    F.viajar('caetano', 'ilha', { cap: 500 }); F.atualizarAte(600); expect(F.onde('caetano')).toMatchObject({ local: 'capital', emViagem: { para: 'ilha', chega: 620 } }); F.atualizarAte(620); expect(F.onde('caetano').local).toBe('ilha');
+  });
+});

@@ -65,3 +65,22 @@ describe('MN-Q01', () => {
     expect(v.every((x) => M.validarDominio('Fato', { sujeito: 'Rui', predicado: 'morto', polaridade: x.principal.polaridade, modalidade: x.principal.modalidade, fonte: ev.id }).ok !== false)).toBe(true);
   });
 });
+
+describe('MN-Q02', () => {
+  it('MN-Q02 Entregar e receber equivalentes atualizam uma vez, nome ambíguo impede confirmação', () => {
+    const N = M.criarNucleo({ personagens: { L: { nome: 'Lara' }, C: { nome: 'Caetano' } } }); N.emitir('mover', { agente: 'L', local: 'cais' }); N.emitir('mover', { agente: 'C', local: 'cais' });
+    N.emitir('pegar', { agente: 'L', objeto: { lugar: 'cais', nome: 'chave' } }); const chave = Object.keys(N.estado.posse).find((k) => N.entidadePorId(k).nome === 'chave');
+    // "Lara entrega a chave a Caetano" e "Caetano recebe a chave de Lara" no mesmo capítulo: um evento só, posse muda uma vez
+    const a = M.transferir(N, { tipo: 'entregar', quem: 'L', para: 'C', objeto: 'chave' }); expect(a).toMatchObject({ ok: true, confirmado: true, repetido: false });
+    const b = M.transferir(N, { tipo: 'receber', quem: 'C', de: 'L', objeto: chave }); expect(b).toMatchObject({ ok: true, evento: a.evento, repetido: true });
+    expect(N.eventos.filter((e) => e.tipo === 'transferir')).toHaveLength(1); expect(N.estado.posse[chave]).toBe(N.pers('C'));
+    // direção: Lara já não tem a chave, então não pode entregá-la de novo num novo relato (outra referência)
+    expect(M.transferir(N, { tipo: 'entregar', quem: 'L', para: 'C', objeto: chave, ref: 'outra cena' })).toMatchObject({ ok: false, motivo: expect.stringMatching(/não tem o objeto/) });
+    // nome ambíguo: Caetano tem duas "moedas"; entregar "moeda" sem dizer qual não confirma e devolve os candidatos
+    N.emitir('pegar', { agente: 'C', objeto: { lugar: 'cais', nome: 'moeda' } }); N.emitir('pegar', { agente: 'C', objeto: { lugar: 'farol', nome: 'moeda' } });
+    const amb = M.transferir(N, { tipo: 'entregar', quem: 'C', para: 'L', objeto: 'moeda' }); expect(amb).toMatchObject({ ok: false, confirmado: false, ambiguo: true }); expect(amb.candidatos).toHaveLength(2);
+    expect(N.eventos.filter((e) => e.tipo === 'transferir')).toHaveLength(1); // nada foi transferido
+    const certa = M.transferir(N, { tipo: 'entregar', quem: 'C', para: 'L', objeto: amb.candidatos[1] }); expect(certa.confirmado).toBe(true); expect(N.estado.posse[amb.candidatos[1]]).toBe(N.pers('L')); expect(N.estado.posse[amb.candidatos[0]]).toBe(N.pers('C'));
+    expect(M.transferir(N, { tipo: 'entregar', quem: 'L', para: 'C', objeto: 'espada' })).toMatchObject({ ok: false, motivo: 'L não tem "espada"' });
+  });
+});

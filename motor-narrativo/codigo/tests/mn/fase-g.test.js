@@ -92,3 +92,25 @@ describe('MN-G04', () => {
     expect(I.registro.map((x) => x.tipo)).toEqual(['ironia-dramatica', 'curiosidade', 'curiosidade-paga', 'surpresa-justa', 'surpresa']);
   });
 });
+
+describe('MN-G05', () => {
+  it('MN-G05 Pagamento aponta preparação prévia e muda estado ou compreensão do leitor', () => {
+    const N = M.criarNucleo({ personagens: { L: { nome: 'Lara' }, O: { nome: 'Orestes' } } }); N.emitir('mover', { agente: 'L', local: 'cais' });
+    const I = M.criarInformacaoDoLeitor(N); const R = M.criarRastreadorDePreparacoes(N, { leitor: I });
+    R.plantar({ id: 'faca', tipo: 'preparacao', cap: 2, prepara: 'faca_no_cais', texto: 'uma faca esquecida entre as redes' });
+    R.plantar({ id: 'anel', tipo: 'pista', cap: 3, prepara: 'o_prefeito_mandou', texto: 'o anel do prefeito no barco' });
+    R.plantar({ id: 'volta', tipo: 'promessa', cap: 4, prepara: 'caetano_volta', prazo: 10 });
+    // pagamento que muda o estado: Lara pega a faca plantada no capítulo 2
+    N.definirInstante({ cap: 7, cena: 0 }); const pega = N.emitir('pegar', { agente: 'L', objeto: { lugar: 'cais', nome: 'faca' } });
+    expect(R.pagar({ id: 'faca', cap: 7, evento: pega })).toMatchObject({ ok: true, preparacao: { id: 'faca', cap: 2 }, estado: pega });
+    // pagamento que muda a compreensão do leitor: a pista vira surpresa justa
+    expect(R.pagar({ id: 'anel', cap: 9, revela: 'o_prefeito_mandou' })).toMatchObject({ ok: true, leitor: 'o_prefeito_mandou', tipo: 'surpresa-justa' });
+    // recusas: sem preparação (deus ex machina), antes da preparação, sem mudar nada, pago duas vezes
+    expect(R.pagar({ id: 'helicoptero', cap: 9, evento: pega }).motivo).toMatch(/deus ex machina/);
+    R.plantar({ id: 'carta', tipo: 'pista', cap: 8, prepara: 'carta' }); expect(R.pagar({ id: 'carta', cap: 8, revela: 'carta' }).motivo).toMatch(/depois da preparação/);
+    const nada = N.emitir('escolher', { agente: 'L' }); expect(R.pagar({ id: 'carta', cap: 9, evento: nada }).motivo).toMatch(/não muda/);
+    expect(R.pagar({ id: 'faca', cap: 9, evento: pega }).motivo).toMatch(/já pago no capítulo 7/);
+    // prazo: a promessa do capítulo 4 com prazo no 10 vence se não for paga
+    expect(R.situacao(11).map((x) => [x.id, x.estado])).toEqual([['faca', 'paga'], ['anel', 'paga'], ['volta', 'vencida'], ['carta', 'aberta']]);
+  });
+});

@@ -107,3 +107,25 @@ describe('MN-F04', () => {
     expect(empate('a').desempate).toBe(true); expect(empate('a').vencedor).toBe(empate('a').vencedor); expect(new Set(['a', 'b', 'c', 'd', 'e', 'f'].map((s) => empate(s).vencedor)).size).toBe(2);
   });
 });
+
+describe('MN-F06', () => {
+  it('MN-F06 Objetivo impossível produz falha dramática, adiamento justificado ou diagnóstico', () => {
+    const base = () => { const N = M.criarNucleo({ personagens: { L: { nome: 'Lara' } } }); N.emitir('mover', { agente: 'L', local: 'casa' });
+      N.registrarAcao('trocar_por_mapa', { pre: [{ tipo: 'recurso', sujeito: '$agente', objeto: 'moedas', valor: 3 }], efe: [] }); N.registrarAcao('copiar_mapa', { pre: [{ tipo: 'recurso', sujeito: '$agente', objeto: 'tinta', valor: 1 }], efe: [] }); return N; };
+    const metodos = { 'obter mapa': [{ nome: 'comprar', custo: 1, subtarefas: [{ op: 'mover', papeis: { local: 'feira' } }, { op: 'trocar_por_mapa', papeis: {} }] }, { nome: 'copiar', custo: 2, subtarefas: [{ op: 'copiar_mapa', papeis: {} }] }] };
+    // falha dramática: foi à feira (aconteceu), mas sem moedas nem tinta nenhum método fecha → consequência ligada ao que aconteceu
+    const N1 = base(); const f = M.tentarObjetivo(N1, M.criarHTN(N1, metodos), 'L', 'obter mapa', { custoDaFalha: 'o dia perdido' });
+    expect(f.resultado).toBe('falha-dramatica'); expect(N1.eventoPorId(f.evento)).toMatchObject({ tipo: 'consequencia', intencao: 'falha dramática: obter mapa' }); expect(N1.eventoPorId(f.evento).causas).toEqual(f.passos); expect(f.passos.length).toBe(1);
+    // adiamento: nada pode começar ainda (sem moedas nem tinta e o método de compra começa pelo trocar), mas a tinta chega no capítulo 5
+    const N2 = base(); const m2 = { 'obter mapa': [{ nome: 'copiar', subtarefas: [{ op: 'copiar_mapa', papeis: {} }] }] };
+    const a = M.tentarObjetivo(N2, M.criarHTN(N2, m2), 'L', 'obter mapa', { quandoPossivel: { quando: { cap: 5 }, porque: 'a tinta chega com o barco do capítulo 5' } });
+    expect(a).toMatchObject({ resultado: 'adiado', ate: { cap: 5 } }); expect(a.motivo).toMatch(/tinta chega/); expect(N2.eventos.filter((e) => e.tipo === 'consequencia')).toEqual([]);
+    // diagnóstico: objetivo sem método, ou busca estourada
+    const N3 = base(); expect(M.tentarObjetivo(N3, M.criarHTN(N3, metodos), 'L', 'voar até a lua')).toMatchObject({ resultado: 'diagnostico', motivo: expect.stringMatching(/nenhum método/) });
+    expect(M.tentarObjetivo(N3, M.criarHTN(N3, { a: [{ nome: 'x', subtarefas: ['a'] }] }, { limite: 10 }), 'L', 'a', { quandoPossivel: { quando: { cap: 9 }, porque: 'x' } }).resultado).toBe('diagnostico');
+    // nada foi inventado: Lara continua sem moedas e sem tinta
+    for (const N of [N1, N2, N3]) expect(N.estado.estado?.[N.pers('L')]?.moedas ?? 0).toBe(0);
+    // com recurso, cumpre normalmente
+    const N4 = base(); N4.emitir('mudar_estado', { objeto: N4.pers('L'), atributo: 'moedas', valor: 5 }); expect(M.tentarObjetivo(N4, M.criarHTN(N4, metodos), 'L', 'obter mapa').resultado).toBe('cumprido');
+  });
+});

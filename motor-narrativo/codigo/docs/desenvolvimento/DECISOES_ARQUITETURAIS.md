@@ -269,3 +269,7 @@
 266. **Perfil editorial só decide apresentação** (MN-P04): nunca emite evento, pune ou mexe em reputação.
 267. **Detalhe desce, invariantes ficam** (MN-O05): idade, local, agenda, efeitos e obrigações continuam valendo em nível baixo.
 268. **Plano hierárquico termina em operador real** (MN-O03): cada passo é conferido por N.previa; bloqueio vira reparo, não desfazimento.
+269. **Ensaio roda em cópia** (MN-O04): restaurarNucleo a partir do estado exportado, gerador de ensaio próprio e conferência do hash de produção ao fim.
+270. **Pagamento sem preparação é recusado** (MN-G05): o rastreador exige preparação anterior e efeito no mundo ou no leitor.
+271. **Transferência é um acontecimento com direção** (MN-Q02): entregar e receber descrevem o mesmo evento; ambiguidade bloqueia.
+272. **Fora de cena é fila preguiçosa** (MN-O06): processada só quando consultada, com tempo mínimo de viagem e custo.
