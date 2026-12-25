@@ -1,10 +1,10 @@
 {
- "gerado": "2026-12-25T15:48:47.882Z",
+ "gerado": "2026-12-25T16:46:31.932Z",
  "totais": {
-  "modulos": 263,
-  "linhas": 32721,
-  "kb": 3090,
-  "obraKB": 7.8,
+  "modulos": 264,
+  "linhas": 32775,
+  "kb": 3096,
+  "obraKB": 9.8,
   "naGeracao": 103,
   "foraDaGeracao": [
    "ablacao.js",
@@ -67,6 +67,7 @@
    "emocoes.js",
    "entidades.js",
    "epistemico.js",
+   "equivalencia-texto.js",
    "escala-semantica.js",
    "estrutura.js",
    "eventos.js",
@@ -1709,8 +1710,8 @@
    "exposto": true
   },
   "enredo-generico.js": {
-   "linhas": 144,
-   "kb": 17.2,
+   "linhas": 153,
+   "kb": 19.2,
    "exportacoes": 2,
    "imports": [
     "nucleo.js",
@@ -1778,6 +1779,19 @@
     "index-mn.js"
    ],
    "responsabilidade": "Motor narrativo — MN-D02: estatuto epistêmico de uma proposição. Fato é o que o mundo registra como verdade",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "equivalencia-texto.js": {
+   "linhas": 25,
+   "kb": 2.4,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-H10: equivalência entre eventos previstos, realizados e texto. Cada frase do capítulo aponta os",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -2218,8 +2232,8 @@
    "exposto": true
   },
   "index-mn.js": {
-   "linhas": 76,
-   "kb": 6.7,
+   "linhas": 78,
+   "kb": 6.9,
    "exportacoes": 0,
    "imports": [
     "contratos-mn.js",
@@ -2295,7 +2309,9 @@
     "previa-impacto.js",
     "projecao-custo.js",
     "guarda-canonica.js",
-    "confronto-texto.js"
+    "confronto-texto.js",
+    "obra.js",
+    "equivalencia-texto.js"
    ],
    "importadoPor": [
     "index.js"
@@ -3434,9 +3450,9 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 128,
-   "kb": 7.8,
-   "exportacoes": 4,
+   "linhas": 146,
+   "kb": 9.8,
+   "exportacoes": 5,
    "imports": [
     "obra-configuracao.js",
     "escritor.js",
@@ -3524,13 +3540,14 @@
     "obra-base.js"
    ],
    "importadoPor": [
+    "index-mn.js",
     "index.js",
     "index.js",
     "index.js",
     "lote-worker-alvo.js",
     "lotes.js"
    ],
-   "responsabilidade": "",
+   "responsabilidade": "MN-H09: palavras do corpo do capítulo (sem a linha do título), contadas no texto final, depois da revisão.",
    "mencoesTeste": 2,
    "naGeracao": true,
    "exposto": true

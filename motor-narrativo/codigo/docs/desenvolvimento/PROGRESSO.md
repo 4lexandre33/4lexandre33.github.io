@@ -2,6 +2,12 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 170 · 2026-12-25 · v5.69.0 · programa MN: 123/149 e 17/28 requisitos (piso e equivalência)
+
+Feitas e marcadas com evidência: H09, H10. Requisito fechado: REQ-MN-H (linguagem escrita e montagem).
+- Piso de corpo (opção piso): cada capítulo é contado no texto final, sem o título; abaixo do piso não sai do gerador e vem erro PISO com diagnóstico, então o lote durável não faz commit. No genérico, com piso, o capítulo ganha cenas enquanto houver material novo; quando as cenas começam a repetir, o motor para e diz que falta enredo no pacote. Resultado honesto: nos mundos de teste o piso 500 passa e 800 ou mais falha com diagnóstico; os pilotos passam quando o piso está abaixo do que escrevem. Sem piso, nada muda.
+- Equivalência previsto × realizado × texto (equivalencia-texto.js): tirar a frase que conta um evento material invalida a cena, salvo elipse autorizada com motivo; frase com evento inexistente também invalida. Todos os capítulos gerados nos pilotos e no mundo livre são equivalentes.
+
 ## Incremento 169 · 2026-12-25 · v5.68.0 · programa MN: 121/149 e 16/28 requisitos (orçamento por função da cena)
 
 Feita e marcada com evidência: H08. Primeira mudança no texto gerado do programa MN — só nos mundos livres (planejador genérico); os pilotos saem iguais.

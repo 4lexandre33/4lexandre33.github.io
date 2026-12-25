@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-25T15:10:41.503Z",
+ "gerado": "2026-12-25T16:07:20.676Z",
  "estados": [
   "pendente",
   "pronta",
@@ -25330,9 +25330,15 @@
    "migracao": null,
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.69: opção piso (palavras do corpo, sem o título) — gerarObra conta cada capítulo no texto final, depois da revisão (palavrasDoCorpo); abaixo do piso, o capítulo não sai do gerador e vem erro PISO com diagnóstico (capítulo, palavras, quanto falta, planejador, causa), então o lote durável não faz commit (manifesto, capítulos e diário intactos). No planejador genérico, com piso, o capítulo ganha cenas pelo rendimento medido (até 160), mas só enquanto as cenas trazem material novo: se as duas últimas repetem mais de 60% das frases, o motor para de encher, fecha o capítulo e explica que falta enredo no pacote. Resultado honesto nos mundos de teste: piso 500 alcançado; 800 ou mais falha com diagnóstico (Mares de Vidro e Cidade dos Relógios têm pouco material). Sem piso, nada muda (pilotos com hashes iguais).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-h-h09.test.js › MN-H09 Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-H",
@@ -25381,9 +25387,15 @@
    "migracao": null,
    "rollback": "atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.69: equivalencia-texto.js (verificarEquivalencia) — por cena, todo evento apontado por frase existe confirmado no núcleo; todo evento material que uma frase contava continua contado por frase presente no texto final, ou está numa elipse autorizada e rastreada ({ evento, motivo }); frase presente com evento inexistente invalida. Nos pilotos e no mundo livre todos os capítulos são equivalentes; tirar a frase de quem pegou o objeto invalida a cena, e a elipse com motivo a torna válida e fica no relatório.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-h-h10.test.js › MN-H10 Retirar frase de entrega do objeto invalida cena salvo elipse autorizada e rastreada",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [
     "Texto não contradiz os acontecimentos"
    ],

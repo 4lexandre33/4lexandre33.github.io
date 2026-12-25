@@ -4,13 +4,13 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 121 / 149 concluídas (141 do prompt, 8 acrescentadas) |
-| Requisitos | 16 / 28 satisfeitos |
+| Tarefas | 123 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Requisitos | 17 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-H09, MN-L07, MN-G09 |
-| Caminho crítico (13) | MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
+| Prontas agora | MN-I03, MN-Q06, MN-L07, MN-G09 |
+| Caminho crítico (11) | MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
 
@@ -60,7 +60,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 | REQ-MN-E | Memória individual e informação (P0) | E01, E02, E03, E04, E05, E06, E07 | sim |
 | REQ-MN-F | Planejamento e personagens (P1) | F01, F02, F03, F04, F05, F06, F07, F08, F09 | sim |
 | REQ-MN-G | Tensão, emoção e interesse (P1) | G01, G02, G03, G04, G05, G06, G07, G08, G09 | não |
-| REQ-MN-H | Linguagem escrita e montagem (P1) | H01, H02, H03, H04, H05, H06, H07, H08, H09, H10, H11 | não |
+| REQ-MN-H | Linguagem escrita e montagem (P1) | H01, H02, H03, H04, H05, H06, H07, H08, H09, H10, H11 | sim |
 | REQ-MN-I | Revisão por IA externa (P1) | I01, I02, I03, I04, I05 | não |
 | REQ-MN-J | Provas de entrega (P1) | J01, J02, J03, J04, J05, J06, J07, J08, J09 | não |
 | REQ-MN-K | Melhorias opcionais após estabilização (P2) | K01, K02, K03, K04 | não |
@@ -710,7 +710,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## H · Linguagem escrita e montagem (P1)
 
-Áreas: sintaxe.js, morfologia.js, discurso.js, dialogo.js, prosa.js, revisao.js, obra.js. 9 de 11 concluídas.
+Áreas: sintaxe.js, morfologia.js, discurso.js, dialogo.js, prosa.js, revisao.js, obra.js. 11 de 11 concluídas.
 
 ### [x] MN-H01 · Compilar evento em proposições com polaridade, modalidade, tempo e foco
 
@@ -792,21 +792,25 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Preenchimento antigo existe só como opção experimental; não reativar como solução.
 - **Evidências:** `tests/mn/fase-h-h08.test.js › MN-H08 Crescer por decisão, reação e consequência, sem loop de adereços`
 
-### [ ] MN-H09 · Contar corpo final após revisão e bloquear entrega curta
+### [x] MN-H09 · Contar corpo final após revisão e bloquear entrega curta
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 19
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 19
 - **Depende de:** H08, G07, H11
 - **Aceite:** Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit
 - **Teste previsto:** `tests/mn/fase-h.test.js › MN-H09 Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit`
 - **Base no legado:** P01-BUG-017
+- **Situação na v5.47:** Feito na v5.69: opção piso (palavras do corpo, sem o título) — gerarObra conta cada capítulo no texto final, depois da revisão (palavrasDoCorpo); abaixo do piso, o capítulo não sai do gerador e vem erro PISO com diagnóstico (capítulo, palavras, quanto falta, planejador, causa), então o lote durável não faz commit (manifesto, capítulos e diário intactos). No planejador genérico, com piso, o capítulo ganha cenas pelo rendimento medido (até 160), mas só enquanto as cenas trazem material novo: se as duas últimas repetem mais de 60% das frases, o motor para de encher, fecha o capítulo e explica que falta enredo no pacote. Resultado honesto nos mundos de teste: piso 500 alcançado; 800 ou mais falha com diagnóstico (Mares de Vidro e Cidade dos Relógios têm pouco material). Sem piso, nada muda (pilotos com hashes iguais).
+- **Evidências:** `tests/mn/fase-h-h09.test.js › MN-H09 Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit`
 
-### [ ] MN-H10 · Verificar equivalência entre eventos previstos, realizados e narrados
+### [x] MN-H10 · Verificar equivalência entre eventos previstos, realizados e narrados
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 20
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 20
 - **Depende de:** H09, D07
 - **Aceite:** Retirar frase de entrega do objeto invalida cena salvo elipse autorizada e rastreada
 - **Teste previsto:** `tests/mn/fase-h.test.js › MN-H10 Retirar frase de entrega do objeto invalida cena salvo elipse autorizada e rastreada`
 - **Base no legado:** P11-A
+- **Situação na v5.47:** Feito na v5.69: equivalencia-texto.js (verificarEquivalencia) — por cena, todo evento apontado por frase existe confirmado no núcleo; todo evento material que uma frase contava continua contado por frase presente no texto final, ou está numa elipse autorizada e rastreada ({ evento, motivo }); frase presente com evento inexistente invalida. Nos pilotos e no mundo livre todos os capítulos são equivalentes; tirar a frase de quem pegou o objeto invalida a cena, e a elipse com motivo a torna válida e fica no relatório.
+- **Evidências:** `tests/mn/fase-h-h10.test.js › MN-H10 Retirar frase de entrega do objeto invalida cena salvo elipse autorizada e rastreada`
 
 ### [x] MN-H11 · Fixar a regra de contagem do corpo e conferir com contador independente
 

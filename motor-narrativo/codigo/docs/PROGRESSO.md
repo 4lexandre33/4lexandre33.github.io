@@ -4,6 +4,12 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-25 · v5.69.0 · Programa MN, 123 de 149: tamanho mínimo e nada sumindo do texto
+
+Agora dá para pedir um tamanho mínimo por capítulo. O motor conta as palavras do texto final (depois da revisão) e, se o capítulo ficar curto, não o entrega: para e explica quanto faltou e por quê — e, numa geração em lotes, nada é gravado. Nos mundos livres ele tenta crescer acrescentando cenas, mas só enquanto tem coisa nova para contar; quando começa a repetir frases, para e avisa que o mundo precisa de mais enredo, em vez de encher linguiça. Nos dois mundos de teste, que são pequenos, 500 palavras por capítulo passam e 800 já não.
+
+Também entrou uma conferência: se alguém tira do texto a frase que conta, por exemplo, que um personagem pegou um objeto, a cena é marcada como inválida — a não ser que a omissão seja uma elipse registrada com o motivo. Todos os capítulos gerados passam nessa conferência.
+
 ## 2026-12-25 · v5.68.0 · Programa MN, 121 de 149: cenas que andam
 
 Nos mundos livres, os capítulos agora chegam perto do tamanho pedido (antes, uns 64%; agora, uns 90%), e não por encher de descrição: uma cena curta ganha uma decisão do personagem, a reação de quem está com ele e uma consequência — cada uma registrada no mundo como causa da seguinte. Uma cena de confronto tem mais espaço que uma de descanso. Comparei antes e depois com a mesma régua, em dois mundos e três sementes: tudo melhorou e nada piorou (mais frases ligadas a acontecimentos, menos frases repetidas, a mesma quantidade de descrição). No meio do caminho, a comparação pegou duas coisas que pioravam — repetição em capítulos longos e nome próprio que saía com letra minúscula — e as duas foram corrigidas antes de valer. Os pilotos (Jujutsu e Ilhas de Sal) não mudaram.

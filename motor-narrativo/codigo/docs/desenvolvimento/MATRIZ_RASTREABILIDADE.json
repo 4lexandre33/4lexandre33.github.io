@@ -5527,8 +5527,8 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
    "concluida"
   ],
   "evidencias": [
@@ -5570,6 +5570,16 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-h-h08.test.js › MN-H08 Crescer por decisão, reação e consequência, sem loop de adereços",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-h-h09.test.js › MN-H09 Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-h-h10.test.js › MN-H10 Retirar frase de entrega do objeto invalida cena salvo elipse autorizada e rastreada",
     "data": "2026-12-25"
    },
    {
@@ -6259,11 +6269,16 @@
    "MN-Q06"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "concluida",
    "pendente"
   ],
   "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-h-h09.test.js › MN-H09 Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit",
+    "data": "2026-12-25"
+   },
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-h.test.js › MN-H11 Hifens, numerais, cabeçalhos e diálogos têm regra escrita; dois contadores independentes dão o mesmo número em 50 capítulos",

@@ -5,7 +5,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '5.68.0';
+export const VERSAO_CHECKPOINT = '5.69.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -86,7 +86,25 @@ import { instalarFuncoesDoCapitulo1 } from './obra-capitulo-funcoes-01.js';
 import { paragrafos, VAZIAS2, cap, contrair, contar, POS_RX, NEG_RX, VERBOS_DO_MUNDO, VERBOS_SEM_MUNDO, VERBOS_SO_PROSA, TEMA_PROP2, DOR_FERIDO, IMPORTANCIA_TIPO_CENA, ACOES, MENTIRAS, TEMA_CENA, CODAS, ITER_QUANDO, ITER_FREQ, AVALIACAO, PROPP } from './obra-base.js';
 export { medirCapitulo, paragrafos } from './obra-base.js';
 
+/** MN-H09: palavras do corpo do capítulo (sem a linha do título), contadas no texto final, depois da revisão. */
+export const palavrasDoCorpo = (texto) => { const linhas = String(texto || '').split('\n'); const corpo = /^Cap[ií]tulo\s/.test(linhas[0] || '') ? linhas.slice(1).join('\n') : linhas.join('\n'); return (corpo.match(/\S+/g) || []).length; };
+/**
+ * MN-H09: com `opcoes.piso`, nenhum capítulo abaixo do piso é entregue. O capítulo é contado no texto final (depois da
+ * revisão); se ficar curto, a geração para com um erro de código PISO e o diagnóstico (capítulo, palavras, quanto falta,
+ * por quê) — o capítulo não sai do gerador, então um lote durável não faz commit. Sem piso, nada muda.
+ */
 export function* gerarObra(opcoes = {}) {
+  if (!opcoes.piso) return yield* gerarObra0(opcoes);
+  if (!Number.isInteger(opcoes.piso) || opcoes.piso < 1) throw Object.assign(new Error(`piso inválido: ${opcoes.piso} (inteiro positivo de palavras do corpo)`), { codigo: 'PISO_INVALIDO' });
+  const it = gerarObra0(opcoes); let r;
+  while (!(r = it.next()).done) { const c = r.value; const n = palavrasDoCorpo(c.texto);
+    if (n < opcoes.piso) { const diagnostico = { capitulo: c.numero, palavras: n, piso: opcoes.piso, faltam: opcoes.piso - n, planejador: c.generico ? 'genérico' : 'piloto', cenas: c.cenas?.length ?? null,
+        causa: c.generico ? (c.semMaterial ? 'o mundo não tem material novo para o piso: as últimas cenas repetiam frases já usadas (é preciso mais enredo no pacote, não encher)' : c.limiteDeCenas ? `o planejador genérico chegou ao limite de ${c.limiteDeCenas} cenas` : 'as cenas planejadas não renderam o piso') : 'o capítulo do piloto, depois da revisão, ficou abaixo do piso' };
+      throw Object.assign(new Error(`capítulo ${c.numero} com ${n} palavras de corpo, abaixo do piso de ${opcoes.piso} (faltam ${diagnostico.faltam}): ${diagnostico.causa}. Nada foi entregue deste capítulo.`), { codigo: 'PISO', diagnostico }); }
+    c.palavrasCorpo = n; yield c; }
+  return r.value;
+}
+function* gerarObra0(opcoes = {}) {
   validarConfiguracao(opcoes); // MN-A06: configuração em obra-configuracao.js
   const __ob = { opcoes, $VERSAO_CHECKPOINT: VERSAO_CHECKPOINT, $SUBSISTEMAS_DECISAO: SUBSISTEMAS_DECISAO }; // v5.47 · P15-A-01: o escopo de gerarObra vira o contexto da obra
   instalarFuncoes1(__ob);

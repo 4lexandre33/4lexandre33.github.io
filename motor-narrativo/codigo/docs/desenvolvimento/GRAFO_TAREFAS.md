@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.68.0
+- **Versão do motor:** 5.69.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-25T15:10:41.503Z
+- **Grafo gerado em:** 2026-12-25T16:07:20.676Z
 - **Tarefas:** 566 (270 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 538 de 566
-- **Requisitos:** 234, satisfeitos 222 (94,9%)
-- **Por estado:** concluida 538 · pendente 28
+- **Concluídas:** 540 de 566
+- **Requisitos:** 234, satisfeitos 223 (95,3%)
+- **Por estado:** concluida 540 · pendente 26
 
 ## Como usar (Claude Code)
 
@@ -33,7 +33,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [MN-E](#fase-mn-e) | PROGRAMA MN · MEMÓRIA INDIVIDUAL E INFORMAÇÃO (P0) | 7 | 7 |
 | [x] | [MN-F](#fase-mn-f) | PROGRAMA MN · PLANEJAMENTO E PERSONAGENS (P1) | 9 | 9 |
 | [ ] | [MN-G](#fase-mn-g) | PROGRAMA MN · TENSÃO, EMOÇÃO E INTERESSE (P1) | 9 | 8 |
-| [ ] | [MN-H](#fase-mn-h) | PROGRAMA MN · LINGUAGEM ESCRITA E MONTAGEM (P1) | 11 | 9 |
+| [x] | [MN-H](#fase-mn-h) | PROGRAMA MN · LINGUAGEM ESCRITA E MONTAGEM (P1) | 11 | 11 |
 | [ ] | [MN-I](#fase-mn-i) | PROGRAMA MN · REVISÃO POR IA EXTERNA (P1) | 5 | 2 |
 | [ ] | [MN-J](#fase-mn-j) | PROGRAMA MN · PROVAS DE ENTREGA (P1) | 9 | 2 |
 | [ ] | [MN-K](#fase-mn-k) | PROGRAMA MN · MELHORIAS OPCIONAIS APÓS ESTABILIZAÇÃO (P2) | 4 | 0 |
@@ -2603,7 +2603,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase MN-H
 
-**PROGRAMA MN · LINGUAGEM ESCRITA E MONTAGEM (P1)** — 9 de 11 tarefas concluídas.
+**PROGRAMA MN · LINGUAGEM ESCRITA E MONTAGEM (P1)** — 11 de 11 tarefas concluídas.
 
 ### [x] MN-H01 · Compilar evento em proposições com polaridade, modalidade, tempo e foco
 
@@ -2893,9 +2893,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 18
 - **legado:** ["P06-F","P01-BUG-017"]
 
-### [ ] MN-H09 · Contar corpo final após revisão e bloquear entrega curta
+### [x] MN-H09 · Contar corpo final após revisão e bloquear entrega curta
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-H09`
 - **Tipo:** macrotarefa
 - **Fase:** MN-H — PROGRAMA MN · LINGUAGEM ESCRITA E MONTAGEM (P1)
@@ -2911,25 +2911,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/sintaxe.js`, `engine/src/morfologia.js`, `engine/src/discurso.js`, `engine/src/dialogo.js`, `engine/src/prosa.js`, `engine/src/revisao.js`, `engine/src/obra.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
   - [ ] `tests/mn/fase-h.test.js › MN-H09 Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-h-h09.test.js › MN-H09 Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit` (2026-12-25)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.69: opção piso (palavras do corpo, sem o título) — gerarObra conta cada capítulo no texto final, depois da revisão (palavrasDoCorpo); abaixo do piso, o capítulo não sai do gerador e vem erro PISO com diagnóstico (capítulo, palavras, quanto falta, planejador, causa), então o lote durável não faz commit (manifesto, capítulos e diário intactos). No planejador genérico, com piso, o capítulo ganha cenas pelo rendimento medido (até 160), mas só enquanto as cenas trazem material novo: se as duas últimas repetem mais de 60% das frases, o motor para de encher, fecha o capítulo e explica que falta enredo no pacote. Resultado honesto nos mundos de teste: piso 500 alcançado; 800 ou mais falha com diagnóstico (Mares de Vidro e Cidade dos Relógios têm pouco material). Sem piso, nada muda (pilotos com hashes iguais).
 - **programa:** MN
 - **refPrompt:** H09
 - **origem:** prompt
 - **onda:** 19
 - **legado:** ["P01-BUG-017"]
 
-### [ ] MN-H10 · Verificar equivalência entre eventos previstos, realizados e narrados
+### [x] MN-H10 · Verificar equivalência entre eventos previstos, realizados e narrados
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-H10`
 - **Tipo:** macrotarefa
 - **Fase:** MN-H — PROGRAMA MN · LINGUAGEM ESCRITA E MONTAGEM (P1)
@@ -2939,23 +2941,25 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Linguagem escrita e montagem: Verificar equivalência entre eventos previstos, realizados e narrados. Aceite mínimo: Retirar frase de entrega do objeto invalida cena salvo elipse autorizada e rastreada.
-- **Dependências:** `MN-H09` (pendente), `MN-D07` (concluída)
+- **Dependências:** `MN-H09` (concluída), `MN-D07` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-H`
 - **Arquivos afetados:** `engine/src/sintaxe.js`, `engine/src/morfologia.js`, `engine/src/discurso.js`, `engine/src/dialogo.js`, `engine/src/prosa.js`, `engine/src/revisao.js`, `engine/src/obra.js`
 - **Invariantes:** 
   - Texto não contradiz os acontecimentos
 - **Critérios de aceitação:**
-  - [ ] Retirar frase de entrega do objeto invalida cena salvo elipse autorizada e rastreada
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Retirar frase de entrega do objeto invalida cena salvo elipse autorizada e rastreada
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
   - [ ] `tests/mn/fase-h.test.js › MN-H10 Retirar frase de entrega do objeto invalida cena salvo elipse autorizada e rastreada`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-h-h10.test.js › MN-H10 Retirar frase de entrega do objeto invalida cena salvo elipse autorizada e rastreada` (2026-12-25)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.69: equivalencia-texto.js (verificarEquivalencia) — por cena, todo evento apontado por frase existe confirmado no núcleo; todo evento material que uma frase contava continua contado por frase presente no texto final, ou está numa elipse autorizada e rastreada ({ evento, motivo }); frase presente com evento inexistente invalida. Nos pilotos e no mundo livre todos os capítulos são equivalentes; tirar a frase de quem pegou o objeto invalida a cena, e a elipse com motivo a torna válida e fica no relatório.
 - **programa:** MN
 - **refPrompt:** H10
 - **origem:** prompt
@@ -3087,7 +3091,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Revisão por IA externa: Comparar entidades, números, negações, tempo e efeitos declarados. Aceite mínimo: Detectar mudança de mão ferida e recusa transformada em promessa.
-- **Dependências:** `MN-I02` (concluída), `MN-H10` (pendente)
+- **Dependências:** `MN-I02` (concluída), `MN-H10` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-I`
 - **Arquivos afetados:** `engine/src/anotacao.js`, `engine/src/revisao.js`, `engine/src/verificadores.js`, `site/index.template.html`
@@ -3269,7 +3273,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Provas de entrega: Validar 30 capítulos integrais com três sementes por cenário. Aceite mínimo: Relatar por semente falhas, repetições, custos e capítulos bloqueados.
-- **Dependências:** `MN-J02` (concluída), `MN-H10` (pendente), `MN-G08` (concluída), `MN-I04` (pendente), `MN-F07` (concluída), `MN-Q08` (pendente), `MN-O10` (concluída), `MN-P07` (concluída), `MN-N07` (concluída), `MN-P08` (concluída), `MN-G09` (pendente)
+- **Dependências:** `MN-J02` (concluída), `MN-H10` (concluída), `MN-G08` (concluída), `MN-I04` (pendente), `MN-F07` (concluída), `MN-Q08` (pendente), `MN-O10` (concluída), `MN-P07` (concluída), `MN-N07` (concluída), `MN-P08` (concluída), `MN-G09` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-J`
 - **Arquivos afetados:** `tests`, `tools`, `docs/desenvolvimento`
@@ -5412,7 +5416,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Prosa, linguagem e interesse mensurável: Construir perfis de 5 mil e 10 mil com orçamento adaptativo. Aceite mínimo: Expansão tem função causal ou afetiva, falha de piso após revisão bloqueia publicação.
-- **Dependências:** `MN-H09` (pendente), `MN-Q05` (concluída)
+- **Dependências:** `MN-H09` (concluída), `MN-Q05` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-Q`, `REQ-MN-CR-06`
 - **Arquivos afetados:** `engine/src/prosa.js`, `engine/src/dialogo.js`, `engine/src/anotacao.js`, `engine/src/semantica.js`, `engine/src/dimensoes.js`, `linguística e narratologia`
@@ -5447,7 +5451,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Prosa, linguagem e interesse mensurável: Verificar alinhamento semântico pós-edição e ambiguidades. Aceite mínimo: Mutação de número, objeto, locutor, morte ou segredo exige resolução, paráfrase íntegra passa.
-- **Dependências:** `MN-Q02` (concluída), `MN-Q03` (concluída), `MN-H10` (pendente), `MN-I03` (pendente)
+- **Dependências:** `MN-Q02` (concluída), `MN-Q03` (concluída), `MN-H10` (concluída), `MN-I03` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-Q`, `REQ-MN-CR-08`
 - **Arquivos afetados:** `engine/src/prosa.js`, `engine/src/dialogo.js`, `engine/src/anotacao.js`, `engine/src/semantica.js`, `engine/src/dimensoes.js`, `linguística e narratologia`
@@ -20808,8 +20812,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `MN-F01` ✓, `MN-F02` ✓, `MN-F03` ✓, `MN-F04` ✓, `MN-F05` ✓, `MN-F06` ✓, `MN-F07` ✓, `MN-F08` ✓, `MN-F09` ✓
 - [ ] **REQ-MN-G** (Prompt-Claude-Motor.md · G) Tensão, emoção e interesse (P1) — obrigatório
   - tarefas: `MN-G01` ✓, `MN-G02` ✓, `MN-G03` ✓, `MN-G04` ✓, `MN-G05` ✓, `MN-G06` ✓, `MN-G07` ✓, `MN-G08` ✓, `MN-G09` (pendente)
-- [ ] **REQ-MN-H** (Prompt-Claude-Motor.md · H) Linguagem escrita e montagem (P1) — obrigatório
-  - tarefas: `MN-H01` ✓, `MN-H02` ✓, `MN-H03` ✓, `MN-H04` ✓, `MN-H05` ✓, `MN-H06` ✓, `MN-H07` ✓, `MN-H08` ✓, `MN-H09` (pendente), `MN-H10` (pendente), `MN-H11` ✓
+- [x] **REQ-MN-H** (Prompt-Claude-Motor.md · H) Linguagem escrita e montagem (P1) — obrigatório
+  - tarefas: `MN-H01` ✓, `MN-H02` ✓, `MN-H03` ✓, `MN-H04` ✓, `MN-H05` ✓, `MN-H06` ✓, `MN-H07` ✓, `MN-H08` ✓, `MN-H09` ✓, `MN-H10` ✓, `MN-H11` ✓
 - [ ] **REQ-MN-I** (Prompt-Claude-Motor.md · I) Revisão por IA externa (P1) — obrigatório
   - tarefas: `MN-I01` ✓, `MN-I02` ✓, `MN-I03` (pendente), `MN-I04` (pendente), `MN-I05` (pendente)
 - [ ] **REQ-MN-J** (Prompt-Claude-Motor.md · J) Provas de entrega (P1) — obrigatório
@@ -20843,7 +20847,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] **REQ-MN-CR-05** (Prompt-Claude-Motor.md · seção 11 (critérios rígidos)) Isolamento de obras e ramos — obrigatório
   - tarefas: `MN-M02` ✓, `MN-E04` ✓
 - [ ] **REQ-MN-CR-06** (Prompt-Claude-Motor.md · seção 11 (critérios rígidos)) Nenhum capítulo publicado abaixo do piso — obrigatório
-  - tarefas: `MN-H09` (pendente), `MN-H11` ✓, `MN-Q06` (pendente)
+  - tarefas: `MN-H09` ✓, `MN-H11` ✓, `MN-Q06` (pendente)
 - [x] **REQ-MN-CR-07** (Prompt-Claude-Motor.md · seção 11 (critérios rígidos)) Nenhuma violação conhecida de invariantes — obrigatório
   - tarefas: `MN-J01` ✓, `MN-D07` ✓
 - [ ] **REQ-MN-CR-08** (Prompt-Claude-Motor.md · seção 11 (critérios rígidos)) Nenhuma falsa confirmação nos gabaritos — obrigatório
@@ -22647,6 +22651,10 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Feito na v5.53: ordem-relato.js (planejarRelato, conferirRelato) — cronológica, in medias res ou explícita; o retrospectivo leva mais-que-perfeito e conectivo, o instante do mundo nunca muda e o invariante é conferido.
 - [x] `MN-H08` Separar orçamento de palavras por função e desenvolvimento da cena
   - Preenchimento antigo existe só como opção experimental; não reativar como solução.
+- [x] `MN-H09` Contar corpo final após revisão e bloquear entrega curta
+  - Feito na v5.69: opção piso (palavras do corpo, sem o título) — gerarObra conta cada capítulo no texto final, depois da revisão (palavrasDoCorpo); abaixo do piso, o capítulo não sai do gerador e vem erro PISO com diagnóstico (capítulo, palavras, quanto falta, planejador, causa), então o lote durável não faz commit (manifesto, capítulos e diário intactos). No planejador genérico, com piso, o capítulo ganha cenas pelo rendimento medido (até 160), mas só enquanto as cenas trazem material novo: se as duas últimas repetem mais de 60% das frases, o motor para de encher, fecha o capítulo e explica que falta enredo no pacote. Resultado honesto nos mundos de teste: piso 500 alcançado; 800 ou mais falha com diagnóstico (Mares de Vidro e Cidade dos Relógios têm pouco material). Sem piso, nada muda (pilotos com hashes iguais).
+- [x] `MN-H10` Verificar equivalência entre eventos previstos, realizados e narrados
+  - Feito na v5.69: equivalencia-texto.js (verificarEquivalencia) — por cena, todo evento apontado por frase existe confirmado no núcleo; todo evento material que uma frase contava continua contado por frase presente no texto final, ou está numa elipse autorizada e rastreada ({ evento, motivo }); frase presente com evento inexistente invalida. Nos pilotos e no mundo livre todos os capítulos são equivalentes; tirar a frase de quem pegou o objeto invalida a cena, e a elipse com motivo a torna válida e fica no relatório.
 - [x] `MN-I01` Exportar pacote editorial mínimo por cena e perspectiva
   - Feito na v5.57: pacote-editorial.js (exportarPacoteEditorial) — revisão de base, cena, perspectiva, fatos obrigatórios com ID de origem, estilo, âncoras e instrução; sem capítulo futuro, sem o que o focal não sabe, sem reservado; a resposta é um edicao.json válido.
 - [x] `MN-I02` Definir retorno editado por ID de cena e versão base
@@ -23516,6 +23524,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `MN-G08` — teste: `tests/mn/fase-g.test.js › MN-G08 Platô gera nova escolha válida ou pausa, nunca catástrofe arbitrária`
 - [x] `MN-H06` — teste: `tests/mn/fase-h.test.js › MN-H06 Troca de interlocutor altera expressão sem trocar fatos ou expor segredo`
 - [x] `MN-H08` — teste: `tests/mn/fase-h-h08.test.js › MN-H08 Crescer por decisão, reação e consequência, sem loop de adereços`
+- [x] `MN-H09` — teste: `tests/mn/fase-h-h09.test.js › MN-H09 Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit`
+- [x] `MN-H10` — teste: `tests/mn/fase-h-h10.test.js › MN-H10 Retirar frase de entrega do objeto invalida cena salvo elipse autorizada e rastreada`
 - [x] `MN-I01` — teste: `tests/mn/fase-i.test.js › MN-I01 Inclui fatos obrigatórios, estilo e âncoras sem spoilers desnecessários`
 - [x] `MN-I02` — teste: `tests/mn/fase-i.test.js › MN-I02 Rejeitar base vencida, IDs desconhecidos e perda de cena obrigatória`
 - [x] `MN-J02` — teste: `tests/mn/fase-j-j02.test.js › MN-J02 Reiniciar no meio, consultar fato remoto e confrontar texto com projeção`

@@ -69,14 +69,14 @@ export function* gerarObraGenerica(opcoes, U) {
   const outros = (id) => elenco.filter((p) => p.id !== id);
   // informações do mundo que podem ser reveladas (das entidades do pacote) e questões que elas respondem
   const fatos = (U.entidades || []).map((e) => ({ info: `${e.nome} tinha vindo de ${e.origem || 'um lugar que ninguém dizia'}`, questao: `de onde tinha vindo ${e.nome}` }));
-  const recentes = []; const usado = new Set(); const ditas = new Map(); const lembrou = new Set();
+  const rendimento = { cenas: 0, palavras: 0 }; const vistas = new Set(); /* MN-H09: palavras por cena medidas nesta obra */ const recentes = []; const usado = new Set(); const ditas = new Map(); const lembrou = new Set();
   // escolhe a forma de dizer o beat ainda não usada na obra (ou a menos usada): a repetição é o defeito mais visível
   const escolher = (formas) => { let m = null, mv = Infinity; for (const f of formas) { const t = contrair(f); const v = ditas.get(t) || 0; if (v < mv) { m = t; mv = v; } if (!v) break; } ditas.set(m, (ditas.get(m) || 0) + 1); return m; }; const capitulos = []; let total = 0;
   const descrever = (l) => { const s = SENTIDOS.filter((k) => Array.isArray(l[k]) && l[k].length); if (!s.length) return null; const a = um(s); let b = um(s); if (b === a && s.length > 1) b = s.find((x) => x !== a); const x = um(l[a]), y = um(l[b]); return contrair(x === y ? `Em ${l.nome}, ${x}.` : um([`Em ${l.nome}, ${x}; e ${y}.`, `${cap1(x)} — era assim em ${l.nome}. E ${y}.`, `Havia ${x} em ${l.nome}, e ${y}.`])); };
   const perceber = (l, nome) => { const k = SENTIDOS.filter((s) => Array.isArray(l[s]) && l[s].length); return k.length ? contrair(`${nome} reparou ${um(['em', 'logo em', 'primeiro em'])} ${um(l[um(k)])}.`) : null; };
   // MN-D08: mesma execução durável do piloto (checkpoint com manifesto, retomada, parada a pedido, eventos por capítulo),
   // com o planejador genérico. O estado é o núcleo, o sorteador, as memórias de repetição e o total de palavras.
-  const G = exporEstado({}, { recentes, usado, ditas, lembrou, capitulos }, { rnd: escalarRng(rnd), total: [() => total, (x) => { total = x; }] });
+  const G = exporEstado({}, { recentes, usado, ditas, lembrou, capitulos, ...(opcoes.piso ? { rendimento, vistas } : {}) }, { rnd: escalarRng(rnd), total: [() => total, (x) => { total = x; }] });
   const CKA = Math.max(0, Math.floor(Number(opcoes.checkpointACada) || 0)); const CTRL = opcoes.controle || null; const HASHES = [];
   const manifesto = () => ({ obraId: opcoes.obraId ?? null, ramo: opcoes.ramo ?? 'principal', semente: opcoes.semente ?? null, palavras: opcoes.palavras ?? null, universo: U.id ?? null, versaoPacote: U.versao ?? U.manifesto?.versao ?? null, pacote: opcoes.pacote ? hashTexto(JSON.stringify(opcoes.pacote)) : null, viajante: null, motor: opcoes._versaoCheckpoint ?? null, enredo: 'generico' });
   const CKP = (CKA || opcoes.retomar || CTRL) ? criarCheckpointer({ sistemas: { NUC: N, G }, versao: opcoes._versaoCheckpoint ?? '' }) : null;
@@ -92,8 +92,16 @@ export function* gerarObraGenerica(opcoes, U) {
   let idxEv = opcoes.indiceEventosInicial ?? (C0 ? N.totalEventos() : 0);
   for (let c = C0 + 1; c <= nCap; c++) {
     const fase = nCap === 1 ? 'inicio' : c === 1 ? 'inicio' : c === nCap ? 'fim' : 'meio';
-    const nCenas = Math.max(3, Math.min(40, Math.round(alvo / 45))); const cenas = []; const frases = []; const plano = [];
+    /* MN-H09: com piso, o número de cenas sai do rendimento medido das cenas anteriores (palavras por cena), até 160 */
+    const LIM_CENAS = opcoes.piso ? 160 : 40; const porCena = rendimento.cenas ? rendimento.palavras / rendimento.cenas : 40;
+    let semMaterial = false; let nCenas = opcoes.piso ? Math.max(3, Math.min(LIM_CENAS, Math.ceil((Math.max(opcoes.piso, alvo) * 1.12) / porCena))) : Math.max(3, Math.min(40, Math.round(alvo / 45))); const cenas = []; const frases = []; const plano = []; const nCenasBase = Math.max(3, Math.min(40, Math.round(alvo / 45))); /* o que o capítulo teria sem piso: além disso, cada cena precisa trazer material novo */
     for (let k = 0; k < nCenas; k++) {
+      /* MN-H09: com piso, se o rendimento das cenas já feitas não chega ao piso, o capítulo ganha cenas antes do fecho */
+      /* só estende enquanto as cenas trazem material novo: se as duas últimas cenas repetiram mais de 60% das frases, o mundo
+         não tem o que dizer de novo e o piso falha com diagnóstico, em vez de encher com repetição (pedir mais enredo) */
+      if (opcoes.piso && k >= 3 && !semMaterial) { const feitas = frases.reduce((t, f) => t + contarPalavras(f.texto), 0); const ult = frases.filter((f) => f.idxCena === k - 1 || f.idxCena === k - 2);
+        if (ult.length && ult.filter((f) => f.repetida).length / ult.length > 0.6 && k > nCenasBase) { semMaterial = true; nCenas = Math.min(nCenas, k + (fase === 'fim' ? 3 : 0)); } /* para de encher: o capítulo fecha (com o desfecho, se for o último) */
+        while (!semMaterial && nCenas < LIM_CENAS && (feitas / k) * nCenas < opcoes.piso * 1.04) nCenas++; }
       const lista = fase === 'inicio' && k < FASES.inicio.length ? [FASES.inicio[k]] : fase === 'fim' && k >= nCenas - 3 ? [FASES.fim[k - (nCenas - 3)]] : FASES[fase === 'fim' ? 'meio' : fase].filter((f) => !recentes.includes(f));
       const funcao = um(lista.length ? lista : FASES.meio); recentes.push(funcao); if (recentes.length > 3) recentes.shift();
       const foco = prot.length ? prot[(c + k) % prot.length] : elenco[0];
@@ -124,6 +132,7 @@ export function* gerarObraGenerica(opcoes, U) {
         if (palavras < orc * 0.85 && devs.length) passo('consequencia', { agente: N.pers(foco.id), papel: 'consequencia', resultado: 'sim' }, DEV.consequencia(foco.nome), devs.length > 1 ? [devs[0].ev] : []); }
       cenas.push({ funcao: contrato.funcao, lugar: lugar.nome, foco: foco.nome, beats: r.beats.length, encerrada: r.encerrada }); plano.push(contrato.funcao);
       for (const b of r.beats) frases.push({ texto: b.texto, tipo: b.modo === 'evento' ? 'acao' : b.movimento, quem: foco.id, idxCena: k, ev: b.evento ? [b.evento] : null, evOrigem: b.evento ? 'plano' : null, movimento: b.movimento ?? null, funcao: contrato.funcao });
+      if (opcoes.piso) for (const f of frases.filter((x) => x.idxCena === k && x.repetida === undefined)) { f.repetida = vistas.has(f.texto); vistas.add(f.texto); }
       for (const d of devs) frases.push({ texto: d.texto, tipo: 'acao', quem: foco.id, idxCena: k, ev: [d.ev], evOrigem: 'desenvolvimento', movimento: d.movimento, funcao: contrato.funcao, desenvolvimento: true });
     }
     const corpo = []; let cenaAnt = -1, par = [];
@@ -131,7 +140,7 @@ export function* gerarObraGenerica(opcoes, U) {
     if (par.length) corpo.push(par.join(' '));
     const titulo = `Capítulo ${c} — ${cap1(fase === 'inicio' ? 'o começo' : fase === 'fim' ? 'o desfecho' : um(['o caminho', 'as perguntas', 'o que ficou', 'a travessia', 'o peso das coisas']))}`;
     const texto = `${titulo}\n\n${corpo.join('\n\n')}`; const palavras = (texto.match(/\S+/g) || []).length; total += palavras;
-    const capitulo = { numero: c, titulo, plano, cenas, frases, palavras, texto, generico: true };
+    rendimento.cenas += cenas.length; rendimento.palavras += palavras; const capitulo = { numero: c, titulo, plano, cenas, frases, palavras, texto, generico: true, ...(opcoes.piso && nCenas >= LIM_CENAS ? { limiteDeCenas: LIM_CENAS } : {}), ...(semMaterial ? { semMaterial: true } : {}) };
     HASHES.push(hashTexto(texto));
     if (opcoes.aoEventosDoCapitulo) { const evs = N.eventosDesde(idxEv); idxEv = N.totalEventos(); opcoes.aoEventosDoCapitulo(c, evs); }
     capitulos.push(capitulo); yield capitulo;

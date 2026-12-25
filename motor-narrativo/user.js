@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.68.0
+// @version      5.69.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1019,7 +1019,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.68.0";
+  var VERSAO = "5.69.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -11800,7 +11800,7 @@ estudar de perto||peq fixo
   var COLECOES_BACKUP = Object.freeze(["capitulos", "checkpoints", "manifestos"]);
 
   // engine/src/opcoes-ambiente.js
-  var OPCOES_CONHECIDAS = Object.freeze(["universo", "semDesenvolvimento", "pacote", "capitulos", "palavras", "semente", "protegidos", "decisoes", "arco", "funcoes", "narrador", "genero", "leve", "limites", "distanciaNarrativa", "usarModelo", "fidelidadeCanonica", "aprendizado", "figurantesNomeados", "selecaoCandidatos", "orcamentos", "experimento", "anotar", "efemero"]);
+  var OPCOES_CONHECIDAS = Object.freeze(["universo", "semDesenvolvimento", "piso", "pacote", "capitulos", "palavras", "semente", "protegidos", "decisoes", "arco", "funcoes", "narrador", "genero", "leve", "limites", "distanciaNarrativa", "usarModelo", "fidelidadeCanonica", "aprendizado", "figurantesNomeados", "selecaoCandidatos", "orcamentos", "experimento", "anotar", "efemero"]);
   var AMBIENTES2 = Object.freeze({
     site: { backends: ["indexeddb", "memoria"], modelo: true, longo: true },
     worker: { backends: ["opfs", "memoria"], modelo: false, longo: true },

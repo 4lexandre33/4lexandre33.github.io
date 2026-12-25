@@ -73,3 +73,5 @@ export { prepararMudanca } from './previa-impacto.js'; // MN-N07
 export { TAMANHOS_PROJECAO, ajustarCusto, projetarCusto } from './projecao-custo.js'; // MN-L08
 export { guardaCanonica } from './guarda-canonica.js'; // MN-P08
 export { confrontarTextoComProjecao } from './confronto-texto.js'; // MN-J02
+export { palavrasDoCorpo } from './obra.js'; // MN-H09
+export { verificarEquivalencia } from './equivalencia-texto.js'; // MN-H10

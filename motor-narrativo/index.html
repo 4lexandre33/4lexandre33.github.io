@@ -1199,6 +1199,7 @@ var MotorNarrativo = (() => {
     origemDe: () => origemDe,
     pagarObrigacao: () => pagarObrigacao,
     palavrasDe: () => palavrasDe,
+    palavrasDoCorpo: () => palavrasDoCorpo,
     papelDeOposicao: () => papelDeOposicao,
     papelTematico: () => papelTematico,
     paraFormatoDoMotor: () => paraFormatoDoMotor,
@@ -1403,6 +1404,7 @@ var MotorNarrativo = (() => {
     verificarComportamentos: () => verificarComportamentos,
     verificarConcordancia: () => verificarConcordancia,
     verificarCrase: () => verificarCrase,
+    verificarEquivalencia: () => verificarEquivalencia,
     verificarFidelidade: () => verificarFidelidade,
     verificarMolde: () => verificarMolde,
     verificarPragmatica: () => verificarPragmatica,
@@ -4191,7 +4193,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.68.0";
+  var VERSAO = "5.69.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -26729,6 +26731,8 @@ N11.extincao 0.5: sumir desaparecer
     const adv = elenco.filter((p) => p.papel === "antagonista");
     const outros = (id) => elenco.filter((p) => p.id !== id);
     const fatos = (U.entidades || []).map((e) => ({ info: `${e.nome} tinha vindo de ${e.origem || "um lugar que ninguém dizia"}`, questao: `de onde tinha vindo ${e.nome}` }));
+    const rendimento = { cenas: 0, palavras: 0 };
+    const vistas = /* @__PURE__ */ new Set();
     const recentes = [];
     const usado = /* @__PURE__ */ new Set();
     const ditas = /* @__PURE__ */ new Map();
@@ -26762,7 +26766,7 @@ N11.extincao 0.5: sumir desaparecer
       const k = SENTIDOS2.filter((s) => Array.isArray(l[s]) && l[s].length);
       return k.length ? contrair(`${nome} reparou ${um(["em", "logo em", "primeiro em"])} ${um(l[um(k)])}.`) : null;
     };
-    const G2 = exporEstado({}, { recentes, usado, ditas, lembrou, capitulos }, { rnd: escalarRng(rnd), total: [() => total, (x) => {
+    const G2 = exporEstado({}, { recentes, usado, ditas, lembrou, capitulos, ...opcoes.piso ? { rendimento, vistas } : {} }, { rnd: escalarRng(rnd), total: [() => total, (x) => {
       total = x;
     }] });
     const CKA = Math.max(0, Math.floor(Number(opcoes.checkpointACada) || 0));
@@ -26806,11 +26810,24 @@ N11.extincao 0.5: sumir desaparecer
     let idxEv = opcoes.indiceEventosInicial ?? (C0 ? N.totalEventos() : 0);
     for (let c2 = C0 + 1; c2 <= nCap; c2++) {
       const fase = nCap === 1 ? "inicio" : c2 === 1 ? "inicio" : c2 === nCap ? "fim" : "meio";
-      const nCenas = Math.max(3, Math.min(40, Math.round(alvo / 45)));
+      const LIM_CENAS = opcoes.piso ? 160 : 40;
+      const porCena = rendimento.cenas ? rendimento.palavras / rendimento.cenas : 40;
+      let semMaterial = false;
+      let nCenas = opcoes.piso ? Math.max(3, Math.min(LIM_CENAS, Math.ceil(Math.max(opcoes.piso, alvo) * 1.12 / porCena))) : Math.max(3, Math.min(40, Math.round(alvo / 45)));
       const cenas2 = [];
       const frases = [];
       const plano = [];
+      const nCenasBase = Math.max(3, Math.min(40, Math.round(alvo / 45)));
       for (let k = 0; k < nCenas; k++) {
+        if (opcoes.piso && k >= 3 && !semMaterial) {
+          const feitas = frases.reduce((t3, f) => t3 + contarPalavras(f.texto), 0);
+          const ult = frases.filter((f) => f.idxCena === k - 1 || f.idxCena === k - 2);
+          if (ult.length && ult.filter((f) => f.repetida).length / ult.length > 0.6 && k > nCenasBase) {
+            semMaterial = true;
+            nCenas = Math.min(nCenas, k + (fase === "fim" ? 3 : 0));
+          }
+          while (!semMaterial && nCenas < LIM_CENAS && feitas / k * nCenas < opcoes.piso * 1.04) nCenas++;
+        }
         const lista6 = fase === "inicio" && k < FASES.inicio.length ? [FASES.inicio[k]] : fase === "fim" && k >= nCenas - 3 ? [FASES.fim[k - (nCenas - 3)]] : FASES[fase === "fim" ? "meio" : fase].filter((f) => !recentes.includes(f));
         const funcao = um(lista6.length ? lista6 : FASES.meio);
         recentes.push(funcao);
@@ -26877,6 +26894,10 @@ N11.extincao 0.5: sumir desaparecer
         cenas2.push({ funcao: contrato.funcao, lugar: lugar.nome, foco: foco.nome, beats: r.beats.length, encerrada: r.encerrada });
         plano.push(contrato.funcao);
         for (const b of r.beats) frases.push({ texto: b.texto, tipo: b.modo === "evento" ? "acao" : b.movimento, quem: foco.id, idxCena: k, ev: b.evento ? [b.evento] : null, evOrigem: b.evento ? "plano" : null, movimento: b.movimento ?? null, funcao: contrato.funcao });
+        if (opcoes.piso) for (const f of frases.filter((x) => x.idxCena === k && x.repetida === void 0)) {
+          f.repetida = vistas.has(f.texto);
+          vistas.add(f.texto);
+        }
         for (const d2 of devs) frases.push({ texto: d2.texto, tipo: "acao", quem: foco.id, idxCena: k, ev: [d2.ev], evOrigem: "desenvolvimento", movimento: d2.movimento, funcao: contrato.funcao, desenvolvimento: true });
       }
       const corpo = [];
@@ -26896,7 +26917,9 @@ N11.extincao 0.5: sumir desaparecer
 ${corpo.join("\n\n")}`;
       const palavras6 = (texto2.match(/\S+/g) || []).length;
       total += palavras6;
-      const capitulo = { numero: c2, titulo, plano, cenas: cenas2, frases, palavras: palavras6, texto: texto2, generico: true };
+      rendimento.cenas += cenas2.length;
+      rendimento.palavras += palavras6;
+      const capitulo = { numero: c2, titulo, plano, cenas: cenas2, frases, palavras: palavras6, texto: texto2, generico: true, ...opcoes.piso && nCenas >= LIM_CENAS ? { limiteDeCenas: LIM_CENAS } : {}, ...semMaterial ? { semMaterial: true } : {} };
       HASHES.push(hashTexto(texto2));
       if (opcoes.aoEventosDoCapitulo) {
         const evs = N.eventosDesde(idxEv);
@@ -34433,7 +34456,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.68.0";
+  var VERSAO_CHECKPOINT = "5.69.0";
   function escreverObra(opcoes = {}) {
     const it = gerarObra(opcoes);
     let r;
@@ -34441,7 +34464,37 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     return r.value;
   }
   var SUBSISTEMAS_DECISAO = Object.freeze(["enredo", "afeto", "saga", "rede", "metas", "planoCena", "relogio"]);
+  var palavrasDoCorpo = (texto2) => {
+    const linhas = String(texto2 || "").split("\n");
+    const corpo = /^Cap[ií]tulo\s/.test(linhas[0] || "") ? linhas.slice(1).join("\n") : linhas.join("\n");
+    return (corpo.match(/\S+/g) || []).length;
+  };
   function* gerarObra(opcoes = {}) {
+    if (!opcoes.piso) return yield* gerarObra0(opcoes);
+    if (!Number.isInteger(opcoes.piso) || opcoes.piso < 1) throw Object.assign(new Error(`piso inválido: ${opcoes.piso} (inteiro positivo de palavras do corpo)`), { codigo: "PISO_INVALIDO" });
+    const it = gerarObra0(opcoes);
+    let r;
+    while (!(r = it.next()).done) {
+      const c2 = r.value;
+      const n = palavrasDoCorpo(c2.texto);
+      if (n < opcoes.piso) {
+        const diagnostico = {
+          capitulo: c2.numero,
+          palavras: n,
+          piso: opcoes.piso,
+          faltam: opcoes.piso - n,
+          planejador: c2.generico ? "genérico" : "piloto",
+          cenas: c2.cenas?.length ?? null,
+          causa: c2.generico ? c2.semMaterial ? "o mundo não tem material novo para o piso: as últimas cenas repetiam frases já usadas (é preciso mais enredo no pacote, não encher)" : c2.limiteDeCenas ? `o planejador genérico chegou ao limite de ${c2.limiteDeCenas} cenas` : "as cenas planejadas não renderam o piso" : "o capítulo do piloto, depois da revisão, ficou abaixo do piso"
+        };
+        throw Object.assign(new Error(`capítulo ${c2.numero} com ${n} palavras de corpo, abaixo do piso de ${opcoes.piso} (faltam ${diagnostico.faltam}): ${diagnostico.causa}. Nada foi entregue deste capítulo.`), { codigo: "PISO", diagnostico });
+      }
+      c2.palavrasCorpo = n;
+      yield c2;
+    }
+    return r.value;
+  }
+  function* gerarObra0(opcoes = {}) {
     validarConfiguracao(opcoes);
     const __ob = { opcoes, $VERSAO_CHECKPOINT: VERSAO_CHECKPOINT, $SUBSISTEMAS_DECISAO: SUBSISTEMAS_DECISAO };
     instalarFuncoes12(__ob);
@@ -42816,7 +42869,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/opcoes-ambiente.js
-  var OPCOES_CONHECIDAS = Object.freeze(["universo", "semDesenvolvimento", "pacote", "capitulos", "palavras", "semente", "protegidos", "decisoes", "arco", "funcoes", "narrador", "genero", "leve", "limites", "distanciaNarrativa", "usarModelo", "fidelidadeCanonica", "aprendizado", "figurantesNomeados", "selecaoCandidatos", "orcamentos", "experimento", "anotar", "efemero"]);
+  var OPCOES_CONHECIDAS = Object.freeze(["universo", "semDesenvolvimento", "piso", "pacote", "capitulos", "palavras", "semente", "protegidos", "decisoes", "arco", "funcoes", "narrador", "genero", "leve", "limites", "distanciaNarrativa", "usarModelo", "fidelidadeCanonica", "aprendizado", "figurantesNomeados", "selecaoCandidatos", "orcamentos", "experimento", "anotar", "efemero"]);
   var AMBIENTES2 = Object.freeze({
     site: { backends: ["indexeddb", "memoria"], modelo: true, longo: true },
     worker: { backends: ["opfs", "memoria"], modelo: false, longo: true },
@@ -44392,6 +44445,36 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       return { numero: n, citados: citados.map((id) => N.entidadePorId(id).nome), conduziram: conduziram.map((id) => N.entidadePorId(id).nome), problemas };
     });
     return { capitulos, problemas: capitulos.flatMap((c2) => c2.problemas.map((p) => ({ capitulo: c2.numero, ...p }))), personagens: pers.length };
+  }
+
+  // engine/src/equivalencia-texto.js
+  var MATERIAIS2 = /* @__PURE__ */ new Set(["dono", "esta_em", "estado", "fisico", "sabe", "cre", "relacao", "objetivo", "destruido", "proprietario", "incrementa", "tempo_corpo", "tentou"]);
+  var material = (e) => (e?.efeitos || []).some((f) => MATERIAIS2.has(f.tipo));
+  function verificarEquivalencia(capitulo, N, { texto: texto2 = capitulo.texto, elipses = capitulo.elipticos || [] } = {}) {
+    const autorizadas = new Map(elipses.filter((x) => x && x.evento && x.motivo).map((x) => [x.evento, x.motivo]));
+    const porEvento = /* @__PURE__ */ new Map();
+    for (const f of capitulo.frases || []) for (const id of f.ev || []) (porEvento.get(id) || porEvento.set(id, []).get(id)).push(f);
+    const cenas2 = /* @__PURE__ */ new Map();
+    const cena = (k) => cenas2.get(k) || cenas2.set(k, { cena: k, problemas: [], elipses: [] }).get(k);
+    for (const [id, fs] of porEvento) {
+      const e = N.eventoPorId(id);
+      const k = fs[0].idxCena ?? e?.instante?.cena ?? 0;
+      const presentes = fs.filter((f) => texto2.includes(f.texto));
+      if (!e) {
+        if (presentes.length) cena(k).problemas.push({ tipo: "frase-sem-evento", evento: id, frase: presentes[0].texto });
+        continue;
+      }
+      if (!material(e)) continue;
+      if (presentes.length) continue;
+      if (autorizadas.has(id)) {
+        cena(k).elipses.push({ evento: id, tipo: e.tipo, motivo: autorizadas.get(id) });
+        continue;
+      }
+      cena(k).problemas.push({ tipo: "evento-sem-frase", evento: id, acao: e.tipo, efeitos: e.efeitos.map((f) => f.tipo), frase: fs[0].texto });
+    }
+    const lista6 = [...cenas2.values()].sort((a, b) => a.cena - b.cena);
+    for (const c2 of lista6) c2.valida = c2.problemas.length === 0;
+    return { capitulo: capitulo.numero, valido: lista6.every((c2) => c2.valida), cenas: lista6, invalidas: lista6.filter((c2) => !c2.valida).map((c2) => c2.cena), eventosVerificados: porEvento.size };
   }
 
   // engine/src/index.js

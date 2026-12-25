@@ -690,6 +690,13 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.69.0 · Programa MN: piso de palavras e equivalência texto × eventos
+
+- Programa MN em 123 de 149 tarefas e 17 de 28 requisitos.
+- Opção piso: capítulo abaixo do piso não é entregue (diagnóstico, sem commit); o genérico estende só com material novo.
+- Verificação de que cada evento importante continua contado no texto, salvo elipse com motivo.
+- Texto gerado igual ao da v5.68 (sem piso).
+
 ## v5.68.0 · Programa MN: cenas que crescem por desenvolvimento
 
 - Programa MN em 121 de 149 tarefas e 16 de 28 requisitos.
