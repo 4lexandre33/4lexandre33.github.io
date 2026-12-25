@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-25T11:19:53.182Z",
+ "gerado": "2026-12-25T12:08:15.027Z",
  "estados": [
   "pendente",
   "pronta",
@@ -27465,9 +27465,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.64: previa-impacto.js (prepararMudanca) — antes de desfazer ou substituir um acontecimento, a prévia lê o diário e separa dependentes por vínculo registrado (diretos e indiretos, com caminho), efeitos perdidos, mantidos e novos, e incertezas (posteriores sem vínculo que tocam as mesmas pessoas ou coisas); cancelar não toca no ramo; confirmar cria ramo novo, recusa prévia velha e devolve o que regenerar, o que conferir e o que é seguro; exercido também sobre o diário de uma obra gerada em lotes.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-n-n07.test.js › MN-N07 Prévia de impacto lista dependentes e incertezas, cancelamento não modifica ramo",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-N"
@@ -29512,9 +29518,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": "Acrescentada na reconciliação: Seção 4 do prompt; L06 só exibe o disco e R03 só projeta os 100 mil integrais.",
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.64: projecao-custo.js (ajustarCusto, projetarCusto) — custo por capítulo a + b·capítulo ajustado às medidas do próprio perfil, projeção para 100, 1.000, 10.000, 50.000 e 100.000 capítulos (tempo, disco, cabe com a margem, extrapolação marcada); CLI tools/mn/projetar-custo.mjs por perfil; executarLotesComMargem no lote durável pausa antes do lote quando a sobra ficaria abaixo da margem, salva o cursor (coleção cursor) e retoma em outro processo com o mesmo texto. A inclinação medida numa amostra curta é instável (0 a 0,8 ms por capítulo entre execuções); por isso a projeção marca extrapolação acima de 10× a amostra. Acrescentada na reconciliação: Seção 4 do prompt; L06 só exibe o disco e R03 só projeta os 100 mil integrais.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-l-l08.test.js › MN-L08 Projeção própria para 100, 1.000, 10.000, 50.000 e 100.000 capítulos; com margem de disco abaixo do limite o runner pausa com cursor salvo",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-L"

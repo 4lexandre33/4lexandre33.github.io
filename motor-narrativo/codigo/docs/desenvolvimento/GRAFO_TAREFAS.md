@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.63.0
+- **Versão do motor:** 5.64.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-25T11:19:53.182Z
+- **Grafo gerado em:** 2026-12-25T12:08:15.027Z
 - **Tarefas:** 566 (270 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 532 de 566
-- **Requisitos:** 234, satisfeitos 220 (94%)
-- **Por estado:** concluida 532 · pendente 34
+- **Concluídas:** 534 de 566
+- **Requisitos:** 234, satisfeitos 221 (94,4%)
+- **Por estado:** concluida 534 · pendente 32
 
 ## Como usar (Claude Code)
 
@@ -37,9 +37,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [ ] | [MN-I](#fase-mn-i) | PROGRAMA MN · REVISÃO POR IA EXTERNA (P1) | 5 | 2 |
 | [ ] | [MN-J](#fase-mn-j) | PROGRAMA MN · PROVAS DE ENTREGA (P1) | 9 | 1 |
 | [ ] | [MN-K](#fase-mn-k) | PROGRAMA MN · MELHORIAS OPCIONAIS APÓS ESTABILIZAÇÃO (P2) | 4 | 0 |
-| [ ] | [MN-L](#fase-mn-l) | PROGRAMA MN · EXECUÇÃO LOCAL E ORÇAMENTO DE RECURSOS (P0) | 8 | 6 |
+| [ ] | [MN-L](#fase-mn-l) | PROGRAMA MN · EXECUÇÃO LOCAL E ORÇAMENTO DE RECURSOS (P0) | 8 | 7 |
 | [x] | [MN-M](#fase-mn-m) | PROGRAMA MN · BANCO LOCAL E MEMÓRIA DE GRANDE ESCALA (P0) | 9 | 9 |
-| [ ] | [MN-N](#fase-mn-n) | PROGRAMA MN · EXPLICAÇÃO CAUSAL E HISTÓRIA INDIVIDUAL (P0) | 8 | 7 |
+| [x] | [MN-N](#fase-mn-n) | PROGRAMA MN · EXPLICAÇÃO CAUSAL E HISTÓRIA INDIVIDUAL (P0) | 8 | 8 |
 | [x] | [MN-O](#fase-mn-o) | PROGRAMA MN · AGENTES, SIMULAÇÃO SELETIVA E FUTUROS (P1) | 10 | 10 |
 | [ ] | [MN-P](#fase-mn-p) | PROGRAMA MN · AUTORIA, UNIVERSOS E POLÍTICA EDITORIAL (P1) | 8 | 7 |
 | [ ] | [MN-Q](#fase-mn-q) | PROGRAMA MN · PROSA, LINGUAGEM E INTERESSE MENSURÁVEL (P1) | 8 | 5 |
@@ -3266,7 +3266,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Provas de entrega: Validar 30 capítulos integrais com três sementes por cenário. Aceite mínimo: Relatar por semente falhas, repetições, custos e capítulos bloqueados.
-- **Dependências:** `MN-J02` (pendente), `MN-H10` (pendente), `MN-G08` (concluída), `MN-I04` (pendente), `MN-F07` (concluída), `MN-Q08` (pendente), `MN-O10` (concluída), `MN-P07` (concluída), `MN-N07` (pendente), `MN-P08` (pendente), `MN-G09` (pendente)
+- **Dependências:** `MN-J02` (pendente), `MN-H10` (pendente), `MN-G08` (concluída), `MN-I04` (pendente), `MN-F07` (concluída), `MN-Q08` (pendente), `MN-O10` (concluída), `MN-P07` (concluída), `MN-N07` (concluída), `MN-P08` (pendente), `MN-G09` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-J`
 - **Arquivos afetados:** `tests`, `tools`, `docs/desenvolvimento`
@@ -3300,7 +3300,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Provas de entrega: Ensaiar 100 capítulos com arquivo frio e ramificação. Aceite mínimo: Retomar em outro processo, alterar ramo e conferir nenhum efeito no original.
-- **Dependências:** `MN-J03` (pendente), `MN-F09` (concluída), `MN-B09` (concluída), `MN-I05` (pendente), `MN-L06` (concluída), `MN-M08` (concluída), `MN-O09` (concluída), `MN-L08` (pendente), `MN-N08` (concluída)
+- **Dependências:** `MN-J03` (pendente), `MN-F09` (concluída), `MN-B09` (concluída), `MN-I05` (pendente), `MN-L06` (concluída), `MN-M08` (concluída), `MN-O09` (concluída), `MN-L08` (concluída), `MN-N08` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-J`
 - **Arquivos afetados:** `tests`, `tools`, `docs/desenvolvimento`
@@ -3638,7 +3638,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase MN-L
 
-**PROGRAMA MN · EXECUÇÃO LOCAL E ORÇAMENTO DE RECURSOS (P0)** — 6 de 8 tarefas concluídas.
+**PROGRAMA MN · EXECUÇÃO LOCAL E ORÇAMENTO DE RECURSOS (P0)** — 7 de 8 tarefas concluídas.
 
 ### [x] MN-L01 · Fixar perfil offline CPU e entradas de execução
 
@@ -3890,9 +3890,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 4
 - **legado:** ["P02-G"]
 
-### [ ] MN-L08 · Projetar custo por perfil e pausar por margem de disco antes de ensaios longos
+### [x] MN-L08 · Projetar custo por perfil e pausar por margem de disco antes de ensaios longos
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-L08`
 - **Tipo:** macrotarefa
 - **Fase:** MN-L — PROGRAMA MN · EXECUÇÃO LOCAL E ORÇAMENTO DE RECURSOS (P0)
@@ -3908,17 +3908,18 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `package.json`, `engine/src/limites.js`, `engine/src/orcamentos.js`, `engine/src/observabilidade.js`, `site`, `tools`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] Projeção própria para 100, 1.000, 10.000, 50.000 e 100.000 capítulos; com margem de disco abaixo do limite o runner pausa com cursor salvo
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Projeção própria para 100, 1.000, 10.000, 50.000 e 100.000 capítulos; com margem de disco abaixo do limite o runner pausa com cursor salvo
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
   - [ ] `tests/mn/fase-l.test.js › MN-L08 Projeção própria para 100, 1.000, 10.000, 50.000 e 100.000 capítulos; com margem de disco abaixo do limite o runner pausa com cursor salvo`
 - **Riscos:**
   - regressão de desempenho, memória ou formato: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; salvos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-l-l08.test.js › MN-L08 Projeção própria para 100, 1.000, 10.000, 50.000 e 100.000 capítulos; com margem de disco abaixo do limite o runner pausa com cursor salvo` (2026-12-25)
 - **Notas (correções, alterações, reaberturas, auditoria):**
-  - Acrescentada na reconciliação: Seção 4 do prompt; L06 só exibe o disco e R03 só projeta os 100 mil integrais.
+  - Feito na v5.64: projecao-custo.js (ajustarCusto, projetarCusto) — custo por capítulo a + b·capítulo ajustado às medidas do próprio perfil, projeção para 100, 1.000, 10.000, 50.000 e 100.000 capítulos (tempo, disco, cabe com a margem, extrapolação marcada); CLI tools/mn/projetar-custo.mjs por perfil; executarLotesComMargem no lote durável pausa antes do lote quando a sobra ficaria abaixo da margem, salva o cursor (coleção cursor) e retoma em outro processo com o mesmo texto. A inclinação medida numa amostra curta é instável (0 a 0,8 ms por capítulo entre execuções); por isso a projeção marca extrapolação acima de 10× a amostra. Acrescentada na reconciliação: Seção 4 do prompt; L06 só exibe o disco e R03 só projeta os 100 mil integrais.
 - **programa:** MN
 - **refPrompt:** L08
 - **origem:** reconciliacao
@@ -4259,7 +4260,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase MN-N
 
-**PROGRAMA MN · EXPLICAÇÃO CAUSAL E HISTÓRIA INDIVIDUAL (P0)** — 7 de 8 tarefas concluídas.
+**PROGRAMA MN · EXPLICAÇÃO CAUSAL E HISTÓRIA INDIVIDUAL (P0)** — 8 de 8 tarefas concluídas.
 
 ### [x] MN-N01 · Tipar vínculos de origem, gatilho, motivo, intenção, meio, obstáculo, resultado e efeito
 
@@ -4478,9 +4479,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 9
 - **legado:** []
 
-### [ ] MN-N07 · Explicar efeitos de desfazer ou substituir um acontecimento
+### [x] MN-N07 · Explicar efeitos de desfazer ou substituir um acontecimento
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-N07`
 - **Tipo:** macrotarefa
 - **Fase:** MN-N — PROGRAMA MN · EXPLICAÇÃO CAUSAL E HISTÓRIA INDIVIDUAL (P0)
@@ -4496,16 +4497,18 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/causal.js`, `engine/src/porques.js`, `engine/src/anotacao.js`, `engine/src/memoria-contratos.js`, `engine/src/leitor-informacional.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] Prévia de impacto lista dependentes e incertezas, cancelamento não modifica ramo
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Prévia de impacto lista dependentes e incertezas, cancelamento não modifica ramo
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
   - [ ] `tests/mn/fase-n.test.js › MN-N07 Prévia de impacto lista dependentes e incertezas, cancelamento não modifica ramo`
 - **Riscos:**
   - regressão de desempenho, memória ou formato: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; salvos antigos continuam legíveis
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-n-n07.test.js › MN-N07 Prévia de impacto lista dependentes e incertezas, cancelamento não modifica ramo` (2026-12-25)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.64: previa-impacto.js (prepararMudanca) — antes de desfazer ou substituir um acontecimento, a prévia lê o diário e separa dependentes por vínculo registrado (diretos e indiretos, com caminho), efeitos perdidos, mantidos e novos, e incertezas (posteriores sem vínculo que tocam as mesmas pessoas ou coisas); cancelar não toca no ramo; confirmar cria ramo novo, recusa prévia velha e devolve o que regenerar, o que conferir e o que é seguro; exercido também sobre o diário de uma obra gerada em lotes.
 - **programa:** MN
 - **refPrompt:** N07
 - **origem:** prompt
@@ -20808,11 +20811,11 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [ ] **REQ-MN-K** (Prompt-Claude-Motor.md · K) Melhorias opcionais após estabilização (P2)
   - tarefas: `MN-K01` (pendente), `MN-K02` (pendente), `MN-K03` (pendente), `MN-K04` (pendente)
 - [ ] **REQ-MN-L** (Prompt-Claude-Motor.md · L) Execução local e orçamento de recursos (P0) — obrigatório
-  - tarefas: `MN-L01` ✓, `MN-L02` ✓, `MN-L03` ✓, `MN-L04` ✓, `MN-L05` ✓, `MN-L06` ✓, `MN-L07` (pendente), `MN-L08` (pendente)
+  - tarefas: `MN-L01` ✓, `MN-L02` ✓, `MN-L03` ✓, `MN-L04` ✓, `MN-L05` ✓, `MN-L06` ✓, `MN-L07` (pendente), `MN-L08` ✓
 - [x] **REQ-MN-M** (Prompt-Claude-Motor.md · M) Banco local e memória de grande escala (P0) — obrigatório
   - tarefas: `MN-M01` ✓, `MN-M02` ✓, `MN-M03` ✓, `MN-M04` ✓, `MN-M05` ✓, `MN-M06` ✓, `MN-M07` ✓, `MN-M08` ✓, `MN-M09` ✓
-- [ ] **REQ-MN-N** (Prompt-Claude-Motor.md · N) Explicação causal e história individual (P0) — obrigatório
-  - tarefas: `MN-N01` ✓, `MN-N02` ✓, `MN-N03` ✓, `MN-N04` ✓, `MN-N05` ✓, `MN-N06` ✓, `MN-N07` (pendente), `MN-N08` ✓
+- [x] **REQ-MN-N** (Prompt-Claude-Motor.md · N) Explicação causal e história individual (P0) — obrigatório
+  - tarefas: `MN-N01` ✓, `MN-N02` ✓, `MN-N03` ✓, `MN-N04` ✓, `MN-N05` ✓, `MN-N06` ✓, `MN-N07` ✓, `MN-N08` ✓
 - [x] **REQ-MN-O** (Prompt-Claude-Motor.md · O) Agentes, simulação seletiva e futuros (P1) — obrigatório
   - tarefas: `MN-O01` ✓, `MN-O02` ✓, `MN-O03` ✓, `MN-O04` ✓, `MN-O05` ✓, `MN-O06` ✓, `MN-O07` ✓, `MN-O08` ✓, `MN-O09` ✓, `MN-O10` ✓
 - [ ] **REQ-MN-P** (Prompt-Claude-Motor.md · P) Autoria, universos e política editorial (P1) — obrigatório
@@ -22688,6 +22691,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Feito na v5.54: obrigacoes-futuras.js — prometer/cumprir/adiar no diário SQLite, disparador por condição (evento com participantes), janela e política de adiamento; exigível no capítulo 100000 depois de reabrir o banco; pagar de novo devolve ja_paga sem gravar.
 - [x] `MN-N06` Oferecer inspetor por cena, personagem, objeto, relação e arco
   - Feito na v5.63: inspetor-obra.js (inspecionar, inspecaoEmLinhas) — cena, personagem, objeto, relação e arco com origem, motivação, desfecho, efeitos e pendências, a partir do registro confirmado; visão do autor e visão de um personagem (só o que ele participou ou testemunhou, ocultos contados sem revelar); nomes nos termos do universo (obra.adaptarTermos, o núcleo guarda os do piloto); CLI tools/mn/inspecionar.mjs e painel Inspetor no site, conferido no teste do site.
+- [x] `MN-N07` Explicar efeitos de desfazer ou substituir um acontecimento
+  - Feito na v5.64: previa-impacto.js (prepararMudanca) — antes de desfazer ou substituir um acontecimento, a prévia lê o diário e separa dependentes por vínculo registrado (diretos e indiretos, com caminho), efeitos perdidos, mantidos e novos, e incertezas (posteriores sem vínculo que tocam as mesmas pessoas ou coisas); cancelar não toca no ramo; confirmar cria ramo novo, recusa prévia velha e devolve o que regenerar, o que conferir e o que é seguro; exercido também sobre o diário de uma obra gerada em lotes.
 - [x] `MN-O01` Formalizar ficha individual, valores, metas, memória, capacidades e conflitos
   - Feito na v5.52: ficha-personagem.js — 25 campos com tipo e faixa, classe (molde) e instâncias independentes, alterar exige motivo e registra histórico, exportar/importar JSON.
 - [x] `MN-O02` Aplicar BDI e utilidade somente a alternativas factíveis
@@ -22748,8 +22753,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Acrescentada na reconciliação: Critério rígido da seção 11 ("fixe a regra de contagem… e teste com contador independente"); a auditoria mostrou que piloto e genérico contam diferente.
 - [ ] `MN-L07` Manter estável o custo por capítulo à medida que o histórico cresce
   - Medido na v5.47: no modo com texto o custo sobe de ~170 para ~518 ms por capítulo ao longo da obra. Acrescentada na reconciliação: Limitação registrada na v5.47: no modo com texto o custo sobe de ~170 para ~518 ms por capítulo. Sem isso, 10 mil capítulos não cabem no orçamento.
-- [ ] `MN-L08` Projetar custo por perfil e pausar por margem de disco antes de ensaios longos
-  - Acrescentada na reconciliação: Seção 4 do prompt; L06 só exibe o disco e R03 só projeta os 100 mil integrais.
+- [x] `MN-L08` Projetar custo por perfil e pausar por margem de disco antes de ensaios longos
+  - Feito na v5.64: projecao-custo.js (ajustarCusto, projetarCusto) — custo por capítulo a + b·capítulo ajustado às medidas do próprio perfil, projeção para 100, 1.000, 10.000, 50.000 e 100.000 capítulos (tempo, disco, cabe com a margem, extrapolação marcada); CLI tools/mn/projetar-custo.mjs por perfil; executarLotesComMargem no lote durável pausa antes do lote quando a sobra ficaria abaixo da margem, salva o cursor (coleção cursor) e retoma em outro processo com o mesmo texto. A inclinação medida numa amostra curta é instável (0 a 0,8 ms por capítulo entre execuções); por isso a projeção marca extrapolação acima de 10× a amostra. Acrescentada na reconciliação: Seção 4 do prompt; L06 só exibe o disco e R03 só projeta os 100 mil integrais.
 - [x] `MN-N08` Consultar a cadeia de nove elos (5 → 4.800) com arquivo frio, segredo parcial e ramo evitado
   - Feito na v5.60: cadeia de nove elos 5 → 4800 gravada por um processo no diário SQLite e consultada por outro (reinício); ramo sem traição para na tempestade. O armazenamento frio usado é o diário SQLite durável. Acrescentada na reconciliação: Teste nomeado na seção 10 do prompt e nos textos anexos; nenhuma tarefa das tabelas o executa.
 - [ ] `MN-P08` Executar o caso Lara: transmigração em 12 capítulos e carta no capítulo 900
@@ -23505,12 +23510,14 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `MN-L02` — teste: `tests/mn/fase-l-l02.test.js › MN-L02 UI, CLI e Worker informam backend, limites e opções ignoradas, nenhuma perda silenciosa`
 - [x] `MN-L05` — teste: `tests/mn/fase-l-l05.test.js › MN-L05 Interromper enquanto grava e retomar em outro processo sem pular nem repetir um capítulo`
 - [x] `MN-L06` — teste: `tests/mn/fase-l-l06.test.js › MN-L06 Exibir disco restante, último commit, estimativa por lote, gargalo e retomada segura`
+- [x] `MN-L08` — teste: `tests/mn/fase-l-l08.test.js › MN-L08 Projeção própria para 100, 1.000, 10.000, 50.000 e 100.000 capítulos; com margem de disco abaixo do limite o runner pausa com cursor salvo`
 - [x] `MN-M06` — teste: `tests/mn/fase-m-m06.test.js › MN-M06 Comparar replay integral, snapshot mais deltas e restauração de backup sem apagar eventos`
 - [x] `MN-M07` — teste: `tests/mn/fase-m-m07.test.js › MN-M07 Reabrir banco e recuperar cadeia 100000 → 97001 → 121 → 5 e dívida aberta no 5`
 - [x] `MN-M08` — teste: `tests/mn/fase-m-m08.test.js › MN-M08 Não reutilizar números de linhas mínimas, mostrar bytes marginais e curva por janela`
 - [x] `MN-M09` — teste: `tests/mn/fase-m-m09.test.js › MN-M09 Testar round-trip de pacote de obra e falhas de cota e versão em cada backend suportado`
 - [x] `MN-N04` — teste: `tests/mn/fase-n.test.js › MN-N04 Pergunta no passado distingue verdade, crença falsa, relato e desconhecimento`
 - [x] `MN-N06` — teste: `tests/mn/fase-n-n06.test.js › MN-N06 UI e CLI mostram origem, motivação, desfecho, efeitos e pendências, com visão de autor e de personagem`
+- [x] `MN-N07` — teste: `tests/mn/fase-n-n07.test.js › MN-N07 Prévia de impacto lista dependentes e incertezas, cancelamento não modifica ramo`
 - [x] `MN-N08` — teste: `tests/mn/fase-n-n08.test.js › MN-N08 De cada consequência chega-se à humilhação do capítulo 5 depois de reiniciar o processo; no ramo sem traição a cadeia para no elo certo`
 - [x] `MN-O03` — teste: `tests/mn/fase-o.test.js › MN-O03 Cada passo do plano pode ser executado pelos operadores reais, bloqueio provoca reparo`
 - [x] `MN-O04` — teste: `tests/mn/fase-o.test.js › MN-O04 Três opções comparáveis, simulação rejeitada não muda fatos, segredos ou sorteios de produção`

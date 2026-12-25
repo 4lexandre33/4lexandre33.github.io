@@ -4,6 +4,12 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-25 · v5.64.0 · Programa MN, 117 de 149: pensar antes de desfazer
+
+Antes de apagar ou trocar um acontecimento da história, o motor agora mostra o que cairia junto: o que depende dele com certeza (porque foi consequência registrada), o que ele mudava no mundo e o que talvez dependa (porque envolve as mesmas pessoas ou coisas, mas sem ligação registrada). Nada muda até você confirmar. Se confirmar, ele cria uma versão nova da história e deixa a antiga intacta. Se a história mudou enquanto você pensava, ele pede para refazer a prévia.
+
+Também dá para saber antes quanto tempo e quanto disco uma obra vai precisar, de 100 a 100 mil capítulos, medindo nesta máquina. E a geração em lotes para sozinha quando o disco está ficando cheio, guarda onde parou e continua depois do mesmo ponto, com o mesmo texto.
+
 ## 2026-12-25 · v5.63.0 · Programa MN, 115 de 149: olhar por dentro
 
 Duas ferramentas novas, no site e na linha de comando. O diagnóstico diz quanto espaço resta (e quantos capítulos ainda cabem), até onde a obra foi gravada com segurança, quanto tempo cada lote leva e quanto falta, onde o tempo está indo e se dá para continuar de onde parou. O inspetor escolhe uma cena, um personagem, um objeto, uma relação ou um arco e mostra de onde veio, por que aconteceu, como está agora, o que mudou e o que ficou pendente. Dá para ver tudo como autor ou só o que um personagem presenciou.

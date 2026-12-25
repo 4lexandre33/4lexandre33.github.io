@@ -1,13 +1,13 @@
 {
- "gerado": "2026-12-25T11:19:58.049Z",
+ "gerado": "2026-12-25T12:08:15.133Z",
  "requisitos": 234,
- "requisitosSatisfeitos": 220,
- "progressoPorRequisitos": 94,
+ "requisitosSatisfeitos": 221,
+ "progressoPorRequisitos": 94.4,
  "tarefas": 566,
- "concluidas": 532,
+ "concluidas": 534,
  "porEstado": {
-  "concluida": 532,
-  "pendente": 34
+  "concluida": 534,
+  "pendente": 32
  },
  "porFase": {
   "P00": {
@@ -167,8 +167,8 @@
   },
   "MN-L": {
    "total": 8,
-   "concluidas": 6,
-   "avancadas": 6
+   "concluidas": 7,
+   "avancadas": 7
   },
   "MN-M": {
    "total": 9,
@@ -177,8 +177,8 @@
   },
   "MN-N": {
    "total": 8,
-   "concluidas": 7,
-   "avancadas": 7
+   "concluidas": 8,
+   "avancadas": 8
   },
   "MN-O": {
    "total": 10,
@@ -215,9 +215,9 @@
   },
   "MN": {
    "tarefas": 149,
-   "concluidas": 115,
+   "concluidas": 117,
    "requisitos": 28,
-   "requisitosSatisfeitos": 14
+   "requisitosSatisfeitos": 15
   }
  }
 }

@@ -4,12 +4,12 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 115 / 149 concluídas (141 do prompt, 8 acrescentadas) |
-| Requisitos | 14 / 28 satisfeitos |
+| Tarefas | 117 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Requisitos | 15 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-H08, MN-J02, MN-N07, MN-S01, MN-L07, MN-L08, MN-P08, MN-G09 |
+| Prontas agora | MN-H08, MN-J02, MN-S01, MN-L07, MN-P08, MN-G09 |
 | Caminho crítico (14) | MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
@@ -66,7 +66,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 | REQ-MN-K | Melhorias opcionais após estabilização (P2) | K01, K02, K03, K04 | não |
 | REQ-MN-L | Execução local e orçamento de recursos (P0) | L01, L02, L03, L04, L05, L06, L07, L08 | não |
 | REQ-MN-M | Banco local e memória de grande escala (P0) | M01, M02, M03, M04, M05, M06, M07, M08, M09 | sim |
-| REQ-MN-N | Explicação causal e história individual (P0) | N01, N02, N03, N04, N05, N06, N07, N08 | não |
+| REQ-MN-N | Explicação causal e história individual (P0) | N01, N02, N03, N04, N05, N06, N07, N08 | sim |
 | REQ-MN-O | Agentes, simulação seletiva e futuros (P1) | O01, O02, O03, O04, O05, O06, O07, O08, O09, O10 | sim |
 | REQ-MN-P | Autoria, universos e política editorial (P1) | P01, P02, P03, P04, P05, P06, P07, P08 | não |
 | REQ-MN-Q | Prosa, linguagem e interesse mensurável (P1) | Q01, Q02, Q03, Q04, Q05, Q06, Q07, Q08 | não |
@@ -983,7 +983,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## L · Execução local e orçamento de recursos (P0)
 
-Áreas: package.json, engine/src/limites.js, orcamentos.js, observabilidade.js, site, tools. 6 de 8 concluídas.
+Áreas: package.json, engine/src/limites.js, orcamentos.js, observabilidade.js, site, tools. 7 de 8 concluídas.
 
 ### [x] MN-L01 · Fixar perfil offline CPU e entradas de execução
 
@@ -1053,14 +1053,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Base no legado:** P02-G
 - **Situação na v5.47:** Medido na v5.47: no modo com texto o custo sobe de ~170 para ~518 ms por capítulo ao longo da obra. Acrescentada na reconciliação: Limitação registrada na v5.47: no modo com texto o custo sobe de ~170 para ~518 ms por capítulo. Sem isso, 10 mil capítulos não cabem no orçamento.
 
-### [ ] MN-L08 · Projetar custo por perfil e pausar por margem de disco antes de ensaios longos
+### [x] MN-L08 · Projetar custo por perfil e pausar por margem de disco antes de ensaios longos
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 11 · **acrescentada na reconciliação**
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 11 · **acrescentada na reconciliação**
 - **Depende de:** L06, R01
 - **Aceite:** Projeção própria para 100, 1.000, 10.000, 50.000 e 100.000 capítulos; com margem de disco abaixo do limite o runner pausa com cursor salvo
 - **Teste previsto:** `tests/mn/fase-l.test.js › MN-L08 Projeção própria para 100, 1.000, 10.000, 50.000 e 100.000 capítulos; com margem de disco abaixo do limite o runner pausa com cursor salvo`
 - **Base no legado:** sem equivalente
-- **Situação na v5.47:** Acrescentada na reconciliação: Seção 4 do prompt; L06 só exibe o disco e R03 só projeta os 100 mil integrais.
+- **Situação na v5.47:** Feito na v5.64: projecao-custo.js (ajustarCusto, projetarCusto) — custo por capítulo a + b·capítulo ajustado às medidas do próprio perfil, projeção para 100, 1.000, 10.000, 50.000 e 100.000 capítulos (tempo, disco, cabe com a margem, extrapolação marcada); CLI tools/mn/projetar-custo.mjs por perfil; executarLotesComMargem no lote durável pausa antes do lote quando a sobra ficaria abaixo da margem, salva o cursor (coleção cursor) e retoma em outro processo com o mesmo texto. A inclinação medida numa amostra curta é instável (0 a 0,8 ms por capítulo entre execuções); por isso a projeção marca extrapolação acima de 10× a amostra. Acrescentada na reconciliação: Seção 4 do prompt; L06 só exibe o disco e R03 só projeta os 100 mil integrais.
+- **Evidências:** `tests/mn/fase-l-l08.test.js › MN-L08 Projeção própria para 100, 1.000, 10.000, 50.000 e 100.000 capítulos; com margem de disco abaixo do limite o runner pausa com cursor salvo`
 
 ## M · Banco local e memória de grande escala (P0)
 
@@ -1158,7 +1159,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## N · Explicação causal e história individual (P0)
 
-Áreas: nucleo.js, causal.js, porques.js, anotacao.js, memoria-contratos.js, leitor-informacional.js. 7 de 8 concluídas.
+Áreas: nucleo.js, causal.js, porques.js, anotacao.js, memoria-contratos.js, leitor-informacional.js. 8 de 8 concluídas.
 
 ### [x] MN-N01 · Tipar vínculos de origem, gatilho, motivo, intenção, meio, obstáculo, resultado e efeito
 
@@ -1220,13 +1221,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.63: inspetor-obra.js (inspecionar, inspecaoEmLinhas) — cena, personagem, objeto, relação e arco com origem, motivação, desfecho, efeitos e pendências, a partir do registro confirmado; visão do autor e visão de um personagem (só o que ele participou ou testemunhou, ocultos contados sem revelar); nomes nos termos do universo (obra.adaptarTermos, o núcleo guarda os do piloto); CLI tools/mn/inspecionar.mjs e painel Inspetor no site, conferido no teste do site.
 - **Evidências:** `tests/mn/fase-n-n06.test.js › MN-N06 UI e CLI mostram origem, motivação, desfecho, efeitos e pendências, com visão de autor e de personagem`
 
-### [ ] MN-N07 · Explicar efeitos de desfazer ou substituir um acontecimento
+### [x] MN-N07 · Explicar efeitos de desfazer ou substituir um acontecimento
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 12
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 12
 - **Depende de:** N06, D09
 - **Aceite:** Prévia de impacto lista dependentes e incertezas, cancelamento não modifica ramo
 - **Teste previsto:** `tests/mn/fase-n.test.js › MN-N07 Prévia de impacto lista dependentes e incertezas, cancelamento não modifica ramo`
 - **Base no legado:** P06-D
+- **Situação na v5.47:** Feito na v5.64: previa-impacto.js (prepararMudanca) — antes de desfazer ou substituir um acontecimento, a prévia lê o diário e separa dependentes por vínculo registrado (diretos e indiretos, com caminho), efeitos perdidos, mantidos e novos, e incertezas (posteriores sem vínculo que tocam as mesmas pessoas ou coisas); cancelar não toca no ramo; confirmar cria ramo novo, recusa prévia velha e devolve o que regenerar, o que conferir e o que é seguro; exercido também sobre o diário de uma obra gerada em lotes.
+- **Evidências:** `tests/mn/fase-n-n07.test.js › MN-N07 Prévia de impacto lista dependentes e incertezas, cancelamento não modifica ramo`
 
 ### [x] MN-N08 · Consultar a cadeia de nove elos (5 → 4.800) com arquivo frio, segredo parcial e ramo evitado
 

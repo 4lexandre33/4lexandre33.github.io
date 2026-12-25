@@ -5675,7 +5675,7 @@
    "concluida",
    "concluida",
    "pendente",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -5706,6 +5706,11 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-l-l06.test.js › MN-L06 Exibir disco restante, último commit, estimativa por lote, gargalo e retomada segura",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-l-l08.test.js › MN-L08 Projeção própria para 100, 1.000, 10.000, 50.000 e 100.000 capítulos; com margem de disco abaixo do limite o runner pausa com cursor salvo",
     "data": "2026-12-25"
    }
   ]
@@ -5803,7 +5808,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
    "concluida"
   ],
   "evidencias": [
@@ -5835,6 +5840,11 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-n-n06.test.js › MN-N06 UI e CLI mostram origem, motivação, desfecho, efeitos e pendências, com visão de autor e de personagem",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-n-n07.test.js › MN-N07 Prévia de impacto lista dependentes e incertezas, cancelamento não modifica ramo",
     "data": "2026-12-25"
    },
    {

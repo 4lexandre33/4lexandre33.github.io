@@ -77,3 +77,27 @@ export async function gerarLoteDuravel(opcoes, { A, dir, obra, ramo = 'principal
     await A.put('diagnostico', k, { lotes: [...(ant.lotes || []).slice(-19), { revisao: n, de, ate, msGerar: tG1 - tG0, msGravar: Date.now() - tG1, bytes, etapas, fases: r?.value?.observabilidade?.fases ?? null, quando: new Date().toISOString() }] }); } catch { /* diagnóstico é opcional */ }
   return { manifesto, de, ate, fim: ate === total, gerados: capitulos.map((c) => ({ numero: c.numero, palavras: c.palavras })) };
 }
+
+/**
+ * MN-L08 · runner de lotes com margem de disco: antes de cada lote mede o espaço livre (statfs da pasta, ou a função
+ * informada) e, se a sobra depois do lote previsto ficar abaixo da margem, pausa sem gerar — o cursor (próximo capítulo,
+ * revisão do manifesto, motivo) é salvo na coleção "cursor" e a próxima chamada retoma do último commit.
+ * @param ctx o mesmo de gerarLoteDuravel, mais { margemBytes, espacoLivre: async () => bytes, bytesPorCapitulo }
+ */
+export async function executarLotesComMargem(opcoes, ctx) {
+  const { A, dir, obra, ramo = 'principal', tamanho, margemBytes = 256 * 1024 * 1024 } = ctx;
+  const livre = ctx.espacoLivre || (async () => { const fs = await node('fs'); const s = fs.statfsSync(dir); return s.bavail * s.bsize; });
+  const k = chave(obra, ramo); const lotes = []; let bpc = ctx.bytesPorCapitulo ?? null;
+  for (;;) {
+    const m = await lerManifesto(A, obra, ramo); const prox = (m?.capitulosAte || 0) + 1; if (prox > opcoes.capitulos) { await A.put('cursor', k, { estado: 'concluida', proximoCapitulo: null, revisao: m?.revisao ?? 0, quando: new Date().toISOString() }); return { pausado: false, concluida: true, lotes }; }
+    if (bpc == null) { const d = await A.get('diagnostico', k); const ls = (d?.lotes || []).filter((l) => l.bytes > 0); if (ls.length) bpc = ls.reduce((t, l) => t + l.bytes, 0) / ls.reduce((t, l) => t + (l.ate - l.de + 1), 0); }
+    const previsto = Math.ceil((bpc ?? 0) * Math.min(tamanho, opcoes.capitulos - prox + 1) * 3); /* texto + diário + checkpoint: folga de 3× sobre o texto medido */
+    const disponivel = await livre();
+    if (disponivel - previsto < margemBytes) { const cursor = { estado: 'pausada', proximoCapitulo: prox, revisao: m?.revisao ?? 0, motivo: `margem de disco: ${Math.round(disponivel / 1048576)} MB livres, lote previsto ${Math.round(previsto / 1048576)} MB, margem ${Math.round(margemBytes / 1048576)} MB`, quando: new Date().toISOString() };
+      await A.put('cursor', k, cursor); return { pausado: true, cursor, lotes }; }
+    const r = await gerarLoteDuravel(opcoes, ctx); lotes.push({ de: r.de, ate: r.ate });
+    if (bpc == null && r.gerados.length) { const d = await A.get('diagnostico', k); const l = d?.lotes?.at(-1); if (l?.bytes) bpc = l.bytes / (l.ate - l.de + 1); }
+    await A.put('cursor', k, { estado: r.fim ? 'concluida' : 'em andamento', proximoCapitulo: r.fim ? null : r.ate + 1, revisao: r.manifesto?.revisao ?? null, quando: new Date().toISOString() });
+    if (r.fim) return { pausado: false, concluida: true, lotes };
+  }
+}

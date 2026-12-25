@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-25T11:55:34.565Z",
+ "gerado": "2026-12-25T12:37:55.839Z",
  "totais": {
-  "modulos": 259,
-  "linhas": 32523,
-  "kb": 3067,
+  "modulos": 261,
+  "linhas": 32642,
+  "kb": 3079,
   "obraKB": 7.8,
   "naGeracao": 103,
   "foraDaGeracao": [
@@ -132,8 +132,10 @@
    "planos-concorrentes.js",
    "preparacao-pagamento.js",
    "preprocessar.js",
+   "previa-impacto.js",
    "previsao-transmigrado.js",
    "progressao-poder.js",
+   "projecao-custo.js",
    "projecoes-incrementais.js",
    "proposicoes.js",
    "re.js",
@@ -2185,8 +2187,8 @@
    "exposto": true
   },
   "index-mn.js": {
-   "linhas": 72,
-   "kb": 6.4,
+   "linhas": 74,
+   "kb": 6.6,
    "exportacoes": 0,
    "imports": [
     "contratos-mn.js",
@@ -2258,7 +2260,9 @@
     "intercambio-obra.js",
     "interesse-janelas.js",
     "diagnostico-obra.js",
-    "inspetor-obra.js"
+    "inspetor-obra.js",
+    "previa-impacto.js",
+    "projecao-custo.js"
    ],
    "importadoPor": [
     "index.js"
@@ -2694,8 +2698,8 @@
    "exposto": true
   },
   "lote-duravel.js": {
-   "linhas": 80,
-   "kb": 10.9,
+   "linhas": 104,
+   "kb": 13.4,
    "exportacoes": 2,
    "imports": [],
    "importadoPor": [
@@ -4003,6 +4007,21 @@
    "naGeracao": false,
    "exposto": true
   },
+  "previa-impacto.js": {
+   "linhas": 60,
+   "kb": 6.1,
+   "exportacoes": 0,
+   "imports": [
+    "retcon.js"
+   ],
+   "importadoPor": [
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-N07: explicar, antes de fazer, o que acontece se um acontecimento for desfeito ou substituído.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "previsao-transmigrado.js": {
    "linhas": 23,
    "kb": 2.2,
@@ -4027,6 +4046,19 @@
     "index-mn.js"
    ],
    "responsabilidade": "Motor narrativo — MN-F07: progressão de poder e consequências irreversíveis. Uma habilidade nova só entra por treino",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "projecao-custo.js": {
+   "linhas": 33,
+   "kb": 3.2,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-L08: projeção de custo por perfil, a partir de medidas do próprio perfil (nada de constantes de",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -4282,7 +4314,8 @@
    "exportacoes": 0,
    "imports": [],
    "importadoPor": [
-    "index-mn.js"
+    "index-mn.js",
+    "previa-impacto.js"
    ],
    "responsabilidade": "Motor narrativo — MN-D09: cânone validado no registro confirmado (o diário durável, não o estado em memória) e",
    "mencoesTeste": 0,

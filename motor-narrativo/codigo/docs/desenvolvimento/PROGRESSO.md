@@ -2,6 +2,13 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 165 · 2026-12-25 · v5.64.0 · programa MN: 117/149 e 15/28 requisitos (prévia de impacto, projeção de custo)
+
+Feitas e marcadas com evidência: N07, L08. Requisito fechado: REQ-MN-N (explicação causal e história individual). L07 continua aberta.
+- Prévia de impacto (previa-impacto.js): desfazer ou substituir um acontecimento mostra antes dependentes por vínculo registrado, efeitos perdidos, mantidos e novos, e incertezas; cancelar não muda o ramo; confirmar cria ramo novo e recusa prévia velha.
+- Projeção de custo (projecao-custo.js + tools/mn/projetar-custo.mjs): 100 a 100.000 capítulos a partir das medidas do próprio perfil; executarLotesComMargem pausa por margem de disco com cursor salvo e retoma em outro processo com o mesmo texto.
+- Limitação registrada: a inclinação do custo medida numa amostra curta oscila entre execuções; a projeção marca extrapolação acima de 10× a amostra.
+
 ## Incremento 164 · 2026-12-25 · v5.63.0 · programa MN: 115/149 e 14/28 requisitos (diagnóstico e inspetor)
 
 Feitas e marcadas com evidência: L06, N06. L07 continua aberta (sem mudança desde a v5.62).

@@ -1,7 +1,7 @@
 /** Motor narrativo — exportações do programa MN (separadas do index.js para manter cada arquivo abaixo de 60 KB). */
 export { MODALIDADES as MODALIDADES_FATO, NIVEIS_PLANO, DOMINIOS, validarDominio, eventoDoNucleo, cenasDoCapitulo, capituloDoMotor } from './contratos-mn.js'; // MN-A05
 export { REGRA_CONTAGEM, corpoDoCapitulo, contarPalavrasCorpo } from './contagem.js'; // MN-H11
-export { ETAPAS_LOTE, ETAPAS_LOTE_GERADO, gravarLoteDuravel, gerarLoteDuravel, lerManifesto, arquivosOrfaos, selarVolume, conferirVolumes } from './lote-duravel.js'; // MN-M03, MN-B04
+export { ETAPAS_LOTE, ETAPAS_LOTE_GERADO, gravarLoteDuravel, gerarLoteDuravel, lerManifesto, arquivosOrfaos, selarVolume, conferirVolumes, executarLotesComMargem } from './lote-duravel.js'; // MN-M03, MN-B04
 export { AUTORIDADE_CAMPOS, conferirPosse, conferirAutoridade, EFEITOS_MATERIAIS, origemDe, conferirConservacao } from './autoridade.js'; // MN-D01, MN-D03, MN-D05
 export { CATEGORIAS_EPISTEMICAS, OPERADOR_DA_CATEGORIA, estatutoEpistemico } from './epistemico.js'; // MN-D02
 export { TIPOS_ABSTRATOS, MODOS_RELATO, criarValidadorTemporal, validarLinhaDoTempo } from './temporal.js'; // MN-D04
@@ -69,3 +69,5 @@ export { FORMATO_PACOTE_OBRA, exportarPacoteDeObra, importarPacoteDeObra } from 
 export { medirInteresse, PESOS_INTERESSE } from './interesse-janelas.js'; // MN-Q05
 export { diagnosticarObra } from './diagnostico-obra.js'; // MN-L06
 export { inspecionar, inspecaoEmLinhas } from './inspetor-obra.js'; // MN-N06
+export { prepararMudanca } from './previa-impacto.js'; // MN-N07
+export { TAMANHOS_PROJECAO, ajustarCusto, projetarCusto } from './projecao-custo.js'; // MN-L08
