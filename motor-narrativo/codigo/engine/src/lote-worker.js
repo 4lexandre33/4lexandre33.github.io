@@ -5,9 +5,10 @@
  * manifesto (MN-B04), o que estava pela metade não conta, e a próxima execução — neste ou em outro processo — recomeça
  * do último lote confirmado, sem pular nem repetir capítulo. Só Node; no navegador o equivalente é o Worker do site.
  */
+const nodeMod = (m) => import('node:' + m); /* nome em variável: o pacote do navegador não tenta resolver */
 const ALVO = new URL('./lote-worker-alvo.js', import.meta.url);
 export async function iniciarLoteEmWorker({ dir, opcoes, obra = 'o', tamanho = 2, aoEtapa = null }) {
-  const { Worker } = await import('node:worker_threads');
+  const { Worker } = await nodeMod('worker_threads');
   /* com aoEtapa, o Worker espera em cada etapa (Atomics.wait) até o principal decidir: cancelar ali é determinístico, não uma corrida */
   const sinal = aoEtapa ? new Int32Array(new SharedArrayBuffer(4)) : null; const libera = () => { if (sinal) { Atomics.store(sinal, 0, 1); Atomics.notify(sinal, 0); } };
   const w = new Worker(ALVO, { workerData: { dir, opcoes, obra, tamanho, sinal } }); const lotes = []; let pausar = false; let cancelando = false;
