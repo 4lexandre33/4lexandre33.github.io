@@ -94,6 +94,8 @@ export function criarCacheLRU(base, max = 64) {
     async del(c, k) { await base.del(c, k); m.delete(chave(c, k)); },
     async lote(ops) { await base.lote(ops); for (const o of ops) o.tipo === 'del' ? m.delete(chave(o.colecao, o.chave)) : guardar(chave(o.colecao, String(o.chave)), structuredClone(o.valor)); },
     async estatisticas() { return { ...(await base.estatisticas()), cache: { tamanho: m.size, max, acertos, falhas } }; },
+    /** MN-L04 · muda a capacidade (orçamento de memória): encolher descarta os menos usados, que continuam no armazenamento de base */
+    redimensionar(n) { max = Math.max(0, n | 0); while (m.size > max) m.delete(m.keys().next().value); return { max, tamanho: m.size }; },
   };
 }
 

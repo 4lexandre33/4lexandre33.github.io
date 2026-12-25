@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-24T23:28:50.115Z",
+ "gerado": "2026-12-25T00:24:15.194Z",
  "totais": {
-  "modulos": 221,
-  "linhas": 31189,
-  "kb": 2922,
+  "modulos": 227,
+  "linhas": 31377,
+  "kb": 2940,
   "obraKB": 7.5,
   "naGeracao": 102,
   "foraDaGeracao": [
@@ -14,6 +14,7 @@
    "arvore.js",
    "autoridade.js",
    "avaliacao-humana.js",
+   "backup-obra.js",
    "benchmark-agencia.js",
    "benchmark-literario.js",
    "biblioteca.js",
@@ -82,6 +83,8 @@
    "lexico-grande.js",
    "lexico.js",
    "lote-duravel.js",
+   "lote-worker-alvo.js",
+   "lote-worker.js",
    "lotes.js",
    "memoria-contratos.js",
    "memoria-leitor.js",
@@ -89,9 +92,11 @@
    "mente-motivacional.js",
    "modelos-json.js",
    "ngramas-kn.js",
+   "obrigacoes-futuras.js",
    "observabilidade.js",
    "operadores-criativos.js",
    "oracao.js",
+   "orcamento-memoria.js",
    "ordem-relato.js",
    "pacote-v2.js",
    "pcfg.js",
@@ -104,6 +109,7 @@
    "planejador.js",
    "plano-hierarquico.js",
    "preprocessar.js",
+   "previsao-transmigrado.js",
    "proposicoes.js",
    "re.js",
    "recuperacao-cena.js",
@@ -130,9 +136,9 @@
  },
  "modulos": {
   "ablacao.js": {
-   "linhas": 36,
-   "kb": 3,
-   "exportacoes": 3,
+   "linhas": 70,
+   "kb": 5.6,
+   "exportacoes": 6,
    "imports": [],
    "importadoPor": [
     "index.js"
@@ -401,12 +407,13 @@
    "exposto": true
   },
   "armazenamento.js": {
-   "linhas": 238,
-   "kb": 30.5,
+   "linhas": 240,
+   "kb": 30.8,
    "exportacoes": 7,
    "imports": [],
    "importadoPor": [
-    "index.js"
+    "index.js",
+    "lote-worker-alvo.js"
    ],
    "responsabilidade": "Motor narrativo — v4.2 · Armazenamento hierárquico (P02-A/P02-B, seção 24).",
    "mencoesTeste": 0,
@@ -491,6 +498,19 @@
     "index.js"
    ],
    "responsabilidade": "v4.64 · BUG-034 (seções 101 e 105): validação humana da calibração dos avaliadores.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "backup-obra.js": {
+   "linhas": 31,
+   "kb": 3.3,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-B08: backup completo de uma obra num só documento JSON e restauração em processo limpo.",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -1024,7 +1044,8 @@
    "exportacoes": 1,
    "imports": [],
    "importadoPor": [
-    "index.js"
+    "index.js",
+    "previsao-transmigrado.js"
    ],
    "responsabilidade": "Motor narrativo — MN-C06: marcos canônicos como contratos de evento e resultado. Um marco só é confirmado por um",
    "mencoesTeste": 0,
@@ -1037,7 +1058,8 @@
    "exportacoes": 7,
    "imports": [],
    "importadoPor": [
-    "index.js"
+    "index.js",
+    "lote-worker-alvo.js"
    ],
    "responsabilidade": "Motor narrativo — MN-A05: contratos de domínio (Evento, Estado, Cena, Plano, Fato, Capítulo, Salvo) com validação de",
    "mencoesTeste": 0,
@@ -1954,8 +1976,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 900,
-   "kb": 57.4,
+   "linhas": 905,
+   "kb": 57.9,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -2165,7 +2187,12 @@
     "ordem-relato.js",
     "contratos-canonicos.js",
     "alma-corpo.js",
-    "informacao-leitor.js"
+    "informacao-leitor.js",
+    "previsao-transmigrado.js",
+    "obrigacoes-futuras.js",
+    "backup-obra.js",
+    "orcamento-memoria.js",
+    "lote-worker.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -2375,9 +2402,39 @@
    "exportacoes": 2,
    "imports": [],
    "importadoPor": [
-    "index.js"
+    "index.js",
+    "lote-worker-alvo.js"
    ],
    "responsabilidade": "Motor narrativo — MN-M03: lote durável. Arquivos externos são gravados com nome versionado (nunca por cima da versão",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "lote-worker-alvo.js": {
+   "linhas": 11,
+   "kb": 1.1,
+   "exportacoes": 0,
+   "imports": [
+    "armazenamento.js",
+    "lote-duravel.js",
+    "obra.js",
+    "contratos-mn.js"
+   ],
+   "importadoPor": [],
+   "responsabilidade": "MN-L05 · lado de dentro do Worker: um lote durável por vez; o principal manda seguir ou parar.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": false
+  },
+  "lote-worker.js": {
+   "linhas": 19,
+   "kb": 1.5,
+   "exportacoes": 0,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-L05: geração em lotes duráveis dentro de um Worker (node:worker_threads), com pausa e",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -3101,11 +3158,25 @@
     "index.js",
     "index.js",
     "index.js",
+    "lote-worker-alvo.js",
     "lotes.js"
    ],
    "responsabilidade": "",
    "mencoesTeste": 2,
    "naGeracao": true,
+   "exposto": true
+  },
+  "obrigacoes-futuras.js": {
+   "linhas": 35,
+   "kb": 4.1,
+   "exportacoes": 0,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-N05: obrigações futuras com disparador por condição, guardadas no diário durável.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "observabilidade.js": {
@@ -3167,6 +3238,19 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — MN-H03: realização de uma oração em PT-BR num lugar só — valência (argumentos do verbo), regência",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "orcamento-memoria.js": {
+   "linhas": 28,
+   "kb": 2.2,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-L04: orçamento de memória sobre caches, filas, busca e simulação.",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -3508,6 +3592,21 @@
    ],
    "responsabilidade": "T6 · Pré-processamento: palavras, tempos verbais e personagens.",
    "mencoesTeste": 4,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "previsao-transmigrado.js": {
+   "linhas": 23,
+   "kb": 2.2,
+   "exportacoes": 1,
+   "imports": [
+    "contratos-canonicos.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-E07: a lembrança da vida anterior (o que o transmigrado leu ou viu da obra) é separada da",
+   "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
   },

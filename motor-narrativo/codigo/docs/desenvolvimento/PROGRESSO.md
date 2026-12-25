@@ -2,6 +2,18 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 155 · 2026-12-24 · v5.54.0 · programa MN: 66/149 e 7/28 requisitos (fechando requisitos)
+
+Feitas e marcadas com evidência: E07, A04, N05, J01, B08, L04. Requisitos fechados nesta versão: REQ-MN-A, REQ-MN-E, REQ-MN-CR-02, REQ-MN-CR-07 (CR-01, CR-04 e CR-05 já estavam).
+- Transmigrado: lembrança da obra separada da previsão sobre o ramo; previsão erra depois da divergência e a confiança cai com motivo.
+- Instrumentação por subsistema no gerador real; cada desligamento explicado por diferença de estado, não de texto.
+- Obrigações futuras duráveis com disparador por condição, exigíveis no capítulo 100000 após reabrir o banco, pagamento único.
+- Gabarito independente (sem importar o motor) para nome, ordem, segredo, custo, posse, morte e negação.
+- Backup completo com restauração em processo limpo, textos e sorteios iguais aos da original.
+- Orçamento de memória: reduz o opcional, pausa no limite, nunca toca o obrigatório.
+- MN-L05 (Worker com pausa e cancelamento) está implementado e testado, mas não foi marcado: depende de MN-B10, ainda aberta. Por isso REQ-MN-CR-03 continua aberto.
+- Texto das obras de controle inalterado (7e9a7f316c27, 6e65cb8ef11e; projeção 1602acf4257e8226).
+
 ## Incremento 154 · 2026-12-24 · v5.53.0 · programa MN: 60/149 e 3/28 requisitos (linguagem, gênero e cânone por contrato)
 
 Feitas e marcadas com evidência: P01, G01, H02, H03, H04, H05, H07, C04, C06, G04.

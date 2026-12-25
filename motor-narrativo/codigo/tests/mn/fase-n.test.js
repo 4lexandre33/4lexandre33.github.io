@@ -69,3 +69,34 @@ describe('MN-N03', () => {
     expect((await D.consultaCausal('o', 'alt', { evento: 'e120', direcao: 'descendentes' })).total).toBe(0); expect((await D.consultaCausal('o', 'principal', { evento: 'e120', direcao: 'descendentes' })).total).toBe(1); await A.fechar();
   });
 });
+
+describe('MN-N05', () => {
+  it('MN-N05 Promessa do capítulo 3 continua exigível no 100000 e seu pagamento não dispara duas vezes', async () => {
+    const arq = join(mkdtempSync(join(tmpdir(), 'mn-n05-')), 'o.sqlite'); let A = await M.armazenamentoSqlite(arq); let D = A.diario; await D.criarObra('o');
+    const e = (id, tipo, cap, quem) => ({ id, tipo, instante: { cap }, participantes: quem.map((q) => ({ id: q })), efeitos: [], causas: [] });
+    // capítulo 3: Caetano promete a Lara devolver o barco quando ela voltar ao porto (disparador por condição)
+    await M.abrirObrigacao(D, 'o', 'principal', { id: 'prom-barco', devedor: 'caetano', credor: 'lara', objeto: 'o barco', cap: 3, disparador: { tipoEvento: 'chegar_ao_porto', participantes: ['lara'] }, prioridade: 2 });
+    await M.abrirObrigacao(D, 'o', 'principal', { id: 'prom-moeda', devedor: 'caetano', credor: 'nadia', objeto: 'três moedas', cap: 4, janela: { de: 4, ate: 50 }, adiamentosMax: 1 });
+    // muito depois: milhares de capítulos de outras coisas (amostra esparsa), e o banco é fechado e reaberto
+    const lote = []; for (let c = 5; c <= 100000; c += 997) lote.push(e(`ev-${c}`, 'viver', c, ['caetano'])); await D.anexar('o', 'principal', lote); await A.fechar();
+    A = await M.armazenamentoSqlite(arq); D = A.diario;
+    let s = await M.situacaoDasObrigacoes(D, 'o', 'principal', { cap: 100000, devedor: 'caetano' }); const barco = () => s.find((x) => x.id === 'prom-barco');
+    expect(barco()).toMatchObject({ situacao: 'aguardando', aberta: 3, credor: 'lara' }); expect(s.find((x) => x.id === 'prom-moeda').situacao).toBe('vencida'); // a outra tinha janela até o 50
+    expect(await M.pagarObrigacao(D, 'o', 'principal', 'prom-barco', { cap: 100000 })).toEqual({ estado: 'nao_exigivel', situacao: 'aguardando' });
+    // capítulo 100000: Lara chega ao porto → a promessa do capítulo 3 fica exigível
+    await D.anexar('o', 'principal', [e('ev-chegada', 'chegar_ao_porto', 100000, ['lara'])]); s = await M.situacaoDasObrigacoes(D, 'o', 'principal', { cap: 100000, devedor: 'caetano' });
+    expect(barco()).toMatchObject({ situacao: 'exigivel', disparador: { evento: 'ev-chegada' } });
+    // paga uma vez; a segunda não grava nada nem dispara de novo
+    expect(await M.pagarObrigacao(D, 'o', 'principal', 'prom-barco', { cap: 100000, evidencia: 'devolveu as chaves' })).toEqual({ estado: 'paga', evento: 'cumprir:prom-barco' });
+    const antes = (await D.eventos('o', 'principal')).length; expect(await M.pagarObrigacao(D, 'o', 'principal', 'prom-barco', { cap: 100001 })).toEqual({ estado: 'ja_paga', por: 'cumprir:prom-barco' });
+    expect((await D.eventos('o', 'principal')).length).toBe(antes); s = await M.situacaoDasObrigacoes(D, 'o', 'principal', { cap: 100001, devedor: 'caetano' }); expect(barco().situacao).toBe('paga');
+    // obrigações abertas da recuperação de cena (MN-E03) já não trazem a paga
+    expect((await M.obrigacoesAbertas(D, 'o', 'principal', ['caetano'])).map((x) => x.id)).toEqual(['prom-moeda']);
+    // adiamento respeita a política
+    const A2 = await M.armazenamentoSqlite(join(mkdtempSync(join(tmpdir(), 'mn-n05b-')), 'o.sqlite')); await A2.diario.criarObra('o');
+    await M.abrirObrigacao(A2.diario, 'o', 'principal', { id: 'p', devedor: 'c', credor: 'n', objeto: 'x', cap: 1, janela: { de: 1, ate: 10 }, adiamentosMax: 1 });
+    expect((await M.adiarObrigacao(A2.diario, 'o', 'principal', 'p', { cap: 9, motivo: 'tempestade' })).estado).toBe('adiado'); expect((await M.adiarObrigacao(A2.diario, 'o', 'principal', 'p', { cap: 15, motivo: 'de novo' })).estado).toBe('recusado');
+    expect((await M.situacaoDasObrigacoes(A2.diario, 'o', 'principal', { cap: 15 }))[0].situacao).toBe('exigivel'); expect((await M.situacaoDasObrigacoes(A2.diario, 'o', 'principal', { cap: 21 }))[0].situacao).toBe('vencida');
+    await A.fechar(); await A2.fechar();
+  });
+});

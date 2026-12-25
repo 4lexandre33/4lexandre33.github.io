@@ -151,3 +151,28 @@ describe('MN-E06', () => {
     expect(d3.acao).toBe('denunciar Caio'); expect(d3.justificativa.pesaram[0]).toMatchObject({ metodo: 'ouviu de alguém', fonte: semT.N.pers('C') });
   });
 });
+
+describe('MN-E07', () => {
+  it('MN-E07 Transmigrado pode errar previsão após divergência e atualizar confiança', () => {
+    const N = M.criarNucleo({ personagens: { J: { nome: 'João' }, R: { nome: 'Rui' }, A: { nome: 'Ana' } } });
+    N.registrarAcao('resgatar', { pre: [{ tipo: 'vivo', sujeito: '$paciente' }], efe: [{ tipo: 'estado', sujeito: '$paciente', objeto: 'salvo', valor: true }] });
+    N.registrarAcao('casar', { pre: [{ tipo: 'vivo', sujeito: '$agente' }, { tipo: 'vivo', sujeito: '$paciente' }], efe: [] });
+    const marcos = [{ id: 'resgate', tipo: 'resgatar', participantes: ['A', 'R'], resultadoEsperado: { sujeito: 'R', atributo: 'salvo', valor: true }, janela: { cap: 2, ate: 3 } },
+      { id: 'casamento', tipo: 'casar', participantes: ['R', 'A'], janela: { cap: 20, ate: 25 }, dependencias: ['resgate'] }, { id: 'torneio', tipo: 'lutar', participantes: ['J'], janela: { cap: 30, ate: 30 } }];
+    const lemb = [{ obra: 'Mares', cap: 2, texto: 'Ana resgata Rui' }, { obra: 'Mares', cap: 22, texto: 'Rui e Ana casam' }];
+    const K = M.criarConhecimentoDaObra(N, 'J', { lembrancas: lemb, marcos });
+    expect(K.previsao('resgate')).toMatchObject({ confianca: 0.9, estado: 'ativa' }); expect(N.crencaDe('J', 'previsao:resgate')).toMatchObject({ tipo: 'previsao' }); expect(N.sabe('J', 'previsao:resgate')).toBe(false); // previsão é crença, não saber
+    // divergência: Rui morre no capítulo 2 neste ramo; a previsão do resgate falha e a do casamento cai mais que a do torneio
+    N.definirInstante({ cap: 2, cena: 0 }); N.emitir('morrer', { paciente: 'R' }); const m = K.conferir();
+    expect(K.previsao('resgate')).toMatchObject({ estado: 'refutada', confianca: 0 }); expect(K.previsao('casamento').confianca).toBe(0.5); expect(K.previsao('torneio').confianca).toBe(0.75);
+    expect(m.find((x) => x.marco === 'casamento').motivo).toMatch(/depende de resgate/); expect(m.find((x) => x.marco === 'torneio').motivo).toMatch(/divergiu em resgate/);
+    // a lembrança da vida anterior não muda: ele ainda lembra que na obra Ana resgatava Rui
+    expect(K.lembranca()).toEqual(lemb); expect(Object.isFrozen(K.lembranca()[0])).toBe(true);
+    // conferir de novo não revisa duas vezes
+    expect(K.conferir()).toEqual([]);
+    // sem divergência, previsão confirmada reforça
+    const N2 = M.criarNucleo({ personagens: { J: { nome: 'João' }, R: { nome: 'Rui' }, A: { nome: 'Ana' } } }); N2.registrarAcao('resgatar', { pre: [], efe: [{ tipo: 'estado', sujeito: '$paciente', objeto: 'salvo', valor: true }] });
+    const K2 = M.criarConhecimentoDaObra(N2, 'J', { lembrancas: lemb, marcos: marcos.slice(0, 1) }); N2.definirInstante({ cap: 2, cena: 0 }); N2.emitir('resgatar', { agente: 'A', paciente: 'R' });
+    expect(K2.conferir()[0]).toMatchObject({ marco: 'resgate', para: 'cumprida' });
+  });
+});

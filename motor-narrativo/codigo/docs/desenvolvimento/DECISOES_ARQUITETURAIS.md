@@ -253,3 +253,7 @@
 250. **Ordem de leitura não mexe no relógio do mundo** (MN-H07): flashback é posição no relato, com mais-que-perfeito e conectivo; conferirRelato prova o invariante.
 251. **O leitor é um conhecedor à parte** (MN-G04): revelar ao leitor nunca ensina personagem; vazamento é erro verificável.
 252. **Transmigração move, não copia** (MN-C04): corpo, alma e identidade social são registros separados com conferência de conservação.
+253. **Gabarito não importa o motor** (MN-J01): o verificador independente lê só o registro exportado, para que um erro do motor não se esconda atrás do mesmo erro no verificador.
+254. **Obrigação é consulta exata ao diário** (MN-N05): promessa, cumprimento e adiamento são eventos; pagar tem ID derivado da promessa, então não dispara duas vezes.
+255. **Memória apertada degrada o opcional e pausa** (MN-L04): o obrigatório nunca é reduzido; a recuperação é um nível por verificação.
+256. **Backup restaura só em armazenamento vazio** (MN-B08): conferido por impressões antes de gravar; nunca por cima de obra existente.

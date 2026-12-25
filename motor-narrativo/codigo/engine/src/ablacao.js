@@ -33,3 +33,37 @@ export function ablar({ escreverObra, opcoes, subsistemas = SUBSISTEMAS }) {
     return { flag: s.flag, nome: s.nome, medida: s.medida, com, sem, espera: s.espera, ok, textoMudou: o.capitulos.map((c) => c.texto).join('\n') !== textoBase };
   });
 }
+
+/**
+ * MN-A04 · instrumentação por subsistema, lida da obra gerada: chamadas, decisões, recusas e efeitos.
+ *  - núcleo: eventos confirmados (chamadas), efeitos por tipo, violações (recusas);
+ *  - agentes fora de cena: ações e vidas fora de cena; metas: eventos de objetivo;
+ *  - revisão e críticos: edições (decisões); escrita: frases recusadas por motivo;
+ *  - relógio: dias; rede: perguntas exportadas.
+ * E `diferencasDeEstado` compara duas obras pelo ESTADO (eventos por tipo, relações, entidades, rede, recusas), não pelo
+ * texto, para explicar o que desligar um subsistema mudou.
+ */
+export function instrumentar(o) {
+  const t = o.nucleo?.porTipo || {}; const rej = o.observabilidade?.rejeicoesPorMotivo || {};
+  return {
+    nucleo: { chamadas: o.nucleo?.eventos ?? 0, efeitos: { ...t }, recusas: o.nucleo?.violacoes ?? 0 },
+    agentes: { chamadas: (t.agir_fora_de_cena || 0) + (t.viver_fora_de_cena || 0), decisoes: t.decisao_coletiva || 0 },
+    metas: { chamadas: t.objetivo || 0, tamanho: JSON.stringify(o.metas || {}).length },
+    revisao: { decisoes: soma(o.critica?.revisao?.edicoes) },
+    escrita: { recusas: soma(rej), recusasPorMotivo: { ...rej } },
+    relogio: { dias: o.continuidade?.relogio?.dia ?? 0 },
+    rede: { tamanho: JSON.stringify(o.rede || {}).length },
+    estado: { relacoes: o.nucleo?.relacoes ?? 0, entidades: { ...(o.nucleo?.porClasse || {}) } },
+  };
+}
+export function diferencasDeEstado(a, b) {
+  const A = instrumentar(a); const B = instrumentar(b); const out = [];
+  const andar = (x, y, cam) => { for (const k of new Set([...Object.keys(x || {}), ...Object.keys(y || {})])) { const u = x?.[k], v = y?.[k]; if (u && typeof u === 'object' || v && typeof v === 'object') andar(u || {}, v || {}, cam ? `${cam}.${k}` : k); else if ((u ?? 0) !== (v ?? 0)) out.push({ campo: cam ? `${cam}.${k}` : k, com: u ?? 0, sem: v ?? 0 }); } };
+  andar(A, B, ''); return out;
+}
+/** ablação com explicação por estado: para cada subsistema desligado, as diferenças de estado em relação à base */
+export function ablarExplicando({ escreverObra, opcoes, subsistemas = SUBSISTEMAS }) {
+  const base = escreverObra(opcoes);
+  return { instrumentacaoBase: instrumentar(base), pares: subsistemas.map((s) => { const o = escreverObra({ ...opcoes, experimento: { ...(opcoes.experimento || {}), [s.flag]: true } }); const d = diferencasDeEstado(base, o);
+    return { flag: s.flag, nome: s.nome, diferencasDeEstado: d, explicacao: d.length ? d.slice(0, 6).map((x) => `${x.campo}: ${x.com} → ${x.sem}`).join('; ') : 'nenhuma diferença de estado', textoMudou: o.capitulos.map((c) => c.texto).join('\n') !== base.capitulos.map((c) => c.texto).join('\n') }; }) };
+}

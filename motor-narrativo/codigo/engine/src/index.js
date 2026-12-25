@@ -861,7 +861,7 @@ export { verificarConcordancia, verificarRegencia, verificarCrase, verificarColo
 export { centrosDe, coesaoDoParagrafo, reordenarParagrafo, avaliarCenaDramatica, criarEditorDramatico } from './revisao-discursiva.js'; // P11-D-01, P11-D-02
 export { revisarEConfirmar } from './confirmacao.js'; // P11-E-01, P11-E-02
 export { assinaturaDeNivel, JANELAS_NIVEL, repeticaoPorNivel, itensDaObra } from './diversidade-niveis.js'; // P09-G-01
-export { SUBSISTEMAS, SUBSISTEMAS_JANELA, ablar } from './ablacao.js'; // P17-A-01
+export { SUBSISTEMAS, SUBSISTEMAS_JANELA, ablar, instrumentar, diferencasDeEstado, ablarExplicando } from './ablacao.js'; // P17-A-01
 export { ESQUEMAS, TIPOS_FORMAIS, validarTipo } from './tipos.js'; // P15-A-02
 export { MODALIDADES as MODALIDADES_FATO, NIVEIS_PLANO, DOMINIOS, validarDominio, eventoDoNucleo, cenasDoCapitulo, capituloDoMotor } from './contratos-mn.js'; // MN-A05
 export { REGRA_CONTAGEM, corpoDoCapitulo, contarPalavrasCorpo } from './contagem.js'; // MN-H11
@@ -897,3 +897,8 @@ export { planejarRelato, conferirRelato } from './ordem-relato.js'; // MN-H07
 export { avaliarContratos } from './contratos-canonicos.js'; // MN-C06
 export { criarRegistroDeAlmas } from './alma-corpo.js'; // MN-C04
 export { criarInformacaoDoLeitor } from './informacao-leitor.js'; // MN-G04
+export { criarConhecimentoDaObra } from './previsao-transmigrado.js'; // MN-E07
+export { abrirObrigacao, situacaoDasObrigacoes, pagarObrigacao, adiarObrigacao } from './obrigacoes-futuras.js'; // MN-N05
+export { COLECOES_BACKUP, exportarBackup, restaurarBackup } from './backup-obra.js'; // MN-B08
+export { criarOrcamentoMemoria } from './orcamento-memoria.js'; // MN-L04
+export { iniciarLoteEmWorker } from './lote-worker.js'; // MN-L05

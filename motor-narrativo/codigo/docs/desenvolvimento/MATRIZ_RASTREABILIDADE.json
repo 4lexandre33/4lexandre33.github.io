@@ -5033,7 +5033,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
    "concluida",
    "concluida",
    "concluida"
@@ -5052,6 +5052,11 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-a.test.js › MN-A03 Para cada requisito separar unidade, integração, efeito medido e pendência",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-a-a04.test.js › MN-A04 Desligar cada subsistema em pares de mesma semente e explicar diferenças de estado, não só texto",
     "data": "2026-12-24"
    },
    {
@@ -5094,7 +5099,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente"
   ],
@@ -5132,6 +5137,11 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-b.test.js › MN-B07 Consulta ao capítulo 1 após reinício encontra mesma origem que busca integral",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-b.test.js › MN-B08 Apagar cache, importar e comparar textos, estado, promessas e sequência de sorteio",
     "data": "2026-12-24"
    }
   ]
@@ -5276,7 +5286,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -5307,6 +5317,11 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-e.test.js › MN-E06 Trocar somente testemunha altera decisão posterior com justificativa rastreável",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-e.test.js › MN-E07 Transmigrado pode errar previsão após divergência e atualizar confiança",
     "data": "2026-12-24"
    }
   ]
@@ -5503,7 +5518,7 @@
    "MN-J09"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5513,7 +5528,13 @@
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-j.test.js › MN-J01 Trocar nome, ordem, segredo, custo, posse, morte e negação dispara erro correspondente",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-K",
@@ -5549,7 +5570,7 @@
    "concluida",
    "pendente",
    "concluida",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5564,6 +5585,11 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-l.test.js › MN-L03 Relatório separa máquina real de referência, custo de estado, prosa, revisão e I/O",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-l-l04.test.js › MN-L04 RAM sob pressão reduz trabalho opcional ou pausa, nunca perde fatos obrigatórios",
     "data": "2026-12-24"
    }
   ]
@@ -5639,7 +5665,7 @@
    "concluida",
    "concluida",
    "pendente",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente"
@@ -5658,6 +5684,11 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-n.test.js › MN-N03 Consultar por evento ou pessoa com paginação e proteção contra ciclo, retornar caminhos até a fonte",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-n.test.js › MN-N05 Promessa do capítulo 3 continua exigível no 100000 e seu pagamento não dispara duas vezes",
     "data": "2026-12-24"
    }
   ]
@@ -5849,7 +5880,7 @@
   "estados": [
    "concluida",
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -5860,6 +5891,11 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-d.test.js › MN-D06 Consequência vence uma vez mesmo depois de salvar ou repetir o lote",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-n.test.js › MN-N05 Promessa do capítulo 3 continua exigível no 100000 e seu pagamento não dispara duas vezes",
     "data": "2026-12-24"
    }
   ]
@@ -5872,10 +5908,16 @@
    "MN-L05"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-b.test.js › MN-B08 Apagar cache, importar e comparar textos, estado, promessas e sequência de sorteio",
+    "data": "2026-12-24"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-CR-04",
@@ -5954,10 +5996,15 @@
    "MN-D07"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "concluida"
   ],
   "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-j.test.js › MN-J01 Trocar nome, ordem, segredo, custo, posse, morte e negação dispara erro correspondente",
+    "data": "2026-12-24"
+   },
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-d.test.js › MN-D07 Rejeição ou exceção restaura estado e RNG, revisão que muda ação recalcula efeitos",
@@ -5975,13 +6022,18 @@
   ],
   "estados": [
    "concluida",
-   "pendente",
+   "concluida",
    "pendente"
   ],
   "evidencias": [
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-c.test.js › MN-C06 Outra luta não confirma resgate e evento futuro ainda é pendente",
+    "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-j.test.js › MN-J01 Trocar nome, ordem, segredo, custo, posse, morte e negação dispara erro correspondente",
     "data": "2026-12-24"
    }
   ]

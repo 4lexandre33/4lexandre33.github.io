@@ -129,3 +129,27 @@ describe('MN-B07', () => {
     expect(integral.filter((x) => x).length).toBeGreaterThan(8); expect(integral.slice(0, ents.length).filter(Boolean).length).toBeGreaterThan(3); // perguntas com resposta de verdade
   }, 240000);
 });
+
+describe('MN-B08', () => {
+  it('MN-B08 Apagar cache, importar e comparar textos, estado, promessas e sequência de sorteio', async () => {
+    const { mkdtempSync, writeFileSync, rmSync, readFileSync } = await import('node:fs'); const { tmpdir } = await import('node:os'); const { join } = await import('node:path'); const { execFileSync } = await import('node:child_process'); const { gerarObra } = await import('../../engine/src/obra.js');
+    const op = { semente: 'mn-b08', capitulos: 6, palavras: 600 }; const lote = (A, dir) => M.gerarLoteDuravel(op, { A, dir, obra: 'o', tamanho: 2, gerarObra, eventoDoNucleo: M.eventoDoNucleo });
+    // obra original: 4 de 6 capítulos e uma promessa aberta
+    const d1 = mkdtempSync(join(tmpdir(), 'mn-b08a-')); const A = await M.armazenamentoSqlite(join(d1, 'obra.sqlite')); await lote(A, d1); await lote(A, d1);
+    await M.abrirObrigacao(A.diario, 'o', 'principal', { id: 'prom-1', devedor: 'x', credor: 'y', objeto: 'z', cap: 4 });
+    const b = await M.exportarBackup(A, d1, { obra: 'o' }); const arq = join(tmpdir(), `mn-b08-${process.pid}.json`); writeFileSync(arq, JSON.stringify(b));
+    expect(b.registros.map((r) => r.colecao)).toEqual(expect.arrayContaining(['capitulos', 'checkpoints', 'manifestos'])); expect(b.eventos.length).toBeGreaterThan(50);
+    // a original continua até o fim, sem backup no meio: é a referência
+    let x; do { x = await lote(A, d1); } while (!x.fim); const ref = []; for (const k of await A.listar('capitulos', { prefixo: 'o@principal' })) ref.push(M.hashTexto((await A.get('capitulos', k)).texto)); const evRef = (await A.diario.eventos('o', 'principal')).length; await A.fechar();
+    rmSync(d1, { recursive: true, force: true }); // apaga a pasta original inteira (banco, arquivos, cache)
+    // processo limpo: restaura numa pasta nova e continua
+    const d2 = mkdtempSync(join(tmpdir(), 'mn-b08b-')); const r = JSON.parse(execFileSync(process.execPath, ['--no-warnings', 'tools/mn/backup-filho.mjs', arq, d2, '6'], { encoding: 'utf8' }));
+    expect(r.restaurado).toMatchObject({ obra: 'o', eventos: b.eventos.length }); expect(r.promessas).toEqual([['prom-1', 'exigivel']]);
+    // textos (os 4 restaurados e os 2 gerados depois) e eventos iguais aos da original: a sequência de sorteio continuou do mesmo ponto
+    expect(r.hashes).toEqual(ref); expect(r.eventos).toBe(evRef);
+    // backup adulterado é recusado; restaurar por cima de obra existente também
+    const ruim = JSON.parse(readFileSync(arq, 'utf8')); ruim.registros[0].valor.texto += ' (mexido)';
+    const A3 = await M.armazenamentoSqlite(join(mkdtempSync(join(tmpdir(), 'mn-b08c-')), 'obra.sqlite')); await expect(M.restaurarBackup(ruim, A3, join(tmpdir(), 'mn-b08c-x'))).rejects.toMatchObject({ codigo: 'BACKUP_INVALIDO' });
+    await M.restaurarBackup(b, A3, join(tmpdir(), `mn-b08c-${process.pid}`)); await expect(M.restaurarBackup(b, A3, join(tmpdir(), 'mn-b08c-y'))).rejects.toMatchObject({ codigo: 'EXISTE' }); await A3.fechar();
+  }, 300000);
+});

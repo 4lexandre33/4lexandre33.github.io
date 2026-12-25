@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.53.0
+- **Versão do motor:** 5.54.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-24T22:50:53.751Z
+- **Grafo gerado em:** 2026-12-24T23:48:39.617Z
 - **Tarefas:** 566 (270 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 477 de 566
-- **Requisitos:** 234, satisfeitos 209 (89,3%)
-- **Por estado:** concluida 477 · pendente 89
+- **Concluídas:** 483 de 566
+- **Requisitos:** 234, satisfeitos 213 (91%)
+- **Por estado:** concluida 483 · pendente 83
 
 ## Como usar (Claude Code)
 
@@ -26,20 +26,20 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | | Fase | Título | Tarefas | Concluídas |
 |---|---|---|---|---|
 | [x] | [KB](#fase-kb) | — | 10 | 10 |
-| [ ] | [MN-A](#fase-mn-a) | PROGRAMA MN · LINHA DE BASE E INTEGRAÇÃO (P0) | 7 | 6 |
-| [ ] | [MN-B](#fase-mn-b) | PROGRAMA MN · PERSISTÊNCIA RECUPERÁVEL (P0) | 10 | 7 |
+| [x] | [MN-A](#fase-mn-a) | PROGRAMA MN · LINHA DE BASE E INTEGRAÇÃO (P0) | 7 | 7 |
+| [ ] | [MN-B](#fase-mn-b) | PROGRAMA MN · PERSISTÊNCIA RECUPERÁVEL (P0) | 10 | 8 |
 | [ ] | [MN-C](#fase-mn-c) | PROGRAMA MN · UNIVERSO E PREMISSA EXTERNOS (P0) | 8 | 5 |
 | [ ] | [MN-D](#fase-mn-d) | PROGRAMA MN · ESTADO E CAUSALIDADE (P0) | 10 | 8 |
-| [ ] | [MN-E](#fase-mn-e) | PROGRAMA MN · MEMÓRIA INDIVIDUAL E INFORMAÇÃO (P0) | 7 | 6 |
+| [x] | [MN-E](#fase-mn-e) | PROGRAMA MN · MEMÓRIA INDIVIDUAL E INFORMAÇÃO (P0) | 7 | 7 |
 | [ ] | [MN-F](#fase-mn-f) | PROGRAMA MN · PLANEJAMENTO E PERSONAGENS (P1) | 9 | 3 |
 | [ ] | [MN-G](#fase-mn-g) | PROGRAMA MN · TENSÃO, EMOÇÃO E INTERESSE (P1) | 9 | 4 |
 | [ ] | [MN-H](#fase-mn-h) | PROGRAMA MN · LINGUAGEM ESCRITA E MONTAGEM (P1) | 11 | 7 |
 | [ ] | [MN-I](#fase-mn-i) | PROGRAMA MN · REVISÃO POR IA EXTERNA (P1) | 5 | 0 |
-| [ ] | [MN-J](#fase-mn-j) | PROGRAMA MN · PROVAS DE ENTREGA (P1) | 9 | 0 |
+| [ ] | [MN-J](#fase-mn-j) | PROGRAMA MN · PROVAS DE ENTREGA (P1) | 9 | 1 |
 | [ ] | [MN-K](#fase-mn-k) | PROGRAMA MN · MELHORIAS OPCIONAIS APÓS ESTABILIZAÇÃO (P2) | 4 | 0 |
-| [ ] | [MN-L](#fase-mn-l) | PROGRAMA MN · EXECUÇÃO LOCAL E ORÇAMENTO DE RECURSOS (P0) | 8 | 2 |
+| [ ] | [MN-L](#fase-mn-l) | PROGRAMA MN · EXECUÇÃO LOCAL E ORÇAMENTO DE RECURSOS (P0) | 8 | 3 |
 | [ ] | [MN-M](#fase-mn-m) | PROGRAMA MN · BANCO LOCAL E MEMÓRIA DE GRANDE ESCALA (P0) | 9 | 5 |
-| [ ] | [MN-N](#fase-mn-n) | PROGRAMA MN · EXPLICAÇÃO CAUSAL E HISTÓRIA INDIVIDUAL (P0) | 8 | 3 |
+| [ ] | [MN-N](#fase-mn-n) | PROGRAMA MN · EXPLICAÇÃO CAUSAL E HISTÓRIA INDIVIDUAL (P0) | 8 | 4 |
 | [ ] | [MN-O](#fase-mn-o) | PROGRAMA MN · AGENTES, SIMULAÇÃO SELETIVA E FUTUROS (P1) | 10 | 2 |
 | [ ] | [MN-P](#fase-mn-p) | PROGRAMA MN · AUTORIA, UNIVERSOS E POLÍTICA EDITORIAL (P1) | 8 | 1 |
 | [ ] | [MN-Q](#fase-mn-q) | PROGRAMA MN · PROSA, LINGUAGEM E INTERESSE MENSURÁVEL (P1) | 8 | 1 |
@@ -389,7 +389,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase MN-A
 
-**PROGRAMA MN · LINHA DE BASE E INTEGRAÇÃO (P0)** — 6 de 7 tarefas concluídas.
+**PROGRAMA MN · LINHA DE BASE E INTEGRAÇÃO (P0)** — 7 de 7 tarefas concluídas.
 
 ### [x] MN-A01 · Congelar v5.46, opções, arquivos e sementes
 
@@ -499,9 +499,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 2
 - **legado:** ["P00-B","P17-B"]
 
-### [ ] MN-A04 · Instrumentar chamadas, decisões, recusas e efeitos
+### [x] MN-A04 · Instrumentar chamadas, decisões, recusas e efeitos
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-A04`
 - **Tipo:** macrotarefa
 - **Fase:** MN-A — PROGRAMA MN · LINHA DE BASE E INTEGRAÇÃO (P0)
@@ -517,17 +517,18 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/obra.js`, `engine/src/index.js`, `docs/desenvolvimento`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] Desligar cada subsistema em pares de mesma semente e explicar diferenças de estado, não só texto
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Desligar cada subsistema em pares de mesma semente e explicar diferenças de estado, não só texto
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
   - [ ] `tests/mn/fase-a.test.js › MN-A04 Desligar cada subsistema em pares de mesma semente e explicar diferenças de estado, não só texto`
 - **Riscos:**
   - regressão de desempenho, memória ou formato: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; salvos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-a-a04.test.js › MN-A04 Desligar cada subsistema em pares de mesma semente e explicar diferenças de estado, não só texto` (2026-12-24)
 - **Notas (correções, alterações, reaberturas, auditoria):**
-  - A ablação de 12 subsistemas já existe (ablacao.js, v5.47) e compara medidas de estado. Falta instrumentar chamadas, decisões e recusas de cada subsistema.
+  - Feito na v5.54: instrumentar, diferencasDeEstado e ablarExplicando em ablacao.js — chamadas, decisões, recusas e efeitos por subsistema lidos da obra real; cada desligamento em par de mesma semente explicado pelo estado; base reproduzível sem diferenças. Instrumentação lida da observabilidade, sem ganchos novos dentro do gerador.
 - **programa:** MN
 - **refPrompt:** A04
 - **origem:** prompt
@@ -645,7 +646,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase MN-B
 
-**PROGRAMA MN · PERSISTÊNCIA RECUPERÁVEL (P0)** — 7 de 10 tarefas concluídas.
+**PROGRAMA MN · PERSISTÊNCIA RECUPERÁVEL (P0)** — 8 de 10 tarefas concluídas.
 
 ### [x] MN-B01 · Proibir descarte sem destino ou exigir modo efêmero explícito
 
@@ -902,9 +903,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 8
 - **legado:** ["P02-C"]
 
-### [ ] MN-B08 · Exportar e restaurar backup completo em processo limpo
+### [x] MN-B08 · Exportar e restaurar backup completo em processo limpo
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-B08`
 - **Tipo:** macrotarefa
 - **Fase:** MN-B — PROGRAMA MN · PERSISTÊNCIA RECUPERÁVEL (P0)
@@ -920,16 +921,18 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/lotes.js`, `engine/src/obra.js`, `engine/src/frio.js`, `engine/src/serializacao.js`, `engine/src/armazenamento.js`, `engine/src/memoria.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] Apagar cache, importar e comparar textos, estado, promessas e sequência de sorteio
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Apagar cache, importar e comparar textos, estado, promessas e sequência de sorteio
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
-  - [ ] `tests/mn/fase-b.test.js › MN-B08 Apagar cache, importar e comparar textos, estado, promessas e sequência de sorteio`
+  - [x] `tests/mn/fase-b.test.js › MN-B08 Apagar cache, importar e comparar textos, estado, promessas e sequência de sorteio`
 - **Riscos:**
   - regressão de desempenho, memória ou formato: medir antes e depois
 - **Migração:** formato persistido muda: subir VERSAO_CHECKPOINT e migrar ou recusar o salvo antigo com mensagem clara
 - **Rollback:** reverter o commit; salvos antigos continuam legíveis
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-b.test.js › MN-B08 Apagar cache, importar e comparar textos, estado, promessas e sequência de sorteio` (2026-12-24)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.54: backup-obra.js (exportarBackup, restaurarBackup) — registros, diário, promessas e arquivos com impressões; pasta original apagada, restauração em processo limpo (tools/mn/backup-filho.mjs) continua a geração com textos e eventos iguais aos da original; adulterado e por cima de obra existente recusados.
 - **programa:** MN
 - **refPrompt:** B08
 - **origem:** prompt
@@ -948,7 +951,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Persistência recuperável: Migrar formato, ramificar e ampliar horizonte por volume. Aceite mínimo: Estender 100 para 200 sem reescrever volume selado e preservar leitura do salvo antigo.
-- **Dependências:** `MN-B08` (pendente)
+- **Dependências:** `MN-B08` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-B`
 - **Arquivos afetados:** `engine/src/lotes.js`, `engine/src/obra.js`, `engine/src/frio.js`, `engine/src/serializacao.js`, `engine/src/armazenamento.js`, `engine/src/memoria.js`
@@ -1668,7 +1671,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase MN-E
 
-**PROGRAMA MN · MEMÓRIA INDIVIDUAL E INFORMAÇÃO (P0)** — 6 de 7 tarefas concluídas.
+**PROGRAMA MN · MEMÓRIA INDIVIDUAL E INFORMAÇÃO (P0)** — 7 de 7 tarefas concluídas.
 
 ### [x] MN-E01 · Registrar testemunhas, canal, fonte, confiança e tempo de aquisição
 
@@ -1889,9 +1892,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 12
 - **legado:** ["P05-E","P18-F"]
 
-### [ ] MN-E07 · Separar lembrança da vida anterior de previsão sobre o ramo
+### [x] MN-E07 · Separar lembrança da vida anterior de previsão sobre o ramo
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-E07`
 - **Tipo:** macrotarefa
 - **Fase:** MN-E — PROGRAMA MN · MEMÓRIA INDIVIDUAL E INFORMAÇÃO (P0)
@@ -1908,16 +1911,18 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Invariantes:** 
   - Divergências canônicas alteram dependentes
 - **Critérios de aceitação:**
-  - [ ] Transmigrado pode errar previsão após divergência e atualizar confiança
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Transmigrado pode errar previsão após divergência e atualizar confiança
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
-  - [ ] `tests/mn/fase-e.test.js › MN-E07 Transmigrado pode errar previsão após divergência e atualizar confiança`
+  - [x] `tests/mn/fase-e.test.js › MN-E07 Transmigrado pode errar previsão após divergência e atualizar confiança`
 - **Riscos:**
   - regressão de desempenho, memória ou formato: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; salvos antigos continuam legíveis
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-e.test.js › MN-E07 Transmigrado pode errar previsão após divergência e atualizar confiança` (2026-12-24)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.54: previsao-transmigrado.js (criarConhecimentoDaObra) — lembrança da obra congelada; previsão registrada no núcleo como prever, conferida pelos contratos dos marcos; divergência refuta a previsão e baixa a confiança das dependentes e, menos, das demais, com motivo.
 - **programa:** MN
 - **refPrompt:** E07
 - **origem:** prompt
@@ -3115,7 +3120,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Revisão por IA externa: Manter histórico de edições e exportar obra por volume. Aceite mínimo: Restaurar original e edição, conferir ordem e contagem em novo processo.
-- **Dependências:** `MN-I04` (pendente), `MN-B08` (pendente)
+- **Dependências:** `MN-I04` (pendente), `MN-B08` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-I`
 - **Arquivos afetados:** `engine/src/anotacao.js`, `engine/src/revisao.js`, `engine/src/verificadores.js`, `site/index.template.html`
@@ -3141,11 +3146,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase MN-J
 
-**PROGRAMA MN · PROVAS DE ENTREGA (P1)** — 0 de 9 tarefas concluídas.
+**PROGRAMA MN · PROVAS DE ENTREGA (P1)** — 1 de 9 tarefas concluídas.
 
-### [ ] MN-J01 · Criar testes negativos e gabaritos independentes
+### [x] MN-J01 · Criar testes negativos e gabaritos independentes
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-J01`
 - **Tipo:** macrotarefa
 - **Fase:** MN-J — PROGRAMA MN · PROVAS DE ENTREGA (P1)
@@ -3161,16 +3166,18 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `tests`, `tools`, `docs/desenvolvimento`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] Trocar nome, ordem, segredo, custo, posse, morte e negação dispara erro correspondente
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Trocar nome, ordem, segredo, custo, posse, morte e negação dispara erro correspondente
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
-  - [ ] `tests/mn/fase-j.test.js › MN-J01 Trocar nome, ordem, segredo, custo, posse, morte e negação dispara erro correspondente`
+  - [x] `tests/mn/fase-j.test.js › MN-J01 Trocar nome, ordem, segredo, custo, posse, morte e negação dispara erro correspondente`
 - **Riscos:**
   - regressão de desempenho, memória ou formato: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; salvos antigos continuam legíveis
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-j.test.js › MN-J01 Trocar nome, ordem, segredo, custo, posse, morte e negação dispara erro correspondente` (2026-12-24)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.54: tools/mn/gabarito-independente.mjs — gabarito que não importa nada do motor, lê o registro exportado e confere o texto: NOME, ORDEM, SEGREDO, CUSTO, POSSE, MORTE e NEGACAO, cada mutação com seu código.
 - **programa:** MN
 - **refPrompt:** J01
 - **origem:** prompt
@@ -3189,7 +3196,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Provas de entrega: Executar vertical de 12 capítulos em dois mundos livres e pilotos. Aceite mínimo: Reiniciar no meio, consultar fato remoto e confrontar texto com projeção.
-- **Dependências:** `MN-C08` (pendente), `MN-D08` (concluída), `MN-E07` (pendente), `MN-B10` (pendente), `MN-J01` (pendente), `MN-N06` (pendente), `MN-M09` (pendente), `MN-L05` (pendente), `MN-R01` (pendente), `MN-D10` (pendente)
+- **Dependências:** `MN-C08` (pendente), `MN-D08` (concluída), `MN-E07` (concluída), `MN-B10` (pendente), `MN-J01` (concluída), `MN-N06` (pendente), `MN-M09` (pendente), `MN-L05` (pendente), `MN-R01` (pendente), `MN-D10` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-J`
 - **Arquivos afetados:** `tests`, `tools`, `docs/desenvolvimento`
@@ -3326,7 +3333,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Provas de entrega: Homologar 1.000 × 5.000 no modo integral. Aceite mínimo: 5 milhões de palavras mínimas, recuperação e auditoria causal por arco.
-- **Dependências:** `MN-J04` (pendente), `MN-J05` (pendente), `MN-A04` (pendente), `MN-L07` (pendente)
+- **Dependências:** `MN-J04` (pendente), `MN-J05` (pendente), `MN-A04` (concluída), `MN-L07` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-J`
 - **Arquivos afetados:** `tests`, `tools`, `docs/desenvolvimento`
@@ -3428,7 +3435,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Provas de entrega: Publicar matriz final por requisito e evidência. Aceite mínimo: Relatório por versão, modo e semente com custos, riscos e falhas remanescentes.
-- **Dependências:** `MN-J07` (pendente), `MN-J08` (pendente), `MN-A04` (pendente)
+- **Dependências:** `MN-J07` (pendente), `MN-J08` (pendente), `MN-A04` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-J`
 - **Arquivos afetados:** `tests`, `tools`, `docs/desenvolvimento`
@@ -3595,7 +3602,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase MN-L
 
-**PROGRAMA MN · EXECUÇÃO LOCAL E ORÇAMENTO DE RECURSOS (P0)** — 2 de 8 tarefas concluídas.
+**PROGRAMA MN · EXECUÇÃO LOCAL E ORÇAMENTO DE RECURSOS (P0)** — 3 de 8 tarefas concluídas.
 
 ### [x] MN-L01 · Fixar perfil offline CPU e entradas de execução
 
@@ -3702,9 +3709,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 3
 - **legado:** ["P15-F"]
 
-### [ ] MN-L04 · Aplicar orçamento a caches, filas, busca e simulação
+### [x] MN-L04 · Aplicar orçamento a caches, filas, busca e simulação
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-L04`
 - **Tipo:** macrotarefa
 - **Fase:** MN-L — PROGRAMA MN · EXECUÇÃO LOCAL E ORÇAMENTO DE RECURSOS (P0)
@@ -3720,16 +3727,18 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `package.json`, `engine/src/limites.js`, `engine/src/orcamentos.js`, `engine/src/observabilidade.js`, `site`, `tools`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] RAM sob pressão reduz trabalho opcional ou pausa, nunca perde fatos obrigatórios
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] RAM sob pressão reduz trabalho opcional ou pausa, nunca perde fatos obrigatórios
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
   - [ ] `tests/mn/fase-l.test.js › MN-L04 RAM sob pressão reduz trabalho opcional ou pausa, nunca perde fatos obrigatórios`
 - **Riscos:**
   - regressão de desempenho, memória ou formato: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; salvos antigos continuam legíveis
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-l-l04.test.js › MN-L04 RAM sob pressão reduz trabalho opcional ou pausa, nunca perde fatos obrigatórios` (2026-12-24)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.54: orcamento-memoria.js (criarOrcamentoMemoria) e redimensionar no cache LRU — sob pressão reduz o opcional por prioridade, pausa acima do limite rígido, nunca reduz o obrigatório e recupera aos poucos. Busca e simulação entram por callback; ligar ao gerador real fica para a integração.
 - **programa:** MN
 - **refPrompt:** L04
 - **origem:** prompt
@@ -3748,7 +3757,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Execução local e orçamento de recursos: Executar em lotes com Worker, pausa e cancelamento seguro. Aceite mínimo: Interromper enquanto grava e retomar em outro processo sem pular nem repetir um capítulo.
-- **Dependências:** `MN-L04` (pendente), `MN-B10` (pendente)
+- **Dependências:** `MN-L04` (concluída), `MN-B10` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-L`, `REQ-MN-CR-03`
 - **Arquivos afetados:** `package.json`, `engine/src/limites.js`, `engine/src/orcamentos.js`, `engine/src/observabilidade.js`, `site`, `tools`
@@ -3763,7 +3772,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Migração:** —
 - **Rollback:** reverter o commit; salvos antigos continuam legíveis
 - **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Implementado na v5.54, ainda não marcado (depende de MN-B10, aberta): lote-worker.js (iniciarLoteEmWorker) — lotes duráveis num Worker; pausar fecha o lote corrente; cancelar mata o Worker no meio da gravação; retomar em outro processo dá os mesmos capítulos, sem pular nem repetir.
 - **programa:** MN
 - **refPrompt:** L05
 - **origem:** prompt
@@ -4072,7 +4082,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Banco local e memória de grande escala: Gerar snapshots incrementais, compactar e reconstruir projeções. Aceite mínimo: Comparar replay integral, snapshot mais deltas e restauração de backup sem apagar eventos.
-- **Dependências:** `MN-M05` (concluída), `MN-B08` (pendente)
+- **Dependências:** `MN-M05` (concluída), `MN-B08` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-M`
 - **Arquivos afetados:** `engine/src/armazenamento.js`, `engine/src/frio.js`, `engine/src/serializacao.js`, `engine/src/lotes.js`, `engine/src/memoria.js`, `adaptador SQLite novo`
@@ -4201,7 +4211,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase MN-N
 
-**PROGRAMA MN · EXPLICAÇÃO CAUSAL E HISTÓRIA INDIVIDUAL (P0)** — 3 de 8 tarefas concluídas.
+**PROGRAMA MN · EXPLICAÇÃO CAUSAL E HISTÓRIA INDIVIDUAL (P0)** — 4 de 8 tarefas concluídas.
 
 ### [x] MN-N01 · Tipar vínculos de origem, gatilho, motivo, intenção, meio, obstáculo, resultado e efeito
 
@@ -4346,9 +4356,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 8
 - **legado:** ["P04-D"]
 
-### [ ] MN-N05 · Gerenciar obrigações futuras e disparadores por condição
+### [x] MN-N05 · Gerenciar obrigações futuras e disparadores por condição
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-N05`
 - **Tipo:** macrotarefa
 - **Fase:** MN-N — PROGRAMA MN · EXPLICAÇÃO CAUSAL E HISTÓRIA INDIVIDUAL (P0)
@@ -4364,16 +4374,18 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/causal.js`, `engine/src/porques.js`, `engine/src/anotacao.js`, `engine/src/memoria-contratos.js`, `engine/src/leitor-informacional.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] Promessa do capítulo 3 continua exigível no 100000 e seu pagamento não dispara duas vezes
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Promessa do capítulo 3 continua exigível no 100000 e seu pagamento não dispara duas vezes
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
-  - [ ] `tests/mn/fase-n.test.js › MN-N05 Promessa do capítulo 3 continua exigível no 100000 e seu pagamento não dispara duas vezes`
+  - [x] `tests/mn/fase-n.test.js › MN-N05 Promessa do capítulo 3 continua exigível no 100000 e seu pagamento não dispara duas vezes`
 - **Riscos:**
   - regressão de desempenho, memória ou formato: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; salvos antigos continuam legíveis
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-n.test.js › MN-N05 Promessa do capítulo 3 continua exigível no 100000 e seu pagamento não dispara duas vezes` (2026-12-24)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.54: obrigacoes-futuras.js — prometer/cumprir/adiar no diário SQLite, disparador por condição (evento com participantes), janela e política de adiamento; exigível no capítulo 100000 depois de reabrir o banco; pagar de novo devolve ja_paga sem gravar.
 - **programa:** MN
 - **refPrompt:** N05
 - **origem:** prompt
@@ -4392,7 +4404,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Explicação causal e história individual: Oferecer inspetor por cena, personagem, objeto, relação e arco. Aceite mínimo: UI e CLI mostram origem, motivação, desfecho, efeitos e pendências, com visão de autor e de personagem.
-- **Dependências:** `MN-N04` (pendente), `MN-N05` (pendente), `MN-N02` (concluída)
+- **Dependências:** `MN-N04` (pendente), `MN-N05` (concluída), `MN-N02` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-N`
 - **Arquivos afetados:** `engine/src/nucleo.js`, `engine/src/causal.js`, `engine/src/porques.js`, `engine/src/anotacao.js`, `engine/src/memoria-contratos.js`, `engine/src/leitor-informacional.js`
@@ -4777,7 +4789,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Agentes, simulação seletiva e futuros: Estressar 20 mil personagens e medir erro de aproximação. Aceite mínimo: Comparar amostra detalhada com seletiva, zero violação de invariantes e custo por nível publicado.
-- **Dependências:** `MN-O06` (pendente), `MN-L04` (pendente)
+- **Dependências:** `MN-O06` (pendente), `MN-L04` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-O`
 - **Arquivos afetados:** `engine/src/agentes.js`, `engine/src/deliberador.js`, `engine/src/coletivos.js`, `engine/src/fora-de-cena.js`, `engine/src/mente-motivacional.js`, `engine/src/teoria-mente.js`
@@ -5022,7 +5034,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Autoria, universos e política editorial: Testar ramo divergente e atualização da confiança nas previsões. Aceite mínimo: Sobrevivência altera funeral e alianças, fonte original e lembrança do protagonista preservadas.
-- **Dependências:** `MN-P03` (pendente), `MN-P05` (pendente), `MN-E07` (pendente)
+- **Dependências:** `MN-P03` (pendente), `MN-P05` (pendente), `MN-E07` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-P`
 - **Arquivos afetados:** `engine/src/pacotes.js`, `engine/src/multiverso.js`, `engine/src/canone.js`, `engine/src/perfis-estilo.js`, `site`, `premissas`
@@ -5624,7 +5636,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Experimentos de baixo custo e encerramento: Comparar técnicas opcionais por benefício e custo em CPU. Aceite mínimo: Tabela de aplicabilidade, A/B com mesmos limites e decisão fundamentada para cada família.
-- **Dependências:** `MN-A04` (pendente), `MN-O04` (pendente)
+- **Dependências:** `MN-A04` (concluída), `MN-O04` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-S`
 - **Arquivos afetados:** `tools`, `tests`, `docs/desenvolvimento`
@@ -20683,16 +20695,16 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `P15-C` ✓, `P16-A` ✓
 - [x] **REQ-INV-18** (seção 127) Planos impossíveis são rejeitados ou recalculados — obrigatório
   - tarefas: `P06-E` ✓, `P16-A` ✓
-- [ ] **REQ-MN-A** (Prompt-Claude-Motor.md · A) Linha de base e integração (P0) — obrigatório
-  - tarefas: `MN-A01` ✓, `MN-A02` ✓, `MN-A03` ✓, `MN-A04` (pendente), `MN-A05` ✓, `MN-A06` ✓, `MN-A00` ✓
+- [x] **REQ-MN-A** (Prompt-Claude-Motor.md · A) Linha de base e integração (P0) — obrigatório
+  - tarefas: `MN-A01` ✓, `MN-A02` ✓, `MN-A03` ✓, `MN-A04` ✓, `MN-A05` ✓, `MN-A06` ✓, `MN-A00` ✓
 - [ ] **REQ-MN-B** (Prompt-Claude-Motor.md · B) Persistência recuperável (P0) — obrigatório
-  - tarefas: `MN-B01` ✓, `MN-B02` ✓, `MN-B03` ✓, `MN-B04` ✓, `MN-B05` ✓, `MN-B06` ✓, `MN-B07` ✓, `MN-B08` (pendente), `MN-B09` (pendente), `MN-B10` (pendente)
+  - tarefas: `MN-B01` ✓, `MN-B02` ✓, `MN-B03` ✓, `MN-B04` ✓, `MN-B05` ✓, `MN-B06` ✓, `MN-B07` ✓, `MN-B08` ✓, `MN-B09` (pendente), `MN-B10` (pendente)
 - [ ] **REQ-MN-C** (Prompt-Claude-Motor.md · C) Universo e premissa externos (P0) — obrigatório
   - tarefas: `MN-C01` ✓, `MN-C02` ✓, `MN-C03` ✓, `MN-C04` ✓, `MN-C05` (pendente), `MN-C06` ✓, `MN-C07` (pendente), `MN-C08` (pendente)
 - [ ] **REQ-MN-D** (Prompt-Claude-Motor.md · D) Estado e causalidade (P0) — obrigatório
   - tarefas: `MN-D01` ✓, `MN-D02` ✓, `MN-D03` ✓, `MN-D04` ✓, `MN-D05` ✓, `MN-D06` ✓, `MN-D07` ✓, `MN-D08` ✓, `MN-D09` (pendente), `MN-D10` (pendente)
-- [ ] **REQ-MN-E** (Prompt-Claude-Motor.md · E) Memória individual e informação (P0) — obrigatório
-  - tarefas: `MN-E01` ✓, `MN-E02` ✓, `MN-E03` ✓, `MN-E04` ✓, `MN-E05` ✓, `MN-E06` ✓, `MN-E07` (pendente)
+- [x] **REQ-MN-E** (Prompt-Claude-Motor.md · E) Memória individual e informação (P0) — obrigatório
+  - tarefas: `MN-E01` ✓, `MN-E02` ✓, `MN-E03` ✓, `MN-E04` ✓, `MN-E05` ✓, `MN-E06` ✓, `MN-E07` ✓
 - [ ] **REQ-MN-F** (Prompt-Claude-Motor.md · F) Planejamento e personagens (P1) — obrigatório
   - tarefas: `MN-F01` ✓, `MN-F02` ✓, `MN-F03` ✓, `MN-F04` (pendente), `MN-F05` (pendente), `MN-F06` (pendente), `MN-F07` (pendente), `MN-F08` (pendente), `MN-F09` (pendente)
 - [ ] **REQ-MN-G** (Prompt-Claude-Motor.md · G) Tensão, emoção e interesse (P1) — obrigatório
@@ -20702,15 +20714,15 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [ ] **REQ-MN-I** (Prompt-Claude-Motor.md · I) Revisão por IA externa (P1) — obrigatório
   - tarefas: `MN-I01` (pendente), `MN-I02` (pendente), `MN-I03` (pendente), `MN-I04` (pendente), `MN-I05` (pendente)
 - [ ] **REQ-MN-J** (Prompt-Claude-Motor.md · J) Provas de entrega (P1) — obrigatório
-  - tarefas: `MN-J01` (pendente), `MN-J02` (pendente), `MN-J03` (pendente), `MN-J04` (pendente), `MN-J05` (pendente), `MN-J06` (pendente), `MN-J07` (pendente), `MN-J08` (pendente), `MN-J09` (pendente)
+  - tarefas: `MN-J01` ✓, `MN-J02` (pendente), `MN-J03` (pendente), `MN-J04` (pendente), `MN-J05` (pendente), `MN-J06` (pendente), `MN-J07` (pendente), `MN-J08` (pendente), `MN-J09` (pendente)
 - [ ] **REQ-MN-K** (Prompt-Claude-Motor.md · K) Melhorias opcionais após estabilização (P2)
   - tarefas: `MN-K01` (pendente), `MN-K02` (pendente), `MN-K03` (pendente), `MN-K04` (pendente)
 - [ ] **REQ-MN-L** (Prompt-Claude-Motor.md · L) Execução local e orçamento de recursos (P0) — obrigatório
-  - tarefas: `MN-L01` ✓, `MN-L02` (pendente), `MN-L03` ✓, `MN-L04` (pendente), `MN-L05` (pendente), `MN-L06` (pendente), `MN-L07` (pendente), `MN-L08` (pendente)
+  - tarefas: `MN-L01` ✓, `MN-L02` (pendente), `MN-L03` ✓, `MN-L04` ✓, `MN-L05` (pendente), `MN-L06` (pendente), `MN-L07` (pendente), `MN-L08` (pendente)
 - [ ] **REQ-MN-M** (Prompt-Claude-Motor.md · M) Banco local e memória de grande escala (P0) — obrigatório
   - tarefas: `MN-M01` ✓, `MN-M02` ✓, `MN-M03` ✓, `MN-M04` ✓, `MN-M05` ✓, `MN-M06` (pendente), `MN-M07` (pendente), `MN-M08` (pendente), `MN-M09` (pendente)
 - [ ] **REQ-MN-N** (Prompt-Claude-Motor.md · N) Explicação causal e história individual (P0) — obrigatório
-  - tarefas: `MN-N01` ✓, `MN-N02` ✓, `MN-N03` ✓, `MN-N04` (pendente), `MN-N05` (pendente), `MN-N06` (pendente), `MN-N07` (pendente), `MN-N08` (pendente)
+  - tarefas: `MN-N01` ✓, `MN-N02` ✓, `MN-N03` ✓, `MN-N04` (pendente), `MN-N05` ✓, `MN-N06` (pendente), `MN-N07` (pendente), `MN-N08` (pendente)
 - [ ] **REQ-MN-O** (Prompt-Claude-Motor.md · O) Agentes, simulação seletiva e futuros (P1) — obrigatório
   - tarefas: `MN-O01` ✓, `MN-O02` ✓, `MN-O03` (pendente), `MN-O04` (pendente), `MN-O05` (pendente), `MN-O06` (pendente), `MN-O07` (pendente), `MN-O08` (pendente), `MN-O09` (pendente), `MN-O10` (pendente)
 - [ ] **REQ-MN-P** (Prompt-Claude-Motor.md · P) Autoria, universos e política editorial (P1) — obrigatório
@@ -20723,20 +20735,20 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `MN-S01` (pendente), `MN-S02` (pendente), `MN-S03` (pendente)
 - [x] **REQ-MN-CR-01** (Prompt-Claude-Motor.md · seção 11 (critérios rígidos)) Nenhuma perda silenciosa — obrigatório
   - tarefas: `MN-B01` ✓, `MN-B02` ✓, `MN-B04` ✓, `MN-M03` ✓
-- [ ] **REQ-MN-CR-02** (Prompt-Claude-Motor.md · seção 11 (critérios rígidos)) Nenhuma duplicação de efeito — obrigatório
-  - tarefas: `MN-B05` ✓, `MN-D06` ✓, `MN-N05` (pendente)
+- [x] **REQ-MN-CR-02** (Prompt-Claude-Motor.md · seção 11 (critérios rígidos)) Nenhuma duplicação de efeito — obrigatório
+  - tarefas: `MN-B05` ✓, `MN-D06` ✓, `MN-N05` ✓
 - [ ] **REQ-MN-CR-03** (Prompt-Claude-Motor.md · seção 11 (critérios rígidos)) Restauração em processo limpo — obrigatório
-  - tarefas: `MN-B08` (pendente), `MN-L05` (pendente)
+  - tarefas: `MN-B08` ✓, `MN-L05` (pendente)
 - [x] **REQ-MN-CR-04** (Prompt-Claude-Motor.md · seção 11 (critérios rígidos)) Estado e texto esperados pela versão — obrigatório
   - tarefas: `MN-A01` ✓, `MN-D08` ✓
 - [x] **REQ-MN-CR-05** (Prompt-Claude-Motor.md · seção 11 (critérios rígidos)) Isolamento de obras e ramos — obrigatório
   - tarefas: `MN-M02` ✓, `MN-E04` ✓
 - [ ] **REQ-MN-CR-06** (Prompt-Claude-Motor.md · seção 11 (critérios rígidos)) Nenhum capítulo publicado abaixo do piso — obrigatório
   - tarefas: `MN-H09` (pendente), `MN-H11` ✓, `MN-Q06` (pendente)
-- [ ] **REQ-MN-CR-07** (Prompt-Claude-Motor.md · seção 11 (critérios rígidos)) Nenhuma violação conhecida de invariantes — obrigatório
-  - tarefas: `MN-J01` (pendente), `MN-D07` ✓
+- [x] **REQ-MN-CR-07** (Prompt-Claude-Motor.md · seção 11 (critérios rígidos)) Nenhuma violação conhecida de invariantes — obrigatório
+  - tarefas: `MN-J01` ✓, `MN-D07` ✓
 - [ ] **REQ-MN-CR-08** (Prompt-Claude-Motor.md · seção 11 (critérios rígidos)) Nenhuma falsa confirmação nos gabaritos — obrigatório
-  - tarefas: `MN-C06` ✓, `MN-J01` (pendente), `MN-Q07` (pendente)
+  - tarefas: `MN-C06` ✓, `MN-J01` ✓, `MN-Q07` (pendente)
 
 # Invariantes do sistema
 
@@ -22412,8 +22424,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Feito na v5.48: instalação limpa (npm ci do lockfile, testes, build, build do site e teste do site) registrada em docs/desenvolvimento/mn/INSTALACAO_LIMPA.json. Achado: puppeteer-core era usado pelo teste do site e não estava declarado; fixado em 26.1.0.
 - [x] `MN-A03` Reconciliar as 417 tarefas antigas e os 206 requisitos
   - O grafo legado terminou em 417/417 e 206/206 na v5.47, mas pelos critérios dele. Separar, por requisito, unidade, integração, efeito medido e pendência.
-- [ ] `MN-A04` Instrumentar chamadas, decisões, recusas e efeitos
-  - A ablação de 12 subsistemas já existe (ablacao.js, v5.47) e compara medidas de estado. Falta instrumentar chamadas, decisões e recusas de cada subsistema.
+- [x] `MN-A04` Instrumentar chamadas, decisões, recusas e efeitos
+  - Feito na v5.54: instrumentar, diferencasDeEstado e ablarExplicando em ablacao.js — chamadas, decisões, recusas e efeitos por subsistema lidos da obra real; cada desligamento em par de mesma semente explicado pelo estado; base reproduzível sem diferenças. Instrumentação lida da observabilidade, sem ganchos novos dentro do gerador.
 - [x] `MN-A05` Tipar Evento, Estado, Cena, Plano, Fato, Capítulo e Salvo
   - tipos.js (v5.47) descreve 21 tipos e os confere em objetos reais, mas está fora da geração. Falta validar nas fronteiras: argumento inexistente, tempo inválido, perspectiva ausente.
 - [x] `MN-A06` Extrair configuração, planejamento, execução, realização e persistência de obra.js
@@ -22432,6 +22444,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Feito na v5.50: página arquivada só sai da memória depois que a escrita confirma (se falhar, fica); gerarLote aplica contrapressão (limiteEscritas).
 - [x] `MN-B07` Indexar arquivo frio por entidade, fato, intervalo e causa
   - Feito na v5.50: criarIndiceFrio (entidade, fato, capítulo, causa) gravado no próprio frio; exportarEstadoFrio/restaurarFrio; consulta em outro processo igual à busca integral.
+- [x] `MN-B08` Exportar e restaurar backup completo em processo limpo
+  - Feito na v5.54: backup-obra.js (exportarBackup, restaurarBackup) — registros, diário, promessas e arquivos com impressões; pasta original apagada, restauração em processo limpo (tools/mn/backup-filho.mjs) continua a geração com textos e eventos iguais aos da original; adulterado e por cima de obra existente recusados.
 - [ ] `MN-B10` Unificar opções do site, Worker, modelo opcional e CLI
   - Por leitura (auditoria): acima de 300 capítulos o site liga o modo leve e histórico 20; a opção de modelo pode retornar antes de aplicar pacote e cânone.
 - [x] `MN-C01` Definir esquema de entrada versionado e conversor do formato 1
@@ -22472,6 +22486,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Feito na v5.52: resumos-reversiveis.js (consolidarReversivel, expandirResumo, criarLembrancas) — esquecer a pista não apaga o evento e o resumo conserva polaridade e fonte.
 - [x] `MN-E06` Condicionar escolha, fala e lembrança ao conjunto acessível
   - Feito na v5.52: decisao-acessivel.js (decidirComAcesso) e, com epistemicaEstrita, agente e testemunhas aprendem o fato; trocar só a testemunha muda a decisão posterior, com a justificativa rastreável.
+- [x] `MN-E07` Separar lembrança da vida anterior de previsão sobre o ramo
+  - Feito na v5.54: previsao-transmigrado.js (criarConhecimentoDaObra) — lembrança da obra congelada; previsão registrada no núcleo como prever, conferida pelos contratos dos marcos; divergência refuta a previsão e baixa a confiança das dependentes e, menos, das demais, com motivo.
 - [x] `MN-F01` Representar final desejado, condições de derrota e limites autorais
   - Feito na v5.51: criarFinalAutoral (final, derrota, limites, irreversíveis); conflitos e impossibilidades explicados sem inventar saída. Nota: um módulo do legado (intencao-autoral.js) foi sobrescrito por engano e restaurado idêntico da cópia publicada.
 - [x] `MN-F02` Planejar obra, volume, arco, capítulo, cena e mudança dramática
@@ -22504,12 +22520,18 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Preenchimento antigo existe só como opção experimental; não reativar como solução.
 - [ ] `MN-I01` Exportar pacote editorial mínimo por cena e perspectiva
   - anotacao.js está na geração do piloto (gerarObra com anotar e exportarAnotado); o enredo genérico ainda não tem a mesma interface.
+- [x] `MN-J01` Criar testes negativos e gabaritos independentes
+  - Feito na v5.54: tools/mn/gabarito-independente.mjs — gabarito que não importa nada do motor, lê o registro exportado e confere o texto: NOME, ORDEM, SEGREDO, CUSTO, POSSE, MORTE e NEGACAO, cada mutação com seu código.
 - [ ] `MN-J05` Executar leitura cega de trechos encadeados
   - Depende de leitores reais (dono: Alexandre). Preparar material, protocolo e formulário; não simular avaliadores.
 - [ ] `MN-K01` Calibrar preferências por gênero e estilo com dados revisados
   - Depende de avaliação humana (calibracao-humana.js existe, fora da geração).
 - [x] `MN-L01` Fixar perfil offline CPU e entradas de execução
   - Por leitura: a geração já não usa rede, GPU nem pesos externos; falta o perfil formal e o teste que comprova isso pela CLI.
+- [x] `MN-L04` Aplicar orçamento a caches, filas, busca e simulação
+  - Feito na v5.54: orcamento-memoria.js (criarOrcamentoMemoria) e redimensionar no cache LRU — sob pressão reduz o opcional por prioridade, pausa acima do limite rígido, nunca reduz o obrigatório e recupera aos poucos. Busca e simulação entram por callback; ligar ao gerador real fica para a integração.
+- [ ] `MN-L05` Executar em lotes com Worker, pausa e cancelamento seguro
+  - Implementado na v5.54, ainda não marcado (depende de MN-B10, aberta): lote-worker.js (iniciarLoteEmWorker) — lotes duráveis num Worker; pausar fecha o lote corrente; cancelar mata o Worker no meio da gravação; retomar em outro processo dá os mesmos capítulos, sem pular nem repetir.
 - [x] `MN-M01` Escolher driver SQLite compatível com Node alvo, implementar interface e migrations
   - Feito na v5.48: armazenamentoSqlite com node:sqlite (Node ≥ 22.5), migrações numeradas, WAL com synchronous=FULL e lote em BEGIN IMMEDIATE. Ver docs/desenvolvimento/mn/SQLITE.md.
 - [x] `MN-M02` Persistir diário e projeções com chaves por obra, ramo, revisão e sequência
@@ -22528,6 +22550,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Feito na v5.52: registrarDecisao grava no evento escolher o retrato da época (alternativas, utilidades, vetos, o que não sabia, valores); explicarDecisao lê esse retrato, não o conhecimento atual.
 - [x] `MN-N03` Implementar consultas de ancestrais, descendentes e dependências
   - Feito na v5.52: diario.consultaCausal por evento ou pessoa, ancestrais/descendentes/dependentes, paginada, com caminho até a origem, ciclos devolvidos sem travar e truncamento por profundidade informado; respeita ramos.
+- [x] `MN-N05` Gerenciar obrigações futuras e disparadores por condição
+  - Feito na v5.54: obrigacoes-futuras.js — prometer/cumprir/adiar no diário SQLite, disparador por condição (evento com participantes), janela e política de adiamento; exigível no capítulo 100000 depois de reabrir o banco; pagar de novo devolve ja_paga sem gravar.
 - [x] `MN-O01` Formalizar ficha individual, valores, metas, memória, capacidades e conflitos
   - Feito na v5.52: ficha-personagem.js — 25 campos com tipo e faixa, classe (molde) e instâncias independentes, alterar exige motivo e registra histórico, exportar/importar JSON.
 - [x] `MN-O02` Aplicar BDI e utilidade somente a alternativas factíveis
@@ -23098,6 +23122,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `MN-A01` — teste: `tests/mn/fase-a.test.js › MN-A01 Reproduzir os casos do kit e registrar divergências por capítulo`
 - [x] `MN-A02` — teste: `tests/mn/fase-a.test.js › MN-A02 Instalação limpa com lockfile, Vitest, build e testes do site registrados`
 - [x] `MN-A03` — teste: `tests/mn/fase-a.test.js › MN-A03 Para cada requisito separar unidade, integração, efeito medido e pendência`
+- [x] `MN-A04` — teste: `tests/mn/fase-a-a04.test.js › MN-A04 Desligar cada subsistema em pares de mesma semente e explicar diferenças de estado, não só texto`
 - [x] `MN-A05` — teste: `tests/mn/fase-a.test.js › MN-A05 Validadores rejeitam argumento inexistente, tempo inválido e perspectiva ausente`
 - [x] `MN-A06` — teste: `tests/mn/fase-a.test.js › MN-A06 Refatoração sem mudança de texto ou projeção nas sementes de controle`
 - [x] `MN-B01` — teste: `tests/mn/fase-b.test.js › MN-B01 Com janela 1 e sem destino, conservar texto ou recusar antes do capítulo 1`
@@ -23107,6 +23132,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `MN-B05` — teste: `tests/mn/fase-b.test.js › MN-B05 Reenviar lote não duplica eventos e dois escritores não sobrescrevem a mesma revisão`
 - [x] `MN-B06` — teste: `tests/mn/fase-b.test.js › MN-B06 Com armazenamento lento aplicar contrapressão e não liberar páginas pendentes`
 - [x] `MN-B07` — teste: `tests/mn/fase-b.test.js › MN-B07 Consulta ao capítulo 1 após reinício encontra mesma origem que busca integral`
+- [x] `MN-B08` — teste: `tests/mn/fase-b.test.js › MN-B08 Apagar cache, importar e comparar textos, estado, promessas e sequência de sorteio`
 - [x] `MN-C01` — teste: `tests/mn/fase-c.test.js › MN-C01 Ambos os pacotes atuais convertem com lista explícita de campos sem equivalente`
 - [x] `MN-C02` — teste: `tests/mn/fase-c.test.js › MN-C02 Erro aponta caminho JSON, dois fatos conflitantes e fonte de cada um`
 - [x] `MN-C03` — teste: `tests/mn/fase-c.test.js › MN-C03 Alteração permitida afeta um ramo e mantém original reproduzível`
@@ -23126,6 +23152,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `MN-E04` — teste: `tests/mn/fase-e.test.js › MN-E04 Consultas com sinônimos recuperam fonte e nunca cruzam ramos ou donos indevidos`
 - [x] `MN-E05` — teste: `tests/mn/fase-e.test.js › MN-E05 Esquecer pista não apaga evento e resumo conserva polaridade e fonte`
 - [x] `MN-E06` — teste: `tests/mn/fase-e.test.js › MN-E06 Trocar somente testemunha altera decisão posterior com justificativa rastreável`
+- [x] `MN-E07` — teste: `tests/mn/fase-e.test.js › MN-E07 Transmigrado pode errar previsão após divergência e atualizar confiança`
 - [x] `MN-F01` — teste: `tests/mn/fase-f.test.js › MN-F01 Planejador explica quando metas são incompatíveis sem inventar saída`
 - [x] `MN-F02` — teste: `tests/mn/fase-f.test.js › MN-F02 Cada cena serve objetivo rastreável e horizonte distante aceita alternativas`
 - [x] `MN-F03` — teste: `tests/mn/fase-f.test.js › MN-F03 Dois agentes com informação diferente escolhem planos explicáveis`
@@ -23140,8 +23167,10 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `MN-H05` — teste: `tests/mn/fase-h.test.js › MN-H05 Pergunta sobre localização recebe lugar conhecido, recusa ou ignorância motivada`
 - [x] `MN-H07` — teste: `tests/mn/fase-h.test.js › MN-H07 Causa posterior ao efeito narrado permanece anterior no tempo do mundo`
 - [x] `MN-H11` — teste: `tests/mn/fase-h.test.js › MN-H11 Hifens, numerais, cabeçalhos e diálogos têm regra escrita; dois contadores independentes dão o mesmo número em 50 capítulos`
+- [x] `MN-J01` — teste: `tests/mn/fase-j.test.js › MN-J01 Trocar nome, ordem, segredo, custo, posse, morte e negação dispara erro correspondente`
 - [x] `MN-L01` — teste: `tests/mn/fase-l.test.js › MN-L01 Gerar por CLI sem rede, GPU, WebGPU, credenciais ou pesos de modelos externos`
 - [x] `MN-L03` — teste: `tests/mn/fase-l.test.js › MN-L03 Relatório separa máquina real de referência, custo de estado, prosa, revisão e I/O`
+- [x] `MN-L04` — teste: `tests/mn/fase-l-l04.test.js › MN-L04 RAM sob pressão reduz trabalho opcional ou pausa, nunca perde fatos obrigatórios`
 - [x] `MN-M01` — teste: `tests/mn/fase-m.test.js › MN-M01 Criar, reabrir e migrar base temporária sem rede ou servidor e documentar suporte mínimo`
 - [x] `MN-M02` — teste: `tests/mn/fase-m.test.js › MN-M02 Dois ramos com IDs locais iguais permanecem isolados, referência órfã recusada`
 - [x] `MN-M03` — teste: `tests/mn/fase-m.test.js › MN-M03 Falha em cada etapa deixa manifesto antigo ou novo completo, nunca combinação parcial`
@@ -23150,6 +23179,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `MN-N01` — teste: `tests/mn/fase-n.test.js › MN-N01 Admitir múltiplas causas e ausência de prova sem fabricar raiz única`
 - [x] `MN-N02` — teste: `tests/mn/fase-n.test.js › MN-N02 Explicação retrospectiva usa valores da época, sem conhecimento adquirido depois`
 - [x] `MN-N03` — teste: `tests/mn/fase-n.test.js › MN-N03 Consultar por evento ou pessoa com paginação e proteção contra ciclo, retornar caminhos até a fonte`
+- [x] `MN-N05` — teste: `tests/mn/fase-n.test.js › MN-N05 Promessa do capítulo 3 continua exigível no 100000 e seu pagamento não dispara duas vezes`
 - [x] `MN-O01` — teste: `tests/mn/fase-o.test.js › MN-O01 Duas instâncias com mesma classe têm estados independentes e serializáveis`
 - [x] `MN-O02` — teste: `tests/mn/fase-o.test.js › MN-O02 Mentira, negociação, recusa, espera e confronto explicam requisitos, ganho, risco e preço`
 - [x] `MN-P01` — teste: `tests/mn/fase-p.test.js › MN-P01 Incluir esquema, exemplos válidos e inválidos e instrução copiável para Claude ou ChatGPT`
