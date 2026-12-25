@@ -912,3 +912,7 @@ export { criarPlanejadorCausal } from './cadeia-causal.js'; // MN-F05
 export { detectarConflitos as detectarConflitosDePlanos, resolverDisputa } from './planos-concorrentes.js'; // MN-F04
 export { criarProjecao } from './projecoes-incrementais.js'; // MN-M06
 export { adaptarFala } from './voz-interlocutor.js'; // MN-H06
+export { EIXOS_EDITORIAIS, validarPerfilEditorial, decidirApresentacao } from './perfil-editorial.js'; // MN-P04
+export { exportarPacoteEditorial } from './pacote-editorial.js'; // MN-I01
+export { NIVEIS_DETALHE, nivelPara, criarNiveisDeDetalhe } from './niveis-detalhe.js'; // MN-O05
+export { criarHTN } from './htn-operadores.js'; // MN-O03

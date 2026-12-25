@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-25T02:46:32.325Z",
+ "gerado": "2026-12-25T03:41:14.215Z",
  "totais": {
-  "modulos": 237,
-  "linhas": 31728,
-  "kb": 2978,
+  "modulos": 241,
+  "linhas": 31833,
+  "kb": 2990,
   "obraKB": 7.8,
   "naGeracao": 103,
   "foraDaGeracao": [
@@ -77,6 +77,7 @@
    "gramatica.js",
    "historia-fato.js",
    "htn-niveis.js",
+   "htn-operadores.js",
    "index.js",
    "indice-frio.js",
    "inferencia.js",
@@ -97,6 +98,7 @@
    "mente-motivacional.js",
    "modelos-json.js",
    "ngramas-kn.js",
+   "niveis-detalhe.js",
    "obrigacoes-futuras.js",
    "observabilidade.js",
    "opcoes-ambiente.js",
@@ -104,7 +106,9 @@
    "oracao.js",
    "orcamento-memoria.js",
    "ordem-relato.js",
+   "pacote-editorial.js",
    "pcfg.js",
+   "perfil-editorial.js",
    "perfil-linguistico.js",
    "perfis-estilo.js",
    "perfis-piloto.js",
@@ -2051,9 +2055,22 @@
    "naGeracao": false,
    "exposto": true
   },
+  "htn-operadores.js": {
+   "linhas": 34,
+   "kb": 2.7,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-O03: busca limitada por objetivos, decomposição hierárquica e vínculos de intenção, sobre os",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "index.js": {
-   "linhas": 915,
-   "kb": 58.8,
+   "linhas": 919,
+   "kb": 59.1,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -2278,7 +2295,11 @@
     "cadeia-causal.js",
     "planos-concorrentes.js",
     "projecoes-incrementais.js",
-    "voz-interlocutor.js"
+    "voz-interlocutor.js",
+    "perfil-editorial.js",
+    "pacote-editorial.js",
+    "niveis-detalhe.js",
+    "htn-operadores.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -2796,6 +2817,19 @@
    "naGeracao": false,
    "exposto": true
   },
+  "niveis-detalhe.js": {
+   "linhas": 27,
+   "kb": 3,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-O05: seis níveis de detalhe de simulação por personagem, escolhidos por relevância e urgência.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "nucleo-tabelas.js": {
    "linhas": 194,
    "kb": 21.6,
@@ -3077,8 +3111,8 @@
    "exposto": true
   },
   "obra-fecho-01.js": {
-   "linhas": 110,
-   "kb": 22.6,
+   "linhas": 111,
+   "kb": 22.9,
    "exportacoes": 3,
    "imports": [
     "obra-base.js"
@@ -3108,7 +3142,7 @@
   },
   "obra-persistencia.js": {
    "linhas": 45,
-   "kb": 6.4,
+   "kb": 6.5,
    "exportacoes": 4,
    "imports": [
     "obra-base.js"
@@ -3122,8 +3156,8 @@
    "exposto": true
   },
   "obra-preparo-01.js": {
-   "linhas": 301,
-   "kb": 44.2,
+   "linhas": 305,
+   "kb": 45.9,
    "exportacoes": 4,
    "imports": [
     "obra-base.js"
@@ -3388,6 +3422,21 @@
    "naGeracao": false,
    "exposto": true
   },
+  "pacote-editorial.js": {
+   "linhas": 17,
+   "kb": 1.7,
+   "exportacoes": 1,
+   "imports": [
+    "proposicoes.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-I01: pacote editorial mínimo de uma cena, por perspectiva, para revisão humana ou por IA externa",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "pacote-v2.js": {
    "linhas": 107,
    "kb": 12,
@@ -3455,6 +3504,19 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — v5.42 · P09-D-02: gramática ponderada (PCFG) para escolher estruturas.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "perfil-editorial.js": {
+   "linhas": 18,
+   "kb": 2,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-P04: perfil editorial local, separado das leis do mundo, dos valores dos personagens e da",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -3750,7 +3812,8 @@
    "exportacoes": 3,
    "imports": [],
    "importadoPor": [
-    "index.js"
+    "index.js",
+    "pacote-editorial.js"
    ],
    "responsabilidade": "Motor narrativo — MN-H01: compila um evento confirmado em proposições com polaridade, modalidade, tempo e foco, e",
    "mencoesTeste": 0,

@@ -690,6 +690,13 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.57.0 · Programa MN: sementes separadas, planos hierárquicos, editorial
+
+- Programa MN em 88 de 149 tarefas e 11 de 28 requisitos.
+- Sementes de decisão, prosa e ensaio (opcoes.sementes); trocar a prosa muda só a forma de dizer.
+- Perfil editorial e pacote editorial por cena; benchmark por etapa; níveis de detalhe; plano hierárquico com reparo.
+- Texto gerado igual ao da v5.56.
+
 ## v5.56.0 · Programa MN: quem sabe o quê, planos e linguagem
 
 - Programa MN em 82 de 149 tarefas e 10 de 28 requisitos.

@@ -5247,7 +5247,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -5293,6 +5293,11 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-d.test.js › MN-D09 Mudança no capítulo 3 aponta primeira cena afetada e preserva ramo anterior",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-d-d10.test.js › MN-D10 Trocar só a semente de prosa muda o texto e mantém eventos, estado e sorteios materiais idênticos",
     "data": "2026-12-25"
    }
   ]
@@ -5540,13 +5545,19 @@
    "MN-I05"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-i.test.js › MN-I01 Inclui fatos obrigatórios, estilo e âncoras sem spoilers desnecessários",
+    "data": "2026-12-25"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-J",
@@ -5776,9 +5787,9 @@
   "estados": [
    "concluida",
    "concluida",
+   "concluida",
    "pendente",
-   "pendente",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5795,6 +5806,16 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-o.test.js › MN-O02 Mentira, negociação, recusa, espera e confronto explicam requisitos, ganho, risco e preço",
     "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-o.test.js › MN-O03 Cada passo do plano pode ser executado pelos operadores reais, bloqueio provoca reparo",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-o.test.js › MN-O05 Subir e descer de nível preserva idade, localização, agenda, efeitos e obrigações",
+    "data": "2026-12-25"
    }
   ]
  },
@@ -5815,7 +5836,7 @@
    "concluida",
    "concluida",
    "pendente",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5830,6 +5851,11 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-p-p02.test.js › MN-P02 Corpo criança não herda maturidade física, identidade não duplica e transferência é explícita",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-p-p04.test.js › MN-P04 Configurar violência, terror, linguagem, romance adulto, elipse e intensidade sem impor punição moral automática",
     "data": "2026-12-25"
    }
   ]
@@ -5887,14 +5913,20 @@
    "MN-R06"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-r.test.js › MN-R01 Cada execução indica quantos capítulos foram planejados, simulados, escritos, verificados, arquivados e reabertos",
+    "data": "2026-12-25"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-S",

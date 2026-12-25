@@ -2,6 +2,15 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 158 · 2026-12-25 · v5.57.0 · programa MN: 88/149 e 11/28 requisitos (sementes separadas, planos hierárquicos, editorial)
+
+Feitas e marcadas com evidência: D10, P04, I01, R01, O05, O03. Requisito fechado: REQ-MN-D.
+- Sementes separadas de decisão, prosa e ensaio: trocar só a prosa muda o texto e mantém eventos de cada cena, estado material e estado final dos geradores de decisão. Para isso, as funções de dizer do afeto, das metas e do enredo passaram a sortear da prosa e a devolver os geradores de decisão como estavam (só quando há semente de prosa própria; sem ela, nada muda). Limite registrado: emoções das reações narradas dependem da prosa.
+- Perfil editorial local (mostrar, atenuar, elipse, omitir) sem punição moral automática; pacote editorial por cena e perspectiva sem spoiler.
+- Benchmark por etapa com contagem de capítulos planejados, simulados, escritos, verificados, arquivados e reabertos.
+- Seis níveis de detalhe que preservam idade, local, agenda, efeitos e obrigações; plano hierárquico sobre os operadores reais com reparo em bloqueio.
+- Texto das obras de controle inalterado (7e9a7f316c27, 6e65cb8ef11e; projeção 1602acf4257e8226).
+
 ## Incremento 157 · 2026-12-25 · v5.56.0 · programa MN: 82/149 e 10/28 requisitos (quem sabe o quê, planos e linguagem)
 
 Feitas e marcadas com evidência: N04, Q03, P02, F05, F04, Q01, M06, H06. Nenhum requisito novo fechado (os de F, H, N, P e Q ainda têm tarefas abertas).

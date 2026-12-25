@@ -265,3 +265,7 @@
 262. **Ato de fala escolhe o evento pelo efeito epistêmico** (MN-Q03): afirmar o falso é mentir; perguntar só dá hipótese; silêncio não transmite.
 263. **Plano não conserta o mundo** (MN-F05): ameaça a pré-condição leva a outro caminho; o planejador só emite eventos do próprio agente.
 264. **Snapshot é dado derivado** (MN-M06): compactar apaga snapshots, nunca eventos; o replay integral é a referência.
+265. **Função de dizer não consome sorteio de decisão** (MN-D10): com semente de prosa própria, as funções marcadas como de prosa sorteiam de uma semente derivada da prosa e restauram o gerador de decisão; sem semente própria, o comportamento antigo fica, para não mudar as obras.
+266. **Perfil editorial só decide apresentação** (MN-P04): nunca emite evento, pune ou mexe em reputação.
+267. **Detalhe desce, invariantes ficam** (MN-O05): idade, local, agenda, efeitos e obrigações continuam valendo em nível baixo.
+268. **Plano hierárquico termina em operador real** (MN-O03): cada passo é conferido por N.previa; bloqueio vira reparo, não desfazimento.

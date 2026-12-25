@@ -49,3 +49,47 @@ describe('MN-O02', () => {
     expect(M.deliberarBDI(N, 'Ca', calmo, alts).factiveis.find((x) => x.acao === 'confrontar Orestes').risco.custoEsperado).toBeLessThan(conf.risco.custoEsperado);
   });
 });
+
+describe('MN-O05', () => {
+  it('MN-O05 Subir e descer de nível preserva idade, localização, agenda, efeitos e obrigações', () => {
+    expect(M.NIVEIS_DETALHE).toHaveLength(6); expect(M.nivelPara({ relevancia: 0 })).toBe(0); expect(M.nivelPara({ relevancia: 0.95 })).toBe(5); expect(M.nivelPara({ relevancia: 0.2, urgencia: 0.7 })).toBe(4); // urgência sobe o nível
+    expect(M.nivelPara({ relevancia: 0.5 }, [0.6, 0.7, 0.8, 0.9, 0.95])).toBe(0); // limiares configuráveis
+    const D = M.criarNiveisDeDetalhe();
+    D.criar('caetano', { idade: 30, local: 'cais', cap: 1, capitulosPorAno: 12, agenda: [{ o: 'ir à feira', cap: 4, local: 'feira' }, { o: 'voltar ao farol', cap: 20, local: 'farol' }],
+      efeitos: [{ atributo: 'divida', delta: -3, cap: 6 }], obrigacoes: ['prom-barco'], detalhe: { humor: 'ansioso', pensamentos: ['preciso pagar o barco'] } });
+    // desce para resumo no capítulo 2 e fica longe da cena até o 14
+    const baixo = D.mudar('caetano', 1, 2); expect(baixo.detalhe).toBeNull(); expect(baixo).toMatchObject({ local: 'cais', obrigacoes: ['prom-barco'] });
+    D.avancarAte(10); const meio = D.ver('caetano'); expect(meio.local).toBe('feira'); expect(meio.estado.divida).toBe(-3); // agenda cumprida e efeito aplicado mesmo em nível baixo
+    // sobe para cena no 14: idade avançou com o tempo, local e agenda coerentes, efeito aplicado uma vez, obrigação mantida
+    const alto = D.mudar('caetano', 5, 14); expect(alto.idade).toBe(+(30 + 13 / 12).toFixed(4)); expect(alto.local).toBe('feira'); expect(alto.estado.divida).toBe(-3);
+    expect(alto.agenda.map((a) => a.feito ?? false)).toEqual([true, false]); expect(alto.obrigacoes).toEqual(['prom-barco']); expect(alto.detalhe).toMatchObject({ humor: 'ansioso', pensamentos: ['preciso pagar o barco'], reconstruido: true });
+    // subir e descer de novo não reaplica efeito nem refaz agenda
+    D.mudar('caetano', 0, 15); D.mudar('caetano', 4, 16); expect(D.ver('caetano').estado.divida).toBe(-3); expect(D.registro.filter((x) => x.efeito).length).toBe(1); expect(D.registro.filter((x) => x.cumpriu).length).toBe(1);
+    D.avancarAte(21); expect(D.ver('caetano').local).toBe('farol');
+    expect(D.porRelevancia('caetano', { relevancia: 0.3 }, 22).nivel).toBe(2);
+  });
+});
+
+describe('MN-O03', () => {
+  it('MN-O03 Cada passo do plano pode ser executado pelos operadores reais, bloqueio provoca reparo', () => {
+    const N = M.criarNucleo({ personagens: { L: { nome: 'Lara' }, O: { nome: 'Orestes' } } }); N.emitir('mover', { agente: 'L', local: 'casa' });
+    N.registrarAcao('trocar_por_mapa', { pre: [{ tipo: 'vivo', sujeito: '$agente' }, { tipo: 'recurso', sujeito: '$agente', objeto: 'moedas', valor: 3 }], efe: [{ tipo: 'incrementa', sujeito: '$agente', objeto: 'moedas', valor: 3, fator: -1 }] });
+    N.registrarAcao('copiar_mapa', { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [] });
+    const metodos = {
+      'obter mapa': [{ nome: 'comprar', custo: 1, subtarefas: ['ir à feira', { op: 'trocar_por_mapa', papeis: {} }] }, { nome: 'copiar', custo: 5, subtarefas: ['ir ao arquivo', { op: 'copiar_mapa', papeis: {} }] }],
+      'ir à feira': [{ nome: 'andar', subtarefas: [{ op: 'mover', papeis: { local: 'feira' } }] }], 'ir ao arquivo': [{ nome: 'andar', subtarefas: [{ op: 'mover', papeis: { local: 'arquivo' } }] }],
+    };
+    N.emitir('mudar_estado', { objeto: N.pers('L'), atributo: 'moedas', valor: 5 }); const H = M.criarHTN(N, metodos);
+    // decomposição até passos primitivos, todos operadores reais do núcleo
+    const d = H.decompor('L', 'obter mapa'); expect(d.ok).toBe(true); expect(d.metodo).toBe('comprar'); expect(d.passos.map((p) => p.op)).toEqual(['mover', 'trocar_por_mapa']); expect(d.passos.every((p) => N.previa(p.op, { agente: 'L', ...p.papeis }) !== null)).toBe(true);
+    // bloqueio: no caminho, Lara perde as moedas; o passo de comprar é recusado pelo núcleo e o plano é reparado por cópia
+    const r = H.executar('L', 'obter mapa', { aoPasso: (p) => { if (p.op === 'trocar_por_mapa') N.emitir('mudar_estado', { objeto: N.pers('L'), atributo: 'moedas', valor: 0 }); } });
+    expect(r.ok).toBe(true); expect(r.reparos).toBe(1); expect(r.log.map((x) => x.passo ?? `bloqueio:${x.bloqueio}`)).toEqual(['mover', 'bloqueio:trocar_por_mapa', 'mover', 'copiar_mapa']);
+    // vínculo de intenção: cada evento sabe a que objetivo e tarefa servia
+    expect(r.log.at(-1).intencao).toBe('obter mapa › obter mapa:copiar › copiar_mapa'); expect(r.log[0].intencao).toBe('obter mapa › obter mapa:comprar › ir à feira:andar › mover');
+    // o que já aconteceu não é desfeito: Lara foi à feira antes de ir ao arquivo
+    expect(N.eventos.filter((e) => e.tipo === 'mover' && e.papeis.agente === N.pers('L')).map((e) => N.entidadePorId(e.papeis.local).nome)).toEqual(['casa', 'feira', 'arquivo']);
+    // busca limitada: estoura e diz; tarefa sem método falha honesta
+    const ciclo = { a: [{ nome: 'x', subtarefas: ['a'] }] }; expect(M.criarHTN(N, ciclo, { limite: 20 }).decompor('L', 'a').motivo).toMatch(/limite de 20|nenhum método/); expect(H.decompor('L', 'voar').ok).toBe(false);
+  });
+});

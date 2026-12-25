@@ -4,12 +4,12 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 82 / 149 concluídas (141 do prompt, 8 acrescentadas) |
-| Requisitos | 10 / 28 satisfeitos |
+| Tarefas | 88 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Requisitos | 11 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-F06, MN-G05, MN-I01, MN-L06, MN-M07, MN-M09, MN-N06, MN-O03, MN-O05, MN-P03, MN-P04, MN-Q02, MN-R01, MN-D10, MN-L07 |
+| Prontas agora | MN-F06, MN-G05, MN-I02, MN-L06, MN-M07, MN-M09, MN-N06, MN-O04, MN-O06, MN-P03, MN-P05, MN-Q02, MN-L07 |
 | Caminho crítico (16) | MN-G05 → MN-G06 → MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
@@ -56,7 +56,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 | REQ-MN-A | Linha de base e integração (P0) | A01, A02, A03, A04, A05, A06, A00 | sim |
 | REQ-MN-B | Persistência recuperável (P0) | B01, B02, B03, B04, B05, B06, B07, B08, B09, B10 | sim |
 | REQ-MN-C | Universo e premissa externos (P0) | C01, C02, C03, C04, C05, C06, C07, C08 | sim |
-| REQ-MN-D | Estado e causalidade (P0) | D01, D02, D03, D04, D05, D06, D07, D08, D09, D10 | não |
+| REQ-MN-D | Estado e causalidade (P0) | D01, D02, D03, D04, D05, D06, D07, D08, D09, D10 | sim |
 | REQ-MN-E | Memória individual e informação (P0) | E01, E02, E03, E04, E05, E06, E07 | sim |
 | REQ-MN-F | Planejamento e personagens (P1) | F01, F02, F03, F04, F05, F06, F07, F08, F09 | não |
 | REQ-MN-G | Tensão, emoção e interesse (P1) | G01, G02, G03, G04, G05, G06, G07, G08, G09 | não |
@@ -345,7 +345,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## D · Estado e causalidade (P0)
 
-Áreas: nucleo.js, mundo.js, acoes.js, causal.js, confirmacao.js, enredo-generico.js. 9 de 10 concluídas.
+Áreas: nucleo.js, mundo.js, acoes.js, causal.js, confirmacao.js, enredo-generico.js. 10 de 10 concluídas.
 
 ### [x] MN-D01 · Definir autoridade de cada campo entre núcleo, mundo, agentes e roteiro
 
@@ -437,14 +437,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.55: retcon.js — cânone validado nos eventos confirmados do diário; impacto de retcon com dependentes e primeira cena afetada; aplicar cria ramo antes do evento mudado e preserva o anterior.
 - **Evidências:** `tests/mn/fase-d.test.js › MN-D09 Mudança no capítulo 3 aponta primeira cena afetada e preserva ramo anterior`
 
-### [ ] MN-D10 · Separar sementes de decisão, de prosa e de ensaio
+### [x] MN-D10 · Separar sementes de decisão, de prosa e de ensaio
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 6 · **acrescentada na reconciliação**
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 6 · **acrescentada na reconciliação**
 - **Depende de:** D03, A06
 - **Aceite:** Trocar só a semente de prosa muda o texto e mantém eventos, estado e sorteios materiais idênticos
 - **Teste previsto:** `tests/mn/fase-d.test.js › MN-D10 Trocar só a semente de prosa muda o texto e mantém eventos, estado e sorteios materiais idênticos`
 - **Base no legado:** P15-C
-- **Situação na v5.47:** Acrescentada na reconciliação: Exigido no algoritmo por cena (seção 6, passo 1) e em nenhuma tarefa das tabelas.
+- **Situação na v5.47:** Feito na v5.57: opcoes.sementes { decisao, prosa, ensaio } — decisão (subsistemas, cascata, diretor, agentes), prosa (obra, discurso, diálogo, criatividade, aprendizado e as funções de dizer do afeto, das metas e do enredo, isoladas dos geradores de decisão) e ensaio (nunca toca a obra). Trocar só a prosa muda o texto e mantém os eventos de cada cena, o estado material e o estado final dos geradores de decisão; sem sementes, a obra é a de antes. Limite registrado: as emoções sentidas nas reações narradas dependem da prosa (camada de expressão), e o gerador da focalização é tratado como prosa. Acrescentada na reconciliação: Exigido no algoritmo por cena (seção 6, passo 1) e em nenhuma tarefa das tabelas.
+- **Evidências:** `tests/mn/fase-d-d10.test.js › MN-D10 Trocar só a semente de prosa muda o texto e mantém eventos, estado e sorteios materiais idênticos`
 
 ## E · Memória individual e informação (P0)
 
@@ -803,16 +804,17 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## I · Revisão por IA externa (P1)
 
-Áreas: anotacao.js, revisao.js, verificadores.js, site/index.template.html. 0 de 5 concluídas.
+Áreas: anotacao.js, revisao.js, verificadores.js, site/index.template.html. 1 de 5 concluídas.
 
-### [ ] MN-I01 · Exportar pacote editorial mínimo por cena e perspectiva
+### [x] MN-I01 · Exportar pacote editorial mínimo por cena e perspectiva
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 9
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 9
 - **Depende de:** H02, E02
 - **Aceite:** Inclui fatos obrigatórios, estilo e âncoras sem spoilers desnecessários
 - **Teste previsto:** `tests/mn/fase-i.test.js › MN-I01 Inclui fatos obrigatórios, estilo e âncoras sem spoilers desnecessários`
 - **Base no legado:** P18-J
-- **Situação na v5.47:** anotacao.js está na geração do piloto (gerarObra com anotar e exportarAnotado); o enredo genérico ainda não tem a mesma interface.
+- **Situação na v5.47:** Feito na v5.57: pacote-editorial.js (exportarPacoteEditorial) — revisão de base, cena, perspectiva, fatos obrigatórios com ID de origem, estilo, âncoras e instrução; sem capítulo futuro, sem o que o focal não sabe, sem reservado; a resposta é um edicao.json válido.
+- **Evidências:** `tests/mn/fase-i.test.js › MN-I01 Inclui fatos obrigatórios, estilo e âncoras sem spoilers desnecessários`
 
 ### [ ] MN-I02 · Definir retorno editado por ID de cena e versão base
 
@@ -1211,7 +1213,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## O · Agentes, simulação seletiva e futuros (P1)
 
-Áreas: agentes.js, deliberador.js, coletivos.js, fora-de-cena.js, mente-motivacional.js, teoria-mente.js. 2 de 10 concluídas.
+Áreas: agentes.js, deliberador.js, coletivos.js, fora-de-cena.js, mente-motivacional.js, teoria-mente.js. 4 de 10 concluídas.
 
 ### [x] MN-O01 · Formalizar ficha individual, valores, metas, memória, capacidades e conflitos
 
@@ -1233,13 +1235,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.52: deliberacao-bdi.js — infactíveis saem com o requisito que faltou; factíveis com ganho por desejo pesado pelos valores, risco esperado (aversão pelo autocontrole) e preço.
 - **Evidências:** `tests/mn/fase-o.test.js › MN-O02 Mentira, negociação, recusa, espera e confronto explicam requisitos, ganho, risco e preço`
 
-### [ ] MN-O03 · Integrar busca limitada por objetivos, decomposição hierárquica e vínculos de intenção
+### [x] MN-O03 · Integrar busca limitada por objetivos, decomposição hierárquica e vínculos de intenção
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 13
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 13
 - **Depende de:** O02, F02
 - **Aceite:** Cada passo do plano pode ser executado pelos operadores reais, bloqueio provoca reparo
 - **Teste previsto:** `tests/mn/fase-o.test.js › MN-O03 Cada passo do plano pode ser executado pelos operadores reais, bloqueio provoca reparo`
 - **Base no legado:** P05-B, P06-B
+- **Situação na v5.47:** Feito na v5.57: htn-operadores.js (criarHTN) — decomposição por métodos até operadores reais conferidos por N.previa, busca com limite de expansões, intenção ligada à cadeia de tarefas em cada evento, e reparo por outro método quando o núcleo recusa um passo, sem desfazer o que já aconteceu.
+- **Evidências:** `tests/mn/fase-o.test.js › MN-O03 Cada passo do plano pode ser executado pelos operadores reais, bloqueio provoca reparo`
 
 ### [ ] MN-O04 · Simular futuros alternativos em estados isolados
 
@@ -1249,14 +1253,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Teste previsto:** `tests/mn/fase-o.test.js › MN-O04 Três opções comparáveis, simulação rejeitada não muda fatos, segredos ou sorteios de produção`
 - **Base no legado:** sem equivalente
 
-### [ ] MN-O05 · Implementar seis níveis de detalhe configuráveis por relevância e urgência
+### [x] MN-O05 · Implementar seis níveis de detalhe configuráveis por relevância e urgência
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 10
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 10
 - **Depende de:** O01, M05
 - **Aceite:** Subir e descer de nível preserva idade, localização, agenda, efeitos e obrigações
 - **Teste previsto:** `tests/mn/fase-o.test.js › MN-O05 Subir e descer de nível preserva idade, localização, agenda, efeitos e obrigações`
 - **Base no legado:** P05-H
-- **Situação na v5.47:** fora-de-cena.js existe, mas não é importado por obra.js.
+- **Situação na v5.47:** Feito na v5.57: niveis-detalhe.js — seis níveis por relevância e urgência (limiares configuráveis); descer resume o detalhe e mantém idade, local, agenda, efeitos e obrigações; em nível baixo o tempo passa (agenda cumprida, efeito aplicado uma vez); subir reconstrói o detalhe.
+- **Evidências:** `tests/mn/fase-o.test.js › MN-O05 Subir e descer de nível preserva idade, localização, agenda, efeitos e obrigações`
 
 ### [ ] MN-O06 · Simular tempo fora de cena por fila e atualização sob demanda
 
@@ -1300,7 +1305,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## P · Autoria, universos e política editorial (P1)
 
-Áreas: pacotes.js, multiverso.js, canone.js, perfis-estilo.js, site, premissas. 2 de 8 concluídas.
+Áreas: pacotes.js, multiverso.js, canone.js, perfis-estilo.js, site, premissas. 3 de 8 concluídas.
 
 ### [x] MN-P01 · Publicar modelos de JSON de universo, premissa, sobreposição e edição
 
@@ -1330,13 +1335,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Teste previsto:** `tests/mn/fase-p.test.js › MN-P03 Rastrear item, habilidade incompatível, custo, tempo local e efeito de retorno`
 - **Base no legado:** P13-D
 
-### [ ] MN-P04 · Criar perfil editorial local separado de leis, valores e reputação
+### [x] MN-P04 · Criar perfil editorial local separado de leis, valores e reputação
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 6
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 6
 - **Depende de:** C03
 - **Aceite:** Configurar violência, terror, linguagem, romance adulto, elipse e intensidade sem impor punição moral automática
 - **Teste previsto:** `tests/mn/fase-p.test.js › MN-P04 Configurar violência, terror, linguagem, romance adulto, elipse e intensidade sem impor punição moral automática`
 - **Base no legado:** sem equivalente
+- **Situação na v5.47:** Feito na v5.57: perfil-editorial.js — tetos por eixo (violência, terror, linguagem, romance adulto), elipse e intensidade decidem mostrar, atenuar, elipse ou omitir; o perfil nunca emite evento, pune ou mexe em reputação.
+- **Evidências:** `tests/mn/fase-p-p04.test.js › MN-P04 Configurar violência, terror, linguagem, romance adulto, elipse e intensidade sem impor punição moral automática`
 
 ### [ ] MN-P05 · Validar limites editoriais e acesso por identidade, idade física e linha temporal
 
@@ -1448,15 +1455,17 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## R · Escala extrema e entrega verificável (P1)
 
-Áreas: tests/longa-duracao, tests/escala, tools/cem-mil.mjs, docs/desenvolvimento. 0 de 6 concluídas.
+Áreas: tests/longa-duracao, tests/escala, tools/cem-mil.mjs, docs/desenvolvimento. 1 de 6 concluídas.
 
-### [ ] MN-R01 · Separar benchmarks de armazenamento, simulação, realização e revisão
+### [x] MN-R01 · Separar benchmarks de armazenamento, simulação, realização e revisão
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 4
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 4
 - **Depende de:** L03, M01
 - **Aceite:** Cada execução indica quantos capítulos foram planejados, simulados, escritos, verificados, arquivados e reabertos
 - **Teste previsto:** `tests/mn/fase-r.test.js › MN-R01 Cada execução indica quantos capítulos foram planejados, simulados, escritos, verificados, arquivados e reabertos`
 - **Base no legado:** P00-C
+- **Situação na v5.47:** Feito na v5.57: tools/mn/bench-etapas.mjs — conta capítulos planejados, simulados, escritos, verificados, arquivados e reabertos (conferidos por hash), com tempos de planejamento, simulação+realização (o motor as intercala), revisão, armazenamento e reabertura.
+- **Evidências:** `tests/mn/fase-r.test.js › MN-R01 Cada execução indica quantos capítulos foram planejados, simulados, escritos, verificados, arquivados e reabertos`
 
 ### [ ] MN-R02 · Testar 100 mil passos completos de estado com informações remotas
 
