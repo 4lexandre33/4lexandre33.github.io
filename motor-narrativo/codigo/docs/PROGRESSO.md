@@ -4,6 +4,22 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-25 · v5.73.0 · Programa MN, 132 de 149: provas de entrega e leitura cega pronta para leitores
+
+**Obras de 30 capítulos completos.** Foram 5 histórias, cada uma com 3 sementes.
+- **Pilotos:** saem inteiros, sem nenhum capítulo travado.
+- **Mundos inventados do zero:** o material acaba no quarto ou quinto capítulo. Dali em diante, o motor repete frases que já usou. Sem um mínimo de palavras configurado, ele publica essa repetição em vez de parar.
+- **Gênero:** escolher "terror" ou "realista" não muda nada nesses mundos.
+
+Esses problemas estão registrados no relatório.
+
+**Ensaio de 100 capítulos.** Em resumo:
+- o processo foi derrubado no meio da gravação, e outro processo continuou sem pular nem repetir nada, com o resultado idêntico ao de uma geração sem interrupção;
+- o arquivo frio respondeu certo depois de reaberto;
+- uma alteração feita num ramo novo não mexeu em nada da versão original.
+
+**Leitura cega.** Está pronta para leitores de verdade. A página traz 12 pares de trechos da mesma história, numa versão com a dramaturgia nova e noutra sem ela, sem dizer qual é qual. Cada leitor compara clareza, vontade de continuar, motivação dos personagens e surpresa justa. São precisos pelo menos 5 leitores. Essa etapa não pode ser simulada, e o resto do grafo depende dela.
+
 ## 2026-12-25 · v5.72.0 · Programa MN, 130 de 149: a história guarda o clímax para o fim
 
 Em obras de 30 capítulos, o motor costumava gastar o grande confronto no meio: o clímax era detectado por volta do capítulo 17, ou nem aparecia. Agora existe uma opção de dramaturgia. Com ela, cada capítulo sabe em que fase da história está, e o plano das cenas se ajusta a isso:

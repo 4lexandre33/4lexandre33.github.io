@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.72.0
+- **Versão do motor:** 5.73.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-25T19:31:52.931Z
+- **Grafo gerado em:** 2026-12-25T21:02:43.798Z
 - **Tarefas:** 566 (270 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 547 de 566
+- **Concluídas:** 549 de 566
 - **Requisitos:** 234, satisfeitos 228 (97,4%)
-- **Por estado:** concluida 547 · pendente 19
+- **Por estado:** concluida 549 · bloqueada 1 · pendente 16
 
 ## Como usar (Claude Code)
 
@@ -35,7 +35,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [MN-G](#fase-mn-g) | PROGRAMA MN · TENSÃO, EMOÇÃO E INTERESSE (P1) | 9 | 9 |
 | [x] | [MN-H](#fase-mn-h) | PROGRAMA MN · LINGUAGEM ESCRITA E MONTAGEM (P1) | 11 | 11 |
 | [x] | [MN-I](#fase-mn-i) | PROGRAMA MN · REVISÃO POR IA EXTERNA (P1) | 5 | 5 |
-| [ ] | [MN-J](#fase-mn-j) | PROGRAMA MN · PROVAS DE ENTREGA (P1) | 9 | 2 |
+| [ ] | [MN-J](#fase-mn-j) | PROGRAMA MN · PROVAS DE ENTREGA (P1) | 9 | 4 |
 | [ ] | [MN-K](#fase-mn-k) | PROGRAMA MN · MELHORIAS OPCIONAIS APÓS ESTABILIZAÇÃO (P2) | 4 | 0 |
 | [ ] | [MN-L](#fase-mn-l) | PROGRAMA MN · EXECUÇÃO LOCAL E ORÇAMENTO DE RECURSOS (P0) | 8 | 7 |
 | [x] | [MN-M](#fase-mn-m) | PROGRAMA MN · BANCO LOCAL E MEMÓRIA DE GRANDE ESCALA (P0) | 9 | 9 |
@@ -3194,7 +3194,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase MN-J
 
-**PROGRAMA MN · PROVAS DE ENTREGA (P1)** — 2 de 9 tarefas concluídas.
+**PROGRAMA MN · PROVAS DE ENTREGA (P1)** — 4 de 9 tarefas concluídas.
 
 ### [x] MN-J01 · Criar testes negativos e gabaritos independentes
 
@@ -3268,9 +3268,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 14
 - **legado:** ["P18-J"]
 
-### [ ] MN-J03 · Validar 30 capítulos integrais com três sementes por cenário
+### [x] MN-J03 · Validar 30 capítulos integrais com três sementes por cenário
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-J03`
 - **Tipo:** macrotarefa
 - **Fase:** MN-J — PROGRAMA MN · PROVAS DE ENTREGA (P1)
@@ -3286,25 +3286,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `tests`, `tools`, `docs/desenvolvimento`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] Relatar por semente falhas, repetições, custos e capítulos bloqueados
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Relatar por semente falhas, repetições, custos e capítulos bloqueados
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
   - [ ] `tests/mn/fase-j.test.js › MN-J03 Relatar por semente falhas, repetições, custos e capítulos bloqueados`
 - **Riscos:**
   - regressão de desempenho, memória ou formato: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; salvos antigos continuam legíveis
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-j-j03.test.js › MN-J03 Relatar por semente falhas, repetições, custos e capítulos bloqueados` (2026-12-25)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.73: tools/mn/validar-integral.mjs (validarIntegral, validarObra, relatorioMarkdown) — cinco cenários × três sementes × 30 capítulos no tamanho padrão; por semente: falhas (exceção, erros de forma, críticos graves, viradas faltando), repetições (rep3/rep4, frases longas repetidas, títulos), custos (ms por capítulo, palavras/s, heap) e bloqueados (exceção, sem material, corpo curto, 60%+ de frases já vistas). Relatório em docs/desenvolvimento/VALIDACAO_J03.md: pilotos sem bloqueio (nota 52–53, ~3,3 s/capítulo, crise e clímax faltando em 2 de 6 sem a opção de dramaturgia); mundos genéricos esgotam o material no capítulo 4–5 e repetem 60–75% das frases daí em diante (25–27 capítulos bloqueados por obra, nota 4–10), e o gênero não muda nada no enredo genérico.
 - **programa:** MN
 - **refPrompt:** J03
 - **origem:** prompt
 - **onda:** 24
 - **legado:** ["P16-H"]
 
-### [ ] MN-J04 · Ensaiar 100 capítulos com arquivo frio e ramificação
+### [x] MN-J04 · Ensaiar 100 capítulos com arquivo frio e ramificação
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-J04`
 - **Tipo:** macrotarefa
 - **Fase:** MN-J — PROGRAMA MN · PROVAS DE ENTREGA (P1)
@@ -3314,22 +3316,24 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Provas de entrega: Ensaiar 100 capítulos com arquivo frio e ramificação. Aceite mínimo: Retomar em outro processo, alterar ramo e conferir nenhum efeito no original.
-- **Dependências:** `MN-J03` (pendente), `MN-F09` (concluída), `MN-B09` (concluída), `MN-I05` (concluída), `MN-L06` (concluída), `MN-M08` (concluída), `MN-O09` (concluída), `MN-L08` (concluída), `MN-N08` (concluída)
+- **Dependências:** `MN-J03` (concluída), `MN-F09` (concluída), `MN-B09` (concluída), `MN-I05` (concluída), `MN-L06` (concluída), `MN-M08` (concluída), `MN-O09` (concluída), `MN-L08` (concluída), `MN-N08` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-J`
 - **Arquivos afetados:** `tests`, `tools`, `docs/desenvolvimento`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] Retomar em outro processo, alterar ramo e conferir nenhum efeito no original
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Retomar em outro processo, alterar ramo e conferir nenhum efeito no original
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
   - [ ] `tests/mn/fase-j.test.js › MN-J04 Retomar em outro processo, alterar ramo e conferir nenhum efeito no original`
 - **Riscos:**
   - regressão de desempenho, memória ou formato: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; salvos antigos continuam legíveis
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-j-j04.test.js › MN-J04 Retomar em outro processo, alterar ramo e conferir nenhum efeito no original` (2026-12-25)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.73: tools/mn/ensaio-j04.mjs (rodarEnsaioJ04) — 100 capítulos em lotes duráveis, cada etapa num processo: referência; outro processo morto (SIGKILL) no meio da gravação do lote 5 (40 capítulos confirmados); um terceiro retoma e termina igual à referência (sem pular nem repetir, mesmos eventos); o frio indexa os 4.839 eventos num processo e responde noutro igual à varredura integral; o volume 1–100 é selado e, noutro processo, uma alteração material aprovada desfaz um acontecimento do capítulo 50 num ramo novo — no principal, manifesto, selo, eventos, capítulos e volume exportado ficam iguais. Registro em docs/desenvolvimento/ENSAIO_J04.json.
 - **programa:** MN
 - **refPrompt:** J04
 - **origem:** prompt
@@ -3338,7 +3342,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ### [ ] MN-J05 · Executar leitura cega de trechos encadeados
 
-- [ ] **Concluída** — estado: `pendente`
+- [ ] **Concluída** — estado: `bloqueada`
 - **ID:** `MN-J05`
 - **Tipo:** macrotarefa
 - **Fase:** MN-J — PROGRAMA MN · PROVAS DE ENTREGA (P1)
@@ -3348,7 +3352,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Provas de entrega: Executar leitura cega de trechos encadeados. Aceite mínimo: Comparar versões sem rótulo por clareza, vontade de continuar, motivação e surpresa justa.
-- **Dependências:** `MN-J03` (pendente)
+- **Dependências:** `MN-J03` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-J`
 - **Arquivos afetados:** `tests`, `tools`, `docs/desenvolvimento`
@@ -3383,7 +3387,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Provas de entrega: Homologar 1.000 × 5.000 no modo integral. Aceite mínimo: 5 milhões de palavras mínimas, recuperação e auditoria causal por arco.
-- **Dependências:** `MN-J04` (pendente), `MN-J05` (pendente), `MN-A04` (concluída), `MN-L07` (pendente)
+- **Dependências:** `MN-J04` (concluída), `MN-J05` (bloqueada), `MN-A04` (concluída), `MN-L07` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-J`
 - **Arquivos afetados:** `tests`, `tools`, `docs/desenvolvimento`
@@ -3524,7 +3528,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Melhorias opcionais após estabilização: Calibrar preferências por gênero e estilo com dados revisados. Aceite mínimo: Ganhos confirmados em histórias separadas das de calibração.
-- **Dependências:** `MN-J05` (pendente)
+- **Dependências:** `MN-J05` (bloqueada)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-K`
 - **Arquivos afetados:** `engine/src/perfil-linguistico.js`, `engine/src/pcfg.js`, `engine/src/aprendizado.js`, `engine/src/calibracao-humana.js`
@@ -3559,7 +3563,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Melhorias opcionais após estabilização: Adicionar comandos escritos de revisão com gramática restrita. Aceite mínimo: Comando ambíguo gera prévia e nunca altera fatos automaticamente.
-- **Dependências:** `MN-J04` (pendente)
+- **Dependências:** `MN-J04` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-K`
 - **Arquivos afetados:** `engine/src/perfil-linguistico.js`, `engine/src/pcfg.js`, `engine/src/aprendizado.js`, `engine/src/calibracao-humana.js`
@@ -3593,7 +3597,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Melhorias opcionais após estabilização: Comparar novas gramáticas e léxico com ablação. Aceite mínimo: Manter apenas melhorias observáveis sem regressão de estado.
-- **Dependências:** `MN-J05` (pendente)
+- **Dependências:** `MN-J05` (bloqueada)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-K`
 - **Arquivos afetados:** `engine/src/perfil-linguistico.js`, `engine/src/pcfg.js`, `engine/src/aprendizado.js`, `engine/src/calibracao-humana.js`
@@ -20829,7 +20833,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] **REQ-MN-I** (Prompt-Claude-Motor.md · I) Revisão por IA externa (P1) — obrigatório
   - tarefas: `MN-I01` ✓, `MN-I02` ✓, `MN-I03` ✓, `MN-I04` ✓, `MN-I05` ✓
 - [ ] **REQ-MN-J** (Prompt-Claude-Motor.md · J) Provas de entrega (P1) — obrigatório
-  - tarefas: `MN-J01` ✓, `MN-J02` ✓, `MN-J03` (pendente), `MN-J04` (pendente), `MN-J05` (pendente), `MN-J06` (pendente), `MN-J07` (pendente), `MN-J08` (pendente), `MN-J09` (pendente)
+  - tarefas: `MN-J01` ✓, `MN-J02` ✓, `MN-J03` ✓, `MN-J04` ✓, `MN-J05` (bloqueada), `MN-J06` (pendente), `MN-J07` (pendente), `MN-J08` (pendente), `MN-J09` (pendente)
 - [ ] **REQ-MN-K** (Prompt-Claude-Motor.md · K) Melhorias opcionais após estabilização (P2)
   - tarefas: `MN-K01` (pendente), `MN-K02` (pendente), `MN-K03` (pendente), `MN-K04` (pendente)
 - [ ] **REQ-MN-L** (Prompt-Claude-Motor.md · L) Execução local e orçamento de recursos (P0) — obrigatório
@@ -22681,6 +22685,10 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Feito na v5.54: tools/mn/gabarito-independente.mjs — gabarito que não importa nada do motor, lê o registro exportado e confere o texto: NOME, ORDEM, SEGREDO, CUSTO, POSSE, MORTE e NEGACAO, cada mutação com seu código.
 - [x] `MN-J02` Executar vertical de 12 capítulos em dois mundos livres e pilotos
   - Feito na v5.66: tools/mn/vertical.mjs — 12 capítulos em lotes duráveis em dois mundos livres (Mares de Vidro e o novo Cidade dos Relógios, sem magia nem combate, em tools/mn/fixtures.mjs) e nos dois pilotos; o processo é morto no meio do 2º lote e outro retoma: os 12 textos saem iguais aos da geração contínua e aos da obra em memória; do diário reaberto, um fato do começo (quem soube ou teve o quê) é achado pelo índice; confronto-texto.js compara cada capítulo com a projeção do núcleo (nomeado antes de existir, condutor de cena ausente, morto agindo, vocabulário de outro universo): zero problemas nos quatro mundos, e os casos negativos são achados. Observado: no planejador genérico os capítulos saem com ~300 palavras para alvo 500 (piso é a H09).
+- [x] `MN-J03` Validar 30 capítulos integrais com três sementes por cenário
+  - Feito na v5.73: tools/mn/validar-integral.mjs (validarIntegral, validarObra, relatorioMarkdown) — cinco cenários × três sementes × 30 capítulos no tamanho padrão; por semente: falhas (exceção, erros de forma, críticos graves, viradas faltando), repetições (rep3/rep4, frases longas repetidas, títulos), custos (ms por capítulo, palavras/s, heap) e bloqueados (exceção, sem material, corpo curto, 60%+ de frases já vistas). Relatório em docs/desenvolvimento/VALIDACAO_J03.md: pilotos sem bloqueio (nota 52–53, ~3,3 s/capítulo, crise e clímax faltando em 2 de 6 sem a opção de dramaturgia); mundos genéricos esgotam o material no capítulo 4–5 e repetem 60–75% das frases daí em diante (25–27 capítulos bloqueados por obra, nota 4–10), e o gênero não muda nada no enredo genérico.
+- [x] `MN-J04` Ensaiar 100 capítulos com arquivo frio e ramificação
+  - Feito na v5.73: tools/mn/ensaio-j04.mjs (rodarEnsaioJ04) — 100 capítulos em lotes duráveis, cada etapa num processo: referência; outro processo morto (SIGKILL) no meio da gravação do lote 5 (40 capítulos confirmados); um terceiro retoma e termina igual à referência (sem pular nem repetir, mesmos eventos); o frio indexa os 4.839 eventos num processo e responde noutro igual à varredura integral; o volume 1–100 é selado e, noutro processo, uma alteração material aprovada desfaz um acontecimento do capítulo 50 num ramo novo — no principal, manifesto, selo, eventos, capítulos e volume exportado ficam iguais. Registro em docs/desenvolvimento/ENSAIO_J04.json.
 - [ ] `MN-J05` Executar leitura cega de trechos encadeados
   - Depende de leitores reais (dono: Alexandre). Preparar material, protocolo e formulário; não simular avaliadores.
 - [ ] `MN-K01` Calibrar preferências por gênero e estilo com dados revisados
@@ -23555,6 +23563,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `MN-I04` — teste: `tests/mn/fase-i-i04.test.js › MN-I04 Alteração material exige aprovação, recalcula dependentes e preserva texto anterior`
 - [x] `MN-I05` — teste: `tests/mn/fase-i-i05.test.js › MN-I05 Restaurar original e edição, conferir ordem e contagem em novo processo`
 - [x] `MN-J02` — teste: `tests/mn/fase-j-j02.test.js › MN-J02 Reiniciar no meio, consultar fato remoto e confrontar texto com projeção`
+- [x] `MN-J03` — teste: `tests/mn/fase-j-j03.test.js › MN-J03 Relatar por semente falhas, repetições, custos e capítulos bloqueados`
+- [x] `MN-J04` — teste: `tests/mn/fase-j-j04.test.js › MN-J04 Retomar em outro processo, alterar ramo e conferir nenhum efeito no original`
 - [x] `MN-L02` — teste: `tests/mn/fase-l-l02.test.js › MN-L02 UI, CLI e Worker informam backend, limites e opções ignoradas, nenhuma perda silenciosa`
 - [x] `MN-L05` — teste: `tests/mn/fase-l-l05.test.js › MN-L05 Interromper enquanto grava e retomar em outro processo sem pular nem repetir um capítulo`
 - [x] `MN-L06` — teste: `tests/mn/fase-l-l06.test.js › MN-L06 Exibir disco restante, último commit, estimativa por lote, gargalo e retomada segura`

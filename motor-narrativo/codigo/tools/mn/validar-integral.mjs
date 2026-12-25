@@ -6,7 +6,7 @@
  * - repetições: trigramas e 4-gramas repetidos (rep3/rep4 do avaliador), frases longas repetidas entre capítulos, títulos iguais;
  * - custos: tempo total, por capítulo, palavras por segundo e heap ao fim;
  * - capítulos bloqueados: capítulo que não saiu (exceção com código), que parou por falta de material (semMaterial) ou cujo
- *   corpo ficou abaixo de 40% da mediana da própria obra.
+ *   corpo ficou abaixo de 40% da mediana da própria obra, ou que repete material (60% ou mais das frases longas já saíram antes).
  *   node tools/mn/validar-integral.mjs [--capitulos 30] [--sementes a,b,c] [--cenarios id,id] [--json saida.json] [--md saida.md]
  */
 const RAIZ = new URL('../../', import.meta.url).pathname;
@@ -27,10 +27,10 @@ export function validarObra(M, o, { ms = 0 } = {}) {
   const caps = o.capitulos || []; const palavras = caps.map((c) => M.palavrasDoCorpo(c.texto)); const med = mediana(palavras);
   const q = M.avaliarQualidade(caps.map((c) => corpoDe(c.texto)).join('\n\n'));
   const vistas = new Map(); let frasesRepetidas = 0; const exemplos = [];
-  caps.forEach((c, i) => { for (const f of corpoDe(c.texto).split(/(?<=[.!?…])\s+/)) { if (f.split(/\s+/).length < 8) continue; const k = f.trim().toLowerCase(); if (vistas.has(k) && vistas.get(k) !== i) { frasesRepetidas++; if (exemplos.length < 3) exemplos.push(f.trim().slice(0, 120)); } else vistas.set(k, i); } });
+  const fracRepetida = caps.map((c, i) => { let n = 0, rep = 0; for (const f of corpoDe(c.texto).split(/(?<=[.!?…])\s+/)) { if (f.split(/\s+/).length < 8) continue; n++; const k = f.trim().toLowerCase(); if (vistas.has(k) && vistas.get(k) !== i) { rep++; frasesRepetidas++; if (exemplos.length < 3) exemplos.push(f.trim().slice(0, 120)); } else vistas.set(k, i); } return n ? rep / n : 0; });
   const titulos = caps.map((c) => String(c.titulo || '').replace(/^Cap[ií]tulo \d+ — /, '')); const titulosRepetidos = titulos.length - new Set(titulos).size;
-  const bloqueados = caps.map((c, i) => (c.semMaterial ? { capitulo: i + 1, motivo: 'sem material novo' } : med && palavras[i] < 0.4 * med ? { capitulo: i + 1, motivo: `corpo de ${palavras[i]} palavras (mediana ${med})` } : null)).filter(Boolean);
-  let faltando = null; if (caps.some((c) => (c.plano || []).length)) try { faltando = M.relatorioDeViradas(o).faltando; } catch { faltando = null; } /* o planejador genérico não registra plano de cenas: viradas não se aplicam */
+  const bloqueados = caps.map((c, i) => (c.semMaterial ? { capitulo: i + 1, motivo: 'sem material novo' } : fracRepetida[i] >= 0.6 ? { capitulo: i + 1, motivo: `repete material: ${Math.round(100 * fracRepetida[i])}% das frases longas já saíram antes` } : med && palavras[i] < 0.4 * med ? { capitulo: i + 1, motivo: `corpo de ${palavras[i]} palavras (mediana ${med})` } : null)).filter(Boolean);
+  let faltando = null; if (caps.some((c) => (c.propp || []).length)) try { faltando = M.relatorioDeViradas(o).faltando; } catch { faltando = null; } /* o planejador genérico não registra plano de cenas: viradas não se aplicam */
   const total = palavras.reduce((a, b) => a + b, 0);
   return {
     capitulos: caps.length,
@@ -60,7 +60,7 @@ export function relatorioMarkdown(r) {
     `Execuções: ${r.resumo.execucoes}. Com exceção: ${r.resumo.comExcecao}. Capítulos bloqueados: ${r.resumo.capitulosBloqueados}. Erros de forma: ${r.resumo.errosDeForma}. Críticos graves: ${r.resumo.criticosGraves}. Frases longas repetidas entre capítulos: ${r.resumo.frasesRepetidas}.`, '',
     '| cenário | semente | caps | palavras | nota | erros de forma | graves | viradas faltando | rep3 | rep4 | frases repetidas | títulos repetidos | ms/cap | palavras/s | heap MB | bloqueados |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|'];
   for (const l of r.linhas) { if (l.falhas.excecao) { L.push(`| ${l.cenario} | ${l.semente} | 0 | — | — | — | — | — | — | — | — | — | — | — | — | exceção: ${l.falhas.excecao} |`); continue; }
-    L.push(`| ${l.cenario} | ${l.semente} | ${l.capitulos} | ${l.custos.palavras} | ${l.falhas.nota} | ${l.falhas.errosDeForma} | ${l.falhas.criticosGraves} | ${l.falhas.viradasFaltando == null ? 'n/a' : l.falhas.viradasFaltando.join(', ') || '—'} | ${l.repeticoes.rep3} | ${l.repeticoes.rep4} | ${l.repeticoes.frasesRepetidas} | ${l.repeticoes.titulosRepetidos} | ${l.custos.msPorCapitulo} | ${l.custos.palavrasPorSegundo} | ${l.custos.heapMB} | ${l.bloqueados.map((b) => `${b.capitulo}: ${b.motivo}`).join('; ') || '—'} |`); }
+    L.push(`| ${l.cenario} | ${l.semente} | ${l.capitulos} | ${l.custos.palavras} | ${l.falhas.nota} | ${l.falhas.errosDeForma} | ${l.falhas.criticosGraves} | ${l.falhas.viradasFaltando == null ? 'n/a' : l.falhas.viradasFaltando.join(', ') || '—'} | ${l.repeticoes.rep3} | ${l.repeticoes.rep4} | ${l.repeticoes.frasesRepetidas} | ${l.repeticoes.titulosRepetidos} | ${l.custos.msPorCapitulo} | ${l.custos.palavrasPorSegundo} | ${l.custos.heapMB} | ${l.bloqueados.length ? `${l.bloqueados.length}: a partir do ${l.bloqueados[0].capitulo} (${l.bloqueados[0].motivo})` : '—'} |`); }
   return L.join('\n') + '\n';
 }
 

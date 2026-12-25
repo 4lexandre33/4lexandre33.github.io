@@ -1,0 +1,45 @@
+{
+ "estado": "sem leitores",
+ "leitores": 0,
+ "respostas": 0,
+ "recusadas": [],
+ "porCriterio": {
+  "clareza": {
+   "dramaturgia": 0,
+   "padrao": 0,
+   "iguais": 0,
+   "comparacoes": 0,
+   "p": 1,
+   "preferida": "nenhuma"
+  },
+  "continuar": {
+   "dramaturgia": 0,
+   "padrao": 0,
+   "iguais": 0,
+   "comparacoes": 0,
+   "p": 1,
+   "preferida": "nenhuma"
+  },
+  "motivacao": {
+   "dramaturgia": 0,
+   "padrao": 0,
+   "iguais": 0,
+   "comparacoes": 0,
+   "p": 1,
+   "preferida": "nenhuma"
+  },
+  "surpresa": {
+   "dramaturgia": 0,
+   "padrao": 0,
+   "iguais": 0,
+   "comparacoes": 0,
+   "p": 1,
+   "preferida": "nenhuma"
+  }
+ },
+ "minimos": {
+  "leitores": 5,
+  "comparacoesPorCriterio": 30
+ },
+ "decisao": "aguardando leitores reais: nada é decidido"
+}

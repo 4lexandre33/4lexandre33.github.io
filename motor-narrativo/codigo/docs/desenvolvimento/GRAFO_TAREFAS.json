@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-25T19:31:52.931Z",
+ "gerado": "2026-12-25T21:02:43.798Z",
  "estados": [
   "pendente",
   "pronta",
@@ -25834,9 +25834,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 5,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.73: tools/mn/validar-integral.mjs (validarIntegral, validarObra, relatorioMarkdown) — cinco cenários × três sementes × 30 capítulos no tamanho padrão; por semente: falhas (exceção, erros de forma, críticos graves, viradas faltando), repetições (rep3/rep4, frases longas repetidas, títulos), custos (ms por capítulo, palavras/s, heap) e bloqueados (exceção, sem material, corpo curto, 60%+ de frases já vistas). Relatório em docs/desenvolvimento/VALIDACAO_J03.md: pilotos sem bloqueio (nota 52–53, ~3,3 s/capítulo, crise e clímax faltando em 2 de 6 sem a opção de dramaturgia); mundos genéricos esgotam o material no capítulo 4–5 e repetem 60–75% das frases daí em diante (25–27 capítulos bloqueados por obra, nota 4–10), e o gênero não muda nada no enredo genérico.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-j-j03.test.js › MN-J03 Relatar por semente falhas, repetições, custos e capítulos bloqueados",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-J"
@@ -25887,9 +25893,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 5,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.73: tools/mn/ensaio-j04.mjs (rodarEnsaioJ04) — 100 capítulos em lotes duráveis, cada etapa num processo: referência; outro processo morto (SIGKILL) no meio da gravação do lote 5 (40 capítulos confirmados); um terceiro retoma e termina igual à referência (sem pular nem repetir, mesmos eventos); o frio indexa os 4.839 eventos num processo e responde noutro igual à varredura integral; o volume 1–100 é selado e, noutro processo, uma alteração material aprovada desfaz um acontecimento do capítulo 50 num ramo novo — no principal, manifesto, selo, eventos, capítulos e volume exportado ficam iguais. Registro em docs/desenvolvimento/ENSAIO_J04.json.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-j-j04.test.js › MN-J04 Retomar em outro processo, alterar ramo e conferir nenhum efeito no original",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-J"
@@ -25933,7 +25945,7 @@
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 5,
    "notas": "Depende de leitores reais (dono: Alexandre). Preparar material, protocolo e formulário; não simular avaliadores.",
-   "estado": "pendente",
+   "estado": "bloqueada",
    "evidencias": [],
    "invariantes": [],
    "requisitos": [

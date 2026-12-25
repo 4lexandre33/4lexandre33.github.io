@@ -1,0 +1,1449 @@
+{
+ "capitulos": 30,
+ "sementes": [
+  "j03a",
+  "j03b",
+  "j03c"
+ ],
+ "linhas": [
+  {
+   "cenario": "relogios-realista",
+   "semente": "j03a",
+   "capitulos": 30,
+   "falhas": {
+    "excecao": null,
+    "errosDeForma": 0,
+    "criticosGraves": 7,
+    "criticosMedios": 0,
+    "viradasFaltando": null,
+    "nota": 5.3
+   },
+   "repeticoes": {
+    "rep3": 89.25,
+    "rep4": 83.14,
+    "frasesRepetidas": 1526,
+    "exemplos": [
+     "Veio a lembrança de casa, sem pedir licença.",
+     "Bruno queria entender de onde tinha vindo a engrenagem marcada.",
+     "Teodora se lembrou de como as coisas eram antes."
+    ],
+    "titulosRepetidos": 23
+   },
+   "custos": {
+    "ms": 126,
+    "msPorCapitulo": 4,
+    "palavras": 26210,
+    "palavrasPorSegundo": 207336,
+    "heapMB": 31
+   },
+   "bloqueados": [
+    {
+     "capitulo": 5,
+     "motivo": "repete material: 75% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 6,
+     "motivo": "repete material: 65% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 7,
+     "motivo": "repete material: 68% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 8,
+     "motivo": "repete material: 61% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 9,
+     "motivo": "repete material: 68% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 10,
+     "motivo": "repete material: 77% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 11,
+     "motivo": "repete material: 80% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 12,
+     "motivo": "repete material: 83% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 13,
+     "motivo": "repete material: 81% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 14,
+     "motivo": "repete material: 81% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 15,
+     "motivo": "repete material: 95% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 16,
+     "motivo": "repete material: 87% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 17,
+     "motivo": "repete material: 92% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 18,
+     "motivo": "repete material: 88% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 19,
+     "motivo": "repete material: 89% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 20,
+     "motivo": "repete material: 95% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 21,
+     "motivo": "repete material: 93% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 22,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 23,
+     "motivo": "repete material: 95% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 24,
+     "motivo": "repete material: 96% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 25,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 26,
+     "motivo": "repete material: 97% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 27,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 28,
+     "motivo": "repete material: 97% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 29,
+     "motivo": "repete material: 97% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 30,
+     "motivo": "repete material: 97% das frases longas já saíram antes"
+    }
+   ]
+  },
+  {
+   "cenario": "relogios-realista",
+   "semente": "j03b",
+   "capitulos": 30,
+   "falhas": {
+    "excecao": null,
+    "errosDeForma": 0,
+    "criticosGraves": 6,
+    "criticosMedios": 0,
+    "viradasFaltando": null,
+    "nota": 6.3
+   },
+   "repeticoes": {
+    "rep3": 89.29,
+    "rep4": 83.27,
+    "frasesRepetidas": 1505,
+    "exemplos": [
+     "A janela suja — era assim no cartório velho.",
+     "Bruno ainda pensava nisso: de onde tinha vindo a engrenagem marcada.",
+     "A janela suja — era assim no cartório velho."
+    ],
+    "titulosRepetidos": 23
+   },
+   "custos": {
+    "ms": 103,
+    "msPorCapitulo": 3,
+    "palavras": 25851,
+    "palavrasPorSegundo": 250234,
+    "heapMB": 32
+   },
+   "bloqueados": [
+    {
+     "capitulo": 5,
+     "motivo": "repete material: 63% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 6,
+     "motivo": "repete material: 68% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 7,
+     "motivo": "repete material: 71% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 8,
+     "motivo": "repete material: 70% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 9,
+     "motivo": "repete material: 75% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 10,
+     "motivo": "repete material: 77% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 11,
+     "motivo": "repete material: 81% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 12,
+     "motivo": "repete material: 79% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 13,
+     "motivo": "repete material: 83% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 14,
+     "motivo": "repete material: 80% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 15,
+     "motivo": "repete material: 87% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 16,
+     "motivo": "repete material: 86% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 17,
+     "motivo": "repete material: 84% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 18,
+     "motivo": "repete material: 95% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 19,
+     "motivo": "repete material: 92% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 20,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 21,
+     "motivo": "repete material: 95% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 22,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 23,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 24,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 25,
+     "motivo": "repete material: 97% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 26,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 27,
+     "motivo": "repete material: 97% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 28,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 29,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 30,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    }
+   ]
+  },
+  {
+   "cenario": "relogios-realista",
+   "semente": "j03c",
+   "capitulos": 30,
+   "falhas": {
+    "excecao": null,
+    "errosDeForma": 0,
+    "criticosGraves": 8,
+    "criticosMedios": 0,
+    "viradasFaltando": null,
+    "nota": 4.1
+   },
+   "repeticoes": {
+    "rep3": 89.33,
+    "rep4": 83.32,
+    "frasesRepetidas": 1534,
+    "exemplos": [
+     "Bruno e Elisa ficaram um pouco mais perto do que estavam.",
+     "Bruno queria entender de onde tinha vindo a engrenagem marcada.",
+     "Teodora e Elisa ficaram um pouco mais perto do que estavam."
+    ],
+    "titulosRepetidos": 23
+   },
+   "custos": {
+    "ms": 126,
+    "msPorCapitulo": 4,
+    "palavras": 26177,
+    "palavrasPorSegundo": 208367,
+    "heapMB": 48
+   },
+   "bloqueados": [
+    {
+     "capitulo": 5,
+     "motivo": "repete material: 70% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 6,
+     "motivo": "repete material: 63% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 7,
+     "motivo": "repete material: 65% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 8,
+     "motivo": "repete material: 70% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 9,
+     "motivo": "repete material: 72% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 10,
+     "motivo": "repete material: 74% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 11,
+     "motivo": "repete material: 79% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 12,
+     "motivo": "repete material: 83% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 13,
+     "motivo": "repete material: 86% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 14,
+     "motivo": "repete material: 77% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 15,
+     "motivo": "repete material: 87% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 16,
+     "motivo": "repete material: 79% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 17,
+     "motivo": "repete material: 91% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 18,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 19,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 20,
+     "motivo": "repete material: 94% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 21,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 22,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 23,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 24,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 25,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 26,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 27,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 28,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 29,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 30,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    }
+   ]
+  },
+  {
+   "cenario": "relogios-terror",
+   "semente": "j03a",
+   "capitulos": 30,
+   "falhas": {
+    "excecao": null,
+    "errosDeForma": 0,
+    "criticosGraves": 7,
+    "criticosMedios": 0,
+    "viradasFaltando": null,
+    "nota": 5.3
+   },
+   "repeticoes": {
+    "rep3": 89.25,
+    "rep4": 83.14,
+    "frasesRepetidas": 1526,
+    "exemplos": [
+     "Veio a lembrança de casa, sem pedir licença.",
+     "Bruno queria entender de onde tinha vindo a engrenagem marcada.",
+     "Teodora se lembrou de como as coisas eram antes."
+    ],
+    "titulosRepetidos": 23
+   },
+   "custos": {
+    "ms": 99,
+    "msPorCapitulo": 3,
+    "palavras": 26210,
+    "palavrasPorSegundo": 265025,
+    "heapMB": 47
+   },
+   "bloqueados": [
+    {
+     "capitulo": 5,
+     "motivo": "repete material: 75% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 6,
+     "motivo": "repete material: 65% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 7,
+     "motivo": "repete material: 68% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 8,
+     "motivo": "repete material: 61% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 9,
+     "motivo": "repete material: 68% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 10,
+     "motivo": "repete material: 77% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 11,
+     "motivo": "repete material: 80% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 12,
+     "motivo": "repete material: 83% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 13,
+     "motivo": "repete material: 81% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 14,
+     "motivo": "repete material: 81% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 15,
+     "motivo": "repete material: 95% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 16,
+     "motivo": "repete material: 87% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 17,
+     "motivo": "repete material: 92% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 18,
+     "motivo": "repete material: 88% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 19,
+     "motivo": "repete material: 89% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 20,
+     "motivo": "repete material: 95% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 21,
+     "motivo": "repete material: 93% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 22,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 23,
+     "motivo": "repete material: 95% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 24,
+     "motivo": "repete material: 96% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 25,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 26,
+     "motivo": "repete material: 97% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 27,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 28,
+     "motivo": "repete material: 97% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 29,
+     "motivo": "repete material: 97% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 30,
+     "motivo": "repete material: 97% das frases longas já saíram antes"
+    }
+   ]
+  },
+  {
+   "cenario": "relogios-terror",
+   "semente": "j03b",
+   "capitulos": 30,
+   "falhas": {
+    "excecao": null,
+    "errosDeForma": 0,
+    "criticosGraves": 6,
+    "criticosMedios": 0,
+    "viradasFaltando": null,
+    "nota": 6.3
+   },
+   "repeticoes": {
+    "rep3": 89.29,
+    "rep4": 83.27,
+    "frasesRepetidas": 1505,
+    "exemplos": [
+     "A janela suja — era assim no cartório velho.",
+     "Bruno ainda pensava nisso: de onde tinha vindo a engrenagem marcada.",
+     "A janela suja — era assim no cartório velho."
+    ],
+    "titulosRepetidos": 23
+   },
+   "custos": {
+    "ms": 96,
+    "msPorCapitulo": 3,
+    "palavras": 25851,
+    "palavrasPorSegundo": 269997,
+    "heapMB": 43
+   },
+   "bloqueados": [
+    {
+     "capitulo": 5,
+     "motivo": "repete material: 63% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 6,
+     "motivo": "repete material: 68% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 7,
+     "motivo": "repete material: 71% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 8,
+     "motivo": "repete material: 70% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 9,
+     "motivo": "repete material: 75% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 10,
+     "motivo": "repete material: 77% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 11,
+     "motivo": "repete material: 81% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 12,
+     "motivo": "repete material: 79% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 13,
+     "motivo": "repete material: 83% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 14,
+     "motivo": "repete material: 80% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 15,
+     "motivo": "repete material: 87% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 16,
+     "motivo": "repete material: 86% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 17,
+     "motivo": "repete material: 84% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 18,
+     "motivo": "repete material: 95% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 19,
+     "motivo": "repete material: 92% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 20,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 21,
+     "motivo": "repete material: 95% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 22,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 23,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 24,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 25,
+     "motivo": "repete material: 97% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 26,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 27,
+     "motivo": "repete material: 97% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 28,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 29,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 30,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    }
+   ]
+  },
+  {
+   "cenario": "relogios-terror",
+   "semente": "j03c",
+   "capitulos": 30,
+   "falhas": {
+    "excecao": null,
+    "errosDeForma": 0,
+    "criticosGraves": 8,
+    "criticosMedios": 0,
+    "viradasFaltando": null,
+    "nota": 4.1
+   },
+   "repeticoes": {
+    "rep3": 89.33,
+    "rep4": 83.32,
+    "frasesRepetidas": 1534,
+    "exemplos": [
+     "Bruno e Elisa ficaram um pouco mais perto do que estavam.",
+     "Bruno queria entender de onde tinha vindo a engrenagem marcada.",
+     "Teodora e Elisa ficaram um pouco mais perto do que estavam."
+    ],
+    "titulosRepetidos": 23
+   },
+   "custos": {
+    "ms": 114,
+    "msPorCapitulo": 4,
+    "palavras": 26177,
+    "palavrasPorSegundo": 229545,
+    "heapMB": 58
+   },
+   "bloqueados": [
+    {
+     "capitulo": 5,
+     "motivo": "repete material: 70% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 6,
+     "motivo": "repete material: 63% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 7,
+     "motivo": "repete material: 65% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 8,
+     "motivo": "repete material: 70% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 9,
+     "motivo": "repete material: 72% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 10,
+     "motivo": "repete material: 74% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 11,
+     "motivo": "repete material: 79% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 12,
+     "motivo": "repete material: 83% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 13,
+     "motivo": "repete material: 86% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 14,
+     "motivo": "repete material: 77% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 15,
+     "motivo": "repete material: 87% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 16,
+     "motivo": "repete material: 79% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 17,
+     "motivo": "repete material: 91% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 18,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 19,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 20,
+     "motivo": "repete material: 94% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 21,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 22,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 23,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 24,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 25,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 26,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 27,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 28,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 29,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 30,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    }
+   ]
+  },
+  {
+   "cenario": "mares-dois-protagonistas",
+   "semente": "j03a",
+   "capitulos": 30,
+   "falhas": {
+    "excecao": null,
+    "errosDeForma": 0,
+    "criticosGraves": 3,
+    "criticosMedios": 0,
+    "viradasFaltando": null,
+    "nota": 9.5
+   },
+   "repeticoes": {
+    "rep3": 88.82,
+    "rep4": 82.62,
+    "frasesRepetidas": 1499,
+    "exemplos": [
+     "A pergunta não saía da cabeça de Lara: de onde tinha vindo o mapa rasgado?",
+     "Por dentro, Nádia ainda não sabia o que fazer com aquilo.",
+     "Nádia queria entender de onde tinha vindo o mapa rasgado."
+    ],
+    "titulosRepetidos": 23
+   },
+   "custos": {
+    "ms": 103,
+    "msPorCapitulo": 3,
+    "palavras": 25801,
+    "palavrasPorSegundo": 251103,
+    "heapMB": 59
+   },
+   "bloqueados": [
+    {
+     "capitulo": 4,
+     "motivo": "repete material: 63% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 5,
+     "motivo": "repete material: 71% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 6,
+     "motivo": "repete material: 69% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 7,
+     "motivo": "repete material: 65% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 8,
+     "motivo": "repete material: 63% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 9,
+     "motivo": "repete material: 72% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 10,
+     "motivo": "repete material: 78% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 11,
+     "motivo": "repete material: 75% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 12,
+     "motivo": "repete material: 77% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 13,
+     "motivo": "repete material: 80% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 14,
+     "motivo": "repete material: 75% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 15,
+     "motivo": "repete material: 91% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 16,
+     "motivo": "repete material: 86% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 17,
+     "motivo": "repete material: 84% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 18,
+     "motivo": "repete material: 88% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 19,
+     "motivo": "repete material: 89% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 20,
+     "motivo": "repete material: 93% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 21,
+     "motivo": "repete material: 93% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 22,
+     "motivo": "repete material: 96% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 23,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 24,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 25,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 26,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 27,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 28,
+     "motivo": "repete material: 96% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 29,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 30,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    }
+   ]
+  },
+  {
+   "cenario": "mares-dois-protagonistas",
+   "semente": "j03b",
+   "capitulos": 30,
+   "falhas": {
+    "excecao": null,
+    "errosDeForma": 0,
+    "criticosGraves": 4,
+    "criticosMedios": 0,
+    "viradasFaltando": null,
+    "nota": 8.1
+   },
+   "repeticoes": {
+    "rep3": 88.65,
+    "rep4": 82.34,
+    "frasesRepetidas": 1489,
+    "exemplos": [
+     "O que vinha pela frente ainda não tinha nome.",
+     "Nádia queria entender de onde tinha vindo o mapa rasgado.",
+     "Nádia e Caetano ficaram um pouco mais perto do que estavam."
+    ],
+    "titulosRepetidos": 23
+   },
+   "custos": {
+    "ms": 113,
+    "msPorCapitulo": 4,
+    "palavras": 25814,
+    "palavrasPorSegundo": 228854,
+    "heapMB": 61
+   },
+   "bloqueados": [
+    {
+     "capitulo": 5,
+     "motivo": "repete material: 60% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 6,
+     "motivo": "repete material: 60% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 7,
+     "motivo": "repete material: 69% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 8,
+     "motivo": "repete material: 67% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 9,
+     "motivo": "repete material: 75% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 10,
+     "motivo": "repete material: 74% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 11,
+     "motivo": "repete material: 75% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 12,
+     "motivo": "repete material: 76% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 13,
+     "motivo": "repete material: 73% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 14,
+     "motivo": "repete material: 88% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 15,
+     "motivo": "repete material: 70% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 16,
+     "motivo": "repete material: 92% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 17,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 18,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 19,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 20,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 21,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 22,
+     "motivo": "repete material: 97% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 23,
+     "motivo": "repete material: 94% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 24,
+     "motivo": "repete material: 97% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 25,
+     "motivo": "repete material: 96% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 26,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 27,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 28,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 29,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 30,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    }
+   ]
+  },
+  {
+   "cenario": "mares-dois-protagonistas",
+   "semente": "j03c",
+   "capitulos": 30,
+   "falhas": {
+    "excecao": null,
+    "errosDeForma": 0,
+    "criticosGraves": 3,
+    "criticosMedios": 0,
+    "viradasFaltando": null,
+    "nota": 9.7
+   },
+   "repeticoes": {
+    "rep3": 88.86,
+    "rep4": 82.64,
+    "frasesRepetidas": 1490,
+    "exemplos": [
+     "Por dentro, Lara ainda não sabia o que fazer com aquilo.",
+     "Lara e Caetano ficaram um pouco mais perto do que estavam.",
+     "Lara queria entender de onde tinha vindo o mapa rasgado."
+    ],
+    "titulosRepetidos": 23
+   },
+   "custos": {
+    "ms": 126,
+    "msPorCapitulo": 4,
+    "palavras": 25744,
+    "palavrasPorSegundo": 204341,
+    "heapMB": 61
+   },
+   "bloqueados": [
+    {
+     "capitulo": 5,
+     "motivo": "repete material: 65% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 6,
+     "motivo": "repete material: 68% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 8,
+     "motivo": "repete material: 64% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 9,
+     "motivo": "repete material: 73% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 10,
+     "motivo": "repete material: 81% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 11,
+     "motivo": "repete material: 78% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 12,
+     "motivo": "repete material: 81% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 13,
+     "motivo": "repete material: 74% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 14,
+     "motivo": "repete material: 81% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 15,
+     "motivo": "repete material: 75% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 16,
+     "motivo": "repete material: 87% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 17,
+     "motivo": "repete material: 91% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 18,
+     "motivo": "repete material: 85% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 19,
+     "motivo": "repete material: 93% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 20,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 21,
+     "motivo": "repete material: 96% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 22,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 23,
+     "motivo": "repete material: 95% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 24,
+     "motivo": "repete material: 97% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 25,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 26,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 27,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 28,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 29,
+     "motivo": "repete material: 100% das frases longas já saíram antes"
+    },
+    {
+     "capitulo": 30,
+     "motivo": "repete material: 98% das frases longas já saíram antes"
+    }
+   ]
+  },
+  {
+   "cenario": "jujutsu-fantasia",
+   "semente": "j03a",
+   "capitulos": 30,
+   "falhas": {
+    "excecao": null,
+    "errosDeForma": 1,
+    "criticosGraves": 0,
+    "criticosMedios": 0,
+    "viradasFaltando": [
+     "crise",
+     "climax"
+    ],
+    "nota": 53.1
+   },
+   "repeticoes": {
+    "rep3": 59.58,
+    "rep4": 40.11,
+    "frasesRepetidas": 308,
+    "exemplos": [
+     "Agora havia a outra vida, e a outra vida deixou algumas manias.",
+     "Ou talvez fosse só vontade de que fosse assim.",
+     "Melhor não pensar muito, pelo menos até o dia seguinte."
+    ],
+    "titulosRepetidos": 0
+   },
+   "custos": {
+    "ms": 91677,
+    "msPorCapitulo": 3056,
+    "palavras": 158275,
+    "palavrasPorSegundo": 1726,
+    "heapMB": 112
+   },
+   "bloqueados": []
+  },
+  {
+   "cenario": "jujutsu-fantasia",
+   "semente": "j03b",
+   "capitulos": 30,
+   "falhas": {
+    "excecao": null,
+    "errosDeForma": 3,
+    "criticosGraves": 0,
+    "criticosMedios": 0,
+    "viradasFaltando": [
+     "crise",
+     "climax"
+    ],
+    "nota": 52.5
+   },
+   "repeticoes": {
+    "rep3": 59.53,
+    "rep4": 39.99,
+    "frasesRepetidas": 317,
+    "exemplos": [
+     "Talvez fosse só o sono falando, ou o cansaço de um dia comprido demais.",
+     "Melhor não pensar muito, pelo menos até o dia seguinte.",
+     "Talvez o plano depende de um pouco de sorte."
+    ],
+    "titulosRepetidos": 0
+   },
+   "custos": {
+    "ms": 109827,
+    "msPorCapitulo": 3661,
+    "palavras": 157956,
+    "palavrasPorSegundo": 1438,
+    "heapMB": 98
+   },
+   "bloqueados": []
+  },
+  {
+   "cenario": "jujutsu-fantasia",
+   "semente": "j03c",
+   "capitulos": 30,
+   "falhas": {
+    "excecao": null,
+    "errosDeForma": 3,
+    "criticosGraves": 0,
+    "criticosMedios": 0,
+    "viradasFaltando": [],
+    "nota": 52.6
+   },
+   "repeticoes": {
+    "rep3": 59.74,
+    "rep4": 40.14,
+    "frasesRepetidas": 312,
+    "exemplos": [
+     "Melhor não pensar muito, pelo menos até o dia seguinte.",
+     "Talvez fosse só o sono falando, ou o cansaço de um dia comprido demais.",
+     "Com todo o respeito — se justificou Kiyoshi."
+    ],
+    "titulosRepetidos": 0
+   },
+   "custos": {
+    "ms": 117073,
+    "msPorCapitulo": 3902,
+    "palavras": 157966,
+    "palavrasPorSegundo": 1349,
+    "heapMB": 257
+   },
+   "bloqueados": []
+  },
+  {
+   "cenario": "ilhas-realista",
+   "semente": "j03a",
+   "capitulos": 30,
+   "falhas": {
+    "excecao": null,
+    "errosDeForma": 2,
+    "criticosGraves": 0,
+    "criticosMedios": 1,
+    "viradasFaltando": [],
+    "nota": 53.2
+   },
+   "repeticoes": {
+    "rep3": 59.74,
+    "rep4": 40.27,
+    "frasesRepetidas": 311,
+    "exemplos": [
+     "Talvez o futuro não está escrito em lugar nenhum.",
+     "Ou talvez fosse só vontade de que fosse assim.",
+     "Talvez a cerimônia do mês que vem serve para mostrar o herdeiro como troféu."
+    ],
+    "titulosRepetidos": 0
+   },
+   "custos": {
+    "ms": 139091,
+    "msPorCapitulo": 4636,
+    "palavras": 157664,
+    "palavrasPorSegundo": 1134,
+    "heapMB": 101
+   },
+   "bloqueados": []
+  },
+  {
+   "cenario": "ilhas-realista",
+   "semente": "j03b",
+   "capitulos": 30,
+   "falhas": {
+    "excecao": null,
+    "errosDeForma": 3,
+    "criticosGraves": 0,
+    "criticosMedios": 1,
+    "viradasFaltando": [],
+    "nota": 53
+   },
+   "repeticoes": {
+    "rep3": 59.78,
+    "rep4": 40.33,
+    "frasesRepetidas": 324,
+    "exemplos": [
+     "Talvez fosse só o sono falando, ou o cansaço de um dia comprido demais.",
+     "Melhor não pensar muito, pelo menos até o dia seguinte.",
+     "Ou talvez fosse só vontade de que fosse assim."
+    ],
+    "titulosRepetidos": 0
+   },
+   "custos": {
+    "ms": 117689,
+    "msPorCapitulo": 3923,
+    "palavras": 158350,
+    "palavrasPorSegundo": 1346,
+    "heapMB": 262
+   },
+   "bloqueados": []
+  },
+  {
+   "cenario": "ilhas-realista",
+   "semente": "j03c",
+   "capitulos": 30,
+   "falhas": {
+    "excecao": null,
+    "errosDeForma": 4,
+    "criticosGraves": 0,
+    "criticosMedios": 0,
+    "viradasFaltando": [],
+    "nota": 52.4
+   },
+   "repeticoes": {
+    "rep3": 60,
+    "rep4": 40.39,
+    "frasesRepetidas": 347,
+    "exemplos": [
+     "Talvez fosse só o sono falando, ou o cansaço de um dia comprido demais.",
+     "Melhor não pensar muito, pelo menos até o dia seguinte.",
+     "Ou talvez fosse só vontade de que fosse assim."
+    ],
+    "titulosRepetidos": 0
+   },
+   "custos": {
+    "ms": 121948,
+    "msPorCapitulo": 4065,
+    "palavras": 157756,
+    "palavrasPorSegundo": 1294,
+    "heapMB": 139
+   },
+   "bloqueados": []
+  }
+ ],
+ "resumo": {
+  "execucoes": 15,
+  "comExcecao": 0,
+  "capitulosBloqueados": 234,
+  "errosDeForma": 16,
+  "criticosGraves": 52,
+  "frasesRepetidas": 15527
+ }
+}

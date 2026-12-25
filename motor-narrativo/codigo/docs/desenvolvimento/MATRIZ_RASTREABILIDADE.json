@@ -5656,9 +5656,9 @@
   "estados": [
    "concluida",
    "concluida",
-   "pendente",
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
+   "bloqueada",
    "pendente",
    "pendente",
    "pendente",
@@ -5673,6 +5673,16 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-j-j02.test.js › MN-J02 Reiniciar no meio, consultar fato remoto e confrontar texto com projeção",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-j-j03.test.js › MN-J03 Relatar por semente falhas, repetições, custos e capítulos bloqueados",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-j-j04.test.js › MN-J04 Retomar em outro processo, alterar ramo e conferir nenhum efeito no original",
     "data": "2026-12-25"
    }
   ]

@@ -2,6 +2,21 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 174 · 2026-12-25 · v5.73.0 · programa MN: 132/149 e 22/28 requisitos (validação integral, ensaio de 100 capítulos, leitura cega preparada)
+
+Feitas e marcadas com evidência: J03, J04. J05 está bloqueada à espera de leitores reais, com o material pronto.
+
+- **J03 · validação integral** (tools/mn/validar-integral.mjs): 5 cenários × 3 sementes × 30 capítulos no tamanho padrão. Relatório em docs/desenvolvimento/VALIDACAO_J03.md.
+  - Pilotos: nenhum capítulo bloqueado, nota 52–53, cerca de 3,3 s por capítulo. Duas obras do Jujutsu ficam sem crise (dramaturgia desligada).
+  - Mundos genéricos: o material acaba no capítulo 4–5 e o resto repete de 60% a 75% das frases (25 a 27 capítulos bloqueados por obra, nota 4–10).
+  - O gênero não muda o enredo genérico.
+- **J04 · ensaio de 100 capítulos** (tools/mn/ensaio-j04.mjs). Cada etapa roda num processo separado:
+  - um processo é morto no meio de um lote e outro retoma igual à referência;
+  - o arquivo frio é consultado noutro processo e bate com a varredura integral;
+  - uma alteração material num ramo novo, feita noutro processo, deixa o original intacto (manifesto, selo, eventos, capítulos e volume).
+- **J05 · leitura cega** (tools/mn/leitura-cega.mjs e docs/desenvolvimento/leitura-cega/): 12 pares encadeados, padrão × dramaturgia, página autônoma, chave separada, protocolo e análise com mínimos. Nenhum leitor simulado.
+- **Consequência:** J06, K01 e K03 dependem da J05; daí em diante, quase todo o resto do grafo também.
+
 ## Incremento 173 · 2026-12-25 · v5.72.0 · programa MN: 130/149 e 22/28 requisitos (dramaturgia ligada à geração)
 
 Feita e marcada com evidência: G09. Requisito fechado: REQ-MN-G (tensão, emoção e interesse).

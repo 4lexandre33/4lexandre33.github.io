@@ -486,9 +486,9 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | MN-I05 | Manter histórico de edições e exportar obra por volume | undefined | concluida |
 | MN-J01 | Criar testes negativos e gabaritos independentes | undefined | concluida |
 | MN-J02 | Executar vertical de 12 capítulos em dois mundos livres e pilotos | undefined | concluida |
-| MN-J03 | Validar 30 capítulos integrais com três sementes por cenário | undefined | pendente |
-| MN-J04 | Ensaiar 100 capítulos com arquivo frio e ramificação | undefined | pendente |
-| MN-J05 | Executar leitura cega de trechos encadeados | undefined | pendente |
+| MN-J03 | Validar 30 capítulos integrais com três sementes por cenário | undefined | concluida |
+| MN-J04 | Ensaiar 100 capítulos com arquivo frio e ramificação | undefined | concluida |
+| MN-J05 | Executar leitura cega de trechos encadeados | undefined | bloqueada |
 | MN-J06 | Homologar 1.000 × 5.000 no modo integral | undefined | pendente |
 | MN-J07 | Homologar 1.000 × 10.000 separadamente | undefined | pendente |
 | MN-J08 | Homologar 10.000 × 5.000 com reinícios, falhas e exportação | undefined | pendente |

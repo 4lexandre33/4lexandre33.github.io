@@ -1,0 +1,56 @@
+{
+ "capitulos": 100,
+ "palavras": 300,
+ "tamanho": 10,
+ "tempos": {
+  "referencia": 20934,
+  "ate-a-queda": 8458,
+  "retomada": 15275,
+  "frio": 703,
+  "ramo": 341
+ },
+ "referencia": {
+  "capitulos": 100,
+  "eventos": 4839
+ },
+ "interrupcao": {
+  "morto": "SIGKILL",
+  "loteDaQueda": 5,
+  "capitulosAteAQueda": 40
+ },
+ "retomada": {
+  "capitulos": 100,
+  "semPularNemRepetir": true,
+  "igualAReferencia": true,
+  "eventosIguais": true
+ },
+ "frio": {
+  "indexados": 4839,
+  "consultas": 15,
+  "comResposta": 10,
+  "igualAIntegral": true
+ },
+ "ramo": {
+  "tipo": "material",
+  "aplicada": true,
+  "ramo": "alt",
+  "preservado": "principal",
+  "aRegenerar": 0,
+  "alvo": "ev_002538",
+  "capitulo": 50
+ },
+ "original": {
+  "manifestoIgual": true,
+  "seloIntacto": true,
+  "volumeIgual": true,
+  "eventosIguais": true,
+  "capitulosIguais": true,
+  "cenaSemVersaoNova": true,
+  "volumeSelado": 1
+ },
+ "alternativo": {
+  "temTextoNovo": true,
+  "semOAcontecimento": true,
+  "eventos": 2537
+ }
+}

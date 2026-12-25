@@ -4,13 +4,13 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 130 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Tarefas | 132 / 149 concluídas (141 do prompt, 8 acrescentadas) |
 | Requisitos | 22 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-J03, MN-L07 |
-| Caminho crítico (8) | MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
+| Prontas agora | MN-K02, MN-L07 |
+| Caminho crítico (7) | MN-J05 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
 
@@ -879,7 +879,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## J · Provas de entrega (P1)
 
-Áreas: tests, tools, docs/desenvolvimento. 2 de 9 concluídas.
+Áreas: tests, tools, docs/desenvolvimento. 4 de 9 concluídas.
 
 ### [x] MN-J01 · Criar testes negativos e gabaritos independentes
 
@@ -901,25 +901,29 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.66: tools/mn/vertical.mjs — 12 capítulos em lotes duráveis em dois mundos livres (Mares de Vidro e o novo Cidade dos Relógios, sem magia nem combate, em tools/mn/fixtures.mjs) e nos dois pilotos; o processo é morto no meio do 2º lote e outro retoma: os 12 textos saem iguais aos da geração contínua e aos da obra em memória; do diário reaberto, um fato do começo (quem soube ou teve o quê) é achado pelo índice; confronto-texto.js compara cada capítulo com a projeção do núcleo (nomeado antes de existir, condutor de cena ausente, morto agindo, vocabulário de outro universo): zero problemas nos quatro mundos, e os casos negativos são achados. Observado: no planejador genérico os capítulos saem com ~300 palavras para alvo 500 (piso é a H09).
 - **Evidências:** `tests/mn/fase-j-j02.test.js › MN-J02 Reiniciar no meio, consultar fato remoto e confrontar texto com projeção`
 
-### [ ] MN-J03 · Validar 30 capítulos integrais com três sementes por cenário
+### [x] MN-J03 · Validar 30 capítulos integrais com três sementes por cenário
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 24
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 24
 - **Depende de:** J02, H10, G08, I04, F07, Q08, O10, P07, N07, P08, G09
 - **Aceite:** Relatar por semente falhas, repetições, custos e capítulos bloqueados
 - **Teste previsto:** `tests/mn/fase-j.test.js › MN-J03 Relatar por semente falhas, repetições, custos e capítulos bloqueados`
 - **Base no legado:** P16-H
+- **Situação na v5.47:** Feito na v5.73: tools/mn/validar-integral.mjs (validarIntegral, validarObra, relatorioMarkdown) — cinco cenários × três sementes × 30 capítulos no tamanho padrão; por semente: falhas (exceção, erros de forma, críticos graves, viradas faltando), repetições (rep3/rep4, frases longas repetidas, títulos), custos (ms por capítulo, palavras/s, heap) e bloqueados (exceção, sem material, corpo curto, 60%+ de frases já vistas). Relatório em docs/desenvolvimento/VALIDACAO_J03.md: pilotos sem bloqueio (nota 52–53, ~3,3 s/capítulo, crise e clímax faltando em 2 de 6 sem a opção de dramaturgia); mundos genéricos esgotam o material no capítulo 4–5 e repetem 60–75% das frases daí em diante (25–27 capítulos bloqueados por obra, nota 4–10), e o gênero não muda nada no enredo genérico.
+- **Evidências:** `tests/mn/fase-j-j03.test.js › MN-J03 Relatar por semente falhas, repetições, custos e capítulos bloqueados`
 
-### [ ] MN-J04 · Ensaiar 100 capítulos com arquivo frio e ramificação
+### [x] MN-J04 · Ensaiar 100 capítulos com arquivo frio e ramificação
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 25
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 25
 - **Depende de:** J03, F09, B09, I05, L06, M08, O09, L08, N08
 - **Aceite:** Retomar em outro processo, alterar ramo e conferir nenhum efeito no original
 - **Teste previsto:** `tests/mn/fase-j.test.js › MN-J04 Retomar em outro processo, alterar ramo e conferir nenhum efeito no original`
 - **Base no legado:** P16-E
+- **Situação na v5.47:** Feito na v5.73: tools/mn/ensaio-j04.mjs (rodarEnsaioJ04) — 100 capítulos em lotes duráveis, cada etapa num processo: referência; outro processo morto (SIGKILL) no meio da gravação do lote 5 (40 capítulos confirmados); um terceiro retoma e termina igual à referência (sem pular nem repetir, mesmos eventos); o frio indexa os 4.839 eventos num processo e responde noutro igual à varredura integral; o volume 1–100 é selado e, noutro processo, uma alteração material aprovada desfaz um acontecimento do capítulo 50 num ramo novo — no principal, manifesto, selo, eventos, capítulos e volume exportado ficam iguais. Registro em docs/desenvolvimento/ENSAIO_J04.json.
+- **Evidências:** `tests/mn/fase-j-j04.test.js › MN-J04 Retomar em outro processo, alterar ramo e conferir nenhum efeito no original`
 
 ### [ ] MN-J05 · Executar leitura cega de trechos encadeados
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 25
+- **Estado:** bloqueada · **Prioridade:** P1 · **Onda:** 25
 - **Depende de:** J03
 - **Aceite:** Comparar versões sem rótulo por clareza, vontade de continuar, motivação e surpresa justa
 - **Teste previsto:** `tests/mn/fase-j.test.js › MN-J05 Comparar versões sem rótulo por clareza, vontade de continuar, motivação e surpresa justa`

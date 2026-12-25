@@ -690,6 +690,14 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.73.0 · Programa MN: validação integral, ensaio de 100 capítulos, leitura cega preparada
+
+- Programa MN em 132 de 149 tarefas e 22 de 28 requisitos.
+- Validação integral de 30 capítulos por cenário e semente (docs/desenvolvimento/VALIDACAO_J03.md).
+- Ensaio de 100 capítulos com queda, retomada noutro processo, arquivo frio e ramo sem efeito no original.
+- Material da leitura cega em docs/desenvolvimento/leitura-cega/ (precisa de leitores reais).
+- Texto gerado igual ao da v5.72.
+
 ## v5.72.0 · Programa MN: dramaturgia ligada à geração
 
 - Programa MN em 130 de 149 tarefas e 22 de 28 requisitos.
