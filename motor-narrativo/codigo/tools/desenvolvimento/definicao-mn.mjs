@@ -71,6 +71,11 @@ export const LEGADO = {
 
 // ── situação na v5.47, conferida em 2026-12-24 (reproduzido = executado agora; por leitura = lido no código atual)
 export const SITUACAO = {
+  M09: 'Feito na v5.61: intercambio-obra.js — pacote de obra com formato e impressão que vai e volta entre SQLite, IndexedDB (testado com fake-indexeddb), arquivos e memória; versão mais nova recusada sem gravar, cota estourada com diagnóstico, adulterado recusado. Não há adaptador OPFS no motor (o Worker do site usa OPFS por conta própria).',
+  O09: 'Feito na v5.61: tools/mn/estresse-personagens.mjs — 20.000 personagens em 60 capítulos, regime detalhado contra seletivo: erro material zero, violações zero, detalhe perdido medido (só nos níveis 0–1), contagem por nível e custo (seletivo dezenas de vezes mais barato).',
+  P07: 'Feito na v5.61: lote-editorial.js — lote JSON comum só com as cenas autorizadas, instrução copiável, reimportação por versão e impressão, retorno manual (sem IA) aceito, cena não autorizada recusada; sem nenhum código de rede.',
+  O10: 'Feito na v5.61: emergencia.js (simularEmergencia) — catálogo geral igual para todos, agentes escolhem por objetivo, crença e custo, o mundo aplica posse exclusiva e custo só quando a troca acontece; dois cenários diferentes só nos recursos e crenças dão soluções explicáveis e consequências distintas.',
+  G08: 'Feito na v5.61: direcao-retroalimentada.js — platô (abaixo do alvo sem melhorar por uma janela) gera uma correção entre opções válidas, limitada por capítulo; catástrofe sem preparação nunca é escolhida; sem opção válida, pausa.',
   M08: 'Feito na v5.60: tools/mn/medir-escala.mjs — eventos completos, índices, anotações FTS5 e ramos medidos de verdade por janela (arquivo consolidado), com bytes por evento, bytes marginais, tempo de gravação e de consulta.',
   N08: 'Feito na v5.60: cadeia de nove elos 5 → 4800 gravada por um processo no diário SQLite e consultada por outro (reinício); ramo sem traição para na tempestade. O armazenamento frio usado é o diário SQLite durável.',
   P06: 'Feito na v5.60: sobrevivência derruba funeral e aliança em cascata, previsões atualizadas, fonte original (impressão) e lembrança preservadas. Corrigido em propagarDivergencia: marco cuja dependência divergiu agora é invalidado mesmo depois de a própria janela passar (antes contava como divergência própria).',

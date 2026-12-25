@@ -5456,7 +5456,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
    "pendente"
   ],
   "evidencias": [
@@ -5493,6 +5493,11 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-g.test.js › MN-G07 Mesma disputa com nomes trocados é marcada e motivo recorrente com evolução é permitido",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-g.test.js › MN-G08 Platô gera nova escolha válida ou pausa, nunca catástrofe arbitrária",
     "data": "2026-12-25"
    }
   ]
@@ -5723,7 +5728,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -5764,6 +5769,11 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-m-m08.test.js › MN-M08 Não reutilizar números de linhas mínimas, mostrar bytes marginais e curva por janela",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-m-m09.test.js › MN-M09 Testar round-trip de pacote de obra e falhas de cota e versão em cada backend suportado",
     "data": "2026-12-25"
    }
   ]
@@ -5848,8 +5858,8 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida"
   ],
   "evidencias": [
    {
@@ -5891,6 +5901,16 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-o.test.js › MN-O08 Traição evitada por um agente experiente altera estratégia, sem garantir onisciência",
     "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-o.test.js › MN-O09 Comparar amostra detalhada com seletiva, zero violação de invariantes e custo por nível publicado",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-o.test.js › MN-O10 Dois cenários sem roteiro específico geram soluções explicáveis e consequências distintas",
+    "data": "2026-12-25"
    }
   ]
  },
@@ -5914,7 +5934,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
    "pendente"
   ],
   "evidencias": [
@@ -5946,6 +5966,11 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-p-p06.test.js › MN-P06 Sobrevivência altera funeral e alianças, fonte original e lembrança do protagonista preservadas",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-p-p07.test.js › MN-P07 Executar sem IA, exportar só trechos autorizados e reimportar por versão sem enviar nada automaticamente",
     "data": "2026-12-25"
    }
   ]

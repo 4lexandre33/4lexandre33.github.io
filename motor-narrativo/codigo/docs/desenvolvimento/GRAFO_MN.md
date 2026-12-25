@@ -4,12 +4,12 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 107 / 149 concluídas (141 do prompt, 8 acrescentadas) |
-| Requisitos | 12 / 28 satisfeitos |
+| Tarefas | 112 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Requisitos | 14 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-G08, MN-H08, MN-L06, MN-M09, MN-N06, MN-O09, MN-O10, MN-P07, MN-S01, MN-L07, MN-G09 |
+| Prontas agora | MN-H08, MN-L06, MN-N06, MN-Q05, MN-S01, MN-L07, MN-G09 |
 | Caminho crítico (14) | MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
@@ -65,9 +65,9 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 | REQ-MN-J | Provas de entrega (P1) | J01, J02, J03, J04, J05, J06, J07, J08, J09 | não |
 | REQ-MN-K | Melhorias opcionais após estabilização (P2) | K01, K02, K03, K04 | não |
 | REQ-MN-L | Execução local e orçamento de recursos (P0) | L01, L02, L03, L04, L05, L06, L07, L08 | não |
-| REQ-MN-M | Banco local e memória de grande escala (P0) | M01, M02, M03, M04, M05, M06, M07, M08, M09 | não |
+| REQ-MN-M | Banco local e memória de grande escala (P0) | M01, M02, M03, M04, M05, M06, M07, M08, M09 | sim |
 | REQ-MN-N | Explicação causal e história individual (P0) | N01, N02, N03, N04, N05, N06, N07, N08 | não |
-| REQ-MN-O | Agentes, simulação seletiva e futuros (P1) | O01, O02, O03, O04, O05, O06, O07, O08, O09, O10 | não |
+| REQ-MN-O | Agentes, simulação seletiva e futuros (P1) | O01, O02, O03, O04, O05, O06, O07, O08, O09, O10 | sim |
 | REQ-MN-P | Autoria, universos e política editorial (P1) | P01, P02, P03, P04, P05, P06, P07, P08 | não |
 | REQ-MN-Q | Prosa, linguagem e interesse mensurável (P1) | Q01, Q02, Q03, Q04, Q05, Q06, Q07, Q08 | não |
 | REQ-MN-R | Escala extrema e entrega verificável (P1) | R01, R02, R03, R04, R05, R06 | não |
@@ -617,7 +617,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## G · Tensão, emoção e interesse (P1)
 
-Áreas: dimensoes.js, emocoes-multitemporais.js, afeto.js, perguntas-narrativas.js, diversidade-niveis.js. 7 de 9 concluídas.
+Áreas: dimensoes.js, emocoes-multitemporais.js, afeto.js, perguntas-narrativas.js, diversidade-niveis.js. 8 de 9 concluídas.
 
 ### [x] MN-G01 · Planejar curvas por gênero, arco e cena com recuperação
 
@@ -689,13 +689,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.60: repeticao-situacao.js — assinatura sem nomes (papéis, estratégia, desfecho) por janela; mesma disputa com nomes trocados é repetição; motivo recorrente é permitido se a aposta, a estratégia ou o desfecho evoluem.
 - **Evidências:** `tests/mn/fase-g.test.js › MN-G07 Mesma disputa com nomes trocados é marcada e motivo recorrente com evolução é permitido`
 
-### [ ] MN-G08 · Retroalimentar direção com medidas observadas e limite de correção
+### [x] MN-G08 · Retroalimentar direção com medidas observadas e limite de correção
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 19
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 19
 - **Depende de:** G07, F06
 - **Aceite:** Platô gera nova escolha válida ou pausa, nunca catástrofe arbitrária
 - **Teste previsto:** `tests/mn/fase-g.test.js › MN-G08 Platô gera nova escolha válida ou pausa, nunca catástrofe arbitrária`
 - **Base no legado:** P07-B
+- **Situação na v5.47:** Feito na v5.61: direcao-retroalimentada.js — platô (abaixo do alvo sem melhorar por uma janela) gera uma correção entre opções válidas, limitada por capítulo; catástrofe sem preparação nunca é escolhida; sem opção válida, pausa.
+- **Evidências:** `tests/mn/fase-g.test.js › MN-G08 Platô gera nova escolha válida ou pausa, nunca catástrofe arbitrária`
 
 ### [ ] MN-G09 · Ligar à geração a dramaturgia da v5.39–5.47 (escalada, viradas, clímax, cena e sequela)
 
@@ -1060,7 +1062,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## M · Banco local e memória de grande escala (P0)
 
-Áreas: armazenamento.js, frio.js, serializacao.js, lotes.js, memoria.js, adaptador SQLite novo. 8 de 9 concluídas.
+Áreas: armazenamento.js, frio.js, serializacao.js, lotes.js, memoria.js, adaptador SQLite novo. 9 de 9 concluídas.
 
 ### [x] MN-M01 · Escolher driver SQLite compatível com Node alvo, implementar interface e migrations
 
@@ -1142,13 +1144,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.60: tools/mn/medir-escala.mjs — eventos completos, índices, anotações FTS5 e ramos medidos de verdade por janela (arquivo consolidado), com bytes por evento, bytes marginais, tempo de gravação e de consulta.
 - **Evidências:** `tests/mn/fase-m-m08.test.js › MN-M08 Não reutilizar números de linhas mínimas, mostrar bytes marginais e curva por janela`
 
-### [ ] MN-M09 · Manter adaptadores do navegador e intercâmbio desktop
+### [x] MN-M09 · Manter adaptadores do navegador e intercâmbio desktop
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 11
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 11
 - **Depende de:** M06, B10
 - **Aceite:** Testar round-trip de pacote de obra e falhas de cota e versão em cada backend suportado
 - **Teste previsto:** `tests/mn/fase-m.test.js › MN-M09 Testar round-trip de pacote de obra e falhas de cota e versão em cada backend suportado`
 - **Base no legado:** P02-B
+- **Situação na v5.47:** Feito na v5.61: intercambio-obra.js — pacote de obra com formato e impressão que vai e volta entre SQLite, IndexedDB (testado com fake-indexeddb), arquivos e memória; versão mais nova recusada sem gravar, cota estourada com diagnóstico, adulterado recusado. Não há adaptador OPFS no motor (o Worker do site usa OPFS por conta própria).
+- **Evidências:** `tests/mn/fase-m-m09.test.js › MN-M09 Testar round-trip de pacote de obra e falhas de cota e versão em cada backend suportado`
 
 ## N · Explicação causal e história individual (P0)
 
@@ -1232,7 +1236,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## O · Agentes, simulação seletiva e futuros (P1)
 
-Áreas: agentes.js, deliberador.js, coletivos.js, fora-de-cena.js, mente-motivacional.js, teoria-mente.js. 8 de 10 concluídas.
+Áreas: agentes.js, deliberador.js, coletivos.js, fora-de-cena.js, mente-motivacional.js, teoria-mente.js. 10 de 10 concluídas.
 
 ### [x] MN-O01 · Formalizar ficha individual, valores, metas, memória, capacidades e conflitos
 
@@ -1314,25 +1318,29 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.60: escolherComExperiencia — experiência com traição, confiança e medo mudam a estimativa de ser traído (crença, nunca saber) e o autocontrole pesa contra o impulsivo; a experiente muda de estratégia e pode errar com quem é leal.
 - **Evidências:** `tests/mn/fase-o.test.js › MN-O08 Traição evitada por um agente experiente altera estratégia, sem garantir onisciência`
 
-### [ ] MN-O09 · Estressar 20 mil personagens e medir erro de aproximação
+### [x] MN-O09 · Estressar 20 mil personagens e medir erro de aproximação
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 12
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 12
 - **Depende de:** O06, L04
 - **Aceite:** Comparar amostra detalhada com seletiva, zero violação de invariantes e custo por nível publicado
 - **Teste previsto:** `tests/mn/fase-o.test.js › MN-O09 Comparar amostra detalhada com seletiva, zero violação de invariantes e custo por nível publicado`
 - **Base no legado:** P16-E
+- **Situação na v5.47:** Feito na v5.61: tools/mn/estresse-personagens.mjs — 20.000 personagens em 60 capítulos, regime detalhado contra seletivo: erro material zero, violações zero, detalhe perdido medido (só nos níveis 0–1), contagem por nível e custo (seletivo dezenas de vezes mais barato).
+- **Evidências:** `tests/mn/fase-o.test.js › MN-O09 Comparar amostra detalhada com seletiva, zero violação de invariantes e custo por nível publicado`
 
-### [ ] MN-O10 · Demonstrar emergência a partir de interesses, recursos e regras gerais
+### [x] MN-O10 · Demonstrar emergência a partir de interesses, recursos e regras gerais
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 18
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 18
 - **Depende de:** O08, F08
 - **Aceite:** Dois cenários sem roteiro específico geram soluções explicáveis e consequências distintas
 - **Teste previsto:** `tests/mn/fase-o.test.js › MN-O10 Dois cenários sem roteiro específico geram soluções explicáveis e consequências distintas`
 - **Base no legado:** P12-A
+- **Situação na v5.47:** Feito na v5.61: emergencia.js (simularEmergencia) — catálogo geral igual para todos, agentes escolhem por objetivo, crença e custo, o mundo aplica posse exclusiva e custo só quando a troca acontece; dois cenários diferentes só nos recursos e crenças dão soluções explicáveis e consequências distintas.
+- **Evidências:** `tests/mn/fase-o.test.js › MN-O10 Dois cenários sem roteiro específico geram soluções explicáveis e consequências distintas`
 
 ## P · Autoria, universos e política editorial (P1)
 
-Áreas: pacotes.js, multiverso.js, canone.js, perfis-estilo.js, site, premissas. 6 de 8 concluídas.
+Áreas: pacotes.js, multiverso.js, canone.js, perfis-estilo.js, site, premissas. 7 de 8 concluídas.
 
 ### [x] MN-P01 · Publicar modelos de JSON de universo, premissa, sobreposição e edição
 
@@ -1394,13 +1402,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.60: sobrevivência derruba funeral e aliança em cascata, previsões atualizadas, fonte original (impressão) e lembrança preservadas. Corrigido em propagarDivergencia: marco cuja dependência divergiu agora é invalidado mesmo depois de a própria janela passar (antes contava como divergência própria).
 - **Evidências:** `tests/mn/fase-p-p06.test.js › MN-P06 Sobrevivência altera funeral e alianças, fonte original e lembrança do protagonista preservadas`
 
-### [ ] MN-P07 · Gerar pacotes de autoria e edição independentes de fornecedor
+### [x] MN-P07 · Gerar pacotes de autoria e edição independentes de fornecedor
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 15
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 15
 - **Depende de:** P06, I02
 - **Aceite:** Executar sem IA, exportar só trechos autorizados e reimportar por versão sem enviar nada automaticamente
 - **Teste previsto:** `tests/mn/fase-p.test.js › MN-P07 Executar sem IA, exportar só trechos autorizados e reimportar por versão sem enviar nada automaticamente`
 - **Base no legado:** P18-J
+- **Situação na v5.47:** Feito na v5.61: lote-editorial.js — lote JSON comum só com as cenas autorizadas, instrução copiável, reimportação por versão e impressão, retorno manual (sem IA) aceito, cena não autorizada recusada; sem nenhum código de rede.
+- **Evidências:** `tests/mn/fase-p-p07.test.js › MN-P07 Executar sem IA, exportar só trechos autorizados e reimportar por versão sem enviar nada automaticamente`
 
 ### [ ] MN-P08 · Executar o caso Lara: transmigração em 12 capítulos e carta no capítulo 900
 

@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-25 · v5.61.0 · Programa MN, 112 de 149: muita gente, sem roteiro
+
+Quando a história empaca abaixo da tensão planejada, o motor escolhe uma virada que já tinha sido preparada — e se não houver nenhuma, faz uma pausa em vez de jogar um tsunami do nada. Sem roteiro nenhum, só com interesses, dinheiro e o que cada um sabe, duas personagens disputando um mapa chegam a finais diferentes conforme o cenário, e o motor explica por quê. Ele acompanhou 20 mil personagens por 60 capítulos cuidando de perto só de quem importava, sem errar idade, lugar ou dívida de ninguém, gastando uma fração do esforço. E uma obra pode sair do computador para o navegador e voltar, num arquivo só, sem perder nada.
+
 ## 2026-12-25 · v5.60.0 · Programa MN, 107 de 149: nada fica pendurado
 
 Agora um volume ou a obra inteira só fecha se toda promessa foi cumprida, passada adiante ou abandonada com um motivo dito, e se o leitor não ficou com uma pergunta sem resposta. O motor percebe quando está repetindo a mesma briga só trocando os nomes, mas deixa voltar um tema de propósito se ele crescer. Uma personagem experiente desconfia de uma possível traição e muda de plano — sem adivinhar nada, e podendo errar. E a cadeia que liga uma humilhação no capítulo 5 a uma vingança no capítulo 4.800, passando por nove acontecimentos, é encontrada mesmo depois de fechar e abrir o programa.

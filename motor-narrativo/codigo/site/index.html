@@ -548,6 +548,7 @@ var MotorNarrativo = (() => {
     FORMATO_APRENDIZADO: () => FORMATO_APRENDIZADO,
     FORMATO_CHECKPOINT: () => FORMATO_CHECKPOINT,
     FORMATO_PACOTE: () => FORMATO_PACOTE,
+    FORMATO_PACOTE_OBRA: () => FORMATO_PACOTE_OBRA,
     FRAMES_VERBAIS: () => FRAMES_VERBAIS,
     FUNCAO_DO_TIPO: () => FUNCAO_DO_TIPO,
     FUNCAO_SERVE: () => FUNCAO_SERVE,
@@ -908,6 +909,7 @@ var MotorNarrativo = (() => {
     criarConversaoEntreUniversos: () => criarConversaoEntreUniversos,
     criarDialogo: () => criarDialogo,
     criarDimensoes: () => criarDimensoes,
+    criarDirecao: () => criarDirecao,
     criarDiretor: () => criarDiretor,
     criarDiscurso: () => criarDiscurso,
     criarDiversidade: () => criarDiversidade,
@@ -1054,7 +1056,9 @@ var MotorNarrativo = (() => {
     exportarAnotado: () => exportarAnotado,
     exportarBackup: () => exportarBackup,
     exportarEstadoFrio: () => exportarEstadoFrio,
+    exportarLoteEditorial: () => exportarLoteEditorial,
     exportarMundo: () => exportarMundo,
+    exportarPacoteDeObra: () => exportarPacoteDeObra,
     exportarPacoteEditorial: () => exportarPacoteEditorial,
     exportarTextoCompleto: () => exportarTextoCompleto,
     exportarTextoPara: () => exportarTextoPara,
@@ -1105,6 +1109,8 @@ var MotorNarrativo = (() => {
     impactoDeRetcon: () => impactoDeRetcon,
     importarAgendaDiferida: () => importarAgendaDiferida,
     importarFicha: () => importarFicha,
+    importarLoteEditorial: () => importarLoteEditorial,
+    importarPacoteDeObra: () => importarPacoteDeObra,
     importarPremissa: () => importarPremissa,
     impressaoDoCanone: () => impressaoDoCanone,
     impressaoDosParametros: () => impressaoDosParametros,
@@ -1296,6 +1302,7 @@ var MotorNarrativo = (() => {
     semelhancaForma: () => semelhancaForma,
     silenciar: () => silenciar,
     simularEmModoSemantico: () => simularEmModoSemantico,
+    simularEmergencia: () => simularEmergencia,
     simularFuturos: () => simularFuturos,
     sinonimosFlexionados: () => sinonimosFlexionados,
     situacaoDasObrigacoes: () => situacaoDasObrigacoes,
@@ -4172,7 +4179,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.60.0";
+  var VERSAO = "5.61.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -34125,7 +34132,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.60.0";
+  var VERSAO_CHECKPOINT = "5.61.0";
   function escreverObra(opcoes = {}) {
     const it = gerarObra(opcoes);
     let r;
@@ -43479,6 +43486,112 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       else out.push({ cap: s.cap, situacao: s.id, veredito: "nova" });
     });
     return out;
+  }
+
+  // engine/src/direcao-retroalimentada.js
+  function criarDirecao({ janelaPlato = 3, tolerancia = 0.05, limiteCorrecao = 0.2 } = {}) {
+    const hist = [];
+    const decisoes = [];
+    return {
+      observar(cap7, { medida, alvo }) {
+        hist.push({ cap: cap7, medida, alvo });
+      },
+      decidir(cap7, opcoes, { cumpre = () => true } = {}) {
+        const ult = hist.slice(-janelaPlato);
+        const abaixo = ult.length === janelaPlato && ult.every((h) => h.medida < h.alvo - tolerancia);
+        const parado = abaixo && Math.max(...ult.map((h) => h.medida)) - Math.min(...ult.map((h) => h.medida)) <= tolerancia;
+        if (!parado) {
+          const d3 = { cap: cap7, acao: "seguir", motivo: abaixo ? "abaixo do alvo, mas melhorando" : "dentro do alvo" };
+          decisoes.push(d3);
+          return d3;
+        }
+        const falta = ult.at(-1).alvo - ult.at(-1).medida;
+        const validas = opcoes.filter((o) => (o.exige || []).every((e) => cumpre(e)) && !(o.catastrofe && !(o.exige || []).some((e) => e.tipo === "preparacao")));
+        const recusadas = opcoes.filter((o) => !validas.includes(o)).map((o) => ({ nome: o.nome, motivo: o.catastrofe && !(o.exige || []).some((e) => e.tipo === "preparacao") ? "catástrofe sem preparação" : "exigência não cumprida" }));
+        if (!validas.length) {
+          const d3 = { cap: cap7, acao: "pausa", motivo: "platô sem opção válida: respiro e replanejamento", falta: +falta.toFixed(3), recusadas };
+          decisoes.push(d3);
+          return d3;
+        }
+        const melhor = validas.map((o) => ({ ...o, aplicado: Math.min(o.ganho, limiteCorrecao) })).sort((a, b) => Math.abs(falta - a.aplicado) - Math.abs(falta - b.aplicado) || (a.nome < b.nome ? -1 : 1))[0];
+        const d2 = { cap: cap7, acao: "corrigir", opcao: melhor.nome, ganhoEsperado: melhor.aplicado, limitado: melhor.ganho > limiteCorrecao, falta: +falta.toFixed(3), recusadas };
+        decisoes.push(d2);
+        return d2;
+      },
+      get decisoes() {
+        return decisoes.map((x) => ({ ...x }));
+      }
+    };
+  }
+
+  // engine/src/emergencia.js
+  function simularEmergencia(N, agentes, { turnos = 3, catalogo }) {
+    const log = [];
+    const donoDe = {};
+    for (let t3 = 1; t3 <= turnos; t3++) for (const ag of agentes) {
+      if (donoDe[ag.objetivo.alvo] === ag.apelido) continue;
+      const d2 = gerarAlternativas(N, ag.apelido, ag.ficha, ag.objetivo, { catalogo });
+      if (!d2.plano) {
+        log.push({ turno: t3, quem: ag.apelido, acao: null, motivo: "nenhuma maneira possível" });
+        continue;
+      }
+      const m = (catalogo[ag.objetivo.tipo] || []).find((x) => x.maneira.replaceAll("{alvo}", ag.objetivo.alvo) === d2.plano.maneira);
+      const livre2 = !donoDe[ag.objetivo.alvo];
+      const obtem = m.obtem && livre2;
+      if (obtem) donoDe[ag.objetivo.alvo] = ag.apelido;
+      const id = N.pers(ag.apelido);
+      if (obtem || !m.obtem) {
+        for (const r of m.requisitos || []) if (r.tipo === "recurso" && m.consome) N.emitir("mudar_estado", { objeto: id, atributo: r.recurso, valor: (Number(N.estado.estado?.[id]?.[r.recurso]) || 0) - m.consome });
+      }
+      const ev2 = N.emitir("escolher", { agente: ag.apelido, escolhida: d2.plano.maneira }, { intencao: `${ag.objetivo.tipo} ${ag.objetivo.alvo}` });
+      log.push({ turno: t3, quem: ag.apelido, acao: d2.plano.maneira, evento: ev2, resultado: obtem ? "conseguiu" : m.obtem ? `${ag.objetivo.alvo} já era de ${donoDe[ag.objetivo.alvo]}` : "em andamento", explicacao: { sustentadaPor: d2.plano.sustentadaPor, utilidade: d2.plano.conta.utilidade, naoConsiderou: d2.naoConsiderou.map((x) => x.maneira) } });
+    }
+    return { log, donoDe };
+  }
+
+  // engine/src/lote-editorial.js
+  function exportarLoteEditorial(N, { versao, cenas: cenas2, autorizadas, focal, estilo = {}, reservados = [] }) {
+    const aut = new Set(autorizadas);
+    const pacotes = cenas2.filter((c2) => aut.has(`c${c2.cap}-s${c2.cena}`)).map((c2) => exportarPacoteEditorial(N, { versaoBase: versao, cap: c2.cap, cena: c2.cena, focal: c2.focal ?? focal, estilo, ancoras: c2.ancoras || [], reservados }));
+    const corpo = { formato: 1, versao, pacotes, instrucao: "Responda com um edicao.json por cena (docs/modelos-json/edicao.schema.json). Só superfície; mudanças de enredo vão em mudancasFactuaisSugeridas." };
+    return { ...corpo, impressao: hashTexto(JSON.stringify(corpo)), naoAutorizadas: cenas2.map((c2) => `c${c2.cap}-s${c2.cena}`).filter((k) => !aut.has(k)) };
+  }
+  function importarLoteEditorial(lote, retornos, { versaoAtual }) {
+    const { impressao, naoAutorizadas, ...corpo } = lote;
+    if (hashTexto(JSON.stringify(corpo)) !== impressao) return { ok: false, motivo: "lote alterado depois da exportação (impressão não confere)" };
+    const fora = retornos.filter((r2) => !lote.pacotes.some((p) => p.cena === r2.cena)).map((r2) => r2.cena);
+    const r = receberRetornosEditados(lote.pacotes, retornos.filter((x) => !fora.includes(x.cena)), { versaoAtual, obrigatorias: lote.pacotes.map((p) => p.cena) });
+    return { ...r, ok: r.ok && !fora.length, recusados: [...r.recusados, ...fora.map((c2) => ({ cena: c2, motivos: ["cena não autorizada neste lote"] }))] };
+  }
+
+  // engine/src/intercambio-obra.js
+  var FORMATO_PACOTE_OBRA = 1;
+  async function exportarPacoteDeObra(A, { obra, ramo = "principal", colecoes = ["capitulos", "checkpoints", "manifestos"] }) {
+    const pref = `${obra}@${ramo}`;
+    const registros = [];
+    for (const c2 of colecoes) for (const k of await A.listar(c2, { prefixo: pref })) registros.push({ colecao: c2, chave: k, valor: await A.get(c2, k) });
+    const corpo = { formato: FORMATO_PACOTE_OBRA, obra, ramo, origem: A.tipo ?? "desconhecido", registros };
+    return { ...corpo, impressao: hashTexto(JSON.stringify(corpo)) };
+  }
+  async function importarPacoteDeObra(p, A) {
+    if (!(p?.formato >= 1)) throw Object.assign(new Error("pacote de obra sem formato"), { codigo: "FORMATO" });
+    if (p.formato > FORMATO_PACOTE_OBRA) throw Object.assign(new Error(`pacote de obra no formato ${p.formato}; este motor lê até o ${FORMATO_PACOTE_OBRA}: atualize o motor`), { codigo: "VERSAO" });
+    const { impressao, ...corpo } = p;
+    if (hashTexto(JSON.stringify(corpo)) !== impressao) throw Object.assign(new Error("pacote de obra alterado (impressão não confere)"), { codigo: "IMPRESSAO" });
+    const gravados = [];
+    try {
+      for (const r of p.registros) {
+        await A.put(r.colecao, r.chave, r.valor);
+        gravados.push(r.chave);
+      }
+    } catch (e) {
+      if (e.codigo === "COTA") {
+        e.gravadosAntes = gravados.length;
+        e.faltaram = p.registros.length - gravados.length;
+      }
+      throw e;
+    }
+    return { registros: gravados.length, destino: A.tipo ?? "desconhecido" };
   }
 
   // engine/src/index.js

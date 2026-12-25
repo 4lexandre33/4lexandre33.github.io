@@ -262,6 +262,7 @@
     "engine/src/composicao.js",
     "engine/src/conceitos-novos.js",
     "engine/src/index.js",
+    "engine/src/lote-editorial.js",
     "engine/src/multiverso.js",
     "engine/src/obra-base.js",
     "engine/src/obra.js",

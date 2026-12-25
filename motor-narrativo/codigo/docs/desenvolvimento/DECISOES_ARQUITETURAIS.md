@@ -281,3 +281,7 @@
 278. **Invalidação vem antes da divergência própria** (MN-P06): marco cuja dependência caiu é invalidado, em ordem topológica.
 279. **Experiência muda estimativa, não conhecimento** (MN-O08): a escolha continua sem onisciência.
 280. **Medida de armazenamento é do arquivo consolidado** (MN-M08): fecha o banco (checkpoint do WAL) antes de medir.
+281. **Correção de rumo é limitada e precisa ser válida** (MN-G08): sem opção válida, pausa; catástrofe só com preparação.
+282. **Emergência = regras gerais + estado inicial** (MN-O10): nenhum roteiro por cenário; o mundo cobra só a troca que acontece.
+283. **Detalhe é opcional, estado material não** (MN-O09): o regime seletivo é exato no material e aproximado só no detalhe, medido.
+284. **Intercâmbio por get/put/listar** (MN-M09): o mesmo pacote serve a todos os adaptadores; versão futura é recusada antes de gravar.

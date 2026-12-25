@@ -62,3 +62,7 @@ export { criarSubtramas } from './subtramas.js'; // MN-F08
 export { criarFaccoes } from './faccoes.js'; // MN-O07
 export { pontuarCenas } from './funcao-cena.js'; // MN-G06
 export { detectarRepeticoes } from './repeticao-situacao.js'; // MN-G07
+export { criarDirecao } from './direcao-retroalimentada.js'; // MN-G08
+export { simularEmergencia } from './emergencia.js'; // MN-O10
+export { exportarLoteEditorial, importarLoteEditorial } from './lote-editorial.js'; // MN-P07
+export { FORMATO_PACOTE_OBRA, exportarPacoteDeObra, importarPacoteDeObra } from './intercambio-obra.js'; // MN-M09

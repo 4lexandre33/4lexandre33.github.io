@@ -2,6 +2,17 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 162 · 2026-12-25 · v5.61.0 · programa MN: 112/149 e 14/28 requisitos (direção, emergência, escala de personagens, intercâmbio)
+
+Feitas e marcadas com evidência: G08, O10, P07, O09, M09. Requisitos fechados: REQ-MN-M (escala) e REQ-MN-O (agentes).
+- Direção retroalimentada: platô gera correção válida e limitada, ou pausa; nunca catástrofe sem preparação.
+- Emergência sem roteiro: catálogo geral, dois cenários diferentes só em recursos e crenças dão desfechos distintos e explicados.
+- Lote editorial independente de fornecedor, sem rede, com reimportação por versão.
+- 20.000 personagens: o regime seletivo tem erro material zero e violações zero em relação ao detalhado, e custa dezenas de vezes menos.
+- Pacote de obra entre SQLite, IndexedDB, arquivos e memória, com falhas de versão, cota e adulteração.
+- Nova dependência de desenvolvimento: fake-indexeddb (só para testar o adaptador do navegador em Node).
+- Texto das obras de controle inalterado (7e9a7f316c27, 6e65cb8ef11e; projeção 1602acf4257e8226).
+
 ## Incremento 161 · 2026-12-25 · v5.60.0 · programa MN: 107/149 e 12/28 requisitos (encerramento, repetição, experiência, cadeias longas)
 
 Feitas e marcadas com evidência: F09, G07, O08, P06, N08, M08. Requisito fechado: REQ-MN-F.

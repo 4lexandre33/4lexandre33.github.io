@@ -149,3 +149,22 @@ describe('MN-G07', () => {
     expect(r.s2).toMatchObject({ igualA: 's1' }); expect(r.m2.evolucao).toEqual(['aposta maior', 'desfecho diferente']); expect(r.m3.motivo).toMatch(/volta sem evolução/);
   });
 });
+
+describe('MN-G08', () => {
+  it('MN-G08 Platô gera nova escolha válida ou pausa, nunca catástrofe arbitrária', () => {
+    const D = M.criarDirecao({ janelaPlato: 3, limiteCorrecao: 0.2 });
+    const opcoes = [{ nome: 'tsunami destrói o porto', ganho: 0.9, catastrofe: true }, { nome: 'Orestes cobra a dívida', ganho: 0.3, exige: [{ tipo: 'personagem', id: 'O' }] },
+      { nome: 'revelar o anel do prefeito', ganho: 0.15, exige: [{ tipo: 'preparacao', id: 'anel' }] }, { nome: 'tempestade preparada', ganho: 0.5, catastrofe: true, exige: [{ tipo: 'preparacao', id: 'nuvens' }] }];
+    // melhorando: segue
+    for (const [c, m] of [[1, 0.2], [2, 0.3], [3, 0.4]]) D.observar(c, { medida: m, alvo: 0.6 }); expect(D.decidir(3, opcoes).acao).toBe('seguir');
+    // platô abaixo do alvo: corrige com opção válida, limitada; a catástrofe sem preparação é recusada
+    for (const c of [4, 5, 6]) D.observar(c, { medida: 0.35, alvo: 0.6 });
+    const cumpre = (e) => (e.tipo === 'personagem' ? e.id === 'O' : e.id === 'anel'); const d = D.decidir(6, opcoes, { cumpre });
+    expect(d).toMatchObject({ acao: 'corrigir', opcao: 'Orestes cobra a dívida', ganhoEsperado: 0.2, limitado: true }); expect(d.recusadas).toEqual([{ nome: 'tsunami destrói o porto', motivo: 'catástrofe sem preparação' }, { nome: 'tempestade preparada', motivo: 'exigência não cumprida' }]);
+    // catástrofe com preparação plantada é válida
+    expect(D.decidir(6, opcoes, { cumpre: (e) => e.id === 'nuvens' }).opcao).toBe('tempestade preparada');
+    // nada válido: pausa, sem inventar
+    expect(D.decidir(6, opcoes, { cumpre: () => false })).toMatchObject({ acao: 'pausa', motivo: expect.stringMatching(/respiro/) });
+    expect(D.decisoes.every((x) => x.opcao !== 'tsunami destrói o porto')).toBe(true);
+  });
+});

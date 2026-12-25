@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-25T06:35:29.258Z",
+ "gerado": "2026-12-25T07:30:59.002Z",
  "totais": {
-  "modulos": 252,
-  "linhas": 32174,
-  "kb": 3025,
+  "modulos": 256,
+  "linhas": 32269,
+  "kb": 3034,
   "obraKB": 7.8,
   "naGeracao": 103,
   "foraDaGeracao": [
@@ -56,8 +56,10 @@
    "deliberacao-bdi.js",
    "detectores/index.js",
    "diferidos.js",
+   "direcao-retroalimentada.js",
    "diversidade-niveis.js",
    "dramaturgia.js",
+   "emergencia.js",
    "emocao-avaliada.js",
    "emocoes-multitemporais.js",
    "emocoes.js",
@@ -88,12 +90,14 @@
    "inferencia.js",
    "informacao-leitor.js",
    "intencoes.js",
+   "intercambio-obra.js",
    "ipocl.js",
    "kb-conceitos.js",
    "leitorseres.js",
    "lexico-grande.js",
    "lexico.js",
    "lote-duravel.js",
+   "lote-editorial.js",
    "lote-worker-alvo.js",
    "lote-worker.js",
    "lotes.js",
@@ -1434,6 +1438,7 @@
    "exportacoes": 5,
    "imports": [],
    "importadoPor": [
+    "emergencia.js",
     "index-mn.js"
    ],
    "responsabilidade": "Motor narrativo — MN-O02: deliberação por crenças, desejos e intenções com utilidade, só entre alternativas factíveis.",
@@ -1531,6 +1536,19 @@
    "naGeracao": true,
    "exposto": true
   },
+  "direcao-retroalimentada.js": {
+   "linhas": 26,
+   "kb": 2.4,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-G08: direção retroalimentada pelas medidas observadas, com limite de correção. A cada capítulo",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "diretor.js": {
    "linhas": 134,
    "kb": 11.1,
@@ -1593,6 +1611,21 @@
     "viradas-obra.js"
    ],
    "responsabilidade": "Motor narrativo — v5.39 · P18-K-01: do motivo ao drama. O conflito nasce de objetivos incompatíveis, e a aposta é dita antes.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "emergencia.js": {
+   "linhas": 23,
+   "kb": 2.2,
+   "exportacoes": 1,
+   "imports": [
+    "deliberacao-bdi.js"
+   ],
+   "importadoPor": [
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-O10: emergência a partir de interesses, recursos e regras gerais, sem roteiro. Cada turno, cada",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -2136,8 +2169,8 @@
    "exposto": true
   },
   "index-mn.js": {
-   "linhas": 65,
-   "kb": 5.8,
+   "linhas": 69,
+   "kb": 6.2,
    "exportacoes": 0,
    "imports": [
     "contratos-mn.js",
@@ -2202,7 +2235,11 @@
     "subtramas.js",
     "faccoes.js",
     "funcao-cena.js",
-    "repeticao-situacao.js"
+    "repeticao-situacao.js",
+    "direcao-retroalimentada.js",
+    "emergencia.js",
+    "lote-editorial.js",
+    "intercambio-obra.js"
    ],
    "importadoPor": [
     "index.js"
@@ -2471,6 +2508,21 @@
    "naGeracao": false,
    "exposto": true
   },
+  "intercambio-obra.js": {
+   "linhas": 21,
+   "kb": 2,
+   "exportacoes": 1,
+   "imports": [
+    "memoria.js"
+   ],
+   "importadoPor": [
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-M09: pacote de obra para intercâmbio entre os armazenamentos suportados (memória, arquivos,",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "ipocl.js": {
    "linhas": 56,
    "kb": 4.3,
@@ -2610,6 +2662,22 @@
    "naGeracao": false,
    "exposto": true
   },
+  "lote-editorial.js": {
+   "linhas": 21,
+   "kb": 2.1,
+   "exportacoes": 2,
+   "imports": [
+    "pacote-editorial.js",
+    "memoria.js"
+   ],
+   "importadoPor": [
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-P07: pacotes de autoria e edição independentes de fornecedor. Exporta um lote editorial (JSON",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "lote-worker-alvo.js": {
    "linhas": 12,
    "kb": 1.2,
@@ -2725,6 +2793,8 @@
     "enredo-generico.js",
     "index.js",
     "index.js",
+    "intercambio-obra.js",
+    "lote-editorial.js",
     "lotes.js",
     "obra-base.js",
     "obra-base.js",
@@ -3526,7 +3596,8 @@
     "modelos-json.js"
    ],
    "importadoPor": [
-    "index-mn.js"
+    "index-mn.js",
+    "lote-editorial.js"
    ],
    "responsabilidade": "Motor narrativo — MN-I01: pacote editorial mínimo de uma cena, por perspectiva, para revisão humana ou por IA externa",
    "mencoesTeste": 0,

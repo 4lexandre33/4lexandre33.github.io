@@ -175,3 +175,36 @@ describe('MN-O08', () => {
     const C2 = M.criarConfianca({ inicial: 100 }); expect(M.escolherComExperiencia(N, 'V', velha, alts, { confianca: C2 }).estimativas['dividir o tesouro com Orestes'].probTraicao).toBeLessThan(v.estimativas['dividir o tesouro com Orestes'].probTraicao);
   });
 });
+
+describe('MN-O10', () => {
+  it('MN-O10 Dois cenários sem roteiro específico geram soluções explicáveis e consequências distintas', () => {
+    // um catálogo geral, igual para todos os cenários
+    const catalogo = { obter: [
+      { maneira: 'comprar {alvo}', tipo: 'negociar', requisitos: [{ tipo: 'recurso', recurso: 'dinheiro', minimo: 5 }], consome: 5, obtem: true, ganho: { seguranca: 4 }, preco: { valor: 2 } },
+      { maneira: 'pegar {alvo} pela passagem secreta', tipo: 'mentir', premissa: 'passagem_secreta_ate_{alvo}', obtem: true, ganho: { liberdade: 6 }, risco: { probabilidade: 0.3, perda: 3 } },
+      { maneira: 'juntar dinheiro', tipo: 'esperar', obtem: false, ganho: { seguranca: 1 } } ] };
+    const cenario = ({ dinheiroAna, dinheiroBia, anaSabe }) => { const N = M.criarNucleo({ personagens: { A: { nome: 'Ana' }, B: { nome: 'Bia' } }, epistemicaEstrita: true });
+      N.emitir('mudar_estado', { objeto: N.pers('A'), atributo: 'dinheiro', valor: dinheiroAna }); N.emitir('mudar_estado', { objeto: N.pers('B'), atributo: 'dinheiro', valor: dinheiroBia }); if (anaSabe) N.emitir('saber', { agente: 'A', fato: 'passagem_secreta_ate_mapa' });
+      const molde = M.criarClasseDePersonagem('gente', { valores: { liberdade: 70, seguranca: 50 } }); const r = M.simularEmergencia(N, [{ apelido: 'A', ficha: molde.instanciar('a'), objetivo: { tipo: 'obter', alvo: 'mapa' } }, { apelido: 'B', ficha: molde.instanciar('b', { valores: { liberdade: 70, seguranca: 90 } }), objetivo: { tipo: 'obter', alvo: 'mapa' } }], { turnos: 2, catalogo }); return { N, ...r }; };
+    // cenário 1: Ana sabe da passagem e é pobre; Bia é rica — Ana chega primeiro pela passagem, Bia compra tarde demais
+    const c1 = cenario({ dinheiroAna: 0, dinheiroBia: 9, anaSabe: true });
+    // cenário 2: ninguém sabe da passagem, as duas são pobres — ninguém obtém nada, as duas juntam dinheiro
+    const c2 = cenario({ dinheiroAna: 0, dinheiroBia: 3, anaSabe: false });
+    expect(c1.donoDe).toEqual({ mapa: 'A' }); expect(c1.log.map((x) => [x.quem, x.acao, x.resultado])).toEqual([['A', 'pegar mapa pela passagem secreta', 'conseguiu'], ['B', 'comprar mapa', 'mapa já era de A'], ['B', 'comprar mapa', 'mapa já era de A']]); // chega tarde: o mapa já tem dona e ela não paga
+    expect(c2.donoDe).toEqual({}); expect(new Set(c2.log.map((x) => x.acao))).toEqual(new Set(['juntar dinheiro']));
+    // soluções explicáveis: cada ação diz a crença que a sustentou e o que não foi considerado
+    expect(c1.log[0].explicacao.sustentadaPor).toBe('passagem_secreta_ate_mapa'); expect(c2.log[0].explicacao.naoConsiderou).toContain('pegar mapa pela passagem secreta');
+    // consequências distintas no mundo: no 1 o mapa é de Ana (e Bia, que não pagou, segue com o dinheiro); no 2 ninguém tem o mapa
+    expect(c1.N.estado.estado[c1.N.pers('B')].dinheiro).toBe(9); expect(c1.donoDe).not.toEqual(c2.donoDe);
+  });
+});
+
+describe('MN-O09', () => {
+  it('MN-O09 Comparar amostra detalhada com seletiva, zero violação de invariantes e custo por nível publicado', async () => {
+    const { execFileSync } = await import('node:child_process');
+    const r = JSON.parse(execFileSync(process.execPath, ['--no-warnings', 'tools/mn/estresse-personagens.mjs', '--n', '20000', '--caps', '60'], { encoding: 'utf8' }).trim().split('\n').at(-1));
+    expect(r.personagens).toBe(20000); expect(r.erroMaterial).toBe(0); expect(r.violacoes).toBe(0); // idade, local, efeitos e obrigações iguais ao regime detalhado
+    expect(r.porNivel.seletivo.reduce((a, b) => a + b, 0)).toBe(20000); expect(r.porNivel.detalhado[5]).toBe(20000); expect(r.porNivel.seletivo[0]).toBeGreaterThan(10000); // custo por nível publicado
+    expect(r.custoMs.seletivo).toBeLessThan(r.custoMs.detalhado); expect(r.detalhePerdido).toBe(r.porNivel.seletivo[0] + r.porNivel.seletivo[1]); // o erro de aproximação é só de detalhe, e é medido
+  }, 300000);
+});
