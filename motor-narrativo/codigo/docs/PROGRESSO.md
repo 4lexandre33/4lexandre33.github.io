@@ -4,6 +4,12 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-25 · v5.63.0 · Programa MN, 115 de 149: olhar por dentro
+
+Duas ferramentas novas, no site e na linha de comando. O diagnóstico diz quanto espaço resta (e quantos capítulos ainda cabem), até onde a obra foi gravada com segurança, quanto tempo cada lote leva e quanto falta, onde o tempo está indo e se dá para continuar de onde parou. O inspetor escolhe uma cena, um personagem, um objeto, uma relação ou um arco e mostra de onde veio, por que aconteceu, como está agora, o que mudou e o que ficou pendente. Dá para ver tudo como autor ou só o que um personagem presenciou.
+
+No caminho, o inspetor mostrou que, em Ilhas de Sal, os objetivos guardados por dentro ainda usavam palavras do Jujutsu ("dominar o Infinito"). Agora ele traduz para o mundo da obra ("dominar a Calmaria").
+
 ## 2026-12-25 · v5.62.0 · Programa MN, 113 de 149: medir o interesse, não ficar lento
 
 O motor agora mede, a cada três capítulos, se a história está andando: alguém descobriu algo, uma relação mudou, um plano falhou, algo custou caro. Uma cena tranquila conta se muda alguma dessas coisas. Quando nada muda, ele aponta o problema e sugere o que fazer (revelar um segredo, testar uma relação, apertar um prazo), nunca "coloque uma luta". A sugestão muda com o gênero: num romance, a relação vem primeiro; num mistério, a revelação.

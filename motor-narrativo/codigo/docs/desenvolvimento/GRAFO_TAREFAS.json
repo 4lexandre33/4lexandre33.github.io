@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-25T09:41:50.435Z",
+ "gerado": "2026-12-25T11:19:53.182Z",
  "estados": [
   "pendente",
   "pronta",
@@ -26578,9 +26578,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.63: diagnostico-obra.js (diagnosticarObra) — disco restante e capítulos que cabem, último commit, estimativa por lote e do que falta, gargalo (gerar × gravar e a fase dominante) e retomada segura, sem inventar número quando falta dado; gerarLoteDuravel grava os tempos de cada lote (coleção diagnostico, depois do commit); CLI tools/mn/diagnostico.mjs (sai com código 3 se a retomada não for segura) e painel Diagnóstico no site (espaço pela cota do navegador), conferido no teste do site.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-l-l06.test.js › MN-L06 Exibir disco restante, último commit, estimativa por lote, gargalo e retomada segura",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-L"
@@ -27404,9 +27410,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.63: inspetor-obra.js (inspecionar, inspecaoEmLinhas) — cena, personagem, objeto, relação e arco com origem, motivação, desfecho, efeitos e pendências, a partir do registro confirmado; visão do autor e visão de um personagem (só o que ele participou ou testemunhou, ocultos contados sem revelar); nomes nos termos do universo (obra.adaptarTermos, o núcleo guarda os do piloto); CLI tools/mn/inspecionar.mjs e painel Inspetor no site, conferido no teste do site.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-n-n06.test.js › MN-N06 UI e CLI mostram origem, motivação, desfecho, efeitos e pendências, com visão de autor e de personagem",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-N"

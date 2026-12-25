@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-25T10:24:02.665Z",
+ "gerado": "2026-12-25T11:55:34.565Z",
  "totais": {
-  "modulos": 257,
-  "linhas": 32382,
-  "kb": 3049,
+  "modulos": 259,
+  "linhas": 32523,
+  "kb": 3067,
   "obraKB": 7.8,
   "naGeracao": 103,
   "foraDaGeracao": [
@@ -55,6 +55,7 @@
    "decisao-acessivel.js",
    "deliberacao-bdi.js",
    "detectores/index.js",
+   "diagnostico-obra.js",
    "diferidos.js",
    "direcao-retroalimentada.js",
    "diversidade-niveis.js",
@@ -89,6 +90,7 @@
    "indice-frio.js",
    "inferencia.js",
    "informacao-leitor.js",
+   "inspetor-obra.js",
    "intencoes.js",
    "intercambio-obra.js",
    "interesse-janelas.js",
@@ -1483,6 +1485,19 @@
    "naGeracao": false,
    "exposto": true
   },
+  "diagnostico-obra.js": {
+   "linhas": 64,
+   "kb": 6.8,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-L06: diagnóstico de uma obra em geração, o mesmo para o painel do site e para a CLI. Recebe o que",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "dialogo.js": {
    "linhas": 264,
    "kb": 27,
@@ -2170,8 +2185,8 @@
    "exposto": true
   },
   "index-mn.js": {
-   "linhas": 70,
-   "kb": 6.3,
+   "linhas": 72,
+   "kb": 6.4,
    "exportacoes": 0,
    "imports": [
     "contratos-mn.js",
@@ -2241,7 +2256,9 @@
     "emergencia.js",
     "lote-editorial.js",
     "intercambio-obra.js",
-    "interesse-janelas.js"
+    "interesse-janelas.js",
+    "diagnostico-obra.js",
+    "inspetor-obra.js"
    ],
    "importadoPor": [
     "index.js"
@@ -2479,6 +2496,19 @@
    "naGeracao": false,
    "exposto": true
   },
+  "inspetor-obra.js": {
+   "linhas": 72,
+   "kb": 10.1,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-N06: inspetor por cena, personagem, objeto, relação e arco, o mesmo para o painel do site e para a",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "intencao-autoral.js": {
    "linhas": 54,
    "kb": 4.5,
@@ -2664,8 +2694,8 @@
    "exposto": true
   },
   "lote-duravel.js": {
-   "linhas": 77,
-   "kb": 10.1,
+   "linhas": 80,
+   "kb": 10.9,
    "exportacoes": 2,
    "imports": [],
    "importadoPor": [
@@ -3292,7 +3322,7 @@
   },
   "obra-fecho-01.js": {
    "linhas": 111,
-   "kb": 22.9,
+   "kb": 23.1,
    "exportacoes": 3,
    "imports": [
     "obra-base.js"

@@ -2,6 +2,14 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 164 · 2026-12-25 · v5.63.0 · programa MN: 115/149 e 14/28 requisitos (diagnóstico e inspetor)
+
+Feitas e marcadas com evidência: L06, N06. L07 continua aberta (sem mudança desde a v5.62).
+- Diagnóstico por obra (diagnostico-obra.js): disco restante e capítulos que cabem, último commit, estimativa por lote, gargalo e retomada segura; gerarLoteDuravel registra os tempos de cada lote depois do commit; CLI tools/mn/diagnostico.mjs (código 3 quando não é seguro retomar) e painel no site.
+- Inspetor (inspetor-obra.js): cena, personagem, objeto, relação e arco com origem, motivação, desfecho, efeitos e pendências; visão do autor e de um personagem; CLI tools/mn/inspecionar.mjs e painel no site.
+- Achado e corrigido no caminho: os nomes dos objetivos no núcleo ficam nos termos do piloto ("dominar o Infinito" em Ilhas de Sal); o inspetor passa a resposta por obra.adaptarTermos (nova propriedade não enumerável da obra) e sai "dominar a Calmaria".
+- Achado e evitado: o painel novo tinha o mesmo nome de uma função antiga do site (o inspetor de capítulo da v4.29) e a escondia; renomeado antes de publicar, com os dois painéis conferidos no teste do site.
+
 ## Incremento 163 · 2026-12-25 · v5.62.0 · programa MN: 113/149 e 14/28 requisitos (interesse por janelas, custo por capítulo)
 
 Feita e marcada com evidência: Q05. Em andamento, sem marcar: L07.

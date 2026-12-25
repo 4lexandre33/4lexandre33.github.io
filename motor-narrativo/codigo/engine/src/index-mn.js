@@ -67,3 +67,5 @@ export { simularEmergencia } from './emergencia.js'; // MN-O10
 export { exportarLoteEditorial, importarLoteEditorial } from './lote-editorial.js'; // MN-P07
 export { FORMATO_PACOTE_OBRA, exportarPacoteDeObra, importarPacoteDeObra } from './intercambio-obra.js'; // MN-M09
 export { medirInteresse, PESOS_INTERESSE } from './interesse-janelas.js'; // MN-Q05
+export { diagnosticarObra } from './diagnostico-obra.js'; // MN-L06
+export { inspecionar, inspecaoEmLinhas } from './inspetor-obra.js'; // MN-N06

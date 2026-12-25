@@ -4,12 +4,12 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 113 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Tarefas | 115 / 149 concluídas (141 do prompt, 8 acrescentadas) |
 | Requisitos | 14 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-H08, MN-L06, MN-N06, MN-S01, MN-L07, MN-G09 |
+| Prontas agora | MN-H08, MN-J02, MN-N07, MN-S01, MN-L07, MN-L08, MN-P08, MN-G09 |
 | Caminho crítico (14) | MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
@@ -983,7 +983,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## L · Execução local e orçamento de recursos (P0)
 
-Áreas: package.json, engine/src/limites.js, orcamentos.js, observabilidade.js, site, tools. 5 de 8 concluídas.
+Áreas: package.json, engine/src/limites.js, orcamentos.js, observabilidade.js, site, tools. 6 de 8 concluídas.
 
 ### [x] MN-L01 · Fixar perfil offline CPU e entradas de execução
 
@@ -1034,13 +1034,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.55 (implementado na v5.54): lote-worker.js (iniciarLoteEmWorker) — lotes duráveis num Worker; pausar fecha o lote corrente; cancelar mata o Worker no meio da gravação (o Worker espera em cada etapa, então o cancelamento é determinístico); retomar em outro processo dá os mesmos capítulos.
 - **Evidências:** `tests/mn/fase-l-l05.test.js › MN-L05 Interromper enquanto grava e retomar em outro processo sem pular nem repetir um capítulo`
 
-### [ ] MN-L06 · Adicionar painel e CLI de diagnóstico por obra
+### [x] MN-L06 · Adicionar painel e CLI de diagnóstico por obra
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 10
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 10
 - **Depende de:** L05
 - **Aceite:** Exibir disco restante, último commit, estimativa por lote, gargalo e retomada segura
 - **Teste previsto:** `tests/mn/fase-l.test.js › MN-L06 Exibir disco restante, último commit, estimativa por lote, gargalo e retomada segura`
 - **Base no legado:** P15-F
+- **Situação na v5.47:** Feito na v5.63: diagnostico-obra.js (diagnosticarObra) — disco restante e capítulos que cabem, último commit, estimativa por lote e do que falta, gargalo (gerar × gravar e a fase dominante) e retomada segura, sem inventar número quando falta dado; gerarLoteDuravel grava os tempos de cada lote (coleção diagnostico, depois do commit); CLI tools/mn/diagnostico.mjs (sai com código 3 se a retomada não for segura) e painel Diagnóstico no site (espaço pela cota do navegador), conferido no teste do site.
+- **Evidências:** `tests/mn/fase-l-l06.test.js › MN-L06 Exibir disco restante, último commit, estimativa por lote, gargalo e retomada segura`
 
 ### [ ] MN-L07 · Manter estável o custo por capítulo à medida que o histórico cresce
 
@@ -1156,7 +1158,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## N · Explicação causal e história individual (P0)
 
-Áreas: nucleo.js, causal.js, porques.js, anotacao.js, memoria-contratos.js, leitor-informacional.js. 6 de 8 concluídas.
+Áreas: nucleo.js, causal.js, porques.js, anotacao.js, memoria-contratos.js, leitor-informacional.js. 7 de 8 concluídas.
 
 ### [x] MN-N01 · Tipar vínculos de origem, gatilho, motivo, intenção, meio, obstáculo, resultado e efeito
 
@@ -1208,13 +1210,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.54: obrigacoes-futuras.js — prometer/cumprir/adiar no diário SQLite, disparador por condição (evento com participantes), janela e política de adiamento; exigível no capítulo 100000 depois de reabrir o banco; pagar de novo devolve ja_paga sem gravar.
 - **Evidências:** `tests/mn/fase-n.test.js › MN-N05 Promessa do capítulo 3 continua exigível no 100000 e seu pagamento não dispara duas vezes`
 
-### [ ] MN-N06 · Oferecer inspetor por cena, personagem, objeto, relação e arco
+### [x] MN-N06 · Oferecer inspetor por cena, personagem, objeto, relação e arco
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 9
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 9
 - **Depende de:** N04, N05, N02
 - **Aceite:** UI e CLI mostram origem, motivação, desfecho, efeitos e pendências, com visão de autor e de personagem
 - **Teste previsto:** `tests/mn/fase-n.test.js › MN-N06 UI e CLI mostram origem, motivação, desfecho, efeitos e pendências, com visão de autor e de personagem`
 - **Base no legado:** sem equivalente
+- **Situação na v5.47:** Feito na v5.63: inspetor-obra.js (inspecionar, inspecaoEmLinhas) — cena, personagem, objeto, relação e arco com origem, motivação, desfecho, efeitos e pendências, a partir do registro confirmado; visão do autor e visão de um personagem (só o que ele participou ou testemunhou, ocultos contados sem revelar); nomes nos termos do universo (obra.adaptarTermos, o núcleo guarda os do piloto); CLI tools/mn/inspecionar.mjs e painel Inspetor no site, conferido no teste do site.
+- **Evidências:** `tests/mn/fase-n-n06.test.js › MN-N06 UI e CLI mostram origem, motivação, desfecho, efeitos e pendências, com visão de autor e de personagem`
 
 ### [ ] MN-N07 · Explicar efeitos de desfazer ou substituir um acontecimento
 

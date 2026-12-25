@@ -222,6 +222,15 @@ await new Promise((r) => setTimeout(r, 3000));
 console.log('capítulo 2:', await p5.evaluate(() => document.getElementById('obMed').textContent.slice(0, 400)));
 console.log('objetivos:', await p5.evaluate(() => [...document.querySelectorAll('#obOut details')].find((d) => /Objetivos/.test(d.querySelector('summary')?.textContent || ''))?.textContent.replace(/\s+/g, ' ').slice(0, 300)));
 console.log('coração:', await p5.evaluate(() => [...document.querySelectorAll('#obOut details')].find((d) => /Coração/.test(d.querySelector('summary')?.textContent || ''))?.textContent.replace(/\s+/g, ' ').slice(0, 260)), '· svg:', await p5.evaluate(() => document.querySelectorAll('#obOut svg').length));
+// MN-L06: o painel de diagnóstico mostra as cinco respostas (disco, último checkpoint, estimativa, gargalo, retomada)
+await new Promise((r) => setTimeout(r, 300));
+console.log('MN-L06 diagnóstico:', await p5.evaluate(() => { const li = [...document.querySelectorAll('#diagLinhas li')].map((x) => x.textContent); const ok = li.length === 5 && /^Disco:/.test(li[0]) && /^Último commit:/.test(li[1]) && /^Estimativa:/.test(li[2]) && /^Gargalo:/.test(li[3]) && /^Retomada:/.test(li[4]); return (ok ? 'OK ' : 'FALHOU ') + li.join(' | '); }));
+// MN-N06: inspetor na tela — visão do autor e de outro personagem sobre o protagonista
+console.log('MN-N06 inspetor:', await p5.evaluate(() => { const T = document.getElementById('inspTipo'), A = document.getElementById('inspAlvo'), V = document.getElementById('inspVisao'), P = document.getElementById('inspPers'); if (!T || !A.options.length) return 'FALHOU sem controles';
+  T.value = 'personagem'; T.onchange(); A.selectedIndex = 0; V.value = 'autor'; document.getElementById('inspIr').click(); const autor = [...document.querySelectorAll('#inspOut li')].map((x) => x.textContent);
+  V.value = 'personagem'; V.onchange(); P.selectedIndex = Math.min(1, P.options.length - 1); document.getElementById('inspIr').click(); const outro = [...document.querySelectorAll('#inspOut li')].map((x) => x.textContent);
+  const ok = autor.length === 6 && ['Origem:', 'Motivação:', 'Desfecho:', 'Efeitos:', 'Pendências:'].every((r, i) => autor[i + 1].startsWith(r)) && /visão de /.test(outro[0]);
+  return (ok ? 'OK ' : 'FALHOU ') + autor[0] + ' || ' + outro[0]; }));
 await p5.evaluate(() => { document.getElementById('catSel').value = 'motivos'; document.getElementById('catGo').click(); });
 console.log('catálogos:', await p5.evaluate(() => document.getElementById('catOut').textContent.replace(/\s+/g, ' ').slice(0, 260)));
 await p5.evaluate(() => { document.getElementById('catSel').value = 'conflitos'; document.getElementById('catSel').dispatchEvent(new Event('change')); });

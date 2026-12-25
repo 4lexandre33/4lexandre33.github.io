@@ -64,13 +64,16 @@ export async function gerarLoteDuravel(opcoes, { A, dir, obra, ramo = 'principal
   if (de > total) return { manifesto: m, de, ate: de - 1, fim: true, gerados: [] };
   const ate = Math.min(total, de - 1 + tamanho); const ck0 = m?.checkpoint ? await A.get('checkpoints', `${obra}@${ramo}`) : null;
   if (de > 1 && !ck0) throw new Error(`lote durável: o manifesto vai até o capítulo ${de - 1} mas não há checkpoint para continuar`);
-  const controle = {}; let ck = null; const capitulos = []; const eventos = []; const jaGravados = (await A.diario.eventos(obra, ramo)).length; // retomada: os eventos emitidos depois do último capítulo do lote anterior entram neste
+  const tG0 = Date.now(); const controle = {}; let ck = null; const capitulos = []; const eventos = []; const jaGravados = (await A.diario.eventos(obra, ramo)).length; // retomada: os eventos emitidos depois do último capítulo do lote anterior entram neste
   const it = gerarObra({ ...opcoes, efemero: true, controle, checkpointNoFim: true, ...(ck0 ? { retomar: ck0 } : {}), checkpointACada: 0, ...(ck0 ? { indiceEventosInicial: jaGravados } : {}), aoCheckpoint: (c) => { if (c.meta.capitulo === ate) ck = JSON.parse(JSON.stringify(c)); }, aoEventosDoCapitulo: (n, evs) => { for (const e of evs) eventos.push(eventoDoNucleo(e)); } });
   let r; while (!(r = it.next()).done) { const c = r.value; capitulos.push({ numero: c.numero, titulo: c.titulo, texto: c.texto, palavras: c.palavras }); if (c.numero === ate && ate < total) { controle.parar = true; controle.checkpoint = true; } }
   if (capitulos[0]?.numero !== de) throw new Error(`lote durável: esperava começar no capítulo ${de} e começou no ${capitulos[0]?.numero}`);
   if (ate < total && !ck) throw new Error(`lote durável: o checkpoint do capítulo ${ate} não chegou`);
-  const n = (m?.revisao || 0) + 1; const etapa = (e) => aoEtapa?.(e, n);
+  const n = (m?.revisao || 0) + 1; const tG1 = Date.now(); const etapas = {}; let tE = tG1; const etapa = (e) => { const t = Date.now(); etapas[e] = (etapas[e] || 0) + (t - tE); tE = t; return aoEtapa?.(e, n); };
   const manifesto = await gravarLoteDuravel(A, dir, { obra, ramo, capitulos, eventos, checkpoint: ck, revisaoBase: m?.revisao || 0 }, { aoEtapa: etapa });
   etapa('confirmado');
+  /* MN-L06: tempos do lote para o diagnóstico (depois do commit; perder este registro não afeta a obra) */
+  try { const k = chave(obra, ramo); const ant = (await A.get('diagnostico', k)) || { lotes: [] }; const bytes = capitulos.reduce((t, c) => t + new TextEncoder().encode(c.texto || '').length, 0);
+    await A.put('diagnostico', k, { lotes: [...(ant.lotes || []).slice(-19), { revisao: n, de, ate, msGerar: tG1 - tG0, msGravar: Date.now() - tG1, bytes, etapas, fases: r?.value?.observabilidade?.fases ?? null, quando: new Date().toISOString() }] }); } catch { /* diagnóstico é opcional */ }
   return { manifesto, de, ate, fim: ate === total, gerados: capitulos.map((c) => ({ numero: c.numero, palavras: c.palavras })) };
 }

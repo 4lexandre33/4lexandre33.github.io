@@ -89,7 +89,7 @@ export function preparar6(__ob) {
   __ob.VD = __ob.VOC.ativo ? (x) => adaptarDados(x, __ob.VOC.adaptar) : (x) => x;
   if (__ob.VOC.ativo) for (const k of Object.keys(__ob.saida)) if (k !== 'capitulos') __ob.saida[k] = __ob.VD(__ob.saida[k]);
   __ob.comVoc = (f) => (__ob.VOC.ativo ? (...a) => __ob.VD(f(...a)) : f); // consultas da obra pronta também saem nos termos do universo
-  Object.defineProperty(__ob.saida, 'nucleoAPI', { value: __ob.NUC, enumerable: false });
+  Object.defineProperty(__ob.saida, 'nucleoAPI', { value: __ob.NUC, enumerable: false }); Object.defineProperty(__ob.saida, 'adaptarTermos', { value: __ob.VD, enumerable: false }); /* MN-N06: o inspetor lê o núcleo (termos do piloto) e devolve nos termos do universo */
   // v4.27 · P06-C-02: as sete perguntas de um acontecimento (por quê, quem, condições, objetivo, mudança, efeitos, consequências)
   Object.defineProperty(__ob.saida, 'perguntar', { value: __ob.comVoc((id) => __ob.GC.perguntas(id, { cascata: __ob.CAS })), enumerable: false });
   Object.defineProperty(__ob.saida, 'grafoCausal', { value: __ob.GC, enumerable: false });

@@ -1296,6 +1296,37 @@ function escreverLongaHist(ficha) {
 }
 /* ---------- obra longa (v1.6) ---------- */
 let ultimaObra = null;
+// MN-L06: o mesmo diagnóstico da CLI (diagnosticarObra), com o que o navegador mede: espaço pela cota do armazenamento,
+// checkpoints da obra, tempo total e fases da observabilidade
+// MN-N06: inspetor (o mesmo da CLI tools/mn/inspecionar.mjs), na visão do autor ou de um personagem
+function alvosDoInspetor(o, tipo) {
+  const N = o.nucleoAPI; if (!N) return []; const ids = new Set(); for (const e of N.eventos) { if (!e) continue; if (e.agente) ids.add(e.agente); for (const v of Object.values(e.papeis || {})) if (typeof v === 'string' && v.startsWith('ent_')) ids.add(v); }
+  const ents = [...ids].map((id) => N.entidadePorId(id)).filter(Boolean); const pers = ents.filter((e) => e.classe === 'personagem');
+  if (tipo === 'personagem') return pers.map((e) => [e.id, e.nome]);
+  if (tipo === 'objeto') return ents.filter((e) => e.classe === 'objeto').map((e) => [e.id, e.nome]);
+  if (tipo === 'arco') return (o.arcosNarrativos?.arcos || []).map((a) => [a.id, a.titulo]);
+  if (tipo === 'cena') { const cs = new Set(); for (const e of N.eventos) if (e?.instante?.cap >= 1) cs.add(e.instante.cap + ':' + e.instante.cena); return [...cs].map((k) => [k, 'capítulo ' + k.replace(':', ', cena ')]); }
+  const pares = new Map(); for (const e of N.eventos) if (e?.tipo === 'mudar_relacao' && e.papeis?.paciente) { const k = e.papeis.agente + '|' + e.papeis.paciente; if (!pares.has(k)) pares.set(k, `${N.entidadePorId(e.papeis.agente)?.nome} e ${N.entidadePorId(e.papeis.paciente)?.nome}`); } return [...pares];
+}
+function painelInspetorObra(o) {
+  if (!o.nucleoAPI) return '<p class="mut">Sem núcleo nesta obra.</p>';
+  const opt = (l) => l.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('');
+  setTimeout(() => { const T = document.getElementById('inspTipo'), A = document.getElementById('inspAlvo'), V = document.getElementById('inspVisao'), P = document.getElementById('inspPers'), B = document.getElementById('inspIr'), S = document.getElementById('inspOut'); if (!T) return;
+    const encher = () => { A.innerHTML = opt(alvosDoInspetor(o, T.value)); }; encher(); T.onchange = encher; V.onchange = () => { P.style.display = V.value === 'personagem' ? '' : 'none'; };
+    B.onclick = () => { try { const r = M.inspecionar(o.nucleoAPI, { tipo: T.value, id: A.value, visao: V.value, personagem: V.value === 'personagem' ? P.value : null, arcos: o.arcosNarrativos?.arcos || [], termos: o.adaptarTermos }); S.innerHTML = M.inspecaoEmLinhas(r).map((l) => `<li>${esc(l)}</li>`).join(''); } catch (e) { S.innerHTML = `<li>${esc(e.message)}</li>`; } }; }, 0);
+  return `<div class="manip" style="flex-wrap:wrap;gap:6px"><select id="inspTipo" aria-label="O que inspecionar"><option value="personagem">personagem</option><option value="cena">cena</option><option value="objeto">objeto</option><option value="relacao">relação</option><option value="arco">arco</option></select>
+    <select id="inspAlvo" aria-label="Alvo" style="max-width:320px"></select><select id="inspVisao" aria-label="Visão"><option value="autor">visão do autor</option><option value="personagem">visão de um personagem</option></select>
+    <select id="inspPers" aria-label="Personagem" style="display:none">${opt(alvosDoInspetor(o, 'personagem'))}</select><button class="bt" type="button" id="inspIr">Inspecionar</button></div><ul id="inspOut" style="font-size:14px;padding-left:18px"></ul>
+    <p class="mut" style="font-size:13px">Na linha de comando: <code>node tools/mn/inspecionar.mjs --tipo personagem --alvo Nome [--visao personagem --personagem Nome]</code></p>`;
+}
+function painelDiagnostico(o, ms) {
+  const ob = o.observabilidade || {}; const n = o.capitulos.length; const bytes = o.capitulos.reduce((t, c) => t + new TextEncoder().encode(c.texto || '').length, 0);
+  const dados = { totalCapitulos: n, manifesto: { revisao: ob.checkpoints ?? 0, capitulosAte: n, checkpoint: (ob.checkpoints || 0) > 0 }, lotes: [{ revisao: 1, de: 1, ate: n, msGerar: ob.tempoTotalMs ?? ms, msGravar: 0, bytes }], fases: ob.fases, margemBytes: 64 * 1024 * 1024 };
+  const desenhar = (d) => { const r = M.diagnosticarObra(d); const el = document.getElementById('diagLinhas'); if (el) el.innerHTML = r.linhas.map((l) => `<li>${esc(l)}</li>`).join(''); return r; };
+  setTimeout(async () => { try { const e = await navigator.storage?.estimate?.(); if (e && e.quota != null) desenhar({ ...dados, espacoLivreBytes: Math.max(0, e.quota - (e.usage || 0)) }); } catch { /* sem estimativa: fica desconhecido */ } }, 0);
+  const r = M.diagnosticarObra(dados);
+  return `<ul id="diagLinhas" style="font-size:14px;padding-left:18px">${r.linhas.map((l) => `<li>${esc(l)}</li>`).join('')}</ul><p class="mut" style="font-size:13px">Na linha de comando: <code>node tools/mn/diagnostico.mjs --banco obra.sqlite --dir pasta --obra o</code> (obras em lotes duráveis).</p>`;
+}
 function escreverObraTela() {
   const N = Math.max(1, Math.min(10000000, Math.floor(Number($('obCap').value)) || 10)); // v4.1 · BUG-016: sem teto de 1.000
   const op = { universo: $('obUni').value, capitulos: N, palavras: Number($('obPal').value) || 5000, semente: $('obSem').value, protegidos: $('obProt').checked ? ['G'] : [], decisoes: { toji: $('obToji').value }, arco: $('obArco').value || undefined, funcoes: $('obFun').value ? JSON.parse($('obFun').value) : undefined, narrador: $('obNarr').value, genero: $('obGen').value };
@@ -1414,6 +1445,8 @@ function montarObra(o, ms) {
       ${o.arco?.desfechos ? `<details${o.arco.alvo ? ' open' : ''}><summary><b>Arco emocional</b> — ${o.arco.alvo ? 'pedido: ' + esc(M.FORMAS[o.arco.alvo].nome) + ' · ' : ''}lido no texto: ${esc(o.arco.texto.nome || '—')}</summary>${painelArco(o)}</details>` : ''}
       ${o.narrador ? `<details><summary><b>Funções do narrador</b> — representar, interiorizar, expor e as demais</summary>${painelFuncoes(o)}</details>` : ''}
       ${o.observabilidade ? `<details><summary><b>Observabilidade</b> — tempo por fase, rejeições com motivo, memória, rastrear uma frase</summary>${painelObservabilidade(o)}</details>` : ''}
+      <details id="obInsp"><summary><b>Inspetor</b> — origem, motivação, desfecho, efeitos e pendências de cena, personagem, objeto, relação ou arco</summary>${painelInspetorObra(o)}</details>
+      <details id="obDiag"><summary><b>Diagnóstico</b> — disco restante, último checkpoint, estimativa, gargalo e retomada segura</summary>${painelDiagnostico(o, ms)}</details>
       ${o.canone || o.multiverso ? `<details><summary><b>Universo, multiverso e cânone</b> — pacote, viagem entre universos, eventos canônicos, ideias</summary>${painelUniverso(o)}</details>` : ''}
       <details><summary><b>Aprendizado</b> — avalie frases e corrija; a próxima obra usa o que você ensinou</summary>${painelAprendizado(o)}</details>
       ${o.critica ? `<details><summary><b>Crítica e revisão</b> — 24 críticos, nota em 9 dimensões com motivos, restrições obrigatórias, revisão em passagens, calibração</summary>${painelCritica(o)}</details>` : ''}
