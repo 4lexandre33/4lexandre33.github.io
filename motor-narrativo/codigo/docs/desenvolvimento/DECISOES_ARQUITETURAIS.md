@@ -277,3 +277,7 @@
 274. **Segredo de facção tem nível** (MN-O07): entrar não dá tudo; a liderança herda o que a liderança sabe.
 275. **Idade calculada da base, não por soma de passos** (MN-F08): evita arredondamento acumulado em ausências longas.
 276. **Escala comprovada por consulta exata** (MN-M07): um milhão de eventos sem varredura para recuperar cadeia e dívida.
+277. **Encerramento exige resolução de cada obrigação** (MN-F09): paga, transferida (a nova também) ou abandonada com justificativa.
+278. **Invalidação vem antes da divergência própria** (MN-P06): marco cuja dependência caiu é invalidado, em ordem topológica.
+279. **Experiência muda estimativa, não conhecimento** (MN-O08): a escolha continua sem onisciência.
+280. **Medida de armazenamento é do arquivo consolidado** (MN-M08): fecha o banco (checkpoint do WAL) antes de medir.

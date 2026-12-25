@@ -131,3 +131,21 @@ describe('MN-G06', () => {
     expect(r.find((x) => x.id === 's6')).toMatchObject({ com: 's5', motivo: 'só repete informacao de s5' });
   });
 });
+
+describe('MN-G07', () => {
+  it('MN-G07 Mesma disputa com nomes trocados é marcada e motivo recorrente com evolução é permitido', () => {
+    const papeis = { lara: 'protagonista', nadia: 'protagonista', orestes: 'antagonista', vitor: 'antagonista', caetano: 'aliado' };
+    const sit = [
+      { id: 's1', cap: 3, tipo: 'disputa', participantes: ['lara', 'orestes'], estrategia: 'blefe', desfecho: 'protagonista vence' },
+      { id: 's2', cap: 9, tipo: 'disputa', participantes: ['nadia', 'vitor'], estrategia: 'blefe', desfecho: 'protagonista vence' }, // mesma disputa, nomes trocados
+      { id: 's3', cap: 12, tipo: 'disputa', participantes: ['lara', 'orestes'], estrategia: 'força', desfecho: 'antagonista vence' }, // outra estratégia e desfecho
+      { id: 's4', cap: 40, tipo: 'disputa', participantes: ['lara', 'orestes'], estrategia: 'blefe', desfecho: 'protagonista vence' }, // igual a s1, mas fora da janela
+      { id: 'm1', cap: 41, tipo: 'promessa', participantes: ['lara', 'caetano'], estrategia: 'jurar', desfecho: 'quebrada', motivo: 'promessa ao pai', aposta: 1 },
+      { id: 'm2', cap: 48, tipo: 'promessa', participantes: ['lara', 'caetano'], estrategia: 'jurar', desfecho: 'cumprida', motivo: 'promessa ao pai', aposta: 3 }, // motivo recorrente com evolução
+      { id: 'm3', cap: 52, tipo: 'promessa', participantes: ['lara', 'caetano'], estrategia: 'jurar', desfecho: 'cumprida', motivo: 'promessa ao pai', aposta: 3 }, // volta igual
+    ];
+    const r = Object.fromEntries(M.detectarRepeticoes(sit, { janela: 20, papeis }).map((x) => [x.situacao, x]));
+    expect(Object.fromEntries(Object.entries(r).map(([k, v]) => [k, v.veredito]))).toEqual({ s1: 'nova', s2: 'repeticao', s3: 'nova', s4: 'nova', m1: 'nova', m2: 'motivo-com-evolucao', m3: 'repeticao' });
+    expect(r.s2).toMatchObject({ igualA: 's1' }); expect(r.m2.evolucao).toEqual(['aposta maior', 'desfecho diferente']); expect(r.m3.motivo).toMatch(/volta sem evolução/);
+  });
+});

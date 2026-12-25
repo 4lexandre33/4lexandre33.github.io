@@ -31,11 +31,16 @@ export function avaliarContratos(N, marcos) {
  * previsões são conferidas no mesmo passo. A memória da obra original não é tocada.
  */
 export function propagarDivergencia(N, marcos, { conhecimento = null } = {}) {
-  const r = new Map(avaliarContratos(N, marcos).map((x) => [x.id, x])); const invalidos = new Map();
-  const divergentes = [...r.values()].filter((x) => ['nao-aconteceu', 'impossivel', 'tipo-sem-resultado'].includes(x.estado)).map((x) => x.id);
-  const fila = [...divergentes.map((d) => ({ id: d, cadeia: [d] }))];
-  while (fila.length) { const { id, cadeia } = fila.shift(); for (const m of marcos) if ((m.dependencias || []).includes(id) && !invalidos.has(m.id) && !divergentes.includes(m.id)) { const c = [...cadeia, m.id]; invalidos.set(m.id, { id: m.id, estado: 'invalidado', motivo: `depende de ${id}, que ${divergentes.includes(id) ? 'divergiu' : 'foi invalidado'}`, cadeia: c }); fila.push({ id: m.id, cadeia: c }); } }
+  const r = new Map(avaliarContratos(N, marcos).map((x) => [x.id, x])); const porId = new Map(marcos.map((m) => [m.id, m]));
+  const DIV = ['nao-aconteceu', 'impossivel', 'tipo-sem-resultado']; const estado = new Map(); const cadeia = new Map();
+  /* ordem topológica: um marco cuja dependência divergiu (ou caiu) é invalidado — não conta como divergência própria */
+  const visitar = (id, pilha = []) => { if (estado.has(id)) return estado.get(id); if (pilha.includes(id)) return 'ciclo'; const m = porId.get(id); let e = r.get(id).estado;
+    for (const d of m.dependencias || []) { if (!porId.has(d)) continue; const ed = visitar(d, [...pilha, id]); if ((DIV.includes(ed) || ed === 'invalidado') && e !== 'confirmado') { e = 'invalidado'; cadeia.set(id, [...(cadeia.get(d) || [d]), id]); break; } }
+    estado.set(id, e); return e; };
+  for (const m of marcos) visitar(m.id);
+  const divergentes = marcos.filter((m) => DIV.includes(estado.get(m.id))).map((m) => m.id);
+  const invalidados = marcos.filter((m) => estado.get(m.id) === 'invalidado').map((m) => { const c = cadeia.get(m.id); const dep = c[c.length - 2]; return { id: m.id, estado: 'invalidado', motivo: `depende de ${dep}, que ${divergentes.includes(dep) ? 'divergiu' : 'foi invalidado'}`, cadeia: c }; });
   const previsoes = conhecimento ? conhecimento.conferir() : [];
-  const estados = marcos.map((m) => invalidos.get(m.id) ?? r.get(m.id));
-  return { estados, divergentes, invalidados: [...invalidos.values()], ativos: estados.filter((x) => !['invalidado', 'nao-aconteceu', 'impossivel', 'tipo-sem-resultado'].includes(x.estado)).map((x) => x.id), previsoes };
+  const estados = marcos.map((m) => invalidados.find((x) => x.id === m.id) ?? r.get(m.id));
+  return { estados, divergentes, invalidados, ativos: estados.filter((x) => !['invalidado', ...DIV].includes(x.estado)).map((x) => x.id), previsoes };
 }

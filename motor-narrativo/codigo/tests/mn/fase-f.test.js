@@ -167,3 +167,26 @@ describe('MN-F08', () => {
     expect(T.conferirReencontro('caetano', { idade: 34, local: 'ilha', estado: { casado: 1, filhos: 1 } })).toEqual([]);
   });
 });
+
+describe('MN-F09', () => {
+  it('MN-F09 Cada obrigação final foi paga, transferida ou abandonada com justificativa', async () => {
+    const { mkdtempSync } = await import('node:fs'); const { tmpdir } = await import('node:os'); const { join } = await import('node:path');
+    const A = await M.armazenamentoSqlite(join(mkdtempSync(join(tmpdir(), 'mn-f09-')), 'o.sqlite')); const D = A.diario; await D.criarObra('o');
+    const N = M.criarNucleo({ personagens: { L: { nome: 'Lara' } } }); const I = M.criarInformacaoDoLeitor(N);
+    for (const [id, dev] of [['barco', 'caetano'], ['moedas', 'orestes'], ['carta', 'rita'], ['segredo', 'nadia']]) await M.abrirObrigacao(D, 'o', 'principal', { id, devedor: dev, credor: 'lara', objeto: id, cap: 2 });
+    I.abrirPergunta('quem-mandou', { cap: 3, respostas: ['o_prefeito_mandou'] });
+    let r = await M.auditarEncerramento(D, 'o', 'principal', { cap: 30, leitor: I }); expect(r.aceito).toBe(false); expect(r.pendencias.map((p) => p.id)).toEqual(['barco', 'moedas', 'carta', 'segredo', 'quem-mandou']);
+    // resolve: paga, transfere (e a nova obrigação também precisa ser resolvida), abandona com justificativa; sem justificativa não vale
+    expect(await M.pagarObrigacao(D, 'o', 'principal', 'barco', { cap: 20 })).toMatchObject({ estado: 'paga' });
+    const t = await M.transferirObrigacao(D, 'o', 'principal', 'moedas', { para: 'tome', cap: 21, motivo: 'Orestes morreu; o irmão herdou a dívida' }); expect(t.estado).toBe('transferida');
+    expect(await M.abandonarObrigacao(D, 'o', 'principal', 'carta', { cap: 22, justificativa: '' })).toMatchObject({ estado: 'recusado' });
+    expect((await M.abandonarObrigacao(D, 'o', 'principal', 'carta', { cap: 22, justificativa: 'Rita foi embora e Lara desistiu da carta' })).estado).toBe('abandonada');
+    r = await M.auditarEncerramento(D, 'o', 'principal', { cap: 30, leitor: I }); expect(r.pendencias.map((p) => p.id)).toEqual(['segredo', t.nova, 'quem-mandou']); // a transferida gerou obrigação nova, ainda aberta
+    await M.pagarObrigacao(D, 'o', 'principal', 'segredo', { cap: 25 }); await M.pagarObrigacao(D, 'o', 'principal', t.nova, { cap: 26 }); I.revelarAoLeitor('o_prefeito_mandou', { cap: 28 });
+    r = await M.auditarEncerramento(D, 'o', 'principal', { cap: 30, leitor: I }); expect(r.aceito).toBe(true);
+    expect(r.obrigacoes.map((o) => [o.id, o.situacao])).toEqual([['barco', 'paga'], ['moedas', 'transferida'], ['carta', 'abandonada'], ['segredo', 'paga'], [t.nova, 'paga']]);
+    expect(r.obrigacoes.find((o) => o.id === 'carta').justificativa).toMatch(/desistiu/); expect(r.obrigacoes.find((o) => o.id === 'moedas').motivo).toMatch(/herdou/);
+    // fechar só o volume 1 (até o capítulo 10): obrigações abertas depois não contam
+    await M.abrirObrigacao(D, 'o', 'principal', { id: 'novo', devedor: 'x', credor: 'y', objeto: 'z', cap: 40 }); expect((await M.auditarEncerramento(D, 'o', 'principal', { cap: 41, ate: 10 })).aceito).toBe(true); await A.fechar();
+  });
+});

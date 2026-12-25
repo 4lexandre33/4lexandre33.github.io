@@ -5384,7 +5384,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -5426,6 +5426,11 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-f.test.js › MN-F08 Após 50 capítulos de ausência, retorno respeita agenda e idade",
     "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-f.test.js › MN-F09 Cada obrigação final foi paga, transferida ou abandonada com justificativa",
+    "data": "2026-12-25"
    }
   ]
  },
@@ -5450,7 +5455,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente"
   ],
@@ -5483,6 +5488,11 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-g.test.js › MN-G06 Remover cena sem perda de função dispara corte ou fusão, inclusive cena de ação",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-g.test.js › MN-G07 Mesma disputa com nomes trocados é marcada e motivo recorrente com evolução é permitido",
     "data": "2026-12-25"
    }
   ]
@@ -5712,7 +5722,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
    "pendente"
   ],
   "evidencias": [
@@ -5750,6 +5760,11 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-m-m07.test.js › MN-M07 Reabrir banco e recuperar cadeia 100000 → 97001 → 121 → 5 e dívida aberta no 5",
     "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-m-m08.test.js › MN-M08 Não reutilizar números de linhas mínimas, mostrar bytes marginais e curva por janela",
+    "data": "2026-12-25"
    }
   ]
  },
@@ -5774,7 +5789,7 @@
    "concluida",
    "pendente",
    "pendente",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -5801,6 +5816,11 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-n.test.js › MN-N05 Promessa do capítulo 3 continua exigível no 100000 e seu pagamento não dispara duas vezes",
     "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-n-n08.test.js › MN-N08 De cada consequência chega-se à humilhação do capítulo 5 depois de reiniciar o processo; no ramo sem traição a cadeia para no elo certo",
+    "data": "2026-12-25"
    }
   ]
  },
@@ -5827,7 +5847,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente"
   ],
@@ -5866,6 +5886,11 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-o.test.js › MN-O07 Membro não herda todo segredo da facção, mudança de liderança altera decisões futuras",
     "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-o.test.js › MN-O08 Traição evitada por um agente experiente altera estratégia, sem garantir onisciência",
+    "data": "2026-12-25"
    }
   ]
  },
@@ -5888,7 +5913,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente"
   ],
@@ -5916,6 +5941,11 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-p-p05.test.js › MN-P05 Conteúdo íntimo adulto exige adultos inequívocos e consentimento, dados incertos acionam tratamento seguro",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-p-p06.test.js › MN-P06 Sobrevivência altera funeral e alianças, fonte original e lembrança do protagonista preservadas",
     "data": "2026-12-25"
    }
   ]

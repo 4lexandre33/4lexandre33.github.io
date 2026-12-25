@@ -155,3 +155,23 @@ describe('MN-O07', () => {
     expect(F.ver('guilda').historico.filter((h) => h.tipo === 'decisao').map((h) => [h.lider, h.escolha])).toEqual([['O', 'queimar o barco de Lara'], ['R', 'comprar o barco de Lara']]);
   });
 });
+
+describe('MN-O08', () => {
+  it('MN-O08 Traição evitada por um agente experiente altera estratégia, sem garantir onisciência', () => {
+    const N = M.criarNucleo({ personagens: { V: { nome: 'Velha' }, J: { nome: 'Jovem' }, O: { nome: 'Orestes' } }, epistemicaEstrita: true });
+    N.emitir('saber', { agente: 'O', fato: 'orestes_vai_trair' }); // o plano de Orestes: ninguém mais sabe
+    const molde = M.criarClasseDePersonagem('gente', { valores: { seguranca: 60, lucro: 60 } });
+    const velha = molde.instanciar('v', { experiencia: { traicao: 90 }, medos: ['traicao'], autocontrole: 80 }); const jovem = molde.instanciar('j', { experiencia: { traicao: 0 }, autocontrole: 20 });
+    const C = M.criarConfianca({ inicial: 40 });
+    const alts = [{ acao: 'dividir o tesouro com Orestes', dependeDe: 'O', ganho: { lucro: 8 }, perdaSeTraido: 10 }, { acao: 'levar o tesouro com garantia', ganho: { lucro: 4, seguranca: 3 }, preco: { valor: 1 } }, { acao: 'agarrar tudo agora', impulsiva: true, ganho: { lucro: 6 } }];
+    const v = M.escolherComExperiencia(N, 'V', velha, alts, { confianca: C }); const j = M.escolherComExperiencia(N, 'J', jovem, alts, { confianca: C });
+    expect(v.escolhida).toBe('levar o tesouro com garantia'); expect(j.escolhida).not.toBe(v.escolhida); // a experiência muda a estratégia
+    expect(v.estimativas['dividir o tesouro com Orestes'].probTraicao).toBeGreaterThan(j.estimativas['dividir o tesouro com Orestes'].probTraicao);
+    // sem onisciência: a experiente não sabe do plano de Orestes; só estima
+    expect(N.sabe('V', 'orestes_vai_trair')).toBe(false); expect(v.estimativas['dividir o tesouro com Orestes'].probTraicao).toBeLessThan(1);
+    // e pode errar: diante de um parceiro leal (mesma confiança baixa), ela desconfia do mesmo jeito
+    const leal = alts.map((a) => (a.dependeDe ? { ...a, acao: 'dividir com Caetano (leal)', dependeDe: 'C' } : a)); expect(M.escolherComExperiencia(N, 'V', velha, leal, { confianca: C }).escolhida).toBe('levar o tesouro com garantia');
+    // confiança alta reduz a estimativa: depois de muitos atos custosos, a experiente aceita dividir
+    const C2 = M.criarConfianca({ inicial: 100 }); expect(M.escolherComExperiencia(N, 'V', velha, alts, { confianca: C2 }).estimativas['dividir o tesouro com Orestes'].probTraicao).toBeLessThan(v.estimativas['dividir o tesouro com Orestes'].probTraicao);
+  });
+});

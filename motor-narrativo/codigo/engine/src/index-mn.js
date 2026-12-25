@@ -18,7 +18,7 @@ export { consolidar as consolidarReversivel, expandir as expandirResumo, criarLe
 export { decidirComAcesso, falaAcessivel, registrarDecisao, explicarDecisao } from './decisao-acessivel.js'; // MN-E06, MN-N02
 export { criarPlanoHierarquico } from './plano-hierarquico.js'; // MN-F02
 export { CAMPOS_FICHA_MN, validarFichaMN, criarClasseDePersonagem, importarFicha } from './ficha-personagem.js'; // MN-O01
-export { ACOES_SOCIAIS, deliberarBDI, MANEIRAS_PADRAO, gerarAlternativas } from './deliberacao-bdi.js'; // MN-O02, MN-F03
+export { ACOES_SOCIAIS, deliberarBDI, MANEIRAS_PADRAO, gerarAlternativas, escolherComExperiencia } from './deliberacao-bdi.js'; // MN-O02, MN-F03
 export { avaliarPerdaParaTodos } from './emocao-avaliada.js'; // MN-G02
 export { criarVidaEmocional } from './vida-emocional.js'; // MN-Q04
 export { criarConfianca } from './confianca-gradual.js'; // MN-G03
@@ -34,7 +34,7 @@ export { avaliarContratos, propagarDivergencia } from './contratos-canonicos.js'
 export { criarRegistroDeAlmas } from './alma-corpo.js'; // MN-C04
 export { criarInformacaoDoLeitor } from './informacao-leitor.js'; // MN-G04
 export { criarConhecimentoDaObra } from './previsao-transmigrado.js'; // MN-E07
-export { abrirObrigacao, situacaoDasObrigacoes, pagarObrigacao, adiarObrigacao } from './obrigacoes-futuras.js'; // MN-N05
+export { abrirObrigacao, situacaoDasObrigacoes, pagarObrigacao, adiarObrigacao, transferirObrigacao, abandonarObrigacao, auditarEncerramento } from './obrigacoes-futuras.js'; // MN-N05
 export { COLECOES_BACKUP, exportarBackup, restaurarBackup } from './backup-obra.js'; // MN-B08
 export { criarOrcamentoMemoria } from './orcamento-memoria.js'; // MN-L04
 export { iniciarLoteEmWorker } from './lote-worker.js'; // MN-L05
@@ -61,3 +61,4 @@ export { criarProgressaoDePoder } from './progressao-poder.js'; // MN-F07
 export { criarSubtramas } from './subtramas.js'; // MN-F08
 export { criarFaccoes } from './faccoes.js'; // MN-O07
 export { pontuarCenas } from './funcao-cena.js'; // MN-G06
+export { detectarRepeticoes } from './repeticao-situacao.js'; // MN-G07

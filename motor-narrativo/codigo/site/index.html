@@ -720,6 +720,7 @@ var MotorNarrativo = (() => {
     VISOES: () => VISOES,
     VOLUNTARIAS: () => VOLUNTARIAS,
     VOZES_FICHA: () => VOZES_FICHA,
+    abandonarObrigacao: () => abandonarObrigacao,
     ablacao: () => ablacao,
     ablar: () => ablar,
     ablarExplicando: () => ablarExplicando,
@@ -788,6 +789,7 @@ var MotorNarrativo = (() => {
     assistenteDeImportacao: () => assistenteDeImportacao,
     atoDeFala: () => atoDeFala2,
     auc: () => auc,
+    auditarEncerramento: () => auditarEncerramento,
     avaliarAcordo: () => avaliarAcordo,
     avaliarCanone: () => avaliarCanone,
     avaliarCenaDramatica: () => avaliarCenaDramatica,
@@ -1002,6 +1004,7 @@ var MotorNarrativo = (() => {
     detectarConflitosDePlanos: () => detectarConflitos2,
     detectarEstrutura: () => detectarEstrutura,
     detectarParalelos: () => detectarParalelos,
+    detectarRepeticoes: () => detectarRepeticoes,
     detectarViradas: () => detectarViradas,
     deveresDe: () => deveresDe,
     diferencasDeEstado: () => diferencasDeEstado,
@@ -1014,6 +1017,7 @@ var MotorNarrativo = (() => {
     entrelacarSubtramas: () => entrelacarSubtramas,
     entropia: () => entropia,
     errosDeForma: () => errosDeForma,
+    escolherComExperiencia: () => escolherComExperiencia,
     escolherLexicografico: () => escolherLexicografico,
     escolherNaFronteira: () => escolherNaFronteira,
     escolherReferencia: () => escolherReferencia,
@@ -1323,6 +1327,7 @@ var MotorNarrativo = (() => {
     topK: () => topK,
     tracosDe: () => tracosDe,
     transferir: () => transferir,
+    transferirObrigacao: () => transferirObrigacao,
     transformarSituacao: () => transformarSituacao,
     transicaoCentering: () => transicaoCentering,
     trechoTrocado: () => trechoTrocado,
@@ -4167,7 +4172,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.59.0";
+  var VERSAO = "5.60.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -34120,7 +34125,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.59.0";
+  var VERSAO_CHECKPOINT = "5.60.0";
   function escreverObra(opcoes = {}) {
     const it = gerarObra(opcoes);
     let r;
@@ -41528,6 +41533,25 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     const plano = d2.escolhida ? { objetivo, maneira: d2.escolhida, sustentadaPor: porAcao[d2.escolhida].premissa, intencao: porAcao[d2.escolhida].intencao, conta: d2.intencao.porque } : null;
     return { ...d2, geradas: geradas.map((g) => g.acao), naoConsiderou, plano };
   }
+  function escolherComExperiencia(N, quem, ficha, alternativas2, { confianca = null } = {}) {
+    const exp = (ficha.ler("experiencia")?.traicao ?? 0) / 100;
+    const medo = (ficha.ler("medos") || []).includes("traicao") ? 0.2 : 0;
+    const auto = (ficha.ler("autocontrole") ?? 50) / 100;
+    const estimativas = {};
+    const ajustadas = alternativas2.map((a) => {
+      let x = { ...a };
+      if (a.dependeDe) {
+        const conf = confianca ? confianca.de(quem, a.dependeDe) / 100 : 0.5;
+        const p = +Math.min(0.95, 0.1 + exp * 0.6 * (1 - conf) + medo).toFixed(3);
+        estimativas[a.acao] = { dependeDe: a.dependeDe, probTraicao: p, base: { experiencia: exp, confianca: conf, medo } };
+        x = { ...x, risco: { probabilidade: p, perda: a.perdaSeTraido ?? 5, descricao: `ser traído por ${a.dependeDe}` } };
+      }
+      if (a.impulsiva) x = { ...x, preco: { valor: (a.preco?.valor ?? 0) + auto * 2, descricao: "contra o autocontrole" } };
+      return x;
+    });
+    const d2 = deliberarBDI(N, quem, ficha, ajustadas, { confianca });
+    return { ...d2, estimativas };
+  }
 
   // engine/src/emocao-avaliada.js
   function avaliarPerdaParaTodos(N, perda, fichas) {
@@ -42057,20 +42081,37 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
   function propagarDivergencia(N, marcos, { conhecimento = null } = {}) {
     const r = new Map(avaliarContratos(N, marcos).map((x) => [x.id, x]));
-    const invalidos = /* @__PURE__ */ new Map();
-    const divergentes = [...r.values()].filter((x) => ["nao-aconteceu", "impossivel", "tipo-sem-resultado"].includes(x.estado)).map((x) => x.id);
-    const fila = [...divergentes.map((d2) => ({ id: d2, cadeia: [d2] }))];
-    while (fila.length) {
-      const { id, cadeia } = fila.shift();
-      for (const m of marcos) if ((m.dependencias || []).includes(id) && !invalidos.has(m.id) && !divergentes.includes(m.id)) {
-        const c2 = [...cadeia, m.id];
-        invalidos.set(m.id, { id: m.id, estado: "invalidado", motivo: `depende de ${id}, que ${divergentes.includes(id) ? "divergiu" : "foi invalidado"}`, cadeia: c2 });
-        fila.push({ id: m.id, cadeia: c2 });
+    const porId = new Map(marcos.map((m) => [m.id, m]));
+    const DIV = ["nao-aconteceu", "impossivel", "tipo-sem-resultado"];
+    const estado2 = /* @__PURE__ */ new Map();
+    const cadeia = /* @__PURE__ */ new Map();
+    const visitar = (id, pilha = []) => {
+      if (estado2.has(id)) return estado2.get(id);
+      if (pilha.includes(id)) return "ciclo";
+      const m = porId.get(id);
+      let e = r.get(id).estado;
+      for (const d2 of m.dependencias || []) {
+        if (!porId.has(d2)) continue;
+        const ed = visitar(d2, [...pilha, id]);
+        if ((DIV.includes(ed) || ed === "invalidado") && e !== "confirmado") {
+          e = "invalidado";
+          cadeia.set(id, [...cadeia.get(d2) || [d2], id]);
+          break;
+        }
       }
-    }
+      estado2.set(id, e);
+      return e;
+    };
+    for (const m of marcos) visitar(m.id);
+    const divergentes = marcos.filter((m) => DIV.includes(estado2.get(m.id))).map((m) => m.id);
+    const invalidados = marcos.filter((m) => estado2.get(m.id) === "invalidado").map((m) => {
+      const c2 = cadeia.get(m.id);
+      const dep = c2[c2.length - 2];
+      return { id: m.id, estado: "invalidado", motivo: `depende de ${dep}, que ${divergentes.includes(dep) ? "divergiu" : "foi invalidado"}`, cadeia: c2 };
+    });
     const previsoes = conhecimento ? conhecimento.conferir() : [];
-    const estados = marcos.map((m) => invalidos.get(m.id) ?? r.get(m.id));
-    return { estados, divergentes, invalidados: [...invalidos.values()], ativos: estados.filter((x) => !["invalidado", "nao-aconteceu", "impossivel", "tipo-sem-resultado"].includes(x.estado)).map((x) => x.id), previsoes };
+    const estados = marcos.map((m) => invalidados.find((x) => x.id === m.id) ?? r.get(m.id));
+    return { estados, divergentes, invalidados, ativos: estados.filter((x) => !["invalidado", ...DIV].includes(x.estado)).map((x) => x.id), previsoes };
   }
 
   // engine/src/alma-corpo.js
@@ -42218,6 +42259,10 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     const ligados = await D2.porTermo(obra, ramo, "causa:" + p.id);
     const pago = ligados.find((x) => x.tipo === "cumprir");
     if (pago) return { situacao: "paga", por: pago.id };
+    const tr = ligados.find((x) => x.tipo === "transferir_obrigacao");
+    if (tr) return { situacao: "transferida", para: tr.para };
+    const ab = ligados.find((x) => x.tipo === "abandonar_obrigacao");
+    if (ab) return { situacao: "abandonada", justificativa: ab.justificativa };
     const adiamentos = ligados.filter((x) => x.tipo === "adiar").length;
     const o = p.obrigacao;
     const ate = o.janela.ate == null ? Infinity : o.janela.ate + adiamentos * (o.adiaPor ?? 10);
@@ -42255,6 +42300,34 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     const id = `adiar:${idPromessa}:${s.adiamentos + 1}`;
     await D2.anexar(obra, ramo, [ev(id, "adiar", cap7, [p.papeis.devedor], [{ id: idPromessa, tipo: "obstaculo" }], { motivo })]);
     return { estado: "adiado", evento: id };
+  }
+  async function transferirObrigacao(D2, obra, ramo, idPromessa, { para, cap: cap7, motivo }) {
+    if (!motivo) throw new Error("transferir obrigação exige motivo");
+    const p = await D2.porId(obra, ramo, idPromessa);
+    const s = await estadoDe(D2, obra, ramo, p, cap7);
+    if (["paga", "transferida", "abandonada"].includes(s.situacao)) return { estado: "ja_resolvida", situacao: s.situacao };
+    const novo = `${idPromessa}>${para}`;
+    await D2.anexar(obra, ramo, [ev(`transferir:${idPromessa}`, "transferir_obrigacao", cap7, [p.papeis.devedor, para], [{ id: idPromessa, tipo: "resultado" }], { motivo, para }), ev(novo, "prometer", cap7, [para, p.papeis.credor], [{ id: idPromessa, tipo: "origem" }], { papeis: { ...p.papeis, devedor: para }, obrigacao: p.obrigacao })]);
+    return { estado: "transferida", nova: novo };
+  }
+  async function abandonarObrigacao(D2, obra, ramo, idPromessa, { cap: cap7, justificativa }) {
+    if (!justificativa || justificativa.trim().length < 5) return { estado: "recusado", motivo: "abandonar exige justificativa" };
+    await D2.anexar(obra, ramo, [ev(`abandonar:${idPromessa}`, "abandonar_obrigacao", cap7, [], [{ id: idPromessa, tipo: "resultado" }], { justificativa })]);
+    return { estado: "abandonada" };
+  }
+  async function auditarEncerramento(D2, obra, ramo, { cap: cap7, leitor = null, ate = Infinity }) {
+    const ps = (await D2.eventos(obra, ramo)).filter((e) => e.tipo === "prometer" && e.instante.cap <= ate);
+    const resumo = [];
+    for (const p of ps) {
+      const ligados = await D2.porTermo(obra, ramo, "causa:" + p.id);
+      const t3 = ligados.find((x) => x.tipo === "transferir_obrigacao");
+      const a = ligados.find((x) => x.tipo === "abandonar_obrigacao");
+      const s = t3 ? { situacao: "transferida", para: t3.para, motivo: t3.motivo } : a ? { situacao: "abandonada", justificativa: a.justificativa } : await estadoDe(D2, obra, ramo, p, cap7);
+      resumo.push({ id: p.id, devedor: p.papeis.devedor, objeto: p.papeis.objeto, ...s });
+    }
+    const perguntas = leitor ? leitor.estado(cap7).curiosidade.map((q) => ({ id: q.pergunta, situacao: "pergunta aberta ao leitor", desde: q.desde })) : [];
+    const pendencias = [...resumo.filter((r) => !["paga", "transferida", "abandonada"].includes(r.situacao)), ...perguntas];
+    return { aceito: !pendencias.length, obrigacoes: resumo, pendencias };
   }
 
   // engine/src/backup-obra.js
@@ -43382,6 +43455,30 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       const v2 = viz.find((x) => x.funcoes.length && p.funcoes.every((f) => x.funcoes.includes(f)) && p.consequencia === 0 && repete(x));
       return v2 ? { ...p, recomendacao: "fundir", com: v2.id, motivo: `só repete ${p.funcoes.join(", ")} de ${v2.id}` } : { ...p, recomendacao: "manter", motivo: p.funcoes.join(", ") };
     });
+  }
+
+  // engine/src/repeticao-situacao.js
+  function detectarRepeticoes(situacoes, { janela = 20, papeis = {} } = {}) {
+    const papel = (q) => papeis[q] ?? "outro";
+    const ass = (s) => [s.tipo, [...s.participantes || []].map(papel).sort().join("+"), s.estrategia, s.desfecho].join("|");
+    const out = [];
+    situacoes.forEach((s, i) => {
+      const a = ass(s);
+      const anteriores = situacoes.slice(0, i).filter((x) => s.cap - x.cap <= janela);
+      const igual2 = anteriores.filter((x) => ass(x) === a).at(-1);
+      const mesmoMotivo = s.motivo ? anteriores.filter((x) => x.motivo === s.motivo).at(-1) : null;
+      if (mesmoMotivo) {
+        const evol = [];
+        if ((s.aposta ?? 0) > (mesmoMotivo.aposta ?? 0)) evol.push("aposta maior");
+        if (s.estrategia !== mesmoMotivo.estrategia) evol.push("estratégia nova");
+        if (s.desfecho !== mesmoMotivo.desfecho) evol.push("desfecho diferente");
+        out.push(evol.length ? { cap: s.cap, situacao: s.id, veredito: "motivo-com-evolucao", motivo: s.motivo, evolucao: evol, retoma: mesmoMotivo.id } : { cap: s.cap, situacao: s.id, veredito: "repeticao", motivo: `motivo "${s.motivo}" volta sem evolução`, igualA: mesmoMotivo.id });
+        return;
+      }
+      if (igual2) out.push({ cap: s.cap, situacao: s.id, veredito: "repeticao", motivo: "mesma situação, estratégia e desfecho (nomes trocados não contam)", igualA: igual2.id });
+      else out.push({ cap: s.cap, situacao: s.id, veredito: "nova" });
+    });
+    return out;
   }
 
   // engine/src/index.js

@@ -2,6 +2,18 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 161 · 2026-12-25 · v5.60.0 · programa MN: 107/149 e 12/28 requisitos (encerramento, repetição, experiência, cadeias longas)
+
+Feitas e marcadas com evidência: F09, G07, O08, P06, N08, M08. Requisito fechado: REQ-MN-F.
+- Encerramento de volume ou obra auditado: cada obrigação paga, transferida ou abandonada com justificativa, e sem pergunta aberta ao leitor.
+- Repetição de situação detectada sem nomes; motivo recorrente aceito se evolui.
+- Experiência, medo, confiança e autocontrole mudam a estratégia sem dar onisciência.
+- Ramo divergente com sobrevivência: funeral e aliança caem em cascata, fonte e lembrança preservadas. Corrigido defeito em propagarDivergencia (dependente com janela vencida contava como divergência própria).
+- Cadeia de nove elos 5 → 4800 consultada depois de reiniciar o processo; ramo sem traição para no elo certo.
+- Medição de escala com eventos completos, índices, anotações e ramos, com bytes marginais por janela.
+- A v5.59 separou as exportações MN em engine/src/index-mn.js; esta suíte completa é a primeira depois da separação.
+- Texto das obras de controle inalterado (7e9a7f316c27, 6e65cb8ef11e; projeção 1602acf4257e8226).
+
 ## Incremento 160 · 2026-12-25 · v5.59.0 · programa MN: 101/149 e 11/28 requisitos (poder, ausências, facções e um milhão de eventos)
 
 Feitas e marcadas com evidência: F07, F08, O07, G06, P05, M07. Nenhum requisito novo fechado.

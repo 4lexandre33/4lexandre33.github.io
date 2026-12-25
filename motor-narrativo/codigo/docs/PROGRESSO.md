@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-25 · v5.60.0 · Programa MN, 107 de 149: nada fica pendurado
+
+Agora um volume ou a obra inteira só fecha se toda promessa foi cumprida, passada adiante ou abandonada com um motivo dito, e se o leitor não ficou com uma pergunta sem resposta. O motor percebe quando está repetindo a mesma briga só trocando os nomes, mas deixa voltar um tema de propósito se ele crescer. Uma personagem experiente desconfia de uma possível traição e muda de plano — sem adivinhar nada, e podendo errar. E a cadeia que liga uma humilhação no capítulo 5 a uma vingança no capítulo 4.800, passando por nove acontecimentos, é encontrada mesmo depois de fechar e abrir o programa.
+
 ## 2026-12-25 · v5.59.0 · Programa MN, 101 de 149: mais da metade do caminho
 
 Um personagem só ganha um poder novo se treinou o bastante ou se aconteceu algo que o autor autorizou — e ganhar poder não apaga as fraquezas que ele já tinha. Quem passa 50 capítulos fora da história volta mais velho, no lugar para onde se mudou e com a vida que levou nesse tempo; uma cena que o trate como antes é recusada. Facções têm segredos que nem todo membro conhece, e trocar o líder muda o que a facção decide. Para cenas íntimas de adultos, o motor exige que todos tenham idade física adulta confirmada e consentimento; na dúvida, corta a cena. E o motor provou que aguenta um milhão de acontecimentos em cem mil capítulos: fecha, abre de novo e acha em milésimos de segundo a dívida do capítulo 5 que leva à vingança do capítulo 97.001.

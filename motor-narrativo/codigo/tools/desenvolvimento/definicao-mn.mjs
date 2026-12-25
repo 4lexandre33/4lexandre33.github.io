@@ -71,6 +71,11 @@ export const LEGADO = {
 
 // ── situação na v5.47, conferida em 2026-12-24 (reproduzido = executado agora; por leitura = lido no código atual)
 export const SITUACAO = {
+  M08: 'Feito na v5.60: tools/mn/medir-escala.mjs — eventos completos, índices, anotações FTS5 e ramos medidos de verdade por janela (arquivo consolidado), com bytes por evento, bytes marginais, tempo de gravação e de consulta.',
+  N08: 'Feito na v5.60: cadeia de nove elos 5 → 4800 gravada por um processo no diário SQLite e consultada por outro (reinício); ramo sem traição para na tempestade. O armazenamento frio usado é o diário SQLite durável.',
+  P06: 'Feito na v5.60: sobrevivência derruba funeral e aliança em cascata, previsões atualizadas, fonte original (impressão) e lembrança preservadas. Corrigido em propagarDivergencia: marco cuja dependência divergiu agora é invalidado mesmo depois de a própria janela passar (antes contava como divergência própria).',
+  O08: 'Feito na v5.60: escolherComExperiencia — experiência com traição, confiança e medo mudam a estimativa de ser traído (crença, nunca saber) e o autocontrole pesa contra o impulsivo; a experiente muda de estratégia e pode errar com quem é leal.',
+  F09: 'Feito na v5.60: auditarEncerramento, transferirObrigacao e abandonarObrigacao — encerramento de volume ou obra só é aceito com cada obrigação paga, transferida (e a nova resolvida) ou abandonada com justificativa, e sem pergunta aberta ao leitor.',
   P05: 'Feito na v5.59: validarConteudoIntimo — só adultos com idade física confirmada (alma adulta em corpo jovem conta como menor), consentimento registrado e perfil que permite; menor é recusa; dado incerto é tratamento seguro (corte, nada íntimo escrito).',
   G06: 'Feito na v5.59: funcao-cena.js (pontuarCenas) — risco, custo, informação e consequência pelos eventos da cena; sem função é corte (inclusive ação sem risco nem consequência), repetição de vizinha é fusão.',
   O07: 'Feito na v5.59: faccoes.js — segredos por nível de acesso (membro não herda tudo), conhecimento institucional separado, decisões pelas metas da facção pesadas pelos valores do líder; troca de liderança muda as decisões seguintes sem reescrever as passadas.',
@@ -165,7 +170,7 @@ export const SITUACAO = {
   E03: 'Feito na v5.52: recuperacao-cena.js (obrigacoesAbertas, recuperarParaCena) — dívida aberta 900 capítulos antes volta à cena pela agenda, sem depender de termos em comum.',
   F01: 'Feito na v5.51: criarFinalAutoral (final, derrota, limites, irreversíveis); conflitos e impossibilidades explicados sem inventar saída. Nota: um módulo do legado (intencao-autoral.js) foi sobrescrito por engano e restaurado idêntico da cópia publicada.',
   G03: 'Feito na v5.52: confianca-gradual.js — traição abre ferida; fala sem custo no máximo +1 uma vez; reparo custoso com teto por capítulo e abaixo do valor anterior até a ferida fechar; requisito confia no deliberarBDI; exporta/importa.',
-  G07: 'diversidade-niveis.js existe, mas não é importado por obra.js.',
+  G07: 'Feito na v5.60: repeticao-situacao.js — assinatura sem nomes (papéis, estratégia, desfecho) por janela; mesma disputa com nomes trocados é repetição; motivo recorrente é permitido se a aposta, a estratégia ou o desfecho evoluem.',
   G09: 'dramaturgia.js (v5.39–5.47) tem escalada, viradas, clímax, cena e sequela com teste, mas não é importado por obra.js.',
   H08: 'Preenchimento antigo existe só como opção experimental; não reativar como solução.',
   I01: 'Feito na v5.57: pacote-editorial.js (exportarPacoteEditorial) — revisão de base, cena, perspectiva, fatos obrigatórios com ID de origem, estilo, âncoras e instrução; sem capítulo futuro, sem o que o focal não sabe, sem reservado; a resposta é um edicao.json válido.',

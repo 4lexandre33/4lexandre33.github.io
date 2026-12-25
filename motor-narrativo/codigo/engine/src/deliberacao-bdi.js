@@ -50,3 +50,19 @@ export function gerarAlternativas(N, quem, ficha, objetivo, { catalogo = MANEIRA
   const plano = d.escolhida ? { objetivo, maneira: d.escolhida, sustentadaPor: porAcao[d.escolhida].premissa, intencao: porAcao[d.escolhida].intencao, conta: d.intencao.porque } : null;
   return { ...d, geradas: geradas.map((g) => g.acao), naoConsiderou, plano };
 }
+
+/**
+ * MN-O08 · experiência, medo, confiança e autocontrole na escolha. Para alternativas que dependem de outra pessoa
+ * (`dependeDe`), o agente estima o risco de ser traído a partir do que ele tem: a experiência com traições (ficha.experiencia
+ * .traicao), a confiança atual nela (criarConfianca) e o medo (ficha.medos inclui 'traicao'). Isso só muda a ESTIMATIVA
+ * (crença), nunca o que ele sabe: a escolha continua sem onisciência, e pode errar (desconfiar de quem era leal).
+ * Alternativas impulsivas pesam menos para quem tem autocontrole alto. Devolve a decisão com a estimativa usada.
+ */
+export function escolherComExperiencia(N, quem, ficha, alternativas, { confianca = null } = {}) {
+  const exp = (ficha.ler('experiencia')?.traicao ?? 0) / 100; const medo = (ficha.ler('medos') || []).includes('traicao') ? 0.2 : 0; const auto = (ficha.ler('autocontrole') ?? 50) / 100;
+  const estimativas = {};
+  const ajustadas = alternativas.map((a) => { let x = { ...a };
+    if (a.dependeDe) { const conf = confianca ? confianca.de(quem, a.dependeDe) / 100 : 0.5; const p = +Math.min(0.95, 0.1 + exp * 0.6 * (1 - conf) + medo).toFixed(3); estimativas[a.acao] = { dependeDe: a.dependeDe, probTraicao: p, base: { experiencia: exp, confianca: conf, medo } }; x = { ...x, risco: { probabilidade: p, perda: a.perdaSeTraido ?? 5, descricao: `ser traído por ${a.dependeDe}` } }; }
+    if (a.impulsiva) x = { ...x, preco: { valor: (a.preco?.valor ?? 0) + auto * 2, descricao: 'contra o autocontrole' } }; return x; });
+  const d = deliberarBDI(N, quem, ficha, ajustadas, { confianca }); return { ...d, estimativas };
+}

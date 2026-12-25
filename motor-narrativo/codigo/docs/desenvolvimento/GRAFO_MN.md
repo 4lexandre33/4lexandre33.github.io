@@ -4,12 +4,12 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 101 / 149 concluídas (141 do prompt, 8 acrescentadas) |
-| Requisitos | 11 / 28 satisfeitos |
+| Tarefas | 107 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Requisitos | 12 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-F09, MN-G07, MN-H08, MN-L06, MN-M08, MN-M09, MN-N06, MN-O08, MN-O09, MN-P06, MN-S01, MN-L07, MN-N08, MN-G09 |
+| Prontas agora | MN-G08, MN-H08, MN-L06, MN-M09, MN-N06, MN-O09, MN-O10, MN-P07, MN-S01, MN-L07, MN-G09 |
 | Caminho crítico (14) | MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
@@ -58,7 +58,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 | REQ-MN-C | Universo e premissa externos (P0) | C01, C02, C03, C04, C05, C06, C07, C08 | sim |
 | REQ-MN-D | Estado e causalidade (P0) | D01, D02, D03, D04, D05, D06, D07, D08, D09, D10 | sim |
 | REQ-MN-E | Memória individual e informação (P0) | E01, E02, E03, E04, E05, E06, E07 | sim |
-| REQ-MN-F | Planejamento e personagens (P1) | F01, F02, F03, F04, F05, F06, F07, F08, F09 | não |
+| REQ-MN-F | Planejamento e personagens (P1) | F01, F02, F03, F04, F05, F06, F07, F08, F09 | sim |
 | REQ-MN-G | Tensão, emoção e interesse (P1) | G01, G02, G03, G04, G05, G06, G07, G08, G09 | não |
 | REQ-MN-H | Linguagem escrita e montagem (P1) | H01, H02, H03, H04, H05, H06, H07, H08, H09, H10, H11 | não |
 | REQ-MN-I | Revisão por IA externa (P1) | I01, I02, I03, I04, I05 | não |
@@ -523,7 +523,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## F · Planejamento e personagens (P1)
 
-Áreas: narrativa.js, agentes.js, arcos-narrativos.js, htn-niveis.js, ipocl.js, saga.js. 8 de 9 concluídas.
+Áreas: narrativa.js, agentes.js, arcos-narrativos.js, htn-niveis.js, ipocl.js, saga.js. 9 de 9 concluídas.
 
 ### [x] MN-F01 · Representar final desejado, condições de derrota e limites autorais
 
@@ -605,17 +605,19 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.59: subtramas.js — subtrama sincroniza com o relógio principal ao ser retomada; quem sai envelhece, cumpre agenda e aplica efeitos pelos níveis de detalhe; reencontro que o descreva como antes é recusado. Corrigido arredondamento acumulado da idade em niveis-detalhe.js.
 - **Evidências:** `tests/mn/fase-f.test.js › MN-F08 Após 50 capítulos de ausência, retorno respeita agenda e idade`
 
-### [ ] MN-F09 · Encerrar volumes e obra com auditoria das perguntas abertas
+### [x] MN-F09 · Encerrar volumes e obra com auditoria das perguntas abertas
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 17
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 17
 - **Depende de:** F08, D09
 - **Aceite:** Cada obrigação final foi paga, transferida ou abandonada com justificativa
 - **Teste previsto:** `tests/mn/fase-f.test.js › MN-F09 Cada obrigação final foi paga, transferida ou abandonada com justificativa`
 - **Base no legado:** P07-E
+- **Situação na v5.47:** Feito na v5.60: auditarEncerramento, transferirObrigacao e abandonarObrigacao — encerramento de volume ou obra só é aceito com cada obrigação paga, transferida (e a nova resolvida) ou abandonada com justificativa, e sem pergunta aberta ao leitor.
+- **Evidências:** `tests/mn/fase-f.test.js › MN-F09 Cada obrigação final foi paga, transferida ou abandonada com justificativa`
 
 ## G · Tensão, emoção e interesse (P1)
 
-Áreas: dimensoes.js, emocoes-multitemporais.js, afeto.js, perguntas-narrativas.js, diversidade-niveis.js. 6 de 9 concluídas.
+Áreas: dimensoes.js, emocoes-multitemporais.js, afeto.js, perguntas-narrativas.js, diversidade-niveis.js. 7 de 9 concluídas.
 
 ### [x] MN-G01 · Planejar curvas por gênero, arco e cena com recuperação
 
@@ -677,14 +679,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.59: funcao-cena.js (pontuarCenas) — risco, custo, informação e consequência pelos eventos da cena; sem função é corte (inclusive ação sem risco nem consequência), repetição de vizinha é fusão.
 - **Evidências:** `tests/mn/fase-g.test.js › MN-G06 Remover cena sem perda de função dispara corte ou fusão, inclusive cena de ação`
 
-### [ ] MN-G07 · Detectar repetição de situação, estratégia e desfecho por janela
+### [x] MN-G07 · Detectar repetição de situação, estratégia e desfecho por janela
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 18
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 18
 - **Depende de:** G06
 - **Aceite:** Mesma disputa com nomes trocados é marcada e motivo recorrente com evolução é permitido
 - **Teste previsto:** `tests/mn/fase-g.test.js › MN-G07 Mesma disputa com nomes trocados é marcada e motivo recorrente com evolução é permitido`
 - **Base no legado:** P09-G, P01-BUG-028
-- **Situação na v5.47:** diversidade-niveis.js existe, mas não é importado por obra.js.
+- **Situação na v5.47:** Feito na v5.60: repeticao-situacao.js — assinatura sem nomes (papéis, estratégia, desfecho) por janela; mesma disputa com nomes trocados é repetição; motivo recorrente é permitido se a aposta, a estratégia ou o desfecho evoluem.
+- **Evidências:** `tests/mn/fase-g.test.js › MN-G07 Mesma disputa com nomes trocados é marcada e motivo recorrente com evolução é permitido`
 
 ### [ ] MN-G08 · Retroalimentar direção com medidas observadas e limite de correção
 
@@ -1057,7 +1060,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## M · Banco local e memória de grande escala (P0)
 
-Áreas: armazenamento.js, frio.js, serializacao.js, lotes.js, memoria.js, adaptador SQLite novo. 7 de 9 concluídas.
+Áreas: armazenamento.js, frio.js, serializacao.js, lotes.js, memoria.js, adaptador SQLite novo. 8 de 9 concluídas.
 
 ### [x] MN-M01 · Escolher driver SQLite compatível com Node alvo, implementar interface e migrations
 
@@ -1129,13 +1132,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.59: prova com 1.000.000 de eventos em 100.000 capítulos lógicos no SQLite (cerca de 12 s para gravar, 260 MB); reaberto o banco, a cadeia 100000 → 97001 → 121 → 5 e a dívida aberta no 5 saem por consulta exata em milissegundos.
 - **Evidências:** `tests/mn/fase-m-m07.test.js › MN-M07 Reabrir banco e recuperar cadeia 100000 → 97001 → 121 → 5 e dívida aberta no 5`
 
-### [ ] MN-M08 · Medir com eventos completos, índices, anotações e ramos
+### [x] MN-M08 · Medir com eventos completos, índices, anotações e ramos
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 11
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 11
 - **Depende de:** M06, M07
 - **Aceite:** Não reutilizar números de linhas mínimas, mostrar bytes marginais e curva por janela
 - **Teste previsto:** `tests/mn/fase-m.test.js › MN-M08 Não reutilizar números de linhas mínimas, mostrar bytes marginais e curva por janela`
 - **Base no legado:** P16-E
+- **Situação na v5.47:** Feito na v5.60: tools/mn/medir-escala.mjs — eventos completos, índices, anotações FTS5 e ramos medidos de verdade por janela (arquivo consolidado), com bytes por evento, bytes marginais, tempo de gravação e de consulta.
+- **Evidências:** `tests/mn/fase-m-m08.test.js › MN-M08 Não reutilizar números de linhas mínimas, mostrar bytes marginais e curva por janela`
 
 ### [ ] MN-M09 · Manter adaptadores do navegador e intercâmbio desktop
 
@@ -1147,7 +1152,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## N · Explicação causal e história individual (P0)
 
-Áreas: nucleo.js, causal.js, porques.js, anotacao.js, memoria-contratos.js, leitor-informacional.js. 5 de 8 concluídas.
+Áreas: nucleo.js, causal.js, porques.js, anotacao.js, memoria-contratos.js, leitor-informacional.js. 6 de 8 concluídas.
 
 ### [x] MN-N01 · Tipar vínculos de origem, gatilho, motivo, intenção, meio, obstáculo, resultado e efeito
 
@@ -1215,18 +1220,19 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Teste previsto:** `tests/mn/fase-n.test.js › MN-N07 Prévia de impacto lista dependentes e incertezas, cancelamento não modifica ramo`
 - **Base no legado:** P06-D
 
-### [ ] MN-N08 · Consultar a cadeia de nove elos (5 → 4.800) com arquivo frio, segredo parcial e ramo evitado
+### [x] MN-N08 · Consultar a cadeia de nove elos (5 → 4.800) com arquivo frio, segredo parcial e ramo evitado
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 12 · **acrescentada na reconciliação**
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 12 · **acrescentada na reconciliação**
 - **Depende de:** N03, N04, M07, D09
 - **Aceite:** De cada consequência chega-se à humilhação do capítulo 5 depois de reiniciar o processo; no ramo sem traição a cadeia para no elo certo
 - **Teste previsto:** `tests/mn/fase-n.test.js › MN-N08 De cada consequência chega-se à humilhação do capítulo 5 depois de reiniciar o processo; no ramo sem traição a cadeia para no elo certo`
 - **Base no legado:** P16-F
-- **Situação na v5.47:** Acrescentada na reconciliação: Teste nomeado na seção 10 do prompt e nos textos anexos; nenhuma tarefa das tabelas o executa.
+- **Situação na v5.47:** Feito na v5.60: cadeia de nove elos 5 → 4800 gravada por um processo no diário SQLite e consultada por outro (reinício); ramo sem traição para na tempestade. O armazenamento frio usado é o diário SQLite durável. Acrescentada na reconciliação: Teste nomeado na seção 10 do prompt e nos textos anexos; nenhuma tarefa das tabelas o executa.
+- **Evidências:** `tests/mn/fase-n-n08.test.js › MN-N08 De cada consequência chega-se à humilhação do capítulo 5 depois de reiniciar o processo; no ramo sem traição a cadeia para no elo certo`
 
 ## O · Agentes, simulação seletiva e futuros (P1)
 
-Áreas: agentes.js, deliberador.js, coletivos.js, fora-de-cena.js, mente-motivacional.js, teoria-mente.js. 7 de 10 concluídas.
+Áreas: agentes.js, deliberador.js, coletivos.js, fora-de-cena.js, mente-motivacional.js, teoria-mente.js. 8 de 10 concluídas.
 
 ### [x] MN-O01 · Formalizar ficha individual, valores, metas, memória, capacidades e conflitos
 
@@ -1298,13 +1304,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.59: faccoes.js — segredos por nível de acesso (membro não herda tudo), conhecimento institucional separado, decisões pelas metas da facção pesadas pelos valores do líder; troca de liderança muda as decisões seguintes sem reescrever as passadas.
 - **Evidências:** `tests/mn/fase-o.test.js › MN-O07 Membro não herda todo segredo da facção, mudança de liderança altera decisões futuras`
 
-### [ ] MN-O08 · Modelar experiência, medo, confiança e autocontrole na escolha
+### [x] MN-O08 · Modelar experiência, medo, confiança e autocontrole na escolha
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 17
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 17
 - **Depende de:** O04, O07, G03
 - **Aceite:** Traição evitada por um agente experiente altera estratégia, sem garantir onisciência
 - **Teste previsto:** `tests/mn/fase-o.test.js › MN-O08 Traição evitada por um agente experiente altera estratégia, sem garantir onisciência`
 - **Base no legado:** P05-C
+- **Situação na v5.47:** Feito na v5.60: escolherComExperiencia — experiência com traição, confiança e medo mudam a estimativa de ser traído (crença, nunca saber) e o autocontrole pesa contra o impulsivo; a experiente muda de estratégia e pode errar com quem é leal.
+- **Evidências:** `tests/mn/fase-o.test.js › MN-O08 Traição evitada por um agente experiente altera estratégia, sem garantir onisciência`
 
 ### [ ] MN-O09 · Estressar 20 mil personagens e medir erro de aproximação
 
@@ -1324,7 +1332,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## P · Autoria, universos e política editorial (P1)
 
-Áreas: pacotes.js, multiverso.js, canone.js, perfis-estilo.js, site, premissas. 5 de 8 concluídas.
+Áreas: pacotes.js, multiverso.js, canone.js, perfis-estilo.js, site, premissas. 6 de 8 concluídas.
 
 ### [x] MN-P01 · Publicar modelos de JSON de universo, premissa, sobreposição e edição
 
@@ -1376,13 +1384,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.59: validarConteudoIntimo — só adultos com idade física confirmada (alma adulta em corpo jovem conta como menor), consentimento registrado e perfil que permite; menor é recusa; dado incerto é tratamento seguro (corte, nada íntimo escrito).
 - **Evidências:** `tests/mn/fase-p-p05.test.js › MN-P05 Conteúdo íntimo adulto exige adultos inequívocos e consentimento, dados incertos acionam tratamento seguro`
 
-### [ ] MN-P06 · Testar ramo divergente e atualização da confiança nas previsões
+### [x] MN-P06 · Testar ramo divergente e atualização da confiança nas previsões
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 14
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 14
 - **Depende de:** P03, P05, E07
 - **Aceite:** Sobrevivência altera funeral e alianças, fonte original e lembrança do protagonista preservadas
 - **Teste previsto:** `tests/mn/fase-p.test.js › MN-P06 Sobrevivência altera funeral e alianças, fonte original e lembrança do protagonista preservadas`
 - **Base no legado:** P13-E
+- **Situação na v5.47:** Feito na v5.60: sobrevivência derruba funeral e aliança em cascata, previsões atualizadas, fonte original (impressão) e lembrança preservadas. Corrigido em propagarDivergencia: marco cuja dependência divergiu agora é invalidado mesmo depois de a própria janela passar (antes contava como divergência própria).
+- **Evidências:** `tests/mn/fase-p-p06.test.js › MN-P06 Sobrevivência altera funeral e alianças, fonte original e lembrança do protagonista preservadas`
 
 ### [ ] MN-P07 · Gerar pacotes de autoria e edição independentes de fornecedor
 
