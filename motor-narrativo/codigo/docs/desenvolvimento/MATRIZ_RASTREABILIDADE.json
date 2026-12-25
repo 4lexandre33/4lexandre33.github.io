@@ -5374,8 +5374,8 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5396,6 +5396,16 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-f.test.js › MN-F03 Dois agentes com informação diferente escolhem planos explicáveis",
     "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-f.test.js › MN-F04 Duas facções disputam um recurso e resultado afeta ambas",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-f.test.js › MN-F05 Perder chave força plano alternativo sem recolocar chave por conveniência",
+    "data": "2026-12-25"
    }
   ]
  },
@@ -5469,7 +5479,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
    "concluida",
    "pendente",
    "pendente",
@@ -5501,6 +5511,11 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-h.test.js › MN-H05 Pergunta sobre localização recebe lugar conhecido, recusa ou ignorância motivada",
     "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-h.test.js › MN-H06 Troca de interlocutor altera expressão sem trocar fatos ou expor segredo",
+    "data": "2026-12-25"
    },
    {
     "tipo": "teste",
@@ -5654,7 +5669,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente"
@@ -5684,6 +5699,11 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-m.test.js › MN-M05 Expulsar cache inteiro e repetir consulta obrigatória com mesma resposta e fonte",
     "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-m-m06.test.js › MN-M06 Comparar replay integral, snapshot mais deltas e restauração de backup sem apagar eventos",
+    "data": "2026-12-25"
    }
   ]
  },
@@ -5704,7 +5724,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
    "concluida",
    "pendente",
    "pendente",
@@ -5725,6 +5745,11 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-n.test.js › MN-N03 Consultar por evento ou pessoa com paginação e proteção contra ciclo, retornar caminhos até a fonte",
     "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-n.test.js › MN-N04 Pergunta no passado distingue verdade, crença falsa, relato e desconhecimento",
+    "data": "2026-12-25"
    },
    {
     "tipo": "teste",
@@ -5788,7 +5813,7 @@
   ],
   "estados": [
    "concluida",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -5801,6 +5826,11 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-p.test.js › MN-P01 Incluir esquema, exemplos válidos e inválidos e instrução copiável para Claude ou ChatGPT",
     "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-p-p02.test.js › MN-P02 Corpo criança não herda maturidade física, identidade não duplica e transferência é explícita",
+    "data": "2026-12-25"
    }
   ]
  },
@@ -5818,9 +5848,9 @@
    "MN-Q08"
   ],
   "estados": [
+   "concluida",
    "pendente",
-   "pendente",
-   "pendente",
+   "concluida",
    "concluida",
    "pendente",
    "pendente",
@@ -5828,6 +5858,16 @@
    "pendente"
   ],
   "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-q.test.js › MN-Q01 Dez variantes de matar separam intenção, negação, relato, sonho, hipótese e resultado",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-q.test.js › MN-Q03 Ouvir mentira não torna fato verdadeiro e suspeita não vira conhecimento",
+    "data": "2026-12-25"
+   },
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-q.test.js › MN-Q04 Reativar luto por gatilho específico, testar decaimento no tempo ficcional e mascaramento social",

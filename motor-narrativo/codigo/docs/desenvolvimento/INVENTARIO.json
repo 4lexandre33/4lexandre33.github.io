@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-25T01:47:00.742Z",
+ "gerado": "2026-12-25T02:46:32.325Z",
  "totais": {
-  "modulos": 231,
-  "linhas": 31561,
-  "kb": 2962,
+  "modulos": 237,
+  "linhas": 31728,
+  "kb": 2978,
   "obraKB": 7.8,
   "naGeracao": 103,
   "foraDaGeracao": [
@@ -13,6 +13,7 @@
    "armazenamento.js",
    "arvore.js",
    "assistente-importacao.js",
+   "atos-de-fala.js",
    "autoridade.js",
    "avaliacao-humana.js",
    "backup-obra.js",
@@ -20,6 +21,7 @@
    "benchmark-literario.js",
    "biblioteca.js",
    "busca-hibrida.js",
+   "cadeia-causal.js",
    "calibracao-humana.js",
    "camadas-canone.js",
    "camadas-tabelas-lexico.js",
@@ -73,6 +75,7 @@
    "fora-de-cena.js",
    "frames.js",
    "gramatica.js",
+   "historia-fato.js",
    "htn-niveis.js",
    "index.js",
    "indice-frio.js",
@@ -110,8 +113,10 @@
    "perspectivas.js",
    "planejador.js",
    "plano-hierarquico.js",
+   "planos-concorrentes.js",
    "preprocessar.js",
    "previsao-transmigrado.js",
+   "projecoes-incrementais.js",
    "proposicoes.js",
    "re.js",
    "recuperacao-cena.js",
@@ -134,7 +139,8 @@
    "verificadores.js",
    "vida-emocional.js",
    "vinculo-frases.js",
-   "viradas-obra.js"
+   "viradas-obra.js",
+   "voz-interlocutor.js"
   ]
  },
  "modulos": {
@@ -312,8 +318,8 @@
    "exposto": true
   },
   "alma-corpo.js": {
-   "linhas": 38,
-   "kb": 4,
+   "linhas": 40,
+   "kb": 4.4,
    "exportacoes": 1,
    "imports": [],
    "importadoPor": [
@@ -410,8 +416,8 @@
    "exposto": true
   },
   "armazenamento.js": {
-   "linhas": 240,
-   "kb": 30.8,
+   "linhas": 243,
+   "kb": 31.3,
    "exportacoes": 7,
    "imports": [],
    "importadoPor": [
@@ -450,6 +456,19 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — MN-C08: assistente de importação de pacote externo (o que o Claude ou o ChatGPT exportam), em",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "atos-de-fala.js": {
+   "linhas": 24,
+   "kb": 2,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-Q03: compromisso, pergunta, mentira, silêncio e pressuposição como atos de fala sobre o núcleo.",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -588,6 +607,19 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — MN-E04: busca híbrida no diário com filtro de acesso. Junta quatro caminhos — texto (FTS5 com",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "cadeia-causal.js": {
+   "linhas": 27,
+   "kb": 2.6,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-F05: encadeamento causal de um plano e detecção de ameaças às pré-condições.",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -1993,6 +2025,19 @@
    "naGeracao": false,
    "exposto": true
   },
+  "historia-fato.js": {
+   "linhas": 25,
+   "kb": 2.6,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-N04: quem sabia, acreditava, testemunhou, contou ou ocultou um fato, num instante do passado.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "htn-niveis.js": {
    "linhas": 146,
    "kb": 13.7,
@@ -2007,8 +2052,8 @@
    "exposto": true
   },
   "index.js": {
-   "linhas": 909,
-   "kb": 58.4,
+   "linhas": 915,
+   "kb": 58.8,
    "exportacoes": 10,
    "imports": [
     "intencoes.js",
@@ -2227,7 +2272,13 @@
     "opcoes-ambiente.js",
     "conversao-universos.js",
     "assistente-importacao.js",
-    "retcon.js"
+    "retcon.js",
+    "historia-fato.js",
+    "atos-de-fala.js",
+    "cadeia-causal.js",
+    "planos-concorrentes.js",
+    "projecoes-incrementais.js",
+    "voz-interlocutor.js"
    ],
    "importadoPor": [],
    "responsabilidade": "T16–T19 · Contexto entre frases, transições, API pública e camada de IA opcional.",
@@ -2565,7 +2616,8 @@
     "obra-base.js",
     "obra-base.js",
     "obra.js",
-    "obra.js"
+    "obra.js",
+    "planos-concorrentes.js"
    ],
    "responsabilidade": "Fase 3 da especificação v4 · memória hierárquica, recuperação por relevância, consolidação, epistemologia e",
    "mencoesTeste": 5,
@@ -3552,6 +3604,21 @@
    "naGeracao": false,
    "exposto": true
   },
+  "planos-concorrentes.js": {
+   "linhas": 26,
+   "kb": 2.5,
+   "exportacoes": 2,
+   "imports": [
+    "memoria.js"
+   ],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-F04: planos concorrentes, conflito por recurso e efeitos fora de cena.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "pontuacao.js": {
    "linhas": 165,
    "kb": 17.8,
@@ -3664,9 +3731,22 @@
    "naGeracao": false,
    "exposto": true
   },
+  "projecoes-incrementais.js": {
+   "linhas": 19,
+   "kb": 1.9,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-M06: snapshots incrementais de uma projeção sobre o diário, compactação e reconstrução.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "proposicoes.js": {
-   "linhas": 36,
-   "kb": 4.2,
+   "linhas": 47,
+   "kb": 5.6,
    "exportacoes": 3,
    "imports": [],
    "importadoPor": [
@@ -4360,6 +4440,19 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — v5.44 · P18-J-01: relatório dos motivos de cada virada de uma obra gerada.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "voz-interlocutor.js": {
+   "linhas": 24,
+   "kb": 2.1,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-H06: voz, registro, subtexto, ironia e perspectiva adaptados ao interlocutor, sem trocar os",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true

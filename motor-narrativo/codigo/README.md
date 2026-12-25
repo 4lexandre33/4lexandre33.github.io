@@ -690,6 +690,14 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.56.0 · Programa MN: quem sabe o quê, planos e linguagem
+
+- Programa MN em 82 de 149 tarefas e 10 de 28 requisitos.
+- Consulta ao passado de quem sabia, acreditava, testemunhou, contou ou ocultou; atos de fala (mentira, pergunta, silêncio, promessa) com efeito correto.
+- Reencarnação, troca e retorno de corpo; planos com ameaça às pré-condições e planos concorrentes.
+- Pares mínimos de modalidade, voz por interlocutor, projeções incrementais do diário.
+- Texto gerado igual ao da v5.55.
+
 ## v5.55.0 · Programa MN: opções unificadas, volumes, cânone e importação
 
 - Programa MN em 74 de 149 tarefas e 10 de 28 requisitos.

@@ -150,3 +150,21 @@ describe('MN-H07', () => {
     expect(() => M.planejarRelato(evs, { ordem: [furo, furo, choro] })).toThrow(/cada evento uma vez/); expect(() => M.planejarRelato(evs, { ordem: ['x', furo, choro] })).toThrow(/inexistente/);
   });
 });
+
+describe('MN-H06', () => {
+  it('MN-H06 Troca de interlocutor altera expressão sem trocar fatos ou expor segredo', () => {
+    const base = 'O barco afundou perto do farol, e Orestes estava lá'; const fatos = ['barco_afundou', 'orestes_no_farol'];
+    const segredos = { C: [{ fato: 'orestes_no_farol', partilhadoCom: ['L'] }] };
+    const fala = (ouvinte, relacao, extra = {}) => M.adaptarFala({ base, fatos, falante: 'C', ouvinte, relacao, segredos, ...extra });
+    // com a confidente, a fala muda de registro conforme a relação, e os fatos afirmados são sempre os mesmos
+    const intima = fala('L', 'intima', { nomeOuvinte: 'Lara' }); const formal = fala('L', 'formal', { nomeOuvinte: 'Lara', generoOuvinte: 'f' }); const hostil = fala('L', 'hostil');
+    expect(new Set([intima.texto, formal.texto, hostil.texto]).size).toBe(3); for (const f of [intima, formal, hostil]) expect(f.fatosAfirmados).toEqual(fatos);
+    expect(intima.texto).toMatch(/^Lara, olha só/); expect(formal.texto).toMatch(/^Dona Lara/); expect(hostil.texto).toMatch(/E pronto\.$/);
+    // ironia: subtexto marcado, fato literal registrado à parte
+    const ir = fala('L', 'intima', { ironia: true }); expect(ir.texto).toMatch(/^Ah, claro, que surpresa/); expect(ir).toMatchObject({ subtexto: expect.stringMatching(/ironia/), literal: base, fatosAfirmados: fatos });
+    // para quem não partilha o segredo: evasiva, sem dizer o segredo com outras palavras
+    for (const r of ['neutra', 'formal', 'hostil']) { const x = fala('O', r); expect(x.evasiva).toBe(true); expect(x.retidos).toEqual(['orestes_no_farol']); expect(x.texto).not.toMatch(/Orestes|farol/); expect(x.fatosAfirmados).toEqual(['barco_afundou']); }
+    // sem segredo em jogo, o mesmo conteúdo passa a quem for, só mudando a expressão
+    const so = M.adaptarFala({ base: 'O barco afundou', fatos: ['barco_afundou'], falante: 'C', ouvinte: 'O', relacao: 'formal', segredos }); expect(so).toMatchObject({ evasiva: false, fatosAfirmados: ['barco_afundou'] });
+  });
+});

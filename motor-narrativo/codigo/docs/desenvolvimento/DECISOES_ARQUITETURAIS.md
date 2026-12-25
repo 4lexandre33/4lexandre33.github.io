@@ -261,3 +261,7 @@
 258. **Horizonte só cresce a partir de volume concluído** (MN-B09): checkpoint no fim da obra, ampliação declarada (estenderHorizonte) e volume selado recusa regravação.
 259. **Formato 2 é lido pelo carregador** (MN-C08): paraFormatoDoMotor faz o caminho inverso do conversor; a prova é texto idêntico nos dois pilotos.
 260. **Retcon é ramo, nunca reescrita** (MN-D09): o ramo novo diverge logo antes do evento mudado.
+261. **Pergunta sobre o passado lê eventos, não estado** (MN-N04): historiaDoFato filtra os eventos confirmados até o instante pedido.
+262. **Ato de fala escolhe o evento pelo efeito epistêmico** (MN-Q03): afirmar o falso é mentir; perguntar só dá hipótese; silêncio não transmite.
+263. **Plano não conserta o mundo** (MN-F05): ameaça a pré-condição leva a outro caminho; o planejador só emite eventos do próprio agente.
+264. **Snapshot é dado derivado** (MN-M06): compactar apaga snapshots, nunca eventos; o replay integral é a referência.

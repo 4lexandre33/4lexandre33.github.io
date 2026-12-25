@@ -100,3 +100,25 @@ describe('MN-N05', () => {
     await A.fechar(); await A2.fechar();
   });
 });
+
+describe('MN-N04', () => {
+  it('MN-N04 Pergunta no passado distingue verdade, crença falsa, relato e desconhecimento', () => {
+    const N = M.criarNucleo({ personagens: { O: { nome: 'Orestes' }, L: { nome: 'Lara' }, C: { nome: 'Caetano' }, N: { nome: 'Nádia' }, B: { nome: 'Beto' }, X: { nome: 'Xavier' } }, epistemicaEstrita: true });
+    for (const p of ['O', 'B']) N.emitir('mover', { agente: p, local: 'cais' });
+    N.definirInstante({ cap: 1, cena: 0 }); const furo = N.emitir('pegar', { agente: 'O', objeto: { lugar: 'cais', nome: 'broca' }, fato: 'orestes_furou_o_barco' }); // Beto viu
+    N.definirInstante({ cap: 2, cena: 0 }); N.emitir('contar', { agente: 'B', paciente: 'C', fato: 'orestes_furou_o_barco' });
+    N.definirInstante({ cap: 3, cena: 0 }); N.emitir('mentir', { agente: 'O', paciente: 'L', fato: 'orestes_furou_o_barco', falso: 'o_barco_bateu_na_pedra' });
+    N.definirInstante({ cap: 4, cena: 0 }); N.emitir('relatar', { agente: 'C', paciente: 'N', fato: 'orestes_furou_o_barco' });
+    N.definirInstante({ cap: 5, cena: 0 }); N.emitir('negar', { agente: 'O', paciente: 'X', fato: 'orestes_furou_o_barco' });
+    // no capítulo 4 (passado), cada um com o seu estatuto
+    const h4 = M.historiaDoFato(N, 'orestes_furou_o_barco', { ate: { cap: 4, cena: 9 }, pessoas: ['O', 'L', 'C', 'N', 'B', 'X'] }); const e = (p) => h4.porPessoa[p].estatuto;
+    expect([e('O'), e('B'), e('C'), e('L'), e('N'), e('X')]).toEqual(['sabia', 'testemunhou', 'sabia', 'acreditava_falso', 'ouviu_relato', 'desconhecia']);
+    expect(h4.porPessoa.B.evento).toBe(furo); expect(h4.porPessoa.C.fonte).toBe('B'); expect(h4.porPessoa.L).toMatchObject({ crê: 'o_barco_bateu_na_pedra', fonte: 'O' });
+    expect(h4.contou).toEqual([expect.objectContaining({ quem: 'B', para: 'C' })]); expect(h4.ocultou).toEqual([expect.objectContaining({ quem: 'O', como: 'mentiu', para: 'L' })]);
+    // no capítulo 2, Lara ainda não tinha ouvido a mentira e Nádia não tinha ouvido o relato
+    const h2 = M.historiaDoFato(N, 'orestes_furou_o_barco', { ate: { cap: 2, cena: 9 }, pessoas: ['L', 'N'] }); expect(h2.porPessoa.L.estatuto).toBe('desconhecia'); expect(h2.porPessoa.N.estatuto).toBe('desconhecia');
+    // depois: a negação a Xavier entra como ocultação, sem virar saber; o relato de Nádia continua crença, não saber
+    const h5 = M.historiaDoFato(N, 'orestes_furou_o_barco', { ate: { cap: 5, cena: 9 } }); expect(h5.porPessoa.X.estatuto).toBe('ouviu_negacao'); expect(h5.ocultou.map((x) => x.como)).toEqual(['mentiu', 'negou']);
+    expect(N.sabe('N', 'orestes_furou_o_barco')).toBe(false); expect(N.sabe('L', 'orestes_furou_o_barco')).toBe(false); expect(N.sabe('C', 'orestes_furou_o_barco')).toBe(true);
+  });
+});

@@ -71,6 +71,14 @@ export const LEGADO = {
 
 // ── situação na v5.47, conferida em 2026-12-24 (reproduzido = executado agora; por leitura = lido no código atual)
 export const SITUACAO = {
+  H06: 'Feito na v5.56: voz-interlocutor.js (adaptarFala) — registro formal, íntimo, hostil e ironia com subtexto, mesmos fatos afirmados; segredo não partilhado vira evasiva e sai dos fatos afirmados.',
+  M06: 'Feito na v5.56: projecoes-incrementais.js (criarProjecao) — snapshot, projetar por deltas, compactar (apaga só snapshots) e reconstruir; integral, snapshot + deltas e restauração de backup dão o mesmo estado; snapshot adulterado é pego pelo replay integral.',
+  Q01: 'Feito na v5.56: dez variantes de matar (realizado, tentado, frustrado, negado, intenção, desejo, relato, sonho, hipótese, possibilidade) com leitura e proposição distintas; só o realizado põe a morte no mundo.',
+  F04: 'Feito na v5.56: planos-concorrentes.js — conflito de planos pelo mesmo recurso no mesmo período; disputa resolvida por força (desempate determinístico) e o resultado afeta os dois lados no núcleo (recurso, força, relação), tudo ligado ao confronto fora de cena.',
+  F05: 'Feito na v5.56: cadeia-causal.js (criarPlanejadorCausal) — caminhos com pré-condições que precisam valer até o fim; ameaça detectada antes de cada passo; replaneja por outro caminho; nunca emite eventos de outros nem devolve o que se perdeu.',
+  P02: 'Feito na v5.56: reencarnação em corpo de criança (corpo jovem, maturidade só da alma), troca e retorno com criarRegistroDeAlmas; transferência exige motivo explícito; na troca, a alma deslocada também guarda a memória da passagem.',
+  Q03: 'Feito na v5.56: atos-de-fala.js (atoDeFala) — afirmar verdade (contar) ou falso (mentir), prometer (compromisso), perguntar (pressuposição como hipótese), silenciar (nada ou suspeita), suspeitar; mentira não vira verdade no mundo e suspeita não vira saber.',
+  N04: 'Feito na v5.56: historia-fato.js (historiaDoFato) — por pessoa, num instante passado: sabia, testemunhou, ouviu relato, acreditava no falso, ouviu negação ou desconhecia, com o evento; e quem contou e quem ocultou (mentiu ou negou).',
   D09: 'Feito na v5.55: retcon.js — cânone validado nos eventos confirmados do diário; impacto de retcon com dependentes e primeira cena afetada; aplicar cria ramo antes do evento mudado e preserva o anterior.',
   C08: 'Feito na v5.55: assistente-importacao.js — ler, sem código, validar, diferenças e pré-simulação em área temporária, parando na etapa do erro; paraFormatoDoMotor faz o carregador ler o formato 2 direto (os dois pilotos convertidos 1 → 2 geram texto idêntico).',
   C05: 'Feito na v5.55: conversao-universos.js — poder só funciona no destino com regra autorizada (vira, recurso, custo); sem regra fica indisponível, com proibição fica proibido; o uso passa pelo núcleo (usar_tecnica), que cobra o custo e recusa sem recurso.',

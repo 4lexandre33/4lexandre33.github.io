@@ -906,3 +906,9 @@ export { OPCOES_CONHECIDAS, AMBIENTES as AMBIENTES_EXECUCAO, negociarOpcoes, com
 export { criarConversaoEntreUniversos } from './conversao-universos.js'; // MN-C05
 export { assistenteDeImportacao } from './assistente-importacao.js'; // MN-C08
 export { validarCanoneNoDiario, impactoDeRetcon, aplicarRetcon } from './retcon.js'; // MN-D09
+export { historiaDoFato } from './historia-fato.js'; // MN-N04
+export { atoDeFala } from './atos-de-fala.js'; // MN-Q03
+export { criarPlanejadorCausal } from './cadeia-causal.js'; // MN-F05
+export { detectarConflitos as detectarConflitosDePlanos, resolverDisputa } from './planos-concorrentes.js'; // MN-F04
+export { criarProjecao } from './projecoes-incrementais.js'; // MN-M06
+export { adaptarFala } from './voz-interlocutor.js'; // MN-H06

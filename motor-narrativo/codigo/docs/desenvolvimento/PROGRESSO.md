@@ -2,6 +2,16 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 157 · 2026-12-25 · v5.56.0 · programa MN: 82/149 e 10/28 requisitos (quem sabe o quê, planos e linguagem)
+
+Feitas e marcadas com evidência: N04, Q03, P02, F05, F04, Q01, M06, H06. Nenhum requisito novo fechado (os de F, H, N, P e Q ainda têm tarefas abertas).
+- Quem sabia, acreditava, testemunhou, contou ou ocultou um fato, num instante passado; atos de fala com efeito epistêmico correto (mentira não vira verdade, suspeita não vira saber, pressuposição é hipótese).
+- Reencarnação em corpo de criança, troca e retorno, com transferência sempre explícita.
+- Planos com cadeia causal e ameaça às pré-condições (perder a chave força outro caminho, sem devolver a chave); planos concorrentes por recurso, com efeito nos dois lados.
+- Dez variantes de "matar" distintas em leitura e proposição; voz adaptada ao interlocutor sem trocar fatos nem expor segredo.
+- Projeções do diário por snapshot e deltas, compactação e reconstrução.
+- Texto das obras de controle inalterado (7e9a7f316c27, 6e65cb8ef11e; projeção 1602acf4257e8226).
+
 ## Incremento 156 · 2026-12-25 · v5.55.0 · programa MN: 74/149 e 10/28 requisitos (opções unificadas, volumes, cânone e importação)
 
 Feitas e marcadas com evidência: L02, B10, L05, B09, C05, C07, C08, D09. Requisitos fechados nesta versão: REQ-MN-B, REQ-MN-C e REQ-MN-CR-03.

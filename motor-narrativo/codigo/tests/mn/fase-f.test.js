@@ -69,3 +69,41 @@ describe('MN-F03', () => {
     expect(M.gerarAlternativas(N, 'A', fa, { tipo: 'voar', alvo: 'lua' }).plano).toBeNull();
   });
 });
+
+describe('MN-F05', () => {
+  it('MN-F05 Perder chave força plano alternativo sem recolocar chave por conveniência', () => {
+    const N = M.criarNucleo({ personagens: { L: { nome: 'Lara' }, O: { nome: 'Orestes' } } });
+    N.registrarAcao('ir_ao_cofre', { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [] }); N.registrarAcao('destrancar', { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [] }); N.registrarAcao('arrombar', { pre: [{ tipo: 'vivo', sujeito: '$agente' }], efe: [] }); N.registrarAcao('buscar_ferramenta', { pre: [], efe: [] });
+    for (const p of ['L', 'O']) N.emitir('mover', { agente: p, local: 'sala' }); N.emitir('pegar', { agente: 'L', objeto: { lugar: 'sala', nome: 'chave' } }); N.emitir('pegar', { agente: 'L', objeto: { lugar: 'sala', nome: 'pe_de_cabra' } });
+    const chave = N.acharEntidade('chave') ?? Object.keys(N.estado.posse).find((k) => N.entidadePorId(k)?.nome === 'chave'); const pe = Object.keys(N.estado.posse).find((k) => N.entidadePorId(k)?.nome === 'pe_de_cabra');
+    const caminhos = [{ nome: 'com a chave', custo: 1, requer: [{ tipo: 'possui', objeto: chave }], passos: [{ tipo: 'ir_ao_cofre', papeis: {} }, { tipo: 'destrancar', papeis: {} }] },
+      { nome: 'arrombando', custo: 3, requer: [{ tipo: 'possui', objeto: pe }], passos: [{ tipo: 'ir_ao_cofre', papeis: {} }, { tipo: 'buscar_ferramenta', papeis: {} }, { tipo: 'arrombar', papeis: {} }] }];
+    const P = M.criarPlanejadorCausal(N); expect(P.planejar('L', caminhos).caminho).toBe('com a chave');
+    // no meio do plano, Orestes pega a chave (evento de outro personagem, não do plano)
+    const r = P.executar('L', caminhos, { entrePassos: (plano, i) => { if (plano.caminho === 'com a chave' && i === 0) { N.emitir('largar', { agente: 'L', objeto: chave }); N.emitir('pegar', { agente: 'O', objeto: chave }); } } });
+    expect(r.ok).toBe(true); expect(r.caminho).toBe('arrombando'); expect(r.tentados).toEqual(['com a chave', 'arrombando']);
+    const am = r.log.find((x) => x.ameaca); expect(am.ameaca[0].motivo).toMatch(/já não está com L/);
+    // a chave não volta por conveniência: continua com Orestes; o plano só emitiu eventos da própria Lara
+    expect(N.estado.posse[chave]).toBe(N.pers('O')); expect(r.log.filter((x) => x.evento).every((x) => N.eventoPorId(x.evento).papeis.agente === N.pers('L'))).toBe(true);
+    expect(r.log.filter((x) => x.evento).map((x) => x.passo)).toEqual(['ir_ao_cofre', 'ir_ao_cofre', 'buscar_ferramenta', 'arrombar']);
+    // sem nenhum caminho viável, falha honesta
+    N.emitir('largar', { agente: 'L', objeto: pe }); N.emitir('pegar', { agente: 'O', objeto: pe }); expect(P.executar('L', caminhos)).toMatchObject({ ok: false, motivo: 'nenhum caminho viável' });
+  });
+});
+
+describe('MN-F04', () => {
+  it('MN-F04 Duas facções disputam um recurso e resultado afeta ambas', () => {
+    const N = M.criarNucleo({ personagens: { G: { nome: 'Guilda do Cais' }, P: { nome: 'Prefeitura' }, L: { nome: 'Lara' } } });
+    N.emitir('mudar_estado', { objeto: N.pers('G'), atributo: 'forca', valor: 6 }); N.emitir('mudar_estado', { objeto: N.pers('P'), atributo: 'forca', valor: 4 });
+    const planos = [{ id: 'p1', agente: 'G', recurso: 'farol', de: 3, ate: 6 }, { id: 'p2', agente: 'P', recurso: 'farol', de: 5, ate: 9 }, { id: 'p3', agente: 'L', recurso: 'barco', de: 1, ate: 9 }, { id: 'p4', agente: 'G', recurso: 'farol', de: 1, ate: 2 }];
+    expect(M.detectarConflitosDePlanos(planos)).toEqual([{ recurso: 'farol', entre: ['G', 'P'], planos: ['p1', 'p2'] }]); // períodos sem sobreposição e recursos diferentes não conflitam
+    const r = M.resolverDisputa(N, { recurso: 'farol', lados: ['G', 'P'] }); const est = (q, k) => N.estado.estado[N.pers(q)][k];
+    expect(r).toMatchObject({ vencedor: 'G', perdedor: 'P', desempate: false });
+    // o resultado afeta os dois: um ganha o farol e paga a luta, o outro perde força; a relação piora dos dois lados
+    expect(est('G', 'farol')).toBe(1); expect(est('G', 'forca')).toBe(5); expect(est('P', 'forca')).toBe(2); expect(est('P', 'farol')).toBeUndefined();
+    expect(N.relacaoDe('P', 'G', 'afeto')).toBe(-30); expect(N.relacaoDe('G', 'P', 'afeto')).toBe(-10); for (const e of r.efeitos) expect(N.eventoPorId(e).causas).toContain(r.confronto); expect(N.eventoPorId(r.confronto).tipo).toBe('agir_fora_de_cena');
+    // empate: decidido por sorteio determinístico da semente (mesma semente, mesmo resultado)
+    const empate = (sem) => { const K = M.criarNucleo({ personagens: { G: { nome: 'G' }, P: { nome: 'P' } } }); for (const q of ['G', 'P']) K.emitir('mudar_estado', { objeto: K.pers(q), atributo: 'forca', valor: 3 }); return M.resolverDisputa(K, { recurso: 'farol', lados: ['G', 'P'], semente: sem }); };
+    expect(empate('a').desempate).toBe(true); expect(empate('a').vencedor).toBe(empate('a').vencedor); expect(new Set(['a', 'b', 'c', 'd', 'e', 'f'].map((s) => empate(s).vencedor)).size).toBe(2);
+  });
+});

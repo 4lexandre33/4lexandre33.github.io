@@ -4,13 +4,13 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 74 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Tarefas | 82 / 149 concluídas (141 do prompt, 8 acrescentadas) |
 | Requisitos | 10 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-F04, MN-F05, MN-H06, MN-I01, MN-L06, MN-M06, MN-M07, MN-N04, MN-O03, MN-O05, MN-P02, MN-P04, MN-Q01, MN-Q03, MN-R01, MN-D10, MN-L07 |
-| Caminho crítico (17) | MN-F05 → MN-G05 → MN-G06 → MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
+| Prontas agora | MN-F06, MN-G05, MN-I01, MN-L06, MN-M07, MN-M09, MN-N06, MN-O03, MN-O05, MN-P03, MN-P04, MN-Q02, MN-R01, MN-D10, MN-L07 |
+| Caminho crítico (16) | MN-G05 → MN-G06 → MN-H08 → MN-H09 → MN-H10 → MN-I03 → MN-Q07 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
 
@@ -522,7 +522,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## F · Planejamento e personagens (P1)
 
-Áreas: narrativa.js, agentes.js, arcos-narrativos.js, htn-niveis.js, ipocl.js, saga.js. 3 de 9 concluídas.
+Áreas: narrativa.js, agentes.js, arcos-narrativos.js, htn-niveis.js, ipocl.js, saga.js. 5 de 9 concluídas.
 
 ### [x] MN-F01 · Representar final desejado, condições de derrota e limites autorais
 
@@ -554,21 +554,25 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.52: gerarAlternativas — maneira sem crença na premissa não é gerada (naoConsiderou), sem requisito é infactível, intenção dá bônus declarado; plano leva objetivo → maneira → crença → conta.
 - **Evidências:** `tests/mn/fase-f.test.js › MN-F03 Dois agentes com informação diferente escolhem planos explicáveis`
 
-### [ ] MN-F04 · Resolver planos concorrentes, conflitos e efeitos fora de cena
+### [x] MN-F04 · Resolver planos concorrentes, conflitos e efeitos fora de cena
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 14
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 14
 - **Depende de:** F03
 - **Aceite:** Duas facções disputam um recurso e resultado afeta ambas
 - **Teste previsto:** `tests/mn/fase-f.test.js › MN-F04 Duas facções disputam um recurso e resultado afeta ambas`
 - **Base no legado:** P05-G, P18-H
+- **Situação na v5.47:** Feito na v5.56: planos-concorrentes.js — conflito de planos pelo mesmo recurso no mesmo período; disputa resolvida por força (desempate determinístico) e o resultado afeta os dois lados no núcleo (recurso, força, relação), tudo ligado ao confronto fora de cena.
+- **Evidências:** `tests/mn/fase-f.test.js › MN-F04 Duas facções disputam um recurso e resultado afeta ambas`
 
-### [ ] MN-F05 · Planejar encadeamento causal e detectar ameaças a pré-condições
+### [x] MN-F05 · Planejar encadeamento causal e detectar ameaças a pré-condições
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 14
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 14
 - **Depende de:** F03
 - **Aceite:** Perder chave força plano alternativo sem recolocar chave por conveniência
 - **Teste previsto:** `tests/mn/fase-f.test.js › MN-F05 Perder chave força plano alternativo sem recolocar chave por conveniência`
 - **Base no legado:** P06-C, P06-E
+- **Situação na v5.47:** Feito na v5.56: cadeia-causal.js (criarPlanejadorCausal) — caminhos com pré-condições que precisam valer até o fim; ameaça detectada antes de cada passo; replaneja por outro caminho; nunca emite eventos de outros nem devolve o que se perdeu.
+- **Evidências:** `tests/mn/fase-f.test.js › MN-F05 Perder chave força plano alternativo sem recolocar chave por conveniência`
 
 ### [ ] MN-F06 · Replanejar localmente com limite de busca e saída de impasse
 
@@ -690,7 +694,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## H · Linguagem escrita e montagem (P1)
 
-Áreas: sintaxe.js, morfologia.js, discurso.js, dialogo.js, prosa.js, revisao.js, obra.js. 7 de 11 concluídas.
+Áreas: sintaxe.js, morfologia.js, discurso.js, dialogo.js, prosa.js, revisao.js, obra.js. 8 de 11 concluídas.
 
 ### [x] MN-H01 · Compilar evento em proposições com polaridade, modalidade, tempo e foco
 
@@ -742,13 +746,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.53: pergunta-resposta.js (responderOnde) — pergunta de localização respondida pelo que o personagem sabe ou vê: resposta, ignorância motivada, crença desatualizada marcada, recusa ou evasão por proteção, desconfiança e poder.
 - **Evidências:** `tests/mn/fase-h.test.js › MN-H05 Pergunta sobre localização recebe lugar conhecido, recusa ou ignorância motivada`
 
-### [ ] MN-H06 · Adaptar voz, registro, subtexto, ironia e perspectiva
+### [x] MN-H06 · Adaptar voz, registro, subtexto, ironia e perspectiva
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 17
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 17
 - **Depende de:** H05, G03
 - **Aceite:** Troca de interlocutor altera expressão sem trocar fatos ou expor segredo
 - **Teste previsto:** `tests/mn/fase-h.test.js › MN-H06 Troca de interlocutor altera expressão sem trocar fatos ou expor segredo`
 - **Base no legado:** P10-C, P10-D
+- **Situação na v5.47:** Feito na v5.56: voz-interlocutor.js (adaptarFala) — registro formal, íntimo, hostil e ironia com subtexto, mesmos fatos afirmados; segredo não partilhado vira evasiva e sai dos fatos afirmados.
+- **Evidências:** `tests/mn/fase-h.test.js › MN-H06 Troca de interlocutor altera expressão sem trocar fatos ou expor segredo`
 
 ### [x] MN-H07 · Controlar ordem de relato, flashback, conectivos e transições
 
@@ -1037,7 +1043,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## M · Banco local e memória de grande escala (P0)
 
-Áreas: armazenamento.js, frio.js, serializacao.js, lotes.js, memoria.js, adaptador SQLite novo. 5 de 9 concluídas.
+Áreas: armazenamento.js, frio.js, serializacao.js, lotes.js, memoria.js, adaptador SQLite novo. 6 de 9 concluídas.
 
 ### [x] MN-M01 · Escolher driver SQLite compatível com Node alvo, implementar interface e migrations
 
@@ -1089,13 +1095,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.50: criarMemoriaNiveis (trabalho, ativa limitada, histórica no diário, permanente no pacote); depois de expulsar tudo, mesma resposta e fonte.
 - **Evidências:** `tests/mn/fase-m.test.js › MN-M05 Expulsar cache inteiro e repetir consulta obrigatória com mesma resposta e fonte`
 
-### [ ] MN-M06 · Gerar snapshots incrementais, compactar e reconstruir projeções
+### [x] MN-M06 · Gerar snapshots incrementais, compactar e reconstruir projeções
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 10
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 10
 - **Depende de:** M05, B08
 - **Aceite:** Comparar replay integral, snapshot mais deltas e restauração de backup sem apagar eventos
 - **Teste previsto:** `tests/mn/fase-m.test.js › MN-M06 Comparar replay integral, snapshot mais deltas e restauração de backup sem apagar eventos`
 - **Base no legado:** P02-D
+- **Situação na v5.47:** Feito na v5.56: projecoes-incrementais.js (criarProjecao) — snapshot, projetar por deltas, compactar (apaga só snapshots) e reconstruir; integral, snapshot + deltas e restauração de backup dão o mesmo estado; snapshot adulterado é pego pelo replay integral.
+- **Evidências:** `tests/mn/fase-m-m06.test.js › MN-M06 Comparar replay integral, snapshot mais deltas e restauração de backup sem apagar eventos`
 
 ### [ ] MN-M07 · Criar prova mínima de 1 milhão de eventos e 100 mil capítulos lógicos
 
@@ -1124,7 +1132,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## N · Explicação causal e história individual (P0)
 
-Áreas: nucleo.js, causal.js, porques.js, anotacao.js, memoria-contratos.js, leitor-informacional.js. 4 de 8 concluídas.
+Áreas: nucleo.js, causal.js, porques.js, anotacao.js, memoria-contratos.js, leitor-informacional.js. 5 de 8 concluídas.
 
 ### [x] MN-N01 · Tipar vínculos de origem, gatilho, motivo, intenção, meio, obstáculo, resultado e efeito
 
@@ -1156,13 +1164,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.52: diario.consultaCausal por evento ou pessoa, ancestrais/descendentes/dependentes, paginada, com caminho até a origem, ciclos devolvidos sem travar e truncamento por profundidade informado; respeita ramos.
 - **Evidências:** `tests/mn/fase-n.test.js › MN-N03 Consultar por evento ou pessoa com paginação e proteção contra ciclo, retornar caminhos até a fonte`
 
-### [ ] MN-N04 · Responder quem sabia, acreditava, testemunhou, contou ou ocultou um fato
+### [x] MN-N04 · Responder quem sabia, acreditava, testemunhou, contou ou ocultou um fato
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 8
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 8
 - **Depende de:** N03, E02
 - **Aceite:** Pergunta no passado distingue verdade, crença falsa, relato e desconhecimento
 - **Teste previsto:** `tests/mn/fase-n.test.js › MN-N04 Pergunta no passado distingue verdade, crença falsa, relato e desconhecimento`
 - **Base no legado:** P04-D
+- **Situação na v5.47:** Feito na v5.56: historia-fato.js (historiaDoFato) — por pessoa, num instante passado: sabia, testemunhou, ouviu relato, acreditava no falso, ouviu negação ou desconhecia, com o evento; e quem contou e quem ocultou (mentiu ou negou).
+- **Evidências:** `tests/mn/fase-n.test.js › MN-N04 Pergunta no passado distingue verdade, crença falsa, relato e desconhecimento`
 
 ### [x] MN-N05 · Gerenciar obrigações futuras e disparadores por condição
 
@@ -1290,7 +1300,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## P · Autoria, universos e política editorial (P1)
 
-Áreas: pacotes.js, multiverso.js, canone.js, perfis-estilo.js, site, premissas. 1 de 8 concluídas.
+Áreas: pacotes.js, multiverso.js, canone.js, perfis-estilo.js, site, premissas. 2 de 8 concluídas.
 
 ### [x] MN-P01 · Publicar modelos de JSON de universo, premissa, sobreposição e edição
 
@@ -1302,13 +1312,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.53: docs/modelos-json/ com esquemas versionados (universo = pacote 2, premissa, alterações, edição), exemplos válidos e inválidos (Mares de Vidro) e INSTRUCAO_AUTORIA.md copiável; validarAlteracoes e validarEdicao em modelos-json.js.
 - **Evidências:** `tests/mn/fase-p.test.js › MN-P01 Incluir esquema, exemplos válidos e inválidos e instrução copiável para Claude ou ChatGPT`
 
-### [ ] MN-P02 · Testar reencarnação, transmigração, troca e retorno de corpo
+### [x] MN-P02 · Testar reencarnação, transmigração, troca e retorno de corpo
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 7
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 7
 - **Depende de:** P01, C04
 - **Aceite:** Corpo criança não herda maturidade física, identidade não duplica e transferência é explícita
 - **Teste previsto:** `tests/mn/fase-p.test.js › MN-P02 Corpo criança não herda maturidade física, identidade não duplica e transferência é explícita`
 - **Base no legado:** P13-D
+- **Situação na v5.47:** Feito na v5.56: reencarnação em corpo de criança (corpo jovem, maturidade só da alma), troca e retorno com criarRegistroDeAlmas; transferência exige motivo explícito; na troca, a alma deslocada também guarda a memória da passagem.
+- **Evidências:** `tests/mn/fase-p-p02.test.js › MN-P02 Corpo criança não herda maturidade física, identidade não duplica e transferência é explícita`
 
 ### [ ] MN-P03 · Testar viagem de ida e volta entre mundos com relógios e leis diferentes
 
@@ -1361,15 +1373,17 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## Q · Prosa, linguagem e interesse mensurável (P1)
 
-Áreas: prosa.js, dialogo.js, anotacao.js, semantica.js, dimensoes.js, linguística e narratologia. 1 de 8 concluídas.
+Áreas: prosa.js, dialogo.js, anotacao.js, semantica.js, dimensoes.js, linguística e narratologia. 3 de 8 concluídas.
 
-### [ ] MN-Q01 · Montar suíte de pares mínimos em português escrito
+### [x] MN-Q01 · Montar suíte de pares mínimos em português escrito
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 8
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 8
 - **Depende de:** H01
 - **Aceite:** Dez variantes de matar separam intenção, negação, relato, sonho, hipótese e resultado
 - **Teste previsto:** `tests/mn/fase-q.test.js › MN-Q01 Dez variantes de matar separam intenção, negação, relato, sonho, hipótese e resultado`
 - **Base no legado:** P16-B
+- **Situação na v5.47:** Feito na v5.56: dez variantes de matar (realizado, tentado, frustrado, negado, intenção, desejo, relato, sonho, hipótese, possibilidade) com leitura e proposição distintas; só o realizado põe a morte no mundo.
+- **Evidências:** `tests/mn/fase-q.test.js › MN-Q01 Dez variantes de matar separam intenção, negação, relato, sonho, hipótese e resultado`
 
 ### [ ] MN-Q02 · Resolver semântica de transferência, posse, direção e referência ambígua
 
@@ -1379,13 +1393,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Teste previsto:** `tests/mn/fase-q.test.js › MN-Q02 Entregar e receber equivalentes atualizam uma vez, nome ambíguo impede confirmação`
 - **Base no legado:** P01-D
 
-### [ ] MN-Q03 · Modelar compromisso, pergunta, mentira, silêncio e pressuposição
+### [x] MN-Q03 · Modelar compromisso, pergunta, mentira, silêncio e pressuposição
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 14
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 14
 - **Depende de:** H05, E06
 - **Aceite:** Ouvir mentira não torna fato verdadeiro e suspeita não vira conhecimento
 - **Teste previsto:** `tests/mn/fase-q.test.js › MN-Q03 Ouvir mentira não torna fato verdadeiro e suspeita não vira conhecimento`
 - **Base no legado:** P10-B, P10-C
+- **Situação na v5.47:** Feito na v5.56: atos-de-fala.js (atoDeFala) — afirmar verdade (contar) ou falso (mentir), prometer (compromisso), perguntar (pressuposição como hipótese), silenciar (nada ou suspeita), suspeitar; mentira não vira verdade no mundo e suspeita não vira saber.
+- **Evidências:** `tests/mn/fase-q.test.js › MN-Q03 Ouvir mentira não torna fato verdadeiro e suspeita não vira conhecimento`
 
 ### [x] MN-Q04 · Unir reação, emoção, humor, estado persistente e traço duradouro
 

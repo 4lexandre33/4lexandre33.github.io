@@ -16,11 +16,13 @@ export function criarRegistroDeAlmas({ estadoSalvo = null } = {}) {
     criarCorpo(id, { idadeFisica, habilidadesFisicas = {}, itens = [], identidade = { nome: id, reputacao: {} }, relacoesDosOutros = {} }) { if (S.corpos[id]) throw new Error(`corpo já existe: ${id}`); S.corpos[id] = { id, idadeFisica, habilidadesFisicas: clone(habilidadesFisicas), itens: [...itens], identidade: clone(identidade), relacoesDosOutros: clone(relacoesDosOutros), alma: null }; },
     criarAlma(id, { origem, idadeVivida = 0, memorias = [], habilidadesMentais = {}, sentimentos = {} }, corpo = null) { if (S.almas[id]) throw new Error(`alma já existe: ${id}`); S.almas[id] = { id, origem: clone(origem), idadeVivida, memorias: [...memorias], habilidadesMentais: clone(habilidadesMentais), sentimentos: clone(sentimentos), corpo: null }; if (corpo) this.transferirAlma(id, corpo, { motivo: 'nascimento' }); },
     transferirAlma(alma, corpo, { motivo, cap = null, troca = false } = {}) {
+      if (!motivo) throw Object.assign(new Error('transferência de alma precisa ser explícita: informe o motivo'), { codigo: 'IMPLICITA' }); /* MN-P02 */
       const a = S.almas[alma]; const c = S.corpos[corpo]; if (!a) throw new Error(`alma inexistente: ${alma}`); if (!c) throw new Error(`corpo inexistente: ${corpo}`);
       if (c.alma && c.alma !== alma && !troca) throw Object.assign(new Error(`corpo ${corpo} já tem a alma ${c.alma}: use troca: true`), { codigo: 'OCUPADO' });
       const de = a.corpo; const deslocada = c.alma && c.alma !== alma ? c.alma : null;
       if (de) S.corpos[de].alma = deslocada; if (deslocada) S.almas[deslocada].corpo = de; c.alma = alma; a.corpo = corpo;
       if (de && motivo !== 'nascimento') a.memorias.push({ tipo: 'transmigracao', de, para: corpo, cap });
+      if (deslocada && de) S.almas[deslocada].memorias.push({ tipo: 'transmigracao', de: corpo, para: de, cap, deslocadaPor: alma }); /* MN-P02: na troca, a outra alma também lembra da passagem */
       S.historico.push({ alma, de, para: corpo, deslocada, motivo, cap }); return { alma, de, para: corpo, deslocada };
     },
     /** a pessoa vista de fora e por dentro: soma corpo + alma atual, sem copiar nada */

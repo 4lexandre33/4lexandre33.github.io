@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-25 · v5.56.0 · Programa MN, 82 de 149: quem sabia, e o que cada um fez com isso
+
+Agora dá para perguntar ao motor, sobre qualquer capítulo do passado: quem sabia que Orestes furou o barco, quem só tinha ouvido falar, quem acreditou na mentira dele, quem viu com os próprios olhos e quem nem fazia ideia. Uma mentira contada não vira verdade no mundo, e uma desconfiança não vira certeza. Se a personagem perde a chave no meio do plano, ela procura outro jeito — o motor não devolve a chave por conveniência. A mesma notícia é dita de jeitos diferentes para uma amiga, para uma autoridade ou para um inimigo, sem mudar o que aconteceu e sem entregar segredo para quem não deve saber. E "Ana matou Rui", "Ana tentou matar Rui", "Ana sonhou que matou Rui" e mais sete variações agora são coisas diferentes para o motor: só a primeira mata alguém de verdade.
+
 ## 2026-12-25 · v5.55.0 · Programa MN, 74 de 149: tudo pelo mesmo caminho
 
 O site, o modo em segundo plano, o modo com modelo de linguagem e a linha de comando agora montam as opções do mesmo jeito, e mostram quando ignoram ou ajustam alguma coisa. Isso corrigiu um defeito antigo: com o modelo de linguagem ligado, o site esquecia o universo carregado, os limites e a fidelidade ao cânone. Uma obra pronta pode ser "fechada" num volume e depois continuada além do fim planejado sem mexer em nada do que já foi escrito. Se o herói salva alguém que morreria na obra original, o funeral e a vingança daquela pessoa deixam de ser esperados. Poderes trazidos de outro mundo só funcionam se houver uma regra dizendo como, e quanto custam. E os arquivos de universo no formato novo agora geram história direto, com uma checagem em etapas antes de qualquer geração.
