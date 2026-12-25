@@ -88,6 +88,9 @@ export function preparar6(__ob) {
   // v4.72 · BUG-037: fora do piloto, os dados estruturados saem com os termos do universo (o texto dos capítulos já sai)
   __ob.VD = __ob.VOC.ativo ? (x) => adaptarDados(x, __ob.VOC.adaptar) : (x) => x;
   if (__ob.VOC.ativo) for (const k of Object.keys(__ob.saida)) if (k !== 'capitulos') __ob.saida[k] = __ob.VD(__ob.saida[k]);
+  /* MN-Q08: o texto das frases já sai no vocabulário do universo, mas os metadados delas (assunto da fala, fato) saíam com
+     os termos do piloto ("fatoFala": "Infinito" em Ilhas de Sal); adapta os campos que não são o texto */
+  if (__ob.VOC.ativo) for (const c of __ob.saida.capitulos || []) if (Array.isArray(c?.frases)) c.frases = c.frases.map((f) => { if (!f || typeof f !== 'object') return f; const g = { ...f }; for (const [k, v] of Object.entries(f)) if (k !== 'texto' && typeof v === 'string') g[k] = __ob.VD(v); return g; });
   __ob.comVoc = (f) => (__ob.VOC.ativo ? (...a) => __ob.VD(f(...a)) : f); // consultas da obra pronta também saem nos termos do universo
   Object.defineProperty(__ob.saida, 'nucleoAPI', { value: __ob.NUC, enumerable: false }); Object.defineProperty(__ob.saida, 'adaptarTermos', { value: __ob.VD, enumerable: false }); /* MN-N06: o inspetor lê o núcleo (termos do piloto) e devolve nos termos do universo */
   // v4.27 · P06-C-02: as sete perguntas de um acontecimento (por quê, quem, condições, objetivo, mudança, efeitos, consequências)

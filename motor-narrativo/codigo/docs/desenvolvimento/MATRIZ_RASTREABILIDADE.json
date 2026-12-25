@@ -6054,9 +6054,9 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida"
   ],
   "evidencias": [
    {
@@ -6082,6 +6082,21 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-q.test.js › MN-Q05 Cena tranquila altera expectativa ou relação, estagnação detectada sem forçar luta",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-q-q06.test.js › MN-Q06 Expansão tem função causal ou afetiva, falha de piso após revisão bloqueia publicação",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-q-q07.test.js › MN-Q07 Mutação de número, objeto, locutor, morte ou segredo exige resolução, paráfrase íntegra passa",
+    "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-q-q08.test.js › MN-Q08 Cenário sem magia nem combate não herda portal, técnica ou título residual do piloto",
     "data": "2026-12-25"
    }
   ]
@@ -6286,7 +6301,7 @@
   "estados": [
    "concluida",
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -6298,6 +6313,11 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-h.test.js › MN-H11 Hifens, numerais, cabeçalhos e diálogos têm regra escrita; dois contadores independentes dão o mesmo número em 50 capítulos",
     "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-q-q06.test.js › MN-Q06 Expansão tem função causal ou afetiva, falha de piso após revisão bloqueia publicação",
+    "data": "2026-12-25"
    }
   ]
  },
@@ -6336,7 +6356,7 @@
   "estados": [
    "concluida",
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -6348,6 +6368,11 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-j.test.js › MN-J01 Trocar nome, ordem, segredo, custo, posse, morte e negação dispara erro correspondente",
     "data": "2026-12-24"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-q-q07.test.js › MN-Q07 Mutação de número, objeto, locutor, morte ou segredo exige resolução, paráfrase íntegra passa",
+    "data": "2026-12-25"
    }
   ]
  }

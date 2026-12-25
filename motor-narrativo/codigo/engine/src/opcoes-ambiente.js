@@ -8,7 +8,7 @@
  * e o lote durável não confirma — a obra para no último lote bom.
  */
 import { validarLimites } from './limites.js';
-export const OPCOES_CONHECIDAS = Object.freeze(['universo', 'semDesenvolvimento', 'piso', 'pacote', 'capitulos', 'palavras', 'semente', 'protegidos', 'decisoes', 'arco', 'funcoes', 'narrador', 'genero', 'leve', 'limites', 'distanciaNarrativa', 'usarModelo', 'fidelidadeCanonica', 'aprendizado', 'figurantesNomeados', 'selecaoCandidatos', 'orcamentos', 'experimento', 'anotar', 'efemero']);
+export const OPCOES_CONHECIDAS = Object.freeze(['universo', 'semDesenvolvimento', 'piso', 'perfil', 'pacote', 'capitulos', 'palavras', 'semente', 'protegidos', 'decisoes', 'arco', 'funcoes', 'narrador', 'genero', 'leve', 'limites', 'distanciaNarrativa', 'usarModelo', 'fidelidadeCanonica', 'aprendizado', 'figurantesNomeados', 'selecaoCandidatos', 'orcamentos', 'experimento', 'anotar', 'efemero']);
 export const AMBIENTES = Object.freeze({
   site: { backends: ['indexeddb', 'memoria'], modelo: true, longo: true },
   worker: { backends: ['opfs', 'memoria'], modelo: false, longo: true },

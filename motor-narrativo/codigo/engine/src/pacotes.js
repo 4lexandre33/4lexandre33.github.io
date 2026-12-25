@@ -189,7 +189,9 @@ export function adaptarDados(dados, adaptar) {
     const pr = Object.getPrototypeOf(v); if (pr !== Object.prototype && pr !== null) return v;
     const r = {}; visto.set(v, r);
     for (const k of Object.keys(v)) { const d = Object.getOwnPropertyDescriptor(v, k); const x = 'value' in d ? d.value : v[k];
-      r[k] = k === 'termos' && Array.isArray(x) && !visto.has(x) ? termos(x) : ir(x); }
+      /* MN-Q08: chave que é nome do piloto ("Infinito", "proposta do Geto") também passa para o universo; se colidir, fica a original */
+      const k2 = typeof k !== 'string' ? k : /\s|^\p{Lu}/u.test(k) ? adaptar(k) : /^\p{Ll}{3,}$/u.test(k) ? termo(k) : k; /* chave minúscula: como os termos de busca */ const kk = k2 !== k && !(k2 in r) && !Object.prototype.hasOwnProperty.call(v, k2) ? k2 : k;
+      r[kk] = k === 'termos' && Array.isArray(x) && !visto.has(x) ? termos(x) : ir(x); }
     return r;
   };
   return ir(dados);

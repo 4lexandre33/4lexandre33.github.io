@@ -301,3 +301,5 @@
 298. **Equivalência por evento material** (MN-H10): frase removida que contava posse, lugar, estado, corpo, saber, relação ou objetivo invalida a cena; elipse só vale com motivo registrado.
 299. **Fato antes de estilo na pós-edição** (MN-I03/I04): a edição é comparada em dimensões de fato (quem, quanto, se, quando, qual lado, que ato); só a que preserva tudo entra direto. Alteração de fato exige aprovação e vira ramo, com dependentes recalculados.
 300. **Histórico só cresce** (MN-I05): restaurar uma versão cria outra versão; exportar um volume escolhe original ou atual e assina com impressão conferível em outro processo.
+301. **Expansão com função** (MN-Q06): para alcançar um piso, só entra material causal ou afetivo; descrição e exposição a mais são cortadas da cena acrescentada. Melhor bloquear com diagnóstico do que publicar enchimento.
+302. **Vocabulário do universo também nos metadados e nas chaves** (MN-Q08): a adaptação da saída cobre campos das frases (exceto o texto, já adaptado) e chaves com nome do piloto, inclusive minúsculas; colisão mantém a chave original.

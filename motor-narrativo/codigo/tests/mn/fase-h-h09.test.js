@@ -10,8 +10,8 @@ describe('MN-H09', () => {
     /* positivo: piloto e mundo livre com piso alcançável — todo capítulo liberado tem corpo ≥ piso, contado no texto final */
     const piloto = M.escreverObra({ universo: 'ilhas-de-sal', semente: 'mn-h09', capitulos: 2, palavras: 1200, piso: 900 });
     for (const c of piloto.capitulos) { expect(c.palavrasCorpo).toBe(M.palavrasDoCorpo(c.texto)); expect(c.palavrasCorpo).toBeGreaterThanOrEqual(900); }
-    const livre = M.escreverObra({ pacote: F.pacoteMaresDeVidro(M), semente: 'h09', capitulos: 3, palavras: 500, piso: 500 });
-    for (const c of livre.capitulos) expect(M.palavrasDoCorpo(c.texto)).toBeGreaterThanOrEqual(500);
+    const livre = M.escreverObra({ pacote: F.pacoteMaresDeVidro(M), semente: 'h09', capitulos: 3, palavras: 500, piso: 400 }); /* desde a v5.71 (Q06) a expansão só entra com função causal ou afetiva */
+    for (const c of livre.capitulos) expect(M.palavrasDoCorpo(c.texto)).toBeGreaterThanOrEqual(400);
     /* sem piso nada muda (mesmo texto) */
     expect(M.escreverObra({ pacote: F.pacoteMaresDeVidro(M), semente: 'h09', capitulos: 2, palavras: 500 }).capitulos.map((c) => c.texto)).toEqual(M.escreverObra({ pacote: F.pacoteMaresDeVidro(M), semente: 'h09', capitulos: 2, palavras: 500 }).capitulos.map((c) => c.texto));
     /* negativo: piso que o piloto não alcança — o capítulo curto não sai do gerador, vem o diagnóstico */

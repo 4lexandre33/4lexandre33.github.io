@@ -4,13 +4,13 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 126 / 149 concluídas (141 do prompt, 8 acrescentadas) |
-| Requisitos | 18 / 28 satisfeitos |
+| Tarefas | 129 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Requisitos | 21 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-Q06, MN-Q07, MN-L07, MN-G09 |
-| Caminho crítico (10) | MN-Q06 → MN-Q08 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
+| Prontas agora | MN-L07, MN-G09 |
+| Caminho crítico (9) | MN-G09 → MN-J03 → MN-J04 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
 
@@ -69,7 +69,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 | REQ-MN-N | Explicação causal e história individual (P0) | N01, N02, N03, N04, N05, N06, N07, N08 | sim |
 | REQ-MN-O | Agentes, simulação seletiva e futuros (P1) | O01, O02, O03, O04, O05, O06, O07, O08, O09, O10 | sim |
 | REQ-MN-P | Autoria, universos e política editorial (P1) | P01, P02, P03, P04, P05, P06, P07, P08 | sim |
-| REQ-MN-Q | Prosa, linguagem e interesse mensurável (P1) | Q01, Q02, Q03, Q04, Q05, Q06, Q07, Q08 | não |
+| REQ-MN-Q | Prosa, linguagem e interesse mensurável (P1) | Q01, Q02, Q03, Q04, Q05, Q06, Q07, Q08 | sim |
 | REQ-MN-R | Escala extrema e entrega verificável (P1) | R01, R02, R03, R04, R05, R06 | não |
 | REQ-MN-S | Experimentos de baixo custo e encerramento (P2) | S01, S02, S03 | não |
 | REQ-MN-CR-01 | Nenhuma perda silenciosa | B01, B02, B04, M03 | sim |
@@ -77,9 +77,9 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 | REQ-MN-CR-03 | Restauração em processo limpo | B08, L05 | sim |
 | REQ-MN-CR-04 | Estado e texto esperados pela versão | A01, D08 | sim |
 | REQ-MN-CR-05 | Isolamento de obras e ramos | M02, E04 | sim |
-| REQ-MN-CR-06 | Nenhum capítulo publicado abaixo do piso | H09, H11, Q06 | não |
+| REQ-MN-CR-06 | Nenhum capítulo publicado abaixo do piso | H09, H11, Q06 | sim |
 | REQ-MN-CR-07 | Nenhuma violação conhecida de invariantes | J01, D07 | sim |
-| REQ-MN-CR-08 | Nenhuma falsa confirmação nos gabaritos | C06, J01, Q07 | não |
+| REQ-MN-CR-08 | Nenhuma falsa confirmação nos gabaritos | C06, J01, Q07 | sim |
 
 ## A · Linha de base e integração (P0)
 
@@ -799,7 +799,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Aceite:** Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit
 - **Teste previsto:** `tests/mn/fase-h.test.js › MN-H09 Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit`
 - **Base no legado:** P01-BUG-017
-- **Situação na v5.47:** Feito na v5.69: opção piso (palavras do corpo, sem o título) — gerarObra conta cada capítulo no texto final, depois da revisão (palavrasDoCorpo); abaixo do piso, o capítulo não sai do gerador e vem erro PISO com diagnóstico (capítulo, palavras, quanto falta, planejador, causa), então o lote durável não faz commit (manifesto, capítulos e diário intactos). No planejador genérico, com piso, o capítulo ganha cenas pelo rendimento medido (até 160), mas só enquanto as cenas trazem material novo: se as duas últimas repetem mais de 60% das frases, o motor para de encher, fecha o capítulo e explica que falta enredo no pacote. Resultado honesto nos mundos de teste: piso 500 alcançado; 800 ou mais falha com diagnóstico (Mares de Vidro e Cidade dos Relógios têm pouco material). Sem piso, nada muda (pilotos com hashes iguais).
+- **Situação na v5.47:** Feito na v5.69: opção piso (palavras do corpo, sem o título) — gerarObra conta cada capítulo no texto final, depois da revisão (palavrasDoCorpo); abaixo do piso, o capítulo não sai do gerador e vem erro PISO com diagnóstico (capítulo, palavras, quanto falta, planejador, causa), então o lote durável não faz commit (manifesto, capítulos e diário intactos). No planejador genérico, com piso, o capítulo ganha cenas pelo rendimento medido (até 160), mas só enquanto as cenas trazem material novo: se as duas últimas repetem mais de 60% das frases, o motor para de encher, fecha o capítulo e explica que falta enredo no pacote. Resultado honesto nos mundos de teste: na v5.69 o piso 500 era alcançado com ajuda de descrição; desde a v5.71 (Q06) a expansão só entra com função causal ou afetiva, e o que se alcança fica entre 400 e 450 conforme a semente (Mares de Vidro e Cidade dos Relógios têm pouco material); acima disso, diagnóstico. Sem piso, nada muda (pilotos com hashes iguais).
 - **Evidências:** `tests/mn/fase-h-h09.test.js › MN-H09 Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit`
 
 ### [x] MN-H10 · Verificar equivalência entre eventos previstos, realizados e narrados
@@ -1444,7 +1444,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## Q · Prosa, linguagem e interesse mensurável (P1)
 
-Áreas: prosa.js, dialogo.js, anotacao.js, semantica.js, dimensoes.js, linguística e narratologia. 5 de 8 concluídas.
+Áreas: prosa.js, dialogo.js, anotacao.js, semantica.js, dimensoes.js, linguística e narratologia. 8 de 8 concluídas.
 
 ### [x] MN-Q01 · Montar suíte de pares mínimos em português escrito
 
@@ -1496,30 +1496,35 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.62: interesse-janelas.js (medirInteresse, PESOS_INTERESSE) — ritmo, revelação, custo, relação e expectativa por cena e por janela de capítulos, a partir dos eventos confirmados; cena tranquila com função (muda expectativa, relação ou informação) separada da tranquila vazia; janela estagnada quando nada mudou, com recomendações sem combate na ordem dos pesos do gênero e decisão registrada; no gerador real (Ilhas de Sal, 9 capítulos) nenhuma janela estagnada, custo abaixo de 2 ms. Ainda não liga à geração (medida e diagnóstico).
 - **Evidências:** `tests/mn/fase-q.test.js › MN-Q05 Cena tranquila altera expectativa ou relação, estagnação detectada sem forçar luta`
 
-### [ ] MN-Q06 · Construir perfis de 5 mil e 10 mil com orçamento adaptativo
+### [x] MN-Q06 · Construir perfis de 5 mil e 10 mil com orçamento adaptativo
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 21
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 21
 - **Depende de:** H09, Q05
 - **Aceite:** Expansão tem função causal ou afetiva, falha de piso após revisão bloqueia publicação
 - **Teste previsto:** `tests/mn/fase-q.test.js › MN-Q06 Expansão tem função causal ou afetiva, falha de piso após revisão bloqueia publicação`
 - **Base no legado:** P06-F
 - **Situação na v5.47:** Por leitura: enredo-generico.js:56 limita o capítulo a 40 cenas, o que satura acima de ~1.800 palavras. Na auditoria, 10 mil palavras deram ~7.700 nos pilotos.
+- **Evidências:** `tests/mn/fase-q-q06.test.js › MN-Q06 Expansão tem função causal ou afetiva, falha de piso após revisão bloqueia publicação`
 
-### [ ] MN-Q07 · Verificar alinhamento semântico pós-edição e ambiguidades
+### [x] MN-Q07 · Verificar alinhamento semântico pós-edição e ambiguidades
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 22
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 22
 - **Depende de:** Q02, Q03, H10, I03
 - **Aceite:** Mutação de número, objeto, locutor, morte ou segredo exige resolução, paráfrase íntegra passa
 - **Teste previsto:** `tests/mn/fase-q.test.js › MN-Q07 Mutação de número, objeto, locutor, morte ou segredo exige resolução, paráfrase íntegra passa`
 - **Base no legado:** P11-A
+- **Situação na v5.47:** Feito na v5.71: alinhamento-semantico.js (verificarAlinhamento) — sobre compararFatosTexto, acusa como pendência que exige resolução: número, objeto, locutor de fala, morte (nova ou sumida), segredo revelado e ambiguidade (pronome com dois candidatos onde havia nome); paráfrase íntegra passa; no capítulo gerado, identidade e pontuação passam e trocar o locutor acusa.
+- **Evidências:** `tests/mn/fase-q-q07.test.js › MN-Q07 Mutação de número, objeto, locutor, morte ou segredo exige resolução, paráfrase íntegra passa`
 
-### [ ] MN-Q08 · Distribuir testes entre histórias inéditas, piloto, dois protagonistas e gêneros
+### [x] MN-Q08 · Distribuir testes entre histórias inéditas, piloto, dois protagonistas e gêneros
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 23
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 23
 - **Depende de:** Q06, Q07
 - **Aceite:** Cenário sem magia nem combate não herda portal, técnica ou título residual do piloto
 - **Teste previsto:** `tests/mn/fase-q.test.js › MN-Q08 Cenário sem magia nem combate não herda portal, técnica ou título residual do piloto`
 - **Base no legado:** P13-A, P01-BUG-037
+- **Situação na v5.47:** Feito na v5.71: tools/mn/matriz-cenarios.mjs (rodarMatriz) — cinco cenários (inédita sem magia nem combate em dois gêneros, inédita com dois protagonistas, piloto em fantasia, piloto adaptado em realista); o resíduo do piloto (personagens, títulos, técnicas, portal) sai de uma obra do próprio piloto; nenhum resíduo, magia ou combate no cenário inédito, os dois protagonistas são foco. Achados e corrigidos: metadados das frases e chaves da saída de Ilhas de Sal saíam com termos do piloto ("fatoFala": "Infinito", controle.Infinito, mundo.toji); agora passam pelo vocabulário do universo. Resta um identificador interno (texto de calibração com a semente "gojo").
+- **Evidências:** `tests/mn/fase-q-q08.test.js › MN-Q08 Cenário sem magia nem combate não herda portal, técnica ou título residual do piloto`
 
 ## R · Escala extrema e entrega verificável (P1)
 

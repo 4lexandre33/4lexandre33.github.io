@@ -131,9 +131,13 @@ export function* gerarObraGenerica(opcoes, U) {
         if (palavras < orc * 0.85 && devs.length && outro) { const contra = adv.includes(outro); passo('mudar_relacao', { agente: N.pers(outro.id), paciente: N.pers(foco.id), delta: contra ? -1 : 1 }, (contra ? DEV.reagirContra : DEV.reagirFavor)(foco.nome, outro.nome)); }
         if (palavras < orc * 0.85 && devs.length) passo('consequencia', { agente: N.pers(foco.id), papel: 'consequencia', resultado: 'sim' }, DEV.consequencia(foco.nome), devs.length > 1 ? [devs[0].ev] : []); }
       cenas.push({ funcao: contrato.funcao, lugar: lugar.nome, foco: foco.nome, beats: r.beats.length, encerrada: r.encerrada }); plano.push(contrato.funcao);
-      for (const b of r.beats) frases.push({ texto: b.texto, tipo: b.modo === 'evento' ? 'acao' : b.movimento, quem: foco.id, idxCena: k, ev: b.evento ? [b.evento] : null, evOrigem: b.evento ? 'plano' : null, movimento: b.movimento ?? null, funcao: contrato.funcao });
+      /* MN-Q06: cena acrescentada só para alcançar o piso (além do que o capítulo teria sem piso) entra só com o que tem
+         função causal (evento) ou afetiva (lembrança, interioridade); descrição, percepção e exposição ficam de fora */
+      const expansao = !!opcoes.piso && k >= nCenasBase; const AFETIVOS = new Set(['lembrar', 'interiorizar']);
+      for (const b of r.beats) { const fx = b.modo === 'evento' ? 'causal' : AFETIVOS.has(b.movimento) ? 'afetiva' : null; if (expansao && !fx) continue;
+        frases.push({ texto: b.texto, tipo: b.modo === 'evento' ? 'acao' : b.movimento, quem: foco.id, idxCena: k, ev: b.evento ? [b.evento] : null, evOrigem: b.evento ? 'plano' : null, movimento: b.movimento ?? null, funcao: contrato.funcao, ...(expansao ? { expansao: true, funcaoExpansao: fx } : {}) }); }
       if (opcoes.piso) for (const f of frases.filter((x) => x.idxCena === k && x.repetida === undefined)) { f.repetida = vistas.has(f.texto); vistas.add(f.texto); }
-      for (const d of devs) frases.push({ texto: d.texto, tipo: 'acao', quem: foco.id, idxCena: k, ev: [d.ev], evOrigem: 'desenvolvimento', movimento: d.movimento, funcao: contrato.funcao, desenvolvimento: true });
+      for (const d of devs) frases.push({ texto: d.texto, tipo: 'acao', quem: foco.id, idxCena: k, ev: [d.ev], evOrigem: 'desenvolvimento', movimento: d.movimento, funcao: contrato.funcao, desenvolvimento: true, funcaoExpansao: d.movimento === 'reagir' ? 'afetiva' : 'causal', ...(expansao ? { expansao: true } : {}) });
     }
     const corpo = []; let cenaAnt = -1, par = [];
     for (const f of frases) { if (f.idxCena !== cenaAnt && par.length) { corpo.push(par.join(' ')); par = []; } cenaAnt = f.idxCena; par.push(f.texto); }

@@ -4,6 +4,12 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-25 · v5.71.0 · Programa MN, 129 de 149: capítulos longos sem encher
+
+Agora há dois perfis de capítulo longo: 5 mil e 10 mil palavras. O motor tenta chegar lá acrescentando só o que tem função — uma decisão, uma reação, uma consequência, uma lembrança — e nunca mais descrição. Se, depois da revisão, o capítulo ficar abaixo do mínimo, ele não é publicado. No piloto, os capítulos de 5 mil saem; os de 10 mil ficam em cerca de 7.900 e são barrados, com a explicação. Nos mundos pequenos de teste, nem 5 mil: falta enredo, e o motor diz isso.
+
+Também entrou uma conferência de sentido para revisões (trocar quem fala, um objeto, um número, matar alguém, revelar um segredo ou criar um "ele" que pode ser duas pessoas pede decisão humana; reescrever com as mesmas informações passa) e uma bateria de cenários: uma história sem magia nem luta não herda portal, técnica, nomes ou títulos do piloto. Ela achou um vazamento real em Ilhas de Sal — dados internos com nomes do Jujutsu — que foi corrigido.
+
 ## 2026-12-25 · v5.70.0 · Programa MN, 126 de 149: editar sem trocar os fatos
 
 Quando alguém revisa um trecho, o motor agora compara a versão nova com a anterior procurando mudanças de fato, não de estilo: outro personagem, outro número, um "não" que sumiu, outro dia, a mão direita no lugar da esquerda, uma recusa que virou promessa. Se só o jeito de dizer mudou, a edição entra e a versão anterior fica guardada. Se um fato mudou, ela não entra sozinha: o motor mostra o que mudou e o que depende disso na história, e só aplica com aprovação — numa versão paralela da história, sem mexer na original. Dá para ver todas as versões de uma cena, voltar a uma antiga e exportar um volume inteiro na versão original ou na revisada; a exportação confere igual quando feita por outro programa.

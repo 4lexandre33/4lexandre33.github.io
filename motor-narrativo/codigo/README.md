@@ -690,6 +690,14 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.71.0 · Programa MN: perfis longos, alinhamento semântico, matriz de cenários
+
+- Programa MN em 129 de 149 tarefas e 21 de 28 requisitos.
+- Perfis de 5 mil e 10 mil palavras com piso que bloqueia publicação e expansão só com função causal ou afetiva.
+- Alinhamento semântico pós-edição (número, objeto, locutor, morte, segredo, ambiguidade).
+- Matriz de cenários; Ilhas de Sal sem termos do piloto nos metadados e chaves da saída.
+- Texto gerado igual ao da v5.70 (sem piso).
+
 ## v5.70.0 · Programa MN: pós-edição com fatos protegidos
 
 - Programa MN em 126 de 149 tarefas e 18 de 28 requisitos.

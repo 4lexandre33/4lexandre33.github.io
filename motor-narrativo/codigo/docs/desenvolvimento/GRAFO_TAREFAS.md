@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.70.0
+- **Versão do motor:** 5.71.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-25T16:59:06.360Z
+- **Grafo gerado em:** 2026-12-25T17:42:30.233Z
 - **Tarefas:** 566 (270 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 543 de 566
-- **Requisitos:** 234, satisfeitos 224 (95,7%)
-- **Por estado:** concluida 543 · pendente 23
+- **Concluídas:** 546 de 566
+- **Requisitos:** 234, satisfeitos 227 (97%)
+- **Por estado:** concluida 546 · pendente 20
 
 ## Como usar (Claude Code)
 
@@ -42,7 +42,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [MN-N](#fase-mn-n) | PROGRAMA MN · EXPLICAÇÃO CAUSAL E HISTÓRIA INDIVIDUAL (P0) | 8 | 8 |
 | [x] | [MN-O](#fase-mn-o) | PROGRAMA MN · AGENTES, SIMULAÇÃO SELETIVA E FUTUROS (P1) | 10 | 10 |
 | [x] | [MN-P](#fase-mn-p) | PROGRAMA MN · AUTORIA, UNIVERSOS E POLÍTICA EDITORIAL (P1) | 8 | 8 |
-| [ ] | [MN-Q](#fase-mn-q) | PROGRAMA MN · PROSA, LINGUAGEM E INTERESSE MENSURÁVEL (P1) | 8 | 5 |
+| [x] | [MN-Q](#fase-mn-q) | PROGRAMA MN · PROSA, LINGUAGEM E INTERESSE MENSURÁVEL (P1) | 8 | 8 |
 | [ ] | [MN-R](#fase-mn-r) | PROGRAMA MN · ESCALA EXTREMA E ENTREGA VERIFICÁVEL (P1) | 6 | 1 |
 | [ ] | [MN-S](#fase-mn-s) | PROGRAMA MN · EXPERIMENTOS DE BAIXO CUSTO E ENCERRAMENTO (P2) | 3 | 1 |
 | [x] | [P00](#fase-p00) | AUDITORIA INTEGRAL DA VERSÃO 4.0 | 4 | 4 |
@@ -2922,7 +2922,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:**
   - [x] teste: `tests/mn/fase-h-h09.test.js › MN-H09 Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit` (2026-12-25)
 - **Notas (correções, alterações, reaberturas, auditoria):**
-  - Feito na v5.69: opção piso (palavras do corpo, sem o título) — gerarObra conta cada capítulo no texto final, depois da revisão (palavrasDoCorpo); abaixo do piso, o capítulo não sai do gerador e vem erro PISO com diagnóstico (capítulo, palavras, quanto falta, planejador, causa), então o lote durável não faz commit (manifesto, capítulos e diário intactos). No planejador genérico, com piso, o capítulo ganha cenas pelo rendimento medido (até 160), mas só enquanto as cenas trazem material novo: se as duas últimas repetem mais de 60% das frases, o motor para de encher, fecha o capítulo e explica que falta enredo no pacote. Resultado honesto nos mundos de teste: piso 500 alcançado; 800 ou mais falha com diagnóstico (Mares de Vidro e Cidade dos Relógios têm pouco material). Sem piso, nada muda (pilotos com hashes iguais).
+  - Feito na v5.69: opção piso (palavras do corpo, sem o título) — gerarObra conta cada capítulo no texto final, depois da revisão (palavrasDoCorpo); abaixo do piso, o capítulo não sai do gerador e vem erro PISO com diagnóstico (capítulo, palavras, quanto falta, planejador, causa), então o lote durável não faz commit (manifesto, capítulos e diário intactos). No planejador genérico, com piso, o capítulo ganha cenas pelo rendimento medido (até 160), mas só enquanto as cenas trazem material novo: se as duas últimas repetem mais de 60% das frases, o motor para de encher, fecha o capítulo e explica que falta enredo no pacote. Resultado honesto nos mundos de teste: na v5.69 o piso 500 era alcançado com ajuda de descrição; desde a v5.71 (Q06) a expansão só entra com função causal ou afetiva, e o que se alcança fica entre 400 e 450 conforme a semente (Mares de Vidro e Cidade dos Relógios têm pouco material); acima disso, diagnóstico. Sem piso, nada muda (pilotos com hashes iguais).
 - **programa:** MN
 - **refPrompt:** H09
 - **origem:** prompt
@@ -3279,7 +3279,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Provas de entrega: Validar 30 capítulos integrais com três sementes por cenário. Aceite mínimo: Relatar por semente falhas, repetições, custos e capítulos bloqueados.
-- **Dependências:** `MN-J02` (concluída), `MN-H10` (concluída), `MN-G08` (concluída), `MN-I04` (concluída), `MN-F07` (concluída), `MN-Q08` (pendente), `MN-O10` (concluída), `MN-P07` (concluída), `MN-N07` (concluída), `MN-P08` (concluída), `MN-G09` (pendente)
+- **Dependências:** `MN-J02` (concluída), `MN-H10` (concluída), `MN-G08` (concluída), `MN-I04` (concluída), `MN-F07` (concluída), `MN-Q08` (concluída), `MN-O10` (concluída), `MN-P07` (concluída), `MN-N07` (concluída), `MN-P08` (concluída), `MN-G09` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-J`
 - **Arquivos afetados:** `tests`, `tools`, `docs/desenvolvimento`
@@ -5226,7 +5226,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase MN-Q
 
-**PROGRAMA MN · PROSA, LINGUAGEM E INTERESSE MENSURÁVEL (P1)** — 5 de 8 tarefas concluídas.
+**PROGRAMA MN · PROSA, LINGUAGEM E INTERESSE MENSURÁVEL (P1)** — 8 de 8 tarefas concluídas.
 
 ### [x] MN-Q01 · Montar suíte de pares mínimos em português escrito
 
@@ -5410,9 +5410,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 20
 - **legado:** ["P07-C"]
 
-### [ ] MN-Q06 · Construir perfis de 5 mil e 10 mil com orçamento adaptativo
+### [x] MN-Q06 · Construir perfis de 5 mil e 10 mil com orçamento adaptativo
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-Q06`
 - **Tipo:** macrotarefa
 - **Fase:** MN-Q — PROGRAMA MN · PROSA, LINGUAGEM E INTERESSE MENSURÁVEL (P1)
@@ -5428,15 +5428,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/prosa.js`, `engine/src/dialogo.js`, `engine/src/anotacao.js`, `engine/src/semantica.js`, `engine/src/dimensoes.js`, `linguística e narratologia`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] Expansão tem função causal ou afetiva, falha de piso após revisão bloqueia publicação
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Expansão tem função causal ou afetiva, falha de piso após revisão bloqueia publicação
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
   - [ ] `tests/mn/fase-q.test.js › MN-Q06 Expansão tem função causal ou afetiva, falha de piso após revisão bloqueia publicação`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-q-q06.test.js › MN-Q06 Expansão tem função causal ou afetiva, falha de piso após revisão bloqueia publicação` (2026-12-25)
 - **Notas (correções, alterações, reaberturas, auditoria):**
   - Por leitura: enredo-generico.js:56 limita o capítulo a 40 cenas, o que satura acima de ~1.800 palavras. Na auditoria, 10 mil palavras deram ~7.700 nos pilotos.
 - **programa:** MN
@@ -5445,9 +5446,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 21
 - **legado:** ["P06-F"]
 
-### [ ] MN-Q07 · Verificar alinhamento semântico pós-edição e ambiguidades
+### [x] MN-Q07 · Verificar alinhamento semântico pós-edição e ambiguidades
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-Q07`
 - **Tipo:** macrotarefa
 - **Fase:** MN-Q — PROGRAMA MN · PROSA, LINGUAGEM E INTERESSE MENSURÁVEL (P1)
@@ -5464,25 +5465,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Invariantes:** 
   - Texto não contradiz os acontecimentos
 - **Critérios de aceitação:**
-  - [ ] Mutação de número, objeto, locutor, morte ou segredo exige resolução, paráfrase íntegra passa
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Mutação de número, objeto, locutor, morte ou segredo exige resolução, paráfrase íntegra passa
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
   - [ ] `tests/mn/fase-q.test.js › MN-Q07 Mutação de número, objeto, locutor, morte ou segredo exige resolução, paráfrase íntegra passa`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-q-q07.test.js › MN-Q07 Mutação de número, objeto, locutor, morte ou segredo exige resolução, paráfrase íntegra passa` (2026-12-25)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.71: alinhamento-semantico.js (verificarAlinhamento) — sobre compararFatosTexto, acusa como pendência que exige resolução: número, objeto, locutor de fala, morte (nova ou sumida), segredo revelado e ambiguidade (pronome com dois candidatos onde havia nome); paráfrase íntegra passa; no capítulo gerado, identidade e pontuação passam e trocar o locutor acusa.
 - **programa:** MN
 - **refPrompt:** Q07
 - **origem:** prompt
 - **onda:** 22
 - **legado:** ["P11-A"]
 
-### [ ] MN-Q08 · Distribuir testes entre histórias inéditas, piloto, dois protagonistas e gêneros
+### [x] MN-Q08 · Distribuir testes entre histórias inéditas, piloto, dois protagonistas e gêneros
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-Q08`
 - **Tipo:** macrotarefa
 - **Fase:** MN-Q — PROGRAMA MN · PROSA, LINGUAGEM E INTERESSE MENSURÁVEL (P1)
@@ -5492,22 +5495,24 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Prosa, linguagem e interesse mensurável: Distribuir testes entre histórias inéditas, piloto, dois protagonistas e gêneros. Aceite mínimo: Cenário sem magia nem combate não herda portal, técnica ou título residual do piloto.
-- **Dependências:** `MN-Q06` (pendente), `MN-Q07` (pendente)
+- **Dependências:** `MN-Q06` (concluída), `MN-Q07` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-Q`
 - **Arquivos afetados:** `engine/src/prosa.js`, `engine/src/dialogo.js`, `engine/src/anotacao.js`, `engine/src/semantica.js`, `engine/src/dimensoes.js`, `linguística e narratologia`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] Cenário sem magia nem combate não herda portal, técnica ou título residual do piloto
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Cenário sem magia nem combate não herda portal, técnica ou título residual do piloto
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
   - [ ] `tests/mn/fase-q.test.js › MN-Q08 Cenário sem magia nem combate não herda portal, técnica ou título residual do piloto`
 - **Riscos:**
   - muda o texto gerado: exige A/B com o mesmo avaliador (melhorar sem piorar)
 - **Migração:** —
 - **Rollback:** atrás de opção experimental até o A/B aprovar; reverter o commit se a suíte ou o A/B regredirem
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-q-q08.test.js › MN-Q08 Cenário sem magia nem combate não herda portal, técnica ou título residual do piloto` (2026-12-25)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.71: tools/mn/matriz-cenarios.mjs (rodarMatriz) — cinco cenários (inédita sem magia nem combate em dois gêneros, inédita com dois protagonistas, piloto em fantasia, piloto adaptado em realista); o resíduo do piloto (personagens, títulos, técnicas, portal) sai de uma obra do próprio piloto; nenhum resíduo, magia ou combate no cenário inédito, os dois protagonistas são foco. Achados e corrigidos: metadados das frases e chaves da saída de Ilhas de Sal saíam com termos do piloto ("fatoFala": "Infinito", controle.Infinito, mundo.toji); agora passam pelo vocabulário do universo. Resta um identificador interno (texto de calibração com a semente "gojo").
 - **programa:** MN
 - **refPrompt:** Q08
 - **origem:** prompt
@@ -20836,8 +20841,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `MN-O01` ✓, `MN-O02` ✓, `MN-O03` ✓, `MN-O04` ✓, `MN-O05` ✓, `MN-O06` ✓, `MN-O07` ✓, `MN-O08` ✓, `MN-O09` ✓, `MN-O10` ✓
 - [x] **REQ-MN-P** (Prompt-Claude-Motor.md · P) Autoria, universos e política editorial (P1) — obrigatório
   - tarefas: `MN-P01` ✓, `MN-P02` ✓, `MN-P03` ✓, `MN-P04` ✓, `MN-P05` ✓, `MN-P06` ✓, `MN-P07` ✓, `MN-P08` ✓
-- [ ] **REQ-MN-Q** (Prompt-Claude-Motor.md · Q) Prosa, linguagem e interesse mensurável (P1) — obrigatório
-  - tarefas: `MN-Q01` ✓, `MN-Q02` ✓, `MN-Q03` ✓, `MN-Q04` ✓, `MN-Q05` ✓, `MN-Q06` (pendente), `MN-Q07` (pendente), `MN-Q08` (pendente)
+- [x] **REQ-MN-Q** (Prompt-Claude-Motor.md · Q) Prosa, linguagem e interesse mensurável (P1) — obrigatório
+  - tarefas: `MN-Q01` ✓, `MN-Q02` ✓, `MN-Q03` ✓, `MN-Q04` ✓, `MN-Q05` ✓, `MN-Q06` ✓, `MN-Q07` ✓, `MN-Q08` ✓
 - [ ] **REQ-MN-R** (Prompt-Claude-Motor.md · R) Escala extrema e entrega verificável (P1) — obrigatório
   - tarefas: `MN-R01` ✓, `MN-R02` (pendente), `MN-R03` (pendente), `MN-R04` (pendente), `MN-R05` (pendente), `MN-R06` (pendente)
 - [ ] **REQ-MN-S** (Prompt-Claude-Motor.md · S) Experimentos de baixo custo e encerramento (P2)
@@ -20852,12 +20857,12 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `MN-A01` ✓, `MN-D08` ✓
 - [x] **REQ-MN-CR-05** (Prompt-Claude-Motor.md · seção 11 (critérios rígidos)) Isolamento de obras e ramos — obrigatório
   - tarefas: `MN-M02` ✓, `MN-E04` ✓
-- [ ] **REQ-MN-CR-06** (Prompt-Claude-Motor.md · seção 11 (critérios rígidos)) Nenhum capítulo publicado abaixo do piso — obrigatório
-  - tarefas: `MN-H09` ✓, `MN-H11` ✓, `MN-Q06` (pendente)
+- [x] **REQ-MN-CR-06** (Prompt-Claude-Motor.md · seção 11 (critérios rígidos)) Nenhum capítulo publicado abaixo do piso — obrigatório
+  - tarefas: `MN-H09` ✓, `MN-H11` ✓, `MN-Q06` ✓
 - [x] **REQ-MN-CR-07** (Prompt-Claude-Motor.md · seção 11 (critérios rígidos)) Nenhuma violação conhecida de invariantes — obrigatório
   - tarefas: `MN-J01` ✓, `MN-D07` ✓
-- [ ] **REQ-MN-CR-08** (Prompt-Claude-Motor.md · seção 11 (critérios rígidos)) Nenhuma falsa confirmação nos gabaritos — obrigatório
-  - tarefas: `MN-C06` ✓, `MN-J01` ✓, `MN-Q07` (pendente)
+- [x] **REQ-MN-CR-08** (Prompt-Claude-Motor.md · seção 11 (critérios rígidos)) Nenhuma falsa confirmação nos gabaritos — obrigatório
+  - tarefas: `MN-C06` ✓, `MN-J01` ✓, `MN-Q07` ✓
 
 # Invariantes do sistema
 
@@ -22658,7 +22663,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `MN-H08` Separar orçamento de palavras por função e desenvolvimento da cena
   - Preenchimento antigo existe só como opção experimental; não reativar como solução.
 - [x] `MN-H09` Contar corpo final após revisão e bloquear entrega curta
-  - Feito na v5.69: opção piso (palavras do corpo, sem o título) — gerarObra conta cada capítulo no texto final, depois da revisão (palavrasDoCorpo); abaixo do piso, o capítulo não sai do gerador e vem erro PISO com diagnóstico (capítulo, palavras, quanto falta, planejador, causa), então o lote durável não faz commit (manifesto, capítulos e diário intactos). No planejador genérico, com piso, o capítulo ganha cenas pelo rendimento medido (até 160), mas só enquanto as cenas trazem material novo: se as duas últimas repetem mais de 60% das frases, o motor para de encher, fecha o capítulo e explica que falta enredo no pacote. Resultado honesto nos mundos de teste: piso 500 alcançado; 800 ou mais falha com diagnóstico (Mares de Vidro e Cidade dos Relógios têm pouco material). Sem piso, nada muda (pilotos com hashes iguais).
+  - Feito na v5.69: opção piso (palavras do corpo, sem o título) — gerarObra conta cada capítulo no texto final, depois da revisão (palavrasDoCorpo); abaixo do piso, o capítulo não sai do gerador e vem erro PISO com diagnóstico (capítulo, palavras, quanto falta, planejador, causa), então o lote durável não faz commit (manifesto, capítulos e diário intactos). No planejador genérico, com piso, o capítulo ganha cenas pelo rendimento medido (até 160), mas só enquanto as cenas trazem material novo: se as duas últimas repetem mais de 60% das frases, o motor para de encher, fecha o capítulo e explica que falta enredo no pacote. Resultado honesto nos mundos de teste: na v5.69 o piso 500 era alcançado com ajuda de descrição; desde a v5.71 (Q06) a expansão só entra com função causal ou afetiva, e o que se alcança fica entre 400 e 450 conforme a semente (Mares de Vidro e Cidade dos Relógios têm pouco material); acima disso, diagnóstico. Sem piso, nada muda (pilotos com hashes iguais).
 - [x] `MN-H10` Verificar equivalência entre eventos previstos, realizados e narrados
   - Feito na v5.69: equivalencia-texto.js (verificarEquivalencia) — por cena, todo evento apontado por frase existe confirmado no núcleo; todo evento material que uma frase contava continua contado por frase presente no texto final, ou está numa elipse autorizada e rastreada ({ evento, motivo }); frase presente com evento inexistente invalida. Nos pilotos e no mundo livre todos os capítulos são equivalentes; tirar a frase de quem pegou o objeto invalida a cena, e a elipse com motivo a torna válida e fica no relatório.
 - [x] `MN-I01` Exportar pacote editorial mínimo por cena e perspectiva
@@ -22765,8 +22770,12 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Feito na v5.52: vida-emocional.js — gatilho específico reativa a emoção, enfraquecendo com o tempo ficcional; mascaramento em público pelo autocontrole; emoção acima do limiar vira trauma na ficha com motivo.
 - [x] `MN-Q05` Medir ritmo, revelação, custo e interesse por janelas e gênero
   - Feito na v5.62: interesse-janelas.js (medirInteresse, PESOS_INTERESSE) — ritmo, revelação, custo, relação e expectativa por cena e por janela de capítulos, a partir dos eventos confirmados; cena tranquila com função (muda expectativa, relação ou informação) separada da tranquila vazia; janela estagnada quando nada mudou, com recomendações sem combate na ordem dos pesos do gênero e decisão registrada; no gerador real (Ilhas de Sal, 9 capítulos) nenhuma janela estagnada, custo abaixo de 2 ms. Ainda não liga à geração (medida e diagnóstico).
-- [ ] `MN-Q06` Construir perfis de 5 mil e 10 mil com orçamento adaptativo
+- [x] `MN-Q06` Construir perfis de 5 mil e 10 mil com orçamento adaptativo
   - Por leitura: enredo-generico.js:56 limita o capítulo a 40 cenas, o que satura acima de ~1.800 palavras. Na auditoria, 10 mil palavras deram ~7.700 nos pilotos.
+- [x] `MN-Q07` Verificar alinhamento semântico pós-edição e ambiguidades
+  - Feito na v5.71: alinhamento-semantico.js (verificarAlinhamento) — sobre compararFatosTexto, acusa como pendência que exige resolução: número, objeto, locutor de fala, morte (nova ou sumida), segredo revelado e ambiguidade (pronome com dois candidatos onde havia nome); paráfrase íntegra passa; no capítulo gerado, identidade e pontuação passam e trocar o locutor acusa.
+- [x] `MN-Q08` Distribuir testes entre histórias inéditas, piloto, dois protagonistas e gêneros
+  - Feito na v5.71: tools/mn/matriz-cenarios.mjs (rodarMatriz) — cinco cenários (inédita sem magia nem combate em dois gêneros, inédita com dois protagonistas, piloto em fantasia, piloto adaptado em realista); o resíduo do piloto (personagens, títulos, técnicas, portal) sai de uma obra do próprio piloto; nenhum resíduo, magia ou combate no cenário inédito, os dois protagonistas são foco. Achados e corrigidos: metadados das frases e chaves da saída de Ilhas de Sal saíam com termos do piloto ("fatoFala": "Infinito", controle.Infinito, mundo.toji); agora passam pelo vocabulário do universo. Resta um identificador interno (texto de calibração com a semente "gojo").
 - [x] `MN-R01` Separar benchmarks de armazenamento, simulação, realização e revisão
   - Feito na v5.57: tools/mn/bench-etapas.mjs — conta capítulos planejados, simulados, escritos, verificados, arquivados e reabertos (conferidos por hash), com tempos de planejamento, simulação+realização (o motor as intercala), revisão, armazenamento e reabertura.
 - [ ] `MN-R02` Testar 100 mil passos completos de estado com informações remotas
@@ -23575,6 +23584,9 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `MN-Q02` — teste: `tests/mn/fase-q.test.js › MN-Q02 Entregar e receber equivalentes atualizam uma vez, nome ambíguo impede confirmação`
 - [x] `MN-Q03` — teste: `tests/mn/fase-q.test.js › MN-Q03 Ouvir mentira não torna fato verdadeiro e suspeita não vira conhecimento`
 - [x] `MN-Q05` — teste: `tests/mn/fase-q.test.js › MN-Q05 Cena tranquila altera expectativa ou relação, estagnação detectada sem forçar luta`
+- [x] `MN-Q06` — teste: `tests/mn/fase-q-q06.test.js › MN-Q06 Expansão tem função causal ou afetiva, falha de piso após revisão bloqueia publicação`
+- [x] `MN-Q07` — teste: `tests/mn/fase-q-q07.test.js › MN-Q07 Mutação de número, objeto, locutor, morte ou segredo exige resolução, paráfrase íntegra passa`
+- [x] `MN-Q08` — teste: `tests/mn/fase-q-q08.test.js › MN-Q08 Cenário sem magia nem combate não herda portal, técnica ou título residual do piloto`
 - [x] `MN-R01` — teste: `tests/mn/fase-r.test.js › MN-R01 Cada execução indica quantos capítulos foram planejados, simulados, escritos, verificados, arquivados e reabertos`
 - [x] `MN-S01` — teste: `tests/mn/fase-s-s01.test.js › MN-S01 Tabela de aplicabilidade, A/B com mesmos limites e decisão fundamentada para cada família`
 

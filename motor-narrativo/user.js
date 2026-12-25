@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.70.0
+// @version      5.71.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1019,7 +1019,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.70.0";
+  var VERSAO = "5.71.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -11800,7 +11800,7 @@ estudar de perto||peq fixo
   var COLECOES_BACKUP = Object.freeze(["capitulos", "checkpoints", "manifestos"]);
 
   // engine/src/opcoes-ambiente.js
-  var OPCOES_CONHECIDAS = Object.freeze(["universo", "semDesenvolvimento", "piso", "pacote", "capitulos", "palavras", "semente", "protegidos", "decisoes", "arco", "funcoes", "narrador", "genero", "leve", "limites", "distanciaNarrativa", "usarModelo", "fidelidadeCanonica", "aprendizado", "figurantesNomeados", "selecaoCandidatos", "orcamentos", "experimento", "anotar", "efemero"]);
+  var OPCOES_CONHECIDAS = Object.freeze(["universo", "semDesenvolvimento", "piso", "perfil", "pacote", "capitulos", "palavras", "semente", "protegidos", "decisoes", "arco", "funcoes", "narrador", "genero", "leve", "limites", "distanciaNarrativa", "usarModelo", "fidelidadeCanonica", "aprendizado", "figurantesNomeados", "selecaoCandidatos", "orcamentos", "experimento", "anotar", "efemero"]);
   var AMBIENTES2 = Object.freeze({
     site: { backends: ["indexeddb", "memoria"], modelo: true, longo: true },
     worker: { backends: ["opfs", "memoria"], modelo: false, longo: true },
@@ -11835,6 +11835,12 @@ estudar de perto||peq fixo
   // engine/src/comparar-fatos-texto.js
   var TEMPO = ["na manhã seguinte", "no dia seguinte", "na noite seguinte", "naquela noite", "ontem", "hoje", "amanhã", "anteontem", "depois de amanhã", "de manhã", "à tarde", "à noite", "de madrugada", "ao amanhecer", "ao anoitecer", "antes", "depois", "domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "semana passada", "semana que vem", "no ano seguinte"];
   var RX_TEMPO = TEMPO.map((t2) => [t2, new RegExp(`(^|[^\\p{L}])${t2}(?=[^\\p{L}]|$)`, "u")]);
+
+  // engine/src/perfis-extensos.js
+  var PERFIS_EXTENSOS = Object.freeze({
+    "5mil": Object.freeze({ palavras: 5e3, piso: 5e3, tamanhoLote: 2, descricao: "capítulo de 5 mil palavras de corpo" }),
+    "10mil": Object.freeze({ palavras: 1e4, piso: 1e4, tamanhoLote: 1, descricao: "capítulo de 10 mil palavras de corpo" })
+  });
 
   // engine/src/index.js
   function registroPadrao() {

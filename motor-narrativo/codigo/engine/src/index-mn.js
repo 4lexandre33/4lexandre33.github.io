@@ -77,3 +77,5 @@ export { palavrasDoCorpo } from './obra.js'; // MN-H09
 export { verificarEquivalencia } from './equivalencia-texto.js'; // MN-H10
 export { compararFatosTexto } from './comparar-fatos-texto.js'; // MN-I03
 export { aplicarEdicao, registrarTextoDaCena, lerVersoesDaCena, historicoDeEdicoes, restaurarVersao, exportarVolume } from './edicao-ramo.js'; // MN-I04, MN-I05
+export { verificarAlinhamento } from './alinhamento-semantico.js'; // MN-Q07
+export { PERFIS_EXTENSOS, opcoesDoPerfil, auditarExpansao } from './perfis-extensos.js'; // MN-Q06

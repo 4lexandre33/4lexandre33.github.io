@@ -1,13 +1,14 @@
 {
- "gerado": "2026-12-25T17:27:05.214Z",
+ "gerado": "2026-12-25T18:21:29.817Z",
  "totais": {
-  "modulos": 266,
-  "linhas": 32884,
-  "kb": 3109,
+  "modulos": 268,
+  "linhas": 32950,
+  "kb": 3117,
   "obraKB": 9.8,
   "naGeracao": 103,
   "foraDaGeracao": [
    "ablacao.js",
+   "alinhamento-semantico.js",
    "alma-corpo.js",
    "analiseobra.js",
    "armazenamento.js",
@@ -128,6 +129,7 @@
    "perfil-editorial.js",
    "perfil-linguistico.js",
    "perfis-estilo.js",
+   "perfis-extensos.js",
    "perfis-piloto.js",
    "pergunta-resposta.js",
    "personagens.js",
@@ -344,6 +346,21 @@
    "responsabilidade": "P18-I-03",
    "mencoesTeste": 1,
    "naGeracao": true,
+   "exposto": true
+  },
+  "alinhamento-semantico.js": {
+   "linhas": 40,
+   "kb": 4.5,
+   "exportacoes": 1,
+   "imports": [
+    "comparar-fatos-texto.js"
+   ],
+   "importadoPor": [
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-Q07: alinhamento semântico depois da edição. Sobre a comparação de fatos (compararFatosTexto),",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "alma-corpo.js": {
@@ -987,6 +1004,7 @@
    "exportacoes": 1,
    "imports": [],
    "importadoPor": [
+    "alinhamento-semantico.js",
     "edicao-ramo.js",
     "index-mn.js"
    ],
@@ -1742,8 +1760,8 @@
    "exposto": true
   },
   "enredo-generico.js": {
-   "linhas": 153,
-   "kb": 19.2,
+   "linhas": 157,
+   "kb": 19.8,
    "exportacoes": 2,
    "imports": [
     "nucleo.js",
@@ -2264,8 +2282,8 @@
    "exposto": true
   },
   "index-mn.js": {
-   "linhas": 80,
-   "kb": 7.1,
+   "linhas": 82,
+   "kb": 7.3,
    "exportacoes": 0,
    "imports": [
     "contratos-mn.js",
@@ -2345,7 +2363,9 @@
     "obra.js",
     "equivalencia-texto.js",
     "comparar-fatos-texto.js",
-    "edicao-ramo.js"
+    "edicao-ramo.js",
+    "alinhamento-semantico.js",
+    "perfis-extensos.js"
    ],
    "importadoPor": [
     "index.js"
@@ -3408,8 +3428,8 @@
    "exposto": true
   },
   "obra-fecho-01.js": {
-   "linhas": 111,
-   "kb": 23.1,
+   "linhas": 114,
+   "kb": 23.6,
    "exportacoes": 3,
    "imports": [
     "obra-base.js"
@@ -3753,8 +3773,8 @@
    "exposto": true
   },
   "pacotes.js": {
-   "linhas": 208,
-   "kb": 21.3,
+   "linhas": 210,
+   "kb": 21.7,
    "exportacoes": 12,
    "imports": [
     "pacote-v2.js",
@@ -3843,6 +3863,19 @@
     "index.js"
    ],
    "responsabilidade": "Motor narrativo — v5.42 · P09-F: perfis de estilo por gênero, com parâmetros, e estilo como preferência, não cota.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "perfis-extensos.js": {
+   "linhas": 15,
+   "kb": 1.5,
+   "exportacoes": 3,
+   "imports": [],
+   "importadoPor": [
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor narrativo — MN-Q06: perfis de capítulo longo (5 mil e 10 mil palavras de corpo) com orçamento adaptativo.",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true

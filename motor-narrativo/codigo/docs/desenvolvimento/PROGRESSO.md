@@ -2,6 +2,14 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 172 · 2026-12-25 · v5.71.0 · programa MN: 129/149 e 21/28 requisitos (perfis longos, alinhamento, matriz)
+
+Feitas e marcadas com evidência: Q06, Q07, Q08. Requisito fechado: REQ-MN-Q (prosa, linguagem e interesse mensurável).
+- Perfis de 5 mil e 10 mil palavras (perfis-extensos.js): alvo com piso igual; a expansão para o piso só entra com função causal ou afetiva; o que fica abaixo do piso depois da revisão não é publicado. Piloto: 5 mil publicado; 10 mil bloqueado (~7.900). Mundos livres: bloqueados por falta de material.
+- Por causa disso, o piso alcançável nos mundos de teste caiu de 500 (com descrição) para 400–450 (só função); o teste da H09 foi ajustado e a nota atualizada.
+- Alinhamento semântico pós-edição (alinhamento-semantico.js): número, objeto, locutor, morte, segredo e ambiguidade exigem resolução; paráfrase íntegra passa.
+- Matriz de cenários (tools/mn/matriz-cenarios.mjs): inédita sem magia nem combate, dois protagonistas, pilotos e gêneros. Achados e corrigidos: metadados das frases e chaves da saída de Ilhas de Sal com termos do piloto (agora adaptados).
+
 ## Incremento 171 · 2026-12-25 · v5.70.0 · programa MN: 126/149 e 18/28 requisitos (pós-edição)
 
 Feitas e marcadas com evidência: I03, I04, I05. Requisito fechado: REQ-MN-I (pós-edição e alinhamento).
