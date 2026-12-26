@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.75.0
+- **Versão do motor:** 5.76.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-26T02:32:42.297Z
+- **Grafo gerado em:** 2026-12-26T03:16:28.065Z
 - **Tarefas:** 566 (270 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 551 de 566
+- **Concluídas:** 552 de 566
 - **Requisitos:** 234, satisfeitos 229 (97,9%)
-- **Por estado:** concluida 551 · bloqueada 1 · pendente 14
+- **Por estado:** concluida 552 · bloqueada 1 · pendente 13
 
 ## Como usar (Claude Code)
 
@@ -43,7 +43,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [MN-O](#fase-mn-o) | PROGRAMA MN · AGENTES, SIMULAÇÃO SELETIVA E FUTUROS (P1) | 10 | 10 |
 | [x] | [MN-P](#fase-mn-p) | PROGRAMA MN · AUTORIA, UNIVERSOS E POLÍTICA EDITORIAL (P1) | 8 | 8 |
 | [x] | [MN-Q](#fase-mn-q) | PROGRAMA MN · PROSA, LINGUAGEM E INTERESSE MENSURÁVEL (P1) | 8 | 8 |
-| [ ] | [MN-R](#fase-mn-r) | PROGRAMA MN · ESCALA EXTREMA E ENTREGA VERIFICÁVEL (P1) | 6 | 1 |
+| [ ] | [MN-R](#fase-mn-r) | PROGRAMA MN · ESCALA EXTREMA E ENTREGA VERIFICÁVEL (P1) | 6 | 2 |
 | [ ] | [MN-S](#fase-mn-s) | PROGRAMA MN · EXPERIMENTOS DE BAIXO CUSTO E ENCERRAMENTO (P2) | 3 | 1 |
 | [x] | [P00](#fase-p00) | AUDITORIA INTEGRAL DA VERSÃO 4.0 | 4 | 4 |
 | [x] | [P01](#fase-p01) | CORREÇÃO DE TODAS AS FALHAS CRÍTICAS | 53 | 53 |
@@ -5530,7 +5530,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase MN-R
 
-**PROGRAMA MN · ESCALA EXTREMA E ENTREGA VERIFICÁVEL (P1)** — 1 de 6 tarefas concluídas.
+**PROGRAMA MN · ESCALA EXTREMA E ENTREGA VERIFICÁVEL (P1)** — 2 de 6 tarefas concluídas.
 
 ### [x] MN-R01 · Separar benchmarks de armazenamento, simulação, realização e revisão
 
@@ -5568,9 +5568,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 4
 - **legado:** ["P00-C"]
 
-### [ ] MN-R02 · Testar 100 mil passos completos de estado com informações remotas
+### [x] MN-R02 · Testar 100 mil passos completos de estado com informações remotas
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-R02`
 - **Tipo:** macrotarefa
 - **Fase:** MN-R — PROGRAMA MN · ESCALA EXTREMA E ENTREGA VERIFICÁVEL (P1)
@@ -5586,15 +5586,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `tests/longa-duracao`, `tests/escala`, `tools/cem-mil.mjs`, `docs/desenvolvimento`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] Incluir agenda, agentes, emoções, leitor e causas, distinguir de 100 mil textos
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Incluir agenda, agentes, emoções, leitor e causas, distinguir de 100 mil textos
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
   - [ ] `tests/mn/fase-r.test.js › MN-R02 Incluir agenda, agentes, emoções, leitor e causas, distinguir de 100 mil textos`
 - **Riscos:**
   - regressão de desempenho, memória ou formato: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; salvos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-r-r02.test.js › MN-R02 Incluir agenda, agentes, emoções, leitor e causas, distinguir de 100 mil textos` (2026-12-26)
 - **Notas (correções, alterações, reaberturas, auditoria):**
   - CEM_MIL.json registra 100 mil passos de agentes e núcleo com 3 personagens. Faltam agenda, emoções, leitor e causas.
 - **programa:** MN
@@ -5615,7 +5616,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Escala extrema e entrega verificável: Projetar custo dos 100 mil integrais por janelas e preparar runner retomável. Aceite mínimo: Exibir espaço disponível, custo marginal, filas, pontos de pausa e limites antes do ensaio.
-- **Dependências:** `MN-J08` (pendente), `MN-R02` (pendente)
+- **Dependências:** `MN-J08` (pendente), `MN-R02` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-R`
 - **Arquivos afetados:** `tests/longa-duracao`, `tests/escala`, `tools/cem-mil.mjs`, `docs/desenvolvimento`
@@ -20852,7 +20853,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] **REQ-MN-Q** (Prompt-Claude-Motor.md · Q) Prosa, linguagem e interesse mensurável (P1) — obrigatório
   - tarefas: `MN-Q01` ✓, `MN-Q02` ✓, `MN-Q03` ✓, `MN-Q04` ✓, `MN-Q05` ✓, `MN-Q06` ✓, `MN-Q07` ✓, `MN-Q08` ✓
 - [ ] **REQ-MN-R** (Prompt-Claude-Motor.md · R) Escala extrema e entrega verificável (P1) — obrigatório
-  - tarefas: `MN-R01` ✓, `MN-R02` (pendente), `MN-R03` (pendente), `MN-R04` (pendente), `MN-R05` (pendente), `MN-R06` (pendente)
+  - tarefas: `MN-R01` ✓, `MN-R02` ✓, `MN-R03` (pendente), `MN-R04` (pendente), `MN-R05` (pendente), `MN-R06` (pendente)
 - [ ] **REQ-MN-S** (Prompt-Claude-Motor.md · S) Experimentos de baixo custo e encerramento (P2)
   - tarefas: `MN-S01` ✓, `MN-S02` (pendente), `MN-S03` (pendente)
 - [x] **REQ-MN-CR-01** (Prompt-Claude-Motor.md · seção 11 (critérios rígidos)) Nenhuma perda silenciosa — obrigatório
@@ -22792,7 +22793,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Feito na v5.71: tools/mn/matriz-cenarios.mjs (rodarMatriz) — cinco cenários (inédita sem magia nem combate em dois gêneros, inédita com dois protagonistas, piloto em fantasia, piloto adaptado em realista); o resíduo do piloto (personagens, títulos, técnicas, portal) sai de uma obra do próprio piloto; nenhum resíduo, magia ou combate no cenário inédito, os dois protagonistas são foco. Achados e corrigidos: metadados das frases e chaves da saída de Ilhas de Sal saíam com termos do piloto ("fatoFala": "Infinito", controle.Infinito, mundo.toji); agora passam pelo vocabulário do universo. Resta um identificador interno (texto de calibração com a semente "gojo").
 - [x] `MN-R01` Separar benchmarks de armazenamento, simulação, realização e revisão
   - Feito na v5.57: tools/mn/bench-etapas.mjs — conta capítulos planejados, simulados, escritos, verificados, arquivados e reabertos (conferidos por hash), com tempos de planejamento, simulação+realização (o motor as intercala), revisão, armazenamento e reabertura.
-- [ ] `MN-R02` Testar 100 mil passos completos de estado com informações remotas
+- [x] `MN-R02` Testar 100 mil passos completos de estado com informações remotas
   - CEM_MIL.json registra 100 mil passos de agentes e núcleo com 3 personagens. Faltam agenda, emoções, leitor e causas.
 - [x] `MN-S01` Comparar técnicas opcionais por benefício e custo em CPU
   - Feito na v5.67: tools/mn/comparar-tecnicas.mjs e docs/desenvolvimento/TECNICAS_OPCIONAIS.md — as sete famílias fora do caminho da geração (recuperação híbrida, emoções em quatro escalas, repetição estrutural, HTN por níveis × com operadores, IPOCL, cânone com dependências, confirmação transacional) rodam A e B na mesma entrada e com os mesmos limites, com métrica de verdade conhecida e tempo de CPU; regra única de decisão (orçamento: 5% do custo medido de um capítulo). Resultado: incorporar recuperação híbrida (lembranças opcionais), emoções multitemporais, HTN com operadores e confirmação transacional; auditar repetição por nível, IPOCL e cânone. São decisões: ligar cada uma à geração continua exigindo A/B do texto (G09, H08 e as próximas).
@@ -23611,6 +23612,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 ### 2026-12-26
 
 - [x] `MN-L07` — teste: `tests/mn/fase-l.test.js › MN-L07 Na mesma obra e perfil, ms por capítulo na janela 1.000–2.000 fica no máximo 1,2 vez o da janela 1–100`
+- [x] `MN-R02` — teste: `tests/mn/fase-r-r02.test.js › MN-R02 Incluir agenda, agentes, emoções, leitor e causas, distinguir de 100 mil textos`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 

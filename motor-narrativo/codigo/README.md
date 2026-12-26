@@ -690,6 +690,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.76.0 · Programa MN: 100 mil passos de estado
+
+- Programa MN em 135 de 149 tarefas e 23 de 28 requisitos.
+- 100 mil passos de estado (agentes, emoções, leitor, agenda, causas) em ~7 s, com informações remotas consultáveis (docs/desenvolvimento/CEM_MIL_ESTADO.json).
+- As 14 tarefas restantes dependem da leitura cega com leitores reais (docs/desenvolvimento/leitura-cega/).
+
 ## v5.75.0 · Programa MN: custo estável em obras longas
 
 - Programa MN em 134 de 149 tarefas e 23 de 28 requisitos.

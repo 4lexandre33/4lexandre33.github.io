@@ -6140,7 +6140,7 @@
   ],
   "estados": [
    "concluida",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -6151,6 +6151,11 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-r.test.js › MN-R01 Cada execução indica quantos capítulos foram planejados, simulados, escritos, verificados, arquivados e reabertos",
     "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-r-r02.test.js › MN-R02 Incluir agenda, agentes, emoções, leitor e causas, distinguir de 100 mil textos",
+    "data": "2026-12-26"
    }
   ]
  },

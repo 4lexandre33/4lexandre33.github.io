@@ -7,7 +7,7 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 270 |
-| Linhas dos módulos | 16.650 | 33.137 |
+| Linhas dos módulos | 16.650 | 33.139 |
 | Tamanho de obra.js | 175 KB | 9.8 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 104 |
 
@@ -227,13 +227,13 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | memoria-niveis.js | 32 | 2.6 | 2 | 1 | não | Motor narrativo — MN-M05: memória em quatro níveis. Trabalho (a cena: o que está sendo usado agora), ativa (cache |
 | backup-obra.js | 31 | 3.3 | 1 | 1 | não | Motor narrativo — MN-B08: backup completo de uma obra num só documento JSON e restauração em processo limpo. |
 | emocao-avaliada.js | 31 | 2.5 | 1 | 1 | não | Motor narrativo — MN-G02: emoção calculada por expectativa, valor, controle e responsabilidade, para cada um que |
+| diferidos.js | 30 | 2.9 | 2 | 1 | não | Motor narrativo — MN-D06: efeitos diferidos. Uma consequência é agendada com causa (evento que a gera), prazo (dia do |
 | expressao-referencial.js | 30 | 2.8 | 1 | 1 | não | Motor narrativo — MN-H04: escolha da expressão que refere alguém na frase (geração; o lado da leitura é |
 | resumos-reversiveis.js | 30 | 2.5 | 2 | 1 | não | Motor narrativo — MN-E05: resumo reversível e esquecimento sem perda. |
 | vinculo-frases.js | 30 | 3.6 | 1 | 1 | não | Motor narrativo — MN-H02: cada frase vinculada ao que a autoriza. Tipos: 'fato' (aponta eventos confirmados), |
 | confronto-texto.js | 29 | 3.6 | 1 | 1 | não | Motor narrativo — MN-J02: confronta o texto de cada capítulo com a projeção do registro confirmado (núcleo). |
 | retcon.js | 29 | 2.7 | 0 | 2 | não | Motor narrativo — MN-D09: cânone validado no registro confirmado (o diário durável, não o estado em memória) e |
 | universos.js | 29 | 1.8 | 2 | 3 | sim | Motor narrativo — v1.6 · Bancos por universo (dados). |
-| diferidos.js | 28 | 2.6 | 2 | 1 | não | Motor narrativo — MN-D06: efeitos diferidos. Uma consequência é agendada com causa (evento que a gera), prazo (dia do |
 | orcamento-memoria.js | 28 | 2.2 | 1 | 1 | não | Motor narrativo — MN-L04: orçamento de memória sobre caches, filas, busca e simulação. |
 | ordem-relato.js | 28 | 3.1 | 2 | 1 | não | Motor narrativo — MN-H07: ordem do relato separada do tempo do mundo. Recebe eventos (com instante e causas) e uma |
 | cadeia-causal.js | 27 | 2.6 | 1 | 1 | não | Motor narrativo — MN-F05: encadeamento causal de um plano e detecção de ameaças às pré-condições. |
@@ -546,7 +546,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | MN-Q07 | Verificar alinhamento semântico pós-edição e ambiguidades | undefined | concluida |
 | MN-Q08 | Distribuir testes entre histórias inéditas, piloto, dois protagonistas e gêneros | undefined | concluida |
 | MN-R01 | Separar benchmarks de armazenamento, simulação, realização e revisão | undefined | concluida |
-| MN-R02 | Testar 100 mil passos completos de estado com informações remotas | undefined | pendente |
+| MN-R02 | Testar 100 mil passos completos de estado com informações remotas | undefined | concluida |
 | MN-R03 | Projetar custo dos 100 mil integrais por janelas e preparar runner retomável | undefined | pendente |
 | MN-R04 | Homologar perfil extremo progressivamente em 50 mil e 100 mil × 5 mil | undefined | pendente |
 | MN-R05 | Configurar teto exploratório de 100 mil × 10 mil e estimar recursos | undefined | pendente |

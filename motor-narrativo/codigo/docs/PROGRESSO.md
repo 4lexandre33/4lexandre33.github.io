@@ -4,6 +4,17 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-26 · v5.76.0 · Programa MN, 135 de 149: o mundo anda 100 mil passos, e o resto espera os leitores
+
+O mundo do motor (personagens agindo, emoções, o modelo do leitor, consequências agendadas e as causas de cada coisa) andou 100 mil passos em cerca de 7 segundos, sem escrever texto. No fim, um fato do primeiro passo ainda era lembrado, e cada consequência apontava para a causa certa. Isso não é escrever 100 mil capítulos, e o relatório diz isso.
+
+Também apareceram limites:
+- nesse modo, só um personagem age;
+- o modelo do leitor não se surpreende sem histórias em andamento;
+- um traço de personalidade chega ao máximo.
+
+Todas as 14 tarefas que faltam dependem da leitura às cegas com leitores de verdade.
+
 ## 2026-12-26 · v5.75.0 · Programa MN, 134 de 149: obras longas sem ficar mais lentas
 
 Numa obra de 2.000 capítulos, os do fim agora custam quase o mesmo que os do começo: em mediana, de 1,12 a 1,17 vez, quando o limite era 1,2. O texto gerado continua exatamente igual.

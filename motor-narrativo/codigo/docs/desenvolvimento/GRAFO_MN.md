@@ -4,12 +4,12 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 134 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Tarefas | 135 / 149 concluídas (141 do prompt, 8 acrescentadas) |
 | Requisitos | 23 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-R02 |
+| Prontas agora | — |
 | Caminho crítico (7) | MN-J05 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
@@ -1536,7 +1536,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## R · Escala extrema e entrega verificável (P1)
 
-Áreas: tests/longa-duracao, tests/escala, tools/cem-mil.mjs, docs/desenvolvimento. 1 de 6 concluídas.
+Áreas: tests/longa-duracao, tests/escala, tools/cem-mil.mjs, docs/desenvolvimento. 2 de 6 concluídas.
 
 ### [x] MN-R01 · Separar benchmarks de armazenamento, simulação, realização e revisão
 
@@ -1548,14 +1548,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.57: tools/mn/bench-etapas.mjs — conta capítulos planejados, simulados, escritos, verificados, arquivados e reabertos (conferidos por hash), com tempos de planejamento, simulação+realização (o motor as intercala), revisão, armazenamento e reabertura.
 - **Evidências:** `tests/mn/fase-r.test.js › MN-R01 Cada execução indica quantos capítulos foram planejados, simulados, escritos, verificados, arquivados e reabertos`
 
-### [ ] MN-R02 · Testar 100 mil passos completos de estado com informações remotas
+### [x] MN-R02 · Testar 100 mil passos completos de estado com informações remotas
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 13
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 13
 - **Depende de:** R01, M08, O09, L07
 - **Aceite:** Incluir agenda, agentes, emoções, leitor e causas, distinguir de 100 mil textos
 - **Teste previsto:** `tests/mn/fase-r.test.js › MN-R02 Incluir agenda, agentes, emoções, leitor e causas, distinguir de 100 mil textos`
 - **Base no legado:** P16-I
 - **Situação na v5.47:** CEM_MIL.json registra 100 mil passos de agentes e núcleo com 3 personagens. Faltam agenda, emoções, leitor e causas.
+- **Evidências:** `tests/mn/fase-r-r02.test.js › MN-R02 Incluir agenda, agentes, emoções, leitor e causas, distinguir de 100 mil textos`
 
 ### [ ] MN-R03 · Projetar custo dos 100 mil integrais por janelas e preparar runner retomável
 

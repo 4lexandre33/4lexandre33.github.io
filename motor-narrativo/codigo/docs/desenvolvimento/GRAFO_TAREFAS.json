@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-26T02:32:42.297Z",
+ "gerado": "2026-12-26T03:16:28.065Z",
  "estados": [
   "pendente",
   "pronta",
@@ -29018,8 +29018,14 @@
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 5,
    "notas": "CEM_MIL.json registra 100 mil passos de agentes e núcleo com 3 personagens. Faltam agenda, emoções, leitor e causas.",
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-r-r02.test.js › MN-R02 Incluir agenda, agentes, emoções, leitor e causas, distinguir de 100 mil textos",
+     "data": "2026-12-26"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-R"

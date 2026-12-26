@@ -44,7 +44,7 @@ export async function cemMilEstado({ M: Mx, passos = 100000, marcos = [10, 100, 
       tabela.push({ passos: c, ms: Math.round(t - t0), msPorPassoNoTrecho: +((t - tAnt) / (c - cAnt)).toFixed(3), heapMB: Math.round(process.memoryUsage().heapUsed / 1048576), eventos: N.totalEventos(), agendaPendentes: AGD.pendentes().length, ecos, ecosConferidos, emocoes,
         remoto: { fatoDoPasso1SabidoPor: sabe, primeiroEventoConsultavel: ev1, causaDoUltimoEcoConsultavel: cadeia.length ? !!(N.eventoPorId(cadeia[0]) || N.buscarEvento?.(cadeia[0])) : null },
         leitor: (() => { const u = L.ultimo(); return u ? { cap: u.cap, surpresas: (u.surpresas || []).length } : null; })(),
-        emocional: (() => { const r = EM.G.ler(c); return { humor: r.humor ?? null }; })() });
+        emocional: Object.fromEntries(ids.map((k) => { const r = EM[k].ler(c); return [k, { avaliacoes: EM[k].registro.length, estresse: r.estado.estresse, personalidade: r.personalidade }]; })) });
       tAnt = t; cAnt = c; im++; } }
   return { formato: 'motor-narrativo/cem-mil-estado@1', passos, natureza: 'estado (agentes, núcleo, emoções, leitor, agenda e causas), sem texto — não é "100 mil capítulos com texto"', tabela, falhas, totais: { eventos, ecos, ecosConferidos, emocoes } };
 }

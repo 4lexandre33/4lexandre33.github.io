@@ -4214,7 +4214,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.75.0";
+  var VERSAO = "5.76.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -34688,7 +34688,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.75.0";
+  var VERSAO_CHECKPOINT = "5.76.0";
   function escreverObra(opcoes = {}) {
     const it = gerarObra(opcoes);
     let r;
@@ -41478,7 +41478,13 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   // engine/src/diferidos.js
   function criarAgendaDiferida({ profundidadeMaxima = 3, porCausaMaxima = 8, itens = [] } = {}) {
     const A = new Map(itens.map((x) => [x.id, { ...x }]));
-    const porCausa = (c2) => [...A.values()].filter((x) => x.raiz === c2).length;
+    const pend = /* @__PURE__ */ new Map();
+    const porRaiz = /* @__PURE__ */ new Map();
+    for (const x of A.values()) {
+      if (x.estado === "pendente") pend.set(x.id, x);
+      porRaiz.set(x.raiz, (porRaiz.get(x.raiz) || 0) + 1);
+    }
+    const porCausa = (c2) => porRaiz.get(c2) || 0;
     function agendar({ causa, chave: chave7, vence, evento, de = null }) {
       if (!causa || !chave7 || !Number.isFinite(vence)) throw new Error("agendar: informe causa, chave e prazo (dia)");
       const id = `${causa}#${chave7}`;
@@ -41488,14 +41494,18 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       const raiz4 = pai ? pai.raiz : causa;
       if (profundidade > profundidadeMaxima) return { id, estado: "recusado", motivo: `cascata além da profundidade ${profundidadeMaxima}` };
       if (porCausa(raiz4) >= porCausaMaxima) return { id, estado: "recusado", motivo: `causa ${raiz4} já gerou ${porCausaMaxima} consequências` };
-      A.set(id, { id, causa, raiz: raiz4, chave: chave7, vence, evento, profundidade, estado: "pendente", emitido: null });
+      const it = { id, causa, raiz: raiz4, chave: chave7, vence, evento, profundidade, estado: "pendente", emitido: null };
+      A.set(id, it);
+      pend.set(id, it);
+      porRaiz.set(raiz4, (porRaiz.get(raiz4) || 0) + 1);
       return { id, estado: "pendente" };
     }
     function vencer(dia, emitir) {
-      const devidas = [...A.values()].filter((x) => x.estado === "pendente" && x.vence <= dia).sort((a, b) => a.vence - b.vence || (a.id < b.id ? -1 : 1));
+      const devidas = [...pend.values()].filter((x) => x.estado === "pendente" && x.vence <= dia).sort((a, b) => a.vence - b.vence || (a.id < b.id ? -1 : 1));
       const feitos = [];
       for (const x of devidas) {
         const r = emitir({ ...x.evento, papeis: { ...x.evento.papeis || {}, diferidoDe: x.causa, diferido: x.id } });
+        pend.delete(x.id);
         if (r) {
           x.estado = "vencido";
           x.emitido = r;
@@ -41508,7 +41518,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       }
       return feitos;
     }
-    return { agendar, vencer, pendentes: () => [...A.values()].filter((x) => x.estado === "pendente").map((x) => ({ ...x })), item: (id) => A.has(id) ? { ...A.get(id) } : null, exportar: () => ({ profundidadeMaxima, porCausaMaxima, itens: [...A.values()].map((x) => ({ ...x })) }) };
+    return { agendar, vencer, pendentes: () => [...pend.values()].map((x) => ({ ...x })), item: (id) => A.has(id) ? { ...A.get(id) } : null, exportar: () => ({ profundidadeMaxima, porCausaMaxima, itens: [...A.values()].map((x) => ({ ...x })) }) };
   }
   var importarAgendaDiferida = (estado2) => criarAgendaDiferida(estado2);
 

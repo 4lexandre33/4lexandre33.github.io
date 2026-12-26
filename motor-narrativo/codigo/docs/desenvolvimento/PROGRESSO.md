@@ -2,6 +2,20 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 177 · 2026-12-26 · v5.76.0 · programa MN: 135/149 e 23/28 requisitos (100 mil passos de estado)
+
+Feita e marcada com evidência: R02.
+- **O que roda** (tools/mn/cem-mil-estado.mjs): 100 mil passos de estado, sem texto, com agentes, emoções, leitor, agenda diferida e causas.
+- **Resultado:** 7,3 s no total; 0,067 ms por passo no fim; cerca de 320 MB de heap.
+  - 32 mil consequências agendadas, todas emitidas com a causa certa.
+  - O fato e o primeiro evento do passo 1 continuam consultáveis no passo 100.000.
+- **Agenda diferida com índice de pendentes e contagem por raiz:** antes ela varria tudo o que já tinha vencido. O comportamento ficou idêntico, conferido contra a versão anterior.
+- **Achados:**
+  - no modo só de estado, só um agente age;
+  - o leitor não registra surpresa sem arcos;
+  - um traço de personalidade satura em 100 mil passos.
+- **Nenhuma tarefa está pronta agora:** todas as 14 restantes dependem da leitura cega com leitores reais (J05), direta ou indiretamente.
+
 ## Incremento 176 · 2026-12-26 · v5.75.0 · programa MN: 134/149 e 23/28 requisitos (custo estável em obras longas)
 
 Feita e marcada com evidência: L07. Requisito fechado: o do custo por capítulo à medida que o histórico cresce.

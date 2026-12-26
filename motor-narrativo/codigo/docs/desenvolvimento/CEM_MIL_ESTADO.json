@@ -1,0 +1,259 @@
+{
+ "formato": "motor-narrativo/cem-mil-estado@1",
+ "passos": 100000,
+ "natureza": "estado (agentes, núcleo, emoções, leitor, agenda e causas), sem texto — não é \"100 mil capítulos com texto\"",
+ "tabela": [
+  {
+   "passos": 10,
+   "ms": 16,
+   "msPorPassoNoTrecho": 1.622,
+   "heapMB": 24,
+   "eventos": 4,
+   "agendaPendentes": 3,
+   "ecos": 0,
+   "ecosConferidos": 0,
+   "emocoes": 3,
+   "remoto": {
+    "fatoDoPasso1SabidoPor": 1,
+    "primeiroEventoConsultavel": true,
+    "causaDoUltimoEcoConsultavel": null
+   },
+   "leitor": {
+    "cap": 10,
+    "surpresas": 0
+   },
+   "emocional": {
+    "G": {
+     "avaliacoes": 0,
+     "estresse": 0,
+     "personalidade": {
+      "neuroticismo": 0.5,
+      "afabilidade": 0.5,
+      "abertura": 0.5
+     }
+    },
+    "A": {
+     "avaliacoes": 0,
+     "estresse": 0,
+     "personalidade": {
+      "neuroticismo": 0.5,
+      "afabilidade": 0.5,
+      "abertura": 0.5
+     }
+    },
+    "X": {
+     "avaliacoes": 3,
+     "estresse": 0.4089,
+     "personalidade": {
+      "neuroticismo": 0.5,
+      "afabilidade": 0.5,
+      "abertura": 0.5
+     }
+    }
+   }
+  },
+  {
+   "passos": 100,
+   "ms": 45,
+   "msPorPassoNoTrecho": 0.321,
+   "heapMB": 25,
+   "eventos": 50,
+   "agendaPendentes": 15,
+   "ecos": 17,
+   "ecosConferidos": 17,
+   "emocoes": 49,
+   "remoto": {
+    "fatoDoPasso1SabidoPor": 1,
+    "primeiroEventoConsultavel": true,
+    "causaDoUltimoEcoConsultavel": true
+   },
+   "leitor": {
+    "cap": 100,
+    "surpresas": 0
+   },
+   "emocional": {
+    "G": {
+     "avaliacoes": 0,
+     "estresse": 0,
+     "personalidade": {
+      "neuroticismo": 0.5,
+      "afabilidade": 0.5,
+      "abertura": 0.5
+     }
+    },
+    "A": {
+     "avaliacoes": 0,
+     "estresse": 0,
+     "personalidade": {
+      "neuroticismo": 0.5,
+      "afabilidade": 0.5,
+      "abertura": 0.5
+     }
+    },
+    "X": {
+     "avaliacoes": 55,
+     "estresse": 3.1179,
+     "personalidade": {
+      "neuroticismo": 0.56,
+      "afabilidade": 0.5,
+      "abertura": 0.5
+     }
+    }
+   }
+  },
+  {
+   "passos": 1000,
+   "ms": 191,
+   "msPorPassoNoTrecho": 0.162,
+   "heapMB": 37,
+   "eventos": 638,
+   "agendaPendentes": 19,
+   "ecos": 309,
+   "ecosConferidos": 309,
+   "emocoes": 637,
+   "remoto": {
+    "fatoDoPasso1SabidoPor": 1,
+    "primeiroEventoConsultavel": true,
+    "causaDoUltimoEcoConsultavel": true
+   },
+   "leitor": {
+    "cap": 1000,
+    "surpresas": 0
+   },
+   "emocional": {
+    "G": {
+     "avaliacoes": 0,
+     "estresse": 0,
+     "personalidade": {
+      "neuroticismo": 0.5,
+      "afabilidade": 0.5,
+      "abertura": 0.5
+     }
+    },
+    "A": {
+     "avaliacoes": 0,
+     "estresse": 0,
+     "personalidade": {
+      "neuroticismo": 0.5,
+      "afabilidade": 0.5,
+      "abertura": 0.5
+     }
+    },
+    "X": {
+     "avaliacoes": 790,
+     "estresse": 5.2202,
+     "personalidade": {
+      "neuroticismo": 1,
+      "afabilidade": 0.5,
+      "abertura": 0.5
+     }
+    }
+   }
+  },
+  {
+   "passos": 10000,
+   "ms": 1126,
+   "msPorPassoNoTrecho": 0.104,
+   "heapMB": 91,
+   "eventos": 6410,
+   "agendaPendentes": 17,
+   "ecos": 3196,
+   "ecosConferidos": 3196,
+   "emocoes": 6409,
+   "remoto": {
+    "fatoDoPasso1SabidoPor": 1,
+    "primeiroEventoConsultavel": true,
+    "causaDoUltimoEcoConsultavel": true
+   },
+   "leitor": {
+    "cap": 10000,
+    "surpresas": 0
+   },
+   "emocional": {
+    "G": {
+     "avaliacoes": 0,
+     "estresse": 0,
+     "personalidade": {
+      "neuroticismo": 0.5,
+      "afabilidade": 0.5,
+      "abertura": 0.5
+     }
+    },
+    "A": {
+     "avaliacoes": 0,
+     "estresse": 0,
+     "personalidade": {
+      "neuroticismo": 0.5,
+      "afabilidade": 0.5,
+      "abertura": 0.5
+     }
+    },
+    "X": {
+     "avaliacoes": 8107,
+     "estresse": 5.2192,
+     "personalidade": {
+      "neuroticismo": 1,
+      "afabilidade": 0.5,
+      "abertura": 0.5
+     }
+    }
+   }
+  },
+  {
+   "passos": 100000,
+   "ms": 7251,
+   "msPorPassoNoTrecho": 0.068,
+   "heapMB": 322,
+   "eventos": 64174,
+   "agendaPendentes": 17,
+   "ecos": 32078,
+   "ecosConferidos": 32078,
+   "emocoes": 64173,
+   "remoto": {
+    "fatoDoPasso1SabidoPor": 1,
+    "primeiroEventoConsultavel": true,
+    "causaDoUltimoEcoConsultavel": true
+   },
+   "leitor": {
+    "cap": 100000,
+    "surpresas": 0
+   },
+   "emocional": {
+    "G": {
+     "avaliacoes": 0,
+     "estresse": 0,
+     "personalidade": {
+      "neuroticismo": 0.5,
+      "afabilidade": 0.5,
+      "abertura": 0.5
+     }
+    },
+    "A": {
+     "avaliacoes": 0,
+     "estresse": 0,
+     "personalidade": {
+      "neuroticismo": 0.5,
+      "afabilidade": 0.5,
+      "abertura": 0.5
+     }
+    },
+    "X": {
+     "avaliacoes": 79687,
+     "estresse": 5.049,
+     "personalidade": {
+      "neuroticismo": 1,
+      "afabilidade": 0.5,
+      "abertura": 0.5
+     }
+    }
+   }
+  }
+ ],
+ "falhas": [],
+ "totais": {
+  "eventos": 64173,
+  "ecos": 32078,
+  "ecosConferidos": 32078,
+  "emocoes": 64173
+ }
+}
