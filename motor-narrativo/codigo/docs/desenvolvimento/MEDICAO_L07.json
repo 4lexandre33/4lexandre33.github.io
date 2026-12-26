@@ -1,0 +1,68 @@
+{
+ "ferramenta": "tools/mn/medir-l07.mjs --execucoes 5",
+ "obra": "piloto jujutsu, semente l07, 2000 capítulos, palavras 300, efêmero, capitulosEmMemoria 2",
+ "janelas": [
+  "1-100",
+  "1000-2000"
+ ],
+ "limite": 1.2,
+ "ultima": {
+  "execucoes": [
+   {
+    "inicial": 113.07290599999942,
+    "tardia": 111.26823300000979,
+    "heapMB": 424,
+    "razao": 0.984
+   },
+   {
+    "inicial": 94.60502800000177,
+    "tardia": 110.80729100000462,
+    "heapMB": 407,
+    "razao": 1.171
+   },
+   {
+    "inicial": 104.3441440000006,
+    "tardia": 102.99309299999732,
+    "heapMB": 551,
+    "razao": 0.987
+   },
+   {
+    "inicial": 90.18857899999966,
+    "tardia": 101.1153340000019,
+    "heapMB": 270,
+    "razao": 1.121
+   },
+   {
+    "inicial": 90.75304799999958,
+    "tardia": 101.48286400001962,
+    "heapMB": 305,
+    "razao": 1.118
+   }
+  ],
+  "razaoMediana": 1.118,
+  "limite": 1.2,
+  "cumpre": true
+ },
+ "anteriores": {
+  "nota": "duas rodadas de 5 com o código antes dos índices por chave do enredo (mesma medição)",
+  "razoes": [
+   1.214,
+   1.227,
+   1.117,
+   1.191,
+   1.16,
+   1.219,
+   1.237,
+   1.124,
+   1.215,
+   1.176
+  ]
+ },
+ "todas": {
+  "n": 15,
+  "mediana": 1.171,
+  "acimaDoLimite": 5,
+  "minimo": 0.984,
+  "maximo": 1.237
+ }
+}

@@ -4,12 +4,12 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 133 / 149 concluídas (141 do prompt, 8 acrescentadas) |
-| Requisitos | 22 / 28 satisfeitos |
+| Tarefas | 134 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Requisitos | 23 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-L07 |
+| Prontas agora | MN-R02 |
 | Caminho crítico (7) | MN-J05 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
@@ -64,7 +64,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 | REQ-MN-I | Revisão por IA externa (P1) | I01, I02, I03, I04, I05 | sim |
 | REQ-MN-J | Provas de entrega (P1) | J01, J02, J03, J04, J05, J06, J07, J08, J09 | não |
 | REQ-MN-K | Melhorias opcionais após estabilização (P2) | K01, K02, K03, K04 | não |
-| REQ-MN-L | Execução local e orçamento de recursos (P0) | L01, L02, L03, L04, L05, L06, L07, L08 | não |
+| REQ-MN-L | Execução local e orçamento de recursos (P0) | L01, L02, L03, L04, L05, L06, L07, L08 | sim |
 | REQ-MN-M | Banco local e memória de grande escala (P0) | M01, M02, M03, M04, M05, M06, M07, M08, M09 | sim |
 | REQ-MN-N | Explicação causal e história individual (P0) | N01, N02, N03, N04, N05, N06, N07, N08 | sim |
 | REQ-MN-O | Agentes, simulação seletiva e futuros (P1) | O01, O02, O03, O04, O05, O06, O07, O08, O09, O10 | sim |
@@ -1003,7 +1003,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## L · Execução local e orçamento de recursos (P0)
 
-Áreas: package.json, engine/src/limites.js, orcamentos.js, observabilidade.js, site, tools. 7 de 8 concluídas.
+Áreas: package.json, engine/src/limites.js, orcamentos.js, observabilidade.js, site, tools. 8 de 8 concluídas.
 
 ### [x] MN-L01 · Fixar perfil offline CPU e entradas de execução
 
@@ -1064,14 +1064,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.63: diagnostico-obra.js (diagnosticarObra) — disco restante e capítulos que cabem, último commit, estimativa por lote e do que falta, gargalo (gerar × gravar e a fase dominante) e retomada segura, sem inventar número quando falta dado; gerarLoteDuravel grava os tempos de cada lote (coleção diagnostico, depois do commit); CLI tools/mn/diagnostico.mjs (sai com código 3 se a retomada não for segura) e painel Diagnóstico no site (espaço pela cota do navegador), conferido no teste do site.
 - **Evidências:** `tests/mn/fase-l-l06.test.js › MN-L06 Exibir disco restante, último commit, estimativa por lote, gargalo e retomada segura`
 
-### [ ] MN-L07 · Manter estável o custo por capítulo à medida que o histórico cresce
+### [x] MN-L07 · Manter estável o custo por capítulo à medida que o histórico cresce
 
-- **Estado:** pendente · **Prioridade:** P0 · **Onda:** 4 · **acrescentada na reconciliação**
+- **Estado:** concluida · **Prioridade:** P0 · **Onda:** 4 · **acrescentada na reconciliação**
 - **Depende de:** L03
 - **Aceite:** Na mesma obra e perfil, ms por capítulo na janela 1.000–2.000 fica no máximo 1,2 vez o da janela 1–100
 - **Teste previsto:** `tests/mn/fase-l.test.js › MN-L07 Na mesma obra e perfil, ms por capítulo na janela 1.000–2.000 fica no máximo 1,2 vez o da janela 1–100`
 - **Base no legado:** P02-G
 - **Situação na v5.47:** Medido na v5.47: no modo com texto o custo sobe de ~170 para ~518 ms por capítulo ao longo da obra. Acrescentada na reconciliação: Limitação registrada na v5.47: no modo com texto o custo sobe de ~170 para ~518 ms por capítulo. Sem isso, 10 mil capítulos não cabem no orçamento.
+- **Evidências:** `tests/mn/fase-l.test.js › MN-L07 Na mesma obra e perfil, ms por capítulo na janela 1.000–2.000 fica no máximo 1,2 vez o da janela 1–100`
 
 ### [x] MN-L08 · Projetar custo por perfil e pausar por margem de disco antes de ensaios longos
 

@@ -690,6 +690,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.75.0 · Programa MN: custo estável em obras longas
+
+- Programa MN em 134 de 149 tarefas e 23 de 28 requisitos.
+- Em 2.000 capítulos, o capítulo tardio custa em mediana 1,12 a 1,17 vez o inicial (limite 1,2), com texto idêntico.
+- Medição em processos separados: tools/mn/medir-l07.mjs.
+
 ## v5.74.0 · Programa MN: comandos escritos de revisão; custo de obras longas
 
 - Programa MN em 133 de 149 tarefas e 22 de 28 requisitos.

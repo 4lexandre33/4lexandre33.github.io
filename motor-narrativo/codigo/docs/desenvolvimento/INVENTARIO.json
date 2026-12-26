@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-26T00:31:41.783Z",
+ "gerado": "2026-12-26T03:07:14.853Z",
  "totais": {
   "modulos": 270,
-  "linhas": 33129,
-  "kb": 3135,
+  "linhas": 33137,
+  "kb": 3136,
   "obraKB": 9.8,
   "naGeracao": 104,
   "foraDaGeracao": [
@@ -1656,8 +1656,8 @@
    "exposto": true
   },
   "discurso.js": {
-   "linhas": 212,
-   "kb": 19,
+   "linhas": 216,
+   "kb": 19.5,
    "exportacoes": 11,
    "imports": [
     "morfologia.js",
@@ -1814,7 +1814,7 @@
   },
   "enredo.js": {
    "linhas": 379,
-   "kb": 38.1,
+   "kb": 38.3,
    "exportacoes": 2,
    "imports": [
     "piloto.js",
@@ -3375,8 +3375,8 @@
    "exposto": true
   },
   "obra-capitulo-03.js": {
-   "linhas": 339,
-   "kb": 53.8,
+   "linhas": 343,
+   "kb": 54.5,
    "exportacoes": 3,
    "imports": [
     "obra-base.js"

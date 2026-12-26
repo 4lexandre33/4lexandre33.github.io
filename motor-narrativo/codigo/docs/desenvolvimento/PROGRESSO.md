@@ -2,6 +2,20 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 176 · 2026-12-26 · v5.75.0 · programa MN: 134/149 e 23/28 requisitos (custo estável em obras longas)
+
+Feita e marcada com evidência: L07. Requisito fechado: o do custo por capítulo à medida que o histórico cresce.
+- **Mudanças com texto idêntico** (450 capítulos com o hash de antes; 150 com o da v5.73):
+  - a expressão de cada nome na correferência é feita uma vez, com pré-teste de substring;
+  - as tentativas classificam cada personagem uma vez (vista do núcleo ou relações soltas);
+  - as buscas por chave no enredo usam o índice.
+- **Uma poda na memória foi testada e revertida:** dava o mesmo resultado, mas não ficava mais rápida e deixava a primeira consulta mais lenta.
+- **Medição só de tempo, em processos separados** (tools/mn/medir-l07.mjs; docs/desenvolvimento/MEDICAO_L07.json):
+  - na última rodada de cinco, a mediana da razão entre as janelas 1.000–2.000 e 1–100 foi 1,12 (de 0,98 a 1,17);
+  - nas quinze execuções somadas, a mediana foi 1,17, com 5 acima de 1,2: a janela inicial varia muito entre execuções do mesmo código.
+- **A ferramenta antiga inflava o tempo:** observava a coleta de lixo e a memória a cada capítulo.
+- **R02 ficou pronta.**
+
 ## Incremento 175 · 2026-12-25 · v5.74.0 · programa MN: 133/149 e 22/28 requisitos (comandos de revisão; custo de obras longas)
 
 Feita e marcada com evidência: K02. A L07 continua em andamento e a J05 continua bloqueada à espera de leitores reais.

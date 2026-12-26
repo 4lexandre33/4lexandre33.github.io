@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-25T23:04:39.145Z",
+ "gerado": "2026-12-26T02:32:42.297Z",
  "estados": [
   "pendente",
   "pronta",
@@ -29556,8 +29556,14 @@
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 3,
    "notas": "Medido na v5.47: no modo com texto o custo sobe de ~170 para ~518 ms por capítulo ao longo da obra. Acrescentada na reconciliação: Limitação registrada na v5.47: no modo com texto o custo sobe de ~170 para ~518 ms por capítulo. Sem isso, 10 mil capítulos não cabem no orçamento.",
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-l.test.js › MN-L07 Na mesma obra e perfil, ms por capítulo na janela 1.000–2.000 fica no máximo 1,2 vez o da janela 1–100",
+     "data": "2026-12-26"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-L"

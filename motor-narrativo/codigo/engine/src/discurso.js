@@ -137,18 +137,22 @@ export function juntar(a, b, { P, re, foraDisponivel = false, escolher = (l) => 
  * Correferência na frase aceita: sujeito oculto (tópico contínuo), desambiguação de pronome, apelido sob controle.
  * estado: { ultimaElipse, apelidoEm: Map(id → índice), i } (índice da frase no capítulo)
  */
-export function refinarReferencia(texto, meta, prev, { P, re, estado }) {
+/* MN-L07: a expressão de cada nome é feita uma vez por discurso (sem flag g, test não guarda posição: mesmo resultado); o cache não entra no estado exportado */
+const reNome = (c, nome) => { let r = c.get(nome); if (!r) { const re = new RegExp(`\\b${nome}\\b`); const literal = /^[\p{L}\p{M} '’-]+$/u.test(String(nome));
+  /* nome sem metacaractere: sem a palavra no texto, a expressão não casa — o includes poupa o teste (mesmo resultado) */
+  r = literal ? { test: (t) => t.includes(nome) && re.test(t) } : re; c.set(nome, r); } return r; };
+export function refinarReferencia(texto, meta, prev, { P, re, estado, cacheRe = new Map() }) {
   const out = { texto, mudanca: null };
   if (!meta.quem || !P[meta.quem] || meta.tipo === 'fala' || /^—/.test(texto)) return out;
   const p = P[meta.quem];
   // 1. pronome no começo com outro personagem do mesmo gênero citado na frase anterior → nome
   if (/^(Ele|Ela)\b/.test(texto) && prev && prev.tipo !== 'quebra') {
-    const outro = Object.keys(P).find((k) => k !== meta.quem && P[k].genero === p.genero && new RegExp(`\\b${P[k].nome}\\b`).test(prev.texto || ''));
+    const outro = Object.keys(P).find((k) => k !== meta.quem && P[k].genero === p.genero && reNome(cacheRe, P[k].nome).test(prev.texto || ''));
     if (outro) { out.texto = texto.replace(/^(Ele|Ela)\b/, p.nome); out.mudanca = 'pronome desambiguado'; return out; }
   }
   // 2. apelido de novo cedo demais → nome
   for (const ap of p.apelidos || []) if (texto.includes(ap)) {
-    const ult = estado.apelidoEm.get(meta.quem); if (ult != null && estado.i - ult < 10) { const rival = prev && Object.keys(P).some((k) => k !== meta.quem && P[k].genero === p.genero && new RegExp(`\\b${P[k].nome}\\b`).test(prev.texto || '')); const pron = p.genero === 'f' ? 'ela' : 'ele'; const noInicio = texto.startsWith(ap) || texto.startsWith(ap.charAt(0).toUpperCase() + ap.slice(1)); out.texto = noInicio && !rival && prev?.quem === meta.quem ? texto.replace(new RegExp('^' + ap.charAt(0) + '?' + ap.slice(1), 'i'), pron.charAt(0).toUpperCase() + pron.slice(1)) : texto.replace(ap, p.nome); out.mudanca = 'apelido trocado'; } else estado.apelidoEm.set(meta.quem, estado.i);
+    const ult = estado.apelidoEm.get(meta.quem); if (ult != null && estado.i - ult < 10) { const rival = prev && Object.keys(P).some((k) => k !== meta.quem && P[k].genero === p.genero && reNome(cacheRe, P[k].nome).test(prev.texto || '')); const pron = p.genero === 'f' ? 'ela' : 'ele'; const noInicio = texto.startsWith(ap) || texto.startsWith(ap.charAt(0).toUpperCase() + ap.slice(1)); out.texto = noInicio && !rival && prev?.quem === meta.quem ? texto.replace(new RegExp('^' + ap.charAt(0) + '?' + ap.slice(1), 'i'), pron.charAt(0).toUpperCase() + pron.slice(1)) : texto.replace(ap, p.nome); out.mudanca = 'apelido trocado'; } else estado.apelidoEm.set(meta.quem, estado.i);
     if (out.mudanca) return out;
   }
   // 3. sujeito oculto: mesma pessoa agindo na frase anterior do mesmo parágrafo, sem rival do mesmo gênero, sem elipse logo antes
@@ -156,7 +160,7 @@ export function refinarReferencia(texto, meta, prev, { P, re, estado }) {
     const m = re.exec(texto); const s0 = m ? m[1] : /^(Ele|Ela)\b/.exec(texto)?.[1];
     if (s0 && (s0 === p.nome || s0 === 'Ele' || s0 === 'Ela' || (p.apelidos || []).includes(s0))) {
       const resto = texto.slice(s0.length).trimStart(); const v = resto.split(/[\s,]/)[0];
-      const rival = Object.keys(P).some((k) => k !== meta.quem && P[k].genero === p.genero && new RegExp(`\\b${P[k].nome}\\b`).test(prev.texto || ''));
+      const rival = Object.keys(P).some((k) => k !== meta.quem && P[k].genero === p.genero && reNome(cacheRe, P[k].nome).test(prev.texto || ''));
       const lm = lematizar(v);
       if (!rival && lm && lm.pessoa === 2 && !/^(se|não|nunca|já|só)$/.test(v) && estado.semente() < 0.4) { out.texto = resto.charAt(0).toUpperCase() + resto.slice(1); out.mudanca = 'sujeito oculto'; estado.ultimaElipse = estado.i; }
     }
@@ -181,7 +185,7 @@ export function criarDiscurso({ P, rnd, gerar = true, progressao = true }) {
     const con = C.inicio[Math.floor(rnd() * C.inicio.length)]; const corpo = comum ? t.charAt(0).toLowerCase() + t.slice(1) : t;
     return { texto: `${con} ${corpo}`, conectivo: con.replace(/,$/, '').toLowerCase(), relacao: rel };
   }
-  const estado = { apelidoEm: new Map(), ultimaElipse: null, i: 0, semente: rnd };
+  const estado = { apelidoEm: new Map(), ultimaElipse: null, i: 0, semente: rnd }; const cacheRe = new Map();
   return exporEstado({
     re, stats, estado,
     novoCapitulo() { estado.apelidoEm.clear(); estado.ultimaElipse = null; estado.i = 0; conhecidos.clear(); },
@@ -201,7 +205,7 @@ export function criarDiscurso({ P, rnd, gerar = true, progressao = true }) {
         if (prev?.tipo === 'quebra' && ['transicao', 'descricao', 'acao'].includes(meta.tipo) && inicioDaFrase(t, { re }) !== 'moldura' && !MARCA_TEMPO.test(t) && !MARCA_LUGAR.test(t)) { const w0 = (t.match(/^\S+/) || [''])[0]; const nome = re.exec(t); if (PALAVRA_COMUM.test(w0) || nome) { t = 'Mais tarde, ' + (nome ? t : t.charAt(0).toLowerCase() + t.slice(1)); stats.transicoesExplicitadas++; } }
         const k = inicioDaFrase(t, { conhecidos, re }); stats.inicios[k] = (stats.inicios[k] || 0) + 1;
       }
-      const r = refinarReferencia(t, meta, prev, { P, re, estado }); if (r.mudanca) { stats.correferencia[r.mudanca] = (stats.correferencia[r.mudanca] || 0) + 1; t = r.texto; }
+      const r = refinarReferencia(t, meta, prev, { P, re, estado, cacheRe }); if (r.mudanca) { stats.correferencia[r.mudanca] = (stats.correferencia[r.mudanca] || 0) + 1; t = r.texto; }
       const rel = relacaoEntre(prev, meta); if (rel) stats.relacoes[rel] = (stats.relacoes[rel] || 0) + 1;
       return t;
     },

@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.74.0
+- **Versão do motor:** 5.75.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-25T23:04:39.145Z
+- **Grafo gerado em:** 2026-12-26T02:32:42.297Z
 - **Tarefas:** 566 (270 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 550 de 566
-- **Requisitos:** 234, satisfeitos 228 (97,4%)
-- **Por estado:** concluida 550 · bloqueada 1 · pendente 15
+- **Concluídas:** 551 de 566
+- **Requisitos:** 234, satisfeitos 229 (97,9%)
+- **Por estado:** concluida 551 · bloqueada 1 · pendente 14
 
 ## Como usar (Claude Code)
 
@@ -37,7 +37,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [MN-I](#fase-mn-i) | PROGRAMA MN · REVISÃO POR IA EXTERNA (P1) | 5 | 5 |
 | [ ] | [MN-J](#fase-mn-j) | PROGRAMA MN · PROVAS DE ENTREGA (P1) | 9 | 4 |
 | [ ] | [MN-K](#fase-mn-k) | PROGRAMA MN · MELHORIAS OPCIONAIS APÓS ESTABILIZAÇÃO (P2) | 4 | 1 |
-| [ ] | [MN-L](#fase-mn-l) | PROGRAMA MN · EXECUÇÃO LOCAL E ORÇAMENTO DE RECURSOS (P0) | 8 | 7 |
+| [x] | [MN-L](#fase-mn-l) | PROGRAMA MN · EXECUÇÃO LOCAL E ORÇAMENTO DE RECURSOS (P0) | 8 | 8 |
 | [x] | [MN-M](#fase-mn-m) | PROGRAMA MN · BANCO LOCAL E MEMÓRIA DE GRANDE ESCALA (P0) | 9 | 9 |
 | [x] | [MN-N](#fase-mn-n) | PROGRAMA MN · EXPLICAÇÃO CAUSAL E HISTÓRIA INDIVIDUAL (P0) | 8 | 8 |
 | [x] | [MN-O](#fase-mn-o) | PROGRAMA MN · AGENTES, SIMULAÇÃO SELETIVA E FUTUROS (P1) | 10 | 10 |
@@ -3387,7 +3387,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Provas de entrega: Homologar 1.000 × 5.000 no modo integral. Aceite mínimo: 5 milhões de palavras mínimas, recuperação e auditoria causal por arco.
-- **Dependências:** `MN-J04` (concluída), `MN-J05` (bloqueada), `MN-A04` (concluída), `MN-L07` (pendente)
+- **Dependências:** `MN-J04` (concluída), `MN-J05` (bloqueada), `MN-A04` (concluída), `MN-L07` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-J`
 - **Arquivos afetados:** `tests`, `tools`, `docs/desenvolvimento`
@@ -3658,7 +3658,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase MN-L
 
-**PROGRAMA MN · EXECUÇÃO LOCAL E ORÇAMENTO DE RECURSOS (P0)** — 7 de 8 tarefas concluídas.
+**PROGRAMA MN · EXECUÇÃO LOCAL E ORÇAMENTO DE RECURSOS (P0)** — 8 de 8 tarefas concluídas.
 
 ### [x] MN-L01 · Fixar perfil offline CPU e entradas de execução
 
@@ -3875,9 +3875,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 10
 - **legado:** ["P15-F"]
 
-### [ ] MN-L07 · Manter estável o custo por capítulo à medida que o histórico cresce
+### [x] MN-L07 · Manter estável o custo por capítulo à medida que o histórico cresce
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-L07`
 - **Tipo:** macrotarefa
 - **Fase:** MN-L — PROGRAMA MN · EXECUÇÃO LOCAL E ORÇAMENTO DE RECURSOS (P0)
@@ -3893,15 +3893,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `package.json`, `engine/src/limites.js`, `engine/src/orcamentos.js`, `engine/src/observabilidade.js`, `site`, `tools`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] Na mesma obra e perfil, ms por capítulo na janela 1.000–2.000 fica no máximo 1,2 vez o da janela 1–100
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Na mesma obra e perfil, ms por capítulo na janela 1.000–2.000 fica no máximo 1,2 vez o da janela 1–100
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
-  - [ ] `tests/mn/fase-l.test.js › MN-L07 Na mesma obra e perfil, ms por capítulo na janela 1.000–2.000 fica no máximo 1,2 vez o da janela 1–100`
+  - [x] `tests/mn/fase-l.test.js › MN-L07 Na mesma obra e perfil, ms por capítulo na janela 1.000–2.000 fica no máximo 1,2 vez o da janela 1–100`
 - **Riscos:**
   - regressão de desempenho, memória ou formato: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; salvos antigos continuam legíveis
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-l.test.js › MN-L07 Na mesma obra e perfil, ms por capítulo na janela 1.000–2.000 fica no máximo 1,2 vez o da janela 1–100` (2026-12-26)
 - **Notas (correções, alterações, reaberturas, auditoria):**
   - Medido na v5.47: no modo com texto o custo sobe de ~170 para ~518 ms por capítulo ao longo da obra. Acrescentada na reconciliação: Limitação registrada na v5.47: no modo com texto o custo sobe de ~170 para ~518 ms por capítulo. Sem isso, 10 mil capítulos não cabem no orçamento.
 - **programa:** MN
@@ -5579,7 +5580,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 5
 - **Descrição:** Escala extrema e entrega verificável: Testar 100 mil passos completos de estado com informações remotas. Aceite mínimo: Incluir agenda, agentes, emoções, leitor e causas, distinguir de 100 mil textos.
-- **Dependências:** `MN-R01` (concluída), `MN-M08` (concluída), `MN-O09` (concluída), `MN-L07` (pendente)
+- **Dependências:** `MN-R01` (concluída), `MN-M08` (concluída), `MN-O09` (concluída), `MN-L07` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-R`
 - **Arquivos afetados:** `tests/longa-duracao`, `tests/escala`, `tools/cem-mil.mjs`, `docs/desenvolvimento`
@@ -20838,8 +20839,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `MN-J01` ✓, `MN-J02` ✓, `MN-J03` ✓, `MN-J04` ✓, `MN-J05` (bloqueada), `MN-J06` (pendente), `MN-J07` (pendente), `MN-J08` (pendente), `MN-J09` (pendente)
 - [ ] **REQ-MN-K** (Prompt-Claude-Motor.md · K) Melhorias opcionais após estabilização (P2)
   - tarefas: `MN-K01` (pendente), `MN-K02` ✓, `MN-K03` (pendente), `MN-K04` (pendente)
-- [ ] **REQ-MN-L** (Prompt-Claude-Motor.md · L) Execução local e orçamento de recursos (P0) — obrigatório
-  - tarefas: `MN-L01` ✓, `MN-L02` ✓, `MN-L03` ✓, `MN-L04` ✓, `MN-L05` ✓, `MN-L06` ✓, `MN-L07` (pendente), `MN-L08` ✓
+- [x] **REQ-MN-L** (Prompt-Claude-Motor.md · L) Execução local e orçamento de recursos (P0) — obrigatório
+  - tarefas: `MN-L01` ✓, `MN-L02` ✓, `MN-L03` ✓, `MN-L04` ✓, `MN-L05` ✓, `MN-L06` ✓, `MN-L07` ✓, `MN-L08` ✓
 - [x] **REQ-MN-M** (Prompt-Claude-Motor.md · M) Banco local e memória de grande escala (P0) — obrigatório
   - tarefas: `MN-M01` ✓, `MN-M02` ✓, `MN-M03` ✓, `MN-M04` ✓, `MN-M05` ✓, `MN-M06` ✓, `MN-M07` ✓, `MN-M08` ✓, `MN-M09` ✓
 - [x] **REQ-MN-N** (Prompt-Claude-Motor.md · N) Explicação causal e história individual (P0) — obrigatório
@@ -22803,7 +22804,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Feito na v5.57: opcoes.sementes { decisao, prosa, ensaio } — decisão (subsistemas, cascata, diretor, agentes), prosa (obra, discurso, diálogo, criatividade, aprendizado e as funções de dizer do afeto, das metas e do enredo, isoladas dos geradores de decisão) e ensaio (nunca toca a obra). Trocar só a prosa muda o texto e mantém os eventos de cada cena, o estado material e o estado final dos geradores de decisão; sem sementes, a obra é a de antes. Limite registrado: as emoções sentidas nas reações narradas dependem da prosa (camada de expressão), e o gerador da focalização é tratado como prosa. Acrescentada na reconciliação: Exigido no algoritmo por cena (seção 6, passo 1) e em nenhuma tarefa das tabelas.
 - [x] `MN-H11` Fixar a regra de contagem do corpo e conferir com contador independente
   - Acrescentada na reconciliação: Critério rígido da seção 11 ("fixe a regra de contagem… e teste com contador independente"); a auditoria mostrou que piloto e genérico contam diferente.
-- [ ] `MN-L07` Manter estável o custo por capítulo à medida que o histórico cresce
+- [x] `MN-L07` Manter estável o custo por capítulo à medida que o histórico cresce
   - Medido na v5.47: no modo com texto o custo sobe de ~170 para ~518 ms por capítulo ao longo da obra. Acrescentada na reconciliação: Limitação registrada na v5.47: no modo com texto o custo sobe de ~170 para ~518 ms por capítulo. Sem isso, 10 mil capítulos não cabem no orçamento.
 - [x] `MN-L08` Projetar custo por perfil e pausar por margem de disco antes de ensaios longos
   - Feito na v5.64: projecao-custo.js (ajustarCusto, projetarCusto) — custo por capítulo a + b·capítulo ajustado às medidas do próprio perfil, projeção para 100, 1.000, 10.000, 50.000 e 100.000 capítulos (tempo, disco, cabe com a margem, extrapolação marcada); CLI tools/mn/projetar-custo.mjs por perfil; executarLotesComMargem no lote durável pausa antes do lote quando a sobra ficaria abaixo da margem, salva o cursor (coleção cursor) e retoma em outro processo com o mesmo texto. A inclinação medida numa amostra curta é instável (0 a 0,8 ms por capítulo entre execuções); por isso a projeção marca extrapolação acima de 10× a amostra. Acrescentada na reconciliação: Seção 4 do prompt; L06 só exibe o disco e R03 só projeta os 100 mil integrais.
@@ -23606,6 +23607,10 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `MN-Q08` — teste: `tests/mn/fase-q-q08.test.js › MN-Q08 Cenário sem magia nem combate não herda portal, técnica ou título residual do piloto`
 - [x] `MN-R01` — teste: `tests/mn/fase-r.test.js › MN-R01 Cada execução indica quantos capítulos foram planejados, simulados, escritos, verificados, arquivados e reabertos`
 - [x] `MN-S01` — teste: `tests/mn/fase-s-s01.test.js › MN-S01 Tabela de aplicabilidade, A/B com mesmos limites e decisão fundamentada para cada família`
+
+### 2026-12-26
+
+- [x] `MN-L07` — teste: `tests/mn/fase-l.test.js › MN-L07 Na mesma obra e perfil, ms por capítulo na janela 1.000–2.000 fica no máximo 1,2 vez o da janela 1–100`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 

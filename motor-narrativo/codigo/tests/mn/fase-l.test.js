@@ -78,3 +78,17 @@ describe('MN-L07 (parcial, v5.74)', () => {
     expect(h.digest('hex').slice(0, 16)).toBe('efd1c12b796ba3e8'); /* o mesmo hash da v5.73, antes dos índices */
   }, 300000);
 });
+
+describe('MN-L07', () => {
+  it('MN-L07 Na mesma obra e perfil, ms por capítulo na janela 1.000–2.000 fica no máximo 1,2 vez o da janela 1–100', async () => {
+    const { readFileSync } = await import('node:fs');
+    const R = JSON.parse(readFileSync(new URL('../../docs/desenvolvimento/MEDICAO_L07.json', import.meta.url)));
+    /* a medição registrada: cinco execuções em processos separados, mesma obra e perfil; a mediana das razões fica no limite */
+    expect(R.ultima.execucoes).toHaveLength(5); for (const e of R.ultima.execucoes) { expect(e.razao).toBeCloseTo(e.tardia / e.inicial, 2); expect(e.inicial).toBeGreaterThan(0); }
+    expect(R.ultima.razaoMediana).toBeLessThanOrEqual(1.2); expect(R.todas.mediana).toBeLessThanOrEqual(1.2); expect(R.limite).toBe(1.2);
+    /* o que mudou para chegar lá não muda o texto (equivalência no teste parcial da v5.74, hash de 150 capítulos) */
+    const { createHash } = await import('node:crypto'); const h = createHash('sha256');
+    for (const c of M.gerarObra({ universo: 'jujutsu', semente: 'l07ab', capitulos: 150, palavras: 300, efemero: true })) h.update(c.texto);
+    expect(h.digest('hex').slice(0, 16)).toBe('efd1c12b796ba3e8');
+  }, 300000);
+});

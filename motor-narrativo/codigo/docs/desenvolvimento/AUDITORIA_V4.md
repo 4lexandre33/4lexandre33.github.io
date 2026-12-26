@@ -7,7 +7,7 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 270 |
-| Linhas dos módulos | 16.650 | 33.129 |
+| Linhas dos módulos | 16.650 | 33.137 |
 | Tamanho de obra.js | 175 KB | 9.8 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 104 |
 
@@ -30,10 +30,10 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | narrativa.js | 474 | 45.5 | 12 | 5 | sim | Fase 5 · inteligência narrativa (seções 27, 29, 32–35 e 57 da especificação v4). |
 | camadas-dados.js | 436 | 38.6 | 30 | 7 | sim | Norma C · tabelas das 5 camadas da narrativa. |
 | nucleo.js | 394 | 47.8 | 2 | 11 | sim | Fase 2 da especificação v4 · núcleo semântico. |
-| enredo.js | 379 | 38.1 | 2 | 6 | sim | Motor narrativo — v1.8 · Enredo por objetivos (esqueleto do piloto; termos canônicos em piloto.js). |
+| enredo.js | 379 | 38.3 | 2 | 6 | sim | Motor narrativo — v1.8 · Enredo por objetivos (esqueleto do piloto; termos canônicos em piloto.js). |
 | obra-base.js | 358 | 36.1 | 2 | 14 | sim | Motor narrativo — v5.47 · P15-A-01: a base de obra.js (tabelas, moldes e auxiliares do nível do módulo), separada |
 | agentes-fabrica-funcoes-01.js | 347 | 43.9 | 2 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: agentes-fabrica-funcoes-01 — parte de criarAgentes (agentes.js), movida para um módulo próprio. |
-| obra-capitulo-03.js | 339 | 53.8 | 3 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: obra-capitulo-03 — parte de gerarObra (obra.js), movida para um módulo próprio. |
+| obra-capitulo-03.js | 343 | 54.5 | 3 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: obra-capitulo-03 — parte de gerarObra (obra.js), movida para um módulo próprio. |
 | afeto.js | 338 | 25.2 | 7 | 4 | sim | Afeto — emoção, humor e temperamento de cada personagem (Parte 23, faixa 159). |
 | obra-capitulo-02.js | 329 | 49.4 | 3 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: obra-capitulo-02 — parte de gerarObra (obra.js), movida para um módulo próprio. |
 | acordos.js | 325 | 28.9 | 20 | 5 | sim | Acordos como entidade do núcleo (seção 148, P18-E-01). |
@@ -51,7 +51,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | objetivos.js | 254 | 22.8 | 12 | 5 | sim | Motor narrativo — v1.8 · Objetivos (o que cada um quer, precisa, prometeu) e o ciclo de vida deles. |
 | seres.js | 253 | 23.2 | 23 | 9 | sim | Motor narrativo — v2.2 · Seres e coisas: atributos, comportamentos, herança e polimorfismo (Parte 26). |
 | armazenamento.js | 243 | 31.3 | 7 | 2 | não | Motor narrativo — v4.2 · Armazenamento hierárquico (P02-A/P02-B, seção 24). |
-| arcos-narrativos.js | 238 | 23 | 7 | 3 | sim | Motor narrativo — v4.71 · P07-A-01: arcos narrativos simultâneos, de vários tipos e escalas (seções 62 e 63). |
+| arcos-narrativos.js | 238 | 23.1 | 7 | 3 | sim | Motor narrativo — v4.71 · P07-A-01: arcos narrativos simultâneos, de vários tipos e escalas (seções 62 e 63). |
 | saga.js | 238 | 21.5 | 1 | 4 | sim | Saga — motivos decidem o enredo em obras longas (Parte 24, faixas 174–176). |
 | detectores/index.js | 235 | 11.8 | 9 | 2 | não | T8–T15 · Os 8 detectores, um por função do narrador. |
 | dimensoes.js | 234 | 25.1 | 12 | 4 | sim | De onde cada dimensão é calculada (documentação e teste leem daqui). |
@@ -62,8 +62,8 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | entidades.js | 219 | 10.5 | 1 | 1 | não | Reconhece o mundo da história: personagens (com e sem nome), criaturas, lugares, objetos, |
 | aprendizado.js | 216 | 18.1 | 19 | 4 | sim | Motor narrativo — v4.0 · Aprendizado por feedback (Fase 8, seção 52). |
 | criticas.js | 216 | 29.3 | 7 | 6 | sim | Fase 7 · os 24 críticos especializados (seção 48) e a separação entre restrição obrigatória e preferência (seção 49). |
+| discurso.js | 216 | 19.5 | 11 | 5 | sim | Fase 6 · planejador de discurso e correferência (seções 37 e 40). |
 | agentes-fabrica-01.js | 215 | 17.7 | 20 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: agentes-fabrica-01 — parte de criarAgentes (agentes.js), movida para um módulo próprio. |
-| discurso.js | 212 | 19 | 11 | 5 | sim | Fase 6 · planejador de discurso e correferência (seções 37 e 40). |
 | pacotes.js | 210 | 21.7 | 12 | 7 | sim | Motor narrativo — v4.0 · Pacotes de universo (Fase 8, seção 61). |
 | multiverso.js | 209 | 17.9 | 10 | 5 | sim | Motor narrativo — v4.0 · Multiverso e fidelidade canônica (Fase 8, seções 62 e 63). |
 | obra-preparo-02.js | 207 | 39.5 | 5 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: obra-preparo-02 — parte de gerarObra (obra.js), movida para um módulo próprio. |
@@ -557,7 +557,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | MN-A00 | Importar o grafo MN, conferir com as tabelas do prompt e reconciliar com o legado | undefined | concluida |
 | MN-D10 | Separar sementes de decisão, de prosa e de ensaio | undefined | concluida |
 | MN-H11 | Fixar a regra de contagem do corpo e conferir com contador independente | undefined | concluida |
-| MN-L07 | Manter estável o custo por capítulo à medida que o histórico cresce | undefined | pendente |
+| MN-L07 | Manter estável o custo por capítulo à medida que o histórico cresce | undefined | concluida |
 | MN-L08 | Projetar custo por perfil e pausar por margem de disco antes de ensaios longos | undefined | concluida |
 | MN-N08 | Consultar a cadeia de nove elos (5 → 4.800) com arquivo frio, segredo parcial e ramo evitado | undefined | concluida |
 | MN-P08 | Executar o caso Lara: transmigração em 12 capítulos e carta no capítulo 900 | undefined | concluida |

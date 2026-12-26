@@ -5730,7 +5730,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
+   "concluida",
    "concluida"
   ],
   "evidencias": [
@@ -5763,6 +5763,11 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-l-l06.test.js › MN-L06 Exibir disco restante, último commit, estimativa por lote, gargalo e retomada segura",
     "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-l.test.js › MN-L07 Na mesma obra e perfil, ms por capítulo na janela 1.000–2.000 fica no máximo 1,2 vez o da janela 1–100",
+    "data": "2026-12-26"
    },
    {
     "tipo": "teste",

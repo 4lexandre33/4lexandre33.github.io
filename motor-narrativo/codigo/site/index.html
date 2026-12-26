@@ -4214,7 +4214,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.74.0";
+  var VERSAO = "5.75.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -16770,9 +16770,9 @@ N11.extincao 0.5: sumir desaparecer
         const alvo = m.maldicoes + 2 + k;
         criar({ chave: "maldicoes", dono: "G", escala: "medio", descricao: k === 1 ? "limpar as maldições que surgiam na cidade" : `conter a ${["", "", "segunda", "terceira", "quarta", "quinta", "sexta", "sétima", "oitava"][Math.min(8, k)] || "nova"} onda de maldições`, condicao: cf("minimo", "maldicoes", alvo), prioridade: 4 + Math.min(4, k), valor: 6, semAbandono: true }, cap7, k === 1 ? "as maldições estavam mais ousadas" : "outra onda começou");
       }
-      if (O3.lista.some((g) => g.chave === "aliadoB2" && g.estado === "concluido") && m.controle.Infinito >= ALVO_TEC && !O3.existeChave("mentor")) criar({ chave: "mentor", dono: "G", escala: "medio", descricao: "ensinar Megumi a não lutar sozinho", condicao: cf("minimo", "megumi", 4), prioridade: 5, valor: 8, semAbandono: true }, cap7, "alguém tinha feito isso por ele");
+      if ((O3._porChave().get("aliadoB2") || []).some((g) => g.chave === "aliadoB2" && g.estado === "concluido") && m.controle.Infinito >= ALVO_TEC && !O3.existeChave("mentor")) criar({ chave: "mentor", dono: "G", escala: "medio", descricao: "ensinar Megumi a não lutar sozinho", condicao: cf("minimo", "megumi", 4), prioridade: 5, valor: 8, semAbandono: true }, cap7, "alguém tinha feito isso por ele");
       if (m.passagem && m.aliados.size >= 2 && !O3.existeChave("preparo")) criar({ chave: "preparo", dono: "G", escala: "medio", descricao: "preparar os aliados para atravessar juntos", condicao: cf("minimo", "preparo", 4), prioridade: 6, valor: 9, semAbandono: true }, cap7, "sozinho, a travessia não bastava");
-      if (O3.lista.some((g) => g.chave === "fenda" && g.estado === "concluido") && !O3.existeChave("atravessar")) criar({ chave: "atravessar", dono: "G", escala: "medio", descricao: "atravessar a fenda e voltar vivo", semAbandono: true, condicao: cf("verdade", "passagem"), pre: cf("controle", "Infinito"), motivoPre: "sem o Infinito firme, atravessar seria suicídio", prioridade: 7, valor: 10 }, cap7, "entender já não bastava");
+      if ((O3._porChave().get("fenda") || []).some((g) => g.chave === "fenda" && g.estado === "concluido") && !O3.existeChave("atravessar")) criar({ chave: "atravessar", dono: "G", escala: "medio", descricao: "atravessar a fenda e voltar vivo", semAbandono: true, condicao: cf("verdade", "passagem"), pre: cf("controle", "Infinito"), motivoPre: "sem o Infinito firme, atravessar seria suicídio", prioridade: 7, valor: 10 }, cap7, "entender já não bastava");
     };
     const criarLongo = (cap7) => {
       if (m.longoCriado) return null;
@@ -17103,13 +17103,13 @@ N11.extincao 0.5: sumir desaparecer
         if (pai && !FINAIS.has(pai.estado)) O3.tentativa(pai, res2, cap7, res2 === "sim" ? 0 : 1, T2[0] || "");
       }
       reg(O3.atualizar(m, cap7, `${tipo}`));
-      const md = O3.lista.find((x) => x.chave === "mandante" && x.estado === "concluido");
+      const md = (O3._porChave().get("mandante") || []).find((x) => x.chave === "mandante" && x.estado === "concluido");
       if (md && !O3.existeChave("expor")) {
         const n = criar({ chave: "expor", dono: "G", escala: "medio", descricao: "expor o ancião Kiyoshi diante do conselho", condicao: cf("verdade", "exposto"), prioridade: 9, valor: 9, oponentes: ["X"], semAbandono: true }, cap7, "o mandante tinha nome");
         n.substitui = md.id;
       }
-      if (O3.lista.some((x) => x.chave === "imperio" && x.estado === "concluido") && !O3.existeChave("imperio2")) criar({ chave: "imperio2", dono: "G", escala: "longo", descricao: "levar esse lugar para outros mundos", condicao: cf("nunca"), prioridade: 6, valor: 10 }, cap7, "o primeiro lugar estava de pé");
-      const kx = O3.lista.find((x) => x.chave === "controlarHerdeiro" && x.estado === "concluido");
+      if ((O3._porChave().get("imperio") || []).some((x) => x.chave === "imperio" && x.estado === "concluido") && !O3.existeChave("imperio2")) criar({ chave: "imperio2", dono: "G", escala: "longo", descricao: "levar esse lugar para outros mundos", condicao: cf("nunca"), prioridade: 6, valor: 10 }, cap7, "o primeiro lugar estava de pé");
+      const kx = (O3._porChave().get("controlarHerdeiro") || []).find((x) => x.chave === "controlarHerdeiro" && x.estado === "concluido");
       if (kx && !O3.existeChave("liberdade")) criar({ chave: "liberdade", dono: "G", escala: "medio", descricao: "recuperar a liberdade diante do conselho", condicao: cf("verdade", "exposto"), prioridade: 9, valor: 9, oponentes: ["X"], semAbandono: true }, cap7, "o conselho tinha conseguido o que queria");
       if (m.geto.rompeu && !O3.existeChave("getoOposto")) {
         criar({ chave: "getoOposto", dono: "A", escala: "longo", descricao: "provar, à força, que estava certo sobre o mundo", condicao: cf("verdade", "getoVenceu"), impossivel: cf("verdade", "getoContido"), prioridade: 7, valor: 9 }, cap7, "a terceira recusa");
@@ -22293,12 +22293,22 @@ N11.extincao 0.5: sumir desaparecer
     const b2 = j === ". Lá fora, " ? bMin : bMin;
     return { texto: corpoA + j + b2, relacao: j === ". Lá fora, " ? "transicao" : "elaboracao", juncao: j.trim() || ";" };
   }
-  function refinarReferencia(texto2, meta, prev, { P: P5, re: re2, estado: estado2 }) {
+  var reNome = (c2, nome) => {
+    let r = c2.get(nome);
+    if (!r) {
+      const re2 = new RegExp(`\\b${nome}\\b`);
+      const literal2 = /^[\p{L}\p{M} '’-]+$/u.test(String(nome));
+      r = literal2 ? { test: (t3) => t3.includes(nome) && re2.test(t3) } : re2;
+      c2.set(nome, r);
+    }
+    return r;
+  };
+  function refinarReferencia(texto2, meta, prev, { P: P5, re: re2, estado: estado2, cacheRe = /* @__PURE__ */ new Map() }) {
     const out = { texto: texto2, mudanca: null };
     if (!meta.quem || !P5[meta.quem] || meta.tipo === "fala" || /^—/.test(texto2)) return out;
     const p = P5[meta.quem];
     if (/^(Ele|Ela)\b/.test(texto2) && prev && prev.tipo !== "quebra") {
-      const outro = Object.keys(P5).find((k) => k !== meta.quem && P5[k].genero === p.genero && new RegExp(`\\b${P5[k].nome}\\b`).test(prev.texto || ""));
+      const outro = Object.keys(P5).find((k) => k !== meta.quem && P5[k].genero === p.genero && reNome(cacheRe, P5[k].nome).test(prev.texto || ""));
       if (outro) {
         out.texto = texto2.replace(/^(Ele|Ela)\b/, p.nome);
         out.mudanca = "pronome desambiguado";
@@ -22308,7 +22318,7 @@ N11.extincao 0.5: sumir desaparecer
     for (const ap of p.apelidos || []) if (texto2.includes(ap)) {
       const ult = estado2.apelidoEm.get(meta.quem);
       if (ult != null && estado2.i - ult < 10) {
-        const rival = prev && Object.keys(P5).some((k) => k !== meta.quem && P5[k].genero === p.genero && new RegExp(`\\b${P5[k].nome}\\b`).test(prev.texto || ""));
+        const rival = prev && Object.keys(P5).some((k) => k !== meta.quem && P5[k].genero === p.genero && reNome(cacheRe, P5[k].nome).test(prev.texto || ""));
         const pron = p.genero === "f" ? "ela" : "ele";
         const noInicio = texto2.startsWith(ap) || texto2.startsWith(ap.charAt(0).toUpperCase() + ap.slice(1));
         out.texto = noInicio && !rival && prev?.quem === meta.quem ? texto2.replace(new RegExp("^" + ap.charAt(0) + "?" + ap.slice(1), "i"), pron.charAt(0).toUpperCase() + pron.slice(1)) : texto2.replace(ap, p.nome);
@@ -22322,7 +22332,7 @@ N11.extincao 0.5: sumir desaparecer
       if (s0 && (s0 === p.nome || s0 === "Ele" || s0 === "Ela" || (p.apelidos || []).includes(s0))) {
         const resto = texto2.slice(s0.length).trimStart();
         const v2 = resto.split(/[\s,]/)[0];
-        const rival = Object.keys(P5).some((k) => k !== meta.quem && P5[k].genero === p.genero && new RegExp(`\\b${P5[k].nome}\\b`).test(prev.texto || ""));
+        const rival = Object.keys(P5).some((k) => k !== meta.quem && P5[k].genero === p.genero && reNome(cacheRe, P5[k].nome).test(prev.texto || ""));
         const lm = lematizar(v2);
         if (!rival && lm && lm.pessoa === 2 && !/^(se|não|nunca|já|só)$/.test(v2) && estado2.semente() < 0.4) {
           out.texto = resto.charAt(0).toUpperCase() + resto.slice(1);
@@ -22354,6 +22364,7 @@ N11.extincao 0.5: sumir desaparecer
       return { texto: `${con} ${corpo}`, conectivo: con.replace(/,$/, "").toLowerCase(), relacao: rel2 };
     }
     const estado2 = { apelidoEm: /* @__PURE__ */ new Map(), ultimaElipse: null, i: 0, semente: rnd };
+    const cacheRe = /* @__PURE__ */ new Map();
     return exporEstado({
       re: re2,
       stats,
@@ -22394,7 +22405,7 @@ N11.extincao 0.5: sumir desaparecer
           const k = inicioDaFrase(t3, { conhecidos, re: re2 });
           stats.inicios[k] = (stats.inicios[k] || 0) + 1;
         }
-        const r = refinarReferencia(t3, meta, prev, { P: P5, re: re2, estado: estado2 });
+        const r = refinarReferencia(t3, meta, prev, { P: P5, re: re2, estado: estado2, cacheRe });
         if (r.mudanca) {
           stats.correferencia[r.mudanca] = (stats.correferencia[r.mudanca] || 0) + 1;
           t3 = r.texto;
@@ -32570,7 +32581,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/obra-capitulo-03.js
-  var CONTRATO9 = Object.freeze({ "responsabilidade": "v4.44 · P03-G-04: um plano por ação da frase — a 2ª oração de uma frase composta planeja a sua própria açã; v4.44 · P03-G-01: frase montada fora de uma tentativa (sem slot) também planeja: o núcleo valida a ação an; Fase 6: ação montada pela gramática (sintagmas com traços → coordenação com elipse ou subordinad; v4.60 · BUG-025: a descrição tem finalidade decidida antes do texto (seção 78), e o detalhe segue a final; v2.6 · 41: par adjacente — pergunta feita a alguém presente recebe resposta, recusa ou desvio na ho; Fase 4: a personalidade decide o primeiro movimento (quem é fechado recusa, quem é pouco honesto", "modulo": "obra-capitulo-03", "funcoes": ["capitulo4"], "obra": ["$falharDepois", "$marcoCena", "AF", "AG", "ATO", "CKP", "CRIT", "DEC", "DIARIO", "DICENDI2", "DIV", "DLG", "E", "EXP", "EXPR", "FIGURANTES", "G", "HOOKS_PROSA", "LIM", "LING", "LM", "MEM", "MOT", "MW", "NI", "NUC", "OB", "P", "PERTENCES", "PESO", "RD", "REL", "RNGS", "SELECAO", "SG", "TOM", "U", "alvoPalavras", "anotar", "barradosK3", "cont", "dentroDeTentativa", "emitir", "escolher", "escolherD", "exposicaoDe", "figuranteDe", "hashSem", "local", "mudarRel", "opcoes", "registro", "relDe", "relDiario", "relPares", "rnd", "saberes", "sincObjetivos", "sincronizarHora"], "capitulo": ["AUD", "AVULSO", "GD", "PAUTA", "PESO_MODO", "ROT", "SLOT", "TENSAS", "TX_PROSA", "abrirCena", "acao", "acaoLista", "agirComposto", "alvoCena", "alvoDaCena", "c", "cenaAtual", "cenaParalela", "cenas", "checar", "comMarco", "comecos", "comoPlano", "composta", "conversa", "conversa0", "copiarCtx", "ctx", "ctxAnterior", "desfazerParesNovos", "doerFerido", "ecoEmocional", "elipticos", "encher", "ensinar", "exporAlgo", "extrasDeFuncao", "faixaAlvo", "falar", "falar0", "falar1", "fatoPara", "fecharSlot", "figurante", "finalidadeDescricao", "foraDaCena", "frase", "frases", "importanciaCena", "itemRoteiro", "lembrar", "longa", "lugarPara", "meta", "modoCena", "montarRoteiro", "muitoLonga", "narrarObjetivos", "outroDe", "palavras", "pc", "pctx", "pegadas", "pensar", "pensarComCausa", "pparte", "reagir", "reagirTransicao", "reaplicarPlanoNaPosse", "ref", "reforcarLonga", "responderPergunta", "restaurarCtx", "roteiroLog", "sabe", "sentir", "sortearFaixa", "sortearFuncao", "tentar", "tentar0", "toks", "ultimaFala", "vistaRelDe", "vistos3"] });
+  var CONTRATO9 = Object.freeze({ "responsabilidade": "v4.44 · P03-G-04: um plano por ação da frase — a 2ª oração de uma frase composta planeja a sua própria açã; v4.44 · P03-G-01: frase montada fora de uma tentativa (sem slot) também planeja: o núcleo valida a ação an; Fase 6: ação montada pela gramática (sintagmas com traços → coordenação com elipse ou subordinad; v4.60 · BUG-025: a descrição tem finalidade decidida antes do texto (seção 78), e o detalhe segue a final; v2.6 · 41: par adjacente — pergunta feita a alguém presente recebe resposta, recusa ou desvio na ho; Fase 4: a personalidade decide o primeiro movimento (quem é fechado recusa, quem é pouco honesto", "modulo": "obra-capitulo-03", "funcoes": ["capitulo4"], "obra": ["$falharDepois", "$marcoCena", "$relCls", "AF", "AG", "ATO", "CKP", "CRIT", "DEC", "DIARIO", "DICENDI2", "DIV", "DLG", "E", "EXP", "EXPR", "FIGURANTES", "G", "HOOKS_PROSA", "LIM", "LING", "LM", "MEM", "MOT", "MW", "NI", "NUC", "OB", "P", "PERTENCES", "PESO", "RD", "REL", "RNGS", "SELECAO", "SG", "TOM", "U", "alvoPalavras", "anotar", "barradosK3", "cont", "dentroDeTentativa", "emitir", "escolher", "escolherD", "exposicaoDe", "figuranteDe", "hashSem", "local", "mudarRel", "opcoes", "registro", "relDe", "relDiario", "relPares", "rnd", "saberes", "sincObjetivos", "sincronizarHora"], "capitulo": ["AUD", "AVULSO", "GD", "PAUTA", "PESO_MODO", "ROT", "SLOT", "TENSAS", "TX_PROSA", "abrirCena", "acao", "acaoLista", "agirComposto", "alvoCena", "alvoDaCena", "c", "cenaAtual", "cenaParalela", "cenas", "checar", "comMarco", "comecos", "comoPlano", "composta", "conversa", "conversa0", "copiarCtx", "ctx", "ctxAnterior", "desfazerParesNovos", "doerFerido", "ecoEmocional", "elipticos", "encher", "ensinar", "exporAlgo", "extrasDeFuncao", "faixaAlvo", "falar", "falar0", "falar1", "fatoPara", "fecharSlot", "figurante", "finalidadeDescricao", "foraDaCena", "frase", "frases", "importanciaCena", "itemRoteiro", "lembrar", "longa", "lugarPara", "meta", "modoCena", "montarRoteiro", "muitoLonga", "narrarObjetivos", "outroDe", "palavras", "pc", "pctx", "pegadas", "pensar", "pensarComCausa", "pparte", "reagir", "reagirTransicao", "reaplicarPlanoNaPosse", "ref", "reforcarLonga", "relSnapshot", "responderPergunta", "restaurarCtx", "roteiroLog", "sabe", "sentir", "sortearFaixa", "sortearFuncao", "tentar", "tentar0", "toks", "ultimaFala", "vistaRelDe", "vistos3"] });
   function capitulo4(__ob, __cap) {
     if (__ob.EXP.eventoAntes) {
       if (!__ob.EXP.planoVerboFixo) __ob.HOOKS_PROSA.operadorDoVerbo = (inf) => verboDoMundo(inf)?.mundo?.evento || null;
@@ -32719,6 +32730,19 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       }
       return ok;
     };
+    __cap.relSnapshot = () => {
+      const ks = Object.keys(__ob.P);
+      let C2 = __ob.$relCls;
+      if (!C2 || ks.length < C2.n || C2.n && ks[C2.n - 1] !== C2.ult) C2 = __ob.$relCls = { n: 0, ult: null, vistas: [], soltas: [] };
+      for (; C2.n < ks.length; C2.n++) {
+        const x = ks[C2.n];
+        (__cap.vistaRelDe(x) ? C2.vistas : C2.soltas).push(x);
+      }
+      C2.ult = ks[ks.length - 1] ?? null;
+      const out = C2.vistas.map((x) => [x, null]);
+      for (const x of C2.soltas) out.push([x, Object.keys(__ob.P[x].rel || {})]);
+      return out;
+    };
     __cap.vistaRelDe = (x) => {
       const r = __ob.P[x].rel;
       return !!r && !!__ob.relDiario && __ob.relDe?.get(x) === r;
@@ -32740,7 +32764,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         const snap = __cap.ctx.donos ? { ...__cap.ctx.donos } : null;
         if (__ob.relDiario && !__ob.dentroDeTentativa) __ob.relDiario.length = 0;
         const jr0 = __ob.relDiario?.length ?? 0;
-        const relK = __ob.EXP.eventoAntes ? Object.keys(__ob.P).map((x) => [x, __cap.vistaRelDe(x) ? null : Object.keys(__ob.P[x].rel || {})]) : null;
+        const relK = __ob.EXP.eventoAntes ? __cap.relSnapshot() : null;
         const c0 = __cap.TX_PROSA ? __cap.copiarCtx() : null;
         const d0 = __cap.TX_PROSA ? __ob.DLG.instantaneo() : null;
         const p0 = __cap.AUD ? __cap.pegadas() : null;
@@ -34664,7 +34688,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.74.0";
+  var VERSAO_CHECKPOINT = "5.75.0";
   function escreverObra(opcoes = {}) {
     const it = gerarObra(opcoes);
     let r;

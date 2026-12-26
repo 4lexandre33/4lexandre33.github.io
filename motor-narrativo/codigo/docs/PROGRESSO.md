@@ -4,6 +4,12 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-26 · v5.75.0 · Programa MN, 134 de 149: obras longas sem ficar mais lentas
+
+Numa obra de 2.000 capítulos, os do fim agora custam quase o mesmo que os do começo: em mediana, de 1,12 a 1,17 vez, quando o limite era 1,2. O texto gerado continua exatamente igual.
+
+A medição foi repetida quinze vezes, porque o tempo dos primeiros capítulos varia bastante de uma execução para outra no mesmo computador. Em 5 das 15 a razão passou de 1,2; a mediana ficou abaixo.
+
 ## 2026-12-25 · v5.74.0 · Programa MN, 133 de 149: revisar escrevendo
 
 Agora dá para pedir revisões por escrito, como `troque "mão esquerda" por "mão direita" na cena c1`.
