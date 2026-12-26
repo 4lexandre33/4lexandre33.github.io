@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-25T21:39:20.313Z",
+ "gerado": "2026-12-26T00:31:41.783Z",
  "totais": {
-  "modulos": 269,
-  "linhas": 33035,
-  "kb": 3124,
+  "modulos": 270,
+  "linhas": 33129,
+  "kb": 3135,
   "obraKB": 9.8,
   "naGeracao": 104,
   "foraDaGeracao": [
@@ -34,6 +34,7 @@
    "catalogos/bibliotecas.js",
    "centering.js",
    "classes.js",
+   "comandos-revisao.js",
    "combinacoes.js",
    "comparar-fatos-texto.js",
    "composicao-dados.js",
@@ -427,8 +428,8 @@
    "exposto": true
   },
   "arcos-narrativos.js": {
-   "linhas": 232,
-   "kb": 22.3,
+   "linhas": 238,
+   "kb": 23.1,
    "exportacoes": 7,
    "imports": [
     "serializacao.js"
@@ -983,6 +984,22 @@
    "naGeracao": true,
    "exposto": true
   },
+  "comandos-revisao.js": {
+   "linhas": 80,
+   "kb": 8.6,
+   "exportacoes": 1,
+   "imports": [
+    "edicao-ramo.js",
+    "comparar-fatos-texto.js"
+   ],
+   "importadoPor": [
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.74 · MN-K02: comandos escritos de revisão com gramática restrita.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "combinacoes.js": {
    "linhas": 220,
    "kb": 19.7,
@@ -1005,6 +1022,7 @@
    "imports": [],
    "importadoPor": [
     "alinhamento-semantico.js",
+    "comandos-revisao.js",
     "edicao-ramo.js",
     "index-mn.js"
    ],
@@ -1707,6 +1725,7 @@
     "previa-impacto.js"
    ],
    "importadoPor": [
+    "comandos-revisao.js",
     "index-mn.js"
    ],
    "responsabilidade": "Motor narrativo — MN-I04: separa edição superficial de alteração factual. Cada cena tem um histórico de versões de",
@@ -2296,8 +2315,8 @@
    "exposto": true
   },
   "index-mn.js": {
-   "linhas": 83,
-   "kb": 7.4,
+   "linhas": 84,
+   "kb": 7.5,
    "exportacoes": 0,
    "imports": [
     "contratos-mn.js",
@@ -2380,7 +2399,8 @@
     "edicao-ramo.js",
     "alinhamento-semantico.js",
     "perfis-extensos.js",
-    "dramaturgia-geracao.js"
+    "dramaturgia-geracao.js",
+    "comandos-revisao.js"
    ],
    "importadoPor": [
     "index.js"
@@ -2948,8 +2968,8 @@
    "exposto": true
   },
   "memoria.js": {
-   "linhas": 511,
-   "kb": 48.8,
+   "linhas": 515,
+   "kb": 49.5,
    "exportacoes": 11,
    "imports": [
     "serializacao.js",
@@ -3816,7 +3836,7 @@
   },
   "paralelos.js": {
    "linhas": 124,
-   "kb": 11.6,
+   "kb": 11.8,
    "exportacoes": 5,
    "imports": [
     "serializacao.js"
@@ -4356,8 +4376,8 @@
    "exposto": true
   },
   "rede.js": {
-   "linhas": 200,
-   "kb": 15.8,
+   "linhas": 203,
+   "kb": 16.2,
    "exportacoes": 2,
    "imports": [
     "serializacao.js"

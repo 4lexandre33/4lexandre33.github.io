@@ -2,6 +2,17 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 175 · 2026-12-25 · v5.74.0 · programa MN: 133/149 e 22/28 requisitos (comandos de revisão; custo de obras longas)
+
+Feita e marcada com evidência: K02. A L07 continua em andamento e a J05 continua bloqueada à espera de leitores reais.
+- **K02 · comandos escritos de revisão** (comandos-revisao.js): gramática restrita (trocar, remover, inserir, restaurar).
+  - Comando ambíguo só gera prévia e não grava nada, nem com aprovação.
+  - Sem ambiguidade, passa pela separação superficial × material: a mudança de fato fica pendente até a aprovação e, aprovada, vai para um ramo novo.
+- **L07:** sete varreduras viraram índices ou caches, com o mesmo texto (150 capítulos com o hash idêntico ao da v5.73; 450 capítulos com o hash de antes; hashes de controle iguais).
+  - A janela 1.000–2.000 caiu de ~149 para ~143 ms por capítulo.
+  - A janela 1–100 varia de 104 a 121 ms entre execuções do mesmo código, então a razão fica entre 1,17 e 1,39. Ainda não está abaixo de 1,2 de forma estável.
+  - Paginar o histórico foi medido de novo, sem nada rodando em paralelo: piora a razão (1,31–1,46).
+
 ## Incremento 174 · 2026-12-25 · v5.73.0 · programa MN: 132/149 e 22/28 requisitos (validação integral, ensaio de 100 capítulos, leitura cega preparada)
 
 Feitas e marcadas com evidência: J03, J04. J05 está bloqueada à espera de leitores reais, com o material pronto.

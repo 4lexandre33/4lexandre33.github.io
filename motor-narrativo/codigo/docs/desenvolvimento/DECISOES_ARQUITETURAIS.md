@@ -307,3 +307,5 @@
 304. **Nome próprio no avaliador** (MN-G09): maiúscula no meio da frase, depois de minúscula, marca o nome. Assim ", Severo" não conta como erro só porque "severo" também é adjetivo.
 305. **Capítulo que repete material conta como bloqueado na validação** (MN-J03): 60% ou mais de frases longas já vistas é bloqueio no relatório, mesmo quando o motor publicou o capítulo (sem piso).
 306. **Leitura cega sem simulação** (MN-J05): a análise só decide com respostas reais e com mínimos (5 leitores, 30 comparações por critério, teste do sinal). Sem isso, o estado fica "sem leitores" ou "insuficiente" e a tarefa continua bloqueada.
+307. **Comando de revisão com gramática fechada** (MN-K02): o que está fora da gramática é recusado com motivo; comando ambíguo nunca grava nada, e o que grava passa pela mesma regra de fatos das edições (I04).
+308. **Cache só do que não muda mais** (MN-L07): a vista de um arco fora dos abertos e do pós-clímax é guardada e refeita se o nome do dono mudar; a prova é o texto idêntico em obras longas.

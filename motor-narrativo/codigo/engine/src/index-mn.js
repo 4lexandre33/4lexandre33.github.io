@@ -80,3 +80,4 @@ export { aplicarEdicao, registrarTextoDaCena, lerVersoesDaCena, historicoDeEdico
 export { verificarAlinhamento } from './alinhamento-semantico.js'; // MN-Q07
 export { PERFIS_EXTENSOS, opcoesDoPerfil, auditarExpansao } from './perfis-extensos.js'; // MN-Q06
 export { PECAS_DRAMATURGIA, FASES_CAPITULO, normalizarDramaturgia, faseDoCapitulo, ajustarCenasDramaticas, janelaDeDilema } from './dramaturgia-geracao.js'; // MN-G09
+export { interpretarComando, previaDoComando, executarComando } from './comandos-revisao.js'; // MN-K02

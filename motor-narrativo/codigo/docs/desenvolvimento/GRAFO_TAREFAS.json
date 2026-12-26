@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-25T21:02:43.798Z",
+ "gerado": "2026-12-25T23:04:39.145Z",
  "estados": [
   "pendente",
   "pronta",
@@ -26219,9 +26219,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 2,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.74: comandos-revisao.js (interpretarComando, previaDoComando, executarComando) — gramática restrita (trocar, remover, inserir, restaurar; trechos entre aspas; cena e ocorrência opcionais); fora dela, recusa com motivo. Ambíguo (trecho em mais de uma cena, várias ocorrências sem dizer qual, trecho ou ocorrência inexistente, pronome solto) devolve só a prévia e não grava nada, nem com aprovação; sem ambiguidade passa por aplicarEdicao: fato preservado entra, mudança de fato fica pendente e, aprovada, vai para ramo novo. No capítulo gerado, trocar o nome do protagonista sem dizer a ocorrência é só prévia, e em todas fica pendente.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-k-k02.test.js › MN-K02 Comando ambíguo gera prévia e nunca altera fatos automaticamente",
+     "data": "2026-12-25"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-K"

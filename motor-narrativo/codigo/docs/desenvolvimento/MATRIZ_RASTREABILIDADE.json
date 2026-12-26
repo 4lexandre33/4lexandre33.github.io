@@ -5698,11 +5698,17 @@
   ],
   "estados": [
    "pendente",
-   "pendente",
+   "concluida",
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-k-k02.test.js › MN-K02 Comando ambíguo gera prévia e nunca altera fatos automaticamente",
+    "data": "2026-12-25"
+   }
+  ]
  },
  {
   "requisito": "REQ-MN-L",

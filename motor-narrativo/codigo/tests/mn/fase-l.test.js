@@ -70,3 +70,11 @@ describe('MN-L07 (parcial)', () => {
     expect(M.detectarParalelos(arcos, { cache: new Map() })).toEqual(M.detectarParalelos(arcos));
   });
 });
+
+describe('MN-L07 (parcial, v5.74)', () => {
+  it('MN-L07 parcial: índices da v5.74 (perguntas abertas, idf por consulta, vista de arco guardada, forma em cache) dão o mesmo texto', async () => {
+    const { createHash } = await import('node:crypto'); const h = createHash('sha256');
+    for (const c of M.gerarObra({ universo: 'jujutsu', semente: 'l07ab', capitulos: 150, palavras: 300, efemero: true })) h.update(c.texto);
+    expect(h.digest('hex').slice(0, 16)).toBe('efd1c12b796ba3e8'); /* o mesmo hash da v5.73, antes dos índices */
+  }, 300000);
+});

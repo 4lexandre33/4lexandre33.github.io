@@ -4,12 +4,12 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 132 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Tarefas | 133 / 149 concluídas (141 do prompt, 8 acrescentadas) |
 | Requisitos | 22 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
 | Dependências | 290 |
 | Ondas | 31 |
-| Prontas agora | MN-K02, MN-L07 |
+| Prontas agora | MN-L07 |
 | Caminho crítico (7) | MN-J05 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
@@ -964,7 +964,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## K · Melhorias opcionais após estabilização (P2)
 
-Áreas: perfil-linguistico.js, pcfg.js, aprendizado.js, calibracao-humana.js. 0 de 4 concluídas.
+Áreas: perfil-linguistico.js, pcfg.js, aprendizado.js, calibracao-humana.js. 1 de 4 concluídas.
 
 ### [ ] MN-K01 · Calibrar preferências por gênero e estilo com dados revisados
 
@@ -975,13 +975,15 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Base no legado:** P14-B
 - **Situação na v5.47:** Depende de avaliação humana (calibracao-humana.js existe, fora da geração).
 
-### [ ] MN-K02 · Adicionar comandos escritos de revisão com gramática restrita
+### [x] MN-K02 · Adicionar comandos escritos de revisão com gramática restrita
 
-- **Estado:** pendente · **Prioridade:** P2 · **Onda:** 26
+- **Estado:** concluida · **Prioridade:** P2 · **Onda:** 26
 - **Depende de:** J04
 - **Aceite:** Comando ambíguo gera prévia e nunca altera fatos automaticamente
 - **Teste previsto:** `tests/mn/fase-k.test.js › MN-K02 Comando ambíguo gera prévia e nunca altera fatos automaticamente`
 - **Base no legado:** sem equivalente
+- **Situação na v5.47:** Feito na v5.74: comandos-revisao.js (interpretarComando, previaDoComando, executarComando) — gramática restrita (trocar, remover, inserir, restaurar; trechos entre aspas; cena e ocorrência opcionais); fora dela, recusa com motivo. Ambíguo (trecho em mais de uma cena, várias ocorrências sem dizer qual, trecho ou ocorrência inexistente, pronome solto) devolve só a prévia e não grava nada, nem com aprovação; sem ambiguidade passa por aplicarEdicao: fato preservado entra, mudança de fato fica pendente e, aprovada, vai para ramo novo. No capítulo gerado, trocar o nome do protagonista sem dizer a ocorrência é só prévia, e em todas fica pendente.
+- **Evidências:** `tests/mn/fase-k-k02.test.js › MN-K02 Comando ambíguo gera prévia e nunca altera fatos automaticamente`
 
 ### [ ] MN-K03 · Comparar novas gramáticas e léxico com ablação
 

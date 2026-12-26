@@ -178,11 +178,12 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     // v4.17 · BUG-031-09: lugar e presentes já pesam no componente de contexto; com consultaSemContexto, não entram também nos termos
     const qt = termos((consultaSemContexto ? [contexto.texto, contexto.objetivo] : [contexto.texto, contexto.objetivo, contexto.lugar, ...(contexto.presentes || [])]).filter(Boolean).join(' '));
     const passa = (e) => cap - e.cap >= (contexto.minIdade ?? 0) && (contexto.incluirArquivados || !arquivado(e, cap)) && (contexto.incluirEsquecidos || !esquecidos.has(e.idx));
+    const PK = Object.entries(pesosR); /* MN-L07: as entradas dos pesos uma vez por consulta (mesma ordem de soma) */
     const pontuar = (e, sim, maxS) => {
       const ctx = (e.lugar && e.lugar === contexto.lugar ? 0.5 : 0) + ((e.com || []).some((x) => (contexto.presentes || []).includes(x)) ? 0.5 : 0);
       const rec = 1 / (1 + Math.max(0, cap - e.cap) / 10);
       const comp = { sim: escalaFixa ? Math.min(1, sim / escalaFixa) : sim / maxS, imp: e.importancia, emo: e.emo, ctx, rec, pend: e.pendente ? 1 : 0 };
-      const R = Object.entries(pesosR).reduce((s, [k, w]) => s + w * comp[k], 0) * (0.5 + 0.5 * acessibilidade(e, cap));
+      let sR = 0; for (const [k, w] of PK) sR = sR + w * comp[k]; const R = sR * (0.5 + 0.5 * acessibilidade(e, cap));
       return { ep: e, R: +R.toFixed(4), comp };
     };
     // 1) quem tem termo em comum com a consulta: similaridade exata (e o máximo que normaliza)
@@ -200,7 +201,10 @@ export function criarMemoria({ nucleo = null, k1 = 1.4, b = 0.75, idadeArquivo =
     const tetoConsulta = () => { const N = eps.length || 1; let ub = 0; for (const w of new Set(qt)) { const n = df.get(w) || 0; ub += Math.log(1 + (N - n + 0.5) / (n + 0.5)) * (k1 + 1); } return ub; };
     const escalaFixa = normalizacaoFixa ? Math.max(1e-9, normalizacaoFixa * tetoConsulta()) : null;
     const sims = new Map(); let maxS = 1e-9; // v6 · BUG-012: sem espalhar 150 mil argumentos
-    for (const i of comTermo) { const e = eps[i]; if (!passa(e)) continue; const v = bm25(qt, e, ix); sims.set(i, v); if (v > maxS) maxS = v; }
+    /* MN-L07: idf de cada termo e média de tamanho calculados uma vez por consulta (as mesmas contas de bm25) */
+    const N25 = eps.length || 1, avg25 = somaLen / N25 || 1; const idf25 = new Map(); for (const w of qt) if (!idf25.has(w)) { const n = df.get(w) || 0; idf25.set(w, Math.log(1 + (N25 - n + 0.5) / (n + 0.5))); }
+    const pos25 = qt.map((w) => ix?.get(w)); const bm25q = (e) => { let s = 0; for (let j = 0; j < qt.length; j++) { const f = pos25[j]?.get(e.idx); if (!f) continue; s += idf25.get(qt[j]) * ((f * (k1 + 1)) / (f + k1 * (1 - b + (b * e.len) / avg25))); } return s; };
+    for (const i of comTermo) { const e = eps[i]; if (!passa(e)) continue; const v = bm25q(e); sims.set(i, v); if (v > maxS) maxS = v; }
     if (contexto.incluirArquivados) for (const i of porDono.get(dono) || []) { const e = eps[i]; if (!e.arq || !passa(e)) continue; // arquivados: termos recalculados do frio
       const fq = new Map(); for (const w of termos(textoDe(completo(e)))) fq.set(w, (fq.get(w) || 0) + 1); const v = bm25(qt, e, new Map([...fq].map(([w, f]) => [w, new Map([[i, f]])]))); if (v > 0) { sims.set(i, v); if (v > maxS) maxS = v; } }
     const r = []; const visto = new Set();

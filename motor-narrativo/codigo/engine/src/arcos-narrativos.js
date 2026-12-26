@@ -112,8 +112,9 @@ export function criarArcos({ nomeDe = (x) => x, limiteAdormecido = 8 } = {}) {
     }
     // perguntas abertas de cada arco (as das cenas e pendências dos objetivos dele e das tarefas curtas que o servem)
     const abertasDoArco = new Map();
-    for (const q of questoes) { if (q.desfecho || !q.arco) continue; const r = arcoDaPergunta(q, O); if (r == null) continue; (abertasDoArco.get(r) || abertasDoArco.set(r, []).get(r)).push(q.id); }
-    for (const id of abertos) { const a = arcos.get(id); const ids = new Set(abertasDoArco.get(id) || []); a.perguntas = questoes.filter((q) => ids.has(q.id)).map((q) => ({ id: q.id, pergunta: q.pergunta, desde: q.cap, origem: q.origem })); }
+    for (const q of questoes) { if (q.desfecho || !q.arco) continue; const r = arcoDaPergunta(q, O); if (r == null) continue; (abertasDoArco.get(r) || abertasDoArco.set(r, []).get(r)).push(q); }
+    /* MN-L07: as perguntas de cada arco já saem na ordem de `questoes` — sem refiltrar a lista inteira por arco aberto */
+    for (const id of abertos) { const a = arcos.get(id); a.perguntas = (abertasDoArco.get(id) || []).map((q) => ({ id: q.id, pergunta: q.pergunta, desde: q.cap, origem: q.origem })); }
     const fechadas = []; // perguntas que o desfecho do arco responde (quem chama fecha)
     for (const id of [...abertos]) {
       const a = arcos.get(id); const g = a.g; if (!g) continue; const fl = filhos.get(id) || { novo: 0, bom: 0, mau: 0 }; const tent = a.tent || [];
@@ -154,7 +155,7 @@ export function criarArcos({ nomeDe = (x) => x, limiteAdormecido = 8 } = {}) {
       else if (a.estado === 'adormecido') {
         mudar(a, 'estado', 'ativo', cap, a.avancou ? 'retomado' : 'objetivo retomado'); marcar(a, 'retomada', cap, 'voltou a se mover');
         // volta com o que tinha: a fase em que parou e as perguntas que deixou abertas
-        const P0 = a.pausa; if (P0) { const ainda = new Set(abertasDoArco.get(id) || []); (a.retomadas ||= []).push({ desde: P0.desde, em: cap, duracao: cap - P0.desde, fase: P0.fase, faseAoVoltar: faseAntes, faseMantida: faseAntes === P0.fase, perguntas: P0.perguntas.length, preservadas: P0.perguntas.filter((x) => ainda.has(x)).length, ...(() => { const r = { respondidas: 0, perdidas: 0 }; for (const x of P0.perguntas) { if (ainda.has(x)) continue; const q = questoes.find((y) => y.id === x); if (q && q.desfecho === 'abandonada') r.perdidas++; else r.respondidas++; } return r; })(), estadoObjetivo: P0.estadoObjetivo }); delete a.pausa; }
+        const P0 = a.pausa; if (P0) { const ainda = new Set((abertasDoArco.get(id) || []).map((q) => q.id)); (a.retomadas ||= []).push({ desde: P0.desde, em: cap, duracao: cap - P0.desde, fase: P0.fase, faseAoVoltar: faseAntes, faseMantida: faseAntes === P0.fase, perguntas: P0.perguntas.length, preservadas: P0.perguntas.filter((x) => ainda.has(x)).length, ...(() => { const r = { respondidas: 0, perdidas: 0 }; for (const x of P0.perguntas) { if (ainda.has(x)) continue; const q = questoes.find((y) => y.id === x); if (q && q.desfecho === 'abandonada') r.perdidas++; else r.respondidas++; } return r; })(), estadoObjetivo: P0.estadoObjetivo }); delete a.pausa; }
       }
     }
     // 4. depois do clímax: consequência, resolução, novo equilíbrio
@@ -201,6 +202,11 @@ export function criarArcos({ nomeDe = (x) => x, limiteAdormecido = 8 } = {}) {
   }
 
   const vista = (a) => ({ id: a.id, tipo: a.tipo, nivel: a.nivel, titulo: a.titulo, dono: nomeDe(a.dono), pai: a.pai, estado: a.estado, fase: a.fase, abertoEm: a.abertoEm, fechadoEm: a.fechadoEm ?? null, avancos: a.avancos, ultimoAvanco: a.ultimoAvanco, eventos: { ...a.eventos }, pergunta: `${nomeDe(a.dono)} vai conseguir ${a.titulo}?`, perguntas: (a.perguntas || []).map((q) => ({ ...q })), pausa: a.pausa ? { ...a.pausa, perguntas: [...a.pausa.perguntas], ultimo: a.pausa.ultimo ? { ...a.pausa.ultimo } : null } : null, retomadas: (a.retomadas || []).map((r) => ({ ...r })), historico: (a.historico || []).map((h) => ({ ...h })) });
+  /* MN-L07: só os arcos, para os paralelos a cada capítulo. Arco fora de `abertos` e de `pos` não muda mais: a vista
+     dele é guardada (refeita se o nome do dono mudar) em vez de copiada de novo todo capítulo. */
+  const cacheVista = new Map();
+  function exportarArcos() { const out = []; for (const a of arcos.values()) { if (abertos.has(a.objetivo) || pos.has(a.objetivo)) { cacheVista.delete(a.id); out.push(vista(a)); continue; }
+    const nome = nomeDe(a.dono); const c = cacheVista.get(a.id); if (c && c.nome === nome) { out.push(c.v); continue; } const v = vista(a); cacheVista.set(a.id, { nome, v }); out.push(v); } return out; }
   function exportar() {
     const L = [...arcos.values()];
     return { total: L.length, abertos: abertos.size, porTipo: Object.fromEntries(TIPOS_ARCO.map((t) => [t, L.filter((a) => a.tipo === t).length])), porNivel: Object.fromEntries(NIVEIS_ARCO.map((n) => [n, L.filter((a) => a.nivel === n).length])),
@@ -227,5 +233,5 @@ export function criarArcos({ nomeDe = (x) => x, limiteAdormecido = 8 } = {}) {
 
   /** v4.81 · P07-E-01: os arcos para o registro de perguntas (abertos e os fechados no capítulo `cap`). */
   const paraPerguntas = (cap) => [...arcos.values()].filter((a) => abertos.has(a.objetivo) || a.fechadoEm === cap).map(vista);
-  return exporEstado({ observar, exportar, preserva, doCapitulo, resumoAtivos, paraPerguntas, faseParaRitmo, seguido: () => { const a = seguido(); return a ? vista(a) : null; }, arco: (idObjetivo) => { const a = arcos.get(idObjetivo); return a ? vista(a) : null; }, ativos: () => [...abertos].map((id) => arcos.get(id)).filter((a) => a.estado === 'ativo').map(vista) }, { arcos, abertos, pos, CO, RIT });
+  return exporEstado({ observar, exportar, exportarArcos, preserva, doCapitulo, resumoAtivos, paraPerguntas, faseParaRitmo, seguido: () => { const a = seguido(); return a ? vista(a) : null; }, arco: (idObjetivo) => { const a = arcos.get(idObjetivo); return a ? vista(a) : null; }, ativos: () => [...abertos].map((id) => arcos.get(id)).filter((a) => a.estado === 'ativo').map(vista) }, { arcos, abertos, pos, CO, RIT });
 }

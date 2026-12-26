@@ -4,6 +4,14 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-25 · v5.74.0 · Programa MN, 133 de 149: revisar escrevendo
+
+Agora dá para pedir revisões por escrito, como `troque "mão esquerda" por "mão direita" na cena c1`.
+- **Pedido ambíguo:** se o trecho aparece em mais de um lugar, não existe ou vira um "ele" solto, o motor só mostra como ficaria e não muda nada.
+- **Pedido que muda um fato da história:** fica esperando aprovação e, aprovado, vai para uma versão paralela, com a original preservada.
+
+Também ficou um pouco mais rápido gerar os capítulos de uma obra muito longa, com o texto exatamente igual. A meta de velocidade em obras de 2.000 capítulos ainda não foi atingida de forma estável.
+
 ## 2026-12-25 · v5.73.0 · Programa MN, 132 de 149: provas de entrega e leitura cega pronta para leitores
 
 **Obras de 30 capítulos completos.** Foram 5 histórias, cada uma com 3 sementes.

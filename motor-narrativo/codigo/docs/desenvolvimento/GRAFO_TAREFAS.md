@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.73.0
+- **Versão do motor:** 5.74.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-25T21:02:43.798Z
+- **Grafo gerado em:** 2026-12-25T23:04:39.145Z
 - **Tarefas:** 566 (270 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 549 de 566
+- **Concluídas:** 550 de 566
 - **Requisitos:** 234, satisfeitos 228 (97,4%)
-- **Por estado:** concluida 549 · bloqueada 1 · pendente 16
+- **Por estado:** concluida 550 · bloqueada 1 · pendente 15
 
 ## Como usar (Claude Code)
 
@@ -36,7 +36,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [MN-H](#fase-mn-h) | PROGRAMA MN · LINGUAGEM ESCRITA E MONTAGEM (P1) | 11 | 11 |
 | [x] | [MN-I](#fase-mn-i) | PROGRAMA MN · REVISÃO POR IA EXTERNA (P1) | 5 | 5 |
 | [ ] | [MN-J](#fase-mn-j) | PROGRAMA MN · PROVAS DE ENTREGA (P1) | 9 | 4 |
-| [ ] | [MN-K](#fase-mn-k) | PROGRAMA MN · MELHORIAS OPCIONAIS APÓS ESTABILIZAÇÃO (P2) | 4 | 0 |
+| [ ] | [MN-K](#fase-mn-k) | PROGRAMA MN · MELHORIAS OPCIONAIS APÓS ESTABILIZAÇÃO (P2) | 4 | 1 |
 | [ ] | [MN-L](#fase-mn-l) | PROGRAMA MN · EXECUÇÃO LOCAL E ORÇAMENTO DE RECURSOS (P0) | 8 | 7 |
 | [x] | [MN-M](#fase-mn-m) | PROGRAMA MN · BANCO LOCAL E MEMÓRIA DE GRANDE ESCALA (P0) | 9 | 9 |
 | [x] | [MN-N](#fase-mn-n) | PROGRAMA MN · EXPLICAÇÃO CAUSAL E HISTÓRIA INDIVIDUAL (P0) | 8 | 8 |
@@ -3514,7 +3514,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase MN-K
 
-**PROGRAMA MN · MELHORIAS OPCIONAIS APÓS ESTABILIZAÇÃO (P2)** — 0 de 4 tarefas concluídas.
+**PROGRAMA MN · MELHORIAS OPCIONAIS APÓS ESTABILIZAÇÃO (P2)** — 1 de 4 tarefas concluídas.
 
 ### [ ] MN-K01 · Calibrar preferências por gênero e estilo com dados revisados
 
@@ -3551,9 +3551,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 26
 - **legado:** ["P14-B"]
 
-### [ ] MN-K02 · Adicionar comandos escritos de revisão com gramática restrita
+### [x] MN-K02 · Adicionar comandos escritos de revisão com gramática restrita
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `MN-K02`
 - **Tipo:** macrotarefa
 - **Fase:** MN-K — PROGRAMA MN · MELHORIAS OPCIONAIS APÓS ESTABILIZAÇÃO (P2)
@@ -3569,16 +3569,18 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/perfil-linguistico.js`, `engine/src/pcfg.js`, `engine/src/aprendizado.js`, `engine/src/calibracao-humana.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] Comando ambíguo gera prévia e nunca altera fatos automaticamente
-  - [ ] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
+  - [x] Comando ambíguo gera prévia e nunca altera fatos automaticamente
+  - [x] Definição de concluído do prompt: teste positivo e negativo, exercício no gerador real, decisão e efeito registrados, compatibilidade ou migração documentada, regressão nos dois modos e custo medido
 - **Testes obrigatórios:**
   - [ ] `tests/mn/fase-k.test.js › MN-K02 Comando ambíguo gera prévia e nunca altera fatos automaticamente`
 - **Riscos:**
   - regressão de desempenho, memória ou formato: medir antes e depois
 - **Migração:** —
 - **Rollback:** reverter o commit; salvos antigos continuam legíveis
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/mn/fase-k-k02.test.js › MN-K02 Comando ambíguo gera prévia e nunca altera fatos automaticamente` (2026-12-25)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.74: comandos-revisao.js (interpretarComando, previaDoComando, executarComando) — gramática restrita (trocar, remover, inserir, restaurar; trechos entre aspas; cena e ocorrência opcionais); fora dela, recusa com motivo. Ambíguo (trecho em mais de uma cena, várias ocorrências sem dizer qual, trecho ou ocorrência inexistente, pronome solto) devolve só a prévia e não grava nada, nem com aprovação; sem ambiguidade passa por aplicarEdicao: fato preservado entra, mudança de fato fica pendente e, aprovada, vai para ramo novo. No capítulo gerado, trocar o nome do protagonista sem dizer a ocorrência é só prévia, e em todas fica pendente.
 - **programa:** MN
 - **refPrompt:** K02
 - **origem:** prompt
@@ -3631,7 +3633,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 2
 - **Descrição:** Melhorias opcionais após estabilização: Remover duplicações e opções antigas com migração. Aceite mínimo: Cada remoção possui teste, substituto e compatibilidade documentada.
-- **Dependências:** `MN-K01` (pendente), `MN-K02` (pendente), `MN-K03` (pendente), `MN-J09` (pendente)
+- **Dependências:** `MN-K01` (pendente), `MN-K02` (concluída), `MN-K03` (pendente), `MN-J09` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-MN-K`
 - **Arquivos afetados:** `engine/src/perfil-linguistico.js`, `engine/src/pcfg.js`, `engine/src/aprendizado.js`, `engine/src/calibracao-humana.js`
@@ -20835,7 +20837,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [ ] **REQ-MN-J** (Prompt-Claude-Motor.md · J) Provas de entrega (P1) — obrigatório
   - tarefas: `MN-J01` ✓, `MN-J02` ✓, `MN-J03` ✓, `MN-J04` ✓, `MN-J05` (bloqueada), `MN-J06` (pendente), `MN-J07` (pendente), `MN-J08` (pendente), `MN-J09` (pendente)
 - [ ] **REQ-MN-K** (Prompt-Claude-Motor.md · K) Melhorias opcionais após estabilização (P2)
-  - tarefas: `MN-K01` (pendente), `MN-K02` (pendente), `MN-K03` (pendente), `MN-K04` (pendente)
+  - tarefas: `MN-K01` (pendente), `MN-K02` ✓, `MN-K03` (pendente), `MN-K04` (pendente)
 - [ ] **REQ-MN-L** (Prompt-Claude-Motor.md · L) Execução local e orçamento de recursos (P0) — obrigatório
   - tarefas: `MN-L01` ✓, `MN-L02` ✓, `MN-L03` ✓, `MN-L04` ✓, `MN-L05` ✓, `MN-L06` ✓, `MN-L07` (pendente), `MN-L08` ✓
 - [x] **REQ-MN-M** (Prompt-Claude-Motor.md · M) Banco local e memória de grande escala (P0) — obrigatório
@@ -22693,6 +22695,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Depende de leitores reais (dono: Alexandre). Preparar material, protocolo e formulário; não simular avaliadores.
 - [ ] `MN-K01` Calibrar preferências por gênero e estilo com dados revisados
   - Depende de avaliação humana (calibracao-humana.js existe, fora da geração).
+- [x] `MN-K02` Adicionar comandos escritos de revisão com gramática restrita
+  - Feito na v5.74: comandos-revisao.js (interpretarComando, previaDoComando, executarComando) — gramática restrita (trocar, remover, inserir, restaurar; trechos entre aspas; cena e ocorrência opcionais); fora dela, recusa com motivo. Ambíguo (trecho em mais de uma cena, várias ocorrências sem dizer qual, trecho ou ocorrência inexistente, pronome solto) devolve só a prévia e não grava nada, nem com aprovação; sem ambiguidade passa por aplicarEdicao: fato preservado entra, mudança de fato fica pendente e, aprovada, vai para ramo novo. No capítulo gerado, trocar o nome do protagonista sem dizer a ocorrência é só prévia, e em todas fica pendente.
 - [x] `MN-L01` Fixar perfil offline CPU e entradas de execução
   - Por leitura: a geração já não usa rede, GPU nem pesos externos; falta o perfil formal e o teste que comprova isso pela CLI.
 - [x] `MN-L02` Unificar opções e negociar capacidades por ambiente
@@ -23565,6 +23569,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `MN-J02` — teste: `tests/mn/fase-j-j02.test.js › MN-J02 Reiniciar no meio, consultar fato remoto e confrontar texto com projeção`
 - [x] `MN-J03` — teste: `tests/mn/fase-j-j03.test.js › MN-J03 Relatar por semente falhas, repetições, custos e capítulos bloqueados`
 - [x] `MN-J04` — teste: `tests/mn/fase-j-j04.test.js › MN-J04 Retomar em outro processo, alterar ramo e conferir nenhum efeito no original`
+- [x] `MN-K02` — teste: `tests/mn/fase-k-k02.test.js › MN-K02 Comando ambíguo gera prévia e nunca altera fatos automaticamente`
 - [x] `MN-L02` — teste: `tests/mn/fase-l-l02.test.js › MN-L02 UI, CLI e Worker informam backend, limites e opções ignoradas, nenhuma perda silenciosa`
 - [x] `MN-L05` — teste: `tests/mn/fase-l-l05.test.js › MN-L05 Interromper enquanto grava e retomar em outro processo sem pular nem repetir um capítulo`
 - [x] `MN-L06` — teste: `tests/mn/fase-l-l06.test.js › MN-L06 Exibir disco restante, último commit, estimativa por lote, gargalo e retomada segura`
@@ -23676,4 +23681,5 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 214. **Benchmark de agência sobre o que a obra já registra, com a avaliação humana honesta** (P18-J-03): cinco métricas, em número e por 100 ações. O h1 aparece como "pendente" enquanto não houver respostas; nunca é estimado.
 216. **Fidelidade da pós-edição conferida contra as anotações** (P18-J-04): a revisão é alinhada frase a frase (pelo JSONL ou por semelhança no texto corrido). Personagens, agente, quem sabe, vivos e lugares são conferidos, e cada divergência sai com a frase.
 229. **Programa MN como segundo programa do mesmo grafo, não como substituto** (2026-12-24): as 141 tarefas do prompt entram com prefixo `MN-` e campo `programa`, por um importador que confere as tabelas e falha se divergirem. O legado continua concluído pelos critérios dele; um vínculo legado indica base a reaproveitar e nunca conclui uma tarefa MN. Falha da auditoria só é dada como presente depois de reproduzida ou lida no código atual.
+306. **Leitura cega sem simulação** (MN-J05): a análise só decide com respostas reais e com mínimos (5 leitores, 30 comparações por critério, teste do sinal). Sem isso, o estado fica "sem leitores" ou "insuficiente" e a tarefa continua bloqueada.
 

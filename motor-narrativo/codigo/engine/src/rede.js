@@ -125,6 +125,9 @@ const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export function criarRede({ rnd, prazoPendencia = 5 }) {
   const pick = (l) => l[Math.floor(rnd() * l.length)];
   const questoes = [];
+  /* MN-L07: abertas (sem desfecho) em ordem de inserção; acompanha o fim de `questoes` e se refaz se ela mudar por fora (compactação, importação) */
+  let qAb = [], qVisto = 0, qUlt = null;
+  const abertasQ = () => { if (questoes.length < qVisto || (qVisto && questoes[qVisto - 1] !== qUlt)) { qAb = []; qVisto = 0; } for (; qVisto < questoes.length; qVisto++) qAb.push(questoes[qVisto]); qUlt = questoes[qVisto - 1] ?? null; let k = 0; for (const q of qAb) if (!q.desfecho) qAb[k++] = q; qAb.length = k; return qAb; };
   // v4.5 · BUG-031: perguntas fechadas até ateCap saem da memória; o relatório usa as contagens (por capítulo e no total)
   const QF = { obj: 0, objFechadas: 0, pend: 0, pendResolvidas: 0, pendAbandonadas: 0, porCap: {}, nSelecoes: 0, nConsequencias: 0 };
   const pc = (c) => (QF.porCap[c] ||= { abertas: 0, fechadasNoCap: 0, entra: 0, sai: 0 });
@@ -160,11 +163,11 @@ export function criarRede({ rnd, prazoPendencia = 5 }) {
       return { texto: t, papel, registrar: () => consequencias.push({ cap, tipo, resultado, papel, questao: q?.id ?? null }) };
     },
     /** pendências (nao / naoEPior) viram perguntas em aberto com prazo */
-    pendente(cap, tipo, desc, objetivo = null, arco = null) { const p = desc || PEND[tipo] || PEND._; return questoes.find((q) => q.origem === 'pendência' && !q.desfecho && q.pergunta === p) || this.abrir(cap, tipo, p, 'pendência', objetivo, arco); },
-    pendenciaPara(tipo, cap) { return questoes.find((q) => q.origem === 'pendência' && !q.desfecho && q.cena === tipo && q.cap < cap); },
+    pendente(cap, tipo, desc, objetivo = null, arco = null) { const p = desc || PEND[tipo] || PEND._; return abertasQ().find((q) => q.origem === 'pendência' && q.pergunta === p) || this.abrir(cap, tipo, p, 'pendência', objetivo, arco); },
+    pendenciaPara(tipo, cap) { return abertasQ().find((q) => q.origem === 'pendência' && q.cena === tipo && q.cap < cap); },
     /** pendências vencidas; `preservar(q)` segura as que pertencem a um arco ainda aberto (v4.74 · P07-A-03) */
-    vencidas(cap, preservar = null) { return questoes.filter((q) => q.origem === 'pendência' && !q.desfecho && cap - q.cap >= prazoPendencia && !(preservar && preservar(q))); },
-    abertasDe: (objetivos) => questoes.filter((q) => !q.desfecho && q.objetivo && objetivos.has(q.objetivo)),
+    vencidas(cap, preservar = null) { return abertasQ().filter((q) => q.origem === 'pendência' && cap - q.cap >= prazoPendencia && !(preservar && preservar(q))); },
+    abertasDe: (objetivos) => abertasQ().filter((q) => q.objetivo && objetivos.has(q.objetivo)),
     textoFechoPendencia: (q) => cap1(pick(FECHO_PEND)(q.pergunta, q.cap)),
     textoAbandono: (s, q) => cap1(pick(ABANDONO)(s, q.pergunta)),
     textoAdiamento: (s, q) => cap1(pick(ADIAMENTO)(s, q.pergunta)),

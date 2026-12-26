@@ -262,7 +262,7 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
     }
     O.tentativa(g, res, cap, 1, T.join(' '));
     O.transicao(g, res === 'sim' || res === 'simMas' ? 'concluido' : 'frustrado', cap, `desfecho da cena: ${({ sim: 'sim', simMas: 'sim, mas', nao: 'não', naoEPior: 'não, e pior' })[res]}`);
-    if (g.pai) { const pai = O.lista.find((x) => x.id === g.pai); if (pai && !FINAIS.has(pai.estado)) O.tentativa(pai, res, cap, res === 'sim' ? 0 : 1, T[0] || ''); }
+    if (g.pai) { const pai = O.porId(g.pai); if (pai && !FINAIS.has(pai.estado)) O.tentativa(pai, res, cap, res === 'sim' ? 0 : 1, T[0] || ''); }
     // reavalia tudo: concluído, impossível, suspenso, alterado…
     reg(O.atualizar(m, cap, `${tipo}`));
     // alterações (informação nova muda o objetivo): mandante descoberto → expor
@@ -292,7 +292,7 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
       if (cap <= p.prazo && rnd() < (P.G.ferido ? 0.2 : 0.45)) { m.promessasCumpridas.add(p.descricao); if (GANCHO.cumprida) GANCHO.cumprida(p, cap); else rel(p.para, 'G').confianca = Math.min(10, rel(p.para, 'G').confianca + 2); } // v4.87 · P05-F-01: com o gancho, a mudança passa pelo registro com causa
     }
     const ts = reg(O.atualizar(m, cap, 'o tempo passou'));
-    for (const t of ts) if (t.tipo === 'promessa' && t.para === 'frustrado') { const p = O.lista.find((x) => x.id === t.id); const r = rel(p.para, 'G'); r.confianca = Math.max(-10, r.confianca - 2); r.afeto = Math.max(-10, r.afeto - 1); }
+    for (const t of ts) if (t.tipo === 'promessa' && t.para === 'frustrado') { const p = O.porId(t.id); const r = rel(p.para, 'G'); r.confianca = Math.max(-10, r.confianca - 2); r.afeto = Math.max(-10, r.afeto - 1); }
     garantirMedios(cap);
   }
   /** Decisão (sequela): reação → dilema → decisão; cria o objetivo longo uma única vez, depois escolhe o foco. */
@@ -308,7 +308,7 @@ export function criarEnredo(P, rnd, escolher, opcoes = {}) {
     if (!g) return [];
     const bom = res === 'sim' || res === 'simMas';
     const reacao = bom ? escolher(['Sentiu um alívio que não esperava.', 'Por dentro, alguma coisa ficou mais leve.', 'Quase sorriu.'], 'reacB') : escolher(['A frustração ficou presa na garganta.', 'Ficou com raiva — de si mesmo, mais do que de qualquer um.', 'O peso voltou para os ombros.'], 'reacM');
-    const pai = g.pai && O.lista.find((x) => x.id === g.pai);
+    const pai = g.pai && O.porId(g.pai); /* MN-L07: busca binária, mesmo objetivo */
     if (!pai || FINAIS.has(pai.estado)) return [reacao];
     const dilema = bom ? `Podia parar ali e comemorar, ou aproveitar o embalo para ${pai.descricao}.` : `Podia desistir de ${pai.descricao}, ou tentar de outro jeito.`;
     const decisao = bom ? 'Escolheu seguir em frente.' : pai.falhas >= 2 ? 'Decidiu mudar de método; o de sempre já não servia.' : 'Decidiu tentar de novo, com mais cuidado.';

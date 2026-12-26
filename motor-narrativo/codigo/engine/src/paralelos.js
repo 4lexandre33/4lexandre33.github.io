@@ -72,14 +72,14 @@ const mai = (t) => t.charAt(0).toUpperCase() + t.slice(1);
  * uma reflexão (no máximo uma a cada quatro capítulos; cada arco entra em uma só).
  */
 export function criarParalelos({ tema = null, protagonista = 'G', nomeDe = (x) => x, narrar = true } = {}) {
-  const cacheSem = new Map(); const assinaturas = new Map(); const vistos = new Set(); const decididos = new Set(); const pares = []; const fila = []; const contados = []; const usados = new Set();
+  const formaCache = new WeakMap(); const cacheSem = new Map(); const assinaturas = new Map(); const vistos = new Set(); const decididos = new Set(); const pares = []; const fila = []; const contados = []; const usados = new Set();
   let total = 0; const porTipoAcum = {}; // total: pares já descartados da janela; contagem acumulada por tipo
   /** No fim do capítulo: pares novos entre os arcos; os que envolvem um arco que acabou de fechar (e o protagonista) vão para a fila. */
   function observar(cap, arcos) {
     /* MN-L07: só os arcos novos ou que mudaram (forma, tipo, dono, título) têm pares reavaliados. Um par novo sempre
        envolve um arco que mudou, e o arco que acaba de ser decidido também mudou — o resultado é o mesmo da varredura
        completa, sem o custo quadrático que crescia com a obra. */
-    const formas = new Map(arcos.map((a) => [a, formaDoArco(a)])); const mudaram = new Set(); const agora = new Map();
+    const formas = new Map(arcos.map((a) => { let f = formaCache.get(a); if (!f) { f = formaDoArco(a); formaCache.set(a, f); } return [a, f]; })); /* MN-L07: a vista de arco que não muda é o mesmo objeto de um capítulo para outro */ const mudaram = new Set(); const agora = new Map();
     for (const a of arcos) { const f = formas.get(a); const sg = `${a.tipo}|${a.dono}|${a.titulo}|${f.passos}|${f.desfecho}`; agora.set(a.id, sg); if (assinaturas.get(a.id) !== sg) mudaram.add(a.id); }
     let sumiu = false; for (const k of assinaturas.keys()) if (!agora.has(k)) { sumiu = true; break; } assinaturas.clear(); for (const [k, v] of agora) assinaturas.set(k, v);
     const novos = []; const atuais = mudaram.size ? detectarParalelos(arcos, { tema, cache: cacheSem, apenas: mudaram, formas }) : [];
