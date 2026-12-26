@@ -1,0 +1,2255 @@
+{
+ "versao": "5.77.0",
+ "gerado": "2026-12-26T17:44:57.746Z",
+ "resumo": {
+  "tarefas": 149,
+  "concluidas": 145,
+  "dispensadas": 1,
+  "naoHomologadas": 3,
+  "requisitos": 28,
+  "satisfeitos": 26,
+  "comDispensa": 0
+ },
+ "requisitos": [
+  {
+   "id": "REQ-SEC-155",
+   "titulo": "PROGRAMA MN: MOTOR PROCEDURAL LOCAL",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-S03",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-s-s03.test.js › MN-S03 Todo ID, dependência e evidência reconciliados, marcos parciais publicados separadamente e nenhuma aprovação simulada",
+       "data": "2026-12-26"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-A",
+   "titulo": "Linha de base e integração (P0)",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-A01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-a.test.js › MN-A01 Reproduzir os casos do kit e registrar divergências por capítulo",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-A02",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-a.test.js › MN-A02 Instalação limpa com lockfile, Vitest, build e testes do site registrados",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-A03",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-a.test.js › MN-A03 Para cada requisito separar unidade, integração, efeito medido e pendência",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-A04",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-a-a04.test.js › MN-A04 Desligar cada subsistema em pares de mesma semente e explicar diferenças de estado, não só texto",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-A05",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-a.test.js › MN-A05 Validadores rejeitam argumento inexistente, tempo inválido e perspectiva ausente",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-A06",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-a.test.js › MN-A06 Refatoração sem mudança de texto ou projeção nas sementes de controle",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-A00",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/integracao/grafo-mn.test.js › o grafo MN corresponde às tabelas do prompt",
+       "data": "2026-12-24"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-B",
+   "titulo": "Persistência recuperável (P0)",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-B01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-b.test.js › MN-B01 Com janela 1 e sem destino, conservar texto ou recusar antes do capítulo 1",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-B02",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-b.test.js › MN-B02 Falha no put impede avanço do manifesto e identifica coleção e chave",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-B03",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-b.test.js › MN-B03 Troca de semente, alvo ou pacote exige nova ramificação ou recusa legível",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-B04",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-b.test.js › MN-B04 Interromper antes e depois de cada gravação deixa exatamente último estado completo",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-B05",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-b.test.js › MN-B05 Reenviar lote não duplica eventos e dois escritores não sobrescrevem a mesma revisão",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-B06",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-b.test.js › MN-B06 Com armazenamento lento aplicar contrapressão e não liberar páginas pendentes",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-B07",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-b.test.js › MN-B07 Consulta ao capítulo 1 após reinício encontra mesma origem que busca integral",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-B08",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-b.test.js › MN-B08 Apagar cache, importar e comparar textos, estado, promessas e sequência de sorteio",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-B09",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-b.test.js › MN-B09 Estender 100 para 200 sem reescrever volume selado e preservar leitura do salvo antigo",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-B10",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-l-l02.test.js › MN-B10 Pacote externo e limites iguais nos quatro caminhos, cota esgotada interrompe com diagnóstico",
+       "data": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-C",
+   "titulo": "Universo e premissa externos (P0)",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-C01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-c.test.js › MN-C01 Ambos os pacotes atuais convertem com lista explícita de campos sem equivalente",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-C02",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-c.test.js › MN-C02 Erro aponta caminho JSON, dois fatos conflitantes e fonte de cada um",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-C03",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-c.test.js › MN-C03 Alteração permitida afeta um ramo e mantém original reproduzível",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-C04",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-c.test.js › MN-C04 Transferir alma sem duplicar itens, relações, idade física ou habilidades",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-C05",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-c.test.js › MN-C05 Poder sem correspondência fica indisponível até haver regra autorizada",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-C06",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-c.test.js › MN-C06 Outra luta não confirma resgate e evento futuro ainda é pendente",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-C07",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-c.test.js › MN-C07 Salvar vítima invalida funeral, vingança e previsão sem apagar memória da obra original",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-C08",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-c.test.js › MN-C08 Claude exporta dados sem código executável e erros aparecem antes da geração",
+       "data": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-D",
+   "titulo": "Estado e causalidade (P0)",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-D01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-d.test.js › MN-D01 Uma mudança de dono tem um evento e todas as projeções concordam",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-D02",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-d.test.js › MN-D02 Mentira muda crença de quem acredita, sem alterar verdade do mundo",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-D03",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-d.test.js › MN-D03 Toda mudança material tem origem consultável e efeitos de falha explícitos",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-D04",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-d.test.js › MN-D04 Rejeitar presença impossível e distinguir lembrança de ação no presente",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-D05",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-d.test.js › MN-D05 Item único não aparece duas vezes e técnica esgotada falha com motivo",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-D06",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-d.test.js › MN-D06 Consequência vence uma vez mesmo depois de salvar ou repetir o lote",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-D07",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-d.test.js › MN-D07 Rejeição ou exceção restaura estado e RNG, revisão que muda ação recalcula efeitos",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-D08",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-d.test.js › MN-D08 Mares de Vidro retoma no capítulo seguinte com hashes e eventos iguais",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-D09",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-d.test.js › MN-D09 Mudança no capítulo 3 aponta primeira cena afetada e preserva ramo anterior",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-D10",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-d-d10.test.js › MN-D10 Trocar só a semente de prosa muda o texto e mantém eventos, estado e sorteios materiais idênticos",
+       "data": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-E",
+   "titulo": "Memória individual e informação (P0)",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-E01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-e.test.js › MN-E01 Espectador ausente não sabe segredo sem cadeia de transmissão",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-E02",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-e.test.js › MN-E02 Focalização limitada não revela informação exclusiva do autor",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-E03",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-e.test.js › MN-E03 Dívida de 900 capítulos reaparece mesmo sem termos em comum",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-E04",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-e.test.js › MN-E04 Consultas com sinônimos recuperam fonte e nunca cruzam ramos ou donos indevidos",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-E05",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-e.test.js › MN-E05 Esquecer pista não apaga evento e resumo conserva polaridade e fonte",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-E06",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-e.test.js › MN-E06 Trocar somente testemunha altera decisão posterior com justificativa rastreável",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-E07",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-e.test.js › MN-E07 Transmigrado pode errar previsão após divergência e atualizar confiança",
+       "data": "2026-12-24"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-F",
+   "titulo": "Planejamento e personagens (P1)",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-F01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-f.test.js › MN-F01 Planejador explica quando metas são incompatíveis sem inventar saída",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-F02",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-f.test.js › MN-F02 Cada cena serve objetivo rastreável e horizonte distante aceita alternativas",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-F03",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-f.test.js › MN-F03 Dois agentes com informação diferente escolhem planos explicáveis",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-F04",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-f.test.js › MN-F04 Duas facções disputam um recurso e resultado afeta ambas",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-F05",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-f.test.js › MN-F05 Perder chave força plano alternativo sem recolocar chave por conveniência",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-F06",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-f.test.js › MN-F06 Objetivo impossível produz falha dramática, adiamento justificado ou diagnóstico",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-F07",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-f.test.js › MN-F07 Aquisição exige treino ou evento autorizado e mantém limitações anteriores",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-F08",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-f.test.js › MN-F08 Após 50 capítulos de ausência, retorno respeita agenda e idade",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-F09",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-f.test.js › MN-F09 Cada obrigação final foi paga, transferida ou abandonada com justificativa",
+       "data": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-G",
+   "titulo": "Tensão, emoção e interesse (P1)",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-G01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-g.test.js › MN-G01 Dois gêneros mudam sequência dramática além dos nomes e das notas",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-G02",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-g.test.js › MN-G02 A mesma perda afeta aliados e adversários de modos explicáveis",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-G03",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-g.test.js › MN-G03 Traição altera escolhas posteriores e uma fala casual não a desfaz",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-G04",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-g.test.js › MN-G04 Segredo conhecido só pelo leitor gera suspense sem vazamento ao personagem",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-G05",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-g.test.js › MN-G05 Pagamento aponta preparação prévia e muda estado ou compreensão do leitor",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-G06",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-g.test.js › MN-G06 Remover cena sem perda de função dispara corte ou fusão, inclusive cena de ação",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-G07",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-g.test.js › MN-G07 Mesma disputa com nomes trocados é marcada e motivo recorrente com evolução é permitido",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-G08",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-g.test.js › MN-G08 Platô gera nova escolha válida ou pausa, nunca catástrofe arbitrária",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-G09",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-g-g09.test.js › MN-G09 Obra de 30 capítulos tem clímax detectado no último ato e A/B com o mesmo avaliador não piora; cada peça ligada tem ablação",
+       "data": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-H",
+   "titulo": "Linguagem escrita e montagem (P1)",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-H01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-h.test.js › MN-H01 Negação, tentativa e sucesso produzem três leituras distintas",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-H02",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-h.test.js › MN-H02 Toda afirmação material aponta ID e não cria objeto por acidente",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-H03",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-h.test.js › MN-H03 Bateria cobre sujeitos compostos, talvez com subjuntivo e concordância de gênero",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-H04",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-h.test.js › MN-H04 Dois candidatos plausíveis fazem reaparecer nome ou descrição inequívoca",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-H05",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-h.test.js › MN-H05 Pergunta sobre localização recebe lugar conhecido, recusa ou ignorância motivada",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-H06",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-h.test.js › MN-H06 Troca de interlocutor altera expressão sem trocar fatos ou expor segredo",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-H07",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-h.test.js › MN-H07 Causa posterior ao efeito narrado permanece anterior no tempo do mundo",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-H08",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-h-h08.test.js › MN-H08 Crescer por decisão, reação e consequência, sem loop de adereços",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-H09",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-h-h09.test.js › MN-H09 Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-H10",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-h-h10.test.js › MN-H10 Retirar frase de entrega do objeto invalida cena salvo elipse autorizada e rastreada",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-H11",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-h.test.js › MN-H11 Hifens, numerais, cabeçalhos e diálogos têm regra escrita; dois contadores independentes dão o mesmo número em 50 capítulos",
+       "data": "2026-12-24"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-I",
+   "titulo": "Revisão por IA externa (P1)",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-I01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-i.test.js › MN-I01 Inclui fatos obrigatórios, estilo e âncoras sem spoilers desnecessários",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-I02",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-i.test.js › MN-I02 Rejeitar base vencida, IDs desconhecidos e perda de cena obrigatória",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-I03",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-i-i03.test.js › MN-I03 Detectar mudança de mão ferida e recusa transformada em promessa",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-I04",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-i-i04.test.js › MN-I04 Alteração material exige aprovação, recalcula dependentes e preserva texto anterior",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-I05",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-i-i05.test.js › MN-I05 Restaurar original e edição, conferir ordem e contagem em novo processo",
+       "data": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-J",
+   "titulo": "Provas de entrega (P1)",
+   "estado": "não satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-J01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-j.test.js › MN-J01 Trocar nome, ordem, segredo, custo, posse, morte e negação dispara erro correspondente",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-J02",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-j-j02.test.js › MN-J02 Reiniciar no meio, consultar fato remoto e confrontar texto com projeção",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-J03",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-j-j03.test.js › MN-J03 Relatar por semente falhas, repetições, custos e capítulos bloqueados",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-J04",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-j-j04.test.js › MN-J04 Retomar em outro processo, alterar ramo e conferir nenhum efeito no original",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-J05",
+     "estado": "dispensada",
+     "evidencias": [],
+     "dispensa": {
+      "por": "Alexandre (dono)",
+      "em": "2026-12-26",
+      "motivo": "sem leitores reais disponíveis; o dono decidiu seguir o programa sem a leitura cega"
+     }
+    },
+    {
+     "id": "MN-J06",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-j-j06.test.js › MN-J06 5 milhões de palavras mínimas, recuperação e auditoria causal por arco",
+       "data": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "id": "MN-J07",
+     "estado": "falhou",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-j-j07.test.js › MN-J07 relatório parcial: medido em parte, projetado e não homologado",
+       "data": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "id": "MN-J08",
+     "estado": "falhou",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-j-j08.test.js › MN-J08 relatório parcial: reinícios, falha injetada, exportação e marcos medidos; 10.000 projetado",
+       "data": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "id": "MN-J09",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-j-j09.test.js › MN-J09 Relatório por versão, modo e semente com custos, riscos e falhas remanescentes",
+       "data": "2026-12-26"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-K",
+   "titulo": "Melhorias opcionais após estabilização (P2)",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-K01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-k-k01.test.js › MN-K01 Ganhos confirmados em histórias separadas das de calibração",
+       "data": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "id": "MN-K02",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-k-k02.test.js › MN-K02 Comando ambíguo gera prévia e nunca altera fatos automaticamente",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-K03",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-k-k03.test.js › MN-K03 Manter apenas melhorias observáveis sem regressão de estado",
+       "data": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "id": "MN-K04",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-k-k04.test.js › MN-K04 Cada remoção possui teste, substituto e compatibilidade documentada",
+       "data": "2026-12-26"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-L",
+   "titulo": "Execução local e orçamento de recursos (P0)",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-L01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-l.test.js › MN-L01 Gerar por CLI sem rede, GPU, WebGPU, credenciais ou pesos de modelos externos",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-L02",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-l-l02.test.js › MN-L02 UI, CLI e Worker informam backend, limites e opções ignoradas, nenhuma perda silenciosa",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-L03",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-l.test.js › MN-L03 Relatório separa máquina real de referência, custo de estado, prosa, revisão e I/O",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-L04",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-l-l04.test.js › MN-L04 RAM sob pressão reduz trabalho opcional ou pausa, nunca perde fatos obrigatórios",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-L05",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-l-l05.test.js › MN-L05 Interromper enquanto grava e retomar em outro processo sem pular nem repetir um capítulo",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-L06",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-l-l06.test.js › MN-L06 Exibir disco restante, último commit, estimativa por lote, gargalo e retomada segura",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-L07",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-l.test.js › MN-L07 Na mesma obra e perfil, ms por capítulo na janela 1.000–2.000 fica no máximo 1,2 vez o da janela 1–100",
+       "data": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "id": "MN-L08",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-l-l08.test.js › MN-L08 Projeção própria para 100, 1.000, 10.000, 50.000 e 100.000 capítulos; com margem de disco abaixo do limite o runner pausa com cursor salvo",
+       "data": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-M",
+   "titulo": "Banco local e memória de grande escala (P0)",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-M01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-m.test.js › MN-M01 Criar, reabrir e migrar base temporária sem rede ou servidor e documentar suporte mínimo",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-M02",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-m.test.js › MN-M02 Dois ramos com IDs locais iguais permanecem isolados, referência órfã recusada",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-M03",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-m.test.js › MN-M03 Falha em cada etapa deixa manifesto antigo ou novo completo, nunca combinação parcial",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-M04",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-m.test.js › MN-M04 Plano de consulta documentado e busca por ID, sinônimo e prazo aferida separadamente",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-M05",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-m.test.js › MN-M05 Expulsar cache inteiro e repetir consulta obrigatória com mesma resposta e fonte",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-M06",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-m-m06.test.js › MN-M06 Comparar replay integral, snapshot mais deltas e restauração de backup sem apagar eventos",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-M07",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-m-m07.test.js › MN-M07 Reabrir banco e recuperar cadeia 100000 → 97001 → 121 → 5 e dívida aberta no 5",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-M08",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-m-m08.test.js › MN-M08 Não reutilizar números de linhas mínimas, mostrar bytes marginais e curva por janela",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-M09",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-m-m09.test.js › MN-M09 Testar round-trip de pacote de obra e falhas de cota e versão em cada backend suportado",
+       "data": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-N",
+   "titulo": "Explicação causal e história individual (P0)",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-N01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-n.test.js › MN-N01 Admitir múltiplas causas e ausência de prova sem fabricar raiz única",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-N02",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-n.test.js › MN-N02 Explicação retrospectiva usa valores da época, sem conhecimento adquirido depois",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-N03",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-n.test.js › MN-N03 Consultar por evento ou pessoa com paginação e proteção contra ciclo, retornar caminhos até a fonte",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-N04",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-n.test.js › MN-N04 Pergunta no passado distingue verdade, crença falsa, relato e desconhecimento",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-N05",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-n.test.js › MN-N05 Promessa do capítulo 3 continua exigível no 100000 e seu pagamento não dispara duas vezes",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-N06",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-n-n06.test.js › MN-N06 UI e CLI mostram origem, motivação, desfecho, efeitos e pendências, com visão de autor e de personagem",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-N07",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-n-n07.test.js › MN-N07 Prévia de impacto lista dependentes e incertezas, cancelamento não modifica ramo",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-N08",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-n-n08.test.js › MN-N08 De cada consequência chega-se à humilhação do capítulo 5 depois de reiniciar o processo; no ramo sem traição a cadeia para no elo certo",
+       "data": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-O",
+   "titulo": "Agentes, simulação seletiva e futuros (P1)",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-O01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-o.test.js › MN-O01 Duas instâncias com mesma classe têm estados independentes e serializáveis",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-O02",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-o.test.js › MN-O02 Mentira, negociação, recusa, espera e confronto explicam requisitos, ganho, risco e preço",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-O03",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-o.test.js › MN-O03 Cada passo do plano pode ser executado pelos operadores reais, bloqueio provoca reparo",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-O04",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-o.test.js › MN-O04 Três opções comparáveis, simulação rejeitada não muda fatos, segredos ou sorteios de produção",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-O05",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-o.test.js › MN-O05 Subir e descer de nível preserva idade, localização, agenda, efeitos e obrigações",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-O06",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-o.test.js › MN-O06 Encontro após 500 capítulos respeita eventos, recursos e tempo mínimo de viagem",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-O07",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-o.test.js › MN-O07 Membro não herda todo segredo da facção, mudança de liderança altera decisões futuras",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-O08",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-o.test.js › MN-O08 Traição evitada por um agente experiente altera estratégia, sem garantir onisciência",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-O09",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-o.test.js › MN-O09 Comparar amostra detalhada com seletiva, zero violação de invariantes e custo por nível publicado",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-O10",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-o.test.js › MN-O10 Dois cenários sem roteiro específico geram soluções explicáveis e consequências distintas",
+       "data": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-P",
+   "titulo": "Autoria, universos e política editorial (P1)",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-P01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-p.test.js › MN-P01 Incluir esquema, exemplos válidos e inválidos e instrução copiável para Claude ou ChatGPT",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-P02",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-p-p02.test.js › MN-P02 Corpo criança não herda maturidade física, identidade não duplica e transferência é explícita",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-P03",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-p-p03.test.js › MN-P03 Rastrear item, habilidade incompatível, custo, tempo local e efeito de retorno",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-P04",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-p-p04.test.js › MN-P04 Configurar violência, terror, linguagem, romance adulto, elipse e intensidade sem impor punição moral automática",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-P05",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-p-p05.test.js › MN-P05 Conteúdo íntimo adulto exige adultos inequívocos e consentimento, dados incertos acionam tratamento seguro",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-P06",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-p-p06.test.js › MN-P06 Sobrevivência altera funeral e alianças, fonte original e lembrança do protagonista preservadas",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-P07",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-p-p07.test.js › MN-P07 Executar sem IA, exportar só trechos autorizados e reimportar por versão sem enviar nada automaticamente",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-P08",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-p-p08.test.js › MN-P08 Os seis momentos da tabela do prompt são conferidos no registro confirmado; a consulta do capítulo 900 funciona depois de reiniciar",
+       "data": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-Q",
+   "titulo": "Prosa, linguagem e interesse mensurável (P1)",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-Q01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-q.test.js › MN-Q01 Dez variantes de matar separam intenção, negação, relato, sonho, hipótese e resultado",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-Q02",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-q.test.js › MN-Q02 Entregar e receber equivalentes atualizam uma vez, nome ambíguo impede confirmação",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-Q03",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-q.test.js › MN-Q03 Ouvir mentira não torna fato verdadeiro e suspeita não vira conhecimento",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-Q04",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-q.test.js › MN-Q04 Reativar luto por gatilho específico, testar decaimento no tempo ficcional e mascaramento social",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-Q05",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-q.test.js › MN-Q05 Cena tranquila altera expectativa ou relação, estagnação detectada sem forçar luta",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-Q06",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-q-q06.test.js › MN-Q06 Expansão tem função causal ou afetiva, falha de piso após revisão bloqueia publicação",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-Q07",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-q-q07.test.js › MN-Q07 Mutação de número, objeto, locutor, morte ou segredo exige resolução, paráfrase íntegra passa",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-Q08",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-q-q08.test.js › MN-Q08 Cenário sem magia nem combate não herda portal, técnica ou título residual do piloto",
+       "data": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-R",
+   "titulo": "Escala extrema e entrega verificável (P1)",
+   "estado": "não satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-R01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-r.test.js › MN-R01 Cada execução indica quantos capítulos foram planejados, simulados, escritos, verificados, arquivados e reabertos",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-R02",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-r-r02.test.js › MN-R02 Incluir agenda, agentes, emoções, leitor e causas, distinguir de 100 mil textos",
+       "data": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "id": "MN-R03",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-r-r03-r06.test.js › MN-R03 Exibir espaço disponível, custo marginal, filas, pontos de pausa e limites antes do ensaio",
+       "data": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "id": "MN-R04",
+     "estado": "falhou",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-r-r03-r06.test.js › MN-R04 relatório parcial: 50 mil e 100 mil projetados, sem execução",
+       "data": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "id": "MN-R05",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-r-r03-r06.test.js › MN-R05 Distinguir orçamento teórico de um bilhão de palavras de execução real, não exigir para o perfil principal",
+       "data": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "id": "MN-R06",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-r-r03-r06.test.js › MN-R06 Só rotular 100 mil integrais com manifesto completo, indexação, consultas remotas e provas de restauração",
+       "data": "2026-12-26"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-S",
+   "titulo": "Experimentos de baixo custo e encerramento (P2)",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-S01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-s-s01.test.js › MN-S01 Tabela de aplicabilidade, A/B com mesmos limites e decisão fundamentada para cada família",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-S02",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-s-s02.test.js › MN-S02 Instalação limpa, exemplo offline, manual do autor e do desenvolvedor e matriz de regressões",
+       "data": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "id": "MN-S03",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-s-s03.test.js › MN-S03 Todo ID, dependência e evidência reconciliados, marcos parciais publicados separadamente e nenhuma aprovação simulada",
+       "data": "2026-12-26"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-CR-01",
+   "titulo": "Nenhuma perda silenciosa",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-B01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-b.test.js › MN-B01 Com janela 1 e sem destino, conservar texto ou recusar antes do capítulo 1",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-B02",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-b.test.js › MN-B02 Falha no put impede avanço do manifesto e identifica coleção e chave",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-B04",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-b.test.js › MN-B04 Interromper antes e depois de cada gravação deixa exatamente último estado completo",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-M03",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-m.test.js › MN-M03 Falha em cada etapa deixa manifesto antigo ou novo completo, nunca combinação parcial",
+       "data": "2026-12-24"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-CR-02",
+   "titulo": "Nenhuma duplicação de efeito",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-B05",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-b.test.js › MN-B05 Reenviar lote não duplica eventos e dois escritores não sobrescrevem a mesma revisão",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-D06",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-d.test.js › MN-D06 Consequência vence uma vez mesmo depois de salvar ou repetir o lote",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-N05",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-n.test.js › MN-N05 Promessa do capítulo 3 continua exigível no 100000 e seu pagamento não dispara duas vezes",
+       "data": "2026-12-24"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-CR-03",
+   "titulo": "Restauração em processo limpo",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-B08",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-b.test.js › MN-B08 Apagar cache, importar e comparar textos, estado, promessas e sequência de sorteio",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-L05",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-l-l05.test.js › MN-L05 Interromper enquanto grava e retomar em outro processo sem pular nem repetir um capítulo",
+       "data": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-CR-04",
+   "titulo": "Estado e texto esperados pela versão",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-A01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-a.test.js › MN-A01 Reproduzir os casos do kit e registrar divergências por capítulo",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-D08",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-d.test.js › MN-D08 Mares de Vidro retoma no capítulo seguinte com hashes e eventos iguais",
+       "data": "2026-12-24"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-CR-05",
+   "titulo": "Isolamento de obras e ramos",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-M02",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-m.test.js › MN-M02 Dois ramos com IDs locais iguais permanecem isolados, referência órfã recusada",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-E04",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-e.test.js › MN-E04 Consultas com sinônimos recuperam fonte e nunca cruzam ramos ou donos indevidos",
+       "data": "2026-12-24"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-CR-06",
+   "titulo": "Nenhum capítulo publicado abaixo do piso",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-H09",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-h-h09.test.js › MN-H09 Todos os capítulos liberados atingem piso escolhido ou retornam diagnóstico sem commit",
+       "data": "2026-12-25"
+      }
+     ]
+    },
+    {
+     "id": "MN-H11",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-h.test.js › MN-H11 Hifens, numerais, cabeçalhos e diálogos têm regra escrita; dois contadores independentes dão o mesmo número em 50 capítulos",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-Q06",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-q-q06.test.js › MN-Q06 Expansão tem função causal ou afetiva, falha de piso após revisão bloqueia publicação",
+       "data": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-CR-07",
+   "titulo": "Nenhuma violação conhecida de invariantes",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-J01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-j.test.js › MN-J01 Trocar nome, ordem, segredo, custo, posse, morte e negação dispara erro correspondente",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-D07",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-d.test.js › MN-D07 Rejeição ou exceção restaura estado e RNG, revisão que muda ação recalcula efeitos",
+       "data": "2026-12-24"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "REQ-MN-CR-08",
+   "titulo": "Nenhuma falsa confirmação nos gabaritos",
+   "estado": "satisfeito",
+   "tarefas": [
+    {
+     "id": "MN-C06",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-c.test.js › MN-C06 Outra luta não confirma resgate e evento futuro ainda é pendente",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-J01",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-j.test.js › MN-J01 Trocar nome, ordem, segredo, custo, posse, morte e negação dispara erro correspondente",
+       "data": "2026-12-24"
+      }
+     ]
+    },
+    {
+     "id": "MN-Q07",
+     "estado": "concluida",
+     "evidencias": [
+      {
+       "tipo": "teste",
+       "ref": "tests/mn/fase-q-q07.test.js › MN-Q07 Mutação de número, objeto, locutor, morte ou segredo exige resolução, paráfrase íntegra passa",
+       "data": "2026-12-25"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "execucoes": [
+  {
+   "versao": "5.73",
+   "modo": "integral 30 caps · relogios-realista",
+   "semente": "j03a",
+   "custo": "4 ms/cap · 31 MB",
+   "falhas": "erros de forma 0, graves 7",
+   "bloqueados": 26
+  },
+  {
+   "versao": "5.73",
+   "modo": "integral 30 caps · relogios-realista",
+   "semente": "j03b",
+   "custo": "3 ms/cap · 32 MB",
+   "falhas": "erros de forma 0, graves 6",
+   "bloqueados": 26
+  },
+  {
+   "versao": "5.73",
+   "modo": "integral 30 caps · relogios-realista",
+   "semente": "j03c",
+   "custo": "4 ms/cap · 48 MB",
+   "falhas": "erros de forma 0, graves 8",
+   "bloqueados": 26
+  },
+  {
+   "versao": "5.73",
+   "modo": "integral 30 caps · relogios-terror",
+   "semente": "j03a",
+   "custo": "3 ms/cap · 47 MB",
+   "falhas": "erros de forma 0, graves 7",
+   "bloqueados": 26
+  },
+  {
+   "versao": "5.73",
+   "modo": "integral 30 caps · relogios-terror",
+   "semente": "j03b",
+   "custo": "3 ms/cap · 43 MB",
+   "falhas": "erros de forma 0, graves 6",
+   "bloqueados": 26
+  },
+  {
+   "versao": "5.73",
+   "modo": "integral 30 caps · relogios-terror",
+   "semente": "j03c",
+   "custo": "4 ms/cap · 58 MB",
+   "falhas": "erros de forma 0, graves 8",
+   "bloqueados": 26
+  },
+  {
+   "versao": "5.73",
+   "modo": "integral 30 caps · mares-dois-protagonistas",
+   "semente": "j03a",
+   "custo": "3 ms/cap · 59 MB",
+   "falhas": "erros de forma 0, graves 3",
+   "bloqueados": 27
+  },
+  {
+   "versao": "5.73",
+   "modo": "integral 30 caps · mares-dois-protagonistas",
+   "semente": "j03b",
+   "custo": "4 ms/cap · 61 MB",
+   "falhas": "erros de forma 0, graves 4",
+   "bloqueados": 26
+  },
+  {
+   "versao": "5.73",
+   "modo": "integral 30 caps · mares-dois-protagonistas",
+   "semente": "j03c",
+   "custo": "4 ms/cap · 61 MB",
+   "falhas": "erros de forma 0, graves 3",
+   "bloqueados": 25
+  },
+  {
+   "versao": "5.73",
+   "modo": "integral 30 caps · jujutsu-fantasia",
+   "semente": "j03a",
+   "custo": "3056 ms/cap · 112 MB",
+   "falhas": "erros de forma 1, graves 0",
+   "bloqueados": 0
+  },
+  {
+   "versao": "5.73",
+   "modo": "integral 30 caps · jujutsu-fantasia",
+   "semente": "j03b",
+   "custo": "3661 ms/cap · 98 MB",
+   "falhas": "erros de forma 3, graves 0",
+   "bloqueados": 0
+  },
+  {
+   "versao": "5.73",
+   "modo": "integral 30 caps · jujutsu-fantasia",
+   "semente": "j03c",
+   "custo": "3902 ms/cap · 257 MB",
+   "falhas": "erros de forma 3, graves 0",
+   "bloqueados": 0
+  },
+  {
+   "versao": "5.73",
+   "modo": "integral 30 caps · ilhas-realista",
+   "semente": "j03a",
+   "custo": "4636 ms/cap · 101 MB",
+   "falhas": "erros de forma 2, graves 0",
+   "bloqueados": 0
+  },
+  {
+   "versao": "5.73",
+   "modo": "integral 30 caps · ilhas-realista",
+   "semente": "j03b",
+   "custo": "3923 ms/cap · 262 MB",
+   "falhas": "erros de forma 3, graves 0",
+   "bloqueados": 0
+  },
+  {
+   "versao": "5.73",
+   "modo": "integral 30 caps · ilhas-realista",
+   "semente": "j03c",
+   "custo": "4065 ms/cap · 139 MB",
+   "falhas": "erros de forma 4, graves 0",
+   "bloqueados": 0
+  },
+  {
+   "versao": "5.77",
+   "modo": "integral 1.000 × 5.000 (J06)",
+   "semente": "j06",
+   "custo": "a=6334.156 ms, b=11.17937 ms/cap",
+   "falhas": "abaixo do mínimo 0; quedas por memória 4",
+   "bloqueados": 0
+  },
+  {
+   "versao": "5.77",
+   "modo": "parcial 10.000 por capítulo sem piso (J07)",
+   "semente": "j07",
+   "custo": "1.000 caps ~16.51 h (projeção)",
+   "falhas": "abaixo de 10 mil: 100",
+   "bloqueados": "—"
+  },
+  {
+   "versao": "5.75",
+   "modo": "custo por capítulo 2.000 caps (L07)",
+   "semente": "l07",
+   "custo": "razão mediana 1.118 (15 execuções: 1.171)",
+   "falhas": "5 de 15 execuções acima de 1,2",
+   "bloqueados": "—"
+  },
+  {
+   "versao": "5.76",
+   "modo": "estado 100.000 passos (R02)",
+   "semente": "r02",
+   "custo": "7251 ms · 322 MB",
+   "falhas": "ecos sem causa 0",
+   "bloqueados": "—"
+  }
+ ],
+ "riscos": [
+  "Mundos inéditos pelo planejador genérico esgotam o material no capítulo 4–5 e repetem 60–75% das frases daí em diante; sem piso, o motor publica a repetição (J03).",
+  "O gênero não muda o enredo genérico (J03); as metas de dimensão por gênero e a distância narrativa não mudam o texto do gerador atual (K01).",
+  "Leitura cega com leitores reais dispensada (J05): a dramaturgia (G09) segue opcional, sem evidência de leitura.",
+  "Calibração de preferências sem ganho confirmado em histórias separadas: tabela vazia (K01).",
+  "Nenhum candidato de gramática ou léxico passou na comparação (K03).",
+  "Custo por capítulo em obras longas no limite: mediana 1,12–1,17, com 5 de 15 execuções acima de 1,2 (L07).",
+  "O checkpoint cresce ≈0,15 MB por capítulo: processos de 1.000 capítulos passam de 3 GB de memória e caem por falta de memória sem troca frequente de processo (J06).",
+  "O piloto não chega a 10 mil palavras em todo capítulo (J07); 10.000 × 5.000, 50 mil e 100 mil capítulos não foram executados, só projetados (J08, R04, R05)."
+ ]
+}

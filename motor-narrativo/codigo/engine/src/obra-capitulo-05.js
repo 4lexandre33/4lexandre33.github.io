@@ -12,7 +12,7 @@ export function capitulo6(__ob, __cap) {
     for (let k = 0; k < __cap.cenas.length; k++) {
       // v2.6 · 4.8: se o capítulo vai ficar curto, o diretor acrescenta uma cena com objetivo (desenvolvimento de verdade)
       // em vez de encher o fim com frases soltas; no máximo 2 por capítulo
-      if (!__ob.EXP.preenchimentoAntigo && k === __cap.cenas.length - 1 && __cap.cenasExtras < 2 && __cap.palavras + 1.6 * __cap.alvoCena < __ob.alvoPalavras * 0.9) {
+      if (k === __cap.cenas.length - 1 && ((__cap.cenasExtras < 2 && __cap.palavras + 1.6 * __cap.alvoCena < __ob.alvoPalavras * 0.9) || (__ob.opcoes.piso > 0 && __cap.cenasExtras < (__ob.opcoes.piso >= 8000 ? 12 : 6) && __cap.palavras + 1.6 * __cap.alvoCena < __ob.opcoes.piso * (__ob.opcoes.piso >= 8000 ? 1.45 : 1.3)))) { /* MN-J06: com piso, o diretor acrescenta cena com objetivo até a projeção passar do piso (até 4) */
         const ops = ['conversa', 'treino', 'investigacao', 'politica'].filter((x) => __cap.pc.cenas.includes(x) || x === 'conversa');
         __cap.cenas.push(ops[Math.floor(__ob.rndPC() * ops.length)]); __cap.cenasExtras++; __ob.cont.cenasExtras = (__ob.cont.cenasExtras || 0) + 1;
       }
@@ -201,17 +201,17 @@ export function capitulo6(__ob, __cap) {
       __cap.frase(`${__ob.escolher(['Naquela noite', 'Mais tarde', 'Quando a casa enfim dormiu', 'Já deitado', 'Perto da meia-noite'], 'fecho' + __cap.c)}, ${__cap.ref('G')} ficou um tempo olhando o escuro.`, { tipo: 'transicao', cena: 'fecho' }, true);
       __cap.meta = __ob.alvoPalavras;
       const p0 = __cap.palavras;
-      __cap.encher(() => { const r0 = __ob.rnd(); if (r0 < 0.5) __cap.pensar(__ob.escolher(['meta', 'identidade', 'determinacao', 'poder', 'medo'], 'fx')); else if (r0 < 0.75) __cap.sentir(); else __cap.acao('G'); }, __ob.EXP.preenchimentoAntigo ? 160 : 30);
+      __cap.encher(() => { const r0 = __ob.rnd(); if (r0 < 0.5) __cap.pensar(__ob.escolher(['meta', 'identidade', 'determinacao', 'poder', 'medo'], 'fx')); else if (r0 < 0.75) __cap.sentir(); else __cap.acao('G'); }, 30);
       __ob.cont.palavrasDeFecho = (__ob.cont.palavrasDeFecho || 0) + (__cap.palavras - p0);
       // último recurso: frouxo (aceita alguma repetição) para não deixar o capítulo curto
       let n = 0;
       const medio = { aceita: (t) => __cap.checar(t, 'medio'), amb: __ob.local.amb, props: __cap.ctx.props };
-      while (__ob.EXP.preenchimentoAntigo && __cap.palavras < __ob.alvoPalavras && n++ < 900) { const s = __cap.ref('G'); const r0 = __cap.sortearFuncao(); __cap.frase(r0 < 0.4 ? __ob.G.pensar(s, __ob.escolher(['futuro', 'poder', 'cla', 'perigo', 'amizade'], 'fz'), medio) : r0 < 0.7 ? __ob.G.descrever(__ob.local.amb, medio) : __ob.G.agir(r0 < 0.85 ? s : __ob.escolher(__ob.FIGURANTES[__ob.local.amb[0]] || ['alguém'], 'fig'), __ob.local.amb, medio), { tipo: r0 < 0.4 ? 'interior' : r0 < 0.7 ? 'descricao' : 'acao', quem: 'G' }, n < 600 ? 'medio' : true); }
+      /* MN-K04: laço do preenchimento antigo removido (substituto: cena com objetivo, v2.6) */
     }
     // garantia de tamanho: nunca entrega capítulo abaixo do alvo
     __cap.g0 = 0;
     // v2.6 · 4.8: o laço que aceitava qualquer frase para bater a meta só roda no modo antigo
-    while (__ob.EXP.preenchimentoAntigo && __cap.palavras < __ob.alvoPalavras && __cap.g0++ < 3000) { const s0 = __cap.ref('G'); const r0 = __cap.sortearFuncao(0.35); const base = { aceita: () => true, amb: __ob.local.amb, props: __cap.ctx.props }; __cap.frase(r0 < 0.35 ? __ob.G.pensar(s0, __ob.escolher(['futuro', 'poder', 'cla', 'perigo', 'amizade'], 'fz2'), base) : r0 < 0.7 ? __ob.G.descrever(__ob.local.amb, base) : __ob.G.agir(s0, __ob.local.amb, base), { tipo: r0 < 0.35 ? 'interior' : r0 < 0.7 ? 'descricao' : 'acao', quem: 'G' }, true); }
+    /* MN-K04: laço do preenchimento antigo removido (substituto: cena com objetivo, v2.6) */
     // S4: prenúncio — o gerador sabe que o próximo capítulo tem confronto e deixa um aviso
     __cap.proxLuta = __cap.pc.saga ? __ob.SG.proximoPasso?.()?.op === 'enfrentar' : __ob.plano[__cap.c + 1]?.central === 'luta';
     __cap.fecharRoteiro();

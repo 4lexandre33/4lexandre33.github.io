@@ -2,6 +2,16 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 178 · 2026-12-26 · v5.77.0 · programa MN encerrado: 145 concluídas, 1 dispensada, 3 não homologadas; 26/28 requisitos
+
+- **MN-J06** concluída: 1.000 capítulos do piloto com piso de 5 mil, por lotes duráveis com troca de processo (`tools/mn/homologar-integral.mjs --supervisor`). 5.997.434 palavras de corpo, nenhum capítulo abaixo de 5 mil, todos íntegros; marcos 1, 10, 100 e 1.000 relidos; volume exportado; auditoria causal por arco: 7.930 objetivos, 102.956 eventos, nenhuma causa solta. 4 quedas por falta de memória retomadas sem perda. Mudança de motor durante a execução registrada em `execucoes/j06/mudanca-de-motor.json` (cena extra com piso a 1,3× e até 6 cenas, a partir do capítulo 571).
+- **MN-J07, MN-J08, MN-R04** não homologadas por decisão do dono, com relatório parcial (`ESCALA_PARCIAL.md`): J07 medido em 100 + 30 capítulos (o piloto não sustenta 10 mil palavras por capítulo); J08 medido em 60 capítulos com queda injetada e projetado (~173 h); R04 só projetado (50 mil ≈ 4.500 h; 100 mil ≈ 17.900 h, não cabe no disco).
+- **MN-R03, R05, R06** concluídas (custo marginal e limites antes do ensaio; orçamento teórico separado da execução; nada rotulado como 100 mil integrais).
+- **MN-J09** matriz final (`MATRIZ_FINAL.md`); **MN-K04** remoção de modos antigos; **MN-S02** instalação limpa, exemplo offline, manuais e matriz de regressões; **MN-S03** encerramento conferido por teste.
+- **MN-J05** já dispensada pelo dono (leitura cega sem leitores); **MN-K01** concluída com resultado nulo.
+- Efeito do piso mais alto (alvo interno a 1,45× para pisos de 8 mil ou mais, cena extra a 1,3× e até 6 cenas): o piloto agora chega a 3 mil com alvo de 1.200 e, em capítulos isolados, a 10 mil; os testes negativos de H09 e Q06 passaram a usar piso de 20 mil (fora do alcance: ~11 mil). J07 refeita com o motor atual (`execucoes/j07c/`): média 9.039, 26 de 30 abaixo de 10 mil. `preferencias-calibradas.js` entrou no inventário das bases.
+- Controles do piloto inalterados (7e9a7f316c27, 6e65cb8ef11e, 1602acf4257e8226, 98127840f3edfcbe).
+
 ## Incremento 177 · 2026-12-26 · v5.76.0 · programa MN: 135/149 e 23/28 requisitos (100 mil passos de estado)
 
 Feita e marcada com evidência: R02.

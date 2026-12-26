@@ -276,6 +276,21 @@
    "usadaNoMotor": true
   },
   {
+   "arquivo": "engine/src/dados/preferencias-calibradas.js",
+   "bytes": 211,
+   "linhas": 2,
+   "origem": "gerado por tools/mn/calibrar-preferencias.mjs (MN-K01: comparação cega com leitores; hoje vazia, resultado nulo)",
+   "licenca": "próprio",
+   "fontesNoArquivo": null,
+   "funcao": "preferências calibradas por gênero e narrador (vazia: nada adotado)",
+   "cobertura": {},
+   "usadaPor": [
+    "engine/src/obra-preparo-01.js",
+    "engine/src/preferencias-calibradas.js"
+   ],
+   "usadaNoMotor": true
+  },
+  {
    "arquivo": "engine/src/dados/valencias-2.js",
    "bytes": 40705,
    "linhas": 2,
@@ -357,6 +372,6 @@
    "usadaNoMotor": true
   }
  ],
- "totalBytes": 24883251,
+ "totalBytes": 24883462,
  "problemas": []
 }

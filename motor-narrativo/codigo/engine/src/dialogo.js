@@ -27,6 +27,10 @@ export const PARES = {
   solicitar: ['concordar', 'recusar', 'negociar'], ameacar: ['recusar', 'concordar', 'desviar'], persuadir: ['discordar', 'concordar', 'negociar'], provocar: ['provocar', 'desviar', 'encerrar'],
   consolar: ['admitir', 'desviar', 'concordar'], informar: ['perguntar', 'concordar', 'corrigir'], prometer: ['concordar', 'discordar'], negociar: ['concordar', 'recusar'], mentir: ['concordar', 'perguntar'],
 };
+/* MN-K03 · candidato de léxico (experimento comDicendiAmplo): verbos de dizer a mais por ato, escritos com palavras próprias;
+   só troca a escolha do verbo (uma sorte, como antes), não o que é dito nem o estado. */
+const DICENDI_AMPLO = Object.freeze({ informar: ['contou', 'explicou', 'disse', 'relatou', 'avisou'], solicitar: ['pediu', 'disse', 'quis saber'], concordar: ['concordou', 'disse', 'assentiu'], discordar: ['discordou', 'rebateu', 'objetou'],
+  mentir: ['garantiu', 'disse', 'jurou'], desviar: ['desconversou', 'disse', 'mudou de assunto'], encerrar: ['encerrou', 'disse', 'arrematou'], agradecer: ['agradeceu', 'disse'], justificar: ['se justificou', 'respondeu', 'explicou-se'] });
 const DICENDI = {
   informar: ['contou', 'explicou', 'disse'], solicitar: ['pediu', 'disse'], ordenar: ['ordenou', 'mandou'], concordar: ['concordou', 'disse'], discordar: ['discordou', 'rebateu'], negociar: ['propôs', 'ofereceu'],
   acusar: ['acusou', 'disse, seco'], justificar: ['se justificou', 'respondeu'], corrigir: ['corrigiu'], mentir: ['garantiu', 'disse'], consolar: ['disse baixo', 'falou, mais manso'], ameacar: ['ameaçou', 'disse, sem levantar a voz'],
@@ -124,7 +128,7 @@ export function respostaCompativel(pergunta, resposta, { valoresDoTipo = null } 
   return !valoresDoTipo || valoresDoTipo.includes(resposta.conteudo);
 }
 
-export function criarDialogo({ P, rnd, AG = null, AF = null, rel = () => ({}) }) {
+export function criarDialogo({ P, rnd, AG = null, AF = null, rel = () => ({}), dicendiAmplo = false }) {
   const perfis = {}; const tr = (id) => AG?.A?.[id]?.tracos || personalidadeDe(P[id]);
   const perfil = (id) => (perfis[id] ||= perfilVoz(P[id], tr(id)));
   const usoExpr = new Map(); const usoMolde = new Map(); let linhas = 0;
@@ -251,7 +255,7 @@ export function criarDialogo({ P, rnd, AG = null, AF = null, rel = () => ({}) })
     if (out.informa) stats.consequencias.informacao++; if (out.emocao) stats.consequencias.emocao++; if (out.relacao) stats.consequencias.relacao++;
     return out;
   }
-  const dicendi = (ato) => (DICENDI[ato] ? pick(DICENDI[ato]) : null);
+  const dicendi = (ato) => { const T = dicendiAmplo && DICENDI_AMPLO[ato] ? DICENDI_AMPLO[ato] : DICENDI[ato]; return T ? pick(T) : null; };
   function exportar() {
     return { conversas: DF.conversas + conversas.length, encerradas: stats.encerradas, atos: stats.atos, atosDistintos: Object.keys(stats.atos).length, pares: stats.pares, perguntasSemResposta: conversas.reduce((s, c) => s + c.pendentes.length, DF.perguntasSemResposta), subtexto: stats.subtexto, subtextoPercebido: stats.percebido, expressoesRecorrentes: stats.expressoes, tratamentos: stats.tratamentos, hesitacoes: stats.hesitacoes, falasSobPressao: stats.pressao, consequencias: stats.consequencias, perfis: Object.fromEntries(Object.keys(perfis).map((k) => [P[k]?.nome || k, perfis[k]])), ultimas: conversas.slice(-3).map((c) => ({ participantes: c.participantes.map((x) => P[x]?.nome), assunto: c.assunto?.[1] || null, secundarios: c.secundarios.map((x) => x[1]), turnos: c.turnos, historico: c.historico.slice(-6), pendentes: c.pendentes.length, encerrada: c.encerrada })) };
   }

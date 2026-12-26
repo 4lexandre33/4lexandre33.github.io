@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-26T03:51:18.702Z",
+ "gerado": "2026-12-26T18:27:21.933Z",
  "totais": {
-  "modulos": 270,
-  "linhas": 33139,
-  "kb": 3137,
-  "obraKB": 9.8,
-  "naGeracao": 104,
+  "modulos": 272,
+  "linhas": 33190,
+  "kb": 3142,
+  "obraKB": 10,
+  "naGeracao": 106,
   "foraDaGeracao": [
    "ablacao.js",
    "alinhamento-semantico.js",
@@ -1450,6 +1450,19 @@
    "naGeracao": true,
    "exposto": true
   },
+  "dados/preferencias-calibradas.js": {
+   "linhas": 3,
+   "kb": 0.2,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "preferencias-calibradas.js"
+   ],
+   "responsabilidade": "",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
   "dados/valencias-2.js": {
    "linhas": 3,
    "kb": 39.7,
@@ -1570,8 +1583,8 @@
    "exposto": true
   },
   "dialogo.js": {
-   "linhas": 264,
-   "kb": 27,
+   "linhas": 268,
+   "kb": 27.8,
    "exportacoes": 9,
    "imports": [
     "atos-fala.js",
@@ -1616,7 +1629,8 @@
     "composicao.js",
     "index.js",
     "obra-base.js",
-    "obra.js"
+    "obra.js",
+    "preferencias-calibradas.js"
    ],
    "responsabilidade": "De onde cada dimensão é calculada (documentação e teste leem daqui).",
    "mencoesTeste": 1,
@@ -1656,8 +1670,8 @@
    "exposto": true
   },
   "discurso.js": {
-   "linhas": 216,
-   "kb": 19.5,
+   "linhas": 218,
+   "kb": 20,
    "exportacoes": 11,
    "imports": [
     "morfologia.js",
@@ -3406,7 +3420,7 @@
   },
   "obra-capitulo-05.js": {
    "linhas": 259,
-   "kb": 49.7,
+   "kb": 49,
    "exportacoes": 3,
    "imports": [
     "obra-base.js"
@@ -3508,10 +3522,11 @@
    "exposto": true
   },
   "obra-preparo-01.js": {
-   "linhas": 308,
-   "kb": 47,
+   "linhas": 310,
+   "kb": 47.7,
    "exportacoes": 4,
    "imports": [
+    "preferencias-calibradas.js",
     "dramaturgia-geracao.js",
     "obra-base.js"
    ],
@@ -3525,7 +3540,7 @@
   },
   "obra-preparo-02.js": {
    "linhas": 207,
-   "kb": 39.5,
+   "kb": 39.7,
    "exportacoes": 5,
    "imports": [
     "obra-persistencia.js",
@@ -3540,8 +3555,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 146,
-   "kb": 9.8,
+   "linhas": 147,
+   "kb": 10,
    "exportacoes": 5,
    "imports": [
     "obra-configuracao.js",
@@ -3689,9 +3704,9 @@
    "exposto": true
   },
   "opcoes-ambiente.js": {
-   "linhas": 45,
-   "kb": 5.1,
-   "exportacoes": 4,
+   "linhas": 53,
+   "kb": 6.1,
+   "exportacoes": 5,
    "imports": [
     "limites.js"
    ],
@@ -4105,6 +4120,22 @@
    ],
    "responsabilidade": "Plausibilidade pragmática das ações (seção 76 · P08-C-03).",
    "mencoesTeste": 1,
+   "naGeracao": true,
+   "exposto": true
+  },
+  "preferencias-calibradas.js": {
+   "linhas": 31,
+   "kb": 2.5,
+   "exportacoes": 2,
+   "imports": [
+    "dados/preferencias-calibradas.js",
+    "dimensoes.js"
+   ],
+   "importadoPor": [
+    "obra-preparo-01.js"
+   ],
+   "responsabilidade": "Motor narrativo — v5.77 · MN-K01: preferências por gênero e estilo calibradas.",
+   "mencoesTeste": 0,
    "naGeracao": true,
    "exposto": true
   },

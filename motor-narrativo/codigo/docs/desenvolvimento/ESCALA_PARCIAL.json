@@ -1,0 +1,383 @@
+{
+ "formato": "motor-narrativo/escala-parcial@1",
+ "espacoLivreBytes": 44558581760,
+ "J06": {
+  "medido": true,
+  "capitulos": 1000,
+  "palavras": {
+   "total": 5997434,
+   "minimoPorCapitulo": 5000,
+   "abaixoDoMinimo": 0,
+   "curtos": [],
+   "media": 5997
+  },
+  "integros": true,
+  "recuperacao": [
+   {
+    "capitulo": 1,
+    "ok": true,
+    "palavras": 5962
+   },
+   {
+    "capitulo": 10,
+    "ok": true,
+    "palavras": 5584
+   },
+   {
+    "capitulo": 100,
+    "ok": true,
+    "palavras": 5731
+   },
+   {
+    "capitulo": 1000,
+    "ok": true,
+    "palavras": 6537
+   }
+  ],
+  "causal": {
+   "eventosNoDiario": 102956,
+   "causasNoDiario": 22923,
+   "causasSoltasNoDiario": 0,
+   "arcos": 7930,
+   "arcosAbertos": 7930,
+   "arcosComDesfecho": 7924,
+   "arcosComCausaInterna": 0,
+   "eventosCitadosPorArcos": 30403,
+   "eventosDeArcoAusentes": 0,
+   "causasDeEventosDeArco": 13093,
+   "causasSoltasEmArcos": 0,
+   "amostraArcos": [
+    {
+     "id": "ent_00008",
+     "eventos": 3,
+     "causasSoltas": 0,
+     "estados": [
+      "ativo",
+      "andamento",
+      "abandonado"
+     ],
+     "causaInterna": false
+    },
+    {
+     "id": "ent_00009",
+     "eventos": 1,
+     "causasSoltas": 0,
+     "estados": [
+      "ativo"
+     ],
+     "causaInterna": false
+    },
+    {
+     "id": "ent_00010",
+     "eventos": 2,
+     "causasSoltas": 0,
+     "estados": [
+      "ativo",
+      "andamento"
+     ],
+     "causaInterna": false
+    },
+    {
+     "id": "ent_00011",
+     "eventos": 3,
+     "causasSoltas": 0,
+     "estados": [
+      "ativo",
+      "andamento",
+      "concluido"
+     ],
+     "causaInterna": false
+    },
+    {
+     "id": "ent_00012",
+     "eventos": 3,
+     "causasSoltas": 0,
+     "estados": [
+      "ativo",
+      "andamento",
+      "abandonado"
+     ],
+     "causaInterna": false
+    }
+   ]
+  },
+  "ajuste": {
+   "a": 6334.156,
+   "b": 11.17937,
+   "bytesPorCapitulo": 391409.664,
+   "amostras": 1000,
+   "maiorCapituloMedido": 1000
+  },
+  "reinicios": {
+   "trocasDeProcesso": 25,
+   "quedasPorFaltaDeMemoria": 4,
+   "quedaInjetada": null,
+   "processosQueTerminaramComErro": 7
+  },
+  "bytes": 391409664
+ },
+ "J07b": {
+  "medido": "30 capítulos com o piso de 10 mil sem bloquear (cenas extras e alvo interno do piso)",
+  "capitulosAbaixoDe10mil": 26,
+  "mediaPalavras": 9039,
+  "curtos": [
+   {
+    "capitulo": 2,
+    "palavras": 9790
+   },
+   {
+    "capitulo": 4,
+    "palavras": 8597
+   },
+   {
+    "capitulo": 5,
+    "palavras": 8045
+   },
+   {
+    "capitulo": 8,
+    "palavras": 9048
+   },
+   {
+    "capitulo": 9,
+    "palavras": 9543
+   },
+   {
+    "capitulo": 10,
+    "palavras": 8292
+   },
+   {
+    "capitulo": 11,
+    "palavras": 8842
+   },
+   {
+    "capitulo": 12,
+    "palavras": 8475
+   },
+   {
+    "capitulo": 13,
+    "palavras": 9445
+   },
+   {
+    "capitulo": 14,
+    "palavras": 9794
+   }
+  ]
+ },
+ "J07": {
+  "medido": "100 capítulos sem piso (alvo interno 14500)",
+  "capitulosAbaixoDe10mil": 100,
+  "mediaPalavras": 7528,
+  "total": 752828,
+  "projecao1000": {
+   "capitulos": 1000,
+   "msTotal": 59432210,
+   "horas": 16.51,
+   "msUltimoCapitulo": 101211.2,
+   "discoBytes": 1074421760,
+   "discoMB": 1024.6,
+   "cabe": true,
+   "extrapolacao": false
+  },
+  "homologado": false,
+  "motivo": "o piloto não chega a 10 mil palavras em todo capítulo e o custo projetado passa do que cabe nesta sessão"
+ },
+ "J08": {
+  "projecao10000": {
+   "capitulos": 10000,
+   "msTotal": 622365957,
+   "horas": 172.88,
+   "msUltimoCapitulo": 118127.9,
+   "discoBytes": 3914096640,
+   "discoMB": 3732.8,
+   "cabe": true,
+   "extrapolacao": false
+  },
+  "medidoDeApoio": {
+   "capitulos": 60,
+   "reinicios": {
+    "trocasDeProcesso": 4,
+    "quedasPorFaltaDeMemoria": 0,
+    "quedaInjetada": {
+     "queda": "3:eventos",
+     "em": "2026-12-26T14:41:40.842Z"
+    },
+    "processosQueTerminaramComErro": 0
+   },
+   "marcos": [
+    {
+     "capitulo": 1,
+     "ok": true,
+     "palavras": 6686
+    },
+    {
+     "capitulo": 10,
+     "ok": true,
+     "palavras": 6749
+    },
+    {
+     "capitulo": 60,
+     "ok": true,
+     "palavras": 6209
+    }
+   ],
+   "exportacao": {
+    "capitulos": 60,
+    "palavras": 387328,
+    "impressao": "9ea8753b"
+   },
+   "integros": true,
+   "causasSoltas": 0
+  },
+  "marcosNoJ06": [
+   {
+    "capitulo": 1,
+    "ok": true,
+    "palavras": 5962
+   },
+   {
+    "capitulo": 10,
+    "ok": true,
+    "palavras": 5584
+   },
+   {
+    "capitulo": 100,
+    "ok": true,
+    "palavras": 5731
+   },
+   {
+    "capitulo": 1000,
+    "ok": true,
+    "palavras": 6537
+   }
+  ],
+  "homologado": false
+ },
+ "R03": {
+  "espacoLivreBytes": 44558581760,
+  "custoMarginal": {
+   "a": 6334.156,
+   "b": 11.17937,
+   "bytesPorCapitulo": 391409.664,
+   "amostras": 1000,
+   "maiorCapituloMedido": 1000
+  },
+  "fila": {
+   "lotesDe10Para100mil": 10000,
+   "lotesFeitosNoJ06": 100
+  },
+  "pontosDePausa": "cada lote confirmado (manifesto); o supervisor troca de processo a cada N lotes e retoma do armazenamento",
+  "limites": {
+   "checkpointMBPorCapitulo": 0.153,
+   "memoriaPorProcessoMB": 4500,
+   "observacao": "o checkpoint cresce com o histórico (≈0,15 MB por capítulo medido): em 100 mil capítulos passaria de 15 GB por lote — o runner atual não serve para essa escala sem checkpoint incremental"
+  },
+  "projecao": {
+   "perfil": "5mil",
+   "modelo": {
+    "a": 6334.156,
+    "b": 11.17937,
+    "bytesPorCapitulo": 391409.664,
+    "amostras": 1000,
+    "maiorCapituloMedido": 1000
+   },
+   "linhas": [
+    {
+     "capitulos": 1000,
+     "msTotal": 11929431,
+     "horas": 3.31,
+     "msUltimoCapitulo": 17513.5,
+     "discoBytes": 391409664,
+     "discoMB": 373.3,
+     "cabe": true,
+     "extrapolacao": false
+    },
+    {
+     "capitulos": 10000,
+     "msTotal": 622365957,
+     "horas": 172.88,
+     "msUltimoCapitulo": 118127.9,
+     "discoBytes": 3914096640,
+     "discoMB": 3732.8,
+     "cabe": true,
+     "extrapolacao": false
+    },
+    {
+     "capitulos": 50000,
+     "msTotal": 14291199784,
+     "horas": 3969.78,
+     "msUltimoCapitulo": 565302.7,
+     "discoBytes": 19570483200,
+     "discoMB": 18663.9,
+     "cabe": true,
+     "extrapolacao": true
+    },
+    {
+     "capitulos": 100000,
+     "msTotal": 56530824569,
+     "horas": 15703.01,
+     "msUltimoCapitulo": 1124271.2,
+     "discoBytes": 39140966400,
+     "discoMB": 37327.7,
+     "cabe": true,
+     "extrapolacao": true
+    }
+   ],
+   "capitulosQueCabem": 113155,
+   "margemBytes": 268435456,
+   "espacoLivreBytes": 44558581760,
+   "resumo": [
+    "1.000 capítulos: ~3.3 h (último capítulo ~17514 ms), ~373.3 MB",
+    "10.000 capítulos: ~7.2 dias (último capítulo ~118128 ms), ~3732.8 MB",
+    "50.000 capítulos: ~165.4 dias (último capítulo ~565303 ms), ~18663.9 MB (extrapolação)",
+    "100.000 capítulos: ~654.3 dias (último capítulo ~1124271 ms), ~37327.7 MB (extrapolação)"
+   ]
+  }
+ },
+ "R04": {
+  "projecao50000": {
+   "capitulos": 50000,
+   "msTotal": 14291199784,
+   "horas": 3969.78,
+   "msUltimoCapitulo": 565302.7,
+   "discoBytes": 19570483200,
+   "discoMB": 18663.9,
+   "cabe": true,
+   "extrapolacao": true
+  },
+  "projecao100000": {
+   "capitulos": 100000,
+   "msTotal": 56530824569,
+   "horas": 15703.01,
+   "msUltimoCapitulo": 1124271.2,
+   "discoBytes": 39140966400,
+   "discoMB": 37327.7,
+   "cabe": true,
+   "extrapolacao": true
+  },
+  "homologado": false
+ },
+ "R05": {
+  "orcamentoTeorico": {
+   "capitulos": 100000,
+   "palavrasPorCapitulo": 10000,
+   "palavras": 1000000000
+  },
+  "projecao": {
+   "capitulos": 100000,
+   "msTotal": 419968913278,
+   "horas": 116658.03,
+   "msUltimoCapitulo": 8381725,
+   "discoBytes": 107442176000,
+   "discoMB": 102464.8,
+   "cabe": false,
+   "extrapolacao": true
+  },
+  "execucaoReal": null,
+  "exigidoNoPerfilPrincipal": false
+ },
+ "R06": {
+  "rotulo100milIntegrais": false,
+  "motivo": "sem manifesto completo, indexação, consultas remotas e provas de restauração de 100 mil capítulos integrais: nada é rotulado como tal",
+  "retomada": "tools/mn/homologar-integral.mjs --supervisor (retomável por lote)"
+ }
+}

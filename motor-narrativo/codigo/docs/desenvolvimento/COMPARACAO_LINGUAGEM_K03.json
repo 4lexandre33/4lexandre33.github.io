@@ -1,0 +1,1454 @@
+{
+ "linhas": [
+  {
+   "grupo": "calibracao",
+   "universo": "jujutsu",
+   "semente": "k03a",
+   "flag": "comDicendiAmplo",
+   "base": {
+    "defeitosDeEstadoPorMil": 4.358,
+    "nota": 55.9,
+    "rep3": 39.09,
+    "abreNome": 0.1121,
+    "disse": 0.2767
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 4.145,
+    "nota": 55.6,
+    "rep3": 39.09,
+    "abreNome": 0.1222,
+    "disse": 0.2482
+   },
+   "deltaNota": -0.3,
+   "deltaRep3": 0,
+   "deltaDefeitosDeEstado": -0.213,
+   "diferencasDeEstado": 15,
+   "exemploEstado": [
+    {
+     "campo": "revisao.decisoes",
+     "com": 12,
+     "sem": 6
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 2333,
+     "sem": 2319
+    },
+    {
+     "campo": "escrita.recusasPorMotivo.repetição de trecho ou começo",
+     "com": 1298,
+     "sem": 1345
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "calibracao",
+   "universo": "jujutsu",
+   "semente": "k03a",
+   "flag": "comPronomeDeContinuidade",
+   "base": {
+    "defeitosDeEstadoPorMil": 4.358,
+    "nota": 55.9,
+    "rep3": 39.09,
+    "abreNome": 0.1121,
+    "disse": 0.2767
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 4.296,
+    "nota": 55.6,
+    "rep3": 39.63,
+    "abreNome": 0.1,
+    "disse": 0.2708
+   },
+   "deltaNota": -0.3,
+   "deltaRep3": 0.54,
+   "deltaDefeitosDeEstado": -0.062,
+   "diferencasDeEstado": 15,
+   "exemploEstado": [
+    {
+     "campo": "revisao.decisoes",
+     "com": 8,
+     "sem": 6
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 2221,
+     "sem": 2319
+    },
+    {
+     "campo": "escrita.recusasPorMotivo.repetição de trecho ou começo",
+     "com": 1306,
+     "sem": 1345
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "calibracao",
+   "universo": "jujutsu",
+   "semente": "k03a",
+   "flag": "comElipseFrequente",
+   "base": {
+    "defeitosDeEstadoPorMil": 4.358,
+    "nota": 55.9,
+    "rep3": 39.09,
+    "abreNome": 0.1121,
+    "disse": 0.2767
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 4.181,
+    "nota": 56.4,
+    "rep3": 39.19,
+    "abreNome": 0.1198,
+    "disse": 0.2581
+   },
+   "deltaNota": 0.5,
+   "deltaRep3": 0.1,
+   "deltaDefeitosDeEstado": -0.177,
+   "diferencasDeEstado": 16,
+   "exemploEstado": [
+    {
+     "campo": "revisao.decisoes",
+     "com": 8,
+     "sem": 6
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 2220,
+     "sem": 2319
+    },
+    {
+     "campo": "escrita.recusasPorMotivo.repetição de trecho ou começo",
+     "com": 1275,
+     "sem": 1345
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "calibracao",
+   "universo": "jujutsu",
+   "semente": "k03b",
+   "flag": "comDicendiAmplo",
+   "base": {
+    "defeitosDeEstadoPorMil": 3.691,
+    "nota": 55.9,
+    "rep3": 39.1,
+    "abreNome": 0.1107,
+    "disse": 0.2895
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 3.645,
+    "nota": 55.8,
+    "rep3": 38.67,
+    "abreNome": 0.1166,
+    "disse": 0.2252
+   },
+   "deltaNota": -0.1,
+   "deltaRep3": -0.43,
+   "deltaDefeitosDeEstado": -0.046,
+   "diferencasDeEstado": 13,
+   "exemploEstado": [
+    {
+     "campo": "escrita.recusas",
+     "com": 2101,
+     "sem": 2001
+    },
+    {
+     "campo": "escrita.recusasPorMotivo.DESC-REPETIDO",
+     "com": 72,
+     "sem": 81
+    },
+    {
+     "campo": "escrita.recusasPorMotivo.gerador sem candidato",
+     "com": 644,
+     "sem": 555
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "calibracao",
+   "universo": "jujutsu",
+   "semente": "k03b",
+   "flag": "comPronomeDeContinuidade",
+   "base": {
+    "defeitosDeEstadoPorMil": 3.691,
+    "nota": 55.9,
+    "rep3": 39.1,
+    "abreNome": 0.1107,
+    "disse": 0.2895
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 3.33,
+    "nota": 55.3,
+    "rep3": 39.1,
+    "abreNome": 0.1006,
+    "disse": 0.2955
+   },
+   "deltaNota": -0.6,
+   "deltaRep3": 0,
+   "deltaDefeitosDeEstado": -0.361,
+   "diferencasDeEstado": 15,
+   "exemploEstado": [
+    {
+     "campo": "revisao.decisoes",
+     "com": 13,
+     "sem": 9
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 2216,
+     "sem": 2001
+    },
+    {
+     "campo": "escrita.recusasPorMotivo.DESC-REPETIDO",
+     "com": 74,
+     "sem": 81
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "calibracao",
+   "universo": "jujutsu",
+   "semente": "k03b",
+   "flag": "comElipseFrequente",
+   "base": {
+    "defeitosDeEstadoPorMil": 3.691,
+    "nota": 55.9,
+    "rep3": 39.1,
+    "abreNome": 0.1107,
+    "disse": 0.2895
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 3.656,
+    "nota": 56.1,
+    "rep3": 38.72,
+    "abreNome": 0.1122,
+    "disse": 0.2119
+   },
+   "deltaNota": 0.2,
+   "deltaRep3": -0.38,
+   "deltaDefeitosDeEstado": -0.035,
+   "diferencasDeEstado": 15,
+   "exemploEstado": [
+    {
+     "campo": "revisao.decisoes",
+     "com": 7,
+     "sem": 9
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 2139,
+     "sem": 2001
+    },
+    {
+     "campo": "escrita.recusasPorMotivo.DESC-REPETIDO",
+     "com": 86,
+     "sem": 81
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "calibracao",
+   "universo": "jujutsu",
+   "semente": "k03c",
+   "flag": "comDicendiAmplo",
+   "base": {
+    "defeitosDeEstadoPorMil": 4.283,
+    "nota": 55.8,
+    "rep3": 38.24,
+    "abreNome": 0.1119,
+    "disse": 0.2606
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 4.133,
+    "nota": 56.8,
+    "rep3": 37.9,
+    "abreNome": 0.1134,
+    "disse": 0.2595
+   },
+   "deltaNota": 1,
+   "deltaRep3": -0.34,
+   "deltaDefeitosDeEstado": -0.15,
+   "diferencasDeEstado": 14,
+   "exemploEstado": [
+    {
+     "campo": "revisao.decisoes",
+     "com": 7,
+     "sem": 11
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 2110,
+     "sem": 2242
+    },
+    {
+     "campo": "escrita.recusasPorMotivo.repetição de trecho ou começo",
+     "com": 1211,
+     "sem": 1325
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "calibracao",
+   "universo": "jujutsu",
+   "semente": "k03c",
+   "flag": "comPronomeDeContinuidade",
+   "base": {
+    "defeitosDeEstadoPorMil": 4.283,
+    "nota": 55.8,
+    "rep3": 38.24,
+    "abreNome": 0.1119,
+    "disse": 0.2606
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 4.111,
+    "nota": 55.1,
+    "rep3": 38.23,
+    "abreNome": 0.1006,
+    "disse": 0.271
+   },
+   "deltaNota": -0.7,
+   "deltaRep3": -0.01,
+   "deltaDefeitosDeEstado": -0.172,
+   "diferencasDeEstado": 17,
+   "exemploEstado": [
+    {
+     "campo": "metas.tamanho",
+     "com": 3675,
+     "sem": 3737
+    },
+    {
+     "campo": "revisao.decisoes",
+     "com": 8,
+     "sem": 11
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 2079,
+     "sem": 2242
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "calibracao",
+   "universo": "jujutsu",
+   "semente": "k03c",
+   "flag": "comElipseFrequente",
+   "base": {
+    "defeitosDeEstadoPorMil": 4.283,
+    "nota": 55.8,
+    "rep3": 38.24,
+    "abreNome": 0.1119,
+    "disse": 0.2606
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 4.4,
+    "nota": 56,
+    "rep3": 38.4,
+    "abreNome": 0.1168,
+    "disse": 0.2256
+   },
+   "deltaNota": 0.2,
+   "deltaRep3": 0.16,
+   "deltaDefeitosDeEstado": 0.117,
+   "diferencasDeEstado": 12,
+   "exemploEstado": [
+    {
+     "campo": "revisao.decisoes",
+     "com": 7,
+     "sem": 11
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 2223,
+     "sem": 2242
+    },
+    {
+     "campo": "escrita.recusasPorMotivo.repetição de trecho ou começo",
+     "com": 1252,
+     "sem": 1325
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "calibracao",
+   "universo": "ilhas-de-sal",
+   "semente": "k03a",
+   "flag": "comDicendiAmplo",
+   "base": {
+    "defeitosDeEstadoPorMil": 3.149,
+    "nota": 55.1,
+    "rep3": 39.46,
+    "abreNome": 0,
+    "disse": 0.2245
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 3.149,
+    "nota": 55.1,
+    "rep3": 39.47,
+    "abreNome": 0,
+    "disse": 0.2313
+   },
+   "deltaNota": 0,
+   "deltaRep3": 0.01,
+   "deltaDefeitosDeEstado": 0,
+   "diferencasDeEstado": 0,
+   "exemploEstado": [],
+   "textoMudou": true
+  },
+  {
+   "grupo": "calibracao",
+   "universo": "ilhas-de-sal",
+   "semente": "k03a",
+   "flag": "comPronomeDeContinuidade",
+   "base": {
+    "defeitosDeEstadoPorMil": 3.149,
+    "nota": 55.1,
+    "rep3": 39.46,
+    "abreNome": 0,
+    "disse": 0.2245
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 3.149,
+    "nota": 55.1,
+    "rep3": 39.47,
+    "abreNome": 0,
+    "disse": 0.2245
+   },
+   "deltaNota": 0,
+   "deltaRep3": 0.01,
+   "deltaDefeitosDeEstado": 0,
+   "diferencasDeEstado": 0,
+   "exemploEstado": [],
+   "textoMudou": true
+  },
+  {
+   "grupo": "calibracao",
+   "universo": "ilhas-de-sal",
+   "semente": "k03a",
+   "flag": "comElipseFrequente",
+   "base": {
+    "defeitosDeEstadoPorMil": 3.149,
+    "nota": 55.1,
+    "rep3": 39.46,
+    "abreNome": 0,
+    "disse": 0.2245
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 3.718,
+    "nota": 55,
+    "rep3": 38.98,
+    "abreNome": 0,
+    "disse": 0.26
+   },
+   "deltaNota": -0.1,
+   "deltaRep3": -0.48,
+   "deltaDefeitosDeEstado": 0.569,
+   "diferencasDeEstado": 16,
+   "exemploEstado": [
+    {
+     "campo": "metas.tamanho",
+     "com": 3451,
+     "sem": 3385
+    },
+    {
+     "campo": "revisao.decisoes",
+     "com": 8,
+     "sem": 9
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 2356,
+     "sem": 2511
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "calibracao",
+   "universo": "ilhas-de-sal",
+   "semente": "k03b",
+   "flag": "comDicendiAmplo",
+   "base": {
+    "defeitosDeEstadoPorMil": 3.685,
+    "nota": 56,
+    "rep3": 39.13,
+    "abreNome": 0,
+    "disse": 0.2767
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 3.64,
+    "nota": 56.5,
+    "rep3": 38.4,
+    "abreNome": 0,
+    "disse": 0.2484
+   },
+   "deltaNota": 0.5,
+   "deltaRep3": -0.73,
+   "deltaDefeitosDeEstado": -0.045,
+   "diferencasDeEstado": 18,
+   "exemploEstado": [
+    {
+     "campo": "metas.tamanho",
+     "com": 2385,
+     "sem": 2450
+    },
+    {
+     "campo": "revisao.decisoes",
+     "com": 8,
+     "sem": 9
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 2103,
+     "sem": 2147
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "calibracao",
+   "universo": "ilhas-de-sal",
+   "semente": "k03b",
+   "flag": "comPronomeDeContinuidade",
+   "base": {
+    "defeitosDeEstadoPorMil": 3.685,
+    "nota": 56,
+    "rep3": 39.13,
+    "abreNome": 0,
+    "disse": 0.2767
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 3.685,
+    "nota": 56,
+    "rep3": 39.13,
+    "abreNome": 0,
+    "disse": 0.2767
+   },
+   "deltaNota": 0,
+   "deltaRep3": 0,
+   "deltaDefeitosDeEstado": 0,
+   "diferencasDeEstado": 0,
+   "exemploEstado": [],
+   "textoMudou": true
+  },
+  {
+   "grupo": "calibracao",
+   "universo": "ilhas-de-sal",
+   "semente": "k03b",
+   "flag": "comElipseFrequente",
+   "base": {
+    "defeitosDeEstadoPorMil": 3.685,
+    "nota": 56,
+    "rep3": 39.13,
+    "abreNome": 0,
+    "disse": 0.2767
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 3.807,
+    "nota": 55.9,
+    "rep3": 39.03,
+    "abreNome": 0,
+    "disse": 0.2579
+   },
+   "deltaNota": -0.1,
+   "deltaRep3": -0.1,
+   "deltaDefeitosDeEstado": 0.122,
+   "diferencasDeEstado": 11,
+   "exemploEstado": [
+    {
+     "campo": "revisao.decisoes",
+     "com": 6,
+     "sem": 9
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 2332,
+     "sem": 2147
+    },
+    {
+     "campo": "escrita.recusasPorMotivo.DESC-REPETIDO",
+     "com": 70,
+     "sem": 59
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "calibracao",
+   "universo": "ilhas-de-sal",
+   "semente": "k03c",
+   "flag": "comDicendiAmplo",
+   "base": {
+    "defeitosDeEstadoPorMil": 3.842,
+    "nota": 56,
+    "rep3": 38.89,
+    "abreNome": 0,
+    "disse": 0.2988
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 3.536,
+    "nota": 56,
+    "rep3": 39.01,
+    "abreNome": 0,
+    "disse": 0.2346
+   },
+   "deltaNota": 0,
+   "deltaRep3": 0.12,
+   "deltaDefeitosDeEstado": -0.306,
+   "diferencasDeEstado": 12,
+   "exemploEstado": [
+    {
+     "campo": "revisao.decisoes",
+     "com": 4,
+     "sem": 5
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 2213,
+     "sem": 2193
+    },
+    {
+     "campo": "escrita.recusasPorMotivo.repetição de trecho ou começo",
+     "com": 1202,
+     "sem": 1242
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "calibracao",
+   "universo": "ilhas-de-sal",
+   "semente": "k03c",
+   "flag": "comPronomeDeContinuidade",
+   "base": {
+    "defeitosDeEstadoPorMil": 3.842,
+    "nota": 56,
+    "rep3": 38.89,
+    "abreNome": 0,
+    "disse": 0.2988
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 3.842,
+    "nota": 56,
+    "rep3": 38.9,
+    "abreNome": 0,
+    "disse": 0.2988
+   },
+   "deltaNota": 0,
+   "deltaRep3": 0.01,
+   "deltaDefeitosDeEstado": 0,
+   "diferencasDeEstado": 0,
+   "exemploEstado": [],
+   "textoMudou": true
+  },
+  {
+   "grupo": "calibracao",
+   "universo": "ilhas-de-sal",
+   "semente": "k03c",
+   "flag": "comElipseFrequente",
+   "base": {
+    "defeitosDeEstadoPorMil": 3.842,
+    "nota": 56,
+    "rep3": 38.89,
+    "abreNome": 0,
+    "disse": 0.2988
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 3.823,
+    "nota": 55.6,
+    "rep3": 38.37,
+    "abreNome": 0,
+    "disse": 0.2548
+   },
+   "deltaNota": -0.4,
+   "deltaRep3": -0.52,
+   "deltaDefeitosDeEstado": -0.019,
+   "diferencasDeEstado": 15,
+   "exemploEstado": [
+    {
+     "campo": "metas.tamanho",
+     "com": 3354,
+     "sem": 3415
+    },
+    {
+     "campo": "revisao.decisoes",
+     "com": 9,
+     "sem": 5
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 2044,
+     "sem": 2193
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "confirmacao",
+   "universo": "jujutsu",
+   "semente": "k03d",
+   "flag": "comDicendiAmplo",
+   "base": {
+    "defeitosDeEstadoPorMil": 4.337,
+    "nota": 56,
+    "rep3": 38.99,
+    "abreNome": 0.1109,
+    "disse": 0.2687
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 4.243,
+    "nota": 56.1,
+    "rep3": 38.99,
+    "abreNome": 0.1092,
+    "disse": 0.2293
+   },
+   "deltaNota": 0.1,
+   "deltaRep3": 0,
+   "deltaDefeitosDeEstado": -0.094,
+   "diferencasDeEstado": 5,
+   "exemploEstado": [
+    {
+     "campo": "metas.tamanho",
+     "com": 3479,
+     "sem": 3410
+    },
+    {
+     "campo": "escrita.recusasPorMotivo.repetição de trecho ou começo",
+     "com": 1231,
+     "sem": 1235
+    },
+    {
+     "campo": "escrita.recusasPorMotivo.DESC-REPETIDO",
+     "com": 90,
+     "sem": 87
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "confirmacao",
+   "universo": "jujutsu",
+   "semente": "k03d",
+   "flag": "comPronomeDeContinuidade",
+   "base": {
+    "defeitosDeEstadoPorMil": 4.337,
+    "nota": 56,
+    "rep3": 38.99,
+    "abreNome": 0.1109,
+    "disse": 0.2687
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 4.797,
+    "nota": 56.5,
+    "rep3": 38.55,
+    "abreNome": 0.1002,
+    "disse": 0.2622
+   },
+   "deltaNota": 0.5,
+   "deltaRep3": -0.44,
+   "deltaDefeitosDeEstado": 0.46,
+   "diferencasDeEstado": 14,
+   "exemploEstado": [
+    {
+     "campo": "metas.tamanho",
+     "com": 3479,
+     "sem": 3410
+    },
+    {
+     "campo": "revisao.decisoes",
+     "com": 10,
+     "sem": 7
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 2045,
+     "sem": 2204
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "confirmacao",
+   "universo": "jujutsu",
+   "semente": "k03d",
+   "flag": "comElipseFrequente",
+   "base": {
+    "defeitosDeEstadoPorMil": 4.337,
+    "nota": 56,
+    "rep3": 38.99,
+    "abreNome": 0.1109,
+    "disse": 0.2687
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 4.828,
+    "nota": 56,
+    "rep3": 38.84,
+    "abreNome": 0.1233,
+    "disse": 0.2886
+   },
+   "deltaNota": 0,
+   "deltaRep3": -0.15,
+   "deltaDefeitosDeEstado": 0.491,
+   "diferencasDeEstado": 15,
+   "exemploEstado": [
+    {
+     "campo": "revisao.decisoes",
+     "com": 9,
+     "sem": 7
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 2037,
+     "sem": 2204
+    },
+    {
+     "campo": "escrita.recusasPorMotivo.pragmática: interrupcao",
+     "com": 21,
+     "sem": 20
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "confirmacao",
+   "universo": "jujutsu",
+   "semente": "k03e",
+   "flag": "comDicendiAmplo",
+   "base": {
+    "defeitosDeEstadoPorMil": 3.853,
+    "nota": 56.4,
+    "rep3": 38.87,
+    "abreNome": 0.1161,
+    "disse": 0.3431
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 3.6,
+    "nota": 55.9,
+    "rep3": 39.27,
+    "abreNome": 0.1171,
+    "disse": 0.2721
+   },
+   "deltaNota": -0.5,
+   "deltaRep3": 0.4,
+   "deltaDefeitosDeEstado": -0.253,
+   "diferencasDeEstado": 14,
+   "exemploEstado": [
+    {
+     "campo": "revisao.decisoes",
+     "com": 8,
+     "sem": 7
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 2303,
+     "sem": 2309
+    },
+    {
+     "campo": "escrita.recusasPorMotivo.gerador sem candidato",
+     "com": 592,
+     "sem": 575
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "confirmacao",
+   "universo": "jujutsu",
+   "semente": "k03e",
+   "flag": "comPronomeDeContinuidade",
+   "base": {
+    "defeitosDeEstadoPorMil": 3.853,
+    "nota": 56.4,
+    "rep3": 38.87,
+    "abreNome": 0.1161,
+    "disse": 0.3431
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 3.864,
+    "nota": 55.2,
+    "rep3": 38.4,
+    "abreNome": 0.105,
+    "disse": 0.2245
+   },
+   "deltaNota": -1.2,
+   "deltaRep3": -0.47,
+   "deltaDefeitosDeEstado": 0.011,
+   "diferencasDeEstado": 14,
+   "exemploEstado": [
+    {
+     "campo": "revisao.decisoes",
+     "com": 9,
+     "sem": 7
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 2189,
+     "sem": 2309
+    },
+    {
+     "campo": "escrita.recusasPorMotivo.gerador sem candidato",
+     "com": 496,
+     "sem": 575
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "confirmacao",
+   "universo": "jujutsu",
+   "semente": "k03e",
+   "flag": "comElipseFrequente",
+   "base": {
+    "defeitosDeEstadoPorMil": 3.853,
+    "nota": 56.4,
+    "rep3": 38.87,
+    "abreNome": 0.1161,
+    "disse": 0.3431
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 4.325,
+    "nota": 55.8,
+    "rep3": 39.25,
+    "abreNome": 0.1104,
+    "disse": 0.2806
+   },
+   "deltaNota": -0.6,
+   "deltaRep3": 0.38,
+   "deltaDefeitosDeEstado": 0.472,
+   "diferencasDeEstado": 14,
+   "exemploEstado": [
+    {
+     "campo": "metas.tamanho",
+     "com": 3109,
+     "sem": 3187
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 2187,
+     "sem": 2309
+    },
+    {
+     "campo": "escrita.recusasPorMotivo.gerador sem candidato",
+     "com": 551,
+     "sem": 575
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "confirmacao",
+   "universo": "jujutsu",
+   "semente": "k03f",
+   "flag": "comDicendiAmplo",
+   "base": {
+    "defeitosDeEstadoPorMil": 4.314,
+    "nota": 56.1,
+    "rep3": 39.43,
+    "abreNome": 0.12,
+    "disse": 0.208
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 4.314,
+    "nota": 56.1,
+    "rep3": 39.43,
+    "abreNome": 0.12,
+    "disse": 0.2
+   },
+   "deltaNota": 0,
+   "deltaRep3": 0,
+   "deltaDefeitosDeEstado": 0,
+   "diferencasDeEstado": 0,
+   "exemploEstado": [],
+   "textoMudou": true
+  },
+  {
+   "grupo": "confirmacao",
+   "universo": "jujutsu",
+   "semente": "k03f",
+   "flag": "comPronomeDeContinuidade",
+   "base": {
+    "defeitosDeEstadoPorMil": 4.314,
+    "nota": 56.1,
+    "rep3": 39.43,
+    "abreNome": 0.12,
+    "disse": 0.208
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 4.19,
+    "nota": 55.5,
+    "rep3": 38.85,
+    "abreNome": 0.0955,
+    "disse": 0.2482
+   },
+   "deltaNota": -0.6,
+   "deltaRep3": -0.58,
+   "deltaDefeitosDeEstado": -0.124,
+   "diferencasDeEstado": 14,
+   "exemploEstado": [
+    {
+     "campo": "revisao.decisoes",
+     "com": 7,
+     "sem": 6
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 1967,
+     "sem": 1909
+    },
+    {
+     "campo": "escrita.recusasPorMotivo.DESC-REPETIDO",
+     "com": 81,
+     "sem": 70
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "confirmacao",
+   "universo": "jujutsu",
+   "semente": "k03f",
+   "flag": "comElipseFrequente",
+   "base": {
+    "defeitosDeEstadoPorMil": 4.314,
+    "nota": 56.1,
+    "rep3": 39.43,
+    "abreNome": 0.12,
+    "disse": 0.208
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 4.523,
+    "nota": 56.1,
+    "rep3": 39.09,
+    "abreNome": 0.1054,
+    "disse": 0.2652
+   },
+   "deltaNota": 0,
+   "deltaRep3": -0.34,
+   "deltaDefeitosDeEstado": 0.209,
+   "diferencasDeEstado": 15,
+   "exemploEstado": [
+    {
+     "campo": "metas.tamanho",
+     "com": 2748,
+     "sem": 2678
+    },
+    {
+     "campo": "revisao.decisoes",
+     "com": 7,
+     "sem": 6
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 1823,
+     "sem": 1909
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "confirmacao",
+   "universo": "ilhas-de-sal",
+   "semente": "k03d",
+   "flag": "comDicendiAmplo",
+   "base": {
+    "defeitosDeEstadoPorMil": 4.585,
+    "nota": 55.6,
+    "rep3": 38.73,
+    "abreNome": 0,
+    "disse": 0.2645
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 4.43,
+    "nota": 55.7,
+    "rep3": 38.72,
+    "abreNome": 0,
+    "disse": 0.2037
+   },
+   "deltaNota": 0.1,
+   "deltaRep3": -0.01,
+   "deltaDefeitosDeEstado": -0.155,
+   "diferencasDeEstado": 22,
+   "exemploEstado": [
+    {
+     "campo": "nucleo.chamadas",
+     "com": 1033,
+     "sem": 1037
+    },
+    {
+     "campo": "nucleo.efeitos.mudar_estado",
+     "com": 49,
+     "sem": 50
+    },
+    {
+     "campo": "nucleo.efeitos.viver_fora_de_cena",
+     "com": 75,
+     "sem": 76
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "confirmacao",
+   "universo": "ilhas-de-sal",
+   "semente": "k03d",
+   "flag": "comPronomeDeContinuidade",
+   "base": {
+    "defeitosDeEstadoPorMil": 4.585,
+    "nota": 55.6,
+    "rep3": 38.73,
+    "abreNome": 0,
+    "disse": 0.2645
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 4.585,
+    "nota": 55.6,
+    "rep3": 38.72,
+    "abreNome": 0,
+    "disse": 0.2645
+   },
+   "deltaNota": 0,
+   "deltaRep3": -0.01,
+   "deltaDefeitosDeEstado": 0,
+   "diferencasDeEstado": 0,
+   "exemploEstado": [],
+   "textoMudou": true
+  },
+  {
+   "grupo": "confirmacao",
+   "universo": "ilhas-de-sal",
+   "semente": "k03d",
+   "flag": "comElipseFrequente",
+   "base": {
+    "defeitosDeEstadoPorMil": 4.585,
+    "nota": 55.6,
+    "rep3": 38.73,
+    "abreNome": 0,
+    "disse": 0.2645
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 4.255,
+    "nota": 55.9,
+    "rep3": 38.58,
+    "abreNome": 0,
+    "disse": 0.2579
+   },
+   "deltaNota": 0.3,
+   "deltaRep3": -0.15,
+   "deltaDefeitosDeEstado": -0.33,
+   "diferencasDeEstado": 25,
+   "exemploEstado": [
+    {
+     "campo": "nucleo.chamadas",
+     "com": 1033,
+     "sem": 1037
+    },
+    {
+     "campo": "nucleo.efeitos.mudar_estado",
+     "com": 49,
+     "sem": 50
+    },
+    {
+     "campo": "nucleo.efeitos.viver_fora_de_cena",
+     "com": 75,
+     "sem": 76
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "confirmacao",
+   "universo": "ilhas-de-sal",
+   "semente": "k03e",
+   "flag": "comDicendiAmplo",
+   "base": {
+    "defeitosDeEstadoPorMil": 3.769,
+    "nota": 56.5,
+    "rep3": 39.22,
+    "abreNome": 0,
+    "disse": 0.2558
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 3.68,
+    "nota": 56.6,
+    "rep3": 38.84,
+    "abreNome": 0,
+    "disse": 0.2765
+   },
+   "deltaNota": 0.1,
+   "deltaRep3": -0.38,
+   "deltaDefeitosDeEstado": -0.089,
+   "diferencasDeEstado": 11,
+   "exemploEstado": [
+    {
+     "campo": "revisao.decisoes",
+     "com": 6,
+     "sem": 5
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 2371,
+     "sem": 2408
+    },
+    {
+     "campo": "escrita.recusasPorMotivo.gerador sem candidato",
+     "com": 645,
+     "sem": 643
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "confirmacao",
+   "universo": "ilhas-de-sal",
+   "semente": "k03e",
+   "flag": "comPronomeDeContinuidade",
+   "base": {
+    "defeitosDeEstadoPorMil": 3.769,
+    "nota": 56.5,
+    "rep3": 39.22,
+    "abreNome": 0,
+    "disse": 0.2558
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 3.769,
+    "nota": 56.5,
+    "rep3": 39.23,
+    "abreNome": 0,
+    "disse": 0.2558
+   },
+   "deltaNota": 0,
+   "deltaRep3": 0.01,
+   "deltaDefeitosDeEstado": 0,
+   "diferencasDeEstado": 0,
+   "exemploEstado": [],
+   "textoMudou": true
+  },
+  {
+   "grupo": "confirmacao",
+   "universo": "ilhas-de-sal",
+   "semente": "k03e",
+   "flag": "comElipseFrequente",
+   "base": {
+    "defeitosDeEstadoPorMil": 3.769,
+    "nota": 56.5,
+    "rep3": 39.22,
+    "abreNome": 0,
+    "disse": 0.2558
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 3.901,
+    "nota": 55.8,
+    "rep3": 39.28,
+    "abreNome": 0,
+    "disse": 0.2727
+   },
+   "deltaNota": -0.7,
+   "deltaRep3": 0.06,
+   "deltaDefeitosDeEstado": 0.132,
+   "diferencasDeEstado": 17,
+   "exemploEstado": [
+    {
+     "campo": "metas.tamanho",
+     "com": 2947,
+     "sem": 3005
+    },
+    {
+     "campo": "revisao.decisoes",
+     "com": 7,
+     "sem": 5
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 2291,
+     "sem": 2408
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "confirmacao",
+   "universo": "ilhas-de-sal",
+   "semente": "k03f",
+   "flag": "comDicendiAmplo",
+   "base": {
+    "defeitosDeEstadoPorMil": 3.525,
+    "nota": 55.8,
+    "rep3": 39.48,
+    "abreNome": 0,
+    "disse": 0.2519
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 3.751,
+    "nota": 55.6,
+    "rep3": 39.31,
+    "abreNome": 0,
+    "disse": 0.2692
+   },
+   "deltaNota": -0.2,
+   "deltaRep3": -0.17,
+   "deltaDefeitosDeEstado": 0.226,
+   "diferencasDeEstado": 9,
+   "exemploEstado": [
+    {
+     "campo": "metas.tamanho",
+     "com": 3216,
+     "sem": 3286
+    },
+    {
+     "campo": "revisao.decisoes",
+     "com": 10,
+     "sem": 5
+    },
+    {
+     "campo": "escrita.recusasPorMotivo.DESC-REPETIDO",
+     "com": 89,
+     "sem": 90
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "confirmacao",
+   "universo": "ilhas-de-sal",
+   "semente": "k03f",
+   "flag": "comPronomeDeContinuidade",
+   "base": {
+    "defeitosDeEstadoPorMil": 3.525,
+    "nota": 55.8,
+    "rep3": 39.48,
+    "abreNome": 0,
+    "disse": 0.2519
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 3.887,
+    "nota": 55.4,
+    "rep3": 39.05,
+    "abreNome": 0,
+    "disse": 0.2645
+   },
+   "deltaNota": -0.4,
+   "deltaRep3": -0.43,
+   "deltaDefeitosDeEstado": 0.362,
+   "diferencasDeEstado": 15,
+   "exemploEstado": [
+    {
+     "campo": "metas.tamanho",
+     "com": 3216,
+     "sem": 3286
+    },
+    {
+     "campo": "revisao.decisoes",
+     "com": 2,
+     "sem": 5
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 1994,
+     "sem": 2146
+    }
+   ],
+   "textoMudou": true
+  },
+  {
+   "grupo": "confirmacao",
+   "universo": "ilhas-de-sal",
+   "semente": "k03f",
+   "flag": "comElipseFrequente",
+   "base": {
+    "defeitosDeEstadoPorMil": 3.525,
+    "nota": 55.8,
+    "rep3": 39.48,
+    "abreNome": 0,
+    "disse": 0.2519
+   },
+   "com": {
+    "defeitosDeEstadoPorMil": 3.709,
+    "nota": 56,
+    "rep3": 38.78,
+    "abreNome": 0,
+    "disse": 0.2462
+   },
+   "deltaNota": 0.2,
+   "deltaRep3": -0.7,
+   "deltaDefeitosDeEstado": 0.184,
+   "diferencasDeEstado": 13,
+   "exemploEstado": [
+    {
+     "campo": "revisao.decisoes",
+     "com": 4,
+     "sem": 5
+    },
+    {
+     "campo": "escrita.recusas",
+     "com": 1961,
+     "sem": 2146
+    },
+    {
+     "campo": "escrita.recusasPorMotivo.DESC-REPETIDO",
+     "com": 72,
+     "sem": 90
+    }
+   ],
+   "textoMudou": true
+  }
+ ],
+ "decisoes": [
+  {
+   "flag": "comDicendiAmplo",
+   "tipo": "léxico",
+   "medida": "parcela de \"disse\" entre os verbos de dizer",
+   "efeitoNaMedida": -0.027,
+   "efeitoNoSentido": true,
+   "notaCalibracao": 0.183,
+   "notaConfirmacao": -0.067,
+   "piorPar": -0.5,
+   "rep3": -0.128,
+   "diferencasDeEstado": 133,
+   "defeitosDeEstado": -0.094,
+   "textoMudouEm": "12/12",
+   "mantem": false,
+   "motivo": "não melhorou a nota nas histórias separadas"
+  },
+  {
+   "flag": "comPronomeDeContinuidade",
+   "tipo": "gramática",
+   "medida": "frases que abrem pelo nome do protagonista",
+   "efeitoNaMedida": -0.007,
+   "efeitoNoSentido": true,
+   "notaCalibracao": -0.267,
+   "notaConfirmacao": -0.283,
+   "piorPar": -1.2,
+   "rep3": -0.114,
+   "diferencasDeEstado": 104,
+   "defeitosDeEstado": 0.01,
+   "textoMudouEm": "12/12",
+   "mantem": false,
+   "motivo": "não melhorou a nota na calibração; não melhorou a nota nas histórias separadas; algum par piorou mais de 1 ponto; piorou a saúde do estado (defeitos de continuidade, causais ou de plano)"
+  },
+  {
+   "flag": "comElipseFrequente",
+   "tipo": "gramática",
+   "medida": "frases que abrem pelo nome do protagonista",
+   "efeitoNaMedida": 0.001,
+   "efeitoNoSentido": false,
+   "notaCalibracao": 0.05,
+   "notaConfirmacao": -0.133,
+   "piorPar": -0.7,
+   "rep3": -0.177,
+   "diferencasDeEstado": 184,
+   "defeitosDeEstado": 0.145,
+   "textoMudouEm": "12/12",
+   "mantem": false,
+   "motivo": "não mudou a medida no sentido esperado; não melhorou a nota nas histórias separadas; piorou a saúde do estado (defeitos de continuidade, causais ou de plano)"
+  }
+ ]
+}

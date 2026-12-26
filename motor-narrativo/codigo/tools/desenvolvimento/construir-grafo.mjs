@@ -58,7 +58,7 @@ for (const t of tarefas) {
   t.estimativaComplexidade ??= partes.length ? partes.reduce((a, p) => a + (p.estimativaComplexidade || 2), 0) : 3;
 }
 // requisito → tarefa da correção também é coberto
-const G = { versao: 1, gerado: new Date().toISOString(), estados: ['pendente', 'pronta', 'em_implementacao', 'implementada', 'integrada', 'em_validacao', 'validada', 'concluida', 'bloqueada', 'falhou', 'requer_correcao', 'requer_migracao', 'requer_integracao', 'regressao_detectada', 'reaberta'], tarefas };
+const G = { versao: 1, gerado: new Date().toISOString(), estados: ['pendente', 'pronta', 'em_implementacao', 'implementada', 'integrada', 'em_validacao', 'validada', 'concluida', 'bloqueada', 'falhou', 'requer_correcao', 'requer_migracao', 'requer_integracao', 'regressao_detectada', 'reaberta', 'dispensada'], tarefas };
 writeFileSync(D + 'REQUISITOS.json', JSON.stringify({ versao: 1, requisitos: req }, null, 1));
 writeFileSync(D + 'GRAFO_TAREFAS.json', JSON.stringify(G, null, 1));
 const matriz = req.map((r) => ({ requisito: r.id, titulo: r.titulo, tarefas: r.tarefas, estados: r.tarefas.map((t) => tarefas.find((x) => x.id === t)?.estado || 'inexistente'), evidencias: r.tarefas.flatMap((t) => tarefas.find((x) => x.id === t)?.evidencias || []) }));

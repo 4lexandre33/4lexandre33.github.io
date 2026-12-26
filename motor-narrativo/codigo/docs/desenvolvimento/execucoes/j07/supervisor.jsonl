@@ -1,0 +1,5 @@
+{"processo":1,"status":null,"sinal":"SIGKILL","em":"2026-12-26T13:19:27.660Z","erro":null}
+{"processo":2,"status":null,"sinal":"SIGKILL","em":"2026-12-26T13:27:54.652Z","erro":null}
+{"processo":1,"status":0,"sinal":null,"em":"2026-12-26T13:56:50.554Z","erro":null}
+{"processo":2,"status":0,"sinal":null,"em":"2026-12-26T14:05:04.816Z","erro":null}
+{"processo":3,"status":0,"sinal":null,"em":"2026-12-26T14:10:57.619Z","erro":null}

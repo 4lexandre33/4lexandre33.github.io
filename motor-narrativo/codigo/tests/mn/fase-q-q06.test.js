@@ -18,11 +18,11 @@ describe('MN-Q06', () => {
     /* perfil de 5 mil no piloto: publicado só o que atinge o piso, contado no texto final */
     const t0 = performance.now(); const o5 = M.escreverObra({ universo: 'jujutsu', semente: 'q06', capitulos: 2, ...M.opcoesDoPerfil('5mil') }); const ms5 = performance.now() - t0;
     for (const c of o5.capitulos) expect(M.palavrasDoCorpo(c.texto)).toBeGreaterThanOrEqual(5000);
-    /* perfil de 10 mil: o piloto não chega; no lote durável nada é publicado (sem commit) e o diagnóstico diz quanto faltou */
+    /* piso fora do alcance (desde a v5.77 o piloto chega a 10 mil nestes capítulos; 20 mil não): no lote durável nada é publicado (sem commit) e o diagnóstico diz quanto faltou */
     const dir = mkdtempSync(join(tmpdir(), 'mn-q06-')); const A = await M.armazenamentoSqlite(join(dir, 'o.sqlite'));
     const ctx = { A, dir, obra: 'o', tamanho: 1, gerarObra: M.gerarObra, eventoDoNucleo: M.eventoDoNucleo };
-    let erro = null; try { await M.gerarLoteDuravel({ universo: 'jujutsu', semente: 'q06', capitulos: 2, ...M.opcoesDoPerfil('10mil') }, ctx); } catch (e) { erro = e; }
-    expect(erro?.codigo).toBe('PISO'); expect(erro.diagnostico).toMatchObject({ capitulo: 1, piso: 10000, planejador: 'piloto' }); expect(erro.diagnostico.palavras).toBeGreaterThan(5000);
+    let erro = null; try { await M.gerarLoteDuravel({ universo: 'jujutsu', semente: 'q06', capitulos: 2, ...M.opcoesDoPerfil('10mil'), piso: 20000 }, ctx); } catch (e) { erro = e; }
+    expect(erro?.codigo).toBe('PISO'); expect(erro.diagnostico).toMatchObject({ capitulo: 1, piso: 20000, planejador: 'piloto' }); expect(erro.diagnostico.palavras).toBeGreaterThan(10000);
     expect(await M.lerManifesto(A, 'o')).toBeNull(); expect(await A.get('capitulos', 'o@principal:000000001')).toBeFalsy();
     /* no mundo livre o perfil de 5 mil também é bloqueado, porque não há material novo — e o motor diz isso em vez de encher */
     let e2 = null; try { await M.gerarLoteDuravel({ pacote: F.pacoteMaresDeVidro(M), semente: 'q06', capitulos: 2, ...M.opcoesDoPerfil('5mil') }, { ...ctx, obra: 'livre' }); } catch (e) { e2 = e; }

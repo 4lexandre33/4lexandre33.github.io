@@ -3622,9 +3622,15 @@
    "MN-S03"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-s-s03.test.js › MN-S03 Todo ID, dependência e evidência reconciliados, marcos parciais publicados separadamente e nenhuma aprovação simulada",
+    "data": "2026-12-26"
+   }
+  ]
  },
  {
   "requisito": "REQ-BUG-001",
@@ -5658,11 +5664,11 @@
    "concluida",
    "concluida",
    "concluida",
-   "bloqueada",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "dispensada",
+   "concluida",
+   "falhou",
+   "falhou",
+   "concluida"
   ],
   "evidencias": [
    {
@@ -5684,6 +5690,26 @@
     "tipo": "teste",
     "ref": "tests/mn/fase-j-j04.test.js › MN-J04 Retomar em outro processo, alterar ramo e conferir nenhum efeito no original",
     "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-j-j06.test.js › MN-J06 5 milhões de palavras mínimas, recuperação e auditoria causal por arco",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-j-j07.test.js › MN-J07 relatório parcial: medido em parte, projetado e não homologado",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-j-j08.test.js › MN-J08 relatório parcial: reinícios, falha injetada, exportação e marcos medidos; 10.000 projetado",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-j-j09.test.js › MN-J09 Relatório por versão, modo e semente com custos, riscos e falhas remanescentes",
+    "data": "2026-12-26"
    }
   ]
  },
@@ -5697,16 +5723,31 @@
    "MN-K04"
   ],
   "estados": [
-   "pendente",
    "concluida",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida"
   ],
   "evidencias": [
    {
     "tipo": "teste",
+    "ref": "tests/mn/fase-k-k01.test.js › MN-K01 Ganhos confirmados em histórias separadas das de calibração",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
     "ref": "tests/mn/fase-k-k02.test.js › MN-K02 Comando ambíguo gera prévia e nunca altera fatos automaticamente",
     "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-k-k03.test.js › MN-K03 Manter apenas melhorias observáveis sem regressão de estado",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-k-k04.test.js › MN-K04 Cada remoção possui teste, substituto e compatibilidade documentada",
+    "data": "2026-12-26"
    }
   ]
  },
@@ -6141,10 +6182,10 @@
   "estados": [
    "concluida",
    "concluida",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "falhou",
+   "concluida",
+   "concluida"
   ],
   "evidencias": [
    {
@@ -6155,6 +6196,26 @@
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-r-r02.test.js › MN-R02 Incluir agenda, agentes, emoções, leitor e causas, distinguir de 100 mil textos",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-r-r03-r06.test.js › MN-R03 Exibir espaço disponível, custo marginal, filas, pontos de pausa e limites antes do ensaio",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-r-r03-r06.test.js › MN-R04 relatório parcial: 50 mil e 100 mil projetados, sem execução",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-r-r03-r06.test.js › MN-R05 Distinguir orçamento teórico de um bilhão de palavras de execução real, não exigir para o perfil principal",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-r-r03-r06.test.js › MN-R06 Só rotular 100 mil integrais com manifesto completo, indexação, consultas remotas e provas de restauração",
     "data": "2026-12-26"
    }
   ]
@@ -6169,14 +6230,24 @@
   ],
   "estados": [
    "concluida",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida"
   ],
   "evidencias": [
    {
     "tipo": "teste",
     "ref": "tests/mn/fase-s-s01.test.js › MN-S01 Tabela de aplicabilidade, A/B com mesmos limites e decisão fundamentada para cada família",
     "data": "2026-12-25"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-s-s02.test.js › MN-S02 Instalação limpa, exemplo offline, manual do autor e do desenvolvedor e matriz de regressões",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/mn/fase-s-s03.test.js › MN-S03 Todo ID, dependência e evidência reconciliados, marcos parciais publicados separadamente e nenhuma aprovação simulada",
+    "data": "2026-12-26"
    }
   ]
  },

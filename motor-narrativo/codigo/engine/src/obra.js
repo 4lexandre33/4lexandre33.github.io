@@ -5,7 +5,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '5.76.0';
+export const VERSAO_CHECKPOINT = '5.77.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -100,6 +100,7 @@ export function* gerarObra(opcoes = {}) {
   while (!(r = it.next()).done) { const c = r.value; const n = palavrasDoCorpo(c.texto);
     if (n < opcoes.piso) { const diagnostico = { capitulo: c.numero, palavras: n, piso: opcoes.piso, faltam: opcoes.piso - n, planejador: c.generico ? 'genérico' : 'piloto', cenas: c.cenas?.length ?? null,
         causa: c.generico ? (c.semMaterial ? 'o mundo não tem material novo para o piso: as últimas cenas repetiam frases já usadas (é preciso mais enredo no pacote, não encher)' : c.limiteDeCenas ? `o planejador genérico chegou ao limite de ${c.limiteDeCenas} cenas` : 'as cenas planejadas não renderam o piso') : 'o capítulo do piloto, depois da revisão, ficou abaixo do piso' };
+      if (opcoes.pisoSemBloqueio) { c.abaixoDoPiso = diagnostico; c.palavrasCorpo = n; yield c; continue; } /* MN-J07: medição — o capítulo curto vem marcado em vez de bloquear (nunca no uso normal) */
       throw Object.assign(new Error(`capítulo ${c.numero} com ${n} palavras de corpo, abaixo do piso de ${opcoes.piso} (faltam ${diagnostico.faltam}): ${diagnostico.causa}. Nada foi entregue deste capítulo.`), { codigo: 'PISO', diagnostico }); }
     c.palavrasCorpo = n; yield c; }
   return r.value;

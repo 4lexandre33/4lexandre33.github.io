@@ -8,7 +8,13 @@
  * e o lote durável não confirma — a obra para no último lote bom.
  */
 import { validarLimites } from './limites.js';
-export const OPCOES_CONHECIDAS = Object.freeze(['universo', 'semDesenvolvimento', 'piso', 'perfil', 'dramaturgia', 'pacote', 'capitulos', 'palavras', 'semente', 'protegidos', 'decisoes', 'arco', 'funcoes', 'narrador', 'genero', 'leve', 'limites', 'distanciaNarrativa', 'usarModelo', 'fidelidadeCanonica', 'aprendizado', 'figurantesNomeados', 'selecaoCandidatos', 'orcamentos', 'experimento', 'anotar', 'efemero']);
+/** MN-K04: experimentos de modos antigos removidos, com o que os substitui (o pedido é ignorado com aviso). */
+export const EXPERIMENTOS_REMOVIDOS = Object.freeze({
+  preenchimentoAntigo: 'o diretor acrescenta uma cena com objetivo quando o capítulo vai ficar curto (v2.6), sem laço de frases soltas',
+  energiaAntiga: 'a energia de cada personagem mora no núcleo e muda por acontecimento (v4.10)',
+  coisasAntigas: 'o estado das coisas que o núcleo conhece muda por acontecimento no núcleo (v4.9)',
+});
+export const OPCOES_CONHECIDAS = Object.freeze(['universo', 'semDesenvolvimento', 'piso', 'perfil', 'dramaturgia', 'preferencias', 'pisoSemBloqueio', 'pacote', 'capitulos', 'palavras', 'semente', 'protegidos', 'decisoes', 'arco', 'funcoes', 'narrador', 'genero', 'leve', 'limites', 'distanciaNarrativa', 'usarModelo', 'fidelidadeCanonica', 'aprendizado', 'figurantesNomeados', 'selecaoCandidatos', 'orcamentos', 'experimento', 'anotar', 'efemero']);
 export const AMBIENTES = Object.freeze({
   site: { backends: ['indexeddb', 'memoria'], modelo: true, longo: true },
   worker: { backends: ['opfs', 'memoria'], modelo: false, longo: true },
@@ -20,6 +26,8 @@ export function negociarOpcoes(pedidas = {}, { ambiente, capacidades = {} } = {}
   const A = AMBIENTES[ambiente]; if (!A) throw new Error(`ambiente desconhecido: ${ambiente} (conhecidos: ${Object.keys(AMBIENTES).join(', ')})`);
   const opcoes = {}; const ignoradas = []; const ajustes = []; const erros = [];
   for (const [k, v] of Object.entries(pedidas)) { if (v === undefined) continue; if (!OPCOES_CONHECIDAS.includes(k)) { ignoradas.push({ opcao: k, motivo: 'opção desconhecida pelo motor' }); continue; } opcoes[k] = v; }
+  /* MN-K04: experimentos removidos — pedidos ainda são aceitos, ignorados com aviso e o substituto (compatibilidade) */
+  if (opcoes.experimento && typeof opcoes.experimento === 'object') for (const [k, sub] of Object.entries(EXPERIMENTOS_REMOVIDOS)) if (k in opcoes.experimento) { ignoradas.push({ opcao: 'experimento.' + k, motivo: `removido na v5.77 (MN-K04); substituto: ${sub}` }); const { [k]: _x, ...resto } = opcoes.experimento; opcoes.experimento = resto; }
   if (opcoes.pacote && opcoes.universo) { ignoradas.push({ opcao: 'universo', motivo: 'há pacote externo: o pacote manda' }); delete opcoes.universo; }
   if (opcoes.usarModelo && !(A.modelo && capacidades.modelo)) { ignoradas.push({ opcao: 'usarModelo', motivo: A.modelo ? 'modelo de linguagem não carregado neste ambiente' : `o ambiente ${ambiente} não roda o modelo de linguagem` }); delete opcoes.usarModelo; }
   // obra longa no navegador: o passado vai para o armazenamento (antes era feito em silêncio pelo site)

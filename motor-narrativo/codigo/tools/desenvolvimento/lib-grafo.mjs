@@ -4,6 +4,9 @@ export const RAIZ = new URL('../../', import.meta.url).pathname; export const D 
 export const ler = (n) => JSON.parse(readFileSync(D + n, 'utf8'));
 export const gravar = (n, o) => writeFileSync(D + n, JSON.stringify(o, null, 1));
 export const FEITOS = new Set(['concluida']);
+/* tarefa dispensada por decisão registrada do dono: não conta como concluída, mas não impede o requisito nem as dependentes (que deixam de depender dela na definição) */
+export const DISPENSADAS = new Set(['dispensada']);
+export const RESOLVIDAS = new Set(['concluida', 'dispensada']);
 export const AVANCADOS = new Set(['implementada', 'integrada', 'em_validacao', 'validada', 'concluida']);
 export function carregar() { const G = ler('GRAFO_TAREFAS.json'); const R = ler('REQUISITOS.json').requisitos; const porId = new Map(G.tarefas.map((t) => [t.id, t])); return { G, R, porId }; }
 export function ciclos(porId) { const cor = new Map(); const achados = []; const dfs = (id, pilha) => { cor.set(id, 1); for (const d of porId.get(id)?.dependencias || []) { if (!porId.has(d)) continue; if (cor.get(d) === 1) achados.push([...pilha, id, d].slice(pilha.indexOf(d) >= 0 ? pilha.indexOf(d) : 0)); else if (!cor.get(d)) dfs(d, [...pilha, id]); } cor.set(id, 2); }; for (const id of porId.keys()) if (!cor.get(id)) dfs(id, []); return achados; }

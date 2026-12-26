@@ -1,0 +1,151 @@
+{
+ "perfil": "10mil",
+ "universo": "jujutsu",
+ "semente": "j06",
+ "capitulos": 100,
+ "tamanho": 10,
+ "ms": 4611,
+ "manifesto": {
+  "capitulosAte": 100,
+  "revisao": 20
+ },
+ "integros": true,
+ "palavras": {
+  "total": 752828,
+  "minimoPorCapitulo": 10000,
+  "abaixoDoMinimo": 100,
+  "curtos": [
+   {
+    "capitulo": 1,
+    "palavras": 8340
+   },
+   {
+    "capitulo": 2,
+    "palavras": 8522
+   },
+   {
+    "capitulo": 3,
+    "palavras": 8340
+   },
+   {
+    "capitulo": 4,
+    "palavras": 8245
+   },
+   {
+    "capitulo": 5,
+    "palavras": 7732
+   },
+   {
+    "capitulo": 6,
+    "palavras": 8158
+   },
+   {
+    "capitulo": 7,
+    "palavras": 8310
+   },
+   {
+    "capitulo": 8,
+    "palavras": 7397
+   },
+   {
+    "capitulo": 9,
+    "palavras": 8437
+   },
+   {
+    "capitulo": 10,
+    "palavras": 7488
+   }
+  ],
+  "media": 7528
+ },
+ "recuperacao": [
+  {
+   "capitulo": 1,
+   "ok": true,
+   "palavras": 8340
+  },
+  {
+   "capitulo": 10,
+   "ok": true,
+   "palavras": 7488
+  },
+  {
+   "capitulo": 100,
+   "ok": true,
+   "palavras": 6981
+  }
+ ],
+ "exportacao": {
+  "capitulos": 100,
+  "palavras": 753621,
+  "impressao": "8e40624a"
+ },
+ "causal": {
+  "eventosNoDiario": 13401,
+  "causasNoDiario": 2725,
+  "causasSoltasNoDiario": 0,
+  "arcos": 971,
+  "arcosAbertos": 971,
+  "arcosComDesfecho": 962,
+  "arcosComCausaInterna": 0,
+  "eventosCitadosPorArcos": 3755,
+  "eventosDeArcoAusentes": 0,
+  "causasDeEventosDeArco": 1587,
+  "causasSoltasEmArcos": 0,
+  "amostraArcos": [
+   {
+    "id": "ent_00008",
+    "eventos": 3,
+    "causasSoltas": 0,
+    "estados": [
+     "ativo",
+     "andamento",
+     "impossivel"
+    ],
+    "causaInterna": false
+   },
+   {
+    "id": "ent_00009",
+    "eventos": 2,
+    "causasSoltas": 0,
+    "estados": [
+     "ativo",
+     "impossivel"
+    ],
+    "causaInterna": false
+   },
+   {
+    "id": "ent_00010",
+    "eventos": 2,
+    "causasSoltas": 0,
+    "estados": [
+     "ativo",
+     "andamento"
+    ],
+    "causaInterna": false
+   },
+   {
+    "id": "ent_00011",
+    "eventos": 3,
+    "causasSoltas": 0,
+    "estados": [
+     "ativo",
+     "andamento",
+     "concluido"
+    ],
+    "causaInterna": false
+   },
+   {
+    "id": "ent_00012",
+    "eventos": 3,
+    "causasSoltas": 0,
+    "estados": [
+     "ativo",
+     "andamento",
+     "concluido"
+    ],
+    "causaInterna": false
+   }
+  ]
+ }
+}

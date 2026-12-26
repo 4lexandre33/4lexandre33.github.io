@@ -497,15 +497,15 @@ flowchart TD
   MN_J02["MN-J02<br/>Executar vertical de 12 capítulos em dois mundos"]:::ok
   MN_J03["MN-J03<br/>Validar 30 capítulos integrais com três sementes"]:::ok
   MN_J04["MN-J04<br/>Ensaiar 100 capítulos com arquivo frio e ramific"]:::ok
-  MN_J05["MN-J05<br/>Executar leitura cega de trechos encadeados"]:::blq
-  MN_J06["MN-J06<br/>Homologar 1.000 × 5.000 no modo integral"]:::pen
+  MN_J05["MN-J05<br/>Executar leitura cega de trechos encadeados"]:::pen
+  MN_J06["MN-J06<br/>Homologar 1.000 × 5.000 no modo integral"]:::ok
   MN_J07["MN-J07<br/>Homologar 1.000 × 10.000 separadamente"]:::pen
   MN_J08["MN-J08<br/>Homologar 10.000 × 5.000 com reinícios, falhas e"]:::pen
-  MN_J09["MN-J09<br/>Publicar matriz final por requisito e evidência"]:::pen
-  MN_K01["MN-K01<br/>Calibrar preferências por gênero e estilo com da"]:::pen
+  MN_J09["MN-J09<br/>Publicar matriz final por requisito e evidência"]:::ok
+  MN_K01["MN-K01<br/>Calibrar preferências por gênero e estilo com da"]:::ok
   MN_K02["MN-K02<br/>Adicionar comandos escritos de revisão com gramá"]:::ok
-  MN_K03["MN-K03<br/>Comparar novas gramáticas e léxico com ablação"]:::pen
-  MN_K04["MN-K04<br/>Remover duplicações e opções antigas com migraçã"]:::pen
+  MN_K03["MN-K03<br/>Comparar novas gramáticas e léxico com ablação"]:::ok
+  MN_K04["MN-K04<br/>Remover duplicações e opções antigas com migraçã"]:::ok
   MN_L01["MN-L01<br/>Fixar perfil offline CPU e entradas de execução"]:::ok
   MN_L02["MN-L02<br/>Unificar opções e negociar capacidades por ambie"]:::ok
   MN_L03["MN-L03<br/>Medir CPU, RSS, heap, latência, fila, bytes e te"]:::ok
@@ -555,13 +555,13 @@ flowchart TD
   MN_Q08["MN-Q08<br/>Distribuir testes entre histórias inéditas, pilo"]:::ok
   MN_R01["MN-R01<br/>Separar benchmarks de armazenamento, simulação, "]:::ok
   MN_R02["MN-R02<br/>Testar 100 mil passos completos de estado com in"]:::ok
-  MN_R03["MN-R03<br/>Projetar custo dos 100 mil integrais por janelas"]:::pen
+  MN_R03["MN-R03<br/>Projetar custo dos 100 mil integrais por janelas"]:::ok
   MN_R04["MN-R04<br/>Homologar perfil extremo progressivamente em 50 "]:::pen
-  MN_R05["MN-R05<br/>Configurar teto exploratório de 100 mil × 10 mil"]:::pen
-  MN_R06["MN-R06<br/>Publicar relatório separado de escala extrema co"]:::pen
+  MN_R05["MN-R05<br/>Configurar teto exploratório de 100 mil × 10 mil"]:::ok
+  MN_R06["MN-R06<br/>Publicar relatório separado de escala extrema co"]:::ok
   MN_S01["MN-S01<br/>Comparar técnicas opcionais por benefício e cust"]:::ok
-  MN_S02["MN-S02<br/>Reconciliar interfaces, documentação, testes e c"]:::pen
-  MN_S03["MN-S03<br/>Encerrar programa completo de trabalho"]:::pen
+  MN_S02["MN-S02<br/>Reconciliar interfaces, documentação, testes e c"]:::ok
+  MN_S03["MN-S03<br/>Encerrar programa completo de trabalho"]:::ok
   MN_A00["MN-A00<br/>Importar o grafo MN, conferir com as tabelas do "]:::ok
   MN_D10["MN-D10<br/>Separar sementes de decisão, de prosa e de ensai"]:::ok
   MN_H11["MN-H11<br/>Fixar a regra de contagem do corpo e conferir co"]:::ok
@@ -1782,17 +1782,12 @@ flowchart TD
   MN_N08 --> MN_J04
   MN_J03 --> MN_J05
   MN_J04 --> MN_J06
-  MN_J05 --> MN_J06
   MN_A04 --> MN_J06
   MN_L07 --> MN_J06
   MN_J06 --> MN_J07
   MN_J06 --> MN_J08
-  MN_J07 --> MN_J09
-  MN_J08 --> MN_J09
   MN_A04 --> MN_J09
-  MN_J05 --> MN_K01
   MN_J04 --> MN_K02
-  MN_J05 --> MN_K03
   MN_K01 --> MN_K04
   MN_K02 --> MN_K04
   MN_K03 --> MN_K04
@@ -1893,13 +1888,10 @@ flowchart TD
   MN_M08 --> MN_R02
   MN_O09 --> MN_R02
   MN_L07 --> MN_R02
-  MN_J08 --> MN_R03
   MN_R02 --> MN_R03
   MN_R03 --> MN_R04
   MN_R03 --> MN_R05
-  MN_J07 --> MN_R05
   MN_J09 --> MN_R06
-  MN_R04 --> MN_R06
   MN_R05 --> MN_R06
   MN_A04 --> MN_S01
   MN_O04 --> MN_S01

@@ -1,0 +1,21 @@
+{
+ "dir": "/tmp/mn-limpa-GgMlKl",
+ "passos": [
+  {
+   "passo": "copiar",
+   "ok": true
+  },
+  {
+   "passo": "npm ci",
+   "ok": true,
+   "saida": ""
+  },
+  {
+   "passo": "exemplo offline sem rede",
+   "ok": true,
+   "saida": "ro baixo coberto de musgo ocupava metade da vista; o zumbido da cigarra soava ao longe, e depois mais nada. O jardineiro contornou o pinheiro, mas a cabeça estava em outro lugar, em contas que não fechavam. Gojo cruzou a ponte de madeira, sem pressa.\n\nok · 3 capítulos · motor com hashes de controle\n",
+   "erro": ""
+  }
+ ],
+ "ok": true
+}

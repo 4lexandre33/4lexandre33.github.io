@@ -14,9 +14,9 @@ describe('MN-H09', () => {
     for (const c of livre.capitulos) expect(M.palavrasDoCorpo(c.texto)).toBeGreaterThanOrEqual(400);
     /* sem piso nada muda (mesmo texto) */
     expect(M.escreverObra({ pacote: F.pacoteMaresDeVidro(M), semente: 'h09', capitulos: 2, palavras: 500 }).capitulos.map((c) => c.texto)).toEqual(M.escreverObra({ pacote: F.pacoteMaresDeVidro(M), semente: 'h09', capitulos: 2, palavras: 500 }).capitulos.map((c) => c.texto));
-    /* negativo: piso que o piloto não alcança — o capítulo curto não sai do gerador, vem o diagnóstico */
-    const recebidos = []; let erro = null; try { for (const c of M.gerarObra({ universo: 'jujutsu', semente: 'mn-h09', capitulos: 3, palavras: 1200, piso: 3000 })) recebidos.push(c.numero); } catch (e) { erro = e; }
-    expect(recebidos).toEqual([]); expect(erro.codigo).toBe('PISO'); expect(erro.diagnostico).toMatchObject({ capitulo: 1, piso: 3000, planejador: 'piloto' }); expect(erro.diagnostico.faltam).toBe(3000 - erro.diagnostico.palavras); expect(erro.message).toMatch(/Nada foi entregue/);
+    /* negativo: piso que o piloto não alcança — o capítulo curto não sai do gerador, vem o diagnóstico (desde a v5.77 o alvo acompanha o piso e o piloto chega a 3 mil; 20 mil continua fora do alcance) */
+    const recebidos = []; let erro = null; try { for (const c of M.gerarObra({ universo: 'jujutsu', semente: 'mn-h09', capitulos: 3, palavras: 1200, piso: 20000 })) recebidos.push(c.numero); } catch (e) { erro = e; }
+    expect(recebidos).toEqual([]); expect(erro.codigo).toBe('PISO'); expect(erro.diagnostico).toMatchObject({ capitulo: 1, piso: 20000, planejador: 'piloto' }); expect(erro.diagnostico.faltam).toBe(20000 - erro.diagnostico.palavras); expect(erro.message).toMatch(/Nada foi entregue/);
     /* mundo livre sem material para o piso: o motor para de encher e explica (não repete frase para bater a meta) */
     let e2 = null; try { M.escreverObra({ pacote: F.pacoteMaresDeVidro(M), semente: 'h09', capitulos: 3, palavras: 2000, piso: 2000 }); } catch (e) { e2 = e; }
     expect(e2.codigo).toBe('PISO'); expect(e2.diagnostico.causa).toMatch(/material novo/);
@@ -24,7 +24,7 @@ describe('MN-H09', () => {
     /* lote durável: piso não alcançado → sem commit (manifesto, capítulos e diário intactos); depois, com piso alcançável, commita */
     const dir = mkdtempSync(join(tmpdir(), 'mn-h09-')); const A = await M.armazenamentoSqlite(join(dir, 'o.sqlite'));
     const ctx = { A, dir, obra: 'o', tamanho: 2, gerarObra: M.gerarObra, eventoDoNucleo: M.eventoDoNucleo };
-    await expect(M.gerarLoteDuravel({ semente: 'mn-h09', capitulos: 4, palavras: 1200, piso: 3000 }, ctx)).rejects.toMatchObject({ codigo: 'PISO' });
+    await expect(M.gerarLoteDuravel({ semente: 'mn-h09', capitulos: 4, palavras: 1200, piso: 20000 }, ctx)).rejects.toMatchObject({ codigo: 'PISO' });
     expect(await M.lerManifesto(A, 'o')).toBeNull(); expect(await A.get('capitulos', 'o@principal:000000001')).toBeFalsy(); expect((await A.diario.eventos('o', 'principal')).length).toBe(0);
     const r = await M.gerarLoteDuravel({ semente: 'mn-h09', capitulos: 4, palavras: 1200, piso: 900 }, ctx); expect(r).toMatchObject({ de: 1, ate: 2 });
     for (const n of [1, 2]) expect(M.palavrasDoCorpo((await A.get('capitulos', `o@principal:00000000${n}`)).texto)).toBeGreaterThanOrEqual(900);

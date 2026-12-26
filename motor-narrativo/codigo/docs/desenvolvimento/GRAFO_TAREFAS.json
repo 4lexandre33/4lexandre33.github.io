@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-26T03:16:28.065Z",
+ "gerado": "2026-12-26T17:44:56.831Z",
  "estados": [
   "pendente",
   "pronta",
@@ -16,7 +16,8 @@
   "requer_migracao",
   "requer_integracao",
   "regressao_detectada",
-  "reaberta"
+  "reaberta",
+  "dispensada"
  ],
  "tarefas": [
   {
@@ -25922,6 +25923,11 @@
    "dependencias": [
     "MN-J03"
    ],
+   "dispensa": {
+    "por": "Alexandre (dono)",
+    "em": "2026-12-26",
+    "motivo": "sem leitores reais disponíveis; o dono decidiu seguir o programa sem a leitura cega"
+   },
    "subtarefas": [],
    "legado": [
     "P16-H"
@@ -25945,7 +25951,7 @@
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 5,
    "notas": "Depende de leitores reais (dono: Alexandre). Preparar material, protocolo e formulário; não simular avaliadores.",
-   "estado": "bloqueada",
+   "estado": "dispensada",
    "evidencias": [],
    "invariantes": [],
    "requisitos": [
@@ -25966,9 +25972,11 @@
    "onda": 26,
    "dependencias": [
     "MN-J04",
-    "MN-J05",
     "MN-A04",
     "MN-L07"
+   ],
+   "semDependenciaDispensada": [
+    "MN-J05"
    ],
    "subtarefas": [],
    "legado": [
@@ -25992,9 +26000,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 5,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.77: tools/mn/homologar-integral.mjs (lotes duráveis, supervisor com troca de processo) — 1.000 capítulos do piloto com piso de 5 mil: 5.997.434 palavras de corpo, nenhum capítulo abaixo de 5 mil, capítulos 1..1000 íntegros; marcos 1, 10, 100 e 1.000 relidos; volume exportado (6,0 milhões de palavras); auditoria causal por arco (7.930 objetivos, 102.956 eventos no diário, nenhuma causa solta). 4 quedas por falta de memória retomadas sem perda. Mudança registrada: no capítulo 576 o piso bloqueou (4.943 palavras); a partir do 571, a cena extra com piso passou a valer com projeção abaixo de 1,3× o piso (antes 1,15×) e até 6 cenas.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-j-j06.test.js › MN-J06 5 milhões de palavras mínimas, recuperação e auditoria causal por arco",
+     "data": "2026-12-26"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-J"
@@ -26015,6 +26029,11 @@
    "dependencias": [
     "MN-J06"
    ],
+   "naoHomologada": {
+    "por": "Alexandre (dono)",
+    "em": "2026-12-26",
+    "motivo": "o piloto não chega a 10 mil palavras em todo capítulo e 1.000 capítulos levariam ~11 h: medido em parte e projetado"
+   },
    "subtarefas": [],
    "legado": [
     "P16-I"
@@ -26037,9 +26056,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 5,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Não homologada por decisão do dono (2026-12-26): medido em parte — 100 capítulos sem piso (média 7.528 palavras, nenhum chega a 10 mil) e 30 com o piso de 10 mil sem bloquear, refeito com o motor da v5.77 (média 9.039; 26 abaixo de 10 mil; a primeira medição, com o motor anterior, deu 9.217 e 26 abaixo). Em alguns capítulos isolados o piloto passa de 10 mil (sementes q06), por isso os testes de piso inalcançável usam 20 mil. 1.000 capítulos projetados em ~16 h. O piloto não sustenta 10 mil palavras por capítulo.",
+   "estado": "falhou",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-j-j07.test.js › MN-J07 relatório parcial: medido em parte, projetado e não homologado",
+     "data": "2026-12-26"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-J"
@@ -26060,6 +26085,11 @@
    "dependencias": [
     "MN-J06"
    ],
+   "naoHomologada": {
+    "por": "Alexandre (dono)",
+    "em": "2026-12-26",
+    "motivo": "10.000 × 5.000 levaria mais de um dia neste ambiente: projetado a partir do J06, com reinícios, falha injetada, exportação e marcos medidos num trecho"
+   },
    "subtarefas": [],
    "legado": [
     "P16-I"
@@ -26082,9 +26112,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 5,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Não homologada por decisão do dono (2026-12-26): 10.000 × 5.000 projetado a partir do J06 (~173 h). Medido de apoio: 60 capítulos com troca de processo a cada 2 lotes, uma queda injetada (SIGKILL no meio da gravação do lote 3) retomada, exportação do volume e marcos 1, 10 e 60; no J06, marcos 1, 10, 100 e 1.000.",
+   "estado": "falhou",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-j-j08.test.js › MN-J08 relatório parcial: reinícios, falha injetada, exportação e marcos medidos; 10.000 projetado",
+     "data": "2026-12-26"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-J"
@@ -26101,11 +26137,13 @@
    "tipo": "macrotarefa",
    "origem": "prompt",
    "prioridade": "P1",
-   "onda": 28,
+   "onda": 4,
    "dependencias": [
-    "MN-J07",
-    "MN-J08",
     "MN-A04"
+   ],
+   "semDependenciaDispensada": [
+    "MN-J07",
+    "MN-J08"
    ],
    "subtarefas": [],
    "legado": [
@@ -26129,9 +26167,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 5,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.77: tools/mn/matriz-final.mjs → docs/desenvolvimento/MATRIZ_FINAL.md/.json — requisito × tarefas × evidências; execuções por versão, modo e semente (J03, J06, J07, L07, R02) com custos e falhas; riscos e falhas remanescentes listados.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-j-j09.test.js › MN-J09 Relatório por versão, modo e semente com custos, riscos e falhas remanescentes",
+     "data": "2026-12-26"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-J"
@@ -26148,8 +26192,9 @@
    "tipo": "macrotarefa",
    "origem": "prompt",
    "prioridade": "P2",
-   "onda": 26,
-   "dependencias": [
+   "onda": 1,
+   "dependencias": [],
+   "semDependenciaDispensada": [
     "MN-J05"
    ],
    "subtarefas": [],
@@ -26176,8 +26221,14 @@
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 2,
    "notas": "Depende de avaliação humana (calibracao-humana.js existe, fora da geração).",
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-k-k01.test.js › MN-K01 Ganhos confirmados em histórias separadas das de calibração",
+     "data": "2026-12-26"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-K"
@@ -26244,8 +26295,9 @@
    "tipo": "macrotarefa",
    "origem": "prompt",
    "prioridade": "P2",
-   "onda": 26,
-   "dependencias": [
+   "onda": 1,
+   "dependencias": [],
+   "semDependenciaDispensada": [
     "MN-J05"
    ],
    "subtarefas": [],
@@ -26271,9 +26323,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 2,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.77: tools/mn/comparar-linguagem.mjs (compararLinguagem) — três candidatos opcionais, desligados por padrão: léxico de verbos de dizer ampliado (comDicendiAmplo), pronome de continuidade (comPronomeDeContinuidade) e sujeito oculto mais frequente (comElipseFrequente). Mesmo avaliador nas mesmas sementes, 2 universos × 3 sementes de calibração + 3 separadas × 20 capítulos, com a medida de cada candidato e a saúde do estado (defeitos de continuidade, causais e de plano por mil palavras). Nenhum passou: o léxico baixou o \"disse\" e a repetição mas não melhorou a nota nas histórias separadas; o pronome piorou a nota e o estado; a elipse não reduziu as aberturas pelo nome e piorou o estado. Nada virou padrão (docs/desenvolvimento/COMPARACAO_LINGUAGEM_K03.json).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-k-k03.test.js › MN-K03 Manter apenas melhorias observáveis sem regressão de estado",
+     "data": "2026-12-26"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-K"
@@ -26290,7 +26348,7 @@
    "tipo": "macrotarefa",
    "origem": "prompt",
    "prioridade": "P2",
-   "onda": 29,
+   "onda": 27,
    "dependencias": [
     "MN-K01",
     "MN-K02",
@@ -26320,9 +26378,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 2,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.77: três modos antigos removidos do código — preenchimentoAntigo (laços que aceitavam qualquer frase para bater a meta), energiaAntiga (energia fora do núcleo) e coisasAntigas (estado das coisas fora do núcleo). Substitutos já eram o padrão: cena com objetivo do diretor (v2.6), energia no núcleo (v4.10), estado das coisas no núcleo (v4.9). Compatibilidade: EXPERIMENTOS_REMOVIDOS (opcoes-ambiente.js) — pela negociação de ambiente, o pedido antigo é ignorado com aviso e o substituto; direto no gerador, não muda o texto. Hashes de controle iguais. Decisão 311.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-k-k04.test.js › MN-K04 Cada remoção possui teste, substituto e compatibilidade documentada",
+     "data": "2026-12-26"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-K"
@@ -29042,10 +29106,12 @@
    "tipo": "macrotarefa",
    "origem": "prompt",
    "prioridade": "P1",
-   "onda": 28,
+   "onda": 14,
    "dependencias": [
-    "MN-J08",
     "MN-R02"
+   ],
+   "semDependenciaDispensada": [
+    "MN-J08"
    ],
    "subtarefas": [],
    "legado": [
@@ -29070,9 +29136,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 5,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.77: tools/mn/escala-parcial.mjs — antes do ensaio: espaço livre (~45 GB), custo marginal ajustado nas 1.000 amostras do J06 (a ≈5,9 s, b ≈12,8 ms por capítulo de histórico), fila de 10 mil lotes para 100 mil, pontos de pausa (cada lote confirmado; troca de processo a cada N lotes) e limites (checkpoint ≈0,15 MB por capítulo, memória por processo). Runner retomável: tools/mn/homologar-integral.mjs --supervisor.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-r-r03-r06.test.js › MN-R03 Exibir espaço disponível, custo marginal, filas, pontos de pausa e limites antes do ensaio",
+     "data": "2026-12-26"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-R"
@@ -29089,10 +29161,15 @@
    "tipo": "macrotarefa",
    "origem": "prompt",
    "prioridade": "P1",
-   "onda": 29,
+   "onda": 15,
    "dependencias": [
     "MN-R03"
    ],
+   "naoHomologada": {
+    "por": "Alexandre (dono)",
+    "em": "2026-12-26",
+    "motivo": "50 mil e 100 mil × 5.000 levariam semanas e o checkpoint atual não cabe nessa escala: só projeção"
+   },
    "subtarefas": [],
    "legado": [
     "P16-I"
@@ -29116,9 +29193,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 5,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Não homologada por decisão do dono (2026-12-26): 50 mil e 100 mil × 5 mil só projetados a partir das 1.000 amostras do J06 (≈4.500 h e ≈17.900 h; 100 mil não cabe no disco). O checkpoint atual cresce ≈0,15 MB por capítulo e não serve para essa escala sem checkpoint incremental.",
+   "estado": "falhou",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-r-r03-r06.test.js › MN-R04 relatório parcial: 50 mil e 100 mil projetados, sem execução",
+     "data": "2026-12-26"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-R"
@@ -29135,9 +29218,11 @@
    "tipo": "macrotarefa",
    "origem": "prompt",
    "prioridade": "P1",
-   "onda": 29,
+   "onda": 15,
    "dependencias": [
-    "MN-R03",
+    "MN-R03"
+   ],
+   "semDependenciaDispensada": [
     "MN-J07"
    ],
    "subtarefas": [],
@@ -29161,9 +29246,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 5,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.77: teto exploratório de 100 mil × 10 mil — orçamento teórico de 1 bilhão de palavras separado da execução real (nenhuma); projeção pelas amostras de 10 mil (~117 mil horas, ~100 GB, não cabe no disco livre); não exigido no perfil principal.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-r-r03-r06.test.js › MN-R05 Distinguir orçamento teórico de um bilhão de palavras de execução real, não exigir para o perfil principal",
+     "data": "2026-12-26"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-R"
@@ -29180,11 +29271,13 @@
    "tipo": "macrotarefa",
    "origem": "prompt",
    "prioridade": "P1",
-   "onda": 30,
+   "onda": 16,
    "dependencias": [
     "MN-J09",
-    "MN-R04",
     "MN-R05"
+   ],
+   "semDependenciaDispensada": [
+    "MN-R04"
    ],
    "subtarefas": [],
    "legado": [
@@ -29209,9 +29302,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 5,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.77: o relatório de escala extrema é separado (docs/desenvolvimento/ESCALA_PARCIAL.md) e não rotula nada como \"100 mil integrais\": não há manifesto completo, indexação, consultas remotas nem provas de restauração dessa escala. Retomada: tools/mn/homologar-integral.mjs --supervisor.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-r-r03-r06.test.js › MN-R06 Só rotular 100 mil integrais com manifesto completo, indexação, consultas remotas e provas de restauração",
+     "data": "2026-12-26"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-R"
@@ -29281,7 +29380,7 @@
    "tipo": "macrotarefa",
    "origem": "prompt",
    "prioridade": "P2",
-   "onda": 30,
+   "onda": 28,
    "dependencias": [
     "MN-K04",
     "MN-S01"
@@ -29306,9 +29405,15 @@
    "migracao": null,
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 2,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.77: instalação limpa real (npm ci numa cópia sem node_modules e exemplo sem rede: docs/desenvolvimento/INSTALACAO_LIMPA.json; tools/mn/instalacao-limpa.mjs), exemplo offline (exemplos/exemplo-offline.mjs), manual do autor (docs/MANUAL_AUTOR.md) e do desenvolvedor (docs/MANUAL_DESENVOLVEDOR.md), matriz de regressões (tools/mn/matriz-regressoes.mjs → MATRIZ_REGRESSOES.md, com os controles do piloto) e o README apontando para tudo.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-s-s02.test.js › MN-S02 Instalação limpa, exemplo offline, manual do autor e do desenvolvedor e matriz de regressões",
+     "data": "2026-12-26"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-MN-S"
@@ -29325,7 +29430,7 @@
    "tipo": "macrotarefa",
    "origem": "prompt",
    "prioridade": "P2",
-   "onda": 31,
+   "onda": 29,
    "dependencias": [
     "MN-S02",
     "MN-R06"
@@ -29353,8 +29458,14 @@
    "rollback": "reverter o commit; salvos antigos continuam legíveis",
    "estimativaComplexidade": 2,
    "notas": "Encerramento administrativo; só depois de R06.",
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/mn/fase-s-s03.test.js › MN-S03 Todo ID, dependência e evidência reconciliados, marcos parciais publicados separadamente e nenhuma aprovação simulada",
+     "data": "2026-12-26"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-SEC-155",

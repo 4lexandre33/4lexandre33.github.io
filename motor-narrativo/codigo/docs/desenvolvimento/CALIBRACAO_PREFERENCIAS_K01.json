@@ -1,0 +1,192 @@
+{
+ "relatorio": {
+  "avaliador": "h1 · 20+20 trechos de Machado · 12+12 capítulos do motor",
+  "generos": [
+   {
+    "genero": "aventura",
+    "universo": "jujutsu",
+    "candidatos": [
+     {
+      "dramaturgia": true,
+      "cal": {
+       "natural": 0.067,
+       "nota": 0,
+       "piorPar": -0.3
+      }
+     },
+     {
+      "dramaturgia": {
+       "escalada": false
+      },
+      "cal": {
+       "natural": 0.033,
+       "nota": 0.067,
+       "piorPar": -0.2
+      }
+     },
+     {
+      "dramaturgia": {
+       "viradas": false
+      },
+      "cal": {
+       "natural": -0.2,
+       "nota": -0.133,
+       "piorPar": -0.5
+      }
+     },
+     {
+      "dramaturgia": {
+       "climax": false
+      },
+      "cal": {
+       "natural": -0.067,
+       "nota": -0.1,
+       "piorPar": -0.4
+      }
+     },
+     {
+      "dramaturgia": {
+       "sequela": false
+      },
+      "cal": {
+       "natural": 0.833,
+       "nota": 0.667,
+       "piorPar": 0.7
+      }
+     }
+    ],
+    "escolhido": {
+     "sequela": false
+    },
+    "calibracao": {
+     "natural": 0.833,
+     "nota": 0.667,
+     "piorPar": 0.7
+    },
+    "confirmacao": {
+     "natural": -0.4,
+     "nota": -0.433,
+     "piorPar": -0.6
+    },
+    "confirmado": false
+   },
+   {
+    "genero": "aventura",
+    "universo": "ilhas-de-sal",
+    "candidatos": [
+     {
+      "dramaturgia": true,
+      "cal": {
+       "natural": -0.033,
+       "nota": -0.133,
+       "piorPar": -0.6
+      }
+     },
+     {
+      "dramaturgia": {
+       "escalada": false
+      },
+      "cal": {
+       "natural": -0.4,
+       "nota": -0.4,
+       "piorPar": -0.9
+      }
+     },
+     {
+      "dramaturgia": {
+       "viradas": false
+      },
+      "cal": {
+       "natural": -0.433,
+       "nota": -0.433,
+       "piorPar": -1.7
+      }
+     },
+     {
+      "dramaturgia": {
+       "climax": false
+      },
+      "cal": {
+       "natural": -0.8,
+       "nota": -0.733,
+       "piorPar": -1.1
+      }
+     },
+     {
+      "dramaturgia": {
+       "sequela": false
+      },
+      "cal": {
+       "natural": -0.1,
+       "nota": -0.033,
+       "piorPar": -0.7
+      }
+     }
+    ],
+    "escolhido": true,
+    "calibracao": {
+     "natural": -0.033,
+     "nota": -0.133,
+     "piorPar": -0.6
+    },
+    "confirmacao": {
+     "natural": -0.267,
+     "nota": -0.3,
+     "piorPar": -1.5
+    },
+    "confirmado": false
+   }
+  ],
+  "estilos": [
+   {
+    "narrador": "limitado",
+    "estilo": "intimista",
+    "candidato": "conectivoDaRelacao",
+    "calibracao": {
+     "natural": -0.5,
+     "nota": -0.383,
+     "piorPar": -1.4
+    },
+    "confirmacao": {
+     "natural": 0.05,
+     "nota": 0.067,
+     "piorPar": -0.6
+    },
+    "confirmado": false
+   },
+   {
+    "narrador": "onisciente",
+    "estilo": "crônica",
+    "candidato": "conectivoDaRelacao",
+    "calibracao": {
+     "natural": -0.55,
+     "nota": -0.483,
+     "piorPar": -1.3
+    },
+    "confirmacao": {
+     "natural": -0.133,
+     "nota": -0.117,
+     "piorPar": -0.6
+    },
+    "confirmado": false
+   }
+  ],
+  "semEfeito": "metas de dimensão por gênero e distância narrativa: medidas sem efeito no texto do gerador atual"
+ },
+ "tabela": {
+  "porGenero": {},
+  "porNarrador": {}
+ },
+ "sementes": {
+  "calibracao": [
+   "k01a",
+   "k01b",
+   "k01c"
+  ],
+  "confirmacao": [
+   "k01d",
+   "k01e",
+   "k01f"
+  ]
+ }
+}

@@ -141,7 +141,7 @@ export function juntar(a, b, { P, re, foraDisponivel = false, escolher = (l) => 
 const reNome = (c, nome) => { let r = c.get(nome); if (!r) { const re = new RegExp(`\\b${nome}\\b`); const literal = /^[\p{L}\p{M} '’-]+$/u.test(String(nome));
   /* nome sem metacaractere: sem a palavra no texto, a expressão não casa — o includes poupa o teste (mesmo resultado) */
   r = literal ? { test: (t) => t.includes(nome) && re.test(t) } : re; c.set(nome, r); } return r; };
-export function refinarReferencia(texto, meta, prev, { P, re, estado, cacheRe = new Map() }) {
+export function refinarReferencia(texto, meta, prev, { P, re, estado, cacheRe = new Map(), pronomeDeContinuidade = false, elipse = 0.4 }) {
   const out = { texto, mudanca: null };
   if (!meta.quem || !P[meta.quem] || meta.tipo === 'fala' || /^—/.test(texto)) return out;
   const p = P[meta.quem];
@@ -162,13 +162,15 @@ export function refinarReferencia(texto, meta, prev, { P, re, estado, cacheRe = 
       const resto = texto.slice(s0.length).trimStart(); const v = resto.split(/[\s,]/)[0];
       const rival = Object.keys(P).some((k) => k !== meta.quem && P[k].genero === p.genero && reNome(cacheRe, P[k].nome).test(prev.texto || ''));
       const lm = lematizar(v);
-      if (!rival && lm && lm.pessoa === 2 && !/^(se|não|nunca|já|só)$/.test(v) && estado.semente() < 0.4) { out.texto = resto.charAt(0).toUpperCase() + resto.slice(1); out.mudanca = 'sujeito oculto'; estado.ultimaElipse = estado.i; }
+      if (!rival && lm && lm.pessoa === 2 && !/^(se|não|nunca|já|só)$/.test(v) && estado.semente() < elipse) { out.texto = resto.charAt(0).toUpperCase() + resto.slice(1); out.mudanca = 'sujeito oculto'; estado.ultimaElipse = estado.i; }
+      /* MN-K03 · candidato de gramática (experimento comPronomeDeContinuidade): a mesma pessoa de novo, sem rival, abrindo pelo nome → pronome */
+      else if (pronomeDeContinuidade && !rival && s0 === p.nome && (p.genero === 'f' || p.genero === 'm')) { out.texto = (p.genero === 'f' ? 'Ela' : 'Ele') + texto.slice(s0.length); out.mudanca = 'pronome de continuidade'; }
     }
   }
   return out;
 }
 
-export function criarDiscurso({ P, rnd, gerar = true, progressao = true }) {
+export function criarDiscurso({ P, rnd, gerar = true, progressao = true, pronomeDeContinuidade = false, elipse = 0.4 }) {
   const re = PESSOAS_RE(P);
   const stats = { conectivosRetirados: {}, conectivosMantidos: {}, conectivosGerados: {}, juncoes: {}, relacoes: {}, correferencia: {}, inicios: {}, retomadas: 0, transicoesExplicitadas: 0 };
   const conhecidos = new Set(); // v4.91: referentes já apresentados no capítulo ("aprendiz de jardineiro", "mensageiro sem brasão")
@@ -205,7 +207,7 @@ export function criarDiscurso({ P, rnd, gerar = true, progressao = true }) {
         if (prev?.tipo === 'quebra' && ['transicao', 'descricao', 'acao'].includes(meta.tipo) && inicioDaFrase(t, { re }) !== 'moldura' && !MARCA_TEMPO.test(t) && !MARCA_LUGAR.test(t)) { const w0 = (t.match(/^\S+/) || [''])[0]; const nome = re.exec(t); if (PALAVRA_COMUM.test(w0) || nome) { t = 'Mais tarde, ' + (nome ? t : t.charAt(0).toLowerCase() + t.slice(1)); stats.transicoesExplicitadas++; } }
         const k = inicioDaFrase(t, { conhecidos, re }); stats.inicios[k] = (stats.inicios[k] || 0) + 1;
       }
-      const r = refinarReferencia(t, meta, prev, { P, re, estado, cacheRe }); if (r.mudanca) { stats.correferencia[r.mudanca] = (stats.correferencia[r.mudanca] || 0) + 1; t = r.texto; }
+      const r = refinarReferencia(t, meta, prev, { P, re, estado, cacheRe, pronomeDeContinuidade, elipse }); if (r.mudanca) { stats.correferencia[r.mudanca] = (stats.correferencia[r.mudanca] || 0) + 1; t = r.texto; }
       const rel = relacaoEntre(prev, meta); if (rel) stats.relacoes[rel] = (stats.relacoes[rel] || 0) + 1;
       return t;
     },

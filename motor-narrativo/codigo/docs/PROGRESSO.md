@@ -4,6 +4,16 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-26 · v5.77.0 · Programa MN encerrado: mil capítulos de verdade, e o que não deu para rodar está dito
+
+O motor escreveu a história do piloto com 1.000 capítulos, cada um com pelo menos 5 mil palavras: quase 6 milhões de palavras no total. O processo caiu algumas vezes por falta de memória e retomou de onde estava, sem perder nada. No fim, conferimos que os capítulos 1, 10, 100 e 1.000 voltam iguais, que o livro inteiro exporta, e que nenhuma causa na história ficou sem consequência dentro do seu arco.
+
+Durante a execução, o capítulo 576 saiu curto (4.943 palavras) e travou a obra. A regra de cena extra foi ajustada e a obra continuou. A mudança está registrada.
+
+As escalas maiores não couberam no tempo e na máquina. Rodamos trechos reais e calculamos o resto: 1.000 capítulos de 10 mil palavras levariam cerca de 16 horas, mas o motor hoje não chega a 10 mil palavras na maioria dos capítulos (em 30 capítulos medidos, 26 ficaram abaixo, média de 9 mil); 10 mil capítulos levariam cerca de 173 horas; 100 mil capítulos, cerca de 17.900 horas, e não cabem no disco. Essas três tarefas ficaram marcadas como "não homologadas", com o relatório.
+
+A leitura cega com leitores de verdade foi dispensada por decisão sua; nada foi simulado.
+
 ## 2026-12-26 · v5.76.0 · Programa MN, 135 de 149: o mundo anda 100 mil passos, e o resto espera os leitores
 
 O mundo do motor (personagens agindo, emoções, o modelo do leitor, consequências agendadas e as causas de cada coisa) andou 100 mil passos em cerca de 7 segundos, sem escrever texto. No fim, um fato do primeiro passo ainda era lembrado, e cada consequência apontava para a causa certa. Isso não é escrever 100 mil capítulos, e o relatório diz isso.

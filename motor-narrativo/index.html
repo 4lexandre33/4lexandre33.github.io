@@ -1883,16 +1883,16 @@ var MotorNarrativo = (() => {
             throw e;
           }
           for (const [k, e] of Object.entries(est)) e.escrever(raiz4[k].e);
-        } catch (erro) {
+        } catch (erro2) {
           try {
             const volta = decodificarTudo(JSON.parse(antes));
             for (const [k, e] of Object.entries(est)) e.escrever(volta[k].e);
           } catch (e2) {
-            erro.message += ` (o estado anterior não pôde ser reposto: ${e2.message})`;
-            erro.naoReposto = true;
+            erro2.message += ` (o estado anterior não pôde ser reposto: ${e2.message})`;
+            erro2.naoReposto = true;
           }
-          erro.motivo ?? (erro.motivo = "corrompido");
-          throw erro;
+          erro2.motivo ?? (erro2.motivo = "corrompido");
+          throw erro2;
         }
         return ck.meta;
       }
@@ -4214,7 +4214,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.76.0";
+  var VERSAO = "5.77.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -9488,11 +9488,11 @@ N11.extincao 0.5: sumir desaparecer
       const x = i / (n - 1);
       return x < 0.75 ? 0.15 + 0.85 * (x / 0.75) : 1 - 2.4 * (x - 0.75);
     });
-    const erro = t3.reduce((s, v2, i) => s + (v2 - Math.max(0, alvo[i])) ** 2, 0) / n;
+    const erro2 = t3.reduce((s, v2, i) => s + (v2 - Math.max(0, alvo[i])) ** 2, 0) / n;
     const variedade = new Set(enredo.map((b) => b.split(".")[0])).size / 11;
     const repet = enredo.filter((b, i) => i && b === enredo[i - 1]).length;
     const climax = t3.indexOf(maxDe(t3, 0)) / (n - 1);
-    return 1 - erro * 2 + variedade * 0.5 - repet * 0.3 - Math.abs(climax - 0.75) * 0.6 - (w.Q.length ? 0.5 : 0);
+    return 1 - erro2 * 2 + variedade * 0.5 - repet * 0.3 - Math.abs(climax - 0.75) * 0.6 - (w.Q.length ? 0.5 : 0);
   }
   function planejar(ficha, rnd, tentativas = 60) {
     const [res2, con] = DESFECHO[ficha.destino] || DESFECHO.sucesso;
@@ -21774,6 +21774,17 @@ N11.extincao 0.5: sumir desaparecer
     negociar: ["concordar", "recusar"],
     mentir: ["concordar", "perguntar"]
   };
+  var DICENDI_AMPLO = Object.freeze({
+    informar: ["contou", "explicou", "disse", "relatou", "avisou"],
+    solicitar: ["pediu", "disse", "quis saber"],
+    concordar: ["concordou", "disse", "assentiu"],
+    discordar: ["discordou", "rebateu", "objetou"],
+    mentir: ["garantiu", "disse", "jurou"],
+    desviar: ["desconversou", "disse", "mudou de assunto"],
+    encerrar: ["encerrou", "disse", "arrematou"],
+    agradecer: ["agradeceu", "disse"],
+    justificar: ["se justificou", "respondeu", "explicou-se"]
+  });
   var DICENDI = {
     informar: ["contou", "explicou", "disse"],
     solicitar: ["pediu", "disse"],
@@ -21890,7 +21901,7 @@ N11.extincao 0.5: sumir desaparecer
     if (resposta.tipo !== tipoDePergunta(pergunta) || resposta.conteudo == null || resposta.conteudo === "") return false;
     return !valoresDoTipo || valoresDoTipo.includes(resposta.conteudo);
   }
-  function criarDialogo({ P: P5, rnd, AG: AG2 = null, AF = null, rel: rel2 = () => ({}) }) {
+  function criarDialogo({ P: P5, rnd, AG: AG2 = null, AF = null, rel: rel2 = () => ({}), dicendiAmplo = false }) {
     const perfis = {};
     const tr = (id) => AG2?.A?.[id]?.tracos || personalidadeDe(P5[id]);
     const perfil = (id) => perfis[id] || (perfis[id] = perfilVoz(P5[id], tr(id)));
@@ -22130,7 +22141,10 @@ N11.extincao 0.5: sumir desaparecer
       if (out.relacao) stats.consequencias.relacao++;
       return out;
     }
-    const dicendi = (ato) => DICENDI[ato] ? pick2(DICENDI[ato]) : null;
+    const dicendi = (ato) => {
+      const T2 = dicendiAmplo && DICENDI_AMPLO[ato] ? DICENDI_AMPLO[ato] : DICENDI[ato];
+      return T2 ? pick2(T2) : null;
+    };
     function exportar() {
       return { conversas: DF.conversas + conversas.length, encerradas: stats.encerradas, atos: stats.atos, atosDistintos: Object.keys(stats.atos).length, pares: stats.pares, perguntasSemResposta: conversas.reduce((s, c2) => s + c2.pendentes.length, DF.perguntasSemResposta), subtexto: stats.subtexto, subtextoPercebido: stats.percebido, expressoesRecorrentes: stats.expressoes, tratamentos: stats.tratamentos, hesitacoes: stats.hesitacoes, falasSobPressao: stats.pressao, consequencias: stats.consequencias, perfis: Object.fromEntries(Object.keys(perfis).map((k) => [P5[k]?.nome || k, perfis[k]])), ultimas: conversas.slice(-3).map((c2) => ({ participantes: c2.participantes.map((x) => P5[x]?.nome), assunto: c2.assunto?.[1] || null, secundarios: c2.secundarios.map((x) => x[1]), turnos: c2.turnos, historico: c2.historico.slice(-6), pendentes: c2.pendentes.length, encerrada: c2.encerrada })) };
     }
@@ -22303,7 +22317,7 @@ N11.extincao 0.5: sumir desaparecer
     }
     return r;
   };
-  function refinarReferencia(texto2, meta, prev, { P: P5, re: re2, estado: estado2, cacheRe = /* @__PURE__ */ new Map() }) {
+  function refinarReferencia(texto2, meta, prev, { P: P5, re: re2, estado: estado2, cacheRe = /* @__PURE__ */ new Map(), pronomeDeContinuidade = false, elipse = 0.4 }) {
     const out = { texto: texto2, mudanca: null };
     if (!meta.quem || !P5[meta.quem] || meta.tipo === "fala" || /^—/.test(texto2)) return out;
     const p = P5[meta.quem];
@@ -22334,16 +22348,19 @@ N11.extincao 0.5: sumir desaparecer
         const v2 = resto.split(/[\s,]/)[0];
         const rival = Object.keys(P5).some((k) => k !== meta.quem && P5[k].genero === p.genero && reNome(cacheRe, P5[k].nome).test(prev.texto || ""));
         const lm = lematizar(v2);
-        if (!rival && lm && lm.pessoa === 2 && !/^(se|não|nunca|já|só)$/.test(v2) && estado2.semente() < 0.4) {
+        if (!rival && lm && lm.pessoa === 2 && !/^(se|não|nunca|já|só)$/.test(v2) && estado2.semente() < elipse) {
           out.texto = resto.charAt(0).toUpperCase() + resto.slice(1);
           out.mudanca = "sujeito oculto";
           estado2.ultimaElipse = estado2.i;
+        } else if (pronomeDeContinuidade && !rival && s0 === p.nome && (p.genero === "f" || p.genero === "m")) {
+          out.texto = (p.genero === "f" ? "Ela" : "Ele") + texto2.slice(s0.length);
+          out.mudanca = "pronome de continuidade";
         }
       }
     }
     return out;
   }
-  function criarDiscurso({ P: P5, rnd, gerar = true, progressao = true }) {
+  function criarDiscurso({ P: P5, rnd, gerar = true, progressao = true, pronomeDeContinuidade = false, elipse = 0.4 }) {
     const re2 = PESSOAS_RE(P5);
     const stats = { conectivosRetirados: {}, conectivosMantidos: {}, conectivosGerados: {}, juncoes: {}, relacoes: {}, correferencia: {}, inicios: {}, retomadas: 0, transicoesExplicitadas: 0 };
     const conhecidos = /* @__PURE__ */ new Set();
@@ -22405,7 +22422,7 @@ N11.extincao 0.5: sumir desaparecer
           const k = inicioDaFrase(t3, { conhecidos, re: re2 });
           stats.inicios[k] = (stats.inicios[k] || 0) + 1;
         }
-        const r = refinarReferencia(t3, meta, prev, { P: P5, re: re2, estado: estado2, cacheRe });
+        const r = refinarReferencia(t3, meta, prev, { P: P5, re: re2, estado: estado2, cacheRe, pronomeDeContinuidade, elipse });
         if (r.mudanca) {
           stats.correferencia[r.mudanca] = (stats.correferencia[r.mudanca] || 0) + 1;
           t3 = r.texto;
@@ -22666,12 +22683,12 @@ N11.extincao 0.5: sumir desaparecer
       }
       const alvo = C2.alvo;
       const ema = CTL.emaD ?? alvo;
-      const erro = alvo - ema;
+      const erro2 = alvo - ema;
       let modo = CTL.modoD || "manter";
       if (modo === "manter") {
-        if (erro > 0.12) modo = "subir";
-        else if (erro < -0.12) modo = "baixar";
-      } else if (Math.abs(erro) < 0.05 || modo === "subir" && erro < 0 || modo === "baixar" && erro > 0) modo = "manter";
+        if (erro2 > 0.12) modo = "subir";
+        else if (erro2 < -0.12) modo = "baixar";
+      } else if (Math.abs(erro2) < 0.05 || modo === "subir" && erro2 < 0 || modo === "baixar" && erro2 > 0) modo = "manter";
       CTL.modoD = modo;
       if (!CTL.descanso && CTL.ultD?.length === 2 && CTL.ultD.every((x) => x > alvo + 0.15)) CTL.descanso = cap7;
       else if (CTL.descanso && ema < alvo) CTL.descanso = null;
@@ -22685,7 +22702,7 @@ N11.extincao 0.5: sumir desaparecer
       if (C2.climax && !partes2.semDescompressao) CTL.descomp = { ate: cap7 + (C2.climax === "grande" ? 1 : 0), desde: cap7 };
       const descomp = CTL.descomp && cap7 <= CTL.descomp.ate;
       if (CTL.descomp && cap7 > CTL.descomp.ate) CTL.descomp = null;
-      let quer = descomp ? Math.min(alvo, 0.3) : CTL.descanso ? Math.min(alvo, 0.35) : modo === "manter" ? alvo : alvo + 0.6 * erro;
+      let quer = descomp ? Math.min(alvo, 0.3) : CTL.descanso ? Math.min(alvo, 0.35) : modo === "manter" ? alvo : alvo + 0.6 * erro2;
       if (!descomp && saturado.length) quer = Math.min(quer, alvo - 0.1);
       if (CTL.querD != null && !descomp) quer = Math.max(CTL.querD - 0.2, Math.min(CTL.querD + 0.2, quer));
       quer = +Math.max(0.1, Math.min(0.95, quer)).toFixed(3);
@@ -22696,7 +22713,7 @@ N11.extincao 0.5: sumir desaparecer
         const pri = 0.3 + 0.55 * TENSAO_ARCO[tipo];
         tab[tipo] = +((2 * pri + (e ? e.s : 0)) / (2 + (e ? e.n : 0))).toFixed(3);
       }
-      CTL.decisoes.push({ cap: cap7, alvo: +alvo.toFixed(3), ema: +ema.toFixed(3), erro: +erro.toFixed(3), quer, modo: descomp ? "descompressao" : CTL.descanso ? "descanso" : saturado.length ? "aliviar" : modo, saturado, arco: C2.arco ?? null, fase: C2.fase ?? null, controle: "dimensoes" });
+      CTL.decisoes.push({ cap: cap7, alvo: +alvo.toFixed(3), ema: +ema.toFixed(3), erro: +erro2.toFixed(3), quer, modo: descomp ? "descompressao" : CTL.descanso ? "descanso" : saturado.length ? "aliviar" : modo, saturado, arco: C2.arco ?? null, fase: C2.fase ?? null, controle: "dimensoes" });
       if (CTL.decisoes.length > 60) CTL.decisoes.shift();
       const recentes = partes2.semMemoriaTipos ? [] : ritmo.slice(-3).map((x) => x.arco).filter(Boolean);
       return fabricar(FABRICAS, "niViesModelo", quer, ritmo.slice(-2).map((x) => x.padrao), forcaRitmo, tab, recentes);
@@ -22716,16 +22733,16 @@ N11.extincao 0.5: sumir desaparecer
       const alvo = alvoTensao(cap7, nCap, fc, pesoFase);
       const ult = ritmo.slice(-2);
       const ema = CTL.ema ?? alvo;
-      const erro = alvo - ema;
+      const erro2 = alvo - ema;
       if (!CTL.descanso && ult.length === 2 && ult.every((x) => x.tensao > x.alvo + 0.1)) CTL.descanso = cap7;
       else if (CTL.descanso && ema < alvo) CTL.descanso = null;
       const quer = Math.max(0.1, Math.min(
         0.95,
-        CTL.descanso ? Math.min(alvo, 0.3) : alvo + 0.6 * erro
+        CTL.descanso ? Math.min(alvo, 0.3) : alvo + 0.6 * erro2
         /* descanso é descanso, mesmo no clímax do arco */
       ));
       const pesoVies = forcaRitmo;
-      CTL.decisoes.push({ cap: cap7, alvo: +alvo.toFixed(3), ema: +ema.toFixed(3), quer: +quer.toFixed(3), modo: CTL.descanso ? "descanso" : erro > 0.08 ? "subir" : erro < -0.08 ? "baixar" : "manter", arco: fc ? fc.arco : arcoDoCapitulo(cap7).indice, fase: fc?.fase ?? null });
+      CTL.decisoes.push({ cap: cap7, alvo: +alvo.toFixed(3), ema: +ema.toFixed(3), quer: +quer.toFixed(3), modo: CTL.descanso ? "descanso" : erro2 > 0.08 ? "subir" : erro2 < -0.08 ? "baixar" : "manter", arco: fc ? fc.arco : arcoDoCapitulo(cap7).indice, fase: fc?.fase ?? null });
       if (CTL.decisoes.length > 60) CTL.decisoes.shift();
       const pad2 = ult.map((x) => x.padrao);
       return fabricar(FABRICAS, "niVies", quer, pad2, pesoVies);
@@ -29341,8 +29358,8 @@ ${corpo.join("\n\n")}`;
   }
   var alvoCena = (alvoCap, tipo) => prender(somar(alvoCap, METAS_CENA[tipo], 0.6));
   var erroDe = (alvo, obs) => Object.fromEntries(DIMENSOES3.map((k) => [k, +((alvo[k] ?? 0) - (obs[k] ?? 0)).toFixed(3)]));
-  function recomendar(erro, limiar = LIMIAR_RECOMENDA) {
-    return RECOMENDA.filter(([k, s]) => s * (erro[k] ?? 0) > limiar).map(([k, s, o]) => ({ acao: o, dimensao: k, erro: erro[k] })).sort((a, b) => Math.abs(b.erro) - Math.abs(a.erro));
+  function recomendar(erro2, limiar = LIMIAR_RECOMENDA) {
+    return RECOMENDA.filter(([k, s]) => s * (erro2[k] ?? 0) > limiar).map(([k, s, o]) => ({ acao: o, dimensao: k, erro: erro2[k] })).sort((a, b) => Math.abs(b.erro) - Math.abs(a.erro));
   }
   var sat = (x, k) => x <= 0 ? 0 : 1 - Math.exp(-x / k);
   var r36 = (x) => +Math.max(0, Math.min(1, x)).toFixed(3);
@@ -29521,12 +29538,12 @@ ${corpo.join("\n\n")}`;
         capitulos: caps.map((c2) => {
           const { cenas: cenas2, seguido, ...obs } = c2;
           const alvo = alvoCapitulo(G2.alvo, seguido);
-          const erro = erroDe(alvo, obs);
+          const erro2 = erroDe(alvo, obs);
           const em2 = (e) => +(DIMENSOES3.reduce((a, k) => a + Math.abs(e[k]), 0) / DIMENSOES3.length).toFixed(3);
           return { ...obs, cenas: cenas2.map(({ tipo, ...x }) => {
             const ec = erroDe(alvoCena(alvo, tipo), x);
             return { ...x, meta: { tipo, erro: ec, erroMedio: em2(ec) } };
-          }), meta: { seguido: seguido ? { ...seguido } : null, alvo, erro, recomendacoes: recomendar(erro).slice(0, 4), erroMedio: em2(erro) } };
+          }), meta: { seguido: seguido ? { ...seguido } : null, alvo, erro: erro2, recomendacoes: recomendar(erro2).slice(0, 4), erroMedio: em2(erro2) } };
         }),
         arcos: Object.fromEntries(Object.entries(ARCO).map(([id, A]) => {
           const m = media2(A.soma, A.n), al = media2(A.alvo || {}, A.n), er = erroDe(al, m);
@@ -30159,6 +30176,34 @@ ${corpo.join("\n\n")}`;
     return exporEstado({ plantar, lembrar, pagar, exportar }, { est });
   }
 
+  // engine/src/dados/preferencias-calibradas.js
+  var PREFERENCIAS_CALIBRADAS = Object.freeze({ versao: "k01 · vazia", porGenero: {}, porNarrador: {} });
+
+  // engine/src/preferencias-calibradas.js
+  var erro = (m) => Object.assign(new Error("preferencias: " + m), { codigo: "PREFERENCIAS_INVALIDAS" });
+  function resolverPreferencias(op2) {
+    if (op2 == null || op2 === false) return null;
+    if (op2 === "calibradas") return PREFERENCIAS_CALIBRADAS;
+    if (typeof op2 !== "object" || Array.isArray(op2)) throw erro("use 'calibradas' ou { porGenero, porNarrador }");
+    for (const k of Object.keys(op2)) if (!["porGenero", "porNarrador", "versao"].includes(k)) throw erro(`chave desconhecida "${k}"`);
+    for (const [n, v2] of Object.entries(op2.porNarrador || {})) {
+      if (!["limitado", "onisciente"].includes(n)) throw erro(`narrador desconhecido "${n}"`);
+      if (v2.conectivoDaRelacao != null && typeof v2.conectivoDaRelacao !== "boolean") throw erro("conectivoDaRelacao é true ou false");
+    }
+    return op2;
+  }
+  function aplicarPreferencias(opcoes, pref, { generoUniverso = null, narradorUniverso = null } = {}) {
+    if (!pref) return opcoes;
+    const out = { ...opcoes };
+    const g = metasDoGenero(opcoes.generoNarrativo || opcoes.genero || generoUniverso || "realista").genero;
+    const pg = pref.porGenero?.[g];
+    if (pg && pg.dramaturgia !== void 0 && opcoes.dramaturgia === void 0) out.dramaturgia = pg.dramaturgia;
+    const n = opcoes.narrador === "onisciente" || !opcoes.narrador && narradorUniverso === "onisciente" ? "onisciente" : "limitado";
+    const pn = pref.porNarrador?.[n];
+    if (pn && pn.conectivoDaRelacao !== void 0 && opcoes.experimento?.conectivoDaRelacao === void 0) out.experimento = { ...opcoes.experimento || {}, conectivoDaRelacao: pn.conectivoDaRelacao };
+    return out;
+  }
+
   // engine/src/dramaturgia-geracao.js
   var PECAS_DRAMATURGIA = Object.freeze(["escalada", "viradas", "climax", "sequela"]);
   var FASES_CAPITULO = Object.freeze(["apresentacao", "complicacao", "ponto-medio", "agravamento", "crise", "climax"]);
@@ -30426,7 +30471,7 @@ estudar de perto||peq fixo
   }
 
   // engine/src/obra-preparo-01.js
-  var CONTRATO4 = Object.freeze({ "responsabilidade": "v4.0 · multiverso: um viajante (adaptarViajante) assume o papel de protagonista levando identi; v4.59 · BUG-022: o que o viajante trouxe e ainda funciona: um nome do léxico (ou um nome feito na hora, c; v4.51 · P15-C-01 (caminho A): com `experimento.decisaoSeparada`, cada subsistema de decisão tem o seu gera; v4.3 · funções criadas durante a obra são nomeadas (fábrica + argumentos) para entrar no check; Fase 2: núcleo semântico — IDs, histórico de eventos imutável, projeção, grafo, regras (não usa; v4.6 · BUG-031: armazenamento frio síncrono (opcoes.frio: criarFrio(baseArquivo(...)) no Node, baseOPFS", "modulo": "obra-preparo-01", "funcoes": ["preparar1", "preparar2"], "obra": ["$FUNCOES_DE_PROSA", "$SUBSISTEMAS_DECISAO", "AF", "AG", "ARC", "ARCO", "ARCO_POR_TIPO", "CAMPOS_REL", "CANONE_PLANO", "CAUSA_FISICA", "CAUSA_REL", "DEC", "DEC_CENA", "DIARIO", "DIM", "DO_VIAJANTE", "DRAM", "E", "EXP", "EXPR", "FAB", "FIGURANTES", "FIM_PREP", "FORMA", "FRIO", "FRIO_PREP", "GC", "GERACAO_MOLDE", "HR", "INT_CENA", "JANELA", "LI", "LIM", "LIMV", "MEM", "MEMP", "MOT", "MOTIVO_NARRADO", "NI", "NIVEL_CANONE", "NOMES_RX", "NUC", "OB", "ORC", "P", "PAR", "PERFIS_ELENCO", "PERTENCES", "PESO", "PMEM", "PN", "RASTRO", "REGISTRO_VIAJANTE", "REL", "RNG", "RNGP", "RNGS", "SATURACAO", "SEM", "SG", "SIMULADOS", "SIS_PODER", "SIT", "SUBSISTEMAS", "THM", "U", "U0", "VIAJ", "VOC", "adaptacoes", "agenda", "ajustarRel", "alvoPalavras", "anotar", "barradosK3", "capAtual", "capCompleto", "capitulos", "chamadasDec", "chaveMolde", "custoTecnica", "dentroDeTentativa", "diaAgora", "ecos", "emissoesEmTentativa", "emitir", "envolverDecisao", "escolhasPelaCrenca", "escolher", "escolherD", "fonteFisica", "fonteRelacoes", "gastarTecnica", "hashSem", "idDeEnt", "mudarRel", "nCap", "nomeDeOrigem", "objLidos", "opcoes", "pensadosObra", "planejando", "planejar", "plano", "plantarPrep", "protegidos", "raizArco", "registrarRel", "registro", "rel", "relDe", "relDiario", "relDo", "relExtras", "relPares", "ressemear", "revelarMandante", "rnd", "rndD", "rndDe", "rndPC", "saberes", "sincObjetivos", "sitRef", "temCampo", "textoFechamento", "textoFioAberto", "titulosUsados", "ultimoPorPai", "ultimosArcos", "usadas", "usoMolde", "usoMoldeVelho", "vetarResultado", "vistaRel", "vistaSaber", "vistas", "vistoCap"], "capitulo": [] });
+  var CONTRATO4 = Object.freeze({ "responsabilidade": "v4.0 · multiverso: um viajante (adaptarViajante) assume o papel de protagonista levando identi; v4.59 · BUG-022: o que o viajante trouxe e ainda funciona: um nome do léxico (ou um nome feito na hora, c; v4.51 · P15-C-01 (caminho A): com `experimento.decisaoSeparada`, cada subsistema de decisão tem o seu gera; v4.3 · funções criadas durante a obra são nomeadas (fábrica + argumentos) para entrar no check; Fase 2: núcleo semântico — IDs, histórico de eventos imutável, projeção, grafo, regras (não usa; v4.6 · BUG-031: armazenamento frio síncrono (opcoes.frio: criarFrio(baseArquivo(...)) no Node, baseOPFS", "modulo": "obra-preparo-01", "funcoes": ["preparar1", "preparar2"], "obra": ["$FUNCOES_DE_PROSA", "$SUBSISTEMAS_DECISAO", "AF", "AG", "ARC", "ARCO", "ARCO_POR_TIPO", "CAMPOS_REL", "CANONE_PLANO", "CAUSA_FISICA", "CAUSA_REL", "DEC", "DEC_CENA", "DIARIO", "DIM", "DO_VIAJANTE", "DRAM", "E", "EXP", "EXPR", "FAB", "FIGURANTES", "FIM_PREP", "FORMA", "FRIO", "FRIO_PREP", "GC", "GERACAO_MOLDE", "HR", "INT_CENA", "JANELA", "LI", "LIM", "LIMV", "MEM", "MEMP", "MOT", "MOTIVO_NARRADO", "NI", "NIVEL_CANONE", "NOMES_RX", "NUC", "OB", "ORC", "P", "PAR", "PERFIS_ELENCO", "PERTENCES", "PESO", "PMEM", "PN", "PREF", "RASTRO", "REGISTRO_VIAJANTE", "REL", "RNG", "RNGP", "RNGS", "SATURACAO", "SEM", "SG", "SIMULADOS", "SIS_PODER", "SIT", "SUBSISTEMAS", "THM", "U", "U0", "VIAJ", "VOC", "adaptacoes", "agenda", "ajustarRel", "alvoPalavras", "anotar", "barradosK3", "capAtual", "capCompleto", "capitulos", "chamadasDec", "chaveMolde", "custoTecnica", "dentroDeTentativa", "diaAgora", "ecos", "emissoesEmTentativa", "emitir", "envolverDecisao", "escolhasPelaCrenca", "escolher", "escolherD", "fonteFisica", "fonteRelacoes", "gastarTecnica", "hashSem", "idDeEnt", "mudarRel", "nCap", "nomeDeOrigem", "objLidos", "opcoes", "pensadosObra", "planejando", "planejar", "plano", "plantarPrep", "protegidos", "raizArco", "registrarRel", "registro", "rel", "relDe", "relDiario", "relDo", "relExtras", "relPares", "ressemear", "revelarMandante", "rnd", "rndD", "rndDe", "rndPC", "saberes", "sincObjetivos", "sitRef", "temCampo", "textoFechamento", "textoFioAberto", "titulosUsados", "ultimoPorPai", "ultimosArcos", "usadas", "usoMolde", "usoMoldeVelho", "vetarResultado", "vistaRel", "vistaSaber", "vistas", "vistoCap"], "capitulo": [] });
   function preparar1(__ob) {
     __ob.opcoes = { ...__ob.opcoes };
     __ob.U0 = __ob.opcoes.pacote ? carregarPacote(__ob.opcoes.pacote) : UNIVERSOS[__ob.opcoes.universo || UNIVERSO_PADRAO];
@@ -30473,7 +30518,10 @@ estudar de perto||peq fixo
       recPrenuncio: (c2) => () => __ob.capitulos[c2 + 1] ? __ob.capCompleto(c2 + 1).plano.includes("luta") ? "paga" : "quebrada" : false,
       recPromessa: (g) => () => ["concluido", "cumprido"].includes(g.estado) ? "cumprida" : ["frustrado", "quebrada", "abandonado"].includes(g.estado) ? "quebrada" : false
     };
+    __ob.PREF = resolverPreferencias(__ob.opcoes.preferencias);
+    if (__ob.PREF) __ob.opcoes = aplicarPreferencias(__ob.opcoes, __ob.PREF, { generoUniverso: __ob.U.generoNarrativo || __ob.U.genero, narradorUniverso: __ob.U.narrador });
     __ob.alvoPalavras = Math.max(1e3, Math.min(12e3, Number(__ob.opcoes.palavras) || 5e3));
+    if (__ob.opcoes.piso > 0) __ob.alvoPalavras = Math.max(__ob.alvoPalavras, Math.min(15e3, Math.round(__ob.opcoes.piso * (__ob.opcoes.piso >= 8e3 ? 1.45 : 1.15))));
     __ob.INT_CENA = { atual: null };
     __ob.RASTRO = /* @__PURE__ */ new Map();
     __ob.plano = JSON.parse(JSON.stringify(__ob.opcoes.plano || __ob.U.plano || PLANO_PILOTO));
@@ -30656,7 +30704,7 @@ estudar de perto||peq fixo
         } });
         if (f0) p.ferido = true;
         if (!v0) p.vivo = false;
-        if (!__ob.EXP.energiaAntiga) {
+        {
           const e0 = p.energia;
           delete p.energia;
           __ob.NUC.emitir("mudar_estado", { objeto: __ob.NUC.entidade("pers:" + id), atributo: "energia", valor: e0 }, { fonte: "personagem", intencao: "energia inicial" });
@@ -30680,7 +30728,7 @@ estudar de perto||peq fixo
     __ob.custoTecnica = (id, t3) => !__ob.opcoes.experimento?.procedural || !__ob.SIS_PODER ? t3.custo : Math.max(1, Math.round(t3.custo * (1 - (__ob.opcoes.experimento?.fatorProcedural ?? 0.5) * __ob.MEM.dominio(id, __ob.SIS_PODER.operador + ":" + t3.nome))));
     __ob.gastarTecnica = (id, t3) => {
       const custo = __ob.custoTecnica(id, t3);
-      if (__ob.opcoes.experimento?.semNucleo || __ob.opcoes.experimento?.energiaAntiga || !__ob.SIS_PODER) {
+      if (__ob.opcoes.experimento?.semNucleo || !__ob.SIS_PODER) {
         __ob.P[id].energia -= custo;
         return;
       }
@@ -31219,8 +31267,8 @@ estudar de perto||peq fixo
     registrarLemas([.../* @__PURE__ */ new Set([...VERBOS.map((v2) => v2.inf), ...GESTOS.map((g) => g.inf), "olhar", "observar", "fitar", "encarar", "pegar", "segurar", "largar", "soltar", "andar", "caminhar", "sentar", "encostar", "suspirar", "sorrir", "pensar", "lembrar", "esperar", "tocar", "abrir", "fechar", "acender", "apagar", "virar", "girar", "falar", "perguntar", "responder", "parar", "ficar", "chegar", "entrar", "voltar", "levantar", "baixar", "falhar", "acabar", "mudar", "durar", "pesar", "doer", "ajudar", "cansar", "demorar", "parecer", "precisar"])]);
     __ob.SEM_LING = !!__ob.opcoes.experimento?.semLinguagem;
     __ob.LM = __ob.SEM_LING ? null : __ob.opcoes.modeloLinguagem || null;
-    __ob.DISC = criarDiscurso({ P: __ob.P, rnd: __ob.RNGP("discurso"), gerar: !!__ob.opcoes.experimento?.conectivoDaRelacao, progressao: !__ob.opcoes.experimento?.semProgressaoTematica });
-    __ob.DLG = criarDialogo({ P: __ob.P, rnd: __ob.RNGP("dialogo"), AG: __ob.AG, AF: __ob.AF, rel: (a, b) => __ob.P[a]?.rel?.[b], lm: __ob.LM });
+    __ob.DISC = criarDiscurso({ P: __ob.P, rnd: __ob.RNGP("discurso"), gerar: !!__ob.opcoes.experimento?.conectivoDaRelacao, progressao: !__ob.opcoes.experimento?.semProgressaoTematica, pronomeDeContinuidade: !!__ob.opcoes.experimento?.comPronomeDeContinuidade, elipse: __ob.opcoes.experimento?.comElipseFrequente ? 0.6 : 0.4 });
+    __ob.DLG = criarDialogo({ P: __ob.P, rnd: __ob.RNGP("dialogo"), AG: __ob.AG, AF: __ob.AF, rel: (a, b) => __ob.P[a]?.rel?.[b], lm: __ob.LM, dicendiAmplo: !!__ob.opcoes.experimento?.comDicendiAmplo });
     __ob.DIV = criarDiversidade({ janela: 8 });
     __ob.FOC = criarFocalizacao({ narrador: __ob.opcoes.narrador === "onisciente" ? "onisciente" : "limitado", focalizador: "G", distancia: __ob.opcoes.distanciaNarrativa ?? 0.4, rnd: __ob.RNG("focal"), nomesFocal: [__ob.P.G.nome, ...__ob.P.G.apelidos || []] });
     __ob.LING = { colocacoes: {}, sintaxe: 0, sintaxeTentativas: 0, porCap: [], moldesFato: [], totAcoes: 0, totGram: 0, totMoldesFato: 0 };
@@ -31398,7 +31446,7 @@ estudar de perto||peq fixo
     __ob.MW.exp = __ob.EXP;
     if (!__ob.EXP.semInventario) __ob.G.definirMundo(__ob.MW);
     __ob.NUC_ACOES = { emitir: __ob.emitir, previa: (...a) => __ob.NUC.previa(...a), eventoPorId: (x) => __ob.NUC.eventoPorId(x), ultimoPendenteRecusado: () => __ob.NUC.ultimoPendenteRecusado() };
-    if (!__ob.EXP.semNucleo && !__ob.EXP.coisasAntigas) __ob.MW.definirEstadoNucleo?.((i, k) => __ob.NUC.estadoDeInstancia(i, k), (i, k, v2) => {
+    if (!__ob.EXP.semNucleo) __ob.MW.definirEstadoNucleo?.((i, k) => __ob.NUC.estadoDeInstancia(i, k), (i, k, v2) => {
       const ent = __ob.NUC.entidadeDeInstancia(i);
       if (ent) (__ob.DEC ? __ob.emitir : __ob.NUC.emitir)(
         "mudar_estado",
@@ -33781,7 +33829,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   function capitulo6(__ob, __cap) {
     var _a, _b, _c;
     for (let k = 0; k < __cap.cenas.length; k++) {
-      if (!__ob.EXP.preenchimentoAntigo && k === __cap.cenas.length - 1 && __cap.cenasExtras < 2 && __cap.palavras + 1.6 * __cap.alvoCena < __ob.alvoPalavras * 0.9) {
+      if (k === __cap.cenas.length - 1 && (__cap.cenasExtras < 2 && __cap.palavras + 1.6 * __cap.alvoCena < __ob.alvoPalavras * 0.9 || __ob.opcoes.piso > 0 && __cap.cenasExtras < (__ob.opcoes.piso >= 8e3 ? 12 : 6) && __cap.palavras + 1.6 * __cap.alvoCena < __ob.opcoes.piso * (__ob.opcoes.piso >= 8e3 ? 1.45 : 1.3))) {
         const ops = ["conversa", "treino", "investigacao", "politica"].filter((x) => __cap.pc.cenas.includes(x) || x === "conversa");
         __cap.cenas.push(ops[Math.floor(__ob.rndPC() * ops.length)]);
         __cap.cenasExtras++;
@@ -34158,23 +34206,12 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         if (r0 < 0.5) __cap.pensar(__ob.escolher(["meta", "identidade", "determinacao", "poder", "medo"], "fx"));
         else if (r0 < 0.75) __cap.sentir();
         else __cap.acao("G");
-      }, __ob.EXP.preenchimentoAntigo ? 160 : 30);
+      }, 30);
       __ob.cont.palavrasDeFecho = (__ob.cont.palavrasDeFecho || 0) + (__cap.palavras - p0);
       let n = 0;
       const medio = { aceita: (t3) => __cap.checar(t3, "medio"), amb: __ob.local.amb, props: __cap.ctx.props };
-      while (__ob.EXP.preenchimentoAntigo && __cap.palavras < __ob.alvoPalavras && n++ < 900) {
-        const s = __cap.ref("G");
-        const r0 = __cap.sortearFuncao();
-        __cap.frase(r0 < 0.4 ? __ob.G.pensar(s, __ob.escolher(["futuro", "poder", "cla", "perigo", "amizade"], "fz"), medio) : r0 < 0.7 ? __ob.G.descrever(__ob.local.amb, medio) : __ob.G.agir(r0 < 0.85 ? s : __ob.escolher(__ob.FIGURANTES[__ob.local.amb[0]] || ["alguém"], "fig"), __ob.local.amb, medio), { tipo: r0 < 0.4 ? "interior" : r0 < 0.7 ? "descricao" : "acao", quem: "G" }, n < 600 ? "medio" : true);
-      }
     }
     __cap.g0 = 0;
-    while (__ob.EXP.preenchimentoAntigo && __cap.palavras < __ob.alvoPalavras && __cap.g0++ < 3e3) {
-      const s0 = __cap.ref("G");
-      const r0 = __cap.sortearFuncao(0.35);
-      const base2 = { aceita: () => true, amb: __ob.local.amb, props: __cap.ctx.props };
-      __cap.frase(r0 < 0.35 ? __ob.G.pensar(s0, __ob.escolher(["futuro", "poder", "cla", "perigo", "amizade"], "fz2"), base2) : r0 < 0.7 ? __ob.G.descrever(__ob.local.amb, base2) : __ob.G.agir(s0, __ob.local.amb, base2), { tipo: r0 < 0.35 ? "interior" : r0 < 0.7 ? "descricao" : "acao", quem: "G" }, true);
-    }
     __cap.proxLuta = __cap.pc.saga ? __ob.SG.proximoPasso?.()?.op === "enfrentar" : __ob.plano[__cap.c + 1]?.central === "luta";
     __cap.fecharRoteiro();
     if (__cap.proxLuta && __cap.c + 1 < __ob.nCap && __ob.rnd() < 0.7 && !__ob.EXP.semPrenuncio) {
@@ -34688,7 +34725,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.76.0";
+  var VERSAO_CHECKPOINT = "5.77.0";
   function escreverObra(opcoes = {}) {
     const it = gerarObra(opcoes);
     let r;
@@ -34719,6 +34756,12 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
           cenas: c2.cenas?.length ?? null,
           causa: c2.generico ? c2.semMaterial ? "o mundo não tem material novo para o piso: as últimas cenas repetiam frases já usadas (é preciso mais enredo no pacote, não encher)" : c2.limiteDeCenas ? `o planejador genérico chegou ao limite de ${c2.limiteDeCenas} cenas` : "as cenas planejadas não renderam o piso" : "o capítulo do piloto, depois da revisão, ficou abaixo do piso"
         };
+        if (opcoes.pisoSemBloqueio) {
+          c2.abaixoDoPiso = diagnostico;
+          c2.palavrasCorpo = n;
+          yield c2;
+          continue;
+        }
         throw Object.assign(new Error(`capítulo ${c2.numero} com ${n} palavras de corpo, abaixo do piso de ${opcoes.piso} (faltam ${diagnostico.faltam}): ${diagnostico.causa}. Nada foi entregue deste capítulo.`), { codigo: "PISO", diagnostico });
       }
       c2.palavrasCorpo = n;
@@ -35605,13 +35648,13 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         };
       });
     }
-    function conflito(N, erro, { delta = 2 } = {}) {
-      const k = erro.quem + "|" + erro.sobre + "|" + erro.quer;
+    function conflito(N, erro2, { delta = 2 } = {}) {
+      const k = erro2.quem + "|" + erro2.sobre + "|" + erro2.quer;
       if (conflitos.some((x) => x.chave === k)) return null;
-      const d2 = erro.tipo === "suspeita injusta" ? -delta : erro.tipo === "confiança enganada" ? delta : 0;
+      const d2 = erro2.tipo === "suspeita injusta" ? -delta : erro2.tipo === "confiança enganada" ? delta : 0;
       if (!d2) return null;
-      const ev2 = N.emitir("mudar_relacao", { agente: erro.quem, paciente: erro.sobre, delta: d2 }, { campo: "confianca", causas: erro.evento ? [erro.evento] : [], intencao: erro.narracao });
-      conflitos.push({ chave: k, evento: ev2, ...erro, delta: d2 });
+      const ev2 = N.emitir("mudar_relacao", { agente: erro2.quem, paciente: erro2.sobre, delta: d2 }, { campo: "confianca", causas: erro2.evento ? [erro2.evento] : [], intencao: erro2.narracao });
+      conflitos.push({ chave: k, evento: ev2, ...erro2, delta: d2 });
       return ev2;
     }
     const estimativa = (A, B, quer, padrao = null) => crencas.get(chave7([A, B], quer))?.valor ?? padrao;
@@ -36131,13 +36174,13 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       const testemunhas = ag.testemunhas.map(id).filter((t3) => t3 && t3 !== p);
       N.definirInstante({ cap: ag.cap, cena: -1 });
       const antes = N.rejeitados?.length ?? 0;
-      let ev2 = null, erro = null;
+      let ev2 = null, erro2 = null;
       try {
         ev2 = N.emitir(ag.tipo, papeis, { testemunhas, causas: ag.causas, fonte: "fora de cena" });
       } catch (e) {
-        erro = e.message;
+        erro2 = e.message;
       }
-      const falhas = ev2 ? [] : erro ? [erro] : N.rejeitados?.[antes]?.falhas || ["recusado"];
+      const falhas = ev2 ? [] : erro2 ? [erro2] : N.rejeitados?.[antes]?.falhas || ["recusado"];
       registro.push({ agendamento: ag.id, cap: ag.cap, tipo: ag.tipo, evento: ev2, recusado: ev2 ? null : falhas.join(", "), motivo: ag.motivo });
     }
     function avancar(ateCap) {
@@ -37659,7 +37702,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     if (!idb) throw new Error("IndexedDB indisponível neste ambiente");
     let db = null, versao = 0;
     const stores = /* @__PURE__ */ new Set();
-    const abrir = (garantir2 = null) => new Promise((ok, erro) => {
+    const abrir = (garantir2 = null) => new Promise((ok, erro2) => {
       const rq = garantir2 ? idb.open(nomeBanco, versao + 1) : idb.open(nomeBanco);
       rq.onupgradeneeded = () => {
         const d2 = rq.result;
@@ -37672,7 +37715,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         db.onversionchange = () => db.close();
         ok(db);
       };
-      rq.onerror = () => erro(rq.error);
+      rq.onerror = () => erro2(rq.error);
     });
     const garantir = async (cs) => {
       if (!db) await abrir();
@@ -37689,9 +37732,9 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       });
       return p;
     };
-    const req = (r) => new Promise((ok, erro) => {
+    const req = (r) => new Promise((ok, erro2) => {
       r.onsuccess = () => ok(r.result);
-      r.onerror = () => erro(r.error?.name === "QuotaExceededError" ? new SemEspaco(r.error.message) : r.error);
+      r.onerror = () => erro2(r.error?.name === "QuotaExceededError" ? new SemEspaco(r.error.message) : r.error);
     });
     const tx = (cs, modo) => emFila(async () => {
       await garantir(cs);
@@ -37727,10 +37770,10 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         cs.forEach((c2) => validarNome(c2, "coleção"));
         const t3 = await tx(cs, "readwrite");
         for (const o of ops) o.tipo === "del" ? t3.objectStore(o.colecao).delete(String(o.chave)) : t3.objectStore(o.colecao).put(o.valor, String(o.chave));
-        return new Promise((ok, erro) => {
+        return new Promise((ok, erro2) => {
           t3.oncomplete = () => ok();
-          t3.onerror = () => erro(t3.error?.name === "QuotaExceededError" ? new SemEspaco(t3.error.message) : t3.error);
-          t3.onabort = () => erro(t3.error || new Error("lote abortado"));
+          t3.onerror = () => erro2(t3.error?.name === "QuotaExceededError" ? new SemEspaco(t3.error.message) : t3.error);
+          t3.onabort = () => erro2(t3.error || new Error("lote abortado"));
         });
       },
       async estatisticas() {
@@ -43111,7 +43154,12 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/opcoes-ambiente.js
-  var OPCOES_CONHECIDAS = Object.freeze(["universo", "semDesenvolvimento", "piso", "perfil", "dramaturgia", "pacote", "capitulos", "palavras", "semente", "protegidos", "decisoes", "arco", "funcoes", "narrador", "genero", "leve", "limites", "distanciaNarrativa", "usarModelo", "fidelidadeCanonica", "aprendizado", "figurantesNomeados", "selecaoCandidatos", "orcamentos", "experimento", "anotar", "efemero"]);
+  var EXPERIMENTOS_REMOVIDOS = Object.freeze({
+    preenchimentoAntigo: "o diretor acrescenta uma cena com objetivo quando o capítulo vai ficar curto (v2.6), sem laço de frases soltas",
+    energiaAntiga: "a energia de cada personagem mora no núcleo e muda por acontecimento (v4.10)",
+    coisasAntigas: "o estado das coisas que o núcleo conhece muda por acontecimento no núcleo (v4.9)"
+  });
+  var OPCOES_CONHECIDAS = Object.freeze(["universo", "semDesenvolvimento", "piso", "perfil", "dramaturgia", "preferencias", "pisoSemBloqueio", "pacote", "capitulos", "palavras", "semente", "protegidos", "decisoes", "arco", "funcoes", "narrador", "genero", "leve", "limites", "distanciaNarrativa", "usarModelo", "fidelidadeCanonica", "aprendizado", "figurantesNomeados", "selecaoCandidatos", "orcamentos", "experimento", "anotar", "efemero"]);
   var AMBIENTES2 = Object.freeze({
     site: { backends: ["indexeddb", "memoria"], modelo: true, longo: true },
     worker: { backends: ["opfs", "memoria"], modelo: false, longo: true },
@@ -43133,6 +43181,13 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         continue;
       }
       opcoes[k] = v3;
+    }
+    if (opcoes.experimento && typeof opcoes.experimento === "object") {
+      for (const [k, sub2] of Object.entries(EXPERIMENTOS_REMOVIDOS)) if (k in opcoes.experimento) {
+        ignoradas.push({ opcao: "experimento." + k, motivo: `removido na v5.77 (MN-K04); substituto: ${sub2}` });
+        const { [k]: _x, ...resto } = opcoes.experimento;
+        opcoes.experimento = resto;
+      }
     }
     if (opcoes.pacote && opcoes.universo) {
       ignoradas.push({ opcao: "universo", motivo: "há pacote externo: o pacote manda" });

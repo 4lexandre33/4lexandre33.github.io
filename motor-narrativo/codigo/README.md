@@ -13,6 +13,12 @@ Marca, frase a frase, as 8 funções do narrador e mostra como cada uma **se man
 | **Focalizar** | por quais olhos: verbo de percepção com sujeito, cabeçalho "POV Megumi" / "~ Gojo ~"; o foco é herdado até a próxima marca |
 | **Avaliar** | juízo do narrador ("ridículo", "felizmente", "como sempre"); no indireto livre o juízo é da personagem e é atenuado |
 
+## Começar
+
+- Instalação limpa: `npm ci`; exemplo sem rede: `node exemplos/exemplo-offline.mjs`.
+- Para quem escreve: [docs/MANUAL_AUTOR.md](docs/MANUAL_AUTOR.md). Para quem desenvolve: [docs/MANUAL_DESENVOLVEDOR.md](docs/MANUAL_DESENVOLVEDOR.md).
+- Estado do programa: [docs/desenvolvimento/MATRIZ_FINAL.md](docs/desenvolvimento/MATRIZ_FINAL.md) e [matriz de regressões](docs/desenvolvimento/MATRIZ_REGRESSOES.md).
+
 ## Como usar o userscript
 
 1. Instale o **Tampermonkey** no navegador.
@@ -689,6 +695,13 @@ entidade
 - O leitor reconhece só os nomes do vocabulário do motor. Personificação pode ser escolha do autor, por isso o leitor só avisa e não chama de erro.
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
+
+## v5.77.0 · Programa MN encerrado
+
+- 1.000 capítulos do piloto com pelo menos 5 mil palavras cada (≈6 milhões de palavras), retomáveis depois de quedas, com auditoria causal por arco: `docs/desenvolvimento/execucoes/j06/`.
+- Escalas maiores (10 mil palavras por capítulo, 10 mil capítulos, 50 mil e 100 mil) medidas em parte e projetadas: `docs/desenvolvimento/ESCALA_PARCIAL.md`. Não homologadas.
+- Matriz final: `docs/desenvolvimento/MATRIZ_FINAL.md`. Manuais: `docs/MANUAL_AUTOR.md`, `docs/MANUAL_DESENVOLVEDOR.md`.
+- Modos antigos removidos (`preenchimentoAntigo`, `energiaAntiga`, `coisasAntigas`): pedidos antigos são ignorados com aviso.
 
 ## v5.76.0 · Programa MN: 100 mil passos de estado
 

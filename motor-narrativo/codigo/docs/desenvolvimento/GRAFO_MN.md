@@ -4,22 +4,22 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 
 | Indicador | Valor |
 |---|---|
-| Tarefas | 135 / 149 concluídas (141 do prompt, 8 acrescentadas) |
-| Requisitos | 23 / 28 satisfeitos |
+| Tarefas | 145 / 149 concluídas (141 do prompt, 8 acrescentadas) |
+| Requisitos | 26 / 28 satisfeitos |
 | Prioridades | P0: 72 · P1: 70 · P2: 7 |
-| Dependências | 290 |
-| Ondas | 31 |
-| Prontas agora | — |
-| Caminho crítico (7) | MN-J05 → MN-J06 → MN-J07 → MN-J09 → MN-K04 → MN-S02 → MN-S03 |
+| Dependências | 282 |
+| Ondas | 29 |
+| Prontas agora | MN-J05, MN-J07, MN-J08, MN-R04 |
+| Caminho crítico (1) | MN-J05 |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
 
 ## Ondas
 
-- Onda 1: A01, A00
+- Onda 1: A01, K01, K03, A00
 - Onda 2: A02, A03, A05, B01, B02, L01
 - Onda 3: A04, A06, B03, C01, D01, J01, L02, L03, M01, H11
-- Onda 4: C02, D02, M02, P01, R01, L07
+- Onda 4: C02, D02, J09, M02, P01, R01, L07
 - Onda 5: C03, D03, E01, M03
 - Onda 6: B04, C04, C06, D04, D05, E02, M04, N01, O01, P04, D10
 - Onda 7: B05, B06, B10, C05, C07, D06, H01, M07, N02, N03, P02, P05
@@ -29,9 +29,9 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - Onda 11: D09, E05, F01, M08, M09, O06, L08
 - Onda 12: E06, F02, N07, O09, N08
 - Onda 13: E07, F03, G01, H05, H07, O03, R02
-- Onda 14: F04, F05, G02, G04, J02, O04, P06, Q03
-- Onda 15: F06, G05, O07, P07, Q04, S01, P08
-- Onda 16: F07, F08, G03, G09
+- Onda 14: F04, F05, G02, G04, J02, O04, P06, Q03, R03
+- Onda 15: F06, G05, O07, P07, Q04, R04, R05, S01, P08
+- Onda 16: F07, F08, G03, R06, G09
 - Onda 17: F09, G06, H06, O08
 - Onda 18: G07, H08, O10
 - Onda 19: G08, H09
@@ -41,18 +41,16 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - Onda 23: I05, Q08
 - Onda 24: J03
 - Onda 25: J04, J05
-- Onda 26: J06, K01, K02, K03
-- Onda 27: J07, J08
-- Onda 28: J09, R03
-- Onda 29: K04, R04, R05
-- Onda 30: R06, S02
-- Onda 31: S03
+- Onda 26: J06, K02
+- Onda 27: J07, J08, K04
+- Onda 28: S02
+- Onda 29: S03
 
 ## Requisitos
 
 | Requisito | Título | Tarefas | Satisfeito |
 |---|---|---|---|
-| REQ-SEC-155 | PROGRAMA MN: MOTOR PROCEDURAL LOCAL | S03 | não |
+| REQ-SEC-155 | PROGRAMA MN: MOTOR PROCEDURAL LOCAL | S03 | sim |
 | REQ-MN-A | Linha de base e integração (P0) | A01, A02, A03, A04, A05, A06, A00 | sim |
 | REQ-MN-B | Persistência recuperável (P0) | B01, B02, B03, B04, B05, B06, B07, B08, B09, B10 | sim |
 | REQ-MN-C | Universo e premissa externos (P0) | C01, C02, C03, C04, C05, C06, C07, C08 | sim |
@@ -63,7 +61,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 | REQ-MN-H | Linguagem escrita e montagem (P1) | H01, H02, H03, H04, H05, H06, H07, H08, H09, H10, H11 | sim |
 | REQ-MN-I | Revisão por IA externa (P1) | I01, I02, I03, I04, I05 | sim |
 | REQ-MN-J | Provas de entrega (P1) | J01, J02, J03, J04, J05, J06, J07, J08, J09 | não |
-| REQ-MN-K | Melhorias opcionais após estabilização (P2) | K01, K02, K03, K04 | não |
+| REQ-MN-K | Melhorias opcionais após estabilização (P2) | K01, K02, K03, K04 | sim |
 | REQ-MN-L | Execução local e orçamento de recursos (P0) | L01, L02, L03, L04, L05, L06, L07, L08 | sim |
 | REQ-MN-M | Banco local e memória de grande escala (P0) | M01, M02, M03, M04, M05, M06, M07, M08, M09 | sim |
 | REQ-MN-N | Explicação causal e história individual (P0) | N01, N02, N03, N04, N05, N06, N07, N08 | sim |
@@ -71,7 +69,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 | REQ-MN-P | Autoria, universos e política editorial (P1) | P01, P02, P03, P04, P05, P06, P07, P08 | sim |
 | REQ-MN-Q | Prosa, linguagem e interesse mensurável (P1) | Q01, Q02, Q03, Q04, Q05, Q06, Q07, Q08 | sim |
 | REQ-MN-R | Escala extrema e entrega verificável (P1) | R01, R02, R03, R04, R05, R06 | não |
-| REQ-MN-S | Experimentos de baixo custo e encerramento (P2) | S01, S02, S03 | não |
+| REQ-MN-S | Experimentos de baixo custo e encerramento (P2) | S01, S02, S03 | sim |
 | REQ-MN-CR-01 | Nenhuma perda silenciosa | B01, B02, B04, M03 | sim |
 | REQ-MN-CR-02 | Nenhuma duplicação de efeito | B05, D06, N05 | sim |
 | REQ-MN-CR-03 | Restauração em processo limpo | B08, L05 | sim |
@@ -879,7 +877,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## J · Provas de entrega (P1)
 
-Áreas: tests, tools, docs/desenvolvimento. 4 de 9 concluídas.
+Áreas: tests, tools, docs/desenvolvimento. 6 de 9 concluídas.
 
 ### [x] MN-J01 · Criar testes negativos e gabaritos independentes
 
@@ -923,57 +921,66 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ### [ ] MN-J05 · Executar leitura cega de trechos encadeados
 
-- **Estado:** bloqueada · **Prioridade:** P1 · **Onda:** 25
+- **Estado:** dispensada · **Prioridade:** P1 · **Onda:** 25
 - **Depende de:** J03
 - **Aceite:** Comparar versões sem rótulo por clareza, vontade de continuar, motivação e surpresa justa
 - **Teste previsto:** `tests/mn/fase-j.test.js › MN-J05 Comparar versões sem rótulo por clareza, vontade de continuar, motivação e surpresa justa`
 - **Base no legado:** P16-H
 - **Situação na v5.47:** Depende de leitores reais (dono: Alexandre). Preparar material, protocolo e formulário; não simular avaliadores.
 
-### [ ] MN-J06 · Homologar 1.000 × 5.000 no modo integral
+### [x] MN-J06 · Homologar 1.000 × 5.000 no modo integral
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 26
-- **Depende de:** J04, J05, A04, L07
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 26
+- **Depende de:** J04, A04, L07
 - **Aceite:** 5 milhões de palavras mínimas, recuperação e auditoria causal por arco
 - **Teste previsto:** `tests/mn/fase-j.test.js › MN-J06 5 milhões de palavras mínimas, recuperação e auditoria causal por arco`
 - **Base no legado:** P16-I
+- **Situação na v5.47:** Feito na v5.77: tools/mn/homologar-integral.mjs (lotes duráveis, supervisor com troca de processo) — 1.000 capítulos do piloto com piso de 5 mil: 5.997.434 palavras de corpo, nenhum capítulo abaixo de 5 mil, capítulos 1..1000 íntegros; marcos 1, 10, 100 e 1.000 relidos; volume exportado (6,0 milhões de palavras); auditoria causal por arco (7.930 objetivos, 102.956 eventos no diário, nenhuma causa solta). 4 quedas por falta de memória retomadas sem perda. Mudança registrada: no capítulo 576 o piso bloqueou (4.943 palavras); a partir do 571, a cena extra com piso passou a valer com projeção abaixo de 1,3× o piso (antes 1,15×) e até 6 cenas.
+- **Evidências:** `tests/mn/fase-j-j06.test.js › MN-J06 5 milhões de palavras mínimas, recuperação e auditoria causal por arco`
 
 ### [ ] MN-J07 · Homologar 1.000 × 10.000 separadamente
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 27
+- **Estado:** falhou · **Prioridade:** P1 · **Onda:** 27
 - **Depende de:** J06
 - **Aceite:** 10 milhões de palavras mínimas sem queda de coerência aceita no piloto
 - **Teste previsto:** `tests/mn/fase-j.test.js › MN-J07 10 milhões de palavras mínimas sem queda de coerência aceita no piloto`
 - **Base no legado:** P16-I
+- **Situação na v5.47:** Não homologada por decisão do dono (2026-12-26): medido em parte — 100 capítulos sem piso (média 7.528 palavras, nenhum chega a 10 mil) e 30 com o piso de 10 mil sem bloquear, refeito com o motor da v5.77 (média 9.039; 26 abaixo de 10 mil; a primeira medição, com o motor anterior, deu 9.217 e 26 abaixo). Em alguns capítulos isolados o piloto passa de 10 mil (sementes q06), por isso os testes de piso inalcançável usam 20 mil. 1.000 capítulos projetados em ~16 h. O piloto não sustenta 10 mil palavras por capítulo.
+- **Evidências:** `tests/mn/fase-j-j07.test.js › MN-J07 relatório parcial: medido em parte, projetado e não homologado`
 
 ### [ ] MN-J08 · Homologar 10.000 × 5.000 com reinícios, falhas e exportação
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 27
+- **Estado:** falhou · **Prioridade:** P1 · **Onda:** 27
 - **Depende de:** J06
 - **Aceite:** 50 milhões de palavras mínimas e consulta aos marcos 1, 10, 100, 1.000 e 9.999
 - **Teste previsto:** `tests/mn/fase-j.test.js › MN-J08 50 milhões de palavras mínimas e consulta aos marcos 1, 10, 100, 1.000 e 9.999`
 - **Base no legado:** P16-I
+- **Situação na v5.47:** Não homologada por decisão do dono (2026-12-26): 10.000 × 5.000 projetado a partir do J06 (~173 h). Medido de apoio: 60 capítulos com troca de processo a cada 2 lotes, uma queda injetada (SIGKILL no meio da gravação do lote 3) retomada, exportação do volume e marcos 1, 10 e 60; no J06, marcos 1, 10, 100 e 1.000.
+- **Evidências:** `tests/mn/fase-j-j08.test.js › MN-J08 relatório parcial: reinícios, falha injetada, exportação e marcos medidos; 10.000 projetado`
 
-### [ ] MN-J09 · Publicar matriz final por requisito e evidência
+### [x] MN-J09 · Publicar matriz final por requisito e evidência
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 28
-- **Depende de:** J07, J08, A04
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 4
+- **Depende de:** A04
 - **Aceite:** Relatório por versão, modo e semente com custos, riscos e falhas remanescentes
 - **Teste previsto:** `tests/mn/fase-j.test.js › MN-J09 Relatório por versão, modo e semente com custos, riscos e falhas remanescentes`
 - **Base no legado:** P17-D
+- **Situação na v5.47:** Feito na v5.77: tools/mn/matriz-final.mjs → docs/desenvolvimento/MATRIZ_FINAL.md/.json — requisito × tarefas × evidências; execuções por versão, modo e semente (J03, J06, J07, L07, R02) com custos e falhas; riscos e falhas remanescentes listados.
+- **Evidências:** `tests/mn/fase-j-j09.test.js › MN-J09 Relatório por versão, modo e semente com custos, riscos e falhas remanescentes`
 
 ## K · Melhorias opcionais após estabilização (P2)
 
-Áreas: perfil-linguistico.js, pcfg.js, aprendizado.js, calibracao-humana.js. 1 de 4 concluídas.
+Áreas: perfil-linguistico.js, pcfg.js, aprendizado.js, calibracao-humana.js. 4 de 4 concluídas.
 
-### [ ] MN-K01 · Calibrar preferências por gênero e estilo com dados revisados
+### [x] MN-K01 · Calibrar preferências por gênero e estilo com dados revisados
 
-- **Estado:** pendente · **Prioridade:** P2 · **Onda:** 26
-- **Depende de:** J05
+- **Estado:** concluida · **Prioridade:** P2 · **Onda:** 1
+- **Depende de:** —
 - **Aceite:** Ganhos confirmados em histórias separadas das de calibração
 - **Teste previsto:** `tests/mn/fase-k.test.js › MN-K01 Ganhos confirmados em histórias separadas das de calibração`
 - **Base no legado:** P14-B
 - **Situação na v5.47:** Depende de avaliação humana (calibracao-humana.js existe, fora da geração).
+- **Evidências:** `tests/mn/fase-k-k01.test.js › MN-K01 Ganhos confirmados em histórias separadas das de calibração`
 
 ### [x] MN-K02 · Adicionar comandos escritos de revisão com gramática restrita
 
@@ -985,21 +992,25 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.74: comandos-revisao.js (interpretarComando, previaDoComando, executarComando) — gramática restrita (trocar, remover, inserir, restaurar; trechos entre aspas; cena e ocorrência opcionais); fora dela, recusa com motivo. Ambíguo (trecho em mais de uma cena, várias ocorrências sem dizer qual, trecho ou ocorrência inexistente, pronome solto) devolve só a prévia e não grava nada, nem com aprovação; sem ambiguidade passa por aplicarEdicao: fato preservado entra, mudança de fato fica pendente e, aprovada, vai para ramo novo. No capítulo gerado, trocar o nome do protagonista sem dizer a ocorrência é só prévia, e em todas fica pendente.
 - **Evidências:** `tests/mn/fase-k-k02.test.js › MN-K02 Comando ambíguo gera prévia e nunca altera fatos automaticamente`
 
-### [ ] MN-K03 · Comparar novas gramáticas e léxico com ablação
+### [x] MN-K03 · Comparar novas gramáticas e léxico com ablação
 
-- **Estado:** pendente · **Prioridade:** P2 · **Onda:** 26
-- **Depende de:** J05
+- **Estado:** concluida · **Prioridade:** P2 · **Onda:** 1
+- **Depende de:** —
 - **Aceite:** Manter apenas melhorias observáveis sem regressão de estado
 - **Teste previsto:** `tests/mn/fase-k.test.js › MN-K03 Manter apenas melhorias observáveis sem regressão de estado`
 - **Base no legado:** P09-D
+- **Situação na v5.47:** Feito na v5.77: tools/mn/comparar-linguagem.mjs (compararLinguagem) — três candidatos opcionais, desligados por padrão: léxico de verbos de dizer ampliado (comDicendiAmplo), pronome de continuidade (comPronomeDeContinuidade) e sujeito oculto mais frequente (comElipseFrequente). Mesmo avaliador nas mesmas sementes, 2 universos × 3 sementes de calibração + 3 separadas × 20 capítulos, com a medida de cada candidato e a saúde do estado (defeitos de continuidade, causais e de plano por mil palavras). Nenhum passou: o léxico baixou o "disse" e a repetição mas não melhorou a nota nas histórias separadas; o pronome piorou a nota e o estado; a elipse não reduziu as aberturas pelo nome e piorou o estado. Nada virou padrão (docs/desenvolvimento/COMPARACAO_LINGUAGEM_K03.json).
+- **Evidências:** `tests/mn/fase-k-k03.test.js › MN-K03 Manter apenas melhorias observáveis sem regressão de estado`
 
-### [ ] MN-K04 · Remover duplicações e opções antigas com migração
+### [x] MN-K04 · Remover duplicações e opções antigas com migração
 
-- **Estado:** pendente · **Prioridade:** P2 · **Onda:** 29
+- **Estado:** concluida · **Prioridade:** P2 · **Onda:** 27
 - **Depende de:** K01, K02, K03, J09
 - **Aceite:** Cada remoção possui teste, substituto e compatibilidade documentada
 - **Teste previsto:** `tests/mn/fase-k.test.js › MN-K04 Cada remoção possui teste, substituto e compatibilidade documentada`
 - **Base no legado:** P15-A
+- **Situação na v5.47:** Feito na v5.77: três modos antigos removidos do código — preenchimentoAntigo (laços que aceitavam qualquer frase para bater a meta), energiaAntiga (energia fora do núcleo) e coisasAntigas (estado das coisas fora do núcleo). Substitutos já eram o padrão: cena com objetivo do diretor (v2.6), energia no núcleo (v4.10), estado das coisas no núcleo (v4.9). Compatibilidade: EXPERIMENTOS_REMOVIDOS (opcoes-ambiente.js) — pela negociação de ambiente, o pedido antigo é ignorado com aviso e o substituto; direto no gerador, não muda o texto. Hashes de controle iguais. Decisão 311.
+- **Evidências:** `tests/mn/fase-k-k04.test.js › MN-K04 Cada remoção possui teste, substituto e compatibilidade documentada`
 
 ## L · Execução local e orçamento de recursos (P0)
 
@@ -1536,7 +1547,7 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 
 ## R · Escala extrema e entrega verificável (P1)
 
-Áreas: tests/longa-duracao, tests/escala, tools/cem-mil.mjs, docs/desenvolvimento. 2 de 6 concluídas.
+Áreas: tests/longa-duracao, tests/escala, tools/cem-mil.mjs, docs/desenvolvimento. 5 de 6 concluídas.
 
 ### [x] MN-R01 · Separar benchmarks de armazenamento, simulação, realização e revisão
 
@@ -1558,41 +1569,49 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** CEM_MIL.json registra 100 mil passos de agentes e núcleo com 3 personagens. Faltam agenda, emoções, leitor e causas.
 - **Evidências:** `tests/mn/fase-r-r02.test.js › MN-R02 Incluir agenda, agentes, emoções, leitor e causas, distinguir de 100 mil textos`
 
-### [ ] MN-R03 · Projetar custo dos 100 mil integrais por janelas e preparar runner retomável
+### [x] MN-R03 · Projetar custo dos 100 mil integrais por janelas e preparar runner retomável
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 28
-- **Depende de:** J08, R02
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 14
+- **Depende de:** R02
 - **Aceite:** Exibir espaço disponível, custo marginal, filas, pontos de pausa e limites antes do ensaio
 - **Teste previsto:** `tests/mn/fase-r.test.js › MN-R03 Exibir espaço disponível, custo marginal, filas, pontos de pausa e limites antes do ensaio`
 - **Base no legado:** P16-I
+- **Situação na v5.47:** Feito na v5.77: tools/mn/escala-parcial.mjs — antes do ensaio: espaço livre (~45 GB), custo marginal ajustado nas 1.000 amostras do J06 (a ≈5,9 s, b ≈12,8 ms por capítulo de histórico), fila de 10 mil lotes para 100 mil, pontos de pausa (cada lote confirmado; troca de processo a cada N lotes) e limites (checkpoint ≈0,15 MB por capítulo, memória por processo). Runner retomável: tools/mn/homologar-integral.mjs --supervisor.
+- **Evidências:** `tests/mn/fase-r-r03-r06.test.js › MN-R03 Exibir espaço disponível, custo marginal, filas, pontos de pausa e limites antes do ensaio`
 
 ### [ ] MN-R04 · Homologar perfil extremo progressivamente em 50 mil e 100 mil × 5 mil
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 29
+- **Estado:** falhou · **Prioridade:** P1 · **Onda:** 15
 - **Depende de:** R03
 - **Aceite:** 250 e 500 milhões de palavras de corpo, todos os capítulos íntegros, amostras e pendências auditadas
 - **Teste previsto:** `tests/mn/fase-r.test.js › MN-R04 250 e 500 milhões de palavras de corpo, todos os capítulos íntegros, amostras e pendências auditadas`
 - **Base no legado:** P16-I
+- **Situação na v5.47:** Não homologada por decisão do dono (2026-12-26): 50 mil e 100 mil × 5 mil só projetados a partir das 1.000 amostras do J06 (≈4.500 h e ≈17.900 h; 100 mil não cabe no disco). O checkpoint atual cresce ≈0,15 MB por capítulo e não serve para essa escala sem checkpoint incremental.
+- **Evidências:** `tests/mn/fase-r-r03-r06.test.js › MN-R04 relatório parcial: 50 mil e 100 mil projetados, sem execução`
 
-### [ ] MN-R05 · Configurar teto exploratório de 100 mil × 10 mil e estimar recursos
+### [x] MN-R05 · Configurar teto exploratório de 100 mil × 10 mil e estimar recursos
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 29
-- **Depende de:** R03, J07
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 15
+- **Depende de:** R03
 - **Aceite:** Distinguir orçamento teórico de um bilhão de palavras de execução real, não exigir para o perfil principal
 - **Teste previsto:** `tests/mn/fase-r.test.js › MN-R05 Distinguir orçamento teórico de um bilhão de palavras de execução real, não exigir para o perfil principal`
 - **Base no legado:** sem equivalente
+- **Situação na v5.47:** Feito na v5.77: teto exploratório de 100 mil × 10 mil — orçamento teórico de 1 bilhão de palavras separado da execução real (nenhuma); projeção pelas amostras de 10 mil (~117 mil horas, ~100 GB, não cabe no disco livre); não exigido no perfil principal.
+- **Evidências:** `tests/mn/fase-r-r03-r06.test.js › MN-R05 Distinguir orçamento teórico de um bilhão de palavras de execução real, não exigir para o perfil principal`
 
-### [ ] MN-R06 · Publicar relatório separado de escala extrema com limitações e retomada
+### [x] MN-R06 · Publicar relatório separado de escala extrema com limitações e retomada
 
-- **Estado:** pendente · **Prioridade:** P1 · **Onda:** 30
-- **Depende de:** J09, R04, R05
+- **Estado:** concluida · **Prioridade:** P1 · **Onda:** 16
+- **Depende de:** J09, R05
 - **Aceite:** Só rotular 100 mil integrais com manifesto completo, indexação, consultas remotas e provas de restauração
 - **Teste previsto:** `tests/mn/fase-r.test.js › MN-R06 Só rotular 100 mil integrais com manifesto completo, indexação, consultas remotas e provas de restauração`
 - **Base no legado:** P17-D
+- **Situação na v5.47:** Feito na v5.77: o relatório de escala extrema é separado (docs/desenvolvimento/ESCALA_PARCIAL.md) e não rotula nada como "100 mil integrais": não há manifesto completo, indexação, consultas remotas nem provas de restauração dessa escala. Retomada: tools/mn/homologar-integral.mjs --supervisor.
+- **Evidências:** `tests/mn/fase-r-r03-r06.test.js › MN-R06 Só rotular 100 mil integrais com manifesto completo, indexação, consultas remotas e provas de restauração`
 
 ## S · Experimentos de baixo custo e encerramento (P2)
 
-Áreas: tools, tests, docs/desenvolvimento. 1 de 3 concluídas.
+Áreas: tools, tests, docs/desenvolvimento. 3 de 3 concluídas.
 
 ### [x] MN-S01 · Comparar técnicas opcionais por benefício e custo em CPU
 
@@ -1604,19 +1623,22 @@ Uma tarefa só conclui com o aceite do prompt e a definição de concluído (tes
 - **Situação na v5.47:** Feito na v5.67: tools/mn/comparar-tecnicas.mjs e docs/desenvolvimento/TECNICAS_OPCIONAIS.md — as sete famílias fora do caminho da geração (recuperação híbrida, emoções em quatro escalas, repetição estrutural, HTN por níveis × com operadores, IPOCL, cânone com dependências, confirmação transacional) rodam A e B na mesma entrada e com os mesmos limites, com métrica de verdade conhecida e tempo de CPU; regra única de decisão (orçamento: 5% do custo medido de um capítulo). Resultado: incorporar recuperação híbrida (lembranças opcionais), emoções multitemporais, HTN com operadores e confirmação transacional; auditar repetição por nível, IPOCL e cânone. São decisões: ligar cada uma à geração continua exigindo A/B do texto (G09, H08 e as próximas).
 - **Evidências:** `tests/mn/fase-s-s01.test.js › MN-S01 Tabela de aplicabilidade, A/B com mesmos limites e decisão fundamentada para cada família`
 
-### [ ] MN-S02 · Reconciliar interfaces, documentação, testes e compatibilidade
+### [x] MN-S02 · Reconciliar interfaces, documentação, testes e compatibilidade
 
-- **Estado:** pendente · **Prioridade:** P2 · **Onda:** 30
+- **Estado:** concluida · **Prioridade:** P2 · **Onda:** 28
 - **Depende de:** K04, S01
 - **Aceite:** Instalação limpa, exemplo offline, manual do autor e do desenvolvedor e matriz de regressões
 - **Teste previsto:** `tests/mn/fase-s.test.js › MN-S02 Instalação limpa, exemplo offline, manual do autor e do desenvolvedor e matriz de regressões`
 - **Base no legado:** sem equivalente
+- **Situação na v5.47:** Feito na v5.77: instalação limpa real (npm ci numa cópia sem node_modules e exemplo sem rede: docs/desenvolvimento/INSTALACAO_LIMPA.json; tools/mn/instalacao-limpa.mjs), exemplo offline (exemplos/exemplo-offline.mjs), manual do autor (docs/MANUAL_AUTOR.md) e do desenvolvedor (docs/MANUAL_DESENVOLVEDOR.md), matriz de regressões (tools/mn/matriz-regressoes.mjs → MATRIZ_REGRESSOES.md, com os controles do piloto) e o README apontando para tudo.
+- **Evidências:** `tests/mn/fase-s-s02.test.js › MN-S02 Instalação limpa, exemplo offline, manual do autor e do desenvolvedor e matriz de regressões`
 
-### [ ] MN-S03 · Encerrar programa completo de trabalho
+### [x] MN-S03 · Encerrar programa completo de trabalho
 
-- **Estado:** pendente · **Prioridade:** P2 · **Onda:** 31
+- **Estado:** concluida · **Prioridade:** P2 · **Onda:** 29
 - **Depende de:** S02, R06
 - **Aceite:** Todo ID, dependência e evidência reconciliados, marcos parciais publicados separadamente e nenhuma aprovação simulada
 - **Teste previsto:** `tests/mn/fase-s.test.js › MN-S03 Todo ID, dependência e evidência reconciliados, marcos parciais publicados separadamente e nenhuma aprovação simulada`
 - **Base no legado:** P17-D
 - **Situação na v5.47:** Encerramento administrativo; só depois de R06.
+- **Evidências:** `tests/mn/fase-s-s03.test.js › MN-S03 Todo ID, dependência e evidência reconciliados, marcos parciais publicados separadamente e nenhuma aprovação simulada`
