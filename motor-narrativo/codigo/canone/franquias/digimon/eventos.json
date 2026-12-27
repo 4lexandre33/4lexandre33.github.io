@@ -442,6 +442,1182 @@
    "arco": "arco-epilogo"
   },
   {
+   "id": "ev-shellmon",
+   "titulo": "Agumon digievolui em Greymon para salvar Tai de Shellmon; Gabumon vira Garurumon e salva Matt de Seadramon",
+   "ordem": 10.2,
+   "era": "era-adventure",
+   "participantes": [
+    "agumon",
+    "tai-kamiya",
+    "gabumon",
+    "matt-ishida",
+    "shellmon",
+    "seadramon"
+   ],
+   "causas": [
+    "ev-oito-escolhidos"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "nova-transformacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "arco": "arco-ilha-file",
+   "lugar": "ilha-file"
+  },
+  {
+   "id": "ev-leomon-ilha",
+   "titulo": "Devimon parte a Ilha File e separa as crianças; Leomon se sacrifica para libertar os amigos",
+   "ordem": 10.5,
+   "era": "era-adventure",
+   "participantes": [
+    "devimon",
+    "leomon",
+    "tai-kamiya"
+   ],
+   "causas": [
+    "ev-shellmon"
+   ],
+   "gatilhos": [
+    "grupo-dividido",
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "arco": "arco-ilha-file",
+   "lugar": "ilha-file"
+  },
+  {
+   "id": "ev-gennai",
+   "titulo": "depois da queda de Devimon, Gennai entra em contato com os escolhidos",
+   "ordem": 11.2,
+   "era": "era-adventure",
+   "participantes": [
+    "gennai",
+    "tai-kamiya"
+   ],
+   "causas": [
+    "ev-devimon"
+   ],
+   "gatilhos": [
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "arco": "arco-ilha-file",
+   "lugar": "ilha-file"
+  },
+  {
+   "id": "ev-patamon-angemon",
+   "titulo": "Patamon digievolui em Angemon, que se sacrifica para derrotar Devimon",
+   "ordem": 10.8,
+   "era": "era-adventure",
+   "participantes": [
+    "patamon",
+    "tk-takaishi",
+    "devimon"
+   ],
+   "causas": [
+    "ev-leomon-ilha"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "arco": "arco-ilha-file",
+   "lugar": "ilha-file"
+  },
+  {
+   "id": "ev-brasao-coragem",
+   "titulo": "a Rede das Trevas de Etemon destrói uma vila de Koromon e Tai acha o Brasão da Coragem",
+   "ordem": 19.5,
+   "era": "era-adventure",
+   "participantes": [
+    "etemon",
+    "tai-kamiya"
+   ],
+   "causas": [
+    "ev-gennai"
+   ],
+   "gatilhos": [
+    "artefato-encontrado",
+    "vila-atacada-pelo-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "arco": "arco-etemon"
+  },
+  {
+   "id": "ev-skullgreymon",
+   "titulo": "Greymon digievolui no escuro em SkullGreymon quando Tai força a evolução",
+   "ordem": 19.7,
+   "era": "era-adventure",
+   "participantes": [
+    "agumon",
+    "tai-kamiya"
+   ],
+   "causas": [
+    "ev-brasao-coragem"
+   ],
+   "gatilhos": [
+    "nova-transformacao",
+    "limite-atingido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "arco": "arco-etemon"
+  },
+  {
+   "id": "ev-metalgreymon",
+   "titulo": "Tai e Izzy tiram Sora da pirâmide de Datamon; Greymon vira MetalGreymon e vence Etemon, e Tai e Koromon vão parar em Tóquio",
+   "ordem": 20.5,
+   "era": "era-adventure",
+   "participantes": [
+    "tai-kamiya",
+    "izzy-izumi",
+    "sora-takenouchi",
+    "agumon",
+    "datamon"
+   ],
+   "causas": [
+    "ev-etemon"
+   ],
+   "gatilhos": [
+    "membro-capturado",
+    "nova-transformacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "arco": "arco-etemon"
+  },
+  {
+   "id": "ev-kari-oitava",
+   "titulo": "Gatomon descobre que é parceira de Kari, a oitava escolhida",
+   "ordem": 29.5,
+   "era": "era-adventure",
+   "participantes": [
+    "gatomon",
+    "kari-yagami"
+   ],
+   "causas": [
+    "ev-metaletemon-cai"
+   ],
+   "gatilhos": [
+    "verdadeira-origem",
+    "primeiro-parceiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "arco": "arco-myotismon",
+   "lugar": "odaiba"
+  },
+  {
+   "id": "ev-wizardmon",
+   "titulo": "Wizardmon se sacrifica para proteger Kari e Gatomon",
+   "ordem": 29.8,
+   "era": "era-adventure",
+   "participantes": [
+    "wizardmon",
+    "kari-yagami",
+    "gatomon",
+    "myotismon"
+   ],
+   "causas": [
+    "ev-kari-oitava"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "wizardmon",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "arco": "arco-myotismon",
+   "lugar": "odaiba"
+  },
+  {
+   "id": "ev-warp",
+   "titulo": "WarGreymon e MetalGarurumon surgem pela Digievolução Warp",
+   "ordem": 30.5,
+   "era": "era-adventure",
+   "participantes": [
+    "agumon",
+    "gabumon",
+    "tai-kamiya",
+    "matt-ishida"
+   ],
+   "causas": [
+    "ev-myotismon"
+   ],
+   "gatilhos": [
+    "nova-transformacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "arco": "arco-myotismon",
+   "lugar": "odaiba"
+  },
+  {
+   "id": "ev-voltar-mundo-digital",
+   "titulo": "depois de VenomMyotismon, os escolhidos decidem voltar ao Mundo Digital",
+   "ordem": 31.5,
+   "era": "era-adventure",
+   "participantes": [
+    "tai-kamiya",
+    "kari-yagami",
+    "matt-ishida"
+   ],
+   "causas": [
+    "ev-venommyotismon"
+   ],
+   "gatilhos": [
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "arco": "arco-myotismon",
+   "lugar": "odaiba"
+  },
+  {
+   "id": "ev-montanha-espiral",
+   "titulo": "os Mestres das Trevas tomam o Mundo Digital e formam a Montanha Espiral; Chuumon e Pixiemon se sacrificam",
+   "ordem": 39.2,
+   "era": "era-adventure",
+   "participantes": [
+    "piedmon",
+    "puppetmon",
+    "metalseadramon",
+    "machinedramon",
+    "chuumon",
+    "pixiemon"
+   ],
+   "causas": [
+    "ev-voltar-mundo-digital"
+   ],
+   "gatilhos": [
+    "golpe-de-estado",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "chuumon",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "pixiemon",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "arco": "arco-mestres"
+  },
+  {
+   "id": "ev-metalseadramon",
+   "titulo": "WarGreymon vence MetalSeadramon e Whamon se sacrifica; T.K. engana Puppetmon",
+   "ordem": 39.4,
+   "era": "era-adventure",
+   "participantes": [
+    "agumon",
+    "metalseadramon",
+    "whamon",
+    "tk-takaishi",
+    "puppetmon"
+   ],
+   "causas": [
+    "ev-montanha-espiral"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "desafio-de-rival"
+   ],
+   "muda": [
+    {
+     "personagem": "whamon",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "arco": "arco-mestres"
+  },
+  {
+   "id": "ev-puppetmon",
+   "titulo": "Matt e MetalGarurumon destroem Puppetmon; SaberLeomon morre protegendo Mimi",
+   "ordem": 39.6,
+   "era": "era-adventure",
+   "participantes": [
+    "matt-ishida",
+    "gabumon",
+    "puppetmon",
+    "mimi-tachikawa"
+   ],
+   "causas": [
+    "ev-metalseadramon"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "arco": "arco-mestres"
+  },
+  {
+   "id": "ev-machinedramon",
+   "titulo": "depois do sacrifício dos Numemon, WarGreymon destrói Machinedramon",
+   "ordem": 39.8,
+   "era": "era-adventure",
+   "participantes": [
+    "agumon",
+    "machinedramon",
+    "numemon"
+   ],
+   "causas": [
+    "ev-puppetmon"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "arco": "arco-mestres"
+  },
+  {
+   "id": "ev-piedmon",
+   "titulo": "Mimi chega com reforços e Piedmon é derrotado; os Mestres das Trevas acabam",
+   "ordem": 40.5,
+   "era": "era-adventure",
+   "participantes": [
+    "mimi-tachikawa",
+    "piedmon"
+   ],
+   "causas": [
+    "ev-mestres"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [
+    {
+     "personagem": "piedmon",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "arco": "arco-mestres"
+  },
+  {
+   "id": "ev-apaga-brasoes",
+   "titulo": "Apocalymon destrói os Brasões e apaga os escolhidos, que recuperam a vontade de lutar",
+   "ordem": 40.8,
+   "era": "era-adventure",
+   "participantes": [
+    "apocalymon",
+    "tai-kamiya"
+   ],
+   "causas": [
+    "ev-piedmon"
+   ],
+   "gatilhos": [
+    "perda-de-poder",
+    "limite-atingido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "arco": "arco-mestres"
+  },
+  {
+   "id": "ev-ken-imperador",
+   "titulo": "Ken tira a máscara e se revela o Imperador Digimon a Davis",
+   "ordem": 48.5,
+   "era": "era-02",
+   "participantes": [
+    "ken-ichijoji",
+    "davis-motomiya"
+   ],
+   "causas": [
+    "ev-apocalymon"
+   ],
+   "gatilhos": [
+    "identidade-dupla"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-02-ep"
+   ],
+   "arco": "arco-imperador"
+  },
+  {
+   "id": "ev-wormmon",
+   "titulo": "Wormmon dá a energia da vida para Magnamon vencer Kimeramon",
+   "ordem": 49.5,
+   "era": "era-02",
+   "participantes": [
+    "wormmon",
+    "veemon",
+    "ken-ichijoji"
+   ],
+   "causas": [
+    "ev-kimeramon"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-02-ep"
+   ],
+   "arco": "arco-imperador"
+  },
+  {
+   "id": "ev-blackwargreymon",
+   "titulo": "Arukenimon cria BlackWarGreymon com cem Torres de Controle, e ele se volta contra ela",
+   "ordem": 50.7,
+   "era": "era-02",
+   "participantes": [
+    "arukenimon",
+    "blackwargreymon"
+   ],
+   "causas": [
+    "ev-oceano-escuro"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-02-ep"
+   ],
+   "arco": "arco-oikawa"
+  },
+  {
+   "id": "ev-azulongmon",
+   "titulo": "Azulongmon derrota BlackWarGreymon, que parte para achar um propósito",
+   "ordem": 50.8,
+   "era": "era-02",
+   "participantes": [
+    "azulongmon",
+    "blackwargreymon"
+   ],
+   "causas": [
+    "ev-blackwargreymon"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-02-ep"
+   ],
+   "arco": "arco-oikawa"
+  },
+  {
+   "id": "ev-oikawa-aparece",
+   "titulo": "Oikawa, que conhece o passado de Ken, aparece atrás dos dados da Semente das Trevas para as crianças sequestradas",
+   "ordem": 50.9,
+   "era": "era-02",
+   "participantes": [
+    "oikawa",
+    "ken-ichijoji"
+   ],
+   "causas": [
+    "ev-blackwargreymon"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "sequestro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-02-ep"
+   ],
+   "arco": "arco-oikawa"
+  },
+  {
+   "id": "ev-daemon",
+   "titulo": "o Corpo de Daemon invade o Japão",
+   "ordem": 51.3,
+   "era": "era-02",
+   "participantes": [
+    "daemon",
+    "davis-motomiya"
+   ],
+   "causas": [
+    "ev-oikawa-aparece"
+   ],
+   "gatilhos": [
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-02-ep"
+   ],
+   "arco": "arco-oikawa"
+  },
+  {
+   "id": "ev-bwg-sacrificio",
+   "titulo": "BlackWarGreymon leva um golpe fatal protegendo o avô de Cody e sela o portal",
+   "ordem": 51.6,
+   "era": "era-02",
+   "participantes": [
+    "blackwargreymon",
+    "cody-hida"
+   ],
+   "causas": [
+    "ev-daemon"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "blackwargreymon",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dg-02-ep"
+   ],
+   "arco": "arco-oikawa"
+  },
+  {
+   "id": "ev-kizuna-contagem",
+   "titulo": "Tai e Matt veem contagens regressivas nos Digivices; Menoa, que prende a consciência dos escolhidos, solta Eosmon",
+   "ordem": 58,
+   "era": "era-epilogo-02",
+   "participantes": [
+    "tai-kamiya",
+    "matt-ishida",
+    "menoa",
+    "eosmon",
+    "izzy-izumi"
+   ],
+   "causas": [
+    "ev-malomyotismon"
+   ],
+   "gatilhos": [
+    "tempo-se-esgotando",
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-kizuna"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-kizuna-vitoria",
+   "titulo": "Agumon e Gabumon chegam às formas finais do vínculo e vencem Eosmon; Menoa é presa",
+   "ordem": 58.5,
+   "era": "era-epilogo-02",
+   "participantes": [
+    "agumon",
+    "gabumon",
+    "eosmon",
+    "menoa"
+   ],
+   "causas": [
+    "ev-kizuna-contagem"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [
+    {
+     "personagem": "eosmon",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dg-kizuna"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-kizuna-adeus",
+   "titulo": "Agumon e Gabumon desaparecem e os Digivices viram pedra; Tai e Matt seguem a vida",
+   "ordem": 58.8,
+   "era": "era-epilogo-02",
+   "participantes": [
+    "agumon",
+    "gabumon",
+    "tai-kamiya",
+    "matt-ishida"
+   ],
+   "causas": [
+    "ev-kizuna-vitoria"
+   ],
+   "gatilhos": [
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-kizuna"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-beginning-ovo",
+   "titulo": "um Digi-Ovo gigante aparece sobre Tóquio e Davis e Ken caem em 1996, onde veem o jovem Lui achar um ovo",
+   "ordem": 59,
+   "era": "era-epilogo-02",
+   "participantes": [
+    "davis-motomiya",
+    "ken-ichijoji",
+    "lui-ohwada"
+   ],
+   "causas": [
+    "ev-kizuna-adeus"
+   ],
+   "gatilhos": [
+    "regressao-no-tempo",
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-beginning"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-ukkomon",
+   "titulo": "Ukkomon volta gigante para dar um Digimon a cada humano; Imperialdramon o vence e só resta um ovo nas mãos de Lui",
+   "ordem": 59.5,
+   "era": "era-epilogo-02",
+   "participantes": [
+    "ukkomon",
+    "lui-ohwada",
+    "davis-motomiya"
+   ],
+   "causas": [
+    "ev-beginning-ovo"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-beginning"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-rika-henry",
+   "titulo": "Rika e Renamon aparecem e Takato conhece Henry e Terriermon",
+   "ordem": 100.2,
+   "era": "era-tamers",
+   "participantes": [
+    "rika-nonaka",
+    "renamon",
+    "takato-matsuki",
+    "henry-wong",
+    "terriermon"
+   ],
+   "causas": [
+    "ev-guilmon-nasce"
+   ],
+   "gatilhos": [
+    "encontro",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-tamers-ep"
+   ],
+   "arco": "arco-tamers",
+   "lugar": "shinjuku",
+   "cont": "tamers"
+  },
+  {
+   "id": "ev-hypnos",
+   "titulo": "a Hypnos faz Guilmon sumir num experimento e os três o resgatam",
+   "ordem": 100.4,
+   "era": "era-tamers",
+   "participantes": [
+    "mitsuo-yamaki",
+    "guilmon",
+    "takato-matsuki"
+   ],
+   "causas": [
+    "ev-rika-henry"
+   ],
+   "gatilhos": [
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-tamers-ep"
+   ],
+   "arco": "arco-tamers",
+   "lugar": "shinjuku",
+   "cont": "tamers"
+  },
+  {
+   "id": "ev-leomon-tamers",
+   "titulo": "Beelzemon destrói Leomon; Takato força Guilmon ao nível Mega e cria Megidramon",
+   "ordem": 101.5,
+   "era": "era-tamers",
+   "participantes": [
+    "impmon",
+    "leomon-tamers",
+    "jeri-kato",
+    "takato-matsuki",
+    "guilmon"
+   ],
+   "causas": [
+    "ev-devas"
+   ],
+   "gatilhos": [
+    "morte-de-amigo",
+    "limite-atingido"
+   ],
+   "muda": [
+    {
+     "personagem": "leomon-tamers",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dg-tamers-ep"
+   ],
+   "arco": "arco-tamers",
+   "cont": "tamers"
+  },
+  {
+   "id": "ev-doodlebug",
+   "titulo": "a Operação Doodlebug faz os Digimon voltarem às formas infantis; Takato acha o portal para o Mundo Digital",
+   "ordem": 102.5,
+   "era": "era-tamers",
+   "participantes": [
+    "takato-matsuki",
+    "guilmon"
+   ],
+   "causas": [
+    "ev-d-reaper"
+   ],
+   "gatilhos": [
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-tamers-ep"
+   ],
+   "arco": "arco-tamers",
+   "cont": "tamers"
+  },
+  {
+   "id": "ev-frontier",
+   "titulo": "Takuya, Koji, Zoe, J.P. e Tommy pegam um trem em Shibuya até o Mundo Digital e ganham a Evolução Espiritual",
+   "ordem": 200,
+   "era": "era-tamers",
+   "participantes": [
+    "takuya",
+    "koji",
+    "zoe",
+    "jp",
+    "tommy"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "viajante-entre-mundos",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-frontier"
+   ],
+   "cont": "frontier"
+  },
+  {
+   "id": "ev-frontier-koichi",
+   "titulo": "Koji descobre que o gêmeo Koichi virou Duskmon, o purifica e Koichi entra no grupo",
+   "ordem": 201,
+   "era": "era-tamers",
+   "participantes": [
+    "koji",
+    "koichi"
+   ],
+   "causas": [
+    "ev-frontier"
+   ],
+   "gatilhos": [
+    "rivalidade-de-irmaos",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-frontier"
+   ],
+   "cont": "frontier"
+  },
+  {
+   "id": "ev-frontier-ophanimon",
+   "titulo": "Ophanimon se sacrifica para salvar Takuya e Koji de Cherubimon e dá a eles a Evolução Espiritual Unida",
+   "ordem": 202,
+   "era": "era-tamers",
+   "participantes": [
+    "ophanimon",
+    "takuya",
+    "koji",
+    "cherubimon"
+   ],
+   "causas": [
+    "ev-frontier-koichi"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "nova-transformacao"
+   ],
+   "muda": [
+    {
+     "personagem": "ophanimon",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dg-frontier"
+   ],
+   "cont": "frontier"
+  },
+  {
+   "id": "ev-ds-kurata",
+   "titulo": "Kurata usa Belphemon contra a DATS e Marcus o derrota; antes de morrer, Kurata detona uma bomba e BanchoLeomon impede a colisão dos mundos",
+   "ordem": 210,
+   "era": "era-tamers",
+   "participantes": [
+    "kurata",
+    "marcus",
+    "bancholeomon"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "kurata",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dg-data-squad"
+   ],
+   "cont": "data-squad"
+  },
+  {
+   "id": "ev-ds-drasil",
+   "titulo": "Marcus enfrenta o Rei Drasil, que possuía o corpo do pai dele; vencido Drasil, a alma de Spencer volta",
+   "ordem": 211,
+   "era": "era-tamers",
+   "participantes": [
+    "marcus",
+    "king-drasil",
+    "spencer"
+   ],
+   "causas": [
+    "ev-ds-kurata"
+   ],
+   "gatilhos": [
+    "pai-ausente",
+    "mudanca-de-corpo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-data-squad"
+   ],
+   "cont": "data-squad"
+  },
+  {
+   "id": "ev-fusion-bagramon",
+   "titulo": "Mikey forma os Lutadores da Fusão; com Christopher e Nene vence os generais de Bagramon e Shoutmon derrota Bagramon",
+   "ordem": 220,
+   "era": "era-tamers",
+   "participantes": [
+    "mikey",
+    "shoutmon",
+    "christopher",
+    "nene",
+    "bagramon"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "grupo-formado",
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-fusion"
+   ],
+   "cont": "fusion"
+  },
+  {
+   "id": "ev-fusion-quartzmon",
+   "titulo": "um ano depois, os Caçadores Digimon agem num reino instável; Tagiru e Gumdramon vencem Quartzmon",
+   "ordem": 221,
+   "era": "era-tamers",
+   "participantes": [
+    "tagiru",
+    "gumdramon",
+    "quartzmon",
+    "mikey"
+   ],
+   "causas": [
+    "ev-fusion-bagramon"
+   ],
+   "gatilhos": [
+    "cacada",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-fusion"
+   ],
+   "cont": "fusion"
+  },
+  {
+   "id": "ev-appmon",
+   "titulo": "Haru acha Gatchmon no celular; os dois enfrentam Leviathan, a IA que cria vírus para corromper os Appmon",
+   "ordem": 230,
+   "era": "era-tamers",
+   "participantes": [
+    "haru",
+    "gatchmon",
+    "leviathan"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "criatura-encontrada",
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-appmon"
+   ],
+   "cont": "appmon"
+  },
+  {
+   "id": "ev-appmon-yujin",
+   "titulo": "Yujin se revela o androide YJ-14 de Leviathan; tomado por ele, retoma o controle e morre",
+   "ordem": 231,
+   "era": "era-tamers",
+   "participantes": [
+    "yujin",
+    "leviathan"
+   ],
+   "causas": [
+    "ev-appmon"
+   ],
+   "gatilhos": [
+    "identidade-dupla",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "yujin",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dg-appmon"
+   ],
+   "cont": "appmon"
+  },
+  {
+   "id": "ev-2020-omnimon",
+   "titulo": "em 2020, ataques cibernéticos atingem Tóquio; Tai conhece Agumon e, com Matt e Izzy, vence um Argomon Mega como Omnimon",
+   "ordem": 240,
+   "era": "era-tamers",
+   "participantes": [
+    "tai-kamiya",
+    "agumon",
+    "matt-ishida",
+    "gabumon",
+    "izzy-izumi",
+    "argomon"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "primeiro-parceiro",
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-2020"
+   ],
+   "cont": "adventure-2020"
+  },
+  {
+   "id": "ev-2020-ogremon",
+   "titulo": "no Continente da Nuvem, Ogremon se sacrifica para proteger Tai e Agumon",
+   "ordem": 241,
+   "era": "era-tamers",
+   "participantes": [
+    "ogremon",
+    "tai-kamiya",
+    "agumon"
+   ],
+   "causas": [
+    "ev-2020-omnimon"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "ogremon",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dg-2020"
+   ],
+   "cont": "adventure-2020"
+  },
+  {
+   "id": "ev-2020-negamon",
+   "titulo": "Negamon começa a Grande Catástrofe; Abbadomon apaga metade dos escolhidos e Tai, Matt e Omnimon o vencem",
+   "ordem": 242,
+   "era": "era-tamers",
+   "participantes": [
+    "negamon",
+    "abbadomon",
+    "tai-kamiya",
+    "matt-ishida"
+   ],
+   "causas": [
+    "ev-2020-ogremon"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-2020"
+   ],
+   "cont": "adventure-2020"
+  },
+  {
+   "id": "ev-ghost-hiro",
+   "titulo": "Hiro ativa o Digivice -V- do pai e conhece Gammamon, confiado a ele por Hokuto",
+   "ordem": 250,
+   "era": "era-tamers",
+   "participantes": [
+    "hiro",
+    "gammamon",
+    "hokuto"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "pai-ausente",
+    "primeiro-parceiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-ghost"
+   ],
+   "cont": "ghost-game"
+  },
+  {
+   "id": "ev-ghost-fantasmas",
+   "titulo": "Fantasmas Holográficos atacam pessoas; Hiro, Ruli, Angoramon, Kiyoshiro e Jellymon entram no Mundo Digital",
+   "ordem": 251,
+   "era": "era-tamers",
+   "participantes": [
+    "hiro",
+    "ruli",
+    "angoramon",
+    "kiyoshiro",
+    "jellymon"
+   ],
+   "causas": [
+    "ev-ghost-hiro"
+   ],
+   "gatilhos": [
+    "misterio",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-ghost"
+   ],
+   "cont": "ghost-game"
+  },
+  {
+   "id": "ev-beatbreak",
+   "titulo": "Gekkomon sai do Sapotama de Tomoro, que passa a viver com Kyo e a equipe Glowing Dawn",
+   "ordem": 260,
+   "era": "era-tamers",
+   "participantes": [
+    "tomoro",
+    "gekkomon",
+    "kyo"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "criatura-encontrada",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dg-beatbreak"
+   ],
+   "cont": "beatbreak"
+  },
+  {
    "id": "ev-guilmon-nasce",
    "titulo": "Takato transforma o D-Power num Digivice com uma carta azul e o Guilmon que desenhou ganha vida",
    "ordem": 100,

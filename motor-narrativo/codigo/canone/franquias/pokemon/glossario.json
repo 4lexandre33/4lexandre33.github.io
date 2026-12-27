@@ -71,6 +71,213 @@
    "fontes": [
     "wp-serie-jogos"
    ]
+  },
+  {
+   "id": "tipo-normal",
+   "termo": "Normal",
+   "original": "nōmaru",
+   "def": "um dos tipos de Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "tipo-fogo",
+   "termo": "Fogo",
+   "original": "honō",
+   "def": "um dos tipos de Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "tipo-agua",
+   "termo": "Água",
+   "original": "mizu",
+   "def": "um dos tipos de Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "tipo-planta",
+   "termo": "Planta",
+   "original": "kusa",
+   "def": "um dos tipos de Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "tipo-eletrico",
+   "termo": "Elétrico",
+   "original": "denki",
+   "def": "um dos tipos de Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "tipo-gelo",
+   "termo": "Gelo",
+   "original": "kōri",
+   "def": "um dos tipos de Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "tipo-lutador",
+   "termo": "Lutador",
+   "original": "kakutō",
+   "def": "um dos tipos de Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "tipo-veneno",
+   "termo": "Veneno",
+   "original": "doku",
+   "def": "um dos tipos de Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "tipo-terra",
+   "termo": "Terra",
+   "original": "jimen",
+   "def": "um dos tipos de Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "tipo-voador",
+   "termo": "Voador",
+   "original": "hikō",
+   "def": "um dos tipos de Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "tipo-psiquico",
+   "termo": "Psíquico",
+   "original": "esupā",
+   "def": "um dos tipos de Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "tipo-inseto",
+   "termo": "Inseto",
+   "original": "mushi",
+   "def": "um dos tipos de Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "tipo-pedra",
+   "termo": "Pedra",
+   "original": "iwa",
+   "def": "um dos tipos de Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "tipo-fantasma",
+   "termo": "Fantasma",
+   "original": "gōsuto",
+   "def": "um dos tipos de Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "tipo-dragao",
+   "termo": "Dragão",
+   "original": "doragon",
+   "def": "um dos tipos de Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "tipo-sombrio",
+   "termo": "Sombrio",
+   "original": "aku",
+   "def": "um dos tipos de Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "tipo-aco",
+   "termo": "Aço",
+   "original": "hagane",
+   "def": "um dos tipos de Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "tipo-fada",
+   "termo": "Fada",
+   "original": "fearī",
+   "def": "um dos tipos de Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "pokedex",
+   "termo": "Pokédex",
+   "original": "zukan",
+   "def": "a enciclopédia que o jogador preenche",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "elite-quatro",
+   "termo": "Elite dos Quatro",
+   "original": "shitennō",
+   "def": "os treinadores antes do Campeão",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "movimento-z",
+   "termo": "Movimento Z",
+   "original": "Z-waza",
+   "def": "golpe dado pelo Cristal Z",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "terastal",
+   "termo": "Terastal",
+   "original": "terasutaru",
+   "def": "o fenômeno de Paldea",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "pokemon-paradoxo",
+   "termo": "Pokémon Paradoxo",
+   "original": "paradokkusu pokemon",
+   "def": "Pokémon do passado ou do futuro em Paldea",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
   }
  ]
 }

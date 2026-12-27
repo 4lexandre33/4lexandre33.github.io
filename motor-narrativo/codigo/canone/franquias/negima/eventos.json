@@ -58,6 +58,665 @@
    ]
   },
   {
+   "id": "ev-asuna-descobre",
+   "titulo": "no primeiro dia, Asuna descobre o segredo de Negi",
+   "ordem": 10.2,
+   "era": "era-mahora",
+   "participantes": [
+    "asuna",
+    "negi"
+   ],
+   "causas": [
+    "ev-negi-professor"
+   ],
+   "gatilhos": [
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-negima"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "mahora"
+  },
+  {
+   "id": "ev-conhece-eva",
+   "titulo": "Negi conhece Evangeline, sua aluna e inimiga do pai",
+   "ordem": 10.5,
+   "era": "era-mahora",
+   "participantes": [
+    "negi",
+    "evangeline",
+    "chachamaru"
+   ],
+   "causas": [
+    "ev-asuna-descobre"
+   ],
+   "gatilhos": [
+    "negima:pai-desaparecido",
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "mahora"
+  },
+  {
+   "id": "ev-eva-ataca",
+   "titulo": "Evangeline ataca Negi e Asuna o salva",
+   "ordem": 10.8,
+   "era": "era-mahora",
+   "participantes": [
+    "evangeline",
+    "negi",
+    "asuna"
+   ],
+   "causas": [
+    "ev-conhece-eva"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-negima"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "mahora"
+  },
+  {
+   "id": "ev-sukuna",
+   "titulo": "Chigusa captura Konoka para invocar o deus demônio Ryomen Sukuna; Fate e Tsukuyomi lutam ao lado dela como mercenários",
+   "ordem": 20.5,
+   "era": "era-mahora",
+   "participantes": [
+    "chigusa",
+    "konoka",
+    "fate",
+    "tsukuyomi"
+   ],
+   "causas": [
+    "ev-quioto"
+   ],
+   "gatilhos": [
+    "sequestro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "arco": "arco-quioto",
+   "lugar": "quioto"
+  },
+  {
+   "id": "ev-eva-sukuna",
+   "titulo": "Evangeline vence o deus demônio e Chachazero captura Chigusa",
+   "ordem": 21.3,
+   "era": "era-mahora",
+   "participantes": [
+    "evangeline",
+    "chachazero",
+    "chigusa"
+   ],
+   "causas": [
+    "ev-fate-aparece"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "arco": "arco-quioto",
+   "lugar": "quioto"
+  },
+  {
+   "id": "ev-casa-nagi",
+   "titulo": "Negi visita a casa do pai em Quioto e Asuna sente que já viu a foto dos companheiros da Mestre dos Mil",
+   "ordem": 21.6,
+   "era": "era-mahora",
+   "participantes": [
+    "negi",
+    "asuna"
+   ],
+   "causas": [
+    "ev-eva-sukuna"
+   ],
+   "gatilhos": [
+    "negima:pai-desaparecido",
+    "memorias-de-outra-vida"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-negima"
+   ],
+   "arco": "arco-quioto",
+   "lugar": "quioto"
+  },
+  {
+   "id": "ev-kenpo",
+   "titulo": "Negi aprende kenpo chinês",
+   "ordem": 29.3,
+   "era": "era-mahora",
+   "participantes": [
+    "negi",
+    "kufei"
+   ],
+   "causas": [
+    "ev-fate-aparece"
+   ],
+   "gatilhos": [
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-negima"
+   ],
+   "arco": "arco-treino",
+   "lugar": "mahora"
+  },
+  {
+   "id": "ev-discipulo-eva",
+   "titulo": "Negi vira discípulo de Evangeline para aprender a lutar com magia",
+   "ordem": 29.5,
+   "era": "era-mahora",
+   "participantes": [
+    "negi",
+    "evangeline"
+   ],
+   "causas": [
+    "ev-kenpo"
+   ],
+   "gatilhos": [
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-negima"
+   ],
+   "arco": "arco-treino",
+   "lugar": "mahora"
+  },
+  {
+   "id": "ev-noite-aldeia",
+   "titulo": "Negi conta a noite em que demônios atacaram a aldeia dele e petrificaram os moradores",
+   "ordem": 29.7,
+   "era": "era-mahora",
+   "participantes": [
+    "negi",
+    "asuna"
+   ],
+   "causas": [
+    "ev-discipulo-eva"
+   ],
+   "gatilhos": [
+    "destruicao-do-lar",
+    "memorias-de-outra-vida"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-negima"
+   ],
+   "arco": "arco-treino",
+   "lugar": "mahora"
+  },
+  {
+   "id": "ev-wilhelm-poupado",
+   "titulo": "Negi e Kotaro vencem Wilhelm, que liderou os demônios contra a aldeia, e Negi poupa a vida dele",
+   "ordem": 30.3,
+   "era": "era-mahora",
+   "participantes": [
+    "negi",
+    "kotaro",
+    "wilheim"
+   ],
+   "causas": [
+    "ev-treino"
+   ],
+   "gatilhos": [
+    "inimigo-ferido-a-merce"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "arco": "arco-treino",
+   "lugar": "mahora"
+  },
+  {
+   "id": "ev-cassiopeia",
+   "titulo": "Chao dá a Negi a máquina do tempo Cassiopeia, que o deixa percorrer o festival",
+   "ordem": 39.5,
+   "era": "era-mahora",
+   "participantes": [
+    "chao",
+    "negi"
+   ],
+   "causas": [
+    "ev-treino"
+   ],
+   "gatilhos": [
+    "negima:viajante-do-tempo",
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-negima"
+   ],
+   "arco": "arco-festival",
+   "lugar": "festival-mahora"
+  },
+  {
+   "id": "ev-ilusao-nagi",
+   "titulo": "no segundo dia, Negi encontra uma ilusão do pai e Chisame o aconselha a seguir em frente com a dúvida",
+   "ordem": 40.3,
+   "era": "era-mahora",
+   "participantes": [
+    "negi",
+    "chisame"
+   ],
+   "causas": [
+    "ev-festival"
+   ],
+   "gatilhos": [
+    "negima:pai-desaparecido",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-negima"
+   ],
+   "arco": "arco-festival",
+   "lugar": "festival-mahora"
+  },
+  {
+   "id": "ev-mana-atiradora",
+   "titulo": "Mana atua como atiradora de Chao",
+   "ordem": 40.6,
+   "era": "era-mahora",
+   "participantes": [
+    "mana",
+    "chao"
+   ],
+   "causas": [
+    "ev-festival"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "arco": "arco-festival",
+   "lugar": "festival-mahora"
+  },
+  {
+   "id": "ev-chao-descendente",
+   "titulo": "Chao se revela descendente de Negi, vinda do futuro, e Negi a enfrenta",
+   "ordem": 40.8,
+   "era": "era-mahora",
+   "participantes": [
+    "chao",
+    "negi"
+   ],
+   "causas": [
+    "ev-mana-atiradora"
+   ],
+   "gatilhos": [
+    "verdadeira-origem",
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-negima"
+   ],
+   "arco": "arco-festival",
+   "lugar": "festival-mahora"
+  },
+  {
+   "id": "ev-gladiador",
+   "titulo": "Negi vira gladiador adulto para pagar a liberdade de Ako, Akira e Natsumi, vendidas como escravas",
+   "ordem": 50.3,
+   "era": "era-mundo-magico",
+   "participantes": [
+    "negi",
+    "ako",
+    "akira",
+    "natsumi"
+   ],
+   "causas": [
+    "ev-emboscada"
+   ],
+   "gatilhos": [
+    "torneio",
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-negima"
+   ],
+   "arco": "arco-mundo-magico",
+   "lugar": "mundo-magico-terras"
+  },
+  {
+   "id": "ev-rakan-mestre",
+   "titulo": "Negi vira discípulo de Jack Rakan e enfrenta a prova da Magia Erebea",
+   "ordem": 50.5,
+   "era": "era-mundo-magico",
+   "participantes": [
+    "negi",
+    "rakan"
+   ],
+   "causas": [
+    "ev-gladiador"
+   ],
+   "gatilhos": [
+    "treino-com-mestre",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-negima"
+   ],
+   "arco": "arco-mundo-magico",
+   "lugar": "mundo-magico-terras"
+  },
+  {
+   "id": "ev-empate-rakan",
+   "titulo": "Negi empata com Rakan numa luta de gladiadores",
+   "ordem": 50.6,
+   "era": "era-mundo-magico",
+   "participantes": [
+    "negi",
+    "rakan"
+   ],
+   "causas": [
+    "ev-rakan-mestre"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "arco": "arco-mundo-magico",
+   "lugar": "mundo-magico-terras"
+  },
+  {
+   "id": "ev-godel-vence",
+   "titulo": "Gödel vence Negi e Asuna depressa e Negi perde o controle da Magia Erebea",
+   "ordem": 50.8,
+   "era": "era-mundo-magico",
+   "participantes": [
+    "godel",
+    "negi",
+    "asuna"
+   ],
+   "causas": [
+    "ev-empate-rakan"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora",
+    "limite-atingido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "arco": "arco-mundo-magico",
+   "lugar": "mundo-magico-terras"
+  },
+  {
+   "id": "ev-fate-rakan",
+   "titulo": "Fate luta com Rakan e vence, mas o Código do Criador apaga o resultado",
+   "ordem": 50.9,
+   "era": "era-mundo-magico",
+   "participantes": [
+    "fate",
+    "rakan"
+   ],
+   "causas": [
+    "ev-godel-vence"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "arco": "arco-mundo-magico",
+   "lugar": "mundo-magico-terras"
+  },
+  {
+   "id": "ev-asuna-princesa",
+   "titulo": "a identidade de Asuna se revela: Asuna Vesperina Theotanasia Entheofushia, a Princesa do Crepúsculo",
+   "ordem": 51.2,
+   "era": "era-mundo-magico",
+   "participantes": [
+    "asuna",
+    "negi"
+   ],
+   "causas": [
+    "ev-origem"
+   ],
+   "gatilhos": [
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "arco": "arco-mundo-magico",
+   "lugar": "mundo-magico-terras"
+  },
+  {
+   "id": "ev-dynamis",
+   "titulo": "Negi e Dynamis caem juntos e Negi fica em morte aparente; o grupo pega a Grande Chave Mestra",
+   "ordem": 60.3,
+   "era": "era-mundo-magico",
+   "participantes": [
+    "negi",
+    "dynamis",
+    "asuna"
+   ],
+   "causas": [
+    "ev-assalto"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-negima"
+   ],
+   "arco": "arco-assalto",
+   "lugar": "fortaleza-cosmo"
+  },
+  {
+   "id": "ev-zazie",
+   "titulo": "a irmã de Zazie aparece no Palácio dos Guardiões da Tumba e, com a ajuda de Zazie, Negi escapa",
+   "ordem": 60.5,
+   "era": "era-mundo-magico",
+   "participantes": [
+    "zazie",
+    "negi"
+   ],
+   "causas": [
+    "ev-dynamis"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-negima"
+   ],
+   "arco": "arco-assalto",
+   "lugar": "fortaleza-cosmo"
+  },
+  {
+   "id": "ev-arvore-mundo",
+   "titulo": "na luta final de Negi e Fate, Mahora e o Mundo Mágico se ligam pela Árvore do Mundo e as alunas enfrentam hordas de demônios",
+   "ordem": 60.7,
+   "era": "era-mundo-magico",
+   "participantes": [
+    "negi",
+    "fate",
+    "setsuna",
+    "kaede"
+   ],
+   "causas": [
+    "ev-zazie"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-negima"
+   ],
+   "arco": "arco-assalto",
+   "lugar": "mahora"
+  },
+  {
+   "id": "ev-blue-mars",
+   "titulo": "Negi propõe o Plano Blue Mars, de terraformar Marte",
+   "ordem": 69.8,
+   "era": "era-futuro",
+   "participantes": [
+    "negi"
+   ],
+   "causas": [
+    "ev-pai-possuido"
+   ],
+   "gatilhos": [
+    "salvar-um-ou-muitos"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-negima"
+   ],
+   "arco": "arco-epilogo",
+   "lugar": "marte"
+  },
+  {
+   "id": "ev-fate-professor",
+   "titulo": "de volta à rotina, Fate aparece na 3-A como professor substituto",
+   "ordem": 70.2,
+   "era": "era-futuro",
+   "participantes": [
+    "fate",
+    "negi"
+   ],
+   "causas": [
+    "ev-blue-mars"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-negima"
+   ],
+   "arco": "arco-epilogo",
+   "lugar": "sala-3a"
+  },
+  {
+   "id": "ev-konoka-cura",
+   "titulo": "Konoka cura os moradores petrificados da aldeia e Nagi",
+   "ordem": 72.5,
+   "era": "era-futuro",
+   "participantes": [
+    "konoka",
+    "nagi"
+   ],
+   "causas": [
+    "ev-mago-derrotado"
+   ],
+   "gatilhos": [
+    "cura-encontrada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-anime-2005",
+   "titulo": "o anime de 2005 segue o mangá só em parte e, do episódio 22 em diante, cria um final próprio",
+   "ordem": 22,
+   "era": "era-mahora",
+   "participantes": [
+    "negi",
+    "asuna"
+   ],
+   "causas": [
+    "ev-evangeline"
+   ],
+   "gatilhos": [
+    "revelacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "lugar": "mahora",
+   "cont": "anime-2005"
+  },
+  {
+   "id": "ev-anime-2006",
+   "titulo": "Negima!? conta uma história alternativa, com os mesmos personagens e um enredo novo",
+   "ordem": 23,
+   "era": "era-mahora",
+   "participantes": [
+    "negi",
+    "asuna"
+   ],
+   "causas": [
+    "ev-evangeline"
+   ],
+   "gatilhos": [
+    "revelacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "lugar": "mahora",
+   "cont": "anime-2006"
+  },
+  {
+   "id": "ev-anime-final",
+   "titulo": "o filme Anime Final dá outro final ao arco do Mundo Mágico, depois de resolvida a crise",
+   "ordem": 62,
+   "era": "era-mundo-magico",
+   "participantes": [
+    "negi",
+    "asuna",
+    "fate"
+   ],
+   "causas": [
+    "ev-assalto"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "cont": "anime-final"
+  },
+  {
    "id": "ev-negi-professor",
    "titulo": "Negi vira professor da turma 2-A em Mahora enquanto procura o pai",
    "ordem": 10,

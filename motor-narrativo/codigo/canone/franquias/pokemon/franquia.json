@@ -22,6 +22,106 @@
    "url": "https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv",
    "ref": "ramo master, baixado em 2026-12-27",
    "tipo": "banco de dados"
+  },
+  {
+   "id": "wp-pk-rby",
+   "titulo": "Pokémon Red, Blue, and Yellow — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red,_Blue,_and_Yellow"
+  },
+  {
+   "id": "wp-pk-gs",
+   "titulo": "Pokémon Gold and Silver — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Gold_and_Silver"
+  },
+  {
+   "id": "wp-pk-rs",
+   "titulo": "Pokémon Ruby and Sapphire — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Ruby_and_Sapphire"
+  },
+  {
+   "id": "wp-pk-dp",
+   "titulo": "Pokémon Diamond and Pearl — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Diamond_and_Pearl"
+  },
+  {
+   "id": "wp-pk-bw",
+   "titulo": "Pokémon Black and White — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Black_and_White"
+  },
+  {
+   "id": "wp-pk-xy",
+   "titulo": "Pokémon X and Y — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_X_and_Y"
+  },
+  {
+   "id": "wp-pk-sm",
+   "titulo": "Pokémon Sun and Moon — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Sun_and_Moon"
+  },
+  {
+   "id": "wp-pk-swsh",
+   "titulo": "Pokémon Sword and Shield — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Sword_and_Shield"
+  },
+  {
+   "id": "wp-pk-sv",
+   "titulo": "Pokémon Scarlet and Violet — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Scarlet_and_Violet"
+  },
+  {
+   "id": "wp-pk-la",
+   "titulo": "Pokémon Legends: Arceus — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Legends:_Arceus"
+  },
+  {
+   "id": "wp-pk-za",
+   "titulo": "Pokémon Legends: Z-A — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Legends:_Z-A"
+  },
+  {
+   "id": "wp-pk-indigo",
+   "titulo": "Pokémon: Indigo League — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon:_Indigo_League"
+  },
+  {
+   "id": "wp-pk-advanced",
+   "titulo": "Pokémon: Advanced — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon:_Advanced"
+  },
+  {
+   "id": "wp-pk-anime-dp",
+   "titulo": "Pokémon the Series: Diamond and Pearl — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_the_Series:_Diamond_and_Pearl"
+  },
+  {
+   "id": "wp-pk-anime-bw",
+   "titulo": "Pokémon the Series: Black & White — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_the_Series:_Black_%26_White"
+  },
+  {
+   "id": "wp-pk-anime-xy",
+   "titulo": "Pokémon the Series: XY — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_the_Series:_XY"
+  },
+  {
+   "id": "wp-pk-anime-sm",
+   "titulo": "Pokémon the Series: Sun & Moon — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_the_Series:_Sun_%26_Moon"
+  },
+  {
+   "id": "wp-pk-journeys",
+   "titulo": "Pokémon Journeys: The Series — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Journeys:_The_Series"
+  },
+  {
+   "id": "wp-pk-horizons",
+   "titulo": "Pokémon Horizons: The Series — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Horizons:_The_Series"
+  },
+  {
+   "id": "wp-pk-adventures",
+   "titulo": "Pokémon Adventures — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Adventures"
   }
  ],
  "obras": [

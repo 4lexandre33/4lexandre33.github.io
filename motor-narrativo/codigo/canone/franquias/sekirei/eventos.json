@@ -43,6 +43,458 @@
    ]
   },
   {
+   "id": "ev-ligacao-minaka",
+   "titulo": "uma ligação de Minaka conta a Minato o Plano Sekirei e o papel dos ashikabi",
+   "ordem": 10.2,
+   "era": "era-plano",
+   "participantes": [
+    "hiroto-minaka",
+    "minato-sahashi"
+   ],
+   "causas": [
+    "ev-musubi-cai"
+   ],
+   "gatilhos": [
+    "missao-recebida",
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-sekirei"
+   ],
+   "arco": "fase-1"
+  },
+  {
+   "id": "ev-kusano-arboreto",
+   "titulo": "Kusano se esconde num arboreto depois que Mikogami tenta despertá-la",
+   "ordem": 10.4,
+   "era": "era-plano",
+   "participantes": [
+    "kusano",
+    "hayato-mikogami"
+   ],
+   "causas": [
+    "ev-ligacao-minaka"
+   ],
+   "gatilhos": [
+    "fuga-de-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "arco": "fase-1"
+  },
+  {
+   "id": "ev-grupo-minato",
+   "titulo": "Kusano, Matsu, Tsukiumi, Kazehana e Homura se juntam a Minato",
+   "ordem": 10.6,
+   "era": "era-plano",
+   "participantes": [
+    "kusano",
+    "matsu",
+    "tsukiumi",
+    "kazehana",
+    "homura",
+    "minato-sahashi"
+   ],
+   "causas": [
+    "ev-kusano-arboreto"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-sekirei"
+   ],
+   "arco": "fase-1",
+   "lugar": "pensao-izumo"
+  },
+  {
+   "id": "ev-homura-desperta",
+   "titulo": "Minato desperta Homura para impedir que ele se queime, e começa a segunda fase",
+   "ordem": 10.8,
+   "era": "era-plano",
+   "participantes": [
+    "homura",
+    "minato-sahashi"
+   ],
+   "causas": [
+    "ev-grupo-minato"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "arco": "fase-1"
+  },
+  {
+   "id": "ev-cidade-fechada",
+   "titulo": "Shin-Teito é fechada e todas as Sekirei despertam",
+   "ordem": 11.6,
+   "era": "era-plano",
+   "participantes": [
+    "hiroto-minaka"
+   ],
+   "causas": [
+    "ev-fase-1"
+   ],
+   "gatilhos": [
+    "prisao",
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-sekirei"
+   ],
+   "arco": "fase-2"
+  },
+  {
+   "id": "ev-takami-verdade",
+   "titulo": "Takami conta a Minato a verdade sobre o plano",
+   "ordem": 11.7,
+   "era": "era-plano",
+   "participantes": [
+    "takami-sahashi",
+    "minato-sahashi"
+   ],
+   "causas": [
+    "ev-cidade-fechada"
+   ],
+   "gatilhos": [
+    "revelacao",
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-sekirei"
+   ],
+   "arco": "fase-2"
+  },
+  {
+   "id": "ev-fuga-shigi",
+   "titulo": "Minato ajuda Haruka Shigi e Kuno a fugir da cidade",
+   "ordem": 11.8,
+   "era": "era-plano",
+   "participantes": [
+    "minato-sahashi",
+    "haruka-shigi",
+    "kuno",
+    "seo-kaoru"
+   ],
+   "causas": [
+    "ev-takami-verdade"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-sekirei"
+   ],
+   "arco": "fase-2"
+  },
+  {
+   "id": "ev-resgate-chiho",
+   "titulo": "Matsu, Tsukiumi, Musubi e Kusano se movem para salvar Uzume e Chiho",
+   "ordem": 11.9,
+   "era": "era-plano",
+   "participantes": [
+    "matsu",
+    "tsukiumi",
+    "musubi",
+    "kusano",
+    "uzume",
+    "chiho-hidaka"
+   ],
+   "causas": [
+    "ev-fuga-shigi"
+   ],
+   "gatilhos": [
+    "membro-capturado",
+    "doenca-grave"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-sekirei"
+   ],
+   "arco": "fase-2"
+  },
+  {
+   "id": "ev-sanada-seo",
+   "titulo": "na primeira luta da terceira fase, Sanada e Seo trocam socos por causa das próprias Sekirei",
+   "ordem": 12.2,
+   "era": "era-plano",
+   "participantes": [
+    "nishi-sanada",
+    "seo-kaoru"
+   ],
+   "causas": [
+    "ev-fase-2"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-sekirei"
+   ],
+   "arco": "fase-3"
+  },
+  {
+   "id": "ev-recusa-higa",
+   "titulo": "Minato recusa a proposta de Higa; há luta com Haihane e Benitsubasa",
+   "ordem": 12.4,
+   "era": "era-plano",
+   "participantes": [
+    "minato-sahashi",
+    "izumi-higa",
+    "haihane",
+    "benitsubasa"
+   ],
+   "causas": [
+    "ev-sanada-seo"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-sekirei"
+   ],
+   "arco": "fase-3"
+  },
+  {
+   "id": "ev-toyotama",
+   "titulo": "a pensão Izumo é atacada e Musubi vence Toyotama com o Punho do Urso",
+   "ordem": 12.6,
+   "era": "era-plano",
+   "participantes": [
+    "musubi",
+    "toyotama"
+   ],
+   "causas": [
+    "ev-recusa-higa"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-sekirei"
+   ],
+   "arco": "fase-3",
+   "lugar": "pensao-izumo"
+  },
+  {
+   "id": "ev-shiina-yukari",
+   "titulo": "Shiina e Yukari reencontram Kusano",
+   "ordem": 12.8,
+   "era": "era-plano",
+   "participantes": [
+    "shiina",
+    "yukari-sahashi",
+    "kusano"
+   ],
+   "causas": [
+    "ev-toyotama"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-sekirei"
+   ],
+   "arco": "fase-3"
+  },
+  {
+   "id": "ev-karasuba-kaho",
+   "titulo": "na fase final, Karasuba vence Kaho na primeira luta",
+   "ordem": 14.2,
+   "era": "era-plano",
+   "participantes": [
+    "karasuba",
+    "kaho"
+   ],
+   "causas": [
+    "ev-kouten"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "arco": "fase-final",
+   "lugar": "kouten"
+  },
+  {
+   "id": "ev-jinki-descontrole",
+   "titulo": "os jinki se descontrolam e, enquanto Minaka para, Minato resolve a situação",
+   "ordem": 14.6,
+   "era": "era-plano",
+   "participantes": [
+    "hiroto-minaka",
+    "minato-sahashi"
+   ],
+   "causas": [
+    "ev-karasuba-kaho"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-sekirei"
+   ],
+   "arco": "fase-final",
+   "lugar": "kouten"
+  },
+  {
+   "id": "ev-miya-perde",
+   "titulo": "Miya perde a luta com Musubi e a responsabilidade da Nº 00 passa para Musubi",
+   "ordem": 14.8,
+   "era": "era-plano",
+   "participantes": [
+    "miya-asama",
+    "musubi"
+   ],
+   "causas": [
+    "ev-jinki-descontrole"
+   ],
+   "gatilhos": [
+    "papel-herdado",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-sekirei"
+   ],
+   "arco": "fase-final",
+   "lugar": "kouten"
+  },
+  {
+   "id": "ev-uzume-acorda",
+   "titulo": "depois da batalha final, Uzume acorda e reencontra Chiho",
+   "ordem": 20.3,
+   "era": "era-depois",
+   "participantes": [
+    "uzume",
+    "chiho-hidaka"
+   ],
+   "causas": [
+    "ev-retorno"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-sekirei"
+   ],
+   "arco": "depois"
+  },
+  {
+   "id": "ev-minaka-ilha",
+   "titulo": "Minaka se isola na ilha Kamikura",
+   "ordem": 20.5,
+   "era": "era-depois",
+   "participantes": [
+    "hiroto-minaka"
+   ],
+   "causas": [
+    "ev-retorno"
+   ],
+   "gatilhos": [
+    "exilio"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-sekirei"
+   ],
+   "arco": "depois",
+   "lugar": "kamikura"
+  },
+  {
+   "id": "ev-minato-mbi",
+   "titulo": "Minato passa no vestibular e vai trabalhar na MBI com Takami",
+   "ordem": 20.7,
+   "era": "era-depois",
+   "participantes": [
+    "minato-sahashi",
+    "takami-sahashi"
+   ],
+   "causas": [
+    "ev-retorno"
+   ],
+   "gatilhos": [
+    "sonho-de-ser-o-maior"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "arco": "depois",
+   "lugar": "mbi-torre"
+  },
+  {
+   "id": "ev-anime-uzume",
+   "titulo": "no anime, a luta de Uzume e Musubi empata e Uzume para de funcionar ao proteger alguém de um ataque de Toyotama",
+   "ordem": 12.5,
+   "era": "era-plano",
+   "participantes": [
+    "uzume",
+    "musubi",
+    "toyotama"
+   ],
+   "causas": [
+    "ev-fase-1"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "uzume",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "jawp-sekirei"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "ev-anime-shiina",
+   "titulo": "no anime, Shiina vence Yashima e consegue a primeira vitória",
+   "ordem": 12.7,
+   "era": "era-plano",
+   "participantes": [
+    "shiina",
+    "yashima"
+   ],
+   "causas": [
+    "ev-fase-1"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-sekirei"
+   ],
+   "cont": "anime"
+  },
+  {
    "id": "ev-musubi-cai",
    "titulo": "Musubi cai do céu sobre Minato no dia da segunda reprovação e o escolhe como Ashikabi",
    "ordem": 10,

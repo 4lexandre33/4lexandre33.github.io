@@ -10,6 +10,61 @@
    "id": "wp-ygo-personagens",
    "titulo": "List of Yu-Gi-Oh! characters — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_characters"
+  },
+  {
+   "id": "jawp-ygo",
+   "titulo": "遊☆戯☆王 — Wikipedia (ja)",
+   "url": "https://ja.wikipedia.org/wiki/%E9%81%8A%E2%98%86%E6%88%AF%E2%98%86%E7%8E%8B"
+  },
+  {
+   "id": "jawp-ygo-dm",
+   "titulo": "遊☆戯☆王デュエルモンスターズ — Wikipedia (ja)",
+   "url": "https://ja.wikipedia.org/wiki/%E9%81%8A%E2%98%86%E6%88%AF%E2%98%86%E7%8E%8B%E3%83%87%E3%83%A5%E3%82%A8%E3%83%AB%E3%83%A2%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BA"
+  },
+  {
+   "id": "wp-ygo-dm",
+   "titulo": "Yu-Gi-Oh! Duel Monsters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Duel_Monsters"
+  },
+  {
+   "id": "wp-ygo-dsod",
+   "titulo": "Yu-Gi-Oh! The Dark Side of Dimensions — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_The_Dark_Side_of_Dimensions"
+  },
+  {
+   "id": "wp-ygo-gx",
+   "titulo": "Yu-Gi-Oh! GX — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_GX"
+  },
+  {
+   "id": "wp-ygo-5ds",
+   "titulo": "Yu-Gi-Oh! 5D's — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_5D%27s"
+  },
+  {
+   "id": "wp-ygo-zexal",
+   "titulo": "Yu-Gi-Oh! Zexal — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Zexal"
+  },
+  {
+   "id": "wp-ygo-arcv",
+   "titulo": "Yu-Gi-Oh! Arc-V — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Arc-V"
+  },
+  {
+   "id": "wp-ygo-vrains",
+   "titulo": "Yu-Gi-Oh! VRAINS — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_VRAINS"
+  },
+  {
+   "id": "wp-ygo-sevens",
+   "titulo": "Yu-Gi-Oh! Sevens — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Sevens"
+  },
+  {
+   "id": "wp-ygo-gorush",
+   "titulo": "Yu-Gi-Oh! Go Rush!! — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Go_Rush!!"
   }
  ],
  "obras": [

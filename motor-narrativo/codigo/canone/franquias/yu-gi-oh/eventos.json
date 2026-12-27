@@ -52,6 +52,1112 @@
    "cont": "anime"
   },
   {
+   "id": "ev-ushio",
+   "titulo": "depois que Ushio espanca Jonouchi e Honda, o Yugi das trevas o desafia no primeiro Jogo das Sombras",
+   "ordem": 10.5,
+   "era": "era-yugi",
+   "participantes": [
+    "atem",
+    "ushio",
+    "katsuya-jonouchi",
+    "hiroto-honda"
+   ],
+   "causas": [
+    "ev-quebra-cabeca"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-jogos-das-sombras",
+   "lugar": "domino"
+  },
+  {
+   "id": "ev-sozoji",
+   "titulo": "Sozoji enfrenta um Jogo das Sombras e o Jogo de Punição",
+   "ordem": 11.2,
+   "era": "era-yugi",
+   "participantes": [
+    "atem",
+    "sozoji"
+   ],
+   "causas": [
+    "ev-ushio"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-jogos-das-sombras",
+   "lugar": "domino"
+  },
+  {
+   "id": "ev-chono-hirutani",
+   "titulo": "a professora Chono e Hirutani também enfrentam Jogos das Sombras e Jogos de Punição",
+   "ordem": 11.4,
+   "era": "era-yugi",
+   "participantes": [
+    "atem",
+    "chono",
+    "hirutani"
+   ],
+   "causas": [
+    "ev-sozoji"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-jogos-das-sombras",
+   "lugar": "domino"
+  },
+  {
+   "id": "ev-kaiba-morte",
+   "titulo": "o Yugi das trevas vence Kaiba, que recebe o Jogo de Punição da Experiência da Morte",
+   "ordem": 19.1,
+   "era": "era-yugi",
+   "participantes": [
+    "atem",
+    "seto-kaiba"
+   ],
+   "causas": [
+    "ev-jogos-das-sombras"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-death-t",
+   "lugar": "domino"
+  },
+  {
+   "id": "ev-kaiba-sugoroku",
+   "titulo": "Kaiba sequestra Sugoroku, o vence na Duel Box, rasga o Dragão Branco de Olhos Azuis dele e lhe impõe o próprio castigo",
+   "ordem": 19.3,
+   "era": "era-yugi",
+   "participantes": [
+    "seto-kaiba",
+    "sugoroku-mutou"
+   ],
+   "causas": [
+    "ev-kaiba-morte"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ygo"
+   ],
+   "arco": "arco-death-t",
+   "lugar": "kaiba-corp"
+  },
+  {
+   "id": "ev-death-t-convite",
+   "titulo": "Kaiba cria no Kaiba Land a atração mortal DEATH-T e convida Yugi e os amigos",
+   "ordem": 19.5,
+   "era": "era-yugi",
+   "participantes": [
+    "seto-kaiba",
+    "yugi-mutou"
+   ],
+   "causas": [
+    "ev-kaiba-sugoroku"
+   ],
+   "gatilhos": [
+    "armadilha",
+    "jogo-mortal-anunciado"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ygo"
+   ],
+   "arco": "arco-death-t",
+   "lugar": "kaiba-corp"
+  },
+  {
+   "id": "ev-death-t-subida",
+   "titulo": "para salvar Sugoroku, Yugi e os amigos passam pelas atrações e assassinos até o último andar",
+   "ordem": 19.7,
+   "era": "era-yugi",
+   "participantes": [
+    "yugi-mutou",
+    "katsuya-jonouchi",
+    "anzu-mazaki",
+    "hiroto-honda"
+   ],
+   "causas": [
+    "ev-death-t-convite"
+   ],
+   "gatilhos": [
+    "missao-recebida",
+    "jogo-mortal-anunciado"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ygo"
+   ],
+   "arco": "arco-death-t",
+   "lugar": "kaiba-corp"
+  },
+  {
+   "id": "ev-mind-crush",
+   "titulo": "Kaiba duela de novo com o Yugi das trevas, perde e recebe o Mind Crush",
+   "ordem": 20.5,
+   "era": "era-yugi",
+   "participantes": [
+    "seto-kaiba",
+    "atem"
+   ],
+   "causas": [
+    "ev-death-t"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-death-t",
+   "lugar": "kaiba-corp"
+  },
+  {
+   "id": "ev-fita-pegasus",
+   "titulo": "Pegasus vence o Yugi das trevas num duelo por fita de vídeo e prende a alma de Sugoroku",
+   "ordem": 29.3,
+   "era": "era-yugi",
+   "participantes": [
+    "pegasus",
+    "atem",
+    "sugoroku-mutou"
+   ],
+   "causas": [
+    "ev-mind-crush"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-torneio-de-pegasus",
+   "lugar": "domino"
+  },
+  {
+   "id": "ev-almas-kaiba",
+   "titulo": "Pegasus também prende as almas de Kaiba e Mokuba",
+   "ordem": 29.6,
+   "era": "era-yugi",
+   "participantes": [
+    "pegasus",
+    "seto-kaiba",
+    "mokuba-kaiba"
+   ],
+   "causas": [
+    "ev-fita-pegasus"
+   ],
+   "gatilhos": [
+    "sequestro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-torneio-de-pegasus",
+   "lugar": "ilha-de-pegasus"
+  },
+  {
+   "id": "ev-ryuzaki",
+   "titulo": "Jonouchi vence Dinosaur Ryuzaki e ganha o Dragão Negro de Olhos Vermelhos",
+   "ordem": 30.1,
+   "era": "era-yugi",
+   "participantes": [
+    "katsuya-jonouchi",
+    "dinosaur-ryuzaki"
+   ],
+   "causas": [
+    "ev-torneio-de-pegasus"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-torneio-de-pegasus",
+   "lugar": "ilha-de-pegasus"
+  },
+  {
+   "id": "ev-mai-cai",
+   "titulo": "o Yugi das trevas vence Mai; depois o ataque suicida de Kaiba lhe dá a vitória",
+   "ordem": 30.2,
+   "era": "era-yugi",
+   "participantes": [
+    "atem",
+    "mai-kujaku",
+    "seto-kaiba"
+   ],
+   "causas": [
+    "ev-torneio-de-pegasus"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-torneio-de-pegasus",
+   "lugar": "ilha-de-pegasus"
+  },
+  {
+   "id": "ev-keith",
+   "titulo": "Jonouchi vence Keith, que depois morre no Jogo de Punição de Pegasus",
+   "ordem": 30.4,
+   "era": "era-yugi",
+   "participantes": [
+    "katsuya-jonouchi",
+    "bandit-keith",
+    "pegasus"
+   ],
+   "causas": [
+    "ev-ryuzaki"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [
+    {
+     "personagem": "bandit-keith",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-torneio-de-pegasus",
+   "lugar": "ilha-de-pegasus"
+  },
+  {
+   "id": "ev-pegasus-vencido",
+   "titulo": "na semifinal Mai se rende a Yugi; na final Yugi e o Yugi das trevas vencem Pegasus, que liberta as almas",
+   "ordem": 30.8,
+   "era": "era-yugi",
+   "participantes": [
+    "yugi-mutou",
+    "atem",
+    "mai-kujaku",
+    "pegasus"
+   ],
+   "causas": [
+    "ev-keith"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-torneio-de-pegasus",
+   "lugar": "ilha-de-pegasus"
+  },
+  {
+   "id": "ev-ishizu-kaiba",
+   "titulo": "Ishizu conta a Kaiba a lenda das cartas dos deuses e pede que recupere as roubadas; Kaiba anuncia a Battle City",
+   "ordem": 39.5,
+   "era": "era-yugi",
+   "participantes": [
+    "ishizu-ishtar",
+    "seto-kaiba"
+   ],
+   "causas": [
+    "ev-pegasus-morto"
+   ],
+   "gatilhos": [
+    "missao-recebida",
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ygo"
+   ],
+   "arco": "arco-battle-city",
+   "lugar": "museu-de-domino"
+  },
+  {
+   "id": "ev-rare-hunter",
+   "titulo": "um Rare Hunter dos Ghouls rouba o Dragão Negro de Jonouchi e o Yugi das trevas o recupera",
+   "ordem": 39.7,
+   "era": "era-yugi",
+   "participantes": [
+    "rare-hunter",
+    "katsuya-jonouchi",
+    "atem"
+   ],
+   "causas": [
+    "ev-ishizu-kaiba"
+   ],
+   "gatilhos": [
+    "roubo"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ygo"
+   ],
+   "arco": "arco-battle-city",
+   "lugar": "domino"
+  },
+  {
+   "id": "ev-rishid",
+   "titulo": "Jonouchi duela com Rishid, que desmaia",
+   "ordem": 40.3,
+   "era": "era-yugi",
+   "participantes": [
+    "katsuya-jonouchi",
+    "rishid-ishtar"
+   ],
+   "causas": [
+    "ev-battle-city"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-battle-city",
+   "lugar": "domino"
+  },
+  {
+   "id": "ev-marik-sombrio-acorda",
+   "titulo": "no fim do torneio, a personalidade maligna de Marik desperta",
+   "ordem": 40.6,
+   "era": "era-yugi",
+   "participantes": [
+    "marik-ishtar",
+    "marik-sombrio"
+   ],
+   "causas": [
+    "ev-rishid"
+   ],
+   "gatilhos": [
+    "identidade-dupla",
+    "virar-monstro"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ygo"
+   ],
+   "arco": "arco-battle-city",
+   "lugar": "domino"
+  },
+  {
+   "id": "ev-tres-deuses",
+   "titulo": "o Yugi das trevas vence o torneio e fica com as três cartas dos deuses; Kaiba sai da história",
+   "ordem": 41.3,
+   "era": "era-yugi",
+   "participantes": [
+    "atem",
+    "seto-kaiba"
+   ],
+   "causas": [
+    "ev-marik-sombrio-cai"
+   ],
+   "gatilhos": [
+    "torneio",
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ygo"
+   ],
+   "arco": "arco-battle-city",
+   "lugar": "domino"
+  },
+  {
+   "id": "ev-noa-prende",
+   "titulo": "um navio de batalha é capturado e Noa prende Yugi e os amigos num mundo virtual",
+   "ordem": 42.2,
+   "era": "era-yugi",
+   "participantes": [
+    "noa-kaiba",
+    "yugi-mutou",
+    "seto-kaiba"
+   ],
+   "causas": [
+    "ev-battle-city"
+   ],
+   "gatilhos": [
+    "armadilha",
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ygo-dm"
+   ],
+   "arco": "arco-mundo-virtual",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-big-five",
+   "titulo": "os Big Five, executivos sem corpo, desafiam o grupo com a regra Deck Master e são vencidos e apagados",
+   "ordem": 42.4,
+   "era": "era-yugi",
+   "participantes": [
+    "big-five",
+    "yugi-mutou",
+    "katsuya-jonouchi"
+   ],
+   "causas": [
+    "ev-noa-prende"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "mudanca-de-corpo"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ygo-dm"
+   ],
+   "arco": "arco-mundo-virtual",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-gozaburo",
+   "titulo": "Gozaburo Kaiba surge como o grande antagonista do arco",
+   "ordem": 42.5,
+   "era": "era-yugi",
+   "participantes": [
+    "gozaburo-kaiba",
+    "seto-kaiba",
+    "noa-kaiba"
+   ],
+   "causas": [
+    "ev-big-five"
+   ],
+   "gatilhos": [
+    "pai-ausente",
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-mundo-virtual",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-volta-final",
+   "titulo": "o grupo volta ao mundo real e começam as finais da Battle City",
+   "ordem": 42.6,
+   "era": "era-yugi",
+   "participantes": [
+    "yugi-mutou",
+    "seto-kaiba"
+   ],
+   "causas": [
+    "ev-gozaburo"
+   ],
+   "gatilhos": [
+    "volta-para-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-dm"
+   ],
+   "arco": "arco-mundo-virtual",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-grimo",
+   "titulo": "Yugi enfrenta Grimo, de Doma, num duelo que sela a alma de quem perde; Grimo usa o Selo de Orichalcos",
+   "ordem": 43.1,
+   "era": "era-depois",
+   "participantes": [
+    "yugi-mutou",
+    "grimo"
+   ],
+   "causas": [
+    "ev-mundo-virtual"
+   ],
+   "gatilhos": [
+    "jogo-mortal-anunciado"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ygo-dm"
+   ],
+   "arco": "arco-doma",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-pegasus-acoes",
+   "titulo": "Yugi vai à América a chamado de Pegasus; as ações da Kaiba Corp são compradas por Pegasus, que desafia Kaiba",
+   "ordem": 43.15,
+   "era": "era-depois",
+   "participantes": [
+    "pegasus",
+    "seto-kaiba",
+    "yugi-mutou"
+   ],
+   "causas": [
+    "ev-grimo"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "golpe-de-estado"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ygo-dm"
+   ],
+   "arco": "arco-doma",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-orichalcos",
+   "titulo": "o Orichalcos tira poder das cartas dos deuses e junta almas para reviver o dragão Leviatã",
+   "ordem": 43.2,
+   "era": "era-depois",
+   "participantes": [
+    "dartz",
+    "yugi-mutou"
+   ],
+   "causas": [
+    "ev-pegasus-acoes"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "perda-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-dm"
+   ],
+   "arco": "arco-doma",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-dragoes-lendarios",
+   "titulo": "Yugi, Jonouchi e Kaiba recebem cada um uma carta de dragão lendário",
+   "ordem": 43.3,
+   "era": "era-depois",
+   "participantes": [
+    "yugi-mutou",
+    "katsuya-jonouchi",
+    "seto-kaiba"
+   ],
+   "causas": [
+    "ev-orichalcos"
+   ],
+   "gatilhos": [
+    "oferta-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-dm"
+   ],
+   "arco": "arco-doma",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-dartz-vencido",
+   "titulo": "Dartz é derrotado e o Orichalcos cai",
+   "ordem": 43.6,
+   "era": "era-depois",
+   "participantes": [
+    "dartz",
+    "yugi-mutou"
+   ],
+   "causas": [
+    "ev-dragoes-lendarios"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-dm"
+   ],
+   "arco": "arco-doma",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-tabua",
+   "titulo": "o Yugi das trevas ergue as cartas dos deuses diante da tábua e aparece no trono do palácio egípcio",
+   "ordem": 49.5,
+   "era": "era-yugi",
+   "participantes": [
+    "atem"
+   ],
+   "causas": [
+    "ev-tres-deuses"
+   ],
+   "gatilhos": [
+    "viajante-entre-mundos",
+    "perda-de-memoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ygo"
+   ],
+   "arco": "arco-mundo-das-memorias",
+   "lugar": "egito-antigo"
+  },
+  {
+   "id": "ev-rei-ladrao",
+   "titulo": "o Rei Ladrão Bakura invade o palácio e há batalhas de monstros com os sacerdotes",
+   "ordem": 49.7,
+   "era": "era-yugi",
+   "participantes": [
+    "bakura-sombrio",
+    "priest-seto",
+    "mahad"
+   ],
+   "causas": [
+    "ev-tabua"
+   ],
+   "gatilhos": [
+    "invasao",
+    "roubo"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ygo"
+   ],
+   "arco": "arco-mundo-das-memorias",
+   "lugar": "egito-antigo"
+  },
+  {
+   "id": "ev-vale-reis",
+   "titulo": "Yugi e os amigos entram no mundo das memórias, vão ao Vale dos Reis e Yugi enfrenta Bakura num jogo",
+   "ordem": 50.3,
+   "era": "era-yugi",
+   "participantes": [
+    "yugi-mutou",
+    "bakura-sombrio",
+    "katsuya-jonouchi"
+   ],
+   "causas": [
+    "ev-rei-ladrao"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ygo"
+   ],
+   "arco": "arco-mundo-das-memorias",
+   "lugar": "egito-antigo"
+  },
+  {
+   "id": "ev-nome-atem",
+   "titulo": "o nome verdadeiro do faraó, Atem, é revelado",
+   "ordem": 50.5,
+   "era": "era-yugi",
+   "participantes": [
+    "atem",
+    "yugi-mutou"
+   ],
+   "causas": [
+    "ev-vale-reis"
+   ],
+   "gatilhos": [
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ygo"
+   ],
+   "arco": "arco-mundo-das-memorias",
+   "lugar": "egito-antigo"
+  },
+  {
+   "id": "ev-egito-viagem",
+   "titulo": "com as memórias recuperadas, Atem se prepara para voltar ao além e o grupo vai ao Egito",
+   "ordem": 59.2,
+   "era": "era-yugi",
+   "participantes": [
+    "atem",
+    "yugi-mutou",
+    "anzu-mazaki"
+   ],
+   "causas": [
+    "ev-zorc-derrotado"
+   ],
+   "gatilhos": [
+    "partida-de-alguem",
+    "viagem-obrigatoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ygo"
+   ],
+   "arco": "arco-batalha-cerimonial"
+  },
+  {
+   "id": "ev-marik-cerimonia",
+   "titulo": "Marik explica que é preciso a Batalha Cerimonial e Yugi aceita lutar",
+   "ordem": 59.4,
+   "era": "era-yugi",
+   "participantes": [
+    "marik-ishtar",
+    "yugi-mutou"
+   ],
+   "causas": [
+    "ev-egito-viagem"
+   ],
+   "gatilhos": [
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ygo"
+   ],
+   "arco": "arco-batalha-cerimonial"
+  },
+  {
+   "id": "ev-luxor",
+   "titulo": "no templo real de Luxor começa o último duelo entre Yugi e Atem",
+   "ordem": 59.6,
+   "era": "era-yugi",
+   "participantes": [
+    "yugi-mutou",
+    "atem"
+   ],
+   "causas": [
+    "ev-marik-cerimonia"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ygo"
+   ],
+   "arco": "arco-batalha-cerimonial"
+  },
+  {
+   "id": "ev-duelistas",
+   "titulo": "diante dos amigos, os dois lutam a sério como duelistas",
+   "ordem": 59.8,
+   "era": "era-yugi",
+   "participantes": [
+    "yugi-mutou",
+    "atem",
+    "katsuya-jonouchi",
+    "anzu-mazaki",
+    "hiroto-honda"
+   ],
+   "causas": [
+    "ev-luxor"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ygo"
+   ],
+   "arco": "arco-batalha-cerimonial"
+  },
+  {
+   "id": "ev-dsod-diva",
+   "titulo": "em The Dark Side of Dimensions, Kaiba escava o Quebra-Cabeça; Diva duela com ele e rouba duas peças",
+   "ordem": 70.2,
+   "era": "era-depois",
+   "participantes": [
+    "seto-kaiba",
+    "diva",
+    "sera"
+   ],
+   "causas": [
+    "ev-batalha-cerimonial"
+   ],
+   "gatilhos": [
+    "roubo",
+    "reliquia-roubada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-dsod"
+   ]
+  },
+  {
+   "id": "ev-dsod-atem",
+   "titulo": "Diva é corrompido pelo Anel do Milênio; Kaiba se sacrifica, Yugi chama Atem, que vence Diva e se despede",
+   "ordem": 70.5,
+   "era": "era-depois",
+   "participantes": [
+    "diva",
+    "seto-kaiba",
+    "yugi-mutou",
+    "atem"
+   ],
+   "causas": [
+    "ev-dsod-diva"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "partida-de-alguem"
+   ],
+   "muda": [
+    {
+     "personagem": "atem",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-ygo-dsod"
+   ]
+  },
+  {
+   "id": "ev-dsod-fim",
+   "titulo": "o grupo se forma, Anzu vai para Nova York e Kaiba manda a consciência ao além para desafiar Atem",
+   "ordem": 70.8,
+   "era": "era-depois",
+   "participantes": [
+    "anzu-mazaki",
+    "seto-kaiba"
+   ],
+   "causas": [
+    "ev-dsod-atem"
+   ],
+   "gatilhos": [
+    "partida-de-alguem",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-dsod"
+   ]
+  },
+  {
+   "id": "ev-gx",
+   "titulo": "em GX, os Cavaleiros das Sombras de Kagemaru tentam reviver as Feras Sagradas e Jaden e os amigos os vencem",
+   "ordem": 100,
+   "era": "era-depois",
+   "participantes": [
+    "jaden",
+    "kagemaru",
+    "zane"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "monstro-solto",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-gx"
+   ],
+   "cont": "gx"
+  },
+  {
+   "id": "ev-gx-yubel",
+   "titulo": "Jaden é possuído pelo Rei Supremo, descobre que Yubel era a guardiã dele e se funde a ela",
+   "ordem": 101,
+   "era": "era-depois",
+   "participantes": [
+    "jaden",
+    "yubel"
+   ],
+   "causas": [
+    "ev-gx"
+   ],
+   "gatilhos": [
+    "verdadeira-origem",
+    "mudanca-de-corpo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-gx"
+   ],
+   "cont": "gx"
+  },
+  {
+   "id": "ev-5ds",
+   "titulo": "em 5D's, Jack rouba o Duel Runner e o Dragão Poeira Estelar de Yusei e foge de Satellite para Neo Domino",
+   "ordem": 110,
+   "era": "era-depois",
+   "participantes": [
+    "jack-atlas",
+    "yusei"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "traicao-de-amigo",
+    "roubo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-5ds"
+   ],
+   "cont": "5ds"
+  },
+  {
+   "id": "ev-5ds-zone",
+   "titulo": "Yusei vence Z-one, que se sacrifica para destruir o Ark Cradle",
+   "ordem": 111,
+   "era": "era-depois",
+   "participantes": [
+    "yusei",
+    "z-one"
+   ],
+   "causas": [
+    "ev-5ds"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "z-one",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ygo-5ds"
+   ],
+   "cont": "5ds"
+  },
+  {
+   "id": "ev-zexal",
+   "titulo": "em Zexal, Astral aparece para Yuma num duelo com Shark; as memórias dele viraram 100 cartas Numbers",
+   "ordem": 120,
+   "era": "era-depois",
+   "participantes": [
+    "yuma",
+    "astral",
+    "shark"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "perda-de-memoria",
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-zexal"
+   ],
+   "cont": "zexal"
+  },
+  {
+   "id": "ev-arc-v",
+   "titulo": "em Arc-V, Yuya desperta a Invocação Pêndulo; depois Zarc toma o corpo dele e Ray ajuda Yuya a vencê-lo",
+   "ordem": 130,
+   "era": "era-depois",
+   "participantes": [
+    "yuya",
+    "zarc",
+    "ray"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "despertar-de-poder",
+    "mudanca-de-corpo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-arcv"
+   ],
+   "cont": "arc-v"
+  },
+  {
+   "id": "ev-vrains",
+   "titulo": "em VRAINS, Playmaker captura a IA Ai, que cria a Tempestade de Dados; ele vence Varis e os Cavaleiros de Hanoi",
+   "ordem": 140,
+   "era": "era-depois",
+   "participantes": [
+    "yusaku",
+    "ai-vrains",
+    "varis"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "criatura-encontrada",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-vrains"
+   ],
+   "cont": "vrains"
+  },
+  {
+   "id": "ev-sevens",
+   "titulo": "em Sevens, Yuga Ohdo vence Otes e cria o Rush Duel; a Goha manda gente para impedir e eles viram amigos de Yuga",
+   "ordem": 150,
+   "era": "era-depois",
+   "participantes": [
+    "yuga",
+    "otes",
+    "romin",
+    "gavin"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "sonho-de-ser-o-maior",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-sevens"
+   ],
+   "cont": "sevens"
+  },
+  {
+   "id": "ev-go-rush",
+   "titulo": "em Go Rush!!, Yuhi e Yuamu conhecem Yudias Velgear, alienígena que veio entender o Rush Duel; Yuga vai parar em Mutsuba",
+   "ordem": 160,
+   "era": "era-depois",
+   "participantes": [
+    "yuhi",
+    "yuamu",
+    "yudias",
+    "yuga"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "encontro",
+    "viajante-entre-mundos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-gorush"
+   ],
+   "cont": "go-rush"
+  },
+  {
    "id": "ev-quebra-cabeca",
    "titulo": "Yugi monta o Quebra-Cabeça do Milênio e liberta um espírito que desafia vilões para Jogos das Sombras",
    "ordem": 10,

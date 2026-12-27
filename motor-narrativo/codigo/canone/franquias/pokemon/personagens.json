@@ -1028,6 +1028,776 @@
    ],
    "cont": "jogos",
    "genero": "m"
+  },
+  {
+   "id": "professor-elm",
+   "nome": "Professor Elm",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-gs"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "ethan",
+   "nome": "protagonista de Johto",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-gs"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "professor-birch",
+   "nome": "Professor Birch",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-rs"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "wally",
+   "nome": "Wally",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-rs"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "barry",
+   "nome": "Barry",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-dp"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "professora-juniper",
+   "nome": "Professora Juniper",
+   "papel": "mentora",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-bw"
+   ],
+   "cont": "jogos",
+   "genero": "f"
+  },
+  {
+   "id": "cheren",
+   "nome": "Cheren",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-bw"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "bianca",
+   "nome": "Bianca",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-bw"
+   ],
+   "cont": "jogos",
+   "genero": "f"
+  },
+  {
+   "id": "hilbert",
+   "nome": "protagonista de Unova",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-bw"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "alder",
+   "nome": "Alder",
+   "papel": "campeão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-bw"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "looker",
+   "nome": "Looker",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-bw"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "shauna",
+   "nome": "Shauna",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-xy"
+   ],
+   "cont": "jogos",
+   "genero": "f"
+  },
+  {
+   "id": "tierno",
+   "nome": "Tierno",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-xy"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "trevor",
+   "nome": "Trevor",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-xy"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "professor-sycamore",
+   "nome": "Professor Sycamore",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-xy"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "az",
+   "nome": "AZ",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-xy"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "korrina",
+   "nome": "Korrina",
+   "papel": "mentora",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-xy"
+   ],
+   "cont": "jogos",
+   "genero": "f"
+  },
+  {
+   "id": "gurkinn",
+   "nome": "Gurkinn",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-xy"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "diantha",
+   "nome": "Diantha",
+   "papel": "campeã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-xy"
+   ],
+   "cont": "jogos",
+   "genero": "f"
+  },
+  {
+   "id": "professor-kukui",
+   "nome": "Professor Kukui",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-sm"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "elio",
+   "nome": "protagonista de Alola",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-sm"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "hau",
+   "nome": "Hau",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-sm"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "guzma",
+   "nome": "Guzma",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-sm"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "professora-magnolia",
+   "nome": "Professora Magnolia",
+   "papel": "mentora",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-swsh"
+   ],
+   "cont": "jogos",
+   "genero": "f"
+  },
+  {
+   "id": "sonia",
+   "nome": "Sonia",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-swsh"
+   ],
+   "cont": "jogos",
+   "genero": "f"
+  },
+  {
+   "id": "victor",
+   "nome": "protagonista de Galar",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-swsh"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "bede",
+   "nome": "Bede",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-swsh"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "marnie",
+   "nome": "Marnie",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-swsh"
+   ],
+   "cont": "jogos",
+   "genero": "f"
+  },
+  {
+   "id": "sordward",
+   "nome": "Sordward",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-swsh"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "shielbert",
+   "nome": "Shielbert",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-swsh"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "arven",
+   "nome": "Arven",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-sv"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "juliana",
+   "nome": "protagonista de Paldea",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-sv"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "professor-laventon",
+   "nome": "Professor Laventon",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-la"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "rei",
+   "nome": "protagonista de Hisui",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-la"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "kamado",
+   "nome": "Kamado",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-la"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "volo",
+   "nome": "Volo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-la"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "taunie",
+   "nome": "Taunie",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-za"
+   ],
+   "cont": "jogos",
+   "genero": "f"
+  },
+  {
+   "id": "urbain",
+   "nome": "Urbain",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-za"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "jett",
+   "nome": "Jett",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-za"
+   ],
+   "cont": "jogos",
+   "genero": "f"
+  },
+  {
+   "id": "ange",
+   "nome": "Ange",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-za"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "ritchie",
+   "nome": "Ritchie",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-indigo"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "paul",
+   "nome": "Paul",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-anime-dp"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "hunter-j",
+   "nome": "Caçadora J",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-anime-dp"
+   ],
+   "cont": "anime",
+   "genero": "f"
+  },
+  {
+   "id": "trip",
+   "nome": "Trip",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-anime-bw"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "lenora",
+   "nome": "Lenora",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-anime-bw"
+   ],
+   "cont": "anime",
+   "genero": "f"
+  },
+  {
+   "id": "viola",
+   "nome": "Viola",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-anime-xy"
+   ],
+   "cont": "anime",
+   "genero": "f"
+  },
+  {
+   "id": "professora-cerise",
+   "nome": "Professor Cerise",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-journeys"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "amethio",
+   "nome": "Amethio",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-horizons"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "friede",
+   "nome": "Friede",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-horizons"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "diana",
+   "nome": "Diana",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-horizons"
+   ],
+   "cont": "anime",
+   "genero": "f"
+  },
+  {
+   "id": "green",
+   "nome": "Green",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-adventures"
+   ],
+   "cont": "adventures",
+   "genero": "f"
+  },
+  {
+   "id": "yellow",
+   "nome": "Yellow",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-adventures"
+   ],
+   "cont": "adventures",
+   "genero": "f"
+  },
+  {
+   "id": "gold",
+   "nome": "Gold",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-adventures"
+   ],
+   "cont": "adventures",
+   "genero": "m"
+  },
+  {
+   "id": "crystal",
+   "nome": "Crystal",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-adventures"
+   ],
+   "cont": "adventures",
+   "genero": "f"
+  },
+  {
+   "id": "emerald",
+   "nome": "Emerald",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pk-adventures"
+   ],
+   "cont": "adventures",
+   "genero": "m"
   }
  ]
 }

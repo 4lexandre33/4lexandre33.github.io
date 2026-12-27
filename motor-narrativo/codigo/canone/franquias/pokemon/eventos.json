@@ -781,6 +781,1777 @@
    ],
    "arco": "anime-horizons",
    "cont": "anime"
+  },
+  {
+   "id": "ev-oak-capim",
+   "titulo": "o Professor Carvalho impede o jogador de entrar sozinho no mato alto e o leva ao laboratório",
+   "ordem": 10.1,
+   "era": "era-geracoes",
+   "participantes": [
+    "professor-oak",
+    "red"
+   ],
+   "causas": [
+    "ev-hisui"
+   ],
+   "gatilhos": [
+    "primeiro-parceiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-rby"
+   ],
+   "arco": "gen-1",
+   "lugar": "pallet",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-rival-escolhe",
+   "titulo": "o neto do Professor Carvalho escolhe o seu inicial e desafia o jogador",
+   "ordem": 10.2,
+   "era": "era-geracoes",
+   "participantes": [
+    "blue",
+    "red",
+    "professor-oak"
+   ],
+   "causas": [
+    "ev-oak-capim"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-rby"
+   ],
+   "arco": "gen-1",
+   "lugar": "pallet",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-oito-insignias",
+   "titulo": "o jogador vence os líderes de ginásio e junta as oito insígnias",
+   "ordem": 10.5,
+   "era": "era-geracoes",
+   "participantes": [
+    "red"
+   ],
+   "causas": [
+    "ev-kanto-rocket"
+   ],
+   "gatilhos": [
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-rby"
+   ],
+   "arco": "gen-1",
+   "lugar": "kanto",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-elm-inicial",
+   "titulo": "o Professor Elm dá ao jogador a escolha de um inicial",
+   "ordem": 19.5,
+   "era": "era-geracoes",
+   "participantes": [
+    "professor-elm",
+    "ethan"
+   ],
+   "causas": [
+    "ev-kanto-liga"
+   ],
+   "gatilhos": [
+    "primeiro-parceiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-gs"
+   ],
+   "arco": "gen-2",
+   "lugar": "johto",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-silver-rouba",
+   "titulo": "o rival, que roubou um Pokémon de Elm, desafia o jogador várias vezes",
+   "ordem": 19.7,
+   "era": "era-geracoes",
+   "participantes": [
+    "silver",
+    "ethan"
+   ],
+   "causas": [
+    "ev-elm-inicial"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "roubo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-gs"
+   ],
+   "arco": "gen-2",
+   "lugar": "johto",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-red-monte-silver",
+   "titulo": "depois dos ginásios de Kanto, a última batalha é contra Red no Monte Silver",
+   "ordem": 21.5,
+   "era": "era-geracoes",
+   "participantes": [
+    "ethan",
+    "red"
+   ],
+   "causas": [
+    "ev-johto-liga"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-gs"
+   ],
+   "arco": "gen-2",
+   "lugar": "monte-silver",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-birch-resgate",
+   "titulo": "o jogador protege o Professor Birch de um Poochyena e ganha um inicial",
+   "ordem": 29.5,
+   "era": "era-geracoes",
+   "participantes": [
+    "professor-birch",
+    "brendan",
+    "may"
+   ],
+   "causas": [
+    "ev-johto-liga"
+   ],
+   "gatilhos": [
+    "pedido-de-ajuda",
+    "primeiro-parceiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-rs"
+   ],
+   "arco": "gen-3",
+   "lugar": "hoenn",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-orbe",
+   "titulo": "antes do oitavo ginásio, o líder da equipe vilã desperta Groudon ou Kyogre com um orbe, e o clima de Hoenn enlouquece até o jogador vencer ou capturar o Pokémon",
+   "ordem": 30.5,
+   "era": "era-geracoes",
+   "participantes": [
+    "brendan",
+    "may"
+   ],
+   "causas": [
+    "ev-hoenn-equipes"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-rs"
+   ],
+   "arco": "gen-3",
+   "lugar": "hoenn",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-wally",
+   "titulo": "Norman apresenta Wally, um menino doente que o jogador ajuda a capturar um Pokémon; Wally vira o último desafiante antes da Elite dos Quatro",
+   "ordem": 31.5,
+   "era": "era-geracoes",
+   "participantes": [
+    "norman",
+    "wally",
+    "brendan"
+   ],
+   "causas": [
+    "ev-hoenn-steven"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "crianca-sob-cuidado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-rs"
+   ],
+   "arco": "gen-3",
+   "lugar": "hoenn",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-rowan-maleta",
+   "titulo": "o protagonista e o rival Barry abrem a maleta do Professor Rowan e ganham um inicial",
+   "ordem": 39.5,
+   "era": "era-geracoes",
+   "participantes": [
+    "lucas",
+    "barry",
+    "professor-rowan"
+   ],
+   "causas": [
+    "ev-hoenn-steven"
+   ],
+   "gatilhos": [
+    "primeiro-parceiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-dp"
+   ],
+   "arco": "gen-4",
+   "lugar": "sinnoh",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-corrente-vermelha",
+   "titulo": "a Equipe Galáctica captura Uxie, Azelf e Mesprit e faz a Corrente Vermelha",
+   "ordem": 40.3,
+   "era": "era-geracoes",
+   "participantes": [
+    "lucas"
+   ],
+   "causas": [
+    "ev-sinnoh-galactic"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-dp"
+   ],
+   "arco": "gen-4",
+   "lugar": "sinnoh",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-pilar-lanca",
+   "titulo": "no Monte Coronet, o líder da Equipe Galáctica invoca Dialga ou Palkia; o protagonista o enfrenta e Sinnoh volta ao normal",
+   "ordem": 40.6,
+   "era": "era-geracoes",
+   "participantes": [
+    "lucas"
+   ],
+   "causas": [
+    "ev-corrente-vermelha"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-dp"
+   ],
+   "arco": "gen-4",
+   "lugar": "sinnoh",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-cynthia-vencida",
+   "titulo": "o protagonista vence Cynthia e vira o novo Campeão de Sinnoh",
+   "ordem": 41.5,
+   "era": "era-geracoes",
+   "participantes": [
+    "lucas",
+    "cynthia"
+   ],
+   "causas": [
+    "ev-pilar-lanca"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-dp"
+   ],
+   "arco": "gen-4",
+   "lugar": "sinnoh",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-juniper",
+   "titulo": "a Professora Juniper dá ao jogador um inicial; Cheren e Bianca viram rivais",
+   "ordem": 49.5,
+   "era": "era-geracoes",
+   "participantes": [
+    "professora-juniper",
+    "cheren",
+    "bianca",
+    "hilbert"
+   ],
+   "causas": [
+    "ev-sinnoh-arceus"
+   ],
+   "gatilhos": [
+    "primeiro-parceiro",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-bw"
+   ],
+   "arco": "gen-5",
+   "lugar": "unova",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-n-campeao",
+   "titulo": "depois da Elite dos Quatro, N já venceu Alder e é Campeão; o jogador enfrenta Reshiram ou Zekrom",
+   "ordem": 50.5,
+   "era": "era-geracoes",
+   "participantes": [
+    "n",
+    "alder",
+    "hilbert"
+   ],
+   "causas": [
+    "ev-unova-plasma"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-bw"
+   ],
+   "arco": "gen-5",
+   "lugar": "unova",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-ghetsis-preso",
+   "titulo": "Ghetsis revela o plano de controlar os Pokémon e é preso depois de perder",
+   "ordem": 50.7,
+   "era": "era-geracoes",
+   "participantes": [
+    "ghetsis",
+    "hilbert"
+   ],
+   "causas": [
+    "ev-n-campeao"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-bw"
+   ],
+   "arco": "gen-5",
+   "lugar": "unova",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-looker-sabios",
+   "titulo": "no pós-jogo, Looker pede ao jogador que encontre os Sábios restantes da Equipe Plasma",
+   "ordem": 50.9,
+   "era": "era-geracoes",
+   "participantes": [
+    "looker",
+    "hilbert"
+   ],
+   "causas": [
+    "ev-ghetsis-preso"
+   ],
+   "gatilhos": [
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-bw"
+   ],
+   "arco": "gen-5",
+   "lugar": "unova",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-vaniville",
+   "titulo": "o jogador se muda para Vaniville e conhece Shauna, Tierno, Trevor e o rival, chamados pelo Professor Sycamore",
+   "ordem": 59.5,
+   "era": "era-geracoes",
+   "participantes": [
+    "shauna",
+    "tierno",
+    "trevor",
+    "calem",
+    "serena",
+    "professor-sycamore"
+   ],
+   "causas": [
+    "ev-unova-ghetsis"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "primeiro-parceiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-xy"
+   ],
+   "arco": "gen-6",
+   "lugar": "kalos",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-az",
+   "titulo": "sob um café de Lumiose, o jogador acha o laboratório secreto da Equipe Flare e conhece AZ, rei de 3 mil anos",
+   "ordem": 60.3,
+   "era": "era-geracoes",
+   "participantes": [
+    "calem",
+    "lysandre",
+    "az"
+   ],
+   "causas": [
+    "ev-kalos-flare"
+   ],
+   "gatilhos": [
+    "lugar-proibido",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-xy"
+   ],
+   "arco": "gen-6",
+   "lugar": "lumiose",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-korrina",
+   "titulo": "em Shalour, Gurkinn e Korrina ensinam a Mega Evolução ao jogador",
+   "ordem": 60.5,
+   "era": "era-geracoes",
+   "participantes": [
+    "korrina",
+    "gurkinn",
+    "calem"
+   ],
+   "causas": [
+    "ev-az"
+   ],
+   "gatilhos": [
+    "treino-com-mestre",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-xy"
+   ],
+   "arco": "gen-6",
+   "lugar": "kalos",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-diantha",
+   "titulo": "o jogador vence a Campeã Diantha e vira o Campeão de Kalos",
+   "ordem": 61.5,
+   "era": "era-geracoes",
+   "participantes": [
+    "calem",
+    "diantha"
+   ],
+   "causas": [
+    "ev-kalos-final"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-xy"
+   ],
+   "arco": "gen-6",
+   "lugar": "kalos",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-nebby",
+   "titulo": "o jogador salva Nebby, o Pokémon de Lillie, e recebe um inicial do Professor Kukui",
+   "ordem": 69.5,
+   "era": "era-geracoes",
+   "participantes": [
+    "lillie",
+    "professor-kukui",
+    "elio"
+   ],
+   "causas": [
+    "ev-kalos-final"
+   ],
+   "gatilhos": [
+    "pedido-de-ajuda",
+    "primeiro-parceiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-sm"
+   ],
+   "arco": "gen-7",
+   "lugar": "alola",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-desafio-ilhas",
+   "titulo": "o Desafio das Ilhas com Hau, contra a Equipe Skull de Guzma e Gladion",
+   "ordem": 69.7,
+   "era": "era-geracoes",
+   "participantes": [
+    "hau",
+    "guzma",
+    "gladion",
+    "elio"
+   ],
+   "causas": [
+    "ev-nebby"
+   ],
+   "gatilhos": [
+    "torneio",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-sm"
+   ],
+   "arco": "gen-7",
+   "lugar": "alola",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-ultra-espaco",
+   "titulo": "Nebby evolui em Solgaleo ou Lunala no Altar; o jogador e Lillie vão ao Ultra Espaço enfrentar Lusamine",
+   "ordem": 70.5,
+   "era": "era-geracoes",
+   "participantes": [
+    "lillie",
+    "lusamine",
+    "elio"
+   ],
+   "causas": [
+    "ev-alola-ultra-bestas"
+   ],
+   "gatilhos": [
+    "membro-capturado",
+    "nova-transformacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-sm"
+   ],
+   "arco": "gen-7",
+   "lugar": "alola",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-kukui-final",
+   "titulo": "o jogador vira o primeiro Campeão da Liga de Alola vencendo Kukui",
+   "ordem": 70.8,
+   "era": "era-geracoes",
+   "participantes": [
+    "elio",
+    "professor-kukui"
+   ],
+   "causas": [
+    "ev-ultra-espaco"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-sm"
+   ],
+   "arco": "gen-7",
+   "lugar": "alola",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-magnolia",
+   "titulo": "o jogador e Hop recebem iniciais de Leon e visitam a Professora Magnolia e Sonia, que os convencem a indicar os dois ao Desafio de Ginásios",
+   "ordem": 79.5,
+   "era": "era-geracoes",
+   "participantes": [
+    "hop",
+    "leon",
+    "professora-magnolia",
+    "sonia",
+    "victor"
+   ],
+   "causas": [
+    "ev-alola-rainbow"
+   ],
+   "gatilhos": [
+    "primeiro-parceiro",
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-swsh"
+   ],
+   "arco": "gen-8",
+   "lugar": "galar",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-equipe-yell",
+   "titulo": "os rivais Bede e Marnie aparecem com a Equipe Yell, que tenta impedir quem quer completar o desafio",
+   "ordem": 79.7,
+   "era": "era-geracoes",
+   "participantes": [
+    "bede",
+    "marnie",
+    "victor"
+   ],
+   "causas": [
+    "ev-magnolia"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-swsh"
+   ],
+   "arco": "gen-8",
+   "lugar": "galar",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-sordward",
+   "titulo": "no pós-jogo, Sordward e Shielbert tentam enlouquecer Zacian e Zamazenta e são presos",
+   "ordem": 81.5,
+   "era": "era-geracoes",
+   "participantes": [
+    "sordward",
+    "shielbert",
+    "hop",
+    "victor"
+   ],
+   "causas": [
+    "ev-galar-campeao"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-swsh"
+   ],
+   "arco": "gen-8",
+   "lugar": "galar",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-herba-mystica",
+   "titulo": "Arven pede ajuda para achar cinco Herba Mystica; os dois vencem os Titãs e curam Mabosstiff e Koraidon ou Miraidon",
+   "ordem": 90.5,
+   "era": "era-geracoes",
+   "participantes": [
+    "arven",
+    "juliana"
+   ],
+   "causas": [
+    "ev-paldea-academia"
+   ],
+   "gatilhos": [
+    "missao-recebida",
+    "doenca-grave"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-sv"
+   ],
+   "arco": "gen-9",
+   "lugar": "paldea",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-area-zero",
+   "titulo": "Nemona, Penny e Arven vão com o jogador ao Laboratório Zero; Koraidon e Miraidon se revelam Pokémon Paradoxo",
+   "ordem": 91.5,
+   "era": "era-geracoes",
+   "participantes": [
+    "arven",
+    "nemona",
+    "penny",
+    "juliana"
+   ],
+   "causas": [
+    "ev-paldea-penny"
+   ],
+   "gatilhos": [
+    "lugar-proibido",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-sv"
+   ],
+   "arco": "gen-9",
+   "lugar": "paldea",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-ia-professor",
+   "titulo": "o professor do laboratório é uma IA no lugar do professor de verdade, já morto; o jogador a vence e ela parte para outro tempo",
+   "ordem": 91.8,
+   "era": "era-geracoes",
+   "participantes": [
+    "arven",
+    "juliana"
+   ],
+   "causas": [
+    "ev-area-zero"
+   ],
+   "gatilhos": [
+    "revelacao",
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-sv"
+   ],
+   "arco": "gen-9",
+   "lugar": "paldea",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-laventon",
+   "titulo": "Arceus manda o jogador a Hisui por uma fenda no espaço-tempo; o Professor Laventon o encontra e o leva à Vila Jubilife",
+   "ordem": 1.2,
+   "era": "era-hisui",
+   "participantes": [
+    "arceus",
+    "professor-laventon",
+    "rei"
+   ],
+   "causas": [
+    "ev-hisui"
+   ],
+   "gatilhos": [
+    "viajante-entre-mundos",
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-la"
+   ],
+   "arco": "legends-arceus",
+   "lugar": "hisui",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-kamado-exila",
+   "titulo": "a fenda enlouquece os Pokémon Nobres; depois de cinco, Kamado culpa o jogador e o expulsa da vila",
+   "ordem": 1.5,
+   "era": "era-hisui",
+   "participantes": [
+    "kamado",
+    "rei"
+   ],
+   "causas": [
+    "ev-laventon"
+   ],
+   "gatilhos": [
+    "falsa-acusacao",
+    "exilio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-la"
+   ],
+   "arco": "legends-arceus",
+   "lugar": "hisui",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-volo",
+   "titulo": "no pós-jogo, Volo trai o jogador no Templo de Sinnoh: aliado de Giratina, tenta roubar as Placas; o jogador vence os dois",
+   "ordem": 2.5,
+   "era": "era-hisui",
+   "participantes": [
+    "volo",
+    "rei"
+   ],
+   "causas": [
+    "ev-hisui-arceus"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo",
+    "reliquia-roubada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-la"
+   ],
+   "arco": "legends-arceus",
+   "lugar": "hisui",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-hotel-z",
+   "titulo": "o jogador chega a Lumiose; Taunie ou Urbain o leva ao Hotel Z, de AZ, e ele entra na Equipe MZ",
+   "ordem": 94.5,
+   "era": "era-lumiose",
+   "participantes": [
+    "taunie",
+    "urbain",
+    "az"
+   ],
+   "causas": [
+    "ev-kalos-final"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-za"
+   ],
+   "arco": "legends-za",
+   "lugar": "lumiose",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-mega-rebelde",
+   "titulo": "Jett, da Quasartico, recruta o jogador contra a Mega Evolução rebelde; ele conhece Zygarde e L, que é Lysandre",
+   "ordem": 95.5,
+   "era": "era-lumiose",
+   "participantes": [
+    "jett",
+    "lysandre"
+   ],
+   "causas": [
+    "ev-lumiose"
+   ],
+   "gatilhos": [
+    "missao-recebida",
+    "identidade-dupla"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-za"
+   ],
+   "arco": "legends-za",
+   "lugar": "lumiose",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-az-morre",
+   "titulo": "Ange transforma a Torre Prisma num monstro; o jogador e Zygarde o vencem e AZ morre logo depois",
+   "ordem": 96.5,
+   "era": "era-lumiose",
+   "participantes": [
+    "ange",
+    "az",
+    "taunie"
+   ],
+   "causas": [
+    "ev-lumiose-royale"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [
+    {
+     "personagem": "az",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-pk-za"
+   ],
+   "arco": "legends-za",
+   "lugar": "lumiose",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-spearow",
+   "titulo": "Pikachu expulsa os Spearow com um Trovão e destrói a bicicleta de Misty",
+   "ordem": 100.1,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "pikachu-do-ash",
+    "misty"
+   ],
+   "causas": [
+    "ev-ash-pikachu"
+   ],
+   "gatilhos": [
+    "primeiro-parceiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-indigo"
+   ],
+   "arco": "anime-original",
+   "lugar": "pallet",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-brock-entra",
+   "titulo": "Brock vence Ash no Ginásio de Pewter; Ash vence a revanche e Brock passa a viajar com ele",
+   "ordem": 100.3,
+   "era": "era-anime-ash",
+   "participantes": [
+    "brock",
+    "ash",
+    "pikachu-do-ash"
+   ],
+   "causas": [
+    "ev-spearow"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro",
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-indigo"
+   ],
+   "arco": "anime-original",
+   "lugar": "kanto",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-st-anne",
+   "titulo": "o plano da Equipe Rocket no navio St. Anne falha, o navio afunda e o Magikarp de James evolui em Gyarados",
+   "ordem": 100.5,
+   "era": "era-anime-ash",
+   "participantes": [
+    "jessie",
+    "james",
+    "meowth-da-rocket",
+    "ash"
+   ],
+   "causas": [
+    "ev-brock-entra"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-indigo"
+   ],
+   "arco": "anime-original",
+   "lugar": "kanto",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-ritchie",
+   "titulo": "na Liga Índigo, Ash perde para Ritchie quando Charizard se recusa a obedecer",
+   "ordem": 100.8,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "ritchie"
+   ],
+   "causas": [
+    "ev-st-anne"
+   ],
+   "gatilhos": [
+    "torneio",
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-indigo"
+   ],
+   "arco": "anime-original",
+   "lugar": "kanto",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-adv-birch",
+   "titulo": "em Hoenn, Ash e o Professor Birch acham Pikachu sobrecarregado; May começa a jornada com Torchic",
+   "ordem": 101.5,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "may",
+    "pikachu-do-ash"
+   ],
+   "causas": [
+    "ev-ash-ilhas-laranja"
+   ],
+   "gatilhos": [
+    "primeiro-parceiro",
+    "doenca-grave"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-advanced"
+   ],
+   "arco": "anime-advanced",
+   "lugar": "hoenn",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-adv-max",
+   "titulo": "Ash conhece Max em Petalburg e a Equipe Rocket interrompe a batalha com Norman",
+   "ordem": 101.6,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "max",
+    "norman",
+    "jessie",
+    "james"
+   ],
+   "causas": [
+    "ev-adv-birch"
+   ],
+   "gatilhos": [
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-advanced"
+   ],
+   "arco": "anime-advanced",
+   "lugar": "hoenn",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-adv-brock",
+   "titulo": "Ash captura um Taillow e Brock volta ao grupo",
+   "ordem": 101.7,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "brock"
+   ],
+   "causas": [
+    "ev-adv-max"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-advanced"
+   ],
+   "arco": "anime-advanced",
+   "lugar": "hoenn",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-adv-equipes",
+   "titulo": "as Equipes Magma e Aqua tentam tomar a mesma Base Secreta e brigam entre si",
+   "ordem": 101.8,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "may"
+   ],
+   "causas": [
+    "ev-adv-brock"
+   ],
+   "gatilhos": [
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-advanced"
+   ],
+   "arco": "anime-advanced",
+   "lugar": "hoenn",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-dp-paul",
+   "titulo": "em Sinnoh, Ash salva Pikachu da Equipe Rocket, conhece Dawn e começa a rivalidade com Paul",
+   "ordem": 102.5,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "dawn",
+    "paul"
+   ],
+   "causas": [
+    "ev-ash-hoenn"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-anime-dp"
+   ],
+   "arco": "anime-dp",
+   "lugar": "sinnoh",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-dp-hunter-j",
+   "titulo": "a Caçadora J sequestra Pikachu e Meowth, e o grupo se alia à Equipe Rocket para resgatá-los",
+   "ordem": 102.6,
+   "era": "era-anime-ash",
+   "participantes": [
+    "hunter-j",
+    "pikachu-do-ash",
+    "meowth-da-rocket",
+    "jessie",
+    "james",
+    "ash"
+   ],
+   "causas": [
+    "ev-dp-paul"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-anime-dp"
+   ],
+   "arco": "anime-dp",
+   "lugar": "sinnoh",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-dp-cynthia",
+   "titulo": "Paul desafia a Campeã Cynthia e perde para o Garchomp dela",
+   "ordem": 102.7,
+   "era": "era-anime-ash",
+   "participantes": [
+    "paul",
+    "cynthia"
+   ],
+   "causas": [
+    "ev-dp-hunter-j"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-anime-dp"
+   ],
+   "arco": "anime-dp",
+   "lugar": "sinnoh",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-dp-chimchar",
+   "titulo": "Chimchar entra no time de Ash",
+   "ordem": 102.8,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "paul"
+   ],
+   "causas": [
+    "ev-dp-cynthia"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-anime-dp"
+   ],
+   "arco": "anime-dp",
+   "lugar": "sinnoh",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-bw-zekrom",
+   "titulo": "em Unova, uma nuvem negra atinge Pikachu e a Professora Juniper liga a perda dos golpes elétricos a Zekrom",
+   "ordem": 103.5,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "pikachu-do-ash",
+    "professora-juniper",
+    "zekrom"
+   ],
+   "causas": [
+    "ev-ash-sinnoh"
+   ],
+   "gatilhos": [
+    "perda-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-anime-bw"
+   ],
+   "arco": "anime-bw",
+   "lugar": "unova",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-bw-iris",
+   "titulo": "Ash conhece Iris, que entra na jornada; um Oshawott salva Pikachu e Axew da Equipe Rocket",
+   "ordem": 103.6,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "iris"
+   ],
+   "causas": [
+    "ev-bw-zekrom"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-anime-bw"
+   ],
+   "arco": "anime-bw",
+   "lugar": "unova",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-bw-trip",
+   "titulo": "Ash perde uma batalha de rivais para Trip",
+   "ordem": 103.7,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "trip"
+   ],
+   "causas": [
+    "ev-bw-iris"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-anime-bw"
+   ],
+   "arco": "anime-bw",
+   "lugar": "unova",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-bw-lenora",
+   "titulo": "na revanche, Ash ganha a Insígnia Básica de Lenora",
+   "ordem": 103.8,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "lenora"
+   ],
+   "causas": [
+    "ev-bw-trip"
+   ],
+   "gatilhos": [
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-anime-bw"
+   ],
+   "arco": "anime-bw",
+   "lugar": "unova",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-xy-clemont",
+   "titulo": "em Kalos, Ash é barrado no Ginásio de Lumiose e conhece Clemont e Bonnie",
+   "ordem": 104.5,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "clemont",
+    "bonnie"
+   ],
+   "causas": [
+    "ev-ash-unova"
+   ],
+   "gatilhos": [
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-anime-xy"
+   ],
+   "arco": "anime-xy",
+   "lugar": "lumiose",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-xy-froakie",
+   "titulo": "Ash, Pikachu e Froakie libertam um Garchomp sabotado pela Equipe Rocket; Froakie entra no time",
+   "ordem": 104.6,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "pikachu-do-ash"
+   ],
+   "causas": [
+    "ev-xy-clemont"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-anime-xy"
+   ],
+   "arco": "anime-xy",
+   "lugar": "kalos",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-xy-serena",
+   "titulo": "Ash perde para Viola em Santalune e reencontra Serena",
+   "ordem": 104.7,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "serena",
+    "viola"
+   ],
+   "causas": [
+    "ev-xy-froakie"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-anime-xy"
+   ],
+   "arco": "anime-xy",
+   "lugar": "kalos",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-xy-clembot",
+   "titulo": "Clemont se revela líder do Ginásio de Lumiose e retoma o ginásio do robô Clembot com Ash",
+   "ordem": 104.8,
+   "era": "era-anime-ash",
+   "participantes": [
+    "clemont",
+    "ash"
+   ],
+   "causas": [
+    "ev-xy-serena"
+   ],
+   "gatilhos": [
+    "identidade-dupla"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-anime-xy"
+   ],
+   "arco": "anime-xy",
+   "lugar": "lumiose",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-sm-escola",
+   "titulo": "em Alola, Ash conhece a turma da Escola Pokémon; Tapu Koko lhe dá um Anel Z e ele decide ficar",
+   "ordem": 105.5,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "mallow",
+    "lillie",
+    "lana",
+    "sophocles",
+    "kiawe"
+   ],
+   "causas": [
+    "ev-ash-kalos"
+   ],
+   "gatilhos": [
+    "convite-para-escola",
+    "oferta-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-anime-sm"
+   ],
+   "arco": "anime-sm",
+   "lugar": "alola",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-sm-rowlet",
+   "titulo": "Rowlet escolhe Ash como treinador",
+   "ordem": 105.6,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash"
+   ],
+   "causas": [
+    "ev-sm-escola"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-anime-sm"
+   ],
+   "arco": "anime-sm",
+   "lugar": "alola",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-sm-snowy",
+   "titulo": "o ovo de Lillie choca um Vulpix de Alola e Lillie toca um Pokémon pela primeira vez",
+   "ordem": 105.7,
+   "era": "era-anime-ash",
+   "participantes": [
+    "lillie"
+   ],
+   "causas": [
+    "ev-sm-escola"
+   ],
+   "gatilhos": [
+    "crianca-sob-cuidado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-anime-sm"
+   ],
+   "arco": "anime-sm",
+   "lugar": "alola",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-sm-litten",
+   "titulo": "depois da morte de Stoutland, Litten empata com Pikachu e escolhe Ash",
+   "ordem": 105.8,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "pikachu-do-ash"
+   ],
+   "causas": [
+    "ev-sm-rowlet"
+   ],
+   "gatilhos": [
+    "perda",
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-anime-sm"
+   ],
+   "arco": "anime-sm",
+   "lugar": "alola",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-jo-goh",
+   "titulo": "Lugia aparece e junta Ash e Goh",
+   "ordem": 106.5,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "goh"
+   ],
+   "causas": [
+    "ev-ash-alola"
+   ],
+   "gatilhos": [
+    "encontro",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-journeys"
+   ],
+   "arco": "anime-journeys",
+   "lugar": "kanto",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-jo-cerise",
+   "titulo": "a Professora Cerise manda Ash e Goh investigar Ivysaur em Vermilion; eles vencem a Equipe Rocket",
+   "ordem": 106.6,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "goh",
+    "professora-cerise"
+   ],
+   "causas": [
+    "ev-jo-goh"
+   ],
+   "gatilhos": [
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-journeys"
+   ],
+   "arco": "anime-journeys",
+   "lugar": "kanto",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-jo-mew",
+   "titulo": "o Projeto Mew leva Ash e Goh à Ilha Cero, onde enfrentam Mewtwo",
+   "ordem": 106.7,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "goh",
+    "mew"
+   ],
+   "causas": [
+    "ev-jo-cerise"
+   ],
+   "gatilhos": [
+    "lugar-proibido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-journeys"
+   ],
+   "arco": "anime-journeys",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-jo-masters",
+   "titulo": "nas finais dos Mestres Oito, Leon vence Lance e é Monarca da Série de Coroação Mundial",
+   "ordem": 106.8,
+   "era": "era-anime-ash",
+   "participantes": [
+    "leon",
+    "lance"
+   ],
+   "causas": [
+    "ev-jo-cerise"
+   ],
+   "gatilhos": [
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-journeys"
+   ],
+   "arco": "anime-journeys",
+   "lugar": "galar",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-hz-pingente",
+   "titulo": "Amethio e os Exploradores perseguem Liko pelo pingente; Friede a salva e a leva ao Brave Olivine",
+   "ordem": 109.5,
+   "era": "era-anime-horizons",
+   "participantes": [
+    "liko",
+    "amethio",
+    "friede"
+   ],
+   "causas": [
+    "ev-ash-campeao-mundial"
+   ],
+   "gatilhos": [
+    "ataque-surpresa",
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-horizons"
+   ],
+   "arco": "anime-horizons",
+   "lugar": "paldea",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-hz-rayquaza",
+   "titulo": "a Poké Bola antiga de Roy solta um Rayquaza negro e Roy entra nos Rising Volt Tacklers",
+   "ordem": 109.7,
+   "era": "era-anime-horizons",
+   "participantes": [
+    "roy",
+    "friede"
+   ],
+   "causas": [
+    "ev-hz-pingente"
+   ],
+   "gatilhos": [
+    "artefato-encontrado",
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-horizons"
+   ],
+   "arco": "anime-horizons",
+   "lugar": "paldea",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-hz-terapagos",
+   "titulo": "a avó de Liko, Diana, revela que o pingente é Terapagos, que viajou com Lucius atrás de Laqua",
+   "ordem": 110.5,
+   "era": "era-anime-horizons",
+   "participantes": [
+    "diana",
+    "liko"
+   ],
+   "causas": [
+    "ev-horizons"
+   ],
+   "gatilhos": [
+    "verdadeira-origem",
+    "revelacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-horizons"
+   ],
+   "arco": "anime-horizons",
+   "lugar": "paldea",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-adv-red",
+   "titulo": "Green vende itens falsos a Red, e Red, Blue e Green investigam a Equipe Rocket",
+   "ordem": 200,
+   "era": "era-geracoes",
+   "participantes": [
+    "red",
+    "blue",
+    "green"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-adventures"
+   ],
+   "lugar": "kanto",
+   "cont": "adventures"
+  },
+  {
+   "id": "ev-adv-oak",
+   "titulo": "a Equipe Rocket sequestra o Professor Carvalho; Red, Green e Blue vencem os executivos em Saffron",
+   "ordem": 201,
+   "era": "era-geracoes",
+   "participantes": [
+    "red",
+    "blue",
+    "green",
+    "professor-oak"
+   ],
+   "causas": [
+    "ev-adv-red"
+   ],
+   "gatilhos": [
+    "sequestro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-adventures"
+   ],
+   "lugar": "kanto",
+   "cont": "adventures"
+  },
+  {
+   "id": "ev-adv-yellow",
+   "titulo": "Lance quer usar as insígnias para fortalecer um lendário; Yellow o vence com os outros treinadores",
+   "ordem": 202,
+   "era": "era-geracoes",
+   "participantes": [
+    "lance",
+    "yellow"
+   ],
+   "causas": [
+    "ev-adv-oak"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-adventures"
+   ],
+   "lugar": "kanto",
+   "cont": "adventures"
+  },
+  {
+   "id": "ev-adv-gold",
+   "titulo": "Gold persegue Silver por um Totodile roubado; Gold, Silver e Crystal vencem a Nova Equipe Rocket e o Máscara de Gelo",
+   "ordem": 203,
+   "era": "era-geracoes",
+   "participantes": [
+    "gold",
+    "silver",
+    "crystal"
+   ],
+   "causas": [
+    "ev-adv-yellow"
+   ],
+   "gatilhos": [
+    "roubo",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-adventures"
+   ],
+   "lugar": "johto",
+   "cont": "adventures"
+  },
+  {
+   "id": "ev-adv-jirachi",
+   "titulo": "Crystal contrata Emerald para capturar Jirachi, cujo desejo desfaz a petrificação de Red, Blue, Green, Yellow e Silver",
+   "ordem": 204,
+   "era": "era-geracoes",
+   "participantes": [
+    "crystal",
+    "emerald",
+    "red",
+    "blue",
+    "green",
+    "yellow",
+    "silver"
+   ],
+   "causas": [
+    "ev-adv-gold"
+   ],
+   "gatilhos": [
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pk-adventures"
+   ],
+   "cont": "adventures"
   }
  ]
 }

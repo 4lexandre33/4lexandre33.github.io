@@ -6,6 +6,9 @@
    "ordem": 1,
    "obra": "manga",
    "eventos": [
+    "ev-ushio",
+    "ev-sozoji",
+    "ev-chono-hirutani",
     "ev-quebra-cabeca",
     "ev-jogos-das-sombras"
    ],
@@ -20,6 +23,11 @@
    "ordem": 2,
    "obra": "manga",
    "eventos": [
+    "ev-kaiba-morte",
+    "ev-kaiba-sugoroku",
+    "ev-death-t-convite",
+    "ev-death-t-subida",
+    "ev-mind-crush",
     "ev-death-t"
    ],
    "fontes": [
@@ -33,6 +41,12 @@
    "ordem": 3,
    "obra": "manga",
    "eventos": [
+    "ev-fita-pegasus",
+    "ev-almas-kaiba",
+    "ev-ryuzaki",
+    "ev-mai-cai",
+    "ev-keith",
+    "ev-pegasus-vencido",
     "ev-torneio-de-pegasus",
     "ev-pegasus-morto"
    ],
@@ -47,6 +61,11 @@
    "ordem": 4,
    "obra": "manga",
    "eventos": [
+    "ev-ishizu-kaiba",
+    "ev-rare-hunter",
+    "ev-rishid",
+    "ev-marik-sombrio-acorda",
+    "ev-tres-deuses",
     "ev-battle-city",
     "ev-marik-sombrio-cai"
    ],
@@ -61,6 +80,10 @@
    "ordem": 5,
    "obra": "manga",
    "eventos": [
+    "ev-tabua",
+    "ev-rei-ladrao",
+    "ev-vale-reis",
+    "ev-nome-atem",
     "ev-mundo-das-memorias",
     "ev-zorc-derrotado"
    ],
@@ -75,6 +98,10 @@
    "ordem": 6,
    "obra": "manga",
    "eventos": [
+    "ev-egito-viagem",
+    "ev-marik-cerimonia",
+    "ev-luxor",
+    "ev-duelistas",
     "ev-batalha-cerimonial"
    ],
    "fontes": [
@@ -88,6 +115,10 @@
    "ordem": 7,
    "obra": "duel-monsters",
    "eventos": [
+    "ev-noa-prende",
+    "ev-big-five",
+    "ev-gozaburo",
+    "ev-volta-final",
     "ev-mundo-virtual"
    ],
    "fontes": [
@@ -101,6 +132,11 @@
    "ordem": 8,
    "obra": "duel-monsters",
    "eventos": [
+    "ev-grimo",
+    "ev-pegasus-acoes",
+    "ev-orichalcos",
+    "ev-dragoes-lendarios",
+    "ev-dartz-vencido",
     "ev-doma"
    ],
    "fontes": [

@@ -636,21 +636,21 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-E06 | Aprofundar My Hero Academia (Boku no Hero Academia): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E07 | Aprofundar The Seven Deadly Sins (Nanatsu no Taizai): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E08 | Aprofundar One Piece: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
-| CA-E09 | Aprofundar Sekirei: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E09 | Aprofundar Sekirei: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E10 | Aprofundar Neon Genesis Evangelion: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
-| CA-E11 | Aprofundar Pokémon: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E12 | Aprofundar Digimon: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E13 | Aprofundar Yu-Gi-Oh!: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E11 | Aprofundar Pokémon: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CA-E12 | Aprofundar Digimon: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CA-E13 | Aprofundar Yu-Gi-Oh!: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E14 | Aprofundar Zatch Bell! (Konjiki no Gash!!): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E15 | Aprofundar Code Geass: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E16 | Aprofundar Berserk: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E17 | Aprofundar Basilisk: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
-| CA-E18 | Aprofundar Hell's Paradise (Jigokuraku): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E18 | Aprofundar Hell's Paradise (Jigokuraku): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E19 | Aprofundar Hunter x Hunter: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E20 | Aprofundar Toriko: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E21 | Aprofundar Prison School: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E22 | Aprofundar Rosario + Vampire: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
-| CA-E23 | Aprofundar Mahou Sensei Negima! e UQ Holder!: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E23 | Aprofundar Mahou Sensei Negima! e UQ Holder!: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E24 | Aprofundar Lord of Mysteries: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E25 | Aprofundar Sakamoto Days: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E26 | Aprofundar Mirai Nikki (Future Diary): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
@@ -670,9 +670,9 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-E40 | Aprofundar Fullmetal Alchemist: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-F01 | Pokémon: todas as espécies e formas (tipos, geração, evoluções, região) e o enredo de cada jogo principal | undefined | concluida |
 | CA-F02 | Pokémon: golpes, habilidades, tabela de tipos e itens-chave | undefined | concluida |
-| CA-F03 | Digimon: espécies, níveis de evolução e atributos do elenco das séries | undefined | pendente |
+| CA-F03 | Digimon: espécies, níveis de evolução e atributos do elenco das séries | undefined | concluida |
 | CA-F04 | Catálogos de poderes: frutas do diabo, Stands, zanpakutō, individualidades, técnicas e kekkei genkai, Nen, grimórios, respirações | undefined | concluida |
-| CA-F05 | Yu-Gi-Oh!: cartas e arquétipos usados pelos personagens e as regras de duelo de cada era | undefined | pendente |
+| CA-F05 | Yu-Gi-Oh!: cartas e arquétipos usados pelos personagens e as regras de duelo de cada era | undefined | concluida |
 | CA-F06 | Lord of Mysteries: os 22 caminhos e suas sequências, artefatos selados e divindades | undefined | concluida |
 | CA-F07 | Glossário pt-BR e original de todas as franquias (nomes oficiais no Brasil quando existirem) | undefined | concluida |
 | CA-F08 | Índice das cosmologias: do início dos tempos de cada franquia lado a lado | undefined | concluida |

@@ -1047,6 +1047,292 @@
     "wp-negima"
    ],
    "genero": "m"
+  },
+  {
+   "id": "takamichi",
+   "nome": "Takamichi",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shizuna",
+   "nome": "Shizuna",
+   "papel": "professora",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "toko",
+   "nome": "Tōko",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gandolfini",
+   "nome": "Gandolfini",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shakti",
+   "nome": "Shakti",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nekane",
+   "nome": "Nekane",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chamo",
+   "nome": "Chamo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "albireo",
+   "nome": "Albireo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gateau",
+   "nome": "Gateau",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zect",
+   "nome": "Zect",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "theodora",
+   "nome": "Theodora",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tosaka",
+   "nome": "Tosaka",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "emily",
+   "nome": "Emily",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "beatrix",
+   "nome": "Beatrix",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "collet",
+   "nome": "Collet",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dynamis",
+   "nome": "Dynamis",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tsukuyomi",
+   "nome": "Tsukuyomi",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chigusa",
+   "nome": "Chigusa Amagasaki",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "takane",
+   "nome": "Takane",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mei",
+   "nome": "Mei",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nutmeg",
+   "nome": "Nutmeg",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chachazero",
+   "nome": "Chachazero",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
   }
  ]
 }

@@ -44,6 +44,240 @@
    "fontes": [
     "wp-ygo-personagens"
    ]
+  },
+  {
+   "id": "anel-milenio",
+   "termo": "Anel do Milênio",
+   "original": "Sennen Ringu",
+   "def": "o item de Bakura",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "olho-milenio",
+   "termo": "Olho do Milênio",
+   "original": "Sennen Ai",
+   "def": "o item de Pegasus que lê mentes",
+   "fontes": [
+    "wp-ygo-dm"
+   ]
+  },
+  {
+   "id": "cetro-milenio",
+   "termo": "Cetro do Milênio",
+   "original": "Sennen Rōddo",
+   "def": "o item de Marik",
+   "fontes": [
+    "wp-ygo-dm"
+   ]
+  },
+  {
+   "id": "colar-milenio",
+   "termo": "Colar do Milênio",
+   "original": "Sennen Takku",
+   "def": "o item de Ishizu",
+   "fontes": [
+    "wp-ygo-dm"
+   ]
+  },
+  {
+   "id": "cartas-deuses",
+   "termo": "cartas dos Deuses Egípcios",
+   "original": "kami no kādo",
+   "def": "as três cartas que revelam o passado do faraó",
+   "fontes": [
+    "wp-ygo-dm"
+   ]
+  },
+  {
+   "id": "obelisco",
+   "termo": "Obelisco, o Atormentador",
+   "original": "Oberisuku no Kyoshinhei",
+   "def": "uma das cartas dos deuses",
+   "fontes": [
+    "jawp-ygo"
+   ]
+  },
+  {
+   "id": "death-t",
+   "termo": "DEATH-T",
+   "original": "DEATH-T",
+   "def": "a atração mortal de Kaiba",
+   "fontes": [
+    "jawp-ygo"
+   ]
+  },
+  {
+   "id": "duel-box",
+   "termo": "Duel Box",
+   "original": "Dyueru Bokkusu",
+   "def": "onde Kaiba vence Sugoroku",
+   "fontes": [
+    "jawp-ygo"
+   ]
+  },
+  {
+   "id": "ghouls",
+   "termo": "Ghouls",
+   "original": "Gūruzu",
+   "def": "o grupo de Marik que rouba cartas raras",
+   "fontes": [
+    "jawp-ygo"
+   ]
+  },
+  {
+   "id": "reino-duelistas",
+   "termo": "Reino dos Duelistas",
+   "original": "Kettōsha no Ōkoku",
+   "def": "o torneio de Pegasus",
+   "fontes": [
+    "jawp-ygo"
+   ]
+  },
+  {
+   "id": "battle-city-t",
+   "termo": "Battle City",
+   "original": "Batoru Shiti",
+   "def": "o torneio de Kaiba em Domino",
+   "fontes": [
+    "jawp-ygo"
+   ]
+  },
+  {
+   "id": "deck-master",
+   "termo": "Deck Master",
+   "original": "dekki masutā",
+   "def": "a regra imposta por Noa",
+   "fontes": [
+    "jawp-ygo-dm"
+   ]
+  },
+  {
+   "id": "selo-orichalcos",
+   "termo": "Selo de Orichalcos",
+   "original": "Oreikarukosu no Kekkai",
+   "def": "a carta de campo que sela almas",
+   "fontes": [
+    "jawp-ygo-dm"
+   ]
+  },
+  {
+   "id": "dragoes-lendarios",
+   "termo": "dragões lendários",
+   "original": "legendary dragons",
+   "def": "as cartas dadas a Yugi, Jonouchi e Kaiba",
+   "fontes": [
+    "wp-ygo-dm"
+   ]
+  },
+  {
+   "id": "leviata",
+   "termo": "Leviatã",
+   "original": "Leviathan",
+   "def": "o dragão que o Orichalcos quer reviver",
+   "fontes": [
+    "wp-ygo-dm"
+   ]
+  },
+  {
+   "id": "cubo-quantico",
+   "termo": "Cubo Quântico",
+   "original": "Quantum Cube",
+   "def": "o artefato de Diva",
+   "fontes": [
+    "wp-ygo-dsod"
+   ]
+  },
+  {
+   "id": "feras-sagradas",
+   "termo": "Feras Sagradas",
+   "original": "Sacred Beasts",
+   "def": "as cartas que os Cavaleiros das Sombras querem",
+   "fontes": [
+    "wp-ygo-gx"
+   ]
+  },
+  {
+   "id": "sociedade-luz",
+   "termo": "Sociedade da Luz",
+   "original": "Society of Light",
+   "def": "o grupo de Sartorius",
+   "fontes": [
+    "wp-ygo-gx"
+   ]
+  },
+  {
+   "id": "signers",
+   "termo": "Signers",
+   "original": "Signers",
+   "def": "os escolhidos do dragão carmesim",
+   "fontes": [
+    "wp-ygo-5ds"
+   ]
+  },
+  {
+   "id": "duel-runner",
+   "termo": "Duel Runner",
+   "original": "Duel Runner",
+   "def": "a moto de duelo de Yusei",
+   "fontes": [
+    "wp-ygo-5ds"
+   ]
+  },
+  {
+   "id": "ark-cradle",
+   "termo": "Ark Cradle",
+   "original": "Ark Cradle",
+   "def": "a cidade que Z-one destrói",
+   "fontes": [
+    "wp-ygo-5ds"
+   ]
+  },
+  {
+   "id": "numbers",
+   "termo": "Numbers",
+   "original": "Numbers",
+   "def": "as 100 cartas Xyz das memórias de Astral",
+   "fontes": [
+    "wp-ygo-zexal"
+   ]
+  },
+  {
+   "id": "invocacao-pendulo",
+   "termo": "Invocação Pêndulo",
+   "original": "Pendulum Summon",
+   "def": "o método de Yuya",
+   "fontes": [
+    "wp-ygo-arcv"
+   ]
+  },
+  {
+   "id": "tempestade-dados",
+   "termo": "Tempestade de Dados",
+   "original": "Data Storm",
+   "def": "o fenômeno de LINK VRAINS",
+   "fontes": [
+    "wp-ygo-vrains"
+   ]
+  },
+  {
+   "id": "rush-duel",
+   "termo": "Rush Duel",
+   "original": "Rush Duel",
+   "def": "o duelo criado por Yuga",
+   "fontes": [
+    "wp-ygo-sevens"
+   ]
+  },
+  {
+   "id": "zexal-t",
+   "termo": "ZEXAL",
+   "original": "ZEXAL",
+   "def": "a fusão de Yuma e Astral",
+   "fontes": [
+    "wp-ygo-zexal"
+   ]
   }
  ]
 }

@@ -44,6 +44,240 @@
    "fontes": [
     "wp-digimon-adventure-personagens"
    ]
+  },
+  {
+   "id": "nivel-bebe",
+   "termo": "Bebê",
+   "original": "yōnenki",
+   "def": "o primeiro nível depois do ovo",
+   "fontes": [
+    "wp-digimon"
+   ]
+  },
+  {
+   "id": "nivel-crianca",
+   "termo": "Criança",
+   "original": "seichōki",
+   "def": "o nível de Agumon e Gabumon",
+   "fontes": [
+    "wp-digimon"
+   ]
+  },
+  {
+   "id": "nivel-adulto",
+   "termo": "Adulto",
+   "original": "seijukuki",
+   "def": "o nível de Greymon e Garurumon",
+   "fontes": [
+    "wp-digimon"
+   ]
+  },
+  {
+   "id": "nivel-perfeito",
+   "termo": "Perfeito",
+   "original": "kanzentai",
+   "def": "o nível de MetalGreymon",
+   "fontes": [
+    "wp-digimon"
+   ]
+  },
+  {
+   "id": "nivel-supremo",
+   "termo": "Supremo",
+   "original": "kyūkyokutai",
+   "def": "o nível de WarGreymon",
+   "fontes": [
+    "wp-digimon"
+   ]
+  },
+  {
+   "id": "digievolucao-warp",
+   "termo": "Digievolução Warp",
+   "original": "Warp Digivolution",
+   "def": "saltar níveis de uma vez",
+   "fontes": [
+    "wp-dg-adv-ep"
+   ]
+  },
+  {
+   "id": "digievolucao-sombria",
+   "termo": "digievolução sombria",
+   "original": "dark digivolution",
+   "def": "evolução forçada que dá errado, como SkullGreymon",
+   "fontes": [
+    "wp-dg-adv-ep"
+   ]
+  },
+  {
+   "id": "rede-trevas",
+   "termo": "Rede das Trevas",
+   "original": "Dark Network",
+   "def": "a rede de Etemon",
+   "fontes": [
+    "wp-dg-adv-ep"
+   ]
+  },
+  {
+   "id": "mestres-trevas",
+   "termo": "Mestres das Trevas",
+   "original": "Dark Masters",
+   "def": "os quatro que tomam o Mundo Digital",
+   "fontes": [
+    "wp-dg-adv-ep"
+   ]
+  },
+  {
+   "id": "montanha-espiral",
+   "termo": "Montanha Espiral",
+   "original": "Spiral Mountain",
+   "def": "o mundo refeito pelos Mestres das Trevas",
+   "fontes": [
+    "wp-dg-adv-ep"
+   ]
+  },
+  {
+   "id": "torre-controle",
+   "termo": "Torre de Controle",
+   "original": "Control Spire",
+   "def": "as torres que impedem a digievolução",
+   "fontes": [
+    "wp-dg-02-ep"
+   ]
+  },
+  {
+   "id": "semente-trevas",
+   "termo": "Semente das Trevas",
+   "original": "Dark Spore",
+   "def": "a semente que Oikawa quer",
+   "fontes": [
+    "wp-dg-02-ep"
+   ]
+  },
+  {
+   "id": "hypnos-t",
+   "termo": "Hypnos",
+   "original": "Hypnos",
+   "def": "a organização secreta que rastreia Digimon",
+   "fontes": [
+    "wp-dg-tamers-ep"
+   ]
+  },
+  {
+   "id": "devas",
+   "termo": "Devas",
+   "original": "Deva",
+   "def": "os doze Digimon a serviço dos Soberanos",
+   "fontes": [
+    "wp-dg-tamers-ep"
+   ]
+  },
+  {
+   "id": "doodlebug",
+   "termo": "Operação Doodlebug",
+   "original": "Operation Doodlebug",
+   "def": "o plano que vence o D-Reaper",
+   "fontes": [
+    "wp-dg-tamers-ep"
+   ]
+  },
+  {
+   "id": "evolucao-espiritual",
+   "termo": "Evolução Espiritual",
+   "original": "Spirit Evolution",
+   "def": "virar Digimon com um Espírito",
+   "fontes": [
+    "wp-dg-frontier"
+   ]
+  },
+  {
+   "id": "evolucao-unida",
+   "termo": "Evolução Espiritual Unida",
+   "original": "Unity Spirit Evolution",
+   "def": "unir os espíritos de um elemento",
+   "fontes": [
+    "wp-dg-frontier"
+   ]
+  },
+  {
+   "id": "d-tector",
+   "termo": "D-Tector",
+   "original": "D-Tector",
+   "def": "o aparelho de Frontier",
+   "fontes": [
+    "wp-dg-frontier"
+   ]
+  },
+  {
+   "id": "dats",
+   "termo": "DATS",
+   "original": "DATS",
+   "def": "a equipe que protege os humanos dos Digimon",
+   "fontes": [
+    "wp-dg-data-squad"
+   ]
+  },
+  {
+   "id": "fusion-loader",
+   "termo": "Fusion Loader",
+   "original": "Fusion Loader",
+   "def": "o aparelho de Mikey",
+   "fontes": [
+    "wp-dg-fusion"
+   ]
+  },
+  {
+   "id": "code-crown",
+   "termo": "Code Crown",
+   "original": "Code Crown",
+   "def": "o objeto de 108 fragmentos que Bagramon quer",
+   "fontes": [
+    "wp-dg-fusion"
+   ]
+  },
+  {
+   "id": "appmon-t",
+   "termo": "Appmon",
+   "original": "Appmon",
+   "def": "Digimon que vivem nos aplicativos",
+   "fontes": [
+    "wp-dg-appmon"
+   ]
+  },
+  {
+   "id": "digivice-v",
+   "termo": "Digivice -V-",
+   "original": "Digivice -V-",
+   "def": "o aparelho do pai de Hiro",
+   "fontes": [
+    "wp-dg-ghost"
+   ]
+  },
+  {
+   "id": "fantasmas-holograficos",
+   "termo": "Fantasmas Holográficos",
+   "original": "Hologram Ghosts",
+   "def": "os Digimon que atacam pessoas em Ghost Game",
+   "fontes": [
+    "wp-dg-ghost"
+   ]
+  },
+  {
+   "id": "sapotama",
+   "termo": "Sapotama",
+   "original": "Sapotama",
+   "def": "o aparelho de onde sai Gekkomon",
+   "fontes": [
+    "wp-dg-beatbreak"
+   ]
+  },
+  {
+   "id": "ovos-shangri-la",
+   "termo": "Ovos de Shangri-La",
+   "original": "Shangri-La Eggs",
+   "def": "as arcologias da União Mundial",
+   "fontes": [
+    "wp-dg-beatbreak"
+   ]
   }
  ]
 }

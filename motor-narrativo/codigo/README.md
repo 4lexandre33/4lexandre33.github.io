@@ -696,6 +696,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.88.0 · Programa CA: 38 franquias no nível aprofundado
+
+Pokémon, Digimon, Yu-Gi-Oh!, Negima, Hell's Paradise e Sekirei entraram no nível aprofundado. Os catálogos de Digimon e Yu-Gi-Oh! ganharam nível e atributo de todas as espécies e os baralhos de protagonistas e rivais.
+
 ## v5.87.0 · Programa CA: 32 franquias no nível aprofundado
 
 Code Geass, Yu Yu Hakusho, Overlord, Magi e The Seven Deadly Sins entraram no nível aprofundado, com eventos tirados das listas de personagens e, quando existem, dos filmes e das séries derivadas.

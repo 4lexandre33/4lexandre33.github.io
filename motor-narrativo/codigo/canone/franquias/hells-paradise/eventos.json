@@ -37,6 +37,302 @@
    ]
   },
   {
+   "id": "ev-eizen",
+   "titulo": "Rokurota se descontrola e mata Eizen, o executor que o vigiava",
+   "ordem": 11.3,
+   "era": "era-ilha",
+   "participantes": [
+    "rokurota",
+    "eizen"
+   ],
+   "causas": [
+    "ev-condenados-partem"
+   ],
+   "gatilhos": [
+    "monstro-solto"
+   ],
+   "muda": [
+    {
+     "personagem": "eizen",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "jawp-jigokuraku"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "shinsenkyo-lugar"
+  },
+  {
+   "id": "ev-keiun",
+   "titulo": "Keiun ataca Gabimaru e morre no contra-ataque",
+   "ordem": 11.4,
+   "era": "era-ilha",
+   "participantes": [
+    "keiun",
+    "gabimaru"
+   ],
+   "causas": [
+    "ev-condenados-partem"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [
+    {
+     "personagem": "keiun",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "jawp-jigokuraku"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "shinsenkyo-lugar"
+  },
+  {
+   "id": "ev-gantetsusai-pulso",
+   "titulo": "picado por um inseto venenoso, Gantetsusai corta o próprio pulso esquerdo",
+   "ordem": 11.5,
+   "era": "era-ilha",
+   "participantes": [
+    "gantetsusai"
+   ],
+   "causas": [
+    "ev-condenados-partem"
+   ],
+   "gatilhos": [
+    "perda-de-membro"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-jigokuraku"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "shinsenkyo-lugar"
+  },
+  {
+   "id": "ev-hourubou",
+   "titulo": "Chobei mata Hourubou no contra-ataque",
+   "ordem": 11.6,
+   "era": "era-ilha",
+   "participantes": [
+    "chobei",
+    "hourubou"
+   ],
+   "causas": [
+    "ev-condenados-partem"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [
+    {
+     "personagem": "hourubou",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "jawp-jigokuraku"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "shinsenkyo-lugar"
+  },
+  {
+   "id": "ev-mu-dan",
+   "titulo": "Mu Dan decapita um homem-árvore e é derrotada por Sagiri e os outros",
+   "ordem": 20.3,
+   "era": "era-ilha",
+   "participantes": [
+    "mu-dan",
+    "sagiri"
+   ],
+   "causas": [
+    "ev-segunda-equipe"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-jigokuraku"
+   ],
+   "arco": "arco-lorde-tensen",
+   "lugar": "shinsenkyo-lugar"
+  },
+  {
+   "id": "ev-tenza",
+   "titulo": "Zhu Jin mata Tenza e depois luta com Gabimaru",
+   "ordem": 20.5,
+   "era": "era-ilha",
+   "participantes": [
+    "zhu-jin",
+    "tenza",
+    "gabimaru"
+   ],
+   "causas": [
+    "ev-mu-dan"
+   ],
+   "gatilhos": [
+    "morte-de-amigo",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "tenza",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "jawp-jigokuraku"
+   ],
+   "arco": "arco-lorde-tensen",
+   "lugar": "shinsenkyo-lugar"
+  },
+  {
+   "id": "ev-ju-fa-tao-fa",
+   "titulo": "Ju Fa e Tao Fa viram monstros e Fuchi e Toma vencem",
+   "ordem": 20.7,
+   "era": "era-ilha",
+   "participantes": [
+    "ju-fa",
+    "tao-fa",
+    "fuchi",
+    "toma"
+   ],
+   "causas": [
+    "ev-tenza"
+   ],
+   "gatilhos": [
+    "nova-transformacao",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-jigokuraku"
+   ],
+   "arco": "arco-lorde-tensen",
+   "lugar": "shinsenkyo-lugar"
+  },
+  {
+   "id": "ev-ran",
+   "titulo": "no palácio Dōin, Ran é derrotado por Gabimaru e Yuzuriha",
+   "ordem": 20.8,
+   "era": "era-ilha",
+   "participantes": [
+    "ran",
+    "gabimaru",
+    "yuzuriha"
+   ],
+   "causas": [
+    "ev-ju-fa-tao-fa"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-jigokuraku"
+   ],
+   "arco": "arco-lorde-tensen",
+   "lugar": "shinsenkyo-lugar"
+  },
+  {
+   "id": "ev-gui-fa",
+   "titulo": "em Horai, Gui Fa não mostra hostilidade, pede desculpas pela invasão e deixa Sagiri sair da ilha",
+   "ordem": 30.3,
+   "era": "era-ilha",
+   "participantes": [
+    "gui-fa",
+    "sagiri"
+   ],
+   "causas": [
+    "ev-horai"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-jigokuraku"
+   ],
+   "arco": "arco-horai",
+   "lugar": "horai"
+  },
+  {
+   "id": "ev-banko",
+   "titulo": "no palácio Bōchū, Ju Fa cai e Zhu Jin se funde a Banko e vira uma flor gigante",
+   "ordem": 30.5,
+   "era": "era-ilha",
+   "participantes": [
+    "ju-fa",
+    "zhu-jin"
+   ],
+   "causas": [
+    "ev-gui-fa"
+   ],
+   "gatilhos": [
+    "nova-transformacao",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-jigokuraku"
+   ],
+   "arco": "arco-horai",
+   "lugar": "horai"
+  },
+  {
+   "id": "ev-jikka",
+   "titulo": "Jikka mata um deus do mar, volta vivo a Edo e é mandado de novo à ilha com Shugen",
+   "ordem": 30.7,
+   "era": "era-ilha",
+   "participantes": [
+    "jikka",
+    "shugen"
+   ],
+   "causas": [
+    "ev-horai"
+   ],
+   "gatilhos": [
+    "missao-recebida",
+    "volta-para-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-jigokuraku"
+   ],
+   "arco": "arco-horai",
+   "lugar": "edo"
+  },
+  {
+   "id": "ev-yui-existe",
+   "titulo": "a vida de Gabimaru com a esposa Yui se mostra real",
+   "ordem": 31.5,
+   "era": "era-ilha",
+   "participantes": [
+    "gabimaru",
+    "yui"
+   ],
+   "causas": [
+    "ev-banko"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-jigokuraku"
+   ],
+   "arco": "arco-horai",
+   "lugar": "casa-de-gabimaru"
+  },
+  {
    "id": "ev-execucao-falha",
    "titulo": "a execução de Gabimaru falha porque nada consegue matá-lo; Sagiri oferece o perdão se ele trouxer o elixir",
    "ordem": 10,

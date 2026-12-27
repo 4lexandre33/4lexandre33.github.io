@@ -7,7 +7,11 @@
    "obra": "adventure",
    "eventos": [
     "ev-oito-escolhidos",
-    "ev-devimon"
+    "ev-devimon",
+    "ev-shellmon",
+    "ev-leomon-ilha",
+    "ev-gennai",
+    "ev-patamon-angemon"
    ],
    "fontes": [
     "wp-digimon-adventure-personagens"
@@ -20,7 +24,10 @@
    "obra": "adventure",
    "eventos": [
     "ev-etemon",
-    "ev-metaletemon-cai"
+    "ev-metaletemon-cai",
+    "ev-brasao-coragem",
+    "ev-skullgreymon",
+    "ev-metalgreymon"
    ],
    "fontes": [
     "wp-digimon-adventure-personagens"
@@ -33,7 +40,11 @@
    "obra": "adventure",
    "eventos": [
     "ev-myotismon",
-    "ev-venommyotismon"
+    "ev-venommyotismon",
+    "ev-kari-oitava",
+    "ev-wizardmon",
+    "ev-warp",
+    "ev-voltar-mundo-digital"
    ],
    "fontes": [
     "wp-digimon-adventure-personagens"
@@ -46,7 +57,13 @@
    "obra": "adventure",
    "eventos": [
     "ev-mestres",
-    "ev-apocalymon"
+    "ev-apocalymon",
+    "ev-montanha-espiral",
+    "ev-metalseadramon",
+    "ev-puppetmon",
+    "ev-machinedramon",
+    "ev-piedmon",
+    "ev-apaga-brasoes"
    ],
    "fontes": [
     "wp-digimon-adventure-personagens"
@@ -60,7 +77,9 @@
    "eventos": [
     "ev-imperador",
     "ev-kimeramon",
-    "ev-oceano-escuro"
+    "ev-oceano-escuro",
+    "ev-ken-imperador",
+    "ev-wormmon"
    ],
    "fontes": [
     "wp-digimon-adventure-personagens"
@@ -73,7 +92,12 @@
    "obra": "adventure-02",
    "eventos": [
     "ev-arukenimon",
-    "ev-malomyotismon"
+    "ev-malomyotismon",
+    "ev-blackwargreymon",
+    "ev-azulongmon",
+    "ev-oikawa-aparece",
+    "ev-daemon",
+    "ev-bwg-sacrificio"
    ],
    "fontes": [
     "wp-digimon-adventure-personagens"
@@ -85,7 +109,12 @@
    "ordem": 7,
    "obra": "adventure-02",
    "eventos": [
-    "ev-epilogo-02"
+    "ev-epilogo-02",
+    "ev-kizuna-contagem",
+    "ev-kizuna-vitoria",
+    "ev-kizuna-adeus",
+    "ev-beginning-ovo",
+    "ev-ukkomon"
    ],
    "fontes": [
     "wp-digimon-adventure-personagens"
@@ -97,6 +126,10 @@
    "ordem": 8,
    "obra": "tamers",
    "eventos": [
+    "ev-rika-henry",
+    "ev-hypnos",
+    "ev-leomon-tamers",
+    "ev-doodlebug",
     "ev-guilmon-nasce",
     "ev-devas",
     "ev-d-reaper"

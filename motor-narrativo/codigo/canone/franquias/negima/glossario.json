@@ -35,6 +35,258 @@
    "fontes": [
     "wp-negima-personagens"
    ]
+  },
+  {
+   "id": "carta-pactio",
+   "termo": "carta de pactio",
+   "original": "パクティオーカード",
+   "def": "a carta com o retrato do parceiro",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "magia-erebea",
+   "termo": "Magia Erebea",
+   "original": "闇の魔法",
+   "def": "a técnica proibida de Evangeline que consome o corpo",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "shundo",
+   "termo": "movimento instantâneo",
+   "original": "瞬動術",
+   "def": "técnica de deslocamento com o ki",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "ki",
+   "termo": "ki",
+   "original": "気",
+   "def": "a energia vital do corpo",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "mahora-t",
+   "termo": "Academia Mahora",
+   "original": "麻帆良学園",
+   "def": "a cidade-escola da obra",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "mundus-magicus",
+   "termo": "Mundus Magicus",
+   "original": "魔法世界",
+   "def": "o mundo feito de magia",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "mundus-vetus",
+   "termo": "Mundus Vetus",
+   "original": "旧世界",
+   "def": "o nome do mundo real visto do Mundo Mágico",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "cosmo-entelecheia",
+   "termo": "Cosmo Entelecheia",
+   "original": "完全なる世界",
+   "def": "a organização que atiçou a guerra de vinte anos atrás",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "ala-rubra",
+   "termo": "Ala Rubra",
+   "original": "紅き翼",
+   "def": "o grupo de heróis de Nagi",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "princesa-crepusculo",
+   "termo": "Princesa do Crepúsculo",
+   "original": "黄昏の姫御子",
+   "def": "o título de Asuna",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "arvore-mundo",
+   "termo": "Árvore do Mundo",
+   "original": "世界樹",
+   "def": "a árvore de Mahora ligada ao Mundo Mágico",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "minister-magi",
+   "termo": "Minister Magi",
+   "original": "ミニステル・マギ",
+   "def": "o parceiro que protege o mago enquanto ele recita",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "mestre-mil",
+   "termo": "Mestre dos Mil",
+   "original": "サウザンド・マスター",
+   "def": "o apelido de Nagi",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "megalomesembria",
+   "termo": "Megalomesembria",
+   "original": "メガロメセンブリア",
+   "def": "a cidade-estado líder da aliança do norte",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "alianca-norte",
+   "termo": "Aliança do Norte",
+   "original": "北の連合",
+   "def": "a força dos novos povos",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "imperio-hellas",
+   "termo": "Império de Hellas",
+   "original": "ヘラス帝国",
+   "def": "a força do sul",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "chave-ativacao",
+   "termo": "chave de ativação",
+   "original": "始動キー",
+   "def": "as palavras ditas antes do feitiço",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "averruncus",
+   "termo": "Averruncus",
+   "original": "アーウェルンクス",
+   "def": "os guerreiros artificiais da linhagem de Fate",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "codigo-criador",
+   "termo": "Código do Criador",
+   "original": "造物主の掟",
+   "def": "o poder que faz pessoas sumirem",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "grande-chave",
+   "termo": "Grande Chave Mestra",
+   "original": "グレートグランドマスターキー",
+   "def": "a chave que pode trazer de volta os apagados",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "palacio-tumba",
+   "termo": "Palácio dos Guardiões da Tumba",
+   "original": "墓守り人の宮殿",
+   "def": "onde Asuna ficou presa",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "ostia",
+   "termo": "Ostia",
+   "original": "オスティア",
+   "def": "a cidade em ruínas com o último portal",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "torneio-gladiadores",
+   "termo": "torneio de gladiadores",
+   "original": "拳闘大会",
+   "def": "o torneio de Ostia",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "diorama",
+   "termo": "esfera diorama",
+   "original": "ダイオラマ球",
+   "def": "objeto mágico que cria um espaço à parte",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "maso",
+   "termo": "partícula mágica",
+   "original": "魔素",
+   "def": "a fonte do poder mágico",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "blue-mars",
+   "termo": "Plano Blue Mars",
+   "original": "Blue Mars計画",
+   "def": "o plano de terraformar Marte",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "mago-comeco",
+   "termo": "Mago do Começo",
+   "original": "始まりの魔法使い",
+   "def": "o ser que trouxe Dynamis de volta",
+   "fontes": [
+    "jawp-negima"
+   ]
+  },
+  {
+   "id": "cassiopeia",
+   "termo": "Cassiopeia",
+   "original": "カシオペア",
+   "def": "a máquina do tempo que Chao dá a Negi",
+   "fontes": [
+    "jawp-negima"
+   ]
   }
  ]
 }

@@ -35,6 +35,240 @@
    "fontes": [
     "wp-hp-personagens"
    ]
+  },
+  {
+   "id": "jigokuraku",
+   "termo": "Jigokuraku",
+   "original": "地獄楽",
+   "def": "o título da obra",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "gogyo",
+   "termo": "cinco fases",
+   "original": "五行相克",
+   "def": "a relação de força entre os cinco elementos do tao",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "inyo",
+   "termo": "yin e yang",
+   "original": "陰陽",
+   "def": "o princípio que aumenta o tao",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "rien-t",
+   "termo": "Rien",
+   "original": "蓮",
+   "def": "o primeiro tensen e líder deles",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "jofuku",
+   "termo": "Jofuku",
+   "original": "徐福",
+   "def": "quem teria criado a ilha para estudar a imortalidade",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "hoko-t",
+   "termo": "homens-árvore",
+   "original": "木人",
+   "def": "os habitantes comuns da ilha, protótipos dos tensen",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "tan",
+   "termo": "tan",
+   "original": "丹",
+   "def": "o elixir tirado do tao de quem é parasitado por flores",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "senyaku",
+   "termo": "elixir da vida",
+   "original": "仙薬",
+   "def": "o remédio da imortalidade",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "waitanfa",
+   "termo": "waitanfa",
+   "original": "外丹花",
+   "def": "a flor parasita que serve de matéria do tan",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "kaka",
+   "termo": "florescimento",
+   "original": "花化",
+   "def": "o corpo virando flor",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "kishikai",
+   "termo": "kishikai",
+   "original": "鬼尸解",
+   "def": "o estado monstruoso dos tensen",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "doshi",
+   "termo": "doshi",
+   "original": "道士",
+   "def": "os discípulos dos tensen",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "soshin",
+   "termo": "soshin",
+   "original": "竈神",
+   "def": "monstros criados para o ensino moral",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "monshin",
+   "termo": "monshin",
+   "original": "門神",
+   "def": "monstros que guardam a borda da ilha",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "kaishin",
+   "termo": "deus do mar",
+   "original": "海神",
+   "def": "o monstro que impede a fuga pelo mar",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "eishu",
+   "termo": "Eishu",
+   "original": "瀛州",
+   "def": "a área mais externa da ilha",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "hojo",
+   "termo": "Hojo",
+   "original": "方丈",
+   "def": "a área do meio da ilha",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "banko",
+   "termo": "Banko",
+   "original": "盤古",
+   "def": "a fera divina que faz o tan da imortalidade",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "borboleta",
+   "termo": "borboletas",
+   "original": "蝶",
+   "def": "insetos de cabeça humana que parasitam com flores",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "kotaku",
+   "termo": "Kotaku",
+   "original": "こたく",
+   "def": "o nome da ilha para os homens-árvore",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "tameshi-itto",
+   "termo": "estilo Tameshi Ittō",
+   "original": "試一刀流",
+   "def": "o estilo de espada dos Asaemon",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "otameshi-goyo",
+   "termo": "ofício de executor",
+   "original": "御様御用",
+   "def": "o cargo de executor do xogunato",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "gomenjo",
+   "termo": "carta de perdão",
+   "original": "御免状",
+   "def": "o documento que perdoa quem entrega o elixir",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "shizainin",
+   "termo": "condenados",
+   "original": "死罪人",
+   "def": "os presos mandados atrás do elixir",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "iwagakure-t",
+   "termo": "ninjas de Iwagakure",
+   "original": "石隠れ衆",
+   "def": "a vila ninja de Gabimaru",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
+  },
+  {
+   "id": "besshiki",
+   "termo": "besshiki",
+   "original": "別式",
+   "def": "instrutora mulher",
+   "fontes": [
+    "jawp-jigokuraku"
+   ]
   }
  ]
 }

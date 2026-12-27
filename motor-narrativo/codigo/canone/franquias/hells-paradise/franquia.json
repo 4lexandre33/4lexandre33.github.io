@@ -10,6 +10,16 @@
    "id": "wp-hp-personagens",
    "titulo": "List of Hell's Paradise: Jigokuraku characters — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_Hell%27s_Paradise:_Jigokuraku_characters"
+  },
+  {
+   "id": "jawp-jigokuraku",
+   "titulo": "地獄楽 — Wikipedia (ja)",
+   "url": "https://ja.wikipedia.org/wiki/%E5%9C%B0%E7%8D%84%E6%A5%BD"
+  },
+  {
+   "id": "wp-hp-episodios",
+   "titulo": "List of Hell's Paradise: Jigokuraku episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Hell%27s_Paradise:_Jigokuraku_episodes"
   }
  ],
  "obras": [
@@ -37,7 +47,10 @@
   {
    "id": "anime",
    "nome": "anime",
-   "canonicidade": "secundaria"
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-hp-episodios"
+   }
   }
  ],
  "generos": [

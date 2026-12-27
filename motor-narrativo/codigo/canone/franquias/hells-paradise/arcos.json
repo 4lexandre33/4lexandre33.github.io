@@ -6,6 +6,10 @@
    "ordem": 1,
    "obra": "manga",
    "eventos": [
+    "ev-eizen",
+    "ev-keiun",
+    "ev-gantetsusai-pulso",
+    "ev-hourubou",
     "ev-execucao-falha",
     "ev-condenados-partem",
     "ev-rokurota-decapitado"
@@ -20,6 +24,10 @@
    "ordem": 2,
    "obra": "manga",
    "eventos": [
+    "ev-mu-dan",
+    "ev-tenza",
+    "ev-ju-fa-tao-fa",
+    "ev-ran",
     "ev-segunda-equipe",
     "ev-tensen"
    ],
@@ -33,6 +41,10 @@
    "ordem": 3,
    "obra": "manga",
    "eventos": [
+    "ev-gui-fa",
+    "ev-banko",
+    "ev-jikka",
+    "ev-yui-existe",
     "ev-horai"
    ],
    "fontes": [

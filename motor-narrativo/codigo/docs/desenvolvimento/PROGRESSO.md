@@ -2,6 +2,14 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 189 · 2026-12-27 · v5.88.0 · programa CA: 107/114 (Pokémon, Digimon, Yu-Gi-Oh!, Negima, Hell's Paradise, Sekirei; catálogos F03 e F05)
+
+- **E11 Pokémon**: eventos de cada jogo principal e dos dois Legends, das temporadas do anime e de Pokémon Adventures.
+- **E12 Digimon** e **E13 Yu-Gi-Oh!**: todas as séries derivadas ganharam eventos próprios.
+- **E23 Negima**, **E18 Hell's Paradise** e **E09 Sekirei**: termos e eventos pela Wikipedia em japonês, que tem glossário e resumo por fase. Nada romântico nem sexualizado.
+- **F03**: os 161 Digimon do catálogo têm nível e atributo (Reference Book para os que faltavam; os Appmon têm grau e tipo). **F05**: baralho principal de protagonistas e rivais de todas as séries de Yu-Gi-Oh!, com fonte, e testes novos para os dois catálogos.
+- Suíte completa: 920 ok, 1 falha esperada. Controles do piloto inalterados.
+
 ## Incremento 188 · 2026-12-27 · v5.87.0 · programa CA: 99/114 (Code Geass, Yu Yu Hakusho, Overlord, Magi e The Seven Deadly Sins)
 
 - As cinco franquias que antes ficaram sem fonte por episódio chegaram ao nível aprofundado pelas listas de personagens, que trazem os fatos de enredo de cada um.

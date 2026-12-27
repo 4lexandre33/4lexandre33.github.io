@@ -6,6 +6,9 @@
    "ordem": 1,
    "obra": "manga",
    "eventos": [
+    "ev-asuna-descobre",
+    "ev-conhece-eva",
+    "ev-eva-ataca",
     "ev-negi-professor",
     "ev-evangeline"
    ],
@@ -19,6 +22,9 @@
    "ordem": 2,
    "obra": "manga",
    "eventos": [
+    "ev-sukuna",
+    "ev-eva-sukuna",
+    "ev-casa-nagi",
     "ev-quioto",
     "ev-fate-aparece"
    ],
@@ -32,6 +38,10 @@
    "ordem": 3,
    "obra": "manga",
    "eventos": [
+    "ev-kenpo",
+    "ev-discipulo-eva",
+    "ev-noite-aldeia",
+    "ev-wilhelm-poupado",
     "ev-treino"
    ],
    "fontes": [
@@ -44,6 +54,10 @@
    "ordem": 4,
    "obra": "manga",
    "eventos": [
+    "ev-cassiopeia",
+    "ev-ilusao-nagi",
+    "ev-mana-atiradora",
+    "ev-chao-descendente",
     "ev-festival",
     "ev-chao-volta",
     "ev-ala-alba"
@@ -58,6 +72,12 @@
    "ordem": 5,
    "obra": "manga",
    "eventos": [
+    "ev-gladiador",
+    "ev-rakan-mestre",
+    "ev-empate-rakan",
+    "ev-godel-vence",
+    "ev-fate-rakan",
+    "ev-asuna-princesa",
     "ev-emboscada",
     "ev-origem"
    ],
@@ -71,6 +91,9 @@
    "ordem": 6,
    "obra": "manga",
    "eventos": [
+    "ev-dynamis",
+    "ev-zazie",
+    "ev-arvore-mundo",
     "ev-assalto",
     "ev-pai-possuido"
    ],
@@ -84,6 +107,9 @@
    "ordem": 7,
    "obra": "manga",
    "eventos": [
+    "ev-blue-mars",
+    "ev-fate-professor",
+    "ev-konoka-cura",
     "ev-terraformar",
     "ev-asuna-acorda",
     "ev-mago-derrotado"

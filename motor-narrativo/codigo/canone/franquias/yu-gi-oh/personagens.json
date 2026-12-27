@@ -912,6 +912,1512 @@
    ],
    "cont": "anime",
    "genero": "m"
+  },
+  {
+   "id": "mr-clown",
+   "nome": "Mr. Clown",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yako-tenma",
+   "nome": "Yako Tenma",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bob-mcguire",
+   "nome": "Bob McGuire",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ventriloquo",
+   "nome": "Ventríloquo dos Mortos",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ghost-kaiba",
+   "nome": "Ghost Kaiba",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "panik",
+   "nome": "PaniK",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "meikyu",
+   "nome": "Irmãos Meikyu",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rare-hunter",
+   "nome": "Rare Hunter",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pandora",
+   "nome": "Pandora",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "strings",
+   "nome": "Strings",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lumis",
+   "nome": "Lumis",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "umbra",
+   "nome": "Umbra",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "konosuke-oshita",
+   "nome": "Konosuke Oshita",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shuzo-otaki",
+   "nome": "Shuzo Otaki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chikuzen-oka",
+   "nome": "Chikuzen Oka",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "soichiro-ota",
+   "nome": "Soichiro Ota",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kogoro-daimon",
+   "nome": "Kogoro Daimon",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "big-five",
+   "nome": "Big Five",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "rafael",
+   "nome": "Rafael",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "alister",
+   "nome": "Alister",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "valon",
+   "nome": "Valon",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "anubis",
+   "nome": "Anubis",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "paradox",
+   "nome": "Paradox",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bobasa",
+   "nome": "Bobasa",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ushio",
+   "nome": "Ushio",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hanasaki",
+   "nome": "Tomoya Hanasaki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sozoji",
+   "nome": "Sozoji",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jiro",
+   "nome": "Jiro, a Aranha",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tetsuo-sasaki",
+   "nome": "Tetsuo Sasaki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kokurano",
+   "nome": "Kokurano",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "goro-inogashira",
+   "nome": "Goro Inogashira",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chono",
+   "nome": "Chono",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hirutani",
+   "nome": "Hirutani",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kanekura",
+   "nome": "Kanekura",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yoshimori",
+   "nome": "Professor Yoshimori",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kujirada",
+   "nome": "Kujirada",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "haiyama",
+   "nome": "Haiyama",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dragon-1",
+   "nome": "Dragon 1",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "johji",
+   "nome": "Johji",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tsuruoka",
+   "nome": "Tsuruoka",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "koji-nagumo",
+   "nome": "Koji Nagumo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hajime-imori",
+   "nome": "Hajime Imori",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nezumi",
+   "nome": "Nezumi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "karita",
+   "nome": "Mr. Karita",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ghost-kozuka",
+   "nome": "Ghost Kozuka",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "step-johnny",
+   "nome": "Step Johnny",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ahmet",
+   "nome": "Ahmet",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mushara",
+   "nome": "Mushara",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shogo-aoyama",
+   "nome": "Shogo Aoyama",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arthur-hawkins",
+   "nome": "Arthur Hawkins",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "leon-schroeder",
+   "nome": "Leon von Schroeder",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "grimo",
+   "nome": "Grimo",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "jawp-ygo-dm"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "sera",
+   "nome": "Sera",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-dsod"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jaden",
+   "nome": "Jaden Yuki",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-gx"
+   ],
+   "cont": "gx",
+   "genero": "m"
+  },
+  {
+   "id": "syrus",
+   "nome": "Syrus Truesdale",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-gx"
+   ],
+   "cont": "gx",
+   "genero": "m"
+  },
+  {
+   "id": "chumley",
+   "nome": "Chumley Huffington",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-gx"
+   ],
+   "cont": "gx",
+   "genero": "m"
+  },
+  {
+   "id": "alexis",
+   "nome": "Alexis Rhodes",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-gx"
+   ],
+   "cont": "gx",
+   "genero": "f"
+  },
+  {
+   "id": "bastion",
+   "nome": "Bastion Misawa",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-gx"
+   ],
+   "cont": "gx",
+   "genero": "m"
+  },
+  {
+   "id": "chazz",
+   "nome": "Chazz Princeton",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-gx"
+   ],
+   "cont": "gx",
+   "genero": "m"
+  },
+  {
+   "id": "zane",
+   "nome": "Zane Truesdale",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-gx"
+   ],
+   "cont": "gx",
+   "genero": "m"
+  },
+  {
+   "id": "aster",
+   "nome": "Aster Phoenix",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-gx"
+   ],
+   "cont": "gx",
+   "genero": "m"
+  },
+  {
+   "id": "hassleberry",
+   "nome": "Tyranno Hassleberry",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-gx"
+   ],
+   "cont": "gx",
+   "genero": "m"
+  },
+  {
+   "id": "kagemaru",
+   "nome": "Kagemaru",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-gx"
+   ],
+   "cont": "gx",
+   "genero": "m"
+  },
+  {
+   "id": "sartorius",
+   "nome": "Sartorius",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-gx"
+   ],
+   "cont": "gx",
+   "genero": "m"
+  },
+  {
+   "id": "yubel",
+   "nome": "Yubel",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-gx"
+   ],
+   "cont": "gx",
+   "genero": "f"
+  },
+  {
+   "id": "yusei",
+   "nome": "Yusei Fudo",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-5ds"
+   ],
+   "cont": "5ds",
+   "genero": "m"
+  },
+  {
+   "id": "jack-atlas",
+   "nome": "Jack Atlas",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-5ds"
+   ],
+   "cont": "5ds",
+   "genero": "m"
+  },
+  {
+   "id": "akiza",
+   "nome": "Akiza",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-5ds"
+   ],
+   "cont": "5ds",
+   "genero": "f"
+  },
+  {
+   "id": "luna",
+   "nome": "Luna",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-5ds"
+   ],
+   "cont": "5ds",
+   "genero": "f"
+  },
+  {
+   "id": "crow",
+   "nome": "Crow Hogan",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-5ds"
+   ],
+   "cont": "5ds",
+   "genero": "m"
+  },
+  {
+   "id": "leo-5ds",
+   "nome": "Leo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-5ds"
+   ],
+   "cont": "5ds",
+   "genero": "m"
+  },
+  {
+   "id": "sherry",
+   "nome": "Sherry LeBlanc",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-5ds"
+   ],
+   "cont": "5ds",
+   "genero": "f"
+  },
+  {
+   "id": "bruno",
+   "nome": "Bruno",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-5ds"
+   ],
+   "cont": "5ds",
+   "genero": "m"
+  },
+  {
+   "id": "rex-goodwin",
+   "nome": "Rex Goodwin",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-5ds"
+   ],
+   "cont": "5ds",
+   "genero": "m"
+  },
+  {
+   "id": "roman-goodwin",
+   "nome": "Roman Goodwin",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-5ds"
+   ],
+   "cont": "5ds",
+   "genero": "m"
+  },
+  {
+   "id": "z-one",
+   "nome": "Z-one",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-5ds"
+   ],
+   "cont": "5ds",
+   "genero": "m"
+  },
+  {
+   "id": "aporia",
+   "nome": "Aporia",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-5ds"
+   ],
+   "cont": "5ds",
+   "genero": "m"
+  },
+  {
+   "id": "kalin",
+   "nome": "Kalin Kessler",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-5ds"
+   ],
+   "cont": "5ds",
+   "genero": "m"
+  },
+  {
+   "id": "carly",
+   "nome": "Carly",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-5ds"
+   ],
+   "cont": "5ds",
+   "genero": "f"
+  },
+  {
+   "id": "yuma",
+   "nome": "Yuma Tsukumo",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-zexal"
+   ],
+   "cont": "zexal",
+   "genero": "m"
+  },
+  {
+   "id": "astral",
+   "nome": "Astral",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-zexal"
+   ],
+   "cont": "zexal",
+   "genero": "m"
+  },
+  {
+   "id": "shark",
+   "nome": "Shark",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-zexal"
+   ],
+   "cont": "zexal",
+   "genero": "m"
+  },
+  {
+   "id": "kite",
+   "nome": "Kite Tenjo",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-zexal"
+   ],
+   "cont": "zexal",
+   "genero": "m"
+  },
+  {
+   "id": "vetrix",
+   "nome": "Vetrix",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-zexal"
+   ],
+   "cont": "zexal",
+   "genero": "m"
+  },
+  {
+   "id": "dr-faker",
+   "nome": "Dr. Faker",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-zexal"
+   ],
+   "cont": "zexal",
+   "genero": "m"
+  },
+  {
+   "id": "yuya",
+   "nome": "Yuya Sakaki",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-arcv"
+   ],
+   "cont": "arc-v",
+   "genero": "m"
+  },
+  {
+   "id": "declan",
+   "nome": "Declan Akaba",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-arcv"
+   ],
+   "cont": "arc-v",
+   "genero": "m"
+  },
+  {
+   "id": "leo-akaba",
+   "nome": "Leo Akaba",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-arcv"
+   ],
+   "cont": "arc-v",
+   "genero": "m"
+  },
+  {
+   "id": "yuto",
+   "nome": "Yuto",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-arcv"
+   ],
+   "cont": "arc-v",
+   "genero": "m"
+  },
+  {
+   "id": "yugo",
+   "nome": "Yugo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-arcv"
+   ],
+   "cont": "arc-v",
+   "genero": "m"
+  },
+  {
+   "id": "yuri",
+   "nome": "Yuri",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-arcv"
+   ],
+   "cont": "arc-v",
+   "genero": "m"
+  },
+  {
+   "id": "zarc",
+   "nome": "Zarc",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-arcv"
+   ],
+   "cont": "arc-v",
+   "genero": "m"
+  },
+  {
+   "id": "ray",
+   "nome": "Ray",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-arcv"
+   ],
+   "cont": "arc-v",
+   "genero": "f"
+  },
+  {
+   "id": "yusaku",
+   "nome": "Yusaku Fujiki",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-vrains"
+   ],
+   "cont": "vrains",
+   "genero": "m"
+  },
+  {
+   "id": "ai-vrains",
+   "nome": "Ai",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-vrains"
+   ],
+   "cont": "vrains",
+   "genero": "m"
+  },
+  {
+   "id": "go-onizuka",
+   "nome": "Go Onizuka",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-vrains"
+   ],
+   "cont": "vrains",
+   "genero": "m"
+  },
+  {
+   "id": "skye",
+   "nome": "Skye Zaizen",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-vrains"
+   ],
+   "cont": "vrains",
+   "genero": "f"
+  },
+  {
+   "id": "soulburner",
+   "nome": "Theodore Hamilton",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-vrains"
+   ],
+   "cont": "vrains",
+   "genero": "m"
+  },
+  {
+   "id": "varis",
+   "nome": "Varis",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-vrains"
+   ],
+   "cont": "vrains",
+   "genero": "m"
+  },
+  {
+   "id": "lightning",
+   "nome": "Lightning",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-vrains"
+   ],
+   "cont": "vrains",
+   "genero": "m"
+  },
+  {
+   "id": "bohman",
+   "nome": "Bohman",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-vrains"
+   ],
+   "cont": "vrains",
+   "genero": "m"
+  },
+  {
+   "id": "yuga",
+   "nome": "Yuga Ohdo",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-sevens"
+   ],
+   "cont": "sevens",
+   "genero": "m"
+  },
+  {
+   "id": "luke",
+   "nome": "Luke",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-sevens"
+   ],
+   "cont": "sevens",
+   "genero": "m"
+  },
+  {
+   "id": "gavin",
+   "nome": "Gavin Sogetsu",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-sevens"
+   ],
+   "cont": "sevens",
+   "genero": "m"
+  },
+  {
+   "id": "romin",
+   "nome": "Romin Kassidy",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-sevens"
+   ],
+   "cont": "sevens",
+   "genero": "f"
+  },
+  {
+   "id": "otes",
+   "nome": "Otes",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-sevens"
+   ],
+   "cont": "sevens",
+   "genero": "m"
+  },
+  {
+   "id": "yuro",
+   "nome": "Yuro",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-sevens"
+   ],
+   "cont": "sevens",
+   "genero": "m"
+  },
+  {
+   "id": "yuhi",
+   "nome": "Yuhi",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-gorush"
+   ],
+   "cont": "go-rush",
+   "genero": "m"
+  },
+  {
+   "id": "yuamu",
+   "nome": "Yuamu",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-gorush"
+   ],
+   "cont": "go-rush",
+   "genero": "f"
+  },
+  {
+   "id": "yudias",
+   "nome": "Yudias Velgear",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-gorush"
+   ],
+   "cont": "go-rush",
+   "genero": "m"
+  },
+  {
+   "id": "yuna",
+   "nome": "Yuna Goha",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-gorush"
+   ],
+   "cont": "go-rush",
+   "genero": "f"
   }
  ]
 }

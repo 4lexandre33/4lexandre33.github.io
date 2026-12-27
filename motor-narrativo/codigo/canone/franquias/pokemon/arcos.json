@@ -7,7 +7,10 @@
    "obra": "jogos-principais",
    "eventos": [
     "ev-kanto-rocket",
-    "ev-kanto-liga"
+    "ev-kanto-liga",
+    "ev-oak-capim",
+    "ev-rival-escolhe",
+    "ev-oito-insignias"
    ],
    "fontes": [
     "wp-serie-jogos"
@@ -21,7 +24,10 @@
    "obra": "jogos-principais",
    "eventos": [
     "ev-johto",
-    "ev-johto-liga"
+    "ev-johto-liga",
+    "ev-elm-inicial",
+    "ev-silver-rouba",
+    "ev-red-monte-silver"
    ],
    "fontes": [
     "wp-serie-jogos"
@@ -35,7 +41,10 @@
    "obra": "jogos-principais",
    "eventos": [
     "ev-hoenn-equipes",
-    "ev-hoenn-steven"
+    "ev-hoenn-steven",
+    "ev-birch-resgate",
+    "ev-orbe",
+    "ev-wally"
    ],
    "fontes": [
     "wp-serie-jogos"
@@ -49,7 +58,11 @@
    "obra": "jogos-principais",
    "eventos": [
     "ev-sinnoh-galactic",
-    "ev-sinnoh-arceus"
+    "ev-sinnoh-arceus",
+    "ev-rowan-maleta",
+    "ev-corrente-vermelha",
+    "ev-pilar-lanca",
+    "ev-cynthia-vencida"
    ],
    "fontes": [
     "wp-serie-jogos"
@@ -63,7 +76,11 @@
    "obra": "jogos-principais",
    "eventos": [
     "ev-unova-plasma",
-    "ev-unova-ghetsis"
+    "ev-unova-ghetsis",
+    "ev-juniper",
+    "ev-n-campeao",
+    "ev-ghetsis-preso",
+    "ev-looker-sabios"
    ],
    "fontes": [
     "wp-serie-jogos"
@@ -77,7 +94,11 @@
    "obra": "jogos-principais",
    "eventos": [
     "ev-kalos-flare",
-    "ev-kalos-final"
+    "ev-kalos-final",
+    "ev-vaniville",
+    "ev-az",
+    "ev-korrina",
+    "ev-diantha"
    ],
    "fontes": [
     "wp-serie-jogos"
@@ -91,7 +112,11 @@
    "obra": "jogos-principais",
    "eventos": [
     "ev-alola-ultra-bestas",
-    "ev-alola-rainbow"
+    "ev-alola-rainbow",
+    "ev-nebby",
+    "ev-desafio-ilhas",
+    "ev-ultra-espaco",
+    "ev-kukui-final"
    ],
    "fontes": [
     "wp-serie-jogos"
@@ -105,7 +130,10 @@
    "obra": "jogos-principais",
    "eventos": [
     "ev-galar-rose",
-    "ev-galar-campeao"
+    "ev-galar-campeao",
+    "ev-magnolia",
+    "ev-equipe-yell",
+    "ev-sordward"
    ],
    "fontes": [
     "wp-serie-jogos"
@@ -119,7 +147,10 @@
    "obra": "jogos-principais",
    "eventos": [
     "ev-paldea-academia",
-    "ev-paldea-penny"
+    "ev-paldea-penny",
+    "ev-herba-mystica",
+    "ev-area-zero",
+    "ev-ia-professor"
    ],
    "fontes": [
     "wp-serie-jogos"
@@ -133,7 +164,10 @@
    "obra": "jogos-principais",
    "eventos": [
     "ev-hisui",
-    "ev-hisui-arceus"
+    "ev-hisui-arceus",
+    "ev-laventon",
+    "ev-kamado-exila",
+    "ev-volo"
    ],
    "fontes": [
     "wp-serie-jogos"
@@ -147,7 +181,10 @@
    "obra": "jogos-principais",
    "eventos": [
     "ev-lumiose",
-    "ev-lumiose-royale"
+    "ev-lumiose-royale",
+    "ev-hotel-z",
+    "ev-mega-rebelde",
+    "ev-az-morre"
    ],
    "fontes": [
     "wp-serie-jogos"
@@ -161,7 +198,11 @@
    "obra": "anime-ash",
    "eventos": [
     "ev-ash-pikachu",
-    "ev-ash-ilhas-laranja"
+    "ev-ash-ilhas-laranja",
+    "ev-spearow",
+    "ev-brock-entra",
+    "ev-st-anne",
+    "ev-ritchie"
    ],
    "fontes": [
     "wp-anime"
@@ -174,7 +215,11 @@
    "ordem": 21,
    "obra": "anime-ash",
    "eventos": [
-    "ev-ash-hoenn"
+    "ev-ash-hoenn",
+    "ev-adv-birch",
+    "ev-adv-max",
+    "ev-adv-brock",
+    "ev-adv-equipes"
    ],
    "fontes": [
     "wp-anime"
@@ -187,7 +232,11 @@
    "ordem": 22,
    "obra": "anime-ash",
    "eventos": [
-    "ev-ash-sinnoh"
+    "ev-ash-sinnoh",
+    "ev-dp-paul",
+    "ev-dp-hunter-j",
+    "ev-dp-cynthia",
+    "ev-dp-chimchar"
    ],
    "fontes": [
     "wp-anime"
@@ -200,7 +249,11 @@
    "ordem": 23,
    "obra": "anime-ash",
    "eventos": [
-    "ev-ash-unova"
+    "ev-ash-unova",
+    "ev-bw-zekrom",
+    "ev-bw-iris",
+    "ev-bw-trip",
+    "ev-bw-lenora"
    ],
    "fontes": [
     "wp-anime"
@@ -213,7 +266,11 @@
    "ordem": 24,
    "obra": "anime-ash",
    "eventos": [
-    "ev-ash-kalos"
+    "ev-ash-kalos",
+    "ev-xy-clemont",
+    "ev-xy-froakie",
+    "ev-xy-serena",
+    "ev-xy-clembot"
    ],
    "fontes": [
     "wp-anime"
@@ -226,7 +283,11 @@
    "ordem": 25,
    "obra": "anime-ash",
    "eventos": [
-    "ev-ash-alola"
+    "ev-ash-alola",
+    "ev-sm-escola",
+    "ev-sm-rowlet",
+    "ev-sm-snowy",
+    "ev-sm-litten"
    ],
    "fontes": [
     "wp-anime"
@@ -239,7 +300,11 @@
    "ordem": 26,
    "obra": "anime-ash",
    "eventos": [
-    "ev-ash-campeao-mundial"
+    "ev-ash-campeao-mundial",
+    "ev-jo-goh",
+    "ev-jo-cerise",
+    "ev-jo-mew",
+    "ev-jo-masters"
    ],
    "fontes": [
     "wp-anime"
@@ -253,7 +318,10 @@
    "obra": "anime-horizons",
    "eventos": [
     "ev-horizons",
-    "ev-horizons-laquium"
+    "ev-horizons-laquium",
+    "ev-hz-pingente",
+    "ev-hz-rayquaza",
+    "ev-hz-terapagos"
    ],
    "fontes": [
     "wp-anime"

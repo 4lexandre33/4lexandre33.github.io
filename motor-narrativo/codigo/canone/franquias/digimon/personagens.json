@@ -1090,6 +1090,827 @@
    ],
    "cont": "tamers",
    "genero": "m"
+  },
+  {
+   "id": "shellmon",
+   "nome": "Shellmon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "seadramon",
+   "nome": "Seadramon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "leomon",
+   "nome": "Leomon",
+   "papel": "aliado",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gennai",
+   "nome": "Gennai",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "datamon",
+   "nome": "Datamon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wizardmon",
+   "nome": "Wizardmon",
+   "papel": "aliado",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chuumon",
+   "nome": "Chuumon",
+   "papel": "aliado",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pixiemon",
+   "nome": "Pixiemon",
+   "papel": "aliado",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "whamon",
+   "nome": "Whamon",
+   "papel": "aliado",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "numemon",
+   "nome": "Numemon",
+   "papel": "aliado",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-adv-ep"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "blackwargreymon",
+   "nome": "BlackWarGreymon",
+   "papel": "antagonista",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-02-ep"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "azulongmon",
+   "nome": "Azulongmon",
+   "papel": "soberano",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-02-ep"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "daemon",
+   "nome": "Daemon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-02-ep"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "menoa",
+   "nome": "Menoa Bellucci",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-kizuna"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "eosmon",
+   "nome": "Eosmon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-kizuna"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lui-ohwada",
+   "nome": "Lui Ohwada",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-beginning"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ukkomon",
+   "nome": "Ukkomon",
+   "papel": "antagonista",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-beginning"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "leomon-tamers",
+   "nome": "Leomon (Tamers)",
+   "papel": "aliado",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-tamers-ep"
+   ],
+   "cont": "tamers",
+   "genero": "m"
+  },
+  {
+   "id": "takuya",
+   "nome": "Takuya Kanbara",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-frontier"
+   ],
+   "cont": "frontier",
+   "genero": "m"
+  },
+  {
+   "id": "koji",
+   "nome": "Koji Minamoto",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-frontier"
+   ],
+   "cont": "frontier",
+   "genero": "m"
+  },
+  {
+   "id": "zoe",
+   "nome": "Zoe Orimoto",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-frontier"
+   ],
+   "cont": "frontier",
+   "genero": "f"
+  },
+  {
+   "id": "jp",
+   "nome": "J.P. Shibayama",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-frontier"
+   ],
+   "cont": "frontier",
+   "genero": "m"
+  },
+  {
+   "id": "tommy",
+   "nome": "Tommy Himi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-frontier"
+   ],
+   "cont": "frontier",
+   "genero": "m"
+  },
+  {
+   "id": "koichi",
+   "nome": "Koichi Kimura",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-frontier"
+   ],
+   "cont": "frontier",
+   "genero": "m"
+  },
+  {
+   "id": "ophanimon",
+   "nome": "Ophanimon",
+   "papel": "aliada",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-frontier"
+   ],
+   "cont": "frontier",
+   "genero": "f"
+  },
+  {
+   "id": "cherubimon",
+   "nome": "Cherubimon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-frontier"
+   ],
+   "cont": "frontier",
+   "genero": "m"
+  },
+  {
+   "id": "marcus",
+   "nome": "Marcus Damon",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-data-squad"
+   ],
+   "cont": "data-squad",
+   "genero": "m"
+  },
+  {
+   "id": "kurata",
+   "nome": "Akihiro Kurata",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-data-squad"
+   ],
+   "cont": "data-squad",
+   "genero": "m"
+  },
+  {
+   "id": "bancholeomon",
+   "nome": "BanchoLeomon",
+   "papel": "aliado",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-data-squad"
+   ],
+   "cont": "data-squad",
+   "genero": "m"
+  },
+  {
+   "id": "spencer",
+   "nome": "Spencer Damon",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-data-squad"
+   ],
+   "cont": "data-squad",
+   "genero": "m"
+  },
+  {
+   "id": "king-drasil",
+   "nome": "Rei Drasil",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-data-squad"
+   ],
+   "cont": "data-squad",
+   "genero": "m"
+  },
+  {
+   "id": "mikey",
+   "nome": "Mikey Kudo",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-fusion"
+   ],
+   "cont": "fusion",
+   "genero": "m"
+  },
+  {
+   "id": "shoutmon",
+   "nome": "Shoutmon",
+   "papel": "parceiro",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-fusion"
+   ],
+   "cont": "fusion",
+   "genero": "m"
+  },
+  {
+   "id": "christopher",
+   "nome": "Christopher Aonuma",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-fusion"
+   ],
+   "cont": "fusion",
+   "genero": "m"
+  },
+  {
+   "id": "nene",
+   "nome": "Nene Amano",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-fusion"
+   ],
+   "cont": "fusion",
+   "genero": "f"
+  },
+  {
+   "id": "bagramon",
+   "nome": "Bagramon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-fusion"
+   ],
+   "cont": "fusion",
+   "genero": "m"
+  },
+  {
+   "id": "tagiru",
+   "nome": "Tagiru",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-fusion"
+   ],
+   "cont": "fusion",
+   "genero": "m"
+  },
+  {
+   "id": "gumdramon",
+   "nome": "Gumdramon",
+   "papel": "parceiro",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-fusion"
+   ],
+   "cont": "fusion",
+   "genero": "m"
+  },
+  {
+   "id": "quartzmon",
+   "nome": "Quartzmon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-fusion"
+   ],
+   "cont": "fusion",
+   "genero": "m"
+  },
+  {
+   "id": "haru",
+   "nome": "Haru Shinkai",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-appmon"
+   ],
+   "cont": "appmon",
+   "genero": "m"
+  },
+  {
+   "id": "gatchmon",
+   "nome": "Gatchmon",
+   "papel": "parceiro",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-appmon"
+   ],
+   "cont": "appmon",
+   "genero": "m"
+  },
+  {
+   "id": "leviathan",
+   "nome": "Leviathan",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-appmon"
+   ],
+   "cont": "appmon",
+   "genero": "m"
+  },
+  {
+   "id": "yujin",
+   "nome": "Yujin Ozora",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-appmon"
+   ],
+   "cont": "appmon",
+   "genero": "m"
+  },
+  {
+   "id": "argomon",
+   "nome": "Argomon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-2020"
+   ],
+   "cont": "adventure-2020",
+   "genero": "m"
+  },
+  {
+   "id": "ogremon",
+   "nome": "Ogremon",
+   "papel": "antagonista",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-2020"
+   ],
+   "cont": "adventure-2020",
+   "genero": "m"
+  },
+  {
+   "id": "negamon",
+   "nome": "Negamon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-2020"
+   ],
+   "cont": "adventure-2020",
+   "genero": "m"
+  },
+  {
+   "id": "abbadomon",
+   "nome": "Abbadomon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-2020"
+   ],
+   "cont": "adventure-2020",
+   "genero": "m"
+  },
+  {
+   "id": "hiro",
+   "nome": "Hiro Amanokawa",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-ghost"
+   ],
+   "cont": "ghost-game",
+   "genero": "m"
+  },
+  {
+   "id": "gammamon",
+   "nome": "Gammamon",
+   "papel": "parceiro",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-ghost"
+   ],
+   "cont": "ghost-game",
+   "genero": "m"
+  },
+  {
+   "id": "hokuto",
+   "nome": "Hokuto Amanokawa",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-ghost"
+   ],
+   "cont": "ghost-game",
+   "genero": "m"
+  },
+  {
+   "id": "ruli",
+   "nome": "Ruli Tsukiyono",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-ghost"
+   ],
+   "cont": "ghost-game",
+   "genero": "f"
+  },
+  {
+   "id": "angoramon",
+   "nome": "Angoramon",
+   "papel": "parceiro",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-ghost"
+   ],
+   "cont": "ghost-game",
+   "genero": "m"
+  },
+  {
+   "id": "kiyoshiro",
+   "nome": "Kiyoshiro Higashimitarai",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-ghost"
+   ],
+   "cont": "ghost-game",
+   "genero": "m"
+  },
+  {
+   "id": "jellymon",
+   "nome": "Jellymon",
+   "papel": "parceira",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-ghost"
+   ],
+   "cont": "ghost-game",
+   "genero": "f"
+  },
+  {
+   "id": "tomoro",
+   "nome": "Tomoro Tenma",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-beatbreak"
+   ],
+   "cont": "beatbreak",
+   "genero": "m"
+  },
+  {
+   "id": "gekkomon",
+   "nome": "Gekkomon",
+   "papel": "parceiro",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-beatbreak"
+   ],
+   "cont": "beatbreak",
+   "genero": "m"
+  },
+  {
+   "id": "kyo",
+   "nome": "Kyo Sawashiro",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-beatbreak"
+   ],
+   "cont": "beatbreak",
+   "genero": "m"
+  },
+  {
+   "id": "sandiramon",
+   "nome": "Sandiramon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-tamers-ep"
+   ],
+   "cont": "tamers",
+   "genero": "m"
+  },
+  {
+   "id": "kimeramon",
+   "nome": "Kimeramon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-02-ep"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "imura",
+   "nome": "Imura",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dg-kizuna"
+   ],
+   "genero": "m"
   }
  ]
 }

@@ -35,6 +35,240 @@
    "fontes": [
     "wp-sekirei-personagens"
    ]
+  },
+  {
+   "id": "plano-sekirei",
+   "termo": "Plano Sekirei",
+   "original": "鶺鴒計画",
+   "def": "o plano de Minaka que põe 108 Sekirei para lutar até sobrar um par",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "despertar",
+   "termo": "despertar",
+   "original": "羽化",
+   "def": "quando o ashikabi desperta a Sekirei",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "norito",
+   "termo": "norito",
+   "original": "祝詞",
+   "def": "as palavras próprias de cada Sekirei, que aumentam o poder",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "marca-sekirei",
+   "termo": "marca da Sekirei",
+   "original": "鶺鴒紋",
+   "def": "o sinal nas costas da Sekirei desperta",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "parada",
+   "termo": "parada de funcionamento",
+   "original": "機能停止",
+   "def": "quando a Sekirei deixa de agir",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "nucleo-sekirei",
+   "termo": "núcleo da Sekirei",
+   "original": "鶺鴒基幹",
+   "def": "o centro da Sekirei, chamado de alma",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "mbi-t",
+   "termo": "MBI",
+   "original": "M・B・I",
+   "def": "a empresa por trás do plano",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "esquadrao-disciplinar",
+   "termo": "Esquadrão Disciplinar",
+   "original": "懲罰部隊",
+   "def": "a tropa de Sekirei da MBI",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "numero-unico",
+   "termo": "Número Único",
+   "original": "シングルナンバー",
+   "def": "as Sekirei de número 01 a 09",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "kamikura-t",
+   "termo": "ilha Kamikura",
+   "original": "神蔵島",
+   "def": "a ilha onde as Sekirei nasceram",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "kouten-t",
+   "termo": "Kouten",
+   "original": "嵩天",
+   "def": "o lugar de onde vêm as Sekirei e as deusas",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "izumo-t",
+   "termo": "pensão Izumo",
+   "original": "出雲荘",
+   "def": "a pensão de Miya onde Minato mora",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "shin-teito",
+   "termo": "Shin-Teito",
+   "original": "新東帝都",
+   "def": "a cidade da história",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "fase-1-t",
+   "termo": "primeira fase",
+   "original": "鶺鴒計画・第壱段階",
+   "def": "soltar as Sekirei na cidade",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "fase-2-t",
+   "termo": "segunda fase",
+   "original": "鶺鴒計画・第弐段階",
+   "def": "fechar a cidade e torná-la campo de batalha",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "fase-3-t",
+   "termo": "terceira fase",
+   "original": "鶺鴒計画・第参段階",
+   "def": "lutas escolhidas pela MBI, com jinki em jogo",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "norte-sul",
+   "termo": "campos do norte, leste, sul e oeste",
+   "original": "陣営",
+   "def": "as forças dos ashikabi",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "hire",
+   "termo": "hire",
+   "original": "比礼",
+   "def": "a arma de pano de Uzume",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "deusas",
+   "termo": "deusas",
+   "original": "女神",
+   "def": "as que estavam em cada nave",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "kushimitama",
+   "termo": "kushimitama",
+   "original": "奇魂",
+   "def": "o que deu origem aos jinki",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "ajustador",
+   "termo": "ajustador",
+   "original": "調整者",
+   "def": "quem controla as Sekirei e as solta no mundo",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "kanno-norte",
+   "termo": "Hannya do Norte",
+   "original": "北の般若",
+   "def": "o apelido de Miya",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "yume-t",
+   "termo": "Yume",
+   "original": "結女",
+   "def": "a segunda líder do Esquadrão Disciplinar, desperta a partir de Musubi",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "karasuba-t",
+   "termo": "Karasuba",
+   "original": "鴉羽",
+   "def": "a Nº 04, terceira líder do Esquadrão Disciplinar",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "minaka-t",
+   "termo": "mestre do jogo",
+   "original": "ゲームマスター",
+   "def": "como Minaka se chama",
+   "fontes": [
+    "jawp-sekirei"
+   ]
+  },
+  {
+   "id": "punho-urso",
+   "termo": "Punho do Urso",
+   "original": "くまのて",
+   "def": "o golpe com que Musubi vence Toyotama",
+   "fontes": [
+    "jawp-sekirei"
+   ]
   }
  ]
 }

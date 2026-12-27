@@ -873,6 +873,318 @@
     "wp-sekirei-personagens"
    ],
    "genero": "f"
+  },
+  {
+   "id": "sai",
+   "nome": "Sai",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "toyotama",
+   "nome": "Toyotama",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "oriha",
+   "nome": "Oriha",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "namiji",
+   "nome": "Namiji",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "katsuragi",
+   "nome": "Katsuragi",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kujo",
+   "nome": "Kujo",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "oshino",
+   "nome": "Oshino",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shitodo",
+   "nome": "Shitodo",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaiha",
+   "nome": "Kaiha",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kaie",
+   "nome": "Kaie",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "narashino",
+   "nome": "Narashino",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "saki",
+   "nome": "Saki",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "natsu",
+   "nome": "Natsu",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ikki",
+   "nome": "Ikki",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nanaha",
+   "nome": "Nanaha",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kuruse",
+   "nome": "Kuruse",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yahan",
+   "nome": "Yahan",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mitsuha",
+   "nome": "Mitsuha",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mitsuki",
+   "nome": "Mitsuki",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "taki",
+   "nome": "Taki",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "himeko",
+   "nome": "Himeko",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "juuza",
+   "nome": "Juuza",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ichiya",
+   "nome": "Ichiya",
+   "papel": "sekirei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "miyajima",
+   "nome": "Professor Miyajima",
+   "papel": "cientista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "m"
   }
  ]
 }

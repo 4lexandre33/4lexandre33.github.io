@@ -392,14 +392,14 @@
     "nome": "Digimon Adventure (1999)",
     "ancora": "obra",
     "primeiro": "as crianças escolhidas chegam à Ilha File e encontram os parceiros",
-    "eventos": 8
+    "eventos": 25
    },
    {
     "id": "era-02",
     "nome": "Digimon Adventure 02",
     "ancora": "obra",
-    "primeiro": "Ken usa os dados de Devimon para criar Kimeramon",
-    "eventos": 5
+    "primeiro": "Ken tira a máscara e se revela o Imperador Digimon a Davis",
+    "eventos": 12
    },
    {
     "id": "era-tamers",
@@ -412,8 +412,8 @@
     "id": "era-epilogo-02",
     "nome": "Epílogo de 02 e Kizuna",
     "ancora": "depois-da-obra",
-    "primeiro": "adultos, os escolhidos seguem carreiras e os filhos ganham parceiros",
-    "eventos": 1
+    "primeiro": "Tai e Matt veem contagens regressivas nos Digivices; Menoa, que prende a consciência dos escolhidos, solta Eosmon",
+    "eventos": 6
    }
   ]
  },
@@ -587,7 +587,7 @@
     "nome": "A expedição dos condenados",
     "ancora": "obra",
     "primeiro": "a execução de Gabimaru falha porque nada consegue matá-lo; Sagiri oferece o perdão se ele trouxer o elixir",
-    "eventos": 6
+    "eventos": 18
    },
    {
     "id": "era-depois",
@@ -1127,21 +1127,21 @@
     "nome": "Negi em Mahora",
     "ancora": "obra",
     "primeiro": "Negi vira professor da turma 2-A em Mahora enquanto procura o pai",
-    "eventos": 8
+    "eventos": 22
    },
    {
     "id": "era-mundo-magico",
     "nome": "A viagem ao Mundo Mágico",
     "ancora": "obra",
     "primeiro": "no Mundo Mágico o grupo de Fate embosca e espalha os viajantes; Asuna e Anya são capturadas",
-    "eventos": 4
+    "eventos": 13
    },
    {
     "id": "era-futuro",
     "nome": "Depois de Negi",
     "ancora": "depois-da-obra",
-    "primeiro": "Negi planeja terraformar Marte para o povo do Mundo Mágico; Asuna é selada por cem anos",
-    "eventos": 4
+    "primeiro": "Negi propõe o Plano Blue Mars, de terraformar Marte",
+    "eventos": 7
    }
   ]
  },
@@ -1241,21 +1241,21 @@
     "nome": "Hisui (passado de Sinnoh)",
     "ancora": "antes-da-obra",
     "primeiro": "em Hisui, no passado de Sinnoh, se passa Legends: Arceus",
-    "eventos": 2
+    "eventos": 5
    },
    {
     "id": "era-geracoes",
     "nome": "As regiões dos jogos principais",
     "ancora": "obra",
     "primeiro": "Red parte de Pallet com um Pokémon do Professor Oak e enfrenta a Equipe Rocket de Giovanni",
-    "eventos": 18
+    "eventos": 49
    },
    {
     "id": "era-lumiose",
     "nome": "Lumiose, cinco anos depois de X e Y",
     "ancora": "obra",
-    "primeiro": "em Lumiose, cinco anos depois de X e Y, volta a Mega Evolução com o Z-A Royale",
-    "eventos": 2
+    "primeiro": "o jogador chega a Lumiose; Taunie ou Urbain o leva ao Hotel Z, de AZ, e ele entra na Equipe MZ",
+    "eventos": 5
    },
    {
     "id": "era-anime-ash",
@@ -1420,14 +1420,14 @@
     "nome": "O Plano Sekirei em Shinto Teito",
     "ancora": "obra",
     "primeiro": "Musubi cai do céu sobre Minato no dia da segunda reprovação e o escolhe como Ashikabi",
-    "eventos": 7
+    "eventos": 22
    },
    {
     "id": "era-depois",
     "nome": "Um ano depois",
     "ancora": "depois-da-obra",
     "primeiro": "Chiho é curada pela MBI",
-    "eventos": 2
+    "eventos": 5
    }
   ]
  },
@@ -1521,14 +1521,14 @@
     "nome": "Domino, na época de Yugi",
     "ancora": "obra",
     "primeiro": "Yugi monta o Quebra-Cabeça do Milênio e liberta um espírito que desafia vilões para Jogos das Sombras",
-    "eventos": 10
+    "eventos": 37
    },
    {
     "id": "era-depois",
     "nome": "Depois do mangá",
     "ancora": "depois-da-obra",
     "primeiro": "depois do mangá, Diva e o Cubo Quântico; Atem volta brevemente",
-    "eventos": 1
+    "eventos": 4
    }
   ]
  },
