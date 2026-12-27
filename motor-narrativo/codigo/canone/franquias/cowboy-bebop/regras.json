@@ -1,0 +1,101 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não: o mundo é de ficção científica; a fonte não registra magia nem poderes sobrenaturais",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "não há poder sobrenatural; a força vem de armas, naves e da habilidade de luta e de pilotagem",
+   "fontes": [
+    "wp-bebop"
+   ],
+   "sistemas": [
+    "recompensas"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "não se aplica a poderes; caçadores se registram no sistema da ISSP para receber recompensas",
+   "fontes": [
+    "wp-bebop"
+   ],
+   "sistemas": [
+    "recompensas"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a caçada é perigosa e raramente dá lucro; Jet perdeu um braço para um policial corrupto",
+   "fontes": [
+    "wp-bebop",
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "os contratos exigem entregar o criminoso vivo",
+   "fontes": [
+    "wp-bebop"
+   ],
+   "sistemas": [
+    "recompensas"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "caçadores registrados, os \"cowboys\"",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a fonte não fala em herança de habilidades",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "naves espaciais, o portal do hiperespaço (causa do desastre na Terra), hacking e cidades de estilo cyberpunk; Spike tem um olho artificial e Jet um braço cibernético; existem sono criogênico e um corgi geneticamente alterado",
+   "fontes": [
+    "wp-bebop",
+    "wp-bebop-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a morte é definitiva; Faye foi salva pelo congelamento criogênico; o destino de Spike no fim nunca foi confirmado",
+   "fontes": [
+    "wp-bebop",
+    "wp-bebop-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há outros mundos além dos planetas e luas colonizados (Marte, Ganimedes, Vênus, Calisto, Titã, Europa); a fonte não registra viagem no tempo",
+   "fontes": [
+    "wp-bebop",
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não fala em deuses",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e Ein, corgi geneticamente alterado com inteligência quase humana",
+   "fontes": [
+    "wp-bebop"
+   ]
+  }
+ ]
+}

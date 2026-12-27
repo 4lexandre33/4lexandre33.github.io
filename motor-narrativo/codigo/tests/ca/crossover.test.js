@@ -2,14 +2,14 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import * as M from '../../engine/src/index.js';
-import { listarFranquias, carregarFranquia } from '../../tools/canone/lib-canone.mjs';
+import { listarFranquias, carregarFranquia , franquiasCA} from '../../tools/canone/lib-canone.mjs';
 
 const FAM = JSON.parse(readFileSync(new URL('../../canone/crossover/familias.json', import.meta.url), 'utf8'));
 const MATRIZ = JSON.parse(readFileSync(new URL('../../canone/crossover/compatibilidade.json', import.meta.url), 'utf8'));
 
 describe('programa CA · fase G', () => {
   it('CA-G01 todo par de franquias tem compatibilidade e regra (converter, enfraquecer ou proibir) com motivo', () => {
-    const ids = listarFranquias().sort(); expect(ids).toHaveLength(40);
+    const ids = franquiasCA().sort(); expect(ids).toHaveLength(40); /* as franquias novas entram na matriz pelo programa CB (CB-G01) */
     expect(Object.keys(FAM.franquias).sort()).toEqual(ids);
     for (const [, [familia]] of Object.entries(FAM.franquias)) expect(Object.keys(FAM.familias)).toContain(familia);
     expect(MATRIZ.pares).toBe(40 * 39);

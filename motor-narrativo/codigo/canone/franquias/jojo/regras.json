@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: o Hamon, arte marcial que canaliza a energia do corpo em luz do sol pela respiração, e os Stands, manifestações do espírito de luta com poderes únicos",
+   "fontes": [
+    "wp-jojo"
+   ],
+   "sistemas": [
+    "stand"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a Máscara de Pedra, criada pelos Homens do Pilar, transforma Dio em vampiro; as Flechas, arco e flecha místicos, dão Stands a quem atingem",
+   "fontes": [
+    "wp-jojo"
+   ],
+   "sistemas": [
+    "stand"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Jonathan domina o Hamon treinando; Stands despertam nos descendentes Joestar ou em quem é atingido pela Flecha",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o Stand de Holly a mata aos poucos porque ela não o controla",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve limites gerais",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "algumas pessoas conseguem transformar o poder espiritual interior num Stand",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "os descendentes Joestar têm uma marca em forma de estrela acima da omoplata esquerda, e Stands despertam neles",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "épocas variam da Inglaterra do fim do século XIX à Alemanha de 1938, Japão de 1989 e 1999, Nápoles em 2001, Flórida em 2011 e Havaí no começo dos anos 2020",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Dio vira vampiro com a Máscara de Pedra; o caixão dele é tirado do mar e ele desperta em 1989",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "as seis primeiras partes formam uma continuidade; as três últimas ficam num segundo universo, com a família Joestar muito alterada; Pucci busca um novo universo moldado à vontade de Dio",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "os Homens do Pilar buscam a Pedra Vermelha de Aja para virar super-seres invencíveis",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "Homens do Pilar, vampiros e, na Parte 8, os Homens de Pedra, que formam um sindicato do crime",
+   "fontes": [
+    "wp-jojo"
+   ]
+  }
+ ]
+}

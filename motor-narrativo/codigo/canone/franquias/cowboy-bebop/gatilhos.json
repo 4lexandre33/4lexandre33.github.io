@@ -1,0 +1,111 @@
+{
+ "gatilhos": [
+  {
+   "id": "cowboy-bebop:cowboy-com-passado",
+   "nivel": 3,
+   "universo": "cowboy-bebop",
+   "nome": "o caçador com um passado no sindicato",
+   "def": "um caçador de recompensas tenta viver só o presente, mas o sindicato que ele largou volta para cobrar",
+   "pais": [
+    "inimigo-volta",
+    "juramento-de-vinganca"
+   ],
+   "exemplos": [
+    "ev-s05",
+    "ev-s25"
+   ],
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  },
+  {
+   "id": "cowboy-bebop:recompensa-da-semana",
+   "nivel": 3,
+   "universo": "cowboy-bebop",
+   "nome": "a recompensa da semana",
+   "def": "um criminoso com preço na cabeça leva a tripulação a um planeta novo, e a caçada quase nunca dá lucro",
+   "pais": [
+    "alvo-com-recompensa",
+    "cacada"
+   ],
+   "exemplos": [
+    "ev-s01",
+    "ev-s07"
+   ],
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  },
+  {
+   "id": "cowboy-bebop:portal-do-hiperespaco",
+   "nivel": 3,
+   "universo": "cowboy-bebop",
+   "nome": "o portal do hiperespaço",
+   "def": "a tecnologia que levou a humanidade ao espaço também arruinou a Terra",
+   "pais": [
+    "descoberta-cientifica",
+    "destruicao-do-lar"
+   ],
+   "exemplos": [
+    "ev-portal"
+   ],
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  },
+  {
+   "id": "cowboy-bebop:passado-congelado",
+   "nivel": 3,
+   "universo": "cowboy-bebop",
+   "nome": "o passado congelado",
+   "def": "alguém acorda de décadas de sono criogênico sem memória e sem ninguém que a conheça",
+   "pais": [
+    "perda-de-memoria",
+    "verdadeira-origem"
+   ],
+   "exemplos": [
+    "ev-s15",
+    "ev-s18"
+   ],
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  },
+  {
+   "id": "cowboy-bebop:amor-do-sindicato",
+   "nivel": 3,
+   "universo": "cowboy-bebop",
+   "nome": "o amor dentro do sindicato",
+   "def": "amar a mulher do parceiro numa organização criminosa vira dívida de sangue",
+   "pais": [
+    "traicao-de-amor",
+    "juramento-de-vinganca"
+   ],
+   "exemplos": [
+    "ev-spike-julia",
+    "ev-s26"
+   ],
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  },
+  {
+   "id": "cowboy-bebop:tripulacao-improvisada",
+   "nivel": 3,
+   "universo": "cowboy-bebop",
+   "nome": "a tripulação improvisada",
+   "def": "gente sem lugar se junta numa nave velha e vira família sem admitir",
+   "pais": [
+    "grupo-formado",
+    "familia-adotiva"
+   ],
+   "exemplos": [
+    "ev-s09",
+    "ev-s24"
+   ],
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  }
+ ]
+}

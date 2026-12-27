@@ -18,14 +18,23 @@
 import { criarCatalogoGatilhos } from './gatilhos.js';
 
 export const FORMATO_CANONE = 1;
-export const MODULOS_CANONE = Object.freeze(['franquia', 'cosmologia', 'arcos', 'eventos', 'personagens', 'lugares', 'organizacoes', 'sistemas', 'especies', 'itens', 'glossario', 'gatilhos', 'entradas']);
+export const MODULOS_CANONE = Object.freeze(['franquia', 'cosmologia', 'arcos', 'eventos', 'personagens', 'lugares', 'organizacoes', 'sistemas', 'especies', 'itens', 'glossario', 'gatilhos', 'entradas', 'regras']);
 export const CANONICIDADES = Object.freeze(['principal', 'secundaria', 'divergente', 'nao-canonica']);
-export const TIPOS_OBRA = Object.freeze(['manga', 'anime', 'filme', 'jogo', 'romance', 'light-novel', 'novel', 'ova', 'especial', 'databook', 'manhua', 'donghua', 'webnovel', 'live-action']);
+export const TIPOS_OBRA = Object.freeze(['manga', 'anime', 'filme', 'jogo', 'romance', 'light-novel', 'novel', 'ova', 'especial', 'databook', 'manhua', 'donghua', 'webnovel', 'live-action', 'quadrinho', 'livro', 'peca', 'tokusatsu', 'animacao', 'serie']);
+/** CB-A01: as perguntas fixas das regras do mundo. Cada franquia responde todas, com fonte (nível R da cobertura). */
+export const PERGUNTAS_REGRAS = Object.freeze({
+  sobrenatural: 'o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma?', 'fonte-do-poder': 'de onde vem o poder ou a habilidade especial',
+  aquisicao: 'como alguém obtém o poder (nasce com ele, treina, ganha, rouba, faz contrato, usa um aparelho)', custo: 'o que o uso custa e que riscos traz',
+  limites: 'o que o poder não pode fazer; fraquezas e regras que o contêm', 'quem-pode': 'quem pode usar e quem não pode', heranca: 'se o poder passa de pais para filhos ou por linhagem',
+  tecnologia: 'o nível de tecnologia do mundo e como ela convive com o poder', morte: 'a morte é definitiva? há vida após a morte, ressurreição ou mundo dos mortos?',
+  'tempo-e-dimensoes': 'viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam', divindades: 'deuses ou seres superiores existem e intervêm?',
+  especies: 'que espécies ou povos inteligentes existem além dos humanos',
+});
 export const ANCORAS_ERA = Object.freeze(['antes-da-obra', 'obra', 'depois-da-obra']);
 export const MODOS_ENTRADA = Object.freeze(['transmigracao', 'reencarnacao', 'insercao', 'troca-de-corpo', 'invocacao', 'regressao']);
 export const CAMPOS_MUDANCA = Object.freeze(['vivo', 'afiliacao', 'lugar', 'poder', 'papel', 'aparencia', 'relacao', 'posse']);
 /* módulos de lista: nome → chave da lista dentro do arquivo */
-const LISTAS = { arcos: 'arcos', eventos: 'eventos', personagens: 'personagens', lugares: 'lugares', organizacoes: 'organizacoes', sistemas: 'sistemas', especies: 'especies', itens: 'itens', glossario: 'termos', gatilhos: 'gatilhos', entradas: 'entradas' };
+const LISTAS = { arcos: 'arcos', eventos: 'eventos', personagens: 'personagens', lugares: 'lugares', organizacoes: 'organizacoes', sistemas: 'sistemas', especies: 'especies', itens: 'itens', glossario: 'termos', gatilhos: 'gatilhos', entradas: 'entradas', regras: 'regras' };
 export const listaDe = (F, mod) => (mod === 'cosmologia' ? [...(F.cosmologia?.eras || []), ...(F.cosmologia?.planos || []), ...(F.cosmologia?.leis || [])] : F[mod]?.[LISTAS[mod]] || []);
 
 /** Valida uma franquia. `catalogo`: opcional, para conferir os pais dos gatilhos. Devolve { ok, erros, avisos, contagem }. */
@@ -48,6 +57,7 @@ export function validarFranquia(F, { catalogoBase } = {}) {
     const fs = r.fontes; if (!Array.isArray(fs) || !fs.length) E(`${mod}/${r.id}: sem fonte`); else for (const f of fs) if (!fontes.has(f)) E(`${mod}/${r.id}: fonte desconhecida ${f}`);
     if (r.cont != null && !conts.has(r.cont)) E(`${mod}/${r.id}: continuidade desconhecida ${r.cont}`);
   }
+  for (const r of listaDe(F, 'regras')) { if (!PERGUNTAS_REGRAS[r.id]) E(`regra ${r.id}: pergunta desconhecida`); if (!String(r.resposta || '').trim()) E(`regra ${r.id}: sem resposta`); for (const x of r.sistemas || []) ref(`regra ${r.id}`, 'sistemas', x); }
   const C = F.cosmologia || {};
   for (const e of C.eras || []) { if (!ANCORAS_ERA.includes(e.ancora)) E(`era ${e.id}: âncora fora de ${ANCORAS_ERA.join(', ')}`); if (!Number.isFinite(e.ordem)) E(`era ${e.id}: sem ordem`); }
   const eras = new Map((C.eras || []).map((e) => [e.id, e]));
@@ -156,6 +166,7 @@ export function coberturaFranquia(F, { personagensMinimos = 20 } = {}) {
     c('glossário', listaDe(F, 'glossario').length, 30),
   ];
   const C = Object.entries(ref.catalogos || {}).map(([mod, alvo]) => c(`catálogo ${mod}`, listaDe(F, mod).length, alvo));
+  const regras = new Map(listaDe(F, 'regras').map((r) => [r.id, r])); const R = Object.keys(PERGUNTAS_REGRAS).map((k) => c(`regra do mundo: ${k}`, regras.has(k) && (regras.get(k).fontes || []).length > 0, true));
   const nivel = (L) => ({ ok: L.length > 0 && L.every((x) => x.ok), feitos: L.filter((x) => x.ok).length, total: L.length, criterios: L });
-  return { id: m.id, nome: m.nome, A: nivel(A), B: nivel(B), C: C.length ? nivel(C) : { ok: false, feitos: 0, total: 0, criterios: [], semCatalogo: true } };
+  return { id: m.id, nome: m.nome, A: nivel(A), B: nivel(B), C: C.length ? nivel(C) : { ok: false, feitos: 0, total: 0, criterios: [], semCatalogo: true }, R: nivel(R) };
 }

@@ -1,0 +1,27 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "maquina",
+   "nome": "máquina",
+   "descricao": "máquinas conscientes que venceram a guerra",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "programa",
+   "nome": "programa",
+   "descricao": "ser consciente que existe dentro da Matrix, como os Agentes e o Oráculo",
+   "fontes": [
+    "wp-matrix-1999"
+   ]
+  }
+ ]
+}

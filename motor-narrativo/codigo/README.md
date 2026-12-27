@@ -696,6 +696,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.90.0 · Programa CB: regras do mundo, Cowboy Bebop e Matrix
+
+Grafo novo, com 166 tarefas, para as franquias pedidas em 27/12. As regras do mundo de todas as franquias estão em canone/regras/, e Cowboy Bebop e Matrix já estão na base.
+
 ## v5.89.0 · Programa CA concluído
 
 As 40 franquias da base canônica estão no nível aprofundado. Há um verificador de consistência, uma auditoria por revisores separados, o relatório final (docs/desenvolvimento/RELATORIO_FINAL_CA.md) e o manual do autor (docs/desenvolvimento/MANUAL_AUTOR_CANONE.md).

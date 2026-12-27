@@ -1,0 +1,96 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: jutsus movidos a chakra; olhos especiais como o Sharingan dão poderes",
+   "fontes": [
+    "wp-naruto"
+   ],
+   "sistemas": [
+    "chakra"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o chakra, energia de dentro do corpo; as bestas com caudas guardam enormes quantidades dele",
+   "fontes": [
+    "wp-naruto"
+   ],
+   "sistemas": [
+    "chakra"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "treino (Naruto com Jiraiya) e subida de patente pelos exames chūnin; o Sharingan vem de herança",
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não dá um custo geral; vários personagens dão a vida para selar ou proteger (Minato, o Terceiro Hokage, Obito)",
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "as técnicas pedem selos de mão complexos; tirar a besta com caudas mata o hospedeiro",
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "ninjas; os hospedeiros das bestas com caudas são os jinchūriki",
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "sim: o Sharingan pertence ao clã Uchiha, e a herança genética de Sasuke é o motivo de Orochimaru querê-lo; a rivalidade de Indra e Ashura se repete nos reencarnados",
+   "fontes": [
+    "wp-naruto",
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "época indefinida com alguns elementos modernos, como lojas de conveniência; armas de projétil e veículos ficam de fora",
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "as mortes costumam ser definitivas, mas há ninjas reanimados nas forças da Akatsuki",
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo; o clã Ōtsutsuki vem de fora e é ligado à lua",
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não fala em deuses; técnicas levam nomes de divindades xintoístas, e Kaguya Ōtsutsuki é uma princesa antiga que tenta dominar a humanidade",
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "o clã Ōtsutsuki, praticamente alienígena; as bestas com caudas",
+   "fontes": [
+    "wp-naruto"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,873 @@
+{
+ "eventos": [
+  {
+   "id": "ev-revolta",
+   "titulo": "máquinas conscientes se rebelam; os humanos escurecem o céu para cortar a energia solar, perdem a guerra e viram fonte de energia em casulos",
+   "ordem": 1,
+   "era": "era-guerra",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "grande-guerra-final",
+    "humanos-sao-o-perigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "ev-segundo-renascimento",
+   "titulo": "no Animatrix, The Second Renaissance mostra como o conflito começou e como a Matrix foi criada",
+   "ordem": 1.5,
+   "era": "era-guerra",
+   "participantes": [],
+   "causas": [
+    "ev-revolta"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix"
+   ],
+   "cont": "animatrix"
+  },
+  {
+   "id": "ev-m1-trinity",
+   "titulo": "em 1999, o hacker Thomas Anderson (Neo) investiga a Matrix, e Trinity diz que Morpheus tem as respostas",
+   "ordem": 10,
+   "era": "era-matrix",
+   "participantes": [
+    "neo",
+    "trinity",
+    "morpheus"
+   ],
+   "causas": [
+    "ev-revolta"
+   ],
+   "gatilhos": [
+    "chamado",
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-1999"
+   ],
+   "arco": "arco-1999",
+   "lugar": "cidade-1999"
+  },
+  {
+   "id": "ev-m1-agentes",
+   "titulo": "os Agentes de Smith interrogam Neo e implantam nele um rastreador",
+   "ordem": 11,
+   "era": "era-matrix",
+   "participantes": [
+    "neo",
+    "smith"
+   ],
+   "causas": [
+    "ev-m1-trinity"
+   ],
+   "gatilhos": [
+    "prisao",
+    "ameaca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-1999"
+   ],
+   "arco": "arco-1999",
+   "lugar": "cidade-1999"
+  },
+  {
+   "id": "ev-m1-pilula",
+   "titulo": "Neo toma a pílula vermelha, acorda num casulo no mundo real e é resgatado pela Nabucodonosor; Morpheus explica a guerra, a Matrix e Zion",
+   "ordem": 12,
+   "era": "era-matrix",
+   "participantes": [
+    "neo",
+    "morpheus",
+    "trinity",
+    "tank"
+   ],
+   "causas": [
+    "ev-m1-agentes"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "escolha-entre-dois-amados"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-1999"
+   ],
+   "arco": "arco-1999",
+   "lugar": "nabucodonosor"
+  },
+  {
+   "id": "ev-m1-oraculo",
+   "titulo": "o Oráculo dá a entender que Neo não é o Escolhido e avisa de uma escolha entre a vida dele e a de Morpheus",
+   "ordem": 13,
+   "era": "era-matrix",
+   "participantes": [
+    "neo",
+    "oraculo"
+   ],
+   "causas": [
+    "ev-m1-pilula"
+   ],
+   "gatilhos": [
+    "profecia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-1999"
+   ],
+   "arco": "arco-1999",
+   "lugar": "cidade-1999"
+  },
+  {
+   "id": "ev-m1-cypher",
+   "titulo": "Cypher entrega a tripulação aos Agentes; Morpheus é capturado; Tank mata Cypher",
+   "ordem": 14,
+   "era": "era-matrix",
+   "participantes": [
+    "cypher",
+    "morpheus",
+    "smith",
+    "tank"
+   ],
+   "causas": [
+    "ev-m1-oraculo"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo",
+    "membro-capturado"
+   ],
+   "muda": [
+    {
+     "personagem": "cypher",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-matrix-1999"
+   ],
+   "arco": "arco-1999",
+   "lugar": "cidade-1999"
+  },
+  {
+   "id": "ev-m1-resgate",
+   "titulo": "Neo e Trinity resgatam Morpheus; Smith mata Neo",
+   "ordem": 15,
+   "era": "era-matrix",
+   "participantes": [
+    "neo",
+    "trinity",
+    "morpheus",
+    "smith"
+   ],
+   "causas": [
+    "ev-m1-cypher"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "neo",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-matrix-1999"
+   ],
+   "arco": "arco-1999",
+   "lugar": "cidade-1999"
+  },
+  {
+   "id": "ev-m1-desperta",
+   "titulo": "Neo volta à vida enxergando e mudando o código da Matrix, destrói Smith e escapa enquanto o PEM da Nabucodonosor derruba as Sentinelas",
+   "ordem": 16,
+   "era": "era-matrix",
+   "participantes": [
+    "neo",
+    "smith",
+    "trinity"
+   ],
+   "causas": [
+    "ev-m1-resgate"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "neo",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-matrix-1999"
+   ],
+   "arco": "arco-1999",
+   "lugar": "nabucodonosor"
+  },
+  {
+   "id": "ev-osiris",
+   "titulo": "no Animatrix, Final Flight of the Osiris liga a história ao jogo Enter the Matrix e a Reloaded",
+   "ordem": 19.5,
+   "era": "era-matrix",
+   "participantes": [],
+   "causas": [
+    "ev-m1-desperta"
+   ],
+   "gatilhos": [
+    "carta-ou-mensagem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix"
+   ],
+   "cont": "animatrix"
+  },
+  {
+   "id": "ev-m2-sentinelas",
+   "titulo": "seis meses depois, Sentinelas cavam rumo a Zion, e Morpheus reúne as naves; Smith toma o corpo de Bane e sai para o mundo real",
+   "ordem": 20,
+   "era": "era-matrix",
+   "participantes": [
+    "morpheus",
+    "smith",
+    "bane",
+    "neo"
+   ],
+   "causas": [
+    "ev-m1-desperta"
+   ],
+   "gatilhos": [
+    "invasao",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-reloaded"
+   ],
+   "arco": "arco-reloaded",
+   "lugar": "zion"
+  },
+  {
+   "id": "ev-m2-oraculo",
+   "titulo": "Seraph leva Neo ao Oráculo, que admite ser parte da Matrix e manda Neo à Fonte com a ajuda do Keymaker",
+   "ordem": 21,
+   "era": "era-matrix",
+   "participantes": [
+    "neo",
+    "seraph",
+    "oraculo"
+   ],
+   "causas": [
+    "ev-m2-sentinelas"
+   ],
+   "gatilhos": [
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-reloaded"
+   ],
+   "arco": "arco-reloaded",
+   "lugar": "cidade-1999"
+  },
+  {
+   "id": "ev-m2-smiths",
+   "titulo": "Smith, agora programa rebelde, se copia sobre outros habitantes e luta com Neo",
+   "ordem": 22,
+   "era": "era-matrix",
+   "participantes": [
+    "smith",
+    "neo"
+   ],
+   "causas": [
+    "ev-m2-oraculo"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-reloaded"
+   ],
+   "arco": "arco-reloaded",
+   "lugar": "cidade-1999"
+  },
+  {
+   "id": "ev-m2-merovingio",
+   "titulo": "com ajuda de Persephone, o grupo tira o Keymaker do Merovíngio; Morpheus vence os Gêmeos",
+   "ordem": 23,
+   "era": "era-matrix",
+   "participantes": [
+    "neo",
+    "morpheus",
+    "trinity",
+    "merovingio",
+    "persephone",
+    "keymaker",
+    "gemeos"
+   ],
+   "causas": [
+    "ev-m2-smiths"
+   ],
+   "gatilhos": [
+    "roubo",
+    "traicao-de-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-reloaded"
+   ],
+   "arco": "arco-reloaded",
+   "lugar": "cidade-1999"
+  },
+  {
+   "id": "ev-m2-portas",
+   "titulo": "as tripulações ajudam Neo a chegar à Fonte; o Keymaker abre a porta e é morto pelos Smiths",
+   "ordem": 24,
+   "era": "era-matrix",
+   "participantes": [
+    "neo",
+    "morpheus",
+    "keymaker",
+    "smith"
+   ],
+   "causas": [
+    "ev-m2-merovingio"
+   ],
+   "gatilhos": [
+    "mestre-se-sacrifica"
+   ],
+   "muda": [
+    {
+     "personagem": "keymaker",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-matrix-reloaded"
+   ],
+   "arco": "arco-reloaded",
+   "lugar": "fonte-lugar"
+  },
+  {
+   "id": "ev-m2-arquiteto",
+   "titulo": "o Arquiteto diz a Neo que ele é o sexto Escolhido; Neo pode reiniciar a Matrix e salvar Zion ou salvar Trinity; escolhe Trinity",
+   "ordem": 25,
+   "era": "era-matrix",
+   "participantes": [
+    "neo",
+    "arquiteto"
+   ],
+   "causas": [
+    "ev-m2-portas"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "salvar-um-ou-muitos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-reloaded"
+   ],
+   "arco": "arco-reloaded",
+   "lugar": "fonte-lugar"
+  },
+  {
+   "id": "ev-m2-trinity",
+   "titulo": "o Agente Thompson atira em Trinity; Neo a segura, tira a bala e faz o coração voltar a bater",
+   "ordem": 26,
+   "era": "era-matrix",
+   "participantes": [
+    "trinity",
+    "neo",
+    "agente-thompson"
+   ],
+   "causas": [
+    "ev-m2-arquiteto"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "trinity",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "trinity",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-matrix-reloaded"
+   ],
+   "arco": "arco-reloaded",
+   "lugar": "cidade-1999"
+  },
+  {
+   "id": "ev-m2-coma",
+   "titulo": "no mundo real, Neo destrói Sentinelas com a mente e entra em coma ao lado de Bane",
+   "ordem": 27,
+   "era": "era-matrix",
+   "participantes": [
+    "neo",
+    "bane"
+   ],
+   "causas": [
+    "ev-m2-trinity"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "limite-atingido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-reloaded"
+   ],
+   "arco": "arco-reloaded"
+  },
+  {
+   "id": "ev-m3-mobil",
+   "titulo": "a consciência de Neo fica presa na estação Mobil Ave, controlada pelo Trainman; ele conhece Sati e a família dela",
+   "ordem": 30,
+   "era": "era-matrix",
+   "participantes": [
+    "neo",
+    "sati",
+    "rama-kandra",
+    "trainman"
+   ],
+   "causas": [
+    "ev-m2-coma"
+   ],
+   "gatilhos": [
+    "preso-num-jogo",
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-revolutions"
+   ],
+   "arco": "arco-revolutions",
+   "lugar": "mobil-ave"
+  },
+  {
+   "id": "ev-m3-resgate",
+   "titulo": "Seraph, Morpheus e Trinity obrigam o Merovíngio a libertar a consciência de Neo",
+   "ordem": 31,
+   "era": "era-matrix",
+   "participantes": [
+    "seraph",
+    "morpheus",
+    "trinity",
+    "merovingio"
+   ],
+   "causas": [
+    "ev-m3-mobil"
+   ],
+   "gatilhos": [
+    "pedido-de-ajuda",
+    "ultimato"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-revolutions"
+   ],
+   "arco": "arco-revolutions",
+   "lugar": "cidade-1999"
+  },
+  {
+   "id": "ev-m3-oraculo",
+   "titulo": "o Oráculo diz que Smith é o oposto de Neo; os Smiths a assimilam e ganham a precognição dela",
+   "ordem": 32,
+   "era": "era-matrix",
+   "participantes": [
+    "oraculo",
+    "smith",
+    "neo"
+   ],
+   "causas": [
+    "ev-m3-resgate"
+   ],
+   "gatilhos": [
+    "profecia",
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-revolutions"
+   ],
+   "arco": "arco-revolutions",
+   "lugar": "cidade-1999"
+  },
+  {
+   "id": "ev-m3-bane",
+   "titulo": "rumo à Cidade das Máquinas, Bane, tomado por Smith, cega Neo, que o mata enxergando o código das máquinas",
+   "ordem": 33,
+   "era": "era-matrix",
+   "participantes": [
+    "neo",
+    "trinity",
+    "bane",
+    "niobe"
+   ],
+   "causas": [
+    "ev-m3-oraculo"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo",
+    "perda"
+   ],
+   "muda": [
+    {
+     "personagem": "bane",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-matrix-revolutions"
+   ],
+   "arco": "arco-revolutions",
+   "lugar": "logos"
+  },
+  {
+   "id": "ev-m3-zion",
+   "titulo": "Sentinelas invadem o estaleiro de Zion; Niobe e Morpheus jogam a Mjolnir no portão, e o PEM derruba as Sentinelas e as defesas",
+   "ordem": 34,
+   "era": "era-matrix",
+   "participantes": [
+    "niobe",
+    "morpheus",
+    "lock",
+    "kid"
+   ],
+   "causas": [
+    "ev-m3-oraculo"
+   ],
+   "gatilhos": [
+    "invasao",
+    "quarentena-ou-cerco"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-revolutions"
+   ],
+   "arco": "arco-revolutions",
+   "lugar": "zion"
+  },
+  {
+   "id": "ev-m3-trinity",
+   "titulo": "na Cidade das Máquinas, a Logos cai; Trinity é empalada, declara o amor por Neo e morre",
+   "ordem": 35,
+   "era": "era-matrix",
+   "participantes": [
+    "trinity",
+    "neo"
+   ],
+   "causas": [
+    "ev-m3-bane"
+   ],
+   "gatilhos": [
+    "morte-do-amor"
+   ],
+   "muda": [
+    {
+     "personagem": "trinity",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-matrix-revolutions"
+   ],
+   "arco": "arco-revolutions",
+   "lugar": "cidade-das-maquinas"
+  },
+  {
+   "id": "ev-m3-acordo",
+   "titulo": "Neo propõe a Deus Ex Machina deter Smith em troca da paz, e as Sentinelas param o ataque a Zion",
+   "ordem": 36,
+   "era": "era-matrix",
+   "participantes": [
+    "neo",
+    "deus-ex-machina"
+   ],
+   "causas": [
+    "ev-m3-trinity",
+    "ev-m3-zion"
+   ],
+   "gatilhos": [
+    "negociacao",
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-revolutions"
+   ],
+   "arco": "arco-revolutions",
+   "lugar": "cidade-das-maquinas"
+  },
+  {
+   "id": "ev-m3-smith",
+   "titulo": "Neo se deixa assimilar; a energia do corpo dele destrói todos os Smiths, Neo parece morrer e as Sentinelas recuam",
+   "ordem": 37,
+   "era": "era-paz",
+   "participantes": [
+    "neo",
+    "smith",
+    "oraculo"
+   ],
+   "causas": [
+    "ev-m3-acordo"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "neo",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "smith",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-matrix-revolutions"
+   ],
+   "arco": "arco-revolutions",
+   "lugar": "cidade-1999"
+  },
+  {
+   "id": "ev-m3-reinicio",
+   "titulo": "a Matrix é reiniciada; o Arquiteto concorda em libertar quem quiser sair",
+   "ordem": 38,
+   "era": "era-paz",
+   "participantes": [
+    "arquiteto",
+    "oraculo",
+    "seraph",
+    "sati"
+   ],
+   "causas": [
+    "ev-m3-smith"
+   ],
+   "gatilhos": [
+    "guerra-acabou",
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-revolutions"
+   ],
+   "arco": "arco-revolutions",
+   "lugar": "cidade-1999"
+  },
+  {
+   "id": "ev-m4-bugs",
+   "titulo": "sessenta anos depois, Bugs vê a Matrix repetir o código do encontro de Trinity com Neo e liberta um programa com a forma de Morpheus",
+   "ordem": 40,
+   "era": "era-io",
+   "participantes": [
+    "bugs",
+    "morpheus"
+   ],
+   "causas": [
+    "ev-m3-reinicio"
+   ],
+   "gatilhos": [
+    "misterio",
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-resurrections"
+   ],
+   "arco": "arco-resurrections",
+   "lugar": "san-francisco"
+  },
+  {
+   "id": "ev-m4-anderson",
+   "titulo": "em San Francisco, Thomas Anderson cria o jogo The Matrix com lembranças vagas e encontra Tiffany, que inspirou Trinity; o sócio dele recupera as memórias de Agente Smith",
+   "ordem": 41,
+   "era": "era-io",
+   "participantes": [
+    "neo",
+    "trinity",
+    "smith"
+   ],
+   "causas": [
+    "ev-m4-bugs"
+   ],
+   "gatilhos": [
+    "perda-de-memoria",
+    "reencontro"
+   ],
+   "muda": [
+    {
+     "personagem": "neo",
+     "campo": "vivo",
+     "valor": true
+    },
+    {
+     "personagem": "trinity",
+     "campo": "vivo",
+     "valor": true
+    },
+    {
+     "personagem": "smith",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-matrix-resurrections"
+   ],
+   "arco": "arco-resurrections",
+   "lugar": "san-francisco"
+  },
+  {
+   "id": "ev-m4-io",
+   "titulo": "Neo acorda num casulo ao lado de Trinity, é levado à Mnemosyne e a Io, onde reencontra Niobe idosa",
+   "ordem": 42,
+   "era": "era-io",
+   "participantes": [
+    "neo",
+    "bugs",
+    "niobe"
+   ],
+   "causas": [
+    "ev-m4-anderson"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-resurrections"
+   ],
+   "arco": "arco-resurrections",
+   "lugar": "io"
+  },
+  {
+   "id": "ev-m4-historia",
+   "titulo": "Niobe conta que as máquinas brigaram por energia, que as que lembravam de Neo se voltaram para proteger os humanos e que Io foi fundada por humanos e máquinas",
+   "ordem": 43,
+   "era": "era-io",
+   "participantes": [
+    "niobe",
+    "neo"
+   ],
+   "causas": [
+    "ev-m4-io"
+   ],
+   "gatilhos": [
+    "era-mudou",
+    "alianca-instavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-resurrections"
+   ],
+   "arco": "arco-resurrections",
+   "lugar": "io"
+  },
+  {
+   "id": "ev-m4-analista",
+   "titulo": "o Analista, terapeuta de Anderson, congela Neo manipulando o tempo e revela que ressuscitou os dois para estudá-los e tomou o poder do Arquiteto",
+   "ordem": 44,
+   "era": "era-io",
+   "participantes": [
+    "analista",
+    "neo",
+    "arquiteto"
+   ],
+   "causas": [
+    "ev-m4-historia"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "identidade-do-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-resurrections"
+   ],
+   "arco": "arco-resurrections",
+   "lugar": "san-francisco"
+  },
+  {
+   "id": "ev-m4-sati",
+   "titulo": "Neo e Bugs voltam a Io e encontram Sati, que ajuda no plano para libertar Trinity",
+   "ordem": 45,
+   "era": "era-io",
+   "participantes": [
+    "neo",
+    "bugs",
+    "sati"
+   ],
+   "causas": [
+    "ev-m4-analista"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-resurrections"
+   ],
+   "arco": "arco-resurrections",
+   "lugar": "io"
+  },
+  {
+   "id": "ev-m4-trinity",
+   "titulo": "Tiffany se assume Trinity; Smith ataca o Analista por vingança; Trinity voa com Neo do alto do prédio e os dois partem para refazer a Matrix",
+   "ordem": 46,
+   "era": "era-io",
+   "participantes": [
+    "trinity",
+    "neo",
+    "analista",
+    "smith"
+   ],
+   "causas": [
+    "ev-m4-sati"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-matrix-resurrections"
+   ],
+   "arco": "arco-resurrections",
+   "lugar": "san-francisco"
+  }
+ ]
+}

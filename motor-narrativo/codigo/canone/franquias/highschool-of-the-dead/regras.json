@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "uma pandemia mundial transforma humanos em zumbis, que os personagens chamam de \"Eles\"; o evento é o Surto",
+   "fontes": [
+    "wp-hotd"
+   ],
+   "sistemas": [
+    "sobrevivencia"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a fonte não diz a origem da pandemia",
+   "fontes": [
+    "wp-hotd"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "a fonte só diz que a pandemia transforma os humanos em zumbis",
+   "fontes": [
+    "wp-hotd"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "os zumbis, sobreviventes perigosos, o colapso da sociedade e a queda dos códigos morais",
+   "fontes": [
+    "wp-hotd"
+   ],
+   "sistemas": [
+    "sobrevivencia"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve fraquezas dos zumbis",
+   "fontes": [
+    "wp-hotd"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "os humanos do mundo todo são afetados; o elenco é um grupo de alunos e a enfermeira da escola",
+   "fontes": [
+    "wp-hotd"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a fonte não fala em herança",
+   "fontes": [
+    "wp-hotd"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a fonte não descreve a tecnologia",
+   "fontes": [
+    "wp-hotd"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte não trata de vida após a morte",
+   "fontes": [
+    "wp-hotd"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo nem outros mundos",
+   "fontes": [
+    "wp-hotd"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não fala em deuses",
+   "fontes": [
+    "wp-hotd"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos e os infectados que viram zumbis",
+   "fontes": [
+    "wp-hotd"
+   ]
+  }
+ ]
+}

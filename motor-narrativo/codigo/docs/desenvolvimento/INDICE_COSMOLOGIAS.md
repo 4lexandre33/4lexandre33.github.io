@@ -13,6 +13,7 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 | Cardcaptor Sakura | O mago Clow Reed | A captura das cartas → As Cartas Sakura → Clear Card | — | Terra |
 | Chobits | Mihara e as Chobits | Chi e Hideki | — | Tóquio do futuro próximo |
 | Code Geass | Conquista do Japão (2010 a.t.b.) | Lelouch of the Rebellion (R1) → R2 e o Réquiem Zero | Depois do Réquiem | o mundo de Britannia, mundo C |
+| Cowboy Bebop | O acidente do portal → Spike no Dragão Vermelho | 2071, a bordo da Bebop | Depois do fim | Sistema Solar colonizado |
 | Demon Slayer (Kimetsu no Yaiba) | Muzan, o primeiro demônio → Era de Yoriichi (período Sengoku) | Japão da era Taishō | Japão moderno | o Japão, Castelo Infinito |
 | Digimon | Nascimento do Mundo Digital | Digimon Adventure (1999) → Digimon Adventure 02 → Digimon Tamers (continuidade própria) | Epílogo de 02 e Kizuna | mundo real, Mundo Digital, Oceano Escuro |
 | Dragon Ball | Os doze universos e seus deuses → Kami e as Esferas do Dragão → Fim dos saiyajins | Juventude de Goku → Era Z → Entre Boo e o epílogo (Super) | Dez anos depois | Terra, Namek, Outro Mundo, os doze universos |
@@ -26,6 +27,7 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 | Jujutsu Kaisen | Era Heian, a era de ouro do jujutsu → Séculos seguintes (Edo e Meiji) → Juventude de Gojo e Geto (2006–2007) → Ano de Yuta (2017) | A história principal (2018) | Depois de Shinjuku | o mundo comum |
 | Lord of the Mysteries | Primeira Época (Caos) → Segunda Época → Terceira Época (Cataclismo) → Quarta Época (dos Deuses) | Quinta Época | — | mundo de Lord of the Mysteries, acima da Névoa Cinza |
 | Magi: The Labyrinth of Magic e Adventure of Sinbad | Alma Torran → As aventuras de Sinbad | A jornada de Aladdin → A Aliança Internacional | — | mundo de Solomon, Alma Torran |
+| Matrix | A guerra das máquinas | A Matrix e Zion → A paz de Revolutions | Sessenta anos depois | o mundo real, a Matrix |
 | Mirai Nikki (Future Diary) | O deus que está morrendo | O jogo de sobrevivência → O terceiro mundo | Dez mil anos depois | primeiro mundo, segundo mundo, terceiro mundo |
 | My Hero Academia (Boku no Hero Academia) | Surgimento das individualidades → Era do Símbolo da Paz | Anos de Deku na U.A. | Oito anos depois da guerra | Japão |
 | The Seven Deadly Sins (Nanatsu no Taizai) | Caos cria os dois soberanos → A Guerra Santa antiga → Os Pecados incriminados (dez anos antes) | Britannia na história | Era dos Quatro Cavaleiros | Britannia, Mundo dos Demônios, reino das deusas, Purgatório |
@@ -56,6 +58,7 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 - **Cardcaptor Sakura**: O mago Clow Reed — Clow Reed cria as Cartas Clow e os guardiões Kero e Yue
 - **Chobits**: Mihara e as Chobits — Mihara cria Freya; Freya se apaixona pelo pai, adoece e se apaga; Elda guarda o coração dela
 - **Code Geass**: Conquista do Japão (2010 a.t.b.) — Marianne é morta por V.V.; Lelouch e Nunnally são mandados ao Japão
+- **Cowboy Bebop**: O acidente do portal — um acidente com um portal do hiperespaço deixa a Terra quase inabitável, e a humanidade coloniza o Sistema Solar
 - **Demon Slayer (Kimetsu no Yaiba)**: Muzan, o primeiro demônio — Muzan vira o primeiro demônio
 - **Digimon**: Nascimento do Mundo Digital — o Mundo Digital surge das redes de comunicação
 - **Dragon Ball**: Os doze universos e seus deuses
@@ -69,6 +72,7 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 - **Jujutsu Kaisen**: Era Heian, a era de ouro do jujutsu — ainda no ventre, Sukuna devora o irmão gêmeo, cuja alma renasce na linhagem de Yuji
 - **Lord of the Mysteries**: Primeira Época (Caos) — o Criador Original acorda do caos e os 22 caminhos se concentram na Terra
 - **Magi: The Labyrinth of Magic e Adventure of Sinbad**: Alma Torran — em Alma Torran, Solomon lidera a rebelião contra os magos ortodoxos de David
+- **Matrix**: A guerra das máquinas — máquinas conscientes se rebelam; os humanos escurecem o céu para cortar a energia solar, perdem a guerra e viram fonte de energia em casulos
 - **Mirai Nikki (Future Diary)**: O deus que está morrendo — Deus Ex Machina, perto do fim, cria o jogo dos diários para escolher o sucessor
 - **My Hero Academia (Boku no Hero Academia)**: Surgimento das individualidades — All For One dá um poder ao irmão Yoichi; unido ao dom de Yoichi, nasce o One For All
 - **The Seven Deadly Sins (Nanatsu no Taizai)**: Caos cria os dois soberanos — Caos cria o Rei Demônio e a Deusa Suprema

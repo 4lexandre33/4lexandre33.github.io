@@ -1,0 +1,95 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "quase não: uma esfera de luz inteligente e misteriosa ataca os alunos e os leva ao espaço profundo",
+   "fontes": [
+    "wp-astra"
+   ],
+   "sistemas": [
+    "tecnologia"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a fonte não diz a origem da esfera",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "os clones foram feitos com tecnologia criada pelo pai de Zack",
+   "fontes": [
+    "wp-astra"
+   ],
+   "sistemas": [
+    "tecnologia"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não descreve custos",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "há uma Lei de Controle do Genoma, que a fonte não detalha",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "os pais dos alunos criaram os clones e os abandonaram no espaço para que os corpos nunca fossem achados",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "quase toda a tripulação, menos Aries, é clone feito como corpo jovem para as memórias dos pais; Charce é clone de Noah Vix, Aries é clone de Seira",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "viagem espacial comercial desde 2063, buracos de minhoca, naves da classe Arca, cápsulas de hibernação, sapatos antigravidade e controlador de gravidade",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "há mortes na história (Finn, Seira), sem vida após a morte",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "os alunos visitam planetas como McPa, Vilavurs, Shummoor, Arispade, Icriss e Galem; a história de Astra se separou da Terra depois da Crise dos Mísseis de Cuba, e o ano real é 2163",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não fala em deuses",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "Gruppies (alienígenas amigáveis parecidos com aves), feras aladas, plantas carnívoras e venenosas e a esfera de luz inteligente",
+   "fontes": [
+    "wp-astra"
+   ]
+  }
+ ]
+}

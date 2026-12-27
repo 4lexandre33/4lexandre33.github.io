@@ -1,0 +1,95 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: o Nen, controle da aura, com quatro técnicas básicas (Ten, Zetsu, Ren, Hatsu) e seis tipos (Intensificação, Emissão, Manipulação, Transmutação, Conjuração, Especialização)",
+   "fontes": [
+    "wp-hxh"
+   ],
+   "sistemas": [
+    "nen"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a aura, energia vital que toda pessoa emite o tempo todo",
+   "fontes": [
+    "wp-hxh"
+   ],
+   "sistemas": [
+    "nen"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por treino: Wing ensina Gon e Killua na Arena Celestial, e Biscuit lapida as habilidades deles",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o excesso machuca: Gon fica à beira da morte; a corrente de Kurapika exige a vida dele se usada fora da Trupe Fantasma",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "o usuário pode firmar contratos e aceitar limitações; quanto mais rígida a limitação, mais forte a habilidade",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem tem aura, ou seja, qualquer pessoa; os filhotes das Formigas Quimera aprenderam Nen ao devorar Hunters",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a fonte não fala em herança",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a fonte não descreve a tecnologia em geral; há a Arena Celestial e o jogo Greed Island, feito com Nen",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte não descreve vida após a morte nem Nen depois da morte; Hisoka é revivido",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "o Continente Negro, proibido, que Ging busca e a expedição de Beyond explora",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve seres superiores",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "as Formigas Quimera, comedoras de gente, com o Rei Meruem",
+   "fontes": [
+    "wp-hxh"
+   ]
+  }
+ ]
+}

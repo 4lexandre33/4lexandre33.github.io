@@ -83,7 +83,7 @@ export { PECAS_DRAMATURGIA, FASES_CAPITULO, normalizarDramaturgia, faseDoCapitul
 export { interpretarComando, previaDoComando, executarComando } from './comandos-revisao.js'; // MN-K02
 export { ETAPAS as ETAPAS_CADEIA, ETAPAS_OBRIGATORIAS, NOME_ETAPA, DESFECHOS, NIVEIS_OBJETIVO, validarCadeia as validarCadeiaNarrativa, validarRede as validarRedeDeCadeias, explicarEvento, lerCadeiaNarrativa } from './cadeia-narrativa.js'; // CA-A02, CA-A03
 export { NIVEIS_GATILHO, catalogoPadrao as catalogoDeGatilhos, validarCatalogoGatilhos, criarCatalogoGatilhos } from './gatilhos.js'; // CA-B01, CA-B05
-export { FORMATO_CANONE, MODULOS_CANONE, CANONICIDADES, MODOS_ENTRADA, validarFranquia, continuidadeDe, eventosDaContinuidade, estadoNoPonto, linhaDasEras, coberturaFranquia, listaDe as listaDoCanone } from './canone-base.js'; // CA-C01, CA-C03, CA-C05, CA-C07
+export { FORMATO_CANONE, MODULOS_CANONE, PERGUNTAS_REGRAS, CANONICIDADES, MODOS_ENTRADA, validarFranquia, continuidadeDe, eventosDaContinuidade, estadoNoPonto, linhaDasEras, coberturaFranquia, listaDe as listaDoCanone } from './canone-base.js'; // CA-C01, CA-C03, CA-C05, CA-C07
 export { compilarPacote } from './canone-compilar.js'; // CA-C04, CA-C06
 export { regraDeConversao, compilarCrossover, planejarViagem } from './canone-crossover.js'; // CA-G01, CA-G02, CA-G04
 export { registrarGatilhosNoDiario } from './gatilhos-diario.js'; // CA-B06

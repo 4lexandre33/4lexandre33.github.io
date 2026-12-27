@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-27 · v5.90.0 · Programa CB: regras do mundo e as primeiras franquias de outras mídias
+
+Começou o programa CB, que estende a base canônica a quadrinhos, livros, filmes, tokusatsu e jogos. Agora toda franquia responde a 12 perguntas sobre as regras do mundo, como os poderes e a magia funcionam e de onde vêm. As 40 franquias do CA já têm essas regras, e Cowboy Bebop e Matrix entraram completas.
+
 ## 2026-12-27 · v5.89.0 · Programa CA concluído
 
 A base canônica fechou com as 40 franquias nos níveis A e B, nenhuma contradição temporal ou de estado e uma auditoria por revisores separados (70,8% de confirmação de primeira; o resto foi corrigido ou removido). Entraram também o relatório final gerado dos dados e o manual do autor, com um exemplo que roda.

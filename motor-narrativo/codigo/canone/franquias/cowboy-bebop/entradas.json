@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "cacador-novato",
+   "nome": "entrar como caçador de recompensas registrado em 2071",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-s01",
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  },
+  {
+   "id": "a-bordo-da-bebop",
+   "nome": "acordar a bordo da Bebop no dia em que Ein é encontrado",
+   "modos": [
+    "transmigracao",
+    "insercao"
+   ],
+   "quando": "ev-s02",
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-spike",
+   "nome": "ser Spike na noite em que ele finge a própria morte",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-spike-finge",
+   "corpo": "spike",
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  }
+ ]
+}

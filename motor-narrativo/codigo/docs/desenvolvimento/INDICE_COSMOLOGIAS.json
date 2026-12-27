@@ -334,6 +334,43 @@
   ]
  },
  {
+  "id": "cowboy-bebop",
+  "nome": "Cowboy Bebop",
+  "planos": [
+   "Sistema Solar colonizado"
+  ],
+  "eras": [
+   {
+    "id": "era-portal",
+    "nome": "O acidente do portal",
+    "ancora": "antes-da-obra",
+    "primeiro": "um acidente com um portal do hiperespaço deixa a Terra quase inabitável, e a humanidade coloniza o Sistema Solar",
+    "eventos": 2
+   },
+   {
+    "id": "era-dragao",
+    "nome": "Spike no Dragão Vermelho",
+    "ancora": "antes-da-obra",
+    "primeiro": "Spike, parceiro de Vicious, se envolve com Julia e planeja deixar o sindicato com ela; Vicious chantageia Julia para que ela o mate",
+    "eventos": 2
+   },
+   {
+    "id": "era-2071",
+    "nome": "2071, a bordo da Bebop",
+    "ancora": "obra",
+    "primeiro": "Spike e Jet caçam Asimov Solensan na colônia de Tijuana; Katerina atira nele enquanto a polícia destrói a nave",
+    "eventos": 26
+   },
+   {
+    "id": "era-depois",
+    "nome": "Depois do fim",
+    "ancora": "depois-da-obra",
+    "primeiro": "Spike, ferido de morte, vê Julia, desce as escadas rumo ao sol nascente e cai; o destino dele nunca foi confirmado",
+    "eventos": 1
+   }
+  ]
+ },
+ {
   "id": "demon-slayer",
   "nome": "Demon Slayer (Kimetsu no Yaiba)",
   "planos": [
@@ -913,6 +950,44 @@
     "nome": "A Aliança Internacional",
     "ancora": "obra",
     "primeiro": "revivido, Alibaba aprende com a Mãe Dragão, ao lado de Judar, que David corrompeu Ill Ilah",
+    "eventos": 7
+   }
+  ]
+ },
+ {
+  "id": "matrix",
+  "nome": "Matrix",
+  "planos": [
+   "o mundo real",
+   "a Matrix"
+  ],
+  "eras": [
+   {
+    "id": "era-guerra",
+    "nome": "A guerra das máquinas",
+    "ancora": "antes-da-obra",
+    "primeiro": "máquinas conscientes se rebelam; os humanos escurecem o céu para cortar a energia solar, perdem a guerra e viram fonte de energia em casulos",
+    "eventos": 1
+   },
+   {
+    "id": "era-matrix",
+    "nome": "A Matrix e Zion",
+    "ancora": "obra",
+    "primeiro": "em 1999, o hacker Thomas Anderson (Neo) investiga a Matrix, e Trinity diz que Morpheus tem as respostas",
+    "eventos": 22
+   },
+   {
+    "id": "era-paz",
+    "nome": "A paz de Revolutions",
+    "ancora": "obra",
+    "primeiro": "Neo se deixa assimilar; a energia do corpo dele destrói todos os Smiths, Neo parece morrer e as Sentinelas recuam",
+    "eventos": 2
+   },
+   {
+    "id": "era-io",
+    "nome": "Sessenta anos depois",
+    "ancora": "depois-da-obra",
+    "primeiro": "sessenta anos depois, Bugs vê a Matrix repetir o código do encontro de Trinity com Neo e liberta um programa com a forma de Morpheus",
     "eventos": 7
    }
   ]

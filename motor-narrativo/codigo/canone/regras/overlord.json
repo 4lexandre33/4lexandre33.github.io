@@ -1,0 +1,95 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: magia por níveis (Ainz tem a aura de décimo nível), habilidades e itens do estilo de Yggdrasil, magia de fé, de druida, necromancia, a magia selvagem dos senhores dragões e técnicas de espada",
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "sistemas": [
+    "magia-yggdrasil"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a fonte só diz que os NPCs e Ainz vieram do jogo Yggdrasil",
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "sistemas": [
+    "magia-yggdrasil"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "os personagens do jogo foram transferidos ao Novo Mundo quando Yggdrasil saiu do ar; há níveis, como o nível alto de Ainz",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não descreve custos",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "as magias de morte instantânea e invocação de Ainz não funcionam em outros jogadores; algumas magias anulam a ressurreição",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "magos de níveis como Fluder, os Guardiões dos Andares e os NPCs de Nazarick; Nfirea usa qualquer item mágico; senhores dragões usam magia selvagem",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a arte das runas passava na família: Gondo sente culpa por não usá-las como o pai e o avô",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "armas de fogo (CZ2128), runas e poções; os jogadores vêm de um Japão real",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Ainz é um lich que não morre por meios comuns e ressuscita personagens como Shalltear e Zaryusu; Gazef pede para não ser ressuscitado",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "os jogadores e NPCs de Yggdrasil são transferidos ao Novo Mundo quando o jogo encerra",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "os Seis Grandes Deuses fundaram uma nação humana há mais de 600 anos e quase certamente eram jogadores; os Oito Reis Gananciosos, jogadores, lutaram contra os senhores dragões há cerca de 500 anos; os NPCs veneram os membros da guilda como deuses",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "semi-humanos (homens-lagarto, Quagoa, elfos escuros e outros) e não humanos (vampiros, súcubos, dragões, autômatos, slimes, insetoides)",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  }
+ ]
+}

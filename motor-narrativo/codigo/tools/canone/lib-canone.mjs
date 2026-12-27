@@ -4,9 +4,11 @@ import { MODULOS_CANONE, listaDe, validarFranquia, FORMATO_CANONE } from '../../
 import { catalogoPadrao } from '../../engine/src/gatilhos.js';
 export const RAIZ = new URL('../../', import.meta.url).pathname;
 export const DIR_FRANQUIAS = RAIZ + 'canone/franquias/';
-const CHAVE = { arcos: 'arcos', eventos: 'eventos', personagens: 'personagens', lugares: 'lugares', organizacoes: 'organizacoes', sistemas: 'sistemas', especies: 'especies', itens: 'itens', glossario: 'termos', gatilhos: 'gatilhos', entradas: 'entradas' };
+const CHAVE = { arcos: 'arcos', eventos: 'eventos', personagens: 'personagens', lugares: 'lugares', organizacoes: 'organizacoes', sistemas: 'sistemas', especies: 'especies', itens: 'itens', glossario: 'termos', gatilhos: 'gatilhos', regras: 'regras', entradas: 'entradas' };
 /** id estável a partir de um nome: minúsculas, sem acento, hífens. */
 export const slug = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’`]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** As 40 franquias do programa CA (fonte do grafo), para os testes e relatórios que são só desse programa. */
+export const franquiasCA = () => JSON.parse(readFileSync(RAIZ + 'docs/desenvolvimento/fontes/Grafo-Canone-Animes.json', 'utf8')).franquias.map((f) => f.id);
 export function listarFranquias(dir = DIR_FRANQUIAS) { return existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(dir + d.name + '/franquia.json')).map((d) => d.name).sort() : []; }
 export function carregarFranquia(id, dir = DIR_FRANQUIAS) {
   const base = dir + id + '/'; if (!existsSync(base + 'franquia.json')) throw new Error(`franquia ${id} não existe em ${dir}`);

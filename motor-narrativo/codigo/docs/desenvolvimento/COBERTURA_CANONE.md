@@ -1,6 +1,6 @@
 # Cobertura da base canônica
 
-Gerado por `tools/canone/cobertura.mjs` a partir de `canone/franquias/`. Franquias com dados: 40 de 40.
+Gerado por `tools/canone/cobertura.mjs` a partir de `canone/franquias/`. Franquias com dados: 42 de 40.
 
 Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundado (elenco nomeado, eventos por arco, continuidades secundárias, glossário), **C** exaustivo (catálogos contados contra a fonte).
 
@@ -15,6 +15,7 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | Cardcaptor Sakura | completo | completo | — | 30 | 28 | 4 |
 | Chobits | completo | completo | — | 17 | 19 | 3 |
 | Code Geass | completo | completo | — | 75 | 40 | 6 |
+| Cowboy Bebop | completo | completo | — | 52 | 33 | 4 |
 | Demon Slayer (Kimetsu no Yaiba) | completo | completo | — | 93 | 48 | 8 |
 | Digimon | completo | completo | — | 110 | 66 | 8 |
 | Dragon Ball | completo | completo | — | 97 | 81 | 15 |
@@ -28,6 +29,7 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | Jujutsu Kaisen | completo | completo | — | 118 | 81 | 12 |
 | Lord of the Mysteries | completo | completo | — | 88 | 19 | 3 |
 | Magi: The Labyrinth of Magic e Adventure of Sinbad | completo | completo | — | 93 | 48 | 7 |
+| Matrix | completo | completo | — | 39 | 34 | 4 |
 | Mirai Nikki (Future Diary) | completo | completo | — | 28 | 24 | 4 |
 | My Hero Academia (Boku no Hero Academia) | completo | completo | — | 112 | 59 | 9 |
 | The Seven Deadly Sins (Nanatsu no Taizai) | completo | completo | — | 112 | 38 | 5 |

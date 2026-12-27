@@ -1,0 +1,91 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: o Geass, o \"poder dos reis\", deixa o usuário mandar em qualquer um",
+   "fontes": [
+    "wp-cg"
+   ],
+   "sistemas": [
+    "geass"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a fonte não explica a origem dentro da história",
+   "fontes": [
+    "wp-cg"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por contrato: C.C. salva Lelouch e lhe dá o Geass",
+   "fontes": [
+    "wp-cg"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte diz que o Geass cobra um preço alto, sem detalhar",
+   "fontes": [
+    "wp-cg"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "cada uso afeta uma pessoa só, e só por contato direto dos olhos",
+   "fontes": [
+    "wp-cg"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "a Ordem do Geass, uma organização secreta, controla usuários de Geass",
+   "fontes": [
+    "wp-cg"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a fonte não fala em herança",
+   "fontes": [
+    "wp-cg"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "o Knightmare Frame, cavaleiro blindado autônomo, com que a Britânia conquistou o Japão",
+   "fontes": [
+    "wp-cg"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "C.C. é uma bruxa sempre jovem; a fonte não descreve vida após a morte",
+   "fontes": [
+    "wp-cg"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há várias linhas do tempo alternativas, cada uma divergindo num ponto",
+   "fontes": [
+    "wp-cg"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve seres superiores",
+   "fontes": [
+    "wp-cg"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "a fonte só descreve humanos (britânicos e japoneses, os \"Onze\")",
+   "fontes": [
+    "wp-cg"
+   ]
+  }
+ ]
+}

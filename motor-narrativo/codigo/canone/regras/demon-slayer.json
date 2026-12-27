@@ -1,0 +1,95 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: os onis têm força, regeneração rápida e Artes Demoníacas de Sangue; os caçadores, todos humanos, usam as Respirações, que dão força e resistência acima do normal",
+   "fontes": [
+    "wp-ds"
+   ],
+   "sistemas": [
+    "respiracao"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "os onis eram humanos, e Muzan é o progenitor de todos eles; a Respiração do Sol, criada por Yoriichi Tsugikuni, é a original",
+   "fontes": [
+    "wp-ds"
+   ],
+   "sistemas": [
+    "respiracao"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "vira-se oni por transformação, como Nezuko; a Respiração se aprende treinando, como Tanjiro com Urokodaki",
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não liga um custo às habilidades; as batalhas matam muitos Hashira",
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "onis só morrem pela luz do sol direta, por decapitação com armas de liga Nichirin ou pelo veneno de glicínia; Nezuko depois fica imune ao sol",
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "onis, inclusive os Doze Kizuki, usam Artes Demoníacas de Sangue; os caçadores usam Respirações",
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a fonte não dá regra de herança; o Hinokami Kagura da família de Tanjiro deriva da Respiração do Sol",
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "Japão da era Taishō, com trens e espadas de liga Nichirin; o epílogo se passa nos dias de hoje, sem onis",
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "as mortes em batalha são definitivas; o epílogo fala em reencarnações",
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo nem outros mundos; o Castelo Infinito é onde os Hashira ficam presos",
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não fala em deuses",
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos e onis, que eram humanos",
+   "fontes": [
+    "wp-ds"
+   ]
+  }
+ ]
+}

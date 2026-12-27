@@ -1,0 +1,116 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-matrix",
+   "titulo": "The Matrix (franchise) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Matrix_(franchise)"
+  },
+  {
+   "id": "wp-matrix-1999",
+   "titulo": "The Matrix — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Matrix"
+  },
+  {
+   "id": "wp-matrix-reloaded",
+   "titulo": "The Matrix Reloaded — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Matrix_Reloaded"
+  },
+  {
+   "id": "wp-matrix-revolutions",
+   "titulo": "The Matrix Revolutions — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Matrix_Revolutions"
+  },
+  {
+   "id": "wp-matrix-resurrections",
+   "titulo": "The Matrix Resurrections — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Matrix_Resurrections"
+  }
+ ],
+ "obras": [
+  {
+   "id": "filmes",
+   "titulo": "The Matrix, Reloaded, Revolutions e Resurrections",
+   "tipo": "filme",
+   "anos": "1999–2021",
+   "cont": "filmes"
+  },
+  {
+   "id": "animatrix",
+   "titulo": "The Animatrix (nove curtas)",
+   "tipo": "anime",
+   "anos": "2003",
+   "cont": "animatrix"
+  },
+  {
+   "id": "jogos",
+   "titulo": "Enter the Matrix, The Matrix Online, Path of Neo e The Matrix Awakens",
+   "tipo": "jogo",
+   "anos": "2003–2021",
+   "cont": "jogos"
+  },
+  {
+   "id": "quadrinhos",
+   "titulo": "The Matrix Comics",
+   "tipo": "quadrinho",
+   "anos": "",
+   "cont": "quadrinhos"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "filmes",
+   "nome": "filmes",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "animatrix",
+   "nome": "The Animatrix",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "jogos",
+   "nome": "jogos",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-matrix",
+    "nota": "Enter the Matrix corre em paralelo a Reloaded e The Matrix Online continua depois de Revolutions"
+   }
+  },
+  {
+   "id": "quadrinhos",
+   "nome": "quadrinhos",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-matrix",
+    "nota": "Bits and Pieces of Information é um prelúdio da origem do mundo"
+   }
+  }
+ ],
+ "generos": [
+  "ficcao-cientifica",
+  "acao",
+  "cyberpunk"
+ ],
+ "tags": [
+  "tecnologia",
+  "simulacao"
+ ],
+ "id": "matrix",
+ "nome": "Matrix",
+ "criadores": [
+  "Lana Wachowski",
+  "Lilly Wachowski"
+ ],
+ "referencias": {
+  "arcos": [
+   "The Matrix",
+   "Reloaded",
+   "Revolutions",
+   "Resurrections"
+  ],
+  "fonte": "wp-matrix",
+  "personagensNomeados": 39,
+  "personagensNomeadosNota": "elenco nomeado na página da franquia e nos enredos dos quatro filmes (os Agentes contam um a um)"
+ }
+}

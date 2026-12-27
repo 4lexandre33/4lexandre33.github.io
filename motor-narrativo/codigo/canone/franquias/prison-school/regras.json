@@ -1,0 +1,97 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "quase não: o único caso citado é o controle mental que Risa usa em Andre, arranjado por Kate para trazê-lo ao lado do Conselho Estudantil Clandestino; a fonte não diz origem nem limites",
+   "fontes": [
+    "wp-ps"
+   ],
+   "sistemas": [
+    "regras-da-escola"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a fonte não diz de onde vem o controle mental de Risa",
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "a fonte não diz",
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não descreve custo; na escola, quem viola as regras vai para a prisão, e a pena pode ser estendida",
+   "fontes": [
+    "wp-ps"
+   ],
+   "sistemas": [
+    "regras-da-escola"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "o poder real é o das regras: o Conselho Estudantil Clandestino, grupo de vigilantes sem aval oficial, aplica o código tradicional da escola; Mari e o diretor decidem expulsões",
+   "fontes": [
+    "wp-ps"
+   ],
+   "sistemas": [
+    "regras-da-escola"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "Mari preside o Conselho; Meiko, a vice, vigia os garotos presos e pune com rigor; Hana, a secretária, também disciplina",
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a fonte não fala em herança",
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "Japão moderno, com celulares, e-mail, pendrives, recuperação de dados e redes sociais",
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte não trata de morte",
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo nem outros mundos",
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não fala em deuses",
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos e animais comuns",
+   "fontes": [
+    "wp-ps"
+   ]
+  }
+ ]
+}

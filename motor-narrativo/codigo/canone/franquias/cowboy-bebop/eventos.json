@@ -1,0 +1,858 @@
+{
+ "eventos": [
+  {
+   "id": "ev-portal",
+   "titulo": "um acidente com um portal do hiperespaço deixa a Terra quase inabitável, e a humanidade coloniza o Sistema Solar",
+   "ordem": 1,
+   "era": "era-portal",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "desastre-natural",
+    "destruicao-do-lar"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "ev-issp-contratos",
+   "titulo": "com o crime em alta, a ISSP cria os contratos legais de recompensa",
+   "ordem": 2,
+   "era": "era-portal",
+   "participantes": [],
+   "causas": [
+    "ev-portal"
+   ],
+   "gatilhos": [
+    "lei-injusta",
+    "alvo-com-recompensa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "ev-spike-julia",
+   "titulo": "Spike, parceiro de Vicious, se envolve com Julia e planeja deixar o sindicato com ela; Vicious chantageia Julia para que ela o mate",
+   "ordem": 3,
+   "era": "era-dragao",
+   "participantes": [
+    "spike",
+    "vicious",
+    "julia"
+   ],
+   "causas": [
+    "ev-issp-contratos"
+   ],
+   "gatilhos": [
+    "traicao-de-amor",
+    "chantagem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "ev-spike-finge",
+   "titulo": "Spike finge a própria morte e Julia se esconde",
+   "ordem": 4,
+   "era": "era-dragao",
+   "participantes": [
+    "spike",
+    "julia"
+   ],
+   "causas": [
+    "ev-spike-julia"
+   ],
+   "gatilhos": [
+    "segredo-guardado",
+    "separacao-forcada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "ev-s01",
+   "titulo": "Spike e Jet caçam Asimov Solensan na colônia de Tijuana; Katerina atira nele enquanto a polícia destrói a nave",
+   "ordem": 10,
+   "era": "era-2071",
+   "participantes": [
+    "spike",
+    "jet",
+    "asimov",
+    "katerina"
+   ],
+   "causas": [
+    "ev-spike-finge"
+   ],
+   "gatilhos": [
+    "alvo-com-recompensa"
+   ],
+   "muda": [
+    {
+     "personagem": "asimov",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-cacadas",
+   "lugar": "tijuana"
+  },
+  {
+   "id": "ev-s02",
+   "titulo": "Spike e Jet caçam Abdul Hakim em Marte; um corgi geneticamente alterado escapa e ganha o nome de Ein",
+   "ordem": 11,
+   "era": "era-2071",
+   "participantes": [
+    "spike",
+    "jet",
+    "abdul-hakim",
+    "ein"
+   ],
+   "causas": [
+    "ev-s01"
+   ],
+   "gatilhos": [
+    "criatura-encontrada",
+    "cacada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-cacadas",
+   "lugar": "marte"
+  },
+  {
+   "id": "ev-s03",
+   "titulo": "num cassino de estação espacial, a ficha de Spike esconde um microchip; Faye é capturada e escapa",
+   "ordem": 12,
+   "era": "era-2071",
+   "participantes": [
+    "spike",
+    "faye"
+   ],
+   "causas": [
+    "ev-s02"
+   ],
+   "gatilhos": [
+    "encontro",
+    "roubo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-cacadas"
+  },
+  {
+   "id": "ev-s04",
+   "titulo": "Faye acha uma maleta com vírus; os mísseis da ecoterrorista Twinkle Maria Murdoch transformam ela e os filhos em macacos",
+   "ordem": 13,
+   "era": "era-2071",
+   "participantes": [
+    "faye",
+    "twinkle",
+    "spike"
+   ],
+   "causas": [
+    "ev-s03"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "transformacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-cacadas"
+  },
+  {
+   "id": "ev-s05",
+   "titulo": "Vicious ataca sindicatos rivais em Marte e captura Faye quando o passado de Spike no Dragão Vermelho volta",
+   "ordem": 14,
+   "era": "era-2071",
+   "participantes": [
+    "vicious",
+    "faye",
+    "spike",
+    "mao"
+   ],
+   "causas": [
+    "ev-s04",
+    "ev-spike-finge"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "membro-capturado"
+   ],
+   "muda": [
+    {
+     "personagem": "mao",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-dragao",
+   "lugar": "marte"
+  },
+  {
+   "id": "ev-s06",
+   "titulo": "Giraffe, o alvo de Spike, morre; a pedra do anel leva Spike à criança que não envelhece de Zebra, que ele liberta com uma bala",
+   "ordem": 15,
+   "era": "era-2071",
+   "participantes": [
+    "spike",
+    "giraffe"
+   ],
+   "causas": [
+    "ev-s05"
+   ],
+   "gatilhos": [
+    "misterio",
+    "envelhecimento-ou-rejuvenescimento"
+   ],
+   "muda": [
+    {
+     "personagem": "giraffe",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-cacadas"
+  },
+  {
+   "id": "ev-s07",
+   "titulo": "Spike, Faye e a piloto V.T. caçam Decker e ficam presos numa mina de asteroide",
+   "ordem": 16,
+   "era": "era-2071",
+   "participantes": [
+    "spike",
+    "faye",
+    "vt",
+    "decker"
+   ],
+   "causas": [
+    "ev-s06"
+   ],
+   "gatilhos": [
+    "alvo-com-recompensa",
+    "armadilha"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-cacadas"
+  },
+  {
+   "id": "ev-s08",
+   "titulo": "Rocco rouba uma planta que cura a doença de Vênus; a gangue dele o mata, e as sementes salvam o futuro da irmã",
+   "ordem": 17,
+   "era": "era-2071",
+   "participantes": [
+    "rocco",
+    "stella",
+    "spike",
+    "piccaro"
+   ],
+   "causas": [
+    "ev-s07"
+   ],
+   "gatilhos": [
+    "cura-encontrada",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "rocco",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-cacadas",
+   "lugar": "venus"
+  },
+  {
+   "id": "ev-s09",
+   "titulo": "a recompensa pelo hacker \"Radical Edward\", ligada a lasers de satélite, revela que Ed é uma menina, que entra na tripulação",
+   "ordem": 18,
+   "era": "era-2071",
+   "participantes": [
+    "ed",
+    "spike",
+    "jet",
+    "faye"
+   ],
+   "causas": [
+    "ev-s08"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-cacadas",
+   "lugar": "terra"
+  },
+  {
+   "id": "ev-s10",
+   "titulo": "Jet visita a ex Alisa em Ganimedes, onde o namorado dela, Rhint, tem recompensa, e decide deixar o passado",
+   "ordem": 19,
+   "era": "era-2071",
+   "participantes": [
+    "jet",
+    "alisa",
+    "rhint",
+    "bob"
+   ],
+   "causas": [
+    "ev-s09"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "alvo-com-recompensa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-jupiter",
+   "lugar": "ganimedes"
+  },
+  {
+   "id": "ev-s11",
+   "titulo": "uma massa mutante nascida de uma lagosta de Ganimedes infesta a Bebop, e Spike a expulsa pela câmara de descompressão",
+   "ordem": 20,
+   "era": "era-2071",
+   "participantes": [
+    "spike",
+    "jet",
+    "faye",
+    "ed",
+    "ein"
+   ],
+   "causas": [
+    "ev-s10"
+   ],
+   "gatilhos": [
+    "monstro-solto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-jupiter",
+   "lugar": "bebop-nave"
+  },
+  {
+   "id": "ev-s12",
+   "titulo": "Faye rouba a tripulação e foge para Calisto, onde Vicious negocia Bloody-Eye; Lin atira em Spike",
+   "ordem": 21,
+   "era": "era-2071",
+   "participantes": [
+    "faye",
+    "vicious",
+    "lin",
+    "spike",
+    "gren"
+   ],
+   "causas": [
+    "ev-s11"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-dragao",
+   "lugar": "calisto"
+  },
+  {
+   "id": "ev-s13",
+   "titulo": "Gren conta como Vicious o traiu, Lin morre protegendo Vicious, e Spike leva Gren rumo a Titã, como ele pediu ao morrer",
+   "ordem": 22,
+   "era": "era-2071",
+   "participantes": [
+    "gren",
+    "lin",
+    "vicious",
+    "spike"
+   ],
+   "causas": [
+    "ev-s12"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao",
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "lin",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "gren",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-dragao",
+   "lugar": "calisto"
+  },
+  {
+   "id": "ev-s14",
+   "titulo": "a tripulação caça Chessmaster Hex, responsável por roubos nos Portais Astrais, e acha um velho programador senil",
+   "ordem": 23,
+   "era": "era-2071",
+   "participantes": [
+    "hex",
+    "spike",
+    "ed"
+   ],
+   "causas": [
+    "ev-s13"
+   ],
+   "gatilhos": [
+    "misterio",
+    "alvo-com-recompensa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-jupiter"
+  },
+  {
+   "id": "ev-s15",
+   "titulo": "Faye conta o passado criogênico e o romance com o vigarista Whitney, que ela entrega pela recompensa",
+   "ordem": 24,
+   "era": "era-2071",
+   "participantes": [
+    "faye",
+    "whitney"
+   ],
+   "causas": [
+    "ev-s14"
+   ],
+   "gatilhos": [
+    "perda-de-memoria",
+    "traicao-de-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-jupiter"
+  },
+  {
+   "id": "ev-s16",
+   "titulo": "Jet persegue o amotinado Udai Taxim até Europa com o ex-parceiro Fad, o policial corrupto que lhe tirou o braço",
+   "ordem": 25,
+   "era": "era-2071",
+   "participantes": [
+    "jet",
+    "fad",
+    "udai"
+   ],
+   "causas": [
+    "ev-s15"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo",
+    "perda-de-membro"
+   ],
+   "muda": [
+    {
+     "personagem": "fad",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "udai",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-jupiter",
+   "lugar": "europa"
+  },
+  {
+   "id": "ev-s17",
+   "titulo": "depois de um pouso forçado, Ed e Ein ficam entre o traficante de cogumelos Domino Walker e o vingativo Shaft",
+   "ordem": 26,
+   "era": "era-2071",
+   "participantes": [
+    "ed",
+    "ein",
+    "domino",
+    "shaft"
+   ],
+   "causas": [
+    "ev-s16"
+   ],
+   "gatilhos": [
+    "crime-cometido",
+    "cacada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-jupiter"
+  },
+  {
+   "id": "ev-s18",
+   "titulo": "Spike e Jet procuram um aparelho para ver uma fita Betamax com Faye adolescente, mandada por alguém desconhecido",
+   "ordem": 27,
+   "era": "era-2071",
+   "participantes": [
+    "spike",
+    "jet",
+    "faye"
+   ],
+   "causas": [
+    "ev-s17"
+   ],
+   "gatilhos": [
+    "carta-ou-mensagem",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-passados",
+   "lugar": "terra"
+  },
+  {
+   "id": "ev-s19",
+   "titulo": "Spike leva o monorracer à Terra; vírus de piratas o deixam à deriva até Doohan e Miles o salvarem",
+   "ordem": 28,
+   "era": "era-2071",
+   "participantes": [
+    "spike",
+    "doohan",
+    "miles"
+   ],
+   "causas": [
+    "ev-s18"
+   ],
+   "gatilhos": [
+    "pedido-de-ajuda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-passados",
+   "lugar": "terra"
+  },
+  {
+   "id": "ev-s20",
+   "titulo": "Mad Pierrot, ex-supersoldado atormentado, atrai Spike a um parque espacial e é esmagado depois do tiroteio",
+   "ordem": 29,
+   "era": "era-2071",
+   "participantes": [
+    "spike",
+    "pierrot"
+   ],
+   "causas": [
+    "ev-s19"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "projeto-secreto"
+   ],
+   "muda": [
+    {
+     "personagem": "pierrot",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-passados",
+   "lugar": "parque-espacial"
+  },
+  {
+   "id": "ev-s21",
+   "titulo": "Jet conhece Mei-Fa, filha de um contato desaparecido, e os dois acham o pai dela preso num Portal Astral",
+   "ordem": 30,
+   "era": "era-2071",
+   "participantes": [
+    "jet",
+    "mei-fa"
+   ],
+   "causas": [
+    "ev-s20"
+   ],
+   "gatilhos": [
+    "desaparecimento",
+    "pedido-de-ajuda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-passados"
+  },
+  {
+   "id": "ev-s22",
+   "titulo": "o Teddy Bomber usa ursos explosivos, e o caçador rival Andy atrapalha até perder um duelo no telhado para Spike",
+   "ordem": 31,
+   "era": "era-2071",
+   "participantes": [
+    "spike",
+    "andy",
+    "teddy-bomber"
+   ],
+   "causas": [
+    "ev-s21"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "alvo-com-recompensa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-passados"
+  },
+  {
+   "id": "ev-filme",
+   "titulo": "no filme, entre as sessões 22 e 23, Vincent Volaju planeja soltar nanomáquinas; Electra o mata e ajuda a levar a vacina",
+   "ordem": 31.5,
+   "era": "era-2071",
+   "participantes": [
+    "vincent",
+    "electra",
+    "lee-sampson",
+    "rashid",
+    "spike"
+   ],
+   "causas": [
+    "ev-s22"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "epidemia"
+   ],
+   "muda": [
+    {
+     "personagem": "lee-sampson",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "vincent",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bebop",
+    "wp-bebop-personagens"
+   ],
+   "lugar": "marte",
+   "cont": "filme"
+  },
+  {
+   "id": "ev-s23",
+   "titulo": "Spike investiga a seita SCRATCH do Dr. Londes e descobre que Londes é criação de um hacker em coma",
+   "ordem": 32,
+   "era": "era-2071",
+   "participantes": [
+    "spike",
+    "londes"
+   ],
+   "causas": [
+    "ev-s22"
+   ],
+   "gatilhos": [
+    "misterio",
+    "mascara-caida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-passados"
+  },
+  {
+   "id": "ev-s24",
+   "titulo": "Faye visita a Terra, e Ed procura o pai, Appledelhi, antes de deixar a Bebop com Ein",
+   "ordem": 33,
+   "era": "era-2071",
+   "participantes": [
+    "faye",
+    "ed",
+    "ein",
+    "appledelhi"
+   ],
+   "causas": [
+    "ev-s23"
+   ],
+   "gatilhos": [
+    "volta-para-casa",
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-passados",
+   "lugar": "terra"
+  },
+  {
+   "id": "ev-s25",
+   "titulo": "membros do Dragão Vermelho atacam Spike e Jet; Vicious escapa da execução e toma o sindicato; Julia aponta uma arma para Spike",
+   "ordem": 34,
+   "era": "era-2071",
+   "participantes": [
+    "spike",
+    "jet",
+    "vicious",
+    "julia"
+   ],
+   "causas": [
+    "ev-s24"
+   ],
+   "gatilhos": [
+    "golpe-de-estado",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "arco": "arco-dragao",
+   "lugar": "marte"
+  },
+  {
+   "id": "ev-s26",
+   "titulo": "Annie morre baleada, Julia morre nos braços de Spike, e Spike invade a sede do Dragão Vermelho e mata Vicious",
+   "ordem": 35,
+   "era": "era-2071",
+   "participantes": [
+    "spike",
+    "julia",
+    "annie",
+    "vicious",
+    "shin",
+    "faye",
+    "jet"
+   ],
+   "causas": [
+    "ev-s25"
+   ],
+   "gatilhos": [
+    "morte-do-amor",
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "annie",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "julia",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "shin",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "vicious",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bebop-episodios",
+    "wp-bebop-personagens"
+   ],
+   "arco": "arco-dragao",
+   "lugar": "marte"
+  },
+  {
+   "id": "ev-fim",
+   "titulo": "Spike, ferido de morte, vê Julia, desce as escadas rumo ao sol nascente e cai; o destino dele nunca foi confirmado",
+   "ordem": 36,
+   "era": "era-depois",
+   "participantes": [
+    "spike"
+   ],
+   "causas": [
+    "ev-s26"
+   ],
+   "gatilhos": [
+    "morte-anunciada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop",
+    "wp-bebop-personagens"
+   ]
+  },
+  {
+   "id": "ev-manga-tomato",
+   "titulo": "no mangá de Yutaka Nanten, Ed tem um amigo, Tomato, no orfanato",
+   "ordem": 18.5,
+   "era": "era-2071",
+   "participantes": [
+    "ed",
+    "tomato"
+   ],
+   "causas": [
+    "ev-s08"
+   ],
+   "gatilhos": [
+    "familia-adotiva"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "cont": "manga-nanten"
+  }
+ ]
+}

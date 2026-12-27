@@ -1,0 +1,79 @@
+{
+ "arcos": [
+  {
+   "id": "arco-1999",
+   "nome": "The Matrix",
+   "ordem": 1,
+   "obra": "filmes",
+   "eventos": [
+    "ev-m1-trinity",
+    "ev-m1-agentes",
+    "ev-m1-pilula",
+    "ev-m1-oraculo",
+    "ev-m1-cypher",
+    "ev-m1-resgate",
+    "ev-m1-desperta"
+   ],
+   "fontes": [
+    "wp-matrix-1999"
+   ]
+  },
+  {
+   "id": "arco-reloaded",
+   "nome": "Reloaded",
+   "ordem": 2,
+   "obra": "filmes",
+   "eventos": [
+    "ev-m2-sentinelas",
+    "ev-m2-oraculo",
+    "ev-m2-smiths",
+    "ev-m2-merovingio",
+    "ev-m2-portas",
+    "ev-m2-arquiteto",
+    "ev-m2-trinity",
+    "ev-m2-coma"
+   ],
+   "fontes": [
+    "wp-matrix-reloaded"
+   ]
+  },
+  {
+   "id": "arco-revolutions",
+   "nome": "Revolutions",
+   "ordem": 3,
+   "obra": "filmes",
+   "eventos": [
+    "ev-m3-mobil",
+    "ev-m3-resgate",
+    "ev-m3-oraculo",
+    "ev-m3-bane",
+    "ev-m3-zion",
+    "ev-m3-trinity",
+    "ev-m3-acordo",
+    "ev-m3-smith",
+    "ev-m3-reinicio"
+   ],
+   "fontes": [
+    "wp-matrix-revolutions"
+   ]
+  },
+  {
+   "id": "arco-resurrections",
+   "nome": "Resurrections",
+   "ordem": 4,
+   "obra": "filmes",
+   "eventos": [
+    "ev-m4-bugs",
+    "ev-m4-anderson",
+    "ev-m4-io",
+    "ev-m4-historia",
+    "ev-m4-analista",
+    "ev-m4-sati",
+    "ev-m4-trinity"
+   ],
+   "fontes": [
+    "wp-matrix-resurrections"
+   ]
+  }
+ ]
+}

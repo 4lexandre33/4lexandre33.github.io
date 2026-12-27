@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.89.0
+- **Versão do motor:** 5.90.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-27T05:02:17.757Z
-- **Tarefas:** 680 (384 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 676 de 680
-- **Requisitos:** 247, satisfeitos 245 (99,2%)
-- **Por estado:** concluida 676 · dispensada 1 · falhou 3
+- **Grafo gerado em:** 2026-12-27T18:32:07.073Z
+- **Tarefas:** 846 (550 macrotarefas, 259 subtarefas, 37 correções de defeito)
+- **Concluídas:** 723 de 846
+- **Requisitos:** 258, satisfeitos 248 (96,1%)
+- **Por estado:** concluida 723 · dispensada 1 · falhou 3 · pendente 119
 
 ## Como usar (Claude Code)
 
@@ -33,6 +33,13 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [CA-F](#fase-ca-f) | — | 8 | 8 |
 | [x] | [CA-G](#fase-ca-g) | — | 5 | 5 |
 | [x] | [CA-H](#fase-ca-h) | — | 5 | 5 |
+| [x] | [CB-A](#fase-cb-a) | — | 3 | 3 |
+| [ ] | [CB-D](#fase-cb-d) | — | 52 | 2 |
+| [ ] | [CB-E](#fase-cb-e) | — | 52 | 2 |
+| [ ] | [CB-F](#fase-cb-f) | — | 11 | 0 |
+| [ ] | [CB-G](#fase-cb-g) | — | 3 | 0 |
+| [ ] | [CB-H](#fase-cb-h) | — | 5 | 0 |
+| [x] | [CB-R](#fase-cb-r) | — | 40 | 40 |
 | [x] | [KB](#fase-kb) | — | 10 | 10 |
 | [x] | [MN-A](#fase-mn-a) | PROGRAMA MN · LINHA DE BASE E INTEGRAÇÃO (P0) | 7 | 7 |
 | [x] | [MN-B](#fase-mn-b) | PROGRAMA MN · PERSISTÊNCIA RECUPERÁVEL (P0) | 10 | 10 |
@@ -2147,7 +2154,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.84: Jujutsu Kaisen no nível B (118 personagens, 81 eventos nos 12 arcos, 30 termos), pelas temporadas 1 e 3, pelo filme Jujutsu Kaisen 0 e pela lista de personagens; o anime conta como continuidade sem divergência registrada; os romances têm dois contos registrados pelas sinopses da editora. Referência de elenco: 116, o que a lista da fonte nomeia (decisão 317).
 - **programa:** CA
 - **refPrompt:** E01
 - **origem:** pedido
@@ -2182,7 +2190,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E02 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.86: Dragon Ball no nível B (97 personagens, 81 eventos nos 15 arcos, 31 termos), pelas listas de episódios de Dragon Ball e Dragon Ball Z, pela lista de capítulos de Dragon Ball Super e pelo filme O Renascimento de F, que entra como evento do anime. A Força Ginyu foi corrigida: o capitão não morre na luta com Vegeta.
 - **programa:** CA
 - **refPrompt:** E02
 - **origem:** pedido
@@ -2217,7 +2226,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E03 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.86: Naruto no nível B (92 personagens, 74 eventos nos 11 arcos, 31 termos), pelas temporadas de Naruto e Shippuden, por The Last como evento do anime e pelos capítulos de Boruto. O gatilho do marco da ponte passou de G0 a G1 (morte-de-amigo).
 - **programa:** CA
 - **refPrompt:** E03
 - **origem:** pedido
@@ -2252,7 +2262,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E04 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.86: Bleach no nível B (143 personagens, 46 eventos nos 7 arcos, 30 termos), pelas temporadas 1, 3, 4 (Bount, só do anime) e 16; a morte de Tsukishima passou para o evento próprio.
 - **programa:** CA
 - **refPrompt:** E04
 - **origem:** pedido
@@ -2287,7 +2298,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E05 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.83: Demon Slayer no nível B (93 personagens, 48 eventos nos 8 arcos, 30 termos), pelas páginas das temporadas 1 e 2 e pela lista de personagens; o anime conta como continuidade sem divergência registrada. As mortes de Gyomei, Obanai e Mitsuri viraram eventos próprios, depois da queda de Muzan.
 - **programa:** CA
 - **refPrompt:** E05
 - **origem:** pedido
@@ -2322,7 +2334,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E06 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.86: My Hero Academia no nível B (112 personagens, 59 eventos nos 9 arcos, 30 termos), pelas temporadas 1 a 6, com eventos só do anime e o epílogo.
 - **programa:** CA
 - **refPrompt:** E06
 - **origem:** pedido
@@ -2357,7 +2370,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E07 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.87: The Seven Deadly Sins no nível B (112 personagens, 38 eventos nos 5 arcos, 30 termos), pela lista de personagens (incluindo a sequência Four Knights) e pelo filme Prisioneiros do Céu, que entra como evento do anime.
 - **programa:** CA
 - **refPrompt:** E07
 - **origem:** pedido
@@ -2392,7 +2406,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E08 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.86: One Piece no nível B (200 personagens, 76 eventos nos 11 arcos, 30 termos), pelos resumos das temporadas 1, 4, 6, 9, 10, 13, 14, 15, 17, 19, 20 e 21 do anime; o arco Ice Hunter entra como evento só do anime. Limite: Elbaph tem só um evento, porque a temporada que o cobre não tem resumos.
 - **programa:** CA
 - **refPrompt:** E08
 - **origem:** pedido
@@ -2427,7 +2442,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E09 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.88: Sekirei no nível B (65 personagens, 31 eventos nas 5 fases, 30 termos), pela lista de personagens e pela Wikipedia em japonês; o anime tem eventos próprios. Só fatos de enredo.
 - **programa:** CA
 - **refPrompt:** E09
 - **origem:** pedido
@@ -2498,7 +2514,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E11 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.88: Pokémon no nível B (117 personagens, 105 eventos nos 19 arcos, 31 termos), pelos artigos de cada jogo principal e dos dois Legends, pelas temporadas do anime e por Pokémon Adventures, que entra como continuidade própria.
 - **programa:** CA
 - **refPrompt:** E11
 - **origem:** pedido
@@ -2533,7 +2550,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E12 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.88: Digimon no nível B (110 personagens, 66 eventos nos 8 arcos, 31 termos), pelas listas de episódios de Adventure, 02 e Tamers, pelos filmes Kizuna e The Beginning e pelos artigos de Frontier, Data Squad, Fusion, App Monsters, Adventure 2020, Ghost Game e Beatbreak, cada uma com eventos próprios.
 - **programa:** CA
 - **refPrompt:** E12
 - **origem:** pedido
@@ -2568,7 +2586,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E13 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.88: Yu-Gi-Oh! no nível B (152 personagens, 63 eventos nos 8 arcos, 31 termos), pela lista de personagens, pela Wikipedia em japonês, por The Dark Side of Dimensions e pelos artigos das sete séries seguintes, cada uma com eventos próprios.
 - **programa:** CA
 - **refPrompt:** E13
 - **origem:** pedido
@@ -2603,7 +2622,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E14 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.86: Zatch Bell! no nível B (107 personagens, 35 eventos nos 5 arcos, 34 termos), pela lista de personagens e pelos termos da Wikipedia em japonês; o anime, divergente, tem eventos próprios (Zeno não se arrepende, final em aberto com Zatch e Brago).
 - **programa:** CA
 - **refPrompt:** E14
 - **origem:** pedido
@@ -2638,7 +2658,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E15 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.87: Code Geass no nível B (75 personagens, 40 eventos nos 6 arcos, 31 termos), pela lista de personagens, por Akito the Exiled e por Re;surrection, que entra como evento da continuidade dos filmes.
 - **programa:** CA
 - **refPrompt:** E15
 - **origem:** pedido
@@ -2673,7 +2694,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E16 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.86: Berserk no nível B (79 personagens, 35 eventos nos 5 arcos, 31 termos), pela lista de episódios de 1997, pela série de 2016 e pelo artigo do mangá; o anime conta como continuidade sem divergência registrada. Conteúdo adulto: só fatos de enredo.
 - **programa:** CA
 - **refPrompt:** E16
 - **origem:** pedido
@@ -2708,7 +2730,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E17 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.82: Basilisk no nível B (31 personagens, 28 eventos com todas as baixas da guerra dos dez pela lista de episódios, 30 termos); o anime conta como continuidade sem divergência registrada.
 - **programa:** CA
 - **refPrompt:** E17
 - **origem:** pedido
@@ -2743,7 +2766,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E18 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.88: Hell's Paradise no nível B (38 personagens, 21 eventos nos 3 arcos, 30 termos), pela Wikipedia em japonês; o anime conta como continuidade sem divergência registrada.
 - **programa:** CA
 - **refPrompt:** E18
 - **origem:** pedido
@@ -2778,7 +2802,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E19 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.85: Hunter x Hunter no nível B (85 personagens, 48 eventos nos 8 arcos, 30 termos), pela lista de episódios de 2011 e pela lista de personagens; os animes de 1999 e de 2011 contam como continuidades sem divergência registrada.
 - **programa:** CA
 - **refPrompt:** E19
 - **origem:** pedido
@@ -2849,7 +2874,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E21 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.89: Prison School no nível B (16 personagens nomeados, 31 eventos nos 5 arcos, 30 termos), pela Wikipedia em japonês; o drama conta como continuidade sem divergência registrada e o anime tem evento próprio. Só fatos de enredo, sem nada sexualizado.
 - **programa:** CA
 - **refPrompt:** E21
 - **origem:** pedido
@@ -2920,7 +2946,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E23 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.88: Negima no nível B (69 personagens, 48 eventos nos 7 arcos, 32 termos), pela Wikipedia em japonês e em inglês; os dois animes e o Anime Final têm eventos próprios. Nada romântico nem sexualizado.
 - **programa:** CA
 - **refPrompt:** E23
 - **origem:** pedido
@@ -2955,7 +2982,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E24 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.89: Lord of the Mysteries no nível B (88 personagens, 19 eventos nos 3 arcos, 31 termos). O elenco junta as listas de Beyonders por caminho da Wiki, o guia lotm.carrd.co, o Qidian, a Bilibili e o TV Tropes, e personagensNomeados passou a ser o total dessa união (88), com nota no manifesto. O donghua tem evento próprio, pelas diferenças registradas pela FandomWire.
 - **programa:** CA
 - **refPrompt:** E24
 - **origem:** pedido
@@ -3098,7 +3126,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E28 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.86: Black Clover no nível B (143 personagens, 28 eventos nos 4 arcos, 30 termos), pela temporada 1 e pelo filme Code (Conrad); o anime conta como continuidade sem divergência registrada.
 - **programa:** CA
 - **refPrompt:** E28
 - **origem:** pedido
@@ -3133,7 +3162,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E29 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.87: Yu Yu Hakusho no nível B (77 personagens, 51 eventos nos 7 arcos, 30 termos), pela lista de personagens, pelo filme Poltergeist Report e pela série da Netflix; o anime tem eventos próprios. Sensui morre da doença, não na luta.
 - **programa:** CA
 - **refPrompt:** E29
 - **origem:** pedido
@@ -3168,7 +3198,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E30 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.86: JoJo's Bizarre Adventure no nível B (127 personagens, 66 eventos nas 9 partes, 30 termos), pela lista de personagens e pelos artigos de Stone Ocean, Steel Ball Run, JoJolion e The JoJoLands; Esidisi e Wamuu morrem nos próprios eventos.
 - **programa:** CA
 - **refPrompt:** E30
 - **origem:** pedido
@@ -3203,7 +3234,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E31 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.82: Highschool of the Dead no nível B (23 personagens, 22 eventos, 30 termos); os arcos do shopping e de Shintoko viraram um só (Depois do pulso), porque a fonte não os separa; o OVA da ilha é evento próprio do anime.
 - **programa:** CA
 - **refPrompt:** E31
 - **origem:** pedido
@@ -3238,7 +3270,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E32 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.82: Cardcaptor Sakura no nível B (30 personagens, toda a lista da fonte; 28 eventos; 30 termos); o anime, divergente, tem eventos próprios (Meiling, Masaki, a carta Esperança); sem nada romântico. O arco Resolução foi juntado ao de Eriol.
 - **programa:** CA
 - **refPrompt:** E32
 - **origem:** pedido
@@ -3273,7 +3306,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E33 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.86: InuYasha no nível B (90 personagens, 34 eventos nos 5 arcos, 31 termos), pelas temporadas 1 e 3 (Bando dos Sete) e por Yashahime; o anime passou a continuidade secundária sem divergência registrada.
 - **programa:** CA
 - **refPrompt:** E33
 - **origem:** pedido
@@ -3308,7 +3342,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E34 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.85: Samurai X no nível B (77 personagens, 35 eventos nos 4 arcos, 30 termos), pela lista de personagens; o anime tem eventos próprios (Raijūta assassino, Senkaku morto por Sōjirō, Chō contra Amakusa). Corrigida a morte de Usui, que é de Saitō e não do ataque à Aoiya.
 - **programa:** CA
 - **refPrompt:** E34
 - **origem:** pedido
@@ -3379,7 +3414,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E36 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.87: Overlord no nível B (110 personagens, 37 eventos nos 6 arcos, 31 termos), pela lista de personagens; o anime conta como continuidade sem divergência registrada.
 - **programa:** CA
 - **refPrompt:** E36
 - **origem:** pedido
@@ -3414,7 +3450,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E37 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.87: Magi no nível B (93 personagens, 47 eventos nos 7 arcos, 31 termos), pela lista de personagens e pelo artigo da obra; o anime conta como continuidade sem divergência registrada.
 - **programa:** CA
 - **refPrompt:** E37
 - **origem:** pedido
@@ -3521,7 +3558,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E40 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.83: Fullmetal Alchemist no nível B (74 personagens, 46 eventos nos 7 arcos, 30 termos), pela lista de episódios de Brotherhood; Brotherhood (Isaac McDougal) e o anime de 2003 (Dante, Sloth como Trisha, Shamballa) têm eventos próprios. Referência de elenco: 66, o que a lista da fonte nomeia (decisão 317).
 - **programa:** CA
 - **refPrompt:** E40
 - **origem:** pedido
@@ -3777,7 +3815,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/catalogos.test.js › CA-F07 todo termo com forma original e forma em português, e a fonte` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.84: todos os 584 termos das 40 franquias têm forma em português, forma original e fonte que existe na franquia (teste CA-F07). Limite: a forma em português é a tradução usada pelo motor; os nomes oficiais das edições brasileiras não foram conferidos termo a termo, porque nenhuma fonte acessível os reúne.
 - **programa:** CA
 - **refPrompt:** F07
 - **origem:** pedido
@@ -4038,7 +4077,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/encerramento.test.js › CA-H01 amostra de cada franquia conferida; erros corrigidos e taxa registrada` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.89: Quatro agentes revisores, que não escreveram os dados, conferiram contra a fonte citada uma amostra reproduzível (tools/canone/amostra-auditoria.mjs) de 120 afirmações: um evento, um personagem e um termo de cada franquia. De primeira: 85 confirmadas (70,8%), 26 parciais, 8 não confirmadas e 1 fonte inacessível. As 35 foram tratadas: 19 corrigidas, 5 com fonte trocada, 3 removidas e 8 reconferidas (papel padrão "neutro" ou trecho lido pela busca). Registro em canone/auditoria/auditoria-h01.json.
 - **programa:** CA
 - **refPrompt:** H01
 - **origem:** pedido
@@ -4073,7 +4113,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/encerramento.test.js › CA-H02 verificador sem contradição em todas as franquias` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.89: tools/canone/consistencia.mjs confere cada continuidade com os eventos que ela herda: ninguém age nem muda de estado depois de morrer, idades possíveis, genealogia sem ciclo e afiliações sem repetição. Achou 12 contradições, todas corrigidas: Akame ga Kill! (anime), Sekirei (anime) e Yu Yu Hakusho (Netflix) passaram a divergentes; Black Clover e Evangelion tiveram a ordem ajustada; Yu-Gi-Oh! ganhou o evento do anime em que Pegasus sobrevive; Cardcaptor Sakura marca a viagem ao passado. Agora: 0 contradições em 40 franquias.
 - **programa:** CA
 - **refPrompt:** H02
 - **origem:** pedido
@@ -4108,7 +4149,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/encerramento.test.js › CA-H03 relatório gerado pelos dados, sem número escrito à mão` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.89: tools/canone/relatorio-final-ca.mjs gera docs/desenvolvimento/RELATORIO_FINAL_CA.md só dos dados (níveis, totais, consistência, auditoria e lacunas); o teste regenera o texto e compara com o arquivo.
 - **programa:** CA
 - **refPrompt:** H03
 - **origem:** pedido
@@ -4143,7 +4185,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/encerramento.test.js › CA-H04 manual com exemplo que roda` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.89: docs/desenvolvimento/MANUAL_AUTOR_CANONE.md cobre franquia, continuidade, ponto de corte, modo de entrada, crossover, como escrever um lote e as verificações. O exemplo exemplos/canone/manual-autor.mjs roda no teste: Yu Yu Hakusho com transmigração no corpo de Kuwabara, um capítulo e uma viagem até Naruto.
 - **programa:** CA
 - **refPrompt:** H04
 - **origem:** pedido
@@ -4178,11 +4221,5785 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
   - [x] teste: `tests/ca/encerramento.test.js › CA-H05 teste de encerramento passa` (2026-12-27)
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.89: o teste de encerramento confere as 114 tarefas do CA (todas concluídas, com evidência que existe e dependências válidas), roda o validador nas 40 franquias e exige fonte do manifesto em todo registro de todo módulo e da cosmologia.
 - **programa:** CA
 - **refPrompt:** H05
 - **origem:** pedido
 - **onda:** 11
+- **legado:** []
+
+
+## Fase CB-A
+
+**CB-A** — 3 de 3 tarefas concluídas.
+
+### [x] CB-A01 · Modelo das regras do mundo: o sobrenatural existe? de onde vem o poder, como se obtém, custo, limites, quem pode usar, herança, tecnologia, morte e pós-vida, tempo e dimensões, divindades, espécies
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-A01`
+- **Tipo:** macrotarefa
+- **Fase:** CB-A
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo e formato para outras mídias
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Regras do mundo e formato para outras mídias: Modelo das regras do mundo: o sobrenatural existe? de onde vem o poder, como se obtém, custo, limites, quem pode usar, herança, tecnologia, morte e pós-vida, tempo e dimensões, divindades, espécies. Aceite mínimo: questionário fixo no formato, validador recusa regra sem fonte ou pergunta sem resposta, nível R na cobertura.
+- **Dependências:** —
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-A`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `engine/src/canone-base.js`, `canone/`, `tools/canone`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário fixo no formato, validador recusa regra sem fonte ou pergunta sem resposta, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/fase-a.test.js › CB-A01 questionário fixo no formato, validador recusa regra sem fonte ou pergunta sem resposta, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/fase-a.test.js › CB-A01 questionário fixo no formato, validador recusa regra sem fonte ou pergunta sem resposta, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: módulo regras (canone/franquias/<id>/regras.json) com as 12 perguntas fixas de PERGUNTAS_REGRAS (sobrenatural, fonte do poder, aquisição, custo, limites, quem pode, herança, tecnologia, morte, tempo e dimensões, divindades, espécies); o validador recusa pergunta desconhecida, resposta vazia, regra sem fonte e sistema inexistente; a cobertura ganhou o nível R; L.regra no _base.py.
+- **programa:** CB
+- **refPrompt:** A01
+- **origem:** pedido
+- **onda:** 1
+- **legado:** []
+
+### [x] CB-A02 · Tipos de obra e continuidades para quadrinhos (Terras, reboots e crises), séries live-action e tokusatsu, livros, peças e jogos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-A02`
+- **Tipo:** macrotarefa
+- **Fase:** CB-A
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo e formato para outras mídias
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Regras do mundo e formato para outras mídias: Tipos de obra e continuidades para quadrinhos (Terras, reboots e crises), séries live-action e tokusatsu, livros, peças e jogos. Aceite mínimo: franquia de quadrinhos com duas Terras e um reboot validada; tipo de obra desconhecido recusado.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-A`, `REQ-CB-CR-02`
+- **Arquivos afetados:** `engine/src/canone-base.js`, `canone/`, `tools/canone`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] franquia de quadrinhos com duas Terras e um reboot validada; tipo de obra desconhecido recusado
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/fase-a.test.js › CB-A02 franquia de quadrinhos com duas Terras e um reboot validada; tipo de obra desconhecido recusado`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/fase-a.test.js › CB-A02 franquia de quadrinhos com duas Terras e um reboot validada; tipo de obra desconhecido recusado` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: tipos de obra quadrinho, livro, peca, tokusatsu, animacao e serie; Terras do multiverso são continuidades, e um reboot é continuidade divergente a partir de um evento (testado com duas Terras e um relançamento).
+- **programa:** CB
+- **refPrompt:** A02
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-A03 · Grupos de franquias (multisséries como Kamen Rider, Marvel e DC) com pontes canônicas entre os membros
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-A03`
+- **Tipo:** macrotarefa
+- **Fase:** CB-A
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo e formato para outras mídias
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Regras do mundo e formato para outras mídias: Grupos de franquias (multisséries como Kamen Rider, Marvel e DC) com pontes canônicas entre os membros. Aceite mínimo: grupo com pontes válidas; ponte para franquia inexistente recusada; crossover usa a ponte.
+- **Dependências:** `CB-A02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-A`, `REQ-CB-CR-02`
+- **Arquivos afetados:** `engine/src/canone-base.js`, `canone/`, `tools/canone`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] grupo com pontes válidas; ponte para franquia inexistente recusada; crossover usa a ponte
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/fase-a.test.js › CB-A03 grupo com pontes válidas; ponte para franquia inexistente recusada; crossover usa a ponte`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/fase-a.test.js › CB-A03 grupo com pontes válidas; ponte para franquia inexistente recusada; crossover usa a ponte` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: grupos de franquias em canone/grupos/<id>.json (membros, fontes e pontes canônicas entre membros), com validador em tools/canone/lib-grupos.mjs; compilarCrossover({ grupos }) leva as pontes do par de mundos para o manifesto (sem grupos, a saída é a mesma de antes).
+- **programa:** CB
+- **refPrompt:** A03
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+
+## Fase CB-D
+
+**CB-D** — 2 de 52 tarefas concluídas.
+
+### [x] CB-D01 · Núcleo canônico de Cowboy Bebop (anime (principal), filme Knockin' on Heaven's Door, dois mangás, série live-action da Netflix)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-D01`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Cowboy Bebop (anime (principal), filme Knockin' on Heaven's Door, dois mangás, série live-action da Netflix). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/franquias-nucleo.test.js › CB-D01 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-nucleo.test.js › CB-D01 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: núcleo de Cowboy Bebop (52 personagens, 33 eventos, as 26 sessões, o filme entre as sessões 22 e 23 e o mangá de Yutaka Nanten), pela Wikipedia (obra, episódios e personagens), com as regras do mundo.
+- **programa:** CB
+- **refPrompt:** D01
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [ ] CB-D02 · Núcleo canônico de Blade & Soul (jogo MMORPG (principal), anime de 2014, Blade & Soul Revolution e quadrinhos)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D02`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Blade & Soul (jogo MMORPG (principal), anime de 2014, Blade & Soul Revolution e quadrinhos). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D02 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D02
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [ ] CB-D03 · Núcleo canônico de Mushoku Tensei (web novel e light novel (principal), mangá, anime)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D03`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Mushoku Tensei (web novel e light novel (principal), mangá, anime). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D03 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D03
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [ ] CB-D04 · Núcleo canônico de Guilty Gear (jogos de luta (principal, de Guilty Gear a Strive), anime Strive: Dual Rulers, romances e dramas)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D04`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Guilty Gear (jogos de luta (principal, de Guilty Gear a Strive), anime Strive: Dual Rulers, romances e dramas). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D04 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D04
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [ ] CB-D05 · Núcleo canônico de Harry Potter (os sete livros (principal), os oito filmes, Animais Fantásticos e A Criança Amaldiçoada)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D05`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Harry Potter (os sete livros (principal), os oito filmes, Animais Fantásticos e A Criança Amaldiçoada). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D05 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D05
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CB-D06 · Núcleo canônico de Matrix (os quatro filmes (principal), Animatrix, jogos (Enter the Matrix, The Matrix Online, Path of Neo) e quadrinhos)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-D06`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Matrix (os quatro filmes (principal), Animatrix, jogos (Enter the Matrix, The Matrix Online, Path of Neo) e quadrinhos). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/franquias-nucleo.test.js › CB-D06 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-nucleo.test.js › CB-D06 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: núcleo de Matrix (39 personagens, 34 eventos dos quatro filmes, Animatrix com eventos próprios, jogos e quadrinhos), pelas páginas da franquia e de cada filme, com as regras do mundo.
+- **programa:** CB
+- **refPrompt:** D06
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [ ] CB-D07 · Núcleo canônico de Marvel (quadrinhos) (Terra-616 (principal), Ultimate (Terra-1610 e Terra-6160) e outras Terras)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D07`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Marvel (quadrinhos) (Terra-616 (principal), Ultimate (Terra-1610 e Terra-6160) e outras Terras). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D07
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D08 · Núcleo canônico de Marvel nos filmes (MCU e outros) (MCU (Terra-199999, filmes e séries, fases e sagas), X-Men da Fox, Homem-Aranha da Sony)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D08`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Marvel nos filmes (MCU e outros) (MCU (Terra-199999, filmes e séries, fases e sagas), X-Men da Fox, Homem-Aranha da Sony). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D08 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D08
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D09 · Núcleo canônico de Marvel em animação (X-Men: The Animated Series e X-Men '97, Spider-Man (1994), The Spectacular Spider-Man, Avengers: Earth's Mightiest Heroes, filmes animados)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D09`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Marvel em animação (X-Men: The Animated Series e X-Men '97, Spider-Man (1994), The Spectacular Spider-Man, Avengers: Earth's Mightiest Heroes, filmes animados). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D09 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D09
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D10 · Núcleo canônico de Marvel em mangá (Spider-Man (mangá de Ikegami), X-Men (mangá), Marvel Anime e outras versões em mangá)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D10`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Marvel em mangá (Spider-Man (mangá de Ikegami), X-Men (mangá), Marvel Anime e outras versões em mangá). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D10 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D10
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D11 · Núcleo canônico de DC (quadrinhos) (Terra principal (Nova Terra, Novos 52, Renascimento e Infinite Frontier), Crises e Terras do multiverso)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D11`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de DC (quadrinhos) (Terra principal (Nova Terra, Novos 52, Renascimento e Infinite Frontier), Crises e Terras do multiverso). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D11 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D11
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D12 · Núcleo canônico de DC nos filmes (DCEU, DCU e outros) (DCEU (2013–2023), DCU (desde 2025), trilogia Batman de Nolan e outros filmes)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D12`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de DC nos filmes (DCEU, DCU e outros) (DCEU (2013–2023), DCU (desde 2025), trilogia Batman de Nolan e outros filmes). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D12
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D13 · Núcleo canônico de DC em animação (DCAU (Batman: TAS, Superman: TAS, Liga da Justiça), Young Justice, Teen Titans, DCAMU e outras)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D13`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de DC em animação (DCAU (Batman: TAS, Superman: TAS, Liga da Justiça), Young Justice, Teen Titans, DCAMU e outras). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D13 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D13
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D14 · Núcleo canônico de DC em mangá (Batman: Justice Buster, Batman Ninja, Superman vs. Meshi, Batman e a Liga da Justiça (mangá) e outros)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D14`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de DC em mangá (Batman: Justice Buster, Batman Ninja, Superman vs. Meshi, Batman e a Liga da Justiça (mangá) e outros). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D14 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D14
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D15 · Núcleo canônico de Kamen Rider (1971) (série de TV de 1971 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D15`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider (1971) (série de TV de 1971 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D15 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D15
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D16 · Núcleo canônico de Kamen Rider V3 (série de TV de 1973 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D16`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider V3 (série de TV de 1973 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D16 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D16
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D17 · Núcleo canônico de Kamen Rider X (série de TV de 1974 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D17`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider X (série de TV de 1974 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D17 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D17
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D18 · Núcleo canônico de Kamen Rider Amazon (série de TV de 1974 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D18`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Amazon (série de TV de 1974 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D18 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D18
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D19 · Núcleo canônico de Kamen Rider Stronger (série de TV de 1975 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D19`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Stronger (série de TV de 1975 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D19 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D19
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D20 · Núcleo canônico de Kamen Rider (Skyrider) (série de TV de 1979 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D20`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider (Skyrider) (série de TV de 1979 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D20 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D20
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D21 · Núcleo canônico de Kamen Rider Super-1 (série de TV de 1980 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D21`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Super-1 (série de TV de 1980 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D21 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D21
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D22 · Núcleo canônico de Kamen Rider Black (série de TV de 1987 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D22`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Black (série de TV de 1987 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D22 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D22
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D23 · Núcleo canônico de Kamen Rider Black RX (série de TV de 1988 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D23`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Black RX (série de TV de 1988 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D23 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D23
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D24 · Núcleo canônico de Kamen Rider Kuuga (série de TV de 2000 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D24`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Kuuga (série de TV de 2000 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D24 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D24
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D25 · Núcleo canônico de Kamen Rider Agito (série de TV de 2001 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D25`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Agito (série de TV de 2001 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D25 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D25
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D26 · Núcleo canônico de Kamen Rider Ryuki (série de TV de 2002 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D26`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Ryuki (série de TV de 2002 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D26 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D26
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D27 · Núcleo canônico de Kamen Rider 555 (Faiz) (série de TV de 2003 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D27`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider 555 (Faiz) (série de TV de 2003 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D27 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D27
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D28 · Núcleo canônico de Kamen Rider Blade (série de TV de 2004 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D28`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Blade (série de TV de 2004 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D28 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D28
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D29 · Núcleo canônico de Kamen Rider Hibiki (série de TV de 2005 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D29`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Hibiki (série de TV de 2005 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D29 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D29
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D30 · Núcleo canônico de Kamen Rider Kabuto (série de TV de 2006 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D30`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Kabuto (série de TV de 2006 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D30 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D30
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D31 · Núcleo canônico de Kamen Rider Den-O (série de TV de 2007 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D31`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Den-O (série de TV de 2007 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D31 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D31
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D32 · Núcleo canônico de Kamen Rider Kiva (série de TV de 2008 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D32`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Kiva (série de TV de 2008 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D32 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D32
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D33 · Núcleo canônico de Kamen Rider Decade (série de TV de 2009 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D33`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Decade (série de TV de 2009 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D33 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D33
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D34 · Núcleo canônico de Kamen Rider W (série de TV de 2009 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D34`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider W (série de TV de 2009 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D34 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D34
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D35 · Núcleo canônico de Kamen Rider OOO (série de TV de 2010 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D35`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider OOO (série de TV de 2010 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D35 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D35
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D36 · Núcleo canônico de Kamen Rider Fourze (série de TV de 2011 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D36`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Fourze (série de TV de 2011 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D36 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D36
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D37 · Núcleo canônico de Kamen Rider Wizard (série de TV de 2012 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D37`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Wizard (série de TV de 2012 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D37 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D37
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D38 · Núcleo canônico de Kamen Rider Gaim (série de TV de 2013 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D38`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Gaim (série de TV de 2013 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D38 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D38
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D39 · Núcleo canônico de Kamen Rider Drive (série de TV de 2014 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D39`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Drive (série de TV de 2014 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D39 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D39
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D40 · Núcleo canônico de Kamen Rider Ghost (série de TV de 2015 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D40`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Ghost (série de TV de 2015 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D40 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D40
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D41 · Núcleo canônico de Kamen Rider Ex-Aid (série de TV de 2016 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D41`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Ex-Aid (série de TV de 2016 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D41 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D41
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D42 · Núcleo canônico de Kamen Rider Build (série de TV de 2017 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D42`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Build (série de TV de 2017 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D42 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D42
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D43 · Núcleo canônico de Kamen Rider Zi-O (série de TV de 2018 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D43`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Zi-O (série de TV de 2018 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D43 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D43
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D44 · Núcleo canônico de Kamen Rider Zero-One (série de TV de 2019 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D44`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Zero-One (série de TV de 2019 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D44 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D44
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D45 · Núcleo canônico de Kamen Rider Saber (série de TV de 2020 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D45`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Saber (série de TV de 2020 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D45 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D45
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D46 · Núcleo canônico de Kamen Rider Revice (série de TV de 2021 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D46`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Revice (série de TV de 2021 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D46 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D46
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D47 · Núcleo canônico de Kamen Rider Geats (série de TV de 2022 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D47`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Geats (série de TV de 2022 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D47 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D47
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D48 · Núcleo canônico de Kamen Rider Gotchard (série de TV de 2023 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D48`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Gotchard (série de TV de 2023 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D48 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D48
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D49 · Núcleo canônico de Kamen Rider Gavv (série de TV de 2024 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D49`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Gavv (série de TV de 2024 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D49 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D49
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D50 · Núcleo canônico de Kamen Rider Zeztz (série de TV de 2025 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D50`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider Zeztz (série de TV de 2025 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D50 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D50
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D51 · Núcleo canônico de Kamen Rider MY-TH (série de TV de 2026 (principal), filmes, especiais e mangás)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D51`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kamen Rider MY-TH (série de TV de 2026 (principal), filmes, especiais e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D51 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D51
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-D52 · Núcleo canônico de Tojima Tanzaburo Wants to Be a Kamen Rider (mangá (principal) e anime (2025–2026))
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-D52`
+- **Tipo:** macrotarefa
+- **Fase:** CB-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Tojima Tanzaburo Wants to Be a Kamen Rider (mangá (principal) e anime (2025–2026)). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CB-A01` (concluída), `CB-A02` (concluída), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-D`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D52 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** D52
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+
+## Fase CB-E
+
+**CB-E** — 2 de 52 tarefas concluídas.
+
+### [x] CB-E01 · Aprofundar Cowboy Bebop: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-E01`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Cowboy Bebop: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/franquias-aprofundamento.test.js › CB-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-aprofundamento.test.js › CB-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: Cowboy Bebop no nível B (elenco de 52 contra os 39 nomes da lista de personagens, 4 arcos com 5 ou mais eventos, 31 termos); a série da Netflix e Shooting Star ficam sem divergência registrada.
+- **programa:** CB
+- **refPrompt:** E01
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-E02 · Aprofundar Blade & Soul: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E02`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Blade & Soul: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D02` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E02 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E02
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-E03 · Aprofundar Mushoku Tensei: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E03`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Mushoku Tensei: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D03` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E03 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E03
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-E04 · Aprofundar Guilty Gear: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E04`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Guilty Gear: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D04` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E04 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E04
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-E05 · Aprofundar Harry Potter: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E05`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Harry Potter: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D05` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E05 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E05
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [x] CB-E06 · Aprofundar Matrix: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-E06`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Matrix: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D06` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/franquias-aprofundamento.test.js › CB-E06 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-aprofundamento.test.js › CB-E06 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: Matrix no nível B (39 personagens nomeados, cada filme com 5 ou mais eventos, 30 termos).
+- **programa:** CB
+- **refPrompt:** E06
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-E07 · Aprofundar Marvel (quadrinhos): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E07`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Marvel (quadrinhos): personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D07` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E07 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E07
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E08 · Aprofundar Marvel nos filmes (MCU e outros): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E08`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Marvel nos filmes (MCU e outros): personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D08` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E08 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E08
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E09 · Aprofundar Marvel em animação: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E09`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Marvel em animação: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D09` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E09 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E09
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E10 · Aprofundar Marvel em mangá: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E10`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Marvel em mangá: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D10` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E10 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E10
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E11 · Aprofundar DC (quadrinhos): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E11`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar DC (quadrinhos): personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D11` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E11 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E11
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E12 · Aprofundar DC nos filmes (DCEU, DCU e outros): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E12`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar DC nos filmes (DCEU, DCU e outros): personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D12` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E12 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E12
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E13 · Aprofundar DC em animação: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E13`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar DC em animação: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D13` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E13 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E13
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E14 · Aprofundar DC em mangá: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E14`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar DC em mangá: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D14` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E14 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E14
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E15 · Aprofundar Kamen Rider (1971): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E15`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider (1971): personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D15` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E15 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E15
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E16 · Aprofundar Kamen Rider V3: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E16`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider V3: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D16` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E16 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E16
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E17 · Aprofundar Kamen Rider X: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E17`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider X: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D17` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E17 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E17
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E18 · Aprofundar Kamen Rider Amazon: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E18`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Amazon: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D18` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E18 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E18
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E19 · Aprofundar Kamen Rider Stronger: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E19`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Stronger: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D19` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E19 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E19
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E20 · Aprofundar Kamen Rider (Skyrider): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E20`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider (Skyrider): personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D20` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E20 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E20
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E21 · Aprofundar Kamen Rider Super-1: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E21`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Super-1: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D21` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E21 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E21
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E22 · Aprofundar Kamen Rider Black: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E22`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Black: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D22` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E22 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E22
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E23 · Aprofundar Kamen Rider Black RX: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E23`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Black RX: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D23` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E23 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E23
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E24 · Aprofundar Kamen Rider Kuuga: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E24`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Kuuga: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D24` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E24 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E24
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E25 · Aprofundar Kamen Rider Agito: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E25`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Agito: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D25` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E25 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E25
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E26 · Aprofundar Kamen Rider Ryuki: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E26`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Ryuki: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D26` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E26 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E26
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E27 · Aprofundar Kamen Rider 555 (Faiz): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E27`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider 555 (Faiz): personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D27` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E27 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E27
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E28 · Aprofundar Kamen Rider Blade: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E28`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Blade: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D28` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E28 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E28
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E29 · Aprofundar Kamen Rider Hibiki: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E29`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Hibiki: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D29` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E29 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E29
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E30 · Aprofundar Kamen Rider Kabuto: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E30`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Kabuto: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D30` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E30 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E30
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E31 · Aprofundar Kamen Rider Den-O: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E31`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Den-O: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D31` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E31 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E31
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E32 · Aprofundar Kamen Rider Kiva: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E32`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Kiva: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D32` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E32 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E32
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E33 · Aprofundar Kamen Rider Decade: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E33`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Decade: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D33` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E33 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E33
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E34 · Aprofundar Kamen Rider W: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E34`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider W: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D34` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E34 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E34
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E35 · Aprofundar Kamen Rider OOO: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E35`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider OOO: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D35` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E35 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E35
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E36 · Aprofundar Kamen Rider Fourze: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E36`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Fourze: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D36` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E36 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E36
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E37 · Aprofundar Kamen Rider Wizard: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E37`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Wizard: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D37` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E37 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E37
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E38 · Aprofundar Kamen Rider Gaim: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E38`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Gaim: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D38` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E38 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E38
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E39 · Aprofundar Kamen Rider Drive: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E39`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Drive: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D39` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E39 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E39
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E40 · Aprofundar Kamen Rider Ghost: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E40`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Ghost: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D40` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E40 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E40
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E41 · Aprofundar Kamen Rider Ex-Aid: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E41`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Ex-Aid: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D41` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E41 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E41
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E42 · Aprofundar Kamen Rider Build: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E42`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Build: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D42` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E42 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E42
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E43 · Aprofundar Kamen Rider Zi-O: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E43`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Zi-O: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D43` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E43 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E43
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E44 · Aprofundar Kamen Rider Zero-One: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E44`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Zero-One: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D44` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E44 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E44
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E45 · Aprofundar Kamen Rider Saber: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E45`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Saber: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D45` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E45 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E45
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E46 · Aprofundar Kamen Rider Revice: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E46`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Revice: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D46` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E46 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E46
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E47 · Aprofundar Kamen Rider Geats: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E47`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Geats: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D47` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E47 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E47
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E48 · Aprofundar Kamen Rider Gotchard: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E48`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Gotchard: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D48` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E48 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E48
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E49 · Aprofundar Kamen Rider Gavv: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E49`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Gavv: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D49` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E49 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E49
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E50 · Aprofundar Kamen Rider Zeztz: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E50`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider Zeztz: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D50` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E50 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E50
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E51 · Aprofundar Kamen Rider MY-TH: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E51`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kamen Rider MY-TH: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D51` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E51 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E51
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-E52 · Aprofundar Tojima Tanzaburo Wants to Be a Kamen Rider: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-E52`
+- **Tipo:** macrotarefa
+- **Fase:** CB-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Tojima Tanzaburo Wants to Be a Kamen Rider: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CB-D52` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E52 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** E52
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+
+## Fase CB-F
+
+**CB-F** — 0 de 11 tarefas concluídas.
+
+### [ ] CB-F01 · One Piece: linha do tempo datada da Library of Ohara (thelibraryofohara.com), do passado remoto ao presente, conferida com as outras fontes
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-F01`
+- **Tipo:** macrotarefa
+- **Fase:** CB-F
+- **Tarefa-mãe:** —
+- **Categoria:** Catálogos e aprofundamentos pedidos
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Catálogos e aprofundamentos pedidos: One Piece: linha do tempo datada da Library of Ohara (thelibraryofohara.com), do passado remoto ao presente, conferida com as outras fontes. Aceite mínimo: eventos datados com o ano relativo; divergências com as outras fontes marcadas como incertas.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-F`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] eventos datados com o ano relativo; divergências com as outras fontes marcadas como incertas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/catalogos.test.js › CB-F01 eventos datados com o ano relativo; divergências com as outras fontes marcadas como incertas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** F01
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [ ] CB-F02 · Rosario + Vampire: o mangá inteiro (Temporadas I e II), com elenco, eventos e glossário do mangá separados do anime
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-F02`
+- **Tipo:** macrotarefa
+- **Fase:** CB-F
+- **Tarefa-mãe:** —
+- **Categoria:** Catálogos e aprofundamentos pedidos
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Catálogos e aprofundamentos pedidos: Rosario + Vampire: o mangá inteiro (Temporadas I e II), com elenco, eventos e glossário do mangá separados do anime. Aceite mínimo: eventos do mangá nas duas temporadas; o anime continua divergente e marcado.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-F`, `REQ-CB-CR-03`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] eventos do mangá nas duas temporadas; o anime continua divergente e marcado
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/catalogos.test.js › CB-F02 eventos do mangá nas duas temporadas; o anime continua divergente e marcado`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** F02
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [ ] CB-F03 · Mangá em toda franquia: toda adaptação ou obra em mangá registrada como continuidade, com eventos próprios ou sem divergência registrada
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-F03`
+- **Tipo:** macrotarefa
+- **Fase:** CB-F
+- **Tarefa-mãe:** —
+- **Categoria:** Catálogos e aprofundamentos pedidos
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Catálogos e aprofundamentos pedidos: Mangá em toda franquia: toda adaptação ou obra em mangá registrada como continuidade, com eventos próprios ou sem divergência registrada. Aceite mínimo: nenhuma franquia com mangá conhecido sem a continuidade do mangá, com fonte.
+- **Dependências:** `CB-A02` (concluída), `CB-D01` (concluída), `CB-D02` (pendente), `CB-D03` (pendente), `CB-D04` (pendente), `CB-D05` (pendente), `CB-D06` (concluída), `CB-D07` (pendente), `CB-D08` (pendente), `CB-D09` (pendente), `CB-D10` (pendente), `CB-D11` (pendente), `CB-D12` (pendente), `CB-D13` (pendente), `CB-D14` (pendente), `CB-D15` (pendente), `CB-D16` (pendente), `CB-D17` (pendente), `CB-D18` (pendente), `CB-D19` (pendente), `CB-D20` (pendente), `CB-D21` (pendente), `CB-D22` (pendente), `CB-D23` (pendente), `CB-D24` (pendente), `CB-D25` (pendente), `CB-D26` (pendente), `CB-D27` (pendente), `CB-D28` (pendente), `CB-D29` (pendente), `CB-D30` (pendente), `CB-D31` (pendente), `CB-D32` (pendente), `CB-D33` (pendente), `CB-D34` (pendente), `CB-D35` (pendente), `CB-D36` (pendente), `CB-D37` (pendente), `CB-D38` (pendente), `CB-D39` (pendente), `CB-D40` (pendente), `CB-D41` (pendente), `CB-D42` (pendente), `CB-D43` (pendente), `CB-D44` (pendente), `CB-D45` (pendente), `CB-D46` (pendente), `CB-D47` (pendente), `CB-D48` (pendente), `CB-D49` (pendente), `CB-D50` (pendente), `CB-D51` (pendente), `CB-D52` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-F`, `REQ-CB-CR-03`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] nenhuma franquia com mangá conhecido sem a continuidade do mangá, com fonte
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/catalogos.test.js › CB-F03 nenhuma franquia com mangá conhecido sem a continuidade do mangá, com fonte`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** F03
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-F04 · Marvel e DC: eras editoriais, grandes eventos e as Terras do multiverso
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-F04`
+- **Tipo:** macrotarefa
+- **Fase:** CB-F
+- **Tarefa-mãe:** —
+- **Categoria:** Catálogos e aprofundamentos pedidos
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Catálogos e aprofundamentos pedidos: Marvel e DC: eras editoriais, grandes eventos e as Terras do multiverso. Aceite mínimo: cada era e cada grande evento com ano e fonte; Terras com a continuidade de cada uma.
+- **Dependências:** `CB-D07` (pendente), `CB-D11` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-F`, `REQ-CB-CR-02`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cada era e cada grande evento com ano e fonte; Terras com a continuidade de cada uma
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/catalogos.test.js › CB-F04 cada era e cada grande evento com ano e fonte; Terras com a continuidade de cada uma`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** F04
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-F05 · Filmes de Marvel e DC: cada filme e série com o lugar na linha do tempo (fases, sagas, universos)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-F05`
+- **Tipo:** macrotarefa
+- **Fase:** CB-F
+- **Tarefa-mãe:** —
+- **Categoria:** Catálogos e aprofundamentos pedidos
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Catálogos e aprofundamentos pedidos: Filmes de Marvel e DC: cada filme e série com o lugar na linha do tempo (fases, sagas, universos). Aceite mínimo: todos os filmes e séries listados na fonte, com ordem e continuidade.
+- **Dependências:** `CB-D08` (pendente), `CB-D12` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-F`, `REQ-CB-CR-02`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todos os filmes e séries listados na fonte, com ordem e continuidade
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/catalogos.test.js › CB-F05 todos os filmes e séries listados na fonte, com ordem e continuidade`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** F05
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-F06 · Kamen Rider: catálogo de Riders de todas as séries (usuário, dispositivo de transformação, formas principais)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-F06`
+- **Tipo:** macrotarefa
+- **Fase:** CB-F
+- **Tarefa-mãe:** —
+- **Categoria:** Catálogos e aprofundamentos pedidos
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Catálogos e aprofundamentos pedidos: Kamen Rider: catálogo de Riders de todas as séries (usuário, dispositivo de transformação, formas principais). Aceite mínimo: cada série com os Riders principais e os dispositivos, com fonte.
+- **Dependências:** `CB-D15` (pendente), `CB-D16` (pendente), `CB-D17` (pendente), `CB-D18` (pendente), `CB-D19` (pendente), `CB-D20` (pendente), `CB-D21` (pendente), `CB-D22` (pendente), `CB-D23` (pendente), `CB-D24` (pendente), `CB-D25` (pendente), `CB-D26` (pendente), `CB-D27` (pendente), `CB-D28` (pendente), `CB-D29` (pendente), `CB-D30` (pendente), `CB-D31` (pendente), `CB-D32` (pendente), `CB-D33` (pendente), `CB-D34` (pendente), `CB-D35` (pendente), `CB-D36` (pendente), `CB-D37` (pendente), `CB-D38` (pendente), `CB-D39` (pendente), `CB-D40` (pendente), `CB-D41` (pendente), `CB-D42` (pendente), `CB-D43` (pendente), `CB-D44` (pendente), `CB-D45` (pendente), `CB-D46` (pendente), `CB-D47` (pendente), `CB-D48` (pendente), `CB-D49` (pendente), `CB-D50` (pendente), `CB-D51` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-F`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cada série com os Riders principais e os dispositivos, com fonte
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/catalogos.test.js › CB-F06 cada série com os Riders principais e os dispositivos, com fonte`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** F06
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-F07 · Harry Potter: feitiços, criaturas, objetos mágicos, Casas e as regras da magia
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-F07`
+- **Tipo:** macrotarefa
+- **Fase:** CB-F
+- **Tarefa-mãe:** —
+- **Categoria:** Catálogos e aprofundamentos pedidos
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Catálogos e aprofundamentos pedidos: Harry Potter: feitiços, criaturas, objetos mágicos, Casas e as regras da magia. Aceite mínimo: catálogos com fonte; regras da magia ligadas às regras do mundo.
+- **Dependências:** `CB-D05` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-F`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] catálogos com fonte; regras da magia ligadas às regras do mundo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/catalogos.test.js › CB-F07 catálogos com fonte; regras da magia ligadas às regras do mundo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** F07
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-F08 · Mushoku Tensei: sistema de magia (níveis, escolas, encantamentos), estilos de espada e raças
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-F08`
+- **Tipo:** macrotarefa
+- **Fase:** CB-F
+- **Tarefa-mãe:** —
+- **Categoria:** Catálogos e aprofundamentos pedidos
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Catálogos e aprofundamentos pedidos: Mushoku Tensei: sistema de magia (níveis, escolas, encantamentos), estilos de espada e raças. Aceite mínimo: níveis e escolas completos pela fonte.
+- **Dependências:** `CB-D03` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-F`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] níveis e escolas completos pela fonte
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/catalogos.test.js › CB-F08 níveis e escolas completos pela fonte`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** F08
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-F09 · Guilty Gear: linha do tempo dos jogos (Cruzada, Gears, Magia) e o elenco jogável de cada jogo
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-F09`
+- **Tipo:** macrotarefa
+- **Fase:** CB-F
+- **Tarefa-mãe:** —
+- **Categoria:** Catálogos e aprofundamentos pedidos
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Catálogos e aprofundamentos pedidos: Guilty Gear: linha do tempo dos jogos (Cruzada, Gears, Magia) e o elenco jogável de cada jogo. Aceite mínimo: cada jogo principal com enredo e elenco, com fonte.
+- **Dependências:** `CB-D04` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-F`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] cada jogo principal com enredo e elenco, com fonte
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/catalogos.test.js › CB-F09 cada jogo principal com enredo e elenco, com fonte`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** F09
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-F10 · Matrix: regras da simulação, versões da Matrix e ciclos do Escolhido, e as obras derivadas na ordem
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-F10`
+- **Tipo:** macrotarefa
+- **Fase:** CB-F
+- **Tarefa-mãe:** —
+- **Categoria:** Catálogos e aprofundamentos pedidos
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Catálogos e aprofundamentos pedidos: Matrix: regras da simulação, versões da Matrix e ciclos do Escolhido, e as obras derivadas na ordem. Aceite mínimo: regras e ciclos com fonte; Animatrix e jogos na linha do tempo.
+- **Dependências:** `CB-D06` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-F`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] regras e ciclos com fonte; Animatrix e jogos na linha do tempo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/catalogos.test.js › CB-F10 regras e ciclos com fonte; Animatrix e jogos na linha do tempo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** F10
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [ ] CB-F11 · Blade & Soul (escolas marciais, classes e raças) e Cowboy Bebop (sistema solar colonizado, Gates, sindicatos)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-F11`
+- **Tipo:** macrotarefa
+- **Fase:** CB-F
+- **Tarefa-mãe:** —
+- **Categoria:** Catálogos e aprofundamentos pedidos
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Catálogos e aprofundamentos pedidos: Blade & Soul (escolas marciais, classes e raças) e Cowboy Bebop (sistema solar colonizado, Gates, sindicatos). Aceite mínimo: catálogos com fonte, ligados às regras do mundo.
+- **Dependências:** `CB-D02` (pendente), `CB-D01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-F`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] catálogos com fonte, ligados às regras do mundo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/catalogos.test.js › CB-F11 catálogos com fonte, ligados às regras do mundo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** F11
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+
+## Fase CB-G
+
+**CB-G** — 0 de 3 tarefas concluídas.
+
+### [ ] CB-G01 · Matriz de compatibilidade ampliada às franquias novas, a partir das regras do mundo (magia, tecnologia, tokusatsu, quadrinhos)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-G01`
+- **Tipo:** macrotarefa
+- **Fase:** CB-G
+- **Tarefa-mãe:** —
+- **Categoria:** Crossover e geração com as franquias novas
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Crossover e geração com as franquias novas: Matriz de compatibilidade ampliada às franquias novas, a partir das regras do mundo (magia, tecnologia, tokusatsu, quadrinhos). Aceite mínimo: todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo.
+- **Dependências:** `CB-D01` (concluída), `CB-D02` (pendente), `CB-D03` (pendente), `CB-D04` (pendente), `CB-D05` (pendente), `CB-D06` (concluída), `CB-D07` (pendente), `CB-D08` (pendente), `CB-D09` (pendente), `CB-D10` (pendente), `CB-D11` (pendente), `CB-D12` (pendente), `CB-D13` (pendente), `CB-D14` (pendente), `CB-D15` (pendente), `CB-D16` (pendente), `CB-D17` (pendente), `CB-D18` (pendente), `CB-D19` (pendente), `CB-D20` (pendente), `CB-D21` (pendente), `CB-D22` (pendente), `CB-D23` (pendente), `CB-D24` (pendente), `CB-D25` (pendente), `CB-D26` (pendente), `CB-D27` (pendente), `CB-D28` (pendente), `CB-D29` (pendente), `CB-D30` (pendente), `CB-D31` (pendente), `CB-D32` (pendente), `CB-D33` (pendente), `CB-D34` (pendente), `CB-D35` (pendente), `CB-D36` (pendente), `CB-D37` (pendente), `CB-D38` (pendente), `CB-D39` (pendente), `CB-D40` (pendente), `CB-D41` (pendente), `CB-D42` (pendente), `CB-D43` (pendente), `CB-D44` (pendente), `CB-D45` (pendente), `CB-D46` (pendente), `CB-D47` (pendente), `CB-D48` (pendente), `CB-D49` (pendente), `CB-D50` (pendente), `CB-D51` (pendente), `CB-D52` (pendente), `CB-R01` (concluída), `CB-R02` (concluída), `CB-R03` (concluída), `CB-R04` (concluída), `CB-R05` (concluída), `CB-R06` (concluída), `CB-R07` (concluída), `CB-R08` (concluída), `CB-R09` (concluída), `CB-R10` (concluída), `CB-R11` (concluída), `CB-R12` (concluída), `CB-R13` (concluída), `CB-R14` (concluída), `CB-R15` (concluída), `CB-R16` (concluída), `CB-R17` (concluída), `CB-R18` (concluída), `CB-R19` (concluída), `CB-R20` (concluída), `CB-R21` (concluída), `CB-R22` (concluída), `CB-R23` (concluída), `CB-R24` (concluída), `CB-R25` (concluída), `CB-R26` (concluída), `CB-R27` (concluída), `CB-R28` (concluída), `CB-R29` (concluída), `CB-R30` (concluída), `CB-R31` (concluída), `CB-R32` (concluída), `CB-R33` (concluída), `CB-R34` (concluída), `CB-R35` (concluída), `CB-R36` (concluída), `CB-R37` (concluída), `CB-R38` (concluída), `CB-R39` (concluída), `CB-R40` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-G`
+- **Arquivos afetados:** `engine/src/canone-compilar.js`, `engine/src/canone-crossover.js`, `canone/crossover`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/crossover.test.js › CB-G01 todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo`
+- **Riscos:**
+  - pode mudar o texto gerado: atrás de opção até o A/B aprovar; textos de controle conferidos
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** G01
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-G02 · Gerar um capítulo de transmigração ou reencarnação em cada franquia nova
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-G02`
+- **Tipo:** macrotarefa
+- **Fase:** CB-G
+- **Tarefa-mãe:** —
+- **Categoria:** Crossover e geração com as franquias novas
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Crossover e geração com as franquias novas: Gerar um capítulo de transmigração ou reencarnação em cada franquia nova. Aceite mínimo: todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte.
+- **Dependências:** `CB-D01` (concluída), `CB-D02` (pendente), `CB-D03` (pendente), `CB-D04` (pendente), `CB-D05` (pendente), `CB-D06` (concluída), `CB-D07` (pendente), `CB-D08` (pendente), `CB-D09` (pendente), `CB-D10` (pendente), `CB-D11` (pendente), `CB-D12` (pendente), `CB-D13` (pendente), `CB-D14` (pendente), `CB-D15` (pendente), `CB-D16` (pendente), `CB-D17` (pendente), `CB-D18` (pendente), `CB-D19` (pendente), `CB-D20` (pendente), `CB-D21` (pendente), `CB-D22` (pendente), `CB-D23` (pendente), `CB-D24` (pendente), `CB-D25` (pendente), `CB-D26` (pendente), `CB-D27` (pendente), `CB-D28` (pendente), `CB-D29` (pendente), `CB-D30` (pendente), `CB-D31` (pendente), `CB-D32` (pendente), `CB-D33` (pendente), `CB-D34` (pendente), `CB-D35` (pendente), `CB-D36` (pendente), `CB-D37` (pendente), `CB-D38` (pendente), `CB-D39` (pendente), `CB-D40` (pendente), `CB-D41` (pendente), `CB-D42` (pendente), `CB-D43` (pendente), `CB-D44` (pendente), `CB-D45` (pendente), `CB-D46` (pendente), `CB-D47` (pendente), `CB-D48` (pendente), `CB-D49` (pendente), `CB-D50` (pendente), `CB-D51` (pendente), `CB-D52` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-G`
+- **Arquivos afetados:** `engine/src/canone-compilar.js`, `engine/src/canone-crossover.js`, `canone/crossover`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/crossover.test.js › CB-G02 todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte`
+- **Riscos:**
+  - pode mudar o texto gerado: atrás de opção até o A/B aprovar; textos de controle conferidos
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** G02
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [ ] CB-G03 · Demonstração: um viajante atravessa Harry Potter, Matrix e Kamen Rider, com memória, inventário e poderes convertidos pelas regras do mundo
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-G03`
+- **Tipo:** macrotarefa
+- **Fase:** CB-G
+- **Tarefa-mãe:** —
+- **Categoria:** Crossover e geração com as franquias novas
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Crossover e geração com as franquias novas: Demonstração: um viajante atravessa Harry Potter, Matrix e Kamen Rider, com memória, inventário e poderes convertidos pelas regras do mundo. Aceite mínimo: obra de demonstração gerada com as conversões explicadas.
+- **Dependências:** `CB-G01` (pendente), `CB-G02` (pendente), `CB-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-G`
+- **Arquivos afetados:** `engine/src/canone-compilar.js`, `engine/src/canone-crossover.js`, `canone/crossover`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] obra de demonstração gerada com as conversões explicadas
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/crossover.test.js › CB-G03 obra de demonstração gerada com as conversões explicadas`
+- **Riscos:**
+  - pode mudar o texto gerado: atrás de opção até o A/B aprovar; textos de controle conferidos
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** G03
+- **origem:** pedido
+- **onda:** 6
+- **legado:** []
+
+
+## Fase CB-H
+
+**CB-H** — 0 de 5 tarefas concluídas.
+
+### [ ] CB-H01 · Auditoria de amostra (franquias novas e regras do mundo) contra as fontes citadas, por revisores separados
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-H01`
+- **Tipo:** macrotarefa
+- **Fase:** CB-H
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Auditoria de amostra (franquias novas e regras do mundo) contra as fontes citadas, por revisores separados. Aceite mínimo: amostra de cada franquia nova e das regras do mundo conferida; erros corrigidos e taxa registrada.
+- **Dependências:** `CB-E01` (concluída), `CB-E02` (pendente), `CB-E03` (pendente), `CB-E04` (pendente), `CB-E05` (pendente), `CB-E06` (concluída), `CB-E07` (pendente), `CB-E08` (pendente), `CB-E09` (pendente), `CB-E10` (pendente), `CB-E11` (pendente), `CB-E12` (pendente), `CB-E13` (pendente), `CB-E14` (pendente), `CB-E15` (pendente), `CB-E16` (pendente), `CB-E17` (pendente), `CB-E18` (pendente), `CB-E19` (pendente), `CB-E20` (pendente), `CB-E21` (pendente), `CB-E22` (pendente), `CB-E23` (pendente), `CB-E24` (pendente), `CB-E25` (pendente), `CB-E26` (pendente), `CB-E27` (pendente), `CB-E28` (pendente), `CB-E29` (pendente), `CB-E30` (pendente), `CB-E31` (pendente), `CB-E32` (pendente), `CB-E33` (pendente), `CB-E34` (pendente), `CB-E35` (pendente), `CB-E36` (pendente), `CB-E37` (pendente), `CB-E38` (pendente), `CB-E39` (pendente), `CB-E40` (pendente), `CB-E41` (pendente), `CB-E42` (pendente), `CB-E43` (pendente), `CB-E44` (pendente), `CB-E45` (pendente), `CB-E46` (pendente), `CB-E47` (pendente), `CB-E48` (pendente), `CB-E49` (pendente), `CB-E50` (pendente), `CB-E51` (pendente), `CB-E52` (pendente), `CB-R01` (concluída), `CB-R02` (concluída), `CB-R03` (concluída), `CB-R04` (concluída), `CB-R05` (concluída), `CB-R06` (concluída), `CB-R07` (concluída), `CB-R08` (concluída), `CB-R09` (concluída), `CB-R10` (concluída), `CB-R11` (concluída), `CB-R12` (concluída), `CB-R13` (concluída), `CB-R14` (concluída), `CB-R15` (concluída), `CB-R16` (concluída), `CB-R17` (concluída), `CB-R18` (concluída), `CB-R19` (concluída), `CB-R20` (concluída), `CB-R21` (concluída), `CB-R22` (concluída), `CB-R23` (concluída), `CB-R24` (concluída), `CB-R25` (concluída), `CB-R26` (concluída), `CB-R27` (concluída), `CB-R28` (concluída), `CB-R29` (concluída), `CB-R30` (concluída), `CB-R31` (concluída), `CB-R32` (concluída), `CB-R33` (concluída), `CB-R34` (concluída), `CB-R35` (concluída), `CB-R36` (concluída), `CB-R37` (concluída), `CB-R38` (concluída), `CB-R39` (concluída), `CB-R40` (concluída), `CB-F01` (pendente), `CB-F02` (pendente), `CB-F03` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-H`, `REQ-CB-CR-04`
+- **Arquivos afetados:** `tools/canone`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] amostra de cada franquia nova e das regras do mundo conferida; erros corrigidos e taxa registrada
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/encerramento.test.js › CB-H01 amostra de cada franquia nova e das regras do mundo conferida; erros corrigidos e taxa registrada`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** H01
+- **origem:** pedido
+- **onda:** 6
+- **legado:** []
+
+### [ ] CB-H02 · Consistência temporal e de estado em todas as franquias (novas e antigas)
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-H02`
+- **Tipo:** macrotarefa
+- **Fase:** CB-H
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Consistência temporal e de estado em todas as franquias (novas e antigas). Aceite mínimo: verificador sem contradição em todas as franquias.
+- **Dependências:** `CB-E01` (concluída), `CB-E02` (pendente), `CB-E03` (pendente), `CB-E04` (pendente), `CB-E05` (pendente), `CB-E06` (concluída), `CB-E07` (pendente), `CB-E08` (pendente), `CB-E09` (pendente), `CB-E10` (pendente), `CB-E11` (pendente), `CB-E12` (pendente), `CB-E13` (pendente), `CB-E14` (pendente), `CB-E15` (pendente), `CB-E16` (pendente), `CB-E17` (pendente), `CB-E18` (pendente), `CB-E19` (pendente), `CB-E20` (pendente), `CB-E21` (pendente), `CB-E22` (pendente), `CB-E23` (pendente), `CB-E24` (pendente), `CB-E25` (pendente), `CB-E26` (pendente), `CB-E27` (pendente), `CB-E28` (pendente), `CB-E29` (pendente), `CB-E30` (pendente), `CB-E31` (pendente), `CB-E32` (pendente), `CB-E33` (pendente), `CB-E34` (pendente), `CB-E35` (pendente), `CB-E36` (pendente), `CB-E37` (pendente), `CB-E38` (pendente), `CB-E39` (pendente), `CB-E40` (pendente), `CB-E41` (pendente), `CB-E42` (pendente), `CB-E43` (pendente), `CB-E44` (pendente), `CB-E45` (pendente), `CB-E46` (pendente), `CB-E47` (pendente), `CB-E48` (pendente), `CB-E49` (pendente), `CB-E50` (pendente), `CB-E51` (pendente), `CB-E52` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-H`
+- **Arquivos afetados:** `tools/canone`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] verificador sem contradição em todas as franquias
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/encerramento.test.js › CB-H02 verificador sem contradição em todas as franquias`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** H02
+- **origem:** pedido
+- **onda:** 6
+- **legado:** []
+
+### [ ] CB-H03 · Relatório final de cobertura (níveis A, B, C e R) de todas as franquias, com as lacunas
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-H03`
+- **Tipo:** macrotarefa
+- **Fase:** CB-H
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Relatório final de cobertura (níveis A, B, C e R) de todas as franquias, com as lacunas. Aceite mínimo: relatório gerado pelos dados, sem número escrito à mão.
+- **Dependências:** `CB-E01` (concluída), `CB-E02` (pendente), `CB-E03` (pendente), `CB-E04` (pendente), `CB-E05` (pendente), `CB-E06` (concluída), `CB-E07` (pendente), `CB-E08` (pendente), `CB-E09` (pendente), `CB-E10` (pendente), `CB-E11` (pendente), `CB-E12` (pendente), `CB-E13` (pendente), `CB-E14` (pendente), `CB-E15` (pendente), `CB-E16` (pendente), `CB-E17` (pendente), `CB-E18` (pendente), `CB-E19` (pendente), `CB-E20` (pendente), `CB-E21` (pendente), `CB-E22` (pendente), `CB-E23` (pendente), `CB-E24` (pendente), `CB-E25` (pendente), `CB-E26` (pendente), `CB-E27` (pendente), `CB-E28` (pendente), `CB-E29` (pendente), `CB-E30` (pendente), `CB-E31` (pendente), `CB-E32` (pendente), `CB-E33` (pendente), `CB-E34` (pendente), `CB-E35` (pendente), `CB-E36` (pendente), `CB-E37` (pendente), `CB-E38` (pendente), `CB-E39` (pendente), `CB-E40` (pendente), `CB-E41` (pendente), `CB-E42` (pendente), `CB-E43` (pendente), `CB-E44` (pendente), `CB-E45` (pendente), `CB-E46` (pendente), `CB-E47` (pendente), `CB-E48` (pendente), `CB-E49` (pendente), `CB-E50` (pendente), `CB-E51` (pendente), `CB-E52` (pendente), `CB-R01` (concluída), `CB-R02` (concluída), `CB-R03` (concluída), `CB-R04` (concluída), `CB-R05` (concluída), `CB-R06` (concluída), `CB-R07` (concluída), `CB-R08` (concluída), `CB-R09` (concluída), `CB-R10` (concluída), `CB-R11` (concluída), `CB-R12` (concluída), `CB-R13` (concluída), `CB-R14` (concluída), `CB-R15` (concluída), `CB-R16` (concluída), `CB-R17` (concluída), `CB-R18` (concluída), `CB-R19` (concluída), `CB-R20` (concluída), `CB-R21` (concluída), `CB-R22` (concluída), `CB-R23` (concluída), `CB-R24` (concluída), `CB-R25` (concluída), `CB-R26` (concluída), `CB-R27` (concluída), `CB-R28` (concluída), `CB-R29` (concluída), `CB-R30` (concluída), `CB-R31` (concluída), `CB-R32` (concluída), `CB-R33` (concluída), `CB-R34` (concluída), `CB-R35` (concluída), `CB-R36` (concluída), `CB-R37` (concluída), `CB-R38` (concluída), `CB-R39` (concluída), `CB-R40` (concluída), `CB-F01` (pendente), `CB-F02` (pendente), `CB-F03` (pendente), `CB-F04` (pendente), `CB-F05` (pendente), `CB-F06` (pendente), `CB-F07` (pendente), `CB-F08` (pendente), `CB-F09` (pendente), `CB-F10` (pendente), `CB-F11` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-H`
+- **Arquivos afetados:** `tools/canone`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] relatório gerado pelos dados, sem número escrito à mão
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/encerramento.test.js › CB-H03 relatório gerado pelos dados, sem número escrito à mão`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** H03
+- **origem:** pedido
+- **onda:** 6
+- **legado:** []
+
+### [ ] CB-H04 · Manual do autor atualizado: regras do mundo, grupos de franquias, quadrinhos, tokusatsu e livros
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-H04`
+- **Tipo:** macrotarefa
+- **Fase:** CB-H
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Manual do autor atualizado: regras do mundo, grupos de franquias, quadrinhos, tokusatsu e livros. Aceite mínimo: manual com exemplo que roda em uma franquia nova.
+- **Dependências:** `CB-G03` (pendente), `CB-H03` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-H`
+- **Arquivos afetados:** `tools/canone`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] manual com exemplo que roda em uma franquia nova
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/encerramento.test.js › CB-H04 manual com exemplo que roda em uma franquia nova`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** H04
+- **origem:** pedido
+- **onda:** 7
+- **legado:** []
+
+### [ ] CB-H05 · Encerrar o programa CB: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte
+
+- [ ] **Concluída** — estado: `pendente`
+- **ID:** `CB-H05`
+- **Tipo:** macrotarefa
+- **Fase:** CB-H
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Encerrar o programa CB: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte. Aceite mínimo: teste de encerramento passa.
+- **Dependências:** `CB-H01` (pendente), `CB-H02` (pendente), `CB-H03` (pendente), `CB-H04` (pendente)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-H`, `REQ-CB-CR-04`
+- **Arquivos afetados:** `tools/canone`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [ ] teste de encerramento passa
+  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [ ] `tests/cb/encerramento.test.js › CB-H05 teste de encerramento passa`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:** —
+- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **programa:** CB
+- **refPrompt:** H05
+- **origem:** pedido
+- **onda:** 8
+- **legado:** []
+
+
+## Fase CB-R
+
+**CB-R** — 40 de 40 tarefas concluídas.
+
+### [x] CB-R01 · Regras do mundo de jujutsu-kaisen
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R01`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de jujutsu-kaisen. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R01 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R01 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de jujutsu-kaisen em canone/regras/jujutsu-kaisen.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R01
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R02 · Regras do mundo de dragon-ball
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R02`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de dragon-ball. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R02 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R02 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de dragon-ball em canone/regras/dragon-ball.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R02
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R03 · Regras do mundo de naruto
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R03`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de naruto. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R03 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R03 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de naruto em canone/regras/naruto.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R03
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R04 · Regras do mundo de bleach
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R04`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de bleach. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R04 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R04 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de bleach em canone/regras/bleach.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R04
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R05 · Regras do mundo de demon-slayer
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R05`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de demon-slayer. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R05 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R05 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de demon-slayer em canone/regras/demon-slayer.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R05
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R06 · Regras do mundo de my-hero-academia
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R06`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de my-hero-academia. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R06 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R06 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de my-hero-academia em canone/regras/my-hero-academia.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R06
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R07 · Regras do mundo de nanatsu-no-taizai
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R07`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de nanatsu-no-taizai. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R07 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R07 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de nanatsu-no-taizai em canone/regras/nanatsu-no-taizai.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R07
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R08 · Regras do mundo de one-piece
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R08`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de one-piece. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R08 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R08 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de one-piece em canone/regras/one-piece.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R08
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R09 · Regras do mundo de sekirei
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R09`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de sekirei. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R09 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R09 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de sekirei em canone/regras/sekirei.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R09
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R10 · Regras do mundo de evangelion
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R10`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de evangelion. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R10 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R10 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de evangelion em canone/regras/evangelion.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R10
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R11 · Regras do mundo de pokemon
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R11`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de pokemon. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R11 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R11 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de pokemon em canone/regras/pokemon.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R11
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R12 · Regras do mundo de digimon
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R12`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de digimon. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R12 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R12 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de digimon em canone/regras/digimon.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R12
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R13 · Regras do mundo de yu-gi-oh
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R13`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de yu-gi-oh. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R13 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R13 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de yu-gi-oh em canone/regras/yu-gi-oh.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R13
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R14 · Regras do mundo de zatch-bell
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R14`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de zatch-bell. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R14 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R14 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de zatch-bell em canone/regras/zatch-bell.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R14
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R15 · Regras do mundo de code-geass
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R15`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de code-geass. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R15 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R15 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de code-geass em canone/regras/code-geass.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R15
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R16 · Regras do mundo de berserk
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R16`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de berserk. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R16 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R16 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de berserk em canone/regras/berserk.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R16
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R17 · Regras do mundo de basilisk
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R17`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de basilisk. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R17 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R17 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de basilisk em canone/regras/basilisk.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R17
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R18 · Regras do mundo de hells-paradise
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R18`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de hells-paradise. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R18 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R18 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de hells-paradise em canone/regras/hells-paradise.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R18
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R19 · Regras do mundo de hunter-x-hunter
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R19`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de hunter-x-hunter. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R19 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R19 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de hunter-x-hunter em canone/regras/hunter-x-hunter.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R19
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R20 · Regras do mundo de toriko
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R20`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de toriko. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R20 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R20 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de toriko em canone/regras/toriko.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R20
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R21 · Regras do mundo de prison-school
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R21`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de prison-school. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R21 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R21 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de prison-school em canone/regras/prison-school.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R21
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R22 · Regras do mundo de rosario-vampire
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R22`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de rosario-vampire. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R22 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R22 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de rosario-vampire em canone/regras/rosario-vampire.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R22
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R23 · Regras do mundo de negima
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R23`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de negima. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R23 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R23 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de negima em canone/regras/negima.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R23
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R24 · Regras do mundo de lord-of-mysteries
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R24`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de lord-of-mysteries. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R24 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R24 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de lord-of-mysteries em canone/regras/lord-of-mysteries.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R24
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R25 · Regras do mundo de sakamoto-days
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R25`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de sakamoto-days. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R25 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R25 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de sakamoto-days em canone/regras/sakamoto-days.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R25
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R26 · Regras do mundo de mirai-nikki
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R26`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de mirai-nikki. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R26 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R26 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de mirai-nikki em canone/regras/mirai-nikki.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R26
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R27 · Regras do mundo de spy-x-family
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R27`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de spy-x-family. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R27 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R27 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de spy-x-family em canone/regras/spy-x-family.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R27
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R28 · Regras do mundo de black-clover
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R28`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de black-clover. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R28 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R28 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de black-clover em canone/regras/black-clover.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R28
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R29 · Regras do mundo de yu-yu-hakusho
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R29`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de yu-yu-hakusho. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R29 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R29 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de yu-yu-hakusho em canone/regras/yu-yu-hakusho.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R29
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R30 · Regras do mundo de jojo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R30`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de jojo. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R30 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R30 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de jojo em canone/regras/jojo.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R30
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R31 · Regras do mundo de highschool-of-the-dead
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R31`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de highschool-of-the-dead. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R31 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R31 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de highschool-of-the-dead em canone/regras/highschool-of-the-dead.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R31
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R32 · Regras do mundo de cardcaptor-sakura
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R32`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de cardcaptor-sakura. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R32 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R32 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de cardcaptor-sakura em canone/regras/cardcaptor-sakura.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R32
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R33 · Regras do mundo de inuyasha
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R33`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de inuyasha. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R33 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R33 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de inuyasha em canone/regras/inuyasha.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R33
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R34 · Regras do mundo de rurouni-kenshin
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R34`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de rurouni-kenshin. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R34 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R34 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de rurouni-kenshin em canone/regras/rurouni-kenshin.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R34
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R35 · Regras do mundo de akame-ga-kill
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R35`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de akame-ga-kill. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R35 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R35 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de akame-ga-kill em canone/regras/akame-ga-kill.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R35
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R36 · Regras do mundo de overlord
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R36`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de overlord. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R36 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R36 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de overlord em canone/regras/overlord.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R36
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R37 · Regras do mundo de magi
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R37`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de magi. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R37 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R37 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de magi em canone/regras/magi.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R37
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R38 · Regras do mundo de astra-lost-in-space
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R38`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de astra-lost-in-space. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R38 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R38 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de astra-lost-in-space em canone/regras/astra-lost-in-space.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R38
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R39 · Regras do mundo de chobits
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R39`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de chobits. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R39 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R39 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de chobits em canone/regras/chobits.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R39
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CB-R40 · Regras do mundo de fullmetal-alchemist
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CB-R40`
+- **Tipo:** macrotarefa
+- **Fase:** CB-R
+- **Tarefa-mãe:** —
+- **Categoria:** Regras do mundo nas franquias existentes
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Regras do mundo nas franquias existentes: Regras do mundo de fullmetal-alchemist. Aceite mínimo: questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura.
+- **Dependências:** `CB-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CB-R`, `REQ-CB-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cb/regras-do-mundo.test.js › CB-R40 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cb/regras-do-mundo.test.js › CB-R40 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.90: as 12 regras do mundo de fullmetal-alchemist em canone/regras/fullmetal-alchemist.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- **programa:** CB
+- **refPrompt:** R40
+- **origem:** pedido
+- **onda:** 2
 - **legado:** []
 
 
@@ -24550,7 +30367,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **programa:** V6
 
 
-# Requisitos (247)
+# Requisitos (258)
 
 Um requisito está satisfeito quando todas as tarefas que o cobrem estão concluídas.
 
@@ -25048,6 +30865,28 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `CA-G01` ✓, `CA-G02` ✓, `CA-G04` ✓
 - [x] **REQ-CA-CR-05** (pedido do dono 2026-12-26 · critérios) Linha do tempo de cada franquia do início dos tempos ao ponto mais recente — obrigatório
   - tarefas: `CA-C07` ✓, `CA-F08` ✓, `CA-H02` ✓
+- [x] **REQ-CB-A** (pedido do dono 2026-12-27 · A) Regras do mundo e formato para outras mídias (P0) — obrigatório
+  - tarefas: `CB-A01` ✓, `CB-A02` ✓, `CB-A03` ✓
+- [x] **REQ-CB-R** (pedido do dono 2026-12-27 · R) Regras do mundo nas franquias existentes (P1) — obrigatório
+  - tarefas: `CB-R01` ✓, `CB-R02` ✓, `CB-R03` ✓, `CB-R04` ✓, `CB-R05` ✓, `CB-R06` ✓, `CB-R07` ✓, `CB-R08` ✓, `CB-R09` ✓, `CB-R10` ✓, `CB-R11` ✓, `CB-R12` ✓, `CB-R13` ✓, `CB-R14` ✓, `CB-R15` ✓, `CB-R16` ✓, `CB-R17` ✓, `CB-R18` ✓, `CB-R19` ✓, `CB-R20` ✓, `CB-R21` ✓, `CB-R22` ✓, `CB-R23` ✓, `CB-R24` ✓, `CB-R25` ✓, `CB-R26` ✓, `CB-R27` ✓, `CB-R28` ✓, `CB-R29` ✓, `CB-R30` ✓, `CB-R31` ✓, `CB-R32` ✓, `CB-R33` ✓, `CB-R34` ✓, `CB-R35` ✓, `CB-R36` ✓, `CB-R37` ✓, `CB-R38` ✓, `CB-R39` ✓, `CB-R40` ✓
+- [ ] **REQ-CB-D** (pedido do dono 2026-12-27 · D) Franquias novas: núcleo canônico (P1) — obrigatório
+  - tarefas: `CB-D01` ✓, `CB-D02` (pendente), `CB-D03` (pendente), `CB-D04` (pendente), `CB-D05` (pendente), `CB-D06` ✓, `CB-D07` (pendente), `CB-D08` (pendente), `CB-D09` (pendente), `CB-D10` (pendente), `CB-D11` (pendente), `CB-D12` (pendente), `CB-D13` (pendente), `CB-D14` (pendente), `CB-D15` (pendente), `CB-D16` (pendente), `CB-D17` (pendente), `CB-D18` (pendente), `CB-D19` (pendente), `CB-D20` (pendente), `CB-D21` (pendente), `CB-D22` (pendente), `CB-D23` (pendente), `CB-D24` (pendente), `CB-D25` (pendente), `CB-D26` (pendente), `CB-D27` (pendente), `CB-D28` (pendente), `CB-D29` (pendente), `CB-D30` (pendente), `CB-D31` (pendente), `CB-D32` (pendente), `CB-D33` (pendente), `CB-D34` (pendente), `CB-D35` (pendente), `CB-D36` (pendente), `CB-D37` (pendente), `CB-D38` (pendente), `CB-D39` (pendente), `CB-D40` (pendente), `CB-D41` (pendente), `CB-D42` (pendente), `CB-D43` (pendente), `CB-D44` (pendente), `CB-D45` (pendente), `CB-D46` (pendente), `CB-D47` (pendente), `CB-D48` (pendente), `CB-D49` (pendente), `CB-D50` (pendente), `CB-D51` (pendente), `CB-D52` (pendente)
+- [ ] **REQ-CB-E** (pedido do dono 2026-12-27 · E) Franquias novas: aprofundamento (P2)
+  - tarefas: `CB-E01` ✓, `CB-E02` (pendente), `CB-E03` (pendente), `CB-E04` (pendente), `CB-E05` (pendente), `CB-E06` ✓, `CB-E07` (pendente), `CB-E08` (pendente), `CB-E09` (pendente), `CB-E10` (pendente), `CB-E11` (pendente), `CB-E12` (pendente), `CB-E13` (pendente), `CB-E14` (pendente), `CB-E15` (pendente), `CB-E16` (pendente), `CB-E17` (pendente), `CB-E18` (pendente), `CB-E19` (pendente), `CB-E20` (pendente), `CB-E21` (pendente), `CB-E22` (pendente), `CB-E23` (pendente), `CB-E24` (pendente), `CB-E25` (pendente), `CB-E26` (pendente), `CB-E27` (pendente), `CB-E28` (pendente), `CB-E29` (pendente), `CB-E30` (pendente), `CB-E31` (pendente), `CB-E32` (pendente), `CB-E33` (pendente), `CB-E34` (pendente), `CB-E35` (pendente), `CB-E36` (pendente), `CB-E37` (pendente), `CB-E38` (pendente), `CB-E39` (pendente), `CB-E40` (pendente), `CB-E41` (pendente), `CB-E42` (pendente), `CB-E43` (pendente), `CB-E44` (pendente), `CB-E45` (pendente), `CB-E46` (pendente), `CB-E47` (pendente), `CB-E48` (pendente), `CB-E49` (pendente), `CB-E50` (pendente), `CB-E51` (pendente), `CB-E52` (pendente)
+- [ ] **REQ-CB-F** (pedido do dono 2026-12-27 · F) Catálogos e aprofundamentos pedidos (P1) — obrigatório
+  - tarefas: `CB-F01` (pendente), `CB-F02` (pendente), `CB-F03` (pendente), `CB-F04` (pendente), `CB-F05` (pendente), `CB-F06` (pendente), `CB-F07` (pendente), `CB-F08` (pendente), `CB-F09` (pendente), `CB-F10` (pendente), `CB-F11` (pendente)
+- [ ] **REQ-CB-G** (pedido do dono 2026-12-27 · G) Crossover e geração com as franquias novas (P1) — obrigatório
+  - tarefas: `CB-G01` (pendente), `CB-G02` (pendente), `CB-G03` (pendente)
+- [ ] **REQ-CB-H** (pedido do dono 2026-12-27 · H) Verificação e entrega (P0) — obrigatório
+  - tarefas: `CB-H01` (pendente), `CB-H02` (pendente), `CB-H03` (pendente), `CB-H04` (pendente), `CB-H05` (pendente)
+- [x] **REQ-CB-CR-01** (pedido do dono 2026-12-27 · critérios) Regras do mundo (poderes, magia, como funcionam) registradas em todo universo, de qualquer mídia — obrigatório
+  - tarefas: `CB-A01` ✓, `CB-R01` ✓, `CB-R02` ✓, `CB-R03` ✓, `CB-R04` ✓, `CB-R05` ✓, `CB-R06` ✓, `CB-R07` ✓, `CB-R08` ✓, `CB-R09` ✓, `CB-R10` ✓, `CB-R11` ✓, `CB-R12` ✓, `CB-R13` ✓, `CB-R14` ✓, `CB-R15` ✓, `CB-R16` ✓, `CB-R17` ✓, `CB-R18` ✓, `CB-R19` ✓, `CB-R20` ✓, `CB-R21` ✓, `CB-R22` ✓, `CB-R23` ✓, `CB-R24` ✓, `CB-R25` ✓, `CB-R26` ✓, `CB-R27` ✓, `CB-R28` ✓, `CB-R29` ✓, `CB-R30` ✓, `CB-R31` ✓, `CB-R32` ✓, `CB-R33` ✓, `CB-R34` ✓, `CB-R35` ✓, `CB-R36` ✓, `CB-R37` ✓, `CB-R38` ✓, `CB-R39` ✓, `CB-R40` ✓
+- [ ] **REQ-CB-CR-02** (pedido do dono 2026-12-27 · critérios) Quadrinhos, livros, filmes, tokusatsu e jogos com continuidades próprias — obrigatório
+  - tarefas: `CB-A02` ✓, `CB-A03` ✓, `CB-F04` (pendente), `CB-F05` (pendente)
+- [ ] **REQ-CB-CR-03** (pedido do dono 2026-12-27 · critérios) Informações do mangá em toda franquia que tem mangá — obrigatório
+  - tarefas: `CB-F02` (pendente), `CB-F03` (pendente)
+- [ ] **REQ-CB-CR-04** (pedido do dono 2026-12-27 · critérios) Toda afirmação com fonte, auditada por revisores separados — obrigatório
+  - tarefas: `CB-H01` (pendente), `CB-H05` (pendente)
 
 # Invariantes do sistema
 
@@ -27125,24 +32964,86 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Feito na v5.79: núcleo de Chobits (17 personagens, Freya e Elda, o programa final, o final); só fatos de enredo.
 - [x] `CA-D40` Núcleo canônico de Fullmetal Alchemist (mangá e Brotherhood (principal), anime 2003 (continuidade divergente))
   - Feito na v5.79: núcleo de Fullmetal Alchemist (39 personagens, de Xerxes ao epílogo); Brotherhood e o anime de 2003 ficam como continuidades secundárias.
+- [x] `CA-E01` Aprofundar Jujutsu Kaisen: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.84: Jujutsu Kaisen no nível B (118 personagens, 81 eventos nos 12 arcos, 30 termos), pelas temporadas 1 e 3, pelo filme Jujutsu Kaisen 0 e pela lista de personagens; o anime conta como continuidade sem divergência registrada; os romances têm dois contos registrados pelas sinopses da editora. Referência de elenco: 116, o que a lista da fonte nomeia (decisão 317).
+- [x] `CA-E02` Aprofundar Dragon Ball: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.86: Dragon Ball no nível B (97 personagens, 81 eventos nos 15 arcos, 31 termos), pelas listas de episódios de Dragon Ball e Dragon Ball Z, pela lista de capítulos de Dragon Ball Super e pelo filme O Renascimento de F, que entra como evento do anime. A Força Ginyu foi corrigida: o capitão não morre na luta com Vegeta.
+- [x] `CA-E03` Aprofundar Naruto e Boruto: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.86: Naruto no nível B (92 personagens, 74 eventos nos 11 arcos, 31 termos), pelas temporadas de Naruto e Shippuden, por The Last como evento do anime e pelos capítulos de Boruto. O gatilho do marco da ponte passou de G0 a G1 (morte-de-amigo).
+- [x] `CA-E04` Aprofundar Bleach: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.86: Bleach no nível B (143 personagens, 46 eventos nos 7 arcos, 30 termos), pelas temporadas 1, 3, 4 (Bount, só do anime) e 16; a morte de Tsukishima passou para o evento próprio.
+- [x] `CA-E05` Aprofundar Demon Slayer (Kimetsu no Yaiba): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.83: Demon Slayer no nível B (93 personagens, 48 eventos nos 8 arcos, 30 termos), pelas páginas das temporadas 1 e 2 e pela lista de personagens; o anime conta como continuidade sem divergência registrada. As mortes de Gyomei, Obanai e Mitsuri viraram eventos próprios, depois da queda de Muzan.
+- [x] `CA-E06` Aprofundar My Hero Academia (Boku no Hero Academia): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.86: My Hero Academia no nível B (112 personagens, 59 eventos nos 9 arcos, 30 termos), pelas temporadas 1 a 6, com eventos só do anime e o epílogo.
+- [x] `CA-E07` Aprofundar The Seven Deadly Sins (Nanatsu no Taizai): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.87: The Seven Deadly Sins no nível B (112 personagens, 38 eventos nos 5 arcos, 30 termos), pela lista de personagens (incluindo a sequência Four Knights) e pelo filme Prisioneiros do Céu, que entra como evento do anime.
+- [x] `CA-E08` Aprofundar One Piece: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.86: One Piece no nível B (200 personagens, 76 eventos nos 11 arcos, 30 termos), pelos resumos das temporadas 1, 4, 6, 9, 10, 13, 14, 15, 17, 19, 20 e 21 do anime; o arco Ice Hunter entra como evento só do anime. Limite: Elbaph tem só um evento, porque a temporada que o cobre não tem resumos.
+- [x] `CA-E09` Aprofundar Sekirei: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.88: Sekirei no nível B (65 personagens, 31 eventos nas 5 fases, 30 termos), pela lista de personagens e pela Wikipedia em japonês; o anime tem eventos próprios. Só fatos de enredo.
 - [x] `CA-E10` Aprofundar Neon Genesis Evangelion: personagens nomeados, eventos por arco, continuidades secundárias e glossário
   - Feito na v5.81: Evangelion no nível B (37 personagens, 34 eventos em 4 arcos com os Anjos da série, 31 termos); o mangá de Sadamoto e Rebuild têm eventos próprios marcados (fontes: lista de episódios, The End of Evangelion, Rebuild e mangá).
+- [x] `CA-E11` Aprofundar Pokémon: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.88: Pokémon no nível B (117 personagens, 105 eventos nos 19 arcos, 31 termos), pelos artigos de cada jogo principal e dos dois Legends, pelas temporadas do anime e por Pokémon Adventures, que entra como continuidade própria.
+- [x] `CA-E12` Aprofundar Digimon: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.88: Digimon no nível B (110 personagens, 66 eventos nos 8 arcos, 31 termos), pelas listas de episódios de Adventure, 02 e Tamers, pelos filmes Kizuna e The Beginning e pelos artigos de Frontier, Data Squad, Fusion, App Monsters, Adventure 2020, Ghost Game e Beatbreak, cada uma com eventos próprios.
+- [x] `CA-E13` Aprofundar Yu-Gi-Oh!: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.88: Yu-Gi-Oh! no nível B (152 personagens, 63 eventos nos 8 arcos, 31 termos), pela lista de personagens, pela Wikipedia em japonês, por The Dark Side of Dimensions e pelos artigos das sete séries seguintes, cada uma com eventos próprios.
+- [x] `CA-E14` Aprofundar Zatch Bell! (Konjiki no Gash!!): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.86: Zatch Bell! no nível B (107 personagens, 35 eventos nos 5 arcos, 34 termos), pela lista de personagens e pelos termos da Wikipedia em japonês; o anime, divergente, tem eventos próprios (Zeno não se arrepende, final em aberto com Zatch e Brago).
+- [x] `CA-E15` Aprofundar Code Geass: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.87: Code Geass no nível B (75 personagens, 40 eventos nos 6 arcos, 31 termos), pela lista de personagens, por Akito the Exiled e por Re;surrection, que entra como evento da continuidade dos filmes.
+- [x] `CA-E16` Aprofundar Berserk: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.86: Berserk no nível B (79 personagens, 35 eventos nos 5 arcos, 31 termos), pela lista de episódios de 1997, pela série de 2016 e pelo artigo do mangá; o anime conta como continuidade sem divergência registrada. Conteúdo adulto: só fatos de enredo.
+- [x] `CA-E17` Aprofundar Basilisk: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.82: Basilisk no nível B (31 personagens, 28 eventos com todas as baixas da guerra dos dez pela lista de episódios, 30 termos); o anime conta como continuidade sem divergência registrada.
+- [x] `CA-E18` Aprofundar Hell's Paradise (Jigokuraku): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.88: Hell's Paradise no nível B (38 personagens, 21 eventos nos 3 arcos, 30 termos), pela Wikipedia em japonês; o anime conta como continuidade sem divergência registrada.
+- [x] `CA-E19` Aprofundar Hunter x Hunter: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.85: Hunter x Hunter no nível B (85 personagens, 48 eventos nos 8 arcos, 30 termos), pela lista de episódios de 2011 e pela lista de personagens; os animes de 1999 e de 2011 contam como continuidades sem divergência registrada.
 - [x] `CA-E20` Aprofundar Toriko: personagens nomeados, eventos por arco, continuidades secundárias e glossário
   - Feito na v5.81: Toriko no nível B (57 personagens, 20 eventos, 30 termos); o anime tem evento próprio (os especiais com One Piece e Dragon Ball Z).
+- [x] `CA-E21` Aprofundar Prison School: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.89: Prison School no nível B (16 personagens nomeados, 31 eventos nos 5 arcos, 30 termos), pela Wikipedia em japonês; o drama conta como continuidade sem divergência registrada e o anime tem evento próprio. Só fatos de enredo, sem nada sexualizado.
 - [x] `CA-E22` Aprofundar Rosario + Vampire: personagens nomeados, eventos por arco, continuidades secundárias e glossário
   - Feito na v5.81: Rosario + Vampire no nível B (56 personagens, 25 eventos, 30 termos); o anime, divergente, tem eventos próprios (Apsara, Kuyo, Issa como terceiro Senhor das Trevas). Removida a duplicata Aqua/Akua Shuzen.
+- [x] `CA-E23` Aprofundar Mahou Sensei Negima! e UQ Holder!: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.88: Negima no nível B (69 personagens, 48 eventos nos 7 arcos, 32 termos), pela Wikipedia em japonês e em inglês; os dois animes e o Anime Final têm eventos próprios. Nada romântico nem sexualizado.
+- [x] `CA-E24` Aprofundar Lord of Mysteries: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.89: Lord of the Mysteries no nível B (88 personagens, 19 eventos nos 3 arcos, 31 termos). O elenco junta as listas de Beyonders por caminho da Wiki, o guia lotm.carrd.co, o Qidian, a Bilibili e o TV Tropes, e personagensNomeados passou a ser o total dessa união (88), com nota no manifesto. O donghua tem evento próprio, pelas diferenças registradas pela FandomWire.
 - [x] `CA-E25` Aprofundar Sakamoto Days: personagens nomeados, eventos por arco, continuidades secundárias e glossário
   - Feito na v5.81: Sakamoto Days no nível B (64 personagens, 25 eventos, 30 termos); o anime conta como continuidade sem divergência registrada (decisão 321).
 - [x] `CA-E26` Aprofundar Mirai Nikki (Future Diary): personagens nomeados, eventos por arco, continuidades secundárias e glossário
   - Feito na v5.81: Mirai Nikki no nível B (28 personagens, 24 eventos, 30 termos, com os nomes dos diários); anime e Paradox com eventos próprios. Corrigida a morte de Reisuke (Yukiteru o detém; ele morre depois de dar o antídoto) e retirado quem mata Tsukishima, que as duas fontes contam diferente.
 - [x] `CA-E27` Aprofundar Spy x Family: personagens nomeados, eventos por arco, continuidades secundárias e glossário
   - Feito na v5.81: Spy x Family no nível B (51 personagens, 36 eventos das três temporadas, 30 termos); o filme Code: White tem eventos próprios e o anime conta como continuidade sem divergência registrada. Os arcos foram refeitos: o sequestro dos ônibus é do Red Circus e vem depois do cruzeiro.
+- [x] `CA-E28` Aprofundar Black Clover: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.86: Black Clover no nível B (143 personagens, 28 eventos nos 4 arcos, 30 termos), pela temporada 1 e pelo filme Code (Conrad); o anime conta como continuidade sem divergência registrada.
+- [x] `CA-E29` Aprofundar Yu Yu Hakusho: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.87: Yu Yu Hakusho no nível B (77 personagens, 51 eventos nos 7 arcos, 30 termos), pela lista de personagens, pelo filme Poltergeist Report e pela série da Netflix; o anime tem eventos próprios. Sensui morre da doença, não na luta.
+- [x] `CA-E30` Aprofundar JoJo's Bizarre Adventure: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.86: JoJo's Bizarre Adventure no nível B (127 personagens, 66 eventos nas 9 partes, 30 termos), pela lista de personagens e pelos artigos de Stone Ocean, Steel Ball Run, JoJolion e The JoJoLands; Esidisi e Wamuu morrem nos próprios eventos.
+- [x] `CA-E31` Aprofundar Highschool of the Dead: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.82: Highschool of the Dead no nível B (23 personagens, 22 eventos, 30 termos); os arcos do shopping e de Shintoko viraram um só (Depois do pulso), porque a fonte não os separa; o OVA da ilha é evento próprio do anime.
+- [x] `CA-E32` Aprofundar Cardcaptor Sakura: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.82: Cardcaptor Sakura no nível B (30 personagens, toda a lista da fonte; 28 eventos; 30 termos); o anime, divergente, tem eventos próprios (Meiling, Masaki, a carta Esperança); sem nada romântico. O arco Resolução foi juntado ao de Eriol.
+- [x] `CA-E33` Aprofundar InuYasha: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.86: InuYasha no nível B (90 personagens, 34 eventos nos 5 arcos, 31 termos), pelas temporadas 1 e 3 (Bando dos Sete) e por Yashahime; o anime passou a continuidade secundária sem divergência registrada.
+- [x] `CA-E34` Aprofundar Rurouni Kenshin (Samurai X): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.85: Samurai X no nível B (77 personagens, 35 eventos nos 4 arcos, 30 termos), pela lista de personagens; o anime tem eventos próprios (Raijūta assassino, Senkaku morto por Sōjirō, Chō contra Amakusa). Corrigida a morte de Usui, que é de Saitō e não do ataque à Aoiya.
 - [x] `CA-E35` Aprofundar Akame ga Kill!: personagens nomeados, eventos por arco, continuidades secundárias e glossário
   - Feito na v5.81: Akame ga Kill! no nível B (45 personagens, toda a lista da fonte; 25 eventos; 30 termos); o anime tem eventos próprios (Tatsumi morre; Esdeath se congela com o corpo dele). A referência de elenco caiu de 60 para 45 porque a fonte nomeia 45 (decisão 317).
+- [x] `CA-E36` Aprofundar Overlord: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.87: Overlord no nível B (110 personagens, 37 eventos nos 6 arcos, 31 termos), pela lista de personagens; o anime conta como continuidade sem divergência registrada.
+- [x] `CA-E37` Aprofundar Magi (The Labyrinth of Magic e Adventure of Sinbad): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.87: Magi no nível B (93 personagens, 47 eventos nos 7 arcos, 31 termos), pela lista de personagens e pelo artigo da obra; o anime conta como continuidade sem divergência registrada.
 - [x] `CA-E38` Aprofundar Astra Lost in Space: personagens nomeados, eventos por arco, continuidades secundárias e glossário
   - Feito na v5.81: Astra Lost in Space no nível B (17/17 personagens, 5 arcos com 5 ou mais eventos, 30 termos); o anime conta como continuidade fiel porque a fonte o descreve inteiro sem registrar mudanças (decisão 321).
 - [x] `CA-E39` Aprofundar Chobits: personagens nomeados, eventos por arco, continuidades secundárias e glossário
   - Feito na v5.81: Chobits no nível B (17 personagens, 19 eventos, 30 termos); o anime tem eventos próprios (a queda de Freya, o episódio extra da faculdade).
+- [x] `CA-E40` Aprofundar Fullmetal Alchemist: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.83: Fullmetal Alchemist no nível B (74 personagens, 46 eventos nos 7 arcos, 30 termos), pela lista de episódios de Brotherhood; Brotherhood (Isaac McDougal) e o anime de 2003 (Dante, Sloth como Trisha, Shamballa) têm eventos próprios. Referência de elenco: 66, o que a lista da fonte nomeia (decisão 317).
 - [x] `CA-F01` Pokémon: todas as espécies e formas (tipos, geração, evoluções, região) e o enredo de cada jogo principal
   - Feito na v5.80: 1.025 espécies e 1.579 formas da PokeAPI (canone/catalogos/pokemon/formas.json) e os 22 jogos principais com região, vilões e enredo pela Wikipedia (jogos.json).
 - [x] `CA-F02` Pokémon: golpes, habilidades, tabela de tipos e itens-chave
@@ -27155,6 +33056,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Parcial, aberta: regras de cada série (dos Jogos das Sombras ao Rush Duel) e baralhos de Yugi, Atem, Kaiba, Joey, Pegasus, Mai, Paradox, Yusei, Jack e Yuya; as páginas lidas não dão os baralhos de Jaden, Yuma, Yusaku, Yuga e outros.
 - [x] `CA-F06` Lord of Mysteries: os 22 caminhos e suas sequências, artefatos selados e divindades
   - Feito na v5.80: os 22 caminhos com as Sequências 9 a 0 (artigo da Bilibili), as divindades e um artefato selado (dicionário do Qidian).
+- [x] `CA-F07` Glossário pt-BR e original de todas as franquias (nomes oficiais no Brasil quando existirem)
+  - Feito na v5.84: todos os 584 termos das 40 franquias têm forma em português, forma original e fonte que existe na franquia (teste CA-F07). Limite: a forma em português é a tradução usada pelo motor; os nomes oficiais das edições brasileiras não foram conferidos termo a termo, porque nenhuma fonte acessível os reúne.
 - [x] `CA-F08` Índice das cosmologias: do início dos tempos de cada franquia lado a lado
   - Feito na v5.79: índice das cosmologias gerado dos dados (docs/desenvolvimento/INDICE_COSMOLOGIAS.md e .json): 40 franquias, 172 eras.
 - [x] `CA-G01` Matriz de compatibilidade dos sistemas de poder entre as franquias e regras de conversão padrão
@@ -27167,6 +33070,110 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Feito na v5.80: planejarViagem e tools/canone/demo-viajante.mjs: Ren vai de Naruto a Demon Slayer e Mirai Nikki com memória, inventário e o Rasengan convertido (converter, converter, enfraquecer); obra em docs/desenvolvimento/execucoes/ca-g04/.
 - [x] `CA-G05` Gatilhos de nível G3/G4 das franquias movendo os personagens no gerador
   - Feito na v5.80: com marcosCanonicos, o enredo genérico transforma cada marco do ponto de corte numa cena de resolução; o diário de gatilhos liga o evento ao gatilho do cânone (G2–G4) e explicarEvento devolve a cadeia completa.
+- [x] `CA-H01` Auditoria de amostra das afirmações contra as fontes citadas, feita por um revisor separado
+  - Feito na v5.89: Quatro agentes revisores, que não escreveram os dados, conferiram contra a fonte citada uma amostra reproduzível (tools/canone/amostra-auditoria.mjs) de 120 afirmações: um evento, um personagem e um termo de cada franquia. De primeira: 85 confirmadas (70,8%), 26 parciais, 8 não confirmadas e 1 fonte inacessível. As 35 foram tratadas: 19 corrigidas, 5 com fonte trocada, 3 removidas e 8 reconferidas (papel padrão "neutro" ou trecho lido pela busca). Registro em canone/auditoria/auditoria-h01.json.
+- [x] `CA-H02` Consistência temporal e de estado (ninguém age depois de morto, idades possíveis, afiliações sem sobreposição)
+  - Feito na v5.89: tools/canone/consistencia.mjs confere cada continuidade com os eventos que ela herda: ninguém age nem muda de estado depois de morrer, idades possíveis, genealogia sem ciclo e afiliações sem repetição. Achou 12 contradições, todas corrigidas: Akame ga Kill! (anime), Sekirei (anime) e Yu Yu Hakusho (Netflix) passaram a divergentes; Black Clover e Evangelion tiveram a ordem ajustada; Yu-Gi-Oh! ganhou o evento do anime em que Pegasus sobrevive; Cardcaptor Sakura marca a viagem ao passado. Agora: 0 contradições em 40 franquias.
+- [x] `CA-H03` Relatório final de cobertura por franquia e nível, com as lacunas
+  - Feito na v5.89: tools/canone/relatorio-final-ca.mjs gera docs/desenvolvimento/RELATORIO_FINAL_CA.md só dos dados (níveis, totais, consistência, auditoria e lacunas); o teste regenera o texto e compara com o arquivo.
+- [x] `CA-H04` Manual do autor para a base canônica (franquia, continuidade, ponto de corte, modo de entrada, crossover)
+  - Feito na v5.89: docs/desenvolvimento/MANUAL_AUTOR_CANONE.md cobre franquia, continuidade, ponto de corte, modo de entrada, crossover, como escrever um lote e as verificações. O exemplo exemplos/canone/manual-autor.mjs roda no teste: Yu Yu Hakusho com transmigração no corpo de Kuwabara, um capítulo e uma viagem até Naruto.
+- [x] `CA-H05` Encerrar o programa CA: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte
+  - Feito na v5.89: o teste de encerramento confere as 114 tarefas do CA (todas concluídas, com evidência que existe e dependências válidas), roda o validador nas 40 franquias e exige fonte do manifesto em todo registro de todo módulo e da cosmologia.
+- [x] `CB-A01` Modelo das regras do mundo: o sobrenatural existe? de onde vem o poder, como se obtém, custo, limites, quem pode usar, herança, tecnologia, morte e pós-vida, tempo e dimensões, divindades, espécies
+  - Feito na v5.90: módulo regras (canone/franquias/<id>/regras.json) com as 12 perguntas fixas de PERGUNTAS_REGRAS (sobrenatural, fonte do poder, aquisição, custo, limites, quem pode, herança, tecnologia, morte, tempo e dimensões, divindades, espécies); o validador recusa pergunta desconhecida, resposta vazia, regra sem fonte e sistema inexistente; a cobertura ganhou o nível R; L.regra no _base.py.
+- [x] `CB-A02` Tipos de obra e continuidades para quadrinhos (Terras, reboots e crises), séries live-action e tokusatsu, livros, peças e jogos
+  - Feito na v5.90: tipos de obra quadrinho, livro, peca, tokusatsu, animacao e serie; Terras do multiverso são continuidades, e um reboot é continuidade divergente a partir de um evento (testado com duas Terras e um relançamento).
+- [x] `CB-A03` Grupos de franquias (multisséries como Kamen Rider, Marvel e DC) com pontes canônicas entre os membros
+  - Feito na v5.90: grupos de franquias em canone/grupos/<id>.json (membros, fontes e pontes canônicas entre membros), com validador em tools/canone/lib-grupos.mjs; compilarCrossover({ grupos }) leva as pontes do par de mundos para o manifesto (sem grupos, a saída é a mesma de antes).
+- [x] `CB-R01` Regras do mundo de jujutsu-kaisen
+  - Feito na v5.90: as 12 regras do mundo de jujutsu-kaisen em canone/regras/jujutsu-kaisen.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R02` Regras do mundo de dragon-ball
+  - Feito na v5.90: as 12 regras do mundo de dragon-ball em canone/regras/dragon-ball.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R03` Regras do mundo de naruto
+  - Feito na v5.90: as 12 regras do mundo de naruto em canone/regras/naruto.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R04` Regras do mundo de bleach
+  - Feito na v5.90: as 12 regras do mundo de bleach em canone/regras/bleach.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R05` Regras do mundo de demon-slayer
+  - Feito na v5.90: as 12 regras do mundo de demon-slayer em canone/regras/demon-slayer.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R06` Regras do mundo de my-hero-academia
+  - Feito na v5.90: as 12 regras do mundo de my-hero-academia em canone/regras/my-hero-academia.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R07` Regras do mundo de nanatsu-no-taizai
+  - Feito na v5.90: as 12 regras do mundo de nanatsu-no-taizai em canone/regras/nanatsu-no-taizai.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R08` Regras do mundo de one-piece
+  - Feito na v5.90: as 12 regras do mundo de one-piece em canone/regras/one-piece.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R09` Regras do mundo de sekirei
+  - Feito na v5.90: as 12 regras do mundo de sekirei em canone/regras/sekirei.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R10` Regras do mundo de evangelion
+  - Feito na v5.90: as 12 regras do mundo de evangelion em canone/regras/evangelion.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R11` Regras do mundo de pokemon
+  - Feito na v5.90: as 12 regras do mundo de pokemon em canone/regras/pokemon.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R12` Regras do mundo de digimon
+  - Feito na v5.90: as 12 regras do mundo de digimon em canone/regras/digimon.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R13` Regras do mundo de yu-gi-oh
+  - Feito na v5.90: as 12 regras do mundo de yu-gi-oh em canone/regras/yu-gi-oh.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R14` Regras do mundo de zatch-bell
+  - Feito na v5.90: as 12 regras do mundo de zatch-bell em canone/regras/zatch-bell.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R15` Regras do mundo de code-geass
+  - Feito na v5.90: as 12 regras do mundo de code-geass em canone/regras/code-geass.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R16` Regras do mundo de berserk
+  - Feito na v5.90: as 12 regras do mundo de berserk em canone/regras/berserk.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R17` Regras do mundo de basilisk
+  - Feito na v5.90: as 12 regras do mundo de basilisk em canone/regras/basilisk.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R18` Regras do mundo de hells-paradise
+  - Feito na v5.90: as 12 regras do mundo de hells-paradise em canone/regras/hells-paradise.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R19` Regras do mundo de hunter-x-hunter
+  - Feito na v5.90: as 12 regras do mundo de hunter-x-hunter em canone/regras/hunter-x-hunter.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R20` Regras do mundo de toriko
+  - Feito na v5.90: as 12 regras do mundo de toriko em canone/regras/toriko.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R21` Regras do mundo de prison-school
+  - Feito na v5.90: as 12 regras do mundo de prison-school em canone/regras/prison-school.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R22` Regras do mundo de rosario-vampire
+  - Feito na v5.90: as 12 regras do mundo de rosario-vampire em canone/regras/rosario-vampire.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R23` Regras do mundo de negima
+  - Feito na v5.90: as 12 regras do mundo de negima em canone/regras/negima.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R24` Regras do mundo de lord-of-mysteries
+  - Feito na v5.90: as 12 regras do mundo de lord-of-mysteries em canone/regras/lord-of-mysteries.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R25` Regras do mundo de sakamoto-days
+  - Feito na v5.90: as 12 regras do mundo de sakamoto-days em canone/regras/sakamoto-days.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R26` Regras do mundo de mirai-nikki
+  - Feito na v5.90: as 12 regras do mundo de mirai-nikki em canone/regras/mirai-nikki.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R27` Regras do mundo de spy-x-family
+  - Feito na v5.90: as 12 regras do mundo de spy-x-family em canone/regras/spy-x-family.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R28` Regras do mundo de black-clover
+  - Feito na v5.90: as 12 regras do mundo de black-clover em canone/regras/black-clover.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R29` Regras do mundo de yu-yu-hakusho
+  - Feito na v5.90: as 12 regras do mundo de yu-yu-hakusho em canone/regras/yu-yu-hakusho.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R30` Regras do mundo de jojo
+  - Feito na v5.90: as 12 regras do mundo de jojo em canone/regras/jojo.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R31` Regras do mundo de highschool-of-the-dead
+  - Feito na v5.90: as 12 regras do mundo de highschool-of-the-dead em canone/regras/highschool-of-the-dead.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R32` Regras do mundo de cardcaptor-sakura
+  - Feito na v5.90: as 12 regras do mundo de cardcaptor-sakura em canone/regras/cardcaptor-sakura.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R33` Regras do mundo de inuyasha
+  - Feito na v5.90: as 12 regras do mundo de inuyasha em canone/regras/inuyasha.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R34` Regras do mundo de rurouni-kenshin
+  - Feito na v5.90: as 12 regras do mundo de rurouni-kenshin em canone/regras/rurouni-kenshin.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R35` Regras do mundo de akame-ga-kill
+  - Feito na v5.90: as 12 regras do mundo de akame-ga-kill em canone/regras/akame-ga-kill.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R36` Regras do mundo de overlord
+  - Feito na v5.90: as 12 regras do mundo de overlord em canone/regras/overlord.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R37` Regras do mundo de magi
+  - Feito na v5.90: as 12 regras do mundo de magi em canone/regras/magi.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R38` Regras do mundo de astra-lost-in-space
+  - Feito na v5.90: as 12 regras do mundo de astra-lost-in-space em canone/regras/astra-lost-in-space.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R39` Regras do mundo de chobits
+  - Feito na v5.90: as 12 regras do mundo de chobits em canone/regras/chobits.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-R40` Regras do mundo de fullmetal-alchemist
+  - Feito na v5.90: as 12 regras do mundo de fullmetal-alchemist em canone/regras/fullmetal-alchemist.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
+- [x] `CB-D01` Núcleo canônico de Cowboy Bebop (anime (principal), filme Knockin' on Heaven's Door, dois mangás, série live-action da Netflix)
+  - Feito na v5.90: núcleo de Cowboy Bebop (52 personagens, 33 eventos, as 26 sessões, o filme entre as sessões 22 e 23 e o mangá de Yutaka Nanten), pela Wikipedia (obra, episódios e personagens), com as regras do mundo.
+- [x] `CB-D06` Núcleo canônico de Matrix (os quatro filmes (principal), Animatrix, jogos (Enter the Matrix, The Matrix Online, Path of Neo) e quadrinhos)
+  - Feito na v5.90: núcleo de Matrix (39 personagens, 34 eventos dos quatro filmes, Animatrix com eventos próprios, jogos e quadrinhos), pelas páginas da franquia e de cada filme, com as regras do mundo.
+- [x] `CB-E01` Aprofundar Cowboy Bebop: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.90: Cowboy Bebop no nível B (elenco de 52 contra os 39 nomes da lista de personagens, 4 arcos com 5 ou mais eventos, 31 termos); a série da Netflix e Shooting Star ficam sem divergência registrada.
+- [x] `CB-E06` Aprofundar Matrix: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Feito na v5.90: Matrix no nível B (39 personagens nomeados, cada filme com 5 ou mais eventos, 30 termos).
 
 ## Conclusões com evidência, por data
 
@@ -28095,6 +34102,53 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `CA-H03` — teste: `tests/ca/encerramento.test.js › CA-H03 relatório gerado pelos dados, sem número escrito à mão`
 - [x] `CA-H04` — teste: `tests/ca/encerramento.test.js › CA-H04 manual com exemplo que roda`
 - [x] `CA-H05` — teste: `tests/ca/encerramento.test.js › CA-H05 teste de encerramento passa`
+- [x] `CB-A01` — teste: `tests/cb/fase-a.test.js › CB-A01 questionário fixo no formato, validador recusa regra sem fonte ou pergunta sem resposta, nível R na cobertura`
+- [x] `CB-A02` — teste: `tests/cb/fase-a.test.js › CB-A02 franquia de quadrinhos com duas Terras e um reboot validada; tipo de obra desconhecido recusado`
+- [x] `CB-A03` — teste: `tests/cb/fase-a.test.js › CB-A03 grupo com pontes válidas; ponte para franquia inexistente recusada; crossover usa a ponte`
+- [x] `CB-D01` — teste: `tests/cb/franquias-nucleo.test.js › CB-D01 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CB-D06` — teste: `tests/cb/franquias-nucleo.test.js › CB-D06 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CB-E01` — teste: `tests/cb/franquias-aprofundamento.test.js › CB-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- [x] `CB-E06` — teste: `tests/cb/franquias-aprofundamento.test.js › CB-E06 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- [x] `CB-R01` — teste: `tests/cb/regras-do-mundo.test.js › CB-R01 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R02` — teste: `tests/cb/regras-do-mundo.test.js › CB-R02 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R03` — teste: `tests/cb/regras-do-mundo.test.js › CB-R03 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R04` — teste: `tests/cb/regras-do-mundo.test.js › CB-R04 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R05` — teste: `tests/cb/regras-do-mundo.test.js › CB-R05 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R06` — teste: `tests/cb/regras-do-mundo.test.js › CB-R06 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R07` — teste: `tests/cb/regras-do-mundo.test.js › CB-R07 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R08` — teste: `tests/cb/regras-do-mundo.test.js › CB-R08 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R09` — teste: `tests/cb/regras-do-mundo.test.js › CB-R09 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R10` — teste: `tests/cb/regras-do-mundo.test.js › CB-R10 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R11` — teste: `tests/cb/regras-do-mundo.test.js › CB-R11 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R12` — teste: `tests/cb/regras-do-mundo.test.js › CB-R12 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R13` — teste: `tests/cb/regras-do-mundo.test.js › CB-R13 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R14` — teste: `tests/cb/regras-do-mundo.test.js › CB-R14 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R15` — teste: `tests/cb/regras-do-mundo.test.js › CB-R15 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R16` — teste: `tests/cb/regras-do-mundo.test.js › CB-R16 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R17` — teste: `tests/cb/regras-do-mundo.test.js › CB-R17 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R18` — teste: `tests/cb/regras-do-mundo.test.js › CB-R18 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R19` — teste: `tests/cb/regras-do-mundo.test.js › CB-R19 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R20` — teste: `tests/cb/regras-do-mundo.test.js › CB-R20 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R21` — teste: `tests/cb/regras-do-mundo.test.js › CB-R21 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R22` — teste: `tests/cb/regras-do-mundo.test.js › CB-R22 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R23` — teste: `tests/cb/regras-do-mundo.test.js › CB-R23 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R24` — teste: `tests/cb/regras-do-mundo.test.js › CB-R24 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R25` — teste: `tests/cb/regras-do-mundo.test.js › CB-R25 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R26` — teste: `tests/cb/regras-do-mundo.test.js › CB-R26 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R27` — teste: `tests/cb/regras-do-mundo.test.js › CB-R27 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R28` — teste: `tests/cb/regras-do-mundo.test.js › CB-R28 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R29` — teste: `tests/cb/regras-do-mundo.test.js › CB-R29 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R30` — teste: `tests/cb/regras-do-mundo.test.js › CB-R30 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R31` — teste: `tests/cb/regras-do-mundo.test.js › CB-R31 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R32` — teste: `tests/cb/regras-do-mundo.test.js › CB-R32 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R33` — teste: `tests/cb/regras-do-mundo.test.js › CB-R33 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R34` — teste: `tests/cb/regras-do-mundo.test.js › CB-R34 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R35` — teste: `tests/cb/regras-do-mundo.test.js › CB-R35 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R36` — teste: `tests/cb/regras-do-mundo.test.js › CB-R36 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R37` — teste: `tests/cb/regras-do-mundo.test.js › CB-R37 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R38` — teste: `tests/cb/regras-do-mundo.test.js › CB-R38 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R39` — teste: `tests/cb/regras-do-mundo.test.js › CB-R39 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+- [x] `CB-R40` — teste: `tests/cb/regras-do-mundo.test.js › CB-R40 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 

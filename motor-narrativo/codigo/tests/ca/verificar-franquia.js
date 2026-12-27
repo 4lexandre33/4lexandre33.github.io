@@ -19,3 +19,10 @@ export function verificarNucleo(id, min) {
 export function verificarAprofundado(id, min) {
   verificarNucleo(id, min); expect(cob(id, min).B.criterios.filter((x) => !x.ok)).toEqual([]);
 }
+/** Programa CB: as 12 perguntas das regras do mundo respondidas, cada uma com fonte (nível R da cobertura). */
+export const regrasProntas = (id) => presentes.has(id) && cob(id, 1).R.ok;
+export function verificarRegras(id) {
+  const F = carregarFranquia(id); expect(validar(F).erros).toEqual([]);
+  expect(cob(id, 1).R.criterios.filter((x) => !x.ok)).toEqual([]);
+  const fontes = new Set(F.franquia.fontes.map((f) => f.id)); for (const r of F.regras.regras) { expect(String(r.resposta).trim().length, r.id).toBeGreaterThan(10); for (const f of r.fontes) expect(fontes.has(f), `${id}/${r.id}: ${f}`).toBe(true); }
+}

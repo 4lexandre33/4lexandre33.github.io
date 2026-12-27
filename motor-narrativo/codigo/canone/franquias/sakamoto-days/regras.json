@@ -1,0 +1,92 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "quase não: Shin é um assassino clarividente que lê mentes e fala com Sakamoto por telepatia; Atari é uma esper de previsões certeiras",
+   "fontes": [
+    "wp-sd",
+    "wp-sd-personagens"
+   ],
+   "sistemas": [
+    "assassinos"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "Shin bebeu por acidente um soro de Asakura no laboratório que ele mantinha; a fonte não diz a origem da maioria das outras habilidades",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por soro (Shin), treino e a escola JCC, que forma e testa assassinos",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não descreve custo das habilidades",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve limites",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "alguns assassinos: Byodo tem memória sobre-humana, Kaji audição aguçada, Rion e Akira enxergam caminhos letais, Gozu conduz eletricidade",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a fonte não fala em herança",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "trajes de invisibilidade (Natsuki), ciborgues (Kashima, Uda), câmera de raio de calor (Kanaguri) e os sapatos de Kindaka, que o movem à velocidade da luz",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a morte é definitiva; Rion, dada como morta, persiste como persona no subconsciente de Uzuki, o que não é volta à vida",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo nem outros mundos",
+   "fontes": [
+    "wp-sd"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não fala em deuses",
+   "fontes": [
+    "wp-sd"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos; os ciborgues são humanos com partes de máquina",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  }
+ ]
+}

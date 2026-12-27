@@ -1,0 +1,80 @@
+{
+ "eras": [
+  {
+   "id": "era-guerra",
+   "nome": "A guerra das máquinas",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "no começo do século XXI, a IA gera máquinas conscientes que se rebelam; os humanos cobrem o céu de nuvens para cortar a energia solar, perdem a guerra e passam a ser fonte de energia em casulos",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "era-matrix",
+   "nome": "A Matrix e Zion",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "por volta de 2199, as mentes humanas vivem na simulação de 1999 enquanto os livres moram em Zion",
+   "fontes": [
+    "wp-matrix-1999"
+   ]
+  },
+  {
+   "id": "era-paz",
+   "nome": "A paz de Revolutions",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "depois de Neo derrotar Smith, a Matrix é reiniciada e quem quiser sair será libertado",
+   "fontes": [
+    "wp-matrix-revolutions"
+   ]
+  },
+  {
+   "id": "era-io",
+   "nome": "Sessenta anos depois",
+   "ancora": "depois-da-obra",
+   "ordem": 4,
+   "descricao": "o Analista reconstrói a Matrix; humanos e máquinas fundam juntos a cidade de Io",
+   "fontes": [
+    "wp-matrix-resurrections"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-real",
+   "nome": "o mundo real",
+   "descricao": "terra devastada, sob nuvens, com a Cidade das Máquinas e as cidades humanas",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "matrix-plano",
+   "nome": "a Matrix",
+   "descricao": "simulação quase impossível de distinguir da realidade, ligada às mentes por implantes",
+   "fontes": [
+    "wp-matrix"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "morrer-na-matrix",
+   "nome": "morrer na Matrix",
+   "descricao": "morrer dentro da Matrix é morrer no mundo real",
+   "fontes": [
+    "wp-matrix-1999"
+   ]
+  },
+  {
+   "id": "dobrar-regras",
+   "nome": "dobrar as regras",
+   "descricao": "quem entende a natureza da Matrix pode manipular as leis físicas dela e ganhar habilidades sobre-humanas",
+   "fontes": [
+    "wp-matrix"
+   ]
+  }
+ ]
+}

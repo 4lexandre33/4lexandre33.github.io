@@ -2,7 +2,7 @@
 import json, sys
 class Lote:
     def __init__(s, fid, sistema=None, fonte=None):
-        s.fid=fid; s.sistema=sistema; s.fonte=fonte; s.d={k:[] for k in ['personagens','eventos','arcos','lugares','organizacoes','sistemas','especies','itens','glossario','gatilhos','entradas']}; s.cosmo={'eras':[],'planos':[],'leis':[]}; s.fontes=[]; s.fem=set()
+        s.fid=fid; s.sistema=sistema; s.fonte=fonte; s.d={k:[] for k in ['personagens','eventos','arcos','lugares','organizacoes','sistemas','especies','itens','glossario','gatilhos','entradas','regras']}; s.cosmo={'eras':[],'planos':[],'leis':[]}; s.fontes=[]; s.fem=set()
     def F(s,f): return [f or s.fonte] if isinstance(f or s.fonte,str) else list(f or s.fonte)
     def src(s,i,t,url): s.fontes.append({'id':i,'titulo':t,'url':url})
     def era(s,i,n,anc,o,d,f=None): s.cosmo['eras'].append({'id':i,'nome':n,'ancora':anc,'ordem':o,'descricao':d,'fontes':s.F(f)})
@@ -31,6 +31,10 @@ class Lote:
         r.update(k); s.d['eventos'].append(r)
     def gat(s,i,n,niv,d,pais,ex=(),f=None): s.d['gatilhos'].append({'id':s.fid+':'+i,'nivel':niv,'universo':s.fid,'nome':n,'def':d,'pais':[x if not x.startswith('@') else s.fid+':'+x[1:] for x in pais],'exemplos':list(ex),'fontes':s.F(f)})
     def entrada(s,i,n,modos,quando,corpo=None,f=None,**k): s.d['entradas'].append({'id':i,'nome':n,'modos':list(modos),'quando':quando,**({'corpo':corpo} if corpo else {}),'fontes':s.F(f),**k})
+    def regra(s,i,resposta,f=None,sistemas=(),**k):
+        r={'id':i,'resposta':resposta,'fontes':s.F(f)}
+        if sistemas: r['sistemas']=list(sistemas)
+        r.update(k); s.d['regras'].append(r)
     def gravar(s,franquia):
         # arcos: eventos com arco entram na lista do arco
         for a in s.d['arcos']:
@@ -38,5 +42,11 @@ class Lote:
                 if e.get('arco')==a['id'] and e['id'] not in a['eventos']: a['eventos'].append(e['id'])
         for p in s.d['personagens']:
             if 'genero' not in p: p['genero']='f' if p['id'] in s.fem else 'm'
+        # regras do mundo (programa CB): canone/regras/<id>.json, com fontes próprias, entra no lote da franquia
+        import os
+        rp=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','regras',s.fid+'.json')
+        if os.path.exists(rp):
+            R=json.load(open(rp)); ids={f['id'] for f in s.fontes}
+            s.fontes+= [f for f in R.get('fontes',[]) if f['id'] not in ids]; s.d['regras']+=R['regras']
         lote={'franquia':franquia,'fontes':s.fontes,'cosmologia':s.cosmo,**s.d}
         json.dump(lote,open(sys.argv[1],'w'),ensure_ascii=False,indent=1); print(len(s.d['personagens']),len(s.d['eventos']),len(s.d['arcos']))

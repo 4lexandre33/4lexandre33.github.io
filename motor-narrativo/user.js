@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.89.0
+// @version      5.90.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1019,7 +1019,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.89.0";
+  var VERSAO = "5.90.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -11887,9 +11887,23 @@ estudar de perto||peq fixo
   });
 
   // engine/src/canone-base.js
-  var MODULOS_CANONE = Object.freeze(["franquia", "cosmologia", "arcos", "eventos", "personagens", "lugares", "organizacoes", "sistemas", "especies", "itens", "glossario", "gatilhos", "entradas"]);
+  var MODULOS_CANONE = Object.freeze(["franquia", "cosmologia", "arcos", "eventos", "personagens", "lugares", "organizacoes", "sistemas", "especies", "itens", "glossario", "gatilhos", "entradas", "regras"]);
   var CANONICIDADES = Object.freeze(["principal", "secundaria", "divergente", "nao-canonica"]);
-  var TIPOS_OBRA = Object.freeze(["manga", "anime", "filme", "jogo", "romance", "light-novel", "novel", "ova", "especial", "databook", "manhua", "donghua", "webnovel", "live-action"]);
+  var TIPOS_OBRA = Object.freeze(["manga", "anime", "filme", "jogo", "romance", "light-novel", "novel", "ova", "especial", "databook", "manhua", "donghua", "webnovel", "live-action", "quadrinho", "livro", "peca", "tokusatsu", "animacao", "serie"]);
+  var PERGUNTAS_REGRAS = Object.freeze({
+    sobrenatural: "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma?",
+    "fonte-do-poder": "de onde vem o poder ou a habilidade especial",
+    aquisicao: "como alguém obtém o poder (nasce com ele, treina, ganha, rouba, faz contrato, usa um aparelho)",
+    custo: "o que o uso custa e que riscos traz",
+    limites: "o que o poder não pode fazer; fraquezas e regras que o contêm",
+    "quem-pode": "quem pode usar e quem não pode",
+    heranca: "se o poder passa de pais para filhos ou por linhagem",
+    tecnologia: "o nível de tecnologia do mundo e como ela convive com o poder",
+    morte: "a morte é definitiva? há vida após a morte, ressurreição ou mundo dos mortos?",
+    "tempo-e-dimensoes": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam",
+    divindades: "deuses ou seres superiores existem e intervêm?",
+    especies: "que espécies ou povos inteligentes existem além dos humanos"
+  });
   var ANCORAS_ERA = Object.freeze(["antes-da-obra", "obra", "depois-da-obra"]);
   var MODOS_ENTRADA = Object.freeze(["transmigracao", "reencarnacao", "insercao", "troca-de-corpo", "invocacao", "regressao"]);
   var CAMPOS_MUDANCA = Object.freeze(["vivo", "afiliacao", "lugar", "poder", "papel", "aparencia", "relacao", "posse"]);

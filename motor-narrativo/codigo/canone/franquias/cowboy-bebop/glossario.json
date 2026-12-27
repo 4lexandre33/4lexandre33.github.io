@@ -1,0 +1,283 @@
+{
+ "termos": [
+  {
+   "id": "portal-hiperespaco",
+   "termo": "portal do hiperespaço",
+   "original": "hyperspace gateway",
+   "def": "o portal cujo acidente deixou a Terra quase inabitável",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "issp-t",
+   "termo": "ISSP",
+   "original": "Inter Solar System Police",
+   "def": "a polícia do Sistema Solar que criou os contratos de recompensa",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "cowboy-t",
+   "termo": "cowboy",
+   "original": "cowboy",
+   "def": "caçador de recompensas registrado",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "contrato-legal",
+   "termo": "sistema de contratos",
+   "original": "legalized contract system",
+   "def": "criminosos entregues vivos em troca de recompensa",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "bebop-t",
+   "termo": "Bebop",
+   "original": "Bebop",
+   "def": "a nave de onde a tripulação trabalha",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "dragao-vermelho-t",
+   "termo": "Dragão Vermelho",
+   "original": "Red Dragon Syndicate",
+   "def": "o sindicato do crime central na história",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "van-t",
+   "termo": "o Van",
+   "original": "the Van",
+   "def": "os anciãos que comandam o Dragão Vermelho",
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  },
+  {
+   "id": "bloody-eye",
+   "termo": "Bloody-Eye",
+   "original": "Bloody-Eye",
+   "def": "a droga que Vicious negocia em Calisto",
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "portal-astral",
+   "termo": "Portal Astral",
+   "original": "Astral Gate",
+   "def": "o portal de viagem com cabines de pedágio que Hex sabotou",
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "doenca-de-venus",
+   "termo": "doença de Vênus",
+   "original": "Venus sickness",
+   "def": "a doença de Vênus que deixou Stella cega",
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  },
+  {
+   "id": "cinza-cinzenta",
+   "termo": "Grey Ash",
+   "original": "Grey Ash",
+   "def": "a planta que cura a doença de Vênus",
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  },
+  {
+   "id": "big-shot-t",
+   "termo": "Big Shot",
+   "original": "Big Shot",
+   "def": "o programa de TV sobre recompensas",
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  },
+  {
+   "id": "cao-de-dados-t",
+   "termo": "cão de dados",
+   "original": "data dog",
+   "def": "o papel de Ein, corgi de inteligência quase humana",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "criogenia",
+   "termo": "sono criogênico",
+   "original": "cryogenic sleep",
+   "def": "o congelamento que salvou Faye e lhe tirou a memória",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "olho-artificial",
+   "termo": "olho artificial",
+   "original": "artificial eye",
+   "def": "o olho que Spike tem",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "braco-cibernetico",
+   "termo": "braço cibernético",
+   "original": "cybernetic arm",
+   "def": "o braço que Jet escolheu depois de perder o dele",
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  },
+  {
+   "id": "guerra-de-tita",
+   "termo": "guerra de Titã",
+   "original": "Titan war",
+   "def": "a guerra de que Gren e Electra são veteranos",
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  },
+  {
+   "id": "nanomaquinas",
+   "termo": "nanomáquinas",
+   "original": "nanomachines",
+   "def": "a arma que Vincent quer soltar no filme",
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  },
+  {
+   "id": "monorracer",
+   "termo": "monorracer",
+   "original": "mono-racer",
+   "def": "o veículo que Spike leva à Terra",
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "betamax-t",
+   "termo": "fita Betamax",
+   "original": "Betamax tape",
+   "def": "a fita com Faye adolescente",
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "scratch-t",
+   "termo": "SCRATCH",
+   "original": "SCRATCH",
+   "def": "a seita do Dr. Londes",
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "ecoterrorista",
+   "termo": "ecoterrorista",
+   "original": "eco-terrorist",
+   "def": "Twinkle Maria Murdoch e seus mísseis de vírus",
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "supersoldado",
+   "termo": "supersoldado",
+   "original": "super-soldier",
+   "def": "Mad Pierrot, assassino experimental",
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "colonia-tijuana",
+   "termo": "colônia de Tijuana",
+   "original": "Tijuana asteroid colony",
+   "def": "onde começa a primeira caçada",
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "lagosta-ganimedes",
+   "termo": "lagosta de Ganimedes",
+   "original": "Ganymede lobster",
+   "def": "a origem da massa mutante que infesta a Bebop",
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "sindicato",
+   "termo": "sindicato",
+   "original": "syndicate",
+   "def": "organização criminosa de Marte",
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "cacador-de-recompensas",
+   "termo": "caçador de recompensas",
+   "original": "bounty hunter",
+   "def": "quem vive das recompensas da ISSP",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "teddy-t",
+   "termo": "urso explosivo",
+   "original": "explosive teddy bear",
+   "def": "a arma do Teddy Bomber",
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "mina-asteroide",
+   "termo": "mina de asteroide",
+   "original": "asteroid mine",
+   "def": "onde Spike, Faye e V.T. ficam presos",
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "hacker-t",
+   "termo": "hacker",
+   "original": "hacker",
+   "def": "o ofício de Ed, \"Radical Edward\"",
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  },
+  {
+   "id": "caubói-andy",
+   "termo": "Musashi",
+   "original": "Musashi",
+   "def": "a persona de samurai que Andy adota",
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  }
+ ]
+}

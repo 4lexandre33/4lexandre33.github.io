@@ -1,0 +1,673 @@
+{
+ "personagens": [
+  {
+   "id": "neo",
+   "nome": "Neo (Thomas Anderson)",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tripulacao-neb"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "o Escolhido: vê e muda o código da Matrix",
+     "sistema": "matrix"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-matrix-1999"
+   ],
+   "tracos": [
+    "programador e hacker"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "trinity",
+   "nome": "Trinity",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tripulacao-neb"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix-1999"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "morpheus",
+   "nome": "Morpheus",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tripulacao-neb"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix-1999"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "smith",
+   "nome": "Agente Smith",
+   "papel": "antagonista",
+   "especie": "programa",
+   "afiliacoes": [
+    {
+     "org": "agentes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "cópias de si mesmo",
+     "sistema": "matrix"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-matrix-1999",
+    "wp-matrix-reloaded"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "oraculo",
+   "nome": "Oráculo",
+   "papel": "aliada",
+   "especie": "programa",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "precognição",
+     "sistema": "matrix"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-matrix-1999",
+    "wp-matrix-reloaded"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cypher",
+   "nome": "Cypher",
+   "papel": "traidor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tripulacao-neb"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix-1999"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tank",
+   "nome": "Tank",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tripulacao-neb"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix-1999"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "niobe",
+   "nome": "Niobe",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zion-org"
+    },
+    {
+     "org": "io-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix",
+    "wp-matrix-revolutions",
+    "wp-matrix-resurrections"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "link",
+   "nome": "Link",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tripulacao-neb"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lock",
+   "nome": "Comandante Lock",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zion-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kid",
+   "nome": "The Kid (Michael Karl Popper)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zion-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hamann",
+   "nome": "Conselheiro Hamann",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zion-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "roland",
+   "nome": "Capitão Roland",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zion-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bane",
+   "nome": "Bane",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zion-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix",
+    "wp-matrix-reloaded"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zee",
+   "nome": "Zee",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zion-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mifune",
+   "nome": "Capitão Mifune",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zion-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wirtz",
+   "nome": "Oficial Wirtz",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zion-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cis",
+   "nome": "Cis",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zion-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "thadeus",
+   "nome": "Thadeus",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "duo",
+   "nome": "Duo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "agente-jones",
+   "nome": "Agente Jones",
+   "papel": "antagonista",
+   "especie": "programa",
+   "afiliacoes": [
+    {
+     "org": "agentes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "agente-brown",
+   "nome": "Agente Brown",
+   "papel": "antagonista",
+   "especie": "programa",
+   "afiliacoes": [
+    {
+     "org": "agentes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "agente-johnson",
+   "nome": "Agente Johnson",
+   "papel": "antagonista",
+   "especie": "programa",
+   "afiliacoes": [
+    {
+     "org": "agentes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "agente-jackson",
+   "nome": "Agente Jackson",
+   "papel": "antagonista",
+   "especie": "programa",
+   "afiliacoes": [
+    {
+     "org": "agentes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "agente-thompson",
+   "nome": "Agente Thompson",
+   "papel": "antagonista",
+   "especie": "programa",
+   "afiliacoes": [
+    {
+     "org": "agentes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "agente-white",
+   "nome": "Agente White",
+   "papel": "antagonista",
+   "especie": "programa",
+   "afiliacoes": [
+    {
+     "org": "agentes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mulher-de-vermelho",
+   "nome": "Mulher de Vermelho",
+   "papel": "neutra",
+   "especie": "programa",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "seraph",
+   "nome": "Seraph",
+   "papel": "aliado",
+   "especie": "programa",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix",
+    "wp-matrix-reloaded"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "merovingio",
+   "nome": "Merovíngio",
+   "papel": "antagonista",
+   "especie": "programa",
+   "afiliacoes": [
+    {
+     "org": "programas-merovingio"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix",
+    "wp-matrix-reloaded"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "persephone",
+   "nome": "Persephone",
+   "papel": "neutra",
+   "especie": "programa",
+   "afiliacoes": [
+    {
+     "org": "programas-merovingio"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix",
+    "wp-matrix-reloaded"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "keymaker",
+   "nome": "Keymaker",
+   "papel": "aliado",
+   "especie": "programa",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "abre portas dos fundos",
+     "sistema": "matrix"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-matrix",
+    "wp-matrix-reloaded"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arquiteto",
+   "nome": "Arquiteto",
+   "papel": "neutro",
+   "especie": "programa",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix",
+    "wp-matrix-reloaded"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rama-kandra",
+   "nome": "Rama Kandra",
+   "papel": "neutro",
+   "especie": "programa",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "sati"
+    }
+   ],
+   "fontes": [
+    "wp-matrix"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sati",
+   "nome": "Sati",
+   "papel": "aliada",
+   "especie": "programa",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix",
+    "wp-matrix-revolutions",
+    "wp-matrix-resurrections"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "trainman",
+   "nome": "Trainman",
+   "papel": "antagonista",
+   "especie": "programa",
+   "afiliacoes": [
+    {
+     "org": "programas-merovingio"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix",
+    "wp-matrix-revolutions"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "analista",
+   "nome": "Analista",
+   "papel": "antagonista",
+   "especie": "programa",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "manipular o tempo dentro da Matrix",
+     "sistema": "matrix"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-matrix",
+    "wp-matrix-resurrections"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "deus-ex-machina",
+   "nome": "Deus Ex Machina",
+   "papel": "neutro",
+   "especie": "maquina",
+   "afiliacoes": [
+    {
+     "org": "maquinas-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix-revolutions"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bugs",
+   "nome": "Bugs",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix-resurrections"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gemeos",
+   "nome": "os Gêmeos",
+   "papel": "antagonista",
+   "especie": "programa",
+   "afiliacoes": [
+    {
+     "org": "programas-merovingio"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-matrix-reloaded"
+   ],
+   "genero": "m"
+  }
+ ]
+}

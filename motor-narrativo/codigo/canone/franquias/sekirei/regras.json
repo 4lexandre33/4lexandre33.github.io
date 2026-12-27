@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: as Sekirei têm poderes especiais, e o vínculo com um Ashikabi libera a força total delas nas batalhas de eliminação",
+   "fontes": [
+    "wp-sekirei"
+   ],
+   "sistemas": [
+    "sekirei"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "as Sekirei são uma raça extraterrestre",
+   "fontes": [
+    "wp-sekirei"
+   ],
+   "sistemas": [
+    "sekirei"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "a Sekirei escolhe um Ashikabi humano e firma o vínculo com um beijo",
+   "fontes": [
+    "wp-sekirei"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "as batalhas põem a vida em risco",
+   "fontes": [
+    "wp-sekirei"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve limites dos poderes",
+   "fontes": [
+    "wp-sekirei"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "as Sekirei usam o poder; só humanos com um traço genético podem ser Ashikabi",
+   "fontes": [
+    "wp-sekirei"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "ser Ashikabi depende de um traço genético; a fonte não fala em herança das Sekirei",
+   "fontes": [
+    "wp-sekirei"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "Tóquio (Shinto Teito) por volta de 2020, dominada pela misteriosa e poderosa MBI",
+   "fontes": [
+    "wp-sekirei"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte só diz que as batalhas ameaçam a vida",
+   "fontes": [
+    "wp-sekirei"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo nem outros mundos",
+   "fontes": [
+    "wp-sekirei"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não fala em deuses",
+   "fontes": [
+    "wp-sekirei"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "as Sekirei, raça extraterrestre, são o único povo além dos humanos",
+   "fontes": [
+    "wp-sekirei"
+   ]
+  }
+ ]
+}

@@ -7,7 +7,7 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
 | Módulos JavaScript | — | 280 |
-| Linhas dos módulos | 16.650 | 33.885 |
+| Linhas dos módulos | 16.650 | 33.898 |
 | Tamanho de obra.js | 175 KB | 10.3 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 111 |
 
@@ -79,6 +79,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | qualidade.js | 180 | 9.6 | 9 | 6 | sim | Qualidade do texto (v1.7): medidas objetivas comparadas a uma faixa de prosa humana. |
 | cenas.js | 179 | 17.8 | 11 | 2 | sim | Motor narrativo — v4.43 · P06-F: cenas funcionais (seção 60) — contrato de cena, funções de cena e beats. |
 | temas.js | 177 | 12.2 | 4 | 4 | sim | Temas e motivos (seção 71 · P07-G-01). |
+| canone-base.js | 173 | 18.4 | 15 | 4 | não | Motor narrativo — CA-C01, CA-C05, CA-C07: base canônica por franquia (formato 1). |
 | fora-de-cena.js | 173 | 13.7 | 1 | 1 | não | Motor narrativo — v4.42 · P05-H: simulação fora de cena com agendamento (seção 53). |
 | criterios.js | 170 | 14.1 | 7 | 9 | sim | Critérios de avaliação (seção 144, P18-A-02) — separados das fontes motivacionais. |
 | enredo-generico.js | 170 | 22.1 | 2 | 2 | sim | Motor narrativo — v4.45 · BUG-024: enredo genérico, sem o esqueleto do piloto. |
@@ -86,7 +87,6 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | emocoes.js | 167 | 13.5 | 2 | 2 | não | Leitor de emoções, motivos, gatilhos, oposição, obstáculos e necessidade em QUALQUER texto (Parte 23, faixa 161). |
 | catalogo.js | 166 | 15.5 | 4 | 4 | não | Catálogo do mundo narrativo: o que existe na história, por categoria e subtipo. |
 | pontuacao.js | 165 | 17.8 | 10 | 6 | sim | Fase 7 · pontuação multidimensional (seção 50), restrições obrigatórias (49) e calibração das métricas. |
-| canone-base.js | 162 | 16.8 | 14 | 4 | não | Motor narrativo — CA-C01, CA-C05, CA-C07: base canônica por franquia (formato 1). |
 | agentes-base.js | 161 | 14 | 7 | 5 | sim | Motor narrativo — v5.47 · P15-A-01: a base de agentes.js (tabelas e auxiliares do nível do módulo), separada |
 | analiseobra.js | 161 | 10.1 | 4 | 2 | não | Motor narrativo — v1.7 · Análise da obra (forma + narratologia). |
 | fabula-discurso.js | 159 | 14.1 | 6 | 1 | não | Motor narrativo — v4.49 · P08-A: separação entre fábula e discurso (seção 73). |
@@ -117,9 +117,9 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | avaliacao-humana.js | 113 | 9.5 | 8 | 1 | não | v4.64 · BUG-034 (seções 101 e 105): validação humana da calibração dos avaliadores. |
 | ficha.js | 112 | 12.6 | 7 | 1 | não | Ficha de agente em JSON (seção 152, P18-I-02): personagem, criatura, narrador e coletivo, validados por esquema, com |
 | preprocessar.js | 112 | 4.3 | 6 | 8 | não | T6 · Pré-processamento: palavras, tempos verbais e personagens. |
+| canone-crossover.js | 110 | 11.7 | 3 | 1 | não | Motor narrativo — CA-G01 e CA-G02: compatibilidade entre sistemas de poder e compilação de crossover. |
 | perguntas-narrativas.js | 110 | 12.3 | 3 | 3 | sim | Atualiza o registro depois do capítulo `cap`. `arcos`: os do registro de arcos (exportados, com perguntas); `objetivo(id)`: |
 | planejador.js | 109 | 8.4 | 5 | 1 | não | Motor narrativo — v4.23 · P05-B · planejador A* sobre os operadores declarativos da linguagem de ações. |
-| canone-crossover.js | 108 | 11.2 | 3 | 1 | não | Motor narrativo — CA-G01 e CA-G02: compatibilidade entre sistemas de poder e compilação de crossover. |
 | pacote-v2.js | 107 | 12 | 5 | 3 | sim | Motor narrativo — MN-C01: formato 2 do pacote de universo (entrada externa versionada) e conversor do formato 1. |
 | lote-duravel.js | 104 | 13.4 | 2 | 2 | não | Motor narrativo — MN-M03: lote durável. Arquivos externos são gravados com nome versionado (nunca por cima da versão |
 | metas.js | 103 | 9.5 | 6 | 4 | sim | Parte 29 · objetivos com peso, aposta e urgência; oposição com papéis e objetivos próprios; ponto de vista. |
@@ -138,7 +138,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | perfil-linguistico.js | 94 | 8.1 | 6 | 1 | não | Motor narrativo — v5.43 · P10-D-01: perfil linguístico por personagem. |
 | catalogos/bibliotecas.js | 92 | 9 | 8 | 1 | não | Motor narrativo — v5.32 · KB-D-01: bibliotecas de situações, conflitos e dilemas com pré-condições. |
 | obra-capitulo-06.js | 91 | 16 | 4 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: obra-capitulo-06 — parte de gerarObra (obra.js), movida para um módulo próprio. |
-| index-mn.js | 90 | 8.4 | 0 | 1 | não | Motor narrativo — exportações do programa MN (separadas do index.js para manter cada arquivo abaixo de 60 KB). |
+| index-mn.js | 90 | 8.5 | 0 | 1 | não | Motor narrativo — exportações do programa MN (separadas do index.js para manter cada arquivo abaixo de 60 KB). |
 | taxonomia3.js | 90 | 5.7 | 5 | 2 | não | Terceiro nível da taxonomia: subtipos dos subtipos. |
 | consolidacao.js | 89 | 8.5 | 4 | 3 | sim | Motor narrativo — v4.30 · P04-C: consolidação em níveis (cena → capítulo → arco → saga → obra). |
 | contratos-mn.js | 87 | 8.6 | 7 | 2 | não | Motor narrativo — MN-A05: contratos de domínio (Evento, Estado, Cena, Plano, Fato, Capítulo, Salvo) com validação de |
@@ -686,3 +686,169 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-H03 | Relatório final de cobertura por franquia e nível, com as lacunas | undefined | concluida |
 | CA-H04 | Manual do autor para a base canônica (franquia, continuidade, ponto de corte, modo de entrada, crossover) | undefined | concluida |
 | CA-H05 | Encerrar o programa CA: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte | undefined | concluida |
+| CB-A01 | Modelo das regras do mundo: o sobrenatural existe? de onde vem o poder, como se obtém, custo, limites, quem pode usar, herança, tecnologia, morte e pós-vida, tempo e dimensões, divindades, espécies | undefined | concluida |
+| CB-A02 | Tipos de obra e continuidades para quadrinhos (Terras, reboots e crises), séries live-action e tokusatsu, livros, peças e jogos | undefined | concluida |
+| CB-A03 | Grupos de franquias (multisséries como Kamen Rider, Marvel e DC) com pontes canônicas entre os membros | undefined | concluida |
+| CB-R01 | Regras do mundo de jujutsu-kaisen | undefined | concluida |
+| CB-R02 | Regras do mundo de dragon-ball | undefined | concluida |
+| CB-R03 | Regras do mundo de naruto | undefined | concluida |
+| CB-R04 | Regras do mundo de bleach | undefined | concluida |
+| CB-R05 | Regras do mundo de demon-slayer | undefined | concluida |
+| CB-R06 | Regras do mundo de my-hero-academia | undefined | concluida |
+| CB-R07 | Regras do mundo de nanatsu-no-taizai | undefined | concluida |
+| CB-R08 | Regras do mundo de one-piece | undefined | concluida |
+| CB-R09 | Regras do mundo de sekirei | undefined | concluida |
+| CB-R10 | Regras do mundo de evangelion | undefined | concluida |
+| CB-R11 | Regras do mundo de pokemon | undefined | concluida |
+| CB-R12 | Regras do mundo de digimon | undefined | concluida |
+| CB-R13 | Regras do mundo de yu-gi-oh | undefined | concluida |
+| CB-R14 | Regras do mundo de zatch-bell | undefined | concluida |
+| CB-R15 | Regras do mundo de code-geass | undefined | concluida |
+| CB-R16 | Regras do mundo de berserk | undefined | concluida |
+| CB-R17 | Regras do mundo de basilisk | undefined | concluida |
+| CB-R18 | Regras do mundo de hells-paradise | undefined | concluida |
+| CB-R19 | Regras do mundo de hunter-x-hunter | undefined | concluida |
+| CB-R20 | Regras do mundo de toriko | undefined | concluida |
+| CB-R21 | Regras do mundo de prison-school | undefined | concluida |
+| CB-R22 | Regras do mundo de rosario-vampire | undefined | concluida |
+| CB-R23 | Regras do mundo de negima | undefined | concluida |
+| CB-R24 | Regras do mundo de lord-of-mysteries | undefined | concluida |
+| CB-R25 | Regras do mundo de sakamoto-days | undefined | concluida |
+| CB-R26 | Regras do mundo de mirai-nikki | undefined | concluida |
+| CB-R27 | Regras do mundo de spy-x-family | undefined | concluida |
+| CB-R28 | Regras do mundo de black-clover | undefined | concluida |
+| CB-R29 | Regras do mundo de yu-yu-hakusho | undefined | concluida |
+| CB-R30 | Regras do mundo de jojo | undefined | concluida |
+| CB-R31 | Regras do mundo de highschool-of-the-dead | undefined | concluida |
+| CB-R32 | Regras do mundo de cardcaptor-sakura | undefined | concluida |
+| CB-R33 | Regras do mundo de inuyasha | undefined | concluida |
+| CB-R34 | Regras do mundo de rurouni-kenshin | undefined | concluida |
+| CB-R35 | Regras do mundo de akame-ga-kill | undefined | concluida |
+| CB-R36 | Regras do mundo de overlord | undefined | concluida |
+| CB-R37 | Regras do mundo de magi | undefined | concluida |
+| CB-R38 | Regras do mundo de astra-lost-in-space | undefined | concluida |
+| CB-R39 | Regras do mundo de chobits | undefined | concluida |
+| CB-R40 | Regras do mundo de fullmetal-alchemist | undefined | concluida |
+| CB-D01 | Núcleo canônico de Cowboy Bebop (anime (principal), filme Knockin' on Heaven's Door, dois mangás, série live-action da Netflix) | undefined | concluida |
+| CB-D02 | Núcleo canônico de Blade & Soul (jogo MMORPG (principal), anime de 2014, Blade & Soul Revolution e quadrinhos) | undefined | pendente |
+| CB-D03 | Núcleo canônico de Mushoku Tensei (web novel e light novel (principal), mangá, anime) | undefined | pendente |
+| CB-D04 | Núcleo canônico de Guilty Gear (jogos de luta (principal, de Guilty Gear a Strive), anime Strive: Dual Rulers, romances e dramas) | undefined | pendente |
+| CB-D05 | Núcleo canônico de Harry Potter (os sete livros (principal), os oito filmes, Animais Fantásticos e A Criança Amaldiçoada) | undefined | pendente |
+| CB-D06 | Núcleo canônico de Matrix (os quatro filmes (principal), Animatrix, jogos (Enter the Matrix, The Matrix Online, Path of Neo) e quadrinhos) | undefined | concluida |
+| CB-D07 | Núcleo canônico de Marvel (quadrinhos) (Terra-616 (principal), Ultimate (Terra-1610 e Terra-6160) e outras Terras) | undefined | pendente |
+| CB-D08 | Núcleo canônico de Marvel nos filmes (MCU e outros) (MCU (Terra-199999, filmes e séries, fases e sagas), X-Men da Fox, Homem-Aranha da Sony) | undefined | pendente |
+| CB-D09 | Núcleo canônico de Marvel em animação (X-Men: The Animated Series e X-Men '97, Spider-Man (1994), The Spectacular Spider-Man, Avengers: Earth's Mightiest Heroes, filmes animados) | undefined | pendente |
+| CB-D10 | Núcleo canônico de Marvel em mangá (Spider-Man (mangá de Ikegami), X-Men (mangá), Marvel Anime e outras versões em mangá) | undefined | pendente |
+| CB-D11 | Núcleo canônico de DC (quadrinhos) (Terra principal (Nova Terra, Novos 52, Renascimento e Infinite Frontier), Crises e Terras do multiverso) | undefined | pendente |
+| CB-D12 | Núcleo canônico de DC nos filmes (DCEU, DCU e outros) (DCEU (2013–2023), DCU (desde 2025), trilogia Batman de Nolan e outros filmes) | undefined | pendente |
+| CB-D13 | Núcleo canônico de DC em animação (DCAU (Batman: TAS, Superman: TAS, Liga da Justiça), Young Justice, Teen Titans, DCAMU e outras) | undefined | pendente |
+| CB-D14 | Núcleo canônico de DC em mangá (Batman: Justice Buster, Batman Ninja, Superman vs. Meshi, Batman e a Liga da Justiça (mangá) e outros) | undefined | pendente |
+| CB-D15 | Núcleo canônico de Kamen Rider (1971) (série de TV de 1971 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D16 | Núcleo canônico de Kamen Rider V3 (série de TV de 1973 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D17 | Núcleo canônico de Kamen Rider X (série de TV de 1974 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D18 | Núcleo canônico de Kamen Rider Amazon (série de TV de 1974 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D19 | Núcleo canônico de Kamen Rider Stronger (série de TV de 1975 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D20 | Núcleo canônico de Kamen Rider (Skyrider) (série de TV de 1979 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D21 | Núcleo canônico de Kamen Rider Super-1 (série de TV de 1980 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D22 | Núcleo canônico de Kamen Rider Black (série de TV de 1987 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D23 | Núcleo canônico de Kamen Rider Black RX (série de TV de 1988 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D24 | Núcleo canônico de Kamen Rider Kuuga (série de TV de 2000 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D25 | Núcleo canônico de Kamen Rider Agito (série de TV de 2001 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D26 | Núcleo canônico de Kamen Rider Ryuki (série de TV de 2002 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D27 | Núcleo canônico de Kamen Rider 555 (Faiz) (série de TV de 2003 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D28 | Núcleo canônico de Kamen Rider Blade (série de TV de 2004 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D29 | Núcleo canônico de Kamen Rider Hibiki (série de TV de 2005 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D30 | Núcleo canônico de Kamen Rider Kabuto (série de TV de 2006 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D31 | Núcleo canônico de Kamen Rider Den-O (série de TV de 2007 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D32 | Núcleo canônico de Kamen Rider Kiva (série de TV de 2008 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D33 | Núcleo canônico de Kamen Rider Decade (série de TV de 2009 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D34 | Núcleo canônico de Kamen Rider W (série de TV de 2009 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D35 | Núcleo canônico de Kamen Rider OOO (série de TV de 2010 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D36 | Núcleo canônico de Kamen Rider Fourze (série de TV de 2011 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D37 | Núcleo canônico de Kamen Rider Wizard (série de TV de 2012 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D38 | Núcleo canônico de Kamen Rider Gaim (série de TV de 2013 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D39 | Núcleo canônico de Kamen Rider Drive (série de TV de 2014 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D40 | Núcleo canônico de Kamen Rider Ghost (série de TV de 2015 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D41 | Núcleo canônico de Kamen Rider Ex-Aid (série de TV de 2016 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D42 | Núcleo canônico de Kamen Rider Build (série de TV de 2017 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D43 | Núcleo canônico de Kamen Rider Zi-O (série de TV de 2018 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D44 | Núcleo canônico de Kamen Rider Zero-One (série de TV de 2019 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D45 | Núcleo canônico de Kamen Rider Saber (série de TV de 2020 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D46 | Núcleo canônico de Kamen Rider Revice (série de TV de 2021 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D47 | Núcleo canônico de Kamen Rider Geats (série de TV de 2022 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D48 | Núcleo canônico de Kamen Rider Gotchard (série de TV de 2023 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D49 | Núcleo canônico de Kamen Rider Gavv (série de TV de 2024 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D50 | Núcleo canônico de Kamen Rider Zeztz (série de TV de 2025 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D51 | Núcleo canônico de Kamen Rider MY-TH (série de TV de 2026 (principal), filmes, especiais e mangás) | undefined | pendente |
+| CB-D52 | Núcleo canônico de Tojima Tanzaburo Wants to Be a Kamen Rider (mangá (principal) e anime (2025–2026)) | undefined | pendente |
+| CB-E01 | Aprofundar Cowboy Bebop: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E02 | Aprofundar Blade & Soul: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E03 | Aprofundar Mushoku Tensei: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E04 | Aprofundar Guilty Gear: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E05 | Aprofundar Harry Potter: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E06 | Aprofundar Matrix: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E07 | Aprofundar Marvel (quadrinhos): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E08 | Aprofundar Marvel nos filmes (MCU e outros): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E09 | Aprofundar Marvel em animação: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E10 | Aprofundar Marvel em mangá: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E11 | Aprofundar DC (quadrinhos): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E12 | Aprofundar DC nos filmes (DCEU, DCU e outros): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E13 | Aprofundar DC em animação: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E14 | Aprofundar DC em mangá: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E15 | Aprofundar Kamen Rider (1971): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E16 | Aprofundar Kamen Rider V3: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E17 | Aprofundar Kamen Rider X: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E18 | Aprofundar Kamen Rider Amazon: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E19 | Aprofundar Kamen Rider Stronger: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E20 | Aprofundar Kamen Rider (Skyrider): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E21 | Aprofundar Kamen Rider Super-1: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E22 | Aprofundar Kamen Rider Black: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E23 | Aprofundar Kamen Rider Black RX: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E24 | Aprofundar Kamen Rider Kuuga: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E25 | Aprofundar Kamen Rider Agito: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E26 | Aprofundar Kamen Rider Ryuki: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E27 | Aprofundar Kamen Rider 555 (Faiz): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E28 | Aprofundar Kamen Rider Blade: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E29 | Aprofundar Kamen Rider Hibiki: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E30 | Aprofundar Kamen Rider Kabuto: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E31 | Aprofundar Kamen Rider Den-O: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E32 | Aprofundar Kamen Rider Kiva: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E33 | Aprofundar Kamen Rider Decade: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E34 | Aprofundar Kamen Rider W: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E35 | Aprofundar Kamen Rider OOO: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E36 | Aprofundar Kamen Rider Fourze: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E37 | Aprofundar Kamen Rider Wizard: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E38 | Aprofundar Kamen Rider Gaim: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E39 | Aprofundar Kamen Rider Drive: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E40 | Aprofundar Kamen Rider Ghost: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E41 | Aprofundar Kamen Rider Ex-Aid: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E42 | Aprofundar Kamen Rider Build: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E43 | Aprofundar Kamen Rider Zi-O: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E44 | Aprofundar Kamen Rider Zero-One: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E45 | Aprofundar Kamen Rider Saber: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E46 | Aprofundar Kamen Rider Revice: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E47 | Aprofundar Kamen Rider Geats: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E48 | Aprofundar Kamen Rider Gotchard: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E49 | Aprofundar Kamen Rider Gavv: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E50 | Aprofundar Kamen Rider Zeztz: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E51 | Aprofundar Kamen Rider MY-TH: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E52 | Aprofundar Tojima Tanzaburo Wants to Be a Kamen Rider: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-F01 | One Piece: linha do tempo datada da Library of Ohara (thelibraryofohara.com), do passado remoto ao presente, conferida com as outras fontes | undefined | pendente |
+| CB-F02 | Rosario + Vampire: o mangá inteiro (Temporadas I e II), com elenco, eventos e glossário do mangá separados do anime | undefined | pendente |
+| CB-F03 | Mangá em toda franquia: toda adaptação ou obra em mangá registrada como continuidade, com eventos próprios ou sem divergência registrada | undefined | pendente |
+| CB-F04 | Marvel e DC: eras editoriais, grandes eventos e as Terras do multiverso | undefined | pendente |
+| CB-F05 | Filmes de Marvel e DC: cada filme e série com o lugar na linha do tempo (fases, sagas, universos) | undefined | pendente |
+| CB-F06 | Kamen Rider: catálogo de Riders de todas as séries (usuário, dispositivo de transformação, formas principais) | undefined | pendente |
+| CB-F07 | Harry Potter: feitiços, criaturas, objetos mágicos, Casas e as regras da magia | undefined | pendente |
+| CB-F08 | Mushoku Tensei: sistema de magia (níveis, escolas, encantamentos), estilos de espada e raças | undefined | pendente |
+| CB-F09 | Guilty Gear: linha do tempo dos jogos (Cruzada, Gears, Magia) e o elenco jogável de cada jogo | undefined | pendente |
+| CB-F10 | Matrix: regras da simulação, versões da Matrix e ciclos do Escolhido, e as obras derivadas na ordem | undefined | pendente |
+| CB-F11 | Blade & Soul (escolas marciais, classes e raças) e Cowboy Bebop (sistema solar colonizado, Gates, sindicatos) | undefined | pendente |
+| CB-G01 | Matriz de compatibilidade ampliada às franquias novas, a partir das regras do mundo (magia, tecnologia, tokusatsu, quadrinhos) | undefined | pendente |
+| CB-G02 | Gerar um capítulo de transmigração ou reencarnação em cada franquia nova | undefined | pendente |
+| CB-G03 | Demonstração: um viajante atravessa Harry Potter, Matrix e Kamen Rider, com memória, inventário e poderes convertidos pelas regras do mundo | undefined | pendente |
+| CB-H01 | Auditoria de amostra (franquias novas e regras do mundo) contra as fontes citadas, por revisores separados | undefined | pendente |
+| CB-H02 | Consistência temporal e de estado em todas as franquias (novas e antigas) | undefined | pendente |
+| CB-H03 | Relatório final de cobertura (níveis A, B, C e R) de todas as franquias, com as lacunas | undefined | pendente |
+| CB-H04 | Manual do autor atualizado: regras do mundo, grupos de franquias, quadrinhos, tokusatsu e livros | undefined | pendente |
+| CB-H05 | Encerrar o programa CB: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte | undefined | pendente |

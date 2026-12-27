@@ -1,0 +1,118 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-bebop",
+   "titulo": "Cowboy Bebop — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cowboy_Bebop"
+  },
+  {
+   "id": "wp-bebop-episodios",
+   "titulo": "List of Cowboy Bebop episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes"
+  },
+  {
+   "id": "wp-bebop-personagens",
+   "titulo": "List of Cowboy Bebop characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "anime",
+   "titulo": "Cowboy Bebop (anime, 26 sessões)",
+   "tipo": "anime",
+   "anos": "1998–1999",
+   "cont": "anime"
+  },
+  {
+   "id": "filme",
+   "titulo": "Cowboy Bebop: Knockin' on Heaven's Door",
+   "tipo": "filme",
+   "anos": "2001",
+   "cont": "filme"
+  },
+  {
+   "id": "manga-shooting-star",
+   "titulo": "Cowboy Bebop: Shooting Star (mangá de Cain Kuga)",
+   "tipo": "manga",
+   "anos": "1997–1998",
+   "cont": "manga-shooting-star"
+  },
+  {
+   "id": "manga-nanten",
+   "titulo": "Cowboy Bebop (mangá de Yutaka Nanten)",
+   "tipo": "manga",
+   "anos": "1998–2000",
+   "cont": "manga-nanten"
+  },
+  {
+   "id": "netflix",
+   "titulo": "Cowboy Bebop (série live-action da Netflix)",
+   "tipo": "live-action",
+   "anos": "2021",
+   "cont": "netflix"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "filme",
+   "nome": "filme (entre as sessões 22 e 23)",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "manga-shooting-star",
+   "nome": "mangá Shooting Star",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-bebop",
+    "nota": "a fonte só registra a publicação"
+   }
+  },
+  {
+   "id": "manga-nanten",
+   "nome": "mangá de Yutaka Nanten",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "netflix",
+   "nome": "série da Netflix",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-bebop",
+    "nota": "a fonte não descreve como a história difere do anime"
+   }
+  }
+ ],
+ "generos": [
+  "ficcao-cientifica",
+  "acao",
+  "noir"
+ ],
+ "tags": [
+  "tecnologia",
+  "espaco"
+ ],
+ "id": "cowboy-bebop",
+ "nome": "Cowboy Bebop",
+ "criadores": [
+  "Shinichirō Watanabe",
+  "Sunrise"
+ ],
+ "referencias": {
+  "arcos": [
+   "Caçadas pelo Sistema Solar",
+   "O Dragão Vermelho",
+   "As luas de Júpiter",
+   "Os passados de cada um"
+  ],
+  "fonte": "wp-bebop-episodios",
+  "personagensNomeados": 39,
+  "personagensNomeadosNota": "a lista de personagens conta 40 nomes, mas Alfredo é o nome verdadeiro de Punch"
+ }
+}

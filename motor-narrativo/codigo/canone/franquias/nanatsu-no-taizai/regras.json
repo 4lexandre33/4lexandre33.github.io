@@ -1,0 +1,95 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: a magia, com poderes próprios de cada personagem (controle de elementos, invasão de mentes, devolver ataques) e as armas sagradas chamadas Tesouros Sagrados",
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "sistemas": [
+    "magia"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a fonte não dá uma origem geral; poderes específicos vêm de fragmentos da alma do Rei Demônio, da graça do arcanjo Mael, de uma árvore sagrada das fadas ou de sangue de Demônio Vermelho",
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "sistemas": [
+    "magia"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "concedido por seres como o Rei Demônio ou a Deusa Suprema, implantado com sangue de demônio ou tirado de objetos, como fragmentos do Caos",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o poder demoníaco pode levar a um estado de fúria; a Graça do Sol fere aos poucos o corpo do usuário; fragmentos do Caos tiram a humanidade e as lembranças de quem se ama",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "o auge de Escanor dura um minuto ao meio-dia; King é fraco sem a arma; o Contra-Ataque Total precisa de clones para chegar ao máximo",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "Cavaleiros Sagrados, os Sete Pecados Capitais e membros dos cinco grandes clãs",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "sim: Lancelot herda os poderes dos pais, Tristan herda poder demoníaco e sagrado, e Nasiens tem genes de fada",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "uma Britânia de estilo medieval, com cavaleiros e armaduras",
+   "fontes": [
+    "wp-sds",
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a morte pode ser revertida por maldições de reencarnação, reanimação de cadáveres e espíritos da vida; almas podem ser devoradas; Ban é imortal; o Purgatório é para onde as almas vão",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há outros reinos, como o Purgatório e o reino das fadas; a fonte não fala em viagem no tempo",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "o Rei Demônio (pai de Meliodas), a Deusa Suprema do clã das Deusas, arcanjos como Mael e Ludoshel, e a entidade Caos",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "os cinco grandes clãs: humanos, gigantes, fadas, deusas e demônios; também Demônios Vermelhos e espíritos da vida",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  }
+ ]
+}

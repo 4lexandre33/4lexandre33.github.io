@@ -1,0 +1,103 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: os Beyonders, com poderes de um dos 22 caminhos, cada um com Sequências de 9 a 0",
+   "fontes": [
+    "qd-lotm-poder",
+    "fd-lotm-sequencia"
+   ],
+   "sistemas": [
+    "caminhos-beyonder"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "as características Beyonder; a cosmologia liga os 22 caminhos padrão à Placa da Blasfêmia, e os não padrão aos Deuses Exteriores",
+   "fontes": [
+    "qd-lotm-poder",
+    "fd-lotm-sequencia"
+   ],
+   "sistemas": [
+    "caminhos-beyonder"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "bebe-se a poção da Sequência 9 de um caminho e sobe-se com as poções seguintes; o método de atuação, agir conforme o nome da Sequência, ajuda a digerir a poção",
+   "fontes": [
+    "qd-lotm-poder",
+    "gc-lotm-caminhos"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "perda de controle e loucura: o risco cresce com a Sequência e com caminhos que não combinam; material principal demais na poção tem consequências graves",
+   "fontes": [
+    "gc-lotm-caminhos",
+    "qd-lotm-poder"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a característica Beyonder não se destrói nem diminui; só há um deus verdadeiro (Sequência 0) por caminho, e chegar lá exige a Unicidade",
+   "fontes": [
+    "qd-lotm-poder",
+    "fd-lotm-sequencia"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem bebe a poção; caminhos vizinhos, agrupados por autoridades, permitem trocar de caminho em Sequências altas, com risco",
+   "fontes": [
+    "qd-lotm-poder",
+    "gc-lotm-caminhos"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a fonte não descreve herança de poder pelo sangue; a característica fica depois da morte e é disputada",
+   "fontes": [
+    "gc-lotm-caminhos"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "reinos como Loen, com vapor, armas de fogo e o oculto",
+   "fontes": [
+    "wp-lotm"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a característica Beyonder sobrevive à morte e pode ser recolhida; Klein volta à vida pela Névoa Cinza depois do sacrifício em Tingen",
+   "fontes": [
+    "gc-lotm-caminhos",
+    "sh-lotm-klein"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "acima da Névoa Cinza fica o Castelo de Sefirah; acima da Sequência 0 há os níveis ligados às Sefirot e os Grandes Antigos",
+   "fontes": [
+    "fd-lotm-sequencia",
+    "tgw-lotm-tarot"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "deuses verdadeiros na Sequência 0, anjos nas Sequências 2 e 1, Grandes Antigos e Deuses Exteriores acima das Sequências",
+   "fontes": [
+    "fd-lotm-sequencia"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, vampiros, descendentes de gigantes e criaturas míticas",
+   "fontes": [
+    "qd-lotm-seres",
+    "bili-lotm-tarot"
+   ]
+  }
+ ]
+}

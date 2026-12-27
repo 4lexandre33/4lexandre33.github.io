@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "acordar-no-casulo",
+   "nome": "tomar a pílula vermelha e acordar num casulo em 1999",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-m1-agentes",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "tripulante-de-zion",
+   "nome": "entrar como tripulante de uma nave de Zion antes do ataque das Sentinelas",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-m1-desperta",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "corpo-de-neo",
+   "nome": "ser Thomas Anderson na noite em que Trinity o procura",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-revolta",
+   "corpo": "neo",
+   "fontes": [
+    "wp-matrix"
+   ]
+  }
+ ]
+}

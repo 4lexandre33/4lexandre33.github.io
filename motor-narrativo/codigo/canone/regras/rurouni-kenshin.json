@@ -1,0 +1,95 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "quase só artes marciais, com algumas habilidades fora do comum: Jin-e hipnotiza projetando o ki (Shin no Ippō), Usui tem audição sobre-humana (Shingan), Henya voa com dinamite",
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "sistemas": [
+    "kenjutsu"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o treino de estilos de espada e de luta",
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "sistemas": [
+    "kenjutsu"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por ensino de mestre a aluno: Kenshin recusa ensinar seu estilo a Yahiko, que treina o Kamiya Kasshin-ryū com Kaoru",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "Henya passou fome até ficar esquelético para conseguir voar",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "as lutas de Shishio têm limite de quinze minutos; a sakabatō de Kenshin quase não mata quando usada do jeito comum",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem treina; a fonte não dá regra geral",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "o Kamiya Kasshin-ryū passa pela família Kamiya; o título de Okashira da Oniwabanshū passa de Aoshi para Misao",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "período Meiji, com polícia, metralhadoras Gatling, o encouraçado Rengoku, armas do mercado negro, canhão Armstrong e lança-granadas",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "o Inferno existe como lugar: Hōji escreve que vai servir seu senhor no Inferno, e personagens se reencontram lá",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo nem outros mundos",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "Anji, monge budista caído, invoca Fudō Myō-ō; a fonte não descreve deuses agindo",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos; Iwanbō é um boneco feito de cadáveres humanos",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: a alquimia, ciência que funciona como magia sob regras: o alquimista desenha círculos de transmutação para dar forma a coisas a partir do que existe; a alkahestria é mais voltada à medicina",
+   "fontes": [
+    "wp-fma"
+   ],
+   "sistemas": [
+    "alquimia"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a Pedra Filosofal é feita prendendo milhares de almas humanas por alquimia",
+   "fontes": [
+    "wp-fma"
+   ],
+   "sistemas": [
+    "alquimia"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "os alquimistas aprendem com mestres, como Izumi Curtis",
+   "fontes": [
+    "wp-fma"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "transmutações que falham, sobretudo a humana, se voltam contra o alquimista; a Verdade toma parte do corpo como punição; ver o Portão da Verdade costuma enlouquecer",
+   "fontes": [
+    "wp-fma"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a Lei da Troca Equivalente: algo de igual valor precisa ser perdido; a transmutação falha se faltam partes; a transmutação humana é tabu",
+   "fontes": [
+    "wp-fma"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "alquimistas treinados, sobretudo os Alquimistas Federais recrutados pelo governo; os ishbalanos rejeitam a alquimia por religião",
+   "fontes": [
+    "wp-fma"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a fonte não fala em herança",
+   "fontes": [
+    "wp-fma"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "steampunk, inspirado na Europa da virada para o século XX; o automail dá próteses mecânicas",
+   "fontes": [
+    "wp-fma"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a transmutação humana não dá certo porque nada físico equivale a uma alma; a tentativa dos Elric de reviver a mãe falha; Alphonse sacrifica a alma para devolver o braço de Edward",
+   "fontes": [
+    "wp-fma"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "o Portão da Verdade mostra toda a informação do universo; no fim, o Pai é puxado para dentro dele",
+   "fontes": [
+    "wp-fma"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a Verdade, entidade quase divina que regula toda a alquimia; o Pai, criador dos homúnculos, busca a divindade absorvendo o ser além do Portão",
+   "fontes": [
+    "wp-fma"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "homúnculos, humanos artificiais feitos com Pedras Filosofais, e quimeras",
+   "fontes": [
+    "wp-fma"
+   ]
+  }
+ ]
+}

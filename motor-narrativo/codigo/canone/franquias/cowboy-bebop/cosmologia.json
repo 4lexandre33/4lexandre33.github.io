@@ -1,0 +1,64 @@
+{
+ "eras": [
+  {
+   "id": "era-portal",
+   "nome": "O acidente do portal",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "cerca de cinquenta anos antes de 2071, um acidente com um portal do hiperespaço deixa a Terra quase inabitável, e a humanidade coloniza planetas e luas do Sistema Solar",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "era-dragao",
+   "nome": "Spike no Dragão Vermelho",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "Spike e Vicious são parceiros no sindicato; Spike e Julia planejam fugir juntos, e Spike finge a própria morte",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "era-2071",
+   "nome": "2071, a bordo da Bebop",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "Spike, Jet, Faye, Ed e Ein caçam recompensas pelo Sistema Solar",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "era-depois",
+   "nome": "Depois do fim",
+   "ancora": "depois-da-obra",
+   "ordem": 4,
+   "descricao": "o destino de Spike nunca foi confirmado oficialmente; Faye volta à Bebop",
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "sistema-solar",
+   "nome": "Sistema Solar colonizado",
+   "descricao": "planetas rochosos e luas habitados depois que a Terra quase ficou inabitável",
+   "fontes": [
+    "wp-bebop"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-contratos",
+   "nome": "contratos de recompensa",
+   "descricao": "com o crime em alta, a Polícia Interplanetária (ISSP) criou um sistema legal de contratos: caçadores registrados, os \"cowboys\", entregam criminosos vivos em troca de recompensa",
+   "fontes": [
+    "wp-bebop"
+   ]
+  }
+ ]
+}

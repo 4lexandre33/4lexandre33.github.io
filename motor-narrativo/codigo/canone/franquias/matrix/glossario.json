@@ -1,0 +1,279 @@
+{
+ "termos": [
+  {
+   "id": "pilula-vermelha-t",
+   "termo": "pílula vermelha",
+   "original": "red pill",
+   "def": "a escolha de acordar no mundo real",
+   "fontes": [
+    "wp-matrix-1999"
+   ]
+  },
+  {
+   "id": "pilula-azul-t",
+   "termo": "pílula azul",
+   "original": "blue pill",
+   "def": "a escolha de continuar na simulação; o Analista as receita a Anderson",
+   "fontes": [
+    "wp-matrix-1999",
+    "wp-matrix-resurrections"
+   ]
+  },
+  {
+   "id": "matrix-t",
+   "termo": "Matrix",
+   "original": "the Matrix",
+   "def": "a simulação ligada às mentes humanas",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "zion-t",
+   "termo": "Zion",
+   "original": "Zion",
+   "def": "o enclave dos humanos livres",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "nabucodonosor-t",
+   "termo": "Nabucodonosor",
+   "original": "Nebuchadnezzar",
+   "def": "o aerodeslizador de Morpheus",
+   "fontes": [
+    "wp-matrix-1999"
+   ]
+  },
+  {
+   "id": "agente-t",
+   "termo": "Agente",
+   "original": "Agent",
+   "def": "programa consciente que protege o sistema",
+   "fontes": [
+    "wp-matrix-1999"
+   ]
+  },
+  {
+   "id": "sentinela",
+   "termo": "Sentinela",
+   "original": "Sentinel",
+   "def": "máquina que caça os humanos livres",
+   "fontes": [
+    "wp-matrix-1999"
+   ]
+  },
+  {
+   "id": "pem",
+   "termo": "PEM",
+   "original": "electromagnetic pulse",
+   "def": "o pulso que desativa máquinas, inclusive as defesas de quem o usa",
+   "fontes": [
+    "wp-matrix-1999",
+    "wp-matrix-revolutions"
+   ]
+  },
+  {
+   "id": "aerodeslizador",
+   "termo": "aerodeslizador",
+   "original": "hovercraft",
+   "def": "as naves dos humanos livres",
+   "fontes": [
+    "wp-matrix-1999"
+   ]
+  },
+  {
+   "id": "escolhido-t",
+   "termo": "o Escolhido",
+   "original": "the One",
+   "def": "quem pode mudar o código da Matrix",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "fonte-t",
+   "termo": "a Fonte",
+   "original": "the Source",
+   "def": "o centro da Matrix aonde Neo precisa chegar",
+   "fontes": [
+    "wp-matrix-reloaded"
+   ]
+  },
+  {
+   "id": "programa-t",
+   "termo": "programa",
+   "original": "program",
+   "def": "ser que existe dentro da Matrix",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "autoimagem-residual",
+   "termo": "autoimagem residual",
+   "original": "residual self-image",
+   "def": "como a pessoa aparece dentro da Matrix",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "implante",
+   "termo": "implante cibernético",
+   "original": "cybernetic implant",
+   "def": "o que liga a mente à Matrix",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "energia-bioeletrica",
+   "termo": "energia bioelétrica",
+   "original": "bioelectric energy",
+   "def": "o que as máquinas extraem dos humanos",
+   "fontes": [
+    "wp-matrix",
+    "wp-matrix-1999"
+   ]
+  },
+  {
+   "id": "casulo",
+   "termo": "casulo",
+   "original": "pod",
+   "def": "onde o corpo humano fica preso",
+   "fontes": [
+    "wp-matrix-1999"
+   ]
+  },
+  {
+   "id": "cidade-maquinas-t",
+   "termo": "Cidade das Máquinas",
+   "original": "Machine City",
+   "def": "onde vive o líder das máquinas",
+   "fontes": [
+    "wp-matrix-revolutions"
+   ]
+  },
+  {
+   "id": "mobil-ave-t",
+   "termo": "Mobil Ave",
+   "original": "Mobil Ave",
+   "def": "estação entre a Matrix e o mundo das máquinas",
+   "fontes": [
+    "wp-matrix-revolutions"
+   ]
+  },
+  {
+   "id": "io-t",
+   "termo": "Io",
+   "original": "Io",
+   "def": "a cidade fundada por humanos e máquinas",
+   "fontes": [
+    "wp-matrix-resurrections"
+   ]
+  },
+  {
+   "id": "modal",
+   "termo": "Modal",
+   "original": "Modal",
+   "def": "a simulação que Anderson usa para criar personagens",
+   "fontes": [
+    "wp-matrix-resurrections"
+   ]
+  },
+  {
+   "id": "mnemosyne-t",
+   "termo": "Mnemosyne",
+   "original": "Mnemosyne",
+   "def": "o aerodeslizador de Bugs",
+   "fontes": [
+    "wp-matrix-resurrections"
+   ]
+  },
+  {
+   "id": "portas-dos-fundos",
+   "termo": "porta dos fundos",
+   "original": "backdoor",
+   "def": "passagem que o Keymaker abre",
+   "fontes": [
+    "wp-matrix-reloaded"
+   ]
+  },
+  {
+   "id": "reinicio",
+   "termo": "reinício",
+   "original": "reboot",
+   "def": "reiniciar a Matrix, como o Arquiteto pede ao Escolhido",
+   "fontes": [
+    "wp-matrix-reloaded"
+   ]
+  },
+  {
+   "id": "exilados",
+   "termo": "programas exilados",
+   "original": "exiled programs",
+   "def": "programas fora do sistema, como o Merovíngio",
+   "fontes": [
+    "wp-matrix-resurrections"
+   ]
+  },
+  {
+   "id": "segundo-renascimento",
+   "termo": "The Second Renaissance",
+   "original": "The Second Renaissance",
+   "def": "o curta do Animatrix sobre o começo da guerra",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "enter-the-matrix-t",
+   "termo": "Enter the Matrix",
+   "original": "Enter the Matrix",
+   "def": "o jogo paralelo a Reloaded",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "matrix-online",
+   "termo": "The Matrix Online",
+   "original": "The Matrix Online",
+   "def": "o jogo online que continua depois de Revolutions",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "codigo",
+   "termo": "código da Matrix",
+   "original": "code",
+   "def": "o que Neo passa a enxergar",
+   "fontes": [
+    "wp-matrix-1999",
+    "wp-matrix-revolutions"
+   ]
+  },
+  {
+   "id": "mjolnir-t",
+   "termo": "Mjolnir",
+   "original": "Mjolnir",
+   "def": "a nave que Niobe joga no portão de Zion",
+   "fontes": [
+    "wp-matrix-revolutions"
+   ]
+  },
+  {
+   "id": "logos-t",
+   "termo": "Logos",
+   "original": "Logos",
+   "def": "a nave de Niobe que leva Neo à Cidade das Máquinas",
+   "fontes": [
+    "wp-matrix-reloaded",
+    "wp-matrix-revolutions"
+   ]
+  }
+ ]
+}

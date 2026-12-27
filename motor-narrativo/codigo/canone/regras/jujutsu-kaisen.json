@@ -1,0 +1,96 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: energia amaldiçoada, técnicas amaldiçoadas, expansões de domínio e a Restrição Celestial",
+   "fontes": [
+    "wp-jjk"
+   ],
+   "sistemas": [
+    "energia-amaldicoada"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a energia amaldiçoada nasce das emoções negativas e corre pelo corpo de todo ser vivo",
+   "fontes": [
+    "wp-jjk"
+   ],
+   "sistemas": [
+    "energia-amaldicoada"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "feiticeiros aprendem a controlar o próprio fluxo de energia; os mais fortes a refinam em técnicas; alguns nascem com a Restrição Celestial",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a Restrição Celestial troca a saúde do corpo por força física ou energia; a energia que vaza sem controle dá origem a maldições; votos vinculantes dão poder em troca de uma restrição",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a expansão de domínio fechada prende o alvo e garante o acerto; a aberta alcança mais longe sem área fechada; a fonte não descreve outros limites gerais",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "os feiticeiros controlam a energia; a maioria das pessoas não consegue e a deixa vazar; há usuários de maldições, como Suguru Geto",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "algumas técnicas passam pelo sangue das famílias; a Restrição Celestial vem de nascença",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "o Japão de hoje (Tóquio, Shibuya, Quioto); a fonte não fala em tecnologia própria do jujutsu",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a morte costuma ser definitiva (Gojo morre; Sukuna se desfaz); Kenjaku usa o cadáver de Geto, o que é possessão e não ressurreição; Tengen é imortal; a fonte não descreve vida após a morte",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo nem outros mundos; as expansões de domínio criam espaços fechados",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não fala em deuses; Sukuna é um feiticeiro antigo",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "espíritos amaldiçoados inteligentes, muitas vezes com forma de criaturas do folclore (onryō, yūrei, yōkai); em Modulo, os simurianos",
+   "fontes": [
+    "wp-jjk",
+    "wp-jjk-personagens"
+   ]
+  }
+ ]
+}

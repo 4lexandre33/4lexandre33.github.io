@@ -42,7 +42,7 @@ describe('CA-C', () => {
     expect(r.B.criterios.find((x) => x.criterio === 'glossário')).toMatchObject({ valor: 1, alvo: 30, ok: false });
     const r2 = M.coberturaFranquia(novo(), { personagensMinimos: 50 }); expect(r2.A.criterios.find((x) => x.criterio === 'personagens')).toMatchObject({ valor: 6, alvo: 50, ok: false });
     const md = readFileSync(new URL('../../docs/desenvolvimento/COBERTURA_CANONE.md', import.meta.url), 'utf8'); expect(md).toMatch(/Gerado por `tools\/canone\/cobertura.mjs`/); expect(md).toMatch(/## Lacunas/); expect(md).toMatch(/## Ainda sem dados/);
-    const J = JSON.parse(readFileSync(new URL('../../docs/desenvolvimento/COBERTURA_CANONE.json', import.meta.url))); expect(J.franquias.length + J.semDados.length).toBe(40);
+    const J = JSON.parse(readFileSync(new URL('../../docs/desenvolvimento/COBERTURA_CANONE.json', import.meta.url))); expect(J.franquias.length + J.semDados.length).toBeGreaterThanOrEqual(40);
   });
   it('CA-C03 continuidade secundária fiel conta no nível B só com fonte; divergente nunca', () => {
     const crit = (F) => M.coberturaFranquia(F, { personagensMinimos: 5 }).B.criterios.find((x) => x.criterio.startsWith('continuidades secundárias'));

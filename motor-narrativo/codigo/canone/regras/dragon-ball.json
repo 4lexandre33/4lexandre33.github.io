@@ -1,0 +1,97 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: técnicas de ki como o Kamehameha, voo, teletransporte e fusão; as Esferas do Dragão realizam desejos; os Senzu curam",
+   "fontes": [
+    "wp-db"
+   ],
+   "sistemas": [
+    "ki"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a fonte não diz de onde vem o ki da maioria; a Genki-Dama junta a energia de todos os seres de um planeta",
+   "fontes": [
+    "wp-db"
+   ],
+   "sistemas": [
+    "ki"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "treino com mestres como o Mestre Kame e Kami; Karin dá a Goku um aumento de força; dois lutadores podem se fundir",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não descreve um custo geral; Goku dá a vida contra Cell",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "Shenlong concede um desejo por vez; matar Piccolo mataria Kami e as esferas, que morrem com o criador",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quase todos os lutadores voam; só Goku tem o teletransporte; a fusão exige um par",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Goku e Vegeta são saiyajins, raça extraterrestre quase extinta; Piccolo é a reencarnação do Grande Rei Demônio Piccolo",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "mistura de ficção científica e fantasia: androides do Doutor Gero, naves espaciais e máquina do tempo",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a morte não é definitiva: as esferas revivem os mortos; Goku treina no outro mundo com o Senhor do Norte; Majin Boo reencarna em Oob",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há viagem no tempo (Trunks vem do futuro), outros planetas como Namekusei e o outro mundo; em Super, Zeno pode apagar universos inteiros",
+   "fontes": [
+    "wp-db",
+    "wp-db-super"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "Kami, criador das esferas; o Senhor do Norte; os dragões Shenlong e Porunga; em Super, Zeno apaga universos",
+   "fontes": [
+    "wp-db",
+    "wp-db-super"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "saiyajins, namekuseijins, o império galáctico de Freeza, o djinn Majin Boo e androides",
+   "fontes": [
+    "wp-db"
+   ]
+  }
+ ]
+}

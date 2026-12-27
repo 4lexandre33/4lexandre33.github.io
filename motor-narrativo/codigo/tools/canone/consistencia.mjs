@@ -43,7 +43,7 @@ export function verificarConsistencia(F) {
 }
 
 /** Resultado de todas as franquias: { franquias: [{id, contradicoes}], total }. */
-export function consistenciaDaBase() { const franquias = listarFranquias().map((id) => ({ id, contradicoes: verificarConsistencia(carregarFranquia(id)) })); return { franquias, total: franquias.reduce((s, f) => s + f.contradicoes.length, 0) }; }
+export function consistenciaDaBase(ids = listarFranquias()) { const franquias = ids.map((id) => ({ id, contradicoes: verificarConsistencia(carregarFranquia(id)) })); return { franquias, total: franquias.reduce((s, f) => s + f.contradicoes.length, 0) }; }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
   const R = consistenciaDaBase();

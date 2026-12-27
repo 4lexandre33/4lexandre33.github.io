@@ -1,0 +1,97 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: as Akuma no Mi dão poderes de transformação, e o Haki dá percepção e força de luta pela vontade",
+   "fontes": [
+    "wp-op"
+   ],
+   "sistemas": [
+    "fruta-e-haki"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o Haki é inato; a fonte não diz de onde vêm as Akuma no Mi, só que são frutas misteriosas",
+   "fontes": [
+    "wp-op"
+   ],
+   "sistemas": [
+    "fruta-e-haki"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "come-se a fruta (Luffy comeu a Gomu Gomu por acidente); o Haki é inato",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "quem come a fruta não consegue mais nadar e enfraquece na água",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a água enfraquece os usuários de fruta; o Haki é uma das poucas formas de ferir certos usuários; a pedra do mar (kairōseki) aparece na fonte",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem come uma fruta ganha o poder dela; tipos de fruta: Paramecia, Zoan e Logia; em Skypiea o Haki de observação se chama Mantra",
+   "fontes": [
+    "wp-op",
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a fonte não dá herança de poder; há linhagens como a família Vinsmoke e a família Nefertari",
+   "fontes": [
+    "wp-op",
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "navios da Marinha e do governo, pedra do mar e um carpinteiro naval ciborgue",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte principal não detalha; a morte de Roger é o ponto de partida da era dos piratas",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte só cobre o Planeta Azul; Eneru vai à Lua",
+   "fontes": [
+    "wp-op",
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não fala em deuses de verdade; Eneru se chama de \"Deus\" de Skypiea e leva o título ao pé da letra",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "anões, gigantes, sereianos, homens-peixe, tribos de braços e pernas longos, Minks, híbridos e raças artificiais; Chopper é uma rena, Brook um esqueleto",
+   "fontes": [
+    "wp-op"
+   ]
+  }
+ ]
+}

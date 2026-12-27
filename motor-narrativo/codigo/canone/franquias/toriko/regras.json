@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "em parte: os Gourmet Hunters treinam até níveis sobre-humanos; Toriko tem força e conhecimento dos animais fora do comum",
+   "fontes": [
+    "wp-toriko"
+   ],
+   "sistemas": [
+    "celulas-gourmet"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a fonte não diz de onde vem o poder; as Células Gourmet aumentam a força",
+   "fontes": [
+    "wp-toriko"
+   ],
+   "sistemas": [
+    "celulas-gourmet"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "implantando Células Gourmet no corpo ou por treino",
+   "fontes": [
+    "wp-toriko"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o Gourmet World é perigoso para quase todo humano, por causa dos animais e do clima extremo",
+   "fontes": [
+    "wp-toriko"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve limites",
+   "fontes": [
+    "wp-toriko"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "os Gourmet Hunters, contratados por restaurantes e ricos",
+   "fontes": [
+    "wp-toriko"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a fonte não fala em herança",
+   "fontes": [
+    "wp-toriko"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "civilização moderna no Human World; o IGO classifica os ingredientes pelo Nível de Captura, de 1 a 100",
+   "fontes": [
+    "wp-toriko"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte não trata de morte e revivência de pessoas; os Gourmet Revivers protegem ingredientes da extinção",
+   "fontes": [
+    "wp-toriko"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "o mundo se divide em Human World (cerca de 30% do planeta) e Gourmet World; a Era Gourmet começou há cinco séculos, no fim de uma guerra de cem anos",
+   "fontes": [
+    "wp-toriko"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "o ingrediente GOD, que o lendário Acacia usou para acabar com a guerra",
+   "fontes": [
+    "wp-toriko"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "a fonte só fala em feras perigosas, sem outra espécie inteligente",
+   "fontes": [
+    "wp-toriko"
+   ]
+  }
+ ]
+}

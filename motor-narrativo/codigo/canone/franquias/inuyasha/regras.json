@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: a Joia de Quatro Almas (Shikon) realizaria qualquer desejo; poder demoníaco, como a espada Tessaiga e a magia de raposa de Shippō; poderes de sacerdotisa, que Kagome treina",
+   "fontes": [
+    "wp-iy"
+   ],
+   "sistemas": [
+    "joia-shikon"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a fonte não diz a origem do poder",
+   "fontes": [
+    "wp-iy"
+   ],
+   "sistemas": [
+    "joia-shikon"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Inuyasha recebe a Tessaiga do pai; os fragmentos da joia se espalham pelo Japão em mãos de demônios e humanos, e Naraku junta todos",
+   "fontes": [
+    "wp-iy"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "Kohaku é mantido vivo e controlado por um fragmento; o desejo de Naraku prende ele e Kagome dentro da joia; Kikyo morre para dar vida a Kohaku",
+   "fontes": [
+    "wp-iy"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "Kaede contém Inuyasha com um colar mágico de contas",
+   "fontes": [
+    "wp-iy"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "sacerdotisas (Kikyo, Kagome), um monge (Miroku), exterminadores de demônios (Sango) e demônios (Naraku, Kōga)",
+   "fontes": [
+    "wp-iy"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Inuyasha é meio cão-demônio e meio humano, e Naraku é meio demônio; a continuação acompanha a filha de Inuyasha e Kagome e outros filhos meio demônios",
+   "fontes": [
+    "wp-iy"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "período Sengoku (Kagome chega em 1546), com guerras e samurais; a Tóquio moderna é a época de Kagome",
+   "fontes": [
+    "wp-iy"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Kikyo é cremada e depois ressuscitada; Naraku revive Kohaku depois de ele ser morto",
+   "fontes": [
+    "wp-iy"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há viagem no tempo: Kagome cai no Poço Come-Ossos e vai da Tóquio moderna ao período Sengoku; mais tarde o poço volta a funcionar e ela retorna",
+   "fontes": [
+    "wp-iy"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não fala em deuses; a Joia de Quatro Almas tem consciência",
+   "fontes": [
+    "wp-iy"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "yōkai: uma raposa demônio, uma tribo de lobos demônios, um meio demônio aranha, uma gata demônio de duas caudas, uma centopeia demônio",
+   "fontes": [
+    "wp-iy"
+   ]
+  }
+ ]
+}

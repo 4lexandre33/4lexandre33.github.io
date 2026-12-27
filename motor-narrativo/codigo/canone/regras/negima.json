@@ -1,0 +1,95 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: magia; parceiros firmam um Pactio, contrato mágico; Negi depois se especializa em Magia Negra",
+   "fontes": [
+    "wp-negima"
+   ],
+   "sistemas": [
+    "magia"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a fonte não diz a origem da magia",
+   "fontes": [
+    "wp-negima"
+   ],
+   "sistemas": [
+    "magia"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "treino com as alunas, e a especialização de Negi em Magia Negra",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o corpo de Asuna fica selado por cem anos no plano de terraformação de Negi; Nagi é possuído pelo Mago do Princípio",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve limites",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "Negi, alunas e parceiros, Evangeline, Fate, Chao e antigos membros da Ala Rubra",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "o neto de Negi, Tōta Konoe, é o protagonista da continuação UQ Holder!",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a máquina do tempo de Chao, Casseopeia, e um aparelho dela para saltar entre realidades",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Evangeline é uma vampira imortal; no futuro de Asuna, Negi e as colegas morreram, menos Evangeline",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "o Mundus Magicus é uma versão habitável de Marte criada por magia, em decadência; Chao viaja no tempo e volta à própria época; um portal mágico liga a Terra acima de Mahora",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses nomeados; o Mago do Princípio possui Nagi",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "Evangeline é vampira; a maior parte dos habitantes do Mundus Magicus foi criada por magia",
+   "fontes": [
+    "wp-negima"
+   ]
+  }
+ ]
+}

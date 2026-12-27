@@ -1,0 +1,19 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "cao-de-dados",
+   "nome": "cão de dados",
+   "descricao": "corgi geneticamente alterado, com inteligência quase humana",
+   "fontes": [
+    "wp-bebop"
+   ]
+  }
+ ]
+}

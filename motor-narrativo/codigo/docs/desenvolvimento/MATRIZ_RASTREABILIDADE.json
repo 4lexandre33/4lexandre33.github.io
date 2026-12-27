@@ -6956,48 +6956,249 @@
    "CA-E40"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E02 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E03 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E04 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E05 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E06 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E07 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E08 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E09 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E10 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E11 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E12 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E13 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E14 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E15 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E16 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E17 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E18 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E19 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E20 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E21 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E22 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E23 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E24 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E25 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E26 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E27 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E28 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E29 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E30 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E31 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E32 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E33 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E34 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E35 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E36 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E37 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E38 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E39 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E40 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   }
+  ]
  },
  {
   "requisito": "REQ-CA-F",
@@ -7015,11 +7216,11 @@
   "estados": [
    "concluida",
    "concluida",
-   "pendente",
    "concluida",
-   "pendente",
    "concluida",
-   "pendente",
+   "concluida",
+   "concluida",
+   "concluida",
    "concluida"
   ],
   "evidencias": [
@@ -7035,12 +7236,27 @@
    },
    {
     "tipo": "teste",
+    "ref": "tests/ca/catalogos.test.js › CA-F03 parceiros e evoluções de todas as séries; espécies com nível e atributo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
     "ref": "tests/ca/catalogos.test.js › CA-F04 cada catálogo com os poderes nomeados da obra principal, dono e regra",
     "data": "2026-12-27"
    },
    {
     "tipo": "teste",
+    "ref": "tests/ca/catalogos.test.js › CA-F05 baralho principal de cada protagonista e rival; regras por série",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
     "ref": "tests/ca/catalogos.test.js › CA-F06 22 caminhos com sequências 9 a 0",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/catalogos.test.js › CA-F07 todo termo com forma original e forma em português, e a fonte",
     "data": "2026-12-27"
    },
    {
@@ -7106,13 +7322,39 @@
    "CA-H05"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/encerramento.test.js › CA-H01 amostra de cada franquia conferida; erros corrigidos e taxa registrada",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/encerramento.test.js › CA-H02 verificador sem contradição em todas as franquias",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/encerramento.test.js › CA-H03 relatório gerado pelos dados, sem número escrito à mão",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/encerramento.test.js › CA-H04 manual com exemplo que roda",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/encerramento.test.js › CA-H05 teste de encerramento passa",
+    "data": "2026-12-27"
+   }
+  ]
  },
  {
   "requisito": "REQ-CA-CR-01",
@@ -7124,14 +7366,24 @@
   ],
   "estados": [
    "concluida",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida"
   ],
   "evidencias": [
    {
     "tipo": "teste",
     "ref": "tests/ca/fase-c.test.js › CA-C01 franquia de exemplo válida; referência quebrada, afirmação sem fonte ou continuidade desconhecida recusadas",
     "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/encerramento.test.js › CA-H01 amostra de cada franquia conferida; erros corrigidos e taxa registrada",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/encerramento.test.js › CA-H05 teste de encerramento passa",
+    "data": "2026-12-27"
    }
   ]
  },
@@ -7260,7 +7512,7 @@
   "estados": [
    "concluida",
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -7272,7 +7524,574 @@
     "tipo": "teste",
     "ref": "tests/ca/catalogos.test.js › CA-F08 índice gerado pelos dados de todas as franquias",
     "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/encerramento.test.js › CA-H02 verificador sem contradição em todas as franquias",
+    "data": "2026-12-27"
    }
   ]
+ },
+ {
+  "requisito": "REQ-CB-A",
+  "titulo": "Regras do mundo e formato para outras mídias (P0)",
+  "tarefas": [
+   "CB-A01",
+   "CB-A02",
+   "CB-A03"
+  ],
+  "estados": [
+   "concluida",
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/fase-a.test.js › CB-A01 questionário fixo no formato, validador recusa regra sem fonte ou pergunta sem resposta, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/fase-a.test.js › CB-A02 franquia de quadrinhos com duas Terras e um reboot validada; tipo de obra desconhecido recusado",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/fase-a.test.js › CB-A03 grupo com pontes válidas; ponte para franquia inexistente recusada; crossover usa a ponte",
+    "data": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CB-R",
+  "titulo": "Regras do mundo nas franquias existentes (P1)",
+  "tarefas": [
+   "CB-R01",
+   "CB-R02",
+   "CB-R03",
+   "CB-R04",
+   "CB-R05",
+   "CB-R06",
+   "CB-R07",
+   "CB-R08",
+   "CB-R09",
+   "CB-R10",
+   "CB-R11",
+   "CB-R12",
+   "CB-R13",
+   "CB-R14",
+   "CB-R15",
+   "CB-R16",
+   "CB-R17",
+   "CB-R18",
+   "CB-R19",
+   "CB-R20",
+   "CB-R21",
+   "CB-R22",
+   "CB-R23",
+   "CB-R24",
+   "CB-R25",
+   "CB-R26",
+   "CB-R27",
+   "CB-R28",
+   "CB-R29",
+   "CB-R30",
+   "CB-R31",
+   "CB-R32",
+   "CB-R33",
+   "CB-R34",
+   "CB-R35",
+   "CB-R36",
+   "CB-R37",
+   "CB-R38",
+   "CB-R39",
+   "CB-R40"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-CB-D",
+  "titulo": "Franquias novas: núcleo canônico (P1)",
+  "tarefas": [
+   "CB-D01",
+   "CB-D02",
+   "CB-D03",
+   "CB-D04",
+   "CB-D05",
+   "CB-D06",
+   "CB-D07",
+   "CB-D08",
+   "CB-D09",
+   "CB-D10",
+   "CB-D11",
+   "CB-D12",
+   "CB-D13",
+   "CB-D14",
+   "CB-D15",
+   "CB-D16",
+   "CB-D17",
+   "CB-D18",
+   "CB-D19",
+   "CB-D20",
+   "CB-D21",
+   "CB-D22",
+   "CB-D23",
+   "CB-D24",
+   "CB-D25",
+   "CB-D26",
+   "CB-D27",
+   "CB-D28",
+   "CB-D29",
+   "CB-D30",
+   "CB-D31",
+   "CB-D32",
+   "CB-D33",
+   "CB-D34",
+   "CB-D35",
+   "CB-D36",
+   "CB-D37",
+   "CB-D38",
+   "CB-D39",
+   "CB-D40",
+   "CB-D41",
+   "CB-D42",
+   "CB-D43",
+   "CB-D44",
+   "CB-D45",
+   "CB-D46",
+   "CB-D47",
+   "CB-D48",
+   "CB-D49",
+   "CB-D50",
+   "CB-D51",
+   "CB-D52"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-CB-E",
+  "titulo": "Franquias novas: aprofundamento (P2)",
+  "tarefas": [
+   "CB-E01",
+   "CB-E02",
+   "CB-E03",
+   "CB-E04",
+   "CB-E05",
+   "CB-E06",
+   "CB-E07",
+   "CB-E08",
+   "CB-E09",
+   "CB-E10",
+   "CB-E11",
+   "CB-E12",
+   "CB-E13",
+   "CB-E14",
+   "CB-E15",
+   "CB-E16",
+   "CB-E17",
+   "CB-E18",
+   "CB-E19",
+   "CB-E20",
+   "CB-E21",
+   "CB-E22",
+   "CB-E23",
+   "CB-E24",
+   "CB-E25",
+   "CB-E26",
+   "CB-E27",
+   "CB-E28",
+   "CB-E29",
+   "CB-E30",
+   "CB-E31",
+   "CB-E32",
+   "CB-E33",
+   "CB-E34",
+   "CB-E35",
+   "CB-E36",
+   "CB-E37",
+   "CB-E38",
+   "CB-E39",
+   "CB-E40",
+   "CB-E41",
+   "CB-E42",
+   "CB-E43",
+   "CB-E44",
+   "CB-E45",
+   "CB-E46",
+   "CB-E47",
+   "CB-E48",
+   "CB-E49",
+   "CB-E50",
+   "CB-E51",
+   "CB-E52"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-CB-F",
+  "titulo": "Catálogos e aprofundamentos pedidos (P1)",
+  "tarefas": [
+   "CB-F01",
+   "CB-F02",
+   "CB-F03",
+   "CB-F04",
+   "CB-F05",
+   "CB-F06",
+   "CB-F07",
+   "CB-F08",
+   "CB-F09",
+   "CB-F10",
+   "CB-F11"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-CB-G",
+  "titulo": "Crossover e geração com as franquias novas (P1)",
+  "tarefas": [
+   "CB-G01",
+   "CB-G02",
+   "CB-G03"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-CB-H",
+  "titulo": "Verificação e entrega (P0)",
+  "tarefas": [
+   "CB-H01",
+   "CB-H02",
+   "CB-H03",
+   "CB-H04",
+   "CB-H05"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-CB-CR-01",
+  "titulo": "Regras do mundo (poderes, magia, como funcionam) registradas em todo universo, de qualquer mídia",
+  "tarefas": [
+   "CB-A01",
+   "CB-R01",
+   "CB-R02",
+   "CB-R03",
+   "CB-R04",
+   "CB-R05",
+   "CB-R06",
+   "CB-R07",
+   "CB-R08",
+   "CB-R09",
+   "CB-R10",
+   "CB-R11",
+   "CB-R12",
+   "CB-R13",
+   "CB-R14",
+   "CB-R15",
+   "CB-R16",
+   "CB-R17",
+   "CB-R18",
+   "CB-R19",
+   "CB-R20",
+   "CB-R21",
+   "CB-R22",
+   "CB-R23",
+   "CB-R24",
+   "CB-R25",
+   "CB-R26",
+   "CB-R27",
+   "CB-R28",
+   "CB-R29",
+   "CB-R30",
+   "CB-R31",
+   "CB-R32",
+   "CB-R33",
+   "CB-R34",
+   "CB-R35",
+   "CB-R36",
+   "CB-R37",
+   "CB-R38",
+   "CB-R39",
+   "CB-R40"
+  ],
+  "estados": [
+   "concluida",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/fase-a.test.js › CB-A01 questionário fixo no formato, validador recusa regra sem fonte ou pergunta sem resposta, nível R na cobertura",
+    "data": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CB-CR-02",
+  "titulo": "Quadrinhos, livros, filmes, tokusatsu e jogos com continuidades próprias",
+  "tarefas": [
+   "CB-A02",
+   "CB-A03",
+   "CB-F04",
+   "CB-F05"
+  ],
+  "estados": [
+   "concluida",
+   "concluida",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/fase-a.test.js › CB-A02 franquia de quadrinhos com duas Terras e um reboot validada; tipo de obra desconhecido recusado",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/fase-a.test.js › CB-A03 grupo com pontes válidas; ponte para franquia inexistente recusada; crossover usa a ponte",
+    "data": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CB-CR-03",
+  "titulo": "Informações do mangá em toda franquia que tem mangá",
+  "tarefas": [
+   "CB-F02",
+   "CB-F03"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-CB-CR-04",
+  "titulo": "Toda afirmação com fonte, auditada por revisores separados",
+  "tarefas": [
+   "CB-H01",
+   "CB-H05"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
  }
 ]

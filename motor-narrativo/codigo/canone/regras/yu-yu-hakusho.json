@@ -1,0 +1,95 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: o reiki (energia espiritual), como o Rei Gun, um disparo de aura lançado pelo dedo indicador",
+   "fontes": [
+    "wp-yyh"
+   ],
+   "sistemas": [
+    "reiki"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a fonte não diz a origem do reiki",
+   "fontes": [
+    "wp-yyh"
+   ],
+   "sistemas": [
+    "reiki"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Yusuke aprende o Rei Gun, e o treino com Genkai dá mais controle sobre a aura",
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o sangue demoníaco de Yusuke é um risco: pode levá-lo à fúria, e por isso ele perde o título de detetive",
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve limites",
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "Yusuke e outros lutadores com poderes, como Genkai, Hiei, Kurama e os aliados de Sensui",
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "um ancestral de Yusuke passou um gene recessivo que ficou oculto até surgir um herdeiro forte o bastante; aí a linhagem demoníaca dele aparece",
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a fonte só diz que os mundos não se atravessam com facilidade pela tecnologia moderna",
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "há vida após a morte: Botan leva a alma de Yusuke pelo rio Sanzu até o Mundo Espiritual, e Koenma lhe dá provas para voltar à vida; depois, morto por Sensui, ele renasce meio demônio",
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "três mundos paralelos: o mundo humano, o Mundo Espiritual (Reikai) e o Mundo dos Demônios (Makai)",
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "o Rei Enma governa o Mundo Espiritual; o filho dele, Koenma, cuida do pós-vida e passa os casos a Yusuke; Enma falsificou relatórios sobre demônios",
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "demônios, fantasmas e humanos que viraram demônios, como Toguro; Raizen é um demônio ancestral",
+   "fontes": [
+    "wp-yyh"
+   ]
+  }
+ ]
+}

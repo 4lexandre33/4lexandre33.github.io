@@ -1,0 +1,95 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: as Cartas Clow, cada uma com um poder, que ganham outra forma ao serem ativadas; Sakura as vence e sela",
+   "fontes": [
+    "wp-ccs"
+   ],
+   "sistemas": [
+    "cartas-clow"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o feiticeiro Clow Reed criou as cartas e o livro que as guarda",
+   "fontes": [
+    "wp-ccs"
+   ],
+   "sistemas": [
+    "cartas-clow"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Sakura solta as cartas sem querer do livro no porão e depois recupera cada uma, lutando e selando",
+   "fontes": [
+    "wp-ccs"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o risco é de catástrofe se as cartas ficarem soltas",
+   "fontes": [
+    "wp-ccs"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "só quem tem magia própria ativa as cartas, e abrir o selo do livro também exigia magia",
+   "fontes": [
+    "wp-ccs"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem tem magia inata; Sakura vira mestra das cartas ao passar no teste de Yue; Syaoran também recaptura algumas",
+   "fontes": [
+    "wp-ccs"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Eriol é a reencarnação de Clow Reed, só com as memórias dele; Syaoran é descendente indireto",
+   "fontes": [
+    "wp-ccs"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a fonte não descreve a tecnologia",
+   "fontes": [
+    "wp-ccs"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a única menção é a reencarnação de Clow Reed em Eriol",
+   "fontes": [
+    "wp-ccs"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo nem outros mundos",
+   "fontes": [
+    "wp-ccs"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "Cerberus (Kero) e Yue são guardiões das cartas, e Yue é a forma verdadeira de Yukito; a fonte não os trata como deuses",
+   "fontes": [
+    "wp-ccs"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "criaturas guardiãs: Cerberus, Yue, Spinel Sun e Ruby Moon, que assume a persona humana de Nakuru",
+   "fontes": [
+    "wp-ccs"
+   ]
+  }
+ ]
+}

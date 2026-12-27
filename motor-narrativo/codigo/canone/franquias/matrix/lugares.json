@@ -1,0 +1,74 @@
+{
+ "lugares": [
+  {
+   "id": "cidade-1999",
+   "nome": "cidade sem nome de 1999",
+   "fontes": [
+    "wp-matrix-1999"
+   ]
+  },
+  {
+   "id": "zion",
+   "nome": "Zion",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "nabucodonosor",
+   "nome": "aerodeslizador Nabucodonosor",
+   "fontes": [
+    "wp-matrix-1999"
+   ]
+  },
+  {
+   "id": "cidade-das-maquinas",
+   "nome": "Cidade das Máquinas",
+   "fontes": [
+    "wp-matrix-revolutions"
+   ]
+  },
+  {
+   "id": "mobil-ave",
+   "nome": "estação Mobil Ave",
+   "fontes": [
+    "wp-matrix-revolutions"
+   ]
+  },
+  {
+   "id": "fonte-lugar",
+   "nome": "a Fonte",
+   "fontes": [
+    "wp-matrix-reloaded"
+   ]
+  },
+  {
+   "id": "io",
+   "nome": "Io",
+   "fontes": [
+    "wp-matrix-resurrections"
+   ]
+  },
+  {
+   "id": "san-francisco",
+   "nome": "San Francisco",
+   "fontes": [
+    "wp-matrix-resurrections"
+   ]
+  },
+  {
+   "id": "mnemosyne",
+   "nome": "aerodeslizador Mnemosyne",
+   "fontes": [
+    "wp-matrix-resurrections"
+   ]
+  },
+  {
+   "id": "logos",
+   "nome": "nave Logos",
+   "fontes": [
+    "wp-matrix-reloaded"
+   ]
+  }
+ ]
+}

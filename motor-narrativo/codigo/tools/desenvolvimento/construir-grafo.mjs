@@ -4,6 +4,7 @@ import { MACRO, BUGS, SECOES, INVARIANTES, INV_TAREFA } from './definicao-grafo.
 import { DECOMPOSICAO, PRIORIDADE, PRIORIDADE_MACRO } from './decomposicao.mjs';
 import { tarefasMN, requisitosMN } from './definicao-mn.mjs';
 import { tarefasCA, requisitosCA } from './definicao-ca.mjs';
+import { tarefasCB, requisitosCB } from './definicao-cb.mjs';
 const D = new URL('../../docs/desenvolvimento/', import.meta.url).pathname;
 const espec = readFileSync(D + 'ESPECIFICACAO_MESTRA.md', 'utf8');
 const titulos = Object.fromEntries([...espec.matchAll(/^## (\d+)\. (.+)$/gm)].map((m) => [+m[1], m[2].trim()]));
@@ -49,6 +50,10 @@ for (const t of tarefas.filter((x) => x.programa === 'MN')) t.requisitos = req.f
 for (const t of tarefasCA()) { const ant0 = ant.get(t.id); tarefas.push({ ...t, invariantes: [], ...(ant0 ? { estado: ant0.estado, evidencias: ant0.evidencias } : {}) }); }
 req.push(...requisitosCA(tarefas.filter((t) => t.programa === 'CA')));
 for (const t of tarefas.filter((x) => x.programa === 'CA')) t.requisitos = req.filter((r) => r.tarefas.includes(t.id)).map((r) => r.id);
+// programa CB (2026-12-27, fontes/Grafo-Canone-Expansao.json): expansão da base canônica e regras do mundo
+for (const t of tarefasCB()) { const ant0 = ant.get(t.id); tarefas.push({ ...t, invariantes: [], ...(ant0 ? { estado: ant0.estado, evidencias: ant0.evidencias } : {}) }); }
+req.push(...requisitosCB(tarefas.filter((t) => t.programa === 'CB')));
+for (const t of tarefas.filter((x) => x.programa === 'CB')) t.requisitos = req.filter((r) => r.tarefas.includes(t.id)).map((r) => r.id);
 // o pai só conclui depois das correções e subtarefas que lhe pertencem (dependência real)
 for (const t of tarefas) if (t.subtarefas?.length) for (const s of t.subtarefas) if (!t.dependencias.includes(s)) t.dependencias = [...t.dependencias, s];
 // seção 6: todos os campos obrigatórios em toda tarefa (macro e correção herdam das partes)

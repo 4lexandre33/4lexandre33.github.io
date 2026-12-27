@@ -1,0 +1,91 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: os mamodo lançam feitiços dos livros: ataques, defesas, reforços e paralisias, de raio, gelo e outros",
+   "fontes": [
+    "wp-zatch"
+   ],
+   "sistemas": [
+    "feitico-mamodo"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "os mamodo vêm do mundo mamodo, um domínio paralelo; a força dos feitiços vem da energia do coração, criada pelo vínculo com o parceiro",
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "os poderes estão selados no livro de cada mamodo; um humano que consiga ler o livro em voz alta vira parceiro, e novos feitiços se abrem com o vínculo",
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "lançar gasta energia do coração; se o livro queima, o mamodo é eliminado, e o fogo não se apaga; o último que restar vira rei",
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "os feitiços precisam do leitor humano e de energia do coração",
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "mamodo com um parceiro humano que leia o livro",
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Zatch e o gêmeo Zeno têm feitiços de raio; Zatch recebeu o poder sagrado Bao do pai, o rei Dauwan Bell",
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a fonte não descreve a tecnologia",
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "mamodo derrotados voltam ao mundo mamodo",
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "o mundo mamodo é um domínio paralelo; o segundo filme traz o Dr. M2, um mamodo do futuro",
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "o mundo mamodo tem um rei, escolhido pelo torneio; a fonte não fala em deuses",
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "os mamodo, criaturas místicas de outra espécie",
+   "fontes": [
+    "wp-zatch"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: os Jogos das Sombras, em que o espírito desafia vilões a jogos que revelam a natureza deles, e o poder sombrio dos Itens do Milênio; as cartas de Duel Monsters trazem monstros de fantasia",
+   "fontes": [
+    "wp-ygo"
+   ],
+   "sistemas": [
+    "jogos-das-sombras"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o Enigma do Milênio é um artefato do Egito Antigo, onde está selado o espírito de um faraó sem nome; a fonte não diz a origem dos outros Itens",
+   "fontes": [
+    "wp-ygo"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Yugi ganha o espírito ao montar o Enigma; a fonte não diz como os outros obtêm os Itens",
+   "fontes": [
+    "wp-ygo"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "quem perde um Jogo das Sombras sofre um Jogo de Punição; Yugi e os amigos apostam a vida contra os portadores de Itens",
+   "fontes": [
+    "wp-ygo"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte só fala de regras de jogo",
+   "fontes": [
+    "wp-ygo"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "o espírito possui Yugi por instantes; portadores de Itens aparecem como adversários",
+   "fontes": [
+    "wp-ygo"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a fonte não fala em herança; o faraó perdeu a memória ao ser selado",
+   "fontes": [
+    "wp-ygo"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a fonte não descreve a tecnologia",
+   "fontes": [
+    "wp-ygo"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte não define; o arco final é dominado pela morte e pelo que vem depois; a dublagem em inglês trocou a morte por ser mandado ao Reino das Sombras",
+   "fontes": [
+    "wp-ygo"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo; Dark Side of Dimensions se passa depois do mangá",
+   "fontes": [
+    "wp-ygo"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve seres superiores",
+   "fontes": [
+    "wp-ygo"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "a fonte não descreve outras espécies",
+   "fontes": [
+    "wp-ygo"
+   ]
+  }
+ ]
+}

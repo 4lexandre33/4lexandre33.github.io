@@ -11,8 +11,8 @@ const escolher = (semente, lista) => [...lista].sort((a, b) => (peso(semente, a.
 const texto = { eventos: (e) => e.titulo, personagens: (p) => [p.nome, p.papel, ...(p.poderes || []).map((x) => x.nome), ...(p.tracos || [])].filter(Boolean).join(' · '), glossario: (t) => `${t.termo}${t.original ? ` (${t.original})` : ''}: ${t.def}` };
 
 /** A amostra: [{franquia, modulo, id, afirmacao, fontes:[{id,titulo,url}]}]. */
-export function amostraAuditoria(semente = 'ca-h01') {
-  return listarFranquias().flatMap((id) => {
+export function amostraAuditoria(semente = 'ca-h01', ids = listarFranquias()) {
+  return ids.flatMap((id) => {
     const F = carregarFranquia(id); const fontes = new Map((F.franquia.fontes || []).map((f) => [f.id, f]));
     return ['eventos', 'personagens', 'glossario'].flatMap((m) => {
       const lista = listaDe(F, m).filter((r) => (r.fontes || []).some((f) => fontes.get(f)?.url)); if (!lista.length) return [];

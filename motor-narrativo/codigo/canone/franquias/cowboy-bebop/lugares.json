@@ -1,0 +1,83 @@
+{
+ "lugares": [
+  {
+   "id": "terra",
+   "nome": "Terra",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "marte",
+   "nome": "Marte",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "ganimedes",
+   "nome": "Ganimedes",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "venus",
+   "nome": "Vênus",
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "calisto",
+   "nome": "Calisto",
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "tita",
+   "nome": "Titã",
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "europa",
+   "nome": "Europa",
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "tijuana",
+   "nome": "colônia do asteroide Tijuana",
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "bebop-nave",
+   "nome": "a nave Bebop",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "loja-de-annie",
+   "nome": "loja de conveniência de Annie",
+   "dentro": "marte",
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  },
+  {
+   "id": "parque-espacial",
+   "nome": "parque de diversões com tema espacial",
+   "dentro": "marte",
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  }
+ ]
+}

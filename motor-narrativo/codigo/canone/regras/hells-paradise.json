@@ -1,0 +1,95 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: o Tao (energia taoista) e o elixir da imortalidade (Tan); Gabimaru tem um corpo quase sobre-humano",
+   "fontes": [
+    "wp-hp"
+   ],
+   "sistemas": [
+    "tao"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o elixir estaria na ilha de Shinsenkyo; os Tensen foram criados pelo eremita Shufu (Jofuku), com base no pensamento Shinsen",
+   "fontes": [
+    "wp-hp"
+   ],
+   "sistemas": [
+    "tao"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "os Tensen nasceram da mistura do Tao humano com o Tao das flores (naitanho); o elixir seria feito pelo processo gaitanho",
+   "fontes": [
+    "wp-hp"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não liga custo ao poder; as plantas predadoras da ilha ameaçam quem chega",
+   "fontes": [
+    "wp-hp"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não dá fraquezas dos seres de Tao; nada consegue matar Gabimaru na execução",
+   "fontes": [
+    "wp-hp"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "os Tensen, quase imortais e andróginos; o xogunato busca o elixir",
+   "fontes": [
+    "wp-hp"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a fonte não fala em herança",
+   "fontes": [
+    "wp-hp"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "Japão do período Edo, com xogunato, execuções e ninjas",
+   "fontes": [
+    "wp-hp"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "o xogunato busca a imortalidade; Gabimaru sobrevive à execução e acredita que o amor pela esposa o mantém vivo",
+   "fontes": [
+    "wp-hp"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "Shinsenkyo é chamada de reino lendário, mas é uma ilha a sudoeste do Reino de Ryukyu",
+   "fontes": [
+    "wp-hp"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses: o Senhor Tensen e os Tensen foram criados pelo eremita Shufu",
+   "fontes": [
+    "wp-hp"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "Doshi, seres monstruosos e conscientes que servem o Senhor Tensen; Hoko, observadores parecidos com humanos; Shoshin, híbridos quase sem mente que atacam intrusos; os Tensen",
+   "fontes": [
+    "wp-hp"
+   ]
+  }
+ ]
+}

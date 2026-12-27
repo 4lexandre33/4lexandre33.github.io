@@ -1,0 +1,95 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: as Teigu (Armas Imperiais), superarmas; algumas feitas de Bestas Perigosas, como Incursio (carne viva de um Tirano) e o Extrato Demoníaco de Esdeath (sangue de uma besta); as Shingu são versões menores feitas por um imperador há 400 anos",
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "sistemas": [
+    "teigu"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "partes de Bestas Perigosas, em várias Teigu; a fonte não diz a origem geral",
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "sistemas": [
+    "teigu"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "tomada (Akame pegou a Murasame de Gozuki), comprada (Lubbock, no mercado negro) ou herdada (Tatsumi recebe Incursio de Bulat); só o Imperador opera o Shikoutazer",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o veneno da Murasame mata quem é cortado; o trunfo de Susanoo drena a vida do usuário; usar duas Teigu fere os órgãos de Wave; usuários de Teigu se enfrentam até a morte",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "em geral, uma Teigu por pessoa: Wave é o primeiro a usar duas; a Pedra de Apagar desativa a Teigu de outro por uma semana",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "a fonte não dá regra geral; os Quatro Rakshasa, alterados biologicamente, vencem usuários de Teigu sem usar uma",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Incursio passa de Bulat a Tatsumi com a morte de Bulat",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "próteses cibernéticas e implantes do Dr. Stylish; Dorothea altera o Shikoutazer com alquimia",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Leone revive ao se fundir com a Teigu; Teigu biológicas se regeneram se o núcleo fica intacto; Yatsufusa transforma vítimas em zumbis controláveis, até oito de cada vez",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "o trunfo de Esdeath congela o tempo por instantes; a fonte não descreve viagem no tempo",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "Bestas Perigosas, monstros que atacam humanos, das classes 4 a 1 até Especial e Super; Koro é uma Teigu biológica com forma de cão",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  }
+ ]
+}

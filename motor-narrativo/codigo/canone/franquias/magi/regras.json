@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: a magia, feita com magoi, energia tirada do rukh; djinns guardam as masmorras, e o poder deles fica num Recipiente de Metal, com Recipientes Familiares mais fracos para os companheiros",
+   "fontes": [
+    "wp-magi"
+   ],
+   "sistemas": [
+    "rukh"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o rukh, essência de todo ser vivo; o magoi vem do rukh do próprio corpo, e os Magi também puxam o rukh ao redor",
+   "fontes": [
+    "wp-magi"
+   ],
+   "sistemas": [
+    "rukh"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "vencer as provas de uma masmorra e ganhar a lealdade do djinn faz de alguém um Conquistador de Masmorras",
+   "fontes": [
+    "wp-magi"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "esgotar o magoi mata, mas comer e descansar o repõem; tristeza, raiva e desesperança corrompem o rukh em energia negra e instável, a Queda na Depravação",
+   "fontes": [
+    "wp-magi"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "o magoi precisa ser usado com cuidado; os Recipientes Familiares são mais fracos que os de Metal",
+   "fontes": [
+    "wp-magi"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem usa o magoi do próprio corpo é mago; os Magi, raros, usam o rukh ao redor; Conquistadores podem virar Recipientes de Rei guiados por um Magi",
+   "fontes": [
+    "wp-magi"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a fonte não descreve herança do poder; um Magi ordena Alibaba herdeiro do trono",
+   "fontes": [
+    "wp-magi"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a fonte não descreve a tecnologia",
+   "fontes": [
+    "wp-magi"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "o rukh de quem morre volta ao grande fluxo, a \"orientação\", e renasce num ciclo eterno chamado Destino",
+   "fontes": [
+    "wp-magi"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a humanidade veio de seres transformados de outro mundo, Alma Torran; Sinbad derruba Ugo no Palácio Sagrado e muda o sistema do rukh",
+   "fontes": [
+    "wp-magi"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "Il Ilah, divindade destrutiva que Salomão selou; Davi, pai de Salomão, corrompe Il Ilah buscando a divindade; Ugo recebeu a tarefa de criar o mundo atual",
+   "fontes": [
+    "wp-magi"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "os djinns, seres mágicos poderosos",
+   "fontes": [
+    "wp-magi"
+   ]
+  }
+ ]
+}

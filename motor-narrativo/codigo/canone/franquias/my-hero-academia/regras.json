@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: individualidades, superpoderes que cerca de 80% das pessoas têm, do pequeno ao quase divino; algumas são mutações físicas permanentes",
+   "fontes": [
+    "wp-mha"
+   ],
+   "sistemas": [
+    "individualidade"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a fonte atribui as individualidades a uma evolução recente da humanidade",
+   "fontes": [
+    "wp-mha"
+   ],
+   "sistemas": [
+    "individualidade"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "a individualidade costuma surgir logo depois da primeira infância; o One For All pode ser passado a outra pessoa (All Might para Midoriya); o All For One rouba e transfere individualidades",
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "quase toda individualidade tem um preço, como limite de uso ou ferir o próprio corpo; o One For All machuca o corpo de Midoriya",
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "limites de uso e efeitos colaterais; vigilantes que usam individualidade estão fora da lei",
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "cerca de 80% das pessoas; heróis profissionais licenciados e alunos em formação usam legalmente; os sem individualidade não têm poder",
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "individualidades podem ser herdadas geneticamente; o One For All passa por transferência, não pelo sangue",
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "sociedade organizada em torno das individualidades e comercializada; há exoesqueletos, trajes motorizados e transmissão de TV",
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a morte costuma ser definitiva, mas não sempre: Bakugo volta por cirurgia cardíaca, e Kurogiri é ressuscitado por All For One; antigos usuários do One For All persistem como vestígios que falam com o portador",
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve outros mundos; a individualidade Rebobinar desfaz o que aconteceu com alguém",
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não fala em deuses",
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "a fonte só descreve humanos",
+   "fontes": [
+    "wp-mha"
+   ]
+  }
+ ]
+}

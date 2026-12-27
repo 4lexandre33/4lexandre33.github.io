@@ -1,0 +1,95 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: a magia, os grimórios e a rara antimagia",
+   "fontes": [
+    "wp-bc"
+   ],
+   "sistemas": [
+    "magia-grimorio"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a mana, o poder mágico com que todos nascem",
+   "fontes": [
+    "wp-bc"
+   ],
+   "sistemas": [
+    "magia-grimorio"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "os magos recebem um grimório: Yuno tem um de quatro folhas, Asta um de cinco",
+   "fontes": [
+    "wp-bc"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não descreve o custo dos laços com demônios, que influenciam a vida das pessoas",
+   "fontes": [
+    "wp-bc"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "Asta não tem mana; os grimórios de quatro folhas vão só para os magos mais fortes",
+   "fontes": [
+    "wp-bc"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "todos nascem com mana, menos Asta",
+   "fontes": [
+    "wp-bc"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a fonte não descreve como o poder passa; o Rei Mago é a segunda autoridade depois do rei do Reino Trevo",
+   "fontes": [
+    "wp-bc"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a fonte não descreve a tecnologia",
+   "fontes": [
+    "wp-bc"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte não trata de reencarnação; o Reino Trevo cometeu uma injustiça contra os elfos",
+   "fontes": [
+    "wp-bc"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "os demônios querem se manifestar por inteiro \"no nosso mundo\", ou seja, vêm de outro lugar",
+   "fontes": [
+    "wp-bc"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses; os demônios são o mais próximo disso, e Lucius Zogratis quer criar o próprio mundo perfeito",
+   "fontes": [
+    "wp-bc"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "elfos e demônios",
+   "fontes": [
+    "wp-bc"
+   ]
+  }
+ ]
+}

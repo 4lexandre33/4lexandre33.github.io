@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "em parte: as Evas são mechas biomecânicos com campo de força, e os Anjos têm o Campo AT, quase impenetrável",
+   "fontes": [
+    "wp-nge"
+   ],
+   "sistemas": [
+    "sincronia"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a fonte não explica; o despertar dos Anjos estava previsto nos Manuscritos do Mar Morto",
+   "fontes": [
+    "wp-nge"
+   ],
+   "sistemas": [
+    "sincronia"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "as Evas se sincronizam com o sistema nervoso do piloto",
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a sincronia causa dor (Shinji desmaia); Toji fica incapacitado quando a Unidade 03 é infectada; Asuka entra em colapso mental depois do ataque de Arael; Rei autodestrói a Unidade 00 para salvar Shinji",
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "só as Evas destroem Anjos, por causa do Campo AT; uma Eva pode agir sozinha",
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "adolescentes recrutados pela Nerv (Shinji, Rei, Asuka, Kaworu); a fonte não diz o critério",
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Rei é um clone feito dos restos de Yui Ikari, e os clones de Rei vêm do DNA de Yui",
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "2015, na cidade fortificada de Tóquio-3, com mechas biomecânicos",
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "o Projeto de Instrumentalidade Humana funde as almas da humanidade numa evolução forçada; Kaworu pede a Shinji que o mate para a humanidade sobreviver",
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "na Instrumentalidade, Shinji vê um Shinji possível em outra realidade; a fonte não fala em viagem no tempo",
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "Adão, Lilith e Eva aparecem como referências judaico-cristãs; os Anjos são os seres superiores descritos",
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "os Anjos, seres monstruosos; Kaworu é o Anjo Tabris",
+   "fontes": [
+    "wp-nge"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não: os persocoms são computadores com forma humana; os Chobits são uma linha lendária que teria vontade própria e emoções",
+   "fontes": [
+    "wp-chobits"
+   ],
+   "sistemas": [
+    "persocom"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "Chi provavelmente foi feita sob encomenda, mas a equipe de Minoru não confirma; a irmã Freya desperta por meio de livros ilustrados",
+   "fontes": [
+    "wp-chobits"
+   ],
+   "sistemas": [
+    "persocom"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "persocoms são caros; Hideki acha Chi abandonada ao lado de sacos de lixo e a leva para casa",
+   "fontes": [
+    "wp-chobits"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não descreve custos",
+   "fontes": [
+    "wp-chobits"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "os livros ilustrados dizem que os persocoms não conseguem fazer certas coisas e que os Chobits diferem nisso; a fonte não detalha",
+   "fontes": [
+    "wp-chobits"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "os persocoms servem a donos humanos; Chi precisa escolher a sua \"pessoa só para mim\"",
+   "fontes": [
+    "wp-chobits"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a fonte não fala em herança",
+   "fontes": [
+    "wp-chobits"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "persocoms, computadores pessoais androides, inclusive móveis como Sumomo, que trava ao analisar Chi; Minoru tem persocoms feitos sob medida, como Yuzuki",
+   "fontes": [
+    "wp-chobits"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte não trata de morte",
+   "fontes": [
+    "wp-chobits"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo nem outros mundos",
+   "fontes": [
+    "wp-chobits"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não fala em deuses",
+   "fontes": [
+    "wp-chobits"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos e persocoms",
+   "fontes": [
+    "wp-chobits"
+   ]
+  }
+ ]
+}

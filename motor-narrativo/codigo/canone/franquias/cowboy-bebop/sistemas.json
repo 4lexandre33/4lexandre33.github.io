@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "recompensas",
+   "nome": "caça de recompensas",
+   "recurso": "dinheiro e fama",
+   "regras": [
+    "caçadores registrados pela ISSP entregam criminosos vivos e recebem a recompensa",
+    "o programa de TV Big Shot anuncia as recompensas"
+   ],
+   "limites": [
+    "o criminoso precisa chegar vivo",
+    "sindicatos e a polícia corrupta atrapalham"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-bebop",
+    "wp-bebop-personagens"
+   ]
+  }
+ ]
+}

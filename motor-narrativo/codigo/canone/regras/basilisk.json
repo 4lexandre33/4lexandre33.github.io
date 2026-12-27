@@ -1,0 +1,96 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: as técnicas ninja (ninpō), uma própria de cada ninja",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "sistemas": [
+    "ninpo"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "as técnicas vêm do corpo e do sangue de cada ninja",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "sistemas": [
+    "ninpo"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "a técnica é herdada pelo sangue; cada clã manda os dez melhores ninjas para a disputa",
+   "fontes": [
+    "wp-kouga-ninja-scrolls",
+    "wp-basilisk"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "na disputa vale matar ou morrer; cada morte é marcada com sangue nos pergaminhos",
+   "fontes": [
+    "wp-basilisk"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "cada técnica tem limites: os olhos de Hyouma só funcionam à noite",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "os dez ninjas de elite de cada clã: Iga (Tsubagakure) e Kōga (Manjidani)",
+   "fontes": [
+    "wp-basilisk"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "sim: a técnica de cada ninja é herdada do sangue",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "Japão de 1614, sob o xogunato Tokugawa",
+   "fontes": [
+    "wp-basilisk"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a morte é definitiva e fica marcada nos pergaminhos; a fonte não descreve vida após a morte",
+   "fontes": [
+    "wp-basilisk"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo nem outros mundos",
+   "fontes": [
+    "wp-basilisk"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não fala em deuses",
+   "fontes": [
+    "wp-basilisk"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "a fonte só descreve humanos",
+   "fontes": [
+    "wp-basilisk"
+   ]
+  }
+ ]
+}

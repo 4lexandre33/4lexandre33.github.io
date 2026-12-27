@@ -1,0 +1,58 @@
+{
+ "organizacoes": [
+  {
+   "id": "tripulacao-bebop",
+   "nome": "tripulação da Bebop",
+   "lideres": [
+    "jet"
+   ],
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "dragao-vermelho",
+   "nome": "Sindicato Dragão Vermelho",
+   "lideres": [
+    "vicious"
+   ],
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "issp",
+   "nome": "Polícia Interplanetária (ISSP)",
+   "fontes": [
+    "wp-bebop"
+   ]
+  },
+  {
+   "id": "anciaos",
+   "nome": "anciãos do sindicato (o Van)",
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  },
+  {
+   "id": "big-shot",
+   "nome": "programa Big Shot",
+   "lideres": [
+    "punch"
+   ],
+   "fontes": [
+    "wp-bebop-personagens"
+   ]
+  },
+  {
+   "id": "scratch",
+   "nome": "seita SCRATCH",
+   "lideres": [
+    "londes"
+   ],
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  }
+ ]
+}

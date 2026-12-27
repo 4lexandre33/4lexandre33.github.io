@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: poderes de shinigami, percepção espiritual, poderes de hollow, a energia espiritual dos quincys e os fullbrings",
+   "fontes": [
+    "wp-bleach"
+   ],
+   "sistemas": [
+    "reiatsu"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a fonte só diz em parte: os poderes de Rukia passam para Ichigo, e o Hōgyoku é o artefato que Aizen busca",
+   "fontes": [
+    "wp-bleach"
+   ],
+   "sistemas": [
+    "reiatsu"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "transferência (Rukia para Ichigo), treino com Urahara para despertar poderes inatos, o fullbring, e experimentos de Aizen que dão traços de hollow aos vizards",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "Ichigo perde todos os poderes de shinigami para vencer Aizen; virar hollow e ferimentos graves são riscos",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não dá limites gerais; Rukia precisa de um corpo humano temporário enquanto se recupera",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "shinigamis, shinigamis substitutos, quincys, fullbringers, arrancars e vizards; pessoas comuns não, e algumas só percebem espíritos",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Kazui, filho de Ichigo, herda as habilidades espirituais do pai",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "cenário moderno, com carros e escola; a fonte não descreve a tecnologia da Soul Society",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "há vida após a morte: as almas vão para a Soul Society, os hollows são almas perdidas e o funeral das almas manda capitães mortos para o Inferno",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "vários mundos: Soul Society, Hueco Mundo, o Palácio do Rei das Almas, o Inferno e o mundo dos vivos; a fonte não fala em viagem no tempo",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "o Rei das Almas governa a Soul Society; Aizen chega perto do divino; a fonte não diz se são deuses",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "hollows, arrancars, quincys, vizards, fullbringers e as feras do Inferno",
+   "fontes": [
+    "wp-bleach"
+   ]
+  }
+ ]
+}

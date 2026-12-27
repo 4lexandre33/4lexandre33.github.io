@@ -37,7 +37,7 @@ export function regraDeConversao(familias, origem, destino) {
  * mundos: [{ F, apos, cont?, maxElenco? }] na ordem da viagem. viajante: { nome, genero, tracos, metas, poderes: [nomes] }.
  * O viajante vem do primeiro mundo (ou de fora, se `viajante.origem` não for uma das franquias).
  */
-export function compilarCrossover(mundos, { familias, viajante = {}, maxElenco = 4, marcos = 3 } = {}) {
+export function compilarCrossover(mundos, { familias, viajante = {}, maxElenco = 4, marcos = 3, grupos = [] } = {}) {
   if (!Array.isArray(mundos) || mundos.length < 2) throw new Error('compilarCrossover: são precisos pelo menos dois mundos');
   if (!familias) throw new Error('compilarCrossover: falta a tabela de famílias (canone/crossover/familias.json)');
   const ids = mundos.map((m) => m.F.franquia.id); if (new Set(ids).size !== ids.length) throw new Error('compilarCrossover: franquia repetida');
@@ -66,13 +66,15 @@ export function compilarCrossover(mundos, { familias, viajante = {}, maxElenco =
     for (const g of proprios) { let t; try { t = C.transpor(g.id, b); } catch { continue; } const alvo = (t.candidatos || []).find((c) => { try { return C.obter(c).nivel >= 3; } catch { return false; } }) || (t.candidatos || [])[0];
       if (alvo && alvo !== g.id) { pontes.push({ de: a, para: b, gatilho: g.id, via: t.via, nivelVia: t.nivelVia, equivalente: alvo }); break; } }
   }
+  /* CB-A03: pontes canônicas declaradas num grupo de franquias (crossover oficial entre membros), para cada par vizinho da viagem */
+  const pontesCanonicas = []; for (let i = 0; i < ids.length - 1; i++) for (const g of grupos) if (g.membros?.includes(ids[i]) && g.membros.includes(ids[i + 1])) for (const p of g.pontes || []) if ([p.de?.franquia, p.para?.franquia].sort().join('|') === [ids[i], ids[i + 1]].sort().join('|')) pontesCanonicas.push({ grupo: g.id, ...p });
   const relogios = pacotes.map((p, i) => ({ franquia: ids[i], apos: mundos[i].apos, continuidade: mundos[i].cont || null, era: p.manifesto.canone.era, arco: p.manifesto.canone.arco }));
   const marcosTodos = pacotes.flatMap((p, i) => p.manifesto.canone.marcos.map((m) => ({ ...m, franquia: ids[i], participantes: m.participantes.map((x) => prefixo(ids[i], x)) })));
   const base = pacotes[0];
   const regras = { ...base.regras, magia: { tipo: pacotes.map((p) => p.regras.magia.tipo).filter((x) => x && x !== 'nenhuma').join(' / ') || 'nenhuma', tags: [] }, cosmologia: { tipo: mundos.map((m) => m.F.franquia.nome).join(', '), tags: [] } };
   const manifesto = { id: `crossover-${ids.join('-')}`.slice(0, 40).replace(/-+$/, ''), nome: `Crossover: ${mundos.map((m) => m.F.franquia.nome).join(' × ')}`, versao: '1.0.0', formato: 1, enredo: 'generico', energia: base.manifesto.energia,
     canone: { franquia: ids[0], continuidade: mundos[0].cont || null, apos: mundos[0].apos, era: base.manifesto.canone.era, arco: base.manifesto.canone.arco, entrada: { modo: 'invocacao', alma: v.nome, sabeDoFuturo: [] }, marcos: marcosTodos.slice(0, 6) },
-    crossover: { mundos: ids, origem, relogios, conversoes, pontes } };
+    crossover: { mundos: ids, origem, relogios, conversoes, pontes, ...(pontesCanonicas.length ? { pontesCanonicas } : {}) } };
   return { manifesto, personagens, lugares: lugares.slice(0, 10), regras, entidades, ...(Object.keys(tecnicas).length ? { poderes: { tecnicas } } : {}) };
 }
 

@@ -639,6 +639,7 @@ var MotorNarrativo = (() => {
     PERFIS: () => PERFIS,
     PERFIS_ESTILO: () => PERFIS_ESTILO,
     PERFIS_EXTENSOS: () => PERFIS_EXTENSOS,
+    PERGUNTAS_REGRAS: () => PERGUNTAS_REGRAS,
     PESOS_CALIBRADOS: () => PESOS_CALIBRADOS,
     PESOS_DESFECHO: () => PESOS_DESFECHO,
     PESOS_HIBRIDOS: () => PESOS_HIBRIDOS,
@@ -4243,7 +4244,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.89.0";
+  var VERSAO = "5.90.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -35131,7 +35132,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.89.0";
+  var VERSAO_CHECKPOINT = "5.90.0";
   function escreverObra(opcoes = {}) {
     const { gatilhosCatalogo, ...resto } = opcoes;
     const it = gerarObra(gatilhosCatalogo ? resto : opcoes);
@@ -45569,13 +45570,27 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
 
   // engine/src/canone-base.js
   var FORMATO_CANONE = 1;
-  var MODULOS_CANONE = Object.freeze(["franquia", "cosmologia", "arcos", "eventos", "personagens", "lugares", "organizacoes", "sistemas", "especies", "itens", "glossario", "gatilhos", "entradas"]);
+  var MODULOS_CANONE = Object.freeze(["franquia", "cosmologia", "arcos", "eventos", "personagens", "lugares", "organizacoes", "sistemas", "especies", "itens", "glossario", "gatilhos", "entradas", "regras"]);
   var CANONICIDADES = Object.freeze(["principal", "secundaria", "divergente", "nao-canonica"]);
-  var TIPOS_OBRA = Object.freeze(["manga", "anime", "filme", "jogo", "romance", "light-novel", "novel", "ova", "especial", "databook", "manhua", "donghua", "webnovel", "live-action"]);
+  var TIPOS_OBRA = Object.freeze(["manga", "anime", "filme", "jogo", "romance", "light-novel", "novel", "ova", "especial", "databook", "manhua", "donghua", "webnovel", "live-action", "quadrinho", "livro", "peca", "tokusatsu", "animacao", "serie"]);
+  var PERGUNTAS_REGRAS = Object.freeze({
+    sobrenatural: "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma?",
+    "fonte-do-poder": "de onde vem o poder ou a habilidade especial",
+    aquisicao: "como alguém obtém o poder (nasce com ele, treina, ganha, rouba, faz contrato, usa um aparelho)",
+    custo: "o que o uso custa e que riscos traz",
+    limites: "o que o poder não pode fazer; fraquezas e regras que o contêm",
+    "quem-pode": "quem pode usar e quem não pode",
+    heranca: "se o poder passa de pais para filhos ou por linhagem",
+    tecnologia: "o nível de tecnologia do mundo e como ela convive com o poder",
+    morte: "a morte é definitiva? há vida após a morte, ressurreição ou mundo dos mortos?",
+    "tempo-e-dimensoes": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam",
+    divindades: "deuses ou seres superiores existem e intervêm?",
+    especies: "que espécies ou povos inteligentes existem além dos humanos"
+  });
   var ANCORAS_ERA = Object.freeze(["antes-da-obra", "obra", "depois-da-obra"]);
   var MODOS_ENTRADA = Object.freeze(["transmigracao", "reencarnacao", "insercao", "troca-de-corpo", "invocacao", "regressao"]);
   var CAMPOS_MUDANCA = Object.freeze(["vivo", "afiliacao", "lugar", "poder", "papel", "aparencia", "relacao", "posse"]);
-  var LISTAS = { arcos: "arcos", eventos: "eventos", personagens: "personagens", lugares: "lugares", organizacoes: "organizacoes", sistemas: "sistemas", especies: "especies", itens: "itens", glossario: "termos", gatilhos: "gatilhos", entradas: "entradas" };
+  var LISTAS = { arcos: "arcos", eventos: "eventos", personagens: "personagens", lugares: "lugares", organizacoes: "organizacoes", sistemas: "sistemas", especies: "especies", itens: "itens", glossario: "termos", gatilhos: "gatilhos", entradas: "entradas", regras: "regras" };
   var listaDe = (F2, mod) => mod === "cosmologia" ? [...F2.cosmologia?.eras || [], ...F2.cosmologia?.planos || [], ...F2.cosmologia?.leis || []] : F2[mod]?.[LISTAS[mod]] || [];
   function validarFranquia(F2, { catalogoBase } = {}) {
     const erros = [];
@@ -45622,6 +45637,11 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       if (!Array.isArray(fs) || !fs.length) E2(`${mod}/${r.id}: sem fonte`);
       else for (const f of fs) if (!fontes.has(f)) E2(`${mod}/${r.id}: fonte desconhecida ${f}`);
       if (r.cont != null && !conts.has(r.cont)) E2(`${mod}/${r.id}: continuidade desconhecida ${r.cont}`);
+    }
+    for (const r of listaDe(F2, "regras")) {
+      if (!PERGUNTAS_REGRAS[r.id]) E2(`regra ${r.id}: pergunta desconhecida`);
+      if (!String(r.resposta || "").trim()) E2(`regra ${r.id}: sem resposta`);
+      for (const x of r.sistemas || []) ref2(`regra ${r.id}`, "sistemas", x);
     }
     const C2 = F2.cosmologia || {};
     for (const e of C2.eras || []) {
@@ -45806,8 +45826,10 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       c2("glossário", listaDe(F2, "glossario").length, 30)
     ];
     const C2 = Object.entries(ref2.catalogos || {}).map(([mod, alvo]) => c2(`catálogo ${mod}`, listaDe(F2, mod).length, alvo));
+    const regras = new Map(listaDe(F2, "regras").map((r) => [r.id, r]));
+    const R3 = Object.keys(PERGUNTAS_REGRAS).map((k) => c2(`regra do mundo: ${k}`, regras.has(k) && (regras.get(k).fontes || []).length > 0, true));
     const nivel = (L3) => ({ ok: L3.length > 0 && L3.every((x) => x.ok), feitos: L3.filter((x) => x.ok).length, total: L3.length, criterios: L3 });
-    return { id: m.id, nome: m.nome, A: nivel(A), B: nivel(B), C: C2.length ? nivel(C2) : { ok: false, feitos: 0, total: 0, criterios: [], semCatalogo: true } };
+    return { id: m.id, nome: m.nome, A: nivel(A), B: nivel(B), C: C2.length ? nivel(C2) : { ok: false, feitos: 0, total: 0, criterios: [], semCatalogo: true }, R: nivel(R3) };
   }
 
   // engine/src/canone-compilar.js
@@ -45959,7 +45981,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     if (ba === "parceiro" || ba === "vinculo") return { regra: "enfraquecer", fator: 0.5, motivo: "o poder depende de um parceiro, que precisa vir junto" };
     return { regra: "enfraquecer", fator: 0.5, motivo: `${fa} não tem equivalente em ${fb}: o poder funciona pela metade` };
   }
-  function compilarCrossover(mundos, { familias, viajante = {}, maxElenco = 4, marcos = 3 } = {}) {
+  function compilarCrossover(mundos, { familias, viajante = {}, maxElenco = 4, marcos = 3, grupos = [] } = {}) {
     if (!Array.isArray(mundos) || mundos.length < 2) throw new Error("compilarCrossover: são precisos pelo menos dois mundos");
     if (!familias) throw new Error("compilarCrossover: falta a tabela de famílias (canone/crossover/familias.json)");
     const ids = mundos.map((m) => m.F.franquia.id);
@@ -46010,6 +46032,10 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
         }
       }
     }
+    const pontesCanonicas = [];
+    for (let i = 0; i < ids.length - 1; i++) for (const g of grupos) if (g.membros?.includes(ids[i]) && g.membros.includes(ids[i + 1])) {
+      for (const p of g.pontes || []) if ([p.de?.franquia, p.para?.franquia].sort().join("|") === [ids[i], ids[i + 1]].sort().join("|")) pontesCanonicas.push({ grupo: g.id, ...p });
+    }
     const relogios = pacotes.map((p, i) => ({ franquia: ids[i], apos: mundos[i].apos, continuidade: mundos[i].cont || null, era: p.manifesto.canone.era, arco: p.manifesto.canone.arco }));
     const marcosTodos = pacotes.flatMap((p, i) => p.manifesto.canone.marcos.map((m) => ({ ...m, franquia: ids[i], participantes: m.participantes.map((x) => prefixo(ids[i], x)) })));
     const base2 = pacotes[0];
@@ -46022,7 +46048,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       enredo: "generico",
       energia: base2.manifesto.energia,
       canone: { franquia: ids[0], continuidade: mundos[0].cont || null, apos: mundos[0].apos, era: base2.manifesto.canone.era, arco: base2.manifesto.canone.arco, entrada: { modo: "invocacao", alma: v2.nome, sabeDoFuturo: [] }, marcos: marcosTodos.slice(0, 6) },
-      crossover: { mundos: ids, origem, relogios, conversoes, pontes }
+      crossover: { mundos: ids, origem, relogios, conversoes, pontes, ...pontesCanonicas.length ? { pontesCanonicas } : {} }
     };
     return { manifesto, personagens, lugares: lugares.slice(0, 10), regras, entidades, ...Object.keys(tecnicas).length ? { poderes: { tecnicas } } : {} };
   }

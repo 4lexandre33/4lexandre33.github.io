@@ -1,0 +1,102 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: magia, organizada em sistemas (como a magia de cura) com sete ranques, e estilos de espada com títulos de Santo a Deus",
+   "fontes": [
+    "fd-mt-cura",
+    "wp-mt-personagens"
+   ],
+   "sistemas": [
+    "magia-mt"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a mana; Rudeus usa a capacidade de mana dele para lançar magia, e Nanahoshi a troca por conhecimento",
+   "fontes": [
+    "wp-mt-t1",
+    "wp-mt-t2"
+   ],
+   "sistemas": [
+    "magia-mt"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por estudo e treino com mestres: Roxy ensina magia a Rudeus, Ghislaine ensina espada a Eris; Rudeus lança sem encantamento desde criança",
+   "fontes": [
+    "wp-mt-t1"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não descreve um custo geral; no labirinto, Rudeus perde a mão esquerda e Paul morre",
+   "fontes": [
+    "wp-mt-t2"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "cada mago tem um ranque por sistema: Rudeus é Imperador na magia de água, mas só Intermediário na de barreira",
+   "fontes": [
+    "fd-mt-cura",
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "magos e espadachins de todas as raças; os Migurd falam por telepatia; Zanoba tem força e resistência sobre-humanas",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Lara, filha de Rudeus e Roxy, tem a telepatia dos Migurd",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "mundo medieval de fantasia; círculos de teletransporte e invocação, como o que trouxe Nanahoshi do Japão",
+   "fontes": [
+    "wp-mt-t2",
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "há reencarnação: o protagonista renasce como Rudeus, e Kishirika é a Imperatriz Demoníaca reencarnada; Perugius espera a reencarnação de Laplace",
+   "fontes": [
+    "wp-mt-t1",
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a calamidade de mana teletransporta pessoas pelo mundo; Nanahoshi foi invocada do Japão",
+   "fontes": [
+    "wp-mt-t1",
+    "wp-mt-t2"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "o Deus Humano (Hitogami), que aparece em sonhos e manipula o mundo; Orsted é o Deus Dragão; títulos como Deus da Espada e Deus da Água são títulos de guerreiros",
+   "fontes": [
+    "wp-mt-personagens",
+    "fd-mt-sete-poderes"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, elfos, anões, raças demoníacas, Superd, Migurd, raças das feras, dragões e a raça celeste",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  }
+ ]
+}

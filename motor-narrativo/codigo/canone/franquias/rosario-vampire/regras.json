@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: os monstros da Academia Yokai têm poderes monstruosos; sem o rosário, Moka vira uma vampira poderosa de outra personalidade",
+   "fontes": [
+    "wp-rv"
+   ],
+   "sistemas": [
+    "youkai"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "Moka recebeu sangue de Primeiro Ancestral da mãe, Akasha Bloodriver; a fonte não diz a origem dos outros poderes",
+   "fontes": [
+    "wp-rv"
+   ],
+   "sistemas": [
+    "youkai"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "o corpo de Tsukune foi alterado por Tohofuhai; depois, ao tirar os cadeados sagrados, ele vira vampiro Primeiro Ancestral",
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a personalidade interior de Moka pode impedi-la de voltar ao selo; revelar a existência dos monstros dificulta a convivência com os humanos",
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "o rosário sela o eu vampiro de Moka, e os cadeados sagrados contêm Tsukune; Gyokuro tenta usar o rosário para controlar Alucard",
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "os monstros da academia; Tsukune pela transformação",
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a linhagem de Moka vem da mãe, Akasha; as meias-irmãs Kokoa, Aqua e Kahlua são da família Shuzen, chefiada por Gyokuro",
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a fonte não descreve a tecnologia",
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Akasha se sacrifica para proteger o grupo; no fim, Alucard e Akasha lançam um feitiço de autodesintegração",
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "uma barreira separa o mundo dos monstros do mundo humano, e os Anti-Escola ameaçam rompê-la; a Academia Yokai é um internato para monstros",
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "Alucard é o vampiro Primeiro Ancestral original; há outros dois Senhores das Trevas; o Rei Mascarado é um clone da forma original de Alucard",
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "vampiros, súcubos, bruxas, yuki-onna e outros monstros",
+   "fontes": [
+    "wp-rv"
+   ]
+  }
+ ]
+}

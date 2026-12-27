@@ -1,0 +1,95 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: celulares viram Diários do Futuro, que preveem até noventa dias",
+   "fontes": [
+    "wp-mn"
+   ],
+   "sistemas": [
+    "diarios"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "Deus Ex Machina, deus do espaço e do tempo, transforma os celulares",
+   "fontes": [
+    "wp-mn"
+   ],
+   "sistemas": [
+    "diarios"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "os donos recebem o diário de Deus; depois, o diário de Kamado cria diários substitutos, e Bacchus dá diários a toda a cidade",
+   "fontes": [
+    "wp-mn"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não descreve o custo; o jogo é de sobrevivência entre os donos",
+   "fontes": [
+    "wp-mn"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a previsão vai até noventa dias; perder um diário não tira Yuno do jogo, porque ela tem um reserva",
+   "fontes": [
+    "wp-mn"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "os doze donos de diário e, no plano de Bacchus, os moradores da cidade",
+   "fontes": [
+    "wp-mn"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "o último sobrevivente sucede Deus e herda o universo",
+   "fontes": [
+    "wp-mn"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "o diário de Kamado é ligado a um supercomputador",
+   "fontes": [
+    "wp-mn"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "nem um deus traz os mortos de volta, como Yuno descobre",
+   "fontes": [
+    "wp-mn"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há três mundos: Yuno volta no tempo e cria linhas alternativas, separadas por paredes entre dimensões que a Yuno do terceiro mundo rompe",
+   "fontes": [
+    "wp-mn"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "Deus Ex Machina, deus do espaço e do tempo; Yukiteru e Yuno viram deuses do segundo e do terceiro mundo; Muru Muru é a verdadeira mentora",
+   "fontes": [
+    "wp-mn"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "a fonte só descreve humanos; Yukiteru é chamado de humano artificial criado para observar o jogo",
+   "fontes": [
+    "wp-mn"
+   ]
+  }
+ ]
+}

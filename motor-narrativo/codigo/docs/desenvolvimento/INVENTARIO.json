@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-27T16:21:22.140Z",
+ "gerado": "2026-12-27T19:24:48.345Z",
  "totais": {
   "modulos": 280,
-  "linhas": 33885,
-  "kb": 3287,
+  "linhas": 33898,
+  "kb": 3290,
   "obraKB": 10.3,
   "naGeracao": 111,
   "foraDaGeracao": [
@@ -809,9 +809,9 @@
    "exposto": true
   },
   "canone-base.js": {
-   "linhas": 162,
-   "kb": 16.8,
-   "exportacoes": 14,
+   "linhas": 173,
+   "kb": 18.4,
+   "exportacoes": 15,
    "imports": [
     "gatilhos.js"
    ],
@@ -845,8 +845,8 @@
    "exposto": true
   },
   "canone-crossover.js": {
-   "linhas": 108,
-   "kb": 11.2,
+   "linhas": 110,
+   "kb": 11.7,
    "exportacoes": 3,
    "imports": [
     "canone-compilar.js",
@@ -2474,7 +2474,7 @@
   },
   "index-mn.js": {
    "linhas": 90,
-   "kb": 8.4,
+   "kb": 8.5,
    "exportacoes": 0,
    "imports": [
     "contratos-mn.js",

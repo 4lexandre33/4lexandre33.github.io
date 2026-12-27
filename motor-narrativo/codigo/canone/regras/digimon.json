@@ -1,0 +1,95 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: os Digimon mudam de forma pela digievolução, absorvendo dados; a Jogress (DNA Digievolução) funde dois ou mais Digimon",
+   "fontes": [
+    "wp-digimon"
+   ],
+   "sistemas": [
+    "digievolucao"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o Mundo Digital, universo paralelo surgido das redes de comunicação da Terra",
+   "fontes": [
+    "wp-digimon"
+   ],
+   "sistemas": [
+    "digievolucao"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "crianças recebem um digivice, que fortalece o Digimon parceiro; a parceria com um humano acelera a evolução",
+   "fontes": [
+    "wp-digimon"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não descreve custos",
+   "fontes": [
+    "wp-digimon"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve limites no mundo da ficção",
+   "fontes": [
+    "wp-digimon"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "os Digimon digievoluem; a maioria das histórias começa com uma criança humana e o parceiro",
+   "fontes": [
+    "wp-digimon"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a fonte não fala em herança",
+   "fontes": [
+    "wp-digimon"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "digivices e aparelhos que deixam os Digimon se materializar no mundo humano",
+   "fontes": [
+    "wp-digimon"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte não descreve morte e renascimento",
+   "fontes": [
+    "wp-digimon"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "o Mundo Digital, onde pessoas entram por acidente, e o mundo humano, onde os Digimon também entram",
+   "fontes": [
+    "wp-digimon"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve seres superiores",
+   "fontes": [
+    "wp-digimon"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "os Digimon são a espécie inteligente: alguns agem como feras, muitos vivem em pequenas sociedades com governo",
+   "fontes": [
+    "wp-digimon"
+   ]
+  }
+ ]
+}

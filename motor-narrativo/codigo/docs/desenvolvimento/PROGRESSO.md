@@ -2,6 +2,16 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 191 · 2026-12-27 · v5.90.0 · programa CB aberto: 47/166 (regras do mundo, Cowboy Bebop e Matrix)
+
+- **Novo grafo (programa CB, 166 tarefas)**, aberto pelo pedido de 2026-12-27 14:23 com as respostas de escopo: Guilty Gear; Rosario + Vampire; Marvel e DC (universo principal, filmes, animações e mangás); Kamen Rider com todas as séries.
+  - Franquias novas: Cowboy Bebop, Blade & Soul, Mushoku Tensei, Guilty Gear, Harry Potter, Matrix, Marvel e DC (quadrinhos, filmes, animação e mangá), as 37 séries de TV de Kamen Rider e o anime Tojima.
+  - Também: as regras do mundo nas 40 franquias do CA, a linha do tempo da Library of Ohara para One Piece, o mangá inteiro de Rosario + Vampire e a continuidade do mangá em toda franquia que tem mangá.
+- **A01 regras do mundo**: módulo `regras` com 12 perguntas fixas (sobrenatural, fonte do poder, aquisição, custo, limites, quem pode, herança, tecnologia, morte, tempo e dimensões, divindades, espécies) e o nível R na cobertura. **A02**: tipos de obra para quadrinhos, livros, peças, tokusatsu, animação e séries. **A03**: grupos de franquias com pontes canônicas, que o crossover usa.
+- **R01–R40**: as 40 franquias do CA têm as 12 regras do mundo, cada resposta tirada da página citada; onde a página não traz a informação, a resposta diz isso.
+- **Cowboy Bebop e Matrix**: núcleo e nível B.
+- Os testes do CA que contavam "todas as franquias" passaram a usar só as 40 do programa CA.
+
 ## Incremento 190 · 2026-12-27 · v5.89.0 · programa CA concluído: 114/114
 
 - **E21 Prison School** e **E24 Lord of the Mysteries** chegaram ao nível B. As 40 franquias estão agora nos níveis A e B. Em Lord of the Mysteries, o elenco junta as listas com fonte do volume 1 (88 nomes) e o donghua tem evento próprio.

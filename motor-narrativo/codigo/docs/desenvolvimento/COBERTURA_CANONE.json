@@ -131,6 +131,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -264,6 +343,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -397,6 +555,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -530,6 +767,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -663,6 +979,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -796,6 +1191,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -929,6 +1403,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -1062,6 +1615,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -1195,6 +1827,297 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "cowboy-bebop",
+   "nome": "Cowboy Bebop",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 2,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 4,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 4,
+      "alvo": 4,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 4,
+      "alvo": 4,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 52,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 52,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 11,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 6,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 31,
+      "alvo": 8,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": true,
+    "feitos": 4,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 52,
+      "alvo": 39,
+      "ok": true
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 4,
+      "alvo": 4,
+      "ok": true
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
+      "valor": 4,
+      "alvo": 4,
+      "ok": true
+     },
+     {
+      "criterio": "glossário",
+      "valor": 31,
+      "alvo": 30,
+      "ok": true
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -1328,6 +2251,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -1461,6 +2463,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -1594,6 +2675,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -1727,6 +2887,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -1860,6 +3099,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -1993,6 +3311,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -2126,6 +3523,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -2259,6 +3735,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -2392,6 +3947,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -2525,6 +4159,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -2658,6 +4371,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -2791,6 +4583,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -2924,6 +4795,297 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "matrix",
+   "nome": "Matrix",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 2,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 4,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 4,
+      "alvo": 4,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 4,
+      "alvo": 4,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 39,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 39,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 10,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 6,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 32,
+      "alvo": 8,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": true,
+    "feitos": 4,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 39,
+      "alvo": 39,
+      "ok": true
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 4,
+      "alvo": 4,
+      "ok": true
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "glossário",
+      "valor": 30,
+      "alvo": 30,
+      "ok": true
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -3057,6 +5219,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -3190,6 +5431,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -3323,6 +5643,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -3456,6 +5855,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -3589,6 +6067,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -3722,6 +6279,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -3855,6 +6491,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -3994,6 +6709,85 @@
       "ok": true
      }
     ]
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -4127,6 +6921,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -4260,6 +7133,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -4393,6 +7345,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -4526,6 +7557,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -4659,6 +7769,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -4792,6 +7981,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -4925,6 +8193,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -5058,6 +8405,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -5191,6 +8617,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   },
   {
@@ -5324,6 +8829,85 @@
     "total": 0,
     "criterios": [],
     "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
    }
   }
  ],

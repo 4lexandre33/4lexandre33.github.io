@@ -1,0 +1,46 @@
+// Programa CB · fase R (regras do mundo nas franquias do programa CA). Gerado por tools/canone/gerar-testes-cb.mjs — não editar à mão.
+// Franquia ainda sem dados (ou abaixo do nível) fica como todo; o teste roda assim que a franquia chega ao nível.
+import { describe, it } from 'vitest';
+import { regrasProntas, verificarRegras } from '../ca/verificar-franquia.js';
+describe('CB-R', () => {
+  (regrasProntas("jujutsu-kaisen") ? it : it.todo)("CB-R01 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("jujutsu-kaisen"), 120000);
+  (regrasProntas("dragon-ball") ? it : it.todo)("CB-R02 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("dragon-ball"), 120000);
+  (regrasProntas("naruto") ? it : it.todo)("CB-R03 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("naruto"), 120000);
+  (regrasProntas("bleach") ? it : it.todo)("CB-R04 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("bleach"), 120000);
+  (regrasProntas("demon-slayer") ? it : it.todo)("CB-R05 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("demon-slayer"), 120000);
+  (regrasProntas("my-hero-academia") ? it : it.todo)("CB-R06 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("my-hero-academia"), 120000);
+  (regrasProntas("nanatsu-no-taizai") ? it : it.todo)("CB-R07 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("nanatsu-no-taizai"), 120000);
+  (regrasProntas("one-piece") ? it : it.todo)("CB-R08 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("one-piece"), 120000);
+  (regrasProntas("sekirei") ? it : it.todo)("CB-R09 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("sekirei"), 120000);
+  (regrasProntas("evangelion") ? it : it.todo)("CB-R10 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("evangelion"), 120000);
+  (regrasProntas("pokemon") ? it : it.todo)("CB-R11 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("pokemon"), 120000);
+  (regrasProntas("digimon") ? it : it.todo)("CB-R12 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("digimon"), 120000);
+  (regrasProntas("yu-gi-oh") ? it : it.todo)("CB-R13 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("yu-gi-oh"), 120000);
+  (regrasProntas("zatch-bell") ? it : it.todo)("CB-R14 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("zatch-bell"), 120000);
+  (regrasProntas("code-geass") ? it : it.todo)("CB-R15 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("code-geass"), 120000);
+  (regrasProntas("berserk") ? it : it.todo)("CB-R16 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("berserk"), 120000);
+  (regrasProntas("basilisk") ? it : it.todo)("CB-R17 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("basilisk"), 120000);
+  (regrasProntas("hells-paradise") ? it : it.todo)("CB-R18 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("hells-paradise"), 120000);
+  (regrasProntas("hunter-x-hunter") ? it : it.todo)("CB-R19 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("hunter-x-hunter"), 120000);
+  (regrasProntas("toriko") ? it : it.todo)("CB-R20 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("toriko"), 120000);
+  (regrasProntas("prison-school") ? it : it.todo)("CB-R21 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("prison-school"), 120000);
+  (regrasProntas("rosario-vampire") ? it : it.todo)("CB-R22 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("rosario-vampire"), 120000);
+  (regrasProntas("negima") ? it : it.todo)("CB-R23 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("negima"), 120000);
+  (regrasProntas("lord-of-mysteries") ? it : it.todo)("CB-R24 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("lord-of-mysteries"), 120000);
+  (regrasProntas("sakamoto-days") ? it : it.todo)("CB-R25 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("sakamoto-days"), 120000);
+  (regrasProntas("mirai-nikki") ? it : it.todo)("CB-R26 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("mirai-nikki"), 120000);
+  (regrasProntas("spy-x-family") ? it : it.todo)("CB-R27 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("spy-x-family"), 120000);
+  (regrasProntas("black-clover") ? it : it.todo)("CB-R28 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("black-clover"), 120000);
+  (regrasProntas("yu-yu-hakusho") ? it : it.todo)("CB-R29 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("yu-yu-hakusho"), 120000);
+  (regrasProntas("jojo") ? it : it.todo)("CB-R30 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("jojo"), 120000);
+  (regrasProntas("highschool-of-the-dead") ? it : it.todo)("CB-R31 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("highschool-of-the-dead"), 120000);
+  (regrasProntas("cardcaptor-sakura") ? it : it.todo)("CB-R32 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("cardcaptor-sakura"), 120000);
+  (regrasProntas("inuyasha") ? it : it.todo)("CB-R33 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("inuyasha"), 120000);
+  (regrasProntas("rurouni-kenshin") ? it : it.todo)("CB-R34 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("rurouni-kenshin"), 120000);
+  (regrasProntas("akame-ga-kill") ? it : it.todo)("CB-R35 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("akame-ga-kill"), 120000);
+  (regrasProntas("overlord") ? it : it.todo)("CB-R36 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("overlord"), 120000);
+  (regrasProntas("magi") ? it : it.todo)("CB-R37 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("magi"), 120000);
+  (regrasProntas("astra-lost-in-space") ? it : it.todo)("CB-R38 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("astra-lost-in-space"), 120000);
+  (regrasProntas("chobits") ? it : it.todo)("CB-R39 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("chobits"), 120000);
+  (regrasProntas("fullmetal-alchemist") ? it : it.todo)("CB-R40 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura", () => verificarRegras("fullmetal-alchemist"), 120000);
+});

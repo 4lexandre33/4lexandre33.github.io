@@ -2,7 +2,7 @@
 
 Gerado por `tools/canone/relatorio-final-ca.mjs` a partir dos dados. Franquias pedidas: 40; com dados: 40; no nível A: 40; no nível B: 40; no nível C: 1 de 1 com catálogo.
 
-Totais: 3215 personagens, 1710 eventos, 257 arcos, 1215 termos de glossário, 224 gatilhos próprios, 137 modos de entrada e 224 fontes citadas.
+Totais: 3215 personagens, 1710 eventos, 257 arcos, 1215 termos de glossário, 224 gatilhos próprios, 137 modos de entrada e 225 fontes citadas.
 
 Consistência temporal e de estado (`tools/canone/consistencia.mjs`): 0 contradições em 40 franquias.
 

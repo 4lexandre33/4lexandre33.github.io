@@ -1,0 +1,95 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "quase não: Anya é telepata, e o cachorro Bond tem precognição",
+   "fontes": [
+    "wp-sxf"
+   ],
+   "sistemas": [
+    "espionagem"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a fonte não diz",
+   "fontes": [
+    "wp-sxf"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "a fonte não diz",
+   "fontes": [
+    "wp-sxf"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não descreve custo",
+   "fontes": [
+    "wp-sxf"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve limites",
+   "fontes": [
+    "wp-sxf"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "só Anya e Bond têm poderes; o resto é espionagem e assassinato com técnica",
+   "fontes": [
+    "wp-sxf"
+   ],
+   "sistemas": [
+    "espionagem"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a fonte não fala em herança",
+   "fontes": [
+    "wp-sxf"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "Westalis e Ostania vivem um impasse de Guerra Fria; a fonte não detalha a tecnologia",
+   "fontes": [
+    "wp-sxf"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte não trata de vida após a morte",
+   "fontes": [
+    "wp-sxf"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo nem outros mundos",
+   "fontes": [
+    "wp-sxf"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não fala em deuses",
+   "fontes": [
+    "wp-sxf"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "a fonte só descreve humanos e animais",
+   "fontes": [
+    "wp-sxf"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "organizacoes": [
+  {
+   "id": "tripulacao-neb",
+   "nome": "tripulação da Nabucodonosor",
+   "lideres": [
+    "morpheus"
+   ],
+   "fontes": [
+    "wp-matrix-1999"
+   ]
+  },
+  {
+   "id": "zion-org",
+   "nome": "Zion",
+   "lideres": [
+    "lock"
+   ],
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "agentes",
+   "nome": "Agentes",
+   "lideres": [
+    "smith"
+   ],
+   "fontes": [
+    "wp-matrix-1999"
+   ]
+  },
+  {
+   "id": "maquinas-org",
+   "nome": "as máquinas",
+   "lideres": [
+    "deus-ex-machina"
+   ],
+   "fontes": [
+    "wp-matrix-revolutions"
+   ]
+  },
+  {
+   "id": "programas-merovingio",
+   "nome": "programas do Merovíngio",
+   "lideres": [
+    "merovingio"
+   ],
+   "fontes": [
+    "wp-matrix-reloaded"
+   ]
+  },
+  {
+   "id": "io-org",
+   "nome": "Io",
+   "lideres": [
+    "niobe"
+   ],
+   "fontes": [
+    "wp-matrix-resurrections"
+   ]
+  }
+ ]
+}

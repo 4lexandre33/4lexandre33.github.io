@@ -1,0 +1,887 @@
+{
+ "personagens": [
+  {
+   "id": "spike",
+   "nome": "Spike Spiegel",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tripulacao-bebop"
+    },
+    {
+     "org": "dragao-vermelho"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "artes marciais",
+     "sistema": "recompensas"
+    },
+    {
+     "nome": "pontaria",
+     "sistema": "recompensas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bebop"
+   ],
+   "tracos": [
+    "ex-matador do Dragão Vermelho",
+    "olho artificial"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jet",
+   "nome": "Jet Black",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tripulacao-bebop"
+    },
+    {
+     "org": "issp"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "braço cibernético",
+     "sistema": "recompensas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "tracos": [
+    "ex-policial da ISSP",
+    "dono da Bebop"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "faye",
+   "nome": "Faye Valentine",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tripulacao-bebop"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "tracos": [
+    "vigarista com amnésia",
+    "congelada criogenicamente"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ed",
+   "nome": "Edward Wong Hau Pepelu Tivrusky IV (Ed)",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tripulacao-bebop"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "hacker prodígio",
+     "sistema": "recompensas"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "appledelhi"
+    }
+   ],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "tracos": [
+    "\"Radical Edward\""
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ein",
+   "nome": "Ein",
+   "papel": "aliado",
+   "especie": "cao-de-dados",
+   "afiliacoes": [
+    {
+     "org": "tripulacao-bebop"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "inteligência ampliada",
+     "sistema": "recompensas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vicious",
+   "nome": "Vicious",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dragao-vermelho"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "tracos": [
+    "ex-parceiro e arqui-inimigo de Spike"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "julia",
+   "nome": "Julia",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dragao-vermelho"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "tracos": [
+    "namorada de Vicious e amor de Spike"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mao",
+   "nome": "Mao Yenrai",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dragao-vermelho"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "tracos": [
+    "capitão do sindicato e mentor de Spike e Vicious"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lin",
+   "nome": "Lin",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dragao-vermelho"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "shin"
+    }
+   ],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shin",
+   "nome": "Shin",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dragao-vermelho"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "lin"
+    }
+   ],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "annie",
+   "nome": "Annie",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "origem": "loja-de-annie",
+   "tracos": [
+    "dona de loja em Marte que fornece armas"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gren",
+   "nome": "Gren",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "tracos": [
+    "veterano da guerra de Titã e saxofonista"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "punch",
+   "nome": "Punch (Alfredo)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "big-shot"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "judy",
+   "nome": "Judy",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "big-shot"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "antonio",
+   "nome": "Antônio",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "tracos": [
+    "um dos três velhos ranzinzas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "carlos",
+   "nome": "Carlos",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "tracos": [
+    "um dos três velhos ranzinzas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jobim",
+   "nome": "Jobim",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "tracos": [
+    "um dos três velhos ranzinzas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "laughing-bull",
+   "nome": "Laughing Bull",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "tracos": [
+    "xamã de Marte"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bob",
+   "nome": "Bob",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "issp"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "tracos": [
+    "policial em Ganimedes"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vt",
+   "nome": "V.T. Terpsichore",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "nome": "Ural Terpsichore"
+    }
+   ],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "tracos": [
+    "caminhoneira espacial, a \"Heavy Metal Queen\""
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rocco",
+   "nome": "Rocco Bonnaro",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "stella"
+    }
+   ],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "stella",
+   "nome": "Stella Bonnaro",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "rocco"
+    }
+   ],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hex",
+   "nome": "Hex (Chessmaster Hex)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "programação",
+     "sistema": "recompensas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "andy",
+   "nome": "Andy von de Oniyate",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "tracos": [
+    "caçador vestido de caubói, depois \"Musashi\""
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pierrot",
+   "nome": "Mad Pierrot (Tongpu)",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "tracos": [
+    "assassino experimental fracassado"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "electra",
+   "nome": "Electra Ovirowa",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "tracos": [
+    "veterana da guerra de Titã"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "vincent",
+   "nome": "Vincent Volaju",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lee-sampson",
+   "nome": "Lee Sampson",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "hacker",
+     "sistema": "recompensas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rashid",
+   "nome": "Rashid (Dr. Mendelo al-Hedia)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alisa",
+   "nome": "Alisa",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "tracos": [
+    "ex-parceira de Jet"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rhint",
+   "nome": "Rhint",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "appledelhi",
+   "nome": "Appledelhi Siniz Hesap Lutfen",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "ed"
+    }
+   ],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tomato",
+   "nome": "Tomato",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "cont": "manga-nanten",
+   "genero": "m"
+  },
+  {
+   "id": "decker",
+   "nome": "Decker",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "piccaro",
+   "nome": "Piccaro Calvino",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "asimov",
+   "nome": "Asimov Solensan",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wang-long",
+   "nome": "Wang Long",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dragao-vermelho"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cameron",
+   "nome": "Cameron Wilson",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "katerina",
+   "nome": "Katerina",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "abdul-hakim",
+   "nome": "Abdul Hakim",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "twinkle",
+   "nome": "Twinkle Maria Murdoch",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "tracos": [
+    "ecoterrorista"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "giraffe",
+   "nome": "Giraffe",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "whitney",
+   "nome": "Whitney",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fad",
+   "nome": "Fad",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "issp"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "udai",
+   "nome": "Udai Taxim",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "domino",
+   "nome": "Domino Walker",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shaft",
+   "nome": "Shaft",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "doohan",
+   "nome": "Doohan",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "miles",
+   "nome": "Miles",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mei-fa",
+   "nome": "Mei-Fa",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "londes",
+   "nome": "Dr. Londes",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "scratch"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "tracos": [
+    "criação de um hacker em coma"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "teddy-bomber",
+   "nome": "Teddy Bomber",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bebop-episodios"
+   ],
+   "genero": "m"
+  }
+ ]
+}

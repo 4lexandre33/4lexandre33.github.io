@@ -1,0 +1,95 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: os Pokémon usam golpes em batalhas por turnos; cada golpe tem um tipo, e os tipos se vencem como pedra, papel e tesoura; há habilidades que mudam o efeito na batalha",
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "sistemas": [
+    "batalha-pokemon"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a fonte não diz de onde vem o poder dos Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "sistemas": [
+    "batalha-pokemon"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "enfraquece-se o Pokémon selvagem e captura-se com Poké Bola; os Pokémon evoluem por nível, item, amizade ou troca; trocar é um jeito central de conseguir Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "se todos os Pokémon do jogador desmaiam, ele perde dinheiro e volta ao último Centro Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "de um a seis Pokémon na equipe ativa; o Pokémon desmaia quando os PS chegam a zero e leva dano dobrado de tipos contra os quais é fraco",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "jogadores e treinadores, como Líderes de Ginásio e rivais; Pokémon selvagens também lutam",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a reprodução existe desde a segunda geração; a fonte não diz como os traços passam",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "Poké Bolas, Centros Pokémon e o PC para guardar Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte não descreve morte nem vida após a morte; Fantasma é um tipo de Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte só descreve o mundo Pokémon e as regiões",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve seres superiores; os Pokémon lendários são poderosos e cobiçados por grupos criminosos",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "os Pokémon, criaturas que os treinadores capturam e treinam",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  }
+ ]
+}

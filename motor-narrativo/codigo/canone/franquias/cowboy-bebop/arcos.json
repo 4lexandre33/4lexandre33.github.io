@@ -1,0 +1,74 @@
+{
+ "arcos": [
+  {
+   "id": "arco-cacadas",
+   "nome": "Caçadas pelo Sistema Solar",
+   "ordem": 1,
+   "obra": "anime",
+   "eventos": [
+    "ev-s01",
+    "ev-s02",
+    "ev-s03",
+    "ev-s04",
+    "ev-s06",
+    "ev-s07",
+    "ev-s08",
+    "ev-s09"
+   ],
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "arco-dragao",
+   "nome": "O Dragão Vermelho",
+   "ordem": 2,
+   "obra": "anime",
+   "eventos": [
+    "ev-s05",
+    "ev-s12",
+    "ev-s13",
+    "ev-s25",
+    "ev-s26"
+   ],
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "arco-jupiter",
+   "nome": "As luas de Júpiter",
+   "ordem": 3,
+   "obra": "anime",
+   "eventos": [
+    "ev-s10",
+    "ev-s11",
+    "ev-s14",
+    "ev-s15",
+    "ev-s16",
+    "ev-s17"
+   ],
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  },
+  {
+   "id": "arco-passados",
+   "nome": "Os passados de cada um",
+   "ordem": 4,
+   "obra": "anime",
+   "eventos": [
+    "ev-s18",
+    "ev-s19",
+    "ev-s20",
+    "ev-s21",
+    "ev-s22",
+    "ev-s23",
+    "ev-s24"
+   ],
+   "fontes": [
+    "wp-bebop-episodios"
+   ]
+  }
+ ]
+}

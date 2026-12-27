@@ -1,0 +1,91 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: os Behelits (o Behelit Carmesim convoca o Eclipse), os Apóstolos, a Mão de Deus, a Armadura Berserker e a magia que Farnese e Schierke estudam",
+   "fontes": [
+    "wp-berserk"
+   ],
+   "sistemas": [
+    "causalidade"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a fonte não diz a origem dos Behelits, da magia nem da transformação dos Apóstolos",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "a Mão de Deus oferece divindade a Griffith em troca do sacrifício dos companheiros; os Apóstolos eram humanos",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a Armadura Berserker dá força ao preço da sanidade; a Marca do Sacrifício marca quem a carrega",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve limites",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "Griffith pelo Behelit, os Apóstolos, Guts pela armadura e bruxas e magos como Flora, Schierke e Farnese",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a Criança Demônio, filho de Guts e Casca, é corrompida por Femto",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "uma Europa medieval com elementos fora de época, como o canhão no braço de Guts",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "os mortos se levantam em Santa Albion; os habitantes de Elfhelm se espalham pelo plano astral",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "o Eclipse é uma convergência de planos; a vitória de Griffith funde o mundo físico e o astral; Schierke faz projeção astral",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a Mão de Deus oferece divindade e está no centro do Eclipse; o Cavaleiro da Caveira tem uma história com Void",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "elfos (Puck, Ivalera, Danann), merrows (Isma) e trolls",
+   "fontes": [
+    "wp-berserk"
+   ]
+  }
+ ]
+}

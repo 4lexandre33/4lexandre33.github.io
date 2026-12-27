@@ -1,0 +1,109 @@
+{
+ "gatilhos": [
+  {
+   "id": "matrix:pilula-vermelha",
+   "nivel": 3,
+   "universo": "matrix",
+   "nome": "a pílula vermelha",
+   "def": "alguém recebe a chance de ver que o mundo é uma simulação e não pode mais voltar atrás",
+   "pais": [
+    "verdade-do-mundo",
+    "escolha-entre-dois-amados"
+   ],
+   "exemplos": [
+    "ev-m1-pilula"
+   ],
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "matrix:o-escolhido",
+   "nivel": 3,
+   "universo": "matrix",
+   "nome": "o Escolhido",
+   "def": "uma profecia aponta alguém capaz de dobrar as regras da simulação, e ele duvida que seja ele",
+   "pais": [
+    "profecia",
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-m1-oraculo",
+    "ev-m1-desperta"
+   ],
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "matrix:agente-do-sistema",
+   "nivel": 3,
+   "universo": "matrix",
+   "nome": "o agente do sistema",
+   "def": "um programa feito para proteger a ordem foge do controle e vira ameaça aos dois mundos",
+   "pais": [
+    "amigo-feito-inimigo",
+    "rival-mais-forte"
+   ],
+   "exemplos": [
+    "ev-m2-smiths",
+    "ev-m3-oraculo"
+   ],
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "matrix:ciclo-do-escolhido",
+   "nivel": 3,
+   "universo": "matrix",
+   "nome": "o ciclo do Escolhido",
+   "def": "o salvador descobre que é parte de um ciclo previsto pelo próprio sistema",
+   "pais": [
+    "verdade-do-mundo",
+    "salvar-um-ou-muitos"
+   ],
+   "exemplos": [
+    "ev-m2-arquiteto"
+   ],
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "matrix:guerra-das-maquinas",
+   "nivel": 3,
+   "universo": "matrix",
+   "nome": "a guerra das máquinas",
+   "def": "humanos e máquinas lutam pela energia e por quem controla a realidade",
+   "pais": [
+    "grande-guerra-final",
+    "humanos-sao-o-perigo"
+   ],
+   "exemplos": [
+    "ev-revolta",
+    "ev-m3-zion"
+   ],
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "matrix:memorias-apagadas",
+   "nivel": 3,
+   "universo": "matrix",
+   "nome": "as memórias apagadas",
+   "def": "o herói vive uma vida comum na simulação e só lembra aos pedaços de quem foi",
+   "pais": [
+    "perda-de-memoria",
+    "reencontro"
+   ],
+   "exemplos": [
+    "ev-m4-anderson"
+   ],
+   "fontes": [
+    "wp-matrix"
+   ]
+  }
+ ]
+}
