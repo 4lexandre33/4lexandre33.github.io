@@ -1,0 +1,66 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-hp",
+   "titulo": "Hell's Paradise: Jigokuraku — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hell%27s_Paradise:_Jigokuraku"
+  },
+  {
+   "id": "wp-hp-personagens",
+   "titulo": "List of Hell's Paradise: Jigokuraku characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Hell%27s_Paradise:_Jigokuraku_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Jigokuraku (mangá, 13 volumes)",
+   "tipo": "manga",
+   "anos": "2018–2021",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Hell's Paradise (anime, MAPPA)",
+   "tipo": "anime",
+   "anos": "2023–2026",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "fantasia-sombria",
+  "historico",
+  "batalha",
+  "horror-sobrevivencia"
+ ],
+ "tags": [
+  "energia"
+ ],
+ "id": "hells-paradise",
+ "nome": "Hell's Paradise (Jigokuraku)",
+ "criadores": [
+  "Yuji Kaku"
+ ],
+ "referencias": {
+  "arcos": [
+   "Shinsenkyo",
+   "Lord Tensen",
+   "Hōrai"
+  ],
+  "fonte": "wp-hp",
+  "personagensNomeados": 40
+ }
+}

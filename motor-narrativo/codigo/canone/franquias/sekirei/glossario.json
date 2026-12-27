@@ -1,0 +1,40 @@
+{
+ "termos": [
+  {
+   "id": "sekirei-termo",
+   "termo": "Sekirei",
+   "original": "sekirei",
+   "def": "os 108 seres da disputa",
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  },
+  {
+   "id": "ashikabi-termo",
+   "termo": "Ashikabi",
+   "original": "ashikabi",
+   "def": "humano que alá um Sekirei",
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  },
+  {
+   "id": "alar",
+   "termo": "alar",
+   "original": "hane",
+   "def": "criar o vínculo que libera o poder",
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  },
+  {
+   "id": "jinki",
+   "termo": "Jinki",
+   "original": "jinki",
+   "def": "artefatos disputados na terceira fase",
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  }
+ ]
+}

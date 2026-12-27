@@ -1,0 +1,46 @@
+{
+ "lugares": [
+  {
+   "id": "manjidani",
+   "nome": "Kouga Manjidani",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "tsubagakure",
+   "nome": "Iga Tsubagakure",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "sunpu",
+   "nome": "castelo de Sunpu",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "passo-toki",
+   "nome": "passo de Toki",
+   "fontes": [
+    "wp-basilisk-episodios"
+   ]
+  },
+  {
+   "id": "provincia-de-iga",
+   "nome": "província de Iga",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "provincia-de-koga",
+   "nome": "província de Kōga",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  }
+ ]
+}

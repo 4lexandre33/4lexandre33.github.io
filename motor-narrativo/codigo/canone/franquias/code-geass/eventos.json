@@ -1,0 +1,426 @@
+{
+ "eventos": [
+  {
+   "id": "ev-marianne-morta",
+   "titulo": "Marianne é morta por V.V.; Lelouch e Nunnally são mandados ao Japão",
+   "ordem": 1,
+   "era": "era-conquista",
+   "participantes": [
+    "marianne",
+    "lelouch",
+    "nunnally",
+    "charles-zi-britannia"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "morte-de-quem-cuidava",
+    "exilio"
+   ],
+   "muda": [
+    {
+     "personagem": "marianne",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "ev-conquista",
+   "titulo": "Britannia conquista o Japão em 10 de agosto de 2010 e o chama de Área 11",
+   "ordem": 2,
+   "era": "era-conquista",
+   "participantes": [
+    "charles-zi-britannia",
+    "suzaku"
+   ],
+   "causas": [
+    "ev-marianne-morta"
+   ],
+   "gatilhos": [
+    "invasao",
+    "colapso-da-ordem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg"
+   ],
+   "lugar": "area-11"
+  },
+  {
+   "id": "ev-geass",
+   "titulo": "em Shinjuku, C.C. dá o Geass a Lelouch",
+   "ordem": 10,
+   "era": "era-r1",
+   "participantes": [
+    "lelouch",
+    "cc"
+   ],
+   "causas": [
+    "ev-conquista"
+   ],
+   "gatilhos": [
+    "code-geass:contrato-do-geass",
+    "poder-de-comando"
+   ],
+   "muda": [
+    {
+     "personagem": "lelouch",
+     "campo": "poder",
+     "valor": "Geass da obediência absoluta"
+    }
+   ],
+   "fontes": [
+    "wp-cg"
+   ],
+   "arco": "arco-geass",
+   "lugar": "shinjuku-gueto"
+  },
+  {
+   "id": "ev-clovis-morto",
+   "titulo": "Lelouch mata Clovis",
+   "ordem": 11,
+   "era": "era-r1",
+   "participantes": [
+    "lelouch",
+    "clovis"
+   ],
+   "causas": [
+    "ev-geass"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "clovis",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-geass"
+  },
+  {
+   "id": "ev-zero",
+   "titulo": "Lelouch vira Zero e funda os Cavaleiros Negros",
+   "ordem": 12,
+   "era": "era-r1",
+   "participantes": [
+    "lelouch",
+    "kallen",
+    "kaname-ohgi",
+    "tamaki",
+    "kyoshiro-tohdoh"
+   ],
+   "causas": [
+    "ev-clovis-morto"
+   ],
+   "gatilhos": [
+    "mascarado-lider-rebelde",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg"
+   ],
+   "arco": "arco-cavaleiros-negros"
+  },
+  {
+   "id": "ev-euphemia",
+   "titulo": "um Geass acidental faz Euphemia ordenar um massacre; Zero atira nela e ela morre",
+   "ordem": 20,
+   "era": "era-r1",
+   "participantes": [
+    "euphemia",
+    "lelouch",
+    "suzaku"
+   ],
+   "causas": [
+    "ev-zero"
+   ],
+   "gatilhos": [
+    "code-geass:geass-descontrolado",
+    "culpa-por-morte"
+   ],
+   "muda": [
+    {
+     "personagem": "euphemia",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-rebeliao-negra"
+  },
+  {
+   "id": "ev-rebeliao-negra",
+   "titulo": "a Rebelião Negra fracassa; Lelouch é capturado e perde a memória; Kirihara é executado",
+   "ordem": 21,
+   "era": "era-r1",
+   "participantes": [
+    "lelouch",
+    "suzaku",
+    "charles-zi-britannia",
+    "taizo-kirihara"
+   ],
+   "causas": [
+    "ev-euphemia"
+   ],
+   "gatilhos": [
+    "perda-de-memoria",
+    "plano-falha"
+   ],
+   "muda": [
+    {
+     "personagem": "taizo-kirihara",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-rebeliao-negra"
+  },
+  {
+   "id": "ev-memorias-voltam",
+   "titulo": "Lelouch recupera as memórias com C.C. e volta a ser Zero",
+   "ordem": 30,
+   "era": "era-r2",
+   "participantes": [
+    "lelouch",
+    "cc",
+    "rolo",
+    "villetta-nu"
+   ],
+   "causas": [
+    "ev-rebeliao-negra"
+   ],
+   "gatilhos": [
+    "memorias-de-outra-vida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-r2",
+   "lugar": "academia-ashford"
+  },
+  {
+   "id": "ev-shirley-morta",
+   "titulo": "Rolo mata Shirley",
+   "ordem": 31,
+   "era": "era-r2",
+   "participantes": [
+    "rolo",
+    "shirley-fenette",
+    "lelouch"
+   ],
+   "causas": [
+    "ev-memorias-voltam"
+   ],
+   "gatilhos": [
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "shirley-fenette",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-r2"
+  },
+  {
+   "id": "ev-rolo-morre",
+   "titulo": "Rolo morre se sacrificando por Lelouch",
+   "ordem": 32,
+   "era": "era-r2",
+   "participantes": [
+    "rolo",
+    "lelouch"
+   ],
+   "causas": [
+    "ev-shirley-morta"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "rolo",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-r2"
+  },
+  {
+   "id": "ev-charles-dissolvido",
+   "titulo": "Lelouch quebra o elo do inconsciente coletivo; Charles e Marianne se desfazem",
+   "ordem": 33,
+   "era": "era-r2",
+   "participantes": [
+    "lelouch",
+    "charles-zi-britannia",
+    "cc",
+    "suzaku"
+   ],
+   "causas": [
+    "ev-rolo-morre"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "vilao-revela-plano"
+   ],
+   "muda": [
+    {
+     "personagem": "charles-zi-britannia",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-r2",
+   "comoEspirito": [
+    "marianne"
+   ]
+  },
+  {
+   "id": "ev-imperador-lelouch",
+   "titulo": "Lelouch vira imperador; Schneizel fica sob Geass; os Cavaleiros da Távola caem diante de Suzaku",
+   "ordem": 40,
+   "era": "era-r2",
+   "participantes": [
+    "lelouch",
+    "suzaku",
+    "schneizel",
+    "bismarck-waldstein",
+    "nunnally",
+    "kallen"
+   ],
+   "causas": [
+    "ev-charles-dissolvido"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "code-geass:requiem"
+   ],
+   "muda": [
+    {
+     "personagem": "bismarck-waldstein",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "lelouch",
+     "campo": "papel",
+     "valor": "imperador"
+    }
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-requiem",
+   "lugar": "pendragon"
+  },
+  {
+   "id": "ev-requiem-zero",
+   "titulo": "no Réquiem Zero, Suzaku vestido de Zero mata Lelouch; o mundo se une contra o tirano morto",
+   "ordem": 41,
+   "era": "era-r2",
+   "participantes": [
+    "lelouch",
+    "suzaku",
+    "nunnally",
+    "kallen",
+    "cc",
+    "jeremiah-gottwald"
+   ],
+   "causas": [
+    "ev-imperador-lelouch"
+   ],
+   "gatilhos": [
+    "code-geass:requiem",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "lelouch",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "nunnally",
+     "campo": "papel",
+     "valor": "vice-rainha da Área 11"
+    },
+    {
+     "personagem": "suzaku",
+     "campo": "papel",
+     "valor": "Zero"
+    }
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-requiem"
+  },
+  {
+   "id": "ev-depois",
+   "titulo": "Suzaku assume o manto de Zero; Ohgi vira primeiro-ministro; Jeremiah e Anya plantam laranjas",
+   "ordem": 50,
+   "era": "era-depois",
+   "participantes": [
+    "suzaku",
+    "kaname-ohgi",
+    "jeremiah-gottwald",
+    "anya-alstreim",
+    "milly-ashford"
+   ],
+   "causas": [
+    "ev-requiem-zero"
+   ],
+   "gatilhos": [
+    "guerra-acabou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "ev-akito",
+   "titulo": "na Europa, entre as temporadas, Akito e a unidade W-0 lutam pela União Europeia",
+   "ordem": 25,
+   "era": "era-r1",
+   "participantes": [
+    "akito-hyuga",
+    "leila-malcal"
+   ],
+   "causas": [
+    "ev-rebeliao-negra"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-cg"
+   ],
+   "arco": "arco-akito",
+   "cont": "akito"
+  }
+ ]
+}

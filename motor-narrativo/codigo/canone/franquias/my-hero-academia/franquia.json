@@ -1,0 +1,78 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-mha",
+   "titulo": "My Hero Academia — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/My_Hero_Academia"
+  },
+  {
+   "id": "wp-mha-personagens",
+   "titulo": "List of My Hero Academia characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_My_Hero_Academia_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Boku no Hero Academia (mangá, 42 volumes)",
+   "tipo": "manga",
+   "anos": "2014–2024",
+   "cont": "manga"
+  },
+  {
+   "id": "vigilantes",
+   "titulo": "My Hero Academia: Vigilantes (prequela)",
+   "tipo": "manga",
+   "anos": "2016–2022",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "My Hero Academia (anime, Bones) e filmes",
+   "tipo": "anime",
+   "anos": "2016–2025",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá e Vigilantes",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime e filmes",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "escola-de-poderes",
+  "batalha"
+ ],
+ "tags": [
+  "energia",
+  "tecnologia moderna"
+ ],
+ "id": "my-hero-academia",
+ "nome": "My Hero Academia (Boku no Hero Academia)",
+ "criadores": [
+  "Kōhei Horikoshi"
+ ],
+ "referencias": {
+  "arcos": [
+   "Herança e entrada na U.A.",
+   "Ataque da Liga dos Vilões",
+   "Festival Esportivo e Stain",
+   "Acampamento de verão e sequestro de Bakugo",
+   "Aposentadoria de All Might e Shie Hassaikai",
+   "Exército de Libertação Meta e Frente de Libertação Paranormal",
+   "Guerra de Libertação Paranormal",
+   "Guerra Final",
+   "Epílogo"
+  ],
+  "fonte": "wp-mha",
+  "personagensNomeados": 120
+ }
+}

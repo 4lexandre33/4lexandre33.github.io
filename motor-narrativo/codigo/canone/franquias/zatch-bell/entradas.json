@@ -1,0 +1,50 @@
+{
+ "entradas": [
+  {
+   "id": "parceiro-novo",
+   "nome": "virar parceiro humano de um mamodo recém-chegado",
+   "modos": [
+    "insercao",
+    "invocacao"
+   ],
+   "quando": "ev-zatch-e-kiyo",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-kiyo",
+   "nome": "acordar como Kiyo antes de Zatch chegar",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-zatch-e-kiyo",
+   "corpo": "kiyo-takamine",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "mamodo-renascido",
+   "nome": "renascer como mamodo escolhido para a disputa",
+   "modos": [
+    "reencarnacao"
+   ],
+   "quando": "ev-zatch-e-kiyo",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "antes-de-clear-note",
+   "nome": "voltar para antes de Clear Note",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-clear-note",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  }
+ ]
+}

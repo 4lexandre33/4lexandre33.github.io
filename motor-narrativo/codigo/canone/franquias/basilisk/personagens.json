@@ -1,0 +1,638 @@
+{
+ "personagens": [
+  {
+   "id": "kouga-danjou",
+   "nome": "Kouga Danjou",
+   "papel": "ninja Kouga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kouga"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "neto",
+     "id": "kouga-gennosuke"
+    }
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "origem": "manjidani",
+   "genero": "m"
+  },
+  {
+   "id": "kouga-gennosuke",
+   "nome": "Kouga Gennosuke",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kouga"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "olhos de basilisco",
+     "sistema": "ninpo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "avô",
+     "id": "kouga-danjou"
+    },
+    {
+     "rel": "noiva",
+     "id": "oboro"
+    }
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "origem": "manjidani",
+   "tracos": [
+    "pacífico",
+    "leal"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jimushi-juubei",
+   "nome": "Jimushi Juubei",
+   "papel": "ninja Kouga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kouga"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "astrologia",
+     "sistema": "ninpo"
+    },
+    {
+     "nome": "lança escondida na boca",
+     "sistema": "ninpo"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "origem": "manjidani",
+   "genero": "m"
+  },
+  {
+   "id": "kazamachi-shougen",
+   "nome": "Kazamachi Shougen",
+   "papel": "ninja Kouga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kouga"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "agilidade de aranha",
+     "sistema": "ninpo"
+    },
+    {
+     "nome": "teias",
+     "sistema": "ninpo"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "origem": "manjidani",
+   "genero": "m"
+  },
+  {
+   "id": "kasumi-gyoubu",
+   "nome": "Kasumi Gyoubu",
+   "papel": "ninja Kouga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kouga"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "corpo que se funde às paredes",
+     "sistema": "ninpo"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "origem": "manjidani",
+   "genero": "m"
+  },
+  {
+   "id": "udono-jousuke",
+   "nome": "Udono Jousuke",
+   "papel": "ninja Kouga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kouga"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "corpo de borracha",
+     "sistema": "ninpo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "senhor",
+     "id": "kouga-gennosuke"
+    }
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "origem": "manjidani",
+   "genero": "m"
+  },
+  {
+   "id": "kisaragi-saemon",
+   "nome": "Kisaragi Saemon",
+   "papel": "ninja Kouga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kouga"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "copia rosto e voz",
+     "sistema": "ninpo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "okoi"
+    }
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "origem": "manjidani",
+   "genero": "m"
+  },
+  {
+   "id": "muroga-hyouma",
+   "nome": "Muroga Hyouma",
+   "papel": "ninja Kouga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kouga"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "olhos de basilisco à noite",
+     "sistema": "ninpo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "sobrinho",
+     "id": "kouga-gennosuke"
+    }
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "origem": "manjidani",
+   "genero": "m"
+  },
+  {
+   "id": "kagerou",
+   "nome": "Kagerou",
+   "papel": "ninja Kouga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kouga"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "hálito venenoso",
+     "sistema": "ninpo"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "origem": "manjidani",
+   "genero": "f"
+  },
+  {
+   "id": "okoi",
+   "nome": "Okoi",
+   "papel": "ninja Kouga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kouga"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "suga o sangue pelo toque",
+     "sistema": "ninpo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "kisaragi-saemon"
+    }
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "origem": "manjidani",
+   "genero": "f"
+  },
+  {
+   "id": "ogen",
+   "nome": "Ogen",
+   "papel": "ninja Iga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "iga"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "neta",
+     "id": "oboro"
+    }
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "origem": "tsubagakure",
+   "genero": "f"
+  },
+  {
+   "id": "oboro",
+   "nome": "Oboro",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "iga"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "olhos que anulam técnicas",
+     "sistema": "ninpo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "avó",
+     "id": "ogen"
+    },
+    {
+     "rel": "noivo",
+     "id": "kouga-gennosuke"
+    }
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "origem": "tsubagakure",
+   "tracos": [
+    "gentil",
+    "hesitante"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yashamaru",
+   "nome": "Yashamaru",
+   "papel": "ninja Iga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "iga"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "corda de cabelo",
+     "sistema": "ninpo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "amada",
+     "id": "hotarubi"
+    }
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "origem": "tsubagakure",
+   "genero": "m"
+  },
+  {
+   "id": "azuki-rousai",
+   "nome": "Azuki Rousai",
+   "papel": "ninja Iga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "iga"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "membros flexíveis",
+     "sistema": "ninpo"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "origem": "tsubagakure",
+   "genero": "m"
+  },
+  {
+   "id": "yakushiji-tenzen",
+   "nome": "Yakushiji Tenzen",
+   "papel": "ninja Iga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "iga"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "imortalidade",
+     "sistema": "ninpo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "criado",
+     "id": "chikuma-koshirou"
+    }
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "origem": "tsubagakure",
+   "genero": "m"
+  },
+  {
+   "id": "amayo-jingorou",
+   "nome": "Amayo Jingorou",
+   "papel": "ninja Iga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "iga"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "corpo que se dissolve",
+     "sistema": "ninpo"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "origem": "tsubagakure",
+   "genero": "m"
+  },
+  {
+   "id": "chikuma-koshirou",
+   "nome": "Chikuma Koshirou",
+   "papel": "ninja Iga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "iga"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "redemoinhos de ar",
+     "sistema": "ninpo"
+    },
+    {
+     "nome": "foice",
+     "sistema": "ninpo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mestre",
+     "id": "yakushiji-tenzen"
+    }
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "origem": "tsubagakure",
+   "genero": "m"
+  },
+  {
+   "id": "mino-nenki",
+   "nome": "Mino Nenki",
+   "papel": "ninja Iga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "iga"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "cabelo em agulhas",
+     "sistema": "ninpo"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "origem": "tsubagakure",
+   "genero": "m"
+  },
+  {
+   "id": "hotarubi",
+   "nome": "Hotarubi",
+   "papel": "ninja Iga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "iga"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "controla insetos e répteis",
+     "sistema": "ninpo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "amado",
+     "id": "yashamaru"
+    }
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "origem": "tsubagakure",
+   "genero": "f"
+  },
+  {
+   "id": "akeginu",
+   "nome": "Akeginu",
+   "papel": "ninja Iga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "iga"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "névoa de sangue",
+     "sistema": "ninpo"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "origem": "tsubagakure",
+   "genero": "f"
+  },
+  {
+   "id": "tokugawa-ieyasu",
+   "nome": "Tokugawa Ieyasu",
+   "papel": "xogum aposentado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "xogunato"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "tokugawa-hidetada"
+    }
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "origem": "sunpu",
+   "genero": "m"
+  },
+  {
+   "id": "tokugawa-hidetada",
+   "nome": "Tokugawa Hidetada",
+   "papel": "xogum",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "xogunato"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "tokugawa-ieyasu"
+    }
+   ],
+   "fontes": [
+    "wp-basilisk"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takechiyo",
+   "nome": "Takechiyo",
+   "papel": "neto herdeiro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "xogunato"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kunichiyo",
+   "nome": "Kunichiyo",
+   "papel": "neto herdeiro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "xogunato"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hattori-hanzo",
+   "nome": "Hattori Hanzō (o primeiro)",
+   "papel": "mediador",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "xogunato"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-basilisk"
+   ],
+   "genero": "m"
+  }
+ ]
+}

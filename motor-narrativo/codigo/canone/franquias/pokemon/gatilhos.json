@@ -1,0 +1,92 @@
+{
+ "gatilhos": [
+  {
+   "id": "pokemon:lenda-desperta",
+   "nivel": 3,
+   "universo": "pokemon",
+   "nome": "uma lenda desperta",
+   "def": "uma equipe vilã tenta controlar um Pokémon lendário para mudar o mundo",
+   "pais": [
+    "criatura-lendaria",
+    "equipe-vila-de-criaturas"
+   ],
+   "exemplos": [
+    "ev-sinnoh-galactic",
+    "ev-unova-plasma",
+    "ev-kalos-flare",
+    "ev-galar-rose"
+   ],
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "pokemon:primeiro-pokemon",
+   "nivel": 3,
+   "universo": "pokemon",
+   "nome": "o primeiro Pokémon",
+   "def": "o professor da cidade entrega o primeiro parceiro e a jornada começa",
+   "pais": [
+    "primeiro-parceiro",
+    "chamado"
+   ],
+   "exemplos": [
+    "ev-kanto-rocket",
+    "ev-ash-pikachu"
+   ],
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "pokemon:insignias",
+   "nivel": 3,
+   "universo": "pokemon",
+   "nome": "a jornada das insígnias",
+   "def": "vencer oito ginásios abre a porta da Liga",
+   "pais": [
+    "insignia-de-ginasio",
+    "liga-ou-campeonato"
+   ],
+   "exemplos": [
+    "ev-kanto-liga"
+   ],
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "pokemon:ultra-bestas",
+   "nivel": 3,
+   "universo": "pokemon",
+   "nome": "Ultra Bestas atravessam",
+   "def": "seres de outro espaço atravessam fendas e ameaçam a região",
+   "pais": [
+    "portal-para-outro-reino",
+    "monstro-solto"
+   ],
+   "exemplos": [
+    "ev-alola-ultra-bestas"
+   ],
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "pokemon:ash-campeao",
+   "nivel": 4,
+   "universo": "pokemon",
+   "nome": "Ash vira Campeão Mundial",
+   "def": "o treinador que sempre perdia na hora certa vence o maior torneio",
+   "pais": [
+    "liga-ou-campeonato"
+   ],
+   "exemplos": [
+    "ev-ash-campeao-mundial"
+   ],
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "sistemas": [
+  {
+   "id": "individualidade",
+   "nome": "individualidades",
+   "recurso": "corpo",
+   "regras": [
+    "cerca de 80% das pessoas nascem com uma individualidade",
+    "muitas têm desvantagens",
+    "All For One rouba e dá individualidades",
+    "o One For All acumula força de portador em portador",
+    "uma bala especial pode destruir individualidades"
+   ],
+   "limites": [
+    "o corpo precisa aguentar o poder",
+    "individualidades podem ser apagadas ou roubadas"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-mha"
+   ]
+  }
+ ]
+}

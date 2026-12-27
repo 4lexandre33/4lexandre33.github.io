@@ -1,0 +1,89 @@
+{
+ "gatilhos": [
+  {
+   "id": "my-hero-academia:heranca-de-poder",
+   "nivel": 3,
+   "universo": "my-hero-academia",
+   "nome": "o poder é herdado",
+   "def": "quem carrega o poder acumulado escolhe um sucessor, que ganha também os inimigos do antecessor",
+   "pais": [
+    "papel-herdado",
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-one-for-all-nasce",
+    "ev-deku-herda"
+   ],
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "my-hero-academia:individualidade-roubada",
+   "nivel": 3,
+   "universo": "my-hero-academia",
+   "nome": "uma individualidade é roubada",
+   "def": "o vilão tira o poder de alguém e o usa ou o dá a outro",
+   "pais": [
+    "perda-de-poder",
+    "roubo"
+   ],
+   "exemplos": [
+    "ev-nana-morre"
+   ],
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "my-hero-academia:simbolo-da-paz-cai",
+   "nivel": 3,
+   "universo": "my-hero-academia",
+   "nome": "o Símbolo da Paz se aposenta",
+   "def": "a sociedade perde o herói que segurava o crime só por existir",
+   "pais": [
+    "lider-cai",
+    "colapso-da-ordem"
+   ],
+   "exemplos": [
+    "ev-all-for-one-preso"
+   ],
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "my-hero-academia:vilao-filho-de-heroi",
+   "nivel": 3,
+   "universo": "my-hero-academia",
+   "nome": "o vilão é filho de um herói",
+   "def": "um vilão revela ser da família de um herói famoso e expõe o passado dele",
+   "pais": [
+    "identidade-do-vilao",
+    "segredo-de-familia"
+   ],
+   "exemplos": [
+    "ev-dabi-detido"
+   ],
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "my-hero-academia:morte-de-nighteye",
+   "nivel": 4,
+   "universo": "my-hero-academia",
+   "nome": "Nighteye morre contra Overhaul",
+   "def": "o antigo parceiro de All Might morre e deixa Mirio sem poder",
+   "pais": [
+    "mestre-se-sacrifica"
+   ],
+   "exemplos": [
+    "ev-nighteye-morre"
+   ],
+   "fontes": [
+    "wp-mha"
+   ]
+  }
+ ]
+}

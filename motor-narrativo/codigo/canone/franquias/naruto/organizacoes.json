@@ -1,0 +1,157 @@
+{
+ "organizacoes": [
+  {
+   "id": "konoha-org",
+   "nome": "Konoha (ninjas da Folha)",
+   "sede": "konoha",
+   "lideres": [
+    "hiruzen-sarutobi"
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "time-7",
+   "nome": "Time 7",
+   "sede": "konoha",
+   "lideres": [
+    "kakashi-hatake"
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "akatsuki",
+   "nome": "Akatsuki",
+   "sede": "ame",
+   "lideres": [
+    "nagato"
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "sunagakure-org",
+   "nome": "Sunagakure",
+   "sede": "suna",
+   "lideres": [
+    "gaara"
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "kumogakure-org",
+   "nome": "Kumogakure",
+   "sede": "kumo",
+   "lideres": [
+    "a-raikage"
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "kirigakure-org",
+   "nome": "Kirigakure",
+   "sede": "kiri",
+   "lideres": [
+    "mei-terumi"
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "iwagakure-org",
+   "nome": "Iwagakure",
+   "sede": "iwa",
+   "lideres": [
+    "onoki"
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "otogakure-org",
+   "nome": "Otogakure",
+   "sede": "oto",
+   "lideres": [
+    "orochimaru"
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "cla-uchiha",
+   "nome": "clã Uchiha",
+   "sede": "konoha",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "cla-hyuga",
+   "nome": "clã Hyūga",
+   "sede": "konoha",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "raiz",
+   "nome": "Raiz (Fundação)",
+   "sede": "konoha",
+   "lideres": [
+    "danzo-shimura"
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "kara",
+   "nome": "Kara",
+   "lideres": [
+    "jigen"
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "cla-otsutsuki",
+   "nome": "clã Ōtsutsuki",
+   "lideres": [
+    "kaguya-otsutsuki"
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "sannin",
+   "nome": "os três Sannin",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "time-konohamaru",
+   "nome": "Time Konohamaru",
+   "sede": "konoha",
+   "lideres": [
+    "konohamaru-sarutobi"
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  }
+ ]
+}

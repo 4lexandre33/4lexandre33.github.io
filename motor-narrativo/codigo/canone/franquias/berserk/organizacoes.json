@@ -1,0 +1,81 @@
+{
+ "organizacoes": [
+  {
+   "id": "bando-do-falcao",
+   "nome": "Bando do Falcão",
+   "lideres": [
+    "griffith"
+   ],
+   "fontes": [
+    "wp-berserk-personagens"
+   ]
+  },
+  {
+   "id": "mao-de-deus-org",
+   "nome": "Mão de Deus",
+   "lideres": [
+    "void"
+   ],
+   "fontes": [
+    "wp-berserk-personagens"
+   ]
+  },
+  {
+   "id": "novo-bando-do-falcao",
+   "nome": "novo Bando do Falcão",
+   "lideres": [
+    "griffith"
+   ],
+   "fontes": [
+    "wp-berserk-personagens"
+   ]
+  },
+  {
+   "id": "santa-se",
+   "nome": "Santa Sé",
+   "fontes": [
+    "wp-berserk-personagens"
+   ]
+  },
+  {
+   "id": "cavaleiros-correntes",
+   "nome": "Cavaleiros da Corrente de Ferro Sagrada",
+   "lideres": [
+    "farnese"
+   ],
+   "fontes": [
+    "wp-berserk-personagens"
+   ]
+  },
+  {
+   "id": "grupo-de-guts",
+   "nome": "companheiros de Guts",
+   "lideres": [
+    "guts"
+   ],
+   "fontes": [
+    "wp-berserk-personagens"
+   ]
+  },
+  {
+   "id": "imperio-kushan",
+   "nome": "Império Kushan",
+   "lideres": [
+    "ganishka"
+   ],
+   "fontes": [
+    "wp-berserk-personagens"
+   ]
+  },
+  {
+   "id": "realeza-de-midland",
+   "nome": "realeza de Midland",
+   "lideres": [
+    "rei-de-midland"
+   ],
+   "fontes": [
+    "wp-berserk-personagens"
+   ]
+  }
+ ]
+}

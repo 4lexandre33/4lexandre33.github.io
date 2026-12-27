@@ -1,0 +1,532 @@
+{
+ "eventos": [
+  {
+   "id": "ev-one-for-all-nasce",
+   "titulo": "All For One dá um poder ao irmão Yoichi; unido ao dom de Yoichi, nasce o One For All",
+   "ordem": 1,
+   "era": "era-surgimento",
+   "participantes": [
+    "all-for-one"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "my-hero-academia:heranca-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "ev-nana-morre",
+   "titulo": "All For One mata Nana Shimura, depois de ela passar o One For All a All Might",
+   "ordem": 2,
+   "era": "era-all-might",
+   "participantes": [
+    "all-for-one",
+    "nana-shimura",
+    "all-might"
+   ],
+   "causas": [
+    "ev-one-for-all-nasce"
+   ],
+   "gatilhos": [
+    "morte-do-mentor"
+   ],
+   "muda": [
+    {
+     "personagem": "nana-shimura",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "ev-all-might-ferido",
+   "titulo": "All Might vence All For One e fica gravemente ferido",
+   "ordem": 3,
+   "era": "era-all-might",
+   "participantes": [
+    "all-might",
+    "all-for-one"
+   ],
+   "causas": [
+    "ev-nana-morre"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "ev-deku-herda",
+   "titulo": "Izuku, sem individualidade, herda o One For All de All Might e entra na U.A.",
+   "ordem": 10,
+   "era": "era-ua",
+   "participantes": [
+    "izuku-midoriya",
+    "all-might",
+    "katsuki-bakugo",
+    "ochaco-uraraka"
+   ],
+   "causas": [
+    "ev-all-might-ferido"
+   ],
+   "gatilhos": [
+    "my-hero-academia:heranca-de-poder",
+    "jogador-sem-poder-num-mundo-de-poderes",
+    "escola-de-herois"
+   ],
+   "muda": [
+    {
+     "personagem": "izuku-midoriya",
+     "campo": "poder",
+     "valor": "One For All"
+    },
+    {
+     "personagem": "izuku-midoriya",
+     "campo": "afiliacao",
+     "valor": "ua-org"
+    },
+    {
+     "personagem": "izuku-midoriya",
+     "campo": "afiliacao",
+     "valor": "classe-1a"
+    }
+   ],
+   "fontes": [
+    "wp-mha"
+   ],
+   "arco": "arco-heranca",
+   "lugar": "ua"
+  },
+  {
+   "id": "ev-liga-ataca",
+   "titulo": "a Liga dos Vilões ataca a Classe 1-A",
+   "ordem": 11,
+   "era": "era-ua",
+   "participantes": [
+    "tomura-shigaraki",
+    "kurogiri",
+    "izuku-midoriya",
+    "shota-aizawa",
+    "all-might"
+   ],
+   "causas": [
+    "ev-deku-herda"
+   ],
+   "gatilhos": [
+    "ataque-a-escola"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha"
+   ],
+   "arco": "arco-ataque-da-liga",
+   "lugar": "usj"
+  },
+  {
+   "id": "ev-festival",
+   "titulo": "o Festival Esportivo da U.A.",
+   "ordem": 12,
+   "era": "era-ua",
+   "participantes": [
+    "izuku-midoriya",
+    "shoto-todoroki",
+    "katsuki-bakugo",
+    "ochaco-uraraka"
+   ],
+   "causas": [
+    "ev-liga-ataca"
+   ],
+   "gatilhos": [
+    "festival-esportivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha"
+   ],
+   "arco": "arco-festival-e-stain",
+   "lugar": "ua"
+  },
+  {
+   "id": "ev-stain",
+   "titulo": "Deku, Ida e Todoroki enfrentam o Matador de Heróis em Hosu",
+   "ordem": 13,
+   "era": "era-ua",
+   "participantes": [
+    "izuku-midoriya",
+    "tenya-ida",
+    "shoto-todoroki"
+   ],
+   "causas": [
+    "ev-festival"
+   ],
+   "gatilhos": [
+    "estagio-com-profissional"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha"
+   ],
+   "arco": "arco-festival-e-stain",
+   "lugar": "hosu"
+  },
+  {
+   "id": "ev-bakugo-sequestrado",
+   "titulo": "no acampamento de verão, a Liga sequestra Bakugo",
+   "ordem": 14,
+   "era": "era-ua",
+   "participantes": [
+    "katsuki-bakugo",
+    "himiko-toga",
+    "dabi",
+    "twice",
+    "mr-compress",
+    "tomura-shigaraki"
+   ],
+   "causas": [
+    "ev-stain"
+   ],
+   "gatilhos": [
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha"
+   ],
+   "arco": "arco-acampamento"
+  },
+  {
+   "id": "ev-all-for-one-preso",
+   "titulo": "All For One é derrotado e preso; All Might se aposenta",
+   "ordem": 15,
+   "era": "era-ua",
+   "participantes": [
+    "all-might",
+    "all-for-one",
+    "katsuki-bakugo",
+    "izuku-midoriya"
+   ],
+   "causas": [
+    "ev-bakugo-sequestrado"
+   ],
+   "gatilhos": [
+    "lider-cai",
+    "mudancaDeStatus"
+   ],
+   "muda": [
+    {
+     "personagem": "all-might",
+     "campo": "papel",
+     "valor": "aposentado"
+    },
+    {
+     "personagem": "all-for-one",
+     "campo": "lugar",
+     "valor": "tartarus"
+    }
+   ],
+   "fontes": [
+    "wp-mha"
+   ],
+   "arco": "arco-acampamento",
+   "lugar": "kamino"
+  },
+  {
+   "id": "ev-nighteye-morre",
+   "titulo": "na batida contra a Shie Hassaikai, Nighteye morre e Mirio perde a individualidade salvando Eri",
+   "ordem": 20,
+   "era": "era-ua",
+   "participantes": [
+    "sir-nighteye",
+    "overhaul",
+    "mirio-togata",
+    "eri",
+    "izuku-midoriya"
+   ],
+   "causas": [
+    "ev-all-for-one-preso"
+   ],
+   "gatilhos": [
+    "mestre-se-sacrifica",
+    "crianca-sob-cuidado"
+   ],
+   "muda": [
+    {
+     "personagem": "sir-nighteye",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "mirio-togata",
+     "campo": "poder",
+     "valor": "Permeação",
+     "sai": true
+    },
+    {
+     "personagem": "magne",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mha"
+   ],
+   "arco": "arco-shie-hassaikai"
+  },
+  {
+   "id": "ev-frente-de-libertacao",
+   "titulo": "o conflito com o Exército de Libertação Meta faz nascer a Frente de Libertação Paranormal",
+   "ordem": 21,
+   "era": "era-ua",
+   "participantes": [
+    "tomura-shigaraki",
+    "dabi",
+    "himiko-toga",
+    "twice"
+   ],
+   "causas": [
+    "ev-nighteye-morre"
+   ],
+   "gatilhos": [
+    "organizacao-vila"
+   ],
+   "muda": [
+    {
+     "personagem": "tomura-shigaraki",
+     "campo": "afiliacao",
+     "valor": "frente-de-libertacao"
+    }
+   ],
+   "fontes": [
+    "wp-mha"
+   ],
+   "arco": "arco-libertacao"
+  },
+  {
+   "id": "ev-guerra-paranormal",
+   "titulo": "a Guerra de Libertação Paranormal: Hawks mata Twice, Midnight morre, Aizawa perde a perna, os presos de Tartarus fogem com All For One",
+   "ordem": 30,
+   "era": "era-ua",
+   "participantes": [
+    "hawks",
+    "twice",
+    "nemuri-kayama",
+    "shota-aizawa",
+    "tomura-shigaraki",
+    "dabi",
+    "all-for-one",
+    "crust"
+   ],
+   "causas": [
+    "ev-frente-de-libertacao"
+   ],
+   "gatilhos": [
+    "guerra-declarada",
+    "invasao"
+   ],
+   "muda": [
+    {
+     "personagem": "twice",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "nemuri-kayama",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "crust",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "all-for-one",
+     "campo": "lugar",
+     "valor": "kamino"
+    }
+   ],
+   "fontes": [
+    "wp-mha"
+   ],
+   "arco": "arco-guerra-paranormal",
+   "lugar": "jaku"
+  },
+  {
+   "id": "ev-star-and-stripe",
+   "titulo": "Star and Stripe enfrenta Tomura, destrói poderes dele e morre",
+   "ordem": 31,
+   "era": "era-ua",
+   "participantes": [
+    "star-and-stripe",
+    "tomura-shigaraki"
+   ],
+   "causas": [
+    "ev-guerra-paranormal"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "star-and-stripe",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "arco": "arco-guerra-final"
+  },
+  {
+   "id": "ev-toga-morre",
+   "titulo": "Toga morre salvando Ochaco com uma transfusão de sangue",
+   "ordem": 32,
+   "era": "era-ua",
+   "participantes": [
+    "himiko-toga",
+    "ochaco-uraraka"
+   ],
+   "causas": [
+    "ev-star-and-stripe"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "himiko-toga",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mha"
+   ],
+   "arco": "arco-guerra-final"
+  },
+  {
+   "id": "ev-bakugo-revivido",
+   "titulo": "Bakugo é ferido de morte por Tomura, revivido por cirurgia, e derrota All For One",
+   "ordem": 33,
+   "era": "era-ua",
+   "participantes": [
+    "katsuki-bakugo",
+    "tomura-shigaraki",
+    "all-for-one",
+    "best-jeanist"
+   ],
+   "causas": [
+    "ev-star-and-stripe"
+   ],
+   "gatilhos": [
+    "despertar-na-crise"
+   ],
+   "muda": [
+    {
+     "personagem": "all-for-one",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mha"
+   ],
+   "arco": "arco-guerra-final"
+  },
+  {
+   "id": "ev-dabi-detido",
+   "titulo": "Dabi é apagado pela família Todoroki e fica em suporte de vida",
+   "ordem": 34,
+   "era": "era-ua",
+   "participantes": [
+    "dabi",
+    "enji-todoroki",
+    "shoto-todoroki"
+   ],
+   "causas": [
+    "ev-star-and-stripe"
+   ],
+   "gatilhos": [
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha"
+   ],
+   "arco": "arco-guerra-final"
+  },
+  {
+   "id": "ev-tomura-cai",
+   "titulo": "Deku e os reforços destroem o corpo de Tomura, que morre reconhecendo a derrota; Bakugo mata Kurogiri",
+   "ordem": 35,
+   "era": "era-ua",
+   "participantes": [
+    "izuku-midoriya",
+    "tomura-shigaraki",
+    "katsuki-bakugo",
+    "kurogiri"
+   ],
+   "causas": [
+    "ev-bakugo-revivido",
+    "ev-toga-morre"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "perda-de-poder"
+   ],
+   "muda": [
+    {
+     "personagem": "tomura-shigaraki",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kurogiri",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "izuku-midoriya",
+     "campo": "poder",
+     "valor": "One For All",
+     "sai": true
+    }
+   ],
+   "fontes": [
+    "wp-mha"
+   ],
+   "arco": "arco-guerra-final"
+  },
+  {
+   "id": "ev-deku-professor",
+   "titulo": "oito anos depois, Deku sem individualidade dá aula na U.A. e volta à ativa com o traje de All Might",
+   "ordem": 40,
+   "era": "era-epilogo",
+   "participantes": [
+    "izuku-midoriya",
+    "all-might",
+    "katsuki-bakugo",
+    "mirio-togata",
+    "shoto-todoroki"
+   ],
+   "causas": [
+    "ev-tomura-cai"
+   ],
+   "gatilhos": [
+    "mudancaDeStatus"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha"
+   ],
+   "arco": "arco-epilogo",
+   "lugar": "ua"
+  }
+ ]
+}

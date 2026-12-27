@@ -1,0 +1,74 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-sds",
+   "titulo": "The Seven Deadly Sins (manga) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Seven_Deadly_Sins_(manga)"
+  },
+  {
+   "id": "wp-sds-personagens",
+   "titulo": "List of The Seven Deadly Sins characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_The_Seven_Deadly_Sins_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Nanatsu no Taizai (mangá, 41 volumes)",
+   "tipo": "manga",
+   "anos": "2012–2020",
+   "cont": "manga"
+  },
+  {
+   "id": "four-knights",
+   "titulo": "Four Knights of the Apocalypse",
+   "tipo": "manga",
+   "anos": "2021–",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "The Seven Deadly Sins (anime e filmes)",
+   "tipo": "anime",
+   "anos": "2014–2023",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá e Four Knights",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime e filmes",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "fantasia",
+  "batalha",
+  "magia"
+ ],
+ "tags": [
+  "magia"
+ ],
+ "id": "nanatsu-no-taizai",
+ "nome": "The Seven Deadly Sins (Nanatsu no Taizai)",
+ "criadores": [
+  "Nakaba Suzuki"
+ ],
+ "referencias": {
+  "arcos": [
+   "Reunião dos Pecados",
+   "Cavaleiros Sacros e Liones",
+   "Os Dez Mandamentos",
+   "A nova Guerra Santa",
+   "Epílogo e Quatro Cavaleiros"
+  ],
+  "fonte": "wp-sds",
+  "personagensNomeados": 120
+ }
+}

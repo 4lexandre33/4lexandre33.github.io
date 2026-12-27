@@ -1,0 +1,95 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-naruto",
+   "titulo": "Naruto — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Naruto"
+  },
+  {
+   "id": "wp-naruto-personagens",
+   "titulo": "List of Naruto characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Naruto_characters"
+  },
+  {
+   "id": "wp-boruto",
+   "titulo": "Boruto: Naruto Next Generations — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Boruto:_Naruto_Next_Generations"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Naruto (mangá, 72 volumes)",
+   "tipo": "manga",
+   "anos": "1999–2014",
+   "cont": "manga"
+  },
+  {
+   "id": "boruto",
+   "titulo": "Boruto: Naruto Next Generations",
+   "tipo": "manga",
+   "anos": "2016–2023",
+   "cont": "manga"
+  },
+  {
+   "id": "two-blue-vortex",
+   "titulo": "Boruto: Two Blue Vortex",
+   "tipo": "manga",
+   "anos": "2023–",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Naruto, Shippuden e Boruto (anime, com fillers)",
+   "tipo": "anime",
+   "anos": "2002–2023",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá (Naruto, Boruto e Two Blue Vortex)",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime (adaptação com episódios originais)",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "batalha",
+  "ninja",
+  "aventura"
+ ],
+ "tags": [
+  "energia",
+  "magia"
+ ],
+ "id": "naruto",
+ "nome": "Naruto e Boruto",
+ "criadores": [
+  "Masashi Kishimoto",
+  "Ukyō Kodachi",
+  "Mikio Ikemoto"
+ ],
+ "referencias": {
+  "arcos": [
+   "Formação do Time 7",
+   "Exame Chūnin e invasão de Orochimaru",
+   "Partida de Sasuke",
+   "Akatsuki e a morte de Itachi",
+   "Ataque de Pain",
+   "Quarta Grande Guerra Ninja",
+   "Epílogo",
+   "Boruto: Ōtsutsuki",
+   "Boruto: Kara",
+   "Boruto: Onipotência",
+   "Two Blue Vortex"
+  ],
+  "fonte": "wp-naruto",
+  "personagensNomeados": 100
+ }
+}

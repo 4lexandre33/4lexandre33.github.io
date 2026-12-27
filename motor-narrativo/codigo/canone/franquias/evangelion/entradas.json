@@ -1,0 +1,50 @@
+{
+ "entradas": [
+  {
+   "id": "quarta-crianca",
+   "nome": "entrar como nova criança escolhida em Tokyo-3",
+   "modos": [
+    "insercao",
+    "invocacao"
+   ],
+   "quando": "ev-shinji-chega",
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "corpo-de-shinji",
+   "nome": "acordar como Shinji na estação, no dia em que o pai o chama",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-shinji-chega",
+   "corpo": "shinji-ikari",
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "antes-do-fim",
+   "nome": "voltar para antes do ataque da SEELE",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-kaworu",
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "crianca-de-2001",
+   "nome": "renascer logo depois do Segundo Impacto",
+   "modos": [
+    "reencarnacao"
+   ],
+   "quando": "ev-segundo-impacto",
+   "fontes": [
+    "wp-nge"
+   ]
+  }
+ ]
+}

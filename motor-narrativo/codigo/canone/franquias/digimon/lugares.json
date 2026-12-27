@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "ilha-file",
+   "nome": "Ilha File",
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "odaiba",
+   "nome": "Odaiba",
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "shinjuku",
+   "nome": "Shinjuku",
+   "fontes": [
+    "wp-digimon-tamers"
+   ]
+  },
+  {
+   "id": "mundo-dos-sonhos",
+   "nome": "Mundo dos Sonhos",
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "esconderijo-de-guilmon",
+   "nome": "esconderijo de Guilmon no parque",
+   "fontes": [
+    "wp-digimon-tamers"
+   ]
+  }
+ ]
+}

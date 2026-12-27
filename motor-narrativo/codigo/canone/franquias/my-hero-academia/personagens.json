@@ -1,0 +1,1446 @@
+{
+ "personagens": [
+  {
+   "id": "izuku-midoriya",
+   "nome": "Izuku Midoriya (Deku)",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "One For All",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mentor",
+     "id": "all-might"
+    }
+   ],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "tracos": [
+    "analítico",
+    "altruísta",
+    "chorão"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "katsuki-bakugo",
+   "nome": "Katsuki Bakugo (Dynamight)",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Explosão",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "tracos": [
+    "explosivo",
+    "orgulhoso",
+    "competitivo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ochaco-uraraka",
+   "nome": "Ochaco Uraraka (Uravity)",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Gravidade Zero",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shoto-todoroki",
+   "nome": "Shoto Todoroki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Metade Frio, Metade Quente",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "enji-todoroki"
+    },
+    {
+     "rel": "mãe",
+     "id": "rei-todoroki"
+    },
+    {
+     "rel": "irmão",
+     "id": "dabi"
+    }
+   ],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "tracos": [
+    "calado",
+    "sério"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tenya-ida",
+   "nome": "Tenya Ida (Ingenium)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Motor",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "nome": "Tensei Ida"
+    }
+   ],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eijiro-kirishima",
+   "nome": "Eijiro Kirishima (Red Riot)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Endurecimento",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tsuyu-asui",
+   "nome": "Tsuyu Asui (Froppy)",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Sapo",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "momo-yaoyorozu",
+   "nome": "Momo Yaoyorozu (Creati)",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Criação",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "minoru-mineta",
+   "nome": "Minoru Mineta",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Bolinhas Grudentas",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "denki-kaminari",
+   "nome": "Denki Kaminari (Chargebolt)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Eletrificação",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kyoka-jiro",
+   "nome": "Kyoka Jiro (Earphone Jack)",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Fone de Ouvido",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fumikage-tokoyami",
+   "nome": "Fumikage Tokoyami (Tsukuyomi)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Sombra Negra",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mina-ashido",
+   "nome": "Mina Ashido (Pinky)",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Ácido",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuga-aoyama",
+   "nome": "Yuga Aoyama",
+   "papel": "traidor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Laser do Umbigo",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mezo-shoji",
+   "nome": "Mezo Shoji (Tentacole)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Braços Duplicados",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hanta-sero",
+   "nome": "Hanta Sero (Cellophane)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Fita",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mashirao-ojiro",
+   "nome": "Mashirao Ojiro",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Cauda",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "koji-koda",
+   "nome": "Koji Koda (Anima)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Voz Animal",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rikido-sato",
+   "nome": "Rikido Sato (Sugarman)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Pico de Açúcar",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "toru-hagakure",
+   "nome": "Toru Hagakure",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Invisibilidade",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "neito-monoma",
+   "nome": "Neito Monoma",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1b"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Cópia",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "itsuka-kendo",
+   "nome": "Itsuka Kendo",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1b"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Punho Grande",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ibara-shiozaki",
+   "nome": "Ibara Shiozaki",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1b"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Vinhas",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tetsutetsu",
+   "nome": "Tetsutetsu Tetsutetsu",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "classe-1b"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Aço",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mirio-togata",
+   "nome": "Mirio Togata (Lemillion)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "big-3"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Permeação",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tamaki-amajiki",
+   "nome": "Tamaki Amajiki (Suneater)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "big-3"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Manifestação",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nejire-hado",
+   "nome": "Nejire Hado",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "big-3"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Movimento de Onda",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mei-hatsume",
+   "nome": "Mei Hatsume",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Zoom",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hitoshi-shinso",
+   "nome": "Hitoshi Shinso",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Lavagem Cerebral",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "enji-todoroki",
+   "nome": "Enji Todoroki (Endeavor)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "herois-pro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Chama do Inferno",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "rei-todoroki"
+    },
+    {
+     "rel": "filho",
+     "id": "shoto-todoroki"
+    },
+    {
+     "rel": "filho",
+     "id": "dabi"
+    }
+   ],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rei-todoroki",
+   "nome": "Rei Todoroki",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "enji-todoroki"
+    },
+    {
+     "rel": "filho",
+     "id": "shoto-todoroki"
+    }
+   ],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hawks",
+   "nome": "Keigo Takami (Hawks)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "herois-pro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Asas Ferozes",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "best-jeanist",
+   "nome": "Tsunagu Hakamada (Best Jeanist)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "herois-pro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Mestre das Fibras",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rumi-usagiyama",
+   "nome": "Rumi Usagiyama (Mirko)",
+   "papel": "heroína",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "herois-pro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Coelho",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "crust",
+   "nome": "Crust",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "herois-pro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Escudo",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryuko-tatsuma",
+   "nome": "Ryuko Tatsuma (Ryukyu)",
+   "papel": "heroína",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "herois-pro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Dragão",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "all-might",
+   "nome": "All Might (Toshinori Yagi)",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    },
+    {
+     "org": "herois-pro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "One For All",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mentora",
+     "id": "nana-shimura"
+    }
+   ],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "tracos": [
+    "sorridente",
+    "heroico"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shota-aizawa",
+   "nome": "Shota Aizawa (Eraser Head)",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Apagamento",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "tracos": [
+    "cansado",
+    "rigoroso"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "present-mic",
+   "nome": "Present Mic",
+   "papel": "professor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Voz",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nemuri-kayama",
+   "nome": "Nemuri Kayama (Midnight)",
+   "papel": "professora",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Sonambulista",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nezu",
+   "nome": "Nezu",
+   "papel": "diretor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ua-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Alta Especificação",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gran-torino",
+   "nome": "Gran Torino",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "herois-pro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Jato",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sir-nighteye",
+   "nome": "Sir Nighteye (Mirai Sasaki)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "herois-pro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Presciência",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nana-shimura",
+   "nome": "Nana Shimura",
+   "papel": "heroína",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "herois-pro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "One For All",
+     "sistema": "individualidade"
+    },
+    {
+     "nome": "Flutuar",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fat-gum",
+   "nome": "Fat Gum",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "herois-pro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Absorção de Gordura",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eri",
+   "nome": "Eri",
+   "papel": "protegida",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shie-hassaikai"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Rebobinar",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tomura-shigaraki",
+   "nome": "Tomura Shigaraki (Tenko Shimura)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-dos-viloes"
+    },
+    {
+     "org": "frente-de-libertacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Decadência",
+     "sistema": "individualidade"
+    },
+    {
+     "nome": "All For One",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "avó",
+     "id": "nana-shimura"
+    }
+   ],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "tracos": [
+    "ressentido",
+    "destrutivo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "all-for-one",
+   "nome": "All For One (Zen Shigaraki)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-dos-viloes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "All For One",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "nome": "Yoichi Shigaraki"
+    }
+   ],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "tracos": [
+    "manipulador",
+    "paciente"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dabi",
+   "nome": "Dabi (Toya Todoroki)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-dos-viloes"
+    },
+    {
+     "org": "frente-de-libertacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Chama Azul",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "enji-todoroki"
+    },
+    {
+     "rel": "irmão",
+     "id": "shoto-todoroki"
+    }
+   ],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "himiko-toga",
+   "nome": "Himiko Toga",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-dos-viloes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Transformação",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "twice",
+   "nome": "Twice (Jin Bubaigawara)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-dos-viloes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Dobro",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kurogiri",
+   "nome": "Kurogiri (Oboro Shirakumo)",
+   "papel": "vilão",
+   "especie": "nomu",
+   "afiliacoes": [
+    {
+     "org": "liga-dos-viloes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Portal de Névoa",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mr-compress",
+   "nome": "Mr. Compress",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-dos-viloes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Compressão",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "spinner",
+   "nome": "Spinner",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-dos-viloes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Lagartixa",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "magne",
+   "nome": "Magne",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-dos-viloes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Magnetismo",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "star-and-stripe",
+   "nome": "Star and Stripe (Cathleen Bate)",
+   "papel": "heroína",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "herois-pro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Nova Ordem",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "overhaul",
+   "nome": "Overhaul (Kai Chisaki)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shie-hassaikai"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Reconstrução",
+     "sistema": "individualidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mha"
+   ],
+   "genero": "m"
+  }
+ ]
+}

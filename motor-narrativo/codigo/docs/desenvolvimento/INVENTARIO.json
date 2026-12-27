@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-26T18:27:21.933Z",
+ "gerado": "2026-12-27T00:20:55.438Z",
  "totais": {
-  "modulos": 272,
-  "linhas": 33190,
-  "kb": 3142,
+  "modulos": 278,
+  "linhas": 33730,
+  "kb": 3271,
   "obraKB": 10,
   "naGeracao": 106,
   "foraDaGeracao": [
@@ -23,11 +23,14 @@
    "biblioteca.js",
    "busca-hibrida.js",
    "cadeia-causal.js",
+   "cadeia-narrativa.js",
    "calibracao-humana.js",
    "camadas-canone.js",
    "camadas-tabelas-lexico.js",
    "camadas-tabelas.js",
    "camadas.js",
+   "canone-base.js",
+   "canone-compilar.js",
    "canone.js",
    "casar.js",
    "catalogo.js",
@@ -54,6 +57,8 @@
    "curvas-genero.js",
    "dados/calibracao-humana.js",
    "dados/camadas-composicao.js",
+   "dados/gatilhos-g0g1.js",
+   "dados/gatilhos-g2.js",
    "dados/valencias-2.js",
    "dados/valencias.js",
    "decisao-acessivel.js",
@@ -87,6 +92,7 @@
    "frames.js",
    "funcao-cena.js",
    "futuros-alternativos.js",
+   "gatilhos.js",
    "gramatica.js",
    "guarda-canonica.js",
    "historia-fato.js",
@@ -671,6 +677,23 @@
    "naGeracao": false,
    "exposto": true
   },
+  "cadeia-narrativa.js": {
+   "linhas": 136,
+   "kb": 14.2,
+   "exportacoes": 13,
+   "imports": [
+    "porques.js",
+    "causal.js"
+   ],
+   "importadoPor": [
+    "gatilhos.js",
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor narrativo — CA-A02 e CA-A03: a cadeia causal narrativa (análise em docs/desenvolvimento/ANALISE_CADEIA_CAUSAL.md).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "calibracao-humana.js": {
    "linhas": 53,
    "kb": 5,
@@ -783,6 +806,40 @@
     "index.js"
    ],
    "responsabilidade": "Norma C · reconhecimento das 5 camadas da narrativa.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "canone-base.js": {
+   "linhas": 162,
+   "kb": 16.5,
+   "exportacoes": 14,
+   "imports": [
+    "gatilhos.js"
+   ],
+   "importadoPor": [
+    "canone-compilar.js",
+    "canone-compilar.js",
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor narrativo — CA-C01, CA-C05, CA-C07: base canônica por franquia (formato 1).",
+   "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "canone-compilar.js": {
+   "linhas": 95,
+   "kb": 12.7,
+   "exportacoes": 1,
+   "imports": [
+    "canone-base.js",
+    "gatilhos.js",
+    "canone-base.js"
+   ],
+   "importadoPor": [
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor narrativo — CA-C04 e CA-C06: compilar a base canônica de uma franquia num pacote jogável.",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -904,7 +961,9 @@
     "serializacao.js"
    ],
    "importadoPor": [
+    "cadeia-narrativa.js",
     "estaticos.js",
+    "gatilhos.js",
     "index.js",
     "obra-base.js",
     "obra.js",
@@ -1432,6 +1491,32 @@
    "responsabilidade": "",
    "mencoesTeste": 0,
    "naGeracao": true,
+   "exposto": true
+  },
+  "dados/gatilhos-g0g1.js": {
+   "linhas": 4,
+   "kb": 41.3,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "gatilhos.js"
+   ],
+   "responsabilidade": "",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "dados/gatilhos-g2.js": {
+   "linhas": 3,
+   "kb": 32.9,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "gatilhos.js"
+   ],
+   "responsabilidade": "",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "dados/pacotes.js": {
@@ -2176,6 +2261,7 @@
     "agentes-base.js",
     "agentes.js",
     "atributos.js",
+    "gatilhos.js",
     "index.js",
     "obra-base.js",
     "obra-base.js",
@@ -2258,6 +2344,28 @@
    "naGeracao": false,
    "exposto": true
   },
+  "gatilhos.js": {
+   "linhas": 136,
+   "kb": 10.7,
+   "exportacoes": 4,
+   "imports": [
+    "dados/gatilhos-g0g1.js",
+    "dados/gatilhos-g2.js",
+    "causal.js",
+    "fontes.js",
+    "motivos.js",
+    "cadeia-narrativa.js"
+   ],
+   "importadoPor": [
+    "canone-base.js",
+    "canone-compilar.js",
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor narrativo — CA-B01 e CA-B05: gatilhos em níveis, do abstrato ao concreto.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "gramatica.js": {
    "linhas": 100,
    "kb": 7.5,
@@ -2329,8 +2437,8 @@
    "exposto": true
   },
   "index-mn.js": {
-   "linhas": 84,
-   "kb": 7.5,
+   "linhas": 88,
+   "kb": 8.2,
    "exportacoes": 0,
    "imports": [
     "contratos-mn.js",
@@ -2414,7 +2522,11 @@
     "alinhamento-semantico.js",
     "perfis-extensos.js",
     "dramaturgia-geracao.js",
-    "comandos-revisao.js"
+    "comandos-revisao.js",
+    "cadeia-narrativa.js",
+    "gatilhos.js",
+    "canone-base.js",
+    "canone-compilar.js"
    ],
    "importadoPor": [
     "index.js"
@@ -3096,6 +3208,7 @@
     "atributos.js",
     "estaticos.js",
     "fontes.js",
+    "gatilhos.js",
     "index.js",
     "obra-base.js",
     "obra-base.js",
@@ -4099,6 +4212,7 @@
    "importadoPor": [
     "agentes-base.js",
     "agentes.js",
+    "cadeia-narrativa.js",
     "index.js",
     "obra-base.js",
     "obra.js"

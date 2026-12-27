@@ -1,0 +1,93 @@
+{
+ "organizacoes": [
+  {
+   "id": "ua-org",
+   "nome": "U.A.",
+   "sede": "ua",
+   "lideres": [
+    "nezu"
+   ],
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "classe-1a",
+   "nome": "Classe 1-A",
+   "sede": "ua",
+   "lideres": [
+    "shota-aizawa"
+   ],
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "classe-1b",
+   "nome": "Classe 1-B",
+   "sede": "ua",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "big-3",
+   "nome": "os Três Grandes da U.A.",
+   "sede": "ua",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "herois-pro",
+   "nome": "heróis profissionais",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "comissao",
+   "nome": "Comissão de Segurança Pública dos Heróis",
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "liga-dos-viloes",
+   "nome": "Liga dos Vilões",
+   "lideres": [
+    "tomura-shigaraki"
+   ],
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "frente-de-libertacao",
+   "nome": "Frente de Libertação Paranormal",
+   "lideres": [
+    "tomura-shigaraki"
+   ],
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "shie-hassaikai",
+   "nome": "Shie Hassaikai",
+   "lideres": [
+    "overhaul"
+   ],
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "exercito-meta",
+   "nome": "Exército de Libertação Meta",
+   "fontes": [
+    "wp-mha"
+   ]
+  }
+ ]
+}

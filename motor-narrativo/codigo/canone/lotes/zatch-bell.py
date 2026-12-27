@@ -1,0 +1,52 @@
+# Lote Zatch Bell! (CA-D14). Fontes: Wikipedia (obra e personagens).
+import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from _base import Lote
+M='wp-zatch'; P='wp-zatch-personagens'
+L=Lote('zatch-bell','feitico-mamodo',P)
+L.src(M,'Zatch Bell! — Wikipedia','https://en.wikipedia.org/wiki/Zatch_Bell!'); L.src(P,'List of Zatch Bell! characters — Wikipedia','https://en.wikipedia.org/wiki/List_of_Zatch_Bell!_characters')
+L.era('era-batalha-antiga','A batalha de mil anos atrás','antes-da-obra',1,'a disputa anterior termina com mamodos selados em tábuas de pedra',M)
+L.era('era-batalha','A batalha pelo trono','obra',2,'cem mamodos na Terra até restar um',M)
+L.era('era-epilogo','Depois da batalha','depois-da-obra',3,'Zatch rei no mundo mamodo; a carta para Kiyo; Gash 2',M)
+L.plano('terra','Terra','onde os mamodos lutam com parceiros humanos'); L.plano('mundo-mamodo','mundo mamodo','reino dos mamodos, para onde voltam os eliminados',M)
+L.lei('livros','livros de feitiço','cada mamodo tem um livro que só o parceiro humano lê em voz alta; livro queimado manda o mamodo de volta',M); L.lei('a-cada-mil-anos','a disputa a cada mil anos','cem mamodos são escolhidos para disputar o trono por eliminação',M)
+L.esp('humano','humano',f=M); L.esp('mamodo','mamodo','criança do mundo mamodo com um livro de feitiços',M)
+L.sis('feitico-mamodo','feitiços mamodo','energia do coração',['o parceiro lê o feitiço do livro','o feitiço gasta a energia do coração do leitor','novos feitiços surgem quando o vínculo cresce'],['sem o parceiro, não há feitiço','livro queimado elimina o mamodo'],[],M)
+for i,n in [('mochinoki','Mochinoki'),('casa-takamine','casa dos Takamine'),('ruinas-de-devolo','ruínas das tábuas de pedra'),('faudo-lugar','Faudo (o titã)'),('mundo-mamodo-lugar','mundo mamodo')]: L.lugar(i,n,f=P)
+for i,n,l in [('lado-de-zatch','aliados de Zatch',['zatch-bell']),('exercito-de-zofis','mamodos das tábuas de pedra',['zofis']),('exercito-de-rioh','grupo de Rioh e Faudo',['rioh']),('clear-note-lado','Clear Note',['clear-note'])]: L.org(i,n,None,l,P)
+L.fem=set('tia megumi-oumi kolulu lori sherry-belmont li-en koko penny uri ellie'.split())
+p=L.p
+pares=[('zatch-bell','Zatch Bell','kiyo-takamine','raio; Bao Zakeruga','protagonista'),('kanchome','Kanchomé','parco-folgore','transformação e ilusões','aliado'),('tia','Tia','megumi-oumi','escudos e cura','aliada'),('ponygon','Ponygon','kafk-sunbeam','armadura e fogo','aliado'),('wonrei','Wonrei','li-en','artes marciais','aliado'),('zofis','Zofis','koko','combustão e hipnose','vilão'),('rioh','Rioh','banikis-ghigau','formas de fera','vilão'),('zeno-bell','Zeno Bell','dufort','raio das mãos','rival'),('clear-note','Clear Note','vino','desintegração','vilão'),('reycom','Reycom','hosokawa','gelo','antagonista'),('kolulu','Kolulu','lori','garras de aço','antagonista'),('maruss','Maruss','rembrant','correntes e maças','antagonista'),('brago','Brago','sherry-belmont','gravidade','rival'),('kido','Kido','dr-riddles','formas mecânicas','aliado'),('penny','Penny','uri','água','antagonista'),('arth','Arth','ellie','espada','aliado'),('vincent-bari','Vincent Bari','gustav','vórtices','rival'),('purio','Purio','lupa','química paralisante','aliado'),('yopopo','Yopopo','djem','música','aliado'),('gofure','Gofure','renji','estalactites','antagonista')]
+for m,nm,h,pod,papel in pares:
+    p(m,nm,papel,['lado-de-zatch'] if papel.startswith('aliad') or m in ('zatch-bell',) else [],[pod],[('parceiro',h)],esp='mamodo',f=P if m!='brago' else M)
+for h,nm,m in [('kiyo-takamine','Kiyo Takamine','zatch-bell'),('parco-folgore','Parco Folgore','kanchome'),('megumi-oumi','Megumi Oumi','tia'),('kafk-sunbeam','Kafk Sunbeam','ponygon'),('li-en','Li-en','wonrei'),('koko','Koko','zofis'),('banikis-ghigau','Banikis Ghigau','rioh'),('dufort','Dufort','zeno-bell'),('vino','Vino','clear-note'),('hosokawa','Hosokawa','reycom'),('lori','Lori','kolulu'),('rembrant','Rembrant','maruss'),('sherry-belmont','Sherry Belmont','brago'),('dr-riddles','Dr. Riddles','kido'),('uri','Uri','penny'),('ellie','Ellie','arth'),('gustav','Gustav','vincent-bari'),('lupa','Lupa','purio'),('djem','Djem','yopopo'),('renji','Renji','gofure')]:
+    p(h,nm,'parceiro' if h not in L.fem else 'parceira',['lado-de-zatch'] if m in ('zatch-bell','kanchome','tia','ponygon','wonrei','kido','arth','purio','yopopo') else [],[],[('mamodo',m)],f=P if h!='sherry-belmont' else M,**({'org':'casa-takamine'} if h=='kiyo-takamine' else {}),**({'tracos':['genial','solitário']} if h=='kiyo-takamine' else {}))
+for i,(a,n) in enumerate([('arco-inicio','Early battles'),('arco-zofis','Zofis arc'),('arco-faudo','Faudo arc'),('arco-clear-note','Clear Note arc'),('arco-final','Ending')]): L.arco(a,n,i+1,'manga',[],f=M)
+ev=L.ev
+ev('ev-tabuas','na disputa de mil anos atrás, mamodos são selados em tábuas de pedra',1,'era-batalha-antiga',gat=['@selados-na-pedra'],f=M)
+ev('ev-zeno-apaga-memorias','Zeno, por inveja, apaga as memórias do gêmeo Zatch',2,'era-batalha-antiga',part=['zeno-bell','zatch-bell'],gat=['rivalidade-de-irmaos','perda-de-memoria'],f=M)
+ev('ev-zatch-e-kiyo','Zatch chega à Terra e Kiyo vira seu parceiro',10,'era-batalha','arco-inicio',['zatch-bell','kiyo-takamine'],'casa-takamine',causas=['ev-zeno-apaga-memorias'],gat=['@cem-mamodos','criatura-encontrada'],f=M)
+ev('ev-reycom','Zatch elimina Reycom, sua primeira vitória',11,'era-batalha','arco-inicio',['zatch-bell','kiyo-takamine','reycom','hosokawa'],causas=['ev-zatch-e-kiyo'],gat=['primeira-vitoria'])
+ev('ev-brago','Zatch e Kiyo enfrentam Brago e Sherry pela primeira vez',12,'era-batalha','arco-inicio',['zatch-bell','kiyo-takamine','brago','sherry-belmont'],causas=['ev-reycom'],gat=['primeiro-encontro-com-rival'],f=M)
+ev('ev-kolulu','Kolulu pede para ser eliminada e Zatch jura ser um rei bondoso',13,'era-batalha','arco-inicio',['zatch-bell','kolulu','lori'],causas=['ev-brago'],gat=['juramento','inimigo-ferido-a-merce'],f=M)
+ev('ev-zofis','Zofis acorda os mamodos das tábuas e controla Koko, amiga de Sherry',20,'era-batalha','arco-zofis',['zofis','koko','sherry-belmont','brago','zatch-bell','tia','kanchome'],'ruinas-de-devolo',causas=['ev-tabuas','ev-kolulu'],gat=['inimigo-volta','@selados-na-pedra'],f=M)
+ev('ev-zofis-cai','Brago elimina Zofis',21,'era-batalha','arco-zofis',['brago','zofis','sherry-belmont','koko'],causas=['ev-zofis'],gat=['juramento-de-vinganca'])
+ev('ev-faudo','Rioh usa o titã Faudo para ameaçar o planeta; Zeno elimina Rioh',30,'era-batalha','arco-faudo',['rioh','banikis-ghigau','zeno-bell','dufort','zatch-bell','kiyo-takamine'],'faudo-lugar',causas=['ev-zofis-cai'],gat=['fim-do-mundo-iminente'],f=M)
+ev('ev-zeno-pede-perdao','Zatch vence Zeno, que admite ter apagado as memórias e pede perdão',31,'era-batalha','arco-faudo',['zatch-bell','zeno-bell','dufort'],causas=['ev-faudo'],gat=['pedido-de-perdao','revelacao'],f=M)
+ev('ev-clear-note','Clear Note quer exterminar os mamodos e elimina Ponygon, Tia, Kanchomé e Purio',40,'era-batalha','arco-clear-note',['clear-note','vino','ponygon','tia','kanchome','purio'],causas=['ev-zeno-pede-perdao'],gat=['fim-do-mundo-iminente','@aliado-volta-para-casa'])
+ev('ev-clear-note-cai','Zatch reúne os feitiços dos mamodos que conheceu e vence Clear Note',41,'era-batalha','arco-clear-note',['zatch-bell','kiyo-takamine','clear-note'],causas=['ev-clear-note'],gat=['grande-guerra-final'],f=M)
+ev('ev-zatch-rei','Zatch vence Brago na batalha final e volta ao mundo mamodo como rei; Kiyo recusa o prêmio para manter as memórias',50,'era-batalha','arco-final',['zatch-bell','brago','kiyo-takamine','sherry-belmont'],causas=['ev-clear-note-cai'],muda=[('zatch-bell','lugar','mundo-mamodo-lugar'),('zatch-bell','papel','rei')],gat=['ascensao-ao-poder','separacao'],f=M)
+ev('ev-carta','uma carta de Zatch diz que tudo vai bem',60,'era-epilogo','arco-final',['zatch-bell','kiyo-takamine'],causas=['ev-zatch-rei'],gat=['carta-ou-mensagem'],f=M)
+g=L.gat
+g('cem-mamodos','cem mamodos chegam à Terra',3,'crianças de outro mundo procuram parceiros humanos para disputar o trono',['jogo-mortal-anunciado','estrangeiro-chega'],['ev-zatch-e-kiyo'])
+g('selados-na-pedra','mamodos selados na pedra',3,'os perdedores da disputa antiga voltam, controlados por quem os libertou',['inimigo-volta','maldicao'],['ev-tabuas','ev-zofis'])
+g('aliado-volta-para-casa','um aliado tem o livro queimado',3,'o amigo some de volta ao seu mundo, e o parceiro humano fica',['separacao-forcada','perda'],['ev-clear-note'])
+g('rei-bondoso','o juramento do rei bondoso',4,'Zatch promete ser um rei que acabe com batalhas como essa',['juramento'],['ev-kolulu'])
+g('final-contra-brago','a batalha final com Brago',4,'os dois mais fortes que restam se enfrentam pelo trono',['duelo-decisivo','primeiro-encontro-com-rival'],['ev-zatch-rei'])
+L.entrada('parceiro-novo','virar parceiro humano de um mamodo recém-chegado',['insercao','invocacao'],'ev-zatch-e-kiyo')
+L.entrada('corpo-de-kiyo','acordar como Kiyo antes de Zatch chegar',['transmigracao'],'ev-zatch-e-kiyo',corpo='kiyo-takamine')
+L.entrada('mamodo-renascido','renascer como mamodo escolhido para a disputa',['reencarnacao'],'ev-zatch-e-kiyo')
+L.entrada('antes-de-clear-note','voltar para antes de Clear Note',['regressao'],'ev-clear-note')
+for i,t,o,d in [('mamodo-termo','mamodo','mamono','criança do mundo mamodo'),('livro-de-feiticos','livro de feitiços','jumon no hon','o livro de cada mamodo'),('energia-do-coracao','energia do coração','kokoro no chikara','o que o feitiço gasta'),('rei-mamodo','rei dos mamodos','mamono no ō','o vencedor da disputa')]: L.termo(i,t,o,d,M)
+L.gravar({"id":"zatch-bell","formato":1,"nome":"Zatch Bell! (Konjiki no Gash!!)","criadores":["Makoto Raiku"],"generos":["batalha","monstros-parceiros"],"tags":["magia"],
+ "obras":[{"id":"manga","titulo":"Konjiki no Gash!! (mangá, 33 volumes)","tipo":"manga","anos":"2001–2007","cont":"manga"},{"id":"gash-2","titulo":"Konjiki no Gash!! 2","tipo":"manga","anos":"2022–","cont":"manga"},{"id":"anime","titulo":"Zatch Bell! (anime, Toei)","tipo":"anime","anos":"2003–2006","cont":"anime"}],
+ "continuidades":[{"id":"manga","nome":"mangá e Gash 2","canonicidade":"principal"},{"id":"anime","nome":"anime (sem Clear Note; final em aberto)","canonicidade":"divergente","divergeDe":"manga","divergeEm":"ev-clear-note"}],
+ "referencias":{"arcos":["Early battles","Zofis arc","Faudo arc","Clear Note arc","Ending"],"fonte":M,"personagensNomeados":100}})

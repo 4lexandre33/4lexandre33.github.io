@@ -1,0 +1,128 @@
+{
+ "organizacoes": [
+  {
+   "id": "gotei-13",
+   "nome": "Gotei 13",
+   "sede": "seireitei",
+   "lideres": [
+    "genryusai-yamamoto"
+   ],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "id": "esquadrao-6",
+   "nome": "Sexto Esquadrão",
+   "sede": "seireitei",
+   "lideres": [
+    "byakuya-kuchiki"
+   ],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "id": "esquadrao-11",
+   "nome": "Décimo Primeiro Esquadrão",
+   "sede": "seireitei",
+   "lideres": [
+    "kenpachi-zaraki"
+   ],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "id": "esquadrao-13",
+   "nome": "Décimo Terceiro Esquadrão",
+   "sede": "seireitei",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "espada",
+   "nome": "Espada",
+   "sede": "las-noches",
+   "lideres": [
+    "sosuke-aizen"
+   ],
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "visored-grupo",
+   "nome": "Visored",
+   "sede": "karakura",
+   "lideres": [
+    "shinji-hirako"
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "id": "xcution",
+   "nome": "Xcution",
+   "lideres": [
+    "kugo-ginjo"
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "id": "wandenreich-org",
+   "nome": "Wandenreich",
+   "sede": "wandenreich",
+   "lideres": [
+    "yhwach"
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "id": "sternritter",
+   "nome": "Sternritter",
+   "sede": "wandenreich",
+   "lideres": [
+    "jugram-haschwalth"
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "id": "cla-kuchiki",
+   "nome": "clã Kuchiki",
+   "sede": "seireitei",
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "id": "cla-shiba",
+   "nome": "clã Shiba",
+   "lideres": [
+    "kukaku-shiba"
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "id": "loja-urahara-org",
+   "nome": "Loja Urahara",
+   "sede": "loja-urahara",
+   "lideres": [
+    "kisuke-urahara"
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  }
+ ]
+}

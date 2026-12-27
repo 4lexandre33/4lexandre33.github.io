@@ -1,0 +1,1117 @@
+{
+ "eventos": [
+  {
+   "id": "ev-kami-cria-esferas",
+   "titulo": "Kami cria as Esferas do Dragão",
+   "ordem": 1,
+   "era": "era-namek-e-kami",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "dragon-ball:esferas-reunidas"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "ev-goku-enviado",
+   "titulo": "Goku, bebê saiyajin, é mandado à Terra",
+   "ordem": 2,
+   "era": "era-saiyajin",
+   "participantes": [
+    "goku",
+    "bardock"
+   ],
+   "causas": [],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-db-personagens"
+   ]
+  },
+  {
+   "id": "ev-busca-das-esferas",
+   "titulo": "Goku e Bulma saem atrás das esferas; o desejo de Pilaf é frustrado por Oolong",
+   "ordem": 10,
+   "era": "era-dragon-ball",
+   "participantes": [
+    "goku",
+    "bulma",
+    "oolong",
+    "yamcha",
+    "pilaf"
+   ],
+   "causas": [
+    "ev-kami-cria-esferas"
+   ],
+   "gatilhos": [
+    "dragon-ball:esferas-reunidas",
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-pilaf"
+  },
+  {
+   "id": "ev-treino-com-kame",
+   "titulo": "Goku treina com o Mestre Kame ao lado de Kuririn",
+   "ordem": 11,
+   "era": "era-dragon-ball",
+   "participantes": [
+    "goku",
+    "kuririn",
+    "mestre-kame"
+   ],
+   "causas": [
+    "ev-busca-das-esferas"
+   ],
+   "gatilhos": [
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-torneio",
+   "lugar": "kame-house"
+  },
+  {
+   "id": "ev-primeiro-torneio",
+   "titulo": "no primeiro torneio, Goku perde para o Mestre Kame disfarçado",
+   "ordem": 12,
+   "era": "era-dragon-ball",
+   "participantes": [
+    "goku",
+    "kuririn",
+    "mestre-kame"
+   ],
+   "causas": [
+    "ev-treino-com-kame"
+   ],
+   "gatilhos": [
+    "torneio-de-artes-marciais"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-torneio",
+   "lugar": "arena-tenkaichi"
+  },
+  {
+   "id": "ev-red-ribbon-derrotado",
+   "titulo": "Goku derrota o Exército Red Ribbon e Taopaipai",
+   "ordem": 13,
+   "era": "era-dragon-ball",
+   "participantes": [
+    "goku"
+   ],
+   "causas": [
+    "ev-primeiro-torneio"
+   ],
+   "gatilhos": [
+    "organizacao-vila"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-red-ribbon"
+  },
+  {
+   "id": "ev-kuririn-morre",
+   "titulo": "Kuririn é morto depois do torneio, a mando de Piccolo",
+   "ordem": 20,
+   "era": "era-dragon-ball",
+   "participantes": [
+    "kuririn",
+    "rei-piccolo"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "kuririn",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-piccolo",
+   "lugar": "arena-tenkaichi"
+  },
+  {
+   "id": "ev-kame-e-chaos-morrem",
+   "titulo": "o Mestre Kame e Chaos morrem enfrentando o Rei Piccolo, que destrói Shenlong",
+   "ordem": 21,
+   "era": "era-dragon-ball",
+   "participantes": [
+    "mestre-kame",
+    "chaos",
+    "rei-piccolo"
+   ],
+   "causas": [
+    "ev-kuririn-morre"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "mestre-kame",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "chaos",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-piccolo"
+  },
+  {
+   "id": "ev-goku-mata-rei-piccolo",
+   "titulo": "Goku mata o Grande Rei Demônio, que antes gera Piccolo",
+   "ordem": 22,
+   "era": "era-dragon-ball",
+   "participantes": [
+    "goku",
+    "rei-piccolo"
+   ],
+   "causas": [
+    "ev-kame-e-chaos-morrem"
+   ],
+   "gatilhos": [
+    "vila-atacada-pelo-vilao"
+   ],
+   "muda": [
+    {
+     "personagem": "rei-piccolo",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-piccolo"
+  },
+  {
+   "id": "ev-mortos-revividos-por-kami",
+   "titulo": "com as esferas restauradas, os mortos voltam",
+   "ordem": 22.5,
+   "era": "era-dragon-ball",
+   "participantes": [
+    "kuririn",
+    "mestre-kame",
+    "chaos"
+   ],
+   "causas": [
+    "ev-goku-mata-rei-piccolo"
+   ],
+   "gatilhos": [
+    "dragon-ball:esferas-reunidas"
+   ],
+   "muda": [
+    {
+     "personagem": "kuririn",
+     "campo": "vivo",
+     "valor": true
+    },
+    {
+     "personagem": "mestre-kame",
+     "campo": "vivo",
+     "valor": true
+    },
+    {
+     "personagem": "chaos",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "arco": "arco-piccolo"
+  },
+  {
+   "id": "ev-goku-vence-piccolo",
+   "titulo": "depois de treinar com Kami, Goku vence e poupa Piccolo no torneio; casa com Chi-Chi",
+   "ordem": 23,
+   "era": "era-dragon-ball",
+   "participantes": [
+    "goku",
+    "piccolo",
+    "chi-chi"
+   ],
+   "causas": [
+    "ev-goku-mata-rei-piccolo"
+   ],
+   "gatilhos": [
+    "torneio-de-artes-marciais",
+    "amigo-feito-inimigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-piccolo",
+   "lugar": "arena-tenkaichi"
+  },
+  {
+   "id": "ev-raditz-chega",
+   "titulo": "Raditz chega, revela que Goku é saiyajin e leva Gohan",
+   "ordem": 30,
+   "era": "era-z",
+   "participantes": [
+    "raditz",
+    "goku",
+    "gohan",
+    "piccolo"
+   ],
+   "causas": [
+    "ev-goku-vence-piccolo"
+   ],
+   "gatilhos": [
+    "verdadeira-origem",
+    "sequestro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-saiyajin"
+  },
+  {
+   "id": "ev-goku-morre-contra-raditz",
+   "titulo": "Goku e Piccolo matam Raditz; Goku morre junto",
+   "ordem": 31,
+   "era": "era-z",
+   "participantes": [
+    "goku",
+    "piccolo",
+    "raditz"
+   ],
+   "causas": [
+    "ev-raditz-chega"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "raditz",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "goku",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-saiyajin"
+  },
+  {
+   "id": "ev-nappa-e-vegeta",
+   "titulo": "Nappa e Vegeta atacam: Yamcha, Chaos, Tenshinhan e Piccolo morrem; Kami morre com Piccolo e as esferas somem",
+   "ordem": 32,
+   "era": "era-z",
+   "participantes": [
+    "nappa",
+    "vegeta",
+    "yamcha",
+    "chaos",
+    "tenshinhan",
+    "piccolo",
+    "gohan",
+    "kuririn"
+   ],
+   "causas": [
+    "ev-goku-morre-contra-raditz"
+   ],
+   "gatilhos": [
+    "dragon-ball:esferas-perdidas",
+    "invasao"
+   ],
+   "muda": [
+    {
+     "personagem": "yamcha",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "chaos",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "tenshinhan",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "piccolo",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-saiyajin"
+  },
+  {
+   "id": "ev-goku-volta-e-vence",
+   "titulo": "Goku volta, Vegeta mata Nappa e foge derrotado",
+   "ordem": 33,
+   "era": "era-z",
+   "participantes": [
+    "goku",
+    "vegeta",
+    "nappa"
+   ],
+   "causas": [
+    "ev-nappa-e-vegeta"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "goku",
+     "campo": "vivo",
+     "valor": true
+    },
+    {
+     "personagem": "nappa",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-saiyajin"
+  },
+  {
+   "id": "ev-viagem-a-namek",
+   "titulo": "Bulma, Gohan e Kuririn vão a Namek atrás das esferas de lá",
+   "ordem": 40,
+   "era": "era-z",
+   "participantes": [
+    "bulma",
+    "gohan",
+    "kuririn"
+   ],
+   "causas": [
+    "ev-nappa-e-vegeta"
+   ],
+   "gatilhos": [
+    "viagem-obrigatoria",
+    "dragon-ball:esferas-reunidas"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-freeza",
+   "lugar": "planeta-namek"
+  },
+  {
+   "id": "ev-vegeta-mata-ginyu",
+   "titulo": "Vegeta mata os homens de Freeza e a Força Ginyu",
+   "ordem": 41,
+   "era": "era-z",
+   "participantes": [
+    "vegeta",
+    "zarbon",
+    "dodoria",
+    "guldo",
+    "recoome",
+    "burter",
+    "jeice",
+    "capitao-ginyu"
+   ],
+   "causas": [
+    "ev-viagem-a-namek"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "zarbon",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "dodoria",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "guldo",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "recoome",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "burter",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "jeice",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "capitao-ginyu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "arco": "arco-freeza",
+   "lugar": "planeta-namek"
+  },
+  {
+   "id": "ev-freeza-mata-kuririn",
+   "titulo": "Freeza mata Kuririn diante de Goku",
+   "ordem": 42,
+   "era": "era-z",
+   "participantes": [
+    "freeza",
+    "kuririn",
+    "goku"
+   ],
+   "causas": [
+    "ev-vegeta-mata-ginyu"
+   ],
+   "gatilhos": [
+    "power-up-pela-raiva"
+   ],
+   "muda": [
+    {
+     "personagem": "kuririn",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "arco": "arco-freeza",
+   "lugar": "planeta-namek"
+  },
+  {
+   "id": "ev-goku-super-saiyajin",
+   "titulo": "Goku vira Super Saiyajin e derrota Freeza; Porunga revive os amigos",
+   "ordem": 43,
+   "era": "era-z",
+   "participantes": [
+    "goku",
+    "freeza",
+    "kuririn",
+    "yamcha",
+    "chaos",
+    "tenshinhan",
+    "piccolo"
+   ],
+   "causas": [
+    "ev-freeza-mata-kuririn"
+   ],
+   "gatilhos": [
+    "dragon-ball:super-saiyajin-desperta"
+   ],
+   "muda": [
+    {
+     "personagem": "goku",
+     "campo": "poder",
+     "valor": "Super Saiyajin"
+    },
+    {
+     "personagem": "kuririn",
+     "campo": "vivo",
+     "valor": true
+    },
+    {
+     "personagem": "yamcha",
+     "campo": "vivo",
+     "valor": true
+    },
+    {
+     "personagem": "chaos",
+     "campo": "vivo",
+     "valor": true
+    },
+    {
+     "personagem": "tenshinhan",
+     "campo": "vivo",
+     "valor": true
+    },
+    {
+     "personagem": "piccolo",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-freeza",
+   "lugar": "planeta-namek"
+  },
+  {
+   "id": "ev-trunks-mata-freeza",
+   "titulo": "Trunks, vindo do futuro, mata Freeza e Rei Cold e avisa dos androides",
+   "ordem": 44,
+   "era": "era-z",
+   "participantes": [
+    "trunks-do-futuro",
+    "freeza",
+    "rei-cold",
+    "goku"
+   ],
+   "causas": [
+    "ev-goku-super-saiyajin"
+   ],
+   "gatilhos": [
+    "regressao-no-tempo",
+    "profecia"
+   ],
+   "muda": [
+    {
+     "personagem": "freeza",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "rei-cold",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-cell"
+  },
+  {
+   "id": "ev-androides-aparecem",
+   "titulo": "três anos depois, os androides do Dr. Gero aparecem",
+   "ordem": 50,
+   "era": "era-z",
+   "participantes": [
+    "androide-17",
+    "androide-18",
+    "androide-16",
+    "vegeta",
+    "piccolo"
+   ],
+   "causas": [
+    "ev-trunks-mata-freeza"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-cell"
+  },
+  {
+   "id": "ev-cell-perfeito",
+   "titulo": "Cell absorve 17 e 18 e anuncia o próprio torneio",
+   "ordem": 51,
+   "era": "era-z",
+   "participantes": [
+    "cell",
+    "androide-17",
+    "androide-18"
+   ],
+   "causas": [
+    "ev-androides-aparecem"
+   ],
+   "gatilhos": [
+    "jogo-mortal-anunciado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-cell"
+  },
+  {
+   "id": "ev-goku-se-sacrifica",
+   "titulo": "Goku se sacrifica para tirar Cell da Terra",
+   "ordem": 52,
+   "era": "era-z",
+   "participantes": [
+    "goku",
+    "cell",
+    "gohan"
+   ],
+   "causas": [
+    "ev-cell-perfeito"
+   ],
+   "gatilhos": [
+    "mestre-se-sacrifica"
+   ],
+   "muda": [
+    {
+     "personagem": "goku",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-cell"
+  },
+  {
+   "id": "ev-gohan-mata-cell",
+   "titulo": "Gohan mata Cell",
+   "ordem": 53,
+   "era": "era-z",
+   "participantes": [
+    "gohan",
+    "cell"
+   ],
+   "causas": [
+    "ev-goku-se-sacrifica"
+   ],
+   "gatilhos": [
+    "power-up-pela-raiva"
+   ],
+   "muda": [
+    {
+     "personagem": "cell",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-cell"
+  },
+  {
+   "id": "ev-goku-volta-por-um-dia",
+   "titulo": "sete anos depois, Goku volta por um dia para o torneio",
+   "ordem": 60,
+   "era": "era-z",
+   "participantes": [
+    "goku",
+    "gohan",
+    "vegeta",
+    "goten",
+    "trunks"
+   ],
+   "causas": [
+    "ev-gohan-mata-cell"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-boo",
+   "lugar": "arena-tenkaichi",
+   "comoEspirito": [
+    "goku"
+   ]
+  },
+  {
+   "id": "ev-babidi-desperta-boo",
+   "titulo": "Babidi e Dabura despertam Majin Boo; Vegeta se rende à marca de Babidi",
+   "ordem": 61,
+   "era": "era-z",
+   "participantes": [
+    "babidi",
+    "dabura",
+    "majin-boo",
+    "vegeta",
+    "kibito"
+   ],
+   "causas": [
+    "ev-goku-volta-por-um-dia"
+   ],
+   "gatilhos": [
+    "monstro-solto"
+   ],
+   "muda": [
+    {
+     "personagem": "kibito",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "dabura",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "babidi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-boo",
+   "comoEspirito": [
+    "goku"
+   ]
+  },
+  {
+   "id": "ev-terra-destruida",
+   "titulo": "Boo mata quase todos, Goten e Trunks inclusive, e destrói a Terra",
+   "ordem": 62,
+   "era": "era-z",
+   "participantes": [
+    "majin-boo",
+    "goten",
+    "trunks",
+    "gohan",
+    "piccolo"
+   ],
+   "causas": [
+    "ev-babidi-desperta-boo"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [
+    {
+     "personagem": "goten",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "trunks",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-boo"
+  },
+  {
+   "id": "ev-genki-dama-final",
+   "titulo": "a Terra é refeita; Goku destrói Boo com a Genki Dama e pede que ele renasça bom",
+   "ordem": 63,
+   "era": "era-z",
+   "participantes": [
+    "goku",
+    "vegeta",
+    "majin-boo",
+    "mr-satan",
+    "goten",
+    "trunks"
+   ],
+   "causas": [
+    "ev-terra-destruida"
+   ],
+   "gatilhos": [
+    "dragon-ball:genki-dama",
+    "grande-guerra-final"
+   ],
+   "muda": [
+    {
+     "personagem": "majin-boo",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "goten",
+     "campo": "vivo",
+     "valor": true
+    },
+    {
+     "personagem": "trunks",
+     "campo": "vivo",
+     "valor": true
+    },
+    {
+     "personagem": "goku",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-db"
+   ],
+   "arco": "arco-boo"
+  },
+  {
+   "id": "ev-bills-desperta",
+   "titulo": "Bills procura o Super Saiyajin Deus; Goku o alcança e Bills poupa a Terra",
+   "ordem": 70,
+   "era": "era-super",
+   "participantes": [
+    "bills",
+    "whis",
+    "goku",
+    "vegeta"
+   ],
+   "causas": [
+    "ev-genki-dama-final"
+   ],
+   "gatilhos": [
+    "deus-ou-ser-superior-intervem"
+   ],
+   "muda": [
+    {
+     "personagem": "goku",
+     "campo": "poder",
+     "valor": "Super Saiyajin Deus"
+    }
+   ],
+   "fontes": [
+    "wp-db-super"
+   ],
+   "arco": "arco-deuses"
+  },
+  {
+   "id": "ev-freeza-revive",
+   "titulo": "Freeza é revivido e volta para se vingar; Goku e Vegeta chegam ao Super Saiyajin Blue",
+   "ordem": 71,
+   "era": "era-super",
+   "participantes": [
+    "freeza",
+    "goku",
+    "vegeta"
+   ],
+   "causas": [
+    "ev-bills-desperta"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [
+    {
+     "personagem": "freeza",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-db-super"
+   ],
+   "arco": "arco-deuses"
+  },
+  {
+   "id": "ev-torneio-universo-6",
+   "titulo": "torneio entre os Universos 6 e 7, vencido pelo 7",
+   "ordem": 72,
+   "era": "era-super",
+   "participantes": [
+    "champa",
+    "bills",
+    "goku",
+    "vegeta",
+    "hit"
+   ],
+   "causas": [
+    "ev-bills-desperta"
+   ],
+   "gatilhos": [
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db-super"
+   ],
+   "arco": "arco-universo-6"
+  },
+  {
+   "id": "ev-goku-black",
+   "titulo": "Goku Black, que é Zamasu no corpo de Goku, devasta o futuro de Trunks; Zeno do futuro o apaga",
+   "ordem": 73,
+   "era": "era-super",
+   "participantes": [
+    "zamasu",
+    "trunks-do-futuro",
+    "goku",
+    "vegeta",
+    "zeno"
+   ],
+   "causas": [
+    "ev-torneio-universo-6"
+   ],
+   "gatilhos": [
+    "dragon-ball:troca-de-corpo-divina",
+    "acordar-em-outro-corpo"
+   ],
+   "muda": [
+    {
+     "personagem": "zamasu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-db-super"
+   ],
+   "arco": "arco-goku-black"
+  },
+  {
+   "id": "ev-torneio-do-poder",
+   "titulo": "Torneio do Poder: universos perdedores são apagados; 17 vence e pede a volta de todos; Freeza fica vivo",
+   "ordem": 74,
+   "era": "era-super",
+   "participantes": [
+    "zeno",
+    "goku",
+    "vegeta",
+    "androide-17",
+    "freeza",
+    "jiren",
+    "toppo"
+   ],
+   "causas": [
+    "ev-goku-black"
+   ],
+   "gatilhos": [
+    "dragon-ball:universo-em-jogo",
+    "jogo-mortal-anunciado"
+   ],
+   "muda": [
+    {
+     "personagem": "goku",
+     "campo": "poder",
+     "valor": "Instinto Superior"
+    }
+   ],
+   "fontes": [
+    "wp-db-super"
+   ],
+   "arco": "arco-torneio-do-poder"
+  },
+  {
+   "id": "ev-moro",
+   "titulo": "Goku e Vegeta caçam Moro com a Patrulha Galáctica; Moro se funde à Terra e é vencido",
+   "ordem": 75,
+   "era": "era-super",
+   "participantes": [
+    "moro",
+    "goku",
+    "vegeta",
+    "oob"
+   ],
+   "causas": [
+    "ev-torneio-do-poder"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "moro",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-db-super"
+   ],
+   "arco": "arco-moro"
+  },
+  {
+   "id": "ev-granola",
+   "titulo": "Granola, último cereliano, busca vingança contra Freeza; Vegeta alcança o Ego Superior",
+   "ordem": 76,
+   "era": "era-super",
+   "participantes": [
+    "granola",
+    "goku",
+    "vegeta",
+    "freeza"
+   ],
+   "causas": [
+    "ev-moro"
+   ],
+   "gatilhos": [
+    "sobrevivente-unico",
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "vegeta",
+     "campo": "poder",
+     "valor": "Ego Superior"
+    }
+   ],
+   "fontes": [
+    "wp-db-super"
+   ],
+   "arco": "arco-granola"
+  },
+  {
+   "id": "ev-super-hero",
+   "titulo": "o novo Red Ribbon cria Cell Max; Piccolo e Gohan os derrotam e Gohan desperta a forma Fera",
+   "ordem": 77,
+   "era": "era-super",
+   "participantes": [
+    "magenta",
+    "dr-hedo",
+    "piccolo",
+    "gohan"
+   ],
+   "causas": [
+    "ev-granola"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "gohan",
+     "campo": "poder",
+     "valor": "forma Fera"
+    }
+   ],
+   "fontes": [
+    "wp-db-super"
+   ],
+   "arco": "arco-super-hero"
+  },
+  {
+   "id": "ev-goku-e-oob",
+   "titulo": "dez anos depois, Goku encontra Oob, renascimento de Boo, e parte para treiná-lo",
+   "ordem": 90,
+   "era": "era-epilogo",
+   "participantes": [
+    "goku",
+    "oob",
+    "pan"
+   ],
+   "causas": [
+    "ev-genki-dama-final"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db"
+   ]
+  }
+ ]
+}

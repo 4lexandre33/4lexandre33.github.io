@@ -1,0 +1,54 @@
+{
+ "lugares": [
+  {
+   "id": "midland",
+   "nome": "Midland",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "windham",
+   "nome": "Windham",
+   "dentro": "midland",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "st-albion",
+   "nome": "mosteiro de St. Albion",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "falconia",
+   "nome": "Falconia",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "elfhelm",
+   "nome": "Elfhelm",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "vale-enevoado",
+   "nome": "Vale Enevoado",
+   "fontes": [
+    "wp-berserk-personagens"
+   ]
+  },
+  {
+   "id": "kushan",
+   "nome": "Império Kushan",
+   "fontes": [
+    "wp-berserk"
+   ]
+  }
+ ]
+}

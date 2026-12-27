@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-26",
+ "gerado": "2026-12-27",
  "bases": [
   {
    "arquivo": "lexico/afixos.txt",
@@ -174,7 +174,8 @@
     "engine/src/obra.js",
     "engine/src/pacotes.js",
     "engine/src/prosa.js",
-    "engine/src/seres.js"
+    "engine/src/seres.js",
+    "engine/src/dados/gatilhos-g2.js"
    ],
    "usadaNoMotor": true
   },
@@ -245,6 +246,34 @@
     "engine/src/obra-preparo-02.js",
     "engine/src/semantica.js",
     "tools/construir-colocacoes.mjs"
+   ],
+   "usadaNoMotor": true
+  },
+  {
+   "arquivo": "engine/src/dados/gatilhos-g0g1.js",
+   "bytes": 42766,
+   "linhas": 3,
+   "origem": "gerado de canone/gatilhos/g0.json e g1.json por tools/canone/construir-gatilhos.mjs (CA-B02, CA-B03)",
+   "licenca": "próprio (escrito para o motor; teorias citadas em ANALISE_CADEIA_CAUSAL.md)",
+   "fontesNoArquivo": null,
+   "funcao": "gatilhos primitivos (G0) e situações arquetípicas (G1)",
+   "cobertura": {},
+   "usadaPor": [
+    "engine/src/gatilhos.js"
+   ],
+   "usadaNoMotor": true
+  },
+  {
+   "arquivo": "engine/src/dados/gatilhos-g2.js",
+   "bytes": 34078,
+   "linhas": 2,
+   "origem": "gerado de canone/gatilhos/g2.json por tools/canone/construir-gatilhos.mjs (CA-B04)",
+   "licenca": "próprio (escrito para o motor)",
+   "fontesNoArquivo": null,
+   "funcao": "gatilhos de gênero e tropo (G2)",
+   "cobertura": {},
+   "usadaPor": [
+    "engine/src/gatilhos.js"
    ],
    "usadaNoMotor": true
   },
@@ -372,6 +401,6 @@
    "usadaNoMotor": true
   }
  ],
- "totalBytes": 24883462,
+ "totalBytes": 24960306,
  "problemas": []
 }

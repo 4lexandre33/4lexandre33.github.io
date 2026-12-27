@@ -1,0 +1,219 @@
+{
+ "eventos": [
+  {
+   "id": "ev-shufu-cria",
+   "titulo": "o eremita Shufu cria a vida estranha da ilha e os Tensen",
+   "ordem": 1,
+   "era": "era-jofuku",
+   "participantes": [
+    "shufu",
+    "rien"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "hells-paradise:elixir-da-ilha"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp"
+   ],
+   "lugar": "shinsenkyo-lugar"
+  },
+  {
+   "id": "ev-expedicoes-perdidas",
+   "titulo": "cinco expedições do xogunato somem na ilha",
+   "ordem": 2,
+   "era": "era-expedicoes",
+   "participantes": [],
+   "causas": [
+    "ev-shufu-cria"
+   ],
+   "gatilhos": [
+    "desaparecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp"
+   ]
+  },
+  {
+   "id": "ev-execucao-falha",
+   "titulo": "a execução de Gabimaru falha porque nada consegue matá-lo; Sagiri oferece o perdão se ele trouxer o elixir",
+   "ordem": 10,
+   "era": "era-ilha",
+   "participantes": [
+    "gabimaru",
+    "sagiri"
+   ],
+   "causas": [
+    "ev-expedicoes-perdidas"
+   ],
+   "gatilhos": [
+    "condenado-ganha-perdao",
+    "hells-paradise:vazio-que-quer-voltar"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "edo"
+  },
+  {
+   "id": "ev-condenados-partem",
+   "titulo": "dez condenados partem para a ilha, cada um vigiado por um Asaemon",
+   "ordem": 11,
+   "era": "era-ilha",
+   "participantes": [
+    "gabimaru",
+    "sagiri",
+    "yuzuriha",
+    "chobei",
+    "gantetsusai",
+    "nurugai",
+    "rokurota",
+    "toma",
+    "fuchi",
+    "shion",
+    "senta",
+    "tenza",
+    "eizen"
+   ],
+   "causas": [
+    "ev-execucao-falha"
+   ],
+   "gatilhos": [
+    "ilha-de-imortalidade",
+    "alianca-instavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "shinsenkyo-lugar"
+  },
+  {
+   "id": "ev-rokurota-decapitado",
+   "titulo": "Sagiri decapita Rokurōta",
+   "ordem": 12,
+   "era": "era-ilha",
+   "participantes": [
+    "sagiri",
+    "rokurota"
+   ],
+   "causas": [
+    "ev-condenados-partem"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "rokurota",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "shinsenkyo-lugar"
+  },
+  {
+   "id": "ev-segunda-equipe",
+   "titulo": "uma segunda equipe chega, liderada por Shugen, com Jikka, Isuzu e Kiyomaru",
+   "ordem": 20,
+   "era": "era-ilha",
+   "participantes": [
+    "shugen",
+    "jikka",
+    "isuzu",
+    "kiyomaru"
+   ],
+   "causas": [
+    "ev-rokurota-decapitado"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "arco": "arco-lorde-tensen",
+   "lugar": "shinsenkyo-lugar"
+  },
+  {
+   "id": "ev-tensen",
+   "titulo": "os sobreviventes enfrentam os Tensen liderados por Rien",
+   "ordem": 21,
+   "era": "era-ilha",
+   "participantes": [
+    "gabimaru",
+    "sagiri",
+    "yuzuriha",
+    "rien",
+    "zhu-jin",
+    "mu-dan",
+    "shugen"
+   ],
+   "causas": [
+    "ev-segunda-equipe"
+   ],
+   "gatilhos": [
+    "hells-paradise:tensen-atacam",
+    "monstro-com-forma-humana"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "arco": "arco-lorde-tensen",
+   "lugar": "shinsenkyo-lugar"
+  },
+  {
+   "id": "ev-horai",
+   "titulo": "o confronto em Hōrai, a sede dos Tensen",
+   "ordem": 30,
+   "era": "era-ilha",
+   "participantes": [
+    "gabimaru",
+    "sagiri",
+    "rien",
+    "mei"
+   ],
+   "causas": [
+    "ev-tensen"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp"
+   ],
+   "arco": "arco-horai",
+   "lugar": "horai"
+  },
+  {
+   "id": "ev-gantetsusai-perdoado",
+   "titulo": "depois da expedição, Gantetsusai recebe o perdão e abre um dojo",
+   "ordem": 40,
+   "era": "era-depois",
+   "participantes": [
+    "gantetsusai",
+    "fuchi"
+   ],
+   "causas": [
+    "ev-horai"
+   ],
+   "gatilhos": [
+    "condenado-ganha-perdao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  }
+ ]
+}

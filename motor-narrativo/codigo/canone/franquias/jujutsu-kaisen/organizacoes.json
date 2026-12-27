@@ -1,0 +1,112 @@
+{
+ "organizacoes": [
+  {
+   "id": "escola-toquio",
+   "nome": "Escola de Jujutsu de Tóquio",
+   "sede": "escola-toquio",
+   "lideres": [
+    "masamichi-yaga"
+   ],
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "escola-quioto",
+   "nome": "Escola de Jujutsu de Quioto",
+   "sede": "escola-quioto",
+   "lideres": [
+    "yoshinobu-gakuganji"
+   ],
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "sede-jujutsu",
+   "nome": "Sede do Jujutsu (os superiores)",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "cla-gojo",
+   "nome": "clã Gojo",
+   "lideres": [
+    "satoru-gojo"
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "cla-zenin",
+   "nome": "clã Zen'in",
+   "sede": "mansao-zenin",
+   "lideres": [
+    "naobito-zenin"
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "cla-kamo",
+   "nome": "clã Kamo",
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "faccao-de-maldicoes",
+   "nome": "facção de maldições de Kenjaku",
+   "lideres": [
+    "kenjaku"
+   ],
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "seita-de-geto",
+   "nome": "seguidores de Geto (usuários de maldição)",
+   "lideres": [
+    "suguru-geto"
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "jogadores-do-abate",
+   "nome": "jogadores do Jogo do Abate",
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "pinturas-da-morte",
+   "nome": "irmãos Pinturas da Morte",
+   "lideres": [
+    "choso"
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "faccao-q",
+   "nome": "Q",
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "simurianos",
+   "nome": "simurianos (Modulo)",
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  }
+ ]
+}

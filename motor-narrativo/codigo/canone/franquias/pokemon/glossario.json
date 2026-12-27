@@ -1,0 +1,76 @@
+{
+ "termos": [
+  {
+   "id": "treinador",
+   "termo": "treinador Pokémon",
+   "original": "pokemon toreinā",
+   "def": "quem captura e batalha com Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "ginasio",
+   "termo": "ginásio",
+   "original": "jimu",
+   "def": "desafio que dá insígnia",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "insignia",
+   "termo": "insígnia",
+   "original": "bajji",
+   "def": "prova de vitória num ginásio",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "liga",
+   "termo": "Liga Pokémon",
+   "original": "pokemon rīgu",
+   "def": "torneio final de uma região",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "pokebola",
+   "termo": "Poké Bola",
+   "original": "monsutā bōru",
+   "def": "esfera de captura",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "lendario",
+   "termo": "Pokémon lendário",
+   "original": "densetsu no pokemon",
+   "def": "espécie rara ligada às lendas",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "mega-evolucao",
+   "termo": "Mega Evolução",
+   "original": "mega shinka",
+   "def": "evolução temporária em batalha",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "dynamax",
+   "termo": "Dynamax",
+   "original": "daimakkusu",
+   "def": "Pokémon gigante em Galar",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  }
+ ]
+}

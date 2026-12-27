@@ -1,0 +1,89 @@
+{
+ "gatilhos": [
+  {
+   "id": "evangelion:impacto",
+   "nivel": 3,
+   "universo": "evangelion",
+   "nome": "um Impacto",
+   "def": "um evento ligado aos Anjos muda o mundo inteiro e quase acaba com a humanidade",
+   "pais": [
+    "fim-do-mundo-iminente",
+    "desastre-natural"
+   ],
+   "exemplos": [
+    "ev-segundo-impacto",
+    "ev-instrumentalidade"
+   ],
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "evangelion:alma-na-maquina",
+   "nivel": 3,
+   "universo": "evangelion",
+   "nome": "a alma de alguém mora na máquina",
+   "def": "a Eva guarda a alma de uma mãe, e por isso só o filho a pilota",
+   "pais": [
+    "sincronia-com-maquina",
+    "segredo-de-familia"
+   ],
+   "exemplos": [
+    "ev-yui-some",
+    "ev-toji-perde-a-perna"
+   ],
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "evangelion:anjo-ataca-tokyo-3",
+   "nivel": 3,
+   "universo": "evangelion",
+   "nome": "um Anjo ataca Tokyo-3",
+   "def": "um ser colossal avança e só as crianças nas Evas podem detê-lo",
+   "pais": [
+    "anjo-ou-ameaca-gigante"
+   ],
+   "exemplos": [
+    "ev-shinji-chega"
+   ],
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "evangelion:instrumentalidade",
+   "nivel": 4,
+   "universo": "evangelion",
+   "nome": "a Instrumentalidade",
+   "def": "todas as almas se fundem numa só, e alguém precisa decidir se o mundo volta",
+   "pais": [
+    "fim-do-mundo-iminente",
+    "dilema"
+   ],
+   "exemplos": [
+    "ev-instrumentalidade"
+   ],
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "evangelion:morte-de-kaworu",
+   "nivel": 4,
+   "universo": "evangelion",
+   "nome": "Shinji mata Kaworu",
+   "def": "o único que o entendia é o último inimigo",
+   "pais": [
+    "inimigo-ferido-a-merce"
+   ],
+   "exemplos": [
+    "ev-kaworu"
+   ],
+   "fontes": [
+    "wp-nge"
+   ]
+  }
+ ]
+}

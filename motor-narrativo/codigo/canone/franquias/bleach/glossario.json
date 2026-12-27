@@ -1,0 +1,94 @@
+{
+ "termos": [
+  {
+   "id": "zanpakuto",
+   "termo": "zanpakutō",
+   "original": "zanpakutō",
+   "def": "espada com alma de um shinigami",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "shikai",
+   "termo": "shikai",
+   "original": "shikai",
+   "def": "primeira liberação",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "bankai",
+   "termo": "bankai",
+   "original": "bankai",
+   "def": "segunda liberação",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "hollow-termo",
+   "termo": "hollow",
+   "original": "horō",
+   "def": "alma corrompida",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "arrancar-termo",
+   "termo": "arrancar",
+   "original": "arankaru",
+   "def": "hollow sem máscara",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "espada-termo",
+   "termo": "Espada",
+   "original": "esupada",
+   "def": "os dez arrancars mais fortes",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "reiatsu-termo",
+   "termo": "reiatsu",
+   "original": "reiatsu",
+   "def": "pressão espiritual",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "kido",
+   "termo": "kidō",
+   "original": "kidō",
+   "def": "feitiços numerados",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "quincy-termo",
+   "termo": "quincy",
+   "original": "kuinshī",
+   "def": "caçador de hollows",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "gotei",
+   "termo": "Gotei 13",
+   "original": "gotei jūsantai",
+   "def": "os treze esquadrões",
+   "fontes": [
+    "wp-bleach"
+   ]
+  }
+ ]
+}

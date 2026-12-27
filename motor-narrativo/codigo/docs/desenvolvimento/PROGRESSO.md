@@ -2,6 +2,16 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 179 · 2026-12-26 · v5.78.0 · programa CA aberto: 33/114 (cadeia causal, gatilhos em níveis, base canônica, 18 franquias)
+
+- **Programa CA** criado a pedido do dono (fonte `docs/desenvolvimento/fontes/Grafo-Canone-Animes.json`, 114 tarefas, 40 franquias, 13 requisitos).
+- **Fase A (cadeia causal)**: `ANALISE_CADEIA_CAUSAL.md` e `engine/src/cadeia-narrativa.js` — 12 etapas (gatilho, percepção, avaliação, motivo, objetivo, conflito antecipado, plano, ação, conflito encontrado, desfecho, resultado, consequências, reação), validador e explicação de eventos reais do diário.
+- **Fase B (gatilhos)**: `engine/src/gatilhos.js` e `canone/gatilhos/` — G0 (18 primitivos), G1 (155 situações), G2 (130 tropos); G3/G4 vêm das franquias; G5 é a instância. Generalizar, concretizar, transpor (crossover), sugerir, instanciar.
+- **Fase C (base canônica)**: `engine/src/canone-base.js` (formato, validador, estado num ponto da linha do tempo, eras, cobertura), `engine/src/canone-compilar.js` (pacote jogável com 6 modos de entrada), `tools/canone/` (ingestão, PokeAPI, cobertura, marcação).
+- **Fase D (núcleos)**: Jujutsu Kaisen, Dragon Ball, Naruto/Boruto, Bleach, Demon Slayer, My Hero Academia, Nanatsu no Taizai, One Piece, Sekirei, Evangelion, Pokémon (com as 1.025 espécies), Digimon, Yu-Gi-Oh!, Zatch Bell!, Code Geass, Berserk, Basilisk, Hell's Paradise — todos no nível A da cobertura.
+- Fontes: Wikipedia em inglês pelo WebFetch e PokeAPI pelo GitHub. As wikis Fandom e Bulbapedia não são acessíveis daqui; o nível B (aprofundado) depende delas ou de muito mais pesquisa.
+- Suíte completa: 831 ok, 1 falha esperada e 2 falhas de contagem (testes do legado contavam os requisitos do programa CA), corrigidas e conferidas nos dois arquivos afetados. Controles do piloto inalterados.
+
 ## Incremento 178 · 2026-12-26 · v5.77.0 · programa MN encerrado: 145 concluídas, 1 dispensada, 3 não homologadas; 26/28 requisitos
 
 - **MN-J06** concluída: 1.000 capítulos do piloto com piso de 5 mil, por lotes duráveis com troca de processo (`tools/mn/homologar-integral.mjs --supervisor`). 5.997.434 palavras de corpo, nenhum capítulo abaixo de 5 mil, todos íntegros; marcos 1, 10, 100 e 1.000 relidos; volume exportado; auditoria causal por arco: 7.930 objetivos, 102.956 eventos, nenhuma causa solta. 4 quedas por falta de memória retomadas sem perda. Mudança de motor durante a execução registrada em `execucoes/j06/mudanca-de-motor.json` (cena extra com piso a 1,3× e até 6 cenas, a partir do capítulo 571).

@@ -1,0 +1,43 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "apostolo",
+   "nome": "Apóstolo",
+   "descricao": "humano que ofereceu alguém e virou demônio",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "mao-de-deus",
+   "nome": "Mão de Deus",
+   "descricao": "os cinco seres acima dos Apóstolos",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "elfo",
+   "nome": "elfo",
+   "descricao": "como Puck",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "bruxa",
+   "nome": "bruxa",
+   "descricao": "usuária de magia e Od",
+   "fontes": [
+    "wp-berserk"
+   ]
+  }
+ ]
+}

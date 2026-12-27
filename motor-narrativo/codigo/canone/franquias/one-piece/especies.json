@@ -1,0 +1,53 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "id": "tritao",
+   "nome": "tritão",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "id": "gigante",
+   "nome": "gigante",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "id": "mink",
+   "nome": "mink",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "id": "rena-humana",
+   "nome": "rena que comeu fruta (Chopper)",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "id": "esqueleto-vivo",
+   "nome": "esqueleto vivo (Brook)",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "id": "ciborgue",
+   "nome": "ciborgue",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  }
+ ]
+}

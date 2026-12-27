@@ -1,0 +1,35 @@
+{
+ "sistemas": [
+  {
+   "id": "energia-amaldicoada",
+   "nome": "energia amaldiçoada",
+   "recurso": "energia amaldiçoada",
+   "fontes": [
+    "wp-jjk",
+    "wp-jjk-personagens"
+   ],
+   "regras": [
+    "nasce das emoções negativas",
+    "feiticeiros a controlam; técnicas inatas costumam passar pelo sangue",
+    "a expansão de domínio fecha um espaço onde a técnica acerta sempre",
+    "domínio aberto troca o fechamento por alcance",
+    "voto vinculante: aceitar uma restrição dá mais poder",
+    "restrição celestial: troca imposta no nascimento (corpo por energia, ou energia por corpo)",
+    "técnica reversa: energia positiva que cura",
+    "Black Flash: golpe em que a energia atinge no mesmo instante do impacto, com força multiplicada"
+   ],
+   "limites": [
+    "sem energia, a técnica para",
+    "a técnica reversa é rara e difícil",
+    "domínios se anulam quando colidem; vence o mais refinado"
+   ],
+   "niveis": [
+    "grau 4",
+    "grau 3",
+    "grau 2",
+    "grau 1",
+    "grau especial"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,878 @@
+{
+ "personagens": [
+  {
+   "id": "minato-sahashi",
+   "nome": "Minato Sahashi",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ashikabi-de-minato"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "takami-sahashi"
+    },
+    {
+     "rel": "irmã",
+     "id": "yukari-sahashi"
+    },
+    {
+     "rel": "pai",
+     "id": "hiroto-minaka"
+    }
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "tracos": [
+    "gentil",
+    "inseguro"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "musubi",
+   "nome": "Musubi (nº 88)",
+   "papel": "aliada",
+   "especie": "sekirei",
+   "afiliacoes": [
+    {
+     "org": "ashikabi-de-minato"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "punho do urso",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "ashikabi",
+     "id": "minato-sahashi"
+    }
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kusano",
+   "nome": "Kusano (nº 108)",
+   "papel": "aliada",
+   "especie": "sekirei",
+   "afiliacoes": [
+    {
+     "org": "ashikabi-de-minato"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "plantas",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "ashikabi",
+     "id": "minato-sahashi"
+    }
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "matsu",
+   "nome": "Matsu (nº 2)",
+   "papel": "aliada",
+   "especie": "sekirei",
+   "afiliacoes": [
+    {
+     "org": "ashikabi-de-minato"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "hackear aparelhos",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "ashikabi",
+     "id": "minato-sahashi"
+    }
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tsukiumi",
+   "nome": "Tsukiumi (nº 9)",
+   "papel": "aliada",
+   "especie": "sekirei",
+   "afiliacoes": [
+    {
+     "org": "ashikabi-de-minato"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "água",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "ashikabi",
+     "id": "minato-sahashi"
+    }
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kazehana",
+   "nome": "Kazehana (nº 3)",
+   "papel": "aliada",
+   "especie": "sekirei",
+   "afiliacoes": [
+    {
+     "org": "ashikabi-de-minato"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "vento",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "ashikabi",
+     "id": "minato-sahashi"
+    }
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "homura",
+   "nome": "Homura (nº 6)",
+   "papel": "aliado",
+   "especie": "sekirei",
+   "afiliacoes": [
+    {
+     "org": "ashikabi-de-minato"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "fogo",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "ashikabi",
+     "id": "minato-sahashi"
+    }
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "miya-asama",
+   "nome": "Miya Asama (nº 1)",
+   "papel": "dona da pensão",
+   "especie": "sekirei",
+   "afiliacoes": [
+    {
+     "org": "esquadrao-disciplinar"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ondas de espada",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "takehito-asama"
+    }
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "origem": "pensao-izumo",
+   "genero": "f"
+  },
+  {
+   "id": "takehito-asama",
+   "nome": "Takehito Asama",
+   "papel": "pesquisador",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "mbi"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "miya-asama"
+    }
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "uzume",
+   "nome": "Uzume (nº 10)",
+   "papel": "aliada",
+   "especie": "sekirei",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "véu",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "ashikabi",
+     "id": "chiho-hidaka"
+    }
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chiho-hidaka",
+   "nome": "Chiho Hidaka",
+   "papel": "ashikabi",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "sekirei",
+     "id": "uzume"
+    }
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yukari-sahashi",
+   "nome": "Yukari Sahashi",
+   "papel": "ashikabi",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "minato-sahashi"
+    }
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shiina",
+   "nome": "Shiina (nº 107)",
+   "papel": "aliado",
+   "especie": "sekirei",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "onda que desintegra",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "ashikabi",
+     "id": "yukari-sahashi"
+    }
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takami-sahashi",
+   "nome": "Takami Sahashi",
+   "papel": "MBI",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "mbi"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "minato-sahashi"
+    }
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hiroto-minaka",
+   "nome": "Hiroto Minaka",
+   "papel": "organizador",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "mbi"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "minato-sahashi"
+    }
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hayato-mikogami",
+   "nome": "Hayato Mikogami",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ashikabi-do-sul"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mutsu",
+   "nome": "Mutsu (nº 5)",
+   "papel": "rival",
+   "especie": "sekirei",
+   "afiliacoes": [
+    {
+     "org": "ashikabi-do-sul"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ondas de terra",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akitsu",
+   "nome": "Akitsu",
+   "papel": "rival",
+   "especie": "sekirei",
+   "afiliacoes": [
+    {
+     "org": "ashikabi-do-sul"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "gelo",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "karasuba",
+   "nome": "Karasuba (nº 4)",
+   "papel": "antagonista",
+   "especie": "sekirei",
+   "afiliacoes": [
+    {
+     "org": "esquadrao-disciplinar"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "nodachi",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "ashikabi",
+     "id": "natsuo-ichinomiya"
+    }
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "haihane",
+   "nome": "Haihane (nº 104)",
+   "papel": "antagonista",
+   "especie": "sekirei",
+   "afiliacoes": [
+    {
+     "org": "esquadrao-disciplinar"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "garras",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "benitsubasa",
+   "nome": "Benitsubasa (nº 105)",
+   "papel": "antagonista",
+   "especie": "sekirei",
+   "afiliacoes": [
+    {
+     "org": "esquadrao-disciplinar"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ondas de choque",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yume",
+   "nome": "Yume (nº 8)",
+   "papel": "lenda",
+   "especie": "sekirei",
+   "afiliacoes": [
+    {
+     "org": "esquadrao-disciplinar"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "luz",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "natsuo-ichinomiya",
+   "nome": "Natsuo Ichinomiya",
+   "papel": "ashikabi",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "esquadrao-disciplinar"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "seo-kaoru",
+   "nome": "Seo Kaoru",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "anular poderes",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hikari",
+   "nome": "Hikari (nº 11)",
+   "papel": "aliada",
+   "especie": "sekirei",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "relâmpago",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "hibiki"
+    },
+    {
+     "rel": "ashikabi",
+     "id": "seo-kaoru"
+    }
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hibiki",
+   "nome": "Hibiki (nº 12)",
+   "papel": "aliada",
+   "especie": "sekirei",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "relâmpago",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "hikari"
+    },
+    {
+     "rel": "ashikabi",
+     "id": "seo-kaoru"
+    }
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "izumi-higa",
+   "nome": "Izumi Higa",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ashikabi-do-leste"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kakizaki",
+   "nome": "Kakizaki",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ashikabi-do-leste"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kochou",
+   "nome": "Kochou (nº 22)",
+   "papel": "antagonista",
+   "especie": "sekirei",
+   "afiliacoes": [
+    {
+     "org": "ashikabi-do-leste"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nishi-sanada",
+   "nome": "Nishi Sanada",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ashikabi-do-oeste"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kujika",
+   "nome": "Kujika (nº 48)",
+   "papel": "rival",
+   "especie": "sekirei",
+   "afiliacoes": [
+    {
+     "org": "ashikabi-do-oeste"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kuzuri",
+   "nome": "Kuzuri",
+   "papel": "rival",
+   "especie": "sekirei",
+   "afiliacoes": [
+    {
+     "org": "ashikabi-do-oeste"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shijime",
+   "nome": "Shijime (nº 106)",
+   "papel": "rival",
+   "especie": "sekirei",
+   "afiliacoes": [
+    {
+     "org": "ashikabi-do-oeste"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chiyo",
+   "nome": "Chiyo (nº 14)",
+   "papel": "rival",
+   "especie": "sekirei",
+   "afiliacoes": [
+    {
+     "org": "ashikabi-do-oeste"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuna",
+   "nome": "Yuna (nº 17)",
+   "papel": "rival",
+   "especie": "sekirei",
+   "afiliacoes": [
+    {
+     "org": "ashikabi-do-oeste"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hatae",
+   "nome": "Hatae (nº 20)",
+   "papel": "rival",
+   "especie": "sekirei",
+   "afiliacoes": [
+    {
+     "org": "ashikabi-do-oeste"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "haruka-shigi",
+   "nome": "Haruka Shigi",
+   "papel": "ashikabi",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kuno",
+   "nome": "Kuno (nº 95)",
+   "papel": "sekirei",
+   "especie": "sekirei",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "voz",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kaho",
+   "nome": "Kaho (nº 87)",
+   "papel": "rival",
+   "especie": "sekirei",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "naginata",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yashima",
+   "nome": "Yashima (nº 84)",
+   "papel": "rival",
+   "especie": "sekirei",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "martelo de gravidade",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yomi",
+   "nome": "Yomi (nº 43)",
+   "papel": "rival",
+   "especie": "sekirei",
+   "afiliacoes": [
+    {
+     "org": "ashikabi-do-sul"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "foice",
+     "sistema": "sekirei"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "genero": "f"
+  }
+ ]
+}

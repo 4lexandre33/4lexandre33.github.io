@@ -1,0 +1,142 @@
+{
+ "arcos": [
+  {
+   "id": "saga-east-blue",
+   "nome": "East Blue",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-roger-executado",
+    "ev-tripulacao-east-blue"
+   ],
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "saga-alabasta",
+   "nome": "Alabasta/Baroque Works",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-alabasta"
+   ],
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "saga-skypiea",
+   "nome": "Sky Island",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-skypiea"
+   ],
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "saga-water-7",
+   "nome": "Water 7",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-enies-lobby"
+   ],
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "saga-thriller-bark",
+   "nome": "Thriller Bark",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-thriller-bark"
+   ],
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "saga-guerra-de-cupula",
+   "nome": "Summit War",
+   "ordem": 6,
+   "obra": "manga",
+   "eventos": [
+    "ev-sabaody",
+    "ev-impel-down",
+    "ev-marineford",
+    "ev-dois-anos"
+   ],
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "saga-ilha-dos-tritoes",
+   "nome": "Fish-Man Island / New World",
+   "ordem": 7,
+   "obra": "manga",
+   "eventos": [
+    "ev-ilha-dos-tritoes"
+   ],
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "saga-dressrosa",
+   "nome": "Dressrosa",
+   "ordem": 8,
+   "obra": "manga",
+   "eventos": [
+    "ev-dressrosa"
+   ],
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "saga-whole-cake",
+   "nome": "Whole Cake Island",
+   "ordem": 9,
+   "obra": "manga",
+   "eventos": [
+    "ev-whole-cake"
+   ],
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "saga-wano",
+   "nome": "Land of Wano",
+   "ordem": 10,
+   "obra": "manga",
+   "eventos": [
+    "ev-wano",
+    "ev-reverie"
+   ],
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "saga-egghead-elbaph",
+   "nome": "Egghead, then Elbaph",
+   "ordem": 11,
+   "obra": "manga",
+   "eventos": [
+    "ev-egghead",
+    "ev-elbaph"
+   ],
+   "fontes": [
+    "wp-op"
+   ]
+  }
+ ]
+}

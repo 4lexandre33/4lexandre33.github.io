@@ -1,0 +1,30 @@
+{
+ "sistemas": [
+  {
+   "id": "chakra",
+   "nome": "chakra",
+   "recurso": "chakra",
+   "regras": [
+    "ninjutsu, genjutsu e taijutsu",
+    "naturezas: fogo, vento, relâmpago, terra e água; combinações como madeira e lava",
+    "kekkei genkai passam pelo sangue (Sharingan, Byakugan, Rinnegan)",
+    "modo sábio usa a energia da natureza",
+    "as Oito Portas soltam a força do corpo a um custo enorme",
+    "o Selo de Reanimação traz mortos de volta como servos"
+   ],
+   "limites": [
+    "chakra se esgota",
+    "técnicas proibidas cobram vida"
+   ],
+   "niveis": [
+    "genin",
+    "chūnin",
+    "jōnin",
+    "Kage"
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  }
+ ]
+}

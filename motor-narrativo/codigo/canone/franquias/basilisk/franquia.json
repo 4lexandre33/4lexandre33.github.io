@@ -1,0 +1,86 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-basilisk",
+   "titulo": "Basilisk (manga) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Basilisk_(manga)"
+  },
+  {
+   "id": "wp-kouga-ninja-scrolls",
+   "titulo": "The Kouga Ninja Scrolls — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Kouga_Ninja_Scrolls"
+  },
+  {
+   "id": "wp-basilisk-episodios",
+   "titulo": "List of Basilisk episodes — Wikipedia",
+   "url": "https://en.wikipedia.com/wiki/List_of_Basilisk_episodes"
+  }
+ ],
+ "obras": [
+  {
+   "id": "romance",
+   "titulo": "The Kouga Ninja Scrolls (romance de 1958)",
+   "tipo": "romance",
+   "anos": "1958–1959",
+   "cont": "manga"
+  },
+  {
+   "id": "manga",
+   "titulo": "Basilisk (mangá, 5 volumes)",
+   "tipo": "manga",
+   "anos": "2003–2004",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Basilisk (anime, Gonzo)",
+   "tipo": "anime",
+   "anos": "2005",
+   "cont": "anime"
+  },
+  {
+   "id": "ouka",
+   "titulo": "Basilisk: Ōka Ninpō Chō",
+   "tipo": "anime",
+   "anos": "2018",
+   "cont": "manga"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "romance, mangá e Ōka",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "ninja",
+  "historico",
+  "jogo-mortal",
+  "romance"
+ ],
+ "tags": [
+  "magia"
+ ],
+ "id": "basilisk",
+ "nome": "Basilisk (Kōga Ninpō Chō)",
+ "criadores": [
+  "Futaro Yamada (romance)",
+  "Masaki Segawa (mangá)"
+ ],
+ "referencias": {
+  "arcos": [
+   "A trégua desfeita",
+   "A guerra dos dez",
+   "O confronto dos herdeiros"
+  ],
+  "fonte": "wp-kouga-ninja-scrolls",
+  "personagensNomeados": 30
+ }
+}

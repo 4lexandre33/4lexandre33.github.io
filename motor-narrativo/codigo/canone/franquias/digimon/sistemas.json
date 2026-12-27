@@ -1,0 +1,30 @@
+{
+ "sistemas": [
+  {
+   "id": "digievolucao",
+   "nome": "digievolução",
+   "recurso": "vínculo com o parceiro",
+   "regras": [
+    "o Digivice dá poder ao parceiro",
+    "cada criança tem um Brasão que libera níveis mais altos",
+    "DNA digievolução funde dois Digimon",
+    "em Tamers, o Biomerge funde criança e parceiro"
+   ],
+   "limites": [
+    "a digievolução cansa o parceiro",
+    "o vínculo precisa ser verdadeiro"
+   ],
+   "niveis": [
+    "bebê",
+    "em treino",
+    "novato",
+    "campeão",
+    "perfeito",
+    "supremo"
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  }
+ ]
+}

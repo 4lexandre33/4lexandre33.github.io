@@ -1,0 +1,835 @@
+{
+ "personagens": [
+  {
+   "id": "lelouch",
+   "nome": "Lelouch vi Britannia (Lelouch Lamperouge, Zero)",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-real"
+    },
+    {
+     "org": "cavaleiros-negros"
+    },
+    {
+     "org": "ashford-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Geass da obediência absoluta",
+     "sistema": "geass"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "charles-zi-britannia"
+    },
+    {
+     "rel": "mãe",
+     "id": "marianne"
+    },
+    {
+     "rel": "irmã",
+     "id": "nunnally"
+    },
+    {
+     "rel": "meia-irmã",
+     "id": "euphemia"
+    }
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "origem": "academia-ashford",
+   "tracos": [
+    "brilhante",
+    "frio",
+    "protetor da irmã"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cc",
+   "nome": "C.C.",
+   "papel": "aliada",
+   "especie": "imortal-do-code",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Code",
+     "sistema": "geass"
+    },
+    {
+     "nome": "conceder o Geass",
+     "sistema": "geass"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "tracos": [
+    "misteriosa",
+    "debochada"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "suzaku",
+   "nome": "Suzaku Kururugi",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-da-tavola"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Lancelot",
+     "sistema": "geass"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "prima",
+     "id": "kaguya-sumeragi"
+    }
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "tracos": [
+    "idealista",
+    "culpado"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "charles-zi-britannia",
+   "nome": "Charles zi Britannia",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-real"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "marianne"
+    },
+    {
+     "rel": "filho",
+     "id": "lelouch"
+    }
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "marianne",
+   "nome": "Marianne vi Britannia",
+   "papel": "imperatriz",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-real"
+    },
+    {
+     "org": "cavaleiros-da-tavola"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Ganymede",
+     "sistema": "geass"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "charles-zi-britannia"
+    },
+    {
+     "rel": "filho",
+     "id": "lelouch"
+    }
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nunnally",
+   "nome": "Nunnally vi Britannia",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-real"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "lelouch"
+    }
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "euphemia",
+   "nome": "Euphemia li Britannia",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-real"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "cornelia"
+    }
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "odysseus",
+   "nome": "Odysseus eu Britannia",
+   "papel": "príncipe",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-real"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "schneizel",
+   "nome": "Schneizel el Britannia",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-real"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cornelia",
+   "nome": "Cornelia li Britannia",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-real"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "euphemia"
+    }
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "clovis",
+   "nome": "Clovis la Britannia",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-real"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bismarck-waldstein",
+   "nome": "Bismarck Waldstein",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-da-tavola"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Galahad",
+     "sistema": "geass"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gino-weinberg",
+   "nome": "Gino Weinberg",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-da-tavola"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Tristan",
+     "sistema": "geass"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "anya-alstreim",
+   "nome": "Anya Alstreim",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-da-tavola"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Mordred",
+     "sistema": "geass"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "luciano-bradley",
+   "nome": "Luciano Bradley",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-da-tavola"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Percival",
+     "sistema": "geass"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jeremiah-gottwald",
+   "nome": "Jeremiah Gottwald",
+   "papel": "antagonista que vira aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "puristas"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Cancelador de Geass",
+     "sistema": "geass"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "guilford",
+   "nome": "Gilbert G.P. Guilford",
+   "papel": "cavaleiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Vincent",
+     "sistema": "geass"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "villetta-nu",
+   "nome": "Villetta Nu",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "puristas"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "kaname-ohgi"
+    }
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lloyd-asplund",
+   "nome": "Lloyd Asplund",
+   "papel": "cientista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "camelot"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Lancelot",
+     "sistema": "geass"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cecile-croomy",
+   "nome": "Cécile Croomy",
+   "papel": "cientista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "camelot"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kallen",
+   "nome": "Kallen Stadtfeld (Kōzuki)",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-negros"
+    },
+    {
+     "org": "ashford-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Guren Mk-II",
+     "sistema": "geass"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kaname-ohgi",
+   "nome": "Kaname Ohgi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-negros"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "villetta-nu"
+    }
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tamaki",
+   "nome": "Shinichirō Tamaki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-negros"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kyoshiro-tohdoh",
+   "nome": "Kyoshiro Tohdoh",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-negros"
+    },
+    {
+     "org": "quatro-espadas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "taizo-kirihara",
+   "nome": "Taizō Kirihara",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "casa-de-kyoto"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaguya-sumeragi",
+   "nome": "Kaguya Sumeragi",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "casa-de-kyoto"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "primo",
+     "id": "suzaku"
+    }
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rakshata-chawla",
+   "nome": "Rakshata Chawla",
+   "papel": "cientista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-negros"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "diethard-ried",
+   "nome": "Diethard Ried",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-negros"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shirley-fenette",
+   "nome": "Shirley Fenette",
+   "papel": "amiga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ashford-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nina-einstein",
+   "nome": "Nina Einstein",
+   "papel": "amiga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ashford-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "F.L.E.I.J.A.",
+     "sistema": "geass"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sayoko-shinozaki",
+   "nome": "Sayoko Shinozaki",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ashford-org"
+    },
+    {
+     "org": "cavaleiros-negros"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "milly-ashford",
+   "nome": "Milly Ashford",
+   "papel": "amiga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ashford-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rivalz",
+   "nome": "Rivalz Cardemonde",
+   "papel": "amigo",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ashford-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rolo",
+   "nome": "Rolo Lamperouge",
+   "papel": "antagonista que vira aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ordem-do-geass"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Geass de parar o tempo",
+     "sistema": "geass"
+    },
+    {
+     "nome": "Vincent protótipo",
+     "sistema": "geass"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "li-xingke",
+   "nome": "Li Xingke",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "federacao-chinesa"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Shen Hu",
+     "sistema": "geass"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tianzi",
+   "nome": "Jiang Lihua (Tianzi)",
+   "papel": "imperatriz",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "federacao-chinesa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "akito-hyuga",
+   "nome": "Akito Hyuga",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Alexander",
+     "sistema": "geass"
+    },
+    {
+     "nome": "Geass",
+     "sistema": "geass"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "cont": "akito",
+   "genero": "m"
+  },
+  {
+   "id": "leila-malcal",
+   "nome": "Leila Malcal",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Geass",
+     "sistema": "geass"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "cont": "akito",
+   "genero": "f"
+  }
+ ]
+}

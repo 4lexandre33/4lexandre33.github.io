@@ -1,0 +1,51 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "besta-com-caudas",
+   "nome": "besta com caudas",
+   "descricao": "criatura gigante de chakra; há nove",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "otsutsuki",
+   "nome": "Ōtsutsuki",
+   "descricao": "clã de fora do mundo que planta Árvores Divinas para colher chakra",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "zetsu",
+   "nome": "Zetsu",
+   "descricao": "seres vegetais criados a partir da Árvore",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "ciborgue-de-kara",
+   "nome": "ciborgue de Kara",
+   "descricao": "pessoas modificadas por Amado",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "invocacao",
+   "nome": "animal de invocação",
+   "descricao": "sapos, cobras, lesmas e outros",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "anjo",
+   "nome": "Anjo",
+   "descricao": "ser monstruoso com Campo AT",
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "clone",
+   "nome": "clone",
+   "descricao": "como Rei, feita dos genes de Yui",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "pinguim",
+   "nome": "pinguim de água quente",
+   "descricao": "Pen Pen",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "demonio",
+   "nome": "demônio",
+   "descricao": "criatura que come gente e só morre pelo sol ou por lâmina Nichirin",
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "corvo-kasugai",
+   "nome": "corvo Kasugai",
+   "descricao": "mensageiro da Tropa",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  }
+ ]
+}

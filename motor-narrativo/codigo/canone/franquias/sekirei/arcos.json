@@ -1,0 +1,68 @@
+{
+ "arcos": [
+  {
+   "id": "fase-1",
+   "nome": "Stage One",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-musubi-cai",
+    "ev-fase-1"
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  },
+  {
+   "id": "fase-2",
+   "nome": "Stage Two",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-fase-2"
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  },
+  {
+   "id": "fase-3",
+   "nome": "Stage Three",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-fase-3",
+    "ev-yukari-sai"
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  },
+  {
+   "id": "fase-final",
+   "nome": "Final stage at Kouten",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-kouten",
+    "ev-karasuba-suspensa"
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  },
+  {
+   "id": "depois",
+   "nome": "Aftermath",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-retorno",
+    "ev-chiho-curada"
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  }
+ ]
+}

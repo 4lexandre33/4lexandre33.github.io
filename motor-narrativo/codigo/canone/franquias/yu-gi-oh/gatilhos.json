@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "yu-gi-oh:itens-do-milenio",
+   "nivel": 3,
+   "universo": "yu-gi-oh",
+   "nome": "um Item do Milênio desperta",
+   "def": "um dos sete itens antigos acorda e dá poder, com uma alma presa dentro",
+   "pais": [
+    "objeto-amaldicoado",
+    "espirito-antigo-no-artefato"
+   ],
+   "exemplos": [
+    "ev-zorc-egito",
+    "ev-quebra-cabeca"
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "yu-gi-oh:alma-em-jogo",
+   "nivel": 3,
+   "universo": "yu-gi-oh",
+   "nome": "a alma vira aposta",
+   "def": "alguém querido tem a alma presa e só um duelo a liberta",
+   "pais": [
+    "jogo-das-sombras",
+    "sequestro"
+   ],
+   "exemplos": [
+    "ev-torneio-de-pegasus"
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "yu-gi-oh:cartas-dos-deuses",
+   "nivel": 3,
+   "universo": "yu-gi-oh",
+   "nome": "as cartas dos deuses",
+   "def": "três cartas poderosas viram alvo de uma caçada no torneio",
+   "pais": [
+    "carta-lendaria",
+    "cacada"
+   ],
+   "exemplos": [
+    "ev-battle-city"
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "yu-gi-oh:despedida-do-farao",
+   "nivel": 4,
+   "universo": "yu-gi-oh",
+   "nome": "a despedida do faraó",
+   "def": "o espírito que vivia com Yugi precisa partir, e só um duelo entre os dois decide",
+   "pais": [
+    "separacao",
+    "duelo-decisivo"
+   ],
+   "exemplos": [
+    "ev-batalha-cerimonial"
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "yu-gi-oh:memoria-do-farao",
+   "nivel": 3,
+   "universo": "yu-gi-oh",
+   "nome": "o faraó recupera a memória",
+   "def": "o espírito antigo descobre quem foi e o que selou",
+   "pais": [
+    "memorias-de-outra-vida",
+    "verdadeira-origem"
+   ],
+   "exemplos": [
+    "ev-mundo-das-memorias"
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  }
+ ]
+}

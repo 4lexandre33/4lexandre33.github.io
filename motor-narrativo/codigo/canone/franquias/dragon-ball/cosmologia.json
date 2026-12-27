@@ -1,0 +1,134 @@
+{
+ "eras": [
+  {
+   "id": "era-dos-deuses",
+   "nome": "Os doze universos e seus deuses",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Zeno governa doze universos; cada um tem um deus da destruição e seus senhores",
+   "fontes": [
+    "wp-db-super"
+   ]
+  },
+  {
+   "id": "era-namek-e-kami",
+   "nome": "Kami e as Esferas do Dragão",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "Kami, um namekuseijin que ficou na Terra, cria as Esferas do Dragão; sua metade má vira o Grande Rei Demônio Piccolo",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "era-saiyajin",
+   "nome": "Fim dos saiyajins",
+   "ancora": "antes-da-obra",
+   "ordem": 3,
+   "descricao": "Goku, filho de Bardock, é mandado à Terra ainda bebê para conquistá-la; os saiyajins quase se extinguem",
+   "fontes": [
+    "wp-db-personagens"
+   ]
+  },
+  {
+   "id": "era-dragon-ball",
+   "nome": "Juventude de Goku",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "da busca pelas esferas com Bulma até a vitória sobre Piccolo no torneio",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "era-z",
+   "nome": "Era Z",
+   "ancora": "obra",
+   "ordem": 5,
+   "descricao": "da chegada de Raditz até a derrota de Majin Boo",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "era-super",
+   "nome": "Entre Boo e o epílogo (Super)",
+   "ancora": "obra",
+   "ordem": 6,
+   "descricao": "deuses, torneios entre universos e novos inimigos, antes dos dez anos do epílogo",
+   "fontes": [
+    "wp-db-super"
+   ]
+  },
+  {
+   "id": "era-epilogo",
+   "nome": "Dez anos depois",
+   "ancora": "depois-da-obra",
+   "ordem": 7,
+   "descricao": "Goku encontra Oob e parte para treiná-lo",
+   "fontes": [
+    "wp-db"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra",
+   "nome": "Terra",
+   "descricao": "o planeta de Goku, guardado por Kami",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "namek",
+   "nome": "Namek",
+   "descricao": "o mundo natal dos namekuseijins, com suas próprias esferas",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "outro-mundo",
+   "nome": "Outro Mundo",
+   "descricao": "para onde vão os mortos; lá vivem os senhores dos mundos",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "doze-universos",
+   "nome": "os doze universos",
+   "descricao": "o multiverso governado por Zeno",
+   "fontes": [
+    "wp-db-super"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "esferas",
+   "nome": "as esferas do dragão",
+   "descricao": "juntar as sete esferas chama um dragão que concede um desejo",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "esferas-morrem-com-criador",
+   "nome": "as esferas dependem de quem as fez",
+   "descricao": "quando o criador morre, as esferas deixam de existir",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "universos-apagados",
+   "nome": "universos podem ser apagados",
+   "descricao": "Zeno pode apagar universos inteiros, como no Torneio do Poder",
+   "fontes": [
+    "wp-db-super"
+   ]
+  }
+ ]
+}

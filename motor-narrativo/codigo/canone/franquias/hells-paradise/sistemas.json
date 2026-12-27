@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "tao",
+   "nome": "tao",
+   "recurso": "tao",
+   "regras": [
+    "todo ser tem tao; ele tem afinidades como yin e yang",
+    "quem domina o tao luta melhor e se cura",
+    "os Tensen trocam entre formas yin e yang"
+   ],
+   "limites": [
+    "tao contrário enfraquece",
+    "a arborização consome quem fica na ilha"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  }
+ ]
+}

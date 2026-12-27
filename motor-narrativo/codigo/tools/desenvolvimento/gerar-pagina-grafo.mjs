@@ -41,17 +41,17 @@ svg text{font:11px system-ui;fill:var(--tx)}.vazio{color:var(--mu);padding:30px 
 </style></head><body>
 <header><h1 id="tit">Grafo de tarefas</h1><div class="sub">Motor narrativo · gerado em <span id="ger"></span> a partir de GRAFO_TAREFAS.json. Progresso contado por requisito satisfeito, não por tarefa marcada.</div>
 <div class="kpis" id="kpis"></div></header>
-<div class="ctl"><select id="fg"><option value="MN">programa MN · motor procedural local</option><option value="V6">especificação mestra v6 (legado)</option><option value="">os dois programas</option></select><input id="q" placeholder="buscar id ou título…" size="22"><select id="fe"><option value="">todos os estados</option></select><select id="fp"><option value="">toda prioridade</option><option>P0</option><option>P1</option><option>P2</option></select><select id="ft"><option value="">todos os tipos</option><option value="macrotarefa">macrotarefas</option><option value="subtarefa">subtarefas</option><option value="correcao">correções</option></select>
+<div class="ctl"><select id="fg"><option value="CA">programa CA · base canônica de animes</option><option value="MN">programa MN · motor procedural local</option><option value="V6">especificação mestra v6 (legado)</option><option value="">os dois programas</option></select><input id="q" placeholder="buscar id ou título…" size="22"><select id="fe"><option value="">todos os estados</option></select><select id="fp"><option value="">toda prioridade</option><option>P0</option><option>P1</option><option>P2</option></select><select id="ft"><option value="">todos os tipos</option><option value="macrotarefa">macrotarefas</option><option value="subtarefa">subtarefas</option><option value="correcao">correções</option></select>
 <button id="bp">só prontas</button><button id="bc">caminho crítico</button><button id="ba">esconder concluídas</button>
 <div class="leg"><span><i class="dot st-concluida"></i>concluída</span><span><i class="dot st-validada"></i>implementada/validada</span><span><i class="dot st-em_implementacao"></i>em implementação</span><span><i class="dot st-pendente"></i>pendente</span></div></div>
 <main><div id="lista"></div><div id="det"><div class="vazio">Escolha uma tarefa para ver dependências, critérios de aceitação, testes, riscos e evidências.</div></div></main>
 <script id="dados" type="application/json">${json}</script>
 <script>
-const D=JSON.parse(document.getElementById('dados').textContent),TT=D.tarefas;let T=TT.filter(t=>t.programa==='MN');const P=new Map(TT.map(t=>[t.id,t])),PR=new Set(D.prontas),CC=new Set(D.critico);
+const D=JSON.parse(document.getElementById('dados').textContent),TT=D.tarefas;let T=TT.filter(t=>t.programa==='CA');const P=new Map(TT.map(t=>[t.id,t])),PR=new Set(D.prontas),CC=new Set(D.critico);
 const dependentes=new Map();for(const t of TT)for(const d of t.dependencias||[])(dependentes.get(d)||dependentes.set(d,[]).get(d)).push(t.id);
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('#ger').textContent=D.gerado;const pct=x=>Math.round(x*1000)/10;
-const TIT={MN:'Programa MN · motor procedural local',V6:'Especificação mestra v6 (legado, concluída)','':'Os dois programas'};
+const TIT={CA:'Programa CA · base canônica de animes, gatilhos e cadeia causal',MN:'Programa MN · motor procedural local (concluído)',V6:'Especificação mestra v6 (legado, concluída)','':'Todos os programas'};
 function kpis(){const g=$('#fg').value;T=g?TT.filter(t=>(t.programa||'V6')===g):TT;$('#tit').textContent='Grafo de tarefas · '+TIT[g];const est={};for(const t of T)est[t.estado]=(est[t.estado]||0)+1;
  $('#fe').innerHTML='<option value="">todos os estados</option>'+Object.keys(est).sort().map(e=>'<option value="'+e+'">'+e.replace(/_/g,' ')+' ('+est[e]+')</option>').join('');F.e='';
  const conc=est.concluida||0;const rq=g?D.reqPorProg[g]:[D.satisfeitos,D.requisitos];const ids=new Set(T.map(t=>t.id));const pr=[...PR].filter(i=>ids.has(i)).length,cc=[...CC].filter(i=>ids.has(i)).length;
@@ -63,7 +63,7 @@ function linha(t,cls){return '<div class="t '+cls+(sel===t.id?' sel':'')+'" data
 function lista(){const fases=[...new Set(T.map(t=>t.fase))];let h='';const filtrando=F.q||F.e||F.p||F.t||F.pr||F.cc;
  for(const f of fases){const doF=T.filter(t=>t.fase===f),feitas=doF.filter(t=>t.estado==='concluida').length;let corpo='';
   for(const m of doF.filter(t=>t.tipo==='macrotarefa')){const filhos=T.filter(t=>t.pai===m.id);const vf=filhos.filter(passa);if(!passa(m)&&!vf.length)continue;corpo+=linha(m,'');for(const c of (filtrando?vf:filhos.filter(x=>!F.ac||x.estado!=='concluida')))corpo+=linha(c,c.tipo==='correcao'?'cor':'sub')}
-  if(corpo)h+='<div class="fase"><span>'+f+(doF[0].programa==='MN'?' · '+esc(doF[0].categoria):'')+'</span><span>'+feitas+'/'+doF.length+'</span></div>'+corpo}
+  if(corpo)h+='<div class="fase"><span>'+f+(doF[0].programa!=='V6'?' · '+esc(doF[0].categoria):'')+'</span><span>'+feitas+'/'+doF.length+'</span></div>'+corpo}
  $('#lista').innerHTML=h||'<div class="vazio">Nenhuma tarefa com esses filtros.</div>'}
 function li(ids){return ids&&ids.length?'<ul>'+ids.map(i=>'<li><span class="lk" data-id="'+i+'">'+i+'</span> '+esc(P.get(i)?.titulo||'')+' <i class="dot st-'+(P.get(i)?.estado||'pendente')+'" style="display:inline-block"></i></li>').join('')+'</ul>':'<div class="sub">—</div>'}
 function bloco(n,a){return a&&a.length?'<h3>'+n+'</h3><ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}
@@ -89,6 +89,6 @@ function detalhe(id){const t=P.get(id);if(!t)return;sel=id;const d=$('#det');
 document.addEventListener('click',e=>{const el=e.target.closest('[data-id]');if(el)detalhe(el.dataset.id)});
 $('#fg').onchange=()=>{kpis();lista()};$('#q').oninput=e=>{F.q=e.target.value.trim().toLowerCase();lista()};$('#fe').onchange=e=>{F.e=e.target.value;lista()};$('#fp').onchange=e=>{F.p=e.target.value;lista()};$('#ft').onchange=e=>{F.t=e.target.value;lista()};
 for(const[b,k]of[['#bp','pr'],['#bc','cc'],['#ba','ac']])$(b).onclick=e=>{F[k]=!F[k];e.target.classList.toggle('on',F[k]);lista()};
-lista();const primeira=D.prontas.find(i=>i.startsWith('MN-'))||D.prontas[0];if(primeira)detalhe(primeira);
+lista();const primeira=D.prontas.find(i=>i.startsWith('CA-'))||D.prontas[0];if(primeira)detalhe(primeira);
 </script></body></html>`;
 writeFileSync(D + 'GRAFO_TAREFAS.html', html); console.log(`GRAFO_TAREFAS.html · ${T.length} tarefas · ${pr.size} prontas · caminho crítico ${dados.critico.length}`);

@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "respiracao",
+   "nome": "respirações e Artes Demoníacas de Sangue",
+   "recurso": "fôlego",
+   "regras": [
+    "caçadores usam estilos de respiração: água, fogo, trovão, vento, pedra, besta, flor, inseto, amor, serpente, névoa, som, sol",
+    "todos os estilos vêm da Respiração do Sol de Yoriichi",
+    "os Hashira são os caçadores mais fortes",
+    "demônios têm Artes Demoníacas de Sangue próprias; os Doze Kizuki são os mais fortes"
+   ],
+   "limites": [
+    "o corpo humano se desgasta",
+    "demônios dependem do sangue de Muzan"
+   ],
+   "niveis": [
+    "caçador",
+    "tsuguko",
+    "Hashira"
+   ],
+   "fontes": [
+    "wp-ds"
+   ]
+  }
+ ]
+}

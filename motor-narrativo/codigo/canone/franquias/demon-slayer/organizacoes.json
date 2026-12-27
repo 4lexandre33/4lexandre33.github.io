@@ -1,0 +1,65 @@
+{
+ "organizacoes": [
+  {
+   "id": "tropa-de-cacadores",
+   "nome": "Tropa de Caçadores de Demônios",
+   "lideres": [
+    "kagaya-ubuyashiki"
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "hashira",
+   "nome": "os Hashira",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "doze-kizuki",
+   "nome": "Doze Kizuki",
+   "lideres": [
+    "muzan-kibutsuji"
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "luas-superiores",
+   "nome": "Luas Superiores",
+   "lideres": [
+    "kokushibo"
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "luas-inferiores",
+   "nome": "Luas Inferiores",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "ferreiros",
+   "nome": "ferreiros da vila",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "familia-aranha",
+   "nome": "Família Aranha",
+   "lideres": [
+    "rui"
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  }
+ ]
+}

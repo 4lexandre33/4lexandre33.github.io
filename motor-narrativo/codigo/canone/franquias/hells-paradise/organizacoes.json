@@ -1,0 +1,48 @@
+{
+ "organizacoes": [
+  {
+   "id": "condenados",
+   "nome": "condenados à morte",
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  },
+  {
+   "id": "yamada-asaemon",
+   "nome": "família Yamada Asaemon",
+   "lideres": [
+    "eizen"
+   ],
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  },
+  {
+   "id": "tensen-org",
+   "nome": "os Tensen",
+   "lideres": [
+    "rien"
+   ],
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  },
+  {
+   "id": "iwagakure-org",
+   "nome": "ninjas de Iwagakure",
+   "lideres": [
+    "chefe-de-iwagakure"
+   ],
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  },
+  {
+   "id": "xogunato",
+   "nome": "xogunato",
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  }
+ ]
+}

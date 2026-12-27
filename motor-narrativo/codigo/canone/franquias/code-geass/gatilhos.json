@@ -1,0 +1,88 @@
+{
+ "gatilhos": [
+  {
+   "id": "code-geass:contrato-do-geass",
+   "nivel": 3,
+   "universo": "code-geass",
+   "nome": "um contrato com C.C.",
+   "def": "um imortal oferece um poder em troca de uma promessa ainda sem nome",
+   "pais": [
+    "pacto",
+    "oferta-de-poder"
+   ],
+   "exemplos": [
+    "ev-geass"
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "code-geass:geass-descontrolado",
+   "nivel": 3,
+   "universo": "code-geass",
+   "nome": "o Geass sai do controle",
+   "def": "uma ordem dita sem querer fica gravada para sempre e vira tragédia",
+   "pais": [
+    "acidente",
+    "culpa-por-morte"
+   ],
+   "exemplos": [
+    "ev-euphemia"
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "code-geass:requiem",
+   "nivel": 3,
+   "universo": "code-geass",
+   "nome": "o Réquiem Zero",
+   "def": "o herói vira o tirano de propósito para ser morto e unir o mundo contra ele",
+   "pais": [
+    "sacrificio-por-ele",
+    "dilema"
+   ],
+   "exemplos": [
+    "ev-imperador-lelouch",
+    "ev-requiem-zero"
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "code-geass:massacre-de-euphemia",
+   "nivel": 4,
+   "universo": "code-geass",
+   "nome": "o massacre de Euphemia",
+   "def": "a princesa que queria a paz ordena um massacre sob Geass",
+   "pais": [
+    "code-geass:geass-descontrolado"
+   ],
+   "exemplos": [
+    "ev-euphemia"
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "code-geass:zero-surge",
+   "nivel": 4,
+   "universo": "code-geass",
+   "nome": "Zero aparece",
+   "def": "um mascarado reivindica a morte do príncipe e chama o Japão à revolta",
+   "pais": [
+    "mascarado-lider-rebelde"
+   ],
+   "exemplos": [
+    "ev-zero"
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  }
+ ]
+}

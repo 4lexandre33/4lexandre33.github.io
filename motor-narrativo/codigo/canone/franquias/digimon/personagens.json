@@ -1,0 +1,1095 @@
+{
+ "personagens": [
+  {
+   "id": "tai-kamiya",
+   "nome": "Tai Kamiya",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escolhidos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Brasão da Coragem",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "kari-yagami"
+    },
+    {
+     "rel": "parceiro",
+     "id": "agumon"
+    }
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "matt-ishida",
+   "nome": "Matt Ishida",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escolhidos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Brasão da Amizade",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "tk-takaishi"
+    },
+    {
+     "rel": "esposa",
+     "id": "sora-takenouchi"
+    },
+    {
+     "rel": "parceiro",
+     "id": "gabumon"
+    }
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sora-takenouchi",
+   "nome": "Sora Takenouchi",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escolhidos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Brasão da Amor",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "matt-ishida"
+    },
+    {
+     "rel": "parceiro",
+     "id": "biyomon"
+    }
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "izzy-izumi",
+   "nome": "Izzy Izumi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escolhidos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Brasão da Conhecimento",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "tentomon"
+    }
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mimi-tachikawa",
+   "nome": "Mimi Tachikawa",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escolhidos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Brasão da Sinceridade",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "palmon"
+    }
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "joe-kido",
+   "nome": "Joe Kido",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escolhidos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Brasão da Confiança",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "gomamon"
+    }
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tk-takaishi",
+   "nome": "T.K. Takaishi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escolhidos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Brasão da Esperança",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "matt-ishida"
+    },
+    {
+     "rel": "parceiro",
+     "id": "patamon"
+    }
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kari-yagami",
+   "nome": "Kari Yagami",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escolhidos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Brasão da Luz",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "tai-kamiya"
+    },
+    {
+     "rel": "parceiro",
+     "id": "gatomon"
+    }
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "davis-motomiya",
+   "nome": "Davis Motomiya",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escolhidos-02"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Digiovos",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "veemon"
+    }
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yolei-inoue",
+   "nome": "Yolei Inoue",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escolhidos-02"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Digiovos",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "hawkmon"
+    }
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cody-hida",
+   "nome": "Cody Hida",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escolhidos-02"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Digiovos",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "armadillomon"
+    }
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ken-ichijoji",
+   "nome": "Ken Ichijoji (Imperador Digimon)",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escolhidos-02"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Esporo das Trevas",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "wormmon"
+    },
+    {
+     "rel": "esposa",
+     "id": "yolei-inoue"
+    }
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "agumon",
+   "nome": "Agumon",
+   "papel": "parceiro",
+   "especie": "digimon",
+   "afiliacoes": [
+    {
+     "org": "escolhidos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Greymon, MetalGreymon, WarGreymon",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gabumon",
+   "nome": "Gabumon",
+   "papel": "parceiro",
+   "especie": "digimon",
+   "afiliacoes": [
+    {
+     "org": "escolhidos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Garurumon, WereGarurumon, MetalGarurumon",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "biyomon",
+   "nome": "Biyomon",
+   "papel": "parceiro",
+   "especie": "digimon",
+   "afiliacoes": [
+    {
+     "org": "escolhidos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Birdramon, Garudamon, Phoenixmon",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tentomon",
+   "nome": "Tentomon",
+   "papel": "parceiro",
+   "especie": "digimon",
+   "afiliacoes": [
+    {
+     "org": "escolhidos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Kabuterimon, MegaKabuterimon, HerculesKabuterimon",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "palmon",
+   "nome": "Palmon",
+   "papel": "parceiro",
+   "especie": "digimon",
+   "afiliacoes": [
+    {
+     "org": "escolhidos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Togemon, Lillymon, Rosemon",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gomamon",
+   "nome": "Gomamon",
+   "papel": "parceiro",
+   "especie": "digimon",
+   "afiliacoes": [
+    {
+     "org": "escolhidos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Ikkakumon, Zudomon, Vikemon",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "patamon",
+   "nome": "Patamon",
+   "papel": "parceiro",
+   "especie": "digimon",
+   "afiliacoes": [
+    {
+     "org": "escolhidos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Angemon, MagnaAngemon, Seraphimon",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gatomon",
+   "nome": "Gatomon",
+   "papel": "parceiro",
+   "especie": "digimon",
+   "afiliacoes": [
+    {
+     "org": "escolhidos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Angewomon, Magnadramon",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "veemon",
+   "nome": "Veemon",
+   "papel": "parceiro",
+   "especie": "digimon",
+   "afiliacoes": [
+    {
+     "org": "escolhidos-02"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ExVeemon, Paildramon, Imperialdramon",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hawkmon",
+   "nome": "Hawkmon",
+   "papel": "parceiro",
+   "especie": "digimon",
+   "afiliacoes": [
+    {
+     "org": "escolhidos-02"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Aquilamon, Silphymon",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "armadillomon",
+   "nome": "Armadillomon",
+   "papel": "parceiro",
+   "especie": "digimon",
+   "afiliacoes": [
+    {
+     "org": "escolhidos-02"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Ankylomon, Shakkoumon",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wormmon",
+   "nome": "Wormmon",
+   "papel": "parceiro",
+   "especie": "digimon",
+   "afiliacoes": [
+    {
+     "org": "escolhidos-02"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Stingmon, Paildramon, Imperialdramon",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "devimon",
+   "nome": "Devimon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "etemon",
+   "nome": "Etemon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "myotismon",
+   "nome": "Myotismon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "apocalymon",
+   "nome": "Apocalymon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "piedmon",
+   "nome": "Piedmon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [
+    {
+     "org": "mestres-das-trevas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "puppetmon",
+   "nome": "Puppetmon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [
+    {
+     "org": "mestres-das-trevas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "metalseadramon",
+   "nome": "MetalSeadramon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [
+    {
+     "org": "mestres-das-trevas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "machinedramon",
+   "nome": "Machinedramon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [
+    {
+     "org": "mestres-das-trevas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arukenimon",
+   "nome": "Arukenimon",
+   "papel": "vilã",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mummymon",
+   "nome": "Mummymon",
+   "papel": "vilão",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "oikawa",
+   "nome": "Yukio Oikawa",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takato-matsuki",
+   "nome": "Takato Matsuki",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tamers"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Biomerge (Gallantmon)",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "guilmon"
+    }
+   ],
+   "fontes": [
+    "wp-digimon-tamers"
+   ],
+   "cont": "tamers",
+   "genero": "m"
+  },
+  {
+   "id": "guilmon",
+   "nome": "Guilmon",
+   "papel": "parceiro",
+   "especie": "digimon",
+   "afiliacoes": [
+    {
+     "org": "tamers"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Gallantmon",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-tamers"
+   ],
+   "cont": "tamers",
+   "genero": "m"
+  },
+  {
+   "id": "henry-wong",
+   "nome": "Henry Wong",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tamers"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "terriermon"
+    },
+    {
+     "rel": "pai",
+     "id": "janyu-wong"
+    },
+    {
+     "rel": "irmã",
+     "id": "suzie-wong"
+    }
+   ],
+   "fontes": [
+    "wp-digimon-tamers"
+   ],
+   "cont": "tamers",
+   "genero": "m"
+  },
+  {
+   "id": "terriermon",
+   "nome": "Terriermon",
+   "papel": "parceiro",
+   "especie": "digimon",
+   "afiliacoes": [
+    {
+     "org": "tamers"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-tamers"
+   ],
+   "cont": "tamers",
+   "genero": "m"
+  },
+  {
+   "id": "rika-nonaka",
+   "nome": "Rika Nonaka",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tamers"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "parceira",
+     "id": "renamon"
+    }
+   ],
+   "fontes": [
+    "wp-digimon-tamers"
+   ],
+   "cont": "tamers",
+   "genero": "f"
+  },
+  {
+   "id": "renamon",
+   "nome": "Renamon",
+   "papel": "parceira",
+   "especie": "digimon",
+   "afiliacoes": [
+    {
+     "org": "tamers"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-tamers"
+   ],
+   "cont": "tamers",
+   "genero": "f"
+  },
+  {
+   "id": "jeri-kato",
+   "nome": "Jeri Kato",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tamers"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "nome": "Leomon"
+    }
+   ],
+   "fontes": [
+    "wp-digimon-tamers"
+   ],
+   "cont": "tamers",
+   "genero": "f"
+  },
+  {
+   "id": "suzie-wong",
+   "nome": "Suzie Wong",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tamers"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "parceira",
+     "id": "lopmon"
+    }
+   ],
+   "fontes": [
+    "wp-digimon-tamers"
+   ],
+   "cont": "tamers",
+   "genero": "f"
+  },
+  {
+   "id": "lopmon",
+   "nome": "Lopmon",
+   "papel": "parceira",
+   "especie": "digimon",
+   "afiliacoes": [
+    {
+     "org": "tamers"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-tamers"
+   ],
+   "cont": "tamers",
+   "genero": "f"
+  },
+  {
+   "id": "calumon",
+   "nome": "Calumon",
+   "papel": "catalisador",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "poder da digievolução",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-tamers"
+   ],
+   "cont": "tamers",
+   "genero": "m"
+  },
+  {
+   "id": "impmon",
+   "nome": "Impmon",
+   "papel": "rival",
+   "especie": "digimon",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-tamers"
+   ],
+   "cont": "tamers",
+   "genero": "m"
+  },
+  {
+   "id": "mitsuo-yamaki",
+   "nome": "Mitsuo Yamaki",
+   "papel": "antagonista que vira aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hypnos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-tamers"
+   ],
+   "cont": "tamers",
+   "genero": "m"
+  },
+  {
+   "id": "janyu-wong",
+   "nome": "Janyu Wong",
+   "papel": "cientista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "monster-makers"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "henry-wong"
+    }
+   ],
+   "fontes": [
+    "wp-digimon-tamers"
+   ],
+   "cont": "tamers",
+   "genero": "m"
+  },
+  {
+   "id": "zhuqiaomon",
+   "nome": "Zhuqiaomon",
+   "papel": "soberano",
+   "especie": "digimon",
+   "afiliacoes": [
+    {
+     "org": "soberanos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-tamers"
+   ],
+   "cont": "tamers",
+   "genero": "m"
+  },
+  {
+   "id": "d-reaper",
+   "nome": "D-Reaper",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "apagar dados",
+     "sistema": "digievolucao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-digimon-tamers"
+   ],
+   "cont": "tamers",
+   "genero": "m"
+  }
+ ]
+}

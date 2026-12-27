@@ -1,0 +1,50 @@
+{
+ "entradas": [
+  {
+   "id": "colega-da-1a",
+   "nome": "entrar como aluno novo da Classe 1-A",
+   "modos": [
+    "insercao",
+    "invocacao"
+   ],
+   "quando": "ev-deku-herda",
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "corpo-de-deku",
+   "nome": "acordar como Izuku antes de conhecer All Might",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-deku-herda",
+   "corpo": "izuku-midoriya",
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "renascer-com-individualidade",
+   "nome": "renascer anos antes, com uma individualidade própria",
+   "modos": [
+    "reencarnacao"
+   ],
+   "quando": "ev-all-might-ferido",
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "antes-de-kamino",
+   "nome": "voltar para antes do sequestro de Bakugo",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-bakugo-sequestrado",
+   "fontes": [
+    "wp-mha"
+   ]
+  }
+ ]
+}

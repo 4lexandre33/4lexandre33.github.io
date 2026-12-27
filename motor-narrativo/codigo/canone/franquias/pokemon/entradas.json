@@ -1,0 +1,50 @@
+{
+ "entradas": [
+  {
+   "id": "treinador-novo-de-pallet",
+   "nome": "sair de Pallet no mesmo dia que Red",
+   "modos": [
+    "insercao",
+    "invocacao"
+   ],
+   "quando": "ev-kanto-rocket",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "corpo-de-ash",
+   "nome": "acordar como Ash no dia em que recebe Pikachu",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-ash-pikachu",
+   "corpo": "ash",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "renascer-em-hisui",
+   "nome": "renascer em Hisui, no passado",
+   "modos": [
+    "reencarnacao"
+   ],
+   "quando": "ev-hisui",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "antes-da-flare",
+   "nome": "voltar para antes do plano de Lysandre",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-kalos-flare",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  }
+ ]
+}

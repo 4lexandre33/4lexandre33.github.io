@@ -1,0 +1,180 @@
+{
+ "arcos": [
+  {
+   "id": "arco-jjk0",
+   "nome": "Jujutsu Kaisen 0",
+   "ordem": 0,
+   "obra": "jjk0",
+   "eventos": [
+    "ev-yuta-chega",
+    "ev-noite-dos-cem-demonios"
+   ],
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "arco-sukuna",
+   "nome": "Ryomen Sukuna",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-yuji-come-dedo",
+    "ev-roppongi"
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "arco-utero",
+   "nome": "Fearsome Womb",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-yuji-morre-e-volta",
+    "ev-jogo-ataca-gojo"
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "arco-peixe-jovem",
+   "nome": "Young Fish and Reverse Punishment",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-cinema-mutados",
+    "ev-junpei-morre"
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "arco-intercambio",
+   "nome": "Kyoto Sister-School Goodwill Event",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-todo-e-yuji",
+    "ev-ataque-ao-intercambio"
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "arco-obediencia",
+   "nome": "The Origin of Obedience",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-eso-kechizu-atacam",
+    "ev-eso-kechizu-morrem"
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "arco-inventario",
+   "nome": "Hidden Inventory / Premature Death",
+   "ordem": 6,
+   "obra": "manga",
+   "eventos": [
+    "ev-missao-riko",
+    "ev-toji-mata-riko",
+    "ev-haibara-morre",
+    "ev-geto-deserta",
+    "ev-mechamaru-exposto"
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "arco-shibuya",
+   "nome": "Shibuya Incident",
+   "ordem": 7,
+   "obra": "manga",
+   "eventos": [
+    "ev-plano-de-shibuya",
+    "ev-gojo-selado",
+    "ev-hanami-exorcizada",
+    "ev-toji-volta",
+    "ev-choso-poupa-yuji",
+    "ev-dagon-exorcizado",
+    "ev-sukuna-assume-shibuya",
+    "ev-jogo-morre",
+    "ev-nanami-morre",
+    "ev-nobara-ferida",
+    "ev-yuji-vence-mahito",
+    "ev-kenjaku-revelado"
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "arco-preparacao",
+   "nome": "Perfect Preparation",
+   "ordem": 8,
+   "obra": "manga",
+   "eventos": [
+    "ev-execucao-reinstaurada",
+    "ev-yaga-executado",
+    "ev-maki-massacra-zenin"
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "arco-abate",
+   "nome": "Culling Game",
+   "ordem": 9,
+   "obra": "manga",
+   "eventos": [
+    "ev-jogo-do-abate-comeca",
+    "ev-higuruma-julgamento",
+    "ev-hakari-vence-kashimo",
+    "ev-ataque-americano",
+    "ev-sukuna-toma-megumi",
+    "ev-tsumiki-morre"
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "arco-shinjuku",
+   "nome": "Inhuman Makyo Shinjuku Showdown",
+   "ordem": 10,
+   "obra": "manga",
+   "eventos": [
+    "ev-gojo-libertado",
+    "ev-gojo-morre",
+    "ev-kenjaku-morre",
+    "ev-choso-morre",
+    "ev-sukuna-cai"
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "arco-epilogo",
+   "nome": "From Now On",
+   "ordem": 11,
+   "obra": "manga",
+   "eventos": [
+    "ev-epilogo"
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  }
+ ]
+}

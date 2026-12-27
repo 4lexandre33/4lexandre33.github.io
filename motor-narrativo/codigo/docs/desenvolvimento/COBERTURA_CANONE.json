@@ -1,0 +1,2428 @@
+{
+ "franquias": [
+  {
+   "id": "basilisk",
+   "nome": "Basilisk (Kōga Ninpō Chō)",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 3,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 25,
+      "alvo": 25,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 25,
+      "alvo": 25,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 3,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 11,
+      "alvo": 6,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": false,
+    "feitos": 0,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 25,
+      "alvo": 30,
+      "ok": false
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 0,
+      "alvo": 3,
+      "ok": false
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados",
+      "valor": 0,
+      "alvo": 1,
+      "ok": false
+     },
+     {
+      "criterio": "glossário",
+      "valor": 3,
+      "alvo": 30,
+      "ok": false
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   }
+  },
+  {
+   "id": "berserk",
+   "nome": "Berserk",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 2,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 5,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 40,
+      "alvo": 30,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 40,
+      "alvo": 30,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 7,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 8,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 4,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 14,
+      "alvo": 10,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": false,
+    "feitos": 0,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 40,
+      "alvo": 80,
+      "ok": false
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 0,
+      "alvo": 5,
+      "ok": false
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados",
+      "valor": 0,
+      "alvo": 1,
+      "ok": false
+     },
+     {
+      "criterio": "glossário",
+      "valor": 5,
+      "alvo": 30,
+      "ok": false
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   }
+  },
+  {
+   "id": "bleach",
+   "nome": "Bleach",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 3,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 3,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 7,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 7,
+      "alvo": 7,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 7,
+      "alvo": 7,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 67,
+      "alvo": 50,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 67,
+      "alvo": 50,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 10,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 12,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 4,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 22,
+      "alvo": 14,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": false,
+    "feitos": 0,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 67,
+      "alvo": 150,
+      "ok": false
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 2,
+      "alvo": 7,
+      "ok": false
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados",
+      "valor": 0,
+      "alvo": 1,
+      "ok": false
+     },
+     {
+      "criterio": "glossário",
+      "valor": 10,
+      "alvo": 30,
+      "ok": false
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   }
+  },
+  {
+   "id": "code-geass",
+   "nome": "Code Geass",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 2,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 6,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 6,
+      "alvo": 6,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 6,
+      "alvo": 6,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 38,
+      "alvo": 30,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 38,
+      "alvo": 30,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 10,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 4,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 14,
+      "alvo": 10,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": false,
+    "feitos": 0,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 38,
+      "alvo": 80,
+      "ok": false
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 0,
+      "alvo": 6,
+      "ok": false
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados",
+      "valor": 1,
+      "alvo": 2,
+      "ok": false
+     },
+     {
+      "criterio": "glossário",
+      "valor": 5,
+      "alvo": 30,
+      "ok": false
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   }
+  },
+  {
+   "id": "demon-slayer",
+   "nome": "Demon Slayer (Kimetsu no Yaiba)",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 2,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 8,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 8,
+      "alvo": 8,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 8,
+      "alvo": 8,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 50,
+      "alvo": 35,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 50,
+      "alvo": 35,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 10,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 7,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 4,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 19,
+      "alvo": 16,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": false,
+    "feitos": 0,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 50,
+      "alvo": 100,
+      "ok": false
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 1,
+      "alvo": 8,
+      "ok": false
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados",
+      "valor": 0,
+      "alvo": 1,
+      "ok": false
+     },
+     {
+      "criterio": "glossário",
+      "valor": 6,
+      "alvo": 30,
+      "ok": false
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   }
+  },
+  {
+   "id": "digimon",
+   "nome": "Digimon",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 3,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 8,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 8,
+      "alvo": 8,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 8,
+      "alvo": 8,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 50,
+      "alvo": 40,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 50,
+      "alvo": 40,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 8,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 15,
+      "alvo": 14,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": false,
+    "feitos": 0,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 50,
+      "alvo": 120,
+      "ok": false
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 0,
+      "alvo": 8,
+      "ok": false
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados",
+      "valor": 1,
+      "alvo": 8,
+      "ok": false
+     },
+     {
+      "criterio": "glossário",
+      "valor": 5,
+      "alvo": 30,
+      "ok": false
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   }
+  },
+  {
+   "id": "dragon-ball",
+   "nome": "Dragon Ball",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 3,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 3,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 15,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 15,
+      "alvo": 15,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 15,
+      "alvo": 15,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 68,
+      "alvo": 50,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 68,
+      "alvo": 50,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 10,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 8,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 8,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 4,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 37,
+      "alvo": 30,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": false,
+    "feitos": 0,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 68,
+      "alvo": 80,
+      "ok": false
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 2,
+      "alvo": 15,
+      "ok": false
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados",
+      "valor": 0,
+      "alvo": 1,
+      "ok": false
+     },
+     {
+      "criterio": "glossário",
+      "valor": 8,
+      "alvo": 30,
+      "ok": false
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   }
+  },
+  {
+   "id": "evangelion",
+   "nome": "Neon Genesis Evangelion",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 2,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 4,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 4,
+      "alvo": 4,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 4,
+      "alvo": 4,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 28,
+      "alvo": 25,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 28,
+      "alvo": 25,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 5,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 4,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 14,
+      "alvo": 8,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": false,
+    "feitos": 1,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 28,
+      "alvo": 30,
+      "ok": true
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 0,
+      "alvo": 4,
+      "ok": false
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados",
+      "valor": 0,
+      "alvo": 2,
+      "ok": false
+     },
+     {
+      "criterio": "glossário",
+      "valor": 5,
+      "alvo": 30,
+      "ok": false
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   }
+  },
+  {
+   "id": "hells-paradise",
+   "nome": "Hell's Paradise (Jigokuraku)",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 2,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 3,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 38,
+      "alvo": 25,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 38,
+      "alvo": 25,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 5,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 9,
+      "alvo": 6,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": false,
+    "feitos": 1,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 38,
+      "alvo": 40,
+      "ok": true
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 0,
+      "alvo": 3,
+      "ok": false
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados",
+      "valor": 0,
+      "alvo": 1,
+      "ok": false
+     },
+     {
+      "criterio": "glossário",
+      "valor": 4,
+      "alvo": 30,
+      "ok": false
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   }
+  },
+  {
+   "id": "jujutsu-kaisen",
+   "nome": "Jujutsu Kaisen",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 4,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 12,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 12,
+      "alvo": 12,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 12,
+      "alvo": 12,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 68,
+      "alvo": 40,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 68,
+      "alvo": 40,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 12,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 12,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 10,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 5,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 51,
+      "alvo": 24,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": false,
+    "feitos": 0,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 68,
+      "alvo": 130,
+      "ok": false
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 4,
+      "alvo": 12,
+      "ok": false
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados",
+      "valor": 0,
+      "alvo": 2,
+      "ok": false
+     },
+     {
+      "criterio": "glossário",
+      "valor": 10,
+      "alvo": 30,
+      "ok": false
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   }
+  },
+  {
+   "id": "my-hero-academia",
+   "nome": "My Hero Academia (Boku no Hero Academia)",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 2,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 9,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 9,
+      "alvo": 9,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 9,
+      "alvo": 9,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 57,
+      "alvo": 50,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 57,
+      "alvo": 50,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 7,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 10,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 4,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 18,
+      "alvo": 18,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": false,
+    "feitos": 0,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 57,
+      "alvo": 120,
+      "ok": false
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 1,
+      "alvo": 9,
+      "ok": false
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados",
+      "valor": 0,
+      "alvo": 1,
+      "ok": false
+     },
+     {
+      "criterio": "glossário",
+      "valor": 6,
+      "alvo": 30,
+      "ok": false
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   }
+  },
+  {
+   "id": "nanatsu-no-taizai",
+   "nome": "The Seven Deadly Sins (Nanatsu no Taizai)",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 3,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 5,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 50,
+      "alvo": 35,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 50,
+      "alvo": 35,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 7,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 9,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 4,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 18,
+      "alvo": 10,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": false,
+    "feitos": 0,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 50,
+      "alvo": 120,
+      "ok": false
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 1,
+      "alvo": 5,
+      "ok": false
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados",
+      "valor": 0,
+      "alvo": 1,
+      "ok": false
+     },
+     {
+      "criterio": "glossário",
+      "valor": 5,
+      "alvo": 30,
+      "ok": false
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   }
+  },
+  {
+   "id": "naruto",
+   "nome": "Naruto e Boruto",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 3,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 2,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 11,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 11,
+      "alvo": 11,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 11,
+      "alvo": 11,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 67,
+      "alvo": 60,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 67,
+      "alvo": 60,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 11,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 15,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 7,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 4,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 33,
+      "alvo": 22,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": false,
+    "feitos": 0,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 67,
+      "alvo": 100,
+      "ok": false
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 1,
+      "alvo": 11,
+      "ok": false
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados",
+      "valor": 0,
+      "alvo": 1,
+      "ok": false
+     },
+     {
+      "criterio": "glossário",
+      "valor": 10,
+      "alvo": 30,
+      "ok": false
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   }
+  },
+  {
+   "id": "one-piece",
+   "nome": "One Piece",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 3,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 2,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 11,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 11,
+      "alvo": 11,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 11,
+      "alvo": 11,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 65,
+      "alvo": 60,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 65,
+      "alvo": 60,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 18,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 18,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 4,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 22,
+      "alvo": 22,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": false,
+    "feitos": 0,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 65,
+      "alvo": 200,
+      "ok": false
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 0,
+      "alvo": 11,
+      "ok": false
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados",
+      "valor": 0,
+      "alvo": 1,
+      "ok": false
+     },
+     {
+      "criterio": "glossário",
+      "valor": 7,
+      "alvo": 30,
+      "ok": false
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   }
+  },
+  {
+   "id": "pokemon",
+   "nome": "Pokémon",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 3,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 19,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 19,
+      "alvo": 19,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 19,
+      "alvo": 19,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 62,
+      "alvo": 50,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 62,
+      "alvo": 50,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 14,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 13,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 4,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 22,
+      "alvo": 22,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": false,
+    "feitos": 0,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 62,
+      "alvo": 120,
+      "ok": false
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 0,
+      "alvo": 19,
+      "ok": false
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados",
+      "valor": 1,
+      "alvo": 2,
+      "ok": false
+     },
+     {
+      "criterio": "glossário",
+      "valor": 8,
+      "alvo": 30,
+      "ok": false
+     }
+    ]
+   },
+   "C": {
+    "ok": true,
+    "feitos": 1,
+    "total": 1,
+    "criterios": [
+     {
+      "criterio": "catálogo especies",
+      "valor": 1026,
+      "alvo": 1025,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "sekirei",
+   "nome": "Sekirei",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 5,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 41,
+      "alvo": 25,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 41,
+      "alvo": 25,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 6,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 11,
+      "alvo": 10,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": false,
+    "feitos": 0,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 41,
+      "alvo": 60,
+      "ok": false
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 0,
+      "alvo": 5,
+      "ok": false
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados",
+      "valor": 0,
+      "alvo": 1,
+      "ok": false
+     },
+     {
+      "criterio": "glossário",
+      "valor": 4,
+      "alvo": 30,
+      "ok": false
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   }
+  },
+  {
+   "id": "yu-gi-oh",
+   "nome": "Yu-Gi-Oh!",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 8,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 8,
+      "alvo": 8,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 8,
+      "alvo": 8,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 41,
+      "alvo": 40,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 41,
+      "alvo": 40,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 8,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 4,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 12,
+      "alvo": 12,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": false,
+    "feitos": 0,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 41,
+      "alvo": 150,
+      "ok": false
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 0,
+      "alvo": 8,
+      "ok": false
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados",
+      "valor": 1,
+      "alvo": 8,
+      "ok": false
+     },
+     {
+      "criterio": "glossário",
+      "valor": 5,
+      "alvo": 30,
+      "ok": false
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   }
+  },
+  {
+   "id": "zatch-bell",
+   "nome": "Zatch Bell! (Konjiki no Gash!!)",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 5,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 40,
+      "alvo": 35,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 40,
+      "alvo": 35,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 4,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 4,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 14,
+      "alvo": 10,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": false,
+    "feitos": 0,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 40,
+      "alvo": 100,
+      "ok": false
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 0,
+      "alvo": 5,
+      "ok": false
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados",
+      "valor": 0,
+      "alvo": 1,
+      "ok": false
+     },
+     {
+      "criterio": "glossário",
+      "valor": 4,
+      "alvo": 30,
+      "ok": false
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   }
+  }
+ ],
+ "semDados": [
+  "Hunter x Hunter",
+  "Toriko",
+  "Prison School",
+  "Rosario + Vampire",
+  "Mahou Sensei Negima! e UQ Holder!",
+  "Lord of Mysteries",
+  "Sakamoto Days",
+  "Mirai Nikki (Future Diary)",
+  "Spy x Family",
+  "Black Clover",
+  "Yu Yu Hakusho",
+  "JoJo's Bizarre Adventure",
+  "Highschool of the Dead",
+  "Cardcaptor Sakura",
+  "InuYasha",
+  "Rurouni Kenshin (Samurai X)",
+  "Akame ga Kill!",
+  "Overlord",
+  "Magi (The Labyrinth of Magic e Adventure of Sinbad)",
+  "Astra Lost in Space",
+  "Chobits",
+  "Fullmetal Alchemist"
+ ]
+}

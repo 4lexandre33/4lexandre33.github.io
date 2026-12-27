@@ -1,0 +1,72 @@
+{
+ "eras": [
+  {
+   "id": "era-conquista",
+   "nome": "Conquista do Japão (2010 a.t.b.)",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Britannia conquista o Japão com Knightmares e o chama de Área 11; Marianne é assassinada",
+   "fontes": [
+    "wp-cg"
+   ]
+  },
+  {
+   "id": "era-r1",
+   "nome": "Lelouch of the Rebellion (R1)",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Lelouch recebe o Geass e vira Zero",
+   "fontes": [
+    "wp-cg"
+   ]
+  },
+  {
+   "id": "era-r2",
+   "nome": "R2 e o Réquiem Zero",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "a volta das memórias, o imperador Lelouch e o Réquiem Zero",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "era-depois",
+   "nome": "Depois do Réquiem",
+   "ancora": "depois-da-obra",
+   "ordem": 4,
+   "descricao": "Suzaku como Zero; Re;surrection e Rozé of the Recapture",
+   "fontes": [
+    "wp-cg"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra",
+   "nome": "o mundo de Britannia",
+   "descricao": "um mundo dividido entre Britannia, a Federação Chinesa e a União Europeia",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "mundo-c",
+   "nome": "mundo C",
+   "descricao": "o inconsciente coletivo ligado à Espada de Akasha",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "geass-lei",
+   "nome": "o Geass",
+   "descricao": "um contrato com quem tem um Code dá um poder único; o de Lelouch é obediência absoluta, uma vez por pessoa e pelo olhar",
+   "fontes": [
+    "wp-cg"
+   ]
+  }
+ ]
+}

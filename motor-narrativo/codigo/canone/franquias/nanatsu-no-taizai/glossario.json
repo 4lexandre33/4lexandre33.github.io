@@ -1,0 +1,49 @@
+{
+ "termos": [
+  {
+   "id": "tesouro-sagrado",
+   "termo": "tesouro sagrado",
+   "original": "shinki",
+   "def": "arma de cada Pecado",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "mandamento",
+   "termo": "Mandamento",
+   "original": "kaimon",
+   "def": "regra imposta pelo Rei Demônio",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "graca",
+   "termo": "Graça",
+   "original": "onkei",
+   "def": "dom dos arcanjos",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "magia-termo",
+   "termo": "magia",
+   "original": "mahō",
+   "def": "poder próprio de cada um",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "guerra-santa",
+   "termo": "Guerra Santa",
+   "original": "seisen",
+   "def": "guerra entre as raças",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  }
+ ]
+}

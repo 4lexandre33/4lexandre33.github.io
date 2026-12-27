@@ -1,0 +1,50 @@
+{
+ "entradas": [
+  {
+   "id": "oitavo-pecado",
+   "nome": "entrar como um oitavo Pecado, antes da acusação",
+   "modos": [
+    "insercao",
+    "invocacao"
+   ],
+   "quando": "ev-pecados-incriminados",
+   "fontes": [
+    "wp-sds"
+   ]
+  },
+  {
+   "id": "corpo-de-meliodas",
+   "nome": "acordar como Meliodas no dia em que Elizabeth chega",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-elizabeth-procura",
+   "corpo": "meliodas",
+   "fontes": [
+    "wp-sds"
+   ]
+  },
+  {
+   "id": "nascer-na-guerra-santa",
+   "nome": "renascer como fada ou gigante na Guerra Santa antiga",
+   "modos": [
+    "reencarnacao"
+   ],
+   "quando": "ev-mandamentos-antigos",
+   "fontes": [
+    "wp-sds"
+   ]
+  },
+  {
+   "id": "antes-dos-mandamentos",
+   "nome": "voltar para antes da libertação dos Mandamentos",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-mandamentos-libertos",
+   "fontes": [
+    "wp-sds"
+   ]
+  }
+ ]
+}

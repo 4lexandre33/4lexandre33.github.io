@@ -1,0 +1,96 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-cg",
+   "titulo": "Code Geass — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Code_Geass"
+  },
+  {
+   "id": "wp-cg-personagens",
+   "titulo": "List of Code Geass characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Code_Geass_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "r1",
+   "titulo": "Code Geass: Lelouch of the Rebellion",
+   "tipo": "anime",
+   "anos": "2006–2007",
+   "cont": "principal"
+  },
+  {
+   "id": "r2",
+   "titulo": "Code Geass R2",
+   "tipo": "anime",
+   "anos": "2008",
+   "cont": "principal"
+  },
+  {
+   "id": "resurrection",
+   "titulo": "Lelouch of the Re;surrection",
+   "tipo": "filme",
+   "anos": "2019",
+   "cont": "filmes"
+  },
+  {
+   "id": "akito",
+   "titulo": "Akito the Exiled",
+   "tipo": "ova",
+   "anos": "2012–2016",
+   "cont": "akito"
+  },
+  {
+   "id": "roze",
+   "titulo": "Rozé of the Recapture",
+   "tipo": "filme",
+   "anos": "2024",
+   "cont": "filmes"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "principal",
+   "nome": "série de TV (R1 e R2)",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "filmes",
+   "nome": "trilogia de filmes e sequências (Re;surrection parte dos filmes)",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "akito",
+   "nome": "Akito the Exiled",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "mecha",
+  "politica"
+ ],
+ "tags": [
+  "tecnologia moderna"
+ ],
+ "id": "code-geass",
+ "nome": "Code Geass",
+ "criadores": [
+  "Sunrise",
+  "Gorō Taniguchi",
+  "Ichirō Ōkouchi",
+  "CLAMP (personagens)"
+ ],
+ "referencias": {
+  "arcos": [
+   "Geass e Zero",
+   "Cavaleiros Negros",
+   "Rebelião Negra",
+   "Memórias e Ordem do Geass",
+   "Réquiem Zero",
+   "Akito the Exiled"
+  ],
+  "fonte": "wp-cg-personagens",
+  "personagensNomeados": 80
+ }
+}

@@ -1,0 +1,175 @@
+{
+ "gatilhos": [
+  {
+   "id": "jujutsu-kaisen:dedo-de-sukuna-consumido",
+   "nivel": 3,
+   "universo": "jujutsu-kaisen",
+   "nome": "um dedo de Sukuna é consumido",
+   "def": "quem come um dedo devolve parte do poder ao Rei das Maldições; o recipiente pode perder o controle",
+   "pais": [
+    "poder-selado-dentro",
+    "objeto-amaldicoado"
+   ],
+   "exemplos": [
+    "ev-yuji-come-dedo",
+    "ev-sukuna-assume-shibuya"
+   ],
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "jujutsu-kaisen:voto-com-sukuna",
+   "nivel": 3,
+   "universo": "jujutsu-kaisen",
+   "nome": "acordo com a maldição interior",
+   "def": "o hospedeiro aceita um voto com o ser selado dentro dele para voltar à vida ou ganhar algo",
+   "pais": [
+    "pacto",
+    "poder-selado-dentro"
+   ],
+   "exemplos": [
+    "ev-yuji-morre-e-volta"
+   ],
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "jujutsu-kaisen:restricao-celestial",
+   "nivel": 3,
+   "universo": "jujutsu-kaisen",
+   "nome": "alguém com restrição celestial age",
+   "def": "quem nasceu trocando energia amaldiçoada por corpo supera feiticeiros e escapa da percepção deles",
+   "pais": [
+    "jogador-sem-poder-num-mundo-de-poderes",
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-toji-mata-riko",
+    "ev-maki-massacra-zenin"
+   ],
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "jujutsu-kaisen:troca-de-corpo-por-cerebro",
+   "nivel": 3,
+   "universo": "jujutsu-kaisen",
+   "nome": "um corpo é tomado por outra mente",
+   "def": "um feiticeiro antigo passa para o corpo de alguém; quem o conhecia pode ser enganado",
+   "pais": [
+    "identidade-do-vilao",
+    "mudanca-de-corpo"
+   ],
+   "exemplos": [
+    "ev-kenjaku-toma-corpo-de-geto",
+    "ev-sukuna-toma-megumi"
+   ],
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "jujutsu-kaisen:espirito-vingativo-preso",
+   "nivel": 3,
+   "universo": "jujutsu-kaisen",
+   "nome": "um espírito vingativo se prende a alguém",
+   "def": "a morte de alguém querido gera uma maldição presa a quem ficou",
+   "pais": [
+    "maldicao",
+    "morte-do-amor"
+   ],
+   "exemplos": [
+    "ev-yuta-chega"
+   ],
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "jujutsu-kaisen:selamento-do-mais-forte",
+   "nivel": 3,
+   "universo": "jujutsu-kaisen",
+   "nome": "o mais forte é selado",
+   "def": "o pilar que mantinha o equilíbrio sai de cena e os inimigos avançam",
+   "pais": [
+    "armadilha",
+    "lider-cai"
+   ],
+   "exemplos": [
+    "ev-gojo-selado"
+   ],
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "jujutsu-kaisen:jogo-do-abate",
+   "nivel": 3,
+   "universo": "jujutsu-kaisen",
+   "nome": "o Jogo do Abate",
+   "def": "feiticeiros despertados são obrigados a lutar por pontos em colônias fechadas",
+   "pais": [
+    "jogo-mortal-anunciado",
+    "guerra-declarada"
+   ],
+   "exemplos": [
+    "ev-jogo-do-abate-comeca"
+   ],
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "jujutsu-kaisen:rei-das-maldicoes",
+   "nivel": 4,
+   "universo": "jujutsu-kaisen",
+   "nome": "o Rei das Maldições se impõe",
+   "def": "Sukuna age como força soberana que despreza todos",
+   "pais": [
+    "monstro-solto",
+    "fim-do-mundo-iminente"
+   ],
+   "exemplos": [
+    "ev-sukuna-heian"
+   ],
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "jujutsu-kaisen:queda-do-mais-forte",
+   "nivel": 4,
+   "universo": "jujutsu-kaisen",
+   "nome": "Gojo cai diante de Sukuna",
+   "def": "a morte do feiticeiro mais forte da era deixa os outros sem o seu escudo",
+   "pais": [
+    "mestre-se-sacrifica"
+   ],
+   "exemplos": [
+    "ev-gojo-morre"
+   ],
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "jujutsu-kaisen:rei-das-maldicoes-cai",
+   "nivel": 4,
+   "universo": "jujutsu-kaisen",
+   "nome": "Sukuna é derrotado em Shinjuku",
+   "def": "a união dos sobreviventes derruba o Rei das Maldições",
+   "pais": [
+    "grande-guerra-final"
+   ],
+   "exemplos": [
+    "ev-sukuna-cai"
+   ],
+   "fontes": [
+    "wp-jjk"
+   ]
+  }
+ ]
+}

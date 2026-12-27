@@ -1,0 +1,74 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "demonio",
+   "nome": "demônio",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "deusa",
+   "nome": "deusa",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "fada",
+   "nome": "fada",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "gigante",
+   "nome": "gigante",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "boneco-animado",
+   "nome": "boneco animado",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "vampiro",
+   "nome": "vampiro",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "nefilim",
+   "nome": "nefilim (filho de demônio e deusa)",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "meia-fada",
+   "nome": "meio-fada",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "porco-falante",
+   "nome": "porco falante",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  }
+ ]
+}

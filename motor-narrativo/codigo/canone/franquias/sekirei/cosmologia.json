@@ -1,0 +1,54 @@
+{
+ "eras": [
+  {
+   "id": "era-chegada",
+   "nome": "Chegada dos Sekirei e fundação da MBI",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "os 108 Sekirei são guardados pela MBI de Hiroto Minaka, que organiza o Plano Sekirei",
+   "fontes": [
+    "wp-sekirei"
+   ]
+  },
+  {
+   "id": "era-plano",
+   "nome": "O Plano Sekirei em Shinto Teito",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "as fases do Plano, de Musubi caindo do céu até a ilha de Kouten",
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  },
+  {
+   "id": "era-depois",
+   "nome": "Um ano depois",
+   "ancora": "depois-da-obra",
+   "ordem": 3,
+   "descricao": "Minato entra na faculdade e trabalha na MBI; Musubi volta",
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "shinto-teito",
+   "nome": "Shinto Teito",
+   "descricao": "a Tóquio de 2020, cercada pela MBI",
+   "fontes": [
+    "wp-sekirei"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "asas",
+   "nome": "alado pelo Ashikabi",
+   "descricao": "um Sekirei só usa todo o poder depois de ser alado por um humano, o Ashikabi, com um beijo",
+   "fontes": [
+    "wp-sekirei"
+   ]
+  }
+ ]
+}

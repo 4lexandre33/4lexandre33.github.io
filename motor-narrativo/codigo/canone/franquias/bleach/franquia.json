@@ -1,0 +1,82 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-bleach",
+   "titulo": "Bleach (manga) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bleach_(manga)"
+  },
+  {
+   "id": "wp-bleach-personagens",
+   "titulo": "List of Bleach characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Bleach_characters"
+  },
+  {
+   "id": "wp-bleach-shinigamis",
+   "titulo": "List of Soul Reapers in Bleach — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Soul_Reapers_in_Bleach"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Bleach (mangá, 74 volumes)",
+   "tipo": "manga",
+   "anos": "2001–2016",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Bleach (anime) e Thousand-Year Blood War",
+   "tipo": "anime",
+   "anos": "2004–2026",
+   "cont": "anime"
+  },
+  {
+   "id": "cfyow",
+   "titulo": "Bleach: Can't Fear Your Own World",
+   "tipo": "light-novel",
+   "anos": "2017–2018",
+   "cont": "manga"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá e romances",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime (com arcos próprios, como os Bount)",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "batalha",
+  "sobrenatural"
+ ],
+ "tags": [
+  "energia",
+  "magia",
+  "tecnologia moderna"
+ ],
+ "id": "bleach",
+ "nome": "Bleach",
+ "criadores": [
+  "Tite Kubo"
+ ],
+ "referencias": {
+  "arcos": [
+   "Substitute Soul Reaper",
+   "Rescue of Rukia",
+   "Aizen's betrayal",
+   "Hueco Mundo and Las Noches",
+   "Fullbring arc",
+   "Thousand-Year Blood War",
+   "Epilogue"
+  ],
+  "fonte": "wp-bleach",
+  "personagensNomeados": 150
+ }
+}

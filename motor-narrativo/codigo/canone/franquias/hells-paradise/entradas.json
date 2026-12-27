@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "decimo-primeiro-condenado",
+   "nome": "entrar como mais um condenado da expedição",
+   "modos": [
+    "insercao",
+    "invocacao"
+   ],
+   "quando": "ev-condenados-partem",
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-gabimaru",
+   "nome": "acordar como Gabimaru no cadafalso",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-execucao-falha",
+   "corpo": "gabimaru",
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  },
+  {
+   "id": "antes-da-ilha",
+   "nome": "voltar para antes da partida para a ilha",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-condenados-partem",
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  }
+ ]
+}

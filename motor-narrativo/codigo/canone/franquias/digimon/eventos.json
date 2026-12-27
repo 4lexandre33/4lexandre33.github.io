@@ -1,0 +1,531 @@
+{
+ "eventos": [
+  {
+   "id": "ev-mundo-digital-nasce",
+   "titulo": "o Mundo Digital surge das redes de comunicação",
+   "ordem": 1,
+   "era": "era-mundo-digital",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "mundo-digital"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-digimon"
+   ]
+  },
+  {
+   "id": "ev-oito-escolhidos",
+   "titulo": "as crianças escolhidas chegam à Ilha File e encontram os parceiros",
+   "ordem": 10,
+   "era": "era-adventure",
+   "participantes": [
+    "tai-kamiya",
+    "matt-ishida",
+    "sora-takenouchi",
+    "izzy-izumi",
+    "mimi-tachikawa",
+    "joe-kido",
+    "tk-takaishi",
+    "agumon",
+    "gabumon",
+    "biyomon",
+    "tentomon",
+    "palmon",
+    "gomamon",
+    "patamon"
+   ],
+   "causas": [
+    "ev-mundo-digital-nasce"
+   ],
+   "gatilhos": [
+    "mundo-digital",
+    "primeiro-parceiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "arco": "arco-ilha-file",
+   "lugar": "ilha-file"
+  },
+  {
+   "id": "ev-devimon",
+   "titulo": "Devimon divide a Ilha File e é destruído por Angemon",
+   "ordem": 11,
+   "era": "era-adventure",
+   "participantes": [
+    "devimon",
+    "tk-takaishi",
+    "patamon"
+   ],
+   "causas": [
+    "ev-oito-escolhidos"
+   ],
+   "gatilhos": [
+    "digievolucao-pela-emocao"
+   ],
+   "muda": [
+    {
+     "personagem": "devimon",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "arco": "arco-ilha-file",
+   "lugar": "ilha-file"
+  },
+  {
+   "id": "ev-etemon",
+   "titulo": "Etemon se funde e vira MetalEtemon",
+   "ordem": 20,
+   "era": "era-adventure",
+   "participantes": [
+    "etemon"
+   ],
+   "causas": [
+    "ev-devimon"
+   ],
+   "gatilhos": [
+    "nova-transformacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "arco": "arco-etemon"
+  },
+  {
+   "id": "ev-metaletemon-cai",
+   "titulo": "Zudomon e SaberLeomon destroem MetalEtemon",
+   "ordem": 21,
+   "era": "era-adventure",
+   "participantes": [
+    "etemon",
+    "joe-kido",
+    "gomamon"
+   ],
+   "causas": [
+    "ev-etemon"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "etemon",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "arco": "arco-etemon"
+  },
+  {
+   "id": "ev-myotismon",
+   "titulo": "Myotismon é destruído por Angewomon; a oitava escolhida é Kari",
+   "ordem": 30,
+   "era": "era-adventure",
+   "participantes": [
+    "myotismon",
+    "kari-yagami",
+    "gatomon",
+    "tai-kamiya"
+   ],
+   "causas": [
+    "ev-etemon"
+   ],
+   "gatilhos": [
+    "digimon:oitava-crianca",
+    "verdadeira-origem"
+   ],
+   "muda": [
+    {
+     "personagem": "myotismon",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "arco": "arco-myotismon",
+   "lugar": "odaiba"
+  },
+  {
+   "id": "ev-venommyotismon",
+   "titulo": "Myotismon volta como VenomMyotismon e é vencido de novo",
+   "ordem": 31,
+   "era": "era-adventure",
+   "participantes": [
+    "myotismon"
+   ],
+   "causas": [
+    "ev-myotismon"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [
+    {
+     "personagem": "myotismon",
+     "campo": "vivo",
+     "valor": true
+    },
+    {
+     "personagem": "myotismon",
+     "campo": "papel",
+     "valor": "derrotado"
+    }
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "arco": "arco-myotismon"
+  },
+  {
+   "id": "ev-mestres",
+   "titulo": "os Mestres das Trevas caem: Puppetmon, MetalSeadramon e Machinedramon destruídos, Piedmon selado",
+   "ordem": 40,
+   "era": "era-adventure",
+   "participantes": [
+    "piedmon",
+    "puppetmon",
+    "metalseadramon",
+    "machinedramon",
+    "agumon",
+    "gabumon",
+    "tk-takaishi",
+    "patamon"
+   ],
+   "causas": [
+    "ev-venommyotismon"
+   ],
+   "gatilhos": [
+    "organizacao-vila"
+   ],
+   "muda": [
+    {
+     "personagem": "puppetmon",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "metalseadramon",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "machinedramon",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "piedmon",
+     "campo": "papel",
+     "valor": "selado"
+    }
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "arco": "arco-mestres"
+  },
+  {
+   "id": "ev-apocalymon",
+   "titulo": "Apocalymon é vencido pelos Brasões",
+   "ordem": 41,
+   "era": "era-adventure",
+   "participantes": [
+    "apocalymon",
+    "tai-kamiya",
+    "matt-ishida",
+    "sora-takenouchi"
+   ],
+   "causas": [
+    "ev-mestres"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "digimon:brasoes"
+   ],
+   "muda": [
+    {
+     "personagem": "apocalymon",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "arco": "arco-mestres"
+  },
+  {
+   "id": "ev-imperador",
+   "titulo": "Ken, sob um Esporo das Trevas, vira o Imperador Digimon; é derrotado e volta para os escolhidos",
+   "ordem": 50,
+   "era": "era-02",
+   "participantes": [
+    "ken-ichijoji",
+    "davis-motomiya",
+    "yolei-inoue",
+    "cody-hida",
+    "wormmon",
+    "veemon"
+   ],
+   "causas": [
+    "ev-apocalymon"
+   ],
+   "gatilhos": [
+    "amigo-feito-inimigo",
+    "objeto-amaldicoado"
+   ],
+   "muda": [
+    {
+     "personagem": "ken-ichijoji",
+     "campo": "afiliacao",
+     "valor": "escolhidos-02"
+    }
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "arco": "arco-imperador"
+  },
+  {
+   "id": "ev-kimeramon",
+   "titulo": "Ken usa os dados de Devimon para criar Kimeramon",
+   "ordem": 49,
+   "era": "era-02",
+   "participantes": [
+    "ken-ichijoji"
+   ],
+   "causas": [
+    "ev-apocalymon"
+   ],
+   "gatilhos": [
+    "atalho-proibido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "arco": "arco-imperador"
+  },
+  {
+   "id": "ev-oceano-escuro",
+   "titulo": "Kari é puxada pelo Oceano Escuro",
+   "ordem": 50.5,
+   "era": "era-02",
+   "participantes": [
+    "kari-yagami",
+    "gatomon"
+   ],
+   "causas": [
+    "ev-imperador"
+   ],
+   "gatilhos": [
+    "portal-para-outro-reino"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "arco": "arco-imperador"
+  },
+  {
+   "id": "ev-arukenimon",
+   "titulo": "Myotismon volta e mata Arukenimon",
+   "ordem": 51,
+   "era": "era-02",
+   "participantes": [
+    "myotismon",
+    "arukenimon",
+    "oikawa"
+   ],
+   "causas": [
+    "ev-imperador"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [
+    {
+     "personagem": "arukenimon",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "arco": "arco-oikawa"
+  },
+  {
+   "id": "ev-malomyotismon",
+   "titulo": "MaloMyotismon mata Mummymon e é destruído por Imperialdramon; Oikawa restaura o Mundo Digital como borboletas de dados",
+   "ordem": 52,
+   "era": "era-02",
+   "participantes": [
+    "myotismon",
+    "mummymon",
+    "oikawa",
+    "davis-motomiya",
+    "ken-ichijoji",
+    "veemon",
+    "wormmon"
+   ],
+   "causas": [
+    "ev-arukenimon"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "mummymon",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "myotismon",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "oikawa",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "arco": "arco-oikawa",
+   "lugar": "mundo-dos-sonhos"
+  },
+  {
+   "id": "ev-epilogo-02",
+   "titulo": "adultos, os escolhidos seguem carreiras e os filhos ganham parceiros",
+   "ordem": 60,
+   "era": "era-epilogo-02",
+   "participantes": [
+    "tai-kamiya",
+    "matt-ishida",
+    "sora-takenouchi",
+    "izzy-izumi",
+    "mimi-tachikawa",
+    "joe-kido",
+    "tk-takaishi",
+    "kari-yagami",
+    "davis-motomiya",
+    "yolei-inoue",
+    "cody-hida",
+    "ken-ichijoji"
+   ],
+   "causas": [
+    "ev-malomyotismon"
+   ],
+   "gatilhos": [
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-guilmon-nasce",
+   "titulo": "Takato transforma o D-Power num Digivice com uma carta azul e o Guilmon que desenhou ganha vida",
+   "ordem": 100,
+   "era": "era-tamers",
+   "participantes": [
+    "takato-matsuki",
+    "guilmon"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "primeiro-parceiro",
+    "digimon:carta-que-vira-real"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-digimon-tamers"
+   ],
+   "arco": "arco-tamers",
+   "lugar": "shinjuku",
+   "cont": "tamers"
+  },
+  {
+   "id": "ev-devas",
+   "titulo": "os Devas, mandados por Zhuqiaomon, caçam Calumon e expõem os Digimon ao público",
+   "ordem": 101,
+   "era": "era-tamers",
+   "participantes": [
+    "zhuqiaomon",
+    "calumon",
+    "takato-matsuki",
+    "henry-wong",
+    "rika-nonaka",
+    "guilmon",
+    "terriermon",
+    "renamon"
+   ],
+   "causas": [
+    "ev-guilmon-nasce"
+   ],
+   "gatilhos": [
+    "monstro-solto",
+    "cacada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-digimon-tamers"
+   ],
+   "arco": "arco-tamers",
+   "lugar": "shinjuku",
+   "cont": "tamers"
+  },
+  {
+   "id": "ev-d-reaper",
+   "titulo": "o D-Reaper sequestra Jeri e ameaça o mundo real; o programa dos Monster Makers o derrota; os parceiros voltam ao Mundo Digital",
+   "ordem": 102,
+   "era": "era-tamers",
+   "participantes": [
+    "d-reaper",
+    "jeri-kato",
+    "takato-matsuki",
+    "guilmon",
+    "mitsuo-yamaki",
+    "janyu-wong"
+   ],
+   "causas": [
+    "ev-devas"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "separacao-forcada"
+   ],
+   "muda": [
+    {
+     "personagem": "d-reaper",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-digimon-tamers"
+   ],
+   "arco": "arco-tamers",
+   "lugar": "shinjuku",
+   "cont": "tamers"
+  }
+ ]
+}

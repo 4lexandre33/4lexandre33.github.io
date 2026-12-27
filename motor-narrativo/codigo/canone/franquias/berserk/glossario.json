@@ -1,0 +1,49 @@
+{
+ "termos": [
+  {
+   "id": "behelit-termo",
+   "termo": "Behelit",
+   "original": "beherito",
+   "def": "ovo que abre o pacto",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "apostolo-termo",
+   "termo": "Apóstolo",
+   "original": "shito",
+   "def": "humano que virou demônio",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "mao-de-deus-termo",
+   "termo": "Mão de Deus",
+   "original": "goddo hando",
+   "def": "os cinco acima dos Apóstolos",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "eclipse-termo",
+   "termo": "Eclipse",
+   "original": "shoku",
+   "def": "o sacrifício do Bando",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "od",
+   "termo": "Od",
+   "original": "ōdo",
+   "def": "a energia que as bruxas percebem",
+   "fontes": [
+    "wp-berserk"
+   ]
+  }
+ ]
+}

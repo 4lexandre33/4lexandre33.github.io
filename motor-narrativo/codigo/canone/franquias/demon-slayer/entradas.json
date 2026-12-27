@@ -1,0 +1,51 @@
+{
+ "entradas": [
+  {
+   "id": "irmao-kamado",
+   "nome": "renascer como mais um filho da família Kamado",
+   "modos": [
+    "reencarnacao",
+    "insercao"
+   ],
+   "quando": "ev-familia-massacrada",
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "corpo-de-tanjiro",
+   "nome": "acordar como Tanjiro na manhã do massacre",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-familia-massacrada",
+   "corpo": "tanjiro-kamado",
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "candidato-na-selecao",
+   "nome": "entrar como candidato na Seleção Final",
+   "modos": [
+    "insercao",
+    "invocacao"
+   ],
+   "quando": "ev-selecao-final",
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "antes-do-trem",
+   "nome": "voltar para antes do Trem Mugen",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-rengoku-morre",
+   "fontes": [
+    "wp-ds"
+   ]
+  }
+ ]
+}

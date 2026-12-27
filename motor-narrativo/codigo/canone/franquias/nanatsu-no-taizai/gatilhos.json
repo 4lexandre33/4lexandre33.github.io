@@ -1,0 +1,88 @@
+{
+ "gatilhos": [
+  {
+   "id": "nanatsu-no-taizai:maldicao-dos-amantes",
+   "nivel": 3,
+   "universo": "nanatsu-no-taizai",
+   "nome": "a maldição dos amantes",
+   "def": "os soberanos amaldiçoam o casal que fugiu: um nunca morre de vez, a outra renasce e morre ao lembrar",
+   "pais": [
+    "maldicao",
+    "amor-proibido"
+   ],
+   "exemplos": [
+    "ev-mandamentos-antigos"
+   ],
+   "fontes": [
+    "wp-sds"
+   ]
+  },
+  {
+   "id": "nanatsu-no-taizai:mandamento-imposto",
+   "nivel": 3,
+   "universo": "nanatsu-no-taizai",
+   "nome": "um Mandamento pune quem quebra a regra",
+   "def": "perto de um Mandamento, mentir, duvidar ou matar faz a punição cair na hora",
+   "pais": [
+    "maldicao",
+    "lei-injusta"
+   ],
+   "exemplos": [
+    "ev-mandamentos-libertos"
+   ],
+   "fontes": [
+    "wp-sds"
+   ]
+  },
+  {
+   "id": "nanatsu-no-taizai:caos-liberto",
+   "nivel": 3,
+   "universo": "nanatsu-no-taizai",
+   "nome": "o Caos é liberto",
+   "def": "a morte do soberano rompe o selo do poder primordial, que procura um novo dono",
+   "pais": [
+    "deus-ou-ser-superior-intervem",
+    "objeto-amaldicoado"
+   ],
+   "exemplos": [
+    "ev-rei-demonio-destruido"
+   ],
+   "fontes": [
+    "wp-sds"
+   ]
+  },
+  {
+   "id": "nanatsu-no-taizai:profecia-dos-quatro",
+   "nivel": 3,
+   "universo": "nanatsu-no-taizai",
+   "nome": "a profecia dos quatro cavaleiros",
+   "def": "quatro jovens são apontados como os que vão destruir o mundo",
+   "pais": [
+    "profecia",
+    "cacada"
+   ],
+   "exemplos": [
+    "ev-quatro-cavaleiros"
+   ],
+   "fontes": [
+    "wp-sds"
+   ]
+  },
+  {
+   "id": "nanatsu-no-taizai:pecados-incriminados",
+   "nivel": 4,
+   "universo": "nanatsu-no-taizai",
+   "nome": "os Pecados são incriminados",
+   "def": "o grupo mais forte do reino é acusado de golpe e se espalha",
+   "pais": [
+    "falsa-acusacao"
+   ],
+   "exemplos": [
+    "ev-pecados-incriminados"
+   ],
+   "fontes": [
+    "wp-sds"
+   ]
+  }
+ ]
+}

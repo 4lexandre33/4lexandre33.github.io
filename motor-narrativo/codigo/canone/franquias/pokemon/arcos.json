@@ -1,0 +1,264 @@
+{
+ "arcos": [
+  {
+   "id": "gen-1",
+   "nome": "Gen 1 (Kanto)",
+   "ordem": 1,
+   "obra": "jogos-principais",
+   "eventos": [
+    "ev-kanto-rocket",
+    "ev-kanto-liga"
+   ],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "cont": "jogos"
+  },
+  {
+   "id": "gen-2",
+   "nome": "Gen 2 (Johto)",
+   "ordem": 2,
+   "obra": "jogos-principais",
+   "eventos": [
+    "ev-johto",
+    "ev-johto-liga"
+   ],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "cont": "jogos"
+  },
+  {
+   "id": "gen-3",
+   "nome": "Gen 3 (Hoenn)",
+   "ordem": 3,
+   "obra": "jogos-principais",
+   "eventos": [
+    "ev-hoenn-equipes",
+    "ev-hoenn-steven"
+   ],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "cont": "jogos"
+  },
+  {
+   "id": "gen-4",
+   "nome": "Gen 4 (Sinnoh)",
+   "ordem": 4,
+   "obra": "jogos-principais",
+   "eventos": [
+    "ev-sinnoh-galactic",
+    "ev-sinnoh-arceus"
+   ],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "cont": "jogos"
+  },
+  {
+   "id": "gen-5",
+   "nome": "Gen 5 (Unova)",
+   "ordem": 5,
+   "obra": "jogos-principais",
+   "eventos": [
+    "ev-unova-plasma",
+    "ev-unova-ghetsis"
+   ],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "cont": "jogos"
+  },
+  {
+   "id": "gen-6",
+   "nome": "Gen 6 (Kalos)",
+   "ordem": 6,
+   "obra": "jogos-principais",
+   "eventos": [
+    "ev-kalos-flare",
+    "ev-kalos-final"
+   ],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "cont": "jogos"
+  },
+  {
+   "id": "gen-7",
+   "nome": "Gen 7 (Alola)",
+   "ordem": 7,
+   "obra": "jogos-principais",
+   "eventos": [
+    "ev-alola-ultra-bestas",
+    "ev-alola-rainbow"
+   ],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "cont": "jogos"
+  },
+  {
+   "id": "gen-8",
+   "nome": "Gen 8 (Galar)",
+   "ordem": 8,
+   "obra": "jogos-principais",
+   "eventos": [
+    "ev-galar-rose",
+    "ev-galar-campeao"
+   ],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "cont": "jogos"
+  },
+  {
+   "id": "gen-9",
+   "nome": "Gen 9 (Paldea)",
+   "ordem": 9,
+   "obra": "jogos-principais",
+   "eventos": [
+    "ev-paldea-academia",
+    "ev-paldea-penny"
+   ],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "cont": "jogos"
+  },
+  {
+   "id": "legends-arceus",
+   "nome": "Legends: Arceus",
+   "ordem": 10,
+   "obra": "jogos-principais",
+   "eventos": [
+    "ev-hisui",
+    "ev-hisui-arceus"
+   ],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "cont": "jogos"
+  },
+  {
+   "id": "legends-za",
+   "nome": "Legends: Z-A",
+   "ordem": 11,
+   "obra": "jogos-principais",
+   "eventos": [
+    "ev-lumiose",
+    "ev-lumiose-royale"
+   ],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "cont": "jogos"
+  },
+  {
+   "id": "anime-original",
+   "nome": "Original series",
+   "ordem": 20,
+   "obra": "anime-ash",
+   "eventos": [
+    "ev-ash-pikachu",
+    "ev-ash-ilhas-laranja"
+   ],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "anime-advanced",
+   "nome": "Advanced Generation",
+   "ordem": 21,
+   "obra": "anime-ash",
+   "eventos": [
+    "ev-ash-hoenn"
+   ],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "anime-dp",
+   "nome": "Diamond and Pearl",
+   "ordem": 22,
+   "obra": "anime-ash",
+   "eventos": [
+    "ev-ash-sinnoh"
+   ],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "anime-bw",
+   "nome": "Black & White",
+   "ordem": 23,
+   "obra": "anime-ash",
+   "eventos": [
+    "ev-ash-unova"
+   ],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "anime-xy",
+   "nome": "XY",
+   "ordem": 24,
+   "obra": "anime-ash",
+   "eventos": [
+    "ev-ash-kalos"
+   ],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "anime-sm",
+   "nome": "Sun & Moon",
+   "ordem": 25,
+   "obra": "anime-ash",
+   "eventos": [
+    "ev-ash-alola"
+   ],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "anime-journeys",
+   "nome": "Journeys",
+   "ordem": 26,
+   "obra": "anime-ash",
+   "eventos": [
+    "ev-ash-campeao-mundial"
+   ],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "anime-horizons",
+   "nome": "Horizons",
+   "ordem": 27,
+   "obra": "anime-horizons",
+   "eventos": [
+    "ev-horizons",
+    "ev-horizons-laquium"
+   ],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime"
+  }
+ ]
+}

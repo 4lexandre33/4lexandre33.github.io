@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "decimo-primeiro-ninja",
+   "nome": "entrar como ninja de um dos clãs, fora do pergaminho",
+   "modos": [
+    "insercao",
+    "invocacao"
+   ],
+   "quando": "ev-tregua-desfeita",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "corpo-de-gennosuke",
+   "nome": "acordar como Gennosuke no passo de Toki",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-herdeiros-noivos",
+   "corpo": "kouga-gennosuke",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "antes-da-tregua-cair",
+   "nome": "voltar para antes de Ieyasu desfazer a trégua",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-tregua-desfeita",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  }
+ ]
+}

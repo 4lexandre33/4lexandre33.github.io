@@ -1,0 +1,51 @@
+{
+ "entradas": [
+  {
+   "id": "irmao-de-ichigo",
+   "nome": "renascer como filho da família Kurosaki",
+   "modos": [
+    "reencarnacao",
+    "insercao"
+   ],
+   "quando": "ev-masaki-morre",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "corpo-de-ichigo",
+   "nome": "acordar como Ichigo na noite em que Rukia aparece",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-ichigo-recebe-poderes",
+   "corpo": "ichigo-kurosaki",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "shinigami-novo",
+   "nome": "entrar como shinigami recém-formado do Gotei 13",
+   "modos": [
+    "insercao",
+    "invocacao"
+   ],
+   "quando": "ev-rukia-condenada",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "antes-da-traicao",
+   "nome": "voltar para antes da traição de Aizen",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-aizen-trai",
+   "fontes": [
+    "wp-bleach"
+   ]
+  }
+ ]
+}

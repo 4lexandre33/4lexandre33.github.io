@@ -1,0 +1,122 @@
+{
+ "gatilhos": [
+  {
+   "id": "naruto:besta-selada",
+   "nivel": 3,
+   "universo": "naruto",
+   "nome": "uma besta é selada numa criança",
+   "def": "a besta com caudas é presa num recém-nascido, que cresce temido pela vila",
+   "pais": [
+    "poder-selado-dentro",
+    "morte-de-quem-cuidava"
+   ],
+   "exemplos": [
+    "ev-kurama-selada"
+   ],
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "naruto:besta-extraida",
+   "nivel": 3,
+   "universo": "naruto",
+   "nome": "a besta é arrancada do hospedeiro",
+   "def": "tirar a besta mata o jinchūriki, e a Akatsuki caça todas",
+   "pais": [
+    "cacada",
+    "sequestro"
+   ],
+   "exemplos": [
+    "ev-gaara-resgatado"
+   ],
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "naruto:arvore-divina",
+   "nivel": 3,
+   "universo": "naruto",
+   "nome": "uma Árvore Divina é plantada",
+   "def": "os Ōtsutsuki plantam a árvore para colher o chakra de um planeta inteiro",
+   "pais": [
+    "fim-do-mundo-iminente",
+    "deus-ou-ser-superior-intervem"
+   ],
+   "exemplos": [
+    "ev-kaguya-chega",
+    "ev-clones-da-arvore"
+   ],
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "naruto:marca-karma",
+   "nivel": 3,
+   "universo": "naruto",
+   "nome": "alguém recebe a marca Karma",
+   "def": "um Ōtsutsuki deixa a marca que um dia vai tomar o corpo do portador",
+   "pais": [
+    "maldicao",
+    "poder-selado-dentro"
+   ],
+   "exemplos": [
+    "ev-momoshiki"
+   ],
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "naruto:memorias-reescritas",
+   "nivel": 3,
+   "universo": "naruto",
+   "nome": "as memórias de todos são reescritas",
+   "def": "um poder troca quem é quem na lembrança das pessoas; o herói vira o vilão",
+   "pais": [
+    "falsa-acusacao",
+    "exilio"
+   ],
+   "exemplos": [
+    "ev-onipotencia"
+   ],
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "naruto:renascimento-de-kaguya",
+   "nivel": 4,
+   "universo": "naruto",
+   "nome": "Kaguya renasce",
+   "def": "a mãe do chakra volta pelo corpo de Madara e ameaça prender o mundo num sonho eterno",
+   "pais": [
+    "fim-do-mundo-iminente"
+   ],
+   "exemplos": [
+    "ev-kaguya-selada"
+   ],
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "naruto:morte-do-mestre-sapo",
+   "nivel": 4,
+   "universo": "naruto",
+   "nome": "Jiraiya morre investigando Pain",
+   "def": "o mestre de Naruto morre e deixa a pista de quem é Pain",
+   "pais": [
+    "mestre-se-sacrifica"
+   ],
+   "exemplos": [
+    "ev-jiraiya-morre"
+   ],
+   "fontes": [
+    "wp-naruto"
+   ]
+  }
+ ]
+}

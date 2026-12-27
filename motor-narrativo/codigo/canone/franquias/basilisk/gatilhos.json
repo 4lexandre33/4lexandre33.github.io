@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "basilisk:pergaminho-dos-dez",
+   "nivel": 3,
+   "universo": "basilisk",
+   "nome": "o pergaminho dos dez",
+   "def": "cada clã escreve dez nomes; cada morte é riscada com sangue até restar um lado",
+   "pais": [
+    "pergaminho-com-nomes",
+    "jogo-mortal-anunciado"
+   ],
+   "exemplos": [
+    "ev-tregua-desfeita",
+    "ev-pergaminhos-lancados"
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "basilisk:olhar-que-mata",
+   "nivel": 3,
+   "universo": "basilisk",
+   "nome": "o olhar que vira o golpe",
+   "def": "enfrentar certos olhos faz o atacante se ferir ou perder a técnica",
+   "pais": [
+    "despertar-de-poder",
+    "dilema"
+   ],
+   "exemplos": [
+    "ev-herdeiros-frente-a-frente"
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "basilisk:noivos-de-clas-inimigos",
+   "nivel": 4,
+   "universo": "basilisk",
+   "nome": "noivos de clãs inimigos",
+   "def": "os herdeiros apaixonados são postos em lados opostos de uma guerra até a morte",
+   "pais": [
+    "clas-inimigos",
+    "amor-proibido"
+   ],
+   "exemplos": [
+    "ev-herdeiros-noivos"
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "basilisk:noticia-escondida",
+   "nivel": 3,
+   "universo": "basilisk",
+   "nome": "a guerra escondida de um dos lados",
+   "def": "um lado sabe da guerra e o outro não, e quem sabe ataca primeiro",
+   "pais": [
+    "segredo-guardado",
+    "armadilha"
+   ],
+   "exemplos": [
+    "ev-tenzen-queima"
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "basilisk:sucessao-decidida-por-sangue",
+   "nivel": 3,
+   "universo": "basilisk",
+   "nome": "a sucessão decidida pela morte de outros",
+   "def": "o herdeiro do trono é escolhido pelo clã que sobreviver",
+   "pais": [
+    "eleicao-ou-sucessao",
+    "jogo-mortal-anunciado"
+   ],
+   "exemplos": [
+    "ev-pergaminhos-lancados"
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  }
+ ]
+}

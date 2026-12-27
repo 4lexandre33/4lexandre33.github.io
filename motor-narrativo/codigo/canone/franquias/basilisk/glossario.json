@@ -1,0 +1,31 @@
+{
+ "termos": [
+  {
+   "id": "ninpo-termo",
+   "termo": "ninpō",
+   "original": "ninpō",
+   "def": "técnica ninja",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "manjidani-termo",
+   "termo": "Manjidani",
+   "original": "manjidani",
+   "def": "vila dos Kouga",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "tsubagakure-termo",
+   "termo": "Tsubagakure",
+   "original": "tsubagakure",
+   "def": "vila dos Iga",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  }
+ ]
+}

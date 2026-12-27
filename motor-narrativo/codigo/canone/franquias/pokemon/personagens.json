@@ -1,0 +1,1033 @@
+{
+ "personagens": [
+  {
+   "id": "red",
+   "nome": "Red",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "origem": "pallet",
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "blue",
+   "nome": "Blue",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-pokemon"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "avô",
+     "id": "professor-oak"
+    }
+   ],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "origem": "pallet",
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "professor-oak",
+   "nome": "Professor Oak",
+   "papel": "professor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "neto",
+     "id": "blue"
+    }
+   ],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "origem": "pallet",
+   "genero": "m"
+  },
+  {
+   "id": "giovanni",
+   "nome": "Giovanni",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-rocket"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "tracos": [
+    "frio",
+    "ambicioso"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ash",
+   "nome": "Ash Ketchum",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "origem": "pallet",
+   "cont": "anime",
+   "tracos": [
+    "determinado",
+    "impulsivo",
+    "leal"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pikachu-do-ash",
+   "nome": "Pikachu (de Ash)",
+   "papel": "parceiro",
+   "especie": "pokemon-pikachu",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Choque do Trovão",
+     "sistema": "batalha-pokemon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "misty",
+   "nome": "Misty",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-pokemon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "brock",
+   "nome": "Brock",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-pokemon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jessie",
+   "nome": "Jessie",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-rocket"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "james",
+   "nome": "James",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-rocket"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "meowth-da-rocket",
+   "nome": "Meowth (da Equipe Rocket)",
+   "papel": "antagonista",
+   "especie": "pokemon-meowth",
+   "afiliacoes": [
+    {
+     "org": "equipe-rocket"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "gary",
+   "nome": "Gary Oak",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "may",
+   "nome": "May",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "norman"
+    }
+   ],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "brendan",
+   "nome": "Brendan",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "norman",
+   "nome": "Norman",
+   "papel": "líder de ginásio",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-pokemon"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "may"
+    }
+   ],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dawn",
+   "nome": "Dawn",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lucas",
+   "nome": "Lucas",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "professor-rowan",
+   "nome": "Professor Rowan",
+   "papel": "professor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "serena",
+   "nome": "Serena",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "calem",
+   "nome": "Calem",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "cynthia",
+   "nome": "Cynthia",
+   "papel": "campeã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-pokemon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lance",
+   "nome": "Lance",
+   "papel": "Elite dos Quatro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-pokemon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "silver",
+   "nome": "Silver",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "steven",
+   "nome": "Steven Stone",
+   "papel": "campeão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-pokemon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "n",
+   "nome": "N",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-plasma"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai adotivo",
+     "id": "ghetsis"
+    }
+   ],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ghetsis",
+   "nome": "Ghetsis",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-plasma"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho adotivo",
+     "id": "n"
+    }
+   ],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lysandre",
+   "nome": "Lysandre",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-flare"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lusamine",
+   "nome": "Lusamine",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fundacao-aether"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "lillie"
+    },
+    {
+     "rel": "filho",
+     "id": "gladion"
+    }
+   ],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lillie",
+   "nome": "Lillie",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "lusamine"
+    }
+   ],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gladion",
+   "nome": "Gladion",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "lusamine"
+    }
+   ],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "leon",
+   "nome": "Leon",
+   "papel": "campeão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-galar"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "hop"
+    }
+   ],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hop",
+   "nome": "Hop",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "leon"
+    }
+   ],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rose",
+   "nome": "Rose",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-galar"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nemona",
+   "nome": "Nemona",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "penny",
+   "nome": "Penny",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-star"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "geeta",
+   "nome": "Geeta",
+   "papel": "campeã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-pokemon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "colress",
+   "nome": "Colress",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-plasma"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tracey",
+   "nome": "Tracey Sketchit",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "max",
+   "nome": "Max",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "may"
+    }
+   ],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "iris",
+   "nome": "Iris",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime",
+   "genero": "f"
+  },
+  {
+   "id": "cilan",
+   "nome": "Cilan",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "clemont",
+   "nome": "Clemont",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "bonnie"
+    }
+   ],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "bonnie",
+   "nome": "Bonnie",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "clemont"
+    }
+   ],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime",
+   "genero": "f"
+  },
+  {
+   "id": "kiawe",
+   "nome": "Kiawe",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "lana",
+   "nome": "Lana",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime",
+   "genero": "f"
+  },
+  {
+   "id": "mallow",
+   "nome": "Mallow",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime",
+   "genero": "f"
+  },
+  {
+   "id": "sophocles",
+   "nome": "Sophocles",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "goh",
+   "nome": "Goh",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "projeto-mew"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "liko",
+   "nome": "Liko",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rising-volt-tacklers"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime",
+   "genero": "f"
+  },
+  {
+   "id": "roy",
+   "nome": "Roy",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rising-volt-tacklers"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "dot",
+   "nome": "Dot",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rising-volt-tacklers"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-anime"
+   ],
+   "cont": "anime",
+   "genero": "f"
+  },
+  {
+   "id": "mew",
+   "nome": "Mew",
+   "papel": "lendário",
+   "especie": "pokemon-mew",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "arceus",
+   "nome": "Arceus",
+   "papel": "lendário",
+   "especie": "pokemon-arceus",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "deoxys",
+   "nome": "Deoxys",
+   "papel": "lendário",
+   "especie": "pokemon-deoxys",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "victini",
+   "nome": "Victini",
+   "papel": "lendário",
+   "especie": "pokemon-victini",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "xerneas",
+   "nome": "Xerneas",
+   "papel": "lendário",
+   "especie": "pokemon-xerneas",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "yveltal",
+   "nome": "Yveltal",
+   "papel": "lendário",
+   "especie": "pokemon-yveltal",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "necrozma",
+   "nome": "Necrozma",
+   "papel": "lendário",
+   "especie": "pokemon-necrozma",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "eternatus",
+   "nome": "Eternatus",
+   "papel": "lendário",
+   "especie": "pokemon-eternatus",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "zekrom",
+   "nome": "Zekrom",
+   "papel": "lendário",
+   "especie": "pokemon-zekrom",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "reshiram",
+   "nome": "Reshiram",
+   "papel": "lendário",
+   "especie": "pokemon-reshiram",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  },
+  {
+   "id": "kyurem",
+   "nome": "Kyurem",
+   "papel": "lendário",
+   "especie": "pokemon-kyurem",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "cont": "jogos",
+   "genero": "m"
+  }
+ ]
+}

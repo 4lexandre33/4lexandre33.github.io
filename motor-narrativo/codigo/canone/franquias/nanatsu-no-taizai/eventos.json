@@ -1,0 +1,500 @@
+{
+ "eventos": [
+  {
+   "id": "ev-caos-cria",
+   "titulo": "Caos cria o Rei Demônio e a Deusa Suprema",
+   "ordem": 1,
+   "era": "era-caos",
+   "participantes": [
+    "rei-demonio",
+    "deusa-suprema"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "deus-ou-ser-superior-intervem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "ev-mandamentos-antigos",
+   "titulo": "na Guerra Santa antiga, os Mandamentos servem ao Rei Demônio; Meliodas abandona os demônios por Elizabeth",
+   "ordem": 2,
+   "era": "era-guerra-santa-antiga",
+   "participantes": [
+    "meliodas",
+    "elizabeth-liones",
+    "zeldris",
+    "rei-demonio",
+    "deusa-suprema"
+   ],
+   "causas": [
+    "ev-caos-cria"
+   ],
+   "gatilhos": [
+    "amor-proibido",
+    "nanatsu-no-taizai:maldicao-dos-amantes",
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "ev-pecados-incriminados",
+   "titulo": "os Sete Pecados são acusados de golpe contra Liones e se separam; Zaratras é morto",
+   "ordem": 3,
+   "era": "era-pecados-incriminados",
+   "participantes": [
+    "meliodas",
+    "diane",
+    "ban",
+    "king",
+    "gowther",
+    "merlin",
+    "escanor",
+    "zaratras",
+    "dreyfus",
+    "hendrickson"
+   ],
+   "causas": [
+    "ev-mandamentos-antigos"
+   ],
+   "gatilhos": [
+    "falsa-acusacao",
+    "grupo-dividido"
+   ],
+   "muda": [
+    {
+     "personagem": "zaratras",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-sds"
+   ]
+  },
+  {
+   "id": "ev-elizabeth-procura",
+   "titulo": "Elizabeth procura Meliodas na taverna Chapéu de Javali para limpar o nome dos Pecados",
+   "ordem": 10,
+   "era": "era-obra",
+   "participantes": [
+    "elizabeth-liones",
+    "meliodas",
+    "hawk"
+   ],
+   "causas": [
+    "ev-pecados-incriminados"
+   ],
+   "gatilhos": [
+    "pecado-ou-cavaleiro-lendario",
+    "pedido-de-ajuda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds"
+   ],
+   "arco": "arco-reuniao",
+   "lugar": "chapeu-de-javali"
+  },
+  {
+   "id": "ev-reuniao",
+   "titulo": "os Pecados se reúnem um a um: Diane, Ban, King, Gowther, Merlin e Escanor",
+   "ordem": 11,
+   "era": "era-obra",
+   "participantes": [
+    "meliodas",
+    "diane",
+    "ban",
+    "king",
+    "gowther",
+    "merlin",
+    "escanor"
+   ],
+   "causas": [
+    "ev-elizabeth-procura"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds"
+   ],
+   "arco": "arco-reuniao"
+  },
+  {
+   "id": "ev-liones-libertada",
+   "titulo": "os Cavaleiros Sacros, manipulados por Fraudrin, tomam Liones; os Pecados libertam o reino",
+   "ordem": 12,
+   "era": "era-obra",
+   "participantes": [
+    "meliodas",
+    "hendrickson",
+    "dreyfus",
+    "fraudrin",
+    "gilthunder",
+    "griamore",
+    "howzer"
+   ],
+   "causas": [
+    "ev-reuniao"
+   ],
+   "gatilhos": [
+    "golpe-de-estado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds"
+   ],
+   "arco": "arco-liones",
+   "lugar": "liones"
+  },
+  {
+   "id": "ev-mandamentos-libertos",
+   "titulo": "os Dez Mandamentos são libertados e Meliodas é morto por eles",
+   "ordem": 20,
+   "era": "era-obra",
+   "participantes": [
+    "meliodas",
+    "zeldris",
+    "estarossa",
+    "galand",
+    "melascula",
+    "derieri",
+    "monspeet",
+    "grayroad",
+    "drole",
+    "gloxinia"
+   ],
+   "causas": [
+    "ev-liones-libertada"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "nanatsu-no-taizai:mandamento-imposto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-mandamentos"
+  },
+  {
+   "id": "ev-escanor-vence-galand",
+   "titulo": "Escanor petrifica Galand",
+   "ordem": 21,
+   "era": "era-obra",
+   "participantes": [
+    "escanor",
+    "galand"
+   ],
+   "causas": [
+    "ev-mandamentos-libertos"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-mandamentos"
+  },
+  {
+   "id": "ev-drole-e-gloxinia",
+   "titulo": "Drole e Gloxinia morrem protegendo os Pecados de Chandler",
+   "ordem": 22,
+   "era": "era-obra",
+   "participantes": [
+    "drole",
+    "gloxinia",
+    "chandler"
+   ],
+   "causas": [
+    "ev-mandamentos-libertos"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "drole",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "gloxinia",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-mandamentos"
+  },
+  {
+   "id": "ev-monspeet-e-derieri",
+   "titulo": "Monspeet se sacrifica; Derieri morre quando Mael destrói seu último coração",
+   "ordem": 30,
+   "era": "era-obra",
+   "participantes": [
+    "monspeet",
+    "derieri",
+    "estarossa"
+   ],
+   "causas": [
+    "ev-escanor-vence-galand"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "monspeet",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "derieri",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-guerra-santa"
+  },
+  {
+   "id": "ev-mael-recupera",
+   "titulo": "Estarossa descobre ser o arcanjo Mael e devolve a Graça do Sol a Escanor",
+   "ordem": 31,
+   "era": "era-obra",
+   "participantes": [
+    "estarossa",
+    "escanor",
+    "ludociel"
+   ],
+   "causas": [
+    "ev-monspeet-e-derieri"
+   ],
+   "gatilhos": [
+    "verdadeira-origem",
+    "perda-de-memoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-guerra-santa"
+  },
+  {
+   "id": "ev-ludociel-se-sacrifica",
+   "titulo": "Ludociel se sacrifica contra o ataque do Rei Demônio; Sariel e Tarmiel caem",
+   "ordem": 32,
+   "era": "era-obra",
+   "participantes": [
+    "ludociel",
+    "sariel",
+    "tarmiel",
+    "estarossa",
+    "rei-demonio"
+   ],
+   "causas": [
+    "ev-mael-recupera"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "ludociel",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "sariel",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-guerra-santa"
+  },
+  {
+   "id": "ev-cusack-e-chandler",
+   "titulo": "Cusack mata Chandler e é morto pelo Rei Demônio, que faz de Zeldris seu recipiente",
+   "ordem": 33,
+   "era": "era-obra",
+   "participantes": [
+    "cusack",
+    "chandler",
+    "rei-demonio",
+    "zeldris"
+   ],
+   "causas": [
+    "ev-ludociel-se-sacrifica"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "chandler",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "cusack",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-guerra-santa"
+  },
+  {
+   "id": "ev-rei-demonio-destruido",
+   "titulo": "Meliodas destrói o Rei Demônio; a morte dele rompe o selo do Caos, que passa a Arthur",
+   "ordem": 34,
+   "era": "era-obra",
+   "participantes": [
+    "meliodas",
+    "rei-demonio",
+    "zeldris",
+    "elizabeth-liones",
+    "ban",
+    "arthur"
+   ],
+   "causas": [
+    "ev-cusack-e-chandler"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "nanatsu-no-taizai:caos-liberto"
+   ],
+   "muda": [
+    {
+     "personagem": "rei-demonio",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "arthur",
+     "campo": "poder",
+     "valor": "Caos"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-guerra-santa"
+  },
+  {
+   "id": "ev-escanor-morre",
+   "titulo": "Escanor dá a vida na batalha final",
+   "ordem": 35,
+   "era": "era-obra",
+   "participantes": [
+    "escanor",
+    "merlin"
+   ],
+   "causas": [
+    "ev-rei-demonio-destruido"
+   ],
+   "gatilhos": [
+    "mestre-se-sacrifica"
+   ],
+   "muda": [
+    {
+     "personagem": "escanor",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-guerra-santa"
+  },
+  {
+   "id": "ev-meliodas-rei",
+   "titulo": "Meliodas casa com Elizabeth e vira rei de Liones; Diane casa com King; Ban com Elaine",
+   "ordem": 40,
+   "era": "era-four-knights",
+   "participantes": [
+    "meliodas",
+    "elizabeth-liones",
+    "diane",
+    "king",
+    "ban",
+    "elaine"
+   ],
+   "causas": [
+    "ev-rei-demonio-destruido"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-escanor-revivido",
+   "titulo": "Escanor volta à vida num corpo artificial",
+   "ordem": 40.5,
+   "era": "era-four-knights",
+   "participantes": [
+    "escanor",
+    "merlin"
+   ],
+   "causas": [
+    "ev-escanor-morre"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "escanor",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-quatro-cavaleiros",
+   "titulo": "a profecia dos Quatro Cavaleiros: Percival, Lancelot, Tristan e Gawain contra Camelot de Arthur e Ironside",
+   "ordem": 41,
+   "era": "era-four-knights",
+   "participantes": [
+    "percival",
+    "lancelot",
+    "tristan",
+    "gawain",
+    "arthur",
+    "ironside"
+   ],
+   "causas": [
+    "ev-meliodas-rei"
+   ],
+   "gatilhos": [
+    "profecia",
+    "nanatsu-no-taizai:profecia-dos-quatro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-epilogo"
+  }
+ ]
+}

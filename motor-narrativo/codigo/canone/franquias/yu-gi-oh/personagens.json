@@ -1,0 +1,917 @@
+{
+ "personagens": [
+  {
+   "id": "yugi-mutou",
+   "nome": "Yugi Mutou",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "amigos-de-yugi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Quebra-Cabeça do Milênio",
+     "sistema": "jogos-das-sombras"
+    },
+    {
+     "nome": "Mago Negro",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "avô",
+     "id": "sugoroku-mutou"
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "origem": "domino",
+   "tracos": [
+    "gentil",
+    "tímido",
+    "leal"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "atem",
+   "nome": "Atem (Yami Yugi)",
+   "papel": "protagonista",
+   "especie": "espirito",
+   "afiliacoes": [
+    {
+     "org": "amigos-de-yugi"
+    },
+    {
+     "org": "sacerdotes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Quebra-Cabeça do Milênio",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "primo",
+     "id": "priest-seto"
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "tracos": [
+    "confiante",
+    "justo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "katsuya-jonouchi",
+   "nome": "Katsuya Jonouchi (Joey)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "amigos-de-yugi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Dragão Negro de Olhos Vermelhos",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "shizuka-jonouchi"
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "anzu-mazaki",
+   "nome": "Anzu Mazaki (Téa)",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "amigos-de-yugi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hiroto-honda",
+   "nome": "Hiroto Honda (Tristan)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "amigos-de-yugi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryo-bakura",
+   "nome": "Ryo Bakura",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "amigos-de-yugi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Anel do Milênio",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "seto-kaiba",
+   "nome": "Seto Kaiba",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kaiba-corp-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Dragão Branco de Olhos Azuis",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "mokuba-kaiba"
+    },
+    {
+     "rel": "pai adotivo",
+     "id": "gozaburo-kaiba"
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "tracos": [
+    "arrogante",
+    "orgulhoso"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mokuba-kaiba",
+   "nome": "Mokuba Kaiba",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kaiba-corp-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "seto-kaiba"
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "miho-nosaka",
+   "nome": "Miho Nosaka",
+   "papel": "amiga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "amigos-de-yugi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "bakura-sombrio",
+   "nome": "Bakura Sombrio (Rei Ladrão)",
+   "papel": "vilão",
+   "especie": "espirito",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Anel do Milênio",
+     "sistema": "jogos-das-sombras"
+    },
+    {
+     "nome": "Olho do Milênio",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pegasus",
+   "nome": "Pegasus J. Crawford",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "industrial-illusions"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Olho do Milênio",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "tracos": [
+    "excêntrico",
+    "enlutado"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "marik-ishtar",
+   "nome": "Marik Ishtar",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ghouls"
+    },
+    {
+     "org": "guardioes-do-tumulo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Cetro do Milênio",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "ishizu-ishtar"
+    },
+    {
+     "rel": "irmão adotivo",
+     "id": "rishid-ishtar"
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "marik-sombrio",
+   "nome": "Marik Sombrio",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ghouls"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Cetro do Milênio",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akhenaden",
+   "nome": "sacerdote Akhenaden",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sacerdotes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Olho do Milênio",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "priest-seto"
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zorc",
+   "nome": "Zorc Necrophades",
+   "papel": "vilão",
+   "especie": "espirito",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sugoroku-mutou",
+   "nome": "Sugoroku Mutou",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "neto",
+     "id": "yugi-mutou"
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "origem": "loja-de-jogos",
+   "genero": "m"
+  },
+  {
+   "id": "ryuji-otogi",
+   "nome": "Ryuji Otogi (Duke)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "amigos-de-yugi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Dados de Masmorra",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shadi",
+   "nome": "Shadi",
+   "papel": "guardião",
+   "especie": "espirito",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Chave do Milênio",
+     "sistema": "jogos-das-sombras"
+    },
+    {
+     "nome": "Balança do Milênio",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ishizu-ishtar",
+   "nome": "Ishizu Ishtar",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "guardioes-do-tumulo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Colar do Milênio",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "marik-ishtar"
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "origem": "museu-de-domino",
+   "genero": "f"
+  },
+  {
+   "id": "rishid-ishtar",
+   "nome": "Rishid Ishtar",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ghouls"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão adotivo",
+     "id": "marik-ishtar"
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mai-kujaku",
+   "nome": "Mai Kujaku",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Harpias",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shizuka-jonouchi",
+   "nome": "Shizuka Jonouchi (Serenity)",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "katsuya-jonouchi"
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rebecca-hawkins",
+   "nome": "Rebecca Hawkins",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "avô",
+     "nome": "Arthur Hawkins"
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "priest-seto",
+   "nome": "sacerdote Seto",
+   "papel": "sacerdote",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sacerdotes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Cetro do Milênio",
+     "sistema": "jogos-das-sombras"
+    },
+    {
+     "nome": "Dragão Branco de Olhos Azuis",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "akhenaden"
+    },
+    {
+     "rel": "primo",
+     "id": "atem"
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mahad",
+   "nome": "sacerdote Mahad",
+   "papel": "sacerdote",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sacerdotes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Mago Negro",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "isis",
+   "nome": "sacerdotisa Isis",
+   "papel": "sacerdotisa",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sacerdotes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Colar do Milênio",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "karim",
+   "nome": "sacerdote Karim",
+   "papel": "sacerdote",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sacerdotes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Balança do Milênio",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shada",
+   "nome": "sacerdote Shada",
+   "papel": "sacerdote",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sacerdotes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Chave do Milênio",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "siamun",
+   "nome": "Siamun (Shimon)",
+   "papel": "vizir",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sacerdotes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mana",
+   "nome": "Mana",
+   "papel": "aprendiz",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sacerdotes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Garota Maga Negra",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kisara",
+   "nome": "Kisara",
+   "papel": "guardiã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Dragão Branco de Olhos Azuis",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gozaburo-kaiba",
+   "nome": "Gozaburo Kaiba",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kaiba-corp-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Exodia Necross",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho adotivo",
+     "id": "seto-kaiba"
+    },
+    {
+     "rel": "filho",
+     "id": "noa-kaiba"
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "noa-kaiba",
+   "nome": "Noa Kaiba",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kaiba-corp-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "gozaburo-kaiba"
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "dartz",
+   "nome": "Dartz",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "orichalcos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Serpente Divina Geh",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "insector-haga",
+   "nome": "Insector Haga (Weevil)",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "insetos",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dinosaur-ryuzaki",
+   "nome": "Dinosaur Ryuzaki (Rex)",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "dinossauros",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bandit-keith",
+   "nome": "Bandit Keith",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "espa-roba",
+   "nome": "Espa Roba",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Jinzo",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryota-kajiki",
+   "nome": "Ryota Kajiki (Mako)",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Fortaleza Baleia Flutuante",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "diva",
+   "nome": "Diva",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Cubo Quântico",
+     "sistema": "jogos-das-sombras"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ygo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "siegfried",
+   "nome": "Siegfried von Schroeder",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  }
+ ]
+}

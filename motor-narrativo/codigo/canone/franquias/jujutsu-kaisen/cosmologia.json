@@ -1,0 +1,96 @@
+{
+ "eras": [
+  {
+   "id": "era-heian",
+   "nome": "Era Heian, a era de ouro do jujutsu",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "cerca de mil anos antes da história: Sukuna, Kenjaku, Tengen, Uraume e os feiticeiros que voltam no Jogo do Abate viveram aqui",
+   "fontes": [
+    "wp-jjk",
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "era-antiga",
+   "nome": "Séculos seguintes (Edo e Meiji)",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "feiticeiros como Ishigori Ryu viveram na era Edo; Kenjaku troca de corpo várias vezes, inclusive o de Noritoshi Kamo",
+   "fontes": [
+    "wp-jjk-personagens",
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "era-passado-recente",
+   "nome": "Juventude de Gojo e Geto (2006–2007)",
+   "ancora": "antes-da-obra",
+   "ordem": 3,
+   "descricao": "a missão do Recipiente do Plasma Estelar e a deserção de Geto",
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "era-jjk0",
+   "nome": "Ano de Yuta (2017)",
+   "ancora": "antes-da-obra",
+   "ordem": 4,
+   "descricao": "Yuta Okkotsu entra na escola de Tóquio; Geto ataca na véspera de Natal",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "era-obra",
+   "nome": "A história principal (2018)",
+   "ancora": "obra",
+   "ordem": 5,
+   "descricao": "de Yuji engolir o dedo até a queda de Sukuna em Shinjuku",
+   "fontes": [
+    "wp-jjk",
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "era-epilogo",
+   "nome": "Depois de Shinjuku",
+   "ancora": "depois-da-obra",
+   "ordem": 6,
+   "descricao": "os epílogos do volume 30 e, décadas depois, Modulo",
+   "fontes": [
+    "wp-jjk",
+    "wp-jjk-personagens"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-humano",
+   "nome": "o mundo comum",
+   "descricao": "o Japão contemporâneo, onde maldições nascem da energia negativa das pessoas",
+   "fontes": [
+    "wp-jjk"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-energia-negativa",
+   "nome": "a energia amaldiçoada vem das emoções negativas",
+   "descricao": "todo ser vivo produz energia amaldiçoada; quem não controla deixa vazar, e o acúmulo vira maldição",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "lei-votos",
+   "nome": "votos vinculantes",
+   "descricao": "uma restrição aceita por vontade própria, ou imposta no nascimento, aumenta o poder em troca de algo",
+   "fontes": [
+    "wp-jjk"
+   ]
+  }
+ ]
+}

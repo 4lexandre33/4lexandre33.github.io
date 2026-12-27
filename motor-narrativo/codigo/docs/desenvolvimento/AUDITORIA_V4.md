@@ -6,12 +6,12 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
-| Módulos JavaScript | — | 272 |
-| Linhas dos módulos | 16.650 | 33.190 |
+| Módulos JavaScript | — | 278 |
+| Linhas dos módulos | 16.650 | 33.730 |
 | Tamanho de obra.js | 175 KB | 10 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 106 |
 
-Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): ablacao.js, alinhamento-semantico.js, alma-corpo.js, analiseobra.js, armazenamento.js, arvore.js, assistente-importacao.js, atos-de-fala.js, autoridade.js, avaliacao-humana.js, backup-obra.js, benchmark-agencia.js, benchmark-literario.js, biblioteca.js, busca-hibrida.js, cadeia-causal.js, calibracao-humana.js, camadas-canone.js, camadas-tabelas-lexico.js, camadas-tabelas.js, camadas.js, canone.js, casar.js, catalogo.js, catalogos/bibliotecas.js, centering.js, classes.js, comandos-revisao.js, combinacoes.js, comparar-fatos-texto.js, composicao-dados.js, composicao.js, conceitos-novos.js, confianca-gradual.js, confirmacao.js, confronto-texto.js, conjugar.js, contagem.js, continuidade.js, contratos-canonicos.js, contratos-mn.js, contratos.js, conversao-universos.js, correferencia.js, curvas-genero.js, dados/calibracao-humana.js, dados/camadas-composicao.js, dados/valencias-2.js, dados/valencias.js, decisao-acessivel.js, deliberacao-bdi.js, detectores/index.js, diagnostico-obra.js, diferidos.js, direcao-retroalimentada.js, diversidade-niveis.js, dramaturgia.js, edicao-ramo.js, emergencia.js, emocao-avaliada.js, emocoes-multitemporais.js, emocoes.js, entidades.js, epistemico.js, equivalencia-texto.js, escala-semantica.js, estrutura.js, eventos.js, expressao-referencial.js, fabula-discurso.js, faccoes.js, ficha-personagem.js, ficha.js, fidelidade.js, fila-fora-de-cena.js, final-autoral.js, fora-de-cena.js, frames.js, funcao-cena.js, futuros-alternativos.js, gramatica.js, guarda-canonica.js, historia-fato.js, htn-niveis.js, htn-operadores.js, index-mn.js, index.js, indice-frio.js, inferencia.js, informacao-leitor.js, inspetor-obra.js, intencoes.js, intercambio-obra.js, interesse-janelas.js, ipocl.js, kb-conceitos.js, leitorseres.js, lexico-grande.js, lexico.js, lote-duravel.js, lote-editorial.js, lote-worker-alvo.js, lote-worker.js, lotes.js, memoria-contratos.js, memoria-leitor.js, memoria-niveis.js, mente-motivacional.js, modelos-json.js, ngramas-kn.js, niveis-detalhe.js, obrigacoes-futuras.js, observabilidade.js, opcoes-ambiente.js, operadores-criativos.js, oracao.js, orcamento-memoria.js, ordem-relato.js, pacote-editorial.js, pcfg.js, perfil-editorial.js, perfil-linguistico.js, perfis-estilo.js, perfis-extensos.js, perfis-piloto.js, pergunta-resposta.js, personagens.js, perspectivas.js, planejador.js, plano-hierarquico.js, planos-concorrentes.js, preparacao-pagamento.js, preprocessar.js, previa-impacto.js, previsao-transmigrado.js, progressao-poder.js, projecao-custo.js, projecoes-incrementais.js, proposicoes.js, re.js, recuperacao-cena.js, recuperacao-hibrida.js, registro.js, reparo.js, repeticao-situacao.js, replanejamento.js, resumos-reversiveis.js, retcon.js, revisao-discursiva.js, segmentar.js, sentido.js, sentidos.js, subtexto.js, subtramas.js, sugestoes.js, taxonomia3.js, temporal.js, tipos.js, transferencia.js, valencia.js, verificadores.js, viagem-mundos.js, vida-emocional.js, vinculo-frases.js, viradas-obra.js, voz-interlocutor.js.
+Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): ablacao.js, alinhamento-semantico.js, alma-corpo.js, analiseobra.js, armazenamento.js, arvore.js, assistente-importacao.js, atos-de-fala.js, autoridade.js, avaliacao-humana.js, backup-obra.js, benchmark-agencia.js, benchmark-literario.js, biblioteca.js, busca-hibrida.js, cadeia-causal.js, cadeia-narrativa.js, calibracao-humana.js, camadas-canone.js, camadas-tabelas-lexico.js, camadas-tabelas.js, camadas.js, canone-base.js, canone-compilar.js, canone.js, casar.js, catalogo.js, catalogos/bibliotecas.js, centering.js, classes.js, comandos-revisao.js, combinacoes.js, comparar-fatos-texto.js, composicao-dados.js, composicao.js, conceitos-novos.js, confianca-gradual.js, confirmacao.js, confronto-texto.js, conjugar.js, contagem.js, continuidade.js, contratos-canonicos.js, contratos-mn.js, contratos.js, conversao-universos.js, correferencia.js, curvas-genero.js, dados/calibracao-humana.js, dados/camadas-composicao.js, dados/gatilhos-g0g1.js, dados/gatilhos-g2.js, dados/valencias-2.js, dados/valencias.js, decisao-acessivel.js, deliberacao-bdi.js, detectores/index.js, diagnostico-obra.js, diferidos.js, direcao-retroalimentada.js, diversidade-niveis.js, dramaturgia.js, edicao-ramo.js, emergencia.js, emocao-avaliada.js, emocoes-multitemporais.js, emocoes.js, entidades.js, epistemico.js, equivalencia-texto.js, escala-semantica.js, estrutura.js, eventos.js, expressao-referencial.js, fabula-discurso.js, faccoes.js, ficha-personagem.js, ficha.js, fidelidade.js, fila-fora-de-cena.js, final-autoral.js, fora-de-cena.js, frames.js, funcao-cena.js, futuros-alternativos.js, gatilhos.js, gramatica.js, guarda-canonica.js, historia-fato.js, htn-niveis.js, htn-operadores.js, index-mn.js, index.js, indice-frio.js, inferencia.js, informacao-leitor.js, inspetor-obra.js, intencoes.js, intercambio-obra.js, interesse-janelas.js, ipocl.js, kb-conceitos.js, leitorseres.js, lexico-grande.js, lexico.js, lote-duravel.js, lote-editorial.js, lote-worker-alvo.js, lote-worker.js, lotes.js, memoria-contratos.js, memoria-leitor.js, memoria-niveis.js, mente-motivacional.js, modelos-json.js, ngramas-kn.js, niveis-detalhe.js, obrigacoes-futuras.js, observabilidade.js, opcoes-ambiente.js, operadores-criativos.js, oracao.js, orcamento-memoria.js, ordem-relato.js, pacote-editorial.js, pcfg.js, perfil-editorial.js, perfil-linguistico.js, perfis-estilo.js, perfis-extensos.js, perfis-piloto.js, pergunta-resposta.js, personagens.js, perspectivas.js, planejador.js, plano-hierarquico.js, planos-concorrentes.js, preparacao-pagamento.js, preprocessar.js, previa-impacto.js, previsao-transmigrado.js, progressao-poder.js, projecao-custo.js, projecoes-incrementais.js, proposicoes.js, re.js, recuperacao-cena.js, recuperacao-hibrida.js, registro.js, reparo.js, repeticao-situacao.js, replanejamento.js, resumos-reversiveis.js, retcon.js, revisao-discursiva.js, segmentar.js, sentido.js, sentidos.js, subtexto.js, subtramas.js, sugestoes.js, taxonomia3.js, temporal.js, tipos.js, transferencia.js, valencia.js, verificadores.js, viagem-mundos.js, vida-emocional.js, vinculo-frases.js, viradas-obra.js, voz-interlocutor.js.
 
 ## Módulos
 
@@ -55,7 +55,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | saga.js | 238 | 21.5 | 1 | 4 | sim | Saga — motivos decidem o enredo em obras longas (Parte 24, faixas 174–176). |
 | detectores/index.js | 235 | 11.8 | 9 | 2 | não | T8–T15 · Os 8 detectores, um por função do narrador. |
 | dimensoes.js | 234 | 25.1 | 12 | 5 | sim | De onde cada dimensão é calculada (documentação e teste leem daqui). |
-| causal.js | 232 | 25.5 | 5 | 5 | sim | Fase 5 · grafo causal e consequências em cascata (seções 30 e 31 da especificação v4). |
+| causal.js | 232 | 25.5 | 5 | 7 | sim | Fase 5 · grafo causal e consequências em cascata (seções 30 e 31 da especificação v4). |
 | morfologia.js | 231 | 18.8 | 13 | 16 | sim | Fase 6 · morfologia do português do Brasil (seção 36: verbos irregulares e particularidades do PB). |
 | serializacao.js | 222 | 20.8 | 12 | 39 | sim | Motor narrativo — v4.3 · Serialização de grafos de estado (P02-D, BUG-030). |
 | combinacoes.js | 220 | 19.7 | 10 | 1 | não | Parte 29 · léxico combinatório: com quem cada palavra se combina. |
@@ -69,7 +69,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | obra-preparo-02.js | 207 | 39.7 | 5 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: obra-preparo-02 — parte de gerarObra (obra.js), movida para um módulo próprio. |
 | frames.js | 206 | 24 | 13 | 1 | não | Motor narrativo — v4.38 · P09-A: frames semânticos (seção 83). |
 | rede.js | 203 | 16.2 | 2 | 4 | sim | Parte 28 · a rede: a camada 1 (operações narrativas) dentro do gerador. |
-| motivos.js | 202 | 18.2 | 5 | 11 | sim | Motivos — do abstrato ao concreto (Parte 23, faixas 153–155). |
+| motivos.js | 202 | 18.2 | 5 | 12 | sim | Motivos — do abstrato ao concreto (Parte 23, faixas 153–155). |
 | nucleo-tabelas.js | 194 | 21.6 | 14 | 2 | sim | Motor narrativo — v5.47 · P15-A-01: nucleo-tabelas.js — declarações de nucleo.js que não dependem do resto do módulo |
 | coletivos.js | 190 | 17.7 | 12 | 6 | sim | Motor narrativo — v4.36 · P05-G: agentes coletivos (organizações, clãs, conselhos, facções). |
 | classes.js | 188 | 13.9 | 3 | 3 | não | Classes de palavras e papel semântico de cada palavra na narração. |
@@ -85,6 +85,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | emocoes.js | 167 | 13.5 | 2 | 2 | não | Leitor de emoções, motivos, gatilhos, oposição, obstáculos e necessidade em QUALQUER texto (Parte 23, faixa 161). |
 | catalogo.js | 166 | 15.5 | 4 | 4 | não | Catálogo do mundo narrativo: o que existe na história, por categoria e subtipo. |
 | pontuacao.js | 165 | 17.8 | 10 | 6 | sim | Fase 7 · pontuação multidimensional (seção 50), restrições obrigatórias (49) e calibração das métricas. |
+| canone-base.js | 162 | 16.5 | 14 | 3 | não | Motor narrativo — CA-C01, CA-C05, CA-C07: base canônica por franquia (formato 1). |
 | agentes-base.js | 161 | 14 | 7 | 5 | sim | Motor narrativo — v5.47 · P15-A-01: a base de agentes.js (tabelas e auxiliares do nível do módulo), separada |
 | analiseobra.js | 161 | 10.1 | 4 | 2 | não | Motor narrativo — v1.7 · Análise da obra (forma + narratologia). |
 | fabula-discurso.js | 159 | 14.1 | 6 | 1 | não | Motor narrativo — v4.49 · P08-A: separação entre fábula e discurso (seção 73). |
@@ -94,14 +95,16 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | obra.js | 147 | 10 | 5 | 6 | sim | MN-H09: palavras do corpo do capítulo (sem a linha do título), contadas no texto final, depois da revisão. |
 | deliberador.js | 146 | 12.4 | 11 | 4 | sim | Deliberador único (seção 147, P18-D-01): o mesmo caminho de decisão para personagem, criatura, agente coletivo e narrador. |
 | htn-niveis.js | 146 | 13.7 | 5 | 1 | não | Motor narrativo — v4.39 · P06-A: planejamento hierárquico em níveis, com horizonte móvel (seção 55). |
-| fontes.js | 143 | 17.7 | 6 | 9 | sim | Fontes motivacionais (seção 144, P18-A-01) — O QUE move o agente; o COMO ele julga fica em criterios.js. |
+| fontes.js | 143 | 17.7 | 6 | 10 | sim | Fontes motivacionais (seção 144, P18-A-01) — O QUE move o agente; o COMO ele julga fica em criterios.js. |
 | sintaxe.js | 142 | 11.1 | 16 | 6 | sim | Fase 6 · gramática composicional (seção 36): a frase sai de estruturas com traços, não de um molde fechado. |
 | recuperacao-hibrida.js | 141 | 10.1 | 5 | 1 | não | Motor narrativo — v4.31 · P04-B: recuperação associativa híbrida (léxica, semântica, estrutural e causal). |
 | leitor-informacional.js | 139 | 12.4 | 9 | 3 | sim | O que o leitor espera de uma tentativa em cada fase do arco (antes de ver o que acontece nele). |
 | obra-capitulo-04.js | 138 | 27.6 | 3 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: obra-capitulo-04 — parte de gerarObra (obra.js), movida para um módulo próprio. |
+| cadeia-narrativa.js | 136 | 14.2 | 13 | 2 | não | Motor narrativo — CA-A02 e CA-A03: a cadeia causal narrativa (análise em docs/desenvolvimento/ANALISE_CADEIA_CAUSAL.md). |
+| gatilhos.js | 136 | 10.7 | 4 | 3 | não | Motor narrativo — CA-B01 e CA-B05: gatilhos em níveis, do abstrato ao concreto. |
 | diretor.js | 134 | 11.1 | 10 | 4 | sim | O narrador como diretor dramático (seção 150, P18-G-01). |
 | obstaculos.js | 128 | 13.4 | 5 | 4 | sim | Obstáculos passivos, oposição ativa e gatilhos (Parte 23, faixas 156–158). |
-| porques.js | 128 | 8.8 | 9 | 5 | sim | Cadeias de porquês (seção 145, P18-B-01): toda intenção voluntária tem um motivo, e todo motivo tem motivo, até uma raiz. |
+| porques.js | 128 | 8.8 | 9 | 6 | sim | Cadeias de porquês (seção 145, P18-B-01): toda intenção voluntária tem um motivo, e todo motivo tem motivo, até uma raiz. |
 | memoria-contratos.js | 127 | 12.4 | 5 | 1 | não | Motor narrativo — v4.21 · P04-A-01 · contratos das 15 camadas de memória (seção 37 da especificação mestra). |
 | sentido.js | 126 | 6.5 | 3 | 4 | não | Leitor por protótipos: entende o sentido de uma frase comparando-a com frases-exemplo rotuladas. |
 | espaco-tempo.js | 124 | 9.5 | 11 | 3 | sim | Motor narrativo — v4.24 · P03-E · espaço e tempo no núcleo. |
@@ -127,6 +130,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | inferencia.js | 99 | 7.7 | 3 | 1 | não | Motor narrativo — v4.13 · Motor de inferência com justificativa (P03-F, seção 36 da especificação mestra). |
 | atributos.js | 98 | 8.7 | 7 | 4 | sim | Registro de atributos em famílias, declarado em dados (seção 152, P18-I-01). |
 | catalogos/vocab.js | 97 | 11.7 | 4 | 2 | sim | Vocabulário curado dos catálogos (Parte 24, C4–C7). Escrito para o motor: palavras comuns, com gênero e número, |
+| canone-compilar.js | 95 | 12.7 | 1 | 1 | não | Motor narrativo — CA-C04 e CA-C06: compilar a base canônica de uma franquia num pacote jogável. |
 | teoria-mente.js | 95 | 7.3 | 2 | 3 | sim | Motor narrativo — v4.41 · P05-E: teoria da mente configurável (crenças sobre crenças, seção 50). |
 | conjugar.js | 94 | 6.5 | 3 | 7 | não | L3 · Conjugador simples do português (o suficiente para reconhecer verbos na narração). |
 | memoria-leitor.js | 94 | 7.6 | 3 | 1 | não | Motor narrativo — v4.33 · P04-E: memória do leitor. |
@@ -135,8 +139,8 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | obra-capitulo-06.js | 91 | 16 | 4 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: obra-capitulo-06 — parte de gerarObra (obra.js), movida para um módulo próprio. |
 | taxonomia3.js | 90 | 5.7 | 5 | 2 | não | Terceiro nível da taxonomia: subtipos dos subtipos. |
 | consolidacao.js | 89 | 8.5 | 4 | 3 | sim | Motor narrativo — v4.30 · P04-C: consolidação em níveis (cena → capítulo → arco → saga → obra). |
+| index-mn.js | 88 | 8.2 | 0 | 1 | não | Motor narrativo — exportações do programa MN (separadas do index.js para manter cada arquivo abaixo de 60 KB). |
 | contratos-mn.js | 87 | 8.6 | 7 | 2 | não | Motor narrativo — MN-A05: contratos de domínio (Evento, Estado, Cena, Plano, Fato, Capítulo, Salvo) com validação de |
-| index-mn.js | 84 | 7.5 | 0 | 1 | não | Motor narrativo — exportações do programa MN (separadas do index.js para manter cada arquivo abaixo de 60 KB). |
 | catalogos/esquema.js | 83 | 5 | 2 | 1 | sim | Motor de catálogos por esquema (Parte 24, faixa 167). |
 | revisao-discursiva.js | 83 | 6.9 | 5 | 1 | não | Motor narrativo — v5.46 · P11-D-01: revisão discursiva (ordem, foco, transições). |
 | atos-fala.js | 82 | 9.7 | 4 | 3 | sim | Motor narrativo — v5.28 · P10-B-01: os 26 atos de fala (seção 92) com conteúdo, intenção, destinatário, |
@@ -283,8 +287,10 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | dados/colocacoes.js | 6 | 32.2 | 3 | 2 | sim |  |
 | perfis-piloto.js | 5 | 0.2 | 1 | 1 | não | Compatibilidade: os perfis do elenco do piloto, lidos dos dados do universo (universos/jujutsu/perfis.json). |
 | dados/calibracao-humana.js | 4 | 1.2 | 1 | 0 | não |  |
+| dados/gatilhos-g0g1.js | 4 | 41.3 | 2 | 1 | não |  |
 | dados/valencias.js | 4 | 39.8 | 1 | 1 | não |  |
 | dados/camadas-composicao.js | 3 | 1.9 | 1 | 1 | não |  |
+| dados/gatilhos-g2.js | 3 | 32.9 | 1 | 1 | não |  |
 | dados/pacotes.js | 3 | 30.2 | 1 | 4 | sim |  |
 | dados/preferencias-calibradas.js | 3 | 0.2 | 1 | 1 | sim |  |
 | dados/valencias-2.js | 3 | 39.7 | 1 | 1 | não |  |
@@ -564,3 +570,117 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | MN-N08 | Consultar a cadeia de nove elos (5 → 4.800) com arquivo frio, segredo parcial e ramo evitado | undefined | concluida |
 | MN-P08 | Executar o caso Lara: transmigração em 12 capítulos e carta no capítulo 900 | undefined | concluida |
 | MN-G09 | Ligar à geração a dramaturgia da v5.39–5.47 (escalada, viradas, clímax, cena e sequela) | undefined | concluida |
+| CA-A01 | Analisar a cadeia gatilho → motivo → objetivo → ação → conflito → desfecho → resultado → consequência contra a teoria narrativa e o motor | undefined | concluida |
+| CA-A02 | Esquema e validador da cadeia narrativa (etapas, ordem parcial, conflito antes da ação, laço consequência → gatilho, reação) | undefined | concluida |
+| CA-A03 | Explicar qualquer evento do diário pela cadeia completa, usando os módulos que já existem | undefined | concluida |
+| CA-B01 | Modelo dos níveis de gatilho G0 (primitivo) a G5 (instância na obra), com vários pais e sem ciclos | undefined | concluida |
+| CA-B02 | Catálogo G0: gatilhos primitivos universais com avaliações, motivos, objetivos, conflitos, desfechos e consequências típicas | undefined | concluida |
+| CA-B03 | Catálogo G1: situações arquetípicas que valem em qualquer história | undefined | concluida |
+| CA-B04 | Catálogo G2: gêneros e tropos (transmigração, reencarnação, isekai, inserção, batalha, torneio, mecha, horror de sobrevivência, jogo mortal, monstros parceiros, duelo de cartas, espionagem, romance) | undefined | concluida |
+| CA-B05 | Operações: generalizar, concretizar pelo universo, transpor para outro universo (crossover) e sugerir pelo estado | undefined | concluida |
+| CA-B06 | Gerador aceita gatilho do catálogo e o diário registra o nível | undefined | pendente |
+| CA-C01 | Formato da base canônica por franquia (manifesto, continuidades, canonicidade, módulos) com validador, integridade referencial e fonte por afirmação | undefined | concluida |
+| CA-C02 | Ferramentas de ingestão com registro de fonte e normalização de nomes (pt-BR e original) | undefined | concluida |
+| CA-C03 | Cobertura medida por franquia nos níveis A (núcleo), B (aprofundado) e C (exaustivo) | undefined | concluida |
+| CA-C04 | Compilar base canônica em pacote jogável (formato 2) por continuidade e ponto de corte | undefined | concluida |
+| CA-C05 | Consulta do estado do mundo num ponto da linha do tempo (quem vive, onde, com que poder e afiliação) | undefined | concluida |
+| CA-C06 | Modos de entrada: transmigração, reencarnação, inserção, troca de corpo, invocação e regressão | undefined | concluida |
+| CA-C07 | Eras e "início dos tempos": da origem do universo ao epílogo mais recente, com âncoras relativas | undefined | concluida |
+| CA-D01 | Núcleo canônico de Jujutsu Kaisen (mangá (principal), anime, filme 0) | undefined | concluida |
+| CA-D02 | Núcleo canônico de Dragon Ball (Dragon Ball, Z, Super (mangá e anime), GT (não canônico), filmes) | undefined | concluida |
+| CA-D03 | Núcleo canônico de Naruto e Boruto (Naruto (mangá principal), Shippuden (anime), Boruto: Naruto Next Generations e Two Blue Vortex, novels Hiden e Shinden) | undefined | concluida |
+| CA-D04 | Núcleo canônico de Bleach (mangá, anime, Thousand-Year Blood War, novels Can't Fear Your Own World) | undefined | concluida |
+| CA-D05 | Núcleo canônico de Demon Slayer (Kimetsu no Yaiba) (mangá, anime, filmes) | undefined | concluida |
+| CA-D06 | Núcleo canônico de My Hero Academia (Boku no Hero Academia) (mangá, anime, Vigilantes, filmes) | undefined | concluida |
+| CA-D07 | Núcleo canônico de The Seven Deadly Sins (Nanatsu no Taizai) (mangá, anime, Four Knights of the Apocalypse) | undefined | concluida |
+| CA-D08 | Núcleo canônico de One Piece (mangá, anime (fillers marcados), filmes, SBS e databooks) | undefined | concluida |
+| CA-D09 | Núcleo canônico de Sekirei (mangá, anime) | undefined | concluida |
+| CA-D10 | Núcleo canônico de Neon Genesis Evangelion (série de TV, End of Evangelion, mangá, Rebuild (continuidade divergente)) | undefined | concluida |
+| CA-D11 | Núcleo canônico de Pokémon (jogos principais (gerações I a IX e enredo de cada um), anime (Ash e Horizons), mangá Adventures (continuidade à parte)) | undefined | concluida |
+| CA-D12 | Núcleo canônico de Digimon (Adventure, 02, Tamers, Frontier, Savers, Xros Wars, Appmon, Adventure 2020, Ghost Game, Tri e Last Evolution, jogos) | undefined | concluida |
+| CA-D13 | Núcleo canônico de Yu-Gi-Oh! (mangá original, Duel Monsters, GX, 5D's, ZEXAL, ARC-V, VRAINS, SEVENS, Go Rush) | undefined | concluida |
+| CA-D14 | Núcleo canônico de Zatch Bell! (Konjiki no Gash!!) (mangá, anime, Gash 2) | undefined | concluida |
+| CA-D15 | Núcleo canônico de Code Geass (R1, R2, filmes (Re;surrection), Akito) | undefined | concluida |
+| CA-D16 | Núcleo canônico de Berserk (mangá (principal), animes e filmes) | undefined | concluida |
+| CA-D17 | Núcleo canônico de Basilisk (mangá e anime (Kōga Ninpō Chō), Ōka Ninpō Chō) | undefined | concluida |
+| CA-D18 | Núcleo canônico de Hell's Paradise (Jigokuraku) (mangá, anime) | undefined | concluida |
+| CA-D19 | Núcleo canônico de Hunter x Hunter (mangá, anime 1999 e 2011) | undefined | pendente |
+| CA-D20 | Núcleo canônico de Toriko (mangá, anime) | undefined | pendente |
+| CA-D21 | Núcleo canônico de Prison School (mangá, anime) | undefined | pendente |
+| CA-D22 | Núcleo canônico de Rosario + Vampire (mangá (temporadas I e II), anime) | undefined | pendente |
+| CA-D23 | Núcleo canônico de Mahou Sensei Negima! e UQ Holder! (Negima (mangá, animes), UQ Holder! (continuação)) | undefined | pendente |
+| CA-D24 | Núcleo canônico de Lord of Mysteries (romance (volume 1 a 8), donghua, Circle of Inevitability (continuação)) | undefined | pendente |
+| CA-D25 | Núcleo canônico de Sakamoto Days (mangá, anime) | undefined | pendente |
+| CA-D26 | Núcleo canônico de Mirai Nikki (Future Diary) (mangá, anime, Redial) | undefined | pendente |
+| CA-D27 | Núcleo canônico de Spy x Family (mangá, anime, filme) | undefined | pendente |
+| CA-D28 | Núcleo canônico de Black Clover (mangá, anime, filme) | undefined | pendente |
+| CA-D29 | Núcleo canônico de Yu Yu Hakusho (mangá, anime) | undefined | pendente |
+| CA-D30 | Núcleo canônico de JoJo's Bizarre Adventure (partes 1 a 9 (Phantom Blood a The JOJOLands), animes) | undefined | pendente |
+| CA-D31 | Núcleo canônico de Highschool of the Dead (mangá, anime) | undefined | pendente |
+| CA-D32 | Núcleo canônico de Cardcaptor Sakura (mangá, anime, Clear Card) | undefined | pendente |
+| CA-D33 | Núcleo canônico de InuYasha (mangá, anime, The Final Act, Yashahime (continuação do anime)) | undefined | pendente |
+| CA-D34 | Núcleo canônico de Rurouni Kenshin (Samurai X) (mangá, anime 1996 e 2023, Hokkaido-hen) | undefined | pendente |
+| CA-D35 | Núcleo canônico de Akame ga Kill! (mangá, Zero (prólogo), anime (final divergente)) | undefined | pendente |
+| CA-D36 | Núcleo canônico de Overlord (romance (light novel), anime) | undefined | pendente |
+| CA-D37 | Núcleo canônico de Magi (The Labyrinth of Magic e Adventure of Sinbad) (Magi (mangá, anime), Adventure of Sinbad (prequela)) | undefined | pendente |
+| CA-D38 | Núcleo canônico de Astra Lost in Space (mangá, anime) | undefined | pendente |
+| CA-D39 | Núcleo canônico de Chobits (mangá, anime) | undefined | pendente |
+| CA-D40 | Núcleo canônico de Fullmetal Alchemist (mangá e Brotherhood (principal), anime 2003 (continuidade divergente)) | undefined | pendente |
+| CA-E01 | Aprofundar Jujutsu Kaisen: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E02 | Aprofundar Dragon Ball: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E03 | Aprofundar Naruto e Boruto: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E04 | Aprofundar Bleach: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E05 | Aprofundar Demon Slayer (Kimetsu no Yaiba): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E06 | Aprofundar My Hero Academia (Boku no Hero Academia): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E07 | Aprofundar The Seven Deadly Sins (Nanatsu no Taizai): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E08 | Aprofundar One Piece: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E09 | Aprofundar Sekirei: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E10 | Aprofundar Neon Genesis Evangelion: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E11 | Aprofundar Pokémon: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E12 | Aprofundar Digimon: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E13 | Aprofundar Yu-Gi-Oh!: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E14 | Aprofundar Zatch Bell! (Konjiki no Gash!!): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E15 | Aprofundar Code Geass: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E16 | Aprofundar Berserk: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E17 | Aprofundar Basilisk: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E18 | Aprofundar Hell's Paradise (Jigokuraku): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E19 | Aprofundar Hunter x Hunter: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E20 | Aprofundar Toriko: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E21 | Aprofundar Prison School: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E22 | Aprofundar Rosario + Vampire: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E23 | Aprofundar Mahou Sensei Negima! e UQ Holder!: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E24 | Aprofundar Lord of Mysteries: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E25 | Aprofundar Sakamoto Days: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E26 | Aprofundar Mirai Nikki (Future Diary): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E27 | Aprofundar Spy x Family: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E28 | Aprofundar Black Clover: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E29 | Aprofundar Yu Yu Hakusho: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E30 | Aprofundar JoJo's Bizarre Adventure: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E31 | Aprofundar Highschool of the Dead: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E32 | Aprofundar Cardcaptor Sakura: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E33 | Aprofundar InuYasha: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E34 | Aprofundar Rurouni Kenshin (Samurai X): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E35 | Aprofundar Akame ga Kill!: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E36 | Aprofundar Overlord: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E37 | Aprofundar Magi (The Labyrinth of Magic e Adventure of Sinbad): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E38 | Aprofundar Astra Lost in Space: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E39 | Aprofundar Chobits: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E40 | Aprofundar Fullmetal Alchemist: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-F01 | Pokémon: todas as espécies e formas (tipos, geração, evoluções, região) e o enredo de cada jogo principal | undefined | pendente |
+| CA-F02 | Pokémon: golpes, habilidades, tabela de tipos e itens-chave | undefined | pendente |
+| CA-F03 | Digimon: espécies, níveis de evolução e atributos do elenco das séries | undefined | pendente |
+| CA-F04 | Catálogos de poderes: frutas do diabo, Stands, zanpakutō, individualidades, técnicas e kekkei genkai, Nen, grimórios, respirações | undefined | pendente |
+| CA-F05 | Yu-Gi-Oh!: cartas e arquétipos usados pelos personagens e as regras de duelo de cada era | undefined | pendente |
+| CA-F06 | Lord of Mysteries: os 22 caminhos e suas sequências, artefatos selados e divindades | undefined | pendente |
+| CA-F07 | Glossário pt-BR e original de todas as franquias (nomes oficiais no Brasil quando existirem) | undefined | pendente |
+| CA-F08 | Índice das cosmologias: do início dos tempos de cada franquia lado a lado | undefined | pendente |
+| CA-G01 | Matriz de compatibilidade dos sistemas de poder entre as franquias e regras de conversão padrão | undefined | pendente |
+| CA-G02 | Compilar crossover de duas ou mais franquias (ponto de corte em cada, relógios, conversões e pontes canônicas) | undefined | pendente |
+| CA-G03 | Gerar um capítulo de transmigração ou reencarnação em cada franquia | undefined | pendente |
+| CA-G04 | Demonstração: um viajante atravessa três franquias com continuidade | undefined | pendente |
+| CA-G05 | Gatilhos de nível G3/G4 das franquias movendo os personagens no gerador | undefined | pendente |
+| CA-H01 | Auditoria de amostra das afirmações contra as fontes citadas, feita por um revisor separado | undefined | pendente |
+| CA-H02 | Consistência temporal e de estado (ninguém age depois de morto, idades possíveis, afiliações sem sobreposição) | undefined | pendente |
+| CA-H03 | Relatório final de cobertura por franquia e nível, com as lacunas | undefined | pendente |
+| CA-H04 | Manual do autor para a base canônica (franquia, continuidade, ponto de corte, modo de entrada, crossover) | undefined | pendente |
+| CA-H05 | Encerrar o programa CA: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte | undefined | pendente |

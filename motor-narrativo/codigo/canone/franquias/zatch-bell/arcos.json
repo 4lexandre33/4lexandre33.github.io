@@ -1,0 +1,71 @@
+{
+ "arcos": [
+  {
+   "id": "arco-inicio",
+   "nome": "Early battles",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-zatch-e-kiyo",
+    "ev-reycom",
+    "ev-brago",
+    "ev-kolulu"
+   ],
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "arco-zofis",
+   "nome": "Zofis arc",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-zofis",
+    "ev-zofis-cai"
+   ],
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "arco-faudo",
+   "nome": "Faudo arc",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-faudo",
+    "ev-zeno-pede-perdao"
+   ],
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "arco-clear-note",
+   "nome": "Clear Note arc",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-clear-note",
+    "ev-clear-note-cai"
+   ],
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "arco-final",
+   "nome": "Ending",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-zatch-rei",
+    "ev-carta"
+   ],
+   "fontes": [
+    "wp-zatch"
+   ]
+  }
+ ]
+}

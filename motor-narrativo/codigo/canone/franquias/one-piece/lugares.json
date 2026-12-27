@@ -1,0 +1,133 @@
+{
+ "lugares": [
+  {
+   "id": "east-blue",
+   "nome": "East Blue",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "vila-moinho",
+   "nome": "Vila Moinho",
+   "dentro": "east-blue",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "loguetown",
+   "nome": "Loguetown",
+   "dentro": "east-blue",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "arlong-park",
+   "nome": "Arlong Park",
+   "dentro": "east-blue",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "alabasta",
+   "nome": "Alabasta",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "skypiea",
+   "nome": "Skypiea",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "water-7",
+   "nome": "Water 7",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "enies-lobby",
+   "nome": "Enies Lobby",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "thriller-bark",
+   "nome": "Thriller Bark",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "sabaody",
+   "nome": "Arquipélago Sabaody",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "impel-down",
+   "nome": "Impel Down",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "marineford",
+   "nome": "Marineford",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "ilha-dos-tritoes",
+   "nome": "Ilha dos Tritões",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "dressrosa",
+   "nome": "Dressrosa",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "whole-cake",
+   "nome": "Whole Cake Island",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "wano",
+   "nome": "País de Wano",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "egghead",
+   "nome": "Egghead",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "elbaph",
+   "nome": "Elbaph",
+   "fontes": [
+    "wp-op"
+   ]
+  }
+ ]
+}

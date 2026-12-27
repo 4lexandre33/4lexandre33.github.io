@@ -1,0 +1,82 @@
+{
+ "lugares": [
+  {
+   "id": "pais-do-fogo",
+   "nome": "País do Fogo",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "konoha",
+   "nome": "Konohagakure (Vila da Folha)",
+   "dentro": "pais-do-fogo",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "suna",
+   "nome": "Sunagakure (Vila da Areia)",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "kiri",
+   "nome": "Kirigakure (Vila da Névoa)",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "kumo",
+   "nome": "Kumogakure (Vila da Nuvem)",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "iwa",
+   "nome": "Iwagakure (Vila da Pedra)",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "ame",
+   "nome": "Amegakure (Vila da Chuva)",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "oto",
+   "nome": "Otogakure (Vila do Som)",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "vale-do-fim",
+   "nome": "Vale do Fim",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "monte-myoboku",
+   "nome": "Monte Myōboku",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "pais-das-ondas",
+   "nome": "País das Ondas",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  }
+ ]
+}

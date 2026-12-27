@@ -696,6 +696,13 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.78.0 · Programa CA: base canônica de animes
+
+- Cadeia causal narrativa de 12 etapas (`docs/desenvolvimento/ANALISE_CADEIA_CAUSAL.md`, `engine/src/cadeia-narrativa.js`).
+- Gatilhos em níveis, do abstrato ao concreto (`engine/src/gatilhos.js`, `canone/gatilhos/`): 18 primitivos, 155 situações arquetípicas, 130 tropos de gênero.
+- Base canônica por franquia (`canone/franquias/`), com continuidades, eras, estado do mundo em qualquer ponto e compilação em pacote jogável para transmigração, reencarnação, inserção, troca de corpo, invocação e regressão.
+- 18 franquias no núcleo; cobertura em `docs/desenvolvimento/COBERTURA_CANONE.md`.
+
 ## v5.77.0 · Programa MN encerrado
 
 - 1.000 capítulos do piloto com pelo menos 5 mil palavras cada (≈6 milhões de palavras), retomáveis depois de quedas, com auditoria causal por arco: `docs/desenvolvimento/execucoes/j06/`.

@@ -1,0 +1,82 @@
+{
+ "organizacoes": [
+  {
+   "id": "sete-pecados",
+   "nome": "Sete Pecados Capitais",
+   "lideres": [
+    "meliodas"
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "cavaleiros-sacros",
+   "nome": "Cavaleiros Sacros",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "dez-mandamentos",
+   "nome": "Dez Mandamentos",
+   "lideres": [
+    "zeldris"
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "quatro-arcanjos",
+   "nome": "Quatro Arcanjos",
+   "lideres": [
+    "ludociel"
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "familia-real-liones",
+   "nome": "família real de Liones",
+   "lideres": [
+    "bartra-liones"
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "quatro-cavaleiros",
+   "nome": "Quatro Cavaleiros do Apocalipse",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "reino-de-camelot",
+   "nome": "Camelot de Arthur",
+   "lideres": [
+    "arthur"
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "presas-estranhas",
+   "nome": "Presas Estranhas",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "rugido-da-aurora",
+   "nome": "Rugido da Aurora",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "lugares": [
+  {
+   "id": "kanto",
+   "nome": "Kanto",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "johto",
+   "nome": "Johto",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "hoenn",
+   "nome": "Hoenn",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "sinnoh",
+   "nome": "Sinnoh",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "unova",
+   "nome": "Unova",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "kalos",
+   "nome": "Kalos",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "alola",
+   "nome": "Alola",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "galar",
+   "nome": "Galar",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "paldea",
+   "nome": "Paldea",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "hisui",
+   "nome": "Hisui",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "lumiose",
+   "nome": "Lumiose",
+   "dentro": "kalos",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "ilhas-laranja",
+   "nome": "Ilhas Laranja",
+   "fontes": [
+    "wp-anime"
+   ]
+  },
+  {
+   "id": "monte-silver",
+   "nome": "Monte Silver",
+   "fontes": [
+    "wp-pokemon-personagens"
+   ]
+  },
+  {
+   "id": "pallet",
+   "nome": "Pallet",
+   "fontes": [
+    "wp-pokemon-personagens"
+   ]
+  }
+ ]
+}

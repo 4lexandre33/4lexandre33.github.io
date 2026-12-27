@@ -1,0 +1,110 @@
+{
+ "arcos": [
+  {
+   "id": "arco-ilha-file",
+   "nome": "Ilha File e Devimon",
+   "ordem": 1,
+   "obra": "adventure",
+   "eventos": [
+    "ev-oito-escolhidos",
+    "ev-devimon"
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "arco-etemon",
+   "nome": "Etemon",
+   "ordem": 2,
+   "obra": "adventure",
+   "eventos": [
+    "ev-etemon",
+    "ev-metaletemon-cai"
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "arco-myotismon",
+   "nome": "Myotismon em Odaiba",
+   "ordem": 3,
+   "obra": "adventure",
+   "eventos": [
+    "ev-myotismon",
+    "ev-venommyotismon"
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "arco-mestres",
+   "nome": "Mestres das Trevas e Apocalymon",
+   "ordem": 4,
+   "obra": "adventure",
+   "eventos": [
+    "ev-mestres",
+    "ev-apocalymon"
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "arco-imperador",
+   "nome": "O Imperador Digimon",
+   "ordem": 5,
+   "obra": "adventure-02",
+   "eventos": [
+    "ev-imperador",
+    "ev-kimeramon",
+    "ev-oceano-escuro"
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "arco-oikawa",
+   "nome": "Oikawa e MaloMyotismon",
+   "ordem": 6,
+   "obra": "adventure-02",
+   "eventos": [
+    "ev-arukenimon",
+    "ev-malomyotismon"
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "arco-epilogo",
+   "nome": "Epílogo de 02",
+   "ordem": 7,
+   "obra": "adventure-02",
+   "eventos": [
+    "ev-epilogo-02"
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "arco-tamers",
+   "nome": "Digimon Tamers",
+   "ordem": 8,
+   "obra": "tamers",
+   "eventos": [
+    "ev-guilmon-nasce",
+    "ev-devas",
+    "ev-d-reaper"
+   ],
+   "fontes": [
+    "wp-digimon-tamers"
+   ],
+   "cont": "tamers"
+  }
+ ]
+}

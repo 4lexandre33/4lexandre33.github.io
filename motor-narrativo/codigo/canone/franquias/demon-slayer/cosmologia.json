@@ -1,0 +1,80 @@
+{
+ "eras": [
+  {
+   "id": "era-muzan-surge",
+   "nome": "Muzan, o primeiro demônio",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Muzan Kibutsuji é a origem de todos os demônios; os Doze Kizuki servem a ele",
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "era-yoriichi",
+   "nome": "Era de Yoriichi (período Sengoku)",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "Yoriichi Tsugikuni cria a Respiração do Sol; seu gêmeo vira o demônio Kokushibo",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "era-taisho",
+   "nome": "Japão da era Taishō",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "de o massacre da família Kamado à queda de Muzan",
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "era-moderna",
+   "nome": "Japão moderno",
+   "ancora": "depois-da-obra",
+   "ordem": 4,
+   "descricao": "os descendentes vivem num mundo sem demônios",
+   "fontes": [
+    "wp-ds"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo",
+   "nome": "o Japão",
+   "descricao": "o mundo humano, onde os demônios caçam à noite",
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "castelo-infinito",
+   "nome": "Castelo Infinito",
+   "descricao": "fortaleza de espaço dobrável controlada por Nakime",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "demonios-e-sol",
+   "nome": "demônios morrem pelo sol",
+   "descricao": "só a luz do sol, as lâminas Nichirin e o veneno de glicínia matam um demônio",
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "sangue-de-muzan",
+   "nome": "o sangue de Muzan cria demônios",
+   "descricao": "quem recebe o sangue de Muzan vira demônio e fica ligado a ele por uma maldição",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  }
+ ]
+}

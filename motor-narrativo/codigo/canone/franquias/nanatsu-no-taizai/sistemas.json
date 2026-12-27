@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "magia",
+   "nome": "magia e tesouros sagrados",
+   "recurso": "poder mágico",
+   "regras": [
+    "cada um tem uma magia própria",
+    "os Pecados carregam tesouros sagrados",
+    "os Mandamentos dão regras que punem quem as quebra"
+   ],
+   "limites": [
+    "a magia cansa o corpo",
+    "maldições do Rei Demônio e da Deusa Suprema prendem Meliodas e Elizabeth a ciclos"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  }
+ ]
+}

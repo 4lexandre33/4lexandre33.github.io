@@ -1,0 +1,91 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "id": "shinigami",
+   "nome": "shinigami",
+   "descricao": "guardião das almas com uma zanpakutō",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "id": "hollow",
+   "nome": "hollow",
+   "descricao": "alma corrompida que devora outras",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "id": "arrancar",
+   "nome": "arrancar",
+   "descricao": "hollow que tirou a máscara e ganhou forma humana",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "id": "quincy",
+   "nome": "quincy",
+   "descricao": "humano que caça hollows com energia espiritual",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "id": "visored",
+   "nome": "visored",
+   "descricao": "shinigami com poderes de hollow",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "id": "fullbringer",
+   "nome": "fullbringer",
+   "descricao": "humano que usa a alma das coisas",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "id": "alma-modificada",
+   "nome": "alma modificada",
+   "descricao": "alma artificial",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "id": "espirito-de-zanpakuto",
+   "nome": "espírito de zanpakutō",
+   "descricao": "a alma da espada",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "id": "bount",
+   "nome": "bount",
+   "descricao": "humano que se alimenta de almas (só no anime)",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "id": "deus-caido",
+   "nome": "deus caído",
+   "descricao": "vassalo do Rei das Almas",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  }
+ ]
+}

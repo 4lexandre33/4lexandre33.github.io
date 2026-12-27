@@ -1,0 +1,90 @@
+{
+ "eras": [
+  {
+   "id": "era-mundo-digital",
+   "nome": "Nascimento do Mundo Digital",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "um universo paralelo surgido das redes de comunicação da Terra",
+   "fontes": [
+    "wp-digimon"
+   ]
+  },
+  {
+   "id": "era-adventure",
+   "nome": "Digimon Adventure (1999)",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "os oito escolhidos na Ilha File e contra os Mestres das Trevas",
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "era-02",
+   "nome": "Digimon Adventure 02",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "a nova geração contra o Imperador Digimon, Oikawa e MaloMyotismon",
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "era-tamers",
+   "nome": "Digimon Tamers (continuidade própria)",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "Shinjuku, onde Digimon é um jogo de cartas",
+   "fontes": [
+    "wp-digimon-tamers"
+   ]
+  },
+  {
+   "id": "era-epilogo-02",
+   "nome": "Epílogo de 02 e Kizuna",
+   "ancora": "depois-da-obra",
+   "ordem": 5,
+   "descricao": "os escolhidos adultos com filhos e parceiros",
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-real",
+   "nome": "mundo real",
+   "descricao": "o mundo das crianças",
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "mundo-digital",
+   "nome": "Mundo Digital",
+   "descricao": "universo paralelo nascido das redes",
+   "fontes": [
+    "wp-digimon"
+   ]
+  },
+  {
+   "id": "oceano-escuro",
+   "nome": "Oceano Escuro",
+   "descricao": "lugar sombrio que atrai Kari",
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "digievolucao-lei",
+   "nome": "digievolução",
+   "descricao": "Digimon evoluem absorvendo dados; dois podem se fundir (DNA digievolução)",
+   "fontes": [
+    "wp-digimon"
+   ]
+  }
+ ]
+}

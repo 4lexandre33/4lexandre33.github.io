@@ -1,0 +1,34 @@
+{
+ "organizacoes": [
+  {
+   "id": "kouga",
+   "nome": "clã Kouga",
+   "lideres": [
+    "kouga-danjou"
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "iga",
+   "nome": "clã Iga",
+   "lideres": [
+    "ogen"
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "xogunato",
+   "nome": "xogunato Tokugawa",
+   "lideres": [
+    "tokugawa-ieyasu"
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  }
+ ]
+}

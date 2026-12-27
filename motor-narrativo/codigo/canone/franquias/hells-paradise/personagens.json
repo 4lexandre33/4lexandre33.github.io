@@ -1,0 +1,804 @@
+{
+ "personagens": [
+  {
+   "id": "gabimaru",
+   "nome": "Gabimaru, o Vazio",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "condenados"
+    },
+    {
+     "org": "iwagakure-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "corpo sobre-humano",
+     "sistema": "tao"
+    },
+    {
+     "nome": "técnicas ninja",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "yui"
+    }
+   ],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "origem": "iwagakure",
+   "tracos": [
+    "frio por fora",
+    "ama a esposa"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sagiri",
+   "nome": "Yamada Asaemon Sagiri",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yamada-asaemon"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "tracos": [
+    "dividida",
+    "corajosa"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuzuriha",
+   "nome": "Yuzuriha",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "condenados"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "técnicas ninja",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "asaemon",
+     "id": "senta"
+    }
+   ],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chobei",
+   "nome": "Aza Chōbei",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "condenados"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "toma"
+    }
+   ],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gantetsusai",
+   "nome": "Tamiya Gantetsusai",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "condenados"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "asaemon",
+     "id": "fuchi"
+    }
+   ],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nurugai",
+   "nome": "Nurugai",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "condenados"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "asaemon",
+     "id": "tenza"
+    }
+   ],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rokurota",
+   "nome": "Rokurōta",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "condenados"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "força imensa",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "asaemon",
+     "id": "eizen"
+    }
+   ],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akaginu",
+   "nome": "Akaginu",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "condenados"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "asaemon",
+     "id": "shion"
+    }
+   ],
+   "fontes": [
+    "wp-hp"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "moro-makiya",
+   "nome": "Moro Makiya",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "condenados"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "asaemon",
+     "id": "genji"
+    }
+   ],
+   "fontes": [
+    "wp-hp"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "keiun",
+   "nome": "Keiun, o Briguento",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "condenados"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "asaemon",
+     "id": "kisho"
+    }
+   ],
+   "fontes": [
+    "wp-hp"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hourubou",
+   "nome": "Hourubou",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "condenados"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "toma",
+   "nome": "Yamada Asaemon Tōma",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yamada-asaemon"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "chobei"
+    }
+   ],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fuchi",
+   "nome": "Yamada Asaemon Fuchi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yamada-asaemon"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "medicina",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shion",
+   "nome": "Yamada Asaemon Shion",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yamada-asaemon"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada (cego)",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "senta",
+   "nome": "Yamada Asaemon Senta",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yamada-asaemon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shugen",
+   "nome": "Yamada Asaemon Shugen",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yamada-asaemon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jikka",
+   "nome": "Yamada Asaemon Jikka",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yamada-asaemon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "isuzu",
+   "nome": "Yamada Asaemon Isuzu",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yamada-asaemon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kiyomaru",
+   "nome": "Yamada Asaemon Kiyomaru",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yamada-asaemon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tenza",
+   "nome": "Yamada Asaemon Tenza",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yamada-asaemon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "genji",
+   "nome": "Yamada Asaemon Genji",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yamada-asaemon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eizen",
+   "nome": "Yamada Asaemon Eizen",
+   "papel": "chefe",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yamada-asaemon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kisho",
+   "nome": "Yamada Asaemon Kishō",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yamada-asaemon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rien",
+   "nome": "Rien",
+   "papel": "vilão",
+   "especie": "tensen",
+   "afiliacoes": [
+    {
+     "org": "tensen-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "tao",
+     "sistema": "tao"
+    },
+    {
+     "nome": "formas yin e yang",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zhu-jin",
+   "nome": "Zhu Jin",
+   "papel": "vilão",
+   "especie": "tensen",
+   "afiliacoes": [
+    {
+     "org": "tensen-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "tao",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mu-dan",
+   "nome": "Mu Dan",
+   "papel": "vilão",
+   "especie": "tensen",
+   "afiliacoes": [
+    {
+     "org": "tensen-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "tao",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ran",
+   "nome": "Ran",
+   "papel": "vilão",
+   "especie": "tensen",
+   "afiliacoes": [
+    {
+     "org": "tensen-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "tao",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gui-fa",
+   "nome": "Gui Fa",
+   "papel": "vilão",
+   "especie": "tensen",
+   "afiliacoes": [
+    {
+     "org": "tensen-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "tao",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tao-fa",
+   "nome": "Tao Fa",
+   "papel": "vilão",
+   "especie": "tensen",
+   "afiliacoes": [
+    {
+     "org": "tensen-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "tao",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ju-fa",
+   "nome": "Ju Fa",
+   "papel": "vilão",
+   "especie": "tensen",
+   "afiliacoes": [
+    {
+     "org": "tensen-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "tao",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mei",
+   "nome": "Mei",
+   "papel": "aliada",
+   "especie": "tensen",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "poderes de Tensen",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hoko-ultimo",
+   "nome": "Hōko",
+   "papel": "aliado",
+   "especie": "hoko",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chefe-de-iwagakure",
+   "nome": "chefe de Iwagakure",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "iwagakure-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "yui"
+    }
+   ],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yui",
+   "nome": "Yui",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "gabimaru"
+    },
+    {
+     "rel": "pai",
+     "id": "chefe-de-iwagakure"
+    }
+   ],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "origem": "casa-de-gabimaru",
+   "genero": "f"
+  },
+  {
+   "id": "shija",
+   "nome": "Shija",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "iwagakure-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ginkakubo",
+   "nome": "Ginkakubō",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "iwagakure-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "transformação",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kumokiri",
+   "nome": "Kumokiri",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "iwagakure-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "cabelo e pedras",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hp-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shufu",
+   "nome": "Shufu (Jofuku)",
+   "papel": "criador",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp"
+   ],
+   "genero": "m"
+  }
+ ]
+}

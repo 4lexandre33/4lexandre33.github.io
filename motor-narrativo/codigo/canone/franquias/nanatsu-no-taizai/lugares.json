@@ -1,0 +1,53 @@
+{
+ "lugares": [
+  {
+   "id": "liones",
+   "nome": "reino de Liones",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "chapeu-de-javali",
+   "nome": "taverna Chapéu de Javali",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "floresta-do-rei-fada",
+   "nome": "Floresta do Rei Fada",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "camelot",
+   "nome": "Camelot",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "benwick",
+   "nome": "Benwick",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "edinburgh",
+   "nome": "Edinburgh",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "ordan",
+   "nome": "Ordan",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  }
+ ]
+}

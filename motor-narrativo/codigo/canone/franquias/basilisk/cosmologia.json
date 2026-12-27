@@ -1,0 +1,62 @@
+{
+ "eras": [
+  {
+   "id": "era-rivalidade",
+   "nome": "Quatrocentos anos de rivalidade",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Kouga e Iga são inimigos há séculos; Hattori Hanzō, o primeiro, negocia uma trégua pondo os dois a serviço de Ieyasu",
+   "fontes": [
+    "wp-basilisk"
+   ]
+  },
+  {
+   "id": "era-1614",
+   "nome": "A guerra de 1614",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Ieyasu desfaz a trégua para decidir a sucessão entre os netos",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "era-ouka",
+   "nome": "Dez anos depois (Ōka Ninpō Chō)",
+   "ancora": "depois-da-obra",
+   "ordem": 3,
+   "descricao": "jovens ninjas tentam manter as tradições",
+   "fontes": [
+    "wp-basilisk"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao-edo",
+   "nome": "Japão de 1614",
+   "descricao": "o xogunato Tokugawa",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "consanguinidade",
+   "nome": "os poderes vêm do sangue",
+   "descricao": "anos de casamentos dentro do clã deram poderes estranhos e deformidades aos dois clãs",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "pergaminho",
+   "nome": "o pergaminho dos dez",
+   "descricao": "os nomes dos dez de cada lado vão num pergaminho e são riscados com sangue quando morrem",
+   "fontes": [
+    "wp-basilisk"
+   ]
+  }
+ ]
+}

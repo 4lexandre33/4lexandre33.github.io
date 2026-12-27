@@ -1,0 +1,203 @@
+{
+ "arcos": [
+  {
+   "id": "arco-pilaf",
+   "nome": "Pilaf/early",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-busca-das-esferas"
+   ],
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "arco-torneio",
+   "nome": "Tenkaichi Budōkai",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-treino-com-kame",
+    "ev-primeiro-torneio"
+   ],
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "arco-red-ribbon",
+   "nome": "Red Ribbon Army",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-red-ribbon-derrotado"
+   ],
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "arco-piccolo",
+   "nome": "Piccolo Daimaō",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-kuririn-morre",
+    "ev-kame-e-chaos-morrem",
+    "ev-goku-mata-rei-piccolo",
+    "ev-mortos-revividos-por-kami",
+    "ev-goku-vence-piccolo"
+   ],
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "arco-saiyajin",
+   "nome": "Saiyan",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-raditz-chega",
+    "ev-goku-morre-contra-raditz",
+    "ev-nappa-e-vegeta",
+    "ev-goku-volta-e-vence"
+   ],
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "arco-freeza",
+   "nome": "Namek/Freeza",
+   "ordem": 6,
+   "obra": "manga",
+   "eventos": [
+    "ev-viagem-a-namek",
+    "ev-vegeta-mata-ginyu",
+    "ev-freeza-mata-kuririn",
+    "ev-goku-super-saiyajin"
+   ],
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "arco-cell",
+   "nome": "Androids/Cell",
+   "ordem": 7,
+   "obra": "manga",
+   "eventos": [
+    "ev-trunks-mata-freeza",
+    "ev-androides-aparecem",
+    "ev-cell-perfeito",
+    "ev-goku-se-sacrifica",
+    "ev-gohan-mata-cell"
+   ],
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "arco-boo",
+   "nome": "Majin Buu",
+   "ordem": 8,
+   "obra": "manga",
+   "eventos": [
+    "ev-goku-volta-por-um-dia",
+    "ev-babidi-desperta-boo",
+    "ev-terra-destruida",
+    "ev-genki-dama-final"
+   ],
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "arco-deuses",
+   "nome": "Battle of Gods / Resurrection F",
+   "ordem": 9,
+   "obra": "super",
+   "eventos": [
+    "ev-bills-desperta",
+    "ev-freeza-revive"
+   ],
+   "fontes": [
+    "wp-db-super"
+   ]
+  },
+  {
+   "id": "arco-universo-6",
+   "nome": "Universe 6 Tournament",
+   "ordem": 10,
+   "obra": "super",
+   "eventos": [
+    "ev-torneio-universo-6"
+   ],
+   "fontes": [
+    "wp-db-super"
+   ]
+  },
+  {
+   "id": "arco-goku-black",
+   "nome": "Future Trunks / Goku Black",
+   "ordem": 11,
+   "obra": "super",
+   "eventos": [
+    "ev-goku-black"
+   ],
+   "fontes": [
+    "wp-db-super"
+   ]
+  },
+  {
+   "id": "arco-torneio-do-poder",
+   "nome": "Universe Survival / Tournament of Power",
+   "ordem": 12,
+   "obra": "super",
+   "eventos": [
+    "ev-torneio-do-poder"
+   ],
+   "fontes": [
+    "wp-db-super"
+   ]
+  },
+  {
+   "id": "arco-moro",
+   "nome": "Galactic Patrol Prisoner",
+   "ordem": 13,
+   "obra": "super",
+   "eventos": [
+    "ev-moro"
+   ],
+   "fontes": [
+    "wp-db-super"
+   ]
+  },
+  {
+   "id": "arco-granola",
+   "nome": "Granolah the Survivor",
+   "ordem": 14,
+   "obra": "super",
+   "eventos": [
+    "ev-granola"
+   ],
+   "fontes": [
+    "wp-db-super"
+   ]
+  },
+  {
+   "id": "arco-super-hero",
+   "nome": "Super Hero",
+   "ordem": 15,
+   "obra": "super",
+   "eventos": [
+    "ev-super-hero"
+   ],
+   "fontes": [
+    "wp-db-super"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-zatch",
+   "titulo": "Zatch Bell! — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Zatch_Bell!"
+  },
+  {
+   "id": "wp-zatch-personagens",
+   "titulo": "List of Zatch Bell! characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Zatch_Bell!_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Konjiki no Gash!! (mangá, 33 volumes)",
+   "tipo": "manga",
+   "anos": "2001–2007",
+   "cont": "manga"
+  },
+  {
+   "id": "gash-2",
+   "titulo": "Konjiki no Gash!! 2",
+   "tipo": "manga",
+   "anos": "2022–",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Zatch Bell! (anime, Toei)",
+   "tipo": "anime",
+   "anos": "2003–2006",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá e Gash 2",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime (sem Clear Note; final em aberto)",
+   "canonicidade": "divergente",
+   "divergeDe": "manga",
+   "divergeEm": "ev-clear-note"
+  }
+ ],
+ "generos": [
+  "batalha",
+  "monstros-parceiros"
+ ],
+ "tags": [
+  "magia"
+ ],
+ "id": "zatch-bell",
+ "nome": "Zatch Bell! (Konjiki no Gash!!)",
+ "criadores": [
+  "Makoto Raiku"
+ ],
+ "referencias": {
+  "arcos": [
+   "Early battles",
+   "Zofis arc",
+   "Faudo arc",
+   "Clear Note arc",
+   "Ending"
+  ],
+  "fonte": "wp-zatch",
+  "personagensNomeados": 100
+ }
+}

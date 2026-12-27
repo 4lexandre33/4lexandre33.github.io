@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "jogos-das-sombras",
+   "nome": "Itens do Milênio e duelos",
+   "recurso": "vontade",
+   "regras": [
+    "os sete Itens do Milênio dão poderes a quem os carrega",
+    "Jogos das Sombras punem o perdedor",
+    "no mundo antigo, monstros saíam de tábuas de pedra"
+   ],
+   "limites": [
+    "o Item pode abrigar uma alma má",
+    "perder um Jogo das Sombras custa a alma ou a sanidade"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  }
+ ]
+}

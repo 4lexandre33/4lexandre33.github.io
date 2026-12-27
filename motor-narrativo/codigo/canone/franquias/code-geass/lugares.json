@@ -1,0 +1,49 @@
+{
+ "lugares": [
+  {
+   "id": "area-11",
+   "nome": "Área 11 (Japão)",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "toquio-concessao",
+   "nome": "Concessão de Tóquio",
+   "dentro": "area-11",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "academia-ashford",
+   "nome": "Academia Ashford",
+   "dentro": "toquio-concessao",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "shinjuku-gueto",
+   "nome": "gueto de Shinjuku",
+   "dentro": "area-11",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "pendragon",
+   "nome": "Pendragon (capital de Britannia)",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "kamine",
+   "nome": "ilha de Kamine",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  }
+ ]
+}

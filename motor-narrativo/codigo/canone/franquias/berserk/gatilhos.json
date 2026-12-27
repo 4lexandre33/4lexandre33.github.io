@@ -1,0 +1,87 @@
+{
+ "gatilhos": [
+  {
+   "id": "berserk:marca-do-sacrificio",
+   "nivel": 3,
+   "universo": "berserk",
+   "nome": "alguém recebe a Marca do Sacrifício",
+   "def": "quem foi oferecido sobrevive marcado e caçado todas as noites",
+   "pais": [
+    "marca-de-sacrificio",
+    "eclipse-ou-sacrificio-ritual"
+   ],
+   "exemplos": [
+    "ev-eclipse"
+   ],
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "berserk:behelit-ativado",
+   "nivel": 3,
+   "universo": "berserk",
+   "nome": "um Behelit é ativado",
+   "def": "no fundo do desespero, alguém oferece quem ama para virar Apóstolo",
+   "pais": [
+    "pacto",
+    "tentacao"
+   ],
+   "exemplos": [
+    "ev-espadachim-negro"
+   ],
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "berserk:armadura-berserker",
+   "nivel": 3,
+   "universo": "berserk",
+   "nome": "a Armadura Berserker",
+   "def": "uma armadura dá força sem limite e devora o portador",
+   "pais": [
+    "tecnica-proibida",
+    "objeto-amaldicoado"
+   ],
+   "exemplos": [
+    "ev-armadura"
+   ],
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "berserk:eclipse",
+   "nivel": 4,
+   "universo": "berserk",
+   "nome": "o Eclipse",
+   "def": "o líder oferece o próprio bando em troca de virar deus",
+   "pais": [
+    "eclipse-ou-sacrificio-ritual"
+   ],
+   "exemplos": [
+    "ev-eclipse"
+   ],
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "berserk:casca-levada",
+   "nivel": 4,
+   "universo": "berserk",
+   "nome": "Griffith leva Casca de Elfhelm",
+   "def": "quando a cura chega, o inimigo leva quem foi curada",
+   "pais": [
+    "sequestro"
+   ],
+   "exemplos": [
+    "ev-casca-levada"
+   ],
+   "fontes": [
+    "wp-berserk"
+   ]
+  }
+ ]
+}

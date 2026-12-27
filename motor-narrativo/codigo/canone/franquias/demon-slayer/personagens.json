@@ -1,0 +1,1268 @@
+{
+ "personagens": [
+  {
+   "id": "tanjiro-kamado",
+   "nome": "Tanjiro Kamado",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tropa-de-cacadores"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Respiração da Água",
+     "sistema": "respiracao"
+    },
+    {
+     "nome": "Hinokami Kagura",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "nezuko-kamado"
+    },
+    {
+     "rel": "pai",
+     "id": "tanjuro-kamado"
+    },
+    {
+     "rel": "mãe",
+     "id": "kie-kamado"
+    },
+    {
+     "rel": "esposa",
+     "id": "kanao-tsuyuri"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "origem": "casa-kamado",
+   "tracos": [
+    "gentil",
+    "determinado",
+    "faro apurado"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nezuko-kamado",
+   "nome": "Nezuko Kamado",
+   "papel": "aliada",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "tropa-de-cacadores"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Sangue Explosivo",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "tanjiro-kamado"
+    },
+    {
+     "rel": "marido",
+     "id": "zenitsu-agatsuma"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zenitsu-agatsuma",
+   "nome": "Zenitsu Agatsuma",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tropa-de-cacadores"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Respiração do Trovão",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mestre",
+     "id": "jigoro-kuwajima"
+    },
+    {
+     "rel": "esposa",
+     "id": "nezuko-kamado"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "tracos": [
+    "medroso",
+    "leal"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "inosuke-hashibira",
+   "nome": "Inosuke Hashibira",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tropa-de-cacadores"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Respiração da Besta",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "kotoha-hashibira"
+    },
+    {
+     "rel": "esposa",
+     "id": "aoi-kanzaki"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "tracos": [
+    "selvagem",
+    "competitivo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kagaya-ubuyashiki",
+   "nome": "Kagaya Ubuyashiki",
+   "papel": "líder",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tropa-de-cacadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "amane-ubuyashiki"
+    },
+    {
+     "rel": "filho",
+     "id": "kiriya-ubuyashiki"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "origem": "mansao-ubuyashiki",
+   "genero": "m"
+  },
+  {
+   "id": "amane-ubuyashiki",
+   "nome": "Amane Ubuyashiki",
+   "papel": "apoio",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tropa-de-cacadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "kagaya-ubuyashiki"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kiriya-ubuyashiki",
+   "nome": "Kiriya Ubuyashiki",
+   "papel": "líder",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tropa-de-cacadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "kagaya-ubuyashiki"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gyomei-himejima",
+   "nome": "Gyomei Himejima",
+   "papel": "Hashira da Pedra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tropa-de-cacadores"
+    },
+    {
+     "org": "hashira"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kusarigama",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "muichiro-tokito",
+   "nome": "Muichiro Tokito",
+   "papel": "Hashira da Névoa",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tropa-de-cacadores"
+    },
+    {
+     "org": "hashira"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Respiração da Névoa",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mitsuri-kanroji",
+   "nome": "Mitsuri Kanroji",
+   "papel": "Hashira do Amor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tropa-de-cacadores"
+    },
+    {
+     "org": "hashira"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Respiração do Amor",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kyojuro-rengoku",
+   "nome": "Kyojuro Rengoku",
+   "papel": "Hashira das Chamas",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tropa-de-cacadores"
+    },
+    {
+     "org": "hashira"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Respiração das Chamas",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "shinjuro-rengoku"
+    },
+    {
+     "rel": "irmão",
+     "id": "senjuro-rengoku"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "tracos": [
+    "entusiasmado",
+    "nobre"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "giyu-tomioka",
+   "nome": "Giyu Tomioka",
+   "papel": "Hashira da Água",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tropa-de-cacadores"
+    },
+    {
+     "org": "hashira"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Respiração da Água",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mestre",
+     "id": "sakonji-urokodaki"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "tracos": [
+    "calado",
+    "reservado"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shinobu-kocho",
+   "nome": "Shinobu Kocho",
+   "papel": "Hashira do Inseto",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tropa-de-cacadores"
+    },
+    {
+     "org": "hashira"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada de veneno",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "kanae-kocho"
+    },
+    {
+     "rel": "irmã adotiva",
+     "id": "kanao-tsuyuri"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "origem": "mansao-borboleta",
+   "genero": "f"
+  },
+  {
+   "id": "tengen-uzui",
+   "nome": "Tengen Uzui",
+   "papel": "Hashira do Som",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tropa-de-cacadores"
+    },
+    {
+     "org": "hashira"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Respiração do Som",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "makio"
+    },
+    {
+     "rel": "esposa",
+     "id": "suma"
+    },
+    {
+     "rel": "esposa",
+     "id": "hinatsuru"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sanemi-shinazugawa",
+   "nome": "Sanemi Shinazugawa",
+   "papel": "Hashira do Vento",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tropa-de-cacadores"
+    },
+    {
+     "org": "hashira"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Respiração do Vento",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "genya-shinazugawa"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "obanai-iguro",
+   "nome": "Obanai Iguro",
+   "papel": "Hashira da Serpente",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tropa-de-cacadores"
+    },
+    {
+     "org": "hashira"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Respiração da Serpente",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kanao-tsuyuri",
+   "nome": "Kanao Tsuyuri",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tropa-de-cacadores"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Respiração da Flor",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã adotiva",
+     "id": "shinobu-kocho"
+    },
+    {
+     "rel": "marido",
+     "id": "tanjiro-kamado"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "aoi-kanzaki",
+   "nome": "Aoi Kanzaki",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tropa-de-cacadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "inosuke-hashibira"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "origem": "mansao-borboleta",
+   "genero": "f"
+  },
+  {
+   "id": "kanae-kocho",
+   "nome": "Kanae Kocho",
+   "papel": "Hashira da Flor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tropa-de-cacadores"
+    },
+    {
+     "org": "hashira"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "shinobu-kocho"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "genya-shinazugawa",
+   "nome": "Genya Shinazugawa",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tropa-de-cacadores"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "comer carne de demônio",
+     "sistema": "respiracao"
+    },
+    {
+     "nome": "espingarda Nichirin",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "sanemi-shinazugawa"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "murata",
+   "nome": "Murata",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tropa-de-cacadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hotaru-haganezuka",
+   "nome": "Hotaru Haganezuka",
+   "papel": "ferreiro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ferreiros"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "origem": "vila-dos-ferreiros",
+   "genero": "m"
+  },
+  {
+   "id": "muzan-kibutsuji",
+   "nome": "Muzan Kibutsuji",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "doze-kizuki"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "criar demônios com o próprio sangue",
+     "sistema": "respiracao"
+    },
+    {
+     "nome": "Artes Demoníacas de Sangue",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "tracos": [
+    "frio",
+    "covarde",
+    "tirano"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rui",
+   "nome": "Rui",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "doze-kizuki"
+    },
+    {
+     "org": "luas-inferiores"
+    },
+    {
+     "org": "familia-aranha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "fios",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kokushibo",
+   "nome": "Kokushibo",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "doze-kizuki"
+    },
+    {
+     "org": "luas-superiores"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Respiração da Lua",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão gêmeo",
+     "id": "yoriichi-tsugikuni"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "doma",
+   "nome": "Doma",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "doze-kizuki"
+    },
+    {
+     "org": "luas-superiores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akaza",
+   "nome": "Akaza",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "doze-kizuki"
+    },
+    {
+     "org": "luas-superiores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hantengu",
+   "nome": "Hantengu",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "doze-kizuki"
+    },
+    {
+     "org": "luas-superiores"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "clones",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nakime",
+   "nome": "Nakime",
+   "papel": "vilã",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "doze-kizuki"
+    },
+    {
+     "org": "luas-superiores"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "biwa",
+     "sistema": "respiracao"
+    },
+    {
+     "nome": "Castelo Infinito",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gyokko",
+   "nome": "Gyokko",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "doze-kizuki"
+    },
+    {
+     "org": "luas-superiores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "daki",
+   "nome": "Daki",
+   "papel": "vilã",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "doze-kizuki"
+    },
+    {
+     "org": "luas-superiores"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "faixas de carne",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "gyutaro"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gyutaro",
+   "nome": "Gyutaro",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "doze-kizuki"
+    },
+    {
+     "org": "luas-superiores"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "sangue venenoso",
+     "sistema": "respiracao"
+    },
+    {
+     "nome": "foices",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "daki"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaigaku",
+   "nome": "Kaigaku",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "doze-kizuki"
+    },
+    {
+     "org": "luas-superiores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "enmu",
+   "nome": "Enmu",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "doze-kizuki"
+    },
+    {
+     "org": "luas-inferiores"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "manipulação dos sonhos",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kyogai",
+   "nome": "Kyogai",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "luas-inferiores"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "tambores tsuzumi",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tanjuro-kamado",
+   "nome": "Tanjuro Kamado",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Hinokami Kagura",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "kie-kamado"
+    },
+    {
+     "rel": "filho",
+     "id": "tanjiro-kamado"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kie-kamado",
+   "nome": "Kie Kamado",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "tanjuro-kamado"
+    },
+    {
+     "rel": "filho",
+     "id": "tanjiro-kamado"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shinjuro-rengoku",
+   "nome": "Shinjuro Rengoku",
+   "papel": "ex-Hashira",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "kyojuro-rengoku"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "senjuro-rengoku",
+   "nome": "Senjuro Rengoku",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "kyojuro-rengoku"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sakonji-urokodaki",
+   "nome": "Sakonji Urokodaki",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Respiração da Água",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "origem": "monte-sagiri",
+   "genero": "m"
+  },
+  {
+   "id": "sabito",
+   "nome": "Sabito",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mestre",
+     "id": "sakonji-urokodaki"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "makomo",
+   "nome": "Makomo",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mestre",
+     "id": "sakonji-urokodaki"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tamayo",
+   "nome": "Tamayo",
+   "papel": "aliada",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "medicina",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yushiro",
+   "nome": "Yushiro",
+   "papel": "aliado",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "talismãs",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jigoro-kuwajima",
+   "nome": "Jigoro Kuwajima",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Respiração do Trovão",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kotoha-hashibira",
+   "nome": "Kotoha Hashibira",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "inosuke-hashibira"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yoriichi-tsugikuni",
+   "nome": "Yoriichi Tsugikuni",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Respiração do Sol",
+     "sistema": "respiracao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão gêmeo",
+     "id": "kokushibo"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "makio",
+   "nome": "Makio",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "tengen-uzui"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "suma",
+   "nome": "Suma",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "tengen-uzui"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hinatsuru",
+   "nome": "Hinatsuru",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "tengen-uzui"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  }
+ ]
+}

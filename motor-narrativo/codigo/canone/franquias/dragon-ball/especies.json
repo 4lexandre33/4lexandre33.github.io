@@ -1,0 +1,107 @@
+{
+ "especies": [
+  {
+   "id": "saiyajin",
+   "nome": "saiyajin",
+   "descricao": "povo guerreiro quase extinto; fica mais forte depois de cada luta e pode virar Super Saiyajin",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-db-personagens"
+   ]
+  },
+  {
+   "id": "namekuseijin",
+   "nome": "namekuseijin",
+   "descricao": "povo de Namek que se regenera e pode criar esferas",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "androide",
+   "nome": "androide",
+   "descricao": "máquinas ou ciborgues do Dr. Gero",
+   "fontes": [
+    "wp-db-personagens"
+   ]
+  },
+  {
+   "id": "raca-de-freeza",
+   "nome": "raça de Freeza",
+   "descricao": "povo de Freeza, com várias formas",
+   "fontes": [
+    "wp-db-personagens"
+   ]
+  },
+  {
+   "id": "majin",
+   "nome": "majin",
+   "descricao": "criaturas mágicas como Boo",
+   "fontes": [
+    "wp-db-personagens"
+   ]
+  },
+  {
+   "id": "demonio",
+   "nome": "demônio",
+   "descricao": "povo do Reino dos Demônios",
+   "fontes": [
+    "wp-db-personagens"
+   ]
+  },
+  {
+   "id": "deus-da-destruicao",
+   "nome": "deus da destruição",
+   "descricao": "guardião do equilíbrio de cada universo",
+   "fontes": [
+    "wp-db-personagens"
+   ]
+  },
+  {
+   "id": "anjo",
+   "nome": "anjo",
+   "descricao": "acompanhante dos deuses da destruição",
+   "fontes": [
+    "wp-db-personagens"
+   ]
+  },
+  {
+   "id": "kaioshin",
+   "nome": "kaioshin",
+   "descricao": "senhor dos senhores dos mundos",
+   "fontes": [
+    "wp-db-super"
+   ]
+  },
+  {
+   "id": "bio-androide",
+   "nome": "bio-androide",
+   "descricao": "criatura feita de células de lutadores, como Cell",
+   "fontes": [
+    "wp-db-personagens"
+   ]
+  },
+  {
+   "id": "senbyo",
+   "nome": "gato imortal",
+   "descricao": "como Korin",
+   "fontes": [
+    "wp-db-personagens"
+   ]
+  },
+  {
+   "id": "animal-falante",
+   "nome": "animal falante",
+   "descricao": "como Oolong e Puar",
+   "fontes": [
+    "wp-db-personagens"
+   ]
+  }
+ ]
+}

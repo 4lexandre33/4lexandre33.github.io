@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.77.0
+// @version      5.78.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1019,7 +1019,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.77.0";
+  var VERSAO = "5.78.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -11864,6 +11864,35 @@ estudar de perto||peq fixo
     "5mil": Object.freeze({ palavras: 5e3, piso: 5e3, tamanhoLote: 2, descricao: "capítulo de 5 mil palavras de corpo" }),
     "10mil": Object.freeze({ palavras: 1e4, piso: 1e4, tamanhoLote: 1, descricao: "capítulo de 10 mil palavras de corpo" })
   });
+
+  // engine/src/cadeia-narrativa.js
+  var ETAPAS = Object.freeze(["gatilho", "percepcao", "avaliacao", "motivo", "objetivo", "conflito", "plano", "acao", "desfecho", "resultado", "consequencias", "reacao"]);
+  var ETAPAS_OBRIGATORIAS = Object.freeze(["gatilho", "percepcao", "avaliacao", "motivo", "objetivo", "acao", "desfecho", "resultado"]);
+  var NOME_ETAPA = Object.freeze({ gatilho: "gatilho", percepcao: "percepção e crença", avaliacao: "avaliação e emoção", motivo: "motivo", objetivo: "objetivo", conflito: "conflito", plano: "plano e escolha do meio", acao: "ação", desfecho: "desfecho", resultado: "resultado", consequencias: "consequências", reacao: "reação e revisão" });
+  var DESFECHOS2 = Object.freeze(["sim", "nao", "simMas", "naoEPior"]);
+  var NIVEIS_OBJETIVO = Object.freeze(["ser", "projeto", "programa", "sequencia"]);
+  var MOMENTOS_CONFLITO = Object.freeze(["antecipado", "encontrado"]);
+  var TIPOS_CONFLITO = Object.freeze(["interno", "pessoal", "social", "mundo"]);
+  var PRAZOS2 = Object.freeze(["imediato", "adiado"]);
+  var REVISOES = Object.freeze(["manter", "trocarMeio", "adiar", "desistir", "mudarObjetivo", "concluir"]);
+
+  // engine/src/gatilhos.js
+  var NIVEIS_GATILHO = Object.freeze([
+    { nivel: 0, nome: "primitivo", descricao: "o tipo de mudança que mexe com qualquer ser que quer alguma coisa" },
+    { nivel: 1, nome: "situação arquetípica", descricao: "uma situação humana que existe em qualquer história" },
+    { nivel: 2, nome: "gênero ou tropo", descricao: "como um gênero costuma apresentar a situação" },
+    { nivel: 3, nome: "sistema do universo", descricao: "a situação nos termos das regras de um mundo" },
+    { nivel: 4, nome: "canônico", descricao: "o acontecimento específico da obra" },
+    { nivel: 5, nome: "instância", descricao: "o gatilho concreto dentro da obra gerada" }
+  ]);
+
+  // engine/src/canone-base.js
+  var MODULOS_CANONE = Object.freeze(["franquia", "cosmologia", "arcos", "eventos", "personagens", "lugares", "organizacoes", "sistemas", "especies", "itens", "glossario", "gatilhos", "entradas"]);
+  var CANONICIDADES = Object.freeze(["principal", "secundaria", "divergente", "nao-canonica"]);
+  var TIPOS_OBRA = Object.freeze(["manga", "anime", "filme", "jogo", "romance", "light-novel", "novel", "ova", "especial", "databook", "manhua", "donghua", "webnovel"]);
+  var ANCORAS_ERA = Object.freeze(["antes-da-obra", "obra", "depois-da-obra"]);
+  var MODOS_ENTRADA = Object.freeze(["transmigracao", "reencarnacao", "insercao", "troca-de-corpo", "invocacao", "regressao"]);
+  var CAMPOS_MUDANCA = Object.freeze(["vivo", "afiliacao", "lugar", "poder", "papel", "aparencia", "relacao", "posse"]);
 
   // engine/src/index.js
   function registroPadrao() {

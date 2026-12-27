@@ -1,0 +1,44 @@
+{
+ "organizacoes": [
+  {
+   "id": "lado-de-zatch",
+   "nome": "aliados de Zatch",
+   "lideres": [
+    "zatch-bell"
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "exercito-de-zofis",
+   "nome": "mamodos das tábuas de pedra",
+   "lideres": [
+    "zofis"
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "exercito-de-rioh",
+   "nome": "grupo de Rioh e Faudo",
+   "lideres": [
+    "rioh"
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "clear-note-lado",
+   "nome": "Clear Note",
+   "lideres": [
+    "clear-note"
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  }
+ ]
+}

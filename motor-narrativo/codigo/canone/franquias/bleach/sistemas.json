@@ -1,0 +1,29 @@
+{
+ "sistemas": [
+  {
+   "id": "reiatsu",
+   "nome": "reiatsu e zanpakutō",
+   "recurso": "energia espiritual",
+   "regras": [
+    "cada zanpakutō tem um espírito e um nome",
+    "shikai é a primeira liberação; bankai, a segunda",
+    "arrancars liberam a ressurreição",
+    "quincys absorvem energia do ambiente",
+    "kidō são feitiços numerados"
+   ],
+   "limites": [
+    "o bankai leva anos para dominar",
+    "um bankai roubado não volta sem que o dono o retome"
+   ],
+   "niveis": [
+    "shinigami comum",
+    "tenente",
+    "capitão",
+    "capitão-comandante"
+   ],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,908 @@
+{
+ "eventos": [
+  {
+   "id": "ev-kaguya-chega",
+   "titulo": "Kaguya chega com a Árvore Divina e come o fruto do chakra",
+   "ordem": 1,
+   "era": "era-kaguya",
+   "participantes": [
+    "kaguya-otsutsuki"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "naruto:arvore-divina"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "ev-hagoromo-sela",
+   "titulo": "Hagoromo vira o primeiro jinchūriki, sela o Dez Caudas e funda o ninshu",
+   "ordem": 2,
+   "era": "era-kaguya",
+   "participantes": [
+    "hagoromo-otsutsuki",
+    "kaguya-otsutsuki"
+   ],
+   "causas": [
+    "ev-kaguya-chega"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "ev-fundacao-de-konoha",
+   "titulo": "Hashirama e Madara fundam Konoha",
+   "ordem": 10,
+   "era": "era-fundacao",
+   "participantes": [
+    "hashirama-senju",
+    "madara-uchiha"
+   ],
+   "causas": [
+    "ev-hagoromo-sela"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "lugar": "konoha"
+  },
+  {
+   "id": "ev-madara-derrotado",
+   "titulo": "Hashirama vence Madara no Vale do Fim; Madara sobrevive em segredo",
+   "ordem": 11,
+   "era": "era-fundacao",
+   "participantes": [
+    "hashirama-senju",
+    "madara-uchiha"
+   ],
+   "causas": [
+    "ev-fundacao-de-konoha"
+   ],
+   "gatilhos": [
+    "rival-deserta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "lugar": "vale-do-fim"
+  },
+  {
+   "id": "ev-hashirama-morre",
+   "titulo": "Hashirama, o Primeiro Hokage, morre",
+   "ordem": 11.5,
+   "era": "era-fundacao",
+   "participantes": [
+    "hashirama-senju"
+   ],
+   "causas": [
+    "ev-madara-derrotado"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "hashirama-senju",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "ev-tobirama-morre",
+   "titulo": "Tobirama morre se sacrificando",
+   "ordem": 12,
+   "era": "era-fundacao",
+   "participantes": [
+    "tobirama-senju"
+   ],
+   "causas": [
+    "ev-hashirama-morre"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "tobirama-senju",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "ev-kurama-selada",
+   "titulo": "Minato e Kushina selam Kurama em Naruto recém-nascido e morrem",
+   "ordem": 20,
+   "era": "era-fundacao",
+   "participantes": [
+    "minato-namikaze",
+    "kushina-uzumaki",
+    "naruto-uzumaki",
+    "kurama"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "naruto:besta-selada",
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [
+    {
+     "personagem": "minato-namikaze",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kushina-uzumaki",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-naruto"
+   ],
+   "lugar": "konoha"
+  },
+  {
+   "id": "ev-massacre-uchiha",
+   "titulo": "Itachi massacra o clã Uchiha e poupa Sasuke",
+   "ordem": 21,
+   "era": "era-fundacao",
+   "participantes": [
+    "itachi-uchiha",
+    "sasuke-uchiha"
+   ],
+   "causas": [
+    "ev-kurama-selada"
+   ],
+   "gatilhos": [
+    "massacre-da-familia",
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "lugar": "konoha"
+  },
+  {
+   "id": "ev-time-7-formado",
+   "titulo": "Naruto entra no Time 7 com Sasuke e Sakura, sob Kakashi",
+   "ordem": 30,
+   "era": "era-parte-1",
+   "participantes": [
+    "naruto-uzumaki",
+    "sasuke-uchiha",
+    "sakura-haruno",
+    "kakashi-hatake"
+   ],
+   "causas": [
+    "ev-kurama-selada"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-naruto"
+   ],
+   "arco": "arco-time-7",
+   "lugar": "konoha"
+  },
+  {
+   "id": "ev-zabuza-e-haku",
+   "titulo": "no País das Ondas, o Time 7 enfrenta Zabuza e Haku, que morrem",
+   "ordem": 31,
+   "era": "era-parte-1",
+   "participantes": [
+    "zabuza-momochi",
+    "haku",
+    "naruto-uzumaki",
+    "sasuke-uchiha",
+    "kakashi-hatake"
+   ],
+   "causas": [
+    "ev-time-7-formado"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "zabuza-momochi",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "haku",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "arco": "arco-time-7",
+   "lugar": "pais-das-ondas"
+  },
+  {
+   "id": "ev-invasao-de-orochimaru",
+   "titulo": "Orochimaru invade Konoha no Exame Chūnin; o Terceiro Hokage se sacrifica para detê-lo",
+   "ordem": 32,
+   "era": "era-parte-1",
+   "participantes": [
+    "orochimaru",
+    "hiruzen-sarutobi",
+    "gaara",
+    "naruto-uzumaki"
+   ],
+   "causas": [
+    "ev-time-7-formado"
+   ],
+   "gatilhos": [
+    "ataque-a-escola",
+    "mestre-se-sacrifica"
+   ],
+   "muda": [
+    {
+     "personagem": "hiruzen-sarutobi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-naruto"
+   ],
+   "arco": "arco-exame-chunin",
+   "lugar": "konoha"
+  },
+  {
+   "id": "ev-tsunade-hokage",
+   "titulo": "Tsunade vira a Quinta Hokage",
+   "ordem": 33,
+   "era": "era-parte-1",
+   "participantes": [
+    "tsunade-senju",
+    "jiraiya",
+    "naruto-uzumaki"
+   ],
+   "causas": [
+    "ev-invasao-de-orochimaru"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "arco": "arco-exame-chunin"
+  },
+  {
+   "id": "ev-sasuke-parte",
+   "titulo": "Sasuke parte para buscar poder com Orochimaru; Naruto vai treinar com Jiraiya",
+   "ordem": 34,
+   "era": "era-parte-1",
+   "participantes": [
+    "sasuke-uchiha",
+    "naruto-uzumaki",
+    "jiraiya",
+    "orochimaru"
+   ],
+   "causas": [
+    "ev-invasao-de-orochimaru"
+   ],
+   "gatilhos": [
+    "rival-deserta"
+   ],
+   "muda": [
+    {
+     "personagem": "sasuke-uchiha",
+     "campo": "afiliacao",
+     "valor": "konoha-org",
+     "sai": true
+    },
+    {
+     "personagem": "sasuke-uchiha",
+     "campo": "afiliacao",
+     "valor": "otogakure-org"
+    }
+   ],
+   "fontes": [
+    "wp-naruto"
+   ],
+   "arco": "arco-partida-de-sasuke",
+   "lugar": "vale-do-fim"
+  },
+  {
+   "id": "ev-gaara-resgatado",
+   "titulo": "a Akatsuki captura Gaara; ele morre e é revivido por Chiyo",
+   "ordem": 40,
+   "era": "era-parte-2",
+   "participantes": [
+    "gaara",
+    "deidara",
+    "sasori",
+    "naruto-uzumaki",
+    "kakashi-hatake",
+    "sakura-haruno"
+   ],
+   "causas": [
+    "ev-sasuke-parte"
+   ],
+   "gatilhos": [
+    "naruto:besta-extraida"
+   ],
+   "muda": [
+    {
+     "personagem": "sasori",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "arco": "arco-akatsuki",
+   "lugar": "suna"
+  },
+  {
+   "id": "ev-asuma-morre",
+   "titulo": "Hidan mata Asuma; Shikamaru vence Hidan e Kakashi mata Kakuzu",
+   "ordem": 41,
+   "era": "era-parte-2",
+   "participantes": [
+    "asuma-sarutobi",
+    "hidan",
+    "kakuzu",
+    "shikamaru-nara",
+    "kakashi-hatake"
+   ],
+   "causas": [
+    "ev-gaara-resgatado"
+   ],
+   "gatilhos": [
+    "mestre-se-sacrifica"
+   ],
+   "muda": [
+    {
+     "personagem": "asuma-sarutobi",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kakuzu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "arco": "arco-akatsuki"
+  },
+  {
+   "id": "ev-deidara-morre",
+   "titulo": "Deidara morre explodindo a si mesmo contra Sasuke",
+   "ordem": 42,
+   "era": "era-parte-2",
+   "participantes": [
+    "deidara",
+    "sasuke-uchiha"
+   ],
+   "causas": [
+    "ev-gaara-resgatado"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "deidara",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "arco": "arco-akatsuki"
+  },
+  {
+   "id": "ev-itachi-morre",
+   "titulo": "Itachi morre de doença no meio da luta com Sasuke, que entra na Akatsuki",
+   "ordem": 43,
+   "era": "era-parte-2",
+   "participantes": [
+    "itachi-uchiha",
+    "sasuke-uchiha",
+    "obito-uchiha"
+   ],
+   "causas": [
+    "ev-deidara-morre"
+   ],
+   "gatilhos": [
+    "revelacao",
+    "verdadeira-origem"
+   ],
+   "muda": [
+    {
+     "personagem": "itachi-uchiha",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "sasuke-uchiha",
+     "campo": "afiliacao",
+     "valor": "akatsuki"
+    }
+   ],
+   "fontes": [
+    "wp-naruto"
+   ],
+   "arco": "arco-akatsuki"
+  },
+  {
+   "id": "ev-jiraiya-morre",
+   "titulo": "Nagato mata Jiraiya em Amegakure",
+   "ordem": 50,
+   "era": "era-parte-2",
+   "participantes": [
+    "jiraiya",
+    "nagato"
+   ],
+   "causas": [
+    "ev-itachi-morre"
+   ],
+   "gatilhos": [
+    "mestre-se-sacrifica",
+    "naruto:morte-do-mestre-sapo"
+   ],
+   "muda": [
+    {
+     "personagem": "jiraiya",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-naruto"
+   ],
+   "arco": "arco-pain",
+   "lugar": "ame"
+  },
+  {
+   "id": "ev-pain-ataca-konoha",
+   "titulo": "Pain arrasa Konoha; Naruto o vence e o redime; Nagato revive os mortos e morre",
+   "ordem": 51,
+   "era": "era-parte-2",
+   "participantes": [
+    "nagato",
+    "konan",
+    "naruto-uzumaki",
+    "hinata-hyuga",
+    "kakashi-hatake"
+   ],
+   "causas": [
+    "ev-jiraiya-morre"
+   ],
+   "gatilhos": [
+    "vila-atacada-pelo-vilao",
+    "amigo-feito-inimigo"
+   ],
+   "muda": [
+    {
+     "personagem": "nagato",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-naruto"
+   ],
+   "arco": "arco-pain",
+   "lugar": "konoha"
+  },
+  {
+   "id": "ev-danzo-morre",
+   "titulo": "Danzō perde para Sasuke e tira a própria vida",
+   "ordem": 52,
+   "era": "era-parte-2",
+   "participantes": [
+    "danzo-shimura",
+    "sasuke-uchiha"
+   ],
+   "causas": [
+    "ev-pain-ataca-konoha"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "danzo-shimura",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "arco": "arco-pain"
+  },
+  {
+   "id": "ev-konan-morre",
+   "titulo": "Obito mata Konan",
+   "ordem": 53,
+   "era": "era-parte-2",
+   "participantes": [
+    "konan",
+    "obito-uchiha"
+   ],
+   "causas": [
+    "ev-pain-ataca-konoha"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "konan",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "arco": "arco-guerra"
+  },
+  {
+   "id": "ev-guerra-declarada",
+   "titulo": "Tobi, fingindo ser Madara, declara a Quarta Grande Guerra Ninja",
+   "ordem": 54,
+   "era": "era-parte-2",
+   "participantes": [
+    "obito-uchiha",
+    "naruto-uzumaki",
+    "killer-bee"
+   ],
+   "causas": [
+    "ev-pain-ataca-konoha"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-naruto"
+   ],
+   "arco": "arco-guerra"
+  },
+  {
+   "id": "ev-neji-morre",
+   "titulo": "Neji morre protegendo Naruto e Hinata",
+   "ordem": 55,
+   "era": "era-parte-2",
+   "participantes": [
+    "neji-hyuga",
+    "naruto-uzumaki",
+    "hinata-hyuga"
+   ],
+   "causas": [
+    "ev-guerra-declarada"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "neji-hyuga",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "arco": "arco-guerra"
+  },
+  {
+   "id": "ev-reanimacao-de-kabuto",
+   "titulo": "Kabuto reanima os Hokage e Madara; Itachi se liberta e ajuda a vencê-lo",
+   "ordem": 56,
+   "era": "era-parte-2",
+   "participantes": [
+    "kabuto-yakushi",
+    "sasuke-uchiha",
+    "madara-uchiha",
+    "hashirama-senju",
+    "tobirama-senju",
+    "minato-namikaze",
+    "hiruzen-sarutobi"
+   ],
+   "causas": [
+    "ev-guerra-declarada"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "arco": "arco-guerra",
+   "comoEspirito": [
+    "itachi-uchiha",
+    "hashirama-senju",
+    "tobirama-senju",
+    "minato-namikaze",
+    "hiruzen-sarutobi"
+   ]
+  },
+  {
+   "id": "ev-kaguya-selada",
+   "titulo": "Kaguya renasce em Madara; Naruto e Sasuke a selam; Obito morre ajudando e Madara morre depois",
+   "ordem": 57,
+   "era": "era-parte-2",
+   "participantes": [
+    "kaguya-otsutsuki",
+    "madara-uchiha",
+    "obito-uchiha",
+    "naruto-uzumaki",
+    "sasuke-uchiha",
+    "kakashi-hatake",
+    "sakura-haruno",
+    "zetsu-negro"
+   ],
+   "causas": [
+    "ev-reanimacao-de-kabuto"
+   ],
+   "gatilhos": [
+    "naruto:renascimento-de-kaguya",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [
+    {
+     "personagem": "obito-uchiha",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "madara-uchiha",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kaguya-otsutsuki",
+     "campo": "papel",
+     "valor": "selada"
+    }
+   ],
+   "fontes": [
+    "wp-naruto"
+   ],
+   "arco": "arco-guerra"
+  },
+  {
+   "id": "ev-naruto-vs-sasuke",
+   "titulo": "Naruto e Sasuke lutam no Vale do Fim; Sasuke admite a derrota",
+   "ordem": 58,
+   "era": "era-parte-2",
+   "participantes": [
+    "naruto-uzumaki",
+    "sasuke-uchiha"
+   ],
+   "causas": [
+    "ev-kaguya-selada"
+   ],
+   "gatilhos": [
+    "reconciliacao",
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-naruto"
+   ],
+   "arco": "arco-guerra",
+   "lugar": "vale-do-fim"
+  },
+  {
+   "id": "ev-naruto-hokage",
+   "titulo": "Kakashi vira o Sexto Hokage; Naruto casa com Hinata e vira o Sétimo",
+   "ordem": 60,
+   "era": "era-parte-2",
+   "participantes": [
+    "kakashi-hatake",
+    "naruto-uzumaki",
+    "hinata-hyuga"
+   ],
+   "causas": [
+    "ev-naruto-vs-sasuke"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-naruto"
+   ],
+   "arco": "arco-epilogo",
+   "lugar": "konoha"
+  },
+  {
+   "id": "ev-momoshiki",
+   "titulo": "Momoshiki e Kinshiki sequestram Naruto para reviver a Árvore Divina; Boruto e Sasuke o salvam; Momoshiki marca Boruto",
+   "ordem": 70,
+   "era": "era-boruto",
+   "participantes": [
+    "momoshiki-otsutsuki",
+    "kinshiki-otsutsuki",
+    "naruto-uzumaki",
+    "boruto-uzumaki",
+    "sasuke-uchiha"
+   ],
+   "causas": [
+    "ev-naruto-hokage"
+   ],
+   "gatilhos": [
+    "naruto:marca-karma",
+    "sequestro"
+   ],
+   "muda": [
+    {
+     "personagem": "momoshiki-otsutsuki",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kinshiki-otsutsuki",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "boruto-uzumaki",
+     "campo": "poder",
+     "valor": "Karma"
+    }
+   ],
+   "fontes": [
+    "wp-boruto"
+   ],
+   "arco": "arco-otsutsuki"
+  },
+  {
+   "id": "ev-kawaki-adotado",
+   "titulo": "Kara caça os portadores de Karma; Naruto adota Kawaki",
+   "ordem": 71,
+   "era": "era-boruto",
+   "participantes": [
+    "kawaki",
+    "naruto-uzumaki",
+    "boruto-uzumaki",
+    "jigen"
+   ],
+   "causas": [
+    "ev-momoshiki"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-boruto"
+   ],
+   "arco": "arco-kara"
+  },
+  {
+   "id": "ev-isshiki-morre",
+   "titulo": "Isshiki, no corpo de Jigen, luta contra Naruto e morre",
+   "ordem": 72,
+   "era": "era-boruto",
+   "participantes": [
+    "isshiki-otsutsuki",
+    "jigen",
+    "naruto-uzumaki",
+    "sasuke-uchiha",
+    "kawaki"
+   ],
+   "causas": [
+    "ev-kawaki-adotado"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "isshiki-otsutsuki",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "jigen",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-boruto"
+   ],
+   "arco": "arco-kara"
+  },
+  {
+   "id": "ev-onipotencia",
+   "titulo": "Kawaki some com Naruto e Hinata; a Onipotência de Eida troca as memórias e Boruto vira o culpado",
+   "ordem": 73,
+   "era": "era-boruto",
+   "participantes": [
+    "kawaki",
+    "eida",
+    "boruto-uzumaki",
+    "sarada-uchiha",
+    "naruto-uzumaki",
+    "hinata-hyuga"
+   ],
+   "causas": [
+    "ev-isshiki-morre"
+   ],
+   "gatilhos": [
+    "falsa-acusacao",
+    "naruto:memorias-reescritas"
+   ],
+   "muda": [
+    {
+     "personagem": "boruto-uzumaki",
+     "campo": "afiliacao",
+     "valor": "konoha-org",
+     "sai": true
+    }
+   ],
+   "fontes": [
+    "wp-boruto"
+   ],
+   "arco": "arco-onipotencia"
+  },
+  {
+   "id": "ev-code-ataca",
+   "titulo": "três anos depois, Code ataca Konoha e prende Sasuke numa árvore; Boruto ganha Kashin Koji como mestre",
+   "ordem": 80,
+   "era": "era-two-blue-vortex",
+   "participantes": [
+    "code",
+    "boruto-uzumaki",
+    "sasuke-uchiha"
+   ],
+   "causas": [
+    "ev-onipotencia"
+   ],
+   "gatilhos": [
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-boruto"
+   ],
+   "arco": "arco-two-blue-vortex"
+  },
+  {
+   "id": "ev-clones-da-arvore",
+   "titulo": "Jura e Hidari, clones da Árvore Divina, chegam procurando Naruto",
+   "ordem": 81,
+   "era": "era-two-blue-vortex",
+   "participantes": [
+    "boruto-uzumaki",
+    "sarada-uchiha",
+    "shikamaru-nara"
+   ],
+   "causas": [
+    "ev-code-ataca"
+   ],
+   "gatilhos": [
+    "naruto:arvore-divina"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-boruto"
+   ],
+   "arco": "arco-two-blue-vortex"
+  }
+ ]
+}

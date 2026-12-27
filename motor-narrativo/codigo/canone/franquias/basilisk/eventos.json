@@ -1,0 +1,236 @@
+{
+ "eventos": [
+  {
+   "id": "ev-tregua-de-hanzo",
+   "titulo": "Hattori Hanzō negocia a trégua entre Kouga e Iga",
+   "ordem": 1,
+   "era": "era-rivalidade",
+   "participantes": [
+    "hattori-hanzo"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "negociacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-basilisk"
+   ]
+  },
+  {
+   "id": "ev-herdeiros-noivos",
+   "titulo": "Gennosuke e Oboro, herdeiros, se apaixonam e ficam noivos para unir os clãs",
+   "ordem": 10,
+   "era": "era-1614",
+   "participantes": [
+    "kouga-gennosuke",
+    "oboro"
+   ],
+   "causas": [
+    "ev-tregua-de-hanzo"
+   ],
+   "gatilhos": [
+    "amor-proibido",
+    "clas-inimigos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "arco": "arco-tregua",
+   "lugar": "passo-toki"
+  },
+  {
+   "id": "ev-tregua-desfeita",
+   "titulo": "em abril de 1614, Ieyasu desfaz a trégua para decidir a sucessão entre Takechiyo e Kunichiyo",
+   "ordem": 11,
+   "era": "era-1614",
+   "participantes": [
+    "tokugawa-ieyasu",
+    "kouga-danjou",
+    "ogen",
+    "takechiyo",
+    "kunichiyo"
+   ],
+   "causas": [
+    "ev-herdeiros-noivos"
+   ],
+   "gatilhos": [
+    "basilisk:pergaminho-dos-dez",
+    "ultimato"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "arco": "arco-tregua",
+   "lugar": "sunpu"
+  },
+  {
+   "id": "ev-pergaminhos-lancados",
+   "titulo": "Ieyasu lança os pergaminhos: os Kouga lutam por Kunichiyo e os Iga por Takechiyo",
+   "ordem": 12,
+   "era": "era-1614",
+   "participantes": [
+    "tokugawa-ieyasu",
+    "kouga-danjou",
+    "ogen"
+   ],
+   "causas": [
+    "ev-tregua-desfeita"
+   ],
+   "gatilhos": [
+    "basilisk:pergaminho-dos-dez"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "arco": "arco-tregua",
+   "lugar": "sunpu"
+  },
+  {
+   "id": "ev-shougen-leva-o-pergaminho",
+   "titulo": "Kazamachi Shougen corre a Manjidani com a cópia Kouga do pergaminho para atacar os Iga",
+   "ordem": 20,
+   "era": "era-1614",
+   "participantes": [
+    "kazamachi-shougen"
+   ],
+   "causas": [
+    "ev-pergaminhos-lancados"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "arco": "arco-guerra",
+   "lugar": "manjidani"
+  },
+  {
+   "id": "ev-tenzen-queima",
+   "titulo": "com os dois pergaminhos, Tenzen queima a cópia Kouga para que a notícia da guerra não chegue aos Kouga",
+   "ordem": 21,
+   "era": "era-1614",
+   "participantes": [
+    "yakushiji-tenzen"
+   ],
+   "causas": [
+    "ev-shougen-leva-o-pergaminho"
+   ],
+   "gatilhos": [
+    "segredo-guardado",
+    "armadilha"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "arco": "arco-guerra",
+   "lugar": "tsubagakure"
+  },
+  {
+   "id": "ev-gennosuke-em-iga",
+   "titulo": "Gennosuke, Oboro, Udono e Akeginu entram juntos em Tsubagakure",
+   "ordem": 22,
+   "era": "era-1614",
+   "participantes": [
+    "kouga-gennosuke",
+    "oboro",
+    "udono-jousuke",
+    "akeginu"
+   ],
+   "causas": [
+    "ev-tenzen-queima"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "arco": "arco-guerra",
+   "lugar": "tsubagakure"
+  },
+  {
+   "id": "ev-saemon-disfarcado",
+   "titulo": "Kisaragi Saemon se passa por Tenzen e Yashamaru conta a ele sobre o fim da trégua",
+   "ordem": 23,
+   "era": "era-1614",
+   "participantes": [
+    "kisaragi-saemon",
+    "yashamaru"
+   ],
+   "causas": [
+    "ev-gennosuke-em-iga"
+   ],
+   "gatilhos": [
+    "missao-de-infiltracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "arco": "arco-guerra"
+  },
+  {
+   "id": "ev-perdas-pesadas",
+   "titulo": "os dois clãs sofrem perdas pesadas",
+   "ordem": 30,
+   "era": "era-1614",
+   "participantes": [
+    "kouga-gennosuke",
+    "oboro",
+    "yakushiji-tenzen"
+   ],
+   "causas": [
+    "ev-saemon-disfarcado"
+   ],
+   "gatilhos": [
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "arco": "arco-herdeiros"
+  },
+  {
+   "id": "ev-herdeiros-frente-a-frente",
+   "titulo": "os herdeiros se encontram no campo de batalha, um diante do outro",
+   "ordem": 31,
+   "era": "era-1614",
+   "participantes": [
+    "kouga-gennosuke",
+    "oboro"
+   ],
+   "causas": [
+    "ev-perdas-pesadas"
+   ],
+   "gatilhos": [
+    "escolha-entre-dois-amados",
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ],
+   "arco": "arco-herdeiros"
+  },
+  {
+   "id": "ev-ouka",
+   "titulo": "dez anos depois, jovens ninjas tentam manter vivas as técnicas",
+   "ordem": 40,
+   "era": "era-ouka",
+   "participantes": [],
+   "causas": [
+    "ev-herdeiros-frente-a-frente"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-basilisk"
+   ]
+  }
+ ]
+}

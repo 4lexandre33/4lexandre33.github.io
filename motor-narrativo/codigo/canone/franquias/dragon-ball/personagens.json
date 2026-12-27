@@ -1,0 +1,1500 @@
+{
+ "personagens": [
+  {
+   "id": "goku",
+   "nome": "Son Goku",
+   "papel": "protagonista",
+   "especie": "saiyajin",
+   "afiliacoes": [
+    {
+     "org": "guerreiros-z"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Kamehameha",
+     "sistema": "ki"
+    },
+    {
+     "nome": "Super Saiyajin",
+     "sistema": "ki"
+    },
+    {
+     "nome": "Teletransporte",
+     "sistema": "ki"
+    },
+    {
+     "nome": "Genki Dama",
+     "sistema": "ki"
+    },
+    {
+     "nome": "Instinto Superior",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "chi-chi"
+    },
+    {
+     "rel": "filho",
+     "id": "gohan"
+    },
+    {
+     "rel": "filho",
+     "id": "goten"
+    },
+    {
+     "rel": "pai",
+     "id": "bardock"
+    },
+    {
+     "rel": "irmão",
+     "id": "raditz"
+    }
+   ],
+   "fontes": [
+    "wp-db"
+   ],
+   "origem": "montanha-paozu",
+   "tracos": [
+    "ingênuo",
+    "ama lutar",
+    "bondoso"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bulma",
+   "nome": "Bulma",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "guerreiros-z"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Radar do Dragão",
+     "sistema": "ki"
+    },
+    {
+     "nome": "máquina do tempo",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "vegeta"
+    },
+    {
+     "rel": "filho",
+     "id": "trunks"
+    },
+    {
+     "rel": "filha",
+     "id": "bra"
+    },
+    {
+     "rel": "pai",
+     "id": "dr-briefs"
+    }
+   ],
+   "fontes": [
+    "wp-db"
+   ],
+   "origem": "capsule-corp",
+   "genero": "f"
+  },
+  {
+   "id": "kuririn",
+   "nome": "Kuririn",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "guerreiros-z"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Kienzan",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "androide-18"
+    },
+    {
+     "rel": "filha",
+     "id": "marron"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "piccolo",
+   "nome": "Piccolo",
+   "papel": "aliado",
+   "especie": "namekuseijin",
+   "afiliacoes": [
+    {
+     "org": "guerreiros-z"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Makankosappo",
+     "sistema": "ki"
+    },
+    {
+     "nome": "regeneração",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "discípulo",
+     "id": "gohan"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gohan",
+   "nome": "Son Gohan",
+   "papel": "aliado",
+   "especie": "saiyajin",
+   "afiliacoes": [
+    {
+     "org": "guerreiros-z"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Masenko",
+     "sistema": "ki"
+    },
+    {
+     "nome": "forma Fera",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "goku"
+    },
+    {
+     "rel": "esposa",
+     "id": "videl"
+    },
+    {
+     "rel": "filha",
+     "id": "pan"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vegeta",
+   "nome": "Vegeta",
+   "papel": "rival",
+   "especie": "saiyajin",
+   "afiliacoes": [
+    {
+     "org": "guerreiros-z"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Super Saiyajin",
+     "sistema": "ki"
+    },
+    {
+     "nome": "Final Flash",
+     "sistema": "ki"
+    },
+    {
+     "nome": "Ego Superior",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "bulma"
+    },
+    {
+     "rel": "filho",
+     "id": "trunks"
+    },
+    {
+     "rel": "filha",
+     "id": "bra"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "tracos": [
+    "orgulhoso",
+    "competitivo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "trunks",
+   "nome": "Trunks",
+   "papel": "aliado",
+   "especie": "saiyajin",
+   "afiliacoes": [
+    {
+     "org": "guerreiros-z"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Super Saiyajin",
+     "sistema": "ki"
+    },
+    {
+     "nome": "fusão (Gotenks)",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "vegeta"
+    },
+    {
+     "rel": "mãe",
+     "id": "bulma"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "goten",
+   "nome": "Son Goten",
+   "papel": "aliado",
+   "especie": "saiyajin",
+   "afiliacoes": [
+    {
+     "org": "guerreiros-z"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Super Saiyajin",
+     "sistema": "ki"
+    },
+    {
+     "nome": "fusão (Gotenks)",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "goku"
+    },
+    {
+     "rel": "mãe",
+     "id": "chi-chi"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mestre-kame",
+   "nome": "Mestre Kame (Kame-Sen'nin)",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Kamehameha",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "origem": "kame-house",
+   "genero": "m"
+  },
+  {
+   "id": "yamcha",
+   "nome": "Yamcha",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "guerreiros-z"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Punho do Lobo",
+     "sistema": "ki"
+    },
+    {
+     "nome": "Sokidan",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tenshinhan",
+   "nome": "Tenshinhan",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "guerreiros-z"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Kikoho",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chaos",
+   "nome": "Chaos (Chaozu)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "guerreiros-z"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "psicocinese",
+     "sistema": "ki"
+    },
+    {
+     "nome": "telepatia",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bardock",
+   "nome": "Bardock",
+   "papel": "família",
+   "especie": "saiyajin",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "gine"
+    },
+    {
+     "rel": "filho",
+     "id": "raditz"
+    },
+    {
+     "rel": "filho",
+     "id": "goku"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gine",
+   "nome": "Gine",
+   "papel": "família",
+   "especie": "saiyajin",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "bardock"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "androide-18",
+   "nome": "Androide 18",
+   "papel": "aliada",
+   "especie": "androide",
+   "afiliacoes": [
+    {
+     "org": "exercito-red-ribbon"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "kuririn"
+    },
+    {
+     "rel": "irmão",
+     "id": "androide-17"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "androide-17",
+   "nome": "Androide 17",
+   "papel": "aliado",
+   "especie": "androide",
+   "afiliacoes": [
+    {
+     "org": "exercito-red-ribbon"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "androide-18"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "androide-16",
+   "nome": "Androide 16",
+   "papel": "aliado",
+   "especie": "androide",
+   "afiliacoes": [
+    {
+     "org": "exercito-red-ribbon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bills",
+   "nome": "Bills (Beerus)",
+   "papel": "deus",
+   "especie": "deus-da-destruicao",
+   "afiliacoes": [
+    {
+     "org": "deuses-do-universo-7"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Hakai",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão gêmeo",
+     "id": "champa"
+    }
+   ],
+   "fontes": [
+    "wp-db-super"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "whis",
+   "nome": "Whis",
+   "papel": "anjo",
+   "especie": "anjo",
+   "afiliacoes": [
+    {
+     "org": "deuses-do-universo-7"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Instinto Superior",
+     "sistema": "ki"
+    },
+    {
+     "nome": "voltar o tempo",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "champa",
+   "nome": "Champa",
+   "papel": "deus",
+   "especie": "deus-da-destruicao",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão gêmeo",
+     "id": "bills"
+    }
+   ],
+   "fontes": [
+    "wp-db-super"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pilaf",
+   "nome": "Imperador Pilaf",
+   "papel": "vilão",
+   "especie": "animal-falante",
+   "afiliacoes": [
+    {
+     "org": "gangue-pilaf"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shu",
+   "nome": "Shu",
+   "papel": "vilão",
+   "especie": "animal-falante",
+   "afiliacoes": [
+    {
+     "org": "gangue-pilaf"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mai",
+   "nome": "Mai",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "gangue-pilaf"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "oolong",
+   "nome": "Oolong",
+   "papel": "aliado",
+   "especie": "animal-falante",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "transformação",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "puar",
+   "nome": "Puar",
+   "papel": "aliado",
+   "especie": "animal-falante",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "transformação",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "korin",
+   "nome": "Korin (Karin)",
+   "papel": "mentor",
+   "especie": "senbyo",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "semente dos deuses",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "origem": "torre-karin",
+   "genero": "m"
+  },
+  {
+   "id": "yajirobe",
+   "nome": "Yajirobe",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dr-briefs",
+   "nome": "Dr. Briefs",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "cápsulas Hoi-Poi",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "bulma"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "origem": "capsule-corp",
+   "genero": "m"
+  },
+  {
+   "id": "lunch",
+   "nome": "Lunch",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chi-chi",
+   "nome": "Chi-Chi",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "goku"
+    },
+    {
+     "rel": "filho",
+     "id": "gohan"
+    },
+    {
+     "rel": "filho",
+     "id": "goten"
+    },
+    {
+     "rel": "pai",
+     "id": "rei-cutelo"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rei-cutelo",
+   "nome": "Rei Cutelo (Gyū-Maō)",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "chi-chi"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rei-piccolo",
+   "nome": "Grande Rei Demônio Piccolo",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "freeza",
+   "nome": "Freeza",
+   "papel": "vilão",
+   "especie": "raca-de-freeza",
+   "afiliacoes": [
+    {
+     "org": "imperio-de-freeza"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "formas de transformação",
+     "sistema": "ki"
+    },
+    {
+     "nome": "Freeza Dourado",
+     "sistema": "ki"
+    },
+    {
+     "nome": "Black Freeza",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "rei-cold"
+    },
+    {
+     "rel": "irmão",
+     "id": "cooler"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "tracos": [
+    "cruel",
+    "vaidoso"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rei-cold",
+   "nome": "Rei Cold",
+   "papel": "vilão",
+   "especie": "raca-de-freeza",
+   "afiliacoes": [
+    {
+     "org": "imperio-de-freeza"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "freeza"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cooler",
+   "nome": "Cooler",
+   "papel": "vilão",
+   "especie": "raca-de-freeza",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "freeza"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zarbon",
+   "nome": "Zarbon",
+   "papel": "vilão",
+   "especie": "raca-de-freeza",
+   "afiliacoes": [
+    {
+     "org": "imperio-de-freeza"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dodoria",
+   "nome": "Dodoria",
+   "papel": "vilão",
+   "especie": "raca-de-freeza",
+   "afiliacoes": [
+    {
+     "org": "imperio-de-freeza"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "capitao-ginyu",
+   "nome": "Capitão Ginyu",
+   "papel": "vilão",
+   "especie": "raca-de-freeza",
+   "afiliacoes": [
+    {
+     "org": "forca-ginyu"
+    },
+    {
+     "org": "imperio-de-freeza"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "troca de corpos",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "guldo",
+   "nome": "Guldo",
+   "papel": "vilão",
+   "especie": "raca-de-freeza",
+   "afiliacoes": [
+    {
+     "org": "forca-ginyu"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "parar o tempo",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "recoome",
+   "nome": "Recoome",
+   "papel": "vilão",
+   "especie": "raca-de-freeza",
+   "afiliacoes": [
+    {
+     "org": "forca-ginyu"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "burter",
+   "nome": "Burter",
+   "papel": "vilão",
+   "especie": "raca-de-freeza",
+   "afiliacoes": [
+    {
+     "org": "forca-ginyu"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "velocidade",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jeice",
+   "nome": "Jeice",
+   "papel": "vilão",
+   "especie": "raca-de-freeza",
+   "afiliacoes": [
+    {
+     "org": "forca-ginyu"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nappa",
+   "nome": "Nappa",
+   "papel": "vilão",
+   "especie": "saiyajin",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Saibaman",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "raditz",
+   "nome": "Raditz",
+   "papel": "vilão",
+   "especie": "saiyajin",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "goku"
+    },
+    {
+     "rel": "pai",
+     "id": "bardock"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cell",
+   "nome": "Cell",
+   "papel": "vilão",
+   "especie": "bio-androide",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "absorção",
+     "sistema": "ki"
+    },
+    {
+     "nome": "forma perfeita",
+     "sistema": "ki"
+    },
+    {
+     "nome": "Kamehameha",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "broly",
+   "nome": "Broly",
+   "papel": "vilão",
+   "especie": "saiyajin",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Super Saiyajin Lendário",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "paragus"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "paragus",
+   "nome": "Paragus",
+   "papel": "vilão",
+   "especie": "saiyajin",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "broly"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "majin-boo",
+   "nome": "Majin Boo",
+   "papel": "vilão",
+   "especie": "majin",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "absorção",
+     "sistema": "ki"
+    },
+    {
+     "nome": "transformações",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "babidi",
+   "nome": "Babidi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "controle mental (marca M)",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "nome": "Bibidi"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dabura",
+   "nome": "Dabura",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kibito",
+   "nome": "Kibito",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaioshin-leste",
+   "nome": "Kaioshin do Leste (Shin)",
+   "papel": "aliado",
+   "especie": "kaioshin",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mr-satan",
+   "nome": "Mr. Satan",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "videl",
+   "nome": "Videl",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "gohan"
+    },
+    {
+     "rel": "filha",
+     "id": "pan"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "marron",
+   "nome": "Marron",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "kuririn"
+    },
+    {
+     "rel": "mãe",
+     "id": "androide-18"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "pan",
+   "nome": "Pan",
+   "papel": "família",
+   "especie": "saiyajin",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "gohan"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "bra",
+   "nome": "Bra",
+   "papel": "família",
+   "especie": "saiyajin",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "vegeta"
+    }
+   ],
+   "fontes": [
+    "wp-db-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "oob",
+   "nome": "Oob",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zamasu",
+   "nome": "Zamasu (Goku Black)",
+   "papel": "vilão",
+   "especie": "kaioshin",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "troca de corpo",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-db-super"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "trunks-do-futuro",
+   "nome": "Trunks do futuro",
+   "papel": "aliado",
+   "especie": "saiyajin",
+   "afiliacoes": [
+    {
+     "org": "guerreiros-z"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Super Saiyajin",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-db-super"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zeno",
+   "nome": "Zeno",
+   "papel": "soberano",
+   "especie": "kaioshin",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "apagar universos",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-db-super"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jiren",
+   "nome": "Jiren",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-super"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hit",
+   "nome": "Hit",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-super"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "toppo",
+   "nome": "Toppo",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-super"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "moro",
+   "nome": "Moro",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "drenar energia de planetas",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-db-super"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "granola",
+   "nome": "Granola",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-super"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "magenta",
+   "nome": "Magenta",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "exercito-red-ribbon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-super"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dr-hedo",
+   "nome": "Dr. Hedo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "exercito-red-ribbon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-super"
+   ],
+   "genero": "m"
+  }
+ ]
+}

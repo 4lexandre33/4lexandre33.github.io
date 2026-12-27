@@ -1,0 +1,1486 @@
+{
+ "personagens": [
+  {
+   "id": "luffy",
+   "nome": "Monkey D. Luffy",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "chapeu-de-palha"
+    },
+    {
+     "org": "grande-frota"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Gomu Gomu (Hito Hito, modelo Nika)",
+     "sistema": "fruta-e-haki"
+    },
+    {
+     "nome": "Gear 5",
+     "sistema": "fruta-e-haki"
+    },
+    {
+     "nome": "haki",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "avô",
+     "id": "garp"
+    },
+    {
+     "rel": "pai",
+     "id": "dragon"
+    },
+    {
+     "rel": "irmão jurado",
+     "id": "ace"
+    },
+    {
+     "rel": "irmão jurado",
+     "id": "sabo"
+    }
+   ],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "origem": "vila-moinho",
+   "tracos": [
+    "livre",
+    "teimoso",
+    "glutão",
+    "leal"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zoro",
+   "nome": "Roronoa Zoro",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "chapeu-de-palha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "estilo de três espadas",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "rival",
+     "nome": "Kuina"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "tracos": [
+    "sério",
+    "perdido"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nami",
+   "nome": "Nami",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "chapeu-de-palha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "navegação",
+     "sistema": "fruta-e-haki"
+    },
+    {
+     "nome": "Clima-Tact",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe adotiva",
+     "id": "bell-mere"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "usopp",
+   "nome": "Usopp",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "chapeu-de-palha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "estilingue",
+     "sistema": "fruta-e-haki"
+    },
+    {
+     "nome": "invenções",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "yasopp"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sanji",
+   "nome": "Sanji",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "chapeu-de-palha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "chutes",
+     "sistema": "fruta-e-haki"
+    },
+    {
+     "nome": "melhorias Vinsmoke",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "vinsmoke-judge"
+    },
+    {
+     "rel": "irmã",
+     "id": "vinsmoke-reiju"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chopper",
+   "nome": "Tony Tony Chopper",
+   "papel": "aliado",
+   "especie": "rena-humana",
+   "afiliacoes": [
+    {
+     "org": "chapeu-de-palha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Hito Hito (fruta humana)",
+     "sistema": "fruta-e-haki"
+    },
+    {
+     "nome": "medicina",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mentor",
+     "nome": "Dr. Hiriluk"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nico-robin",
+   "nome": "Nico Robin",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "chapeu-de-palha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Hana Hana",
+     "sistema": "fruta-e-haki"
+    },
+    {
+     "nome": "ler Poneglyphs",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "nico-olvia"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "franky",
+   "nome": "Franky",
+   "papel": "aliado",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "chapeu-de-palha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "corpo ciborgue",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mestre",
+     "nome": "Tom"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "brook",
+   "nome": "Brook",
+   "papel": "aliado",
+   "especie": "esqueleto-vivo",
+   "afiliacoes": [
+    {
+     "org": "chapeu-de-palha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Yomi Yomi (voltar da morte)",
+     "sistema": "fruta-e-haki"
+    },
+    {
+     "nome": "música",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jimbei",
+   "nome": "Jimbei",
+   "papel": "aliado",
+   "especie": "tritao",
+   "afiliacoes": [
+    {
+     "org": "chapeu-de-palha"
+    },
+    {
+     "org": "sete-senhores"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caratê dos tritões",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gol-d-roger",
+   "nome": "Gol D. Roger",
+   "papel": "Rei dos Piratas",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "piratas-de-roger"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "companheira",
+     "id": "portgas-d-rouge"
+    },
+    {
+     "rel": "filho",
+     "id": "ace"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "portgas-d-rouge",
+   "nome": "Portgas D. Rouge",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "ace"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ace",
+   "nome": "Portgas D. Ace",
+   "papel": "irmão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "piratas-do-barba-branca"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Mera Mera",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "gol-d-roger"
+    },
+    {
+     "rel": "irmão jurado",
+     "id": "luffy"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sabo",
+   "nome": "Sabo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "exercito-revolucionario"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Mera Mera (desde Dressrosa)",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão jurado",
+     "id": "luffy"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shanks",
+   "nome": "Shanks",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "piratas-do-ruivo"
+    },
+    {
+     "org": "quatro-imperadores"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "haki",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "barba-branca",
+   "nome": "Edward Newgate (Barba Branca)",
+   "papel": "imperador",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "piratas-do-barba-branca"
+    },
+    {
+     "org": "quatro-imperadores"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Gura Gura",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "barba-negra",
+   "nome": "Marshall D. Teach (Barba Negra)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "piratas-do-barba-negra"
+    },
+    {
+     "org": "quatro-imperadores"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Yami Yami",
+     "sistema": "fruta-e-haki"
+    },
+    {
+     "nome": "Gura Gura",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mihawk",
+   "nome": "Dracule Mihawk",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sete-senhores"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sengoku",
+   "nome": "Sengoku",
+   "papel": "almirante de frota",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "marinha"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aokiji",
+   "nome": "Kuzan (Aokiji)",
+   "papel": "almirante",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "marinha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Hie Hie",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kizaru",
+   "nome": "Borsalino (Kizaru)",
+   "papel": "almirante",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "marinha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Pika Pika",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akainu",
+   "nome": "Sakazuki (Akainu)",
+   "papel": "almirante",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "marinha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Magu Magu",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fujitora",
+   "nome": "Issho (Fujitora)",
+   "papel": "almirante",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "marinha"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "garp",
+   "nome": "Monkey D. Garp",
+   "papel": "herói da Marinha",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "marinha"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "dragon"
+    },
+    {
+     "rel": "neto",
+     "id": "luffy"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dragon",
+   "nome": "Monkey D. Dragon",
+   "papel": "revolucionário",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "exercito-revolucionario"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "garp"
+    },
+    {
+     "rel": "filho",
+     "id": "luffy"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kuma",
+   "nome": "Bartholomew Kuma",
+   "papel": "senhor da guerra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sete-senhores"
+    },
+    {
+     "org": "exercito-revolucionario"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Nikyu Nikyu",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "protegida",
+     "id": "jewelry-bonney"
+    }
+   ],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "doflamingo",
+   "nome": "Donquixote Doflamingo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "piratas-donquixote"
+    },
+    {
+     "org": "sete-senhores"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Ito Ito",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "buggy",
+   "nome": "Buggy",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Bara Bara",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "smoker",
+   "nome": "Smoker",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "marinha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Moku Moku",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tashigi",
+   "nome": "Tashigi",
+   "papel": "marinheira",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "marinha"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "arlong",
+   "nome": "Arlong",
+   "papel": "vilão",
+   "especie": "tritao",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "shyarly"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shyarly",
+   "nome": "Shyarly",
+   "papel": "vidente",
+   "especie": "tritao",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "arlong"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "eneru",
+   "nome": "Eneru",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Goro Goro",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wapol",
+   "nome": "Wapol",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Baku Baku",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "crocodile",
+   "nome": "Crocodile",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "baroque-works"
+    },
+    {
+     "org": "sete-senhores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vivi",
+   "nome": "Nefertari Vivi",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "baroque-works"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "vegapunk",
+   "nome": "Vegapunk",
+   "papel": "cientista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "governo-mundial"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "frutas artificiais",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "boa-hancock",
+   "nome": "Boa Hancock",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sete-senhores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "caesar-clown",
+   "nome": "Caesar Clown",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Gasu Gasu",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "law",
+   "nome": "Trafalgar Law",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sete-senhores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "big-mom",
+   "nome": "Charlotte Linlin (Big Mom)",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "piratas-big-mom"
+    },
+    {
+     "org": "quatro-imperadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kaido",
+   "nome": "Kaido",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "piratas-das-feras"
+    },
+    {
+     "org": "quatro-imperadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "yamato"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kurozumi-orochi",
+   "nome": "Kurozumi Orochi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Hebi Hebi, modelo Yamata no Orochi",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kozuki-oden",
+   "nome": "Kozuki Oden",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-kozuki"
+    },
+    {
+     "org": "piratas-do-barba-branca"
+    },
+    {
+     "org": "piratas-de-roger"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "fruta-e-haki"
+    },
+    {
+     "nome": "haki",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "kozuki-toki"
+    },
+    {
+     "rel": "filho",
+     "id": "momonosuke"
+    },
+    {
+     "rel": "filha",
+     "id": "kozuki-hiyori"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kozuki-toki",
+   "nome": "Kozuki Toki",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-kozuki"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "kozuki-oden"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kozuki-hiyori",
+   "nome": "Kozuki Hiyori",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-kozuki"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "kozuki-oden"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "momonosuke",
+   "nome": "Kozuki Momonosuke",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-kozuki"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "fruta artificial: Dragão Azul",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "kozuki-oden"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yamato",
+   "nome": "Yamato",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Inu Inu, modelo Okuchi no Makami",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "kaido"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "denjiro",
+   "nome": "Denjiro",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-kozuki"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ginny",
+   "nome": "Ginny",
+   "papel": "revolucionária",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "exercito-revolucionario"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "jewelry-bonney"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jewelry-bonney",
+   "nome": "Jewelry Bonney",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "ginny"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "saturn",
+   "nome": "Jaygarcia Saturn",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "governo-mundial"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "imu",
+   "nome": "Imu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "governo-mundial"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rayleigh",
+   "nome": "Silvers Rayleigh",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "piratas-de-roger"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "haki",
+     "sistema": "fruta-e-haki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hody-jones",
+   "nome": "Hody Jones",
+   "papel": "vilão",
+   "especie": "tritao",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "katakuri",
+   "nome": "Charlotte Katakuri",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "piratas-big-mom"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gecko-moria",
+   "nome": "Gecko Moria",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sete-senhores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "don-krieg",
+   "nome": "Don Krieg",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "curly-dadan",
+   "nome": "Curly Dadan",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "bell-mere",
+   "nome": "Bell-Mère",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha adotiva",
+     "id": "nami"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yasopp",
+   "nome": "Yasopp",
+   "papel": "pirata",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "piratas-do-ruivo"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "usopp"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vinsmoke-judge",
+   "nome": "Vinsmoke Judge",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "germa"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "sanji"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vinsmoke-reiju",
+   "nome": "Vinsmoke Reiju",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "germa"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "sanji"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nico-olvia",
+   "nome": "Nico Olvia",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "nico-robin"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jesus-burgess",
+   "nome": "Jesus Burgess",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "piratas-do-barba-negra"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

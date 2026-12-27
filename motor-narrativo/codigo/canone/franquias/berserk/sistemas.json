@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "causalidade",
+   "nome": "Behelits, magia e a Armadura Berserker",
+   "recurso": "vontade",
+   "regras": [
+    "o Behelit transforma desespero em pacto com a Mão de Deus",
+    "bruxas usam o Od e o mundo astral",
+    "a Armadura Berserker tira os limites do corpo a um custo enorme"
+   ],
+   "limites": [
+    "a Marca atrai demônios",
+    "a armadura consome quem a usa"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-berserk"
+   ]
+  }
+ ]
+}

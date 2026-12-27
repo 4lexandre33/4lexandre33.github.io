@@ -1,0 +1,93 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-nge",
+   "titulo": "Neon Genesis Evangelion — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Neon_Genesis_Evangelion"
+  },
+  {
+   "id": "wp-nge-personagens",
+   "titulo": "List of Neon Genesis Evangelion characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Neon_Genesis_Evangelion_characters"
+  },
+  {
+   "id": "wp-eoe",
+   "titulo": "The End of Evangelion — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_End_of_Evangelion"
+  }
+ ],
+ "obras": [
+  {
+   "id": "serie",
+   "titulo": "Neon Genesis Evangelion (série de TV)",
+   "tipo": "anime",
+   "anos": "1995–1996",
+   "cont": "principal"
+  },
+  {
+   "id": "end",
+   "titulo": "The End of Evangelion",
+   "tipo": "filme",
+   "anos": "1997",
+   "cont": "principal"
+  },
+  {
+   "id": "manga",
+   "titulo": "mangá de Sadamoto",
+   "tipo": "manga",
+   "anos": "1994–2013",
+   "cont": "manga"
+  },
+  {
+   "id": "rebuild",
+   "titulo": "Rebuild of Evangelion (4 filmes)",
+   "tipo": "filme",
+   "anos": "2007–2021",
+   "cont": "rebuild"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "principal",
+   "nome": "série de TV e The End of Evangelion",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "manga",
+   "nome": "mangá de Sadamoto",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "rebuild",
+   "nome": "Rebuild (diverge depois do primeiro filme)",
+   "canonicidade": "divergente",
+   "divergeDe": "principal",
+   "divergeEm": "ev-asuka-chega"
+  }
+ ],
+ "generos": [
+  "mecha",
+  "ficcao-cientifica"
+ ],
+ "tags": [
+  "tecnologia moderna"
+ ],
+ "id": "evangelion",
+ "nome": "Neon Genesis Evangelion",
+ "criadores": [
+  "Hideaki Anno",
+  "Gainax",
+  "Yoshiyuki Sadamoto"
+ ],
+ "referencias": {
+  "arcos": [
+   "Chegada de Shinji",
+   "Rei e Asuka",
+   "Kaworu, o último Anjo",
+   "The End of Evangelion"
+  ],
+  "fonte": "wp-nge",
+  "personagensNomeados": 30
+ }
+}

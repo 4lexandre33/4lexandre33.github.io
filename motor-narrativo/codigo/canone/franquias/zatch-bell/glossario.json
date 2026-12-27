@@ -1,0 +1,40 @@
+{
+ "termos": [
+  {
+   "id": "mamodo-termo",
+   "termo": "mamodo",
+   "original": "mamono",
+   "def": "criança do mundo mamodo",
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "livro-de-feiticos",
+   "termo": "livro de feitiços",
+   "original": "jumon no hon",
+   "def": "o livro de cada mamodo",
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "energia-do-coracao",
+   "termo": "energia do coração",
+   "original": "kokoro no chikara",
+   "def": "o que o feitiço gasta",
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "rei-mamodo",
+   "termo": "rei dos mamodos",
+   "original": "mamono no ō",
+   "def": "o vencedor da disputa",
+   "fontes": [
+    "wp-zatch"
+   ]
+  }
+ ]
+}

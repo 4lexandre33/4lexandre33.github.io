@@ -1,0 +1,786 @@
+{
+ "eventos": [
+  {
+   "id": "ev-hisui",
+   "titulo": "em Hisui, no passado de Sinnoh, se passa Legends: Arceus",
+   "ordem": 1,
+   "era": "era-hisui",
+   "participantes": [
+    "arceus"
+   ],
+   "causas": [],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "arco": "legends-arceus",
+   "lugar": "hisui",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-kanto-rocket",
+   "titulo": "Red parte de Pallet com um Pokémon do Professor Oak e enfrenta a Equipe Rocket de Giovanni",
+   "ordem": 10,
+   "era": "era-geracoes",
+   "participantes": [
+    "red",
+    "blue",
+    "professor-oak",
+    "giovanni"
+   ],
+   "causas": [
+    "ev-hisui"
+   ],
+   "gatilhos": [
+    "primeiro-parceiro",
+    "equipe-vila-de-criaturas"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "arco": "gen-1",
+   "lugar": "kanto",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-kanto-liga",
+   "titulo": "Blue vira Campeão por pouco tempo e Red o vence",
+   "ordem": 11,
+   "era": "era-geracoes",
+   "participantes": [
+    "red",
+    "blue",
+    "mew"
+   ],
+   "causas": [
+    "ev-kanto-rocket"
+   ],
+   "gatilhos": [
+    "liga-ou-campeonato"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "arco": "gen-1",
+   "lugar": "kanto",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-johto",
+   "titulo": "em Johto, a Equipe Rocket volta sem Giovanni; Red espera no Monte Silver como desafio final",
+   "ordem": 20,
+   "era": "era-geracoes",
+   "participantes": [
+    "red",
+    "silver",
+    "lance"
+   ],
+   "causas": [
+    "ev-kanto-liga"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [
+    {
+     "personagem": "giovanni",
+     "campo": "papel",
+     "valor": "desaparecido"
+    }
+   ],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "arco": "gen-2",
+   "lugar": "johto",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-johto-liga",
+   "titulo": "o protagonista de Johto conquista a Liga e volta a Kanto",
+   "ordem": 21,
+   "era": "era-geracoes",
+   "participantes": [
+    "lance",
+    "silver"
+   ],
+   "causas": [
+    "ev-johto"
+   ],
+   "gatilhos": [
+    "liga-ou-campeonato"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "arco": "gen-2",
+   "lugar": "johto",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-hoenn-equipes",
+   "titulo": "em Hoenn, as Equipes Magma e Aqua disputam o controle da terra e do mar",
+   "ordem": 30,
+   "era": "era-geracoes",
+   "participantes": [
+    "brendan",
+    "may",
+    "norman",
+    "steven"
+   ],
+   "causas": [
+    "ev-johto-liga"
+   ],
+   "gatilhos": [
+    "equipe-vila-de-criaturas",
+    "criatura-lendaria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "arco": "gen-3",
+   "lugar": "hoenn",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-hoenn-steven",
+   "titulo": "Steven ajuda a deter as duas equipes; Deoxys aparece",
+   "ordem": 31,
+   "era": "era-geracoes",
+   "participantes": [
+    "steven",
+    "deoxys"
+   ],
+   "causas": [
+    "ev-hoenn-equipes"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "arco": "gen-3",
+   "lugar": "hoenn",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-sinnoh-galactic",
+   "titulo": "em Sinnoh, a Equipe Galáctica age; Cynthia ajuda o protagonista",
+   "ordem": 40,
+   "era": "era-geracoes",
+   "participantes": [
+    "dawn",
+    "lucas",
+    "cynthia",
+    "professor-rowan"
+   ],
+   "causas": [
+    "ev-hoenn-steven"
+   ],
+   "gatilhos": [
+    "equipe-vila-de-criaturas",
+    "pokemon:lenda-desperta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "arco": "gen-4",
+   "lugar": "sinnoh",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-sinnoh-arceus",
+   "titulo": "Arceus é a última espécie revelada da geração",
+   "ordem": 41,
+   "era": "era-geracoes",
+   "participantes": [
+    "arceus"
+   ],
+   "causas": [
+    "ev-sinnoh-galactic"
+   ],
+   "gatilhos": [
+    "criatura-lendaria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "arco": "gen-4",
+   "lugar": "sinnoh",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-unova-plasma",
+   "titulo": "em Unova, N, rei da Equipe Plasma, se une a Zekrom ou Reshiram",
+   "ordem": 50,
+   "era": "era-geracoes",
+   "participantes": [
+    "n",
+    "ghetsis",
+    "zekrom",
+    "reshiram",
+    "victini"
+   ],
+   "causas": [
+    "ev-sinnoh-arceus"
+   ],
+   "gatilhos": [
+    "pokemon:lenda-desperta",
+    "equipe-vila-de-criaturas"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "arco": "gen-5",
+   "lugar": "unova",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-unova-ghetsis",
+   "titulo": "Ghetsis, o verdadeiro líder da Equipe Plasma, se funde a Kyurem na sequência",
+   "ordem": 51,
+   "era": "era-geracoes",
+   "participantes": [
+    "ghetsis",
+    "kyurem",
+    "colress"
+   ],
+   "causas": [
+    "ev-unova-plasma"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao",
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "arco": "gen-5",
+   "lugar": "unova",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-kalos-flare",
+   "titulo": "em Kalos, Lysandre e a Equipe Flare planejam uma extinção em massa; Xerneas e Yveltal no centro da história",
+   "ordem": 60,
+   "era": "era-geracoes",
+   "participantes": [
+    "lysandre",
+    "serena",
+    "calem",
+    "xerneas",
+    "yveltal"
+   ],
+   "causas": [
+    "ev-unova-ghetsis"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "pokemon:lenda-desperta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "arco": "gen-6",
+   "lugar": "kalos",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-kalos-final",
+   "titulo": "a Equipe Flare é detida",
+   "ordem": 61,
+   "era": "era-geracoes",
+   "participantes": [
+    "lysandre",
+    "serena",
+    "calem"
+   ],
+   "causas": [
+    "ev-kalos-flare"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "arco": "gen-6",
+   "lugar": "kalos",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-alola-ultra-bestas",
+   "titulo": "em Alola, Ultra Bestas aparecem e Lusamine, da Fundação Aether, fica obcecada por elas",
+   "ordem": 70,
+   "era": "era-geracoes",
+   "participantes": [
+    "lusamine",
+    "lillie",
+    "gladion",
+    "necrozma"
+   ],
+   "causas": [
+    "ev-kalos-final"
+   ],
+   "gatilhos": [
+    "portal-para-outro-reino",
+    "monstro-solto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "arco": "gen-7",
+   "lugar": "alola",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-alola-rainbow",
+   "titulo": "depois do jogo, Giovanni volta com a Equipe Rainbow Rocket",
+   "ordem": 71,
+   "era": "era-geracoes",
+   "participantes": [
+    "giovanni"
+   ],
+   "causas": [
+    "ev-alola-ultra-bestas"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [
+    {
+     "personagem": "giovanni",
+     "campo": "papel",
+     "valor": "líder da Rainbow Rocket"
+    }
+   ],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "arco": "gen-7",
+   "lugar": "alola",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-galar-rose",
+   "titulo": "em Galar, Rose desperta Eternatus; o protagonista e Hop o detêm",
+   "ordem": 80,
+   "era": "era-geracoes",
+   "participantes": [
+    "rose",
+    "leon",
+    "hop",
+    "eternatus"
+   ],
+   "causas": [
+    "ev-alola-rainbow"
+   ],
+   "gatilhos": [
+    "pokemon:lenda-desperta",
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "arco": "gen-8",
+   "lugar": "galar",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-galar-campeao",
+   "titulo": "o protagonista disputa a Copa dos Campeões contra Leon",
+   "ordem": 81,
+   "era": "era-geracoes",
+   "participantes": [
+    "leon",
+    "hop"
+   ],
+   "causas": [
+    "ev-galar-rose"
+   ],
+   "gatilhos": [
+    "liga-ou-campeonato"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "arco": "gen-8",
+   "lugar": "galar",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-paldea-academia",
+   "titulo": "em Paldea, a rival Nemona e a Equipe Star da academia",
+   "ordem": 90,
+   "era": "era-geracoes",
+   "participantes": [
+    "nemona",
+    "penny",
+    "geeta"
+   ],
+   "causas": [
+    "ev-galar-campeao"
+   ],
+   "gatilhos": [
+    "escola-de-herois",
+    "rival-de-infancia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "arco": "gen-9",
+   "lugar": "paldea",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-paldea-penny",
+   "titulo": "Penny se revela a chefe da Equipe Star",
+   "ordem": 91,
+   "era": "era-geracoes",
+   "participantes": [
+    "penny",
+    "nemona"
+   ],
+   "causas": [
+    "ev-paldea-academia"
+   ],
+   "gatilhos": [
+    "mascara-caida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ],
+   "arco": "gen-9",
+   "lugar": "paldea",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-lumiose",
+   "titulo": "em Lumiose, cinco anos depois de X e Y, volta a Mega Evolução com o Z-A Royale",
+   "ordem": 95,
+   "era": "era-lumiose",
+   "participantes": [],
+   "causas": [
+    "ev-kalos-final"
+   ],
+   "gatilhos": [
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "arco": "legends-za",
+   "lugar": "lumiose",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-lumiose-royale",
+   "titulo": "o Z-A Royale toma a cidade à noite",
+   "ordem": 96,
+   "era": "era-lumiose",
+   "participantes": [],
+   "causas": [
+    "ev-lumiose"
+   ],
+   "gatilhos": [
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "arco": "legends-za",
+   "lugar": "lumiose",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-hisui-arceus",
+   "titulo": "em Hisui, Arceus está no centro de Legends: Arceus",
+   "ordem": 2,
+   "era": "era-hisui",
+   "participantes": [
+    "arceus"
+   ],
+   "causas": [
+    "ev-hisui"
+   ],
+   "gatilhos": [
+    "deus-ou-ser-superior-intervem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-serie-jogos"
+   ],
+   "arco": "legends-arceus",
+   "lugar": "hisui",
+   "cont": "jogos"
+  },
+  {
+   "id": "ev-ash-pikachu",
+   "titulo": "Ash recebe Pikachu do Professor Oak e parte com Misty e Brock; a Equipe Rocket o persegue",
+   "ordem": 100,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "pikachu-do-ash",
+    "professor-oak",
+    "misty",
+    "brock",
+    "jessie",
+    "james",
+    "meowth-da-rocket"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "primeiro-parceiro",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-anime"
+   ],
+   "arco": "anime-original",
+   "lugar": "pallet",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-ash-ilhas-laranja",
+   "titulo": "nas Ilhas Laranja, Tracey entra no grupo",
+   "ordem": 101,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "tracey"
+   ],
+   "causas": [
+    "ev-ash-pikachu"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-anime"
+   ],
+   "arco": "anime-original",
+   "lugar": "ilhas-laranja",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-ash-hoenn",
+   "titulo": "em Hoenn, viaja com May e Max",
+   "ordem": 102,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "may",
+    "max",
+    "brock"
+   ],
+   "causas": [
+    "ev-ash-ilhas-laranja"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-anime"
+   ],
+   "arco": "anime-advanced",
+   "lugar": "hoenn",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-ash-sinnoh",
+   "titulo": "em Sinnoh, viaja com Dawn e Brock, que se despede; conhece Cynthia",
+   "ordem": 103,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "dawn",
+    "brock",
+    "cynthia"
+   ],
+   "causas": [
+    "ev-ash-hoenn"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-anime"
+   ],
+   "arco": "anime-dp",
+   "lugar": "sinnoh",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-ash-unova",
+   "titulo": "em Unova, viaja com Iris e Cilan",
+   "ordem": 104,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "iris",
+    "cilan"
+   ],
+   "causas": [
+    "ev-ash-sinnoh"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-anime"
+   ],
+   "arco": "anime-bw",
+   "lugar": "unova",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-ash-kalos",
+   "titulo": "em Kalos, viaja com Serena, Clemont e Bonnie",
+   "ordem": 105,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "serena",
+    "clemont",
+    "bonnie"
+   ],
+   "causas": [
+    "ev-ash-unova"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-anime"
+   ],
+   "arco": "anime-xy",
+   "lugar": "kalos",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-ash-alola",
+   "titulo": "em Alola, Ash vira o primeiro Campeão regional de Alola",
+   "ordem": 106,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "lillie",
+    "kiawe",
+    "lana",
+    "mallow",
+    "sophocles"
+   ],
+   "causas": [
+    "ev-ash-kalos"
+   ],
+   "gatilhos": [
+    "liga-ou-campeonato",
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "ash",
+     "campo": "papel",
+     "valor": "Campeão de Alola"
+    }
+   ],
+   "fontes": [
+    "wp-anime"
+   ],
+   "arco": "anime-sm",
+   "lugar": "alola",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-ash-campeao-mundial",
+   "titulo": "com Goh, Ash vence Leon e vira Campeão Mundial; encerra a jornada como protagonista",
+   "ordem": 107,
+   "era": "era-anime-ash",
+   "participantes": [
+    "ash",
+    "goh",
+    "leon"
+   ],
+   "causas": [
+    "ev-ash-alola"
+   ],
+   "gatilhos": [
+    "liga-ou-campeonato",
+    "sonho-de-ser-o-maior"
+   ],
+   "muda": [
+    {
+     "personagem": "ash",
+     "campo": "papel",
+     "valor": "Campeão Mundial"
+    }
+   ],
+   "fontes": [
+    "wp-anime"
+   ],
+   "arco": "anime-journeys",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-horizons",
+   "titulo": "Liko e Roy entram nos Rising Volt Tacklers e enfrentam os Exploradores",
+   "ordem": 110,
+   "era": "era-anime-horizons",
+   "participantes": [
+    "liko",
+    "roy",
+    "dot"
+   ],
+   "causas": [
+    "ev-ash-campeao-mundial"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "equipe-vila-de-criaturas"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-anime"
+   ],
+   "arco": "anime-horizons",
+   "lugar": "paldea",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-horizons-laquium",
+   "titulo": "depois de um ano, o grupo destrói o Laquium e limpa o nome dos Tacklers",
+   "ordem": 111,
+   "era": "era-anime-horizons",
+   "participantes": [
+    "liko",
+    "roy",
+    "dot"
+   ],
+   "causas": [
+    "ev-horizons"
+   ],
+   "gatilhos": [
+    "falsa-acusacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-anime"
+   ],
+   "arco": "anime-horizons",
+   "cont": "anime"
+  }
+ ]
+}

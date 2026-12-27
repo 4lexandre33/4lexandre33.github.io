@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "nona-crianca",
+   "nome": "entrar como nona criança escolhida no acampamento",
+   "modos": [
+    "insercao",
+    "invocacao"
+   ],
+   "quando": "ev-oito-escolhidos",
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-tai",
+   "nome": "acordar como Tai antes de cair na Ilha File",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-oito-escolhidos",
+   "corpo": "tai-kamiya",
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "antes-dos-mestres",
+   "nome": "voltar para antes dos Mestres das Trevas",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-mestres",
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  }
+ ]
+}

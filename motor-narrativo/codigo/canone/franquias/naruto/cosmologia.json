@@ -1,0 +1,118 @@
+{
+ "eras": [
+  {
+   "id": "era-kaguya",
+   "nome": "Kaguya e a Árvore Divina",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Kaguya Ōtsutsuki chega com a Árvore Divina; seu filho Hagoromo, o Sábio dos Seis Caminhos, sela o Dez Caudas e funda o ninshu",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "era-indra-ashura",
+   "nome": "Indra, Ashura e as reencarnações",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "os filhos de Hagoromo brigam; as almas deles renascem séculos depois em Madara e Hashirama, e depois em Sasuke e Naruto",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "era-fundacao",
+   "nome": "Fundação de Konoha e as guerras ninja",
+   "ancora": "antes-da-obra",
+   "ordem": 3,
+   "descricao": "Hashirama e Madara fundam Konoha; os Hokage se sucedem; Minato sela Kurama em Naruto recém-nascido",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "era-parte-1",
+   "nome": "Parte I",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "Naruto no Time 7, a invasão de Orochimaru e a partida de Sasuke",
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "era-parte-2",
+   "nome": "Parte II (Shippuden)",
+   "ancora": "obra",
+   "ordem": 5,
+   "descricao": "a Akatsuki, a morte de Itachi e de Jiraiya, Pain e a Quarta Grande Guerra Ninja",
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "era-boruto",
+   "nome": "Era de Boruto",
+   "ancora": "depois-da-obra",
+   "ordem": 6,
+   "descricao": "Naruto Hokage; os Ōtsutsuki voltam; Kara e Kawaki",
+   "fontes": [
+    "wp-boruto"
+   ]
+  },
+  {
+   "id": "era-two-blue-vortex",
+   "nome": "Two Blue Vortex",
+   "ancora": "depois-da-obra",
+   "ordem": 7,
+   "descricao": "três anos depois da Onipotência, os clones da Árvore Divina",
+   "fontes": [
+    "wp-boruto"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-ninja",
+   "nome": "mundo ninja",
+   "descricao": "as cinco grandes nações e suas vilas ocultas",
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "lua",
+   "nome": "a Lua",
+   "descricao": "onde Hagoromo e Hamura guardaram o passado",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "dimensoes-de-kaguya",
+   "nome": "dimensões de Kaguya",
+   "descricao": "espaços que Kaguya cria e controla",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "jinchuriki",
+   "nome": "bestas seladas em pessoas",
+   "descricao": "as bestas com caudas ficam seladas em hospedeiros, os jinchūriki; tirar a besta mata o hospedeiro",
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "reencarnacao-indra-ashura",
+   "nome": "as almas de Indra e Ashura renascem",
+   "descricao": "a rivalidade dos dois irmãos se repete em cada par de reencarnados",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  }
+ ]
+}

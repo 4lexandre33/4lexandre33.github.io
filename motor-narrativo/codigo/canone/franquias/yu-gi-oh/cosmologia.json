@@ -1,0 +1,70 @@
+{
+ "eras": [
+  {
+   "id": "era-egito",
+   "nome": "Egito antigo",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "o faraó Atem, os sacerdotes e os Itens do Milênio; Zorc Necrophades ameaça o reino",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "era-yugi",
+   "nome": "Domino, na época de Yugi",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "do Quebra-Cabeça do Milênio montado à despedida de Atem",
+   "fontes": [
+    "wp-ygo"
+   ]
+  },
+  {
+   "id": "era-depois",
+   "nome": "Depois do mangá",
+   "ancora": "depois-da-obra",
+   "ordem": 3,
+   "descricao": "The Dark Side of Dimensions e as séries seguintes",
+   "fontes": [
+    "wp-ygo"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo",
+   "nome": "o mundo de Domino",
+   "descricao": "cidade onde o jogo Duel Monsters é febre",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "mundo-das-sombras",
+   "nome": "reino das sombras",
+   "descricao": "para onde vão as almas de quem perde um Jogo das Sombras",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "mundo-das-memorias",
+   "nome": "mundo das memórias",
+   "descricao": "o Egito antigo recriado dentro do Quebra-Cabeça",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "jogos-das-sombras",
+   "nome": "Jogos das Sombras",
+   "descricao": "um jogo jogado com os poderes do Milênio cobra castigo real de quem perde",
+   "fontes": [
+    "wp-ygo"
+   ]
+  }
+ ]
+}

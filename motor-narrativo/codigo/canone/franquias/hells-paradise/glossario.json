@@ -1,0 +1,40 @@
+{
+ "termos": [
+  {
+   "id": "asaemon",
+   "termo": "Yamada Asaemon",
+   "original": "yamada asaemon",
+   "def": "família de carrascos e testadores de espada",
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  },
+  {
+   "id": "tao-termo",
+   "termo": "tao",
+   "original": "tao",
+   "def": "energia vital",
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  },
+  {
+   "id": "tensen-termo",
+   "termo": "Tensen",
+   "original": "tensen",
+   "def": "os quase imortais da ilha",
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  },
+  {
+   "id": "shinsenkyo-termo",
+   "termo": "Shinsenkyo",
+   "original": "shinsenkyō",
+   "def": "a ilha do elixir",
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  }
+ ]
+}

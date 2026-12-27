@@ -1,0 +1,49 @@
+{
+ "termos": [
+  {
+   "id": "eva",
+   "termo": "Evangelion",
+   "original": "evangerion",
+   "def": "máquina gigante pilotada por crianças",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "anjo-termo",
+   "termo": "Anjo",
+   "original": "shito",
+   "def": "ser que ataca Tokyo-3",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "campo-at-termo",
+   "termo": "Campo AT",
+   "original": "ei tī fīrudo",
+   "def": "barreira dos Anjos e das Evas",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "lcl",
+   "termo": "LCL",
+   "original": "eru shī eru",
+   "def": "o líquido da cabine e do fim",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "instrumentalidade-termo",
+   "termo": "Instrumentalidade",
+   "original": "jinrui hokan keikaku",
+   "def": "plano de fundir as almas",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  }
+ ]
+}

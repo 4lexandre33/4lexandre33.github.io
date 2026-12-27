@@ -1,0 +1,75 @@
+{
+ "lugares": [
+  {
+   "id": "montanha-paozu",
+   "nome": "Montanha Paozu",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "kame-house",
+   "nome": "Casa do Kame",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "capsule-corp",
+   "nome": "Corporação Cápsula",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "torre-karin",
+   "nome": "Torre de Karin",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "templo-de-kami",
+   "nome": "Templo de Kami",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "arena-tenkaichi",
+   "nome": "arena do Torneio de Artes Marciais",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "planeta-namek",
+   "nome": "planeta Namek",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "sala-do-tempo",
+   "nome": "Sala do Espírito e do Tempo",
+   "dentro": "templo-de-kami",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "planeta-de-bills",
+   "nome": "planeta de Bills",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "reino-dos-demonios",
+   "nome": "Reino dos Demônios",
+   "fontes": [
+    "wp-db"
+   ]
+  }
+ ]
+}

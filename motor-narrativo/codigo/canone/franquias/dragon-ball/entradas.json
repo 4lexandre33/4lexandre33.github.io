@@ -1,0 +1,51 @@
+{
+ "entradas": [
+  {
+   "id": "bebe-saiyajin",
+   "nome": "renascer como saiyajin mandado à Terra junto com Goku",
+   "modos": [
+    "reencarnacao",
+    "insercao"
+   ],
+   "quando": "ev-goku-enviado",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "corpo-de-yamcha",
+   "nome": "acordar no corpo de Yamcha antes de encontrar Bulma",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-busca-das-esferas",
+   "corpo": "yamcha",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "antes-dos-saiyajins",
+   "nome": "voltar para antes da chegada de Raditz, sabendo do futuro",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-raditz-chega",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "aluno-do-mestre-kame",
+   "nome": "entrar como novo aluno do Mestre Kame",
+   "modos": [
+    "insercao",
+    "invocacao"
+   ],
+   "quando": "ev-treino-com-kame",
+   "fontes": [
+    "wp-db"
+   ]
+  }
+ ]
+}

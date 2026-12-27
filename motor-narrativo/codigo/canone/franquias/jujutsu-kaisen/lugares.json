@@ -1,0 +1,99 @@
+{
+ "lugares": [
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "toquio",
+   "nome": "Tóquio",
+   "dentro": "japao",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "escola-toquio",
+   "nome": "Escola Técnica de Jujutsu da Metrópole de Tóquio",
+   "dentro": "toquio",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "quioto",
+   "nome": "Quioto",
+   "dentro": "japao",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "escola-quioto",
+   "nome": "Escola Técnica de Jujutsu de Quioto",
+   "dentro": "quioto",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "shibuya",
+   "nome": "Shibuya",
+   "dentro": "toquio",
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "shinjuku",
+   "nome": "Shinjuku",
+   "dentro": "toquio",
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "sendai",
+   "nome": "Sendai",
+   "dentro": "japao",
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "roppongi",
+   "nome": "Roppongi",
+   "dentro": "toquio",
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "colonia-toquio-1",
+   "nome": "Colônia Tóquio nº 1 (Jogo do Abate)",
+   "dentro": "toquio",
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "mansao-zenin",
+   "nome": "residência do clã Zen'in",
+   "dentro": "quioto",
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "okinawa",
+   "nome": "Okinawa",
+   "dentro": "japao",
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  }
+ ]
+}

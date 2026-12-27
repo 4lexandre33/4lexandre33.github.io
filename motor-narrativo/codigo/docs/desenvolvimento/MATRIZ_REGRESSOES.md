@@ -1,11 +1,12 @@
 # Matriz de regressões
 
-Testes: 177 arquivos, 601 casos.
+Testes: 182 arquivos, 616 casos.
 
 | área | arquivos | casos | falhas esperadas (it.fails) |
 |---|---|---|---|
 | adversariais | 2 | 53 | — |
 | agencia | 11 | 40 | — |
+| ca | 5 | 15 | — |
 | dados | 0 | 0 | — |
 | escala | 5 | 30 | — |
 | integracao | 61 | 209 | — |

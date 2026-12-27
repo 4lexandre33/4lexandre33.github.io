@@ -1,0 +1,335 @@
+{
+ "eventos": [
+  {
+   "id": "ev-tabuas",
+   "titulo": "na disputa de mil anos atrás, mamodos são selados em tábuas de pedra",
+   "ordem": 1,
+   "era": "era-batalha-antiga",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "zatch-bell:selados-na-pedra"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "ev-zeno-apaga-memorias",
+   "titulo": "Zeno, por inveja, apaga as memórias do gêmeo Zatch",
+   "ordem": 2,
+   "era": "era-batalha-antiga",
+   "participantes": [
+    "zeno-bell",
+    "zatch-bell"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "rivalidade-de-irmaos",
+    "perda-de-memoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "ev-zatch-e-kiyo",
+   "titulo": "Zatch chega à Terra e Kiyo vira seu parceiro",
+   "ordem": 10,
+   "era": "era-batalha",
+   "participantes": [
+    "zatch-bell",
+    "kiyo-takamine"
+   ],
+   "causas": [
+    "ev-zeno-apaga-memorias"
+   ],
+   "gatilhos": [
+    "zatch-bell:cem-mamodos",
+    "criatura-encontrada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch"
+   ],
+   "arco": "arco-inicio",
+   "lugar": "casa-takamine"
+  },
+  {
+   "id": "ev-reycom",
+   "titulo": "Zatch elimina Reycom, sua primeira vitória",
+   "ordem": 11,
+   "era": "era-batalha",
+   "participantes": [
+    "zatch-bell",
+    "kiyo-takamine",
+    "reycom",
+    "hosokawa"
+   ],
+   "causas": [
+    "ev-zatch-e-kiyo"
+   ],
+   "gatilhos": [
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "arco": "arco-inicio"
+  },
+  {
+   "id": "ev-brago",
+   "titulo": "Zatch e Kiyo enfrentam Brago e Sherry pela primeira vez",
+   "ordem": 12,
+   "era": "era-batalha",
+   "participantes": [
+    "zatch-bell",
+    "kiyo-takamine",
+    "brago",
+    "sherry-belmont"
+   ],
+   "causas": [
+    "ev-reycom"
+   ],
+   "gatilhos": [
+    "primeiro-encontro-com-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch"
+   ],
+   "arco": "arco-inicio"
+  },
+  {
+   "id": "ev-kolulu",
+   "titulo": "Kolulu pede para ser eliminada e Zatch jura ser um rei bondoso",
+   "ordem": 13,
+   "era": "era-batalha",
+   "participantes": [
+    "zatch-bell",
+    "kolulu",
+    "lori"
+   ],
+   "causas": [
+    "ev-brago"
+   ],
+   "gatilhos": [
+    "juramento",
+    "inimigo-ferido-a-merce"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch"
+   ],
+   "arco": "arco-inicio"
+  },
+  {
+   "id": "ev-zofis",
+   "titulo": "Zofis acorda os mamodos das tábuas e controla Koko, amiga de Sherry",
+   "ordem": 20,
+   "era": "era-batalha",
+   "participantes": [
+    "zofis",
+    "koko",
+    "sherry-belmont",
+    "brago",
+    "zatch-bell",
+    "tia",
+    "kanchome"
+   ],
+   "causas": [
+    "ev-tabuas",
+    "ev-kolulu"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "zatch-bell:selados-na-pedra"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch"
+   ],
+   "arco": "arco-zofis",
+   "lugar": "ruinas-de-devolo"
+  },
+  {
+   "id": "ev-zofis-cai",
+   "titulo": "Brago elimina Zofis",
+   "ordem": 21,
+   "era": "era-batalha",
+   "participantes": [
+    "brago",
+    "zofis",
+    "sherry-belmont",
+    "koko"
+   ],
+   "causas": [
+    "ev-zofis"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "arco": "arco-zofis"
+  },
+  {
+   "id": "ev-faudo",
+   "titulo": "Rioh usa o titã Faudo para ameaçar o planeta; Zeno elimina Rioh",
+   "ordem": 30,
+   "era": "era-batalha",
+   "participantes": [
+    "rioh",
+    "banikis-ghigau",
+    "zeno-bell",
+    "dufort",
+    "zatch-bell",
+    "kiyo-takamine"
+   ],
+   "causas": [
+    "ev-zofis-cai"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch"
+   ],
+   "arco": "arco-faudo",
+   "lugar": "faudo-lugar"
+  },
+  {
+   "id": "ev-zeno-pede-perdao",
+   "titulo": "Zatch vence Zeno, que admite ter apagado as memórias e pede perdão",
+   "ordem": 31,
+   "era": "era-batalha",
+   "participantes": [
+    "zatch-bell",
+    "zeno-bell",
+    "dufort"
+   ],
+   "causas": [
+    "ev-faudo"
+   ],
+   "gatilhos": [
+    "pedido-de-perdao",
+    "revelacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch"
+   ],
+   "arco": "arco-faudo"
+  },
+  {
+   "id": "ev-clear-note",
+   "titulo": "Clear Note quer exterminar os mamodos e elimina Ponygon, Tia, Kanchomé e Purio",
+   "ordem": 40,
+   "era": "era-batalha",
+   "participantes": [
+    "clear-note",
+    "vino",
+    "ponygon",
+    "tia",
+    "kanchome",
+    "purio"
+   ],
+   "causas": [
+    "ev-zeno-pede-perdao"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "zatch-bell:aliado-volta-para-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "arco": "arco-clear-note"
+  },
+  {
+   "id": "ev-clear-note-cai",
+   "titulo": "Zatch reúne os feitiços dos mamodos que conheceu e vence Clear Note",
+   "ordem": 41,
+   "era": "era-batalha",
+   "participantes": [
+    "zatch-bell",
+    "kiyo-takamine",
+    "clear-note"
+   ],
+   "causas": [
+    "ev-clear-note"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch"
+   ],
+   "arco": "arco-clear-note"
+  },
+  {
+   "id": "ev-zatch-rei",
+   "titulo": "Zatch vence Brago na batalha final e volta ao mundo mamodo como rei; Kiyo recusa o prêmio para manter as memórias",
+   "ordem": 50,
+   "era": "era-batalha",
+   "participantes": [
+    "zatch-bell",
+    "brago",
+    "kiyo-takamine",
+    "sherry-belmont"
+   ],
+   "causas": [
+    "ev-clear-note-cai"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "separacao"
+   ],
+   "muda": [
+    {
+     "personagem": "zatch-bell",
+     "campo": "lugar",
+     "valor": "mundo-mamodo-lugar"
+    },
+    {
+     "personagem": "zatch-bell",
+     "campo": "papel",
+     "valor": "rei"
+    }
+   ],
+   "fontes": [
+    "wp-zatch"
+   ],
+   "arco": "arco-final"
+  },
+  {
+   "id": "ev-carta",
+   "titulo": "uma carta de Zatch diz que tudo vai bem",
+   "ordem": 60,
+   "era": "era-epilogo",
+   "participantes": [
+    "zatch-bell",
+    "kiyo-takamine"
+   ],
+   "causas": [
+    "ev-zatch-rei"
+   ],
+   "gatilhos": [
+    "carta-ou-mensagem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch"
+   ],
+   "arco": "arco-final"
+  }
+ ]
+}

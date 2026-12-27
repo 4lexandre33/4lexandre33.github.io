@@ -1,0 +1,175 @@
+{
+ "organizacoes": [
+  {
+   "id": "chapeu-de-palha",
+   "nome": "Piratas do Chapéu de Palha",
+   "lideres": [
+    "luffy"
+   ],
+   "fontes": [
+    "wp-luffy"
+   ]
+  },
+  {
+   "id": "grande-frota",
+   "nome": "Grande Frota do Chapéu de Palha",
+   "lideres": [
+    "luffy"
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "id": "governo-mundial",
+   "nome": "Governo Mundial",
+   "lideres": [
+    "imu"
+   ],
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "marinha",
+   "nome": "Marinha",
+   "lideres": [
+    "sengoku"
+   ],
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "cipher-pol",
+   "nome": "Cipher Pol",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "exercito-revolucionario",
+   "nome": "Exército Revolucionário",
+   "lideres": [
+    "dragon"
+   ],
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "sete-senhores",
+   "nome": "Sete Senhores da Guerra do Mar",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "quatro-imperadores",
+   "nome": "Quatro Imperadores",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "piratas-de-roger",
+   "nome": "Piratas de Roger",
+   "lideres": [
+    "gol-d-roger"
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "id": "piratas-do-barba-branca",
+   "nome": "Piratas do Barba Branca",
+   "lideres": [
+    "barba-branca"
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "id": "piratas-do-ruivo",
+   "nome": "Piratas do Ruivo",
+   "lideres": [
+    "shanks"
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "id": "piratas-do-barba-negra",
+   "nome": "Piratas do Barba Negra",
+   "lideres": [
+    "barba-negra"
+   ],
+   "fontes": [
+    "wp-luffy"
+   ]
+  },
+  {
+   "id": "piratas-donquixote",
+   "nome": "Piratas Donquixote",
+   "lideres": [
+    "doflamingo"
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "id": "baroque-works",
+   "nome": "Baroque Works",
+   "lideres": [
+    "crocodile"
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "id": "familia-kozuki",
+   "nome": "família Kozuki",
+   "lideres": [
+    "kozuki-oden"
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "id": "piratas-das-feras",
+   "nome": "Piratas das Feras",
+   "lideres": [
+    "kaido"
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "id": "piratas-big-mom",
+   "nome": "Piratas da Big Mom",
+   "lideres": [
+    "big-mom"
+   ],
+   "fontes": [
+    "wp-luffy"
+   ]
+  },
+  {
+   "id": "germa",
+   "nome": "Germa (família Vinsmoke)",
+   "lideres": [
+    "vinsmoke-judge"
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  }
+ ]
+}

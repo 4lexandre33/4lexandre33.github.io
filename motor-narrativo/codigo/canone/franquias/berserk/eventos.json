@@ -1,0 +1,432 @@
+{
+ "eventos": [
+  {
+   "id": "ev-gambino",
+   "titulo": "Guts mata Gambino depois de um ataque do bêbado e foge",
+   "ordem": 1,
+   "era": "era-infancia-de-guts",
+   "participantes": [
+    "guts",
+    "gambino"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "traicao-do-mestre",
+    "fuga-de-casa"
+   ],
+   "muda": [
+    {
+     "personagem": "gambino",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-berserk-personagens"
+   ]
+  },
+  {
+   "id": "ev-guts-no-falcao",
+   "titulo": "Guts entra no Bando do Falcão de Griffith",
+   "ordem": 10,
+   "era": "era-era-de-ouro",
+   "participantes": [
+    "guts",
+    "griffith",
+    "casca",
+    "judeau",
+    "corkus",
+    "pippin",
+    "rickert"
+   ],
+   "causas": [
+    "ev-gambino"
+   ],
+   "gatilhos": [
+    "grupo-de-mercenarios",
+    "primeiro-encontro-com-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "arco": "arco-espadachim-negro",
+   "lugar": "midland"
+  },
+  {
+   "id": "ev-guts-parte",
+   "titulo": "Guts deixa o bando para buscar o próprio sonho; Griffith é preso pelo Rei de Midland",
+   "ordem": 20,
+   "era": "era-era-de-ouro",
+   "participantes": [
+    "guts",
+    "griffith",
+    "charlotte",
+    "rei-de-midland"
+   ],
+   "causas": [
+    "ev-guts-no-falcao"
+   ],
+   "gatilhos": [
+    "partida-de-alguem",
+    "prisao"
+   ],
+   "muda": [
+    {
+     "personagem": "griffith",
+     "campo": "papel",
+     "valor": "prisioneiro"
+    }
+   ],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "arco": "arco-era-de-ouro",
+   "lugar": "windham"
+  },
+  {
+   "id": "ev-resgate-de-griffith",
+   "titulo": "Guts volta para resgatar Griffith; Wyald caça o grupo e é executado por Zodd",
+   "ordem": 21,
+   "era": "era-era-de-ouro",
+   "participantes": [
+    "guts",
+    "griffith",
+    "casca",
+    "wyald",
+    "zodd"
+   ],
+   "causas": [
+    "ev-guts-parte"
+   ],
+   "gatilhos": [
+    "membro-capturado"
+   ],
+   "muda": [
+    {
+     "personagem": "wyald",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "griffith",
+     "campo": "papel",
+     "valor": "livre"
+    }
+   ],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "arco": "arco-era-de-ouro",
+   "lugar": "windham"
+  },
+  {
+   "id": "ev-eclipse",
+   "titulo": "no Eclipse, Griffith renasce como Femto e o Bando é massacrado; Guts perde um olho e um braço; o Cavaleiro Caveira salva Guts e Casca",
+   "ordem": 22,
+   "era": "era-era-de-ouro",
+   "participantes": [
+    "griffith",
+    "guts",
+    "casca",
+    "judeau",
+    "corkus",
+    "pippin",
+    "void",
+    "slan",
+    "ubik",
+    "conrad",
+    "cavaleiro-caveira"
+   ],
+   "causas": [
+    "ev-resgate-de-griffith"
+   ],
+   "gatilhos": [
+    "eclipse-ou-sacrificio-ritual",
+    "berserk:marca-do-sacrificio"
+   ],
+   "muda": [
+    {
+     "personagem": "judeau",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "corkus",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "pippin",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "griffith",
+     "campo": "papel",
+     "valor": "Femto, da Mão de Deus"
+    }
+   ],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "arco": "arco-era-de-ouro"
+  },
+  {
+   "id": "ev-rei-morre",
+   "titulo": "o Rei de Midland morre",
+   "ordem": 23,
+   "era": "era-era-de-ouro",
+   "participantes": [
+    "rei-de-midland"
+   ],
+   "causas": [
+    "ev-eclipse"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "rei-de-midland",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "arco": "arco-era-de-ouro"
+  },
+  {
+   "id": "ev-espadachim-negro",
+   "titulo": "Guts caça Apóstolos como o Espadachim Negro e mata o Conde",
+   "ordem": 30,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "guts",
+    "puck",
+    "conde",
+    "theresia"
+   ],
+   "causas": [
+    "ev-eclipse"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca",
+    "marca-de-sacrificio"
+   ],
+   "muda": [
+    {
+     "personagem": "conde",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "arco": "arco-espadachim-negro"
+  },
+  {
+   "id": "ev-rosine",
+   "titulo": "no Vale Enevoado, Guts enfrenta Rosine, que morre",
+   "ordem": 31,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "guts",
+    "rosine",
+    "jill",
+    "puck"
+   ],
+   "causas": [
+    "ev-espadachim-negro"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "rosine",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "arco": "arco-conviccao",
+   "lugar": "vale-enevoado"
+  },
+  {
+   "id": "ev-st-albion",
+   "titulo": "em St. Albion, o ritual de Mozgus é interrompido; Farnese, Serpico e Isidro se juntam a Guts",
+   "ordem": 32,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "guts",
+    "mozgus",
+    "farnese",
+    "serpico",
+    "isidro",
+    "casca"
+   ],
+   "causas": [
+    "ev-rosine"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro",
+    "falsa-acusacao"
+   ],
+   "muda": [
+    {
+     "personagem": "mozgus",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "farnese",
+     "campo": "afiliacao",
+     "valor": "grupo-de-guts"
+    }
+   ],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "arco": "arco-conviccao",
+   "lugar": "st-albion"
+  },
+  {
+   "id": "ev-armadura",
+   "titulo": "Guts recebe a Armadura Berserker de Flora, que morre protegendo o grupo",
+   "ordem": 40,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "guts",
+    "flora",
+    "schierke"
+   ],
+   "causas": [
+    "ev-st-albion"
+   ],
+   "gatilhos": [
+    "berserk:armadura-berserker",
+    "tecnica-proibida"
+   ],
+   "muda": [
+    {
+     "personagem": "flora",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "guts",
+     "campo": "poder",
+     "valor": "Armadura Berserker"
+    }
+   ],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "arco": "arco-falcao-do-milenio"
+  },
+  {
+   "id": "ev-falconia",
+   "titulo": "Griffith destrói Ganishka e ergue Falconia sobre o corpo dele",
+   "ordem": 41,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "griffith",
+    "ganishka",
+    "zodd",
+    "sonia"
+   ],
+   "causas": [
+    "ev-armadura"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "mundo-novo"
+   ],
+   "muda": [
+    {
+     "personagem": "ganishka",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "arco": "arco-falcao-do-milenio",
+   "lugar": "falconia"
+  },
+  {
+   "id": "ev-casca-restaurada",
+   "titulo": "em Elfhelm, Danann restaura a mente de Casca",
+   "ordem": 50,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "casca",
+    "guts",
+    "schierke",
+    "farnese"
+   ],
+   "causas": [
+    "ev-falconia"
+   ],
+   "gatilhos": [
+    "cura-encontrada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "arco": "arco-fantasia",
+   "lugar": "elfhelm"
+  },
+  {
+   "id": "ev-casca-levada",
+   "titulo": "Griffith destrói a árvore espiritual de Elfhelm e leva Casca",
+   "ordem": 51,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "griffith",
+    "casca",
+    "guts"
+   ],
+   "causas": [
+    "ev-casca-restaurada"
+   ],
+   "gatilhos": [
+    "sequestro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "arco": "arco-fantasia",
+   "lugar": "elfhelm"
+  },
+  {
+   "id": "ev-guts-no-tumulo",
+   "titulo": "em Kushan, Daiba manda selar Guts num túmulo, onde ele encara a própria escuridão",
+   "ordem": 52,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "guts",
+    "daiba",
+    "silat"
+   ],
+   "causas": [
+    "ev-casca-levada"
+   ],
+   "gatilhos": [
+    "prisao",
+    "limite-atingido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "arco": "arco-fantasia",
+   "lugar": "kushan"
+  }
+ ]
+}

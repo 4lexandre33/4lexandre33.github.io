@@ -1,0 +1,126 @@
+{
+ "eras": [
+  {
+   "id": "era-rei-das-almas",
+   "nome": "O Rei das Almas e a divisão dos mundos",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Yhwach é filho do Rei das Almas; o Rei e seus vassalos, como Mimihagi, sustentam os mundos",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "id": "era-mil-anos",
+   "nome": "Guerra de mil anos atrás",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "Yamamoto derrota a primeira guarda de Yhwach; os quincy recuam",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "id": "era-visored",
+   "nome": "Experimentos de Aizen (cem anos antes)",
+   "ancora": "antes-da-obra",
+   "ordem": 3,
+   "descricao": "Aizen hollowfica capitães e tenentes, que viram os Visored e fogem com Urahara",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "id": "era-substituto",
+   "nome": "Shinigami substituto",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "Ichigo recebe os poderes de Rukia e protege Karakura",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "era-soul-society-e-aizen",
+   "nome": "Soul Society, Hueco Mundo e Aizen",
+   "ancora": "obra",
+   "ordem": 5,
+   "descricao": "do resgate de Rukia à derrota de Aizen",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "era-fullbring-e-guerra",
+   "nome": "Fullbring e a Guerra Sangrenta de Mil Anos",
+   "ancora": "obra",
+   "ordem": 6,
+   "descricao": "Xcution e a invasão do Wandenreich",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "era-epilogo",
+   "nome": "Dez anos depois",
+   "ancora": "depois-da-obra",
+   "ordem": 7,
+   "descricao": "os filhos de Ichigo, Orihime, Rukia e Renji; o Inferno se abre",
+   "fontes": [
+    "wp-bleach"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-dos-vivos",
+   "nome": "mundo dos vivos",
+   "descricao": "onde vivem os humanos e os hollows caçam almas",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "soul-society",
+   "nome": "Soul Society",
+   "descricao": "o mundo dos mortos, guardado pelos shinigamis",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "hueco-mundo",
+   "nome": "Hueco Mundo",
+   "descricao": "o deserto dos hollows",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "inferno",
+   "nome": "Inferno",
+   "descricao": "para onde vão as almas condenadas, e onde os capitães mortos são mandados pelo funeral",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "palacio-do-rei",
+   "nome": "Palácio do Rei das Almas",
+   "descricao": "onde mora o Rei das Almas",
+   "fontes": [
+    "wp-bleach"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "equilibrio-das-almas",
+   "nome": "o equilíbrio das almas",
+   "descricao": "shinigamis levam as almas para a Soul Society e purificam hollows; quincys os destroem, o que desequilibra os mundos",
+   "fontes": [
+    "wp-bleach"
+   ]
+  }
+ ]
+}

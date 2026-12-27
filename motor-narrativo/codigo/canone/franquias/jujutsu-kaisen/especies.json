@@ -1,0 +1,49 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "espirito-amaldicoado",
+   "nome": "espírito amaldiçoado (maldição)",
+   "descricao": "ser nascido do acúmulo de energia negativa; os mais fortes têm consciência e técnica",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "hibrido-amaldicoado",
+   "nome": "híbrido de maldição e humano (Pintura da Morte)",
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "cadaver-amaldicoado",
+   "nome": "cadáver amaldiçoado",
+   "descricao": "boneco animado por núcleos de energia",
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "simuriano",
+   "nome": "simuriano",
+   "descricao": "povo vindo de fora da Terra, em Modulo",
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "shikigami",
+   "nome": "shikigami",
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  }
+ ]
+}

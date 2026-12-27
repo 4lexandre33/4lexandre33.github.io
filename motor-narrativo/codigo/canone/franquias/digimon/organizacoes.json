@@ -1,0 +1,78 @@
+{
+ "organizacoes": [
+  {
+   "id": "escolhidos",
+   "nome": "Crianças Escolhidas",
+   "lideres": [
+    "tai-kamiya"
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "escolhidos-02",
+   "nome": "Escolhidos de 02",
+   "lideres": [
+    "davis-motomiya"
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "mestres-das-trevas",
+   "nome": "Mestres das Trevas",
+   "lideres": [
+    "piedmon"
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "hypnos",
+   "nome": "Hypnos",
+   "lideres": [
+    "mitsuo-yamaki"
+   ],
+   "fontes": [
+    "wp-digimon-tamers"
+   ]
+  },
+  {
+   "id": "tamers",
+   "nome": "Tamers",
+   "lideres": [
+    "takato-matsuki"
+   ],
+   "fontes": [
+    "wp-digimon-tamers"
+   ]
+  },
+  {
+   "id": "devas",
+   "nome": "Devas",
+   "fontes": [
+    "wp-digimon-tamers"
+   ]
+  },
+  {
+   "id": "soberanos",
+   "nome": "Soberanos",
+   "lideres": [
+    "zhuqiaomon"
+   ],
+   "fontes": [
+    "wp-digimon-tamers"
+   ]
+  },
+  {
+   "id": "monster-makers",
+   "nome": "Monster Makers",
+   "fontes": [
+    "wp-digimon-tamers"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "fruta-e-haki",
+   "nome": "frutas do diabo e haki",
+   "recurso": "vigor",
+   "regras": [
+    "frutas do diabo dão poderes únicos; usuários não nadam",
+    "haki é a vontade usada como arma e percepção",
+    "algumas frutas são artificiais, criadas por Vegapunk"
+   ],
+   "limites": [
+    "água do mar e kairouseki enfraquecem usuários",
+    "uma fruta por pessoa"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-op"
+   ]
+  }
+ ]
+}

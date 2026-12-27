@@ -1,0 +1,58 @@
+{
+ "termos": [
+  {
+   "id": "individualidade-termo",
+   "termo": "individualidade",
+   "original": "kosei (Quirk)",
+   "def": "poder próprio de uma pessoa",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "heroi-pro",
+   "termo": "herói profissional",
+   "original": "puro hīrō",
+   "def": "herói licenciado",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "one-for-all",
+   "termo": "One For All",
+   "original": "wan fō ōru",
+   "def": "poder que passa de pessoa a pessoa",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "all-for-one-termo",
+   "termo": "All For One",
+   "original": "ōru fō wan",
+   "def": "poder de roubar e dar poderes",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "nomu-termo",
+   "termo": "Nomu",
+   "original": "nōmu",
+   "def": "corpo modificado com várias individualidades",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "simbolo-da-paz",
+   "termo": "Símbolo da Paz",
+   "original": "heiwa no shōchō",
+   "def": "o título de All Might",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  }
+ ]
+}

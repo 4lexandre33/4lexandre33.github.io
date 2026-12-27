@@ -1,0 +1,32 @@
+{
+ "sistemas": [
+  {
+   "id": "ki",
+   "nome": "ki e transformações",
+   "recurso": "ki",
+   "regras": [
+    "o ki permite voar e disparar energia",
+    "saiyajins sobem de forma: Super Saiyajin, 2, 3, Deus, Blue",
+    "o Instinto Superior e o Ego Superior estão acima das formas",
+    "fusão junta dois lutadores num só",
+    "a Genki Dama junta a energia dos seres vivos"
+   ],
+   "limites": [
+    "o corpo cobra o preço das formas altas",
+    "sem treino, a forma não se sustenta"
+   ],
+   "niveis": [
+    "humano",
+    "Super Saiyajin",
+    "Super Saiyajin 2",
+    "Super Saiyajin 3",
+    "Super Saiyajin Deus",
+    "Super Saiyajin Blue",
+    "Instinto Superior"
+   ],
+   "fontes": [
+    "wp-db"
+   ]
+  }
+ ]
+}

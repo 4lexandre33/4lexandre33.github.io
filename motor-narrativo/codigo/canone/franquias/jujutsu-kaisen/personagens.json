@@ -1,0 +1,1642 @@
+{
+ "personagens": [
+  {
+   "id": "yuji-itadori",
+   "nome": "Yuji Itadori",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-toquio"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Manipulação do Sangue",
+     "sistema": "energia-amaldicoada"
+    },
+    {
+     "nome": "Santuário (herdado de Sukuna)",
+     "sistema": "energia-amaldicoada"
+    },
+    {
+     "nome": "Black Flash",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "avô",
+     "id": "wasuke-itadori"
+    },
+    {
+     "rel": "mãe",
+     "id": "kaori-itadori"
+    },
+    {
+     "rel": "irmão",
+     "id": "choso"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "origem": "sendai",
+   "estreia": "ev-yuji-come-dedo",
+   "tracos": [
+    "altruísta",
+    "resistente",
+    "sincero"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "megumi-fushiguro",
+   "nome": "Megumi Fushiguro",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-toquio"
+    },
+    {
+     "org": "cla-zenin",
+     "desde": "ev-maki-massacra-zenin"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Técnica das Dez Sombras",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "toji-fushiguro"
+    },
+    {
+     "rel": "meia-irmã",
+     "id": "tsumiki-fushiguro"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "tracos": [
+    "contido",
+    "calculista"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nobara-kugisaki",
+   "nome": "Nobara Kugisaki",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-toquio"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Técnica do Boneco de Palha",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "tracos": [
+    "confiante",
+    "franca"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "satoru-gojo",
+   "nome": "Satoru Gojo",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-toquio"
+    },
+    {
+     "org": "cla-gojo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Seis Olhos",
+     "sistema": "energia-amaldicoada"
+    },
+    {
+     "nome": "Ilimitado",
+     "sistema": "energia-amaldicoada"
+    },
+    {
+     "nome": "Roxo Oco",
+     "sistema": "energia-amaldicoada"
+    },
+    {
+     "nome": "Expansão de Domínio: Vazio Imensurável",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "tracos": [
+    "debochado",
+    "o mais forte"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "maki-zenin",
+   "nome": "Maki Zen'in",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-toquio"
+    },
+    {
+     "org": "cla-zenin",
+     "ate": "ev-maki-massacra-zenin"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Restrição Celestial (sem energia amaldiçoada)",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã gêmea",
+     "id": "mai-zenin"
+    },
+    {
+     "rel": "pai",
+     "id": "ogi-zenin"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "toge-inumaki",
+   "nome": "Toge Inumaki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-toquio"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Fala Amaldiçoada",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "panda",
+   "nome": "Panda",
+   "papel": "aliado",
+   "especie": "cadaver-amaldicoado",
+   "afiliacoes": [
+    {
+     "org": "escola-toquio"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "três núcleos intercambiáveis",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "criador",
+     "id": "masamichi-yaga"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuta-okkotsu",
+   "nome": "Yuta Okkotsu",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-toquio"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Cópia",
+     "sistema": "energia-amaldicoada"
+    },
+    {
+     "nome": "Expansão de Domínio: Amor Mútuo Autêntico",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "ex-noiva",
+     "id": "rika-orimoto"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kinji-hakari",
+   "nome": "Kinji Hakari",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-toquio"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Aposta da Morte Ociosa",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kirara-hoshi",
+   "nome": "Kirara Hoshi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-toquio"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Encontro Amoroso",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kiyotaka-ijichi",
+   "nome": "Kiyotaka Ijichi",
+   "papel": "apoio",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-toquio"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "criação de cortina",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shoko-ieiri",
+   "nome": "Shoko Ieiri",
+   "papel": "médica",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-toquio"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Técnica Reversa",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kento-nanami",
+   "nome": "Kento Nanami",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-toquio"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Técnica da Proporção",
+     "sistema": "energia-amaldicoada"
+    },
+    {
+     "nome": "voto de hora extra",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akari-nitta",
+   "nome": "Akari Nitta",
+   "papel": "apoio",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-toquio"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "arata-nitta"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "atsuya-kusakabe",
+   "nome": "Atsuya Kusakabe",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-toquio"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Estilo da Nova Sombra: Domínio Simples",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "masamichi-yaga",
+   "nome": "Masamichi Yaga",
+   "papel": "diretor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-toquio"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Cadáver Amaldiçoado",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aoi-todo",
+   "nome": "Aoi Todo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-quioto"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Boogie Woogie",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mai-zenin",
+   "nome": "Mai Zen'in",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-quioto"
+    },
+    {
+     "org": "cla-zenin"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Construção",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã gêmea",
+     "id": "maki-zenin"
+    },
+    {
+     "rel": "pai",
+     "id": "ogi-zenin"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kasumi-miwa",
+   "nome": "Kasumi Miwa",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-quioto"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Domínio Simples",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kokichi-muta",
+   "nome": "Kokichi Muta (Mechamaru)",
+   "papel": "traidor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-quioto"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Manipulação de Marionetes",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "momo-nishimiya",
+   "nome": "Momo Nishimiya",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-quioto"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Manipulação de Ferramentas",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "noritoshi-kamo",
+   "nome": "Noritoshi Kamo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-quioto"
+    },
+    {
+     "org": "cla-kamo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Manipulação do Sangue",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arata-nitta",
+   "nome": "Arata Nitta",
+   "papel": "apoio",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-quioto"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "técnica que impede piorar ferimentos",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "akari-nitta"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yoshinobu-gakuganji",
+   "nome": "Yoshinobu Gakuganji",
+   "papel": "diretor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-quioto"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "amplificação de energia pela guitarra",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "utahime-iori",
+   "nome": "Utahime Iori",
+   "papel": "professora",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-quioto"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Área Proibida Solo",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "takuma-ino",
+   "nome": "Takuma Ino",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-toquio"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Invocação das Bestas Auspiciosas",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mei-mei",
+   "nome": "Mei Mei",
+   "papel": "mercenária",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Manipulação de Corvos Negros",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "ui-ui"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ui-ui",
+   "nome": "Ui Ui",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "teletransporte espacial",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "mei-mei"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yu-haibara",
+   "nome": "Yu Haibara",
+   "papel": "aluno",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-toquio"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tengen",
+   "nome": "Tengen",
+   "papel": "guardião",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sede-jujutsu"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "imortalidade",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "naobito-zenin",
+   "nome": "Naobito Zen'in",
+   "papel": "chefe de clã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cla-zenin"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Feitiçaria de Projeção",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "naoya-zenin",
+   "nome": "Naoya Zen'in",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cla-zenin"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Feitiçaria de Projeção",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ogi-zenin",
+   "nome": "Ogi Zen'in",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cla-zenin"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Coragem Ardente",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "toji-fushiguro",
+   "nome": "Toji Fushiguro",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Restrição Celestial",
+     "sistema": "energia-amaldicoada"
+    },
+    {
+     "nome": "Lança Invertida do Céu",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "megumi-fushiguro"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryomen-sukuna",
+   "nome": "Ryomen Sukuna",
+   "papel": "vilão",
+   "especie": "espirito-amaldicoado",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Santuário",
+     "sistema": "energia-amaldicoada"
+    },
+    {
+     "nome": "Corte",
+     "sistema": "energia-amaldicoada"
+    },
+    {
+     "nome": "Desmanche",
+     "sistema": "energia-amaldicoada"
+    },
+    {
+     "nome": "Chama Divina",
+     "sistema": "energia-amaldicoada"
+    },
+    {
+     "nome": "Expansão de Domínio: Santuário Malevolente",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "tracos": [
+    "cruel",
+    "soberano"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kenjaku",
+   "nome": "Kenjaku",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "faccao-de-maldicoes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "transferência de cérebro",
+     "sistema": "energia-amaldicoada"
+    },
+    {
+     "nome": "Manipulação de Espíritos Amaldiçoados (do corpo de Geto)",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "tracos": [
+    "paciente",
+    "curioso"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mahito",
+   "nome": "Mahito",
+   "papel": "vilão",
+   "especie": "espirito-amaldicoado",
+   "afiliacoes": [
+    {
+     "org": "faccao-de-maldicoes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Transfiguração Ociosa",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jogo",
+   "nome": "Jogo",
+   "papel": "vilão",
+   "especie": "espirito-amaldicoado",
+   "afiliacoes": [
+    {
+     "org": "faccao-de-maldicoes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Máximo: Meteoro",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dagon",
+   "nome": "Dagon",
+   "papel": "vilão",
+   "especie": "espirito-amaldicoado",
+   "afiliacoes": [
+    {
+     "org": "faccao-de-maldicoes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Horizonte do Skandha Cativante",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hanami",
+   "nome": "Hanami",
+   "papel": "vilão",
+   "especie": "espirito-amaldicoado",
+   "afiliacoes": [
+    {
+     "org": "faccao-de-maldicoes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Mar Brilhante de Galhos Crescentes",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "uraume",
+   "nome": "Uraume",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Formação de Gelo",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "suguru-geto",
+   "nome": "Suguru Geto",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-toquio",
+     "ate": "ev-geto-deserta"
+    },
+    {
+     "org": "seita-de-geto",
+     "desde": "ev-geto-deserta"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Manipulação de Espíritos Amaldiçoados",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nanako-hasaba",
+   "nome": "Nanako Hasaba",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "seita-de-geto"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "manipulação por fotos",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã gêmea",
+     "id": "mimiko-hasaba"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mimiko-hasaba",
+   "nome": "Mimiko Hasaba",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "seita-de-geto"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "técnica do boneco amaldiçoado",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã gêmea",
+     "id": "nanako-hasaba"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "miguel-oduol",
+   "nome": "Miguel Oduol",
+   "papel": "antagonista que vira aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "seita-de-geto"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Canção de Oração",
+     "sistema": "energia-amaldicoada"
+    },
+    {
+     "nome": "Corda Negra",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "junpei-yoshino",
+   "nome": "Junpei Yoshino",
+   "papel": "amigo",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "shikigami água-viva",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe",
+     "nome": "Nagi Yoshino"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rika-orimoto",
+   "nome": "Rika Orimoto",
+   "papel": "espírito vingativo",
+   "especie": "espirito-amaldicoado",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "noivo",
+     "id": "yuta-okkotsu"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hajime-kashimo",
+   "nome": "Hajime Kashimo",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jogadores-do-abate"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Âmbar da Besta Mítica",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryu-ishigori",
+   "nome": "Ryu Ishigori",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jogadores-do-abate"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "descarga de energia amaldiçoada",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takako-uro",
+   "nome": "Takako Uro",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jogadores-do-abate"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "manipulação do céu",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yorozu",
+   "nome": "Yorozu",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jogadores-do-abate"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Construção",
+     "sistema": "energia-amaldicoada"
+    },
+    {
+     "nome": "Aflição Tripla",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tsumiki-fushiguro",
+   "nome": "Tsumiki Fushiguro",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "meio-irmão",
+     "id": "megumi-fushiguro"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hiromi-higuruma",
+   "nome": "Hiromi Higuruma",
+   "papel": "rival que vira aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jogadores-do-abate"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Sentença Mortal",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hana-kurusu",
+   "nome": "Hana Kurusu (Anjo)",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jogadores-do-abate"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Extinção de Técnicas",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fumihiko-takaba",
+   "nome": "Fumihiko Takaba",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jogadores-do-abate"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Comediante",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "reggie-star",
+   "nome": "Reggie Star",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jogadores-do-abate"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Recriação Contratual",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "charles-bernard",
+   "nome": "Charles Bernard",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jogadores-do-abate"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "G Warstaff",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "choso",
+   "nome": "Choso",
+   "papel": "rival que vira aliado",
+   "especie": "hibrido-amaldicoado",
+   "afiliacoes": [
+    {
+     "org": "pinturas-da-morte"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Manipulação do Sangue",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "yuji-itadori"
+    },
+    {
+     "rel": "irmão",
+     "id": "eso"
+    },
+    {
+     "rel": "irmão",
+     "id": "kechizu"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eso",
+   "nome": "Eso",
+   "papel": "antagonista",
+   "especie": "hibrido-amaldicoado",
+   "afiliacoes": [
+    {
+     "org": "pinturas-da-morte"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Técnica da Podridão",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "choso"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kechizu",
+   "nome": "Kechizu",
+   "papel": "antagonista",
+   "especie": "hibrido-amaldicoado",
+   "afiliacoes": [
+    {
+     "org": "pinturas-da-morte"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "choso"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wasuke-itadori",
+   "nome": "Wasuke Itadori",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "neto",
+     "id": "yuji-itadori"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "origem": "sendai",
+   "genero": "m"
+  },
+  {
+   "id": "kaori-itadori",
+   "nome": "Kaori Itadori",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Antigravidade",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "yuji-itadori"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "riko-amanai",
+   "nome": "Riko Amanai",
+   "papel": "protegida",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "misato-kuroi",
+   "nome": "Misato Kuroi",
+   "papel": "guardiã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuko-ozawa",
+   "nome": "Yuko Ozawa",
+   "papel": "colega",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuka-okkotsu",
+   "nome": "Yuka Okkotsu",
+   "papel": "descendente",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Técnica das Dez Sombras",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tsurugi-okkotsu",
+   "nome": "Tsurugi Okkotsu",
+   "papel": "descendente",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Estilo da Sombra: Domínio Simples",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dabura-karaba",
+   "nome": "Dabura Karaba",
+   "papel": "campeão",
+   "especie": "simuriano",
+   "afiliacoes": [
+    {
+     "org": "simurianos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Luz",
+     "sistema": "energia-amaldicoada"
+    },
+    {
+     "nome": "Escuridão",
+     "sistema": "energia-amaldicoada"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

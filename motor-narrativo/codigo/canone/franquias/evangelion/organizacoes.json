@@ -1,0 +1,48 @@
+{
+ "organizacoes": [
+  {
+   "id": "nerv",
+   "nome": "NERV",
+   "lideres": [
+    "gendo-ikari"
+   ],
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "seele",
+   "nome": "SEELE",
+   "lideres": [
+    "keel-lorenz"
+   ],
+   "fontes": [
+    "wp-eoe"
+   ]
+  },
+  {
+   "id": "wille",
+   "nome": "Wille (Rebuild)",
+   "lideres": [
+    "misato-katsuragi"
+   ],
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "gehirn",
+   "nome": "Gehirn",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "turma-2a",
+   "nome": "turma 2-A",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  }
+ ]
+}

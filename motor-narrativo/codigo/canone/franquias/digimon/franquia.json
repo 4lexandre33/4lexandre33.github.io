@@ -1,0 +1,169 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-digimon",
+   "titulo": "Digimon — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Digimon"
+  },
+  {
+   "id": "wp-digimon-adventure-personagens",
+   "titulo": "List of Digimon Adventure characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Digimon_Adventure_characters"
+  },
+  {
+   "id": "wp-digimon-tamers",
+   "titulo": "Digimon Tamers — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Digimon_Tamers"
+  }
+ ],
+ "obras": [
+  {
+   "id": "adventure",
+   "titulo": "Digimon Adventure",
+   "tipo": "anime",
+   "anos": "1999",
+   "cont": "adventure"
+  },
+  {
+   "id": "adventure-02",
+   "titulo": "Digimon Adventure 02",
+   "tipo": "anime",
+   "anos": "2000–2001",
+   "cont": "adventure"
+  },
+  {
+   "id": "tamers",
+   "titulo": "Digimon Tamers",
+   "tipo": "anime",
+   "anos": "2001–2002",
+   "cont": "tamers"
+  },
+  {
+   "id": "frontier",
+   "titulo": "Digimon Frontier",
+   "tipo": "anime",
+   "anos": "2002–2003",
+   "cont": "frontier"
+  },
+  {
+   "id": "data-squad",
+   "titulo": "Digimon Data Squad",
+   "tipo": "anime",
+   "anos": "2006–2007",
+   "cont": "data-squad"
+  },
+  {
+   "id": "fusion",
+   "titulo": "Digimon Fusion (Xros Wars)",
+   "tipo": "anime",
+   "anos": "2010–2012",
+   "cont": "fusion"
+  },
+  {
+   "id": "appmon",
+   "titulo": "Digimon Universe: App Monsters",
+   "tipo": "anime",
+   "anos": "2016–2017",
+   "cont": "appmon"
+  },
+  {
+   "id": "adventure-2020",
+   "titulo": "Digimon Adventure (2020)",
+   "tipo": "anime",
+   "anos": "2020–2021",
+   "cont": "adventure-2020"
+  },
+  {
+   "id": "ghost-game",
+   "titulo": "Digimon Ghost Game",
+   "tipo": "anime",
+   "anos": "2021–2023",
+   "cont": "ghost-game"
+  },
+  {
+   "id": "beatbreak",
+   "titulo": "Digimon Beatbreak",
+   "tipo": "anime",
+   "anos": "2025–2026",
+   "cont": "beatbreak"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "adventure",
+   "nome": "Adventure, 02 e filmes",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "tamers",
+   "nome": "Tamers",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "frontier",
+   "nome": "Frontier",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "data-squad",
+   "nome": "Data Squad",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "fusion",
+   "nome": "Fusion",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "appmon",
+   "nome": "App Monsters",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "adventure-2020",
+   "nome": "Adventure 2020 (recomeço)",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "ghost-game",
+   "nome": "Ghost Game",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "beatbreak",
+   "nome": "Beatbreak",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "monstros-parceiros",
+  "aventura",
+  "isekai"
+ ],
+ "tags": [
+  "tecnologia moderna",
+  "criaturas"
+ ],
+ "id": "digimon",
+ "nome": "Digimon",
+ "criadores": [
+  "Bandai",
+  "WiZ",
+  "Toei Animation"
+ ],
+ "referencias": {
+  "arcos": [
+   "Ilha File e Devimon",
+   "Etemon",
+   "Myotismon em Odaiba",
+   "Mestres das Trevas e Apocalymon",
+   "O Imperador Digimon",
+   "Oikawa e MaloMyotismon",
+   "Epílogo de 02",
+   "Digimon Tamers"
+  ],
+  "fonte": "wp-digimon-adventure-personagens",
+  "personagensNomeados": 120
+ }
+}

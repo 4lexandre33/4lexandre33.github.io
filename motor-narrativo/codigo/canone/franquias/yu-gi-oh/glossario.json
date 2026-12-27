@@ -1,0 +1,49 @@
+{
+ "termos": [
+  {
+   "id": "duel-monsters",
+   "termo": "Duel Monsters",
+   "original": "dyueru monsutāzu",
+   "def": "o jogo de cartas",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "jogo-das-sombras-termo",
+   "termo": "Jogo das Sombras",
+   "original": "yami no gēmu",
+   "def": "jogo com castigo real",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "itens",
+   "termo": "Itens do Milênio",
+   "original": "sennen aitemu",
+   "def": "sete objetos antigos de poder",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "quebra-cabeca",
+   "termo": "Quebra-Cabeça do Milênio",
+   "original": "sennen pazuru",
+   "def": "o item de Yugi",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "castigo",
+   "termo": "castigo",
+   "original": "batsu gēmu",
+   "def": "punição de quem perde",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  }
+ ]
+}

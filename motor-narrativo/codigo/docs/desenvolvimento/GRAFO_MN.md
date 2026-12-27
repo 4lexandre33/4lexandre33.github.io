@@ -10,7 +10,7 @@ Gerado de `GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-mn-ma
 | Dependências | 282 |
 | Ondas | 29 |
 | Prontas agora | MN-J05, MN-J07, MN-J08, MN-R04 |
-| Caminho crítico (1) | MN-J05 |
+| Caminho crítico (0) |  |
 
 Uma tarefa só conclui com o aceite do prompt e a definição de concluído (teste positivo e negativo, exercício no gerador real, regressão nos dois modos e custo medido). Um vínculo com o grafo legado indica base a reaproveitar, nunca conclusão.
 

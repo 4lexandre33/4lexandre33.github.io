@@ -1,0 +1,113 @@
+{
+ "organizacoes": [
+  {
+   "id": "equipe-rocket",
+   "nome": "Equipe Rocket",
+   "lideres": [
+    "giovanni"
+   ],
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "equipe-magma",
+   "nome": "Equipe Magma",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "equipe-aqua",
+   "nome": "Equipe Aqua",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "equipe-galactic",
+   "nome": "Equipe Galáctica",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "equipe-plasma",
+   "nome": "Equipe Plasma",
+   "lideres": [
+    "ghetsis"
+   ],
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "equipe-flare",
+   "nome": "Equipe Flare",
+   "lideres": [
+    "lysandre"
+   ],
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "fundacao-aether",
+   "nome": "Fundação Aether",
+   "lideres": [
+    "lusamine"
+   ],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ]
+  },
+  {
+   "id": "liga-galar",
+   "nome": "Liga de Galar",
+   "lideres": [
+    "rose"
+   ],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ]
+  },
+  {
+   "id": "equipe-star",
+   "nome": "Equipe Star",
+   "lideres": [
+    "penny"
+   ],
+   "fontes": [
+    "wp-pokemon-personagens"
+   ]
+  },
+  {
+   "id": "liga-pokemon",
+   "nome": "Ligas Pokémon",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "rising-volt-tacklers",
+   "nome": "Rising Volt Tacklers",
+   "fontes": [
+    "wp-anime"
+   ]
+  },
+  {
+   "id": "exploradores",
+   "nome": "Exploradores",
+   "fontes": [
+    "wp-anime"
+   ]
+  },
+  {
+   "id": "projeto-mew",
+   "nome": "Projeto Mew",
+   "fontes": [
+    "wp-anime"
+   ]
+  }
+ ]
+}

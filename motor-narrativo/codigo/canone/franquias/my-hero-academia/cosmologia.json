@@ -1,0 +1,72 @@
+{
+ "eras": [
+  {
+   "id": "era-surgimento",
+   "nome": "Surgimento das individualidades",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "as individualidades aparecem; All For One, que rouba e dá poderes, passa o seu ao irmão Yoichi sem saber, nascendo o One For All",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "era-all-might",
+   "nome": "Era do Símbolo da Paz",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "Nana Shimura passa o One For All a All Might; All For One a mata; anos depois, All Might vence All For One e fica gravemente ferido",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "era-ua",
+   "nome": "Anos de Deku na U.A.",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "da herança do One For All à Guerra Final",
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "era-epilogo",
+   "nome": "Oito anos depois da guerra",
+   "ancora": "depois-da-obra",
+   "ordem": 4,
+   "descricao": "Deku sem individualidade dá aula na U.A. e volta à ativa com o traje de All Might",
+   "fontes": [
+    "wp-mha"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "descricao": "sociedade em que oitenta por cento das pessoas têm individualidade",
+   "fontes": [
+    "wp-mha"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "heroi-e-licenca",
+   "nome": "heróis com licença",
+   "descricao": "heróis profissionais trabalham com as autoridades; vigilantes são ilegais",
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "passar-o-poder",
+   "nome": "o One For All passa de pessoa a pessoa",
+   "descricao": "o portador entrega o poder a quem escolhe; cada portador deixa um vestígio dentro dele",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  }
+ ]
+}

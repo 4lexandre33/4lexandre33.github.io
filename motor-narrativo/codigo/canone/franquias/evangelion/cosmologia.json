@@ -1,0 +1,72 @@
+{
+ "eras": [
+  {
+   "id": "era-segundo-impacto",
+   "nome": "Segundo Impacto (2000)",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "um cataclismo devasta o mundo quinze anos antes da história",
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "era-experimentos",
+   "nome": "Experimentos com as Evas (2004–2005)",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "Yui Ikari some dentro da Unidade 01; a mãe de Asuka fica abalada num teste de contato",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "era-tokyo-3",
+   "nome": "Tokyo-3 em 2015",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "os Anjos atacam e as crianças pilotam as Evas",
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "era-terceiro-impacto",
+   "nome": "Terceiro Impacto",
+   "ancora": "depois-da-obra",
+   "ordem": 4,
+   "descricao": "a Instrumentalidade e a escolha de Shinji",
+   "fontes": [
+    "wp-eoe"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra",
+   "nome": "a Terra depois do Segundo Impacto",
+   "descricao": "um mundo marcado pela catástrofe",
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "mar-de-lcl",
+   "nome": "mar de LCL",
+   "descricao": "onde as almas se fundem na Instrumentalidade",
+   "fontes": [
+    "wp-eoe"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "campo-at",
+   "nome": "Campo AT",
+   "descricao": "os Anjos se protegem com Campos AT; só as Evas conseguem rompê-los",
+   "fontes": [
+    "wp-nge"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "arcos": [
+  {
+   "id": "arco-heranca",
+   "nome": "Herança e entrada na U.A.",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-deku-herda"
+   ],
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "arco-ataque-da-liga",
+   "nome": "Ataque da Liga dos Vilões",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-liga-ataca"
+   ],
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "arco-festival-e-stain",
+   "nome": "Festival Esportivo e Stain",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-festival",
+    "ev-stain"
+   ],
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "arco-acampamento",
+   "nome": "Acampamento de verão e sequestro de Bakugo",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-bakugo-sequestrado",
+    "ev-all-for-one-preso"
+   ],
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "arco-shie-hassaikai",
+   "nome": "Aposentadoria de All Might e Shie Hassaikai",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-nighteye-morre"
+   ],
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "arco-libertacao",
+   "nome": "Exército de Libertação Meta e Frente de Libertação Paranormal",
+   "ordem": 6,
+   "obra": "manga",
+   "eventos": [
+    "ev-frente-de-libertacao"
+   ],
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "arco-guerra-paranormal",
+   "nome": "Guerra de Libertação Paranormal",
+   "ordem": 7,
+   "obra": "manga",
+   "eventos": [
+    "ev-guerra-paranormal"
+   ],
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "arco-guerra-final",
+   "nome": "Guerra Final",
+   "ordem": 8,
+   "obra": "manga",
+   "eventos": [
+    "ev-star-and-stripe",
+    "ev-toga-morre",
+    "ev-bakugo-revivido",
+    "ev-dabi-detido",
+    "ev-tomura-cai"
+   ],
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "arco-epilogo",
+   "nome": "Epílogo",
+   "ordem": 9,
+   "obra": "manga",
+   "eventos": [
+    "ev-deku-professor"
+   ],
+   "fontes": [
+    "wp-mha"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "itens": [
+  {
+   "id": "dedos-de-sukuna",
+   "nome": "os vinte dedos de Sukuna",
+   "descricao": "relíquias que guardam o poder do Rei das Maldições; comê-los devolve esse poder a quem o hospeda",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "reino-prisao",
+   "nome": "Reino-Prisão",
+   "descricao": "objeto que sela quem fica preso dentro dele; usado para selar Gojo",
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "lanca-invertida-do-ceu",
+   "nome": "Lança Invertida do Céu",
+   "descricao": "ferramenta amaldiçoada que anula técnicas; arma de Toji",
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  }
+ ]
+}

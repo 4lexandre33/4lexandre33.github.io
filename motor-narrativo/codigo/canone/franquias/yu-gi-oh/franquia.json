@@ -1,0 +1,161 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-ygo",
+   "titulo": "Yu-Gi-Oh! — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yu-Gi-Oh!"
+  },
+  {
+   "id": "wp-ygo-personagens",
+   "titulo": "List of Yu-Gi-Oh! characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Yu-Gi-Oh! (mangá, 38 volumes)",
+   "tipo": "manga",
+   "anos": "1996–2004",
+   "cont": "manga"
+  },
+  {
+   "id": "duel-monsters",
+   "titulo": "Yu-Gi-Oh! Duel Monsters (anime)",
+   "tipo": "anime",
+   "anos": "2000–2004",
+   "cont": "anime"
+  },
+  {
+   "id": "dsod",
+   "titulo": "The Dark Side of Dimensions",
+   "tipo": "filme",
+   "anos": "2016",
+   "cont": "manga"
+  },
+  {
+   "id": "gx",
+   "titulo": "Yu-Gi-Oh! GX",
+   "tipo": "anime",
+   "anos": "2004–2008",
+   "cont": "gx"
+  },
+  {
+   "id": "5ds",
+   "titulo": "Yu-Gi-Oh! 5D's",
+   "tipo": "anime",
+   "anos": "2008–2011",
+   "cont": "5ds"
+  },
+  {
+   "id": "zexal",
+   "titulo": "Yu-Gi-Oh! Zexal",
+   "tipo": "anime",
+   "anos": "2011–2014",
+   "cont": "zexal"
+  },
+  {
+   "id": "arc-v",
+   "titulo": "Yu-Gi-Oh! Arc-V",
+   "tipo": "anime",
+   "anos": "2014–2017",
+   "cont": "arc-v"
+  },
+  {
+   "id": "vrains",
+   "titulo": "Yu-Gi-Oh! VRAINS",
+   "tipo": "anime",
+   "anos": "2017–2019",
+   "cont": "vrains"
+  },
+  {
+   "id": "sevens",
+   "titulo": "Yu-Gi-Oh! Sevens",
+   "tipo": "anime",
+   "anos": "2020–2022",
+   "cont": "sevens"
+  },
+  {
+   "id": "go-rush",
+   "titulo": "Yu-Gi-Oh! Go Rush!!",
+   "tipo": "anime",
+   "anos": "2022–2025",
+   "cont": "go-rush"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá de Takahashi e The Dark Side of Dimensions",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "Duel Monsters (anime, com arcos próprios)",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "gx",
+   "nome": "GX",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "5ds",
+   "nome": "5D's",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "zexal",
+   "nome": "Zexal",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "arc-v",
+   "nome": "Arc-V",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "vrains",
+   "nome": "VRAINS",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "sevens",
+   "nome": "Sevens",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "go-rush",
+   "nome": "Go Rush!!",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "duelo-de-cartas",
+  "sobrenatural"
+ ],
+ "tags": [
+  "tecnologia moderna",
+  "magia"
+ ],
+ "id": "yu-gi-oh",
+ "nome": "Yu-Gi-Oh!",
+ "criadores": [
+  "Kazuki Takahashi"
+ ],
+ "referencias": {
+  "arcos": [
+   "Jogos das Sombras iniciais",
+   "Death-T",
+   "Torneio de Pegasus (Reino dos Duelistas)",
+   "Battle City",
+   "Mundo das Memórias",
+   "Batalha Cerimonial",
+   "Mundo Virtual de Noa (anime)",
+   "Doma e o Orichalcos (anime)"
+  ],
+  "fonte": "wp-ygo-personagens",
+  "personagensNomeados": 150
+ }
+}

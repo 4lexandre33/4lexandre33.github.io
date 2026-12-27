@@ -1,0 +1,51 @@
+{
+ "entradas": [
+  {
+   "id": "irmao-de-naruto",
+   "nome": "renascer em Konoha na noite do ataque da Kurama",
+   "modos": [
+    "reencarnacao",
+    "insercao"
+   ],
+   "quando": "ev-kurama-selada",
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "corpo-de-shisui-ou-itachi",
+   "nome": "acordar no corpo de Itachi antes do massacre",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-massacre-uchiha",
+   "corpo": "itachi-uchiha",
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "quarto-membro-do-time-7",
+   "nome": "entrar como quarto aluno do Time 7",
+   "modos": [
+    "insercao",
+    "invocacao"
+   ],
+   "quando": "ev-time-7-formado",
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "antes-de-pain",
+   "nome": "voltar para antes da morte de Jiraiya",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-jiraiya-morre",
+   "fontes": [
+    "wp-naruto"
+   ]
+  }
+ ]
+}

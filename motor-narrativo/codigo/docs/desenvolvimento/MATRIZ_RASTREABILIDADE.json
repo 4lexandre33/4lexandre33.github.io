@@ -6477,5 +6477,609 @@
     "data": "2026-12-25"
    }
   ]
+ },
+ {
+  "requisito": "REQ-CA-A",
+  "titulo": "Cadeia causal narrativa (P0)",
+  "tarefas": [
+   "CA-A01",
+   "CA-A02",
+   "CA-A03"
+  ],
+  "estados": [
+   "concluida",
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-a.test.js › CA-A01 ANALISE_CADEIA_CAUSAL.md diz o que fica, o que entra, o que muda e o que sai, com o módulo do motor de cada etapa",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-a.test.js › CA-A02 cadeia válida aceita; cadeia sem raiz, com ciclo ou com etapa fora de ordem recusada com o motivo",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-a.test.js › CA-A03 um evento real do piloto devolve a cadeia do gatilho às consequências; os textos de controle não mudam",
+    "data": "2026-12-26"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CA-B",
+  "titulo": "Gatilhos em níveis (P0)",
+  "tarefas": [
+   "CA-B01",
+   "CA-B02",
+   "CA-B03",
+   "CA-B04",
+   "CA-B05",
+   "CA-B06"
+  ],
+  "estados": [
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "pendente"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-b.test.js › CA-B01 pai sempre de nível menor, sem ciclo, todo gatilho de nível 1 a 4 chega a um G0",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-b.test.js › CA-B02 pelo menos 16 primitivos, cada um com todos os campos",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-b.test.js › CA-B03 pelo menos 150 gatilhos ligados a G0",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-b.test.js › CA-B04 pelo menos 120 gatilhos ligados a G1",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-b.test.js › CA-B05 um gatilho G4 de uma franquia vira um G3 ou G4 compatível de outra; nada incompatível é sugerido",
+    "data": "2026-12-26"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CA-C",
+  "titulo": "Base canônica: formato, ingestão e consultas (P0)",
+  "tarefas": [
+   "CA-C01",
+   "CA-C02",
+   "CA-C03",
+   "CA-C04",
+   "CA-C05",
+   "CA-C06",
+   "CA-C07"
+  ],
+  "estados": [
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-c.test.js › CA-C01 franquia de exemplo válida; referência quebrada, afirmação sem fonte ou continuidade desconhecida recusadas",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-c.test.js › CA-C02 ingestão de um conjunto real gera fichas válidas com fonte; repetir não duplica",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-c.test.js › CA-C03 COBERTURA_CANONE.md gerado pelos dados, com lacunas listadas",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-c.test.js › CA-C04 pacote compilado passa no validador de pacotes e gera um capítulo",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-c.test.js › CA-C05 perguntas sobre dois pontos diferentes dão respostas diferentes e certas",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-c.test.js › CA-C06 cada modo muda o pacote compilado como o esquema diz",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-c.test.js › CA-C07 toda franquia pode ordenar a cosmologia antes da obra e depois dela",
+    "data": "2026-12-26"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CA-D",
+  "titulo": "Franquias: núcleo canônico (P1)",
+  "tarefas": [
+   "CA-D01",
+   "CA-D02",
+   "CA-D03",
+   "CA-D04",
+   "CA-D05",
+   "CA-D06",
+   "CA-D07",
+   "CA-D08",
+   "CA-D09",
+   "CA-D10",
+   "CA-D11",
+   "CA-D12",
+   "CA-D13",
+   "CA-D14",
+   "CA-D15",
+   "CA-D16",
+   "CA-D17",
+   "CA-D18",
+   "CA-D19",
+   "CA-D20",
+   "CA-D21",
+   "CA-D22",
+   "CA-D23",
+   "CA-D24",
+   "CA-D25",
+   "CA-D26",
+   "CA-D27",
+   "CA-D28",
+   "CA-D29",
+   "CA-D30",
+   "CA-D31",
+   "CA-D32",
+   "CA-D33",
+   "CA-D34",
+   "CA-D35",
+   "CA-D36",
+   "CA-D37",
+   "CA-D38",
+   "CA-D39",
+   "CA-D40"
+  ],
+  "estados": [
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D01 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D02 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D03 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D04 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D05 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D06 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D07 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D08 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D09 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D10 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D11 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D12 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D13 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D14 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D15 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D16 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D17 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D18 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CA-E",
+  "titulo": "Franquias: aprofundamento (P2)",
+  "tarefas": [
+   "CA-E01",
+   "CA-E02",
+   "CA-E03",
+   "CA-E04",
+   "CA-E05",
+   "CA-E06",
+   "CA-E07",
+   "CA-E08",
+   "CA-E09",
+   "CA-E10",
+   "CA-E11",
+   "CA-E12",
+   "CA-E13",
+   "CA-E14",
+   "CA-E15",
+   "CA-E16",
+   "CA-E17",
+   "CA-E18",
+   "CA-E19",
+   "CA-E20",
+   "CA-E21",
+   "CA-E22",
+   "CA-E23",
+   "CA-E24",
+   "CA-E25",
+   "CA-E26",
+   "CA-E27",
+   "CA-E28",
+   "CA-E29",
+   "CA-E30",
+   "CA-E31",
+   "CA-E32",
+   "CA-E33",
+   "CA-E34",
+   "CA-E35",
+   "CA-E36",
+   "CA-E37",
+   "CA-E38",
+   "CA-E39",
+   "CA-E40"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-CA-F",
+  "titulo": "Catálogos exaustivos (P2)",
+  "tarefas": [
+   "CA-F01",
+   "CA-F02",
+   "CA-F03",
+   "CA-F04",
+   "CA-F05",
+   "CA-F06",
+   "CA-F07",
+   "CA-F08"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-CA-G",
+  "titulo": "Crossover e geração (P1)",
+  "tarefas": [
+   "CA-G01",
+   "CA-G02",
+   "CA-G03",
+   "CA-G04",
+   "CA-G05"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-CA-H",
+  "titulo": "Verificação e entrega (P0)",
+  "tarefas": [
+   "CA-H01",
+   "CA-H02",
+   "CA-H03",
+   "CA-H04",
+   "CA-H05"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-CA-CR-01",
+  "titulo": "Toda afirmação canônica tem fonte e a continuidade de onde vem",
+  "tarefas": [
+   "CA-C01",
+   "CA-H01",
+   "CA-H05"
+  ],
+  "estados": [
+   "concluida",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-c.test.js › CA-C01 franquia de exemplo válida; referência quebrada, afirmação sem fonte ou continuidade desconhecida recusadas",
+    "data": "2026-12-26"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CA-CR-02",
+  "titulo": "Gatilhos em níveis do abstrato ao concreto, todos ligados a um primitivo",
+  "tarefas": [
+   "CA-B01",
+   "CA-B02",
+   "CA-B03",
+   "CA-B04",
+   "CA-B05"
+  ],
+  "estados": [
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-b.test.js › CA-B01 pai sempre de nível menor, sem ciclo, todo gatilho de nível 1 a 4 chega a um G0",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-b.test.js › CA-B02 pelo menos 16 primitivos, cada um com todos os campos",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-b.test.js › CA-B03 pelo menos 150 gatilhos ligados a G0",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-b.test.js › CA-B04 pelo menos 120 gatilhos ligados a G1",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-b.test.js › CA-B05 um gatilho G4 de uma franquia vira um G3 ou G4 compatível de outra; nada incompatível é sugerido",
+    "data": "2026-12-26"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CA-CR-03",
+  "titulo": "A cadeia causal explica cada evento motivado, do gatilho às consequências",
+  "tarefas": [
+   "CA-A01",
+   "CA-A02",
+   "CA-A03",
+   "CA-G05"
+  ],
+  "estados": [
+   "concluida",
+   "concluida",
+   "concluida",
+   "pendente"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-a.test.js › CA-A01 ANALISE_CADEIA_CAUSAL.md diz o que fica, o que entra, o que muda e o que sai, com o módulo do motor de cada etapa",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-a.test.js › CA-A02 cadeia válida aceita; cadeia sem raiz, com ciclo ou com etapa fora de ordem recusada com o motivo",
+    "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-a.test.js › CA-A03 um evento real do piloto devolve a cadeia do gatilho às consequências; os textos de controle não mudam",
+    "data": "2026-12-26"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CA-CR-04",
+  "titulo": "Crossover possível entre quaisquer franquias da base",
+  "tarefas": [
+   "CA-G01",
+   "CA-G02",
+   "CA-G04"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-CA-CR-05",
+  "titulo": "Linha do tempo de cada franquia do início dos tempos ao ponto mais recente",
+  "tarefas": [
+   "CA-C07",
+   "CA-F08",
+   "CA-H02"
+  ],
+  "estados": [
+   "concluida",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-c.test.js › CA-C07 toda franquia pode ordenar a cosmologia antes da obra e depois dela",
+    "data": "2026-12-26"
+   }
+  ]
  }
 ]

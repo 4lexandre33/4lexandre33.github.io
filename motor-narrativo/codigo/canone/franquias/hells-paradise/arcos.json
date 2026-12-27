@@ -1,0 +1,43 @@
+{
+ "arcos": [
+  {
+   "id": "arco-chegada",
+   "nome": "Shinsenkyo",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-execucao-falha",
+    "ev-condenados-partem",
+    "ev-rokurota-decapitado"
+   ],
+   "fontes": [
+    "wp-hp"
+   ]
+  },
+  {
+   "id": "arco-lorde-tensen",
+   "nome": "Lord Tensen",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-segunda-equipe",
+    "ev-tensen"
+   ],
+   "fontes": [
+    "wp-hp"
+   ]
+  },
+  {
+   "id": "arco-horai",
+   "nome": "Hōrai",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-horai"
+   ],
+   "fontes": [
+    "wp-hp"
+   ]
+  }
+ ]
+}

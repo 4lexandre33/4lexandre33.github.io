@@ -1,0 +1,43 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-hp"
+   ]
+  },
+  {
+   "id": "tensen",
+   "nome": "Tensen",
+   "descricao": "quase imortal, feito de humano e tao das flores",
+   "fontes": [
+    "wp-hp"
+   ]
+  },
+  {
+   "id": "doshi",
+   "nome": "doshi",
+   "descricao": "ser consciente com corpo monstruoso",
+   "fontes": [
+    "wp-hp"
+   ]
+  },
+  {
+   "id": "shoshin",
+   "nome": "shoshin",
+   "descricao": "híbrido sem mente de gente e bicho",
+   "fontes": [
+    "wp-hp"
+   ]
+  },
+  {
+   "id": "hoko",
+   "nome": "hōko",
+   "descricao": "observador com corpo de árvore que produz comida",
+   "fontes": [
+    "wp-hp"
+   ]
+  }
+ ]
+}

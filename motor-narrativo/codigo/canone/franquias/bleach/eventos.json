@@ -1,0 +1,631 @@
+{
+ "eventos": [
+  {
+   "id": "ev-yhwach-nasce",
+   "titulo": "Yhwach nasce do Rei das Almas",
+   "ordem": 1,
+   "era": "era-rei-das-almas",
+   "participantes": [
+    "yhwach"
+   ],
+   "causas": [],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "id": "ev-yamamoto-vence-yhwach",
+   "titulo": "há mil anos, Yamamoto derrota a primeira guarda de Yhwach",
+   "ordem": 2,
+   "era": "era-mil-anos",
+   "participantes": [
+    "genryusai-yamamoto",
+    "yhwach"
+   ],
+   "causas": [
+    "ev-yhwach-nasce"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "id": "ev-visored-criados",
+   "titulo": "Aizen hollowfica capitães e tenentes; eles fogem com Urahara e viram os Visored",
+   "ordem": 3,
+   "era": "era-visored",
+   "participantes": [
+    "sosuke-aizen",
+    "shinji-hirako",
+    "hiyori-sarugaki",
+    "lisa-yadomaru",
+    "kensei-muguruma",
+    "hachigen-ushoda",
+    "kisuke-urahara"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "bleach:hollowficacao",
+    "traicao-da-organizacao"
+   ],
+   "muda": [
+    {
+     "personagem": "shinji-hirako",
+     "campo": "afiliacao",
+     "valor": "visored-grupo"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "id": "ev-masaki-morre",
+   "titulo": "Masaki morre protegendo Ichigo criança do hollow Grand Fisher",
+   "ordem": 4,
+   "era": "era-visored",
+   "participantes": [
+    "masaki-kurosaki",
+    "ichigo-kurosaki"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [
+    {
+     "personagem": "masaki-kurosaki",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "lugar": "karakura"
+  },
+  {
+   "id": "ev-ichigo-recebe-poderes",
+   "titulo": "Ichigo recebe os poderes de Rukia e passa a proteger Karakura com Orihime, Chad e Uryū",
+   "ordem": 10,
+   "era": "era-substituto",
+   "participantes": [
+    "ichigo-kurosaki",
+    "rukia-kuchiki",
+    "orihime-inoue",
+    "chad",
+    "uryu-ishida"
+   ],
+   "causas": [
+    "ev-masaki-morre"
+   ],
+   "gatilhos": [
+    "bleach:poderes-emprestados",
+    "despertar-na-crise"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach"
+   ],
+   "arco": "arco-substituto",
+   "lugar": "karakura"
+  },
+  {
+   "id": "ev-rukia-condenada",
+   "titulo": "a Soul Society leva Rukia e a condena à morte",
+   "ordem": 11,
+   "era": "era-soul-society-e-aizen",
+   "participantes": [
+    "rukia-kuchiki",
+    "byakuya-kuchiki",
+    "renji-abarai",
+    "ichigo-kurosaki"
+   ],
+   "causas": [
+    "ev-ichigo-recebe-poderes"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "lei-injusta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach"
+   ],
+   "arco": "arco-resgate-de-rukia",
+   "lugar": "karakura"
+  },
+  {
+   "id": "ev-invasao-da-soul-society",
+   "titulo": "Ichigo treina com Urahara e invade a Soul Society com os amigos",
+   "ordem": 12,
+   "era": "era-soul-society-e-aizen",
+   "participantes": [
+    "ichigo-kurosaki",
+    "kisuke-urahara",
+    "yoruichi-shihoin",
+    "orihime-inoue",
+    "chad",
+    "uryu-ishida",
+    "ganju-shiba",
+    "kenpachi-zaraki"
+   ],
+   "causas": [
+    "ev-rukia-condenada"
+   ],
+   "gatilhos": [
+    "treino-com-mestre",
+    "missao-de-infiltracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach"
+   ],
+   "arco": "arco-resgate-de-rukia",
+   "lugar": "seireitei"
+  },
+  {
+   "id": "ev-aizen-trai",
+   "titulo": "Aizen forja a própria morte, revela que queria o Hōgyoku e foge para Hueco Mundo com Gin e Tōsen",
+   "ordem": 13,
+   "era": "era-soul-society-e-aizen",
+   "participantes": [
+    "sosuke-aizen",
+    "gin-ichimaru",
+    "kaname-tosen",
+    "rukia-kuchiki",
+    "byakuya-kuchiki",
+    "momo-hinamori"
+   ],
+   "causas": [
+    "ev-invasao-da-soul-society"
+   ],
+   "gatilhos": [
+    "traicao-do-mestre",
+    "identidade-do-vilao"
+   ],
+   "muda": [
+    {
+     "personagem": "sosuke-aizen",
+     "campo": "lugar",
+     "valor": "las-noches"
+    }
+   ],
+   "fontes": [
+    "wp-bleach"
+   ],
+   "arco": "arco-traicao-de-aizen",
+   "lugar": "seireitei"
+  },
+  {
+   "id": "ev-orihime-levada",
+   "titulo": "Ulquiorra leva Orihime para Hueco Mundo",
+   "ordem": 20,
+   "era": "era-soul-society-e-aizen",
+   "participantes": [
+    "ulquiorra",
+    "orihime-inoue"
+   ],
+   "causas": [
+    "ev-aizen-trai"
+   ],
+   "gatilhos": [
+    "sequestro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach"
+   ],
+   "arco": "arco-hueco-mundo"
+  },
+  {
+   "id": "ev-resgate-em-las-noches",
+   "titulo": "Ichigo invade Las Noches e traz Orihime de volta",
+   "ordem": 21,
+   "era": "era-soul-society-e-aizen",
+   "participantes": [
+    "ichigo-kurosaki",
+    "ulquiorra",
+    "orihime-inoue",
+    "uryu-ishida",
+    "chad",
+    "grimmjow"
+   ],
+   "causas": [
+    "ev-orihime-levada"
+   ],
+   "gatilhos": [
+    "membro-capturado"
+   ],
+   "muda": [
+    {
+     "personagem": "ulquiorra",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bleach"
+   ],
+   "arco": "arco-hueco-mundo",
+   "lugar": "las-noches"
+  },
+  {
+   "id": "ev-batalha-de-karakura-falsa",
+   "titulo": "na Karakura falsa, os capitães e os Visored enfrentam a Espada; Hachi e Suì-Fēng vencem Barragan",
+   "ordem": 22,
+   "era": "era-soul-society-e-aizen",
+   "participantes": [
+    "sosuke-aizen",
+    "genryusai-yamamoto",
+    "shinji-hirako",
+    "barragan",
+    "coyote-starrk",
+    "sui-feng",
+    "hachigen-ushoda"
+   ],
+   "causas": [
+    "ev-resgate-em-las-noches"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [
+    {
+     "personagem": "barragan",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "arco": "arco-hueco-mundo",
+   "lugar": "falsa-karakura"
+  },
+  {
+   "id": "ev-gin-trai-aizen",
+   "titulo": "Gin tenta matar Aizen e morre",
+   "ordem": 23,
+   "era": "era-soul-society-e-aizen",
+   "participantes": [
+    "gin-ichimaru",
+    "sosuke-aizen",
+    "rangiku-matsumoto"
+   ],
+   "causas": [
+    "ev-batalha-de-karakura-falsa"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "gin-ichimaru",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "arco": "arco-hueco-mundo"
+  },
+  {
+   "id": "ev-tosen-morre",
+   "titulo": "Tōsen se hollowfica e morre",
+   "ordem": 22.5,
+   "era": "era-soul-society-e-aizen",
+   "participantes": [
+    "kaname-tosen",
+    "sajin-komamura",
+    "shuhei-hisagi"
+   ],
+   "causas": [
+    "ev-batalha-de-karakura-falsa"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "kaname-tosen",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "arco": "arco-hueco-mundo"
+  },
+  {
+   "id": "ev-aizen-derrotado",
+   "titulo": "Ichigo vence Aizen abrindo mão dos poderes de shinigami; Aizen é selado",
+   "ordem": 24,
+   "era": "era-soul-society-e-aizen",
+   "participantes": [
+    "ichigo-kurosaki",
+    "sosuke-aizen",
+    "kisuke-urahara"
+   ],
+   "causas": [
+    "ev-gin-trai-aizen"
+   ],
+   "gatilhos": [
+    "bleach:ultima-tecnica-custa-o-poder",
+    "perda-de-poder"
+   ],
+   "muda": [
+    {
+     "personagem": "ichigo-kurosaki",
+     "campo": "poder",
+     "valor": "Zangetsu",
+     "sai": true
+    },
+    {
+     "personagem": "sosuke-aizen",
+     "campo": "papel",
+     "valor": "selado"
+    }
+   ],
+   "fontes": [
+    "wp-bleach"
+   ],
+   "arco": "arco-hueco-mundo"
+  },
+  {
+   "id": "ev-xcution",
+   "titulo": "Ginjō e a Xcution tiram o fullbring de Ichigo; ele descobre a traição, vence Ginjō e recupera o lugar de shinigami",
+   "ordem": 30,
+   "era": "era-fullbring-e-guerra",
+   "participantes": [
+    "kugo-ginjo",
+    "shukuro-tsukishima",
+    "ichigo-kurosaki",
+    "rukia-kuchiki"
+   ],
+   "causas": [
+    "ev-aizen-derrotado"
+   ],
+   "gatilhos": [
+    "traicao-do-mestre",
+    "perda-de-poder"
+   ],
+   "muda": [
+    {
+     "personagem": "kugo-ginjo",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "ichigo-kurosaki",
+     "campo": "poder",
+     "valor": "Zangetsu"
+    }
+   ],
+   "fontes": [
+    "wp-bleach"
+   ],
+   "arco": "arco-fullbring",
+   "lugar": "karakura"
+  },
+  {
+   "id": "ev-sasakibe-morre",
+   "titulo": "Driscoll Berci mata Sasakibe na primeira invasão do Wandenreich",
+   "ordem": 40,
+   "era": "era-fullbring-e-guerra",
+   "participantes": [
+    "driscoll-berci",
+    "chojiro-sasakibe"
+   ],
+   "causas": [
+    "ev-xcution"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "chojiro-sasakibe",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "arco": "arco-guerra-de-mil-anos",
+   "lugar": "seireitei"
+  },
+  {
+   "id": "ev-yamamoto-morre",
+   "titulo": "o Wandenreich invade a Soul Society e Yhwach mata Yamamoto",
+   "ordem": 41,
+   "era": "era-fullbring-e-guerra",
+   "participantes": [
+    "yhwach",
+    "genryusai-yamamoto",
+    "driscoll-berci"
+   ],
+   "causas": [
+    "ev-sasakibe-morre"
+   ],
+   "gatilhos": [
+    "lider-cai",
+    "bleach:bankai-roubado"
+   ],
+   "muda": [
+    {
+     "personagem": "genryusai-yamamoto",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "driscoll-berci",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "shunsui-kyoraku",
+     "campo": "papel",
+     "valor": "capitão-comandante"
+    }
+   ],
+   "fontes": [
+    "wp-bleach"
+   ],
+   "arco": "arco-guerra-de-mil-anos",
+   "lugar": "seireitei"
+  },
+  {
+   "id": "ev-unohana-morre",
+   "titulo": "Unohana luta com Zaraki para despertá-lo e morre",
+   "ordem": 42,
+   "era": "era-fullbring-e-guerra",
+   "participantes": [
+    "retsu-unohana",
+    "kenpachi-zaraki"
+   ],
+   "causas": [
+    "ev-yamamoto-morre"
+   ],
+   "gatilhos": [
+    "mestre-se-sacrifica"
+   ],
+   "muda": [
+    {
+     "personagem": "retsu-unohana",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "isane-kotetsu",
+     "campo": "papel",
+     "valor": "capitã"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "arco": "arco-guerra-de-mil-anos",
+   "lugar": "seireitei"
+  },
+  {
+   "id": "ev-uryu-com-yhwach",
+   "titulo": "Uryū passa para o lado de Yhwach como herdeiro",
+   "ordem": 43,
+   "era": "era-fullbring-e-guerra",
+   "participantes": [
+    "uryu-ishida",
+    "yhwach"
+   ],
+   "causas": [
+    "ev-yamamoto-morre"
+   ],
+   "gatilhos": [
+    "rival-deserta",
+    "espiao-no-grupo"
+   ],
+   "muda": [
+    {
+     "personagem": "uryu-ishida",
+     "campo": "afiliacao",
+     "valor": "wandenreich-org"
+    }
+   ],
+   "fontes": [
+    "wp-bleach"
+   ],
+   "arco": "arco-guerra-de-mil-anos"
+  },
+  {
+   "id": "ev-yhwach-cai",
+   "titulo": "Ichigo, com os aliados e Aizen libertado, derrota Yhwach",
+   "ordem": 44,
+   "era": "era-fullbring-e-guerra",
+   "participantes": [
+    "ichigo-kurosaki",
+    "yhwach",
+    "sosuke-aizen",
+    "uryu-ishida",
+    "renji-abarai",
+    "orihime-inoue",
+    "jugram-haschwalth"
+   ],
+   "causas": [
+    "ev-uryu-com-yhwach"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [
+    {
+     "personagem": "yhwach",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "jugram-haschwalth",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "uryu-ishida",
+     "campo": "afiliacao",
+     "valor": "wandenreich-org",
+     "sai": true
+    }
+   ],
+   "fontes": [
+    "wp-bleach"
+   ],
+   "arco": "arco-guerra-de-mil-anos"
+  },
+  {
+   "id": "ev-filhos",
+   "titulo": "Rukia comanda o 13º Esquadrão; nascem Ichika e Kazui",
+   "ordem": 50,
+   "era": "era-epilogo",
+   "participantes": [
+    "rukia-kuchiki",
+    "renji-abarai",
+    "ichika-abarai",
+    "ichigo-kurosaki",
+    "orihime-inoue",
+    "kazui-kurosaki"
+   ],
+   "causas": [
+    "ev-yhwach-cai"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-bleach"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-inferno",
+   "titulo": "no funeral de Ukitake, descobre-se que capitães mortos são mandados ao Inferno; feras do Inferno atacam",
+   "ordem": 51,
+   "era": "era-epilogo",
+   "participantes": [
+    "ichigo-kurosaki",
+    "renji-abarai"
+   ],
+   "causas": [
+    "ev-filhos"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "portal-para-outro-reino"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach"
+   ],
+   "arco": "arco-epilogo"
+  }
+ ]
+}

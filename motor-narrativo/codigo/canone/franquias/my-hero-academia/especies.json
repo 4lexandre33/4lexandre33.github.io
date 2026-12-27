@@ -1,0 +1,19 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "nomu",
+   "nome": "Nomu",
+   "descricao": "corpo modificado para receber várias individualidades",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  }
+ ]
+}

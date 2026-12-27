@@ -1,0 +1,19 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "mamodo",
+   "nome": "mamodo",
+   "descricao": "criança do mundo mamodo com um livro de feitiços",
+   "fontes": [
+    "wp-zatch"
+   ]
+  }
+ ]
+}

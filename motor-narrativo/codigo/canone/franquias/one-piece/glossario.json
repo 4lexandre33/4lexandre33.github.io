@@ -1,0 +1,67 @@
+{
+ "termos": [
+  {
+   "id": "fruta-do-diabo",
+   "termo": "fruta do diabo",
+   "original": "akuma no mi",
+   "def": "fruta que dá um poder e tira a capacidade de nadar",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "haki-termo",
+   "termo": "haki",
+   "original": "haki",
+   "def": "força de vontade usada como poder",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "grand-line",
+   "termo": "Grand Line",
+   "original": "gurando rain",
+   "def": "a rota mais perigosa do mundo",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "poneglyph",
+   "termo": "Poneglyph",
+   "original": "pōnegurifu",
+   "def": "pedra com a história proibida",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "yonko",
+   "termo": "Quatro Imperadores",
+   "original": "yonkō",
+   "def": "os quatro piratas mais poderosos",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "shichibukai",
+   "termo": "Sete Senhores da Guerra",
+   "original": "shichibukai",
+   "def": "piratas aliados ao Governo",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "one-piece-tesouro",
+   "termo": "One Piece",
+   "original": "wan pīsu",
+   "def": "o tesouro do Rei dos Piratas",
+   "fontes": [
+    "wp-op"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-ds",
+   "titulo": "Demon Slayer: Kimetsu no Yaiba — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba"
+  },
+  {
+   "id": "wp-ds-personagens",
+   "titulo": "List of Demon Slayer: Kimetsu no Yaiba characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Demon_Slayer:_Kimetsu_no_Yaiba_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Kimetsu no Yaiba (mangá, 23 volumes)",
+   "tipo": "manga",
+   "anos": "2016–2020",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Demon Slayer (anime e filmes, Ufotable)",
+   "tipo": "anime",
+   "anos": "2019–",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime e filmes (adaptação)",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "cacadores-de-demonios",
+  "batalha",
+  "historico"
+ ],
+ "tags": [
+  "energia"
+ ],
+ "id": "demon-slayer",
+ "nome": "Demon Slayer (Kimetsu no Yaiba)",
+ "criadores": [
+  "Koyoharu Gotouge"
+ ],
+ "referencias": {
+  "arcos": [
+   "Opening",
+   "Final Selection and Asakusa",
+   "Early missions",
+   "Mugen Train",
+   "Upper Ranks and Swordsmith Village",
+   "Infinity Castle",
+   "Final battle",
+   "Aftermath and epilogue"
+  ],
+  "fonte": "wp-ds",
+  "personagensNomeados": 100
+ }
+}

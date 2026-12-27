@@ -1,0 +1,610 @@
+{
+ "eventos": [
+  {
+   "id": "ev-seculo-vazio",
+   "titulo": "o Século Vazio é apagado da história oficial",
+   "ordem": 1,
+   "era": "era-seculo-vazio",
+   "participantes": [
+    "imu"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "one-piece:historia-proibida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "ev-roger-executado",
+   "titulo": "Roger é executado em Loguetown e começa a Grande Era dos Piratas",
+   "ordem": 2,
+   "era": "era-roger",
+   "participantes": [
+    "gol-d-roger",
+    "dragon"
+   ],
+   "causas": [
+    "ev-seculo-vazio"
+   ],
+   "gatilhos": [
+    "one-piece:tesouro-anunciado"
+   ],
+   "muda": [
+    {
+     "personagem": "gol-d-roger",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "arco": "saga-east-blue",
+   "lugar": "loguetown"
+  },
+  {
+   "id": "ev-oden-morre",
+   "titulo": "Kaido derruba Oden, condenado a ser fervido vivo; Orochi toma Wano",
+   "ordem": 3,
+   "era": "era-roger",
+   "participantes": [
+    "kozuki-oden",
+    "kaido",
+    "kurozumi-orochi",
+    "momonosuke"
+   ],
+   "causas": [
+    "ev-roger-executado"
+   ],
+   "gatilhos": [
+    "morte-de-quem-cuidava",
+    "golpe-de-estado"
+   ],
+   "muda": [
+    {
+     "personagem": "kozuki-oden",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "lugar": "wano"
+  },
+  {
+   "id": "ev-ginny",
+   "titulo": "Ginny morre de complicações dos experimentos de Saturn; Kuma cuida da filha dela, Bonney",
+   "ordem": 3.5,
+   "era": "era-roger",
+   "participantes": [
+    "ginny",
+    "saturn",
+    "kuma",
+    "jewelry-bonney"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "morte-de-quem-cuidava",
+    "crianca-sob-cuidado"
+   ],
+   "muda": [
+    {
+     "personagem": "ginny",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "id": "ev-shanks-braco",
+   "titulo": "Luffy come a Gomu Gomu; Shanks perde o braço salvando-o e lhe dá o chapéu",
+   "ordem": 4,
+   "era": "era-infancia-de-luffy",
+   "participantes": [
+    "luffy",
+    "shanks"
+   ],
+   "causas": [
+    "ev-roger-executado"
+   ],
+   "gatilhos": [
+    "fruta-ou-poder-comido",
+    "sonho-de-ser-o-maior"
+   ],
+   "muda": [
+    {
+     "personagem": "luffy",
+     "campo": "poder",
+     "valor": "Gomu Gomu (Hito Hito, modelo Nika)"
+    }
+   ],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "lugar": "vila-moinho"
+  },
+  {
+   "id": "ev-irmaos",
+   "titulo": "com Dadan, Luffy vira irmão jurado de Ace e Sabo",
+   "ordem": 5,
+   "era": "era-infancia-de-luffy",
+   "participantes": [
+    "luffy",
+    "ace",
+    "sabo",
+    "curly-dadan",
+    "garp"
+   ],
+   "causas": [
+    "ev-shanks-braco"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-luffy"
+   ]
+  },
+  {
+   "id": "ev-tripulacao-east-blue",
+   "titulo": "Luffy vence Buggy, Don Krieg e Arlong e recruta Zoro, Nami, Usopp e Sanji",
+   "ordem": 10,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "zoro",
+    "nami",
+    "usopp",
+    "sanji",
+    "buggy",
+    "don-krieg",
+    "arlong"
+   ],
+   "causas": [
+    "ev-irmaos"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "arco": "saga-east-blue",
+   "lugar": "arlong-park"
+  },
+  {
+   "id": "ev-alabasta",
+   "titulo": "Chopper entra; Luffy vence Crocodile em Alabasta e Robin entra",
+   "ordem": 11,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "chopper",
+    "crocodile",
+    "nico-robin",
+    "vivi",
+    "wapol"
+   ],
+   "causas": [
+    "ev-tripulacao-east-blue"
+   ],
+   "gatilhos": [
+    "golpe-de-estado",
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "arco": "saga-alabasta",
+   "lugar": "alabasta"
+  },
+  {
+   "id": "ev-skypiea",
+   "titulo": "em Skypiea, Luffy vence Eneru e acaba com a guerra pela terra",
+   "ordem": 12,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "eneru"
+   ],
+   "causas": [
+    "ev-alabasta"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "arco": "saga-skypiea",
+   "lugar": "skypiea"
+  },
+  {
+   "id": "ev-enies-lobby",
+   "titulo": "Franky entra; o bando resgata Robin e vence a CP9; Luffy descobre que Dragon é seu pai",
+   "ordem": 13,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "franky",
+    "nico-robin",
+    "garp"
+   ],
+   "causas": [
+    "ev-skypiea"
+   ],
+   "gatilhos": [
+    "membro-capturado",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "arco": "saga-water-7",
+   "lugar": "enies-lobby"
+  },
+  {
+   "id": "ev-thriller-bark",
+   "titulo": "Luffy vence Gecko Moria e devolve a sombra de Brook, que entra no bando",
+   "ordem": 14,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "gecko-moria",
+    "brook"
+   ],
+   "causas": [
+    "ev-enies-lobby"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "arco": "saga-thriller-bark",
+   "lugar": "thriller-bark"
+  },
+  {
+   "id": "ev-sabaody",
+   "titulo": "em Sabaody, um nobre mundial é agredido; Kizaru e Kuma espalham o bando",
+   "ordem": 20,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "kizaru",
+    "kuma",
+    "rayleigh"
+   ],
+   "causas": [
+    "ev-thriller-bark"
+   ],
+   "gatilhos": [
+    "grupo-dividido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "arco": "saga-guerra-de-cupula",
+   "lugar": "sabaody"
+  },
+  {
+   "id": "ev-impel-down",
+   "titulo": "Luffy invade Impel Down para salvar Ace, que é levado para Marineford",
+   "ordem": 21,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "ace",
+    "crocodile",
+    "jimbei",
+    "boa-hancock"
+   ],
+   "causas": [
+    "ev-sabaody"
+   ],
+   "gatilhos": [
+    "irmao-executado",
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "arco": "saga-guerra-de-cupula",
+   "lugar": "impel-down"
+  },
+  {
+   "id": "ev-marineford",
+   "titulo": "em Marineford, Ace morre salvando Luffy de Akainu; Barba Branca morre e Barba Negra toma o lugar dele entre os Imperadores",
+   "ordem": 22,
+   "era": "era-paraiso",
+   "participantes": [
+    "ace",
+    "luffy",
+    "akainu",
+    "barba-branca",
+    "barba-negra",
+    "sengoku",
+    "garp",
+    "jimbei"
+   ],
+   "causas": [
+    "ev-impel-down"
+   ],
+   "gatilhos": [
+    "one-piece:execucao-publica",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "ace",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "barba-branca",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "barba-negra",
+     "campo": "afiliacao",
+     "valor": "quatro-imperadores"
+    }
+   ],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "arco": "saga-guerra-de-cupula",
+   "lugar": "marineford"
+  },
+  {
+   "id": "ev-dois-anos",
+   "titulo": "dois anos de treino: Luffy aprende haki com Rayleigh; o bando treina separado",
+   "ordem": 23,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "rayleigh"
+   ],
+   "causas": [
+    "ev-marineford"
+   ],
+   "gatilhos": [
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "arco": "saga-guerra-de-cupula"
+  },
+  {
+   "id": "ev-ilha-dos-tritoes",
+   "titulo": "na Ilha dos Tritões, Luffy vence Hody Jones; Jimbei promete entrar depois",
+   "ordem": 30,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "luffy",
+    "hody-jones",
+    "jimbei"
+   ],
+   "causas": [
+    "ev-dois-anos"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "arco": "saga-ilha-dos-tritoes",
+   "lugar": "ilha-dos-tritoes"
+  },
+  {
+   "id": "ev-dressrosa",
+   "titulo": "Luffy vence Doflamingo; Sabo está vivo e ganha a Mera Mera; nasce a Grande Frota",
+   "ordem": 31,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "luffy",
+    "doflamingo",
+    "sabo",
+    "law",
+    "fujitora",
+    "jesus-burgess",
+    "caesar-clown"
+   ],
+   "causas": [
+    "ev-ilha-dos-tritoes"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "grupo-formado"
+   ],
+   "muda": [
+    {
+     "personagem": "sabo",
+     "campo": "poder",
+     "valor": "Mera Mera (desde Dressrosa)"
+    },
+    {
+     "personagem": "luffy",
+     "campo": "afiliacao",
+     "valor": "grande-frota"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "arco": "saga-dressrosa",
+   "lugar": "dressrosa"
+  },
+  {
+   "id": "ev-whole-cake",
+   "titulo": "em Whole Cake, Luffy vence Katakuri na fuga; Jimbei entra no bando",
+   "ordem": 32,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "luffy",
+    "katakuri",
+    "jimbei",
+    "sanji",
+    "big-mom",
+    "vinsmoke-judge"
+   ],
+   "causas": [
+    "ev-dressrosa"
+   ],
+   "gatilhos": [
+    "casamento-arranjado",
+    "recrutar-companheiro"
+   ],
+   "muda": [
+    {
+     "personagem": "jimbei",
+     "campo": "afiliacao",
+     "valor": "chapeu-de-palha"
+    }
+   ],
+   "fontes": [
+    "wp-luffy"
+   ],
+   "arco": "saga-whole-cake",
+   "lugar": "whole-cake"
+  },
+  {
+   "id": "ev-wano",
+   "titulo": "em Wano, Luffy derrota Kaido com o Gear 5: a fruta é a Hito Hito, modelo Nika; Big Mom também cai; Momonosuke vira xogum e Orochi morre",
+   "ordem": 33,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "luffy",
+    "kaido",
+    "big-mom",
+    "momonosuke",
+    "yamato",
+    "kurozumi-orochi",
+    "denjiro",
+    "law",
+    "zoro"
+   ],
+   "causas": [
+    "ev-whole-cake"
+   ],
+   "gatilhos": [
+    "one-piece:despertar-da-fruta",
+    "grande-guerra-final"
+   ],
+   "muda": [
+    {
+     "personagem": "kurozumi-orochi",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "luffy",
+     "campo": "poder",
+     "valor": "Gear 5"
+    },
+    {
+     "personagem": "luffy",
+     "campo": "afiliacao",
+     "valor": "quatro-imperadores"
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "arco": "saga-wano",
+   "lugar": "wano"
+  },
+  {
+   "id": "ev-reverie",
+   "titulo": "na Reverie, os Cinco Anciões e Imu matam Cobra; Sabo é acusado do crime",
+   "ordem": 32.5,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "imu",
+    "sabo"
+   ],
+   "causas": [
+    "ev-whole-cake"
+   ],
+   "gatilhos": [
+    "falsa-acusacao",
+    "assassinato-testemunhado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "arco": "saga-wano"
+  },
+  {
+   "id": "ev-egghead",
+   "titulo": "em Egghead, Luffy protege Vegapunk da CP0; Saturn e Kizaru vêm eliminá-lo; a morte de Vegapunk é anunciada",
+   "ordem": 40,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "luffy",
+    "vegapunk",
+    "saturn",
+    "kizaru",
+    "jewelry-bonney",
+    "kuma"
+   ],
+   "causas": [
+    "ev-wano"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "cacada"
+   ],
+   "muda": [
+    {
+     "personagem": "vegapunk",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "arco": "saga-egghead-elbaph",
+   "lugar": "egghead"
+  },
+  {
+   "id": "ev-elbaph",
+   "titulo": "o bando chega a Elbaph (em andamento)",
+   "ordem": 41,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "luffy",
+    "usopp"
+   ],
+   "causas": [
+    "ev-egghead"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-op"
+   ],
+   "arco": "saga-egghead-elbaph",
+   "lugar": "elbaph"
+  }
+ ]
+}

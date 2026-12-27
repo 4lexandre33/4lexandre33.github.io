@@ -1,0 +1,281 @@
+{
+ "eventos": [
+  {
+   "id": "ev-plano-anunciado",
+   "titulo": "Minaka anuncia o Plano Sekirei",
+   "ordem": 1,
+   "era": "era-chegada",
+   "participantes": [
+    "hiroto-minaka",
+    "takami-sahashi",
+    "takehito-asama",
+    "miya-asama"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "sekirei:plano-sekirei"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sekirei"
+   ]
+  },
+  {
+   "id": "ev-takehito-morre",
+   "titulo": "Takehito morre protegendo os Sekirei",
+   "ordem": 2,
+   "era": "era-chegada",
+   "participantes": [
+    "takehito-asama",
+    "miya-asama"
+   ],
+   "causas": [],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "takehito-asama",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  },
+  {
+   "id": "ev-musubi-cai",
+   "titulo": "Musubi cai do céu sobre Minato no dia da segunda reprovação e o escolhe como Ashikabi",
+   "ordem": 10,
+   "era": "era-plano",
+   "participantes": [
+    "musubi",
+    "minato-sahashi"
+   ],
+   "causas": [
+    "ev-plano-anunciado"
+   ],
+   "gatilhos": [
+    "amante-misteriosa-aparece",
+    "sekirei:alado-por-um-beijo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sekirei"
+   ],
+   "arco": "fase-1",
+   "lugar": "pensao-izumo"
+  },
+  {
+   "id": "ev-fase-1",
+   "titulo": "primeira fase: Musubi, Kusano e Matsu são aladas",
+   "ordem": 11,
+   "era": "era-plano",
+   "participantes": [
+    "musubi",
+    "kusano",
+    "matsu",
+    "minato-sahashi"
+   ],
+   "causas": [
+    "ev-musubi-cai"
+   ],
+   "gatilhos": [
+    "sekirei:alado-por-um-beijo",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sekirei"
+   ],
+   "arco": "fase-1"
+  },
+  {
+   "id": "ev-fase-2",
+   "titulo": "segunda fase: Tsukiumi, Kazehana e Homura são alados; Uzume deixa a pensão e é eliminada no resgate de Higa",
+   "ordem": 12,
+   "era": "era-plano",
+   "participantes": [
+    "tsukiumi",
+    "kazehana",
+    "homura",
+    "uzume",
+    "izumi-higa",
+    "chiho-hidaka",
+    "minato-sahashi"
+   ],
+   "causas": [
+    "ev-fase-1"
+   ],
+   "gatilhos": [
+    "chantagem",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "uzume",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-sekirei"
+   ],
+   "arco": "fase-2"
+  },
+  {
+   "id": "ev-fase-3",
+   "titulo": "terceira fase: disputas pelos Jinki, a luta no navio de Minaka e a batalha de Kamikura",
+   "ordem": 13,
+   "era": "era-plano",
+   "participantes": [
+    "minato-sahashi",
+    "musubi",
+    "hayato-mikogami",
+    "nishi-sanada",
+    "karasuba"
+   ],
+   "causas": [
+    "ev-fase-2"
+   ],
+   "gatilhos": [
+    "jogo-mortal-anunciado",
+    "alianca-instavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sekirei"
+   ],
+   "arco": "fase-3",
+   "lugar": "kamikura"
+  },
+  {
+   "id": "ev-kouten",
+   "titulo": "na fase final em Kouten, Musubi vence Miya com a ajuda das outras e vira guardiã de Kouten; Minato volta sem ela",
+   "ordem": 14,
+   "era": "era-plano",
+   "participantes": [
+    "musubi",
+    "miya-asama",
+    "minato-sahashi",
+    "tsukiumi",
+    "kusano",
+    "matsu"
+   ],
+   "causas": [
+    "ev-fase-3"
+   ],
+   "gatilhos": [
+    "separacao-forcada",
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sekirei"
+   ],
+   "arco": "fase-final",
+   "lugar": "kouten"
+  },
+  {
+   "id": "ev-retorno",
+   "titulo": "Minato passa no vestibular e trabalha na MBI; um ano depois Musubi volta; Takehito é revivido e reencontra Miya",
+   "ordem": 20,
+   "era": "era-depois",
+   "participantes": [
+    "minato-sahashi",
+    "musubi",
+    "takehito-asama",
+    "miya-asama",
+    "uzume",
+    "chiho-hidaka"
+   ],
+   "causas": [
+    "ev-kouten"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "volta-para-casa"
+   ],
+   "muda": [
+    {
+     "personagem": "takehito-asama",
+     "campo": "vivo",
+     "valor": true
+    },
+    {
+     "personagem": "uzume",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-sekirei"
+   ],
+   "arco": "depois"
+  },
+  {
+   "id": "ev-yukari-sai",
+   "titulo": "Yukari e Shiina deixam o Plano",
+   "ordem": 13.5,
+   "era": "era-plano",
+   "participantes": [
+    "yukari-sahashi",
+    "shiina"
+   ],
+   "causas": [
+    "ev-fase-3"
+   ],
+   "gatilhos": [
+    "restricao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "arco": "fase-3"
+  },
+  {
+   "id": "ev-karasuba-suspensa",
+   "titulo": "Karasuba acaba em animação suspensa",
+   "ordem": 14.5,
+   "era": "era-plano",
+   "participantes": [
+    "karasuba"
+   ],
+   "causas": [
+    "ev-kouten"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "karasuba",
+     "campo": "papel",
+     "valor": "em animação suspensa"
+    }
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "arco": "fase-final"
+  },
+  {
+   "id": "ev-chiho-curada",
+   "titulo": "Chiho é curada pela MBI",
+   "ordem": 19,
+   "era": "era-depois",
+   "participantes": [
+    "chiho-hidaka"
+   ],
+   "causas": [
+    "ev-kouten"
+   ],
+   "gatilhos": [
+    "cura-encontrada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ],
+   "arco": "depois"
+  }
+ ]
+}

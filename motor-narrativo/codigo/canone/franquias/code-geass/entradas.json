@@ -1,0 +1,50 @@
+{
+ "entradas": [
+  {
+   "id": "colega-de-ashford",
+   "nome": "entrar como aluno da Academia Ashford antes de Shinjuku",
+   "modos": [
+    "insercao",
+    "invocacao"
+   ],
+   "quando": "ev-geass",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-lelouch",
+   "nome": "acordar como Lelouch no gueto de Shinjuku",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-geass",
+   "corpo": "lelouch",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "crianca-na-conquista",
+   "nome": "renascer no Japão pouco antes da conquista",
+   "modos": [
+    "reencarnacao"
+   ],
+   "quando": "ev-conquista",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "antes-de-euphemia",
+   "nome": "voltar para antes do massacre de Euphemia",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-euphemia",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  }
+ ]
+}

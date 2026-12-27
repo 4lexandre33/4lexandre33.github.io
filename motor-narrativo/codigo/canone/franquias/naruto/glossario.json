@@ -1,0 +1,94 @@
+{
+ "termos": [
+  {
+   "id": "chakra",
+   "termo": "chakra",
+   "original": "chakra",
+   "def": "energia física e espiritual dos ninjas",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "jinchuriki",
+   "termo": "jinchūriki",
+   "original": "jinchūriki",
+   "def": "hospedeiro de uma besta com caudas",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "kage",
+   "termo": "Kage",
+   "original": "kage",
+   "def": "líder de uma grande vila",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "hokage",
+   "termo": "Hokage",
+   "original": "hokage",
+   "def": "líder de Konoha",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "sharingan",
+   "termo": "Sharingan",
+   "original": "sharingan",
+   "def": "olho do clã Uchiha",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "rinnegan",
+   "termo": "Rinnegan",
+   "original": "rinnegan",
+   "def": "olho do Sábio dos Seis Caminhos",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "byakugan",
+   "termo": "Byakugan",
+   "original": "byakugan",
+   "def": "olho do clã Hyūga",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "rasengan",
+   "termo": "Rasengan",
+   "original": "rasengan",
+   "def": "esfera de chakra giratória",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "kekkei-genkai",
+   "termo": "kekkei genkai",
+   "original": "kekkei genkai",
+   "def": "habilidade passada pelo sangue",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "ninshu",
+   "termo": "ninshu",
+   "original": "ninshū",
+   "def": "a doutrina de Hagoromo que deu origem ao ninjutsu",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  }
+ ]
+}

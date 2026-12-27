@@ -1,0 +1,1571 @@
+{
+ "personagens": [
+  {
+   "id": "ichigo-kurosaki",
+   "nome": "Ichigo Kurosaki",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "gotei-13"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Zangetsu",
+     "sistema": "reiatsu"
+    },
+    {
+     "nome": "bankai Tensa Zangetsu",
+     "sistema": "reiatsu"
+    },
+    {
+     "nome": "máscara de hollow",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "isshin-kurosaki"
+    },
+    {
+     "rel": "mãe",
+     "id": "masaki-kurosaki"
+    },
+    {
+     "rel": "irmã",
+     "id": "karin-kurosaki"
+    },
+    {
+     "rel": "irmã",
+     "id": "yuzu-kurosaki"
+    },
+    {
+     "rel": "esposa",
+     "id": "orihime-inoue"
+    },
+    {
+     "rel": "filho",
+     "id": "kazui-kurosaki"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "origem": "karakura",
+   "tracos": [
+    "protetor",
+    "teimoso",
+    "esquentado"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rukia-kuchiki",
+   "nome": "Rukia Kuchiki",
+   "papel": "aliada",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13"
+    },
+    {
+     "org": "esquadrao-13"
+    },
+    {
+     "org": "cla-kuchiki"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Sode no Shirayuki",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão adotivo",
+     "id": "byakuya-kuchiki"
+    },
+    {
+     "rel": "marido",
+     "id": "renji-abarai"
+    },
+    {
+     "rel": "filha",
+     "id": "ichika-abarai"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "orihime-inoue",
+   "nome": "Orihime Inoue",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "poder de rejeitar a realidade",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "nome": "Sora Inoue"
+    },
+    {
+     "rel": "marido",
+     "id": "ichigo-kurosaki"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "origem": "karakura",
+   "genero": "f"
+  },
+  {
+   "id": "renji-abarai",
+   "nome": "Renji Abarai",
+   "papel": "aliado",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13"
+    },
+    {
+     "org": "esquadrao-6"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Zabimaru",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "rukia-kuchiki"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "uryu-ishida",
+   "nome": "Uryū Ishida",
+   "papel": "rival",
+   "especie": "quincy",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "arco espiritual",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "ryuken-ishida"
+    },
+    {
+     "rel": "mãe",
+     "id": "kanae-katagiri"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "origem": "karakura",
+   "genero": "m"
+  },
+  {
+   "id": "chad",
+   "nome": "Yasutora Sado (Chad)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "armadura do braço",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "origem": "karakura",
+   "genero": "m"
+  },
+  {
+   "id": "kisuke-urahara",
+   "nome": "Kisuke Urahara",
+   "papel": "mentor",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "loja-urahara-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Benihime",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yoruichi-shihoin",
+   "nome": "Yoruichi Shihōin",
+   "papel": "mentora",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "loja-urahara-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "shunpo",
+     "sistema": "reiatsu"
+    },
+    {
+     "nome": "shunkō",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "nome": "Yūshirō Shihōin"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sosuke-aizen",
+   "nome": "Sōsuke Aizen",
+   "papel": "vilão",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13",
+     "ate": "ev-aizen-trai"
+    },
+    {
+     "org": "espada",
+     "desde": "ev-aizen-trai"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Kyōka Suigetsu",
+     "sistema": "reiatsu"
+    },
+    {
+     "nome": "Hōgyoku",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "tracos": [
+    "manipulador",
+    "paciente",
+    "arrogante"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gin-ichimaru",
+   "nome": "Gin Ichimaru",
+   "papel": "antagonista",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13",
+     "ate": "ev-aizen-trai"
+    },
+    {
+     "org": "espada",
+     "desde": "ev-aizen-trai"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Shinsō",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaname-tosen",
+   "nome": "Kaname Tōsen",
+   "papel": "antagonista",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13",
+     "ate": "ev-aizen-trai"
+    },
+    {
+     "org": "espada",
+     "desde": "ev-aizen-trai"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Suzumushi",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "genryusai-yamamoto",
+   "nome": "Genryūsai Yamamoto",
+   "papel": "capitão-comandante",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Ryūjin Jakka",
+     "sistema": "reiatsu"
+    },
+    {
+     "nome": "bankai Zanka no Tachi",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shunsui-kyoraku",
+   "nome": "Shunsui Kyōraku",
+   "papel": "capitão",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Katen Kyōkotsu",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "sobrinha",
+     "id": "nanao-ise"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nanao-ise",
+   "nome": "Nanao Ise",
+   "papel": "tenente",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Shinken Hakkyōken",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "tio",
+     "id": "shunsui-kyoraku"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chojiro-sasakibe",
+   "nome": "Chōjirō Sasakibe",
+   "papel": "tenente",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Gonryōmaru",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sui-feng",
+   "nome": "Suì-Fēng",
+   "papel": "capitã",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Suzumebachi",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "izuru-kira",
+   "nome": "Izuru Kira",
+   "papel": "tenente",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Wabisuke",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "retsu-unohana",
+   "nome": "Retsu Unohana",
+   "papel": "capitã",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Minazuki",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "isane-kotetsu",
+   "nome": "Isane Kotetsu",
+   "papel": "tenente",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Itegumo",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hanataro-yamada",
+   "nome": "Hanatarō Yamada",
+   "papel": "aliado",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Hisagomaru",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shinji-hirako",
+   "nome": "Shinji Hirako",
+   "papel": "aliado",
+   "especie": "visored",
+   "afiliacoes": [
+    {
+     "org": "visored-grupo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Sakanade",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "momo-hinamori",
+   "nome": "Momo Hinamori",
+   "papel": "tenente",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Tobiume",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "byakuya-kuchiki",
+   "nome": "Byakuya Kuchiki",
+   "papel": "capitão",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13"
+    },
+    {
+     "org": "esquadrao-6"
+    },
+    {
+     "org": "cla-kuchiki"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Senbonzakura",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã adotiva",
+     "id": "rukia-kuchiki"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "tracos": [
+    "nobre",
+    "frio"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sajin-komamura",
+   "nome": "Sajin Komamura",
+   "papel": "capitão",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Tenken",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shuhei-hisagi",
+   "nome": "Shūhei Hisagi",
+   "papel": "tenente",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Kazeshini",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "isshin-kurosaki",
+   "nome": "Isshin Kurosaki",
+   "papel": "família",
+   "especie": "shinigami",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Engetsu",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "masaki-kurosaki"
+    },
+    {
+     "rel": "filho",
+     "id": "ichigo-kurosaki"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "origem": "clinica-kurosaki",
+   "genero": "m"
+  },
+  {
+   "id": "toshiro-hitsugaya",
+   "nome": "Tōshirō Hitsugaya",
+   "papel": "capitão",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Hyōrinmaru",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rangiku-matsumoto",
+   "nome": "Rangiku Matsumoto",
+   "papel": "tenente",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Haineko",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kenpachi-zaraki",
+   "nome": "Kenpachi Zaraki",
+   "papel": "capitão",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13"
+    },
+    {
+     "org": "esquadrao-11"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "tracos": [
+    "ama lutar",
+    "selvagem"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yachiru-kusajishi",
+   "nome": "Yachiru Kusajishi",
+   "papel": "tenente",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "gotei-13"
+    },
+    {
+     "org": "esquadrao-11"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hiyori-sarugaki",
+   "nome": "Hiyori Sarugaki",
+   "papel": "aliada",
+   "especie": "visored",
+   "afiliacoes": [
+    {
+     "org": "visored-grupo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Kubikiri Orochi",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lisa-yadomaru",
+   "nome": "Lisa Yadōmaru",
+   "papel": "aliada",
+   "especie": "visored",
+   "afiliacoes": [
+    {
+     "org": "visored-grupo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Haguro Tonbo",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kensei-muguruma",
+   "nome": "Kensei Muguruma",
+   "papel": "aliado",
+   "especie": "visored",
+   "afiliacoes": [
+    {
+     "org": "visored-grupo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Tachikaze",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hachigen-ushoda",
+   "nome": "Hachigen Ushōda",
+   "papel": "aliado",
+   "especie": "visored",
+   "afiliacoes": [
+    {
+     "org": "visored-grupo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kidō",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kon",
+   "nome": "Kon",
+   "papel": "aliado",
+   "especie": "alma-modificada",
+   "afiliacoes": [
+    {
+     "org": "loja-urahara-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "pernas fortes",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "karin-kurosaki",
+   "nome": "Karin Kurosaki",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "vê espíritos",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "ichigo-kurosaki"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuzu-kurosaki",
+   "nome": "Yuzu Kurosaki",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "ichigo-kurosaki"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "masaki-kurosaki",
+   "nome": "Masaki Kurosaki",
+   "papel": "família",
+   "especie": "quincy",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "isshin-kurosaki"
+    },
+    {
+     "rel": "filho",
+     "id": "ichigo-kurosaki"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kazui-kurosaki",
+   "nome": "Kazui Kurosaki",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "ichigo-kurosaki"
+    },
+    {
+     "rel": "mãe",
+     "id": "orihime-inoue"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tatsuki-arisawa",
+   "nome": "Tatsuki Arisawa",
+   "papel": "amiga",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caratê",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "keigo-asano",
+   "nome": "Keigo Asano",
+   "papel": "amigo",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kukaku-shiba",
+   "nome": "Kūkaku Shiba",
+   "papel": "aliada",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "cla-shiba"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kidō",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "ganju-shiba"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ganju-shiba",
+   "nome": "Ganju Shiba",
+   "papel": "aliado",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "cla-shiba"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "kukaku-shiba"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ichika-abarai",
+   "nome": "Ichika Abarai",
+   "papel": "família",
+   "especie": "shinigami",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "renji-abarai"
+    },
+    {
+     "rel": "mãe",
+     "id": "rukia-kuchiki"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ryuken-ishida",
+   "nome": "Ryūken Ishida",
+   "papel": "família",
+   "especie": "quincy",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "uryu-ishida"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kanae-katagiri",
+   "nome": "Kanae Katagiri",
+   "papel": "família",
+   "especie": "quincy",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "uryu-ishida"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ulquiorra",
+   "nome": "Ulquiorra Cifer",
+   "papel": "vilão",
+   "especie": "arrancar",
+   "afiliacoes": [
+    {
+     "org": "espada"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bleach"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "coyote-starrk",
+   "nome": "Coyote Starrk",
+   "papel": "vilão",
+   "especie": "arrancar",
+   "afiliacoes": [
+    {
+     "org": "espada"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yammy",
+   "nome": "Yammy Llargo",
+   "papel": "vilão",
+   "especie": "arrancar",
+   "afiliacoes": [
+    {
+     "org": "espada"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "barragan",
+   "nome": "Barragan",
+   "papel": "vilão",
+   "especie": "arrancar",
+   "afiliacoes": [
+    {
+     "org": "espada"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "grimmjow",
+   "nome": "Grimmjow Jaegerjaquez",
+   "papel": "rival",
+   "especie": "arrancar",
+   "afiliacoes": [
+    {
+     "org": "espada"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nelliel",
+   "nome": "Nelliel",
+   "papel": "aliada",
+   "especie": "arrancar",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kugo-ginjo",
+   "nome": "Kūgo Ginjō",
+   "papel": "vilão",
+   "especie": "fullbringer",
+   "afiliacoes": [
+    {
+     "org": "xcution"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Cruz do Patíbulo",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shukuro-tsukishima",
+   "nome": "Shūkurō Tsukishima",
+   "papel": "vilão",
+   "especie": "fullbringer",
+   "afiliacoes": [
+    {
+     "org": "xcution"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Livro do Fim",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "riruka-dokugamine",
+   "nome": "Riruka Dokugamine",
+   "papel": "neutra",
+   "especie": "fullbringer",
+   "afiliacoes": [
+    {
+     "org": "xcution"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Casa de Bonecas",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yhwach",
+   "nome": "Yhwach",
+   "papel": "vilão",
+   "especie": "quincy",
+   "afiliacoes": [
+    {
+     "org": "wandenreich-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Todo-Poderoso",
+     "sistema": "reiatsu"
+    },
+    {
+     "nome": "Auswählen",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "nome": "Rei das Almas"
+    }
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jugram-haschwalth",
+   "nome": "Jugram Haschwalth",
+   "papel": "vilão",
+   "especie": "quincy",
+   "afiliacoes": [
+    {
+     "org": "wandenreich-org"
+    },
+    {
+     "org": "sternritter"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "O Equilíbrio",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bambietta-basterbine",
+   "nome": "Bambietta Basterbine",
+   "papel": "vilã",
+   "especie": "quincy",
+   "afiliacoes": [
+    {
+     "org": "sternritter"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "A Explosão",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "as-nodt",
+   "nome": "Äs Nödt",
+   "papel": "vilão",
+   "especie": "quincy",
+   "afiliacoes": [
+    {
+     "org": "sternritter"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "O Medo",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bazz-b",
+   "nome": "Bazz-B",
+   "papel": "vilão",
+   "especie": "quincy",
+   "afiliacoes": [
+    {
+     "org": "sternritter"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "O Calor",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "driscoll-berci",
+   "nome": "Driscoll Berci",
+   "papel": "vilão",
+   "especie": "quincy",
+   "afiliacoes": [
+    {
+     "org": "sternritter"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "O Massacre",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "askin-nakk-le-vaar",
+   "nome": "Askin Nakk Le Vaar",
+   "papel": "vilão",
+   "especie": "quincy",
+   "afiliacoes": [
+    {
+     "org": "wandenreich-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "A Dose Letal",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gremmy-thoumeaux",
+   "nome": "Gremmy Thoumeaux",
+   "papel": "vilão",
+   "especie": "quincy",
+   "afiliacoes": [
+    {
+     "org": "sternritter"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "O Visionário",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "liltotto-lamperd",
+   "nome": "Liltotto Lamperd",
+   "papel": "vilã",
+   "especie": "quincy",
+   "afiliacoes": [
+    {
+     "org": "sternritter"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "O Glutão",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "candice-catnipp",
+   "nome": "Candice Catnipp",
+   "papel": "vilã",
+   "especie": "quincy",
+   "afiliacoes": [
+    {
+     "org": "sternritter"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "O Trovão",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "giselle-gewelle",
+   "nome": "Giselle Gewelle",
+   "papel": "vilã",
+   "especie": "quincy",
+   "afiliacoes": [
+    {
+     "org": "sternritter"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "O Zumbi",
+     "sistema": "reiatsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mimihagi",
+   "nome": "Mimihagi",
+   "papel": "deus",
+   "especie": "deus-caido",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

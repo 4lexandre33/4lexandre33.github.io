@@ -1,0 +1,98 @@
+{
+ "organizacoes": [
+  {
+   "id": "familia-real",
+   "nome": "família real de Britannia",
+   "lideres": [
+    "charles-zi-britannia"
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "cavaleiros-da-tavola",
+   "nome": "Cavaleiros da Távola Redonda",
+   "lideres": [
+    "bismarck-waldstein"
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "cavaleiros-negros",
+   "nome": "Cavaleiros Negros",
+   "lideres": [
+    "lelouch"
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "quatro-espadas",
+   "nome": "Quatro Espadas Sagradas",
+   "lideres": [
+    "kyoshiro-tohdoh"
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "casa-de-kyoto",
+   "nome": "Casa de Kyoto",
+   "lideres": [
+    "taizo-kirihara"
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "ashford-org",
+   "nome": "Academia Ashford",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "camelot",
+   "nome": "Camelot (pesquisa)",
+   "lideres": [
+    "lloyd-asplund"
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "ordem-do-geass",
+   "nome": "Ordem do Geass",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "federacao-chinesa",
+   "nome": "Federação Chinesa",
+   "lideres": [
+    "tianzi"
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "puristas",
+   "nome": "Puristas",
+   "lideres": [
+    "jeremiah-gottwald"
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "organizacoes": [
+  {
+   "id": "amigos-de-yugi",
+   "nome": "amigos de Yugi",
+   "lideres": [
+    "yugi-mutou"
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "kaiba-corp-org",
+   "nome": "Kaiba Corp",
+   "lideres": [
+    "seto-kaiba"
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "industrial-illusions",
+   "nome": "Industrial Illusions",
+   "lideres": [
+    "pegasus"
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "ghouls",
+   "nome": "Ghouls (Caçadores Raros)",
+   "lideres": [
+    "marik-ishtar"
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "grandes-cinco",
+   "nome": "os Cinco Grandes",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "orichalcos",
+   "nome": "organização de Doma (Orichalcos)",
+   "lideres": [
+    "dartz"
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "sacerdotes",
+   "nome": "sacerdotes do faraó",
+   "lideres": [
+    "atem"
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "guardioes-do-tumulo",
+   "nome": "guardiões do túmulo",
+   "lideres": [
+    "marik-ishtar"
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  }
+ ]
+}

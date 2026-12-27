@@ -1,0 +1,108 @@
+{
+ "arcos": [
+  {
+   "id": "arco-abertura",
+   "nome": "Opening",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-familia-massacrada"
+   ],
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "arco-selecao-e-asakusa",
+   "nome": "Final Selection and Asakusa",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-selecao-final",
+    "ev-encontro-com-muzan"
+   ],
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "arco-primeiras-missoes",
+   "nome": "Early missions",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-rui-derrotado"
+   ],
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "arco-trem-mugen",
+   "nome": "Mugen Train",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-rengoku-morre"
+   ],
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "arco-luas-superiores",
+   "nome": "Upper Ranks and Swordsmith Village",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-distrito-do-prazer",
+    "ev-vila-dos-ferreiros"
+   ],
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "arco-castelo-infinito",
+   "nome": "Infinity Castle",
+   "ordem": 6,
+   "obra": "manga",
+   "eventos": [
+    "ev-kagaya-se-sacrifica",
+    "ev-shinobu-e-doma",
+    "ev-akaza-cai",
+    "ev-kaigaku-cai",
+    "ev-kokushibo-cai",
+    "ev-tamayo-morre"
+   ],
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "arco-batalha-final",
+   "nome": "Final battle",
+   "ordem": 7,
+   "obra": "manga",
+   "eventos": [
+    "ev-muzan-cai"
+   ],
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "arco-epilogo",
+   "nome": "Aftermath and epilogue",
+   "ordem": 8,
+   "obra": "manga",
+   "eventos": [
+    "ev-tropa-dissolvida",
+    "ev-descendentes"
+   ],
+   "fontes": [
+    "wp-ds"
+   ]
+  }
+ ]
+}

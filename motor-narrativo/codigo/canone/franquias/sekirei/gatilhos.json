@@ -1,0 +1,88 @@
+{
+ "gatilhos": [
+  {
+   "id": "sekirei:plano-sekirei",
+   "nivel": 3,
+   "universo": "sekirei",
+   "nome": "o Plano Sekirei começa",
+   "def": "seres de fora disputam até restar um, presos à cidade por uma corporação",
+   "pais": [
+    "jogo-mortal-anunciado",
+    "restricao"
+   ],
+   "exemplos": [
+    "ev-plano-anunciado"
+   ],
+   "fontes": [
+    "wp-sekirei"
+   ]
+  },
+  {
+   "id": "sekirei:alado-por-um-beijo",
+   "nivel": 3,
+   "universo": "sekirei",
+   "nome": "um Sekirei é alado",
+   "def": "o vínculo por um beijo libera o poder do Sekirei e o prende ao Ashikabi",
+   "pais": [
+    "pacto-de-vinculo",
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-musubi-cai",
+    "ev-fase-1"
+   ],
+   "fontes": [
+    "wp-sekirei"
+   ]
+  },
+  {
+   "id": "sekirei:sekirei-eliminado",
+   "nivel": 3,
+   "universo": "sekirei",
+   "nome": "um Sekirei é eliminado",
+   "def": "perder a disputa apaga a função do Sekirei e fere o Ashikabi",
+   "pais": [
+    "perda",
+    "separacao-forcada"
+   ],
+   "exemplos": [
+    "ev-fase-2"
+   ],
+   "fontes": [
+    "wp-sekirei"
+   ]
+  },
+  {
+   "id": "sekirei:guardiao-de-kouten",
+   "nivel": 4,
+   "universo": "sekirei",
+   "nome": "a guardiã de Kouten",
+   "def": "a vencedora fica presa à ilha como guardiã",
+   "pais": [
+    "separacao-forcada"
+   ],
+   "exemplos": [
+    "ev-kouten"
+   ],
+   "fontes": [
+    "wp-sekirei"
+   ]
+  },
+  {
+   "id": "sekirei:musubi-cai-do-ceu",
+   "nivel": 4,
+   "universo": "sekirei",
+   "nome": "Musubi cai sobre Minato",
+   "def": "uma estranha despenca do céu e escolhe o protagonista",
+   "pais": [
+    "sekirei:alado-por-um-beijo"
+   ],
+   "exemplos": [
+    "ev-musubi-cai"
+   ],
+   "fontes": [
+    "wp-sekirei"
+   ]
+  }
+ ]
+}

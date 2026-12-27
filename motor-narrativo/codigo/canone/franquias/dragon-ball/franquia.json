@@ -1,0 +1,91 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-db",
+   "titulo": "Dragon Ball (manga) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dragon_Ball_(manga)"
+  },
+  {
+   "id": "wp-db-personagens",
+   "titulo": "List of Dragon Ball characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_characters"
+  },
+  {
+   "id": "wp-db-super",
+   "titulo": "Dragon Ball Super — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Super"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Dragon Ball (mangá, 42 volumes)",
+   "tipo": "manga",
+   "anos": "1984–1995",
+   "cont": "manga"
+  },
+  {
+   "id": "super",
+   "titulo": "Dragon Ball Super (mangá)",
+   "tipo": "manga",
+   "anos": "2015–",
+   "cont": "manga"
+  },
+  {
+   "id": "anime-db",
+   "titulo": "Dragon Ball, Dragon Ball Z, Kai e Super (anime)",
+   "tipo": "anime",
+   "anos": "1986–2018",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá de Toriyama e Super",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime (adaptação, com episódios próprios)",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "batalha",
+  "artes-marciais",
+  "aventura"
+ ],
+ "tags": [
+  "energia",
+  "tecnologia moderna"
+ ],
+ "id": "dragon-ball",
+ "nome": "Dragon Ball",
+ "criadores": [
+  "Akira Toriyama",
+  "Toyotarou (Super)"
+ ],
+ "referencias": {
+  "arcos": [
+   "Pilaf/early",
+   "Tenkaichi Budōkai",
+   "Red Ribbon Army",
+   "Piccolo Daimaō",
+   "Saiyan",
+   "Namek/Freeza",
+   "Androids/Cell",
+   "Majin Buu",
+   "Battle of Gods / Resurrection F",
+   "Universe 6 Tournament",
+   "Future Trunks / Goku Black",
+   "Universe Survival / Tournament of Power",
+   "Galactic Patrol Prisoner",
+   "Granolah the Survivor",
+   "Super Hero"
+  ],
+  "fonte": "wp-db",
+  "personagensNomeados": 80
+ }
+}

@@ -1,0 +1,361 @@
+{
+ "eventos": [
+  {
+   "id": "ev-segundo-impacto",
+   "titulo": "o Segundo Impacto devasta o mundo (2000)",
+   "ordem": 1,
+   "era": "era-segundo-impacto",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "evangelion:impacto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "ev-yui-some",
+   "titulo": "Yui some num teste da Unidade 01 (2004); sua alma fica na Eva",
+   "ordem": 2,
+   "era": "era-experimentos",
+   "participantes": [
+    "yui-ikari",
+    "gendo-ikari",
+    "shinji-ikari"
+   ],
+   "causas": [
+    "ev-segundo-impacto"
+   ],
+   "gatilhos": [
+    "morte-de-quem-cuidava",
+    "evangelion:alma-na-maquina"
+   ],
+   "muda": [
+    {
+     "personagem": "yui-ikari",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "ev-kyoko",
+   "titulo": "Kyoko é abalada num teste de contato (2005) e depois se mata",
+   "ordem": 3,
+   "era": "era-experimentos",
+   "participantes": [
+    "kyoko-zeppelin-soryu",
+    "asuka-langley-soryu"
+   ],
+   "causas": [
+    "ev-yui-some"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "kyoko-zeppelin-soryu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "ev-naoko",
+   "titulo": "Naoko estrangula Rei e morre",
+   "ordem": 4,
+   "era": "era-experimentos",
+   "participantes": [
+    "naoko-akagi",
+    "rei-ayanami"
+   ],
+   "causas": [
+    "ev-yui-some"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "naoko-akagi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "ev-shinji-chega",
+   "titulo": "Gendo chama Shinji, que pilota a Unidade 01 contra um Anjo",
+   "ordem": 10,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "shinji-ikari",
+    "gendo-ikari",
+    "misato-katsuragi",
+    "rei-ayanami"
+   ],
+   "causas": [
+    "ev-segundo-impacto"
+   ],
+   "gatilhos": [
+    "piloto-escolhido",
+    "anjo-ou-ameaca-gigante"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-nge"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "tokyo-3"
+  },
+  {
+   "id": "ev-asuka-chega",
+   "titulo": "Asuka chega e entra como piloto",
+   "ordem": 11,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "asuka-langley-soryu",
+    "shinji-ikari",
+    "misato-katsuragi"
+   ],
+   "causas": [
+    "ev-shinji-chega"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega",
+    "rival-de-infancia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-nge"
+   ],
+   "arco": "arco-pilotos"
+  },
+  {
+   "id": "ev-toji-perde-a-perna",
+   "titulo": "Toji pilota a Unidade 03, que é vencida; ele perde a perna esquerda",
+   "ordem": 12,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "toji-suzuhara",
+    "shinji-ikari"
+   ],
+   "causas": [
+    "ev-asuka-chega"
+   ],
+   "gatilhos": [
+    "evangelion:alma-na-maquina",
+    "perda-de-membro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "arco": "arco-pilotos"
+  },
+  {
+   "id": "ev-kaji-morre",
+   "titulo": "Kaji é morto depois da batalha contra Zeruel",
+   "ordem": 13,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "ryoji-kaji",
+    "zeruel"
+   ],
+   "causas": [
+    "ev-toji-perde-a-perna"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "ryoji-kaji",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "zeruel",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "arco": "arco-pilotos"
+  },
+  {
+   "id": "ev-asuka-desaba",
+   "titulo": "Asuka desaba depois do ataque de Arael e é substituída",
+   "ordem": 14,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "asuka-langley-soryu",
+    "arael"
+   ],
+   "causas": [
+    "ev-kaji-morre"
+   ],
+   "gatilhos": [
+    "limite-atingido"
+   ],
+   "muda": [
+    {
+     "personagem": "arael",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-nge"
+   ],
+   "arco": "arco-pilotos"
+  },
+  {
+   "id": "ev-kaworu",
+   "titulo": "Kaworu, o último Anjo, fica amigo de Shinji e pede para ser morto",
+   "ordem": 15,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "kaworu-nagisa",
+    "shinji-ikari",
+    "lilith"
+   ],
+   "causas": [
+    "ev-asuka-desaba"
+   ],
+   "gatilhos": [
+    "inimigo-ferido-a-merce",
+    "primeiro-encontro-com-amor"
+   ],
+   "muda": [
+    {
+     "personagem": "kaworu-nagisa",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "arco": "arco-ultimo-anjo",
+   "lugar": "terminal-dogma"
+  },
+  {
+   "id": "ev-seele-ataca",
+   "titulo": "a SEELE manda tropas tomar a NERV; Misato salva Shinji e morre; Gendo mata Ritsuko",
+   "ordem": 20,
+   "era": "era-terceiro-impacto",
+   "participantes": [
+    "misato-katsuragi",
+    "shinji-ikari",
+    "gendo-ikari",
+    "ritsuko-akagi",
+    "keel-lorenz"
+   ],
+   "causas": [
+    "ev-kaworu"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "misato-katsuragi",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "ritsuko-akagi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-eoe"
+   ],
+   "arco": "arco-end",
+   "lugar": "geofront"
+  },
+  {
+   "id": "ev-asuka-contra-as-evas",
+   "titulo": "Asuka volta a lutar e é destroçada pelas Evas de produção em massa",
+   "ordem": 21,
+   "era": "era-terceiro-impacto",
+   "participantes": [
+    "asuka-langley-soryu"
+   ],
+   "causas": [
+    "ev-seele-ataca"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-eoe"
+   ],
+   "arco": "arco-end",
+   "lugar": "geofront"
+  },
+  {
+   "id": "ev-instrumentalidade",
+   "titulo": "Rei trai Gendo, toma Adam e se funde a Lilith; começa o Terceiro Impacto e as almas se fundem",
+   "ordem": 22,
+   "era": "era-terceiro-impacto",
+   "participantes": [
+    "rei-ayanami",
+    "gendo-ikari",
+    "adam",
+    "lilith",
+    "shinji-ikari",
+    "kozo-fuyutsuki"
+   ],
+   "causas": [
+    "ev-asuka-contra-as-evas"
+   ],
+   "gatilhos": [
+    "evangelion:impacto",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-eoe"
+   ],
+   "arco": "arco-end"
+  },
+  {
+   "id": "ev-escolha-de-shinji",
+   "titulo": "Shinji recusa a consciência única; Yui diz que quem quiser pode voltar; Shinji e Asuka acordam na praia",
+   "ordem": 23,
+   "era": "era-terceiro-impacto",
+   "participantes": [
+    "shinji-ikari",
+    "yui-ikari",
+    "asuka-langley-soryu"
+   ],
+   "causas": [
+    "ev-instrumentalidade"
+   ],
+   "gatilhos": [
+    "dilema",
+    "escolha-entre-dois-amados"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-eoe"
+   ],
+   "arco": "arco-end",
+   "lugar": "praia",
+   "comoEspirito": [
+    "yui-ikari"
+   ]
+  }
+ ]
+}

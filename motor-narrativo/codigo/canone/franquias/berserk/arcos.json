@@ -1,0 +1,72 @@
+{
+ "arcos": [
+  {
+   "id": "arco-espadachim-negro",
+   "nome": "Black Swordsman",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-guts-no-falcao",
+    "ev-espadachim-negro"
+   ],
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "arco-era-de-ouro",
+   "nome": "Golden Age",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-guts-parte",
+    "ev-resgate-de-griffith",
+    "ev-eclipse",
+    "ev-rei-morre"
+   ],
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "arco-conviccao",
+   "nome": "Conviction",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-rosine",
+    "ev-st-albion"
+   ],
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "arco-falcao-do-milenio",
+   "nome": "Millennium Falcon",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-armadura",
+    "ev-falconia"
+   ],
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "arco-fantasia",
+   "nome": "Fantasia / Elfhelm chapter",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-casca-restaurada",
+    "ev-casca-levada",
+    "ev-guts-no-tumulo"
+   ],
+   "fontes": [
+    "wp-berserk"
+   ]
+  }
+ ]
+}

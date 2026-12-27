@@ -1,0 +1,75 @@
+{
+ "organizacoes": [
+  {
+   "id": "guerreiros-z",
+   "nome": "Guerreiros Z",
+   "lideres": [
+    "goku"
+   ],
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "exercito-red-ribbon",
+   "nome": "Exército Red Ribbon",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "gangue-pilaf",
+   "nome": "Gangue Pilaf",
+   "lideres": [
+    "pilaf"
+   ],
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "imperio-de-freeza",
+   "nome": "Império de Freeza",
+   "lideres": [
+    "freeza"
+   ],
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "forca-ginyu",
+   "nome": "Força Ginyu",
+   "lideres": [
+    "capitao-ginyu"
+   ],
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "patrulha-galactica",
+   "nome": "Patrulha Galáctica",
+   "fontes": [
+    "wp-db-super"
+   ]
+  },
+  {
+   "id": "heeters",
+   "nome": "os Heeters",
+   "fontes": [
+    "wp-db-super"
+   ]
+  },
+  {
+   "id": "deuses-do-universo-7",
+   "nome": "deuses do Universo 7",
+   "lideres": [
+    "bills"
+   ],
+   "fontes": [
+    "wp-db-super"
+   ]
+  }
+ ]
+}

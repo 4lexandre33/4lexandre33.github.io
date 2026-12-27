@@ -1,0 +1,26 @@
+{
+ "sistemas": [
+  {
+   "id": "batalha-pokemon",
+   "nome": "batalha Pokémon",
+   "recurso": "vínculo e treino",
+   "regras": [
+    "tipos com vantagens e desvantagens",
+    "ginásios dão insígnias que levam à Liga",
+    "Mega Evolução (Kalos), Dynamax (Galar)"
+   ],
+   "limites": [
+    "um treinador carrega até seis Pokémon"
+   ],
+   "niveis": [
+    "iniciante",
+    "líder de ginásio",
+    "Elite dos Quatro",
+    "Campeão"
+   ],
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1295 @@
+{
+ "personagens": [
+  {
+   "id": "meliodas",
+   "nome": "Meliodas",
+   "papel": "protagonista",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "sete-pecados"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Contra-ataque Total",
+     "sistema": "magia"
+    },
+    {
+     "nome": "Lostvayne",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "rei-demonio"
+    },
+    {
+     "rel": "irmão",
+     "id": "zeldris"
+    },
+    {
+     "rel": "esposa",
+     "id": "elizabeth-liones"
+    },
+    {
+     "rel": "filho",
+     "id": "tristan"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "origem": "chapeu-de-javali",
+   "tracos": [
+    "despreocupado",
+    "protetor",
+    "brincalhão"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "diane",
+   "nome": "Diane",
+   "papel": "aliada",
+   "especie": "gigante",
+   "afiliacoes": [
+    {
+     "org": "sete-pecados"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Criação",
+     "sistema": "magia"
+    },
+    {
+     "nome": "Gideon",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "king"
+    },
+    {
+     "rel": "filho",
+     "id": "nasiens"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ban",
+   "nome": "Ban",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sete-pecados"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Roubo",
+     "sistema": "magia"
+    },
+    {
+     "nome": "Courechouse",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "elaine"
+    },
+    {
+     "rel": "filho",
+     "id": "lancelot"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "king",
+   "nome": "King (Harlequin)",
+   "papel": "aliado",
+   "especie": "fada",
+   "afiliacoes": [
+    {
+     "org": "sete-pecados"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Desastre",
+     "sistema": "magia"
+    },
+    {
+     "nome": "Chastiefol",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "diane"
+    },
+    {
+     "rel": "irmã",
+     "id": "elaine"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gowther",
+   "nome": "Gowther",
+   "papel": "aliado",
+   "especie": "boneco-animado",
+   "afiliacoes": [
+    {
+     "org": "sete-pecados"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Invasão",
+     "sistema": "magia"
+    },
+    {
+     "nome": "Arco Duplo Herritt",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "merlin",
+   "nome": "Merlin",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sete-pecados"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Infinito",
+     "sistema": "magia"
+    },
+    {
+     "nome": "Estrela da Manhã Aldan",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "gawain"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "escanor",
+   "nome": "Escanor",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sete-pecados"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Sol",
+     "sistema": "magia"
+    },
+    {
+     "nome": "Rhitta",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "gawain"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hawk",
+   "nome": "Hawk",
+   "papel": "aliado",
+   "especie": "porco-falante",
+   "afiliacoes": [
+    {
+     "org": "sete-pecados"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Olho Maligno de Balor",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "elizabeth-liones",
+   "nome": "Elizabeth Liones",
+   "papel": "aliada",
+   "especie": "deusa",
+   "afiliacoes": [
+    {
+     "org": "familia-real-liones"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "lágrimas que curam",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai adotivo",
+     "id": "bartra-liones"
+    },
+    {
+     "rel": "marido",
+     "id": "meliodas"
+    },
+    {
+     "rel": "filho",
+     "id": "tristan"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jericho",
+   "nome": "Jericho",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-sacros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Gelo",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "gustaf"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "howzer",
+   "nome": "Howzer",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-sacros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Vento",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "griamore",
+   "nome": "Griamore",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-sacros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Barreiras",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "dreyfus"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "helbram",
+   "nome": "Helbram",
+   "papel": "antagonista",
+   "especie": "fada",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-sacros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Elo",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "amigo",
+     "id": "king"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vivian",
+   "nome": "Vivian",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-sacros"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zaratras",
+   "nome": "Zaratras",
+   "papel": "cavaleiro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-sacros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Purga",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "gilthunder"
+    },
+    {
+     "rel": "meio-irmão",
+     "id": "dreyfus"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gustaf",
+   "nome": "Gustaf",
+   "papel": "cavaleiro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-sacros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Gelo",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "jericho"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "denzel",
+   "nome": "Denzel",
+   "papel": "cavaleiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Julgamento",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "bartra-liones"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bartra-liones",
+   "nome": "Bartra Liones",
+   "papel": "rei",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-real-liones"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Visão",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filha adotiva",
+     "id": "elizabeth-liones"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "margaret",
+   "nome": "Margaret Liones",
+   "papel": "princesa",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-real-liones"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "gilthunder"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "veronica",
+   "nome": "Veronica Liones",
+   "papel": "princesa",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-real-liones"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "elizabeth-liones"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dreyfus",
+   "nome": "Dreyfus",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-sacros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Quebra",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "griamore"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gilthunder",
+   "nome": "Gilthunder",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-sacros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Relâmpago",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "zaratras"
+    },
+    {
+     "rel": "esposa",
+     "id": "margaret"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hendrickson",
+   "nome": "Hendrickson",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-sacros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Ácido",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "percival",
+   "nome": "Percival",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "quatro-cavaleiros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Esperança",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "ironside"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lancelot",
+   "nome": "Lancelot",
+   "papel": "aliado",
+   "especie": "meia-fada",
+   "afiliacoes": [
+    {
+     "org": "quatro-cavaleiros"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "ban"
+    },
+    {
+     "rel": "mãe",
+     "id": "elaine"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tristan",
+   "nome": "Tristan",
+   "papel": "aliado",
+   "especie": "nefilim",
+   "afiliacoes": [
+    {
+     "org": "quatro-cavaleiros"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "meliodas"
+    },
+    {
+     "rel": "mãe",
+     "id": "elizabeth-liones"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gawain",
+   "nome": "Gawain",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "quatro-cavaleiros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Aurora",
+     "sistema": "magia"
+    },
+    {
+     "nome": "Litta",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "escanor"
+    },
+    {
+     "rel": "mãe",
+     "id": "merlin"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nasiens",
+   "nome": "Nasiens",
+   "papel": "aliado",
+   "especie": "fada",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Veneno Misto",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "king"
+    },
+    {
+     "rel": "mãe",
+     "id": "diane"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arthur",
+   "nome": "Arthur Pendragon",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "reino-de-camelot"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Excalibur",
+     "sistema": "magia"
+    },
+    {
+     "nome": "Caos",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ironside",
+   "nome": "Ironside",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "reino-de-camelot"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espíritos elementais",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "percival"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zeldris",
+   "nome": "Zeldris",
+   "papel": "rival",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "dez-mandamentos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Piedade",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "meliodas"
+    },
+    {
+     "rel": "pai",
+     "id": "rei-demonio"
+    },
+    {
+     "rel": "amada",
+     "id": "gelda"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "estarossa",
+   "nome": "Estarossa (Mael)",
+   "papel": "antagonista",
+   "especie": "deusa",
+   "afiliacoes": [
+    {
+     "org": "dez-mandamentos"
+    },
+    {
+     "org": "quatro-arcanjos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Amor",
+     "sistema": "magia"
+    },
+    {
+     "nome": "Graça do Sol",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "ludociel"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "derieri",
+   "nome": "Derieri",
+   "papel": "antagonista",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "dez-mandamentos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Pureza",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "monspeet",
+   "nome": "Monspeet",
+   "papel": "antagonista",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "dez-mandamentos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Reticência",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "galand",
+   "nome": "Galand",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "dez-mandamentos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Verdade",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "melascula",
+   "nome": "Melascula",
+   "papel": "vilã",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "dez-mandamentos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Fé",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "grayroad",
+   "nome": "Grayroad",
+   "papel": "vilã",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "dez-mandamentos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Pacifismo",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "drole",
+   "nome": "Drole",
+   "papel": "antagonista",
+   "especie": "gigante",
+   "afiliacoes": [
+    {
+     "org": "dez-mandamentos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Paciência",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gloxinia",
+   "nome": "Gloxinia",
+   "papel": "antagonista",
+   "especie": "fada",
+   "afiliacoes": [
+    {
+     "org": "dez-mandamentos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Repouso",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fraudrin",
+   "nome": "Fraudrin",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "dez-mandamentos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "possessão",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rei-demonio",
+   "nome": "Rei Demônio",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "poder de varrer Britannia",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "meliodas"
+    },
+    {
+     "rel": "filho",
+     "id": "zeldris"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "deusa-suprema",
+   "nome": "Deusa Suprema",
+   "papel": "antagonista",
+   "especie": "deusa",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ludociel",
+   "nome": "Ludociel",
+   "papel": "arcanjo",
+   "especie": "deusa",
+   "afiliacoes": [
+    {
+     "org": "quatro-arcanjos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Graça Relâmpago",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "estarossa"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tarmiel",
+   "nome": "Tarmiel",
+   "papel": "arcanjo",
+   "especie": "deusa",
+   "afiliacoes": [
+    {
+     "org": "quatro-arcanjos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Graça Oceano",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sariel",
+   "nome": "Sariel",
+   "papel": "arcanjo",
+   "especie": "deusa",
+   "afiliacoes": [
+    {
+     "org": "quatro-arcanjos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Graça Tornado",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chandler",
+   "nome": "Chandler",
+   "papel": "antagonista",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Noite Verdadeira",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cusack",
+   "nome": "Cusack",
+   "papel": "antagonista",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "elaine",
+   "nome": "Elaine",
+   "papel": "aliada",
+   "especie": "fada",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "natureza e vento",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "king"
+    },
+    {
+     "rel": "marido",
+     "id": "ban"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "origem": "floresta-do-rei-fada",
+   "genero": "f"
+  },
+  {
+   "id": "gelda",
+   "nome": "Gelda",
+   "papel": "aliada",
+   "especie": "vampiro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "amado",
+     "id": "zeldris"
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "matrona",
+   "nome": "Matrona",
+   "papel": "aliada",
+   "especie": "gigante",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  }
+ ]
+}

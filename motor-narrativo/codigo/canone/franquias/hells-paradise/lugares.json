@@ -1,0 +1,40 @@
+{
+ "lugares": [
+  {
+   "id": "iwagakure",
+   "nome": "vila de Iwagakure",
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  },
+  {
+   "id": "shinsenkyo-lugar",
+   "nome": "ilha de Shinsenkyo",
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  },
+  {
+   "id": "horai",
+   "nome": "Hōrai",
+   "fontes": [
+    "wp-hp"
+   ]
+  },
+  {
+   "id": "edo",
+   "nome": "Edo",
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  },
+  {
+   "id": "casa-de-gabimaru",
+   "nome": "casa de Gabimaru e Yui",
+   "dentro": "iwagakure",
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  }
+ ]
+}

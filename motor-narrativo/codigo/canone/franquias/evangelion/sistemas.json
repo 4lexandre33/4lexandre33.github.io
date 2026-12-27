@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "sincronia",
+   "nome": "pilotagem das Evas",
+   "recurso": "sincronia",
+   "regras": [
+    "só algumas crianças conseguem pilotar as Evas",
+    "a Eva responde à mente e ao estado emocional do piloto",
+    "a alma da mãe pode estar dentro da Eva"
+   ],
+   "limites": [
+    "sem bateria a Eva para",
+    "traumas derrubam a sincronia"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  }
+ ]
+}

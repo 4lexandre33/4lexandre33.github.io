@@ -1,0 +1,1935 @@
+{
+ "personagens": [
+  {
+   "id": "naruto-uzumaki",
+   "nome": "Naruto Uzumaki",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    },
+    {
+     "org": "time-7"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Rasengan",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "Clones das Sombras",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "modo sábio",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "chakra da Kurama",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "minato-namikaze"
+    },
+    {
+     "rel": "mãe",
+     "id": "kushina-uzumaki"
+    },
+    {
+     "rel": "esposa",
+     "id": "hinata-hyuga"
+    },
+    {
+     "rel": "filho",
+     "id": "boruto-uzumaki"
+    },
+    {
+     "rel": "filha",
+     "id": "himawari-uzumaki"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "origem": "konoha",
+   "tracos": [
+    "teimoso",
+    "barulhento",
+    "nunca desiste"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sasuke-uchiha",
+   "nome": "Sasuke Uchiha",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    },
+    {
+     "org": "time-7"
+    },
+    {
+     "org": "cla-uchiha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Sharingan",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "Chidori",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "Rinnegan",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "itachi-uchiha"
+    },
+    {
+     "rel": "esposa",
+     "id": "sakura-haruno"
+    },
+    {
+     "rel": "filha",
+     "id": "sarada-uchiha"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "origem": "konoha",
+   "tracos": [
+    "frio",
+    "orgulhoso"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sakura-haruno",
+   "nome": "Sakura Haruno",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    },
+    {
+     "org": "time-7"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ninjutsu médico",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "força sobre-humana",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "sasuke-uchiha"
+    },
+    {
+     "rel": "filha",
+     "id": "sarada-uchiha"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kakashi-hatake",
+   "nome": "Kakashi Hatake",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    },
+    {
+     "org": "time-7"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Raikiri (Lâmina Relâmpago)",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "Sharingan",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "nome": "Sakumo Hatake"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sai",
+   "nome": "Sai",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "raiz"
+    },
+    {
+     "org": "konoha-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "criaturas de tinta",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "ino-yamanaka"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yamato",
+   "nome": "Yamato",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "estilo madeira",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kurenai-yuhi",
+   "nome": "Kurenai Yūhi",
+   "papel": "mentora",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "genjutsu",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "companheiro",
+     "id": "asuma-sarutobi"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hinata-hyuga",
+   "nome": "Hinata Hyūga",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    },
+    {
+     "org": "cla-hyuga"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Punho Suave",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "Byakugan",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "naruto-uzumaki"
+    },
+    {
+     "rel": "primo",
+     "id": "neji-hyuga"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kiba-inuzuka",
+   "nome": "Kiba Inuzuka",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "garras",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "faro",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shino-aburame",
+   "nome": "Shino Aburame",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "insetos kikaichū",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "asuma-sarutobi",
+   "nome": "Asuma Sarutobi",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "lâminas de vento",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "hiruzen-sarutobi"
+    },
+    {
+     "rel": "sobrinho",
+     "id": "konohamaru-sarutobi"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shikamaru-nara",
+   "nome": "Shikamaru Nara",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "possessão da sombra",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "temari"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "tracos": [
+    "preguiçoso",
+    "estrategista"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "choji-akimichi",
+   "nome": "Chōji Akimichi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "expansão",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ino-yamanaka",
+   "nome": "Ino Yamanaka",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "transferência de mente",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "sai"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "might-guy",
+   "nome": "Might Guy",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "taijutsu",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "Oito Portas",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rock-lee",
+   "nome": "Rock Lee",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "taijutsu",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "Oito Portas",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mestre",
+     "id": "might-guy"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "neji-hyuga",
+   "nome": "Neji Hyūga",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    },
+    {
+     "org": "cla-hyuga"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Punho Suave",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "Byakugan",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "prima",
+     "id": "hinata-hyuga"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tenten",
+   "nome": "Tenten",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "armas",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gaara",
+   "nome": "Gaara",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sunagakure-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "areia",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "Shukaku",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "kankuro"
+    },
+    {
+     "rel": "irmã",
+     "id": "temari"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "origem": "suna",
+   "genero": "m"
+  },
+  {
+   "id": "kankuro",
+   "nome": "Kankurō",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sunagakure-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "marionetes",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "gaara"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "temari",
+   "nome": "Temari",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sunagakure-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "leque de vento",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "gaara"
+    },
+    {
+     "rel": "marido",
+     "id": "shikamaru-nara"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "boruto-uzumaki",
+   "nome": "Boruto Uzumaki",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    },
+    {
+     "org": "time-konohamaru"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Karma",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "Rasengan",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "naruto-uzumaki"
+    },
+    {
+     "rel": "mãe",
+     "id": "hinata-hyuga"
+    }
+   ],
+   "fontes": [
+    "wp-boruto"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sarada-uchiha",
+   "nome": "Sarada Uchiha",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    },
+    {
+     "org": "time-konohamaru"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Sharingan",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "sasuke-uchiha"
+    },
+    {
+     "rel": "mãe",
+     "id": "sakura-haruno"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mitsuki",
+   "nome": "Mitsuki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-konohamaru"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "membros elásticos",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "modo sábio",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "criador",
+     "id": "orochimaru"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "konohamaru-sarutobi",
+   "nome": "Konohamaru Sarutobi",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    },
+    {
+     "org": "time-konohamaru"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Rasengan",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "avô",
+     "id": "hiruzen-sarutobi"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shikadai-nara",
+   "nome": "Shikadai Nara",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "imitação da sombra",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chocho-akimichi",
+   "nome": "Chōchō Akimichi",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kawaki",
+   "nome": "Kawaki",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kara"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Karma",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai adotivo",
+     "id": "naruto-uzumaki"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zabuza-momochi",
+   "nome": "Zabuza Momochi",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kirigakure-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Kubikiribōchō",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "técnicas de água",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "seguidor",
+     "id": "haku"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "origem": "kiri",
+   "genero": "m"
+  },
+  {
+   "id": "haku",
+   "nome": "Haku",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "estilo gelo",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mestre",
+     "id": "zabuza-momochi"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "orochimaru",
+   "nome": "Orochimaru",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sannin"
+    },
+    {
+     "org": "otogakure-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Selo Amaldiçoado",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "troca de corpo",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mestre",
+     "id": "hiruzen-sarutobi"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kabuto-yakushi",
+   "nome": "Kabuto Yakushi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "otogakure-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ninjutsu médico",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "Reanimação",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "obito-uchiha",
+   "nome": "Obito Uchiha (Tobi)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "akatsuki"
+    },
+    {
+     "org": "cla-uchiha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Kamui",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "estilo madeira",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "companheiro",
+     "id": "kakashi-hatake"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zetsu-negro",
+   "nome": "Zetsu Negro",
+   "papel": "vilão",
+   "especie": "zetsu",
+   "afiliacoes": [
+    {
+     "org": "akatsuki"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "fundir-se ao chão",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kisame-hoshigaki",
+   "nome": "Kisame Hoshigaki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "akatsuki"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Samehada",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "itachi-uchiha"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "konan",
+   "nome": "Konan",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "akatsuki"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "técnicas de papel",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "nagato"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nagato",
+   "nome": "Nagato (Pain)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "akatsuki"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Seis Caminhos de Pain",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "Rinnegan",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "Renascimento Rinne",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "itachi-uchiha",
+   "nome": "Itachi Uchiha",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    },
+    {
+     "org": "akatsuki"
+    },
+    {
+     "org": "cla-uchiha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Sharingan",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "Kotoamatsukami",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "Espada de Totsuka",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "sasuke-uchiha"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "deidara",
+   "nome": "Deidara",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "akatsuki"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "argila explosiva",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sasori",
+   "nome": "Sasori",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "akatsuki"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "marionetes humanas",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "avó",
+     "nome": "Chiyo"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hidan",
+   "nome": "Hidan",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "akatsuki"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "imortalidade",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "ritual de Jashin",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kakuzu",
+   "nome": "Kakuzu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "akatsuki"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "corpo de linhas",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "corações roubados",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hiruzen-sarutobi",
+   "nome": "Hiruzen Sarutobi",
+   "papel": "Hokage",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "invocação de Enma",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "asuma-sarutobi"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "minato-namikaze",
+   "nome": "Minato Namikaze",
+   "papel": "Hokage",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Deus Trovão Voador",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "kushina-uzumaki"
+    },
+    {
+     "rel": "filho",
+     "id": "naruto-uzumaki"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kushina-uzumaki",
+   "nome": "Kushina Uzumaki",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "minato-namikaze"
+    },
+    {
+     "rel": "filho",
+     "id": "naruto-uzumaki"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tsunade-senju",
+   "nome": "Tsunade Senju",
+   "papel": "Hokage",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    },
+    {
+     "org": "sannin"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ninjutsu médico",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "força sobre-humana",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "avô",
+     "id": "hashirama-senju"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hashirama-senju",
+   "nome": "Hashirama Senju",
+   "papel": "Hokage",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "estilo madeira",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "tobirama-senju"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tobirama-senju",
+   "nome": "Tobirama Senju",
+   "papel": "Hokage",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Deus Trovão Voador",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "Reanimação",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "hashirama-senju"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "danzo-shimura",
+   "nome": "Danzō Shimura",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "raiz"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Sharingan de Shisui",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "onoki",
+   "nome": "Ōnoki",
+   "papel": "Kage",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "iwagakure-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "estilo partícula",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "a-raikage",
+   "nome": "A (Raikage)",
+   "papel": "Kage",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kumogakure-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão adotivo",
+     "id": "killer-bee"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mei-terumi",
+   "nome": "Mei Terumī",
+   "papel": "Kage",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kirigakure-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "estilo lava",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "estilo vapor",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jiraiya",
+   "nome": "Jiraiya",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    },
+    {
+     "org": "sannin"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "invocação de sapos",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "modo sábio",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "discípulo",
+     "id": "minato-namikaze"
+    },
+    {
+     "rel": "discípulo",
+     "id": "naruto-uzumaki"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "madara-uchiha",
+   "nome": "Madara Uchiha",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cla-uchiha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Mangekyō Sharingan Eterno",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "Rinnegan",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "nome": "Izuna Uchiha"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaguya-otsutsuki",
+   "nome": "Kaguya Ōtsutsuki",
+   "papel": "vilã",
+   "especie": "otsutsuki",
+   "afiliacoes": [
+    {
+     "org": "cla-otsutsuki"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Sharingan do Renascimento",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "Tsukuyomi Infinito",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "hagoromo-otsutsuki"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hagoromo-otsutsuki",
+   "nome": "Hagoromo Ōtsutsuki (Sábio dos Seis Caminhos)",
+   "papel": "sábio",
+   "especie": "otsutsuki",
+   "afiliacoes": [
+    {
+     "org": "cla-otsutsuki"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ninshu",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "selou o Dez Caudas",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "kaguya-otsutsuki"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "momoshiki-otsutsuki",
+   "nome": "Momoshiki Ōtsutsuki",
+   "papel": "vilão",
+   "especie": "otsutsuki",
+   "afiliacoes": [
+    {
+     "org": "cla-otsutsuki"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "absorver ninjutsu",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "Karma",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kinshiki-otsutsuki",
+   "nome": "Kinshiki Ōtsutsuki",
+   "papel": "vilão",
+   "especie": "otsutsuki",
+   "afiliacoes": [
+    {
+     "org": "cla-otsutsuki"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "isshiki-otsutsuki",
+   "nome": "Isshiki Ōtsutsuki",
+   "papel": "vilão",
+   "especie": "otsutsuki",
+   "afiliacoes": [
+    {
+     "org": "cla-otsutsuki"
+    },
+    {
+     "org": "kara"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Sukunahikona",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "Karma",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jigen",
+   "nome": "Jigen",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kara"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Karma",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "code",
+   "nome": "Code",
+   "papel": "vilão",
+   "especie": "ciborgue-de-kara",
+   "afiliacoes": [
+    {
+     "org": "kara"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Karma Branco",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "amado",
+   "nome": "Amado",
+   "papel": "cientista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kara"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ciborgues",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eida",
+   "nome": "Eida",
+   "papel": "neutra",
+   "especie": "ciborgue-de-kara",
+   "afiliacoes": [
+    {
+     "org": "kara"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Onipotência",
+     "sistema": "chakra"
+    },
+    {
+     "nome": "Senrigan",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "nome": "Daemon"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kurama",
+   "nome": "Kurama (Nove Caudas)",
+   "papel": "besta",
+   "especie": "besta-com-caudas",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "chakra das nove caudas",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "killer-bee",
+   "nome": "Killer Bee",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kumogakure-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Oito Caudas (Gyūki)",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão adotivo",
+     "id": "a-raikage"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "himawari-uzumaki",
+   "nome": "Himawari Uzumaki",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "konoha-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Byakugan",
+     "sistema": "chakra"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "naruto-uzumaki"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kurotsuchi",
+   "nome": "Kurotsuchi",
+   "papel": "Kage",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "iwagakure-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "avô",
+     "id": "onoki"
+    }
+   ],
+   "fontes": [
+    "wp-naruto-personagens"
+   ],
+   "genero": "f"
+  }
+ ]
+}

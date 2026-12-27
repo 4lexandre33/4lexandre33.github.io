@@ -1,0 +1,105 @@
+{
+ "gatilhos": [
+  {
+   "id": "bleach:poderes-emprestados",
+   "nivel": 3,
+   "universo": "bleach",
+   "nome": "poderes de shinigami emprestados",
+   "def": "um humano recebe os poderes de uma shinigami, o que é crime na Soul Society",
+   "pais": [
+    "despertar-de-poder",
+    "lei-injusta"
+   ],
+   "exemplos": [
+    "ev-ichigo-recebe-poderes"
+   ],
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "bleach:hollowficacao",
+   "nivel": 3,
+   "universo": "bleach",
+   "nome": "alguém é hollowficado",
+   "def": "experimentos dão poder de hollow a um shinigami e o tornam fugitivo",
+   "pais": [
+    "virar-monstro",
+    "traicao-da-organizacao"
+   ],
+   "exemplos": [
+    "ev-visored-criados"
+   ],
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "bleach:ultima-tecnica-custa-o-poder",
+   "nivel": 3,
+   "universo": "bleach",
+   "nome": "a última técnica custa todo o poder",
+   "def": "para vencer, o herói usa algo que o deixa sem poder depois",
+   "pais": [
+    "tecnica-proibida",
+    "perda-de-poder"
+   ],
+   "exemplos": [
+    "ev-aizen-derrotado"
+   ],
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "bleach:bankai-roubado",
+   "nivel": 3,
+   "universo": "bleach",
+   "nome": "um bankai é roubado",
+   "def": "os quincy roubam a segunda liberação de quem enfrentam",
+   "pais": [
+    "perda-de-poder",
+    "roubo"
+   ],
+   "exemplos": [
+    "ev-yamamoto-morre"
+   ],
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "bleach:traicao-de-aizen",
+   "nivel": 4,
+   "universo": "bleach",
+   "nome": "Aizen trai o Gotei 13",
+   "def": "o capitão mais querido revela anos de manipulação e foge com dois capitães",
+   "pais": [
+    "traicao-do-mestre"
+   ],
+   "exemplos": [
+    "ev-aizen-trai"
+   ],
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "bleach:morte-de-yamamoto",
+   "nivel": 4,
+   "universo": "bleach",
+   "nome": "Yamamoto cai diante de Yhwach",
+   "def": "o comandante mais antigo morre e a Soul Society perde o pilar",
+   "pais": [
+    "bleach:bankai-roubado",
+    "lider-cai"
+   ],
+   "exemplos": [
+    "ev-yamamoto-morre"
+   ],
+   "fontes": [
+    "wp-bleach"
+   ]
+  }
+ ]
+}

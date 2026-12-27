@@ -1,0 +1,74 @@
+{
+ "lugares": [
+  {
+   "id": "casa-kamado",
+   "nome": "casa da família Kamado",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "monte-sagiri",
+   "nome": "Monte Sagiri",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "asakusa",
+   "nome": "Asakusa",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "monte-natagumo",
+   "nome": "Monte Natagumo",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "mansao-borboleta",
+   "nome": "Mansão Borboleta",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "trem-mugen",
+   "nome": "Trem Mugen",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "distrito-do-prazer",
+   "nome": "Distrito do Entretenimento",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "vila-dos-ferreiros",
+   "nome": "Vila dos Ferreiros",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "mansao-ubuyashiki",
+   "nome": "residência Ubuyashiki",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "castelo-infinito-lugar",
+   "nome": "Castelo Infinito",
+   "fontes": [
+    "wp-ds"
+   ]
+  }
+ ]
+}

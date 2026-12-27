@@ -1,0 +1,64 @@
+{
+ "organizacoes": [
+  {
+   "id": "mbi",
+   "nome": "MBI",
+   "lideres": [
+    "hiroto-minaka"
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  },
+  {
+   "id": "esquadrao-disciplinar",
+   "nome": "Esquadrão Disciplinar",
+   "lideres": [
+    "karasuba"
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  },
+  {
+   "id": "ashikabi-de-minato",
+   "nome": "Sekirei de Minato",
+   "lideres": [
+    "minato-sahashi"
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  },
+  {
+   "id": "ashikabi-do-sul",
+   "nome": "grupo de Mikogami (sul)",
+   "lideres": [
+    "hayato-mikogami"
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  },
+  {
+   "id": "ashikabi-do-leste",
+   "nome": "grupo de Higa (leste)",
+   "lideres": [
+    "izumi-higa"
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  },
+  {
+   "id": "ashikabi-do-oeste",
+   "nome": "grupo de Sanada (oeste)",
+   "lideres": [
+    "nishi-sanada"
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  }
+ ]
+}

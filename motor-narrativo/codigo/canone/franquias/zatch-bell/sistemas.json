@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "feitico-mamodo",
+   "nome": "feitiços mamodo",
+   "recurso": "energia do coração",
+   "regras": [
+    "o parceiro lê o feitiço do livro",
+    "o feitiço gasta a energia do coração do leitor",
+    "novos feitiços surgem quando o vínculo cresce"
+   ],
+   "limites": [
+    "sem o parceiro, não há feitiço",
+    "livro queimado elimina o mamodo"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-zatch"
+   ]
+  }
+ ]
+}

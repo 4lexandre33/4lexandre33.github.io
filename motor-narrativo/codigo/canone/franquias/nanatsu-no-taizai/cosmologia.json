@@ -1,0 +1,98 @@
+{
+ "eras": [
+  {
+   "id": "era-caos",
+   "nome": "Caos cria os dois soberanos",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Caos cria o Rei Demônio e a Deusa Suprema, rivais; depois é selado",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "era-guerra-santa-antiga",
+   "nome": "A Guerra Santa antiga",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "demônios, deusas, fadas, gigantes e humanos em guerra; os Dez Mandamentos servem ao Rei Demônio",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "era-pecados-incriminados",
+   "nome": "Os Pecados incriminados (dez anos antes)",
+   "ancora": "antes-da-obra",
+   "ordem": 3,
+   "descricao": "os Sete Pecados Capitais são acusados de um golpe contra Liones e se separam",
+   "fontes": [
+    "wp-sds"
+   ]
+  },
+  {
+   "id": "era-obra",
+   "nome": "Britannia na história",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "Elizabeth procura Meliodas; os Mandamentos voltam; a nova Guerra Santa",
+   "fontes": [
+    "wp-sds"
+   ]
+  },
+  {
+   "id": "era-four-knights",
+   "nome": "Era dos Quatro Cavaleiros",
+   "ancora": "depois-da-obra",
+   "ordem": 5,
+   "descricao": "Meliodas reina em Liones; os filhos dos Pecados e Percival enfrentam Camelot de Arthur, que carrega o Caos",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "britannia",
+   "nome": "Britannia",
+   "descricao": "o mundo de todas as raças",
+   "fontes": [
+    "wp-sds"
+   ]
+  },
+  {
+   "id": "mundo-dos-demonios",
+   "nome": "Mundo dos Demônios",
+   "descricao": "reino do Rei Demônio",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "reino-celeste",
+   "nome": "reino das deusas",
+   "descricao": "onde vive o clã das deusas",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "purgatorio",
+   "nome": "Purgatório",
+   "descricao": "prisão onde o tempo corre diferente",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "mandamentos",
+   "nome": "os Mandamentos",
+   "descricao": "cada Mandamento pune quem quebra a sua regra perto dele (quem mente vira pedra diante da Verdade, por exemplo)",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  }
+ ]
+}

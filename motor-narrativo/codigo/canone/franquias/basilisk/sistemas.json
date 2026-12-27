@@ -1,0 +1,21 @@
+{
+ "sistemas": [
+  {
+   "id": "ninpo",
+   "nome": "técnicas ninja (ninpō)",
+   "recurso": "corpo e sangue",
+   "regras": [
+    "cada ninja tem uma técnica própria, herdada do sangue",
+    "os olhos de Gennosuke fazem quem o ataca ferir a si mesmo",
+    "os olhos de Oboro anulam técnicas"
+   ],
+   "limites": [
+    "a técnica tem limites (os olhos de Hyouma só à noite)"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  }
+ ]
+}

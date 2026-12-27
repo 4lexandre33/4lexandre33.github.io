@@ -1,0 +1,138 @@
+{
+ "gatilhos": [
+  {
+   "id": "dragon-ball:esferas-reunidas",
+   "nivel": 3,
+   "universo": "dragon-ball",
+   "nome": "as sete esferas são reunidas",
+   "def": "quem junta as sete esferas chama o dragão e ganha um desejo; muitos querem chegar primeiro",
+   "pais": [
+    "tesouro",
+    "reliquia-roubada"
+   ],
+   "exemplos": [
+    "ev-busca-das-esferas"
+   ],
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "dragon-ball:esferas-perdidas",
+   "nivel": 3,
+   "universo": "dragon-ball",
+   "nome": "as esferas deixam de existir",
+   "def": "a morte de quem as criou apaga as esferas e com elas a chance de reviver os mortos",
+   "pais": [
+    "perda-de-objeto-precioso",
+    "morte-anunciada"
+   ],
+   "exemplos": [
+    "ev-nappa-e-vegeta"
+   ],
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "dragon-ball:super-saiyajin-desperta",
+   "nivel": 3,
+   "universo": "dragon-ball",
+   "nome": "um saiyajin desperta uma nova forma",
+   "def": "raiva ou desespero diante da perda empurram um saiyajin para outro nível",
+   "pais": [
+    "nova-transformacao",
+    "power-up-pela-raiva"
+   ],
+   "exemplos": [
+    "ev-goku-super-saiyajin"
+   ],
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "dragon-ball:genki-dama",
+   "nivel": 3,
+   "universo": "dragon-ball",
+   "nome": "a energia de todos é pedida",
+   "def": "o herói pede a energia dos seres vivos e precisa que confiem nele",
+   "pais": [
+    "pedido-de-ajuda",
+    "grande-guerra-final"
+   ],
+   "exemplos": [
+    "ev-genki-dama-final"
+   ],
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "dragon-ball:troca-de-corpo-divina",
+   "nivel": 3,
+   "universo": "dragon-ball",
+   "nome": "um deus rouba um corpo mortal",
+   "def": "um ser divino toma o corpo do herói e o usa contra todos",
+   "pais": [
+    "mudanca-de-corpo",
+    "identidade-do-vilao"
+   ],
+   "exemplos": [
+    "ev-goku-black"
+   ],
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "dragon-ball:universo-em-jogo",
+   "nivel": 3,
+   "universo": "dragon-ball",
+   "nome": "um universo inteiro em jogo",
+   "def": "perder a disputa significa o universo ser apagado",
+   "pais": [
+    "jogo-mortal-anunciado",
+    "fim-do-mundo-iminente"
+   ],
+   "exemplos": [
+    "ev-torneio-do-poder"
+   ],
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "dragon-ball:freeza-mata-kuririn",
+   "nivel": 4,
+   "universo": "dragon-ball",
+   "nome": "Freeza mata Kuririn em Namek",
+   "def": "a morte do melhor amigo leva Goku ao Super Saiyajin",
+   "pais": [
+    "dragon-ball:super-saiyajin-desperta"
+   ],
+   "exemplos": [
+    "ev-freeza-mata-kuririn"
+   ],
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "dragon-ball:sacrificio-de-goku-contra-cell",
+   "nivel": 4,
+   "universo": "dragon-ball",
+   "nome": "Goku se sacrifica contra Cell",
+   "def": "o herói morre para tirar a ameaça do planeta e deixa o filho no seu lugar",
+   "pais": [
+    "mestre-se-sacrifica"
+   ],
+   "exemplos": [
+    "ev-goku-se-sacrifica"
+   ],
+   "fontes": [
+    "wp-db"
+   ]
+  }
+ ]
+}

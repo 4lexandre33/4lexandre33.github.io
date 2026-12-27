@@ -1,0 +1,119 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-jjk",
+   "titulo": "Jujutsu Kaisen — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen"
+  },
+  {
+   "id": "wp-jjk-personagens",
+   "titulo": "List of Jujutsu Kaisen characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Jujutsu_Kaisen_characters"
+  },
+  {
+   "id": "wp-jjk-capitulos",
+   "titulo": "List of Jujutsu Kaisen chapters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Jujutsu_Kaisen_chapters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "jjk0",
+   "titulo": "Jujutsu Kaisen 0 (Escola Técnica de Jujutsu da Metrópole de Tóquio)",
+   "tipo": "manga",
+   "anos": "2017",
+   "cont": "manga"
+  },
+  {
+   "id": "manga",
+   "titulo": "Jujutsu Kaisen (Weekly Shōnen Jump, 30 volumes)",
+   "tipo": "manga",
+   "anos": "2018–2024",
+   "cont": "manga"
+  },
+  {
+   "id": "modulo",
+   "titulo": "Jujutsu Kaisen Modulo",
+   "tipo": "manga",
+   "anos": "2025–2026",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Jujutsu Kaisen (anime, MAPPA)",
+   "tipo": "anime",
+   "anos": "2020–",
+   "cont": "anime"
+  },
+  {
+   "id": "filme-0",
+   "titulo": "Jujutsu Kaisen 0 (filme)",
+   "tipo": "filme",
+   "anos": "2021",
+   "cont": "anime"
+  },
+  {
+   "id": "novels",
+   "titulo": "romances leves de Ballad Kitaguni",
+   "tipo": "light-novel",
+   "anos": "2019–2020",
+   "cont": "novels"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá (Jujutsu Kaisen 0, série principal e Modulo)",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime e filme (adaptação do mangá)",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "novels",
+   "nome": "romances leves (histórias paralelas)",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "batalha",
+  "sobrenatural",
+  "escola-de-poderes",
+  "cacadores-de-demonios"
+ ],
+ "tags": [
+  "energia",
+  "magia",
+  "tecnologia moderna"
+ ],
+ "id": "jujutsu-kaisen",
+ "nome": "Jujutsu Kaisen",
+ "nomesAlternativos": [
+  "呪術廻戦",
+  "JJK"
+ ],
+ "criadores": [
+  "Gege Akutami"
+ ],
+ "referencias": {
+  "arcos": [
+   "Ryomen Sukuna",
+   "Fearsome Womb",
+   "Young Fish and Reverse Punishment",
+   "Kyoto Sister-School Goodwill Event",
+   "The Origin of Obedience",
+   "Hidden Inventory / Premature Death",
+   "Shibuya Incident",
+   "Perfect Preparation",
+   "Culling Game",
+   "Inhuman Makyo Shinjuku Showdown",
+   "From Now On",
+   "Jujutsu Kaisen 0"
+  ],
+  "fonte": "wp-jjk-capitulos",
+  "personagensNomeados": 130
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "lugares": [
+  {
+   "id": "tokyo-3",
+   "nome": "Tokyo-3",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "geofront",
+   "nome": "Geofront (sede da NERV)",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "terminal-dogma",
+   "nome": "Terminal Dogma",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "escola-2a",
+   "nome": "escola de Tokyo-3, turma 2-A",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "apartamento-misato",
+   "nome": "apartamento de Misato",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "praia",
+   "nome": "a praia do final",
+   "fontes": [
+    "wp-eoe"
+   ]
+  }
+ ]
+}

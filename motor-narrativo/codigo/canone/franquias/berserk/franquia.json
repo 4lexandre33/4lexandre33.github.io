@@ -1,0 +1,82 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-berserk",
+   "titulo": "Berserk (manga) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Berserk_(manga)"
+  },
+  {
+   "id": "wp-berserk-personagens",
+   "titulo": "List of Berserk characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Berserk_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Berserk (mangá, em publicação)",
+   "tipo": "manga",
+   "anos": "1989–",
+   "cont": "manga"
+  },
+  {
+   "id": "anime-1997",
+   "titulo": "Berserk (anime de 1997)",
+   "tipo": "anime",
+   "anos": "1997",
+   "cont": "anime"
+  },
+  {
+   "id": "filmes",
+   "titulo": "trilogia de filmes da Era de Ouro",
+   "tipo": "filme",
+   "anos": "2012–2013",
+   "cont": "anime"
+  },
+  {
+   "id": "anime-2016",
+   "titulo": "Berserk (2016–2017)",
+   "tipo": "anime",
+   "anos": "2016–2017",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "adaptações animadas",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "fantasia-sombria",
+  "batalha"
+ ],
+ "tags": [
+  "magia"
+ ],
+ "id": "berserk",
+ "nome": "Berserk",
+ "criadores": [
+  "Kentaro Miura",
+  "Studio Gaga",
+  "Kouji Mori"
+ ],
+ "referencias": {
+  "arcos": [
+   "Black Swordsman",
+   "Golden Age",
+   "Conviction",
+   "Millennium Falcon",
+   "Fantasia / Elfhelm chapter"
+  ],
+  "fonte": "wp-berserk",
+  "personagensNomeados": 80
+ }
+}

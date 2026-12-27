@@ -1,0 +1,70 @@
+{
+ "eras": [
+  {
+   "id": "era-batalha-antiga",
+   "nome": "A batalha de mil anos atrás",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "a disputa anterior termina com mamodos selados em tábuas de pedra",
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "era-batalha",
+   "nome": "A batalha pelo trono",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "cem mamodos na Terra até restar um",
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "era-epilogo",
+   "nome": "Depois da batalha",
+   "ancora": "depois-da-obra",
+   "ordem": 3,
+   "descricao": "Zatch rei no mundo mamodo; a carta para Kiyo; Gash 2",
+   "fontes": [
+    "wp-zatch"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra",
+   "nome": "Terra",
+   "descricao": "onde os mamodos lutam com parceiros humanos",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "mundo-mamodo",
+   "nome": "mundo mamodo",
+   "descricao": "reino dos mamodos, para onde voltam os eliminados",
+   "fontes": [
+    "wp-zatch"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "livros",
+   "nome": "livros de feitiço",
+   "descricao": "cada mamodo tem um livro que só o parceiro humano lê em voz alta; livro queimado manda o mamodo de volta",
+   "fontes": [
+    "wp-zatch"
+   ]
+  },
+  {
+   "id": "a-cada-mil-anos",
+   "nome": "a disputa a cada mil anos",
+   "descricao": "cem mamodos são escolhidos para disputar o trono por eliminação",
+   "fontes": [
+    "wp-zatch"
+   ]
+  }
+ ]
+}

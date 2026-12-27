@@ -1,0 +1,72 @@
+{
+ "eras": [
+  {
+   "id": "era-jofuku",
+   "nome": "O eremita e a ilha",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "o eremita Shufu (Jofuku) cria a vida estranha de Shinsenkyo; os Tensen nascem de humanos e do tao das flores",
+   "fontes": [
+    "wp-hp"
+   ]
+  },
+  {
+   "id": "era-expedicoes",
+   "nome": "As cinco expedições perdidas",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "o xogunato manda cinco grupos atrás do elixir e nenhum volta",
+   "fontes": [
+    "wp-hp"
+   ]
+  },
+  {
+   "id": "era-ilha",
+   "nome": "A expedição dos condenados",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "dez condenados e seus Asaemon em Shinsenkyo",
+   "fontes": [
+    "wp-hp"
+   ]
+  },
+  {
+   "id": "era-depois",
+   "nome": "Depois da ilha",
+   "ancora": "depois-da-obra",
+   "ordem": 4,
+   "descricao": "os que voltam recebem o perdão",
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao-edo",
+   "nome": "Japão do período Edo",
+   "descricao": "o xogunato busca o elixir da imortalidade",
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  },
+  {
+   "id": "shinsenkyo",
+   "nome": "Shinsenkyo",
+   "descricao": "a ilha onde estaria o elixir",
+   "fontes": [
+    "wp-hp"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "tao-lei",
+   "nome": "o tao",
+   "descricao": "a energia vital que circula em tudo; dominá-lo dá força e cura",
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  }
+ ]
+}

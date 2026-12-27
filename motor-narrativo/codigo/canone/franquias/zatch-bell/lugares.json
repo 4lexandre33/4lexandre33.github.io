@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "mochinoki",
+   "nome": "Mochinoki",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "casa-takamine",
+   "nome": "casa dos Takamine",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "ruinas-de-devolo",
+   "nome": "ruínas das tábuas de pedra",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "faudo-lugar",
+   "nome": "Faudo (o titã)",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "mundo-mamodo-lugar",
+   "nome": "mundo mamodo",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  }
+ ]
+}

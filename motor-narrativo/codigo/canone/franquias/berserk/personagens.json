@@ -1,0 +1,797 @@
+{
+ "personagens": [
+  {
+   "id": "guts",
+   "nome": "Guts",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bando-do-falcao"
+    },
+    {
+     "org": "grupo-de-guts"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Matadora de Dragões",
+     "sistema": "causalidade"
+    },
+    {
+     "nome": "braço de ferro",
+     "sistema": "causalidade"
+    },
+    {
+     "nome": "Armadura Berserker",
+     "sistema": "causalidade"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai adotivo",
+     "id": "gambino"
+    },
+    {
+     "rel": "companheira",
+     "id": "casca"
+    }
+   ],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "tracos": [
+    "teimoso",
+    "furioso",
+    "protetor"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "griffith",
+   "nome": "Griffith (Femto)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bando-do-falcao"
+    },
+    {
+     "org": "mao-de-deus-org"
+    },
+    {
+     "org": "novo-bando-do-falcao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Behelit",
+     "sistema": "causalidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "tracos": [
+    "carismático",
+    "ambicioso"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "casca",
+   "nome": "Casca",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bando-do-falcao"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "companheiro",
+     "id": "guts"
+    }
+   ],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cavaleiro-caveira",
+   "nome": "Cavaleiro Caveira",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "farnese",
+   "nome": "Farnese",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-correntes"
+    },
+    {
+     "org": "grupo-de-guts"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia (aprendiz)",
+     "sistema": "causalidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "serpico",
+   "nome": "Serpico",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-de-guts"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "isidro",
+   "nome": "Isidro",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-de-guts"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "puck",
+   "nome": "Puck",
+   "papel": "aliado",
+   "especie": "elfo",
+   "afiliacoes": [
+    {
+     "org": "grupo-de-guts"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mozgus",
+   "nome": "Mozgus",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "santa-se"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "godo",
+   "nome": "Godo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "erica",
+   "nome": "Erica",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rickert",
+   "nome": "Rickert",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bando-do-falcao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "forja",
+     "sistema": "causalidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "silat",
+   "nome": "Silat",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "daiba",
+   "nome": "Daiba",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "imperio-kushan"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia do clima",
+     "sistema": "causalidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "filho-demonio",
+   "nome": "Filho Demônio",
+   "papel": "enigma",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "guts"
+    },
+    {
+     "rel": "mãe",
+     "id": "casca"
+    }
+   ],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zodd",
+   "nome": "Nosferatu Zodd",
+   "papel": "rival",
+   "especie": "apostolo",
+   "afiliacoes": [
+    {
+     "org": "novo-bando-do-falcao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "forma alada",
+     "sistema": "causalidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ganishka",
+   "nome": "Ganishka",
+   "papel": "vilão",
+   "especie": "apostolo",
+   "afiliacoes": [
+    {
+     "org": "imperio-kushan"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "água e ar",
+     "sistema": "causalidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rakshas",
+   "nome": "Rakshas",
+   "papel": "antagonista",
+   "especie": "apostolo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gambino",
+   "nome": "Gambino",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho adotivo",
+     "id": "guts"
+    }
+   ],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "corkus",
+   "nome": "Corkus",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bando-do-falcao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "judeau",
+   "nome": "Judeau",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bando-do-falcao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "facas",
+     "sistema": "causalidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pippin",
+   "nome": "Pippin",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bando-do-falcao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "maça",
+     "sistema": "causalidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "charlotte",
+   "nome": "Charlotte",
+   "papel": "princesa",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "realeza-de-midland"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "rei-de-midland"
+    }
+   ],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rei-de-midland",
+   "nome": "Rei de Midland",
+   "papel": "rei",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "realeza-de-midland"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "charlotte"
+    }
+   ],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "void",
+   "nome": "Void",
+   "papel": "vilão",
+   "especie": "mao-de-deus",
+   "afiliacoes": [
+    {
+     "org": "mao-de-deus-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "slan",
+   "nome": "Slan",
+   "papel": "vilã",
+   "especie": "mao-de-deus",
+   "afiliacoes": [
+    {
+     "org": "mao-de-deus-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ubik",
+   "nome": "Ubik",
+   "papel": "vilão",
+   "especie": "mao-de-deus",
+   "afiliacoes": [
+    {
+     "org": "mao-de-deus-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "conrad",
+   "nome": "Conrad",
+   "papel": "vilão",
+   "especie": "mao-de-deus",
+   "afiliacoes": [
+    {
+     "org": "mao-de-deus-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wyald",
+   "nome": "Wyald",
+   "papel": "vilão",
+   "especie": "apostolo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rosine",
+   "nome": "Rosine",
+   "papel": "antagonista",
+   "especie": "apostolo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "flora",
+   "nome": "Flora",
+   "papel": "mentora",
+   "especie": "bruxa",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "causalidade"
+    },
+    {
+     "nome": "Od",
+     "sistema": "causalidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "schierke",
+   "nome": "Schierke",
+   "papel": "aliada",
+   "especie": "bruxa",
+   "afiliacoes": [
+    {
+     "org": "grupo-de-guts"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "hipnose",
+     "sistema": "causalidade"
+    },
+    {
+     "nome": "Od",
+     "sistema": "causalidade"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mestra",
+     "id": "flora"
+    }
+   ],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sonia",
+   "nome": "Sonia",
+   "papel": "aliada de Griffith",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "novo-bando-do-falcao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "clarividência",
+     "sistema": "causalidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mule",
+   "nome": "Mule",
+   "papel": "escudeiro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "novo-bando-do-falcao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jill",
+   "nome": "Jill",
+   "papel": "aldeã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "conde",
+   "nome": "o Conde",
+   "papel": "vilão",
+   "especie": "apostolo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "theresia"
+    }
+   ],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "theresia",
+   "nome": "Theresia",
+   "papel": "filha do Conde",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "conde"
+    }
+   ],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "irvine",
+   "nome": "Irvine",
+   "papel": "aliado de Griffith",
+   "especie": "apostolo",
+   "afiliacoes": [
+    {
+     "org": "novo-bando-do-falcao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "arco",
+     "sistema": "causalidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "grunbeld",
+   "nome": "Grunbeld",
+   "papel": "aliado de Griffith",
+   "especie": "apostolo",
+   "afiliacoes": [
+    {
+     "org": "novo-bando-do-falcao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "martelo",
+     "sistema": "causalidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "locus",
+   "nome": "Locus",
+   "papel": "aliado de Griffith",
+   "especie": "apostolo",
+   "afiliacoes": [
+    {
+     "org": "novo-bando-do-falcao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "justa",
+     "sistema": "causalidade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

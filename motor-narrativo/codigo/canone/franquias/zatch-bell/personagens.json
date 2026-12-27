@@ -1,0 +1,901 @@
+{
+ "personagens": [
+  {
+   "id": "zatch-bell",
+   "nome": "Zatch Bell",
+   "papel": "protagonista",
+   "especie": "mamodo",
+   "afiliacoes": [
+    {
+     "org": "lado-de-zatch"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "raio; Bao Zakeruga",
+     "sistema": "feitico-mamodo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "kiyo-takamine"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kanchome",
+   "nome": "Kanchomé",
+   "papel": "aliado",
+   "especie": "mamodo",
+   "afiliacoes": [
+    {
+     "org": "lado-de-zatch"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "transformação e ilusões",
+     "sistema": "feitico-mamodo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "parco-folgore"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tia",
+   "nome": "Tia",
+   "papel": "aliada",
+   "especie": "mamodo",
+   "afiliacoes": [
+    {
+     "org": "lado-de-zatch"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "escudos e cura",
+     "sistema": "feitico-mamodo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "megumi-oumi"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ponygon",
+   "nome": "Ponygon",
+   "papel": "aliado",
+   "especie": "mamodo",
+   "afiliacoes": [
+    {
+     "org": "lado-de-zatch"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "armadura e fogo",
+     "sistema": "feitico-mamodo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "kafk-sunbeam"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wonrei",
+   "nome": "Wonrei",
+   "papel": "aliado",
+   "especie": "mamodo",
+   "afiliacoes": [
+    {
+     "org": "lado-de-zatch"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "artes marciais",
+     "sistema": "feitico-mamodo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "li-en"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zofis",
+   "nome": "Zofis",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "combustão e hipnose",
+     "sistema": "feitico-mamodo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "koko"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rioh",
+   "nome": "Rioh",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "formas de fera",
+     "sistema": "feitico-mamodo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "banikis-ghigau"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zeno-bell",
+   "nome": "Zeno Bell",
+   "papel": "rival",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "raio das mãos",
+     "sistema": "feitico-mamodo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "dufort"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "clear-note",
+   "nome": "Clear Note",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "desintegração",
+     "sistema": "feitico-mamodo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "vino"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "reycom",
+   "nome": "Reycom",
+   "papel": "antagonista",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "gelo",
+     "sistema": "feitico-mamodo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "hosokawa"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kolulu",
+   "nome": "Kolulu",
+   "papel": "antagonista",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "garras de aço",
+     "sistema": "feitico-mamodo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "lori"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "maruss",
+   "nome": "Maruss",
+   "papel": "antagonista",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "correntes e maças",
+     "sistema": "feitico-mamodo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "rembrant"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "brago",
+   "nome": "Brago",
+   "papel": "rival",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "gravidade",
+     "sistema": "feitico-mamodo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "sherry-belmont"
+    }
+   ],
+   "fontes": [
+    "wp-zatch"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kido",
+   "nome": "Kido",
+   "papel": "aliado",
+   "especie": "mamodo",
+   "afiliacoes": [
+    {
+     "org": "lado-de-zatch"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "formas mecânicas",
+     "sistema": "feitico-mamodo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "dr-riddles"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "penny",
+   "nome": "Penny",
+   "papel": "antagonista",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "água",
+     "sistema": "feitico-mamodo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "uri"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "arth",
+   "nome": "Arth",
+   "papel": "aliado",
+   "especie": "mamodo",
+   "afiliacoes": [
+    {
+     "org": "lado-de-zatch"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "feitico-mamodo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "ellie"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vincent-bari",
+   "nome": "Vincent Bari",
+   "papel": "rival",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "vórtices",
+     "sistema": "feitico-mamodo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "gustav"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "purio",
+   "nome": "Purio",
+   "papel": "aliado",
+   "especie": "mamodo",
+   "afiliacoes": [
+    {
+     "org": "lado-de-zatch"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "química paralisante",
+     "sistema": "feitico-mamodo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "lupa"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yopopo",
+   "nome": "Yopopo",
+   "papel": "aliado",
+   "especie": "mamodo",
+   "afiliacoes": [
+    {
+     "org": "lado-de-zatch"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "música",
+     "sistema": "feitico-mamodo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "djem"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gofure",
+   "nome": "Gofure",
+   "papel": "antagonista",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "estalactites",
+     "sistema": "feitico-mamodo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "renji"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kiyo-takamine",
+   "nome": "Kiyo Takamine",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "lado-de-zatch"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mamodo",
+     "id": "zatch-bell"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "origem": "casa-takamine",
+   "tracos": [
+    "genial",
+    "solitário"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "parco-folgore",
+   "nome": "Parco Folgore",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "lado-de-zatch"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mamodo",
+     "id": "kanchome"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "megumi-oumi",
+   "nome": "Megumi Oumi",
+   "papel": "parceira",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "lado-de-zatch"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mamodo",
+     "id": "tia"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kafk-sunbeam",
+   "nome": "Kafk Sunbeam",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "lado-de-zatch"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mamodo",
+     "id": "ponygon"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "li-en",
+   "nome": "Li-en",
+   "papel": "parceira",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "lado-de-zatch"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mamodo",
+     "id": "wonrei"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "koko",
+   "nome": "Koko",
+   "papel": "parceira",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mamodo",
+     "id": "zofis"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "banikis-ghigau",
+   "nome": "Banikis Ghigau",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mamodo",
+     "id": "rioh"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dufort",
+   "nome": "Dufort",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mamodo",
+     "id": "zeno-bell"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vino",
+   "nome": "Vino",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mamodo",
+     "id": "clear-note"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hosokawa",
+   "nome": "Hosokawa",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mamodo",
+     "id": "reycom"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lori",
+   "nome": "Lori",
+   "papel": "parceira",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mamodo",
+     "id": "kolulu"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rembrant",
+   "nome": "Rembrant",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mamodo",
+     "id": "maruss"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sherry-belmont",
+   "nome": "Sherry Belmont",
+   "papel": "parceira",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mamodo",
+     "id": "brago"
+    }
+   ],
+   "fontes": [
+    "wp-zatch"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dr-riddles",
+   "nome": "Dr. Riddles",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "lado-de-zatch"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mamodo",
+     "id": "kido"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "uri",
+   "nome": "Uri",
+   "papel": "parceira",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mamodo",
+     "id": "penny"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ellie",
+   "nome": "Ellie",
+   "papel": "parceira",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "lado-de-zatch"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mamodo",
+     "id": "arth"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gustav",
+   "nome": "Gustav",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mamodo",
+     "id": "vincent-bari"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lupa",
+   "nome": "Lupa",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "lado-de-zatch"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mamodo",
+     "id": "purio"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "djem",
+   "nome": "Djem",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "lado-de-zatch"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mamodo",
+     "id": "yopopo"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "renji",
+   "nome": "Renji",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mamodo",
+     "id": "gofure"
+    }
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

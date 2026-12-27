@@ -1,0 +1,78 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-op",
+   "titulo": "One Piece — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/One_Piece"
+  },
+  {
+   "id": "wp-op-personagens",
+   "titulo": "List of One Piece characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_One_Piece_characters"
+  },
+  {
+   "id": "wp-luffy",
+   "titulo": "Monkey D. Luffy — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Monkey_D._Luffy"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "One Piece (mangá, em publicação)",
+   "tipo": "manga",
+   "anos": "1997–",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "One Piece (anime, Toei) e filmes",
+   "tipo": "anime",
+   "anos": "1999–",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime, com arcos e filmes próprios",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "piratas",
+  "aventura",
+  "batalha"
+ ],
+ "tags": [
+  "energia"
+ ],
+ "id": "one-piece",
+ "nome": "One Piece",
+ "criadores": [
+  "Eiichiro Oda"
+ ],
+ "referencias": {
+  "arcos": [
+   "East Blue",
+   "Alabasta/Baroque Works",
+   "Sky Island",
+   "Water 7",
+   "Thriller Bark",
+   "Summit War",
+   "Fish-Man Island / New World",
+   "Dressrosa",
+   "Whole Cake Island",
+   "Land of Wano",
+   "Egghead, then Elbaph"
+  ],
+  "fonte": "wp-op",
+  "personagensNomeados": 200
+ }
+}

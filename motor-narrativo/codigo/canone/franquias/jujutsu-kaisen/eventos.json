@@ -1,0 +1,1278 @@
+{
+ "eventos": [
+  {
+   "id": "ev-sukuna-heian",
+   "titulo": "Sukuna, o Rei das Maldições, domina a era Heian; seus dedos se tornam relíquias amaldiçoadas",
+   "ordem": 1,
+   "era": "era-heian",
+   "participantes": [
+    "ryomen-sukuna"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "jujutsu-kaisen:rei-das-maldicoes"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "ev-sukuna-devora-gemeo",
+   "titulo": "ainda no ventre, Sukuna devora o irmão gêmeo, cuja alma renasce na linhagem de Yuji",
+   "ordem": 0.5,
+   "era": "era-heian",
+   "participantes": [
+    "ryomen-sukuna"
+   ],
+   "causas": [],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "ev-kenjaku-pinturas",
+   "titulo": "Kenjaku, no corpo de Noritoshi Kamo da era Meiji, cria as Pinturas da Morte",
+   "ordem": 2,
+   "era": "era-antiga",
+   "participantes": [
+    "kenjaku"
+   ],
+   "causas": [],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "ev-missao-riko",
+   "titulo": "Gojo e Geto, ainda alunos, escoltam Riko Amanai, o Recipiente do Plasma Estelar",
+   "ordem": 3,
+   "era": "era-passado-recente",
+   "participantes": [
+    "satoru-gojo",
+    "suguru-geto",
+    "riko-amanai",
+    "misato-kuroi"
+   ],
+   "causas": [],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-inventario",
+   "lugar": "okinawa"
+  },
+  {
+   "id": "ev-toji-mata-riko",
+   "titulo": "Toji Fushiguro mata Riko Amanai e derrota Gojo; Gojo desperta a técnica reversa e mata Toji",
+   "ordem": 4,
+   "era": "era-passado-recente",
+   "participantes": [
+    "toji-fushiguro",
+    "satoru-gojo",
+    "riko-amanai",
+    "misato-kuroi"
+   ],
+   "causas": [
+    "ev-missao-riko"
+   ],
+   "gatilhos": [
+    "jujutsu-kaisen:restricao-celestial"
+   ],
+   "muda": [
+    {
+     "personagem": "riko-amanai",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "misato-kuroi",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "toji-fushiguro",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-inventario"
+  },
+  {
+   "id": "ev-haibara-morre",
+   "titulo": "Yu Haibara morre numa missão (2007)",
+   "ordem": 5,
+   "era": "era-passado-recente",
+   "participantes": [
+    "yu-haibara"
+   ],
+   "causas": [],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "yu-haibara",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "arco": "arco-inventario"
+  },
+  {
+   "id": "ev-geto-deserta",
+   "titulo": "Geto massacra uma vila de não feiticeiros e abandona o jujutsu",
+   "ordem": 6,
+   "era": "era-passado-recente",
+   "participantes": [
+    "suguru-geto"
+   ],
+   "causas": [
+    "ev-toji-mata-riko",
+    "ev-haibara-morre"
+   ],
+   "gatilhos": [
+    "rival-deserta"
+   ],
+   "muda": [
+    {
+     "personagem": "suguru-geto",
+     "campo": "afiliacao",
+     "valor": "escola-toquio",
+     "sai": true
+    },
+    {
+     "personagem": "suguru-geto",
+     "campo": "afiliacao",
+     "valor": "seita-de-geto"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-inventario"
+  },
+  {
+   "id": "ev-yuta-chega",
+   "titulo": "Yuta Okkotsu, assombrado pelo espírito de Rika, entra na escola de Tóquio",
+   "ordem": 7,
+   "era": "era-jjk0",
+   "participantes": [
+    "yuta-okkotsu",
+    "rika-orimoto",
+    "satoru-gojo"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "jujutsu-kaisen:espirito-vingativo-preso"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk"
+   ],
+   "arco": "arco-jjk0",
+   "lugar": "escola-toquio"
+  },
+  {
+   "id": "ev-noite-dos-cem-demonios",
+   "titulo": "na véspera de Natal, Geto ataca Tóquio e Quioto; Yuta o vence, Rika é libertada e Gojo mata Geto",
+   "ordem": 8,
+   "era": "era-jjk0",
+   "participantes": [
+    "suguru-geto",
+    "yuta-okkotsu",
+    "rika-orimoto",
+    "satoru-gojo"
+   ],
+   "causas": [
+    "ev-yuta-chega",
+    "ev-geto-deserta"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "suguru-geto",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "rika-orimoto",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "arco": "arco-jjk0",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-kenjaku-toma-corpo-de-geto",
+   "titulo": "Kenjaku toma o corpo morto de Geto",
+   "ordem": 8.5,
+   "era": "era-jjk0",
+   "participantes": [
+    "kenjaku"
+   ],
+   "causas": [
+    "ev-noite-dos-cem-demonios"
+   ],
+   "gatilhos": [
+    "jujutsu-kaisen:troca-de-corpo-por-cerebro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "ev-yuji-come-dedo",
+   "titulo": "Yuji engole um dedo de Sukuna para salvar Megumi e vira o recipiente dele",
+   "ordem": 10,
+   "era": "era-obra",
+   "participantes": [
+    "yuji-itadori",
+    "megumi-fushiguro",
+    "ryomen-sukuna"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "jujutsu-kaisen:dedo-de-sukuna-consumido"
+   ],
+   "muda": [
+    {
+     "personagem": "yuji-itadori",
+     "campo": "poder",
+     "valor": "Santuário (herdado de Sukuna)"
+    }
+   ],
+   "fontes": [
+    "wp-jjk"
+   ],
+   "arco": "arco-sukuna",
+   "lugar": "sendai"
+  },
+  {
+   "id": "ev-gojo-adia-execucao",
+   "titulo": "Gojo leva Yuji para Tóquio e adia a execução até ele comer os vinte dedos",
+   "ordem": 11,
+   "era": "era-obra",
+   "participantes": [
+    "satoru-gojo",
+    "yuji-itadori"
+   ],
+   "causas": [
+    "ev-yuji-come-dedo"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "yuji-itadori",
+     "campo": "afiliacao",
+     "valor": "escola-toquio"
+    }
+   ],
+   "fontes": [
+    "wp-jjk"
+   ],
+   "arco": "arco-sukuna",
+   "lugar": "escola-toquio"
+  },
+  {
+   "id": "ev-roppongi",
+   "titulo": "Yuji, Megumi e Nobara enfrentam uma maldição em Roppongi",
+   "ordem": 12,
+   "era": "era-obra",
+   "participantes": [
+    "yuji-itadori",
+    "megumi-fushiguro",
+    "nobara-kugisaki"
+   ],
+   "causas": [
+    "ev-gojo-adia-execucao"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-sukuna",
+   "lugar": "roppongi"
+  },
+  {
+   "id": "ev-yuji-morre-e-volta",
+   "titulo": "Yuji morre contra um útero amaldiçoado e é revivido por Sukuna",
+   "ordem": 13,
+   "era": "era-obra",
+   "participantes": [
+    "yuji-itadori",
+    "ryomen-sukuna"
+   ],
+   "causas": [
+    "ev-roppongi"
+   ],
+   "gatilhos": [
+    "jujutsu-kaisen:voto-com-sukuna"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-utero"
+  },
+  {
+   "id": "ev-jogo-ataca-gojo",
+   "titulo": "Jogo enfrenta Gojo e é humilhado pelo domínio dele",
+   "ordem": 14,
+   "era": "era-obra",
+   "participantes": [
+    "jogo",
+    "satoru-gojo",
+    "yuji-itadori"
+   ],
+   "causas": [],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-utero"
+  },
+  {
+   "id": "ev-cinema-mutados",
+   "titulo": "Mahito transforma pessoas num cinema; Yuji conhece Junpei",
+   "ordem": 15,
+   "era": "era-obra",
+   "participantes": [
+    "mahito",
+    "junpei-yoshino",
+    "yuji-itadori"
+   ],
+   "causas": [],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-peixe-jovem"
+  },
+  {
+   "id": "ev-junpei-morre",
+   "titulo": "Mahito manipula Junpei e o mata na frente de Yuji",
+   "ordem": 16,
+   "era": "era-obra",
+   "participantes": [
+    "mahito",
+    "junpei-yoshino",
+    "yuji-itadori",
+    "kento-nanami"
+   ],
+   "causas": [
+    "ev-cinema-mutados"
+   ],
+   "gatilhos": [
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "junpei-yoshino",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-peixe-jovem"
+  },
+  {
+   "id": "ev-todo-e-yuji",
+   "titulo": "no intercâmbio com Quioto, Todo enfrenta Yuji e vira seu aliado",
+   "ordem": 17,
+   "era": "era-obra",
+   "participantes": [
+    "aoi-todo",
+    "yuji-itadori"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "amigo-feito-inimigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-intercambio",
+   "lugar": "escola-toquio"
+  },
+  {
+   "id": "ev-ataque-ao-intercambio",
+   "titulo": "maldições invadem o intercâmbio; Yuji acerta o Black Flash e Mahito foge",
+   "ordem": 18,
+   "era": "era-obra",
+   "participantes": [
+    "yuji-itadori",
+    "aoi-todo",
+    "mahito",
+    "hanami"
+   ],
+   "causas": [
+    "ev-todo-e-yuji"
+   ],
+   "gatilhos": [
+    "ataque-a-escola"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-intercambio",
+   "lugar": "escola-toquio"
+  },
+  {
+   "id": "ev-eso-kechizu-atacam",
+   "titulo": "as Pinturas da Morte Eso e Kechizu atacam Yuji e Nobara",
+   "ordem": 19,
+   "era": "era-obra",
+   "participantes": [
+    "eso",
+    "kechizu",
+    "yuji-itadori",
+    "nobara-kugisaki"
+   ],
+   "causas": [],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-obediencia"
+  },
+  {
+   "id": "ev-eso-kechizu-morrem",
+   "titulo": "Yuji e Nobara matam Eso e Kechizu",
+   "ordem": 20,
+   "era": "era-obra",
+   "participantes": [
+    "eso",
+    "kechizu",
+    "yuji-itadori",
+    "nobara-kugisaki"
+   ],
+   "causas": [
+    "ev-eso-kechizu-atacam"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "eso",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kechizu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-obediencia"
+  },
+  {
+   "id": "ev-mechamaru-exposto",
+   "titulo": "Mechamaru é exposto como espião da facção de maldições e é morto por Mahito",
+   "ordem": 21,
+   "era": "era-obra",
+   "participantes": [
+    "kokichi-muta",
+    "mahito"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "espiao-no-grupo"
+   ],
+   "muda": [
+    {
+     "personagem": "kokichi-muta",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-inventario"
+  },
+  {
+   "id": "ev-plano-de-shibuya",
+   "titulo": "a facção marca o ataque a Shibuya para 31 de outubro",
+   "ordem": 22,
+   "era": "era-obra",
+   "participantes": [
+    "kenjaku",
+    "mahito",
+    "jogo"
+   ],
+   "causas": [
+    "ev-mechamaru-exposto"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-shibuya"
+  },
+  {
+   "id": "ev-gojo-selado",
+   "titulo": "em Shibuya, no Halloween, Gojo é selado no Reino-Prisão pelo falso Geto",
+   "ordem": 23,
+   "era": "era-obra",
+   "participantes": [
+    "satoru-gojo",
+    "kenjaku"
+   ],
+   "causas": [
+    "ev-plano-de-shibuya"
+   ],
+   "gatilhos": [
+    "jujutsu-kaisen:selamento-do-mais-forte"
+   ],
+   "muda": [
+    {
+     "personagem": "satoru-gojo",
+     "campo": "papel",
+     "valor": "selado"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-shibuya",
+   "lugar": "shibuya"
+  },
+  {
+   "id": "ev-hanami-exorcizada",
+   "titulo": "Gojo destrói Hanami antes de ser selado",
+   "ordem": 22.9,
+   "era": "era-obra",
+   "participantes": [
+    "satoru-gojo",
+    "hanami"
+   ],
+   "causas": [
+    "ev-plano-de-shibuya"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "hanami",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jjk"
+   ],
+   "arco": "arco-shibuya",
+   "lugar": "shibuya"
+  },
+  {
+   "id": "ev-toji-volta",
+   "titulo": "a alma de Toji volta num corpo emprestado e exorciza Dagon",
+   "ordem": 24,
+   "era": "era-obra",
+   "participantes": [
+    "toji-fushiguro",
+    "dagon",
+    "megumi-fushiguro"
+   ],
+   "causas": [
+    "ev-dagon-exorcizado"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "toji-fushiguro",
+     "campo": "vivo",
+     "valor": true
+    },
+    {
+     "personagem": "dagon",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-shibuya",
+   "lugar": "shibuya"
+  },
+  {
+   "id": "ev-dagon-exorcizado",
+   "titulo": "Naobito, Maki e Megumi enfrentam Dagon dentro do domínio dele",
+   "ordem": 23.95,
+   "era": "era-obra",
+   "participantes": [
+    "naobito-zenin",
+    "maki-zenin",
+    "megumi-fushiguro",
+    "dagon"
+   ],
+   "causas": [
+    "ev-plano-de-shibuya"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "arco": "arco-shibuya",
+   "lugar": "shibuya"
+  },
+  {
+   "id": "ev-choso-poupa-yuji",
+   "titulo": "Choso vence Yuji, mas o poupa ao perceber que são irmãos",
+   "ordem": 25,
+   "era": "era-obra",
+   "participantes": [
+    "choso",
+    "yuji-itadori"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk"
+   ],
+   "arco": "arco-shibuya",
+   "lugar": "shibuya"
+  },
+  {
+   "id": "ev-toji-se-mata",
+   "titulo": "Toji reconhece o filho e tira a própria vida",
+   "ordem": 25.5,
+   "era": "era-obra",
+   "participantes": [
+    "toji-fushiguro",
+    "megumi-fushiguro"
+   ],
+   "causas": [
+    "ev-toji-volta"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "toji-fushiguro",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-shibuya",
+   "lugar": "shibuya"
+  },
+  {
+   "id": "ev-sukuna-assume-shibuya",
+   "titulo": "Jogo faz Yuji engolir dez dedos; Sukuna assume o corpo, mata Jogo e devasta Shibuya",
+   "ordem": 26,
+   "era": "era-obra",
+   "participantes": [
+    "jogo",
+    "ryomen-sukuna",
+    "yuji-itadori",
+    "mimiko-hasaba",
+    "nanako-hasaba"
+   ],
+   "causas": [
+    "ev-gojo-selado"
+   ],
+   "gatilhos": [
+    "jujutsu-kaisen:dedo-de-sukuna-consumido"
+   ],
+   "muda": [
+    {
+     "personagem": "nanako-hasaba",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "mimiko-hasaba",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-shibuya",
+   "lugar": "shibuya"
+  },
+  {
+   "id": "ev-jogo-morre",
+   "titulo": "Sukuna mata Jogo",
+   "ordem": 26.1,
+   "era": "era-obra",
+   "participantes": [
+    "ryomen-sukuna",
+    "jogo"
+   ],
+   "causas": [
+    "ev-sukuna-assume-shibuya"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "jogo",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "arco": "arco-shibuya",
+   "lugar": "shibuya"
+  },
+  {
+   "id": "ev-nanami-morre",
+   "titulo": "Nanami, queimado por Jogo, é morto por Mahito diante de Yuji",
+   "ordem": 27,
+   "era": "era-obra",
+   "participantes": [
+    "kento-nanami",
+    "mahito",
+    "yuji-itadori"
+   ],
+   "causas": [
+    "ev-sukuna-assume-shibuya"
+   ],
+   "gatilhos": [
+    "mestre-se-sacrifica"
+   ],
+   "muda": [
+    {
+     "personagem": "kento-nanami",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "arco": "arco-shibuya",
+   "lugar": "shibuya"
+  },
+  {
+   "id": "ev-nobara-ferida",
+   "titulo": "Mahito toca Nobara, que cai gravemente ferida",
+   "ordem": 28,
+   "era": "era-obra",
+   "participantes": [
+    "mahito",
+    "nobara-kugisaki",
+    "yuji-itadori"
+   ],
+   "causas": [
+    "ev-nanami-morre"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "nobara-kugisaki",
+     "campo": "papel",
+     "valor": "fora de combate"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-shibuya",
+   "lugar": "shibuya"
+  },
+  {
+   "id": "ev-yuji-vence-mahito",
+   "titulo": "Yuji, com a ajuda de Todo, derrota Mahito",
+   "ordem": 29,
+   "era": "era-obra",
+   "participantes": [
+    "yuji-itadori",
+    "aoi-todo",
+    "mahito"
+   ],
+   "causas": [
+    "ev-nobara-ferida"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-jjk"
+   ],
+   "arco": "arco-shibuya",
+   "lugar": "shibuya"
+  },
+  {
+   "id": "ev-kenjaku-revelado",
+   "titulo": "Kenjaku absorve Mahito, revela quem é e desperta feiticeiros por todo o Japão",
+   "ordem": 30,
+   "era": "era-obra",
+   "participantes": [
+    "kenjaku",
+    "mahito",
+    "choso"
+   ],
+   "causas": [
+    "ev-yuji-vence-mahito"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano"
+   ],
+   "muda": [
+    {
+     "personagem": "mahito",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jjk"
+   ],
+   "arco": "arco-shibuya",
+   "lugar": "shibuya"
+  },
+  {
+   "id": "ev-execucao-reinstaurada",
+   "titulo": "os superiores reinstauram a execução de Yuji e põem Yuta como carrasco; Gojo é exilado",
+   "ordem": 31,
+   "era": "era-obra",
+   "participantes": [
+    "yuji-itadori",
+    "yuta-okkotsu"
+   ],
+   "causas": [
+    "ev-kenjaku-revelado"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-preparacao"
+  },
+  {
+   "id": "ev-yaga-executado",
+   "titulo": "Gakuganji executa Yaga depois de Shibuya",
+   "ordem": 32,
+   "era": "era-obra",
+   "participantes": [
+    "masamichi-yaga",
+    "yoshinobu-gakuganji"
+   ],
+   "causas": [
+    "ev-kenjaku-revelado"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "masamichi-yaga",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "arco": "arco-preparacao"
+  },
+  {
+   "id": "ev-maki-massacra-zenin",
+   "titulo": "Mai morre forjando uma espada para Maki; Maki massacra o clã Zen'in e mata Ogi",
+   "ordem": 33,
+   "era": "era-obra",
+   "participantes": [
+    "maki-zenin",
+    "mai-zenin",
+    "ogi-zenin",
+    "naoya-zenin"
+   ],
+   "causas": [
+    "ev-execucao-reinstaurada"
+   ],
+   "gatilhos": [
+    "jujutsu-kaisen:restricao-celestial",
+    "massacre-da-familia"
+   ],
+   "muda": [
+    {
+     "personagem": "mai-zenin",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "ogi-zenin",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "naoya-zenin",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "maki-zenin",
+     "campo": "afiliacao",
+     "valor": "cla-zenin",
+     "sai": true
+    },
+    {
+     "personagem": "megumi-fushiguro",
+     "campo": "afiliacao",
+     "valor": "cla-zenin"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-preparacao",
+   "lugar": "mansao-zenin"
+  },
+  {
+   "id": "ev-jogo-do-abate-comeca",
+   "titulo": "começa o Jogo do Abate; Tengen revela o plano de Kenjaku de fundir a população japonesa",
+   "ordem": 34,
+   "era": "era-obra",
+   "participantes": [
+    "tengen",
+    "kenjaku",
+    "yuji-itadori",
+    "yuta-okkotsu"
+   ],
+   "causas": [
+    "ev-kenjaku-revelado"
+   ],
+   "gatilhos": [
+    "jujutsu-kaisen:jogo-do-abate",
+    "jogo-mortal-anunciado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk"
+   ],
+   "arco": "arco-abate"
+  },
+  {
+   "id": "ev-higuruma-julgamento",
+   "titulo": "Yuji enfrenta o tribunal de Higuruma na colônia de Tóquio nº 1",
+   "ordem": 35,
+   "era": "era-obra",
+   "participantes": [
+    "yuji-itadori",
+    "hiromi-higuruma"
+   ],
+   "causas": [
+    "ev-jogo-do-abate-comeca"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-abate",
+   "lugar": "colonia-toquio-1"
+  },
+  {
+   "id": "ev-hakari-vence-kashimo",
+   "titulo": "Hakari vence Charles e Kashimo",
+   "ordem": 36,
+   "era": "era-obra",
+   "participantes": [
+    "kinji-hakari",
+    "hajime-kashimo",
+    "charles-bernard"
+   ],
+   "causas": [
+    "ev-jogo-do-abate-comeca"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-abate"
+  },
+  {
+   "id": "ev-ataque-americano",
+   "titulo": "Kenjaku negocia com os Estados Unidos; soldados atacam a escola e são vencidos",
+   "ordem": 37,
+   "era": "era-obra",
+   "participantes": [
+    "kenjaku"
+   ],
+   "causas": [
+    "ev-jogo-do-abate-comeca"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-abate",
+   "lugar": "escola-toquio"
+  },
+  {
+   "id": "ev-sukuna-toma-megumi",
+   "titulo": "Sukuna passa para o corpo de Megumi",
+   "ordem": 38,
+   "era": "era-obra",
+   "participantes": [
+    "ryomen-sukuna",
+    "megumi-fushiguro",
+    "yuji-itadori"
+   ],
+   "causas": [
+    "ev-jogo-do-abate-comeca"
+   ],
+   "gatilhos": [
+    "jujutsu-kaisen:troca-de-corpo-por-cerebro",
+    "acordar-em-outro-corpo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk"
+   ],
+   "arco": "arco-abate"
+  },
+  {
+   "id": "ev-tsumiki-morre",
+   "titulo": "Sukuna, no corpo de Megumi, mata Tsumiki, que estava possuída por Yorozu",
+   "ordem": 39,
+   "era": "era-obra",
+   "participantes": [
+    "ryomen-sukuna",
+    "tsumiki-fushiguro",
+    "yorozu",
+    "megumi-fushiguro"
+   ],
+   "causas": [
+    "ev-sukuna-toma-megumi"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "tsumiki-fushiguro",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "yorozu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jjk"
+   ],
+   "arco": "arco-abate"
+  },
+  {
+   "id": "ev-gojo-libertado",
+   "titulo": "Gojo é libertado do Reino-Prisão; a luta final é marcada para 24 de dezembro",
+   "ordem": 40,
+   "era": "era-obra",
+   "participantes": [
+    "satoru-gojo"
+   ],
+   "causas": [
+    "ev-gojo-selado"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "satoru-gojo",
+     "campo": "papel",
+     "valor": "livre"
+    }
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-shinjuku"
+  },
+  {
+   "id": "ev-gojo-morre",
+   "titulo": "Gojo vence a disputa de domínios, mas é cortado ao meio por Sukuna e morre",
+   "ordem": 41,
+   "era": "era-obra",
+   "participantes": [
+    "satoru-gojo",
+    "ryomen-sukuna"
+   ],
+   "causas": [
+    "ev-gojo-libertado"
+   ],
+   "gatilhos": [
+    "jujutsu-kaisen:queda-do-mais-forte",
+    "mestre-se-sacrifica"
+   ],
+   "muda": [
+    {
+     "personagem": "satoru-gojo",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-shinjuku",
+   "lugar": "shinjuku"
+  },
+  {
+   "id": "ev-kenjaku-morre",
+   "titulo": "Takaba segura Kenjaku e Yuta o decapita; antes, Kenjaku põe Sukuna no comando do jogo",
+   "ordem": 42,
+   "era": "era-obra",
+   "participantes": [
+    "kenjaku",
+    "fumihiko-takaba",
+    "yuta-okkotsu"
+   ],
+   "causas": [
+    "ev-gojo-morre"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "kenjaku",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-shinjuku",
+   "lugar": "shinjuku"
+  },
+  {
+   "id": "ev-choso-morre",
+   "titulo": "Choso morre protegendo Yuji da Chama Divina",
+   "ordem": 43,
+   "era": "era-obra",
+   "participantes": [
+    "choso",
+    "yuji-itadori",
+    "ryomen-sukuna"
+   ],
+   "causas": [
+    "ev-kenjaku-morre"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "choso",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jjk-capitulos"
+   ],
+   "arco": "arco-shinjuku",
+   "lugar": "shinjuku"
+  },
+  {
+   "id": "ev-sukuna-cai",
+   "titulo": "Yuji separa a alma de Megumi da de Sukuna, que se desfaz; Uraume tira a própria vida",
+   "ordem": 44,
+   "era": "era-obra",
+   "participantes": [
+    "yuji-itadori",
+    "megumi-fushiguro",
+    "ryomen-sukuna",
+    "nobara-kugisaki",
+    "uraume"
+   ],
+   "causas": [
+    "ev-choso-morre"
+   ],
+   "gatilhos": [
+    "jujutsu-kaisen:rei-das-maldicoes-cai"
+   ],
+   "muda": [
+    {
+     "personagem": "ryomen-sukuna",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "uraume",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jjk"
+   ],
+   "arco": "arco-shinjuku",
+   "lugar": "shinjuku"
+  },
+  {
+   "id": "ev-epilogo",
+   "titulo": "epílogos com Yuko, Uraume, Nobara e Panda; resta um último dedo de Sukuna",
+   "ordem": 45,
+   "era": "era-epilogo",
+   "participantes": [
+    "yuji-itadori",
+    "nobara-kugisaki",
+    "panda",
+    "yuko-ozawa"
+   ],
+   "causas": [
+    "ev-sukuna-cai"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-jjk"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-modulo",
+   "titulo": "décadas depois, os netos de Yuta e Maki vivem a chegada dos simurianos",
+   "ordem": 46,
+   "era": "era-epilogo",
+   "participantes": [
+    "yuka-okkotsu",
+    "tsurugi-okkotsu",
+    "dabura-karaba"
+   ],
+   "causas": [],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  }
+ ]
+}

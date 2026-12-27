@@ -1,0 +1,89 @@
+{
+ "gatilhos": [
+  {
+   "id": "zatch-bell:cem-mamodos",
+   "nivel": 3,
+   "universo": "zatch-bell",
+   "nome": "cem mamodos chegam à Terra",
+   "def": "crianças de outro mundo procuram parceiros humanos para disputar o trono",
+   "pais": [
+    "jogo-mortal-anunciado",
+    "estrangeiro-chega"
+   ],
+   "exemplos": [
+    "ev-zatch-e-kiyo"
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "zatch-bell:selados-na-pedra",
+   "nivel": 3,
+   "universo": "zatch-bell",
+   "nome": "mamodos selados na pedra",
+   "def": "os perdedores da disputa antiga voltam, controlados por quem os libertou",
+   "pais": [
+    "inimigo-volta",
+    "maldicao"
+   ],
+   "exemplos": [
+    "ev-tabuas",
+    "ev-zofis"
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "zatch-bell:aliado-volta-para-casa",
+   "nivel": 3,
+   "universo": "zatch-bell",
+   "nome": "um aliado tem o livro queimado",
+   "def": "o amigo some de volta ao seu mundo, e o parceiro humano fica",
+   "pais": [
+    "separacao-forcada",
+    "perda"
+   ],
+   "exemplos": [
+    "ev-clear-note"
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "zatch-bell:rei-bondoso",
+   "nivel": 4,
+   "universo": "zatch-bell",
+   "nome": "o juramento do rei bondoso",
+   "def": "Zatch promete ser um rei que acabe com batalhas como essa",
+   "pais": [
+    "juramento"
+   ],
+   "exemplos": [
+    "ev-kolulu"
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "zatch-bell:final-contra-brago",
+   "nivel": 4,
+   "universo": "zatch-bell",
+   "nome": "a batalha final com Brago",
+   "def": "os dois mais fortes que restam se enfrentam pelo trono",
+   "pais": [
+    "duelo-decisivo",
+    "primeiro-encontro-com-rival"
+   ],
+   "exemplos": [
+    "ev-zatch-rei"
+   ],
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  }
+ ]
+}

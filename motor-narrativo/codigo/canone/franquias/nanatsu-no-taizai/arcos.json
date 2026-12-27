@@ -1,0 +1,74 @@
+{
+ "arcos": [
+  {
+   "id": "arco-reuniao",
+   "nome": "Reunião dos Pecados",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-elizabeth-procura",
+    "ev-reuniao"
+   ],
+   "fontes": [
+    "wp-sds"
+   ]
+  },
+  {
+   "id": "arco-liones",
+   "nome": "Cavaleiros Sacros e Liones",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-liones-libertada"
+   ],
+   "fontes": [
+    "wp-sds"
+   ]
+  },
+  {
+   "id": "arco-mandamentos",
+   "nome": "Os Dez Mandamentos",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-mandamentos-libertos",
+    "ev-escanor-vence-galand",
+    "ev-drole-e-gloxinia"
+   ],
+   "fontes": [
+    "wp-sds"
+   ]
+  },
+  {
+   "id": "arco-guerra-santa",
+   "nome": "A nova Guerra Santa",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-monspeet-e-derieri",
+    "ev-mael-recupera",
+    "ev-ludociel-se-sacrifica",
+    "ev-cusack-e-chandler",
+    "ev-rei-demonio-destruido",
+    "ev-escanor-morre"
+   ],
+   "fontes": [
+    "wp-sds"
+   ]
+  },
+  {
+   "id": "arco-epilogo",
+   "nome": "Epílogo e Quatro Cavaleiros",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-meliodas-rei",
+    "ev-escanor-revivido",
+    "ev-quatro-cavaleiros"
+   ],
+   "fontes": [
+    "wp-sds"
+   ]
+  }
+ ]
+}

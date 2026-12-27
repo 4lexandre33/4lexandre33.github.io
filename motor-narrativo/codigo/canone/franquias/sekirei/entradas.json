@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "ashikabi-novo",
+   "nome": "entrar como Ashikabi recém-escolhido em Shinto Teito",
+   "modos": [
+    "insercao",
+    "invocacao"
+   ],
+   "quando": "ev-musubi-cai",
+   "fontes": [
+    "wp-sekirei"
+   ]
+  },
+  {
+   "id": "corpo-de-minato",
+   "nome": "acordar como Minato antes de Musubi cair",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-musubi-cai",
+   "corpo": "minato-sahashi",
+   "fontes": [
+    "wp-sekirei"
+   ]
+  },
+  {
+   "id": "antes-da-fase-2",
+   "nome": "voltar para antes da eliminação de Uzume",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-fase-2",
+   "fontes": [
+    "wp-sekirei"
+   ]
+  }
+ ]
+}

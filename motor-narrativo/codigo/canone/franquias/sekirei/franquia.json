@@ -1,0 +1,68 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-sekirei",
+   "titulo": "Sekirei — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sekirei"
+  },
+  {
+   "id": "wp-sekirei-personagens",
+   "titulo": "List of Sekirei characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Sekirei_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Sekirei (mangá, 18 volumes) e 365 Days Without Her",
+   "tipo": "manga",
+   "anos": "2004–2018",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Sekirei e Pure Engagement (anime)",
+   "tipo": "anime",
+   "anos": "2008–2010",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime (cobre parte do mangá)",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "romance",
+  "harem",
+  "batalha",
+  "jogo-mortal"
+ ],
+ "tags": [
+  "tecnologia moderna"
+ ],
+ "id": "sekirei",
+ "nome": "Sekirei",
+ "criadores": [
+  "Sakurako Gokurakuin"
+ ],
+ "referencias": {
+  "arcos": [
+   "Stage One",
+   "Stage Two",
+   "Stage Three",
+   "Final stage at Kouten",
+   "Aftermath"
+  ],
+  "fonte": "wp-sekirei-personagens",
+  "personagensNomeados": 60
+ }
+}

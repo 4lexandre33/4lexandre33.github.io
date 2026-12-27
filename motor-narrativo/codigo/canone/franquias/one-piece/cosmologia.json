@@ -1,0 +1,100 @@
+{
+ "eras": [
+  {
+   "id": "era-seculo-vazio",
+   "nome": "O Século Vazio",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "um período apagado da história oficial pelo Governo Mundial; os Poneglyphs guardam o que aconteceu",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "era-roger",
+   "nome": "Era de Gol D. Roger",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "Roger vira o Rei dos Piratas e é executado em Loguetown, abrindo a Grande Era dos Piratas",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "id": "era-infancia-de-luffy",
+   "nome": "Infância de Luffy",
+   "ancora": "antes-da-obra",
+   "ordem": 3,
+   "descricao": "Luffy come a Gomu Gomu, Shanks perde o braço por ele; Ace e Sabo viram seus irmãos",
+   "fontes": [
+    "wp-luffy"
+   ]
+  },
+  {
+   "id": "era-paraiso",
+   "nome": "A primeira metade da Grand Line",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "de East Blue a Marineford",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "era-novo-mundo",
+   "nome": "O Novo Mundo",
+   "ancora": "obra",
+   "ordem": 5,
+   "descricao": "depois dos dois anos de treino: Ilha dos Tritões, Dressrosa, Whole Cake, Wano, Egghead e Elbaph",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "era-saga-final",
+   "nome": "Saga final (em andamento)",
+   "ancora": "depois-da-obra",
+   "ordem": 6,
+   "descricao": "a obra segue em publicação; o que vem depois de Elbaph ainda não foi contado",
+   "fontes": [
+    "wp-op"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "planeta-azul",
+   "nome": "Planeta Azul",
+   "descricao": "quatro mares separados pela Red Line e cortados pela Grand Line",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "ilha-do-ceu",
+   "nome": "ilhas do céu",
+   "descricao": "ilhas acima das nuvens, como Skypiea",
+   "fontes": [
+    "wp-luffy"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "frutas-do-diabo",
+   "nome": "frutas do diabo",
+   "descricao": "quem come uma fruta do diabo ganha um poder e perde a capacidade de nadar",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "haki",
+   "nome": "haki",
+   "descricao": "força de vontade que fere até usuários de fruta difíceis de tocar",
+   "fontes": [
+    "wp-op"
+   ]
+  }
+ ]
+}

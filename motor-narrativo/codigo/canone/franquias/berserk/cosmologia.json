@@ -1,0 +1,80 @@
+{
+ "eras": [
+  {
+   "id": "era-infancia-de-guts",
+   "nome": "Infância de Guts entre mercenários",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Guts cresce no bando de Gambino",
+   "fontes": [
+    "wp-berserk-personagens"
+   ]
+  },
+  {
+   "id": "era-era-de-ouro",
+   "nome": "A Era de Ouro (o Bando do Falcão)",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Guts com Griffith até o Eclipse",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "era-espadachim-negro",
+   "nome": "O Espadachim Negro e depois",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "a vingança, St. Albion, Falconia e Elfhelm",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "era-atual",
+   "nome": "Arco atual (em publicação)",
+   "ancora": "depois-da-obra",
+   "ordem": 4,
+   "descricao": "iniciado em 2023, ainda não descrito pela fonte",
+   "fontes": [
+    "wp-berserk"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-fisico",
+   "nome": "mundo físico",
+   "descricao": "reinos de inspiração medieval como Midland",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "mundo-astral",
+   "nome": "mundo astral",
+   "descricao": "camada dos espíritos e da magia, que invade o físico depois de Falconia",
+   "fontes": [
+    "wp-berserk"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "behelit",
+   "nome": "o Behelit",
+   "descricao": "quem tem um Behelit pode, num momento de desespero, oferecer quem ama em troca de virar Apóstolo",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "marca-do-sacrificio",
+   "nome": "a Marca do Sacrifício",
+   "descricao": "quem foi oferecido carrega uma marca que atrai espíritos e demônios à noite",
+   "fontes": [
+    "wp-berserk"
+   ]
+  }
+ ]
+}

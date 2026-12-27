@@ -1,0 +1,46 @@
+{
+ "lugares": [
+  {
+   "id": "domino",
+   "nome": "Domino",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "loja-de-jogos",
+   "nome": "loja de jogos de Sugoroku",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "kaiba-corp",
+   "nome": "Kaiba Corporation",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "ilha-de-pegasus",
+   "nome": "ilha do torneio de Pegasus",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "museu-de-domino",
+   "nome": "Museu de Domino",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "egito-antigo",
+   "nome": "Egito antigo",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  }
+ ]
+}

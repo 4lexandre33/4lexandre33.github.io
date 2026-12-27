@@ -1,0 +1,90 @@
+{
+ "eras": [
+  {
+   "id": "era-hisui",
+   "nome": "Hisui (passado de Sinnoh)",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Pokémon Legends: Arceus se passa antes de Diamond e Pearl, na região que viria a ser Sinnoh",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "era-geracoes",
+   "nome": "As regiões dos jogos principais",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "de Kanto (geração I) a Paldea (geração IX)",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "era-lumiose",
+   "nome": "Lumiose, cinco anos depois de X e Y",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "Pokémon Legends: Z-A",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "era-anime-ash",
+   "nome": "A jornada de Ash (anime)",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "de Kanto ao título de Campeão Mundial",
+   "fontes": [
+    "wp-anime"
+   ]
+  },
+  {
+   "id": "era-anime-horizons",
+   "nome": "Horizons (anime)",
+   "ancora": "depois-da-obra",
+   "ordem": 5,
+   "descricao": "Liko e Roy com os Rising Volt Tacklers",
+   "fontes": [
+    "wp-anime"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-pokemon",
+   "nome": "mundo Pokémon",
+   "descricao": "regiões onde pessoas e Pokémon vivem juntos",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "ultra-espaco",
+   "nome": "Ultra-espaço",
+   "descricao": "de onde vêm as Ultra Bestas (geração VII)",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "captura",
+   "nome": "captura e batalha",
+   "descricao": "treinadores capturam Pokémon e batalham; ginásios e Ligas organizam a disputa",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  },
+  {
+   "id": "evolucao",
+   "nome": "evolução",
+   "descricao": "Pokémon evoluem para outras formas; algumas regiões têm mecânicas como Mega Evolução e Dynamax",
+   "fontes": [
+    "wp-serie-jogos"
+   ]
+  }
+ ]
+}

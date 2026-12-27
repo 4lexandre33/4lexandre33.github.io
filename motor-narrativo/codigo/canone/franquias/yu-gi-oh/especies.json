@@ -1,0 +1,27 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-ygo"
+   ]
+  },
+  {
+   "id": "espirito",
+   "nome": "espírito antigo",
+   "descricao": "alma que habita um Item do Milênio",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "monstro-de-duelo",
+   "nome": "monstro de duelo",
+   "descricao": "criatura de carta que ganha forma com os poderes antigos",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  }
+ ]
+}

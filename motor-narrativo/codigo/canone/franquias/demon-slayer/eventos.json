@@ -1,0 +1,604 @@
+{
+ "eventos": [
+  {
+   "id": "ev-muzan-primeiro-demonio",
+   "titulo": "Muzan vira o primeiro demônio",
+   "ordem": 1,
+   "era": "era-muzan-surge",
+   "participantes": [
+    "muzan-kibutsuji"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "demon-slayer:sangue-de-muzan"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "ev-yoriichi-sol",
+   "titulo": "Yoriichi cria a Respiração do Sol; o gêmeo se torna o demônio Kokushibo",
+   "ordem": 2,
+   "era": "era-yoriichi",
+   "participantes": [
+    "yoriichi-tsugikuni",
+    "kokushibo",
+    "muzan-kibutsuji"
+   ],
+   "causas": [
+    "ev-muzan-primeiro-demonio"
+   ],
+   "gatilhos": [
+    "rivalidade-de-irmaos",
+    "virar-monstro"
+   ],
+   "muda": [
+    {
+     "personagem": "yoriichi-tsugikuni",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "ev-kanae-morre",
+   "titulo": "Doma mata Kanae Kocho",
+   "ordem": 3,
+   "era": "era-taisho",
+   "participantes": [
+    "doma",
+    "kanae-kocho"
+   ],
+   "causas": [],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "kanae-kocho",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "ev-familia-massacrada",
+   "titulo": "a família de Tanjiro é morta; Nezuko vira demônio; Giyu poupa os dois e manda Tanjiro a Urokodaki",
+   "ordem": 10,
+   "era": "era-taisho",
+   "participantes": [
+    "tanjiro-kamado",
+    "nezuko-kamado",
+    "giyu-tomioka",
+    "muzan-kibutsuji"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "familia-morta-por-demonio",
+    "demonio-que-nao-ataca"
+   ],
+   "muda": [
+    {
+     "personagem": "kie-kamado",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "nezuko-kamado",
+     "campo": "papel",
+     "valor": "demônio"
+    }
+   ],
+   "fontes": [
+    "wp-ds"
+   ],
+   "arco": "arco-abertura",
+   "lugar": "casa-kamado"
+  },
+  {
+   "id": "ev-selecao-final",
+   "titulo": "Tanjiro passa na Seleção Final",
+   "ordem": 11,
+   "era": "era-taisho",
+   "participantes": [
+    "tanjiro-kamado",
+    "sakonji-urokodaki"
+   ],
+   "causas": [
+    "ev-familia-massacrada"
+   ],
+   "gatilhos": [
+    "exame-de-promocao"
+   ],
+   "muda": [
+    {
+     "personagem": "tanjiro-kamado",
+     "campo": "afiliacao",
+     "valor": "tropa-de-cacadores"
+    }
+   ],
+   "fontes": [
+    "wp-ds"
+   ],
+   "arco": "arco-selecao-e-asakusa",
+   "lugar": "monte-sagiri"
+  },
+  {
+   "id": "ev-encontro-com-muzan",
+   "titulo": "em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko",
+   "ordem": 12,
+   "era": "era-taisho",
+   "participantes": [
+    "tanjiro-kamado",
+    "muzan-kibutsuji",
+    "tamayo",
+    "yushiro",
+    "nezuko-kamado"
+   ],
+   "causas": [
+    "ev-selecao-final"
+   ],
+   "gatilhos": [
+    "demon-slayer:cura-para-o-demonio",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds"
+   ],
+   "arco": "arco-selecao-e-asakusa",
+   "lugar": "asakusa"
+  },
+  {
+   "id": "ev-rui-derrotado",
+   "titulo": "no Monte Natagumo, Giyu mata Rui; Tanjiro desperta a Hinokami Kagura",
+   "ordem": 13,
+   "era": "era-taisho",
+   "participantes": [
+    "tanjiro-kamado",
+    "rui",
+    "giyu-tomioka",
+    "zenitsu-agatsuma",
+    "inosuke-hashibira",
+    "shinobu-kocho"
+   ],
+   "causas": [
+    "ev-encontro-com-muzan"
+   ],
+   "gatilhos": [
+    "demon-slayer:respiracao-do-sol-desperta"
+   ],
+   "muda": [
+    {
+     "personagem": "rui",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "tanjiro-kamado",
+     "campo": "poder",
+     "valor": "Hinokami Kagura"
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "arco": "arco-primeiras-missoes",
+   "lugar": "monte-natagumo"
+  },
+  {
+   "id": "ev-rengoku-morre",
+   "titulo": "no Trem Mugen, Rengoku ajuda a vencer Enmu e é morto por Akaza",
+   "ordem": 20,
+   "era": "era-taisho",
+   "participantes": [
+    "kyojuro-rengoku",
+    "akaza",
+    "enmu",
+    "tanjiro-kamado",
+    "zenitsu-agatsuma",
+    "inosuke-hashibira",
+    "nezuko-kamado"
+   ],
+   "causas": [
+    "ev-rui-derrotado"
+   ],
+   "gatilhos": [
+    "mestre-se-sacrifica",
+    "demon-slayer:hashira-cai"
+   ],
+   "muda": [
+    {
+     "personagem": "enmu",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kyojuro-rengoku",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ds"
+   ],
+   "arco": "arco-trem-mugen",
+   "lugar": "trem-mugen"
+  },
+  {
+   "id": "ev-distrito-do-prazer",
+   "titulo": "no Distrito do Entretenimento, o grupo e Tengen derrotam Daki e Gyutaro, a Sexta Lua Superior",
+   "ordem": 21,
+   "era": "era-taisho",
+   "participantes": [
+    "tanjiro-kamado",
+    "tengen-uzui",
+    "daki",
+    "gyutaro",
+    "zenitsu-agatsuma",
+    "inosuke-hashibira",
+    "nezuko-kamado"
+   ],
+   "causas": [
+    "ev-rengoku-morre"
+   ],
+   "gatilhos": [
+    "missao-de-infiltracao",
+    "lua-ou-escalao-demonio"
+   ],
+   "muda": [
+    {
+     "personagem": "daki",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "gyutaro",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ds"
+   ],
+   "arco": "arco-luas-superiores",
+   "lugar": "distrito-do-prazer"
+  },
+  {
+   "id": "ev-vila-dos-ferreiros",
+   "titulo": "na Vila dos Ferreiros caem Gyokko e Hantengu; Nezuko fica imune ao sol",
+   "ordem": 22,
+   "era": "era-taisho",
+   "participantes": [
+    "tanjiro-kamado",
+    "muichiro-tokito",
+    "mitsuri-kanroji",
+    "genya-shinazugawa",
+    "gyokko",
+    "hantengu",
+    "nezuko-kamado"
+   ],
+   "causas": [
+    "ev-distrito-do-prazer"
+   ],
+   "gatilhos": [
+    "demon-slayer:demonio-vence-o-sol"
+   ],
+   "muda": [
+    {
+     "personagem": "gyokko",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "hantengu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ds"
+   ],
+   "arco": "arco-luas-superiores",
+   "lugar": "vila-dos-ferreiros"
+  },
+  {
+   "id": "ev-kagaya-se-sacrifica",
+   "titulo": "Kagaya se explode com a família para ferir Muzan",
+   "ordem": 30,
+   "era": "era-taisho",
+   "participantes": [
+    "kagaya-ubuyashiki",
+    "amane-ubuyashiki",
+    "muzan-kibutsuji"
+   ],
+   "causas": [
+    "ev-vila-dos-ferreiros"
+   ],
+   "gatilhos": [
+    "lider-cai",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "kagaya-ubuyashiki",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "amane-ubuyashiki",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kiriya-ubuyashiki",
+     "campo": "papel",
+     "valor": "líder"
+    }
+   ],
+   "fontes": [
+    "wp-ds"
+   ],
+   "arco": "arco-castelo-infinito",
+   "lugar": "mansao-ubuyashiki"
+  },
+  {
+   "id": "ev-shinobu-e-doma",
+   "titulo": "Shinobu se deixa devorar envenenando Doma; Kanao e Inosuke o matam",
+   "ordem": 31,
+   "era": "era-taisho",
+   "participantes": [
+    "shinobu-kocho",
+    "doma",
+    "kanao-tsuyuri",
+    "inosuke-hashibira"
+   ],
+   "causas": [
+    "ev-kagaya-se-sacrifica"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "shinobu-kocho",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "doma",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "arco": "arco-castelo-infinito",
+   "lugar": "castelo-infinito-lugar"
+  },
+  {
+   "id": "ev-akaza-cai",
+   "titulo": "Akaza é vencido e se destrói",
+   "ordem": 32,
+   "era": "era-taisho",
+   "participantes": [
+    "akaza",
+    "tanjiro-kamado",
+    "giyu-tomioka"
+   ],
+   "causas": [
+    "ev-kagaya-se-sacrifica"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "akaza",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "arco": "arco-castelo-infinito",
+   "lugar": "castelo-infinito-lugar"
+  },
+  {
+   "id": "ev-kaigaku-cai",
+   "titulo": "Zenitsu mata Kaigaku",
+   "ordem": 32.5,
+   "era": "era-taisho",
+   "participantes": [
+    "zenitsu-agatsuma",
+    "kaigaku"
+   ],
+   "causas": [
+    "ev-kagaya-se-sacrifica"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "kaigaku",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "arco": "arco-castelo-infinito",
+   "lugar": "castelo-infinito-lugar"
+  },
+  {
+   "id": "ev-kokushibo-cai",
+   "titulo": "Muichiro, Genya, Sanemi e Gyomei derrotam Kokushibo; Muichiro e Genya morrem",
+   "ordem": 33,
+   "era": "era-taisho",
+   "participantes": [
+    "kokushibo",
+    "muichiro-tokito",
+    "genya-shinazugawa",
+    "sanemi-shinazugawa",
+    "gyomei-himejima"
+   ],
+   "causas": [
+    "ev-kagaya-se-sacrifica"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "kokushibo",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "muichiro-tokito",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "genya-shinazugawa",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "arco": "arco-castelo-infinito",
+   "lugar": "castelo-infinito-lugar"
+  },
+  {
+   "id": "ev-tamayo-morre",
+   "titulo": "Muzan mata Tamayo, mas o veneno dela o enfraquece",
+   "ordem": 34,
+   "era": "era-taisho",
+   "participantes": [
+    "muzan-kibutsuji",
+    "tamayo"
+   ],
+   "causas": [
+    "ev-kagaya-se-sacrifica"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "tamayo",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ds"
+   ],
+   "arco": "arco-castelo-infinito"
+  },
+  {
+   "id": "ev-muzan-cai",
+   "titulo": "na batalha final, a maioria dos Hashira morre e Muzan é destruído pelo sol; ele transforma Tanjiro em demônio, e Nezuko, já humana, o traz de volta",
+   "ordem": 40,
+   "era": "era-taisho",
+   "participantes": [
+    "muzan-kibutsuji",
+    "tanjiro-kamado",
+    "nezuko-kamado",
+    "giyu-tomioka",
+    "gyomei-himejima",
+    "mitsuri-kanroji",
+    "obanai-iguro",
+    "sanemi-shinazugawa",
+    "kanao-tsuyuri",
+    "nakime"
+   ],
+   "causas": [
+    "ev-tamayo-morre",
+    "ev-kokushibo-cai"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "virar-monstro"
+   ],
+   "muda": [
+    {
+     "personagem": "muzan-kibutsuji",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "nakime",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "mitsuri-kanroji",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "obanai-iguro",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "gyomei-himejima",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ds"
+   ],
+   "arco": "arco-batalha-final"
+  },
+  {
+   "id": "ev-tropa-dissolvida",
+   "titulo": "todos os demônios morrem e a Tropa se dissolve; Tanjiro casa com Kanao, Zenitsu com Nezuko, Inosuke com Aoi",
+   "ordem": 41,
+   "era": "era-taisho",
+   "participantes": [
+    "tanjiro-kamado",
+    "kanao-tsuyuri",
+    "zenitsu-agatsuma",
+    "nezuko-kamado",
+    "inosuke-hashibira",
+    "aoi-kanzaki"
+   ],
+   "causas": [
+    "ev-muzan-cai"
+   ],
+   "gatilhos": [
+    "guerra-acabou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-descendentes",
+   "titulo": "no Japão de hoje, os descendentes vivem num mundo sem demônios",
+   "ordem": 50,
+   "era": "era-moderna",
+   "participantes": [
+    "kiriya-ubuyashiki"
+   ],
+   "causas": [
+    "ev-tropa-dissolvida"
+   ],
+   "gatilhos": [],
+   "muda": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "arco": "arco-epilogo"
+  }
+ ]
+}

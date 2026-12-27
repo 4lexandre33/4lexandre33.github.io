@@ -1,0 +1,19 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-sekirei"
+   ]
+  },
+  {
+   "id": "sekirei",
+   "nome": "Sekirei",
+   "descricao": "um dos 108 seres de fora da Terra",
+   "fontes": [
+    "wp-sekirei"
+   ]
+  }
+ ]
+}

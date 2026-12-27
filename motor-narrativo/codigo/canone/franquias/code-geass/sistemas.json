@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "geass",
+   "nome": "Geass e Knightmares",
+   "recurso": "vontade",
+   "regras": [
+    "o Geass vem de um contrato com quem tem um Code",
+    "cada Geass é diferente: obediência, parar o tempo, ler mentes",
+    "Knightmare Frames são robôs de guerra pilotados"
+   ],
+   "limites": [
+    "o Geass de Lelouch só funciona uma vez em cada pessoa",
+    "o Geass pode sair do controle"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  }
+ ]
+}

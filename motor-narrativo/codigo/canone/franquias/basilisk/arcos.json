@@ -1,0 +1,46 @@
+{
+ "arcos": [
+  {
+   "id": "arco-tregua",
+   "nome": "A trégua desfeita",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-herdeiros-noivos",
+    "ev-tregua-desfeita",
+    "ev-pergaminhos-lancados"
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "arco-guerra",
+   "nome": "A guerra dos dez",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-shougen-leva-o-pergaminho",
+    "ev-tenzen-queima",
+    "ev-gennosuke-em-iga",
+    "ev-saemon-disfarcado"
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "arco-herdeiros",
+   "nome": "O confronto dos herdeiros",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-perdas-pesadas",
+    "ev-herdeiros-frente-a-frente"
+   ],
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  }
+ ]
+}

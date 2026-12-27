@@ -1,0 +1,19 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-digimon"
+   ]
+  },
+  {
+   "id": "digimon",
+   "nome": "Digimon",
+   "descricao": "ser de dados do Mundo Digital",
+   "fontes": [
+    "wp-digimon"
+   ]
+  }
+ ]
+}

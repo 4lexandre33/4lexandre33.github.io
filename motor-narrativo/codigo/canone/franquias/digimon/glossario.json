@@ -1,0 +1,49 @@
+{
+ "termos": [
+  {
+   "id": "digivice",
+   "termo": "Digivice",
+   "original": "dejivaisu",
+   "def": "aparelho que dá poder ao parceiro",
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "brasao",
+   "termo": "Brasão",
+   "original": "monshō",
+   "def": "símbolo da virtude de cada criança",
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "digievolucao-termo",
+   "termo": "digievolução",
+   "original": "shinka",
+   "def": "Digimon muda de nível",
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "dna",
+   "termo": "DNA digievolução",
+   "original": "jogures",
+   "def": "fusão de dois Digimon",
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "biomerge",
+   "termo": "Biomerge",
+   "original": "matrix evolution",
+   "def": "criança e parceiro viram um",
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  }
+ ]
+}

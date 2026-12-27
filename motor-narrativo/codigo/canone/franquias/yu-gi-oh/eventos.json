@@ -1,0 +1,443 @@
+{
+ "eventos": [
+  {
+   "id": "ev-zorc-egito",
+   "titulo": "no Egito antigo, os Itens do Milênio são feitos e Zorc ameaça o reino; Atem sela a própria memória",
+   "ordem": 1,
+   "era": "era-egito",
+   "participantes": [
+    "atem",
+    "akhenaden",
+    "zorc",
+    "priest-seto",
+    "mahad",
+    "shada"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "yu-gi-oh:itens-do-milenio",
+    "objeto-amaldicoado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "lugar": "egito-antigo"
+  },
+  {
+   "id": "ev-kisara-e-akhenaden",
+   "titulo": "Kisara, guardiã do Dragão Branco, mata Akhenaden na forma do dragão",
+   "ordem": 2,
+   "era": "era-egito",
+   "participantes": [
+    "kisara",
+    "akhenaden",
+    "priest-seto"
+   ],
+   "causas": [
+    "ev-zorc-egito"
+   ],
+   "gatilhos": [],
+   "muda": [
+    {
+     "personagem": "akhenaden",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "lugar": "egito-antigo",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-quebra-cabeca",
+   "titulo": "Yugi monta o Quebra-Cabeça do Milênio e liberta um espírito que desafia vilões para Jogos das Sombras",
+   "ordem": 10,
+   "era": "era-yugi",
+   "participantes": [
+    "yugi-mutou",
+    "atem",
+    "sugoroku-mutou"
+   ],
+   "causas": [
+    "ev-zorc-egito"
+   ],
+   "gatilhos": [
+    "espirito-antigo-no-artefato",
+    "yu-gi-oh:itens-do-milenio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo"
+   ],
+   "arco": "arco-jogos-das-sombras",
+   "lugar": "loja-de-jogos"
+  },
+  {
+   "id": "ev-jogos-das-sombras",
+   "titulo": "o espírito pune valentões e vigaristas com Jogos das Sombras",
+   "ordem": 11,
+   "era": "era-yugi",
+   "participantes": [
+    "atem",
+    "yugi-mutou",
+    "katsuya-jonouchi",
+    "anzu-mazaki",
+    "hiroto-honda"
+   ],
+   "causas": [
+    "ev-quebra-cabeca"
+   ],
+   "gatilhos": [
+    "jogo-das-sombras"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-jogos-das-sombras",
+   "lugar": "domino"
+  },
+  {
+   "id": "ev-death-t",
+   "titulo": "Kaiba prende Yugi e os amigos no parque Death-T; a castigo do espírito, Kaiba cai em coma",
+   "ordem": 20,
+   "era": "era-yugi",
+   "participantes": [
+    "seto-kaiba",
+    "yugi-mutou",
+    "atem",
+    "katsuya-jonouchi",
+    "mokuba-kaiba"
+   ],
+   "causas": [
+    "ev-jogos-das-sombras"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "armadilha"
+   ],
+   "muda": [
+    {
+     "personagem": "seto-kaiba",
+     "campo": "papel",
+     "valor": "em coma"
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-death-t",
+   "lugar": "kaiba-corp"
+  },
+  {
+   "id": "ev-torneio-de-pegasus",
+   "titulo": "Pegasus rouba a alma de Sugoroku e chama Yugi para o torneio na ilha; Yugi o vence",
+   "ordem": 30,
+   "era": "era-yugi",
+   "participantes": [
+    "pegasus",
+    "yugi-mutou",
+    "atem",
+    "sugoroku-mutou",
+    "katsuya-jonouchi",
+    "mai-kujaku",
+    "insector-haga",
+    "dinosaur-ryuzaki",
+    "bandit-keith",
+    "seto-kaiba"
+   ],
+   "causas": [
+    "ev-death-t"
+   ],
+   "gatilhos": [
+    "torneio",
+    "sequestro",
+    "yu-gi-oh:alma-em-jogo"
+   ],
+   "muda": [
+    {
+     "personagem": "seto-kaiba",
+     "campo": "papel",
+     "valor": "livre"
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-torneio-de-pegasus",
+   "lugar": "ilha-de-pegasus"
+  },
+  {
+   "id": "ev-pegasus-morto",
+   "titulo": "Bakura Sombrio mata Pegasus e toma o Olho do Milênio",
+   "ordem": 31,
+   "era": "era-yugi",
+   "participantes": [
+    "bakura-sombrio",
+    "pegasus"
+   ],
+   "causas": [
+    "ev-torneio-de-pegasus"
+   ],
+   "gatilhos": [
+    "roubo"
+   ],
+   "muda": [
+    {
+     "personagem": "pegasus",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-torneio-de-pegasus",
+   "lugar": "ilha-de-pegasus"
+  },
+  {
+   "id": "ev-battle-city",
+   "titulo": "no torneio Battle City, os Ghouls de Marik caçam as cartas dos deuses egípcios",
+   "ordem": 40,
+   "era": "era-yugi",
+   "participantes": [
+    "marik-ishtar",
+    "marik-sombrio",
+    "yugi-mutou",
+    "atem",
+    "seto-kaiba",
+    "ishizu-ishtar",
+    "rishid-ishtar",
+    "katsuya-jonouchi",
+    "espa-roba"
+   ],
+   "causas": [
+    "ev-pegasus-morto"
+   ],
+   "gatilhos": [
+    "torneio",
+    "organizacao-vila"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-battle-city",
+   "lugar": "domino"
+  },
+  {
+   "id": "ev-marik-sombrio-cai",
+   "titulo": "Marik se rende e o Marik Sombrio é destruído; Kaiba deixa a história",
+   "ordem": 41,
+   "era": "era-yugi",
+   "participantes": [
+    "marik-ishtar",
+    "marik-sombrio",
+    "atem",
+    "yugi-mutou",
+    "seto-kaiba"
+   ],
+   "causas": [
+    "ev-battle-city"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "reconciliacao"
+   ],
+   "muda": [
+    {
+     "personagem": "marik-sombrio",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-battle-city",
+   "lugar": "domino"
+  },
+  {
+   "id": "ev-mundo-das-memorias",
+   "titulo": "Atem entra no mundo das próprias memórias no Egito; Bakura Sombrio quer ressuscitar Zorc; Shada morre protegendo Atem",
+   "ordem": 50,
+   "era": "era-yugi",
+   "participantes": [
+    "atem",
+    "bakura-sombrio",
+    "zorc",
+    "priest-seto",
+    "shada",
+    "mahad",
+    "isis",
+    "mana",
+    "siamun",
+    "yugi-mutou"
+   ],
+   "causas": [
+    "ev-marik-sombrio-cai"
+   ],
+   "gatilhos": [
+    "memorias-de-outra-vida",
+    "verdade-do-mundo"
+   ],
+   "muda": [
+    {
+     "personagem": "shada",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-mundo-das-memorias",
+   "lugar": "egito-antigo"
+  },
+  {
+   "id": "ev-zorc-derrotado",
+   "titulo": "Atem derrota Zorc e impede o retorno dele",
+   "ordem": 51,
+   "era": "era-yugi",
+   "participantes": [
+    "atem",
+    "zorc",
+    "bakura-sombrio",
+    "priest-seto"
+   ],
+   "causas": [
+    "ev-mundo-das-memorias"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [
+    {
+     "personagem": "zorc",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "bakura-sombrio",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-mundo-das-memorias",
+   "lugar": "egito-antigo"
+  },
+  {
+   "id": "ev-batalha-cerimonial",
+   "titulo": "Yugi vence Atem na Batalha Cerimonial e o faraó segue para o além",
+   "ordem": 60,
+   "era": "era-yugi",
+   "participantes": [
+    "yugi-mutou",
+    "atem",
+    "katsuya-jonouchi",
+    "anzu-mazaki",
+    "hiroto-honda",
+    "ishizu-ishtar",
+    "marik-ishtar"
+   ],
+   "causas": [
+    "ev-zorc-derrotado"
+   ],
+   "gatilhos": [
+    "yu-gi-oh:despedida-do-farao",
+    "separacao"
+   ],
+   "muda": [
+    {
+     "personagem": "atem",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-batalha-cerimonial",
+   "lugar": "egito-antigo"
+  },
+  {
+   "id": "ev-mundo-virtual",
+   "titulo": "no anime, Noa prende o grupo no mundo virtual; os Cinco Grandes são apagados",
+   "ordem": 42,
+   "era": "era-yugi",
+   "participantes": [
+    "noa-kaiba",
+    "gozaburo-kaiba",
+    "seto-kaiba",
+    "yugi-mutou",
+    "atem"
+   ],
+   "causas": [
+    "ev-battle-city"
+   ],
+   "gatilhos": [
+    "preso-num-jogo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-mundo-virtual",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-doma",
+   "titulo": "no anime, Dartz e o Orichalcos selam almas; Dartz é derrotado",
+   "ordem": 43,
+   "era": "era-yugi",
+   "participantes": [
+    "dartz",
+    "yugi-mutou",
+    "atem",
+    "katsuya-jonouchi",
+    "seto-kaiba",
+    "mai-kujaku"
+   ],
+   "causas": [
+    "ev-mundo-virtual"
+   ],
+   "gatilhos": [
+    "jogo-das-sombras",
+    "objeto-amaldicoado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "arco": "arco-doma",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-dark-side",
+   "titulo": "depois do mangá, Diva e o Cubo Quântico; Atem volta brevemente",
+   "ordem": 70,
+   "era": "era-depois",
+   "participantes": [
+    "diva",
+    "yugi-mutou",
+    "seto-kaiba"
+   ],
+   "causas": [
+    "ev-batalha-cerimonial"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ygo"
+   ]
+  }
+ ]
+}

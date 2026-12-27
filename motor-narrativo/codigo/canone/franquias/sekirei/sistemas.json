@@ -1,0 +1,25 @@
+{
+ "sistemas": [
+  {
+   "id": "sekirei",
+   "nome": "poder dos Sekirei",
+   "recurso": "força do vínculo",
+   "regras": [
+    "cada Sekirei tem um número de 1 a 108",
+    "o Sekirei alado usa o poder pleno",
+    "o Plano é uma disputa de eliminação entre Sekirei e seus Ashikabi"
+   ],
+   "limites": [
+    "Sekirei eliminado perde a função até ser restaurado",
+    "a MBI vigia a cidade"
+   ],
+   "niveis": [
+    "não alado",
+    "alado"
+   ],
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  }
+ ]
+}

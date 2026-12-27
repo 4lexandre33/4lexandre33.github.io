@@ -1,0 +1,19 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-cg"
+   ]
+  },
+  {
+   "id": "imortal-do-code",
+   "nome": "portador do Code",
+   "descricao": "imortal que concede o Geass, como C.C.",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  }
+ ]
+}

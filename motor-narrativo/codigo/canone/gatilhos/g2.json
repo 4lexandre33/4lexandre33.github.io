@@ -1,0 +1,2255 @@
+{
+"nivel": 2,
+"nome": "G2 · gêneros e tropos",
+"descricao": "Como cada gênero costuma apresentar as situações arquetípicas. Herdam dos pais G1; trazem gêneros e objetivos próprios. Texto escrito para o motor.",
+"gatilhos": [
+{
+"id": "acordar-em-outro-corpo",
+"nome": "acorda no corpo de um personagem",
+"pais": [
+"mudanca-de-corpo",
+"memorias-de-outra-vida"
+],
+"generos": [
+"transmigracao"
+],
+"def": "a alma de alguém de outro mundo acorda dentro de um personagem que já existia",
+"objetivos": [
+"esconder que não é o dono do corpo",
+"usar o que sabe da história",
+"evitar o destino do dono do corpo"
+]
+},
+{
+"id": "renascer-com-memorias",
+"nome": "renasce com as memórias da vida anterior",
+"pais": [
+"memorias-de-outra-vida",
+"nascimento"
+],
+"generos": [
+"reencarnacao"
+],
+"def": "nasce de novo, bebê, lembrando de tudo",
+"objetivos": [
+"crescer sem levantar suspeita",
+"aproveitar a vantagem de começar cedo",
+"reencontrar quem perdeu na outra vida"
+]
+},
+{
+"id": "conhecimento-do-enredo",
+"nome": "conhece o enredo de antemão",
+"pais": [
+"memorias-de-outra-vida",
+"profecia"
+],
+"generos": [
+"transmigracao",
+"reencarnacao",
+"insercao"
+],
+"def": "sabe o que vai acontecer porque conhecia a história como obra",
+"objetivos": [
+"impedir as tragédias",
+"usar o futuro a seu favor",
+"decidir o quanto mudar"
+]
+},
+{
+"id": "o-enredo-diverge",
+"nome": "a história sai do roteiro",
+"pais": [
+"plano-falha",
+"revelacao"
+],
+"generos": [
+"transmigracao",
+"reencarnacao",
+"insercao"
+],
+"def": "algo acontece diferente do que ele sabia, por causa dele ou não",
+"objetivos": [
+"recalcular",
+"descobrir o que mudou",
+"aceitar que não sabe mais"
+]
+},
+{
+"id": "efeito-borboleta",
+"nome": "uma mudança pequena gera outra grande",
+"pais": [
+"plano-falha",
+"revelacao",
+"acidente"
+],
+"generos": [
+"transmigracao",
+"reencarnacao",
+"regressao"
+],
+"def": "uma ação dele para ajudar provoca uma catástrofe que não estava no roteiro",
+"objetivos": [
+"consertar o estrago",
+"assumir a culpa"
+],
+"relacionados": [
+"o-enredo-diverge"
+]
+},
+{
+"id": "destino-do-dono-do-corpo",
+"nome": "o destino trágico do corpo",
+"pais": [
+"morte-anunciada",
+"mudanca-de-corpo",
+"memorias-de-outra-vida"
+],
+"generos": [
+"transmigracao"
+],
+"def": "o personagem cujo corpo ocupa morria cedo ou virava vilão",
+"objetivos": [
+"fugir do destino",
+"mudar a fama do corpo"
+],
+"relacionados": [
+"acordar-em-outro-corpo"
+]
+},
+{
+"id": "reconhecido-por-alguem-proximo",
+"nome": "alguém percebe que ele mudou",
+"pais": [
+"mascara-caida",
+"reencontro"
+],
+"generos": [
+"transmigracao"
+],
+"def": "um parente ou amigo do dono do corpo nota a diferença",
+"objetivos": [
+"convencer",
+"confessar",
+"afastar quem desconfia"
+]
+},
+{
+"id": "invocado-para-outro-mundo",
+"nome": "é invocado para outro mundo",
+"pais": [
+"mundo-novo",
+"chamado"
+],
+"generos": [
+"isekai"
+],
+"def": "um ritual o puxa para um mundo de fantasia",
+"objetivos": [
+"voltar para casa",
+"cumprir o que pedem",
+"descobrir quem o invocou"
+]
+},
+{
+"id": "morte-e-isekai",
+"nome": "morre e acorda em outro mundo",
+"pais": [
+"morte-de-quem-cuidava",
+"mundo-novo"
+],
+"generos": [
+"isekai",
+"reencarnacao"
+],
+"def": "morre no mundo de origem e abre os olhos em outro",
+"objetivos": [
+"viver melhor desta vez",
+"entender por que foi escolhido"
+]
+},
+{
+"id": "deus-oferece-poder",
+"nome": "um deus oferece poder antes da nova vida",
+"pais": [
+"deus-ou-ser-superior-intervem",
+"oferta-de-poder"
+],
+"generos": [
+"isekai",
+"reencarnacao"
+],
+"def": "uma entidade oferece habilidades ou condições",
+"objetivos": [
+"escolher o poder",
+"negociar",
+"desconfiar do presente"
+]
+},
+{
+"id": "sistema-de-jogo",
+"nome": "interface de jogo aparece",
+"pais": [
+"despertar-de-poder",
+"misterio"
+],
+"generos": [
+"isekai",
+"transmigracao"
+],
+"def": "vê níveis, missões e atributos como num jogo",
+"objetivos": [
+"subir de nível",
+"cumprir missões",
+"descobrir quem controla o sistema"
+]
+},
+{
+"id": "preso-num-jogo",
+"nome": "preso dentro de um jogo",
+"pais": [
+"mundo-novo",
+"restricao"
+],
+"generos": [
+"isekai"
+],
+"def": "o mundo virtual virou o mundo real",
+"objetivos": [
+"achar a saída",
+"dominar o jogo",
+"proteger os outros jogadores"
+]
+},
+{
+"id": "personagem-inserido",
+"nome": "entra na história como alguém novo",
+"pais": [
+"mundo-novo",
+"estrangeiro-chega"
+],
+"generos": [
+"insercao"
+],
+"def": "aparece no mundo da obra como personagem que não existia",
+"objetivos": [
+"achar um lugar na história",
+"aproximar-se do elenco"
+]
+},
+{
+"id": "regressao-no-tempo",
+"nome": "volta no tempo para antes da tragédia",
+"pais": [
+"memorias-de-outra-vida",
+"morte-anunciada"
+],
+"generos": [
+"regressao"
+],
+"def": "depois de perder tudo, acorda no passado",
+"objetivos": [
+"impedir a tragédia",
+"guardar segredo",
+"mudar quem era"
+]
+},
+{
+"id": "viajante-entre-mundos",
+"nome": "atravessa para outro universo",
+"pais": [
+"mundo-novo",
+"fronteira-cruzada"
+],
+"generos": [
+"crossover"
+],
+"def": "passa de um universo de obra para outro",
+"objetivos": [
+"adaptar o poder",
+"voltar",
+"levar algo de um mundo para o outro"
+]
+},
+{
+"id": "poder-nao-funciona-aqui",
+"nome": "o poder de origem não funciona no destino",
+"pais": [
+"perda-de-poder",
+"mundo-novo"
+],
+"generos": [
+"crossover",
+"isekai"
+],
+"def": "as regras do novo mundo enfraquecem ou bloqueiam o que trazia",
+"objetivos": [
+"converter o poder",
+"aprender o sistema local"
+]
+},
+{
+"id": "dois-mundos-dois-tempos",
+"nome": "o tempo corre diferente nos dois mundos",
+"pais": [
+"volta-para-casa",
+"casa-mudada"
+],
+"generos": [
+"crossover",
+"isekai"
+],
+"def": "ao voltar, passou muito ou pouco tempo",
+"objetivos": [
+"recuperar o tempo perdido",
+"usar a diferença"
+]
+},
+{
+"id": "despertar-na-crise",
+"nome": "o poder desperta no momento de perigo",
+"pais": [
+"despertar-de-poder",
+"ataque-surpresa"
+],
+"generos": [
+"batalha"
+],
+"def": "diante da morte de alguém, um poder oculto acorda",
+"objetivos": [
+"controlar o poder",
+"proteger quem estava em risco"
+]
+},
+{
+"id": "treino-de-montanha",
+"nome": "treino isolado com mestre excêntrico",
+"pais": [
+"treino-com-mestre"
+],
+"generos": [
+"batalha",
+"ninja",
+"artes-marciais"
+],
+"def": "passa tempo longe treinando com alguém estranho e forte",
+"objetivos": [
+"dominar a técnica secreta",
+"ganhar o respeito do mestre"
+]
+},
+{
+"id": "nova-transformacao",
+"nome": "nova forma de poder",
+"pais": [
+"despertar-de-poder",
+"limite-atingido"
+],
+"generos": [
+"batalha"
+],
+"def": "supera o limite e alcança outro estágio",
+"objetivos": [
+"controlar a forma",
+"suportar o custo"
+]
+},
+{
+"id": "tecnica-proibida",
+"nome": "técnica proibida",
+"pais": [
+"atalho-proibido",
+"oferta-de-poder"
+],
+"generos": [
+"batalha",
+"ninja",
+"magia"
+],
+"def": "uma técnica poderosa custa vida, memória ou alma",
+"objetivos": [
+"usar mesmo assim",
+"achar alternativa"
+]
+},
+{
+"id": "poder-selado-dentro",
+"nome": "poder selado dentro dele",
+"pais": [
+"maldicao",
+"verdadeira-origem"
+],
+"generos": [
+"batalha",
+"ninja",
+"sobrenatural"
+],
+"def": "carrega algo enorme preso no corpo",
+"objetivos": [
+"dominar o que está selado",
+"ser aceito pelos outros"
+]
+},
+{
+"id": "torneio-de-artes-marciais",
+"nome": "torneio de lutas",
+"pais": [
+"torneio"
+],
+"generos": [
+"batalha",
+"artes-marciais"
+],
+"def": "lutadores de toda parte disputam",
+"objetivos": [
+"vencer",
+"enfrentar o rival na final"
+]
+},
+{
+"id": "exame-de-promocao",
+"nome": "exame de promoção perigoso",
+"pais": [
+"exame-ou-prova"
+],
+"generos": [
+"batalha",
+"ninja",
+"escola-de-poderes"
+],
+"def": "uma prova com risco de morte decide quem sobe",
+"objetivos": [
+"passar",
+"proteger o time",
+"descobrir o infiltrado"
+]
+},
+{
+"id": "rival-de-infancia",
+"nome": "rival desde a infância",
+"pais": [
+"rivalidade-de-irmaos",
+"primeiro-encontro-com-rival"
+],
+"generos": [
+"batalha"
+],
+"def": "um igual cresce ao lado dele, sempre um passo à frente ou atrás",
+"objetivos": [
+"alcançar o rival",
+"trazer o rival de volta"
+]
+},
+{
+"id": "rival-deserta",
+"nome": "o rival abandona o grupo",
+"pais": [
+"partida-de-alguem",
+"traicao-de-amigo"
+],
+"generos": [
+"batalha",
+"ninja"
+],
+"def": "o rival sai para buscar poder do lado escuro",
+"objetivos": [
+"trazer de volta",
+"deixar ir",
+"enfrentá-lo"
+]
+},
+{
+"id": "mestre-se-sacrifica",
+"nome": "o mestre se sacrifica",
+"pais": [
+"morte-do-mentor",
+"sacrificio-por-ele"
+],
+"generos": [
+"batalha"
+],
+"def": "o mentor morre segurando o inimigo para os outros fugirem",
+"objetivos": [
+"herdar a vontade do mestre",
+"vingar"
+]
+},
+{
+"id": "vila-atacada-pelo-vilao",
+"nome": "o vilão ataca a base",
+"pais": [
+"invasao",
+"destruicao-do-lar"
+],
+"generos": [
+"batalha",
+"ninja"
+],
+"def": "o inimigo arrasa o lugar onde o herói cresceu",
+"objetivos": [
+"defender",
+"reconstruir",
+"enfrentar o líder inimigo"
+]
+},
+{
+"id": "organizacao-vila",
+"nome": "organização criminosa de elite",
+"pais": [
+"inimigo-volta",
+"vilao-revela-plano"
+],
+"generos": [
+"batalha"
+],
+"def": "um grupo de vilões fortes persegue um objetivo maior",
+"objetivos": [
+"desmontar o grupo",
+"descobrir o líder"
+]
+},
+{
+"id": "grande-guerra-final",
+"nome": "guerra final",
+"pais": [
+"guerra-declarada",
+"fim-do-mundo-iminente"
+],
+"generos": [
+"batalha"
+],
+"def": "todos os lados se unem contra uma ameaça final",
+"objetivos": [
+"unir os inimigos",
+"vencer",
+"sobreviver"
+]
+},
+{
+"id": "power-up-pela-raiva",
+"nome": "explosão de poder pela raiva",
+"pais": [
+"despertar-de-poder",
+"ataque-surpresa",
+"morte-de-amigo"
+],
+"generos": [
+"batalha"
+],
+"def": "a morte de alguém dispara uma força descontrolada",
+"objetivos": [
+"controlar a raiva",
+"usar a força"
+],
+"relacionados": [
+"despertar-na-crise"
+]
+},
+{
+"id": "amigo-feito-inimigo",
+"nome": "o inimigo vira amigo depois de lutar",
+"pais": [
+"aliado-improvavel",
+"derrota-esmagadora"
+],
+"generos": [
+"batalha"
+],
+"def": "depois de apanhar ou vencer, o adversário muda de lado",
+"objetivos": [
+"aceitar o novo aliado",
+"confiar"
+]
+},
+{
+"id": "escola-de-herois",
+"nome": "escola de heróis ou magos",
+"pais": [
+"convite-para-escola"
+],
+"generos": [
+"escola-de-poderes"
+],
+"def": "entra numa escola que forma quem tem poder",
+"objetivos": [
+"ser o melhor da turma",
+"descobrir o segredo da escola"
+]
+},
+{
+"id": "festival-esportivo",
+"nome": "festival de competição da escola",
+"pais": [
+"torneio",
+"exame-ou-prova"
+],
+"generos": [
+"escola-de-poderes"
+],
+"def": "a escola faz uma disputa pública",
+"objetivos": [
+"chamar a atenção dos olheiros",
+"vencer o rival"
+]
+},
+{
+"id": "ataque-a-escola",
+"nome": "vilões atacam a escola",
+"pais": [
+"invasao",
+"ameaca-a-familia"
+],
+"generos": [
+"escola-de-poderes"
+],
+"def": "o lugar seguro é invadido",
+"objetivos": [
+"proteger os colegas",
+"expor o traidor"
+]
+},
+{
+"id": "estagio-com-profissional",
+"nome": "estágio com um profissional",
+"pais": [
+"treino-com-mestre",
+"missao-recebida"
+],
+"generos": [
+"escola-de-poderes"
+],
+"def": "aprende na prática com alguém da linha de frente",
+"objetivos": [
+"provar valor",
+"aprender o que a escola não ensina"
+]
+},
+{
+"id": "licenca-provisoria",
+"nome": "exame de licença",
+"pais": [
+"exame-ou-prova"
+],
+"generos": [
+"escola-de-poderes"
+],
+"def": "uma prova dá direito de usar o poder em público",
+"objetivos": [
+"passar",
+"ajudar o rival a passar"
+]
+},
+{
+"id": "piloto-escolhido",
+"nome": "escolhido para pilotar",
+"pais": [
+"missao-recebida",
+"papel-herdado"
+],
+"generos": [
+"mecha"
+],
+"def": "só ele consegue pilotar a máquina",
+"objetivos": [
+"recusar",
+"pilotar",
+"entender por que só ele"
+]
+},
+{
+"id": "anjo-ou-ameaca-gigante",
+"nome": "ameaça gigante ataca a cidade",
+"pais": [
+"monstro-solto",
+"fim-do-mundo-iminente"
+],
+"generos": [
+"mecha",
+"kaiju"
+],
+"def": "algo colossal aparece e só a máquina pode deter",
+"objetivos": [
+"derrotar a ameaça",
+"sobreviver ao combate"
+]
+},
+{
+"id": "sincronia-com-maquina",
+"nome": "sincronia com a máquina",
+"pais": [
+"despertar-de-poder",
+"mudanca-de-corpo"
+],
+"generos": [
+"mecha"
+],
+"def": "a máquina responde à mente e ao estado emocional dele",
+"objetivos": [
+"estabilizar a sincronia",
+"entender o que está dentro da máquina"
+]
+},
+{
+"id": "projeto-secreto",
+"nome": "projeto secreto por trás da guerra",
+"pais": [
+"verdade-do-mundo",
+"vilao-revela-plano"
+],
+"generos": [
+"mecha",
+"ficcao-cientifica"
+],
+"def": "quem comanda tem outro objetivo",
+"objetivos": [
+"descobrir o projeto",
+"impedir"
+]
+},
+{
+"id": "surto-zumbi",
+"nome": "o surto começa",
+"pais": [
+"colapso-da-ordem",
+"epidemia"
+],
+"generos": [
+"horror-sobrevivencia"
+],
+"def": "os mortos se levantam e atacam",
+"objetivos": [
+"fugir",
+"achar refúgio",
+"salvar os seus"
+]
+},
+{
+"id": "refugio-cai",
+"nome": "o refúgio cai",
+"pais": [
+"destruicao-do-lar",
+"armadilha"
+],
+"generos": [
+"horror-sobrevivencia"
+],
+"def": "o lugar seguro é invadido",
+"objetivos": [
+"achar outro refúgio",
+"decidir quem fica para trás"
+]
+},
+{
+"id": "humanos-sao-o-perigo",
+"nome": "os vivos são piores que os mortos",
+"pais": [
+"traicao-da-organizacao",
+"colapso-da-ordem"
+],
+"generos": [
+"horror-sobrevivencia"
+],
+"def": "outros sobreviventes se mostram o verdadeiro risco",
+"objetivos": [
+"negociar",
+"fugir",
+"enfrentar"
+]
+},
+{
+"id": "mordido",
+"nome": "alguém é mordido",
+"pais": [
+"morte-anunciada",
+"dilema"
+],
+"generos": [
+"horror-sobrevivencia"
+],
+"def": "um do grupo foi infectado",
+"objetivos": [
+"esconder",
+"matar antes da transformação",
+"achar cura"
+]
+},
+{
+"id": "jogo-mortal-anunciado",
+"nome": "um jogo de morte é anunciado",
+"pais": [
+"ultimato",
+"torneio"
+],
+"generos": [
+"jogo-mortal"
+],
+"def": "participantes são forçados a jogar e só um sobrevive",
+"objetivos": [
+"sobreviver",
+"achar aliados",
+"quebrar o jogo"
+]
+},
+{
+"id": "participante-revela-se",
+"nome": "outro participante se revela",
+"pais": [
+"identidade-do-vilao",
+"ameaca"
+],
+"generos": [
+"jogo-mortal"
+],
+"def": "descobre quem é um dos rivais do jogo",
+"objetivos": [
+"aliar",
+"eliminar",
+"esconder-se"
+]
+},
+{
+"id": "diario-do-futuro",
+"nome": "registro que mostra o futuro",
+"pais": [
+"profecia",
+"artefato-encontrado"
+],
+"generos": [
+"jogo-mortal",
+"sobrenatural"
+],
+"def": "um objeto mostra o que vai acontecer",
+"objetivos": [
+"usar o futuro",
+"proteger o objeto",
+"mudar o que está escrito"
+]
+},
+{
+"id": "alianca-instavel",
+"nome": "aliança instável",
+"pais": [
+"proposta-de-alianca",
+"lealdade-dividida"
+],
+"generos": [
+"jogo-mortal"
+],
+"def": "aliados que podem se trair a qualquer momento",
+"objetivos": [
+"manter a aliança",
+"trair primeiro"
+]
+},
+{
+"id": "primeiro-parceiro",
+"nome": "recebe o primeiro parceiro",
+"pais": [
+"criatura-encontrada"
+],
+"generos": [
+"monstros-parceiros"
+],
+"def": "ganha a criatura que vai acompanhá-lo",
+"objetivos": [
+"criar vínculo",
+"treinar juntos"
+]
+},
+{
+"id": "criatura-evolui",
+"nome": "o parceiro evolui",
+"pais": [
+"transformacao",
+"primeira-vitoria"
+],
+"generos": [
+"monstros-parceiros"
+],
+"def": "a criatura muda de forma e de força",
+"objetivos": [
+"controlar a nova forma",
+"manter o vínculo"
+]
+},
+{
+"id": "insignia-de-ginasio",
+"nome": "desafio de ginásio",
+"pais": [
+"desafio-de-rival",
+"exame-ou-prova"
+],
+"generos": [
+"monstros-parceiros"
+],
+"def": "um líder testa o treinador",
+"objetivos": [
+"vencer o líder",
+"aprender com a derrota"
+]
+},
+{
+"id": "criatura-lendaria",
+"nome": "criatura lendária aparece",
+"pais": [
+"deus-ou-ser-superior-intervem",
+"misterio"
+],
+"generos": [
+"monstros-parceiros"
+],
+"def": "um ser raro e poderoso se mostra",
+"objetivos": [
+"proteger a lenda",
+"impedir que seja capturada"
+]
+},
+{
+"id": "equipe-vila-de-criaturas",
+"nome": "equipe vilã quer criaturas",
+"pais": [
+"inimigo-volta",
+"vilao-revela-plano",
+"roubo"
+],
+"generos": [
+"monstros-parceiros"
+],
+"def": "um grupo rouba ou explora criaturas",
+"objetivos": [
+"frustrar o plano",
+"libertar as criaturas"
+],
+"relacionados": [
+"organizacao-vila"
+]
+},
+{
+"id": "liga-ou-campeonato",
+"nome": "campeonato",
+"pais": [
+"torneio"
+],
+"generos": [
+"monstros-parceiros"
+],
+"def": "a disputa final entre treinadores",
+"objetivos": [
+"chegar à final",
+"vencer o campeão"
+]
+},
+{
+"id": "digievolucao-pela-emocao",
+"nome": "evolução pela emoção",
+"pais": [
+"despertar-de-poder",
+"ataque-surpresa",
+"transformacao",
+"primeira-vitoria"
+],
+"generos": [
+"monstros-parceiros"
+],
+"def": "o parceiro evolui quando o vínculo é posto à prova",
+"objetivos": [
+"entender o que destravou",
+"repetir"
+],
+"relacionados": [
+"despertar-na-crise",
+"criatura-evolui"
+]
+},
+{
+"id": "mundo-digital",
+"nome": "mundo das criaturas",
+"pais": [
+"mundo-novo"
+],
+"generos": [
+"monstros-parceiros",
+"isekai"
+],
+"def": "é levado para o mundo onde as criaturas vivem",
+"objetivos": [
+"voltar",
+"salvar o mundo das criaturas"
+]
+},
+{
+"id": "duelo-decisivo",
+"nome": "duelo de cartas decisivo",
+"pais": [
+"desafio-de-rival"
+],
+"generos": [
+"duelo-de-cartas"
+],
+"def": "um duelo decide algo além do jogo",
+"objetivos": [
+"vencer",
+"achar a carta que falta"
+]
+},
+{
+"id": "jogo-das-sombras",
+"nome": "duelo com castigo real",
+"pais": [
+"ultimato",
+"torneio",
+"maldicao"
+],
+"generos": [
+"duelo-de-cartas",
+"sobrenatural"
+],
+"def": "perder custa a alma, a memória ou a vida",
+"objetivos": [
+"vencer",
+"salvar quem perdeu"
+],
+"relacionados": [
+"jogo-mortal-anunciado"
+]
+},
+{
+"id": "carta-lendaria",
+"nome": "carta lendária",
+"pais": [
+"artefato-encontrado",
+"ganho"
+],
+"generos": [
+"duelo-de-cartas"
+],
+"def": "uma carta rara e poderosa entra no jogo",
+"objetivos": [
+"merecer a carta",
+"proteger dos ladrões"
+]
+},
+{
+"id": "espirito-antigo-no-artefato",
+"nome": "espírito antigo no artefato",
+"pais": [
+"maldicao",
+"verdadeira-origem"
+],
+"generos": [
+"duelo-de-cartas",
+"sobrenatural"
+],
+"def": "uma alma de outra era mora num objeto e divide o corpo com ele",
+"objetivos": [
+"descobrir quem é o espírito",
+"separar os dois"
+],
+"relacionados": [
+"poder-selado-dentro"
+]
+},
+{
+"id": "missao-de-infiltracao",
+"nome": "missão de infiltração",
+"pais": [
+"missao-recebida",
+"segredo-guardado"
+],
+"generos": [
+"espionagem"
+],
+"def": "precisa entrar num lugar fingindo ser outro",
+"objetivos": [
+"não ser descoberto",
+"cumprir a missão"
+]
+},
+{
+"id": "familia-de-fachada",
+"nome": "família de fachada",
+"pais": [
+"casamento-arranjado",
+"segredo-guardado"
+],
+"generos": [
+"espionagem",
+"comedia"
+],
+"def": "monta uma família falsa para uma missão",
+"objetivos": [
+"manter a farsa",
+"não se apegar"
+]
+},
+{
+"id": "identidade-dupla",
+"nome": "vida dupla",
+"pais": [
+"segredo-guardado",
+"mascara-caida"
+],
+"generos": [
+"espionagem",
+"assassinos"
+],
+"def": "vive como pessoa comum e como agente secreto",
+"objetivos": [
+"separar as vidas",
+"proteger quem não sabe"
+]
+},
+{
+"id": "alvo-com-recompensa",
+"nome": "cabeça a prêmio",
+"pais": [
+"cacada",
+"divida"
+],
+"generos": [
+"assassinos",
+"espionagem"
+],
+"def": "uma recompensa é posta pela cabeça dele",
+"objetivos": [
+"sobreviver aos caçadores",
+"derrubar quem pagou"
+]
+},
+{
+"id": "aposentado-volta-a-ativa",
+"nome": "o aposentado volta à ativa",
+"pais": [
+"cacada",
+"ameaca-a-familia"
+],
+"generos": [
+"assassinos",
+"batalha"
+],
+"def": "alguém que largou a vida perigosa é puxado de volta",
+"objetivos": [
+"proteger a família",
+"voltar a parar"
+]
+},
+{
+"id": "amante-misteriosa-aparece",
+"nome": "alguém misterioso se instala na vida dele",
+"pais": [
+"estrangeiro-chega",
+"primeiro-encontro-com-amor"
+],
+"generos": [
+"romance",
+"harem"
+],
+"def": "uma pessoa sobrenatural ou excêntrica passa a morar com ele",
+"objetivos": [
+"proteger",
+"entender quem ela é"
+]
+},
+{
+"id": "varios-pretendentes",
+"nome": "vários pretendentes",
+"pais": [
+"triangulo-amoroso",
+"competicao-de-amor"
+],
+"generos": [
+"romance",
+"harem"
+],
+"def": "várias pessoas disputam o afeto dele",
+"objetivos": [
+"escolher",
+"manter a paz",
+"não magoar"
+]
+},
+{
+"id": "pacto-de-vinculo",
+"nome": "vínculo por pacto",
+"pais": [
+"pacto",
+"encontro"
+],
+"generos": [
+"romance",
+"sobrenatural"
+],
+"def": "um ritual liga os dois de modo sobrenatural",
+"objetivos": [
+"honrar o vínculo",
+"quebrar o vínculo"
+]
+},
+{
+"id": "escola-de-monstros",
+"nome": "escola de criaturas",
+"pais": [
+"convite-para-escola",
+"mundo-novo"
+],
+"generos": [
+"romance",
+"sobrenatural",
+"escola-de-poderes"
+],
+"def": "o humano entra numa escola só de seres sobrenaturais",
+"objetivos": [
+"esconder que é humano",
+"sobreviver"
+]
+},
+{
+"id": "regras-da-escola-absurdas",
+"nome": "regra absurda da escola",
+"pais": [
+"lei-injusta",
+"prisao"
+],
+"generos": [
+"comedia",
+"escola"
+],
+"def": "uma regra ou punição ridícula prende os protagonistas",
+"objetivos": [
+"escapar da punição",
+"derrubar quem manda"
+]
+},
+{
+"id": "punicao-coletiva",
+"nome": "punição coletiva",
+"pais": [
+"prisao",
+"humilhacao-publica"
+],
+"generos": [
+"comedia",
+"escola"
+],
+"def": "o grupo é punido junto",
+"objetivos": [
+"fugir",
+"provar inocência"
+]
+},
+{
+"id": "cacada-de-demonios",
+"nome": "caça a demônios",
+"pais": [
+"monstro-solto",
+"missao-recebida"
+],
+"generos": [
+"cacadores-de-demonios"
+],
+"def": "sai para caçar criaturas que devoram humanos",
+"objetivos": [
+"matar o demônio",
+"salvar quem foi atacado"
+]
+},
+{
+"id": "familia-morta-por-demonio",
+"nome": "família morta por demônio",
+"pais": [
+"massacre-da-familia",
+"virar-monstro"
+],
+"generos": [
+"cacadores-de-demonios"
+],
+"def": "a família é atacada e um sobrevivente vira criatura",
+"objetivos": [
+"curar quem virou",
+"vingar"
+]
+},
+{
+"id": "demonio-que-nao-ataca",
+"nome": "criatura que não ataca",
+"pais": [
+"aliado-improvavel",
+"amor-proibido"
+],
+"generos": [
+"cacadores-de-demonios",
+"sobrenatural"
+],
+"def": "um ser que devia ser inimigo protege humanos",
+"objetivos": [
+"proteger o ser",
+"convencer os outros"
+]
+},
+{
+"id": "pilares-ou-elite",
+"nome": "a elite dos caçadores",
+"pais": [
+"mudancaDeStatus",
+"encontro-com-mentor"
+],
+"generos": [
+"cacadores-de-demonios",
+"batalha"
+],
+"def": "os mais fortes da organização o testam",
+"objetivos": [
+"ser aceito",
+"provar valor"
+]
+},
+{
+"id": "lua-ou-escalao-demonio",
+"nome": "escalão de demônios",
+"pais": [
+"inimigo-volta",
+"vilao-revela-plano",
+"rival-mais-forte"
+],
+"generos": [
+"cacadores-de-demonios"
+],
+"def": "um dos generais do inimigo aparece",
+"objetivos": [
+"sobreviver",
+"derrotar",
+"tirar informação"
+],
+"relacionados": [
+"organizacao-vila"
+]
+},
+{
+"id": "morte-e-mundo-espiritual",
+"nome": "morre e vai ao mundo espiritual",
+"pais": [
+"morte-anunciada",
+"mundo-novo"
+],
+"generos": [
+"sobrenatural",
+"batalha"
+],
+"def": "depois de morrer ganha uma segunda chance como agente do além",
+"objetivos": [
+"voltar à vida",
+"cumprir as tarefas do além"
+]
+},
+{
+"id": "detetive-espiritual",
+"nome": "detetive do além",
+"pais": [
+"missao-recebida",
+"misterio"
+],
+"generos": [
+"sobrenatural"
+],
+"def": "investiga casos sobrenaturais por ordem do além",
+"objetivos": [
+"resolver o caso",
+"proteger humanos"
+]
+},
+{
+"id": "alma-ceifada",
+"nome": "alma levada",
+"pais": [
+"morte-anunciada",
+"sequestro"
+],
+"generos": [
+"sobrenatural",
+"batalha"
+],
+"def": "um espírito ou ceifador leva a alma de alguém",
+"objetivos": [
+"resgatar a alma",
+"proteger as outras"
+]
+},
+{
+"id": "espada-com-espirito",
+"nome": "espada com espírito",
+"pais": [
+"despertar-de-poder",
+"encontro"
+],
+"generos": [
+"sobrenatural",
+"batalha"
+],
+"def": "a arma tem uma alma que conversa com ele",
+"objetivos": [
+"conhecer o nome da arma",
+"liberar a forma final"
+]
+},
+{
+"id": "portal-para-outro-reino",
+"nome": "portal para outro reino",
+"pais": [
+"mundo-novo",
+"lugar-proibido"
+],
+"generos": [
+"sobrenatural",
+"fantasia"
+],
+"def": "uma passagem liga o mundo humano a outro plano",
+"objetivos": [
+"selar",
+"atravessar",
+"proteger a passagem"
+]
+},
+{
+"id": "poco-entre-eras",
+"nome": "passagem entre épocas",
+"pais": [
+"mundo-novo",
+"viagem-obrigatoria"
+],
+"generos": [
+"sobrenatural",
+"fantasia",
+"historico"
+],
+"def": "atravessa entre o presente e o passado",
+"objetivos": [
+"voltar",
+"viver nas duas épocas"
+]
+},
+{
+"id": "joia-estilhacada",
+"nome": "objeto mágico estilhaçado",
+"pais": [
+"perda-de-objeto-precioso",
+"cacada"
+],
+"generos": [
+"fantasia",
+"sobrenatural"
+],
+"def": "um objeto de poder se parte em muitos pedaços espalhados",
+"objetivos": [
+"recolher os fragmentos",
+"impedir o vilão de juntá-los"
+]
+},
+{
+"id": "cartas-ou-espiritos-soltos",
+"nome": "seres mágicos soltos",
+"pais": [
+"monstro-solto",
+"missao-recebida"
+],
+"generos": [
+"mahou-shoujo",
+"fantasia"
+],
+"def": "criaturas mágicas fogem e causam problemas",
+"objetivos": [
+"capturar",
+"ser digna de guardá-las"
+]
+},
+{
+"id": "guardiao-escolhido",
+"nome": "escolhido como guardião",
+"pais": [
+"chamado",
+"papel-herdado"
+],
+"generos": [
+"mahou-shoujo",
+"fantasia"
+],
+"def": "um ser mágico o escolhe para uma missão",
+"objetivos": [
+"aceitar",
+"crescer até merecer"
+]
+},
+{
+"id": "contrato-com-espirito",
+"nome": "contrato com espírito ou demônio",
+"pais": [
+"pacto",
+"oferta-de-poder"
+],
+"generos": [
+"fantasia",
+"magia",
+"sobrenatural"
+],
+"def": "um ser de outro plano empresta poder em troca de algo",
+"objetivos": [
+"cumprir o contrato",
+"sair do contrato"
+]
+},
+{
+"id": "grimorio-recebido",
+"nome": "recebe o grimório ou instrumento",
+"pais": [
+"despertar-de-poder",
+"mudancaDeStatus"
+],
+"generos": [
+"magia",
+"fantasia"
+],
+"def": "ganha o instrumento que mostra o tipo de magia dele",
+"objetivos": [
+"dominar a magia",
+"provar valor sem magia"
+]
+},
+{
+"id": "masmorra-ou-labirinto",
+"nome": "masmorra ou labirinto",
+"pais": [
+"lugar-proibido",
+"tesouro"
+],
+"generos": [
+"fantasia",
+"magia"
+],
+"def": "uma estrutura perigosa guarda poder",
+"objetivos": [
+"conquistar",
+"sair vivo"
+]
+},
+{
+"id": "rei-ou-reino-em-crise",
+"nome": "reino em crise",
+"pais": [
+"golpe-de-estado",
+"guerra-declarada"
+],
+"generos": [
+"fantasia",
+"politica"
+],
+"def": "o reino está em guerra, golpe ou decadência",
+"objetivos": [
+"salvar o reino",
+"tomar o poder",
+"fugir"
+]
+},
+{
+"id": "pecado-ou-cavaleiro-lendario",
+"nome": "cavaleiros lendários",
+"pais": [
+"reencontro",
+"falsa-acusacao"
+],
+"generos": [
+"fantasia",
+"batalha"
+],
+"def": "um grupo de guerreiros lendários acusados de traição",
+"objetivos": [
+"reunir o grupo",
+"limpar o nome"
+]
+},
+{
+"id": "grupo-de-mercenarios",
+"nome": "bando de mercenários",
+"pais": [
+"grupo-formado",
+"oportunidade"
+],
+"generos": [
+"fantasia-sombria"
+],
+"def": "entra num bando de guerra",
+"objetivos": [
+"subir no bando",
+"achar o próprio sonho"
+]
+},
+{
+"id": "eclipse-ou-sacrificio-ritual",
+"nome": "sacrifício ritual em massa",
+"pais": [
+"traicao-de-amigo",
+"massacre-da-familia"
+],
+"generos": [
+"fantasia-sombria"
+],
+"def": "um líder sacrifica os seus para ganhar poder",
+"objetivos": [
+"sobreviver",
+"vingar",
+"proteger quem sobrou"
+]
+},
+{
+"id": "marca-de-sacrificio",
+"nome": "marcado para morrer",
+"pais": [
+"maldicao",
+"cacada"
+],
+"generos": [
+"fantasia-sombria",
+"sobrenatural"
+],
+"def": "uma marca atrai criaturas toda noite",
+"objetivos": [
+"resistir",
+"quebrar a marca"
+]
+},
+{
+"id": "monstro-com-forma-humana",
+"nome": "criatura com forma humana",
+"pais": [
+"identidade-do-vilao",
+"virar-monstro"
+],
+"generos": [
+"fantasia-sombria",
+"cacadores-de-demonios"
+],
+"def": "alguém conhecido revela ser monstro",
+"objetivos": [
+"matar",
+"salvar",
+"entender"
+]
+},
+{
+"id": "clas-inimigos",
+"nome": "clãs inimigos",
+"pais": [
+"guerra-declarada",
+"amor-proibido"
+],
+"generos": [
+"ninja",
+"historico"
+],
+"def": "dois clãs com ódio antigo são lançados um contra o outro",
+"objetivos": [
+"sobreviver",
+"acabar com a guerra",
+"ficar junto de quem ama do outro lado"
+]
+},
+{
+"id": "pergaminho-com-nomes",
+"nome": "lista de quem deve morrer",
+"pais": [
+"ultimato",
+"torneio"
+],
+"generos": [
+"ninja",
+"historico",
+"jogo-mortal"
+],
+"def": "um documento lista os alvos de uma disputa",
+"objetivos": [
+"cumprir",
+"queimar a lista",
+"proteger os nomes"
+],
+"relacionados": [
+"jogo-mortal-anunciado"
+]
+},
+{
+"id": "ilha-de-imortalidade",
+"nome": "ilha do elixir",
+"pais": [
+"tesouro",
+"lugar-proibido"
+],
+"generos": [
+"historico",
+"fantasia-sombria"
+],
+"def": "uma ilha guarda o segredo da vida eterna",
+"objetivos": [
+"achar o elixir",
+"sobreviver à ilha"
+]
+},
+{
+"id": "condenado-ganha-perdao",
+"nome": "condenado recebe chance de perdão",
+"pais": [
+"prisao",
+"missao-recebida"
+],
+"generos": [
+"historico",
+"fantasia-sombria"
+],
+"def": "um preso pode ganhar a liberdade cumprindo uma missão mortal",
+"objetivos": [
+"cumprir",
+"fugir",
+"voltar para quem o espera"
+]
+},
+{
+"id": "espadachim-que-jurou-nao-matar",
+"nome": "o espadachim que jurou não matar",
+"pais": [
+"juramento",
+"culpa-por-morte"
+],
+"generos": [
+"historico",
+"samurai"
+],
+"def": "um antigo assassino vive jurando não tirar vidas",
+"objetivos": [
+"proteger sem matar",
+"encarar o passado"
+]
+},
+{
+"id": "era-mudou",
+"nome": "a era mudou",
+"pais": [
+"guerra-acabou",
+"mudancaDeStatus"
+],
+"generos": [
+"historico",
+"samurai"
+],
+"def": "o mundo virou e os guerreiros perderam o lugar",
+"objetivos": [
+"achar lugar na nova era",
+"resistir à mudança"
+]
+},
+{
+"id": "sonho-de-ser-o-maior",
+"nome": "sonho de ser o maior",
+"pais": [
+"chamado",
+"desafio-de-rival"
+],
+"generos": [
+"piratas",
+"aventura",
+"batalha"
+],
+"def": "declara que vai chegar ao topo do mundo",
+"objetivos": [
+"reunir tripulação",
+"chegar ao topo"
+]
+},
+{
+"id": "recrutar-companheiro",
+"nome": "recrutar um companheiro",
+"pais": [
+"encontro",
+"aliado-improvavel"
+],
+"generos": [
+"piratas",
+"aventura"
+],
+"def": "convence alguém a entrar no grupo",
+"objetivos": [
+"resolver o problema dele",
+"ganhar a confiança"
+]
+},
+{
+"id": "recompensa-aumenta",
+"nome": "a recompensa aumenta",
+"pais": [
+"mudancaDeStatus",
+"cacada"
+],
+"generos": [
+"piratas",
+"aventura"
+],
+"def": "o governo põe um preço maior na cabeça dele",
+"objetivos": [
+"fugir dos caçadores",
+"honrar a fama"
+]
+},
+{
+"id": "irmao-executado",
+"nome": "execução pública de um irmão",
+"pais": [
+"morte-de-amigo",
+"sequestro"
+],
+"generos": [
+"piratas",
+"aventura",
+"batalha"
+],
+"def": "alguém querido vai ser executado em público",
+"objetivos": [
+"invadir",
+"resgatar",
+"sobreviver à guerra"
+]
+},
+{
+"id": "governo-mundial-esconde",
+"nome": "o governo esconde a história",
+"pais": [
+"verdade-do-mundo",
+"segredo-de-familia"
+],
+"generos": [
+"piratas",
+"aventura"
+],
+"def": "o poder oficial apagou parte do passado",
+"objetivos": [
+"descobrir a história",
+"sobreviver à perseguição"
+]
+},
+{
+"id": "fruta-ou-poder-comido",
+"nome": "ganha poder comendo algo",
+"pais": [
+"despertar-de-poder",
+"tentacao"
+],
+"generos": [
+"piratas",
+"aventura",
+"culinaria"
+],
+"def": "comer algo dá poder com um preço",
+"objetivos": [
+"controlar o poder",
+"lidar com a fraqueza"
+]
+},
+{
+"id": "ingrediente-lendario",
+"nome": "ingrediente lendário",
+"pais": [
+"tesouro",
+"desafio-de-rival"
+],
+"generos": [
+"culinaria",
+"aventura"
+],
+"def": "existe um alimento raro e perigoso de conseguir",
+"objetivos": [
+"caçar o ingrediente",
+"preparar direito"
+]
+},
+{
+"id": "banquete-completo",
+"nome": "cardápio da vida",
+"pais": [
+"chamado",
+"desafio-de-rival"
+],
+"generos": [
+"culinaria",
+"aventura"
+],
+"def": "monta a lista dos pratos que quer comer na vida",
+"objetivos": [
+"completar o cardápio",
+"dividir com os amigos"
+],
+"relacionados": [
+"sonho-de-ser-o-maior"
+]
+},
+{
+"id": "alquimia-proibida",
+"nome": "transmutação proibida",
+"pais": [
+"atalho-proibido",
+"morte-de-quem-cuidava"
+],
+"generos": [
+"alquimia",
+"ciencia-magica"
+],
+"def": "tenta trazer alguém de volta com uma técnica proibida",
+"objetivos": [
+"desfazer o preço",
+"salvar o irmão"
+]
+},
+{
+"id": "troca-equivalente",
+"nome": "o preço da troca",
+"pais": [
+"perda-de-membro",
+"restricao"
+],
+"generos": [
+"alquimia",
+"ciencia-magica"
+],
+"def": "para ganhar algo é preciso pagar algo do mesmo valor",
+"objetivos": [
+"recuperar o que pagou",
+"aceitar o preço"
+]
+},
+{
+"id": "pedra-filosofal",
+"nome": "pedra que quebra a regra",
+"pais": [
+"tentacao",
+"verdade-do-mundo"
+],
+"generos": [
+"alquimia"
+],
+"def": "existe algo que permite ignorar o preço, feito de algo terrível",
+"objetivos": [
+"achar a pedra",
+"destruir",
+"recusar usar"
+]
+},
+{
+"id": "militar-com-poder",
+"nome": "serve ao exército com poder",
+"pais": [
+"obrigacao",
+"ordem-imoral"
+],
+"generos": [
+"alquimia",
+"politica"
+],
+"def": "o poder dele é usado pelo Estado",
+"objetivos": [
+"obedecer",
+"investigar os chefes"
+]
+},
+{
+"id": "poder-de-comando",
+"nome": "poder de comandar",
+"pais": [
+"oferta-de-poder",
+"pacto"
+],
+"generos": [
+"politica",
+"mecha",
+"sobrenatural"
+],
+"def": "ganha o poder de dar ordens que não podem ser recusadas",
+"objetivos": [
+"derrubar o império",
+"usar sem perder quem ama"
+]
+},
+{
+"id": "principe-exilado",
+"nome": "príncipe exilado",
+"pais": [
+"exilio",
+"herdeiro-escondido"
+],
+"generos": [
+"politica",
+"fantasia"
+],
+"def": "um herdeiro vive escondido longe do trono",
+"objetivos": [
+"vingar",
+"voltar ao trono",
+"mudar o reino"
+]
+},
+{
+"id": "mascarado-lider-rebelde",
+"nome": "líder rebelde mascarado",
+"pais": [
+"segredo-guardado",
+"mascara-caida",
+"injustica-social"
+],
+"generos": [
+"politica"
+],
+"def": "lidera uma revolta escondendo o rosto",
+"objetivos": [
+"derrubar o regime",
+"proteger quem sabe"
+],
+"relacionados": [
+"identidade-dupla"
+]
+},
+{
+"id": "nave-perdida-no-espaco",
+"nome": "nave perdida no espaço",
+"pais": [
+"desastre-natural",
+"restricao"
+],
+"generos": [
+"ficcao-cientifica",
+"sobrevivencia"
+],
+"def": "um grupo é lançado longe de casa e precisa voltar",
+"objetivos": [
+"voltar para casa",
+"achar o sabotador"
+]
+},
+{
+"id": "androide-com-sentimentos",
+"nome": "máquina com sentimentos",
+"pais": [
+"encontro",
+"amor-proibido"
+],
+"generos": [
+"ficcao-cientifica",
+"romance"
+],
+"def": "uma máquina ou androide desenvolve vontade própria",
+"objetivos": [
+"entender a máquina",
+"protegê-la"
+]
+},
+{
+"id": "assassino-entre-nos",
+"nome": "assassino entre nós",
+"pais": [
+"espiao-no-grupo",
+"armadilha"
+],
+"generos": [
+"ficcao-cientifica",
+"misterio",
+"jogo-mortal"
+],
+"def": "alguém do grupo tenta matar os outros",
+"objetivos": [
+"descobrir quem é",
+"sobreviver"
+]
+},
+{
+"id": "mundo-de-caminhos-ocultos",
+"nome": "mundo de seres além do comum",
+"pais": [
+"verdade-do-mundo",
+"despertar-de-poder"
+],
+"generos": [
+"misterio",
+"sobrenatural"
+],
+"def": "descobre uma sociedade oculta com poderes graduados",
+"objetivos": [
+"subir de sequência",
+"não perder a sanidade"
+]
+},
+{
+"id": "pocao-ou-sequencia",
+"nome": "ingere algo que muda o que é",
+"pais": [
+"transformacao",
+"atalho-proibido"
+],
+"generos": [
+"misterio",
+"sobrenatural"
+],
+"def": "tomar uma poção ou rito sobe de nível, com risco de perder o controle",
+"objetivos": [
+"digerir o poder",
+"não enlouquecer"
+]
+},
+{
+"id": "jogador-sem-poder-num-mundo-de-poderes",
+"nome": "sem poder num mundo de poderes",
+"pais": [
+"privacao",
+"humilhacao-publica"
+],
+"generos": [
+"escola-de-poderes",
+"magia",
+"batalha"
+],
+"def": "todos têm poder menos ele",
+"objetivos": [
+"provar valor sem poder",
+"achar outro caminho"
+]
+},
+{
+"id": "caca-a-lider-de-guilda",
+"nome": "caçador de licença",
+"pais": [
+"exame-ou-prova",
+"chamado"
+],
+"generos": [
+"batalha",
+"aventura"
+],
+"def": "uma licença dá acesso a lugares e caçadas proibidas",
+"objetivos": [
+"passar no exame",
+"achar quem procura"
+]
+},
+{
+"id": "pai-lendario-ausente",
+"nome": "o pai lendário sumido",
+"pais": [
+"pai-ausente",
+"chamado"
+],
+"generos": [
+"batalha",
+"aventura"
+],
+"def": "o pai é famoso e deixou tudo para ir atrás de algo",
+"objetivos": [
+"encontrar o pai",
+"superar o pai"
+]
+},
+{
+"id": "poder-com-voto",
+"nome": "poder com regra autoimposta",
+"pais": [
+"pacto",
+"juramento"
+],
+"generos": [
+"batalha"
+],
+"def": "uma restrição jurada aumenta o poder",
+"objetivos": [
+"cumprir a regra",
+"não ser forçado a quebrá-la"
+]
+},
+{
+"id": "formigas-ou-raca-predadora",
+"nome": "nova raça predadora",
+"pais": [
+"monstro-solto",
+"fim-do-mundo-iminente"
+],
+"generos": [
+"batalha",
+"ficcao-cientifica"
+],
+"def": "uma espécie nova ameaça a humanidade",
+"objetivos": [
+"deter a rainha",
+"entender o que querem"
+]
+},
+{
+"id": "mago-de-outro-mundo-domina",
+"nome": "jogador fica preso como seu personagem poderoso",
+"pais": [
+"mundo-novo",
+"restricao",
+"ascensao-ao-poder"
+],
+"generos": [
+"isekai"
+],
+"def": "o jogo acaba e ele continua no corpo do personagem que criou, agora num mundo real",
+"objetivos": [
+"descobrir se há outros jogadores",
+"manter a fachada de soberano"
+],
+"relacionados": [
+"preso-num-jogo"
+]
+},
+{
+"id": "subordinados-veneram",
+"nome": "subordinados veneram",
+"pais": [
+"ascensao-ao-poder",
+"obrigacao"
+],
+"generos": [
+"isekai",
+"politica"
+],
+"def": "seguidores fanáticos esperam ordens de um líder que não sabe o que fazer",
+"objetivos": [
+"não decepcionar",
+"controlar os excessos"
+]
+},
+{
+"id": "grupo-de-assassinos-contra-o-imperio",
+"nome": "assassinos contra o império",
+"pais": [
+"injustica-social",
+"grupo-formado"
+],
+"generos": [
+"fantasia-sombria",
+"assassinos"
+],
+"def": "um grupo mata em segredo os corruptos do império",
+"objetivos": [
+"derrubar o primeiro-ministro",
+"sobreviver"
+]
+},
+{
+"id": "arma-imperial",
+"nome": "arma imperial",
+"pais": [
+"artefato-encontrado",
+"despertar-de-poder"
+],
+"generos": [
+"fantasia-sombria",
+"batalha"
+],
+"def": "uma arma antiga dá poder e cobra do usuário",
+"objetivos": [
+"dominar a arma",
+"sobreviver ao custo"
+]
+}
+]
+}

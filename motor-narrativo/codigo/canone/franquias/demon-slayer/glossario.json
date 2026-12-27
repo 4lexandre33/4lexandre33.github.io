@@ -1,0 +1,58 @@
+{
+ "termos": [
+  {
+   "id": "respiracao-termo",
+   "termo": "respiração",
+   "original": "kokyū",
+   "def": "técnica de fôlego dos caçadores",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "hashira-termo",
+   "termo": "Hashira",
+   "original": "hashira",
+   "def": "os pilares da Tropa",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "nichirin",
+   "termo": "lâmina Nichirin",
+   "original": "nichirintō",
+   "def": "espada que mata demônios",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "kizuki",
+   "termo": "Doze Kizuki",
+   "original": "jūni kizuki",
+   "def": "os doze demônios mais fortes",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "arte-de-sangue",
+   "termo": "Arte Demoníaca de Sangue",
+   "original": "kekkijutsu",
+   "def": "poder próprio de um demônio",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "glicinia",
+   "termo": "glicínia",
+   "original": "fuji",
+   "def": "flor que afasta e envenena demônios",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  }
+ ]
+}

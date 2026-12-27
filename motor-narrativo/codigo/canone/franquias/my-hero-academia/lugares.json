@@ -1,0 +1,55 @@
+{
+ "lugares": [
+  {
+   "id": "shizuoka",
+   "nome": "Shizuoka",
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "ua",
+   "nome": "Escola U.A.",
+   "dentro": "shizuoka",
+   "fontes": [
+    "wp-mha"
+   ]
+  },
+  {
+   "id": "usj",
+   "nome": "USJ (centro de treino da U.A.)",
+   "dentro": "ua",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "hosu",
+   "nome": "Hosu",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "kamino",
+   "nome": "Kamino",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "jaku",
+   "nome": "cidade de Jaku",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "tartarus",
+   "nome": "prisão Tartarus",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "franquia": { "id": "mar-de-vidro", "formato": 1, "nome": "Mar de Vidro (franquia de exemplo, inventada para os testes)", "criadores": ["motor"], "generos": ["batalha", "aventura"], "tags": ["energia"],
+  "obras": [{ "id": "mangá", "titulo": "Mar de Vidro", "tipo": "manga", "anos": "2001–2005", "cont": "principal" }, { "id": "anime", "titulo": "Mar de Vidro (anime)", "tipo": "anime", "anos": "2003", "cont": "anime" }],
+  "continuidades": [{ "id": "principal", "nome": "mangá", "canonicidade": "principal" }, { "id": "anime", "nome": "anime com final próprio", "canonicidade": "divergente", "divergeDe": "principal", "divergeEm": "ev-duelo-final" }],
+  "referencias": { "arcos": ["Chegada", "Torneio", "Guerra"], "personagensNomeados": 8, "fonte": "f1" } },
+ "fontes": [{ "id": "f1", "titulo": "Bíblia da franquia de exemplo", "ref": "tests/ca/fixtures/lote-exemplo.json" }],
+ "cosmologia": {
+  "eras": [{ "id": "era-mitica", "nome": "Era em que o mar virou vidro", "ancora": "antes-da-obra", "ordem": 1, "descricao": "um deus quebrado espalhou os cacos no oceano", "fontes": ["f1"] },
+           { "id": "era-da-obra", "nome": "Anos da história", "ancora": "obra", "ordem": 2, "descricao": "a história principal", "fontes": ["f1"] },
+           { "id": "era-epilogo", "nome": "Depois da guerra", "ancora": "depois-da-obra", "ordem": 3, "descricao": "a paz frágil", "fontes": ["f1"] }],
+  "planos": [{ "id": "plano-mar", "nome": "o mar de vidro", "descricao": "o mundo comum", "fontes": ["f1"] }],
+  "leis": [{ "id": "lei-cacos", "nome": "os cacos dão poder", "descricao": "quem carrega um caco do deus ganha uma maré", "fontes": ["f1"] }] },
+ "lugares": [{ "id": "ilha-norte", "nome": "Ilha Norte", "fontes": ["f1"] }, { "id": "porto-velho", "nome": "Porto Velho", "dentro": "ilha-norte", "fontes": ["f1"] }, { "id": "arena", "nome": "Arena das Marés", "dentro": "ilha-norte", "fontes": ["f1"] }, { "id": "fortaleza", "nome": "Fortaleza Cinzenta", "fontes": ["f1"] }, { "id": "recife", "nome": "Recife Partido", "fontes": ["f1"] }],
+ "organizacoes": [{ "id": "guarda", "nome": "Guarda das Marés", "sede": "porto-velho", "lideres": ["velha-ina"], "fontes": ["f1"] }, { "id": "cinzentos", "nome": "Os Cinzentos", "sede": "fortaleza", "lideres": ["rei-cinza"], "fontes": ["f1"] }, { "id": "vila", "nome": "Vila do Porto", "fontes": ["f1"] }],
+ "sistemas": [{ "id": "mares", "nome": "marés", "recurso": "fôlego", "regras": ["cada caco dá uma maré", "usar demais seca o portador"], "limites": ["dois cacos matam"], "fontes": ["f1"] }],
+ "personagens": [
+  { "id": "kai", "nome": "Kai", "papel": "protagonista", "origem": "porto-velho", "afiliacoes": [{ "org": "vila" }, { "org": "guarda", "desde": "ev-entra-na-guarda" }], "poderes": [{ "nome": "maré azul", "sistema": "mares", "desde": "ev-caco" }], "familia": [{ "rel": "mãe", "id": "mae-kai" }], "estreia": "ev-chegada", "fontes": ["f1"] },
+  { "id": "mae-kai", "nome": "Lena", "papel": "mãe", "origem": "porto-velho", "afiliacoes": [{ "org": "vila" }], "fontes": ["f1"] },
+  { "id": "velha-ina", "nome": "Ina", "papel": "mentora", "afiliacoes": [{ "org": "guarda" }], "poderes": [{ "nome": "maré branca", "sistema": "mares" }], "fontes": ["f1"] },
+  { "id": "rui", "nome": "Rui", "papel": "rival", "afiliacoes": [{ "org": "guarda" }, { "org": "cinzentos", "desde": "ev-rui-deserta" }], "poderes": [{ "nome": "maré negra", "sistema": "mares" }], "fontes": ["f1"] },
+  { "id": "rei-cinza", "nome": "Rei Cinza", "papel": "vilão", "afiliacoes": [{ "org": "cinzentos" }], "poderes": [{ "nome": "maré morta", "sistema": "mares" }], "fontes": ["f1"] },
+  { "id": "tavo", "nome": "Tavo", "papel": "amigo", "afiliacoes": [{ "org": "vila" }], "fontes": ["f1"] }],
+ "arcos": [{ "id": "chegada", "nome": "Chegada", "obra": "mangá", "ordem": 1, "eventos": ["ev-chegada", "ev-caco"], "fontes": ["f1"] }, { "id": "torneio", "nome": "Torneio", "obra": "mangá", "ordem": 2, "eventos": ["ev-entra-na-guarda", "ev-rui-deserta"], "fontes": ["f1"] }, { "id": "guerra", "nome": "Guerra", "obra": "mangá", "ordem": 3, "eventos": ["ev-ina-morre", "ev-duelo-final", "ev-rei-cai"], "fontes": ["f1"] }],
+ "eventos": [
+  { "id": "ev-quebra-do-deus", "titulo": "o deus se quebra", "ordem": 1, "era": "era-mitica", "gatilhos": ["perda"], "fontes": ["f1"] },
+  { "id": "ev-chegada", "titulo": "Kai chega ao porto", "ordem": 10, "era": "era-da-obra", "arco": "chegada", "participantes": ["kai", "mae-kai"], "lugar": "porto-velho", "gatilhos": ["mar-de-vidro:caco-encontrado"], "fontes": ["f1"] },
+  { "id": "ev-caco", "titulo": "Kai acha um caco", "ordem": 11, "era": "era-da-obra", "arco": "chegada", "participantes": ["kai"], "causas": ["ev-chegada"], "muda": [{ "personagem": "kai", "campo": "poder", "valor": "maré azul" }], "gatilhos": ["mar-de-vidro:caco-encontrado"], "fontes": ["f1"] },
+  { "id": "ev-entra-na-guarda", "titulo": "Kai entra na Guarda", "ordem": 20, "era": "era-da-obra", "arco": "torneio", "participantes": ["kai", "velha-ina", "rui"], "lugar": "arena", "causas": ["ev-caco"], "muda": [{ "personagem": "kai", "campo": "afiliacao", "valor": "guarda" }], "fontes": ["f1"] },
+  { "id": "ev-rui-deserta", "titulo": "Rui foge para os Cinzentos", "ordem": 21, "era": "era-da-obra", "arco": "torneio", "participantes": ["rui"], "causas": ["ev-entra-na-guarda"], "muda": [{ "personagem": "rui", "campo": "afiliacao", "valor": "cinzentos" }, { "personagem": "rui", "campo": "afiliacao", "valor": "guarda", "sai": true }], "gatilhos": ["rival-deserta"], "fontes": ["f1"] },
+  { "id": "ev-ina-morre", "titulo": "Ina morre segurando o Rei Cinza", "ordem": 30, "era": "era-da-obra", "arco": "guerra", "participantes": ["velha-ina", "rei-cinza", "kai"], "lugar": "fortaleza", "causas": ["ev-rui-deserta"], "muda": [{ "personagem": "velha-ina", "campo": "vivo", "valor": false }], "gatilhos": ["mar-de-vidro:portador-cai"], "fontes": ["f1"] },
+  { "id": "ev-duelo-final", "titulo": "Kai enfrenta Rui", "ordem": 31, "era": "era-da-obra", "arco": "guerra", "participantes": ["kai", "rui"], "lugar": "recife", "causas": ["ev-ina-morre"], "fontes": ["f1"] },
+  { "id": "ev-rei-cai", "titulo": "o Rei Cinza cai", "ordem": 32, "era": "era-da-obra", "arco": "guerra", "participantes": ["kai", "rui", "rei-cinza"], "lugar": "fortaleza", "causas": ["ev-duelo-final"], "muda": [{ "personagem": "rei-cinza", "campo": "vivo", "valor": false }, { "personagem": "rui", "campo": "afiliacao", "valor": "cinzentos", "sai": true }], "fontes": ["f1"] },
+  { "id": "ev-anime-rui-morre", "titulo": "no anime, Rui morre no duelo", "ordem": 31.5, "era": "era-da-obra", "arco": "guerra", "cont": "anime", "participantes": ["kai", "rui"], "muda": [{ "personagem": "rui", "campo": "vivo", "valor": false }], "fontes": ["f1"] },
+  { "id": "ev-paz", "titulo": "a paz frágil", "ordem": 40, "era": "era-epilogo", "participantes": ["kai"], "causas": ["ev-rei-cai"], "fontes": ["f1"] }],
+ "gatilhos": [
+  { "id": "mar-de-vidro:caco-encontrado", "nivel": 3, "universo": "mar-de-vidro", "nome": "um caco do deus é encontrado", "def": "achar um caco dá uma maré e atrai os Cinzentos", "pais": ["artefato-encontrado", "despertar-de-poder"], "exemplos": ["ev-caco"], "fontes": ["f1"] },
+  { "id": "mar-de-vidro:portador-cai", "nivel": 3, "universo": "mar-de-vidro", "nome": "um portador de caco cai", "def": "quando um portador morre, o caco dele fica solto", "pais": ["mestre-se-sacrifica"], "exemplos": ["ev-ina-morre"], "fontes": ["f1"] },
+  { "id": "mar-de-vidro:morte-de-ina", "nivel": 4, "universo": "mar-de-vidro", "nome": "Ina morre na fortaleza", "def": "a mentora segura o Rei Cinza para Kai fugir", "pais": ["mar-de-vidro:portador-cai"], "exemplos": ["ev-ina-morre"], "fontes": ["f1"] },
+  { "id": "mar-de-vidro:rui-deserta", "nivel": 4, "universo": "mar-de-vidro", "nome": "Rui troca de lado", "def": "o rival vai buscar poder com os Cinzentos", "pais": ["rival-deserta"], "exemplos": ["ev-rui-deserta"], "fontes": ["f1"] },
+  { "id": "mar-de-vidro:rei-cai", "nivel": 4, "universo": "mar-de-vidro", "nome": "o Rei Cinza cai", "def": "o vilão é derrotado", "pais": ["grande-guerra-final"], "exemplos": ["ev-rei-cai"], "fontes": ["f1"] }],
+ "entradas": [
+  { "id": "entrar-como-kai", "nome": "acordar como Kai antes da chegada", "modos": ["transmigracao"], "corpo": "kai", "quando": "ev-chegada", "fontes": ["f1"] },
+  { "id": "renascer-no-porto", "nome": "nascer em Porto Velho anos antes", "modos": ["reencarnacao"], "quando": "ev-chegada", "fontes": ["f1"] },
+  { "id": "aparecer-no-torneio", "nome": "surgir como competidor no torneio", "modos": ["insercao", "invocacao"], "quando": "ev-entra-na-guarda", "fontes": ["f1"] }],
+ "glossario": [{ "id": "mare", "termo": "maré", "original": "maré", "def": "o poder de um caco", "fontes": ["f1"] }]
+}

@@ -1,0 +1,50 @@
+{
+ "entradas": [
+  {
+   "id": "colega-de-yugi",
+   "nome": "entrar como colega de turma de Yugi antes do Quebra-Cabeça",
+   "modos": [
+    "insercao",
+    "invocacao"
+   ],
+   "quando": "ev-quebra-cabeca",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-jonouchi",
+   "nome": "acordar como Jonouchi antes do torneio de Pegasus",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-torneio-de-pegasus",
+   "corpo": "katsuya-jonouchi",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "sacerdote-no-egito",
+   "nome": "renascer no Egito antigo como aprendiz de sacerdote",
+   "modos": [
+    "reencarnacao"
+   ],
+   "quando": "ev-zorc-egito",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  },
+  {
+   "id": "antes-de-battle-city",
+   "nome": "voltar para antes de Battle City",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-battle-city",
+   "fontes": [
+    "wp-ygo-personagens"
+   ]
+  }
+ ]
+}

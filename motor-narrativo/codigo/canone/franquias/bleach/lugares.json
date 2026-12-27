@@ -1,0 +1,79 @@
+{
+ "lugares": [
+  {
+   "id": "karakura",
+   "nome": "cidade de Karakura",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "clinica-kurosaki",
+   "nome": "Clínica Kurosaki",
+   "dentro": "karakura",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "loja-urahara",
+   "nome": "Loja Urahara",
+   "dentro": "karakura",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "seireitei",
+   "nome": "Seireitei",
+   "dentro": "soul-society-lugar",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "soul-society-lugar",
+   "nome": "Soul Society",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "rukongai",
+   "nome": "Rukongai",
+   "dentro": "soul-society-lugar",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "las-noches",
+   "nome": "Las Noches",
+   "dentro": "hueco-mundo-lugar",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "hueco-mundo-lugar",
+   "nome": "Hueco Mundo",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "falsa-karakura",
+   "nome": "Karakura falsa",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "wandenreich",
+   "nome": "Wandenreich (Silbern)",
+   "fontes": [
+    "wp-bleach"
+   ]
+  }
+ ]
+}

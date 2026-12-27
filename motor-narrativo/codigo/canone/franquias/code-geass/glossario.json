@@ -1,0 +1,49 @@
+{
+ "termos": [
+  {
+   "id": "geass-termo",
+   "termo": "Geass",
+   "original": "giasu",
+   "def": "poder concedido por contrato",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "code",
+   "termo": "Code",
+   "original": "kōdo",
+   "def": "marca de quem concede o Geass e não morre",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "knightmare",
+   "termo": "Knightmare Frame",
+   "original": "naitomea furēmu",
+   "def": "robô de guerra",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "area-11-termo",
+   "termo": "Área 11",
+   "original": "eria irebun",
+   "def": "nome dado ao Japão conquistado",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "requiem-termo",
+   "termo": "Réquiem Zero",
+   "original": "zero rekuiemu",
+   "def": "o plano final de Lelouch",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  }
+ ]
+}

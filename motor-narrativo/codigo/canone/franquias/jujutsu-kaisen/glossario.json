@@ -1,0 +1,94 @@
+{
+ "termos": [
+  {
+   "id": "energia-amaldicoada",
+   "termo": "energia amaldiçoada",
+   "original": "juryoku",
+   "def": "energia que nasce das emoções negativas",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "maldicao",
+   "termo": "maldição",
+   "original": "juryo",
+   "def": "ser formado pelo acúmulo de energia negativa",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "feiticeiro",
+   "termo": "feiticeiro jujutsu",
+   "original": "jujutsushi",
+   "def": "quem controla a energia amaldiçoada",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "tecnica-inata",
+   "termo": "técnica amaldiçoada",
+   "original": "jutsushiki",
+   "def": "técnica inata de um feiticeiro",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "expansao-de-dominio",
+   "termo": "expansão de domínio",
+   "original": "ryoiki tenkai",
+   "def": "espaço fechado onde a técnica acerta sempre",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "voto-vinculante",
+   "termo": "voto vinculante",
+   "original": "shibari",
+   "def": "restrição que aumenta o poder",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "restricao-celestial",
+   "termo": "restrição celestial",
+   "original": "tenyo jubaku",
+   "def": "troca imposta no nascimento",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "tecnica-reversa",
+   "termo": "técnica reversa",
+   "original": "hanten jutsushiki",
+   "def": "energia positiva que cura",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "black-flash",
+   "termo": "Black Flash",
+   "original": "kokusen",
+   "def": "golpe com energia no instante do impacto",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "usuario-de-maldicao",
+   "termo": "usuário de maldição",
+   "original": "juso-shi",
+   "def": "feiticeiro que usa o poder contra as regras",
+   "fontes": [
+    "wp-jjk"
+   ]
+  }
+ ]
+}

@@ -4,6 +4,18 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-26 · v5.78.0 · Programa CA: os animes entram no motor
+
+Você pediu que o motor conhecesse o cânone de dezenas de animes, para escrever histórias desses universos e cruzá-los, e que os gatilhos tivessem níveis, do mais abstrato ao mais específico.
+
+A cadeia causal ficou com 12 etapas. A sua ideia (gatilho, motivo, objetivo, ação, conflito, desfecho, resultado e consequência) está certa, com cinco acréscimos. O gatilho só move quem soube dele, e só por causa do que a pessoa já carrega. Entre o objetivo e a ação vem a escolha do meio. O conflito pode vir antes do plano. E toda consequência pode virar o gatilho de outra história.
+
+Os gatilhos têm seis níveis. São 18 tipos universais, como perda, ameaça e revelação. Depois vêm 155 situações que existem em qualquer história, como a morte do mentor, e 130 formas típicas dos gêneros, como o mestre que se sacrifica no shōnen ou o personagem que acorda em outro corpo na transmigração. O nível do sistema de cada universo e o acontecimento canônico da obra vêm com cada franquia. O último nível é o gatilho concreto dentro da história gerada.
+
+Dezoito franquias já têm o núcleo pronto: linha do tempo do início dos tempos ao epílogo, personagens com afiliação e poder, sistema de poder, lugares, gatilhos próprios e pontos de entrada para transmigração e reencarnação. Pokémon tem também todas as 1.025 espécies. O motor já compila qualquer ponto da história de uma franquia num universo jogável e escreve capítulos a partir dele.
+
+Faltam 22 franquias no núcleo, o aprofundamento de todas, os catálogos completos, o crossover e a verificação final.
+
 ## 2026-12-26 · v5.77.0 · Programa MN encerrado: mil capítulos de verdade, e o que não deu para rodar está dito
 
 O motor escreveu a história do piloto com 1.000 capítulos, cada um com pelo menos 5 mil palavras: quase 6 milhões de palavras no total. O processo caiu algumas vezes por falta de memória e retomou de onde estava, sem perder nada. No fim, conferimos que os capítulos 1, 10, 100 e 1.000 voltam iguais, que o livro inteiro exporta, e que nenhuma causa na história ficou sem consequência dentro do seu arco.

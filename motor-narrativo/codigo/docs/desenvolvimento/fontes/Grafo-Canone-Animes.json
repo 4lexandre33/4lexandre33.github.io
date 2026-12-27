@@ -1,0 +1,1895 @@
+{
+ "formato": "plano-canone@1",
+ "base": "5.77.0",
+ "namespace": "CA-",
+ "pedido": "mensagem do dono, 2026-12-26 19:44 (America/Sao_Paulo)",
+ "fases": {
+  "A": {
+   "titulo": "Cadeia causal narrativa",
+   "prioridade": "P0",
+   "areas": "cadeia-narrativa.js, motivos.js, fontes.js, objetivos.js, causal.js, porques.js, docs/desenvolvimento"
+  },
+  "B": {
+   "titulo": "Gatilhos em níveis",
+   "prioridade": "P0",
+   "areas": "gatilhos.js, canone/gatilhos, fontes.js"
+  },
+  "C": {
+   "titulo": "Base canônica: formato, ingestão e consultas",
+   "prioridade": "P0",
+   "areas": "canone-base.js, canone/, tools/canone"
+  },
+  "D": {
+   "titulo": "Franquias: núcleo canônico",
+   "prioridade": "P1",
+   "areas": "canone/"
+  },
+  "E": {
+   "titulo": "Franquias: aprofundamento",
+   "prioridade": "P2",
+   "areas": "canone/"
+  },
+  "F": {
+   "titulo": "Catálogos exaustivos",
+   "prioridade": "P2",
+   "areas": "canone/"
+  },
+  "G": {
+   "titulo": "Crossover e geração",
+   "prioridade": "P1",
+   "areas": "canone-compilar.js, multiverso.js, conversao-universos.js, viagem-mundos.js"
+  },
+  "H": {
+   "titulo": "Verificação e entrega",
+   "prioridade": "P0",
+   "areas": "tools/canone, docs"
+  }
+ },
+ "franquias": [
+  {
+   "id": "jujutsu-kaisen",
+   "nome": "Jujutsu Kaisen",
+   "obras": "mangá (principal), anime, filme 0",
+   "personagensMinimos": 40,
+   "observacao": "universo do piloto (Gojo); acrescentada porque o piloto depende dela"
+  },
+  {
+   "id": "dragon-ball",
+   "nome": "Dragon Ball",
+   "obras": "Dragon Ball, Z, Super (mangá e anime), GT (não canônico), filmes",
+   "personagensMinimos": 50,
+   "observacao": null
+  },
+  {
+   "id": "naruto",
+   "nome": "Naruto e Boruto",
+   "obras": "Naruto (mangá principal), Shippuden (anime), Boruto: Naruto Next Generations e Two Blue Vortex, novels Hiden e Shinden",
+   "personagensMinimos": 60,
+   "observacao": "Boruto é a mesma linha do tempo"
+  },
+  {
+   "id": "bleach",
+   "nome": "Bleach",
+   "obras": "mangá, anime, Thousand-Year Blood War, novels Can't Fear Your Own World",
+   "personagensMinimos": 50,
+   "observacao": null
+  },
+  {
+   "id": "demon-slayer",
+   "nome": "Demon Slayer (Kimetsu no Yaiba)",
+   "obras": "mangá, anime, filmes",
+   "personagensMinimos": 35,
+   "observacao": null
+  },
+  {
+   "id": "my-hero-academia",
+   "nome": "My Hero Academia (Boku no Hero Academia)",
+   "obras": "mangá, anime, Vigilantes, filmes",
+   "personagensMinimos": 50,
+   "observacao": null
+  },
+  {
+   "id": "nanatsu-no-taizai",
+   "nome": "The Seven Deadly Sins (Nanatsu no Taizai)",
+   "obras": "mangá, anime, Four Knights of the Apocalypse",
+   "personagensMinimos": 35,
+   "observacao": "Four Knights é continuação"
+  },
+  {
+   "id": "one-piece",
+   "nome": "One Piece",
+   "obras": "mangá, anime (fillers marcados), filmes, SBS e databooks",
+   "personagensMinimos": 60,
+   "observacao": null
+  },
+  {
+   "id": "sekirei",
+   "nome": "Sekirei",
+   "obras": "mangá, anime",
+   "personagensMinimos": 25,
+   "observacao": "conteúdo adulto: só fatos de enredo, nada explícito"
+  },
+  {
+   "id": "evangelion",
+   "nome": "Neon Genesis Evangelion",
+   "obras": "série de TV, End of Evangelion, mangá, Rebuild (continuidade divergente)",
+   "personagensMinimos": 25,
+   "observacao": null
+  },
+  {
+   "id": "pokemon",
+   "nome": "Pokémon",
+   "obras": "jogos principais (gerações I a IX e enredo de cada um), anime (Ash e Horizons), mangá Adventures (continuidade à parte)",
+   "personagensMinimos": 50,
+   "observacao": "jogos e anime são continuidades separadas"
+  },
+  {
+   "id": "digimon",
+   "nome": "Digimon",
+   "obras": "Adventure, 02, Tamers, Frontier, Savers, Xros Wars, Appmon, Adventure 2020, Ghost Game, Tri e Last Evolution, jogos",
+   "personagensMinimos": 40,
+   "observacao": "várias continuidades"
+  },
+  {
+   "id": "yu-gi-oh",
+   "nome": "Yu-Gi-Oh!",
+   "obras": "mangá original, Duel Monsters, GX, 5D's, ZEXAL, ARC-V, VRAINS, SEVENS, Go Rush",
+   "personagensMinimos": 40,
+   "observacao": "várias séries"
+  },
+  {
+   "id": "zatch-bell",
+   "nome": "Zatch Bell! (Konjiki no Gash!!)",
+   "obras": "mangá, anime, Gash 2",
+   "personagensMinimos": 35,
+   "observacao": null
+  },
+  {
+   "id": "code-geass",
+   "nome": "Code Geass",
+   "obras": "R1, R2, filmes (Re;surrection), Akito",
+   "personagensMinimos": 30,
+   "observacao": null
+  },
+  {
+   "id": "berserk",
+   "nome": "Berserk",
+   "obras": "mangá (principal), animes e filmes",
+   "personagensMinimos": 30,
+   "observacao": "violência gráfica: só fatos de enredo"
+  },
+  {
+   "id": "basilisk",
+   "nome": "Basilisk",
+   "obras": "mangá e anime (Kōga Ninpō Chō), Ōka Ninpō Chō",
+   "personagensMinimos": 25,
+   "observacao": null
+  },
+  {
+   "id": "hells-paradise",
+   "nome": "Hell's Paradise (Jigokuraku)",
+   "obras": "mangá, anime",
+   "personagensMinimos": 25,
+   "observacao": null
+  },
+  {
+   "id": "hunter-x-hunter",
+   "nome": "Hunter x Hunter",
+   "obras": "mangá, anime 1999 e 2011",
+   "personagensMinimos": 45,
+   "observacao": null
+  },
+  {
+   "id": "toriko",
+   "nome": "Toriko",
+   "obras": "mangá, anime",
+   "personagensMinimos": 30,
+   "observacao": "cruzamentos oficiais com One Piece e Dragon Ball"
+  },
+  {
+   "id": "prison-school",
+   "nome": "Prison School",
+   "obras": "mangá, anime",
+   "personagensMinimos": 20,
+   "observacao": "conteúdo adulto: só fatos de enredo"
+  },
+  {
+   "id": "rosario-vampire",
+   "nome": "Rosario + Vampire",
+   "obras": "mangá (temporadas I e II), anime",
+   "personagensMinimos": 25,
+   "observacao": "conteúdo adulto: só fatos de enredo"
+  },
+  {
+   "id": "negima",
+   "nome": "Mahou Sensei Negima! e UQ Holder!",
+   "obras": "Negima (mangá, animes), UQ Holder! (continuação)",
+   "personagensMinimos": 40,
+   "observacao": "personagens menores de idade: nenhum conteúdo sexualizado"
+  },
+  {
+   "id": "lord-of-mysteries",
+   "nome": "Lord of Mysteries",
+   "obras": "romance (volume 1 a 8), donghua, Circle of Inevitability (continuação)",
+   "personagensMinimos": 40,
+   "observacao": null
+  },
+  {
+   "id": "sakamoto-days",
+   "nome": "Sakamoto Days",
+   "obras": "mangá, anime",
+   "personagensMinimos": 30,
+   "observacao": null
+  },
+  {
+   "id": "mirai-nikki",
+   "nome": "Mirai Nikki (Future Diary)",
+   "obras": "mangá, anime, Redial",
+   "personagensMinimos": 20,
+   "observacao": null
+  },
+  {
+   "id": "spy-x-family",
+   "nome": "Spy x Family",
+   "obras": "mangá, anime, filme",
+   "personagensMinimos": 20,
+   "observacao": null
+  },
+  {
+   "id": "black-clover",
+   "nome": "Black Clover",
+   "obras": "mangá, anime, filme",
+   "personagensMinimos": 40,
+   "observacao": null
+  },
+  {
+   "id": "yu-yu-hakusho",
+   "nome": "Yu Yu Hakusho",
+   "obras": "mangá, anime",
+   "personagensMinimos": 30,
+   "observacao": null
+  },
+  {
+   "id": "jojo",
+   "nome": "JoJo's Bizarre Adventure",
+   "obras": "partes 1 a 9 (Phantom Blood a The JOJOLands), animes",
+   "personagensMinimos": 50,
+   "observacao": "partes 7 em diante em outro universo"
+  },
+  {
+   "id": "highschool-of-the-dead",
+   "nome": "Highschool of the Dead",
+   "obras": "mangá, anime",
+   "personagensMinimos": 20,
+   "observacao": "conteúdo adulto e violência: só fatos de enredo"
+  },
+  {
+   "id": "cardcaptor-sakura",
+   "nome": "Cardcaptor Sakura",
+   "obras": "mangá, anime, Clear Card",
+   "personagensMinimos": 25,
+   "observacao": "pontes oficiais com o multiverso CLAMP (Tsubasa, xxxHolic)"
+  },
+  {
+   "id": "inuyasha",
+   "nome": "InuYasha",
+   "obras": "mangá, anime, The Final Act, Yashahime (continuação do anime)",
+   "personagensMinimos": 35,
+   "observacao": null
+  },
+  {
+   "id": "rurouni-kenshin",
+   "nome": "Rurouni Kenshin (Samurai X)",
+   "obras": "mangá, anime 1996 e 2023, Hokkaido-hen",
+   "personagensMinimos": 30,
+   "observacao": null
+  },
+  {
+   "id": "akame-ga-kill",
+   "nome": "Akame ga Kill!",
+   "obras": "mangá, Zero (prólogo), anime (final divergente)",
+   "personagensMinimos": 30,
+   "observacao": null
+  },
+  {
+   "id": "overlord",
+   "nome": "Overlord",
+   "obras": "romance (light novel), anime",
+   "personagensMinimos": 40,
+   "observacao": null
+  },
+  {
+   "id": "magi",
+   "nome": "Magi (The Labyrinth of Magic e Adventure of Sinbad)",
+   "obras": "Magi (mangá, anime), Adventure of Sinbad (prequela)",
+   "personagensMinimos": 35,
+   "observacao": "mesmo universo; Sinbad é a prequela"
+  },
+  {
+   "id": "astra-lost-in-space",
+   "nome": "Astra Lost in Space",
+   "obras": "mangá, anime",
+   "personagensMinimos": 15,
+   "observacao": null
+  },
+  {
+   "id": "chobits",
+   "nome": "Chobits",
+   "obras": "mangá, anime",
+   "personagensMinimos": 15,
+   "observacao": "pontes oficiais com o multiverso CLAMP"
+  },
+  {
+   "id": "fullmetal-alchemist",
+   "nome": "Fullmetal Alchemist",
+   "obras": "mangá e Brotherhood (principal), anime 2003 (continuidade divergente)",
+   "personagensMinimos": 35,
+   "observacao": null
+  }
+ ],
+ "tarefas": [
+  {
+   "id": "A01",
+   "fase": "A",
+   "prioridade": "P0",
+   "dependencias": [],
+   "tarefa": "Analisar a cadeia gatilho → motivo → objetivo → ação → conflito → desfecho → resultado → consequência contra a teoria narrativa e o motor",
+   "aceite": "ANALISE_CADEIA_CAUSAL.md diz o que fica, o que entra, o que muda e o que sai, com o módulo do motor de cada etapa"
+  },
+  {
+   "id": "A02",
+   "fase": "A",
+   "prioridade": "P0",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Esquema e validador da cadeia narrativa (etapas, ordem parcial, conflito antes da ação, laço consequência → gatilho, reação)",
+   "aceite": "cadeia válida aceita; cadeia sem raiz, com ciclo ou com etapa fora de ordem recusada com o motivo"
+  },
+  {
+   "id": "A03",
+   "fase": "A",
+   "prioridade": "P0",
+   "dependencias": [
+    "A02"
+   ],
+   "tarefa": "Explicar qualquer evento do diário pela cadeia completa, usando os módulos que já existem",
+   "aceite": "um evento real do piloto devolve a cadeia do gatilho às consequências; os textos de controle não mudam"
+  },
+  {
+   "id": "B01",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Modelo dos níveis de gatilho G0 (primitivo) a G5 (instância na obra), com vários pais e sem ciclos",
+   "aceite": "pai sempre de nível menor, sem ciclo, todo gatilho de nível 1 a 4 chega a um G0"
+  },
+  {
+   "id": "B02",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "B01"
+   ],
+   "tarefa": "Catálogo G0: gatilhos primitivos universais com avaliações, motivos, objetivos, conflitos, desfechos e consequências típicas",
+   "aceite": "pelo menos 16 primitivos, cada um com todos os campos"
+  },
+  {
+   "id": "B03",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "B02"
+   ],
+   "tarefa": "Catálogo G1: situações arquetípicas que valem em qualquer história",
+   "aceite": "pelo menos 150 gatilhos ligados a G0"
+  },
+  {
+   "id": "B04",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "B03"
+   ],
+   "tarefa": "Catálogo G2: gêneros e tropos (transmigração, reencarnação, isekai, inserção, batalha, torneio, mecha, horror de sobrevivência, jogo mortal, monstros parceiros, duelo de cartas, espionagem, romance)",
+   "aceite": "pelo menos 120 gatilhos ligados a G1"
+  },
+  {
+   "id": "B05",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "B04"
+   ],
+   "tarefa": "Operações: generalizar, concretizar pelo universo, transpor para outro universo (crossover) e sugerir pelo estado",
+   "aceite": "um gatilho G4 de uma franquia vira um G3 ou G4 compatível de outra; nada incompatível é sugerido"
+  },
+  {
+   "id": "B06",
+   "fase": "B",
+   "prioridade": "P1",
+   "dependencias": [
+    "A03",
+    "B05"
+   ],
+   "tarefa": "Gerador aceita gatilho do catálogo e o diário registra o nível",
+   "aceite": "opção desligada: textos de controle idênticos; ligada: todo evento motivado tem gatilho com nível"
+  },
+  {
+   "id": "C01",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "A02",
+    "B01"
+   ],
+   "tarefa": "Formato da base canônica por franquia (manifesto, continuidades, canonicidade, módulos) com validador, integridade referencial e fonte por afirmação",
+   "aceite": "franquia de exemplo válida; referência quebrada, afirmação sem fonte ou continuidade desconhecida recusadas"
+  },
+  {
+   "id": "C02",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "C01"
+   ],
+   "tarefa": "Ferramentas de ingestão com registro de fonte e normalização de nomes (pt-BR e original)",
+   "aceite": "ingestão de um conjunto real gera fichas válidas com fonte; repetir não duplica"
+  },
+  {
+   "id": "C03",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "C01"
+   ],
+   "tarefa": "Cobertura medida por franquia nos níveis A (núcleo), B (aprofundado) e C (exaustivo)",
+   "aceite": "COBERTURA_CANONE.md gerado pelos dados, com lacunas listadas"
+  },
+  {
+   "id": "C04",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "C01"
+   ],
+   "tarefa": "Compilar base canônica em pacote jogável (formato 2) por continuidade e ponto de corte",
+   "aceite": "pacote compilado passa no validador de pacotes e gera um capítulo"
+  },
+  {
+   "id": "C05",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "C01"
+   ],
+   "tarefa": "Consulta do estado do mundo num ponto da linha do tempo (quem vive, onde, com que poder e afiliação)",
+   "aceite": "perguntas sobre dois pontos diferentes dão respostas diferentes e certas"
+  },
+  {
+   "id": "C06",
+   "fase": "C",
+   "prioridade": "P1",
+   "dependencias": [
+    "C04"
+   ],
+   "tarefa": "Modos de entrada: transmigração, reencarnação, inserção, troca de corpo, invocação e regressão",
+   "aceite": "cada modo muda o pacote compilado como o esquema diz"
+  },
+  {
+   "id": "C07",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "C01"
+   ],
+   "tarefa": "Eras e \"início dos tempos\": da origem do universo ao epílogo mais recente, com âncoras relativas",
+   "aceite": "toda franquia pode ordenar a cosmologia antes da obra e depois dela"
+  },
+  {
+   "id": "D01",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Jujutsu Kaisen (mangá (principal), anime, filme 0)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D02",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Dragon Ball (Dragon Ball, Z, Super (mangá e anime), GT (não canônico), filmes)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D03",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Naruto e Boruto (Naruto (mangá principal), Shippuden (anime), Boruto: Naruto Next Generations e Two Blue Vortex, novels Hiden e Shinden)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D04",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Bleach (mangá, anime, Thousand-Year Blood War, novels Can't Fear Your Own World)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D05",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Demon Slayer (Kimetsu no Yaiba) (mangá, anime, filmes)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D06",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de My Hero Academia (Boku no Hero Academia) (mangá, anime, Vigilantes, filmes)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D07",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de The Seven Deadly Sins (Nanatsu no Taizai) (mangá, anime, Four Knights of the Apocalypse)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D08",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de One Piece (mangá, anime (fillers marcados), filmes, SBS e databooks)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D09",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Sekirei (mangá, anime)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D10",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Neon Genesis Evangelion (série de TV, End of Evangelion, mangá, Rebuild (continuidade divergente))",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D11",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Pokémon (jogos principais (gerações I a IX e enredo de cada um), anime (Ash e Horizons), mangá Adventures (continuidade à parte))",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D12",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Digimon (Adventure, 02, Tamers, Frontier, Savers, Xros Wars, Appmon, Adventure 2020, Ghost Game, Tri e Last Evolution, jogos)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D13",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Yu-Gi-Oh! (mangá original, Duel Monsters, GX, 5D's, ZEXAL, ARC-V, VRAINS, SEVENS, Go Rush)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D14",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Zatch Bell! (Konjiki no Gash!!) (mangá, anime, Gash 2)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D15",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Code Geass (R1, R2, filmes (Re;surrection), Akito)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D16",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Berserk (mangá (principal), animes e filmes)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D17",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Basilisk (mangá e anime (Kōga Ninpō Chō), Ōka Ninpō Chō)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D18",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Hell's Paradise (Jigokuraku) (mangá, anime)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D19",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Hunter x Hunter (mangá, anime 1999 e 2011)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 45 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D20",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Toriko (mangá, anime)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D21",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Prison School (mangá, anime)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D22",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Rosario + Vampire (mangá (temporadas I e II), anime)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D23",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Mahou Sensei Negima! e UQ Holder! (Negima (mangá, animes), UQ Holder! (continuação))",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D24",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Lord of Mysteries (romance (volume 1 a 8), donghua, Circle of Inevitability (continuação))",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D25",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Sakamoto Days (mangá, anime)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D26",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Mirai Nikki (Future Diary) (mangá, anime, Redial)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D27",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Spy x Family (mangá, anime, filme)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D28",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Black Clover (mangá, anime, filme)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D29",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Yu Yu Hakusho (mangá, anime)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D30",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de JoJo's Bizarre Adventure (partes 1 a 9 (Phantom Blood a The JOJOLands), animes)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D31",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Highschool of the Dead (mangá, anime)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D32",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Cardcaptor Sakura (mangá, anime, Clear Card)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D33",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de InuYasha (mangá, anime, The Final Act, Yashahime (continuação do anime))",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D34",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Rurouni Kenshin (Samurai X) (mangá, anime 1996 e 2023, Hokkaido-hen)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D35",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Akame ga Kill! (mangá, Zero (prólogo), anime (final divergente))",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D36",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Overlord (romance (light novel), anime)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D37",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Magi (The Labyrinth of Magic e Adventure of Sinbad) (Magi (mangá, anime), Adventure of Sinbad (prequela))",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D38",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Astra Lost in Space (mangá, anime)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D39",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Chobits (mangá, anime)",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "D40",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "C01",
+    "C02",
+    "C03",
+    "C07",
+    "B04"
+   ],
+   "tarefa": "Núcleo canônico de Fullmetal Alchemist (mangá e Brotherhood (principal), anime 2003 (continuidade divergente))",
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+  },
+  {
+   "id": "E01",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D01"
+   ],
+   "tarefa": "Aprofundar Jujutsu Kaisen: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E02",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D02"
+   ],
+   "tarefa": "Aprofundar Dragon Ball: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E03",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D03"
+   ],
+   "tarefa": "Aprofundar Naruto e Boruto: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E04",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D04"
+   ],
+   "tarefa": "Aprofundar Bleach: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E05",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D05"
+   ],
+   "tarefa": "Aprofundar Demon Slayer (Kimetsu no Yaiba): personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E06",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D06"
+   ],
+   "tarefa": "Aprofundar My Hero Academia (Boku no Hero Academia): personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E07",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D07"
+   ],
+   "tarefa": "Aprofundar The Seven Deadly Sins (Nanatsu no Taizai): personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E08",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D08"
+   ],
+   "tarefa": "Aprofundar One Piece: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E09",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D09"
+   ],
+   "tarefa": "Aprofundar Sekirei: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E10",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D10"
+   ],
+   "tarefa": "Aprofundar Neon Genesis Evangelion: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E11",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D11"
+   ],
+   "tarefa": "Aprofundar Pokémon: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E12",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D12"
+   ],
+   "tarefa": "Aprofundar Digimon: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E13",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D13"
+   ],
+   "tarefa": "Aprofundar Yu-Gi-Oh!: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E14",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D14"
+   ],
+   "tarefa": "Aprofundar Zatch Bell! (Konjiki no Gash!!): personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E15",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D15"
+   ],
+   "tarefa": "Aprofundar Code Geass: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E16",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D16"
+   ],
+   "tarefa": "Aprofundar Berserk: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E17",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D17"
+   ],
+   "tarefa": "Aprofundar Basilisk: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E18",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D18"
+   ],
+   "tarefa": "Aprofundar Hell's Paradise (Jigokuraku): personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E19",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D19"
+   ],
+   "tarefa": "Aprofundar Hunter x Hunter: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E20",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D20"
+   ],
+   "tarefa": "Aprofundar Toriko: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E21",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D21"
+   ],
+   "tarefa": "Aprofundar Prison School: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E22",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D22"
+   ],
+   "tarefa": "Aprofundar Rosario + Vampire: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E23",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D23"
+   ],
+   "tarefa": "Aprofundar Mahou Sensei Negima! e UQ Holder!: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E24",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D24"
+   ],
+   "tarefa": "Aprofundar Lord of Mysteries: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E25",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D25"
+   ],
+   "tarefa": "Aprofundar Sakamoto Days: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E26",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D26"
+   ],
+   "tarefa": "Aprofundar Mirai Nikki (Future Diary): personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E27",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D27"
+   ],
+   "tarefa": "Aprofundar Spy x Family: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E28",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D28"
+   ],
+   "tarefa": "Aprofundar Black Clover: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E29",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D29"
+   ],
+   "tarefa": "Aprofundar Yu Yu Hakusho: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E30",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D30"
+   ],
+   "tarefa": "Aprofundar JoJo's Bizarre Adventure: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E31",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D31"
+   ],
+   "tarefa": "Aprofundar Highschool of the Dead: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E32",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D32"
+   ],
+   "tarefa": "Aprofundar Cardcaptor Sakura: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E33",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D33"
+   ],
+   "tarefa": "Aprofundar InuYasha: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E34",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D34"
+   ],
+   "tarefa": "Aprofundar Rurouni Kenshin (Samurai X): personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E35",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D35"
+   ],
+   "tarefa": "Aprofundar Akame ga Kill!: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E36",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D36"
+   ],
+   "tarefa": "Aprofundar Overlord: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E37",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D37"
+   ],
+   "tarefa": "Aprofundar Magi (The Labyrinth of Magic e Adventure of Sinbad): personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E38",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D38"
+   ],
+   "tarefa": "Aprofundar Astra Lost in Space: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E39",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D39"
+   ],
+   "tarefa": "Aprofundar Chobits: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E40",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D40"
+   ],
+   "tarefa": "Aprofundar Fullmetal Alchemist: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "F01",
+   "fase": "F",
+   "prioridade": "P2",
+   "dependencias": [
+    "D11"
+   ],
+   "tarefa": "Pokémon: todas as espécies e formas (tipos, geração, evoluções, região) e o enredo de cada jogo principal",
+   "aceite": "número de espécies igual ao da fonte; cada jogo principal com região, vilões e enredo"
+  },
+  {
+   "id": "F02",
+   "fase": "F",
+   "prioridade": "P2",
+   "dependencias": [
+    "F01"
+   ],
+   "tarefa": "Pokémon: golpes, habilidades, tabela de tipos e itens-chave",
+   "aceite": "tabela de tipos completa; golpes e habilidades contados contra a fonte"
+  },
+  {
+   "id": "F03",
+   "fase": "F",
+   "prioridade": "P2",
+   "dependencias": [
+    "D12"
+   ],
+   "tarefa": "Digimon: espécies, níveis de evolução e atributos do elenco das séries",
+   "aceite": "parceiros e evoluções de todas as séries; espécies com nível e atributo"
+  },
+  {
+   "id": "F04",
+   "fase": "F",
+   "prioridade": "P2",
+   "dependencias": [
+    "D08",
+    "D30",
+    "D04",
+    "D06",
+    "D03",
+    "D19",
+    "D28",
+    "D05"
+   ],
+   "tarefa": "Catálogos de poderes: frutas do diabo, Stands, zanpakutō, individualidades, técnicas e kekkei genkai, Nen, grimórios, respirações",
+   "aceite": "cada catálogo com os poderes nomeados da obra principal, dono e regra"
+  },
+  {
+   "id": "F05",
+   "fase": "F",
+   "prioridade": "P2",
+   "dependencias": [
+    "D13"
+   ],
+   "tarefa": "Yu-Gi-Oh!: cartas e arquétipos usados pelos personagens e as regras de duelo de cada era",
+   "aceite": "baralho principal de cada protagonista e rival; regras por série"
+  },
+  {
+   "id": "F06",
+   "fase": "F",
+   "prioridade": "P2",
+   "dependencias": [
+    "D24"
+   ],
+   "tarefa": "Lord of Mysteries: os 22 caminhos e suas sequências, artefatos selados e divindades",
+   "aceite": "22 caminhos com sequências 9 a 0"
+  },
+  {
+   "id": "F07",
+   "fase": "F",
+   "prioridade": "P2",
+   "dependencias": [
+    "E01"
+   ],
+   "tarefa": "Glossário pt-BR e original de todas as franquias (nomes oficiais no Brasil quando existirem)",
+   "aceite": "todo termo com forma original e forma em português, e a fonte"
+  },
+  {
+   "id": "F08",
+   "fase": "F",
+   "prioridade": "P2",
+   "dependencias": [
+    "C07",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D16",
+    "D17",
+    "D18",
+    "D19",
+    "D20",
+    "D21",
+    "D22",
+    "D23",
+    "D24",
+    "D25",
+    "D26",
+    "D27",
+    "D28",
+    "D29",
+    "D30",
+    "D31",
+    "D32",
+    "D33",
+    "D34",
+    "D35",
+    "D36",
+    "D37",
+    "D38",
+    "D39",
+    "D40"
+   ],
+   "tarefa": "Índice das cosmologias: do início dos tempos de cada franquia lado a lado",
+   "aceite": "índice gerado pelos dados de todas as franquias"
+  },
+  {
+   "id": "G01",
+   "fase": "G",
+   "prioridade": "P1",
+   "dependencias": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D16",
+    "D17",
+    "D18",
+    "D19",
+    "D20",
+    "D21",
+    "D22",
+    "D23",
+    "D24",
+    "D25",
+    "D26",
+    "D27",
+    "D28",
+    "D29",
+    "D30",
+    "D31",
+    "D32",
+    "D33",
+    "D34",
+    "D35",
+    "D36",
+    "D37",
+    "D38",
+    "D39",
+    "D40"
+   ],
+   "tarefa": "Matriz de compatibilidade dos sistemas de poder entre as franquias e regras de conversão padrão",
+   "aceite": "todo par de franquias tem compatibilidade e regra (converter, enfraquecer ou proibir) com motivo"
+  },
+  {
+   "id": "G02",
+   "fase": "G",
+   "prioridade": "P1",
+   "dependencias": [
+    "G01",
+    "C04",
+    "C06",
+    "B05"
+   ],
+   "tarefa": "Compilar crossover de duas ou mais franquias (ponto de corte em cada, relógios, conversões e pontes canônicas)",
+   "aceite": "crossover compilado passa no validador e gera capítulos"
+  },
+  {
+   "id": "G03",
+   "fase": "G",
+   "prioridade": "P1",
+   "dependencias": [
+    "C04",
+    "C06",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D16",
+    "D17",
+    "D18",
+    "D19",
+    "D20",
+    "D21",
+    "D22",
+    "D23",
+    "D24",
+    "D25",
+    "D26",
+    "D27",
+    "D28",
+    "D29",
+    "D30",
+    "D31",
+    "D32",
+    "D33",
+    "D34",
+    "D35",
+    "D36",
+    "D37",
+    "D38",
+    "D39",
+    "D40"
+   ],
+   "tarefa": "Gerar um capítulo de transmigração ou reencarnação em cada franquia",
+   "aceite": "todas as franquias geram sem erro, respeitando os marcos do ponto de corte"
+  },
+  {
+   "id": "G04",
+   "fase": "G",
+   "prioridade": "P1",
+   "dependencias": [
+    "G02",
+    "G03"
+   ],
+   "tarefa": "Demonstração: um viajante atravessa três franquias com continuidade",
+   "aceite": "obra de demonstração com memória, inventário e poderes convertidos entre os três mundos"
+  },
+  {
+   "id": "G05",
+   "fase": "G",
+   "prioridade": "P1",
+   "dependencias": [
+    "B06",
+    "G03"
+   ],
+   "tarefa": "Gatilhos de nível G3/G4 das franquias movendo os personagens no gerador",
+   "aceite": "nas obras geradas, eventos canônicos aparecem com o gatilho e a cadeia completa"
+  },
+  {
+   "id": "H01",
+   "fase": "H",
+   "prioridade": "P0",
+   "dependencias": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E29",
+    "E30",
+    "E31",
+    "E32",
+    "E33",
+    "E34",
+    "E35",
+    "E36",
+    "E37",
+    "E38",
+    "E39",
+    "E40",
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06"
+   ],
+   "tarefa": "Auditoria de amostra das afirmações contra as fontes citadas, feita por um revisor separado",
+   "aceite": "amostra de cada franquia conferida; erros corrigidos e taxa registrada"
+  },
+  {
+   "id": "H02",
+   "fase": "H",
+   "prioridade": "P0",
+   "dependencias": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E29",
+    "E30",
+    "E31",
+    "E32",
+    "E33",
+    "E34",
+    "E35",
+    "E36",
+    "E37",
+    "E38",
+    "E39",
+    "E40"
+   ],
+   "tarefa": "Consistência temporal e de estado (ninguém age depois de morto, idades possíveis, afiliações sem sobreposição)",
+   "aceite": "verificador sem contradição em todas as franquias"
+  },
+  {
+   "id": "H03",
+   "fase": "H",
+   "prioridade": "P0",
+   "dependencias": [
+    "C03",
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E29",
+    "E30",
+    "E31",
+    "E32",
+    "E33",
+    "E34",
+    "E35",
+    "E36",
+    "E37",
+    "E38",
+    "E39",
+    "E40",
+    "F07",
+    "F08"
+   ],
+   "tarefa": "Relatório final de cobertura por franquia e nível, com as lacunas",
+   "aceite": "relatório gerado pelos dados, sem número escrito à mão"
+  },
+  {
+   "id": "H04",
+   "fase": "H",
+   "prioridade": "P1",
+   "dependencias": [
+    "G04",
+    "H03"
+   ],
+   "tarefa": "Manual do autor para a base canônica (franquia, continuidade, ponto de corte, modo de entrada, crossover)",
+   "aceite": "manual com exemplo que roda"
+  },
+  {
+   "id": "H05",
+   "fase": "H",
+   "prioridade": "P0",
+   "dependencias": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "G05"
+   ],
+   "tarefa": "Encerrar o programa CA: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte",
+   "aceite": "teste de encerramento passa"
+  }
+ ]
+}

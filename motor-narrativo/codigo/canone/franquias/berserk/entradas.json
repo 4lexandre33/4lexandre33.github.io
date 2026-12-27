@@ -1,0 +1,50 @@
+{
+ "entradas": [
+  {
+   "id": "mercenario-do-falcao",
+   "nome": "entrar como mercenário do Bando do Falcão antes do Eclipse",
+   "modos": [
+    "insercao",
+    "invocacao"
+   ],
+   "quando": "ev-guts-no-falcao",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "corpo-de-judeau",
+   "nome": "acordar como Judeau antes do resgate de Griffith",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-resgate-de-griffith",
+   "corpo": "judeau",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "crianca-mercenaria",
+   "nome": "renascer no bando de Gambino junto de Guts",
+   "modos": [
+    "reencarnacao"
+   ],
+   "quando": "ev-gambino",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "antes-do-eclipse",
+   "nome": "voltar para antes do Eclipse",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-eclipse",
+   "fontes": [
+    "wp-berserk"
+   ]
+  }
+ ]
+}

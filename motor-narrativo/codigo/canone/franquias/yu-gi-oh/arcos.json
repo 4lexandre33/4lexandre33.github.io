@@ -1,0 +1,112 @@
+{
+ "arcos": [
+  {
+   "id": "arco-jogos-das-sombras",
+   "nome": "Jogos das Sombras iniciais",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-quebra-cabeca",
+    "ev-jogos-das-sombras"
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "cont": "manga"
+  },
+  {
+   "id": "arco-death-t",
+   "nome": "Death-T",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-death-t"
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "cont": "manga"
+  },
+  {
+   "id": "arco-torneio-de-pegasus",
+   "nome": "Torneio de Pegasus (Reino dos Duelistas)",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-torneio-de-pegasus",
+    "ev-pegasus-morto"
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "cont": "manga"
+  },
+  {
+   "id": "arco-battle-city",
+   "nome": "Battle City",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-battle-city",
+    "ev-marik-sombrio-cai"
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "cont": "manga"
+  },
+  {
+   "id": "arco-mundo-das-memorias",
+   "nome": "Mundo das Memórias",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-mundo-das-memorias",
+    "ev-zorc-derrotado"
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "cont": "manga"
+  },
+  {
+   "id": "arco-batalha-cerimonial",
+   "nome": "Batalha Cerimonial",
+   "ordem": 6,
+   "obra": "manga",
+   "eventos": [
+    "ev-batalha-cerimonial"
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "cont": "manga"
+  },
+  {
+   "id": "arco-mundo-virtual",
+   "nome": "Mundo Virtual de Noa (anime)",
+   "ordem": 7,
+   "obra": "duel-monsters",
+   "eventos": [
+    "ev-mundo-virtual"
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "arco-doma",
+   "nome": "Doma e o Orichalcos (anime)",
+   "ordem": 8,
+   "obra": "duel-monsters",
+   "eventos": [
+    "ev-doma"
+   ],
+   "fontes": [
+    "wp-ygo-personagens"
+   ],
+   "cont": "anime"
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "arcos": [
+  {
+   "id": "arco-substituto",
+   "nome": "Substitute Soul Reaper",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-ichigo-recebe-poderes"
+   ],
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "arco-resgate-de-rukia",
+   "nome": "Rescue of Rukia",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-rukia-condenada",
+    "ev-invasao-da-soul-society"
+   ],
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "arco-traicao-de-aizen",
+   "nome": "Aizen's betrayal",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-aizen-trai"
+   ],
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "arco-hueco-mundo",
+   "nome": "Hueco Mundo and Las Noches",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-orihime-levada",
+    "ev-resgate-em-las-noches",
+    "ev-batalha-de-karakura-falsa",
+    "ev-gin-trai-aizen",
+    "ev-tosen-morre",
+    "ev-aizen-derrotado"
+   ],
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "arco-fullbring",
+   "nome": "Fullbring arc",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-xcution"
+   ],
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "arco-guerra-de-mil-anos",
+   "nome": "Thousand-Year Blood War",
+   "ordem": 6,
+   "obra": "manga",
+   "eventos": [
+    "ev-sasakibe-morre",
+    "ev-yamamoto-morre",
+    "ev-unohana-morre",
+    "ev-uryu-com-yhwach",
+    "ev-yhwach-cai"
+   ],
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "arco-epilogo",
+   "nome": "Epilogue",
+   "ordem": 7,
+   "obra": "manga",
+   "eventos": [
+    "ev-filhos",
+    "ev-inferno"
+   ],
+   "fontes": [
+    "wp-bleach"
+   ]
+  }
+ ]
+}

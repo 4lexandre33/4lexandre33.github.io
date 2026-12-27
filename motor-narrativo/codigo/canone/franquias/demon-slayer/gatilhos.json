@@ -1,0 +1,106 @@
+{
+ "gatilhos": [
+  {
+   "id": "demon-slayer:sangue-de-muzan",
+   "nivel": 3,
+   "universo": "demon-slayer",
+   "nome": "alguém recebe o sangue de Muzan",
+   "def": "o sangue de Muzan transforma uma pessoa em demônio faminto e preso à vontade dele",
+   "pais": [
+    "virar-monstro",
+    "maldicao"
+   ],
+   "exemplos": [
+    "ev-muzan-primeiro-demonio",
+    "ev-familia-massacrada"
+   ],
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "demon-slayer:cura-para-o-demonio",
+   "nivel": 3,
+   "universo": "demon-slayer",
+   "nome": "busca da cura para quem virou demônio",
+   "def": "existe a chance de devolver a humanidade a um demônio, e ela depende de quem também é demônio",
+   "pais": [
+    "cura-encontrada",
+    "aliado-improvavel"
+   ],
+   "exemplos": [
+    "ev-encontro-com-muzan"
+   ],
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "demon-slayer:respiracao-do-sol-desperta",
+   "nivel": 3,
+   "universo": "demon-slayer",
+   "nome": "a herança da Respiração do Sol desperta",
+   "def": "uma dança de família revela ligação com a técnica original que Muzan teme",
+   "pais": [
+    "despertar-na-crise",
+    "verdadeira-origem"
+   ],
+   "exemplos": [
+    "ev-rui-derrotado"
+   ],
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "demon-slayer:hashira-cai",
+   "nivel": 3,
+   "universo": "demon-slayer",
+   "nome": "um Hashira cai",
+   "def": "um dos caçadores mais fortes morre segurando um demônio de alto escalão",
+   "pais": [
+    "mestre-se-sacrifica",
+    "pilares-ou-elite"
+   ],
+   "exemplos": [
+    "ev-rengoku-morre"
+   ],
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "demon-slayer:demonio-vence-o-sol",
+   "nivel": 3,
+   "universo": "demon-slayer",
+   "nome": "um demônio vence o sol",
+   "def": "um demônio que suporta a luz vira o alvo que Muzan mais quer",
+   "pais": [
+    "transformacao",
+    "cacada"
+   ],
+   "exemplos": [
+    "ev-vila-dos-ferreiros"
+   ],
+   "fontes": [
+    "wp-ds"
+   ]
+  },
+  {
+   "id": "demon-slayer:morte-de-rengoku",
+   "nivel": 4,
+   "universo": "demon-slayer",
+   "nome": "Rengoku cai no Trem Mugen",
+   "def": "o Hashira das Chamas morre diante dos jovens caçadores",
+   "pais": [
+    "demon-slayer:hashira-cai"
+   ],
+   "exemplos": [
+    "ev-rengoku-morre"
+   ],
+   "fontes": [
+    "wp-ds"
+   ]
+  }
+ ]
+}

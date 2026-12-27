@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "pensao-izumo",
+   "nome": "Pensão Izumo",
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  },
+  {
+   "id": "mbi-torre",
+   "nome": "torre da MBI",
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  },
+  {
+   "id": "kamikura",
+   "nome": "ilha de Kamikura",
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  },
+  {
+   "id": "kouten",
+   "nome": "Kouten",
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  },
+  {
+   "id": "navio-de-minaka",
+   "nome": "navio de Minaka",
+   "fontes": [
+    "wp-sekirei-personagens"
+   ]
+  }
+ ]
+}

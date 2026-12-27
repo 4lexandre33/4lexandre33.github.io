@@ -1,0 +1,50 @@
+{
+ "entradas": [
+  {
+   "id": "decimo-chapeu-de-palha",
+   "nome": "entrar como novo tripulante em East Blue",
+   "modos": [
+    "insercao",
+    "invocacao"
+   ],
+   "quando": "ev-tripulacao-east-blue",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "corpo-de-ace",
+   "nome": "acordar como Ace antes de Marineford",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-impel-down",
+   "corpo": "ace",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "irmao-de-dadan",
+   "nome": "renascer na Vila Moinho junto de Luffy, Ace e Sabo",
+   "modos": [
+    "reencarnacao"
+   ],
+   "quando": "ev-irmaos",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "antes-de-marineford",
+   "nome": "voltar para antes da execução de Ace",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-impel-down",
+   "fontes": [
+    "wp-op"
+   ]
+  }
+ ]
+}

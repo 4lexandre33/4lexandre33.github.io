@@ -1,0 +1,58 @@
+{
+ "arcos": [
+  {
+   "id": "arco-chegada",
+   "nome": "Chegada de Shinji",
+   "ordem": 1,
+   "obra": "serie",
+   "eventos": [
+    "ev-shinji-chega"
+   ],
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "arco-pilotos",
+   "nome": "Rei e Asuka",
+   "ordem": 2,
+   "obra": "serie",
+   "eventos": [
+    "ev-asuka-chega",
+    "ev-toji-perde-a-perna",
+    "ev-kaji-morre",
+    "ev-asuka-desaba"
+   ],
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "arco-ultimo-anjo",
+   "nome": "Kaworu, o último Anjo",
+   "ordem": 3,
+   "obra": "serie",
+   "eventos": [
+    "ev-kaworu"
+   ],
+   "fontes": [
+    "wp-nge"
+   ]
+  },
+  {
+   "id": "arco-end",
+   "nome": "The End of Evangelion",
+   "ordem": 4,
+   "obra": "end",
+   "eventos": [
+    "ev-seele-ataca",
+    "ev-asuka-contra-as-evas",
+    "ev-instrumentalidade",
+    "ev-escolha-de-shinji"
+   ],
+   "fontes": [
+    "wp-eoe"
+   ]
+  }
+ ]
+}

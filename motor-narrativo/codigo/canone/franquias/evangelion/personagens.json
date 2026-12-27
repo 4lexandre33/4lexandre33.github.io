@@ -1,0 +1,577 @@
+{
+ "personagens": [
+  {
+   "id": "shinji-ikari",
+   "nome": "Shinji Ikari",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nerv"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Eva-01",
+     "sistema": "sincronia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "gendo-ikari"
+    },
+    {
+     "rel": "mãe",
+     "id": "yui-ikari"
+    }
+   ],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "tracos": [
+    "inseguro",
+    "sensível",
+    "reservado"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rei-ayanami",
+   "nome": "Rei Ayanami",
+   "papel": "aliada",
+   "especie": "clone",
+   "afiliacoes": [
+    {
+     "org": "nerv"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Eva-00",
+     "sistema": "sincronia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "origem",
+     "id": "yui-ikari"
+    }
+   ],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "tracos": [
+    "calada",
+    "distante"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "asuka-langley-soryu",
+   "nome": "Asuka Langley Soryu",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nerv"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Eva-02",
+     "sistema": "sincronia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "kyoko-zeppelin-soryu"
+    }
+   ],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "tracos": [
+    "orgulhosa",
+    "competitiva"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "misato-katsuragi",
+   "nome": "Misato Katsuragi",
+   "papel": "mentora",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nerv"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gendo-ikari",
+   "nome": "Gendo Ikari",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nerv"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "yui-ikari"
+    },
+    {
+     "rel": "filho",
+     "id": "shinji-ikari"
+    }
+   ],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "tracos": [
+    "frio",
+    "calculista"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ritsuko-akagi",
+   "nome": "Ritsuko Akagi",
+   "papel": "cientista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nerv"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "naoko-akagi"
+    }
+   ],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ryoji-kaji",
+   "nome": "Ryoji Kaji",
+   "papel": "espião",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nerv"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kozo-fuyutsuki",
+   "nome": "Kozo Fuyutsuki",
+   "papel": "subcomandante",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nerv"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaworu-nagisa",
+   "nome": "Kaworu Nagisa",
+   "papel": "anjo",
+   "especie": "anjo",
+   "afiliacoes": [
+    {
+     "org": "seele"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Eva-02 (substituto)",
+     "sistema": "sincronia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "toji-suzuhara",
+   "nome": "Toji Suzuhara",
+   "papel": "amigo",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-2a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Eva-03",
+     "sistema": "sincronia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "sakura-suzuhara"
+    }
+   ],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kensuke-aida",
+   "nome": "Kensuke Aida",
+   "papel": "amigo",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-2a"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hikari-horaki",
+   "nome": "Hikari Horaki",
+   "papel": "amiga",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-2a"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "kodama-horaki"
+    },
+    {
+     "rel": "irmã",
+     "id": "nozomi-horaki"
+    }
+   ],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "maya-ibuki",
+   "nome": "Maya Ibuki",
+   "papel": "operadora",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nerv"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "makoto-hyuga",
+   "nome": "Makoto Hyuga",
+   "papel": "operador",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nerv"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shigeru-aoba",
+   "nome": "Shigeru Aoba",
+   "papel": "operador",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nerv"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yui-ikari",
+   "nome": "Yui Ikari",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "gehirn"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "gendo-ikari"
+    },
+    {
+     "rel": "filho",
+     "id": "shinji-ikari"
+    }
+   ],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kyoko-zeppelin-soryu",
+   "nome": "Kyoko Zeppelin Soryu",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "gehirn"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "asuka-langley-soryu"
+    }
+   ],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "naoko-akagi",
+   "nome": "Naoko Akagi",
+   "papel": "cientista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "gehirn"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "ritsuko-akagi"
+    }
+   ],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "keel-lorenz",
+   "nome": "Keel Lorenz",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "seele"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mari-makinami",
+   "nome": "Mari Illustrious Makinami",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nerv"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Eva-05 (Rebuild)",
+     "sistema": "sincronia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "cont": "rebuild",
+   "genero": "f"
+  },
+  {
+   "id": "pen-pen",
+   "nome": "Pen Pen",
+   "papel": "mascote",
+   "especie": "pinguim",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sakura-suzuhara",
+   "nome": "Sakura Suzuhara",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "toji-suzuhara"
+    }
+   ],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kodama-horaki",
+   "nome": "Kodama Horaki",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "hikari-horaki"
+    }
+   ],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nozomi-horaki",
+   "nome": "Nozomi Horaki",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "hikari-horaki"
+    }
+   ],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "arael",
+   "nome": "Arael",
+   "papel": "anjo",
+   "especie": "anjo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zeruel",
+   "nome": "Zeruel",
+   "papel": "anjo",
+   "especie": "anjo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-nge-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "adam",
+   "nome": "Adam",
+   "papel": "anjo",
+   "especie": "anjo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-eoe"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lilith",
+   "nome": "Lilith",
+   "papel": "anjo",
+   "especie": "anjo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-eoe"
+   ],
+   "genero": "f"
+  }
+ ]
+}

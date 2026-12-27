@@ -1,0 +1,88 @@
+{
+ "arcos": [
+  {
+   "id": "arco-geass",
+   "nome": "Geass e Zero",
+   "ordem": 1,
+   "obra": "r1",
+   "eventos": [
+    "ev-geass",
+    "ev-clovis-morto"
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "cont": null
+  },
+  {
+   "id": "arco-cavaleiros-negros",
+   "nome": "Cavaleiros Negros",
+   "ordem": 2,
+   "obra": "r1",
+   "eventos": [
+    "ev-zero"
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "cont": null
+  },
+  {
+   "id": "arco-rebeliao-negra",
+   "nome": "Rebelião Negra",
+   "ordem": 3,
+   "obra": "r1",
+   "eventos": [
+    "ev-euphemia",
+    "ev-rebeliao-negra"
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "cont": null
+  },
+  {
+   "id": "arco-r2",
+   "nome": "Memórias e Ordem do Geass",
+   "ordem": 4,
+   "obra": "r2",
+   "eventos": [
+    "ev-memorias-voltam",
+    "ev-shirley-morta",
+    "ev-rolo-morre",
+    "ev-charles-dissolvido"
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "cont": null
+  },
+  {
+   "id": "arco-requiem",
+   "nome": "Réquiem Zero",
+   "ordem": 5,
+   "obra": "r2",
+   "eventos": [
+    "ev-imperador-lelouch",
+    "ev-requiem-zero"
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "cont": null
+  },
+  {
+   "id": "arco-akito",
+   "nome": "Akito the Exiled",
+   "ordem": 6,
+   "obra": "akito",
+   "eventos": [
+    "ev-akito"
+   ],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "cont": "akito"
+  }
+ ]
+}

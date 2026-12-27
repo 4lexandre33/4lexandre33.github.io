@@ -1,0 +1,76 @@
+{
+ "termos": [
+  {
+   "id": "ki",
+   "termo": "ki",
+   "original": "ki",
+   "def": "energia vital usada para voar e lutar",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "super-saiyajin",
+   "termo": "Super Saiyajin",
+   "original": "sūpā saiyajin",
+   "def": "forma lendária dos saiyajins",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "esferas-do-dragao",
+   "termo": "Esferas do Dragão",
+   "original": "doragon bōru",
+   "def": "sete esferas que chamam um dragão",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "shenlong",
+   "termo": "Shenlong",
+   "original": "shenron",
+   "def": "o dragão das esferas da Terra",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "senzu",
+   "termo": "semente dos deuses",
+   "original": "senzu",
+   "def": "cura e alimenta",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "kamehameha",
+   "termo": "Kamehameha",
+   "original": "kamehameha",
+   "def": "rajada de energia do Mestre Kame",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "genki-dama",
+   "termo": "Genki Dama",
+   "original": "genki dama",
+   "def": "esfera feita da energia de todos",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "fusao",
+   "termo": "fusão",
+   "original": "fyūjon",
+   "def": "dois lutadores viram um",
+   "fontes": [
+    "wp-db"
+   ]
+  }
+ ]
+}

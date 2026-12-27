@@ -1,0 +1,104 @@
+{
+ "gatilhos": [
+  {
+   "id": "one-piece:tesouro-anunciado",
+   "nivel": 3,
+   "universo": "one-piece",
+   "nome": "um tesouro lendário é anunciado",
+   "def": "as últimas palavras do Rei dos Piratas lançam o mundo inteiro ao mar atrás do tesouro",
+   "pais": [
+    "tesouro",
+    "chamado"
+   ],
+   "exemplos": [
+    "ev-roger-executado"
+   ],
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "one-piece:historia-proibida",
+   "nivel": 3,
+   "universo": "one-piece",
+   "nome": "a história proibida",
+   "def": "estudar o Século Vazio é crime; quem lê os Poneglyphs vira alvo",
+   "pais": [
+    "verdade-do-mundo",
+    "lei-injusta"
+   ],
+   "exemplos": [
+    "ev-seculo-vazio"
+   ],
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "one-piece:execucao-publica",
+   "nivel": 3,
+   "universo": "one-piece",
+   "nome": "execução pública como isca",
+   "def": "o Governo anuncia uma execução para atrair e esmagar os aliados do condenado",
+   "pais": [
+    "irmao-executado",
+    "armadilha"
+   ],
+   "exemplos": [
+    "ev-marineford"
+   ],
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "one-piece:despertar-da-fruta",
+   "nivel": 3,
+   "universo": "one-piece",
+   "nome": "uma fruta desperta",
+   "def": "a fruta revela outra natureza e o portador alcança um poder que muda a guerra",
+   "pais": [
+    "nova-transformacao",
+    "verdadeira-origem"
+   ],
+   "exemplos": [
+    "ev-wano"
+   ],
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "one-piece:morte-de-ace",
+   "nivel": 4,
+   "universo": "one-piece",
+   "nome": "Ace morre em Marineford",
+   "def": "o irmão de Luffy morre protegendo-o de Akainu",
+   "pais": [
+    "one-piece:execucao-publica"
+   ],
+   "exemplos": [
+    "ev-marineford"
+   ],
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "one-piece:queda-de-kaido",
+   "nivel": 4,
+   "universo": "one-piece",
+   "nome": "Kaido cai em Wano",
+   "def": "o imperador que dominava Wano cai e o país é libertado",
+   "pais": [
+    "grande-guerra-final"
+   ],
+   "exemplos": [
+    "ev-wano"
+   ],
+   "fontes": [
+    "wp-op"
+   ]
+  }
+ ]
+}

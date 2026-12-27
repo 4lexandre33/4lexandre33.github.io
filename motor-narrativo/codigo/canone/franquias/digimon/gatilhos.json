@@ -1,0 +1,88 @@
+{
+ "gatilhos": [
+  {
+   "id": "digimon:oitava-crianca",
+   "nivel": 3,
+   "universo": "digimon",
+   "nome": "a oitava criança",
+   "def": "uma criança escolhida desconhecida é caçada pelo vilão antes de encontrar o parceiro",
+   "pais": [
+    "herdeiro-escondido",
+    "cacada"
+   ],
+   "exemplos": [
+    "ev-myotismon"
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "digimon:brasoes",
+   "nivel": 3,
+   "universo": "digimon",
+   "nome": "os Brasões brilham",
+   "def": "a virtude de cada criança libera o nível mais alto do parceiro",
+   "pais": [
+    "digievolucao-pela-emocao",
+    "grupo-formado"
+   ],
+   "exemplos": [
+    "ev-apocalymon"
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "digimon:carta-que-vira-real",
+   "nivel": 3,
+   "universo": "digimon",
+   "nome": "um desenho ganha vida",
+   "def": "o que a criança imaginou vira um Digimon de verdade",
+   "pais": [
+    "criatura-encontrada",
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-guilmon-nasce"
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "digimon:imperador-digimon",
+   "nivel": 4,
+   "universo": "digimon",
+   "nome": "o Imperador Digimon",
+   "def": "um escolhido vira tirano do Mundo Digital",
+   "pais": [
+    "amigo-feito-inimigo"
+   ],
+   "exemplos": [
+    "ev-imperador"
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  },
+  {
+   "id": "digimon:separacao-dos-parceiros",
+   "nivel": 3,
+   "universo": "digimon",
+   "nome": "os parceiros precisam partir",
+   "def": "vencida a ameaça, os parceiros voltam ao Mundo Digital e as crianças ficam",
+   "pais": [
+    "separacao-forcada",
+    "guerra-acabou"
+   ],
+   "exemplos": [
+    "ev-d-reaper"
+   ],
+   "fontes": [
+    "wp-digimon-adventure-personagens"
+   ]
+  }
+ ]
+}

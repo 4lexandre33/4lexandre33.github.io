@@ -1,0 +1,88 @@
+{
+ "gatilhos": [
+  {
+   "id": "hells-paradise:elixir-da-ilha",
+   "nivel": 3,
+   "universo": "hells-paradise",
+   "nome": "o elixir da ilha",
+   "def": "uma ilha promete a imortalidade, e quem foi buscá-la nunca voltou",
+   "pais": [
+    "ilha-de-imortalidade",
+    "tesouro"
+   ],
+   "exemplos": [
+    "ev-shufu-cria"
+   ],
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  },
+  {
+   "id": "hells-paradise:vazio-que-quer-voltar",
+   "nivel": 3,
+   "universo": "hells-paradise",
+   "nome": "o assassino que quer voltar para casa",
+   "def": "o ninja que se diz vazio luta para voltar à esposa",
+   "pais": [
+    "volta-para-casa",
+    "condenado-ganha-perdao"
+   ],
+   "exemplos": [
+    "ev-execucao-falha"
+   ],
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  },
+  {
+   "id": "hells-paradise:tensen-atacam",
+   "nivel": 3,
+   "universo": "hells-paradise",
+   "nome": "os Tensen atacam",
+   "def": "seres quase imortais caçam quem chega à ilha para usar como matéria",
+   "pais": [
+    "monstro-com-forma-humana",
+    "cacada"
+   ],
+   "exemplos": [
+    "ev-tensen"
+   ],
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  },
+  {
+   "id": "hells-paradise:vigia-e-condenado",
+   "nivel": 3,
+   "universo": "hells-paradise",
+   "nome": "o carrasco e o condenado",
+   "def": "cada condenado anda com quem pode matá-lo a qualquer momento",
+   "pais": [
+    "alianca-instavel",
+    "restricao"
+   ],
+   "exemplos": [
+    "ev-condenados-partem"
+   ],
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  },
+  {
+   "id": "hells-paradise:execucao-impossivel",
+   "nivel": 4,
+   "universo": "hells-paradise",
+   "nome": "a execução que não funciona",
+   "def": "nada consegue matar Gabimaru no cadafalso",
+   "pais": [
+    "hells-paradise:vazio-que-quer-voltar"
+   ],
+   "exemplos": [
+    "ev-execucao-falha"
+   ],
+   "fontes": [
+    "wp-hp-personagens"
+   ]
+  }
+ ]
+}

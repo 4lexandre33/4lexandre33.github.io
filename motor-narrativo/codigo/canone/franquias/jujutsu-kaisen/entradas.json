@@ -1,0 +1,71 @@
+{
+ "entradas": [
+  {
+   "id": "corpo-de-gojo-crianca",
+   "nome": "acordar no corpo de Satoru Gojo criança, antes da missão de Riko",
+   "modos": [
+    "transmigracao"
+   ],
+   "corpo": "satoru-gojo",
+   "quando": "ev-missao-riko",
+   "fontes": [
+    "wp-jjk"
+   ],
+   "vantagens": [
+    "Seis Olhos e Ilimitado",
+    "anos para mudar o destino de Geto"
+   ],
+   "riscos": [
+    "Toji Fushiguro",
+    "os superiores do jujutsu"
+   ]
+  },
+  {
+   "id": "renascer-na-era-heian",
+   "nome": "renascer na era Heian, contemporâneo de Sukuna",
+   "modos": [
+    "reencarnacao"
+   ],
+   "quando": "ev-sukuna-heian",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "aluno-do-primeiro-ano",
+   "nome": "entrar como aluno novo da escola de Tóquio no ano de Yuji",
+   "modos": [
+    "insercao",
+    "invocacao"
+   ],
+   "quando": "ev-gojo-adia-execucao",
+   "fontes": [
+    "wp-jjk"
+   ]
+  },
+  {
+   "id": "voltar-antes-de-shibuya",
+   "nome": "voltar no tempo para antes de 31 de outubro",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-plano-de-shibuya",
+   "fontes": [
+    "wp-jjk-capitulos"
+   ]
+  },
+  {
+   "id": "no-lugar-de-yuji",
+   "nome": "acordar como Yuji antes de engolir o dedo",
+   "modos": [
+    "transmigracao",
+    "troca-de-corpo"
+   ],
+   "corpo": "yuji-itadori",
+   "quando": "ev-yuji-come-dedo",
+   "fontes": [
+    "wp-jjk"
+   ]
+  }
+ ]
+}

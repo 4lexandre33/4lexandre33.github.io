@@ -1,0 +1,150 @@
+{
+ "arcos": [
+  {
+   "id": "arco-time-7",
+   "nome": "Formação do Time 7",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-time-7-formado",
+    "ev-zabuza-e-haku"
+   ],
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "arco-exame-chunin",
+   "nome": "Exame Chūnin e invasão de Orochimaru",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-invasao-de-orochimaru",
+    "ev-tsunade-hokage"
+   ],
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "arco-partida-de-sasuke",
+   "nome": "Partida de Sasuke",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-sasuke-parte"
+   ],
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "arco-akatsuki",
+   "nome": "Akatsuki e a morte de Itachi",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-gaara-resgatado",
+    "ev-asuma-morre",
+    "ev-deidara-morre",
+    "ev-itachi-morre"
+   ],
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "arco-pain",
+   "nome": "Ataque de Pain",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-jiraiya-morre",
+    "ev-pain-ataca-konoha",
+    "ev-danzo-morre"
+   ],
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "arco-guerra",
+   "nome": "Quarta Grande Guerra Ninja",
+   "ordem": 6,
+   "obra": "manga",
+   "eventos": [
+    "ev-konan-morre",
+    "ev-guerra-declarada",
+    "ev-neji-morre",
+    "ev-reanimacao-de-kabuto",
+    "ev-kaguya-selada",
+    "ev-naruto-vs-sasuke"
+   ],
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "arco-epilogo",
+   "nome": "Epílogo",
+   "ordem": 7,
+   "obra": "manga",
+   "eventos": [
+    "ev-naruto-hokage"
+   ],
+   "fontes": [
+    "wp-naruto"
+   ]
+  },
+  {
+   "id": "arco-otsutsuki",
+   "nome": "Boruto: Ōtsutsuki",
+   "ordem": 8,
+   "obra": "boruto",
+   "eventos": [
+    "ev-momoshiki"
+   ],
+   "fontes": [
+    "wp-boruto"
+   ]
+  },
+  {
+   "id": "arco-kara",
+   "nome": "Boruto: Kara",
+   "ordem": 9,
+   "obra": "boruto",
+   "eventos": [
+    "ev-kawaki-adotado",
+    "ev-isshiki-morre"
+   ],
+   "fontes": [
+    "wp-boruto"
+   ]
+  },
+  {
+   "id": "arco-onipotencia",
+   "nome": "Boruto: Onipotência",
+   "ordem": 10,
+   "obra": "boruto",
+   "eventos": [
+    "ev-onipotencia"
+   ],
+   "fontes": [
+    "wp-boruto"
+   ]
+  },
+  {
+   "id": "arco-two-blue-vortex",
+   "nome": "Two Blue Vortex",
+   "ordem": 11,
+   "obra": "two-blue-vortex",
+   "eventos": [
+    "ev-code-ataca",
+    "ev-clones-da-arvore"
+   ],
+   "fontes": [
+    "wp-boruto"
+   ]
+  }
+ ]
+}
