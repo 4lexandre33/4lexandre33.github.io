@@ -1,0 +1,67 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-1971",
+   "titulo": "Kamen Rider (1971 TV series) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_(1971_TV_series)"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-1971",
+   "titulo": "Kamen Rider (1971)",
+   "tipo": "tokusatsu",
+   "anos": "1971–1973",
+   "cont": "serie"
+  },
+  {
+   "id": "manga-obra",
+   "titulo": "Kamen Rider (mangá de Shotaro Ishinomori)",
+   "tipo": "manga",
+   "anos": "1971",
+   "cont": "manga"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider (1971)",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "showa"
+ ],
+ "id": "kamen-rider-1971",
+ "nome": "Kamen Rider (1971)",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "Shocker e Gel-Shocker"
+  ],
+  "fonte": "wp-kr-1971",
+  "personagensNomeados": 29,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

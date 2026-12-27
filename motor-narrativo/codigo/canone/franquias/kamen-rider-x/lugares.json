@@ -1,0 +1,60 @@
+{
+ "lugares": [
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "toquio",
+   "nome": "Tóquio",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "estacao-jin",
+   "nome": "Estação Jin",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "universidade-johoku",
+   "nome": "Universidade Johoku",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "cafe-de-tobei",
+   "nome": "café de Tobei",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "base-secreta-da-g-o-d",
+   "nome": "base secreta da G.O.D.",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "mansao-assombrada",
+   "nome": "mansão assombrada",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "pantano-dos-cadaveres",
+   "nome": "pântano dos cadáveres",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  }
+ ]
+}

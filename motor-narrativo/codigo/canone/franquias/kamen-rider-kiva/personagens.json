@@ -1,0 +1,314 @@
+{
+ "personagens": [
+  {
+   "id": "wataru",
+   "nome": "Wataru Kurenai (Kiva)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "otoya",
+   "nome": "Otoya Kurenai",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nago",
+   "nome": "Keisuke Nago (Ixa)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cacadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "megumi",
+   "nome": "Megumi Aso",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cacadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuri",
+   "nome": "Yuri Aso",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cacadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "taiga",
+   "nome": "Taiga Nobori (Saga)",
+   "papel": "neutro",
+   "especie": "fangire",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eritate",
+   "nome": "Kengo Eritate",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shizuka",
+   "nome": "Shizuka Nomura",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mio",
+   "nome": "Mio Suzuki",
+   "papel": "neutro",
+   "especie": "fangire",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shima",
+   "nome": "Mamoru Shima",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kido",
+   "nome": "Akira Kido",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jiro",
+   "nome": "Jiro",
+   "papel": "aliado",
+   "especie": "wolfen",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ramon",
+   "nome": "Ramon",
+   "papel": "aliado",
+   "especie": "merman",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "riki",
+   "nome": "Riki",
+   "papel": "aliado",
+   "especie": "franken",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "maya",
+   "nome": "Maya",
+   "papel": "aliado",
+   "especie": "fangire",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rei-fangire",
+   "nome": "Rei Fangire",
+   "papel": "vilão",
+   "especie": "fangire",
+   "afiliacoes": [
+    {
+     "org": "checkmate"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rook",
+   "nome": "Rook",
+   "papel": "neutro",
+   "especie": "fangire",
+   "afiliacoes": [
+    {
+     "org": "checkmate"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bishop",
+   "nome": "Bishop",
+   "papel": "vilão",
+   "especie": "fangire",
+   "afiliacoes": [
+    {
+     "org": "checkmate"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kivat2",
+   "nome": "Kivat-bat II",
+   "papel": "aliado",
+   "especie": "kivat",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kivat3",
+   "nome": "Kivat-bat III",
+   "papel": "aliado",
+   "especie": "kivat",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tatsulot",
+   "nome": "Tatsulot",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "itoya",
+   "nome": "Ryo Itoya",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "genero": "m"
+  }
+ ]
+}

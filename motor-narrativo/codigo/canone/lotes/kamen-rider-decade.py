@@ -11,14 +11,14 @@ for n in ['Mundo de Natsumi','Mundo de Kuuga','Mundo de Kiva','Mundo de Ryuki','
 for i,n,l in [('dai-shocker','Dai-Shocker',None),('shade','Shade',['oda'])]: L.org(i,n,None,l,S)
 L.fem=set(['natsumi','kibara'])
 L.elenco([('tsukasa','Tsukasa Kadoya (Decade)','herói',[]),('natsumi','Natsumi Hikari (Kiva-la)','aliado',[]),('eijiro','Eijiro Hikari','aliado',[]),('yusuke','Yusuke Onodera (Kuuga)','herói',[]),('daiki','Daiki Kaito (Diend)','neutro',[]),('narutaki','Narutaki','vilão',['dai-shocker']),('kibara','Kiva-la (Kibara)','aliado',[],'fangire'),('kotaro','Kotaro Minami','herói',[]),('wataru','Wataru Kurenai','herói',[]),
- ('ryotaro','Ryotaro Nogami','herói',[]),('momotaros','Momotaros','aliado',[],'imagin'),('kenzaki','Kazuma Kenzaki','herói',[]),('takeru','Takeru Shiba (Shinkenger)','herói',[]),('goro','Goro (Kamen Rider G)','herói',['shade']),('oda','Daido Oda (Worm Phylloxera)','vilão',['shade'],'worm'),('magaki','Shin Magaki','vilão',['dai-shocker']),('otoya','Otoya Kurenai','neutro',[]),('asumu','Asumu','neutro',[])],S)
+ ('ryotaro','Ryotaro Nogami','herói',[]),('momotaros','Momotaros','aliado',[],'imagin'),('kenzaki','Kazuma Kenzaki','herói',[]),('takeru','Takeru Shiba (Shinkenger)','herói',[]),('goro','Goro (Kamen Rider G)','herói',['shade']),('oda','Daido Oda (Worm Phylloxera)','vilão',['shade'],'worm'),('magaki','Shin Magaki','neutro',['dai-shocker']),('otoya','Otoya Kurenai','neutro',[]),('asumu','Asumu','neutro',[])],S)
 L.linha('A jornada pelos mundos',[
  ('ev-decade','Tsukasa Kadoya, fotógrafo sem memória no mundo de Natsumi, vira Kamen Rider Decade quando monstros de séries Heisei anteriores atacam',['tsukasa','natsumi'],['perda-de-memoria','despertar-de-poder'],'mundo-de-natsumi'),
  ('ev-missao','ele descobre que precisa salvar o mundo de Natsumi viajando por nove mundos alternativos',['tsukasa'],['viajante-entre-mundos','viagem-obrigatoria']),
  ('ev-partida','ele parte com Natsumi e o avô dela, Eijiro',['tsukasa','natsumi','eijiro'],['grupo-formado']),
  ('ev-aliados','Yusuke Onodera (o Kuuga de seu mundo), Kiva-la e Daiki Kaito (Diend) se juntam a ele',['yusuke','kibara','daiki'],['aliado-improvavel','grupo-formado'],'mundo-de-kuuga'),
  ('ev-narutaki','Narutaki avisa que Tsukasa é o destruidor de mundos profetizado',['narutaki','tsukasa'],['profecia']),
- ('ev-dai-shocker','a Dai-Shocker, aliança de vilões de muitos mundos, tenta barrá-los',['narutaki','magaki'],['vilao-revela-plano','alianca-instavel']),
+ ('ev-dai-shocker','a Dai-Shocker, aliança de vilões de muitos mundos, cruza o caminho deles nas viagens',['narutaki','magaki'],['vilao-revela-plano','alianca-instavel']),
  ('ev-mundos','eles visitam os mundos de Kuuga, Kiva, Ryuki, Blade, Faiz, Agito, Den-O, Kabuto e Hibiki',['tsukasa','wataru','ryotaro','momotaros','kenzaki','asumu'],['viajante-entre-mundos']),
  ('ev-sonho','um sonho de Natsumi antecipa a Guerra dos Riders, em que Decade enfrenta um Exército de Riders e a Ultimate Form de Kuuga',['natsumi','tsukasa','yusuke'],['profecia','fim-do-mundo-iminente']),
  ('ev-destruidor','a série termina sem resolução em "O Destruidor de Mundos" (2009): fica aberto se Tsukasa salva ou destrói os mundos',['tsukasa'],['tempo-se-esgotando','misterio'])],S)

@@ -1,0 +1,19 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "roidmude",
+   "nome": "Roidmude",
+   "descricao": "androide que desacelera o tempo",
+   "fontes": [
+    "wp-kr-drive-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+ "termos": [
+  {
+   "id": "humagear-t",
+   "termo": "Humagear",
+   "original": "Humagear",
+   "def": "androides com IA",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "magia-t",
+   "termo": "Magia",
+   "original": "Magia",
+   "def": "Humagears corrompidos",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "progrise",
+   "termo": "Progrise Key",
+   "original": "Progrise Key",
+   "def": "cartão que permite transformar",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "zetsumerise",
+   "termo": "Zetsumerise Key",
+   "original": "Zetsumerise Key",
+   "def": "chave de transformação dos vilões",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "shot-riser",
+   "termo": "Shot Riser",
+   "original": "Shot Riser",
+   "def": "o cinto da A.I.M.S.",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "zero-one-driver",
+   "termo": "Zero-One Driver",
+   "original": "Zero-One Driver",
+   "def": "o cinto de Aruto",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "attache",
+   "termo": "Attache Calibur",
+   "original": "Attache Calibur",
+   "def": "arma maleta-espada",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "rise-hopper",
+   "termo": "Rise Hopper",
+   "original": "Rise Hopper",
+   "def": "a moto de Aruto",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "risephone",
+   "termo": "Hiden Risephone",
+   "original": "Hiden Risephone",
+   "def": "aparelho que chama a moto",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "raid-riser",
+   "termo": "Raid Riser",
+   "original": "Raid Riser",
+   "def": "cinto que cria Raiders",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "raider",
+   "termo": "Raider",
+   "original": "Raider",
+   "def": "monstro ciborgue feito de humanos",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "solds",
+   "termo": "Solds",
+   "original": "Solds",
+   "def": "soldados Humagear em série",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "mass-brain",
+   "termo": "Mass Brain",
+   "original": "Mass Brain",
+   "def": "sistema de mente coletiva",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "zaia-spec",
+   "termo": "ZAIA Spec",
+   "original": "ZAIA Spec",
+   "def": "óculos que reforçam e deixam vulnerável a controle",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "force-riser",
+   "termo": "Force Riser",
+   "original": "Force Riser",
+   "def": "cinto que pode matar humanos",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "kizuna",
+   "termo": "Kizuna Pocket",
+   "original": "Kizuna Pocket",
+   "def": "canaliza as habilidades de um Humagear",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "cluster-cell",
+   "termo": "Cluster Cell",
+   "original": "Cluster Cell",
+   "def": "nanorrobôs da armadura Metal Cluster Hopper",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "ark-driver",
+   "termo": "Ark Driver",
+   "original": "Ark Driver",
+   "def": "o cinto dos hospedeiros da Ark",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "zero-two",
+   "termo": "Zero-Two Driver",
+   "original": "Zero-Two Driver",
+   "def": "o Zero-One Driver melhorado",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "modulo",
+   "termo": "Módulo Humagear",
+   "original": "Humagear Module",
+   "def": "aparelho como fone que marca os Humagears",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "incidente-daybreak",
+   "termo": "Incidente Daybreak",
+   "original": "Daybreak Incident",
+   "def": "o desastre de Daybreak Town",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

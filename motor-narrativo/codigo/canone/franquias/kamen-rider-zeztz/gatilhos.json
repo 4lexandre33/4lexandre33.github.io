@@ -1,0 +1,88 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-zeztz:agente-secreto-sonhos",
+   "nivel": 3,
+   "universo": "kamen-rider-zeztz",
+   "nome": "o agente secreto dos sonhos",
+   "def": "um rapaz comum é recrutado por uma agência secreta que luta nos sonhos",
+   "pais": [
+    "escola-de-herois",
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-recrutado"
+   ],
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "kamen-rider-zeztz:morte-que-volta",
+   "nivel": 3,
+   "universo": "kamen-rider-zeztz",
+   "nome": "a morte que volta ao começo",
+   "def": "o herói morre e acorda de volta no início, sabendo o futuro",
+   "pais": [
+    "regressao-no-tempo",
+    "renascer-com-memorias"
+   ],
+   "exemplos": [
+    "ev-dama",
+    "ev-hospital"
+   ],
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "kamen-rider-zeztz:criancas-treinadas",
+   "nivel": 3,
+   "universo": "kamen-rider-zeztz",
+   "nome": "as crianças treinadas",
+   "def": "o herói descobre que foi treinado em segredo desde criança",
+   "pais": [
+    "segredo-de-familia"
+   ],
+   "exemplos": [
+    "ev-treinado"
+   ],
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "kamen-rider-zeztz:aliada-so-no-sonho",
+   "nivel": 3,
+   "universo": "kamen-rider-zeztz",
+   "nome": "a aliada só no sonho",
+   "def": "a parceira do herói só existe nos sonhos, porque no mundo real está em coma",
+   "pais": [
+    "dois-mundos-dois-tempos"
+   ],
+   "exemplos": [
+    "ev-treinado",
+    "ev-dama"
+   ],
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "kamen-rider-zeztz:sonho-dentro-de-sonho",
+   "nivel": 3,
+   "universo": "kamen-rider-zeztz",
+   "nome": "o sonho dentro do sonho",
+   "def": "o herói descobre que um arco inteiro foi um sonho",
+   "pais": [
+    "verdade-do-mundo"
+   ],
+   "exemplos": [
+    "ev-arco-dois"
+   ],
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  }
+ ]
+}

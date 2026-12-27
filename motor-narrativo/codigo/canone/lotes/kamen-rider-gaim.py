@@ -16,7 +16,7 @@ L.linha('A guerra de Zawame',[
  ('ev-gaim','Kota Kazuraba acha uma Sengoku Driver e uma Lockseed na Floresta de Helheim e vira o Kamen Rider Gaim',['kota'],['artefato-encontrado','despertar-de-poder'],'helheim-l'),
  ('ev-yuya','Kota descobre que o amigo Yuya Sumii, líder desaparecido do Time Gaim, virou Inves ao comer uma fruta de Helheim e que o matou sem saber',['kota','yuya'],['culpa-por-morte','morte-de-amigo'],None,[('yuya','vivo',False)]),
  ('ev-ryugen','Mitsuzane Kureshima vira Kamen Rider Ryugen',['mitsuzane'],['despertar-de-poder']),
- ('ev-baron','Kaito Kumon, líder do Time Baron, vira Baron; quer poder para sobreviver e odeia a Yggdrasill, que tomou a terra da família dele',['kaito'],['juramento-de-vinganca','rival-mais-forte']),
+ ('ev-baron','Kaito Kumon, líder do Time Baron, vira Baron; quer poder para sobreviver e odeia a Yggdrasill, que comprou a construtora do pai dele',['kaito'],['juramento-de-vinganca','rival-mais-forte']),
  ('ev-yggdrasill','a Yggdrasill culpa os Beat Riders pelos ataques dos Inves e esconde a pesquisa sobre Helheim; Kota continua lutando contra ela',['kota','takatora','ryoma','sid'],['governo-mundial-esconde','injustica-social'],'torre-yggdrasill'),
  ('ev-mitsuzane-loucura','Mitsuzane enlouquece e é manipulado pelos Overlords e por Ryoma',['mitsuzane','ryoma','redyue'],['amigo-feito-inimigo','traicao-da-organizacao']),
  ('ev-overlords','os Overlords de Helheim invadem a Terra; Kaito é infectado e vira Lorde Baron',['redyue','roshuo','kaito'],['invasao','ascensao-ao-poder']),

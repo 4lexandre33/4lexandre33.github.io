@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider (Skyrider) (1979–1980)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "nebulosa-b26",
+   "nome": "Nebulosa Escura B-26",
+   "descricao": "lar do Grande Líder da Neo-Shocker",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "olho-vermelho",
+   "nome": "olho vermelho",
+   "descricao": "o aviso de que mais uma falha significa a morte",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  }
+ ]
+}

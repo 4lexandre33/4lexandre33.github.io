@@ -1,0 +1,51 @@
+{
+ "organizacoes": [
+  {
+   "id": "yggdrasill",
+   "nome": "Corporação Yggdrasill",
+   "lideres": [
+    "takatora"
+   ],
+   "fontes": [
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "time-gaim",
+   "nome": "Time Gaim",
+   "lideres": [
+    "yuya"
+   ],
+   "fontes": [
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "time-baron",
+   "nome": "Time Baron",
+   "lideres": [
+    "kaito"
+   ],
+   "fontes": [
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "beat-riders",
+   "nome": "Beat Riders",
+   "fontes": [
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "overlords",
+   "nome": "Overlords",
+   "lideres": [
+    "redyue"
+   ],
+   "fontes": [
+    "wp-kr-gaim-personagens"
+   ]
+  }
+ ]
+}

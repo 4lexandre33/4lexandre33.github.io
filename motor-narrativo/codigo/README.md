@@ -696,6 +696,14 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.93.0 · Programa CB concluído
+
+Catálogos novos em canone/catalogos-cb/: linha do tempo da Library of Ohara, mangás, Terras e filmes de Marvel e DC, Riders, Harry Potter, Mushoku Tensei, Guilty Gear, Matrix, Blade & Soul e Cowboy Bebop. A matriz de crossover cobre as 92 franquias, com o motivo tirado das regras do mundo. O relatório final está em docs/desenvolvimento/RELATORIO_FINAL_CB.md.
+
+## v5.92.0 · Programa CB: Kamen Rider completo
+
+São 92 franquias na base, agora com as 37 séries de TV de Kamen Rider e Tojima. Cada série é uma franquia, e o grupo kamen-rider guarda os encontros oficiais entre elas, como os mundos de Decade e os Ride Watches de Zi-O.
+
 ## v5.91.0 · Programa CB: Marvel, DC, Harry Potter e mais
 
 Agora há 54 franquias na base. Marvel e DC entram separadas em quadrinhos, filmes, animação e mangá, e cada série, filme ou linha paralela é uma continuidade. Blade & Soul, Mushoku Tensei, Guilty Gear e Harry Potter também chegaram ao nível aprofundado.

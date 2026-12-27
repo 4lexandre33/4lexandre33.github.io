@@ -1,0 +1,409 @@
+{
+ "personagens": [
+  {
+   "id": "shigeru",
+   "nome": "Shigeru Jo (Kamen Rider Stronger)",
+   "papel": "herói",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuriko",
+   "nome": "Yuriko Misaki (Tackle)",
+   "papel": "herói",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tobei",
+   "nome": "Tobei Tachibana",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "numata",
+   "nome": "Goro Numata",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "grande-chefe",
+   "nome": "Grande Chefe da Black Satan",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "black-satan"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "titan",
+   "nome": "Titan",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "black-satan"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dead-lion",
+   "nome": "Dead Lion",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "black-satan"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shadow",
+   "nome": "General Shadow",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "black-satan"
+    },
+    {
+     "org": "delza"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "steel",
+   "nome": "Oficial Steel",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "delza"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wild-eagle",
+   "nome": "Comandante Wild Eagle",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "delza"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "doutora-kate",
+   "nome": "Doutora Kate",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "delza"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "major-skull",
+   "nome": "Major Skull",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "delza"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "baron-rock",
+   "nome": "Barão Rock",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "delza"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "general-wolf",
+   "nome": "General Wolf",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "delza"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "brank",
+   "nome": "Comandante Brank",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "delza"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mulher-cobra",
+   "nome": "Mulher-Cobra",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "delza"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "marechal-machine",
+   "nome": "Marechal Machine",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "delza"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "comandante-magnet",
+   "nome": "Comandante Magnet",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "delza"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cavaleiro-blindado",
+   "nome": "Cavaleiro Blindado",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "delza"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "comandante-supremo",
+   "nome": "Comandante Supremo do Exército Delza",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "delza"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takeshi",
+   "nome": "Takeshi Hongo (Rider 1)",
+   "papel": "herói",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hayato",
+   "nome": "Hayato Ichimonji (Rider 2)",
+   "papel": "herói",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shiro",
+   "nome": "Shiro Kazami (V3)",
+   "papel": "herói",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "joji",
+   "nome": "Joji Yuki (Riderman)",
+   "papel": "herói",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "keisuke",
+   "nome": "Keisuke Jin (X)",
+   "papel": "herói",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "daisuke",
+   "nome": "Daisuke Yamamoto (Amazon)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "genero": "m"
+  }
+ ]
+}

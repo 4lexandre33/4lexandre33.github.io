@@ -1,0 +1,27 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "zodiarts",
+   "nome": "Zodiarts",
+   "descricao": "monstro feito de quem usa um Zodiarts Switch",
+   "fontes": [
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "construto",
+   "nome": "construto de Energia Cósmica",
+   "descricao": "como Kengo",
+   "fontes": [
+    "wp-kr-fourze-personagens"
+   ]
+  }
+ ]
+}

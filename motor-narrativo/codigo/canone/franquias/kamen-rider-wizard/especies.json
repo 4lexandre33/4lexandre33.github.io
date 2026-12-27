@@ -1,0 +1,27 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "fantasma",
+   "nome": "Fantasma",
+   "descricao": "monstro nascido de um Portador",
+   "fontes": [
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "portador",
+   "nome": "Portador",
+   "descricao": "humano com potencial mágico que pode virar Fantasma",
+   "fontes": [
+    "wp-kr-wizard-personagens"
+   ]
+  }
+ ]
+}

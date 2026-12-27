@@ -1,0 +1,26 @@
+{
+ "organizacoes": [
+  {
+   "id": "zyunishi",
+   "nome": "Zyunishi Doumei",
+   "lideres": [
+    "kamuri"
+   ],
+   "fontes": [
+    "wp-kr-my-th",
+    "mydramalist-my-th-1"
+   ]
+  },
+  {
+   "id": "mizuki",
+   "nome": "família Mizuki",
+   "lideres": [
+    "yuna"
+   ],
+   "fontes": [
+    "wp-kr-my-th",
+    "mydramalist-my-th-1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "eventos": [
+  {
+   "id": "ev-passe",
+   "titulo": "o azarado Ryotaro Nogami acha um passe estranho e conhece uma garota misteriosa e um trem que viaja no tempo",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "ryotaro",
+    "hana"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "artefato-encontrado",
+    "primeiro-encontro-com-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "arco": "arco-kamen-rider-den-o"
+  },
+  {
+   "id": "ev-possuido",
+   "titulo": "ele é possuído por um Imagin, um ser de um futuro alternativo",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "ryotaro",
+    "momotaros"
+   ],
+   "causas": [
+    "ev-passe"
+   ],
+   "gatilhos": [
+    "maldicao",
+    "dois-mundos-dois-tempos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "arco": "arco-kamen-rider-den-o"
+  },
+  {
+   "id": "ev-den-o",
+   "titulo": "o esquentado Momotaros o ajuda a virar Kamen Rider Den-O",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "ryotaro",
+    "momotaros"
+   ],
+   "causas": [
+    "ev-possuido"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "arco": "arco-kamen-rider-den-o"
+  },
+  {
+   "id": "ev-denliner",
+   "titulo": "ele viaja pelo tempo no DenLiner para impedir que Imagin maus mudem o passado",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "ryotaro",
+    "hana",
+    "owner",
+    "naomi"
+   ],
+   "causas": [
+    "ev-den-o"
+   ],
+   "gatilhos": [
+    "regressao-no-tempo",
+    "viajante-entre-mundos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "arco": "arco-kamen-rider-den-o",
+   "lugar": "denliner"
+  },
+  {
+   "id": "ev-taros",
+   "titulo": "Urataros, Kintaros e Ryutaros se juntam a ele",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "urataros",
+    "kintaros",
+    "ryutaros",
+    "ryotaro"
+   ],
+   "causas": [
+    "ev-denliner"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "arco": "arco-kamen-rider-den-o"
+  },
+  {
+   "id": "ev-zeronos",
+   "titulo": "ele conhece Yuto Sakurai, Kamen Rider Zeronos, versão mais jovem do noivo desaparecido de Airi",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "yuto",
+    "airi",
+    "sakurai",
+    "ryotaro"
+   ],
+   "causas": [
+    "ev-taros"
+   ],
+   "gatilhos": [
+    "segredo-de-familia",
+    "dois-mundos-dois-tempos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "arco": "arco-kamen-rider-den-o"
+  },
+  {
+   "id": "ev-deneb",
+   "titulo": "Yuto luta ao lado do atrapalhado Imagin Deneb",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "yuto",
+    "deneb"
+   ],
+   "causas": [
+    "ev-zeronos"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "arco": "arco-kamen-rider-den-o"
+  },
+  {
+   "id": "ev-juncao",
+   "titulo": "os mistérios de Yuto se ligam aos Imagin e a uma pessoa chamada Ponto de Junção",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "yuto",
+    "ryotaro",
+    "kai"
+   ],
+   "causas": [
+    "ev-deneb"
+   ],
+   "gatilhos": [
+    "misterio",
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "arco": "arco-kamen-rider-den-o"
+  }
+ ]
+}

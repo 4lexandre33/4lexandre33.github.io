@@ -1,0 +1,92 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-1971:cobaia-que-escapa",
+   "nivel": 3,
+   "universo": "kamen-rider-1971",
+   "nome": "a cobaia que escapa",
+   "def": "uma vítima de experimento foge antes de ser controlada e usa o poder contra os criadores",
+   "pais": [
+    "despertar-de-poder",
+    "traicao-da-organizacao"
+   ],
+   "exemplos": [
+    "ev-takeshi",
+    "ev-hayato"
+   ],
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "kamen-rider-1971:segundo-rider",
+   "nivel": 3,
+   "universo": "kamen-rider-1971",
+   "nome": "o segundo Rider",
+   "def": "o herói salva outra vítima, que vira um novo Rider ao lado dele",
+   "pais": [
+    "aliado-improvavel",
+    "heranca"
+   ],
+   "exemplos": [
+    "ev-hayato",
+    "ev-exterior"
+   ],
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "kamen-rider-1971:comandantes-caem",
+   "nivel": 3,
+   "universo": "kamen-rider-1971",
+   "nome": "os comandantes que caem",
+   "def": "a organização manda um comandante após o outro até desmoronar",
+   "pais": [
+    "lider-cai",
+    "inimigo-volta"
+   ],
+   "exemplos": [
+    "ev-zol",
+    "ev-doutor-morte",
+    "ev-embaixador"
+   ],
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "kamen-rider-1971:organizacao-renasce",
+   "nivel": 3,
+   "universo": "kamen-rider-1971",
+   "nome": "a organização que renasce",
+   "def": "os restos do inimigo derrotado se reorganizam sob um líder ainda pior",
+   "pais": [
+    "inimigo-volta",
+    "massacre-da-familia"
+   ],
+   "exemplos": [
+    "ev-gel-shocker"
+   ],
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "kamen-rider-1971:mentor-morto",
+   "nivel": 3,
+   "universo": "kamen-rider-1971",
+   "nome": "o mentor morto",
+   "def": "quem libertou o herói paga com a vida",
+   "pais": [
+    "morte-do-mentor"
+   ],
+   "exemplos": [
+    "ev-midorikawa"
+   ],
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  }
+ ]
+}

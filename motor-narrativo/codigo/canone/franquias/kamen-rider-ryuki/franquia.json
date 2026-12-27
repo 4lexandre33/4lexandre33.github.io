@@ -1,0 +1,79 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-ryuki",
+   "titulo": "Kamen Rider Ryuki — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Ryuki"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-ryuki",
+   "titulo": "Kamen Rider Ryuki",
+   "tipo": "tokusatsu",
+   "anos": "2002–2003",
+   "cont": "serie"
+  },
+  {
+   "id": "filme",
+   "titulo": "Kamen Rider Ryuki: Episode Final",
+   "tipo": "filme",
+   "anos": "2002",
+   "cont": "filme"
+  },
+  {
+   "id": "especial",
+   "titulo": "Kamen Rider Ryuki Special: 13 Riders",
+   "tipo": "tokusatsu",
+   "anos": "2002",
+   "cont": "especial"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider Ryuki",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "filme",
+   "nome": "filme (final alternativo)",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "especial",
+   "nome": "especial 13 Riders (final alternativo)",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "heisei"
+ ],
+ "id": "kamen-rider-ryuki",
+ "nome": "Kamen Rider Ryuki",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "A Luta dos Riders"
+  ],
+  "fonte": "wp-kr-ryuki",
+  "personagensNomeados": 21,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

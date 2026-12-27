@@ -1,0 +1,19 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "mutante",
+   "nome": "mutante",
+   "descricao": "os monstros da Gorgom e os candidatos operados",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  }
+ ]
+}

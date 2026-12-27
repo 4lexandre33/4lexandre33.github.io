@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "cliente-shiawaseyu",
+   "nome": "frequentar o banho público Shiawaseyu",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-revice",
+   "fontes": [
+    "wp-kr-revice"
+   ]
+  },
+  {
+   "id": "agente-fenix",
+   "nome": "ser agente da Fenix",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-revice",
+   "fontes": [
+    "wp-kr-revice"
+   ]
+  },
+  {
+   "id": "corpo-de-ikki",
+   "nome": "ser Ikki Igarashi antes do Revice Driver",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-revice",
+   "corpo": "ikki",
+   "fontes": [
+    "wp-kr-revice"
+   ]
+  }
+ ]
+}

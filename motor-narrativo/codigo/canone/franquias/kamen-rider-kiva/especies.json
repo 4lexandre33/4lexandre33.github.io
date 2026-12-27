@@ -1,0 +1,48 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "fangire",
+   "nome": "Fangire",
+   "descricao": "vampiros que drenam a força vital e têm forma de vitral",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "wolfen",
+   "nome": "Wolfen",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "merman",
+   "nome": "Merman",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "franken",
+   "nome": "Franken",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "kivat",
+   "nome": "Kivat",
+   "descricao": "companheiro em forma de morcego",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  }
+ ]
+}

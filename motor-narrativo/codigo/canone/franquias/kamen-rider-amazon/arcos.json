@@ -1,0 +1,24 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-amazon",
+   "nome": "Amazon contra Gedon e Garanda",
+   "ordem": 1,
+   "obra": "kamen-rider-amazon",
+   "eventos": [
+    "ev-queda",
+    "ev-tribo",
+    "ev-massacre",
+    "ev-bago",
+    "ev-kosaka",
+    "ev-sobrinhos",
+    "ev-toupeira",
+    "ev-gorgos",
+    "ev-zero"
+   ],
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "organizacoes": [
+  {
+   "id": "uniao-alquimistas",
+   "nome": "União dos Alquimistas",
+   "fontes": [
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "irmas-sombrias",
+   "nome": "as Três Irmãs Sombrias",
+   "lideres": [
+    "glion"
+   ],
+   "fontes": [
+    "wp-kr-gotchard-personagens"
+   ]
+  }
+ ]
+}

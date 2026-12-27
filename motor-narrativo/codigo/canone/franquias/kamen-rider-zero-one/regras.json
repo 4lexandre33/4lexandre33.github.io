@@ -1,0 +1,106 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não; tudo é tecnologia de IA, androides e satélites",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-zero-one"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "as Progrise e Zetsumerise Keys, usadas em cintos compatíveis",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-zero-one"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Aruto herda o Zero-One Driver com a presidência; a A.I.M.S. usa o Shot Riser",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a Hellrising Hopper causa dor e fúria; o Force Riser pode matar humanos",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "o Shot Riser exige chip de IA e expõe ao controle mental; na forma Ark-One, Aruto tem controle só parcial",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem tem uma chave e um cinto compatível",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Aruto herda a empresa e o poder do avô; Soreo foi modelado no pai de Aruto",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "Humagears, os satélites There, Ark e We're, e os Cluster Cells",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Is é destruída e depois reconstruída; Jin ganha um corpo novo; os Humagears podem ser refeitos a partir dos dados",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo; há a rede virtual ThinkNet de S",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses; a Ark é uma IA",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, Humagears e IAs",
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  }
+ ]
+}

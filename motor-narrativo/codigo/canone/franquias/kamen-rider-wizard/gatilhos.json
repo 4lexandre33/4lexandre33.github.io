@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-wizard:pai-que-revive",
+   "nivel": 3,
+   "universo": "kamen-rider-wizard",
+   "nome": "o pai que quer reviver a filha",
+   "def": "um pai sacrifica outros num ritual para trazer a filha de volta",
+   "pais": [
+    "morte-de-filho",
+    "alquimia-proibida"
+   ],
+   "exemplos": [
+    "ev-sabbath",
+    "ev-takigawa"
+   ],
+   "fontes": [
+    "wp-kr-wizard"
+   ]
+  },
+  {
+   "id": "kamen-rider-wizard:monstro-interior",
+   "nivel": 3,
+   "universo": "kamen-rider-wizard",
+   "nome": "o monstro interior",
+   "def": "o herói domina o monstro dentro de si e usa o poder dele",
+   "pais": [
+    "maldicao",
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-wizard"
+   ],
+   "fontes": [
+    "wp-kr-wizard"
+   ]
+  },
+  {
+   "id": "kamen-rider-wizard:mentor-e-vilao",
+   "nivel": 3,
+   "universo": "kamen-rider-wizard",
+   "nome": "o mentor que é o vilão",
+   "def": "quem deu os poderes ao herói é o chefe dos inimigos",
+   "pais": [
+    "identidade-do-vilao",
+    "mascara-caida"
+   ],
+   "exemplos": [
+    "ev-wizard",
+    "ev-medusa"
+   ],
+   "fontes": [
+    "wp-kr-wizard"
+   ]
+  },
+  {
+   "id": "kamen-rider-wizard:pacto-faminto",
+   "nivel": 3,
+   "universo": "kamen-rider-wizard",
+   "nome": "o pacto faminto",
+   "def": "o poder vem de uma criatura que devora o herói se não for alimentada",
+   "pais": [
+    "negociacao",
+    "maldicao"
+   ],
+   "exemplos": [
+    "ev-beast"
+   ],
+   "fontes": [
+    "wp-kr-wizard"
+   ]
+  },
+  {
+   "id": "kamen-rider-wizard:traidor-final",
+   "nivel": 3,
+   "universo": "kamen-rider-wizard",
+   "nome": "o traidor final",
+   "def": "um subordinado mata o chefe e toma o prêmio",
+   "pais": [
+    "traicao-da-organizacao"
+   ],
+   "exemplos": [
+    "ev-takigawa"
+   ],
+   "fontes": [
+    "wp-kr-wizard"
+   ]
+  }
+ ]
+}

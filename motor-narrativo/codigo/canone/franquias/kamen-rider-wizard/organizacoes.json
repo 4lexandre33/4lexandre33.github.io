@@ -1,0 +1,34 @@
+{
+ "organizacoes": [
+  {
+   "id": "fantasmas-org",
+   "nome": "os Fantasmas de Wiseman",
+   "lideres": [
+    "fueki"
+   ],
+   "fontes": [
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "secao-zero",
+   "nome": "Seção Zero",
+   "lideres": [
+    "kizaki"
+   ],
+   "fontes": [
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "policia",
+   "nome": "polícia de Toriizaka",
+   "lideres": [
+    "rinko"
+   ],
+   "fontes": [
+    "wp-kr-wizard-personagens"
+   ]
+  }
+ ]
+}

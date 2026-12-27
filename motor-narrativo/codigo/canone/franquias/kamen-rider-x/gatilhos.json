@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-x:pai-cientista",
+   "nivel": 3,
+   "universo": "kamen-rider-x",
+   "nome": "o pai cientista",
+   "def": "o pai inventor morre e transforma o filho no herói com o último trabalho dele",
+   "pais": [
+    "morte-do-mentor",
+    "heranca"
+   ],
+   "exemplos": [
+    "ev-x"
+   ],
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "kamen-rider-x:irmas-gemeas",
+   "nivel": 3,
+   "universo": "kamen-rider-x",
+   "nome": "as irmãs gêmeas",
+   "def": "uma gêmea morre pelo herói e a outra se infiltra no inimigo para vingá-la",
+   "pais": [
+    "espiao-no-grupo",
+    "sacrificio-por-ele"
+   ],
+   "exemplos": [
+    "ev-kiriko",
+    "ev-ryoko"
+   ],
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "kamen-rider-x:rival-revivido",
+   "nivel": 3,
+   "universo": "kamen-rider-x",
+   "nome": "o rival revivido",
+   "def": "o inimigo mais forte é derrotado, revivido e derrotado de novo",
+   "pais": [
+    "inimigo-volta",
+    "rival-mais-forte"
+   ],
+   "exemplos": [
+    "ev-apollogeist",
+    "ev-apollogeist-volta"
+   ],
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "kamen-rider-x:lider-falso",
+   "nivel": 3,
+   "universo": "kamen-rider-x",
+   "nome": "o líder falso",
+   "def": "o chefe aparente é só fachada para o verdadeiro líder",
+   "pais": [
+    "identidade-do-vilao"
+   ],
+   "exemplos": [
+    "ev-king-dark",
+    "ev-noroi"
+   ],
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "kamen-rider-x:riders-reunidos",
+   "nivel": 3,
+   "universo": "kamen-rider-x",
+   "nome": "os Riders reunidos",
+   "def": "heróis de séries anteriores voltam para ajudar o novo",
+   "pais": [
+    "aliado-improvavel",
+    "grupo-formado"
+   ],
+   "exemplos": [
+    "ev-cinco-riders"
+   ],
+   "fontes": [
+    "wp-kr-x"
+   ]
+  }
+ ]
+}

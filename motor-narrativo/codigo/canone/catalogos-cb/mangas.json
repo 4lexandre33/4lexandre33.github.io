@@ -1,0 +1,549 @@
+{
+ "formato": 1,
+ "descricao": "para cada franquia: se há mangá conhecido e onde ele está registrado; gerado por tools/canone/gerar-mangas-cb.py",
+ "franquias": {
+  "akame-ga-kill": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "astra-lost-in-space": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "basilisk": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "berserk": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "black-clover": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "blade-and-soul": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "bleach": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "cardcaptor-sakura": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "chobits": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "code-geass": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "wp-code-geass-capitulos"
+  },
+  "cowboy-bebop": {
+   "temManga": true,
+   "continuidades": [
+    "manga-nanten",
+    "manga-shooting-star"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "dc": {
+   "temManga": true,
+   "emOutraFranquia": "dc-manga",
+   "fonte": "grupo dc"
+  },
+  "dc-animacao": {
+   "temManga": true,
+   "emOutraFranquia": "dc-manga",
+   "fonte": "grupo dc"
+  },
+  "dc-filmes": {
+   "temManga": true,
+   "emOutraFranquia": "dc-manga",
+   "fonte": "grupo dc"
+  },
+  "dc-manga": {
+   "temManga": true,
+   "continuidades": [
+    "justice-buster"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "demon-slayer": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "digimon": {
+   "temManga": true,
+   "continuidades": [
+    "v-tamer"
+   ],
+   "fonte": "anilist-v-tamer"
+  },
+  "dragon-ball": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "evangelion": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "fullmetal-alchemist": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "guilty-gear": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "harry-potter": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "hells-paradise": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "highschool-of-the-dead": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "hunter-x-hunter": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "inuyasha": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "jojo": {
+   "temManga": true,
+   "continuidades": [
+    "manga",
+    "universo-2"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "jujutsu-kaisen": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "kamen-rider-1971": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "wp-kr-1971"
+  },
+  "kamen-rider-555": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-agito": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-amazon": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "fandom-kr-spirits"
+  },
+  "kamen-rider-black": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "wp-kamen-rider-manga"
+  },
+  "kamen-rider-black-rx": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "fandom-kr-spirits"
+  },
+  "kamen-rider-blade": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-build": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-decade": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-den-o": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-drive": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-ex-aid": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-fourze": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-gaim": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-gavv": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-geats": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-ghost": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-gotchard": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-hibiki": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-kabuto": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-kiva": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-kuuga": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "prh-kuuga-manga"
+  },
+  "kamen-rider-my-th": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-ooo": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-revice": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-ryuki": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-saber": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-skyrider": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "fandom-kr-spirits"
+  },
+  "kamen-rider-stronger": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "fandom-kr-spirits"
+  },
+  "kamen-rider-super-1": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "fandom-kr-spirits"
+  },
+  "kamen-rider-tojima": {
+   "temManga": true,
+   "continuidades": [
+    "serie"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "kamen-rider-v3": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "fandom-kr-spirits"
+  },
+  "kamen-rider-w": {
+   "temManga": true,
+   "continuidades": [
+    "fuuto-pi"
+   ],
+   "fonte": "wp-fuuto-pi"
+  },
+  "kamen-rider-wizard": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-x": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "fandom-kr-spirits"
+  },
+  "kamen-rider-zero-one": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-zeztz": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "kamen-rider-zi-o": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "lord-of-mysteries": {
+   "temManga": false,
+   "nota": "a obra tem adaptação em quadrinhos chinesa (manhua), não mangá"
+  },
+  "magi": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "marvel": {
+   "temManga": true,
+   "emOutraFranquia": "marvel-manga",
+   "fonte": "grupo marvel"
+  },
+  "marvel-animacao": {
+   "temManga": true,
+   "emOutraFranquia": "marvel-manga",
+   "fonte": "grupo marvel"
+  },
+  "marvel-filmes": {
+   "temManga": true,
+   "emOutraFranquia": "marvel-manga",
+   "fonte": "grupo marvel"
+  },
+  "marvel-manga": {
+   "temManga": true,
+   "continuidades": [
+    "spider-man-manga",
+    "x-men-manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "matrix": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "mirai-nikki": {
+   "temManga": true,
+   "continuidades": [
+    "manga",
+    "paradox"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "mushoku-tensei": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "my-hero-academia": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "nanatsu-no-taizai": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "naruto": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "negima": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "one-piece": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "overlord": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "wp-overlord-novel"
+  },
+  "pokemon": {
+   "temManga": true,
+   "continuidades": [
+    "adventures"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "prison-school": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "rosario-vampire": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "rurouni-kenshin": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "sakamoto-days": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "sekirei": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "spy-x-family": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "toriko": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "yu-gi-oh": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "yu-yu-hakusho": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "zatch-bell": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  }
+ }
+}

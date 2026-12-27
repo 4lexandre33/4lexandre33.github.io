@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-ghost"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Ghost (2015–2016)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-ghost"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-gamma",
+   "nome": "Mundo Gamma",
+   "descricao": "o mundo natal dos Gamma",
+   "fontes": [
+    "wp-kr-ghost-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "99-dias",
+   "nome": "os 99 dias",
+   "descricao": "Takeru tem 99 dias para juntar 15 Eyecons heroicos e voltar a viver",
+   "fontes": [
+    "wp-kr-ghost-personagens"
+   ]
+  }
+ ]
+}

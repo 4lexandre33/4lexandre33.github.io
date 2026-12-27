@@ -1,0 +1,60 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-ooo",
+   "titulo": "Kamen Rider OOO — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_OOO"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "wp-kr-ooo-personagens",
+   "titulo": "List of Kamen Rider OOO characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_OOO_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-ooo",
+   "titulo": "Kamen Rider OOO",
+   "tipo": "tokusatsu",
+   "anos": "2010–2011",
+   "cont": "serie"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider OOO",
+   "canonicidade": "principal"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "heisei"
+ ],
+ "id": "kamen-rider-ooo",
+ "nome": "Kamen Rider OOO",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "Os Medals do desejo"
+  ],
+  "fonte": "wp-kr-ooo",
+  "personagensNomeados": 18,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

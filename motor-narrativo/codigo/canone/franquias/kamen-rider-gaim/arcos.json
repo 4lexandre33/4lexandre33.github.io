@@ -1,0 +1,26 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-gaim",
+   "nome": "A guerra de Zawame",
+   "ordem": 1,
+   "obra": "kamen-rider-gaim",
+   "eventos": [
+    "ev-gaim",
+    "ev-yuya",
+    "ev-ryugen",
+    "ev-baron",
+    "ev-yggdrasill",
+    "ev-mitsuzane-loucura",
+    "ev-overlords",
+    "ev-mai",
+    "ev-reis",
+    "ev-reconstrucao"
+   ],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  }
+ ]
+}

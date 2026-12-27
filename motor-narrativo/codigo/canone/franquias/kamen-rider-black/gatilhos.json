@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-black:irmaos-rivais",
+   "nivel": 3,
+   "universo": "kamen-rider-black",
+   "nome": "os irmãos rivais",
+   "def": "dois irmãos são transformados para lutar até a morte pelo mesmo trono",
+   "pais": [
+    "rivalidade-de-irmaos",
+    "amigo-feito-inimigo"
+   ],
+   "exemplos": [
+    "ev-cirurgia",
+    "ev-shadow-moon"
+   ],
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "kamen-rider-black:nascidos-no-eclipse",
+   "nivel": 3,
+   "universo": "kamen-rider-black",
+   "nome": "os nascidos no eclipse",
+   "def": "um nascimento sob um sinal no céu marca o destino de dois heróis",
+   "pais": [
+    "profecia",
+    "segredo-de-familia"
+   ],
+   "exemplos": [
+    "ev-segredo"
+   ],
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "kamen-rider-black:sucessao-do-rei",
+   "nivel": 3,
+   "universo": "kamen-rider-black",
+   "nome": "a sucessão do rei",
+   "def": "o líder moribundo de um culto precisa de herdeiro",
+   "pais": [
+    "rei-ou-reino-em-crise",
+    "heranca"
+   ],
+   "exemplos": [
+    "ev-rei-morre"
+   ],
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "kamen-rider-black:fuga-da-lavagem",
+   "nivel": 3,
+   "universo": "kamen-rider-black",
+   "nome": "a fuga da lavagem cerebral",
+   "def": "o escolhido foge antes de ter a mente tomada",
+   "pais": [
+    "traicao-da-organizacao",
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-fuga"
+   ],
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "kamen-rider-black:salvar-o-irmao",
+   "nivel": 3,
+   "universo": "kamen-rider-black",
+   "nome": "salvar o irmão",
+   "def": "o herói luta para trazer de volta o irmão que ficou do lado do inimigo",
+   "pais": [
+    "amigo-feito-inimigo"
+   ],
+   "exemplos": [
+    "ev-black",
+    "ev-shadow-moon"
+   ],
+   "fontes": [
+    "wp-kr-black"
+   ]
+  }
+ ]
+}

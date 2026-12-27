@@ -1,0 +1,46 @@
+{
+ "lugares": [
+  {
+   "id": "ore-journal",
+   "nome": "ORE Journal",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "apartamento-de-espelhos-cobertos",
+   "nome": "apartamento de espelhos cobertos",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "loja-de-antiguidades",
+   "nome": "loja de antiguidades",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "escola",
+   "nome": "escola",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "trem-vazio",
+   "nome": "trem vazio",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "quarto-401",
+   "nome": "Quarto 401",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  }
+ ]
+}

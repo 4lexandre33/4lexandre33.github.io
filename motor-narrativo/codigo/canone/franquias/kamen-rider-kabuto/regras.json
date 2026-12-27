@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não; os Worms são alienígenas, e o poder vem de aparelhos chamados Zecters",
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-kabuto"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "os Zecters do Masked Rider System, criados pelos Nativos",
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-kabuto"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "os Zecters saem da sede da ZECT e vão até pessoas escolhidas",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não descreve custo físico",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "os Zecters podem rejeitar quem os usa; só a Rider Form tem Clock Up; Hopper e Kabutech têm uma forma só",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem um Zecter escolhe",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "os Nativos deram os Zecters à humanidade para se defender",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "Zecters, o Hyper Zecter, o Perfect Zecter e os ZECTroopers",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte cita pelos títulos \"Tendou morre!!\" e a saída de Gon e Tsurugi, sem detalhes",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "o Clock Up acelera o movimento; a fonte não descreve viagem no tempo",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, Worms e Nativos",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  }
+ ]
+}

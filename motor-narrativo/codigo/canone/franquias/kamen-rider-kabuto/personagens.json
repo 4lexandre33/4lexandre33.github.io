@@ -1,0 +1,271 @@
+{
+ "personagens": [
+  {
+   "id": "tendou",
+   "nome": "Souji Tendou (Kabuto)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kagami",
+   "nome": "Arata Kagami (Gatack)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zect"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hiyori",
+   "nome": "Hiyori Kusakabe",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yaguruma",
+   "nome": "Sou Yaguruma",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zect"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kageyama",
+   "nome": "Shun Kageyama",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zect"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kazama",
+   "nome": "Daisuke Kazama",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tsurugi",
+   "nome": "Tsurugi Kamishiro",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "renge",
+   "nome": "Renge Takatori",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jyuka",
+   "nome": "Jyuka Tendou",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tadokoro",
+   "nome": "Shuichi Tadokoro",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zect"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuzuki",
+   "nome": "Yuzuki Misaki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gon",
+   "nome": "Gon",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jiiya",
+   "nome": "Jiiya",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "soichi",
+   "nome": "Soichi Kusakabe",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "satomi",
+   "nome": "Satomi Kusakabe",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rena",
+   "nome": "Rena Mamiya",
+   "papel": "vilão",
+   "especie": "worm",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nogi",
+   "nome": "Reiji Nogi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mishima",
+   "nome": "Masato Mishima",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zect"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yamato",
+   "nome": "Tetsuki Yamato (Ketaros)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "genero": "m"
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "pouco: os Roidmudes são androides e os poderes vêm da tecnologia Core Driviars, mas Brain tem percepção extrassensorial",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-drive"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a tecnologia Core Driviars de Krim Steinbelt: Drive Driver, Shift Cars e Signal Bikes",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-drive"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Mr. Belt escolhe Shinnosuke; Go e Chase usam o Mach Driver Honoh",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "as formas Dead Zone e Dead Heat arriscam perda de controle e dano",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a Type Formula arrisca choque mecânico; o Peso dos Roidmudes deixa tudo mais lento",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem o cinto escolhe ou quem tem um Signal Bike",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Krim Steinbelt vive como IA no cinto de Drive",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "Core Driviars, Shift Cars, Tridoron, Viral Cores e o Sigma Circular",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Krim morreu e vive como IA; Chase, Brain e Heart morrem; os núcleos dos Roidmudes sobrevivem à perda do corpo",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "os Roidmudes desaceleram o tempo; há um Roidmude que viaja no tempo, Paradox",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e Roidmudes",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-tojima",
+   "titulo": "Tojima Wants to Be a Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tojima_Wants_to_Be_a_Kamen_Rider"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-tojima",
+   "titulo": "Tojima Tanzaburo quer ser Kamen Rider",
+   "tipo": "manga",
+   "anos": "mangá; anime 2025–2026",
+   "cont": "serie"
+  },
+  {
+   "id": "anime",
+   "titulo": "Tojima Tanzaburo quer ser Kamen Rider (anime)",
+   "tipo": "anime",
+   "anos": "2025–2026",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Tojima Tanzaburo quer ser Kamen Rider",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime de 2025–2026",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-tojima",
+    "nota": "24 episódios da Liden Films; a fonte resume mangá e anime juntos e não registra mudanças"
+   }
+  }
+ ],
+ "generos": [
+  "comedia",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "reiwa"
+ ],
+ "id": "kamen-rider-tojima",
+ "nome": "Tojima Tanzaburo quer ser Kamen Rider",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei",
+  "Liden Films"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "O fã que quer ser Rider"
+  ],
+  "fonte": "wp-tojima",
+  "personagensNomeados": 20,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

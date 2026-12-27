@@ -1,0 +1,25 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-hibiki",
+   "nome": "Os Oni contra os Makamou",
+   "ordem": 1,
+   "obra": "kamen-rider-hibiki",
+   "eventos": [
+    "ev-aprendiz",
+    "ev-aumento",
+    "ev-shuki",
+    "ev-kiriya",
+    "ev-orochi",
+    "ev-clones",
+    "ev-shuki-morre",
+    "ev-zanki",
+    "ev-selo",
+    "ev-casa"
+   ],
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  }
+ ]
+}

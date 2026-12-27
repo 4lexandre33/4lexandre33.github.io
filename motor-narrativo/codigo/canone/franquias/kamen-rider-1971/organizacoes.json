@@ -1,0 +1,45 @@
+{
+ "organizacoes": [
+  {
+   "id": "shocker",
+   "nome": "Shocker",
+   "lideres": [
+    "lider-shocker"
+   ],
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "gel-shocker",
+   "nome": "Gel-Shocker",
+   "lideres": [
+    "general-black"
+   ],
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "geldam",
+   "nome": "Geldam",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "corpo-infantil",
+   "nome": "Corpo Infantil Kamen Rider",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "rider-girls",
+   "nome": "Rider Girls",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  }
+ ]
+}

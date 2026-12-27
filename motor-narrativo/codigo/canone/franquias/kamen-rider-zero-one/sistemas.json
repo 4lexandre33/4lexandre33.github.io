@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-zero-one",
+   "nome": "Progrise Keys",
+   "recurso": "formas por chave",
+   "regras": [
+    "combinar uma Progrise ou Zetsumerise Key com um cinto compatível dá a forma"
+   ],
+   "limites": [
+    "a Hellrising Hopper causa dor intensa e fúria",
+    "quem usa o Shot Riser precisa de chip de IA e fica vulnerável a controle mental",
+    "o Force Riser pode matar humanos"
+   ],
+   "niveis": [
+    "Rising Hopper",
+    "Shining",
+    "Metal Cluster",
+    "Zero-Two",
+    "Ark-One"
+   ],
+   "fontes": [
+    "wp-kr-zero-one-personagens"
+   ]
+  }
+ ]
+}

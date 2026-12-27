@@ -1,0 +1,24 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-v3",
+   "nome": "Shiro contra a Destron",
+   "ordem": 1,
+   "obra": "kamen-rider-v3",
+   "eventos": [
+    "ev-familia",
+    "ev-v3",
+    "ev-double-riders",
+    "ev-joji",
+    "ev-generais",
+    "ev-voltam",
+    "ev-numero-quatro",
+    "ev-batalha-final",
+    "ev-deus-morte"
+   ],
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  }
+ ]
+}

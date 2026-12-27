@@ -1,0 +1,106 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "em parte: a Energia Cósmica e os Switches vêm de alienígenas; há jovens com poderes psíquicos",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-fourze"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a Energia Cósmica, usada pelo Fourze System e pelos Zodiarts Switches, ambos derivados do Core Switch",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-fourze"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Gentaro usa a Fourze Driver; os Switchers ganham o Zodiarts Switch; os Horoscopes precisam da Estrela da Ressurreição",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o uso excessivo de Switches vicia, desequilibra a mente e dissolve em poeira estelar",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a Cosmic States depende das amizades do clube; a Magnet States limita o movimento; só Gentaro usa o potencial total do Fourze",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem tem a Fourze Driver ou um Switch",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Gentaro, já professor, passa a luta ao aluno Saburo",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "o Rabbit Hatch na Lua, o Powerdizer, os Astroswitches e o satélite M-BUS",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Kengo se dissolve e é revivido como humano; Gamou e Emoto morrem",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há o Buraco sobre a escola e a Nebulosa Escura extradimensional; a fonte não descreve viagem no tempo",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses; os Apresentadores são alienígenas",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, Zodiarts e construtos de Energia Cósmica",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  }
+ ]
+}

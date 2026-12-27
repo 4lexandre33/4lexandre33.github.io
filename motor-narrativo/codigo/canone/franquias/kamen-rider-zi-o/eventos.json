@@ -1,0 +1,241 @@
+{
+ "eventos": [
+  {
+   "id": "ev-sougo",
+   "titulo": "Sougo Tokiwa, órfão de um acidente de ônibus criado pelo tio-avô, descobre por visitantes do futuro que vai virar o tirano Ohma Zi-O; decide mudar o destino e vira Kamen Rider Zi-O",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "sougo",
+    "junichiro",
+    "woz-preto"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "profecia",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "arco": "arco-kamen-rider-zi-o",
+   "lugar": "kujigojido"
+  },
+  {
+   "id": "ev-geiz",
+   "titulo": "Geiz, soldado de 2068, volta no tempo para matar Sougo antes que ele vire o tirano",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "geiz",
+    "tsukuyomi",
+    "sougo"
+   ],
+   "causas": [
+    "ev-sougo"
+   ],
+   "gatilhos": [
+    "regressao-no-tempo",
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "arco": "arco-kamen-rider-zi-o",
+   "lugar": "futuro-2068-l"
+  },
+  {
+   "id": "ev-swartz",
+   "titulo": "Swartz, líder dos Time Jackers, guia em segredo os acontecimentos para a ascensão de Sougo e apaga a memória dele sobre a cronocinese",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "swartz",
+    "sougo"
+   ],
+   "causas": [
+    "ev-geiz"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "perda-de-memoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "arco": "arco-kamen-rider-zi-o"
+  },
+  {
+   "id": "ev-another",
+   "titulo": "os Time Jackers criam Another Riders com Another Watches, e Sougo reúne os Ride Watches dos Riders anteriores",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "swartz",
+    "heure",
+    "ora",
+    "sougo",
+    "tsukasa"
+   ],
+   "causas": [
+    "ev-swartz"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "heranca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "arco": "arco-kamen-rider-zi-o"
+  },
+  {
+   "id": "ev-heure",
+   "titulo": "Ora mata Heure, e depois Swartz mata Ora",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "ora",
+    "heure",
+    "swartz"
+   ],
+   "causas": [
+    "ev-another"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao"
+   ],
+   "muda": [
+    {
+     "personagem": "heure",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "ora",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "arco": "arco-kamen-rider-zi-o"
+  },
+  {
+   "id": "ev-tsukuyomi",
+   "titulo": "Tsukuyomi, irmã de Swartz, causou sem querer o acidente de ônibus que deixou Sougo órfão",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "tsukuyomi",
+    "swartz",
+    "sougo"
+   ],
+   "causas": [
+    "ev-heure"
+   ],
+   "gatilhos": [
+    "segredo-de-familia",
+    "culpa-por-morte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "arco": "arco-kamen-rider-zi-o"
+  },
+  {
+   "id": "ev-convergencia",
+   "titulo": "na convergência de multiversos de Swartz, Geiz morre protegendo Sougo; furioso, Sougo vira Ohma Zi-O e vence Swartz",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "geiz",
+    "sougo",
+    "swartz"
+   ],
+   "causas": [
+    "ev-tsukuyomi"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "ascensao-ao-poder"
+   ],
+   "muda": [
+    {
+     "personagem": "geiz",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "arco": "arco-kamen-rider-zi-o"
+  },
+  {
+   "id": "ev-reinicio",
+   "titulo": "Sougo abre mão desse poder para reiniciar a linha do tempo; Geiz, Tsukuyomi e os Time Jackers voltam como colegas de escola",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "sougo",
+    "geiz",
+    "tsukuyomi",
+    "swartz"
+   ],
+   "causas": [
+    "ev-convergencia"
+   ],
+   "gatilhos": [
+    "mundo-novo",
+    "reconciliacao"
+   ],
+   "muda": [
+    {
+     "personagem": "geiz",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "arco": "arco-kamen-rider-zi-o",
+   "lugar": "hikarigamori"
+  },
+  {
+   "id": "oq-quartzers",
+   "titulo": "em Over Quartzer, o Woz Preto toma os Ride Watches de Sougo, que se liberta e vence o líder dos Quartzers, uma versão má e futura de si mesmo",
+   "ordem": 40,
+   "era": "era-serie",
+   "participantes": [
+    "woz-preto",
+    "sougo"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "traicao-da-organizacao",
+    "memorias-de-outra-vida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zi-o-personagens"
+   ],
+   "cont": "over-quartzer"
+  }
+ ]
+}

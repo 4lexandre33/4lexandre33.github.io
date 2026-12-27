@@ -1,0 +1,48 @@
+{
+ "organizacoes": [
+  {
+   "id": "sonozaki",
+   "nome": "família Sonozaki",
+   "lideres": [
+    "ryubee"
+   ],
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "museu",
+   "nome": "Museu",
+   "lideres": [
+    "ryubee"
+   ],
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "fundacao-x",
+   "nome": "Fundação X",
+   "lideres": [
+    "kazu"
+   ],
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "street",
+   "nome": "Street",
+   "lideres": [
+    "bando"
+   ],
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  }
+ ]
+}

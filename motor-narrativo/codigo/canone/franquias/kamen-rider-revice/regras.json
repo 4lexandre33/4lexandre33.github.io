@@ -1,0 +1,106 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: cada pessoa tem um demônio interior, e Giff é o ancestral de todos os demônios",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-revice"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "os Vistamps, que usam o demônio interior de quem os carimba",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-revice"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "recebendo um cinto e Vistamps; o demônio de Ikki, Vice, vem de um contrato de infância",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "as transformações apagam as memórias de Ikki sobre a família; usuários incompatíveis dos Demons viciam e envelhecem rápido",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "Ikki e Vice morrem juntos; o Volcano exige sincronia; os Gifftex morrem se vencidos",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem tem um demônio interior forte e um cinto",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "os irmãos Igarashi viram Riders; o pai, Genta, esconde um passado com Vail",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "Revice Driver, Demons Driver, Vistamps feitos por engenharia reversa do Giff Stamp",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Vice se sacrifica e é esquecido; Wakabayashi, Giff e Akaishi morrem",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há a dimensão de Giff; a fonte não descreve viagem no tempo",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses; Akaishi é um rei asteca imortal e Giff o progenitor dos demônios",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, demônios e Deadmen",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  }
+ ]
+}

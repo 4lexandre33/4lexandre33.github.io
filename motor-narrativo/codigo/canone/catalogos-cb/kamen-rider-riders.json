@@ -1,0 +1,2600 @@
+{
+ "formato": 1,
+ "descricao": "os Riders principais de cada série (usuário e nome de Rider) e os dispositivos de transformação, tirados das franquias",
+ "series": {
+  "kamen-rider-1971": {
+   "riders": [
+    {
+     "usuario": "Takeshi Hongo",
+     "rider": "Kamen Rider 1",
+     "personagem": "takeshi",
+     "fontes": [
+      "wp-kr-1971"
+     ]
+    },
+    {
+     "usuario": "Hayato Ichimonji",
+     "rider": "Kamen Rider 2",
+     "personagem": "hayato",
+     "fontes": [
+      "wp-kr-1971"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "chicote eletromagnético",
+     "def": "arma do Embaixador do Inferno",
+     "fontes": [
+      "wp-kr-1971"
+     ]
+    },
+    {
+     "termo": "Garagaranda",
+     "def": "a forma de cascavel do Embaixador do Inferno",
+     "fontes": [
+      "wp-kr-1971"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-v3": {
+   "riders": [
+    {
+     "usuario": "Shiro Kazami",
+     "rider": "Kamen Rider V3",
+     "personagem": "shiro",
+     "fontes": [
+      "wp-kr-v3"
+     ]
+    },
+    {
+     "usuario": "Joji Yuki",
+     "rider": "Riderman",
+     "personagem": "joji",
+     "fontes": [
+      "wp-kr-v3"
+     ]
+    },
+    {
+     "usuario": "Takeshi Hongo",
+     "rider": "Kamen Rider 1",
+     "personagem": "takeshi",
+     "fontes": [
+      "wp-kr-v3"
+     ]
+    },
+    {
+     "usuario": "Hayato Ichimonji",
+     "rider": "Kamen Rider 2",
+     "personagem": "hayato",
+     "fontes": [
+      "wp-kr-v3"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Hurricane",
+     "def": "a moto nuclear de Shiro",
+     "fontes": [
+      "wp-kr-v3"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-x": {
+   "riders": [
+    {
+     "usuario": "Keisuke Jin",
+     "rider": "Kamen Rider X",
+     "personagem": "keisuke",
+     "fontes": [
+      "wp-kr-x"
+     ]
+    },
+    {
+     "usuario": "Hayato Ichimonji",
+     "rider": "Kamen Rider 2",
+     "personagem": "hayato",
+     "fontes": [
+      "wp-kr-x"
+     ]
+    },
+    {
+     "usuario": "Shiro Kazami",
+     "rider": "Kamen Rider V3",
+     "personagem": "shiro",
+     "fontes": [
+      "wp-kr-x"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Apollo Change",
+     "def": "o grito de transformação de Apollogeist",
+     "fontes": [
+      "wp-kr-x"
+     ]
+    },
+    {
+     "termo": "Ridol Whip",
+     "def": "a arma com que X atinge Noroi",
+     "fontes": [
+      "wp-kr-x"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-amazon": {
+   "riders": [
+    {
+     "usuario": "Daisuke Yamamoto",
+     "rider": "Kamen Rider Amazon",
+     "personagem": "daisuke",
+     "fontes": [
+      "wp-kr-amazon"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Bracelete GiGi",
+     "def": "o artefato inca que dá poder ao Rider",
+     "fontes": [
+      "wp-kr-amazon"
+     ]
+    },
+    {
+     "termo": "Bracelete GaGa",
+     "def": "o bracelete de Gorgos",
+     "fontes": [
+      "wp-kr-amazon"
+     ]
+    },
+    {
+     "termo": "lança de Zero",
+     "def": "anula o Bracelete GiGi",
+     "fontes": [
+      "wp-kr-amazon"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-stronger": {
+   "riders": [
+    {
+     "usuario": "Shigeru Jo",
+     "rider": "Kamen Rider Stronger",
+     "personagem": "shigeru",
+     "fontes": [
+      "wp-kr-stronger"
+     ]
+    },
+    {
+     "usuario": "Yuriko Misaki",
+     "rider": "Tackle",
+     "personagem": "yuriko",
+     "fontes": [
+      "wp-kr-stronger"
+     ]
+    },
+    {
+     "usuario": "Takeshi Hongo",
+     "rider": "Rider 1",
+     "personagem": "takeshi",
+     "fontes": [
+      "wp-kr-stronger"
+     ]
+    },
+    {
+     "usuario": "Hayato Ichimonji",
+     "rider": "Rider 2",
+     "personagem": "hayato",
+     "fontes": [
+      "wp-kr-stronger"
+     ]
+    },
+    {
+     "usuario": "Shiro Kazami",
+     "rider": "V3",
+     "personagem": "shiro",
+     "fontes": [
+      "wp-kr-stronger"
+     ]
+    },
+    {
+     "usuario": "Joji Yuki",
+     "rider": "Riderman",
+     "personagem": "joji",
+     "fontes": [
+      "wp-kr-stronger"
+     ]
+    },
+    {
+     "usuario": "Keisuke Jin",
+     "rider": "X",
+     "personagem": "keisuke",
+     "fontes": [
+      "wp-kr-stronger"
+     ]
+    },
+    {
+     "usuario": "Daisuke Yamamoto",
+     "rider": "Amazon",
+     "personagem": "daisuke",
+     "fontes": [
+      "wp-kr-stronger"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Satan Bug",
+     "def": "a forma de inseto do Grande Chefe",
+     "fontes": [
+      "wp-kr-stronger"
+     ]
+    },
+    {
+     "termo": "Charge Up",
+     "def": "a forma reforçada de Stronger",
+     "fontes": [
+      "wp-kr-stronger"
+     ]
+    },
+    {
+     "termo": "Ridol",
+     "def": "a arma de X",
+     "fontes": [
+      "wp-kr-stronger"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-skyrider": {
+   "riders": [
+    {
+     "usuario": "Hiroshi Tsukuba",
+     "rider": "Sky Rider",
+     "personagem": "hiroshi",
+     "fontes": [
+      "wp-kr-skyrider"
+     ]
+    },
+    {
+     "usuario": "Kanji Yada",
+     "rider": "GanGan G",
+     "personagem": "yada",
+     "fontes": [
+      "wp-kr-skyrider"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Yamorijin",
+     "def": "a forma de lagartixa de General Monster",
+     "fontes": [
+      "wp-kr-skyrider"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-super-1": {
+   "riders": [
+    {
+     "usuario": "Kazuya Oki",
+     "rider": "Kamen Rider Super-1",
+     "personagem": "kazuya",
+     "fontes": [
+      "wp-kr-super-1"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Espada Relâmpago",
+     "def": "destrói Satan Snake e Majoringa",
+     "fontes": [
+      "wp-kr-super-1"
+     ]
+    },
+    {
+     "termo": "técnica da flor de ameixa",
+     "def": "técnica mortal do episódio 13",
+     "fontes": [
+      "wp-kr-super-1"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-black": {
+   "riders": [
+    {
+     "usuario": "Kotaro Minami",
+     "rider": "Kamen Rider Black",
+     "personagem": "kotaro",
+     "fontes": [
+      "wp-kr-black"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "King Stone",
+     "def": "fonte de poder dentro de Kotaro no jogo",
+     "fontes": [
+      "wp-kr-black"
+     ]
+    },
+    {
+     "termo": "Battle Hopper",
+     "def": "veículo no jogo",
+     "fontes": [
+      "wp-kr-black"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-black-rx": {
+   "riders": [
+    {
+     "usuario": "Kotaro Minami",
+     "rider": "Kamen Rider Black RX",
+     "personagem": "kotaro",
+     "fontes": [
+      "wp-kr-black-rx"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "King Stones",
+     "def": "fontes de poder que Shadow Moon absorve",
+     "fontes": [
+      "wp-kr-black-rx"
+     ]
+    },
+    {
+     "termo": "cinto quebrado",
+     "def": "como Kotaro volta à Terra",
+     "fontes": [
+      "wp-kr-black-rx"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-kuuga": {
+   "riders": [
+    {
+     "usuario": "Yusuke Godai",
+     "rider": "Kuuga",
+     "personagem": "yusuke",
+     "fontes": [
+      "wp-kr-kuuga"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Arcle",
+     "def": "o cinto que se funde a Yusuke",
+     "fontes": [
+      "wp-kr-kuuga"
+     ]
+    },
+    {
+     "termo": "Geburon",
+     "def": "a pedra mágica no cinto de cada Gurongi",
+     "fontes": [
+      "wp-kr-kuuga"
+     ]
+    },
+    {
+     "termo": "Gedorudo",
+     "def": "o cinto dos Gurongi",
+     "fontes": [
+      "wp-kr-kuuga"
+     ]
+    },
+    {
+     "termo": "Guzepa",
+     "def": "o bracelete que marca as mortes",
+     "fontes": [
+      "wp-kr-kuuga"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-agito": {
+   "riders": [
+    {
+     "usuario": "Shoichi Tsugami",
+     "rider": "Agito",
+     "personagem": "shoichi",
+     "fontes": [
+      "wp-kr-agito"
+     ]
+    },
+    {
+     "usuario": "Makoto Hikawa",
+     "rider": "G3",
+     "personagem": "makoto",
+     "fontes": [
+      "wp-kr-agito"
+     ]
+    },
+    {
+     "usuario": "Ryo Ashihara",
+     "rider": "Gills",
+     "personagem": "ryo",
+     "fontes": [
+      "wp-kr-agito"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "G3",
+     "def": "o traje de Makoto",
+     "fontes": [
+      "wp-kr-agito"
+     ]
+    },
+    {
+     "termo": "G3-X",
+     "def": "o G3 melhorado",
+     "fontes": [
+      "wp-kr-agito"
+     ]
+    },
+    {
+     "termo": "G3 Mild",
+     "def": "forma mais leve do especial",
+     "fontes": [
+      "wp-kr-agito"
+     ]
+    },
+    {
+     "termo": "G4",
+     "def": "traje feito com projetos roubados de Ozawa",
+     "fontes": [
+      "wp-kr-agito"
+     ]
+    },
+    {
+     "termo": "G4-X",
+     "def": "G4 melhorado da história S.I.C.",
+     "fontes": [
+      "wp-kr-agito"
+     ]
+    },
+    {
+     "termo": "Kingstones",
+     "def": "o que o vilão do jogo quer",
+     "fontes": [
+      "wp-kr-agito"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-ryuki": {
+   "riders": [
+    {
+     "usuario": "Shinji Kido",
+     "rider": "Ryuki",
+     "personagem": "shinji",
+     "fontes": [
+      "wp-kr-ryuki"
+     ]
+    },
+    {
+     "usuario": "Ren Akiyama",
+     "rider": "Knight",
+     "personagem": "ren",
+     "fontes": [
+      "wp-kr-ryuki"
+     ]
+    },
+    {
+     "usuario": "Shuichi Kitaoka",
+     "rider": "Zolda",
+     "personagem": "kitaoka",
+     "fontes": [
+      "wp-kr-ryuki"
+     ]
+    },
+    {
+     "usuario": "Koichi Sakakibara",
+     "rider": "Ryuki anterior",
+     "personagem": "sakakibara",
+     "fontes": [
+      "wp-kr-ryuki"
+     ]
+    },
+    {
+     "usuario": "Miho Kirishima",
+     "rider": "Femme",
+     "personagem": "miho",
+     "fontes": [
+      "wp-kr-ryuki"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Card Deck",
+     "def": "o aparelho que liga o Rider a um monstro",
+     "fontes": [
+      "wp-kr-ryuki"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-555": {
+   "riders": [
+    {
+     "usuario": "Takumi Inui",
+     "rider": "Faiz",
+     "personagem": "takumi",
+     "fontes": [
+      "wp-kr-555"
+     ]
+    },
+    {
+     "usuario": "Yuji Kiba",
+     "rider": "Orga",
+     "personagem": "kiba",
+     "fontes": [
+      "wp-kr-555"
+     ]
+    },
+    {
+     "usuario": "Masato Kusaka",
+     "rider": "Kaixa",
+     "personagem": "kusaka",
+     "fontes": [
+      "wp-kr-555"
+     ]
+    },
+    {
+     "usuario": "Shuji Mihara",
+     "rider": "Delta",
+     "personagem": "mihara",
+     "fontes": [
+      "wp-kr-555"
+     ]
+    },
+    {
+     "usuario": "Hanagata",
+     "rider": "Orphnoch Bode",
+     "personagem": "hanagata",
+     "fontes": [
+      "wp-kr-555"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Rider Gear",
+     "def": "armaduras feitas para os Orphnoch",
+     "fontes": [
+      "wp-kr-555"
+     ]
+    },
+    {
+     "termo": "Smart Buckle",
+     "def": "cinto em série que cria Riotroopers",
+     "fontes": [
+      "wp-kr-555"
+     ]
+    },
+    {
+     "termo": "Faiz Gear",
+     "def": "traje Φ de Takumi",
+     "fontes": [
+      "wp-kr-555"
+     ]
+    },
+    {
+     "termo": "Kaixa Gear",
+     "def": "traje Χ de Masato",
+     "fontes": [
+      "wp-kr-555"
+     ]
+    },
+    {
+     "termo": "Delta Gear",
+     "def": "traje Δ de Shuji",
+     "fontes": [
+      "wp-kr-555"
+     ]
+    },
+    {
+     "termo": "Psyga Gear",
+     "def": "traje Ψ do filme",
+     "fontes": [
+      "wp-kr-555"
+     ]
+    },
+    {
+     "termo": "Orga Gear",
+     "def": "traje Ω do filme",
+     "fontes": [
+      "wp-kr-555"
+     ]
+    },
+    {
+     "termo": "Muez Gear",
+     "def": "traje μ da continuação",
+     "fontes": [
+      "wp-kr-555"
+     ]
+    },
+    {
+     "termo": "Alpha Gear",
+     "def": "traje α do teatro",
+     "fontes": [
+      "wp-kr-555"
+     ]
+    },
+    {
+     "termo": "Beta Gear",
+     "def": "traje β do teatro",
+     "fontes": [
+      "wp-kr-555"
+     ]
+    },
+    {
+     "termo": "Gamma Gear",
+     "def": "traje γ do teatro",
+     "fontes": [
+      "wp-kr-555"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-blade": {
+   "riders": [
+    {
+     "usuario": "Kazuma Kenzaki",
+     "rider": "Blade",
+     "personagem": "kenzaki",
+     "fontes": [
+      "wp-kr-blade"
+     ]
+    },
+    {
+     "usuario": "Sakuya Tachibana",
+     "rider": "Garren",
+     "personagem": "tachibana",
+     "fontes": [
+      "wp-kr-blade"
+     ]
+    },
+    {
+     "usuario": "Hajime Aikawa",
+     "rider": "Chalice, o Joker",
+     "personagem": "hajime",
+     "fontes": [
+      "wp-kr-blade"
+     ]
+    },
+    {
+     "usuario": "Mutsuki Kamijo",
+     "rider": "Leangle",
+     "personagem": "mutsuki",
+     "fontes": [
+      "wp-kr-blade"
+     ]
+    },
+    {
+     "usuario": "Natsumi Miwa",
+     "rider": "Larc",
+     "personagem": "natsumi",
+     "fontes": [
+      "wp-kr-blade"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Rouzers",
+     "def": "os aparelhos do Rider System",
+     "fontes": [
+      "wp-kr-blade"
+     ]
+    },
+    {
+     "termo": "Rouse Absorber",
+     "def": "um Rouzer",
+     "fontes": [
+      "wp-kr-blade"
+     ]
+    },
+    {
+     "termo": "King Rouzer",
+     "def": "um Rouzer",
+     "fontes": [
+      "wp-kr-blade"
+     ]
+    },
+    {
+     "termo": "Wild Slasher",
+     "def": "item ligado aos Rouzers",
+     "fontes": [
+      "wp-kr-blade"
+     ]
+    },
+    {
+     "termo": "Blay Rouzer",
+     "def": "o aparelho de Blade",
+     "fontes": [
+      "wp-kr-blade"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-hibiki": {
+   "riders": [
+    {
+     "usuario": "Hitoshi Hidaka",
+     "rider": "Hibiki",
+     "personagem": "hibiki",
+     "fontes": [
+      "wp-kr-hibiki"
+     ]
+    },
+    {
+     "usuario": "Iori Izumi",
+     "rider": "Ibuki",
+     "personagem": "ibuki",
+     "fontes": [
+      "wp-kr-hibiki"
+     ]
+    },
+    {
+     "usuario": "Tomizo Todayama",
+     "rider": "Todoroki",
+     "personagem": "todoroki",
+     "fontes": [
+      "wp-kr-hibiki"
+     ]
+    },
+    {
+     "usuario": "Zaoumaru Zaitsuhara",
+     "rider": "Zanki",
+     "personagem": "zanki",
+     "fontes": [
+      "wp-kr-hibiki"
+     ]
+    },
+    {
+     "usuario": "Shiori Shinagawa",
+     "rider": "Shuki",
+     "personagem": "shuki",
+     "fontes": [
+      "wp-kr-hibiki"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Onkaku",
+     "def": "o diapasão de Hibiki",
+     "fontes": [
+      "wp-kr-hibiki"
+     ]
+    },
+    {
+     "termo": "Onteki",
+     "def": "o apito de Ibuki",
+     "fontes": [
+      "wp-kr-hibiki"
+     ]
+    },
+    {
+     "termo": "Onjou",
+     "def": "o bracelete de Todoroki",
+     "fontes": [
+      "wp-kr-hibiki"
+     ]
+    },
+    {
+     "termo": "Onka",
+     "def": "o bracelete de Zanki",
+     "fontes": [
+      "wp-kr-hibiki"
+     ]
+    },
+    {
+     "termo": "Sōbi Tai",
+     "def": "o cinto de equipamentos",
+     "fontes": [
+      "wp-kr-hibiki"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-kabuto": {
+   "riders": [
+    {
+     "usuario": "Souji Tendou",
+     "rider": "Kabuto",
+     "personagem": "tendou",
+     "fontes": [
+      "wp-kr-kabuto"
+     ]
+    },
+    {
+     "usuario": "Arata Kagami",
+     "rider": "Gatack",
+     "personagem": "kagami",
+     "fontes": [
+      "wp-kr-kabuto"
+     ]
+    },
+    {
+     "usuario": "Tetsuki Yamato",
+     "rider": "Ketaros",
+     "personagem": "yamato",
+     "fontes": [
+      "wp-kr-kabuto"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Nativos",
+     "def": "espécie de Worm que criou os Zecters",
+     "fontes": [
+      "wp-kr-kabuto"
+     ]
+    },
+    {
+     "termo": "Zecters",
+     "def": "aparelhos que dão a transformação",
+     "fontes": [
+      "wp-kr-kabuto"
+     ]
+    },
+    {
+     "termo": "Masked Rider System",
+     "def": "o conjunto dos Zecters",
+     "fontes": [
+      "wp-kr-kabuto"
+     ]
+    },
+    {
+     "termo": "Kabuto Zecter",
+     "def": "transforma em Kabuto",
+     "fontes": [
+      "wp-kr-kabuto"
+     ]
+    },
+    {
+     "termo": "Gatack Zecter",
+     "def": "transforma em Gatack",
+     "fontes": [
+      "wp-kr-kabuto"
+     ]
+    },
+    {
+     "termo": "Perfect Zecter",
+     "def": "a arma principal de Kabuto",
+     "fontes": [
+      "wp-kr-kabuto"
+     ]
+    },
+    {
+     "termo": "Hyper Zecter",
+     "def": "reforça um Zecter",
+     "fontes": [
+      "wp-kr-kabuto"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-den-o": {
+   "riders": [
+    {
+     "usuario": "Ryotaro Nogami",
+     "rider": "Den-O",
+     "personagem": "ryotaro",
+     "fontes": [
+      "wp-kr-den-o"
+     ]
+    },
+    {
+     "usuario": "Yuto Sakurai",
+     "rider": "Zeronos",
+     "personagem": "yuto",
+     "fontes": [
+      "wp-kr-den-o"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "DenLiner",
+     "def": "o trem que viaja no tempo",
+     "fontes": [
+      "wp-kr-den-o"
+     ]
+    },
+    {
+     "termo": "passe",
+     "def": "o objeto que Ryotaro acha no início",
+     "fontes": [
+      "wp-kr-den-o"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-kiva": {
+   "riders": [
+    {
+     "usuario": "Wataru Kurenai",
+     "rider": "Kiva",
+     "personagem": "wataru",
+     "fontes": [
+      "wp-kr-kiva"
+     ]
+    },
+    {
+     "usuario": "Keisuke Nago",
+     "rider": "Ixa",
+     "personagem": "nago",
+     "fontes": [
+      "wp-kr-kiva"
+     ]
+    },
+    {
+     "usuario": "Taiga Nobori",
+     "rider": "Saga",
+     "personagem": "taiga",
+     "fontes": [
+      "wp-kr-kiva"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Kamen Rider Ixa",
+     "def": "o herói anti-Fangire",
+     "fontes": [
+      "wp-kr-kiva"
+     ]
+    },
+    {
+     "termo": "Ixa Ver. I",
+     "def": "o sistema de 1986",
+     "fontes": [
+      "wp-kr-kiva"
+     ]
+    },
+    {
+     "termo": "Ixa Ver. X",
+     "def": "a versão de Keisuke",
+     "fontes": [
+      "wp-kr-kiva"
+     ]
+    },
+    {
+     "termo": "Kivat",
+     "def": "o companheiro morcego de Kiva",
+     "fontes": [
+      "wp-kr-kiva"
+     ]
+    },
+    {
+     "termo": "Tatsulot",
+     "def": "companheiro que resume os episódios",
+     "fontes": [
+      "wp-kr-kiva"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-decade": {
+   "riders": [
+    {
+     "usuario": "Tsukasa Kadoya",
+     "rider": "Decade",
+     "personagem": "tsukasa",
+     "fontes": [
+      "wp-kr-decade"
+     ]
+    },
+    {
+     "usuario": "Natsumi Hikari",
+     "rider": "Kiva-la",
+     "personagem": "natsumi",
+     "fontes": [
+      "wp-kr-decade"
+     ]
+    },
+    {
+     "usuario": "Yusuke Onodera",
+     "rider": "Kuuga",
+     "personagem": "yusuke",
+     "fontes": [
+      "wp-kr-decade"
+     ]
+    },
+    {
+     "usuario": "Daiki Kaito",
+     "rider": "Diend",
+     "personagem": "daiki",
+     "fontes": [
+      "wp-kr-decade"
+     ]
+    },
+    {
+     "usuario": "Goro",
+     "rider": "Kamen Rider G",
+     "personagem": "goro",
+     "fontes": [
+      "wp-kr-decade"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "DecaDriver",
+     "def": "o cinto de Decade",
+     "fontes": [
+      "wp-kr-decade"
+     ]
+    },
+    {
+     "termo": "DienDriver",
+     "def": "o cinto de Diend",
+     "fontes": [
+      "wp-kr-decade"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-w": {
+   "riders": [
+    {
+     "usuario": "Shotaro Hidari",
+     "rider": "W",
+     "personagem": "shotaro",
+     "fontes": [
+      "wp-kr-w"
+     ]
+    },
+    {
+     "usuario": "Ryu Terui",
+     "rider": "Accel",
+     "personagem": "terui",
+     "fontes": [
+      "wp-kr-w"
+     ]
+    },
+    {
+     "usuario": "Sokichi Narumi",
+     "rider": "Skull",
+     "personagem": "sokichi",
+     "fontes": [
+      "wp-kr-w"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Double Driver",
+     "def": "o cinto para virar W",
+     "fontes": [
+      "wp-kr-w",
+      "wp-kr-w-personagens"
+     ]
+    },
+    {
+     "termo": "Lost Driver",
+     "def": "o cinto que Philip deixa a Shotaro",
+     "fontes": [
+      "wp-kr-w",
+      "wp-kr-w-personagens"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-ooo": {
+   "riders": [
+    {
+     "usuario": "Eiji Hino",
+     "rider": "OOO",
+     "personagem": "eiji",
+     "fontes": [
+      "wp-kr-ooo",
+      "wp-kr-ooo-personagens"
+     ]
+    },
+    {
+     "usuario": "Shintaro Goto",
+     "rider": "Birth",
+     "personagem": "goto",
+     "fontes": [
+      "wp-kr-ooo",
+      "wp-kr-ooo-personagens"
+     ]
+    },
+    {
+     "usuario": "Akira Date",
+     "rider": "Birth",
+     "personagem": "date",
+     "fontes": [
+      "wp-kr-ooo",
+      "wp-kr-ooo-personagens"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Yummy",
+     "def": "monstros que caçam Cell Medals",
+     "fontes": [
+      "wp-kr-ooo",
+      "wp-kr-ooo-personagens"
+     ]
+    },
+    {
+     "termo": "Core Medals",
+     "def": "medalhas de espécies animais que transformam",
+     "fontes": [
+      "wp-kr-ooo",
+      "wp-kr-ooo-personagens"
+     ]
+    },
+    {
+     "termo": "Cell Medals",
+     "def": "as medalhas que movem a Birth e que os Greeed caçam",
+     "fontes": [
+      "wp-kr-ooo",
+      "wp-kr-ooo-personagens"
+     ]
+    },
+    {
+     "termo": "OOO Driver",
+     "def": "o cinto de Eiji",
+     "fontes": [
+      "wp-kr-ooo",
+      "wp-kr-ooo-personagens"
+     ]
+    },
+    {
+     "termo": "Combo",
+     "def": "forma feita de três Medals",
+     "fontes": [
+      "wp-kr-ooo",
+      "wp-kr-ooo-personagens"
+     ]
+    },
+    {
+     "termo": "Medal da Ressurreição",
+     "def": "título de um V-Cinema",
+     "fontes": [
+      "wp-kr-ooo",
+      "wp-kr-ooo-personagens"
+     ]
+    },
+    {
+     "termo": "Medal Canguru",
+     "def": "dá poderes de canguru a braços ou pernas",
+     "fontes": [
+      "wp-kr-ooo",
+      "wp-kr-ooo-personagens"
+     ]
+    },
+    {
+     "termo": "Medals roxos",
+     "def": "os Medals de Maki que corrompem Eiji",
+     "fontes": [
+      "wp-kr-ooo",
+      "wp-kr-ooo-personagens"
+     ]
+    },
+    {
+     "termo": "Medal Taka",
+     "def": "o Medal de Ankh que Maki quebra",
+     "fontes": [
+      "wp-kr-ooo",
+      "wp-kr-ooo-personagens"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-fourze": {
+   "riders": [
+    {
+     "usuario": "Gentaro Kisaragi",
+     "rider": "Fourze",
+     "personagem": "gentaro",
+     "fontes": [
+      "wp-kr-fourze",
+      "wp-kr-fourze-personagens"
+     ]
+    },
+    {
+     "usuario": "Ryusei Sakuta",
+     "rider": "Meteor",
+     "personagem": "ryusei",
+     "fontes": [
+      "wp-kr-fourze",
+      "wp-kr-fourze-personagens"
+     ]
+    },
+    {
+     "usuario": "Saburo Kazeta",
+     "rider": "Inazuman",
+     "personagem": "saburo",
+     "fontes": [
+      "wp-kr-fourze",
+      "wp-kr-fourze-personagens"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Zodiarts",
+     "def": "monstros feitos de quem usa Switches",
+     "fontes": [
+      "wp-kr-fourze",
+      "wp-kr-fourze-personagens"
+     ]
+    },
+    {
+     "termo": "Switchers",
+     "def": "humanos que usam Zodiarts Switches",
+     "fontes": [
+      "wp-kr-fourze",
+      "wp-kr-fourze-personagens"
+     ]
+    },
+    {
+     "termo": "Zodiarts Switch",
+     "def": "aparelho que converte energia em Zodiarts",
+     "fontes": [
+      "wp-kr-fourze",
+      "wp-kr-fourze-personagens"
+     ]
+    },
+    {
+     "termo": "Apresentadores",
+     "def": "alienígenas que mandaram o Core Switch",
+     "fontes": [
+      "wp-kr-fourze",
+      "wp-kr-fourze-personagens"
+     ]
+    },
+    {
+     "termo": "Core Switch",
+     "def": "a origem do Fourze System e dos Switches",
+     "fontes": [
+      "wp-kr-fourze",
+      "wp-kr-fourze-personagens"
+     ]
+    },
+    {
+     "termo": "Fourze System",
+     "def": "traje, cinto e Astroswitches",
+     "fontes": [
+      "wp-kr-fourze",
+      "wp-kr-fourze-personagens"
+     ]
+    },
+    {
+     "termo": "Astroswitches",
+     "def": "40 switches numerados",
+     "fontes": [
+      "wp-kr-fourze",
+      "wp-kr-fourze-personagens"
+     ]
+    },
+    {
+     "termo": "Fourze Driver",
+     "def": "o cinto com os Astroswitches",
+     "fontes": [
+      "wp-kr-fourze",
+      "wp-kr-fourze-personagens"
+     ]
+    },
+    {
+     "termo": "Estrela da Ressurreição",
+     "def": "gema que faz Switchers virarem Horoscopes",
+     "fontes": [
+      "wp-kr-fourze",
+      "wp-kr-fourze-personagens"
+     ]
+    },
+    {
+     "termo": "Meteor Driver",
+     "def": "o cinto de Meteor",
+     "fontes": [
+      "wp-kr-fourze",
+      "wp-kr-fourze-personagens"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-wizard": {
+   "riders": [
+    {
+     "usuario": "Haruto Soma",
+     "rider": "Wizard",
+     "personagem": "haruto",
+     "fontes": [
+      "wp-kr-wizard",
+      "wp-kr-wizard-personagens"
+     ]
+    },
+    {
+     "usuario": "Kosuke Nito",
+     "rider": "Beast",
+     "personagem": "kosuke",
+     "fontes": [
+      "wp-kr-wizard",
+      "wp-kr-wizard-personagens"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Wizard Ring",
+     "def": "anel que dá um poder ou forma",
+     "fontes": [
+      "wp-kr-wizard",
+      "wp-kr-wizard-personagens"
+     ]
+    },
+    {
+     "termo": "WizarDriver",
+     "def": "o cinto de Haruto",
+     "fontes": [
+      "wp-kr-wizard",
+      "wp-kr-wizard-personagens"
+     ]
+    },
+    {
+     "termo": "Beast Driver",
+     "def": "o cinto de Kosuke",
+     "fontes": [
+      "wp-kr-wizard",
+      "wp-kr-wizard-personagens"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-gaim": {
+   "riders": [
+    {
+     "usuario": "Kota Kazuraba",
+     "rider": "Gaim",
+     "personagem": "kota",
+     "fontes": [
+      "wp-kr-gaim",
+      "wp-kr-gaim-personagens"
+     ]
+    },
+    {
+     "usuario": "Kaito Kumon",
+     "rider": "Baron",
+     "personagem": "kaito",
+     "fontes": [
+      "wp-kr-gaim",
+      "wp-kr-gaim-personagens"
+     ]
+    },
+    {
+     "usuario": "Mitsuzane Kureshima",
+     "rider": "Ryugen",
+     "personagem": "mitsuzane",
+     "fontes": [
+      "wp-kr-gaim",
+      "wp-kr-gaim-personagens"
+     ]
+    },
+    {
+     "usuario": "Takatora Kureshima",
+     "rider": "Zangetsu",
+     "personagem": "takatora",
+     "fontes": [
+      "wp-kr-gaim",
+      "wp-kr-gaim-personagens"
+     ]
+    },
+    {
+     "usuario": "Zack",
+     "rider": "Knuckle",
+     "personagem": "zack",
+     "fontes": [
+      "wp-kr-gaim",
+      "wp-kr-gaim-personagens"
+     ]
+    },
+    {
+     "usuario": "Ryoji Hase",
+     "rider": "Kurokage",
+     "personagem": "hase",
+     "fontes": [
+      "wp-kr-gaim",
+      "wp-kr-gaim-personagens"
+     ]
+    },
+    {
+     "usuario": "Hideyasu Jonouchi",
+     "rider": "Gridon",
+     "personagem": "jonouchi",
+     "fontes": [
+      "wp-kr-gaim",
+      "wp-kr-gaim-personagens"
+     ]
+    },
+    {
+     "usuario": "Alfonso Oren",
+     "rider": "Bravo",
+     "personagem": "oren",
+     "fontes": [
+      "wp-kr-gaim",
+      "wp-kr-gaim-personagens"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Sengoku Driver",
+     "def": "o cinto de transformação",
+     "fontes": [
+      "wp-kr-gaim",
+      "wp-kr-gaim-personagens"
+     ]
+    },
+    {
+     "termo": "Lockseed",
+     "def": "item em forma de cadeado que invoca Arms",
+     "fontes": [
+      "wp-kr-gaim",
+      "wp-kr-gaim-personagens"
+     ]
+    },
+    {
+     "termo": "Genesis Driver",
+     "def": "cinto para Energy Lockseeds",
+     "fontes": [
+      "wp-kr-gaim",
+      "wp-kr-gaim-personagens"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-drive": {
+   "riders": [
+    {
+     "usuario": "Shinnosuke Tomari",
+     "rider": "Drive",
+     "personagem": "shinnosuke",
+     "fontes": [
+      "wp-kr-drive",
+      "wp-kr-drive-personagens"
+     ]
+    },
+    {
+     "usuario": "Go Shijima",
+     "rider": "Mach",
+     "personagem": "go",
+     "fontes": [
+      "wp-kr-drive",
+      "wp-kr-drive-personagens"
+     ]
+    },
+    {
+     "usuario": "Chase",
+     "rider": "Chaser",
+     "personagem": "chase",
+     "fontes": [
+      "wp-kr-drive",
+      "wp-kr-drive-personagens"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Peso",
+     "def": "campo que deixa tudo mais lento",
+     "fontes": [
+      "wp-kr-drive",
+      "wp-kr-drive-personagens"
+     ]
+    },
+    {
+     "termo": "Drive Driver",
+     "def": "o cinto de Drive",
+     "fontes": [
+      "wp-kr-drive",
+      "wp-kr-drive-personagens"
+     ]
+    },
+    {
+     "termo": "Shift Brace",
+     "def": "o bracelete de Drive",
+     "fontes": [
+      "wp-kr-drive",
+      "wp-kr-drive-personagens"
+     ]
+    },
+    {
+     "termo": "Banno Driver",
+     "def": "imitação do Drive Driver",
+     "fontes": [
+      "wp-kr-drive",
+      "wp-kr-drive-personagens"
+     ]
+    },
+    {
+     "termo": "Mach Driver Honoh",
+     "def": "cinto de Mach e Chaser",
+     "fontes": [
+      "wp-kr-drive",
+      "wp-kr-drive-personagens"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-ghost": {
+   "riders": [
+    {
+     "usuario": "Takeru Tenkuji",
+     "rider": "Ghost",
+     "personagem": "takeru",
+     "fontes": [
+      "wp-kr-ghost",
+      "wp-kr-ghost-personagens"
+     ]
+    },
+    {
+     "usuario": "Makoto Fukami",
+     "rider": "Specter",
+     "personagem": "makoto",
+     "fontes": [
+      "wp-kr-ghost",
+      "wp-kr-ghost-personagens"
+     ]
+    },
+    {
+     "usuario": "Alain",
+     "rider": "Necrom",
+     "personagem": "alain",
+     "fontes": [
+      "wp-kr-ghost",
+      "wp-kr-ghost-personagens"
+     ]
+    },
+    {
+     "usuario": "Edith",
+     "rider": "o eremita",
+     "personagem": "edith",
+     "fontes": [
+      "wp-kr-ghost",
+      "wp-kr-ghost-personagens"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Eyecon",
+     "def": "recipiente de espírito usado para transformar",
+     "fontes": [
+      "wp-kr-ghost",
+      "wp-kr-ghost-personagens"
+     ]
+    },
+    {
+     "termo": "Eyecons heroicos",
+     "def": "os 15 Eyecons com esses espíritos",
+     "fontes": [
+      "wp-kr-ghost",
+      "wp-kr-ghost-personagens"
+     ]
+    },
+    {
+     "termo": "Ghost Driver",
+     "def": "o cinto dos Eyecons",
+     "fontes": [
+      "wp-kr-ghost",
+      "wp-kr-ghost-personagens"
+     ]
+    },
+    {
+     "termo": "Eyecon Driver G",
+     "def": "cinto da Grateful Damashii",
+     "fontes": [
+      "wp-kr-ghost",
+      "wp-kr-ghost-personagens"
+     ]
+    },
+    {
+     "termo": "Grateful Damashii",
+     "def": "forma com os 15 Eyecons heroicos",
+     "fontes": [
+      "wp-kr-ghost",
+      "wp-kr-ghost-personagens"
+     ]
+    },
+    {
+     "termo": "spray Shiranui",
+     "def": "deixa ver os Gamma sem Eyecon",
+     "fontes": [
+      "wp-kr-ghost",
+      "wp-kr-ghost-personagens"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-ex-aid": {
+   "riders": [
+    {
+     "usuario": "Emu Hojo",
+     "rider": "Ex-Aid",
+     "personagem": "emu",
+     "fontes": [
+      "wp-kr-ex-aid",
+      "wp-kr-ex-aid-personagens"
+     ]
+    },
+    {
+     "usuario": "Hiiro Kagami",
+     "rider": "Brave",
+     "personagem": "hiiro",
+     "fontes": [
+      "wp-kr-ex-aid",
+      "wp-kr-ex-aid-personagens"
+     ]
+    },
+    {
+     "usuario": "Taiga Hanaya",
+     "rider": "Snipe",
+     "personagem": "taiga",
+     "fontes": [
+      "wp-kr-ex-aid",
+      "wp-kr-ex-aid-personagens"
+     ]
+    },
+    {
+     "usuario": "Kiriya Kujo",
+     "rider": "Lazer",
+     "personagem": "kiriya",
+     "fontes": [
+      "wp-kr-ex-aid",
+      "wp-kr-ex-aid-personagens"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Gamer Driver",
+     "def": "o cinto de transformação",
+     "fontes": [
+      "wp-kr-ex-aid",
+      "wp-kr-ex-aid-personagens"
+     ]
+    },
+    {
+     "termo": "Rider Gashat",
+     "def": "cartucho que dá poder aos Riders",
+     "fontes": [
+      "wp-kr-ex-aid",
+      "wp-kr-ex-aid-personagens"
+     ]
+    },
+    {
+     "termo": "Proto Gashat",
+     "def": "cartucho protótipo instável",
+     "fontes": [
+      "wp-kr-ex-aid",
+      "wp-kr-ex-aid-personagens"
+     ]
+    },
+    {
+     "termo": "Gashatrophy",
+     "def": "item colecionável do Chronicle",
+     "fontes": [
+      "wp-kr-ex-aid",
+      "wp-kr-ex-aid-personagens"
+     ]
+    },
+    {
+     "termo": "Buggle Driver",
+     "def": "cinto baseado em Bugster",
+     "fontes": [
+      "wp-kr-ex-aid",
+      "wp-kr-ex-aid-personagens"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-build": {
+   "riders": [
+    {
+     "usuario": "Sento Kiryu",
+     "rider": "Build",
+     "personagem": "sento",
+     "fontes": [
+      "wp-kr-build",
+      "wp-kr-build-personagens"
+     ]
+    },
+    {
+     "usuario": "Ryuga Banjo",
+     "rider": "Cross-Z",
+     "personagem": "ryuga",
+     "fontes": [
+      "wp-kr-build",
+      "wp-kr-build-personagens"
+     ]
+    },
+    {
+     "usuario": "Gentoku Himuro",
+     "rider": "Rogue",
+     "personagem": "gentoku",
+     "fontes": [
+      "wp-kr-build",
+      "wp-kr-build-personagens"
+     ]
+    },
+    {
+     "usuario": "Kazumi Sawatari",
+     "rider": "Grease",
+     "personagem": "kazumi",
+     "fontes": [
+      "wp-kr-build",
+      "wp-kr-build-personagens"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Build Driver",
+     "def": "cinto que combina Fullbottles",
+     "fontes": [
+      "wp-kr-build",
+      "wp-kr-build-personagens"
+     ]
+    },
+    {
+     "termo": "Fullbottle",
+     "def": "frasco com a essência da transformação",
+     "fontes": [
+      "wp-kr-build",
+      "wp-kr-build-personagens"
+     ]
+    },
+    {
+     "termo": "Best Match",
+     "def": "par ideal de Fullbottles",
+     "fontes": [
+      "wp-kr-build",
+      "wp-kr-build-personagens"
+     ]
+    },
+    {
+     "termo": "Genius Form",
+     "def": "forma com os poderes de 60 Fullbottles",
+     "fontes": [
+      "wp-kr-build",
+      "wp-kr-build-personagens"
+     ]
+    },
+    {
+     "termo": "Lost Fullbottle",
+     "def": "frasco artificial que causa agressividade",
+     "fontes": [
+      "wp-kr-build",
+      "wp-kr-build-personagens"
+     ]
+    },
+    {
+     "termo": "Evol-Driver",
+     "def": "o cinto de Evolto",
+     "fontes": [
+      "wp-kr-build",
+      "wp-kr-build-personagens"
+     ]
+    },
+    {
+     "termo": "Caixa de Pandora",
+     "def": "artefato alienígena disputado por todos",
+     "fontes": [
+      "wp-kr-build",
+      "wp-kr-build-personagens"
+     ]
+    },
+    {
+     "termo": "Sclash Driver",
+     "def": "cinto de Grease e Rogue",
+     "fontes": [
+      "wp-kr-build",
+      "wp-kr-build-personagens"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-zi-o": {
+   "riders": [
+    {
+     "usuario": "Sougo Tokiwa",
+     "rider": "Zi-O",
+     "personagem": "sougo",
+     "fontes": [
+      "wp-kr-zi-o",
+      "wp-kr-zi-o-personagens"
+     ]
+    },
+    {
+     "usuario": "Tsukuyomi",
+     "rider": "Alpina",
+     "personagem": "tsukuyomi",
+     "fontes": [
+      "wp-kr-zi-o",
+      "wp-kr-zi-o-personagens"
+     ]
+    },
+    {
+     "usuario": "Mondo Doan",
+     "rider": "Quiz",
+     "personagem": "doan",
+     "fontes": [
+      "wp-kr-zi-o",
+      "wp-kr-zi-o-personagens"
+     ]
+    },
+    {
+     "usuario": "Rento Makina",
+     "rider": "Kikai",
+     "personagem": "makina",
+     "fontes": [
+      "wp-kr-zi-o",
+      "wp-kr-zi-o-personagens"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Ride Watch",
+     "def": "item que dá o poder de um Rider",
+     "fontes": [
+      "wp-kr-zi-o",
+      "wp-kr-zi-o-personagens"
+     ]
+    },
+    {
+     "termo": "Ziku-Driver",
+     "def": "o cinto de transformação",
+     "fontes": [
+      "wp-kr-zi-o",
+      "wp-kr-zi-o-personagens"
+     ]
+    },
+    {
+     "termo": "Rider Armor",
+     "def": "forma vinda do Ride Watch de um antecessor",
+     "fontes": [
+      "wp-kr-zi-o",
+      "wp-kr-zi-o-personagens"
+     ]
+    },
+    {
+     "termo": "MiRide Watch",
+     "def": "o relógio de Woz",
+     "fontes": [
+      "wp-kr-zi-o",
+      "wp-kr-zi-o-personagens"
+     ]
+    },
+    {
+     "termo": "Futurering",
+     "def": "forma de Rider do futuro",
+     "fontes": [
+      "wp-kr-zi-o",
+      "wp-kr-zi-o-personagens"
+     ]
+    },
+    {
+     "termo": "Mirai Driver",
+     "def": "cinto dos Riders do futuro",
+     "fontes": [
+      "wp-kr-zi-o",
+      "wp-kr-zi-o-personagens"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-zero-one": {
+   "riders": [
+    {
+     "usuario": "Aruto Hiden",
+     "rider": "Zero-One",
+     "personagem": "aruto",
+     "fontes": [
+      "wp-kr-zero-one",
+      "wp-kr-zero-one-personagens"
+     ]
+    },
+    {
+     "usuario": "Gai Amatsu",
+     "rider": "Thouser",
+     "personagem": "gai",
+     "fontes": [
+      "wp-kr-zero-one",
+      "wp-kr-zero-one-personagens"
+     ]
+    },
+    {
+     "usuario": "Isamu Fuwa",
+     "rider": "Vulcan",
+     "personagem": "fuwa",
+     "fontes": [
+      "wp-kr-zero-one",
+      "wp-kr-zero-one-personagens"
+     ]
+    },
+    {
+     "usuario": "Yua Yaiba",
+     "rider": "Valkyrie",
+     "personagem": "yua",
+     "fontes": [
+      "wp-kr-zero-one",
+      "wp-kr-zero-one-personagens"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Humagear",
+     "def": "androides com IA",
+     "fontes": [
+      "wp-kr-zero-one",
+      "wp-kr-zero-one-personagens"
+     ]
+    },
+    {
+     "termo": "Magia",
+     "def": "Humagears corrompidos",
+     "fontes": [
+      "wp-kr-zero-one",
+      "wp-kr-zero-one-personagens"
+     ]
+    },
+    {
+     "termo": "Progrise Key",
+     "def": "cartão que permite transformar",
+     "fontes": [
+      "wp-kr-zero-one",
+      "wp-kr-zero-one-personagens"
+     ]
+    },
+    {
+     "termo": "Zetsumerise Key",
+     "def": "chave de transformação dos vilões",
+     "fontes": [
+      "wp-kr-zero-one",
+      "wp-kr-zero-one-personagens"
+     ]
+    },
+    {
+     "termo": "Shot Riser",
+     "def": "o cinto da A.I.M.S.",
+     "fontes": [
+      "wp-kr-zero-one",
+      "wp-kr-zero-one-personagens"
+     ]
+    },
+    {
+     "termo": "Zero-One Driver",
+     "def": "o cinto de Aruto",
+     "fontes": [
+      "wp-kr-zero-one",
+      "wp-kr-zero-one-personagens"
+     ]
+    },
+    {
+     "termo": "Raid Riser",
+     "def": "cinto que cria Raiders",
+     "fontes": [
+      "wp-kr-zero-one",
+      "wp-kr-zero-one-personagens"
+     ]
+    },
+    {
+     "termo": "Solds",
+     "def": "soldados Humagear em série",
+     "fontes": [
+      "wp-kr-zero-one",
+      "wp-kr-zero-one-personagens"
+     ]
+    },
+    {
+     "termo": "ZAIA Spec",
+     "def": "óculos que reforçam e deixam vulnerável a controle",
+     "fontes": [
+      "wp-kr-zero-one",
+      "wp-kr-zero-one-personagens"
+     ]
+    },
+    {
+     "termo": "Force Riser",
+     "def": "cinto que pode matar humanos",
+     "fontes": [
+      "wp-kr-zero-one",
+      "wp-kr-zero-one-personagens"
+     ]
+    },
+    {
+     "termo": "Kizuna Pocket",
+     "def": "canaliza as habilidades de um Humagear",
+     "fontes": [
+      "wp-kr-zero-one",
+      "wp-kr-zero-one-personagens"
+     ]
+    },
+    {
+     "termo": "Ark Driver",
+     "def": "o cinto dos hospedeiros da Ark",
+     "fontes": [
+      "wp-kr-zero-one",
+      "wp-kr-zero-one-personagens"
+     ]
+    },
+    {
+     "termo": "Zero-Two Driver",
+     "def": "o Zero-One Driver melhorado",
+     "fontes": [
+      "wp-kr-zero-one",
+      "wp-kr-zero-one-personagens"
+     ]
+    },
+    {
+     "termo": "Módulo Humagear",
+     "def": "aparelho como fone que marca os Humagears",
+     "fontes": [
+      "wp-kr-zero-one",
+      "wp-kr-zero-one-personagens"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-saber": {
+   "riders": [
+    {
+     "usuario": "Touma Kamiyama",
+     "rider": "Saber",
+     "personagem": "touma",
+     "fontes": [
+      "wp-kr-saber",
+      "wp-kr-saber-personagens"
+     ]
+    },
+    {
+     "usuario": "Rintaro Shindo",
+     "rider": "Blades",
+     "personagem": "rintaro",
+     "fontes": [
+      "wp-kr-saber",
+      "wp-kr-saber-personagens"
+     ]
+    },
+    {
+     "usuario": "Kento Fukamiya",
+     "rider": "Espada",
+     "personagem": "kento",
+     "fontes": [
+      "wp-kr-saber",
+      "wp-kr-saber-personagens"
+     ]
+    },
+    {
+     "usuario": "Ryo Ogami",
+     "rider": "Buster",
+     "personagem": "ryo",
+     "fontes": [
+      "wp-kr-saber",
+      "wp-kr-saber-personagens"
+     ]
+    },
+    {
+     "usuario": "Ren Akamichi",
+     "rider": "Kenzan",
+     "personagem": "ren",
+     "fontes": [
+      "wp-kr-saber",
+      "wp-kr-saber-personagens"
+     ]
+    },
+    {
+     "usuario": "Tetsuo Daishinji",
+     "rider": "Slash",
+     "personagem": "tetsuo",
+     "fontes": [
+      "wp-kr-saber",
+      "wp-kr-saber-personagens"
+     ]
+    },
+    {
+     "usuario": "Reika Shindai",
+     "rider": "Sabela",
+     "personagem": "reika",
+     "fontes": [
+      "wp-kr-saber",
+      "wp-kr-saber-personagens"
+     ]
+    },
+    {
+     "usuario": "Ryoga Shindai",
+     "rider": "Durendal",
+     "personagem": "ryoga",
+     "fontes": [
+      "wp-kr-saber",
+      "wp-kr-saber-personagens"
+     ]
+    },
+    {
+     "usuario": "Desast",
+     "rider": "Falchion",
+     "personagem": "desast",
+     "fontes": [
+      "wp-kr-saber",
+      "wp-kr-saber-personagens"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "SworDriver",
+     "def": "cinto que segura até três livros",
+     "fontes": [
+      "wp-kr-saber",
+      "wp-kr-saber-personagens"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-revice": {
+   "riders": [
+    {
+     "usuario": "Ikki Igarashi",
+     "rider": "Revi",
+     "personagem": "ikki",
+     "fontes": [
+      "wp-kr-revice",
+      "wp-kr-revice-personagens"
+     ]
+    },
+    {
+     "usuario": "Daiji Igarashi",
+     "rider": "Live",
+     "personagem": "daiji",
+     "fontes": [
+      "wp-kr-revice",
+      "wp-kr-revice-personagens"
+     ]
+    },
+    {
+     "usuario": "Sakura Igarashi",
+     "rider": "Jeanne",
+     "personagem": "sakura",
+     "fontes": [
+      "wp-kr-revice",
+      "wp-kr-revice-personagens"
+     ]
+    },
+    {
+     "usuario": "Aguilera",
+     "rider": "Hana Natsuki",
+     "personagem": "aguilera",
+     "fontes": [
+      "wp-kr-revice",
+      "wp-kr-revice-personagens"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Vistamp",
+     "def": "carimbo que usa o demônio interior",
+     "fontes": [
+      "wp-kr-revice",
+      "wp-kr-revice-personagens"
+     ]
+    },
+    {
+     "termo": "Giff Stamp",
+     "def": "o carimbo original de onde os Vistamps vieram",
+     "fontes": [
+      "wp-kr-revice",
+      "wp-kr-revice-personagens"
+     ]
+    },
+    {
+     "termo": "Revice Driver",
+     "def": "o cinto de Revi e Vice",
+     "fontes": [
+      "wp-kr-revice",
+      "wp-kr-revice-personagens"
+     ]
+    },
+    {
+     "termo": "Rex Vistamp",
+     "def": "Vistamp de dinossauro",
+     "fontes": [
+      "wp-kr-revice",
+      "wp-kr-revice-personagens"
+     ]
+    },
+    {
+     "termo": "Buddy Buckle",
+     "def": "cinto que liga Vice ao Revice Driver",
+     "fontes": [
+      "wp-kr-revice",
+      "wp-kr-revice-personagens"
+     ]
+    },
+    {
+     "termo": "Proto Vistamp",
+     "def": "carimbo que cria Deadmen",
+     "fontes": [
+      "wp-kr-revice",
+      "wp-kr-revice-personagens"
+     ]
+    },
+    {
+     "termo": "Demons Driver",
+     "def": "cinto que contém Vail",
+     "fontes": [
+      "wp-kr-revice",
+      "wp-kr-revice-personagens"
+     ]
+    },
+    {
+     "termo": "Giffard Rex",
+     "def": "Vistamp duplo do Ultimate Revice",
+     "fontes": [
+      "wp-kr-revice",
+      "wp-kr-revice-personagens"
+     ]
+    },
+    {
+     "termo": "Fifty Gale",
+     "def": "Vistamp de Kamen Rider Igarashi",
+     "fontes": [
+      "wp-kr-revice",
+      "wp-kr-revice-personagens"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-geats": {
+   "riders": [
+    {
+     "usuario": "Ace Ukiyo",
+     "rider": "Geats",
+     "personagem": "ace",
+     "fontes": [
+      "wp-kr-geats",
+      "wp-kr-geats-personagens"
+     ]
+    },
+    {
+     "usuario": "Keiwa Sakurai",
+     "rider": "Tycoon",
+     "personagem": "keiwa",
+     "fontes": [
+      "wp-kr-geats",
+      "wp-kr-geats-personagens"
+     ]
+    },
+    {
+     "usuario": "Neon Kurama",
+     "rider": "Na-Go",
+     "personagem": "neon",
+     "fontes": [
+      "wp-kr-geats",
+      "wp-kr-geats-personagens"
+     ]
+    },
+    {
+     "usuario": "Michinaga Azuma",
+     "rider": "Buffa",
+     "personagem": "michinaga",
+     "fontes": [
+      "wp-kr-geats",
+      "wp-kr-geats-personagens"
+     ]
+    },
+    {
+     "usuario": "Win Hareruya",
+     "rider": "PunkJack",
+     "personagem": "win",
+     "fontes": [
+      "wp-kr-geats",
+      "wp-kr-geats-personagens"
+     ]
+    },
+    {
+     "usuario": "Sara Sakurai",
+     "rider": "Hakubi",
+     "personagem": "sara",
+     "fontes": [
+      "wp-kr-geats",
+      "wp-kr-geats-personagens"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Desire Driver",
+     "def": "o cinto dos participantes",
+     "fontes": [
+      "wp-kr-geats",
+      "wp-kr-geats-personagens"
+     ]
+    },
+    {
+     "termo": "Vision Driver e Zillion Driver",
+     "def": "cintos da equipe do DGP",
+     "fontes": [
+      "wp-kr-geats",
+      "wp-kr-geats-personagens"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-gotchard": {
+   "riders": [
+    {
+     "usuario": "Houtaro Ichinose",
+     "rider": "Gotchard",
+     "personagem": "houtaro",
+     "fontes": [
+      "wp-kr-gotchard",
+      "wp-kr-gotchard-personagens"
+     ]
+    },
+    {
+     "usuario": "Rinne Kudo",
+     "rider": "Majade",
+     "personagem": "rinne",
+     "fontes": [
+      "wp-kr-gotchard",
+      "wp-kr-gotchard-personagens"
+     ]
+    },
+    {
+     "usuario": "Supana Kurogane",
+     "rider": "Valvarad",
+     "personagem": "supana",
+     "fontes": [
+      "wp-kr-gotchard",
+      "wp-kr-gotchard-personagens"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "GotcharDriver",
+     "def": "o cinto de Houtaro",
+     "fontes": [
+      "wp-kr-gotchard",
+      "wp-kr-gotchard-personagens"
+     ]
+    },
+    {
+     "termo": "Exgotchalibur",
+     "def": "espada que vira adaptador de cinto",
+     "fontes": [
+      "wp-kr-gotchard",
+      "wp-kr-gotchard-personagens"
+     ]
+    },
+    {
+     "termo": "DreaDriver",
+     "def": "cinto maligno das formas Dread",
+     "fontes": [
+      "wp-kr-gotchard",
+      "wp-kr-gotchard-personagens"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-gavv": {
+   "riders": [
+    {
+     "usuario": "Shoma Inoue",
+     "rider": "Gavv",
+     "personagem": "shoma",
+     "fontes": [
+      "wp-kr-gavv",
+      "wp-kr-gavv-personagens"
+     ]
+    },
+    {
+     "usuario": "Hanto Karakida",
+     "rider": "Valen",
+     "personagem": "hanto",
+     "fontes": [
+      "wp-kr-gavv",
+      "wp-kr-gavv-personagens"
+     ]
+    },
+    {
+     "usuario": "Rakia Amarga",
+     "rider": "Vram",
+     "personagem": "rakia",
+     "fontes": [
+      "wp-kr-gavv",
+      "wp-kr-gavv-personagens"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Mimic Key e Mimic Deviser",
+     "def": "ferramentas para a forma humana",
+     "fontes": [
+      "wp-kr-gavv",
+      "wp-kr-gavv-personagens"
+     ]
+    },
+    {
+     "termo": "Vrastum Gear",
+     "def": "o cinto de Vram",
+     "fontes": [
+      "wp-kr-gavv",
+      "wp-kr-gavv-personagens"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-zeztz": {
+   "riders": [
+    {
+     "usuario": "Baku Yorozu",
+     "rider": "ZEZTZ",
+     "personagem": "baku",
+     "fontes": [
+      "wp-kr-zeztz"
+     ]
+    },
+    {
+     "usuario": "Comandante Zero",
+     "rider": "Code Number Zero",
+     "personagem": "zero",
+     "fontes": [
+      "wp-kr-zeztz"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Capsem",
+     "def": "cápsula usada na transformação",
+     "fontes": [
+      "wp-kr-zeztz",
+      "wp-kamen-rider"
+     ]
+    },
+    {
+     "termo": "ZEZTZ Driver",
+     "def": "o cinto de Baku",
+     "fontes": [
+      "wp-kr-zeztz",
+      "wp-kamen-rider"
+     ]
+    },
+    {
+     "termo": "NOX Driver",
+     "def": "o aparelho de NOX",
+     "fontes": [
+      "wp-kr-zeztz",
+      "wp-kamen-rider"
+     ]
+    },
+    {
+     "termo": "Somnia Capsem",
+     "def": "a Capsem roubada dos Casos Negros",
+     "fontes": [
+      "wp-kr-zeztz",
+      "wp-kamen-rider"
+     ]
+    },
+    {
+     "termo": "Caso Negro",
+     "def": "uso da Somnia Capsem que transforma em Nightmare",
+     "fontes": [
+      "wp-kr-zeztz",
+      "wp-kamen-rider"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-my-th": {
+   "riders": [
+    {
+     "usuario": "Sora Otosumi",
+     "rider": "My-Th",
+     "personagem": "sora",
+     "fontes": [
+      "wp-kr-my-th",
+      "fanbolt-my-th",
+      "bingebase-my-th"
+     ]
+    },
+    {
+     "usuario": "Tatsuomi Asao",
+     "rider": "Rid",
+     "personagem": "tatsuomi",
+     "fontes": [
+      "wp-kr-my-th",
+      "fanbolt-my-th",
+      "bingebase-my-th"
+     ]
+    },
+    {
+     "usuario": "Akira Amakata",
+     "rider": "Valtz",
+     "personagem": "akira",
+     "fontes": [
+      "wp-kr-my-th",
+      "fanbolt-my-th",
+      "bingebase-my-th"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "My-Th Driver",
+     "def": "o aparelho de transformação de Sora",
+     "fontes": [
+      "wp-kr-my-th",
+      "tmdb-my-th-16",
+      "plex-my-th",
+      "fanbolt-my-th"
+     ]
+    }
+   ]
+  },
+  "kamen-rider-tojima": {
+   "riders": [
+    {
+     "usuario": "Yuriko Okada",
+     "rider": "Tackle",
+     "personagem": "yuriko",
+     "fontes": [
+      "wp-tojima"
+     ]
+    },
+    {
+     "usuario": "Takeshi Hongo",
+     "rider": "Kamen Rider 1",
+     "personagem": "hongo",
+     "fontes": [
+      "wp-tojima"
+     ]
+    }
+   ],
+   "dispositivos": [
+    {
+     "termo": "Driver",
+     "def": "o cinto de transformação",
+     "fontes": [
+      "wp-kamen-rider"
+     ],
+     "generico": true
+    }
+   ]
+  }
+ }
+}

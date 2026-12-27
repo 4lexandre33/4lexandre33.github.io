@@ -1,0 +1,295 @@
+{
+ "personagens": [
+  {
+   "id": "tojima",
+   "nome": "Tanzaburo Tojima",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuriko",
+   "nome": "Yuriko Okada (Tackle)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ichiyo",
+   "nome": "Ichiyo Shimamura",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mitsuba",
+   "nome": "Mitsuba Shimamura",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yukarisu",
+   "nome": "Yukarisu",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "futaba",
+   "nome": "Futaba Shimamura",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nakao",
+   "nome": "Hachiro Nakao",
+   "papel": "neutro",
+   "especie": "combatente",
+   "afiliacoes": [
+    {
+     "org": "shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ito",
+   "nome": "Satoshi Ito",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ishige",
+   "nome": "Fukushi Ishige",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sato",
+   "nome": "Daisuke Sato",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "spider-man",
+   "nome": "Su Kumota (Homem-Aranha)",
+   "papel": "vilão",
+   "especie": "kaijin-t",
+   "afiliacoes": [
+    {
+     "org": "shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bat-man",
+   "nome": "Kouda Morio (Homem-Morcego)",
+   "papel": "vilão",
+   "especie": "kaijin-t",
+   "afiliacoes": [
+    {
+     "org": "shocker"
+    },
+    {
+     "org": "combat-girls"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "raiko",
+   "nome": "Thunder Raiko",
+   "papel": "vilão",
+   "especie": "combatente",
+   "afiliacoes": [
+    {
+     "org": "shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "maki",
+   "nome": "Maki Aikawa (Mestre Tigre)",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sena",
+   "nome": "Sena Seta",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hakkyoku",
+   "nome": "Hachiro Hakkyoku",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "emily",
+   "nome": "Emily",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "junko",
+   "nome": "Junko",
+   "papel": "neutro",
+   "especie": "combatente",
+   "afiliacoes": [
+    {
+     "org": "combat-girls"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "takahashi",
+   "nome": "Takahashi",
+   "papel": "neutro",
+   "especie": "combatente",
+   "afiliacoes": [
+    {
+     "org": "shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hongo",
+   "nome": "Takeshi Hongo (Kamen Rider 1)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "genero": "m"
+  }
+ ]
+}

@@ -1,0 +1,254 @@
+{
+ "eventos": [
+  {
+   "id": "ev-aprendiz",
+   "titulo": "o veterano Hibiki toma o colegial Asumu Adachi como aprendiz enquanto lutam contra os Makamou",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "hibiki",
+    "asumu"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "arco": "arco-kamen-rider-hibiki"
+  },
+  {
+   "id": "ev-aumento",
+   "titulo": "o número de Makamou cresce muito, sinal de uma ameaça maior",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "hibiki"
+   ],
+   "causas": [
+    "ev-aprendiz"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "arco": "arco-kamen-rider-hibiki"
+  },
+  {
+   "id": "ev-shuki",
+   "titulo": "Shuki, ex-Oni que caça o Makamou Notsugo por ter matado sua família, fere o aprendiz Zanki e perde o título; depois volta de armadura, pega o bracelete de Todoroki e treina Akira",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "shuki",
+    "zanki",
+    "todoroki",
+    "akira",
+    "notsugo"
+   ],
+   "causas": [
+    "ev-aumento"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca",
+    "queda-em-desgraca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "arco": "arco-kamen-rider-hibiki"
+  },
+  {
+   "id": "ev-kiriya",
+   "titulo": "Asumu desiste de ser Oni para viver normalmente, e Kyosuke Kiriya vira aprendiz de Hibiki",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "asumu",
+    "kiriya",
+    "hibiki"
+   ],
+   "causas": [
+    "ev-shuki"
+   ],
+   "gatilhos": [
+    "partida-de-alguem",
+    "rival-de-infancia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "arco": "arco-kamen-rider-hibiki"
+  },
+  {
+   "id": "ev-orochi",
+   "titulo": "começa o Fenômeno Orochi: a Floresta de Kodama aparece e os Makamou se espalham; Kodama prende Kasumi e Ibuki, e os Oni a destroem",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "kodama",
+    "kasumi",
+    "ibuki"
+   ],
+   "causas": [
+    "ev-kiriya"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [
+    {
+     "personagem": "kodama",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "arco": "arco-kamen-rider-hibiki",
+   "lugar": "floresta-de-kodama"
+  },
+  {
+   "id": "ev-clones",
+   "titulo": "os clones Douji e Hime se rebelam contra os criadores e morrem quando o suprimento que prolonga a vida é cortado",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "super-douji",
+    "super-hime",
+    "homem-casa",
+    "mulher-casa"
+   ],
+   "causas": [
+    "ev-orochi"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao"
+   ],
+   "muda": [
+    {
+     "personagem": "super-douji",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "super-hime",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "arco": "arco-kamen-rider-hibiki"
+  },
+  {
+   "id": "ev-shuki-morre",
+   "titulo": "Shuki se sacrifica para que Zanki mate Notsugo",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "shuki",
+    "zanki",
+    "notsugo"
+   ],
+   "causas": [
+    "ev-clones"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "shuki",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "notsugo",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "arco": "arco-kamen-rider-hibiki"
+  },
+  {
+   "id": "ev-zanki",
+   "titulo": "forçado a se transformar de novo, Zanki usa um feitiço proibido para continuar vivo até Todoroki se virar sozinho",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "zanki",
+    "todoroki"
+   ],
+   "causas": [
+    "ev-shuki-morre"
+   ],
+   "gatilhos": [
+    "mestre-se-sacrifica",
+    "maldicao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "arco": "arco-kamen-rider-hibiki"
+  },
+  {
+   "id": "ev-selo",
+   "titulo": "Hibiki para o Orochi com um ritual de selo, e os Makamou voltam ao normal",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "hibiki"
+   ],
+   "causas": [
+    "ev-zanki"
+   ],
+   "gatilhos": [
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "arco": "arco-kamen-rider-hibiki"
+  },
+  {
+   "id": "ev-casa",
+   "titulo": "o Homem e a Mulher da Casa de Estilo Ocidental se revelam clones de um par misterioso que continua o trabalho deles",
+   "ordem": 19,
+   "era": "era-serie",
+   "participantes": [
+    "homem-casa",
+    "mulher-casa"
+   ],
+   "causas": [
+    "ev-selo"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "arco": "arco-kamen-rider-hibiki",
+   "lugar": "casa-de-estilo-ocidental"
+  }
+ ]
+}

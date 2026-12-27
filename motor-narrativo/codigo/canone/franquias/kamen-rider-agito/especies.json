@@ -1,0 +1,19 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "lord",
+   "nome": "Lord",
+   "descricao": "monstros que se veem como protetores da humanidade",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  }
+ ]
+}

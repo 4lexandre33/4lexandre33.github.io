@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "toquio",
+   "nome": "Tóquio",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "escola-ryusei",
+   "nome": "Escola Ryusei",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "sede-da-smart-brain",
+   "nome": "sede da Smart Brain",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "laboratorio-da-policia",
+   "nome": "laboratório da polícia",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "casa-sonoda",
+   "nome": "casa de Mari Sonoda",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  }
+ ]
+}

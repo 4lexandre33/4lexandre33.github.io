@@ -1,0 +1,281 @@
+{
+ "formato": 1,
+ "descricao": "Casas, feitiços, objetos e criaturas de Harry Potter, com as regras da magia ligadas às regras do mundo",
+ "fontes": [
+  {
+   "id": "wp-hp-magia",
+   "titulo": "Magic in Harry Potter — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Magic_in_Harry_Potter"
+  },
+  {
+   "id": "wp-hogwarts",
+   "titulo": "Hogwarts — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hogwarts"
+  }
+ ],
+ "casas": [
+  {
+   "nome": "Grifinória",
+   "valores": "coragem, ousadia e cavalheirismo",
+   "animal": "leão",
+   "cores": "vermelho e dourado",
+   "diretor": "Minerva McGonagall",
+   "fontes": [
+    "wp-hogwarts"
+   ]
+  },
+  {
+   "nome": "Lufa-Lufa",
+   "valores": "trabalho, paciência, justiça e lealdade",
+   "animal": "texugo",
+   "cores": "amarelo e preto",
+   "diretor": "Pomona Sprout",
+   "fontes": [
+    "wp-hogwarts"
+   ]
+  },
+  {
+   "nome": "Corvinal",
+   "valores": "inteligência, estudo, sabedoria e espírito",
+   "animal": "águia (raven nos filmes)",
+   "cores": "azul e bronze",
+   "diretor": "Filius Flitwick",
+   "fontes": [
+    "wp-hogwarts"
+   ]
+  },
+  {
+   "nome": "Sonserina",
+   "valores": "ambição, astúcia, liderança e desenvoltura",
+   "animal": "serpente",
+   "cores": "verde e prata",
+   "diretor": "Severus Snape (depois Horace Slughorn)",
+   "fontes": [
+    "wp-hogwarts"
+   ]
+  }
+ ],
+ "feiticos": [
+  {
+   "nome": "Avada Kedavra",
+   "efeito": "Maldição da Morte: morte instantânea",
+   "imperdoavel": true,
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "nome": "Crucio",
+   "efeito": "Maldição Cruciatus: dor intensa",
+   "imperdoavel": true,
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "nome": "Imperio",
+   "efeito": "Maldição Imperius: controle da mente",
+   "imperdoavel": true,
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "nome": "Feitiço da Desilusão",
+   "efeito": "esconde criaturas como hipogrifos; o dono precisa lançá-lo todo dia",
+   "imperdoavel": false,
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "nome": "feitiços repelentes de trouxas",
+   "efeito": "escondem lugares mágicos",
+   "imperdoavel": false,
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  }
+ ],
+ "objetos": [
+  {
+   "nome": "Pedra Filosofal",
+   "descricao": "mantém a vida e dá imortalidade",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "nome": "Horcrux",
+   "descricao": "objeto que sustenta uma vida",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "nome": "Relíquias da Morte",
+   "descricao": "três objetos que fariam o dono \"senhor da morte\"",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "nome": "Pedra da Ressurreição",
+   "descricao": "deixa falar com os mortos, sem devolver a vida",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "nome": "varinha",
+   "descricao": "a ferramenta principal dos feitiços",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "nome": "Marca Negra",
+   "descricao": "deixa Voldemort chamar os seguidores à distância",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "nome": "espelhos de Sirius",
+   "descricao": "comunicação de mão dupla",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "nome": "retratos",
+   "descricao": "pinturas que levam recados",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "nome": "Chave de Portal",
+   "descricao": "objeto comum que transporta quem o toca",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "nome": "vassoura",
+   "descricao": "para voar e jogar Quadribol",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "nome": "Pó de Flu",
+   "descricao": "viagem pelas lareiras",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "nome": "Nôitibus Andante",
+   "descricao": "ônibus mágico",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "nome": "Expresso de Hogwarts",
+   "descricao": "o trem para a escola",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "nome": "Ford Anglia de Arthur Weasley",
+   "descricao": "carro trouxa encantado",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  }
+ ],
+ "criaturas": [
+  {
+   "nome": "sereianos",
+   "descricao": "vivem no lago da escola",
+   "fontes": [
+    "wp-hogwarts"
+   ]
+  },
+  {
+   "nome": "grindylows",
+   "descricao": "vivem no lago",
+   "fontes": [
+    "wp-hogwarts"
+   ]
+  },
+  {
+   "nome": "lula gigante",
+   "descricao": "vive no lago",
+   "fontes": [
+    "wp-hogwarts"
+   ]
+  },
+  {
+   "nome": "basilisco",
+   "descricao": "sai da Câmara Secreta e ataca alunos até Harry matá-lo",
+   "fontes": [
+    "wp-hogwarts"
+   ]
+  }
+ ],
+ "regrasDaMagia": [
+  {
+   "regra": "a magia intencional quase sempre usa varinha, gesto e encantamento",
+   "regraDoMundo": "fonte-do-poder",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "regra": "a magia não cria comida nem dinheiro do nada, só prepara ou multiplica",
+   "regraDoMundo": "limites",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "regra": "crianças sem treino fazem magia espontânea em emoções fortes",
+   "regraDoMundo": "aquisicao",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "regra": "menores não podem usar magia fora da escola nem aparatar",
+   "regraDoMundo": "limites",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "regra": "aparatar errado causa estrunchamento, a perda de uma parte do corpo",
+   "regraDoMundo": "custo",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "regra": "as três Maldições Imperdoáveis dão prisão perpétua em Azkaban",
+   "regraDoMundo": "custo",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "regra": "abortos nascem de pais bruxos sem magia; nascidos trouxas vêm de não bruxos",
+   "regraDoMundo": "heranca",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  }
+ ]
+}

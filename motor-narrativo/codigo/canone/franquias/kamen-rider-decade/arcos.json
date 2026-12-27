@@ -1,0 +1,24 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-decade",
+   "nome": "A jornada pelos mundos",
+   "ordem": 1,
+   "obra": "kamen-rider-decade",
+   "eventos": [
+    "ev-decade",
+    "ev-missao",
+    "ev-partida",
+    "ev-aliados",
+    "ev-narutaki",
+    "ev-dai-shocker",
+    "ev-mundos",
+    "ev-sonho",
+    "ev-destruidor"
+   ],
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  }
+ ]
+}

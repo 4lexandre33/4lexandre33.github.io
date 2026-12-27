@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "god-t",
+   "termo": "G.O.D.",
+   "original": "G.O.D.",
+   "def": "a organização do mal",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "governo-trevas",
+   "termo": "Governo das Trevas",
+   "original": "Government of Darkness",
+   "def": "o nome completo da G.O.D.",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "kaizorg-t",
+   "termo": "Kaizorg",
+   "original": "Kaizorg",
+   "def": "ciborgue de exploração marinha",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "apollo-change",
+   "termo": "Apollo Change",
+   "original": "Apollo Change",
+   "def": "o grito de transformação de Apollogeist",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "geist-cutter",
+   "termo": "Geist Cutter",
+   "original": "Geist Cutter",
+   "def": "o escudo de Apollogeist",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "apollo-shot",
+   "termo": "Apollo Shot",
+   "original": "Apollo Shot",
+   "def": "a arma de Apollogeist",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "bomba-braco",
+   "termo": "Bomba de Braço",
+   "original": "Arm Bomb",
+   "def": "o dispositivo de autodestruição de Apollogeist",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "apollo-magnum",
+   "termo": "Apollo Magnum",
+   "original": "Apollo Magnum",
+   "def": "a baioneta de Apollogeist revivido",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "x-kick",
+   "termo": "X Kick",
+   "original": "X Kick",
+   "def": "o golpe que destrói Apollogeist revivido",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "finishing-kick",
+   "termo": "Finishing Kick",
+   "original": "Finishing Kick",
+   "def": "o golpe da primeira vitória sobre Apollogeist",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "ridol",
+   "termo": "Ridol Whip",
+   "original": "Ridol Whip",
+   "def": "a arma com que X atinge Noroi",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "agentes-t",
+   "termo": "Agentes de Guerra",
+   "original": "G.O.D. Warfare Agents",
+   "def": "soldados de lança, pistola e metralhadora",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "estacao-jin-t",
+   "termo": "Estação Jin",
+   "original": "Jin Station",
+   "def": "o laboratório com a mente copiada de Keitaro",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "autodestruicao",
+   "termo": "autodestruição",
+   "original": "self-destruct function",
+   "def": "o fim de King Dark",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "fitas",
+   "termo": "fitas que se autodestroem",
+   "original": "taped messages",
+   "def": "como o Comandante-Geral dá ordens",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "interpol-t",
+   "termo": "Interpol",
+   "original": "Interpol",
+   "def": "a polícia internacional das gêmeas",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "cinco-riders",
+   "termo": "Cinco Riders",
+   "original": "Five Riders",
+   "def": "a equipe do crossover",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "aranha-sombria",
+   "termo": "Operação Aranha Sombria",
+   "original": "Dark Spider Operation",
+   "def": "plano da G.O.D. no episódio 3",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "menina-esper",
+   "termo": "menina esper",
+   "original": "Esper girl",
+   "def": "criança psíquica alvo da G.O.D.",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "serie-kr",
+   "termo": "série Kamen Rider",
+   "original": "Kamen Rider Series",
+   "def": "a franquia a que X pertence",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "king-dark-t",
+   "termo": "King Dark",
+   "original": "King Dark",
+   "def": "o líder aparente da G.O.D.",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

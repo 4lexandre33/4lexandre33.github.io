@@ -1,0 +1,76 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-x",
+   "titulo": "Kamen Rider X — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_X"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "fandom-kr-spirits",
+   "titulo": "Kamen Rider Spirits — Kamen Rider Wiki (livros oficiais)",
+   "url": "https://kamenrider.fandom.com/wiki/Kamen_Rider_Spirits"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-x",
+   "titulo": "Kamen Rider X",
+   "tipo": "tokusatsu",
+   "anos": "1974",
+   "cont": "serie"
+  },
+  {
+   "id": "manga-obra",
+   "titulo": "Kamen Rider X (mangá)",
+   "tipo": "manga",
+   "anos": "sem data na fonte",
+   "cont": "manga"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider X",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "fandom-kr-spirits",
+    "nota": "mangá listado entre os livros oficiais; a fonte não registra mudanças de enredo"
+   }
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "showa"
+ ],
+ "id": "kamen-rider-x",
+ "nome": "Kamen Rider X",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "X contra a G.O.D."
+  ],
+  "fonte": "wp-kr-x",
+  "personagensNomeados": 17,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

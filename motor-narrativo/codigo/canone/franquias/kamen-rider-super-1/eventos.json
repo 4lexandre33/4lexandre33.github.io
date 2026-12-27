@@ -1,0 +1,262 @@
+{
+ "eventos": [
+  {
+   "id": "ev-voluntario",
+   "titulo": "Kazuya Oki se oferece para uma cirurgia cibernética num programa espacial americano, para viver no espaço sem traje; recebe o codinome Super-1",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "kazuya",
+    "henry"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "arco": "arco-kamen-rider-super-1",
+   "lugar": "estados-unidos"
+  },
+  {
+   "id": "ev-ataque",
+   "titulo": "o Reino Dogma ataca a base antes da partida e mata os cientistas; só Kazuya escapa",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "kazuya",
+    "terror-macro"
+   ],
+   "causas": [
+    "ev-voluntario"
+   ],
+   "gatilhos": [
+    "massacre-da-familia",
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "arco": "arco-kamen-rider-super-1",
+   "lugar": "estados-unidos"
+  },
+  {
+   "id": "ev-genkai",
+   "titulo": "jurando vingança, Kazuya volta ao Japão e treina o Punho Shaolin Sekishin com o mestre Genkai",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "kazuya",
+    "genkai"
+   ],
+   "causas": [
+    "ev-ataque"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca",
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "arco": "arco-kamen-rider-super-1",
+   "lugar": "japao"
+  },
+  {
+   "id": "ev-super-1",
+   "titulo": "ele se transforma em Kamen Rider Super-1 e enfrenta o Reino Dogma",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "kazuya"
+   ],
+   "causas": [
+    "ev-genkai"
+   ],
+   "gatilhos": [
+    "identidade-dupla"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "arco": "arco-kamen-rider-super-1"
+  },
+  {
+   "id": "ev-megirl",
+   "titulo": "o General Megirl perde os subordinados, vira Death Buffalo e é destruído pelo Super Rider Spark Kick",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "megirl",
+    "kazuya"
+   ],
+   "causas": [
+    "ev-super-1"
+   ],
+   "gatilhos": [
+    "lider-cai"
+   ],
+   "muda": [
+    {
+     "personagem": "megirl",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "arco": "arco-kamen-rider-super-1"
+  },
+  {
+   "id": "ev-terror-macro",
+   "titulo": "o Imperador Terror Macro vira Kaiser Crow e é destruído pelo Moon Surface Kick; o Reino Dogma cai",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "terror-macro",
+    "kazuya"
+   ],
+   "causas": [
+    "ev-megirl"
+   ],
+   "gatilhos": [
+    "lider-cai",
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "terror-macro",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "arco": "arco-kamen-rider-super-1"
+  },
+  {
+   "id": "ev-jin-dogma",
+   "titulo": "surge o Jin Dogma, sob o Marechal Demon",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "demon",
+    "yokai",
+    "onibi",
+    "ghost",
+    "witch"
+   ],
+   "causas": [
+    "ev-terror-macro"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "arco": "arco-kamen-rider-super-1"
+  },
+  {
+   "id": "ev-demon",
+   "titulo": "sem servos, o Marechal Demon vira Satan Snake e é destruído pela Espada Relâmpago",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "demon",
+    "kazuya"
+   ],
+   "causas": [
+    "ev-jin-dogma"
+   ],
+   "gatilhos": [
+    "lider-cai"
+   ],
+   "muda": [
+    {
+     "personagem": "demon",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "arco": "arco-kamen-rider-super-1"
+  },
+  {
+   "id": "ev-quatro",
+   "titulo": "a Princesa Yokai, o Comandante Onibi, o Doutor Ghost e a Oficial Witch são destruídos um a um",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "yokai",
+    "onibi",
+    "ghost",
+    "witch",
+    "kazuya"
+   ],
+   "causas": [
+    "ev-demon"
+   ],
+   "gatilhos": [
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "yokai",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "onibi",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "ghost",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "witch",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "arco": "arco-kamen-rider-super-1"
+  },
+  {
+   "id": "ev-espaco",
+   "titulo": "no último episódio, Kazuya deixa a Terra rumo ao espaço",
+   "ordem": 19,
+   "era": "era-serie",
+   "participantes": [
+    "kazuya"
+   ],
+   "causas": [
+    "ev-quatro"
+   ],
+   "gatilhos": [
+    "partida-de-alguem",
+    "viagem-obrigatoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "arco": "arco-kamen-rider-super-1"
+  }
+ ]
+}

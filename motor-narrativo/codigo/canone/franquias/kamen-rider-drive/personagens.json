@@ -1,0 +1,338 @@
+{
+ "personagens": [
+  {
+   "id": "shinnosuke",
+   "nome": "Shinnosuke Tomari (Drive)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sid"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "belt",
+   "nome": "Mr. Belt (Krim Steinbelt)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sid"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kiriko",
+   "nome": "Kiriko Shijima",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sid"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "go",
+   "nome": "Go Shijima (Mach)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chase",
+   "nome": "Chase (Chaser)",
+   "papel": "herói",
+   "especie": "roidmude",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "honganji",
+   "nome": "Jun Honganji",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sid"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rinna",
+   "nome": "Rinna Sawagami",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sid"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "saijo",
+   "nome": "Kyu Saijo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sid"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "otta",
+   "nome": "Genpachiro Otta",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hayase",
+   "nome": "Akira Hayase",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "heart",
+   "nome": "Heart",
+   "papel": "vilão",
+   "especie": "roidmude",
+   "afiliacoes": [
+    {
+     "org": "roidmudes-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "brain",
+   "nome": "Brain",
+   "papel": "vilão",
+   "especie": "roidmude",
+   "afiliacoes": [
+    {
+     "org": "roidmudes-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "medic",
+   "nome": "Medic",
+   "papel": "vilão",
+   "especie": "roidmude",
+   "afiliacoes": [
+    {
+     "org": "roidmudes-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "freeze",
+   "nome": "Freeze",
+   "papel": "vilão",
+   "especie": "roidmude",
+   "afiliacoes": [
+    {
+     "org": "roidmudes-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "banno",
+   "nome": "Tenjuro Banno (Gold Drive)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nira",
+   "nome": "Mitsuhide Nira",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eisuke",
+   "nome": "Eisuke Tomari",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nishihori",
+   "nome": "Koya Nishihori",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yukari",
+   "nome": "Yukari Karasawa",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "eiji",
+   "nome": "Eiji Tomari",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "paradox",
+   "nome": "Paradox",
+   "papel": "vilão",
+   "especie": "roidmude",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

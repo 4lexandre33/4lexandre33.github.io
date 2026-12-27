@@ -1,0 +1,46 @@
+{
+ "lugares": [
+  {
+   "id": "base-norte",
+   "nome": "Base Norte",
+   "fontes": [
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "base-sul",
+   "nome": "Base Sul",
+   "fontes": [
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "livraria-kamiyama",
+   "nome": "Livraria Fantásica Kamiyama",
+   "fontes": [
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "escola-kagari",
+   "nome": "Escola Primária Kagari",
+   "fontes": [
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "biblio-utopia",
+   "nome": "Editora Biblio Utopia",
+   "fontes": [
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "mundo-maravilha-l",
+   "nome": "Mundo Maravilha",
+   "fontes": [
+    "wp-kr-saber-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "cliente-nascita",
+   "nome": "frequentar o café Nascita",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-nascita",
+   "fontes": [
+    "wp-kr-build"
+   ]
+  },
+  {
+   "id": "cidadao-touto",
+   "nome": "ser cidadão de Touto durante a guerra",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-pandora",
+   "fontes": [
+    "wp-kr-build"
+   ]
+  },
+  {
+   "id": "corpo-de-sento",
+   "nome": "ser Sento Kiryu ao ser acolhido",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-nascita",
+   "corpo": "sento",
+   "fontes": [
+    "wp-kr-build"
+   ]
+  }
+ ]
+}

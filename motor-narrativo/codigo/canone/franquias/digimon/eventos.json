@@ -1702,6 +1702,23 @@
    "arco": "arco-tamers",
    "lugar": "shinjuku",
    "cont": "tamers"
+  },
+  {
+   "id": "mg-v-tamer",
+   "titulo": "no mangá V-Tamer 01, Taichi é chamado ao Mundo Digital por Lord HolyAngemon e conhece Zeromaru, o Veedramon do seu V-Pet",
+   "ordem": 1,
+   "era": "era-adventure",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "viajante-entre-mundos",
+    "criatura-encontrada"
+   ],
+   "muda": [],
+   "fontes": [
+    "anilist-v-tamer"
+   ],
+   "cont": "v-tamer"
   }
  ]
 }

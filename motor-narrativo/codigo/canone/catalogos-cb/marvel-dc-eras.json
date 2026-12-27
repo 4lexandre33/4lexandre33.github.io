@@ -1,0 +1,1108 @@
+{
+ "formato": 1,
+ "descricao": "eras editoriais, grandes eventos com ano e as Terras do multiverso de Marvel e DC",
+ "marvel": {
+  "fontes": [
+   {
+    "id": "wp-marvel-universo",
+    "titulo": "Marvel Universe — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Marvel_Universe"
+   },
+   {
+    "id": "wp-marvel-comics",
+    "titulo": "Marvel Comics — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Marvel_Comics"
+   },
+   {
+    "id": "wp-marvel-eventos",
+    "titulo": "Publication history of Marvel Comics crossover events — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Publication_history_of_Marvel_Comics_crossover_events"
+   },
+   {
+    "id": "wp-vingadores",
+    "titulo": "Avengers (comics) — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Avengers_(comics)"
+   },
+   {
+    "id": "wp-x-men",
+    "titulo": "X-Men — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/X-Men"
+   }
+  ],
+  "eras": [
+   {
+    "id": "era-cosmica",
+    "nome": "O Omniverso e os Celestiais",
+    "anos": null,
+    "ancora": "antes-da-obra",
+    "fontes": [
+     "wp-marvel-universo"
+    ]
+   },
+   {
+    "id": "era-timely",
+    "nome": "Era Timely (1939–1950s)",
+    "anos": "1939–1950s",
+    "ancora": "antes-da-obra",
+    "fontes": [
+     "wp-marvel-comics"
+    ]
+   },
+   {
+    "id": "era-prata",
+    "nome": "Era de Prata (1961–1970)",
+    "anos": "1961–1970",
+    "ancora": "obra",
+    "fontes": [
+     "wp-marvel-comics",
+     "wp-vingadores",
+     "wp-x-men"
+    ]
+   },
+   {
+    "id": "era-bronze",
+    "nome": "Bronze e os anos 1980",
+    "anos": null,
+    "ancora": "obra",
+    "fontes": [
+     "wp-marvel-eventos",
+     "wp-marvel-comics"
+    ]
+   },
+   {
+    "id": "era-90",
+    "nome": "Anos 1990",
+    "anos": null,
+    "ancora": "obra",
+    "fontes": [
+     "wp-marvel-eventos",
+     "wp-marvel-comics"
+    ]
+   },
+   {
+    "id": "era-heroica",
+    "nome": "Da Queda dos Vingadores ao Cerco (2004–2012)",
+    "anos": "2004–2012",
+    "ancora": "obra",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "era-recente",
+    "nome": "De Infinito a Rainha de Preto (2013–2026)",
+    "anos": "2013–2026",
+    "ancora": "obra",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   }
+  ],
+  "eventos": [
+   {
+    "id": "ev-timely",
+    "titulo": "estreiam o Tocha Humana e Namor (1939) e o Capitão América (1941)",
+    "ano": 1939,
+    "era": "era-timely",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-comics"
+    ]
+   },
+   {
+    "id": "ev-quarteto",
+    "titulo": "o Quarteto Fantástico se forma (1961), o primeiro grupo moderno de super-heróis da Marvel",
+    "ano": 1961,
+    "era": "era-prata",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-comics"
+    ]
+   },
+   {
+    "id": "ev-kree-skrull",
+    "titulo": "a Terra é arrastada para a guerra Kree-Skrull, com Vingadores, Quarteto Fantástico, Capitão Marvel e Inumanos (1971)",
+    "ano": 1971,
+    "era": "era-bronze",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-guerras-secretas",
+    "titulo": "o Beyonder rapta heróis e vilões e os faz lutar num planeta criado por ele (1984)",
+    "ano": 1984,
+    "era": "era-bronze",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-guerras-secretas-2",
+    "titulo": "o Beyonder vem à Terra estudar a humanidade em forma humana (1985)",
+    "ano": 1985,
+    "era": "era-bronze",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-massacre-mutante",
+    "titulo": "os Carrascos atacam os Morlocks, e os X-Men entram na luta (1986)",
+    "ano": 1986,
+    "era": "era-bronze",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-inferno",
+    "titulo": "Madelyne Pryor convoca demônios do Limbo para invadir a Terra (1988)",
+    "ano": 1988,
+    "era": "era-bronze",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-atos-vinganca",
+    "titulo": "Loki junta vilões contra heróis que não são seus inimigos de sempre (1989)",
+    "ano": 1989,
+    "era": "era-bronze",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-manopla",
+    "titulo": "Thanos usa as Joias do Infinito para virar o Ser Supremo, buscando a Senhora Morte (1991)",
+    "ano": 1991,
+    "era": "era-90",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-guerra-infinita",
+    "titulo": "Magus cria duplicatas malignas dos heróis da Terra para ganhar poder supremo (1992)",
+    "ano": 1992,
+    "era": "era-90",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-cruzada-infinita",
+    "titulo": "a Deusa recruta um exército de heróis para a guerra santa dela (1993)",
+    "ano": 1993,
+    "era": "era-90",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-era-apocalipse",
+    "titulo": "numa linha do tempo alternativa, criada depois que Legião mata Charles Xavier, Apocalipse governa (1995)",
+    "ano": 1995,
+    "era": "era-90",
+    "cont": "era-do-apocalipse",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-massacre",
+    "titulo": "Massacre (Onslaught) surge, e muitos heróis parecem morrer ao derrotá-lo (1996)",
+    "ano": 1996,
+    "era": "era-90",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-heroes-reborn",
+    "titulo": "Heroes Reborn relança vários heróis num universo paralelo (1996)",
+    "ano": 1996,
+    "era": "era-90",
+    "cont": "heroes-reborn",
+    "fontes": [
+     "wp-marvel-comics",
+     "wp-vingadores"
+    ]
+   },
+   {
+    "id": "ev-queda-vingadores",
+    "titulo": "a Feiticeira Escarlate ataca os Vingadores e mata vários membros (2004)",
+    "ano": 2004,
+    "era": "era-heroica",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-dinastia-m",
+    "titulo": "a Feiticeira Escarlate cria uma realidade em que mutantes governam (2005); depois, a Dizimação tira os poderes de cerca de 98% dos mutantes",
+    "ano": 2005,
+    "era": "era-heroica",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos",
+     "wp-x-men"
+    ]
+   },
+   {
+    "id": "ev-guerra-civil",
+    "titulo": "os heróis se dividem por causa da Lei de Registro de Super-Humanos (2006)",
+    "ano": 2006,
+    "era": "era-heroica",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-aniquilacao",
+    "titulo": "Surfista Prateado, Super-Skrull, Nova e Ronan enfrentam a Onda Aniquiladora de Annihilus (2006)",
+    "ano": 2006,
+    "era": "era-heroica",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-guerra-mundial-hulk",
+    "titulo": "Hulk volta do exílio à Terra para se vingar de quem o traiu (2007)",
+    "ano": 2007,
+    "era": "era-heroica",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-invasao-secreta",
+    "titulo": "infiltrados Skrulls são revelados, e Novos Vingadores, Poderosos Vingadores e Thunderbolts se unem contra eles (2008)",
+    "ano": 2008,
+    "era": "era-heroica",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-cerco",
+    "titulo": "Norman Osborn ataca Asgard, um dos últimos lugares fora do controle do M.A.R.T.E.L.O. (2010)",
+    "ano": 2010,
+    "era": "era-heroica",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-terra-das-sombras",
+    "titulo": "Matt Murdock volta a Hell's Kitchen e usa o Tentáculo como força de justiça, mas mudou (2010)",
+    "ano": 2010,
+    "era": "era-heroica",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-medo",
+    "titulo": "a Serpente espalha medo e dúvida entre os heróis (2011)",
+    "ano": 2011,
+    "era": "era-heroica",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-avx",
+    "titulo": "Vingadores e X-Men se enfrentam pela Força Fênix e por Hope Summers, e o Professor X é morto (2012)",
+    "ano": 2012,
+    "era": "era-heroica",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-infinito",
+    "titulo": "Thanos ataca a Terra enquanto os Vingadores lutam contra os Construtores (2013)",
+    "ano": 2013,
+    "era": "era-recente",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-inumanidade",
+    "titulo": "Raio Negro solta a Névoa Terrígena pelo mundo e cria novos Inumanos (2013)",
+    "ano": 2013,
+    "era": "era-recente",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-pecado-original",
+    "titulo": "o Vigia é assassinado, e os heróis precisam achar o culpado (2014)",
+    "ano": 2014,
+    "era": "era-recente",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-axis",
+    "titulo": "o Caveira Vermelha usa o maior telepata do mundo para espalhar ódio (2014)",
+    "ano": 2014,
+    "era": "era-recente",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-guerras-secretas-2015",
+    "titulo": "colisões entre universos destroem o universo principal e o Ultimate, e os sobreviventes formam o Mundo de Batalha (2015)",
+    "ano": 2015,
+    "era": "era-recente",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-ultimate-fim",
+    "titulo": "o universo Ultimate é destruído na colisão das Guerras Secretas de 2015",
+    "ano": 2015,
+    "era": "era-recente",
+    "cont": "ultimate",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-guerra-civil-2",
+    "titulo": "os heróis se dividem sobre usar a precognição de Ulysses Cain para impedir crimes (2016)",
+    "ano": 2016,
+    "era": "era-recente",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-imperio-secreto",
+    "titulo": "o Capitão América é revelado como crente secreto da Hidra e se volta contra os heróis (2017)",
+    "ano": 2017,
+    "era": "era-recente",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-guerra-reinos",
+    "titulo": "Thor e os heróis enfrentam Malekith e os exércitos dos Dez Reinos (2019)",
+    "ano": 2019,
+    "era": "era-recente",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-krakoa",
+    "titulo": "Charles Xavier, de volta, revela um plano para mudar a vida dos mutantes, e a história secreta deles vem à tona; os mutantes ganham a nação de Krakoa (2019)",
+    "ano": 2019,
+    "era": "era-recente",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos",
+     "wp-x-men"
+    ]
+   },
+   {
+    "id": "ev-rei-de-preto",
+    "titulo": "Knull lidera uma horda de simbiontes contra a Terra (2020)",
+    "ano": 2020,
+    "era": "era-recente",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-juizo-final",
+    "titulo": "os Vingadores ficam entre X-Men e Eternos enquanto o Progenitor julga a humanidade (2022)",
+    "ano": 2022,
+    "era": "era-recente",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-destino-imperador",
+    "titulo": "o Doutor Destino vira Mago Supremo e governa uma nova realidade como Imperador do Mundo (2025)",
+    "ano": 2025,
+    "era": "era-recente",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   },
+   {
+    "id": "ev-rainha-de-preto",
+    "titulo": "Hela toma o poder de Knull e vira a Rainha de Preto (2026)",
+    "ano": 2026,
+    "era": "era-recente",
+    "cont": "terra-616",
+    "fontes": [
+     "wp-marvel-eventos"
+    ]
+   }
+  ]
+ },
+ "dc": {
+  "fontes": [
+   {
+    "id": "wp-dc-universo",
+    "titulo": "DC Universe — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/DC_Universe"
+   },
+   {
+    "id": "wp-dc-eventos",
+    "titulo": "List of DC Comics crossover events — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/List_of_DC_Comics_crossover_events"
+   },
+   {
+    "id": "wp-liga-justica",
+    "titulo": "Justice League — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Justice_League"
+   }
+  ],
+  "eras": [
+   {
+    "id": "era-presenca",
+    "nome": "A Presença e os Monitores",
+    "anos": null,
+    "ancora": "antes-da-obra",
+    "fontes": [
+     "wp-dc-universo"
+    ]
+   },
+   {
+    "id": "era-ouro",
+    "nome": "Era de Ouro (1940)",
+    "anos": "1940",
+    "ancora": "antes-da-obra",
+    "fontes": [
+     "wp-dc-universo"
+    ]
+   },
+   {
+    "id": "pre-crise",
+    "nome": "Era de Prata e o multiverso (1960–1985)",
+    "anos": "1960–1985",
+    "ancora": "obra",
+    "fontes": [
+     "wp-dc-universo",
+     "wp-liga-justica"
+    ]
+   },
+   {
+    "id": "nova-terra",
+    "nome": "Nova Terra (1985–2011)",
+    "anos": "1985–2011",
+    "ancora": "obra",
+    "fontes": [
+     "wp-dc-universo",
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "novos-52",
+    "nome": "Novos 52 (2011–2016)",
+    "anos": "2011–2016",
+    "ancora": "obra",
+    "fontes": [
+     "wp-dc-universo",
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "renascimento",
+    "nome": "Renascimento em diante (2016–2026)",
+    "anos": "2016–2026",
+    "ancora": "obra",
+    "fontes": [
+     "wp-dc-universo",
+     "wp-dc-eventos"
+    ]
+   }
+  ],
+  "eventos": [
+   {
+    "id": "ev-jsa",
+    "titulo": "a Sociedade da Justiça estreia (1940)",
+    "ano": 1940,
+    "era": "era-ouro",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-universo"
+    ]
+   },
+   {
+    "id": "ev-liga",
+    "titulo": "Superman, Batman, Mulher-Maravilha, Aquaman, Flash, Lanterna Verde e Caçador de Marte fundam a Liga da Justiça na montanha de Happy Harbor (1960)",
+    "ano": 1960,
+    "era": "pre-crise",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-liga-justica"
+    ]
+   },
+   {
+    "id": "ev-multiverso",
+    "titulo": "The Flash #123 apresenta o multiverso, com Terra-1 e Terra-2 (1961)",
+    "ano": 1961,
+    "era": "pre-crise",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-universo"
+    ]
+   },
+   {
+    "id": "ev-novos-membros",
+    "titulo": "Arqueiro Verde, Átomo e Gavião Negro entram na Liga, que encontra a Sociedade da Justiça pela primeira vez (1963)",
+    "ano": 1963,
+    "era": "pre-crise",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-liga-justica"
+    ]
+   },
+   {
+    "id": "ev-satelite",
+    "titulo": "a Liga se muda para um satélite (1970)",
+    "ano": 1970,
+    "era": "pre-crise",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-liga-justica"
+    ]
+   },
+   {
+    "id": "ev-detroit",
+    "titulo": "a Liga se refaz em Detroit com Vixen, Vibe e Gypsy, ao lado do Caçador de Marte (1984)",
+    "ano": 1984,
+    "era": "pre-crise",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-liga-justica"
+    ]
+   },
+   {
+    "id": "ev-crise",
+    "titulo": "o Antimonitor funde o multiverso; Supergirl e Barry Allen morrem (1985–86)",
+    "ano": 1985,
+    "era": "nova-terra",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos",
+     "wp-dc-universo"
+    ]
+   },
+   {
+    "id": "ev-lendas",
+    "titulo": "Darkseid e Glorioso Godfrey minam a fé nos heróis; o Capitão Marvel volta e nasce a Liga da Justiça Internacional (1986)",
+    "ano": 1986,
+    "era": "nova-terra",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos",
+     "wp-liga-justica"
+    ]
+   },
+   {
+    "id": "ev-invasao",
+    "titulo": "os Dominadores se aliam para invadir a Terra por causa dos meta-humanos (1988)",
+    "ano": 1988,
+    "era": "nova-terra",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-lugar-solitario",
+    "titulo": "Batman fica imprudente, e Dick Grayson tenta trazê-lo de volta (1989)",
+    "ano": 1989,
+    "era": "nova-terra",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-guerra-deuses",
+    "titulo": "Circe incrimina Themyscira, e a Mulher-Maravilha fica no meio de uma guerra de panteões (1991)",
+    "ano": 1991,
+    "era": "nova-terra",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-knightfall",
+    "titulo": "Bane aleija Bruce Wayne; Jean-Paul Valley vira Batman até Bruce voltar (1993)",
+    "ano": 1993,
+    "era": "nova-terra",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-zero-hora",
+    "titulo": "Extant e Parallax refazem o multiverso numa nova linha do tempo (1994)",
+    "ano": 1994,
+    "era": "nova-terra",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-neron",
+    "titulo": "Neron oferece poderes aos vilões em troca de suas almas (1995)",
+    "ano": 1995,
+    "era": "nova-terra",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-noite-final",
+    "titulo": "um Devorador de Sóis ameaça o Sol, e Hal Jordan se sacrifica (1996)",
+    "ano": 1996,
+    "era": "nova-terra",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-genese",
+    "titulo": "a Onda Gênese de Darkseid altera ou anula poderes de muitos seres (1997)",
+    "ano": 1997,
+    "era": "nova-terra",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-jla",
+    "titulo": "a JLA volta com Wally West e Kyle Rayner no lugar do Flash e do Lanterna Verde originais e se muda para a Torre de Vigia na Lua (1997)",
+    "ano": 1997,
+    "era": "nova-terra",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-liga-justica"
+    ]
+   },
+   {
+    "id": "ev-dia-juizo",
+    "titulo": "forças demoníacas ameaçam a Terra, e Hal Jordan vira o Espectro (1999)",
+    "ano": 1999,
+    "era": "nova-terra",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-imperiex",
+    "titulo": "Imperiex ataca a Terra em Nossos Mundos em Guerra (2001)",
+    "ano": 2001,
+    "era": "nova-terra",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-lex-presidente",
+    "titulo": "Lex Luthor vira presidente (2001)",
+    "ano": 2001,
+    "era": "nova-terra",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-crise-identidade",
+    "titulo": "Sue Dibny é assassinada, e vêm à tona segredos do Homem-Elástico, do Doutor Luz e de Batman (2004)",
+    "ano": 2004,
+    "era": "nova-terra",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-crise-infinita",
+    "titulo": "Kal-L, Superboy Primordial e outros tentam refazer o universo (2005)",
+    "ano": 2005,
+    "era": "nova-terra",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-sinestro",
+    "titulo": "os Lanternas Verdes, entre eles Hal Jordan e Kyle Rayner, enfrentam a Tropa Sinestro (2007)",
+    "ano": 2007,
+    "era": "nova-terra",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-crise-final",
+    "titulo": "Darkseid conquista a realidade, Batman parece morrer e o Caçador de Marte é assassinado (2008)",
+    "ano": 2008,
+    "era": "nova-terra",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-noite-mais-densa",
+    "titulo": "heróis e vilões vivos enfrentam a Tropa dos Lanternas Negros (2009)",
+    "ano": 2009,
+    "era": "nova-terra",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-volta-bruce",
+    "titulo": "Bruce Wayne volta a Gotham depois da Crise Final (2010)",
+    "ano": 2010,
+    "era": "nova-terra",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-ponto-ignicao",
+    "titulo": "o Flash altera a história, e o conserto leva aos Novos 52, com Ciborgue entre os fundadores da Liga (2011)",
+    "ano": 2011,
+    "era": "novos-52",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos",
+     "wp-liga-justica"
+    ]
+   },
+   {
+    "id": "ev-corujas",
+    "titulo": "a Corte das Corujas desafia Batman e sua família (2012)",
+    "ano": 2012,
+    "era": "novos-52",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-morte-familia",
+    "titulo": "o Coringa volta e mira a família Batman (2012–13)",
+    "ano": 2012,
+    "era": "novos-52",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-trono-atlantida",
+    "titulo": "o Mestre do Oceano enfrenta Aquaman e a Liga (2012–13)",
+    "ano": 2012,
+    "era": "novos-52",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-damian",
+    "titulo": "a família Batman reage à morte de Damian Wayne (2013)",
+    "ano": 2013,
+    "era": "novos-52",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-guerra-trindade",
+    "titulo": "Superman, Batman e Mulher-Maravilha são jogados uns contra os outros; segue-se Eterno Mal (2013–14)",
+    "ano": 2013,
+    "era": "novos-52",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-convergencia",
+    "titulo": "mundos de antes dos Novos 52 colidem, e Convergência confirma que o multiverso existe (2015)",
+    "ano": 2015,
+    "era": "novos-52",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos",
+     "wp-dc-universo"
+    ]
+   },
+   {
+    "id": "ev-guerra-darkseid",
+    "titulo": "a Liga enfrenta as forças de Darkseid (2015–16)",
+    "ano": 2015,
+    "era": "novos-52",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-renascimento",
+    "titulo": "os títulos voltam ao número 1, e uma parte perdida do Universo DC é revelada (2016)",
+    "ano": 2016,
+    "era": "renascimento",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-relogio",
+    "titulo": "Batman e Flash investigam um botão sujo de sangue, e o Relógio do Juízo Final explica a invasão do Doutor Manhattan, com Superman no centro (2017–19)",
+    "ano": 2017,
+    "era": "renascimento",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-metal",
+    "titulo": "Batman investiga o metal Nth, e o Multiverso Sombrio ameaça (2017–18)",
+    "ano": 2017,
+    "era": "renascimento",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-heroes-crise",
+    "titulo": "assassinatos no Santuário envolvem Arlequina, Hera Venenosa e Wally West (2018–19)",
+    "ano": 2018,
+    "era": "renascimento",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-death-metal",
+    "titulo": "a Liga enfrenta o Batman que Ri e seus Cavaleiros das Trevas (2020)",
+    "ano": 2020,
+    "era": "renascimento",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-guerra-coringa",
+    "titulo": "Batman e o Coringa travam guerra total em Gotham (2020)",
+    "ano": 2020,
+    "era": "renascimento",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-dark-crisis",
+    "titulo": "Pária parece matar a Liga, e a Grande Escuridão ameaça (2022)",
+    "ano": 2022,
+    "era": "renascimento",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-absolute-power",
+    "titulo": "Amanda Waller e o Esquadrão Suicida tentam tirar os poderes dos meta-humanos (2024)",
+    "ano": 2024,
+    "era": "renascimento",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-dc-ko",
+    "titulo": "os heróis disputam um torneio para enfrentar Darkseid (2025–26)",
+    "ano": 2025,
+    "era": "renascimento",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "ev-superboys",
+    "titulo": "Superman some; Superboy Primordial o substitui enquanto Caçador de Marte, Mary Marvel e Gladiador Dourado o procuram (2026)",
+    "ano": 2026,
+    "era": "renascimento",
+    "cont": "terra-principal",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "t2-mundo",
+    "titulo": "numa Terra-2 que morre, Zod, Batman, Lanterna Verde e Flash enfrentam Apokolips (2014–15)",
+    "ano": 2014,
+    "era": "novos-52",
+    "cont": "terra-2",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "t2-primeiro-contato",
+    "titulo": "a Caçadora e a Poderosa da Terra-2 conhecem o Batman e o Superman da Terra-1 (2014)",
+    "ano": 2014,
+    "era": "novos-52",
+    "cont": "terra-2",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "t3-waller",
+    "titulo": "Amanda Waller invade a Terra-3, lar do Sindicato do Crime (2022)",
+    "ano": 2022,
+    "era": "renascimento",
+    "cont": "terra-3",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   },
+   {
+    "id": "fp-thomas",
+    "titulo": "o Batman Thomas Wayne volta ao seu universo do Ponto de Ignição (2022)",
+    "ano": 2022,
+    "era": "renascimento",
+    "cont": "ponto-de-ignicao",
+    "fontes": [
+     "wp-dc-eventos"
+    ]
+   }
+  ]
+ },
+ "terras": [
+  {
+   "terra": "Terra-616",
+   "franquia": "marvel",
+   "cont": "terra-616",
+   "fonte": "wp-marvel-universo"
+  },
+  {
+   "terra": "Terra-1610 (Ultimate)",
+   "franquia": "marvel",
+   "cont": "ultimate",
+   "fonte": "wp-marvel-eventos"
+  },
+  {
+   "terra": "Terra-616 do MCU (antes Terra-199999)",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu"
+  },
+  {
+   "terra": "Terra-10005",
+   "franquia": "marvel-filmes",
+   "cont": "fox-x-men",
+   "fonte": "wp-mcu"
+  },
+  {
+   "terra": "Terra-70019",
+   "franquia": "marvel-manga",
+   "cont": "spider-man-manga",
+   "fonte": "wp-spider-man-manga"
+  },
+  {
+   "terra": "Nova Terra / Terra Principal",
+   "franquia": "dc",
+   "cont": "terra-principal",
+   "fonte": "wp-dc-universo"
+  },
+  {
+   "terra": "Terra-2",
+   "franquia": "dc",
+   "cont": "terra-2",
+   "fonte": "wp-dc-eventos"
+  },
+  {
+   "terra": "Terra-3",
+   "franquia": "dc",
+   "cont": "terra-3",
+   "fonte": "wp-dc-eventos"
+  },
+  {
+   "terra": "linha do Ponto de Ignição",
+   "franquia": "dc",
+   "cont": "ponto-de-ignicao",
+   "fonte": "wp-dc-eventos"
+  }
+ ]
+}

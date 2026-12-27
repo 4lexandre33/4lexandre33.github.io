@@ -1,0 +1,24 @@
+{
+ "organizacoes": [
+  {
+   "id": "dgp",
+   "nome": "Desire Grand Prix",
+   "lideres": [
+    "niramu"
+   ],
+   "fontes": [
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "jyamato-org",
+   "nome": "os Jyamato",
+   "lideres": [
+    "archimedel"
+   ],
+   "fontes": [
+    "wp-kr-geats-personagens"
+   ]
+  }
+ ]
+}

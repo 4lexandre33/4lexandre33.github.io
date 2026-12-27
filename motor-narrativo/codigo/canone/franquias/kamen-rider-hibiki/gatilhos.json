@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-hibiki:mestre-e-aprendiz",
+   "nivel": 3,
+   "universo": "kamen-rider-hibiki",
+   "nome": "o mestre e o aprendiz",
+   "def": "um veterano ensina um jovem, e o jovem escolhe se seguirá o caminho",
+   "pais": [
+    "treino-com-mestre",
+    "partida-de-alguem"
+   ],
+   "exemplos": [
+    "ev-aprendiz",
+    "ev-kiriya"
+   ],
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "kamen-rider-hibiki:cacadora-vingativa",
+   "nivel": 3,
+   "universo": "kamen-rider-hibiki",
+   "nome": "a caçadora vingativa",
+   "def": "a vingança consome a heroína, que se redime com a própria vida",
+   "pais": [
+    "juramento-de-vinganca",
+    "sacrificio-por-ele"
+   ],
+   "exemplos": [
+    "ev-shuki",
+    "ev-shuki-morre"
+   ],
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "kamen-rider-hibiki:enxame-final",
+   "nivel": 3,
+   "universo": "kamen-rider-hibiki",
+   "nome": "o enxame final",
+   "def": "todos os monstros aparecem ao mesmo tempo na crise final",
+   "pais": [
+    "fim-do-mundo-iminente"
+   ],
+   "exemplos": [
+    "ev-aumento",
+    "ev-orochi"
+   ],
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "kamen-rider-hibiki:clones-rebeldes",
+   "nivel": 3,
+   "universo": "kamen-rider-hibiki",
+   "nome": "os clones rebeldes",
+   "def": "as criaturas criadas se voltam contra os criadores e pagam caro",
+   "pais": [
+    "traicao-da-organizacao"
+   ],
+   "exemplos": [
+    "ev-clones"
+   ],
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "kamen-rider-hibiki:feitico-proibido",
+   "nivel": 3,
+   "universo": "kamen-rider-hibiki",
+   "nome": "o feitiço proibido",
+   "def": "o mestre paga um preço alto para continuar ao lado do aprendiz",
+   "pais": [
+    "mestre-se-sacrifica",
+    "maldicao"
+   ],
+   "exemplos": [
+    "ev-zanki"
+   ],
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "discipulo-genkai",
+   "nome": "ser outro discípulo do mestre Genkai",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-genkai",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "esquadrao-junior-e",
+   "nome": "ser criança do Esquadrão Rider Júnior",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-jin-dogma",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "corpo-de-kazuya",
+   "nome": "ser Kazuya Oki antes da cirurgia",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-voluntario",
+   "corpo": "kazuya",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "aluno-johoku",
+   "nome": "ser estudante da Universidade Johoku e frequentar o café de Tobei",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-vinganca",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "agente-interpol",
+   "nome": "ser agente da Interpol ao lado das irmãs Mizuki",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-kiriko",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "corpo-de-keisuke",
+   "nome": "ser Keisuke Jin antes do ataque da G.O.D.",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-ataque",
+   "corpo": "keisuke",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  }
+ ]
+}

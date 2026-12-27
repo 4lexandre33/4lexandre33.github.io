@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "membro-clube",
+   "nome": "ser membro do Clube de Corrida Tachibana quando Takeshi surge",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-takeshi",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "rider-girl",
+   "nome": "ser uma das Rider Girls na época de Hayato",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-exterior",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "corpo-de-hayato",
+   "nome": "ser Hayato Ichimonji antes de ser salvo",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-hayato",
+   "corpo": "hayato",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  }
+ ]
+}

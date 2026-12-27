@@ -1,0 +1,25 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-zero-one",
+   "nome": "Humanos e Humagears",
+   "ordem": 1,
+   "obra": "kamen-rider-zero-one",
+   "eventos": [
+    "ev-ceo",
+    "ev-fuwa",
+    "ev-zaia",
+    "ev-fabrica",
+    "ev-ark",
+    "ev-is",
+    "ev-horobi",
+    "ev-jin",
+    "ev-gai"
+   ],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ]
+  }
+ ]
+}

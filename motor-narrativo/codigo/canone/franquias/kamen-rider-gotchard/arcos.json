@@ -1,0 +1,25 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-gotchard",
+   "nome": "Os 101 Chemies",
+   "ordem": 1,
+   "obra": "kamen-rider-gotchard",
+   "eventos": [
+    "ev-driver",
+    "ev-hopper1",
+    "ev-glion",
+    "ev-reis",
+    "ev-irmas",
+    "ev-ouro",
+    "ev-porta",
+    "ev-daybreak",
+    "ev-formatura"
+   ],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "fukashigi",
+   "nome": "Fukashigi",
+   "descricao": "raça misteriosa de monstros",
+   "fontes": [
+    "wp-kr-my-th"
+   ]
+  }
+ ]
+}

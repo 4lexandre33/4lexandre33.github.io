@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-build",
+   "nome": "Build Driver e Fullbottles",
+   "recurso": "Gás Nebula",
+   "regras": [
+    "Sento forma formas combinando dois Fullbottles; o Best Match funciona bem, o Trial Form é um par errado"
+   ],
+   "limites": [
+    "a Hazard Form arrisca perder o controle",
+    "a overdose de Gás Nebula pode matar",
+    "Cross-Z não mistura Fullbottles por ter uma entrada só"
+   ],
+   "niveis": [
+    "Trial",
+    "Best Match",
+    "Hazard",
+    "Super Best Match",
+    "Genius"
+   ],
+   "fontes": [
+    "wp-kr-build-personagens"
+   ]
+  }
+ ]
+}

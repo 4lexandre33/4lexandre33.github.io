@@ -81,7 +81,7 @@ ev('ev-s24','Faye visita a Terra, e Ed procura o pai, Appledelhi, antes de deixa
 ev('ev-s25','membros do Dragão Vermelho atacam Spike e Jet; Vicious escapa da execução e toma o sindicato; Julia aponta uma arma para Spike',34,'era-2071','arco-dragao',['spike','jet','vicious','julia'],'marte',causas=['ev-s24'],gat=['golpe-de-estado','inimigo-volta'],f=EP)
 ev('ev-s26','Annie morre baleada, Julia morre nos braços de Spike, e Spike invade a sede do Dragão Vermelho e mata Vicious',35,'era-2071','arco-dragao',['spike','julia','annie','vicious','shin','faye','jet'],'marte',causas=['ev-s25'],gat=['morte-do-amor','duelo-decisivo'],muda=[('annie','vivo',False),('julia','vivo',False),('shin','vivo',False),('vicious','vivo',False)],f=[EP,P])
 ev('ev-fim','Spike, ferido de morte, vê Julia, desce as escadas rumo ao sol nascente e cai; o destino dele nunca foi confirmado',36,'era-depois',part=['spike'],causas=['ev-s26'],gat=['morte-anunciada'],f=[M,P])
-ev('ev-manga-tomato','no mangá de Yutaka Nanten, Ed tem um amigo, Tomato, no orfanato',18.5,'era-2071',part=['ed','tomato'],causas=['ev-s08'],gat=['familia-adotiva'],f=P,cont='manga-nanten')
+ev('ev-manga-tomato','no mangá, Ed tem um amigo, Tomato, no orfanato',18.5,'era-2071',part=['ed','tomato'],causas=['ev-s08'],gat=['familia-adotiva'],f=P,cont='manga-nanten')
 g=L.gat
 g('cowboy-com-passado','o caçador com um passado no sindicato',3,'um caçador de recompensas tenta viver só o presente, mas o sindicato que ele largou volta para cobrar',['inimigo-volta','juramento-de-vinganca'],['ev-s05','ev-s25'])
 g('recompensa-da-semana','a recompensa da semana',3,'um criminoso com preço na cabeça leva a tripulação a um planeta novo, e a caçada quase nunca dá lucro',['alvo-com-recompensa','cacada'],['ev-s01','ev-s07'])

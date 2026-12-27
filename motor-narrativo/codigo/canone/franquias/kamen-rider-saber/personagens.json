@@ -1,0 +1,336 @@
+{
+ "personagens": [
+  {
+   "id": "touma",
+   "nome": "Touma Kamiyama (Saber)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "espada-logos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mei",
+   "nome": "Mei Sudo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rintaro",
+   "nome": "Rintaro Shindo (Blades)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "espada-logos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kento",
+   "nome": "Kento Fukamiya (Espada)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "espada-logos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "luna",
+   "nome": "Luna",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "daichi",
+   "nome": "Daichi Kamijo (Calibur)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hayato",
+   "nome": "Hayato Fukamiya",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sophia",
+   "nome": "Sophia",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "espada-logos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tassel",
+   "nome": "Tassel",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryo",
+   "nome": "Ryo Ogami (Buster)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "espada-logos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ren",
+   "nome": "Ren Akamichi (Kenzan)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "espada-logos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tetsuo",
+   "nome": "Tetsuo Daishinji (Slash)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "espada-logos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "isaac",
+   "nome": "Isaac",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "espada-logos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "reika",
+   "nome": "Reika Shindai (Sabela)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "espada-logos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ryoga",
+   "nome": "Ryoga Shindai (Durendal)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "espada-logos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "storious",
+   "nome": "Storious",
+   "papel": "vilão",
+   "especie": "megid",
+   "afiliacoes": [
+    {
+     "org": "megids-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "legeiel",
+   "nome": "Legeiel",
+   "papel": "vilão",
+   "especie": "megid",
+   "afiliacoes": [
+    {
+     "org": "megids-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zooous",
+   "nome": "Zooous",
+   "papel": "vilão",
+   "especie": "megid",
+   "afiliacoes": [
+    {
+     "org": "megids-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "desast",
+   "nome": "Desast (Falchion)",
+   "papel": "neutro",
+   "especie": "megid",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bahato",
+   "nome": "Bahato",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

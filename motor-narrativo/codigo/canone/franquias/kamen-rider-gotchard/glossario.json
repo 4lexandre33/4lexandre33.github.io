@@ -1,0 +1,295 @@
+{
+ "termos": [
+  {
+   "id": "chemies-t",
+   "termo": "Chemies",
+   "original": "Chemies",
+   "def": "101 monstros criados por acidente",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "malgam-t",
+   "termo": "Malgam",
+   "original": "Malgam",
+   "def": "humano fundido a um Chemy corrompido",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "ride-chemy",
+   "termo": "Ride Chemy Card",
+   "original": "Ride Chemy Card",
+   "def": "carta que invoca a forma de Rider de um Chemy",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "gotchardriver",
+   "termo": "GotcharDriver",
+   "original": "GotcharDriver",
+   "def": "o cinto de Houtaro",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "gotchanko",
+   "termo": "Gotchanko Chemy",
+   "original": "Gotchanko Chemy",
+   "def": "combinação ideal de cartas",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "wild-mode",
+   "termo": "Wild Mode",
+   "original": "Wild Mode",
+   "def": "estado não humano da forma",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "gotcharge",
+   "termo": "Gotcharge Gun",
+   "original": "Gotcharge Gun",
+   "def": "arma de Rider",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "gotchartornado",
+   "termo": "Gotchartornado",
+   "original": "Gotchartornado",
+   "def": "arco com lâminas",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "exgotchalibur",
+   "termo": "Exgotchalibur",
+   "original": "Exgotchalibur",
+   "def": "espada que vira adaptador de cinto",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "cross",
+   "termo": "formas Cross",
+   "original": "Cross forms",
+   "def": "variantes do Super Gotchard",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "level-number",
+   "termo": "Level Number",
+   "original": "Level Number",
+   "def": "o nível de poder dos Chemies e das cartas",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "unison",
+   "termo": "Unison",
+   "original": "Unison",
+   "def": "o Platina Gotchard canaliza até cinco cartas",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "gotcharbrothers",
+   "termo": "Gotcharbrothers",
+   "original": "Gotcharbrothers",
+   "def": "cópias reforçadas das formas",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "dreadriver",
+   "termo": "DreaDriver",
+   "original": "DreaDriver",
+   "def": "cinto maligno das formas Dread",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "replichemy",
+   "termo": "Replichemy Card",
+   "original": "Replichemy Card",
+   "def": "cópia sombria de uma Ride Chemy Card",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "dreatrooper",
+   "termo": "Dreatrooper",
+   "original": "Dreatrooper",
+   "def": "Dread autônomo sem hospedeiro",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "daybreak-card",
+   "termo": "Daybreak Chemy Card",
+   "original": "Daybreak Chemy Card",
+   "def": "cartas nascidas do luto",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "gotcharigniter",
+   "termo": "Gotcharigniter",
+   "original": "Gotcharigniter",
+   "def": "fivela do Fire Gotchard que precisa esfriar",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "chemy-riser",
+   "termo": "Chemy Riser",
+   "original": "Chemy Riser",
+   "def": "aparelho para achar e capturar Chemies",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "pedra-filosofal",
+   "termo": "Pedra Filosofal",
+   "original": "Philosopher's Stone",
+   "def": "a fonte do poder dos Reis Sombrios",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "legend-cards",
+   "termo": "Legend Rider Chemy Cards",
+   "original": "Legend Rider Chemy Cards",
+   "def": "cartas de Riders anteriores usadas por Kaguya",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-ooo:heroi-sem-desejo",
+   "nivel": 3,
+   "universo": "kamen-rider-ooo",
+   "nome": "o herói sem desejo",
+   "def": "o herói que não quer nada para si é o mais vulnerável ao poder do desejo",
+   "pais": [
+    "maldicao",
+    "reconciliacao"
+   ],
+   "exemplos": [
+    "ev-roxos",
+    "ev-cura"
+   ],
+   "fontes": [
+    "wp-kr-ooo"
+   ]
+  },
+  {
+   "id": "kamen-rider-ooo:parceiro-monstro",
+   "nivel": 3,
+   "universo": "kamen-rider-ooo",
+   "nome": "o parceiro monstro",
+   "def": "o herói faz um acordo com um dos monstros, que aos poucos vira amigo e morre por ele",
+   "pais": [
+    "negociacao",
+    "sacrificio-por-ele"
+   ],
+   "exemplos": [
+    "ev-ooo",
+    "ev-ankh"
+   ],
+   "fontes": [
+    "wp-kr-ooo"
+   ]
+  },
+  {
+   "id": "kamen-rider-ooo:rei-antigo",
+   "nivel": 3,
+   "universo": "kamen-rider-ooo",
+   "nome": "o rei antigo",
+   "def": "um rei do passado criou os monstros e foi engolido por eles",
+   "pais": [
+    "ascensao-ao-poder",
+    "maldicao"
+   ],
+   "exemplos": [
+    "ev-800"
+   ],
+   "fontes": [
+    "wp-kr-ooo"
+   ]
+  },
+  {
+   "id": "kamen-rider-ooo:culpa-do-rico",
+   "nivel": 3,
+   "universo": "kamen-rider-ooo",
+   "nome": "a culpa do rico",
+   "def": "o herói tentou ajudar com dinheiro e causou uma tragédia",
+   "pais": [
+    "culpa-por-morte"
+   ],
+   "exemplos": [
+    "ev-passado"
+   ],
+   "fontes": [
+    "wp-kr-ooo"
+   ]
+  },
+  {
+   "id": "kamen-rider-ooo:monstro-no-corpo",
+   "nivel": 3,
+   "universo": "kamen-rider-ooo",
+   "nome": "o monstro no corpo",
+   "def": "um monstro ocupa o corpo de um homem à beira da morte, e a irmã dele vigia",
+   "pais": [
+    "maldicao",
+    "segredo-de-familia"
+   ],
+   "exemplos": [
+    "ev-shingo"
+   ],
+   "fontes": [
+    "wp-kr-ooo"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-agito",
+   "nome": "Agito, Gills e os trajes G",
+   "recurso": "formas de Agito e trajes da polícia",
+   "regras": [
+    "Shoichi vira Agito perto dos Desconhecidos sem saber por quê",
+    "a polícia dá a Makoto o traje G3, baseado em Kuuga",
+    "Ryo vira Gills ao investigar o suicídio do pai"
+   ],
+   "limites": [
+    "a Burning Form pode sair do controle"
+   ],
+   "niveis": [
+    "Burning",
+    "Shining"
+   ],
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  }
+ ]
+}

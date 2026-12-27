@@ -1,0 +1,35 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "chemy",
+   "nome": "Chemy",
+   "descricao": "monstro alquímico",
+   "fontes": [
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "malgam",
+   "nome": "Malgam",
+   "descricao": "humano fundido a um Chemy corrompido",
+   "fontes": [
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "rei-sombrio",
+   "nome": "Rei Sombrio",
+   "descricao": "os inimigos que vêm pela Porta da Escuridão",
+   "fontes": [
+    "wp-kr-gotchard-personagens"
+   ]
+  }
+ ]
+}

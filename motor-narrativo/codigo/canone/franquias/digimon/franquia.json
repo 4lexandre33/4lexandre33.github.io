@@ -75,6 +75,11 @@
    "id": "wp-dg-beatbreak",
    "titulo": "Digimon Beatbreak — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Digimon_Beatbreak"
+  },
+  {
+   "id": "anilist-v-tamer",
+   "titulo": "Digimon Adventure V-Tamer 01 — AniList",
+   "url": "https://anilist.co/manga/36774/social"
   }
  ],
  "obras": [
@@ -147,6 +152,13 @@
    "tipo": "anime",
    "anos": "2025–2026",
    "cont": "beatbreak"
+  },
+  {
+   "id": "v-tamer-obra",
+   "titulo": "Digimon Adventure V-Tamer 01",
+   "tipo": "manga",
+   "anos": "1998–2003",
+   "cont": "v-tamer"
   }
  ],
  "continuidades": [
@@ -193,6 +205,11 @@
   {
    "id": "beatbreak",
    "nome": "Beatbreak",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "v-tamer",
+   "nome": "V-Tamer 01 (universo alternativo)",
    "canonicidade": "secundaria"
   }
  ],

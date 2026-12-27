@@ -1,0 +1,26 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-ex-aid",
+   "nome": "Gamer Driver e Gashats",
+   "recurso": "níveis de jogo",
+   "regras": [
+    "o Gashat no Gamer Driver começa no Nível 1",
+    "o Level Up leva ao Nível 2, e Gashats especiais liberam formas mais fortes"
+   ],
+   "limites": [
+    "quem usa precisa ser imune ao vírus",
+    "os Proto Gashats são instáveis e ferem quem usa",
+    "o Muteki Mode dura só 10 segundos"
+   ],
+   "niveis": [
+    "Nível 1",
+    "Nível 2",
+    "Muteki"
+   ],
+   "fontes": [
+    "wp-kr-ex-aid-personagens"
+   ]
+  }
+ ]
+}

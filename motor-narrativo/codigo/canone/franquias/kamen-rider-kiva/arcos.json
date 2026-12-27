@@ -1,0 +1,25 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-kiva",
+   "nome": "As duas épocas de Kiva",
+   "ordem": 1,
+   "obra": "kamen-rider-kiva",
+   "eventos": [
+    "ev-1986",
+    "ev-maya",
+    "ev-kivat2",
+    "ev-otoya",
+    "ev-2008",
+    "ev-fangires",
+    "ev-equipe-2008",
+    "ev-rei-volta",
+    "ev-taiga",
+    "ev-fim"
+   ],
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: o Arcle e a pedra Amadam são artefatos antigos, e os Gurongi têm uma pedra mágica no cinto",
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-kuuga"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o cinto Arcle com a pedra Amadam, que se funde a Yusuke",
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-kuuga"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "o Arcle atrai Yusuke e se funde a ele; antes, o poder foi de Riku",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a Ultimate Form arrisca a perda de controle; o vilão diz que Yusuke vai ficar violento como ele",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "Growing Form quando ferido (duas horas sem se transformar); Pegasus dura 50 segundos (mais 30 na Rising); as formas Rising são temporárias",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem o Arcle aceita; os Gurongi têm o Geburon",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "o poder de Kuuga passa de Riku para Yusuke",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "as motos da polícia, a máquina Gouram e as balas que quebram nervos feitas de um Gurongi",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva: Riku, o padre José, vários Gurongi e Daguva morrem; o corpo de Balva se perde no mar",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo; Daguva estava selado desde a era dos Linto",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, Linto (os ancestrais) e Gurongi",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  }
+ ]
+}

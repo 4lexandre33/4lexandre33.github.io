@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "daybreak",
+   "nome": "Daybreak Town",
+   "fontes": [
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "hiden",
+   "nome": "Hiden Intelligence",
+   "fontes": [
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "zaia",
+   "nome": "ZAIA Enterprise",
+   "fontes": [
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "satelite-there",
+   "nome": "Satélite There",
+   "fontes": [
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "satelite-ark",
+   "nome": "Satélite Ark",
+   "fontes": [
+    "wp-kr-zero-one-personagens"
+   ]
+  }
+ ]
+}

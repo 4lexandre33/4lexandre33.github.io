@@ -1,0 +1,20 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-amazon",
+   "nome": "Bracelete GiGi",
+   "recurso": "poder inca",
+   "regras": [
+    "o ritual inca do ancião Bago transforma Daisuke usando o Bracelete GiGi",
+    "fundido ao Bracelete GaGa, o GiGi deixa Daisuke imune ao poder de Zero"
+   ],
+   "limites": [
+    "a lança de Zero anula os poderes do Bracelete GiGi"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  }
+ ]
+}

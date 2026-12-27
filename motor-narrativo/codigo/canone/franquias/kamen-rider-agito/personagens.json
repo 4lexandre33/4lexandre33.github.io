@@ -1,0 +1,280 @@
+{
+ "personagens": [
+  {
+   "id": "shoichi",
+   "nome": "Shoichi Tsugami (Agito)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "makoto",
+   "nome": "Makoto Hikawa (G3)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "policia"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryo",
+   "nome": "Ryo Ashihara (Gills)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mana",
+   "nome": "Mana Kazaya",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yoshihiko",
+   "nome": "Yoshihiko Misugi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "taichi",
+   "nome": "Taichi Misugi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaoru",
+   "nome": "Kaoru Kino",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sumiko",
+   "nome": "Sumiko Ozawa",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "policia"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hojo",
+   "nome": "Toru Hojo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "policia"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "omuro",
+   "nome": "Takahiro Omuro",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nobuyuki",
+   "nome": "Nobuyuki Kazaya",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yukina",
+   "nome": "Yukina Sawaki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tetsuya",
+   "nome": "Tetsuya Sawaki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "azuma",
+   "nome": "Azuma Kunieda",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hiroki",
+   "nome": "Hiroki Kunieda",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "risa",
+   "nome": "Risa Fukami",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ga"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sayaka",
+   "nome": "Sayaka Kahara",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shiro-mizuki",
+   "nome": "Shiro Mizuki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ruriko",
+   "nome": "Ruriko Aoi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rei",
+   "nome": "Rei Motoki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "genero": "f"
+  }
+ ]
+}

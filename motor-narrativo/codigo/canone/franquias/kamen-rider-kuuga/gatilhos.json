@@ -1,0 +1,89 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-kuuga:jogo-de-matar",
+   "nivel": 3,
+   "universo": "kamen-rider-kuuga",
+   "nome": "o jogo de matar",
+   "def": "os monstros tratam os assassinatos como um jogo com regras e placar",
+   "pais": [
+    "jogo-mortal-anunciado",
+    "massacre-da-familia"
+   ],
+   "exemplos": [
+    "ev-gegeru",
+    "ev-garima"
+   ],
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "kamen-rider-kuuga:selo-quebrado",
+   "nivel": 3,
+   "universo": "kamen-rider-kuuga",
+   "nome": "o selo quebrado",
+   "def": "uma escavação liberta o mal selado há milênios",
+   "pais": [
+    "inimigo-volta"
+   ],
+   "exemplos": [
+    "ev-libertado"
+   ],
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "kamen-rider-kuuga:heroi-e-policia",
+   "nivel": 3,
+   "universo": "kamen-rider-kuuga",
+   "nome": "o herói e a polícia",
+   "def": "o herói trabalha junto da polícia em vez de sozinho",
+   "pais": [
+    "aliado-improvavel"
+   ],
+   "exemplos": [
+    "ev-forca-tarefa",
+    "ev-goma"
+   ],
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "kamen-rider-kuuga:heroi-pode-virar-monstro",
+   "nivel": 3,
+   "universo": "kamen-rider-kuuga",
+   "nome": "o herói que pode virar monstro",
+   "def": "o vilão diz que o herói vai ficar tão violento quanto ele",
+   "pais": [
+    "maldicao"
+   ],
+   "exemplos": [
+    "ev-daguva"
+   ],
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "kamen-rider-kuuga:cinto-antigo",
+   "nivel": 3,
+   "universo": "kamen-rider-kuuga",
+   "nome": "o cinto antigo",
+   "def": "o herói herda o cinto do guerreiro que selou o mal",
+   "pais": [
+    "heranca",
+    "guardiao-escolhido"
+   ],
+   "exemplos": [
+    "ev-riku",
+    "ev-arcle"
+   ],
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  }
+ ]
+}

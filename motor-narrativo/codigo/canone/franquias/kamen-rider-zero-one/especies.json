@@ -1,0 +1,27 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "humagear",
+   "nome": "Humagear",
+   "descricao": "androide com IA parecido com humano",
+   "fontes": [
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "ia",
+   "nome": "IA",
+   "descricao": "como a Ark",
+   "fontes": [
+    "wp-kr-zero-one-personagens"
+   ]
+  }
+ ]
+}

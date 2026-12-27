@@ -1,0 +1,106 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: os Greeed são criaturas de metal que vivem de desejos, criadas há 800 anos",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-ooo"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "os Core Medals, combinados de três em três no OOO Driver; a Birth usa Cell Medals",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-ooo"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Ankh dá o cinto e os Medals a Eiji em troca de lutar; Maki cria a Birth",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "os Medals roxos transformam Eiji em Greeed aos poucos; o Primeiro OOO foi engolido pelo poder dos Greeed",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não dá outros limites; o poder roxo afeta mais quem não tem desejos egoístas",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem tem o OOO Driver e os Medals; a Birth vai de Date para Goto",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Kougami descende do Primeiro OOO; o traje Birth passa de Date para Goto",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a Birth, o O-Scanner e o Medagabryu",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva para os Greeed, para Maki e para Ankh, cujo espírito se despede",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo; Maki cai num buraco negro",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses; o Primeiro OOO era um rei antigo",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, Greeed e Yummy",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  }
+ ]
+}

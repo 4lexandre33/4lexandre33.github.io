@@ -1,0 +1,72 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-black",
+   "titulo": "Kamen Rider Black — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Black"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "wp-kamen-rider-manga",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://Www.Wikipedia.org/wiki/Kamen_Rider"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-black",
+   "titulo": "Kamen Rider Black",
+   "tipo": "tokusatsu",
+   "anos": "1987–1988",
+   "cont": "serie"
+  },
+  {
+   "id": "manga-obra",
+   "titulo": "Kamen Rider Black (mangá)",
+   "tipo": "manga",
+   "anos": "1987–1988",
+   "cont": "manga"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider Black",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "showa"
+ ],
+ "id": "kamen-rider-black",
+ "nome": "Kamen Rider Black",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "Black contra a Gorgom"
+  ],
+  "fonte": "wp-kr-black",
+  "personagensNomeados": 20,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

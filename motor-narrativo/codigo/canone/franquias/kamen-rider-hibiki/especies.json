@@ -1,0 +1,35 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "makamou",
+   "nome": "Makamou",
+   "descricao": "feras devoradoras de gente",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "clone",
+   "nome": "clone",
+   "descricao": "como os Douji e as Hime",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "oni",
+   "nome": "Oni",
+   "descricao": "protetores que lutam com som",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  }
+ ]
+}

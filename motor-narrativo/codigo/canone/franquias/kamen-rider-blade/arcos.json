@@ -1,0 +1,23 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-blade",
+   "nome": "A nova Batalha Real",
+   "ordem": 1,
+   "obra": "kamen-rider-blade",
+   "eventos": [
+    "ev-desselados",
+    "ev-rider-system",
+    "ev-blade-garren",
+    "ev-chalice",
+    "ev-leangle",
+    "ev-joker",
+    "ev-king",
+    "ev-segundo-joker"
+   ],
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  }
+ ]
+}

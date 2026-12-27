@@ -1,0 +1,283 @@
+{
+ "termos": [
+  {
+   "id": "shocker-t",
+   "termo": "Shocker",
+   "original": "Shocker",
+   "def": "o grupo terrorista mundial",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "gel-shocker-t",
+   "termo": "Gel-Shocker",
+   "original": "Gel-Shocker",
+   "def": "a sucessora da Shocker",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "geldam-t",
+   "termo": "Geldam",
+   "original": "Geldam",
+   "def": "grupo treinado no deserto e absorvido pela Gel-Shocker",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "combatentes",
+   "termo": "Combatentes da Shocker",
+   "original": "Shocker Combatants",
+   "def": "soldados de uniforme preto",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "combatentes-gel",
+   "termo": "Combatentes da Gel-Shocker",
+   "original": "Gel-Shocker Combatants",
+   "def": "soldados roxo e amarelo",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "shocker-riders",
+   "termo": "Shocker Riders",
+   "original": "Shocker Riders",
+   "def": "ciborgues lutadores, seis na TV",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "corpo-infantil-t",
+   "termo": "Corpo Infantil Kamen Rider",
+   "original": "Kamen Rider Kid Corps",
+   "def": "grupo de jovens que ajuda os Riders",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "rider-girls-t",
+   "termo": "Rider Girls",
+   "original": "Rider Girls",
+   "def": "moças do clube de corrida que ajudam os Riders",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "emblema",
+   "termo": "Emblema da Shocker",
+   "original": "Shocker Emblem",
+   "def": "por onde o líder fala",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "kaizo-ningen-t",
+   "termo": "kaizō ningen",
+   "original": "kaizō ningen",
+   "def": "humano modificado cirurgicamente",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "rider-punch",
+   "termo": "Rider Punch",
+   "original": "Rider Punch",
+   "def": "o soco que derruba Zol",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "rider-chop",
+   "termo": "Rider Chop",
+   "original": "Rider Chop",
+   "def": "o golpe que enfraquece o Doutor Morte",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "double-kick",
+   "termo": "Double Rider Kick",
+   "original": "Double Rider Kick",
+   "def": "chute dos dois Riders juntos",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "double-chop",
+   "termo": "Double Rider Chop",
+   "original": "Double Rider Chop",
+   "def": "golpe duplo que vence o General Black",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "lightning-kick",
+   "termo": "Lightning Rider Kick",
+   "original": "Lightning Rider Kick",
+   "def": "chute mais forte que Takeshi aprende",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "projeto-outubro",
+   "termo": "Projeto Outubro",
+   "original": "October Project",
+   "def": "plano de lavagem cerebral do mangá",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "destron",
+   "termo": "Destron",
+   "original": "Destron",
+   "def": "organização posterior que revive comandantes da Shocker",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "bola-barreira",
+   "termo": "Bola Destruidora de Barreira",
+   "original": "Barrier Destruction Ball",
+   "def": "bomba usada contra um laboratório",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "chicote",
+   "termo": "chicote eletromagnético",
+   "original": "electromagnetic whip",
+   "def": "arma do Embaixador do Inferno",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "ikadevil",
+   "termo": "Ikadevil",
+   "original": "Ikadevil",
+   "def": "a forma de lula do Doutor Morte",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "garagaranda",
+   "termo": "Garagaranda",
+   "original": "Garagaranda",
+   "def": "a forma de cascavel do Embaixador do Inferno",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "homem-lobo",
+   "termo": "Homem-Lobo",
+   "original": "Wolf-Man",
+   "def": "a forma de Zol",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

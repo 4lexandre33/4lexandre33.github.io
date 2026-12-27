@@ -1,0 +1,55 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-kabuto",
+   "titulo": "Kamen Rider Kabuto — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Kabuto"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-kabuto",
+   "titulo": "Kamen Rider Kabuto",
+   "tipo": "tokusatsu",
+   "anos": "2006–2007",
+   "cont": "serie"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider Kabuto",
+   "canonicidade": "principal"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "heisei"
+ ],
+ "id": "kamen-rider-kabuto",
+ "nome": "Kamen Rider Kabuto",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "Kabuto contra os Worms"
+  ],
+  "fonte": "wp-kr-kabuto",
+  "personagensNomeados": 19,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

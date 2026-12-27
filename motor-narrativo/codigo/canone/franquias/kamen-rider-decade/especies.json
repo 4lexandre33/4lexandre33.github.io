@@ -1,0 +1,32 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "worm",
+   "nome": "Worm",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "imagin",
+   "nome": "Imagin",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "fangire",
+   "nome": "Fangire",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  }
+ ]
+}

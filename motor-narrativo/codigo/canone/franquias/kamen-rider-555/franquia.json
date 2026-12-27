@@ -1,0 +1,55 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-555",
+   "titulo": "Kamen Rider 555 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_555"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-555",
+   "titulo": "Kamen Rider 555",
+   "tipo": "tokusatsu",
+   "anos": "2003–2004",
+   "cont": "serie"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider 555",
+   "canonicidade": "principal"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "heisei"
+ ],
+ "id": "kamen-rider-555",
+ "nome": "Kamen Rider 555",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "Faiz contra a Smart Brain"
+  ],
+  "fonte": "wp-kr-555",
+  "personagensNomeados": 18,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

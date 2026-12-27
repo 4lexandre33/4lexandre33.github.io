@@ -1,0 +1,800 @@
+{
+ "formato": 1,
+ "descricao": "filmes e séries de Marvel e DC listados nas fontes, com a ordem em cada continuidade",
+ "obras": [
+  {
+   "titulo": "Iron Man",
+   "ano": 2008,
+   "tipo": "filme",
+   "ordem": 1,
+   "fase": "Fase Um",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "The Incredible Hulk",
+   "ano": 2008,
+   "tipo": "filme",
+   "ordem": 2,
+   "fase": "Fase Um",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Iron Man 2",
+   "ano": 2010,
+   "tipo": "filme",
+   "ordem": 3,
+   "fase": "Fase Um",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Thor",
+   "ano": 2011,
+   "tipo": "filme",
+   "ordem": 4,
+   "fase": "Fase Um",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Captain America: The First Avenger",
+   "ano": 2011,
+   "tipo": "filme",
+   "ordem": 5,
+   "fase": "Fase Um",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "The Avengers",
+   "ano": 2012,
+   "tipo": "filme",
+   "ordem": 6,
+   "fase": "Fase Um",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Iron Man 3",
+   "ano": 2013,
+   "tipo": "filme",
+   "ordem": 7,
+   "fase": "Fase Dois",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Thor: The Dark World",
+   "ano": 2013,
+   "tipo": "filme",
+   "ordem": 8,
+   "fase": "Fase Dois",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Captain America: The Winter Soldier",
+   "ano": 2014,
+   "tipo": "filme",
+   "ordem": 9,
+   "fase": "Fase Dois",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Guardians of the Galaxy",
+   "ano": 2014,
+   "tipo": "filme",
+   "ordem": 10,
+   "fase": "Fase Dois",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Avengers: Age of Ultron",
+   "ano": 2015,
+   "tipo": "filme",
+   "ordem": 11,
+   "fase": "Fase Dois",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Ant-Man",
+   "ano": 2015,
+   "tipo": "filme",
+   "ordem": 12,
+   "fase": "Fase Dois",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Captain America: Civil War",
+   "ano": 2016,
+   "tipo": "filme",
+   "ordem": 13,
+   "fase": "Fase Três",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Doctor Strange",
+   "ano": 2016,
+   "tipo": "filme",
+   "ordem": 14,
+   "fase": "Fase Três",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Guardians of the Galaxy Vol. 2",
+   "ano": 2017,
+   "tipo": "filme",
+   "ordem": 15,
+   "fase": "Fase Três",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Spider-Man: Homecoming",
+   "ano": 2017,
+   "tipo": "filme",
+   "ordem": 16,
+   "fase": "Fase Três",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Thor: Ragnarok",
+   "ano": 2017,
+   "tipo": "filme",
+   "ordem": 17,
+   "fase": "Fase Três",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Black Panther",
+   "ano": 2018,
+   "tipo": "filme",
+   "ordem": 18,
+   "fase": "Fase Três",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Avengers: Infinity War",
+   "ano": 2018,
+   "tipo": "filme",
+   "ordem": 19,
+   "fase": "Fase Três",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Ant-Man and the Wasp",
+   "ano": 2018,
+   "tipo": "filme",
+   "ordem": 20,
+   "fase": "Fase Três",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Captain Marvel",
+   "ano": 2019,
+   "tipo": "filme",
+   "ordem": 21,
+   "fase": "Fase Três",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Avengers: Endgame",
+   "ano": 2019,
+   "tipo": "filme",
+   "ordem": 22,
+   "fase": "Fase Três",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Spider-Man: Far From Home",
+   "ano": 2019,
+   "tipo": "filme",
+   "ordem": 23,
+   "fase": "Fase Três",
+   "saga": "Saga do Infinito",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Black Widow",
+   "ano": 2021,
+   "tipo": "filme",
+   "ordem": 24,
+   "fase": "Fase Quatro",
+   "saga": "Saga do Multiverso",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Shang-Chi and the Legend of the Ten Rings",
+   "ano": 2021,
+   "tipo": "filme",
+   "ordem": 25,
+   "fase": "Fase Quatro",
+   "saga": "Saga do Multiverso",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Eternals",
+   "ano": 2021,
+   "tipo": "filme",
+   "ordem": 26,
+   "fase": "Fase Quatro",
+   "saga": "Saga do Multiverso",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Spider-Man: No Way Home",
+   "ano": 2021,
+   "tipo": "filme",
+   "ordem": 27,
+   "fase": "Fase Quatro",
+   "saga": "Saga do Multiverso",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Doctor Strange in the Multiverse of Madness",
+   "ano": 2022,
+   "tipo": "filme",
+   "ordem": 28,
+   "fase": "Fase Quatro",
+   "saga": "Saga do Multiverso",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Thor: Love and Thunder",
+   "ano": 2022,
+   "tipo": "filme",
+   "ordem": 29,
+   "fase": "Fase Quatro",
+   "saga": "Saga do Multiverso",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Black Panther: Wakanda Forever",
+   "ano": 2022,
+   "tipo": "filme",
+   "ordem": 30,
+   "fase": "Fase Quatro",
+   "saga": "Saga do Multiverso",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Ant-Man and the Wasp: Quantumania",
+   "ano": 2023,
+   "tipo": "filme",
+   "ordem": 31,
+   "fase": "Fase Cinco",
+   "saga": "Saga do Multiverso",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Guardians of the Galaxy Vol. 3",
+   "ano": 2023,
+   "tipo": "filme",
+   "ordem": 32,
+   "fase": "Fase Cinco",
+   "saga": "Saga do Multiverso",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "The Marvels",
+   "ano": 2023,
+   "tipo": "filme",
+   "ordem": 33,
+   "fase": "Fase Cinco",
+   "saga": "Saga do Multiverso",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Deadpool & Wolverine",
+   "ano": 2024,
+   "tipo": "filme",
+   "ordem": 34,
+   "fase": "Fase Cinco",
+   "saga": "Saga do Multiverso",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Captain America: Brave New World",
+   "ano": 2025,
+   "tipo": "filme",
+   "ordem": 35,
+   "fase": "Fase Cinco",
+   "saga": "Saga do Multiverso",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Thunderbolts*",
+   "ano": 2025,
+   "tipo": "filme",
+   "ordem": 36,
+   "fase": "Fase Cinco",
+   "saga": "Saga do Multiverso",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "The Fantastic Four: First Steps",
+   "ano": 2025,
+   "tipo": "filme",
+   "ordem": 37,
+   "fase": "Fase Seis",
+   "saga": "Saga do Multiverso",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Spider-Man: Brand New Day",
+   "ano": 2026,
+   "tipo": "filme",
+   "ordem": 38,
+   "fase": "Fase Seis",
+   "saga": "Saga do Multiverso",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Avengers: Doomsday",
+   "ano": 2026,
+   "tipo": "filme",
+   "ordem": 39,
+   "fase": "Fase Seis",
+   "saga": "Saga do Multiverso",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Avengers: Secret Wars",
+   "ano": 2027,
+   "tipo": "filme",
+   "ordem": 40,
+   "fase": "Fase Seis",
+   "saga": "Saga do Multiverso",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu-lista"
+  },
+  {
+   "titulo": "Loki",
+   "ano": 2021,
+   "tipo": "serie",
+   "ordem": 1,
+   "saga": "Saga do Multiverso",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu"
+  },
+  {
+   "titulo": "What If...?",
+   "ano": 2021,
+   "tipo": "serie",
+   "ordem": 2,
+   "saga": "Saga do Multiverso",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu"
+  },
+  {
+   "titulo": "Ms. Marvel",
+   "ano": 2022,
+   "tipo": "serie",
+   "ordem": 3,
+   "saga": "Saga do Multiverso",
+   "franquia": "marvel-filmes",
+   "cont": "mcu",
+   "fonte": "wp-mcu"
+  },
+  {
+   "titulo": "X-Men",
+   "ano": 2000,
+   "tipo": "filme",
+   "ordem": 1,
+   "franquia": "marvel-filmes",
+   "cont": "fox-x-men",
+   "fonte": "wp-x-men-filmes"
+  },
+  {
+   "titulo": "X2",
+   "ano": 2003,
+   "tipo": "filme",
+   "ordem": 2,
+   "franquia": "marvel-filmes",
+   "cont": "fox-x-men",
+   "fonte": "wp-x-men-filmes"
+  },
+  {
+   "titulo": "X-Men: The Last Stand",
+   "ano": 2006,
+   "tipo": "filme",
+   "ordem": 3,
+   "franquia": "marvel-filmes",
+   "cont": "fox-x-men",
+   "fonte": "wp-x-men-filmes"
+  },
+  {
+   "titulo": "X-Men: First Class",
+   "ano": 2011,
+   "tipo": "filme",
+   "ordem": 4,
+   "franquia": "marvel-filmes",
+   "cont": "fox-x-men",
+   "fonte": "wp-x-men-filmes"
+  },
+  {
+   "titulo": "X-Men: Days of Future Past",
+   "ano": 2014,
+   "tipo": "filme",
+   "ordem": 5,
+   "franquia": "marvel-filmes",
+   "cont": "fox-x-men",
+   "fonte": "wp-x-men-filmes"
+  },
+  {
+   "titulo": "Deadpool",
+   "ano": 2016,
+   "tipo": "filme",
+   "ordem": 6,
+   "franquia": "marvel-filmes",
+   "cont": "fox-x-men",
+   "fonte": "wp-x-men-filmes"
+  },
+  {
+   "titulo": "X-Men: Apocalypse",
+   "ano": 2016,
+   "tipo": "filme",
+   "ordem": 7,
+   "franquia": "marvel-filmes",
+   "cont": "fox-x-men",
+   "fonte": "wp-x-men-filmes"
+  },
+  {
+   "titulo": "Logan",
+   "ano": 2017,
+   "tipo": "filme",
+   "ordem": 8,
+   "franquia": "marvel-filmes",
+   "cont": "fox-x-men",
+   "fonte": "wp-x-men-filmes"
+  },
+  {
+   "titulo": "Deadpool 2",
+   "ano": 2018,
+   "tipo": "filme",
+   "ordem": 9,
+   "franquia": "marvel-filmes",
+   "cont": "fox-x-men",
+   "fonte": "wp-x-men-filmes"
+  },
+  {
+   "titulo": "Dark Phoenix",
+   "ano": 2019,
+   "tipo": "filme",
+   "ordem": 10,
+   "franquia": "marvel-filmes",
+   "cont": "fox-x-men",
+   "fonte": "wp-x-men-filmes"
+  },
+  {
+   "titulo": "The New Mutants",
+   "ano": 2020,
+   "tipo": "filme",
+   "ordem": 11,
+   "franquia": "marvel-filmes",
+   "cont": "fox-x-men",
+   "fonte": "wp-x-men-filmes"
+  },
+  {
+   "titulo": "Spider-Man",
+   "ano": 2002,
+   "tipo": "filme",
+   "ordem": 1,
+   "franquia": "marvel-filmes",
+   "cont": "raimi",
+   "fonte": "wp-aranha-filmes"
+  },
+  {
+   "titulo": "Spider-Man 2",
+   "ano": 2004,
+   "tipo": "filme",
+   "ordem": 2,
+   "franquia": "marvel-filmes",
+   "cont": "raimi",
+   "fonte": "wp-aranha-filmes"
+  },
+  {
+   "titulo": "Spider-Man 3",
+   "ano": 2007,
+   "tipo": "filme",
+   "ordem": 3,
+   "franquia": "marvel-filmes",
+   "cont": "raimi",
+   "fonte": "wp-aranha-filmes"
+  },
+  {
+   "titulo": "The Amazing Spider-Man",
+   "ano": 2012,
+   "tipo": "filme",
+   "ordem": 1,
+   "franquia": "marvel-filmes",
+   "cont": "amazing",
+   "fonte": "wp-aranha-filmes"
+  },
+  {
+   "titulo": "The Amazing Spider-Man 2",
+   "ano": 2014,
+   "tipo": "filme",
+   "ordem": 2,
+   "franquia": "marvel-filmes",
+   "cont": "amazing",
+   "fonte": "wp-aranha-filmes"
+  },
+  {
+   "titulo": "Man of Steel",
+   "ano": 2013,
+   "tipo": "filme",
+   "ordem": 1,
+   "franquia": "dc-filmes",
+   "cont": "dceu",
+   "fonte": "wp-dceu"
+  },
+  {
+   "titulo": "Batman v Superman: Dawn of Justice",
+   "ano": 2016,
+   "tipo": "filme",
+   "ordem": 2,
+   "franquia": "dc-filmes",
+   "cont": "dceu",
+   "fonte": "wp-dceu"
+  },
+  {
+   "titulo": "Suicide Squad",
+   "ano": 2016,
+   "tipo": "filme",
+   "ordem": 3,
+   "franquia": "dc-filmes",
+   "cont": "dceu",
+   "fonte": "wp-dceu"
+  },
+  {
+   "titulo": "Wonder Woman",
+   "ano": 2017,
+   "tipo": "filme",
+   "ordem": 4,
+   "franquia": "dc-filmes",
+   "cont": "dceu",
+   "fonte": "wp-dceu"
+  },
+  {
+   "titulo": "Justice League",
+   "ano": 2017,
+   "tipo": "filme",
+   "ordem": 5,
+   "franquia": "dc-filmes",
+   "cont": "dceu",
+   "fonte": "wp-dceu"
+  },
+  {
+   "titulo": "Aquaman",
+   "ano": 2018,
+   "tipo": "filme",
+   "ordem": 6,
+   "franquia": "dc-filmes",
+   "cont": "dceu",
+   "fonte": "wp-dceu"
+  },
+  {
+   "titulo": "Shazam!",
+   "ano": 2019,
+   "tipo": "filme",
+   "ordem": 7,
+   "franquia": "dc-filmes",
+   "cont": "dceu",
+   "fonte": "wp-dceu"
+  },
+  {
+   "titulo": "Birds of Prey",
+   "ano": 2020,
+   "tipo": "filme",
+   "ordem": 8,
+   "franquia": "dc-filmes",
+   "cont": "dceu",
+   "fonte": "wp-dceu"
+  },
+  {
+   "titulo": "Wonder Woman 1984",
+   "ano": 2020,
+   "tipo": "filme",
+   "ordem": 9,
+   "franquia": "dc-filmes",
+   "cont": "dceu",
+   "fonte": "wp-dceu"
+  },
+  {
+   "titulo": "The Suicide Squad",
+   "ano": 2021,
+   "tipo": "filme",
+   "ordem": 10,
+   "franquia": "dc-filmes",
+   "cont": "dceu",
+   "fonte": "wp-dceu"
+  },
+  {
+   "titulo": "Black Adam",
+   "ano": 2022,
+   "tipo": "filme",
+   "ordem": 11,
+   "franquia": "dc-filmes",
+   "cont": "dceu",
+   "fonte": "wp-dceu"
+  },
+  {
+   "titulo": "Shazam! Fury of the Gods",
+   "ano": 2023,
+   "tipo": "filme",
+   "ordem": 12,
+   "franquia": "dc-filmes",
+   "cont": "dceu",
+   "fonte": "wp-dceu"
+  },
+  {
+   "titulo": "The Flash",
+   "ano": 2023,
+   "tipo": "filme",
+   "ordem": 13,
+   "franquia": "dc-filmes",
+   "cont": "dceu",
+   "fonte": "wp-dceu"
+  },
+  {
+   "titulo": "Blue Beetle",
+   "ano": 2023,
+   "tipo": "filme",
+   "ordem": 14,
+   "franquia": "dc-filmes",
+   "cont": "dceu",
+   "fonte": "wp-dceu"
+  },
+  {
+   "titulo": "Aquaman and the Lost Kingdom",
+   "ano": 2023,
+   "tipo": "filme",
+   "ordem": 15,
+   "franquia": "dc-filmes",
+   "cont": "dceu",
+   "fonte": "wp-dceu"
+  },
+  {
+   "titulo": "Zack Snyder's Justice League",
+   "ano": 2021,
+   "tipo": "filme",
+   "ordem": 1,
+   "franquia": "dc-filmes",
+   "cont": "snyder",
+   "fonte": "wp-dceu"
+  },
+  {
+   "titulo": "Superman",
+   "ano": 2025,
+   "tipo": "filme",
+   "ordem": 1,
+   "franquia": "dc-filmes",
+   "cont": "dcu",
+   "fonte": "wp-superman-2025"
+  },
+  {
+   "titulo": "Batman Begins",
+   "ano": 2005,
+   "tipo": "filme",
+   "ordem": 1,
+   "franquia": "dc-filmes",
+   "cont": "nolan",
+   "fonte": "wp-trilogia-nolan"
+  },
+  {
+   "titulo": "The Dark Knight",
+   "ano": 2008,
+   "tipo": "filme",
+   "ordem": 2,
+   "franquia": "dc-filmes",
+   "cont": "nolan",
+   "fonte": "wp-trilogia-nolan"
+  },
+  {
+   "titulo": "The Dark Knight Rises",
+   "ano": 2012,
+   "tipo": "filme",
+   "ordem": 3,
+   "franquia": "dc-filmes",
+   "cont": "nolan",
+   "fonte": "wp-trilogia-nolan"
+  }
+ ]
+}

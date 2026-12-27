@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "monge-templo",
+   "nome": "ser monge em Daitenku-ji",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-ghost",
+   "fontes": [
+    "wp-kr-ghost"
+   ]
+  },
+  {
+   "id": "gamma-desertor",
+   "nome": "ser um Gamma que quer paz com os humanos",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-adel",
+   "fontes": [
+    "wp-kr-ghost"
+   ]
+  },
+  {
+   "id": "corpo-de-takeru",
+   "nome": "ser Takeru antes do aniversário de 18 anos",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-morte",
+   "corpo": "takeru",
+   "fontes": [
+    "wp-kr-ghost"
+   ]
+  }
+ ]
+}

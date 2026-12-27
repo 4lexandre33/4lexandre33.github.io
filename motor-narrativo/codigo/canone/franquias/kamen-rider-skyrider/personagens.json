@@ -1,0 +1,333 @@
+{
+ "personagens": [
+  {
+   "id": "hiroshi",
+   "nome": "Hiroshi Tsukuba (Sky Rider)",
+   "papel": "herói",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shido",
+   "nome": "Keitaro Shido",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-shido"
+    },
+    {
+     "org": "comite-anti"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "midori",
+   "nome": "Midori Kano",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yumi",
+   "nome": "Yumi Nozaki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-shido"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "michi",
+   "nome": "Michi Sugimura",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-shido"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "konta",
+   "nome": "Konta Tonda",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tani",
+   "nome": "Genjiro Tani",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "numa",
+   "nome": "Numa",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aki",
+   "nome": "Aki Ozawa",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "naoko",
+   "nome": "Naoko Ito",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yada",
+   "nome": "Kanji Yada (GanGan G)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "general-monster",
+   "nome": "General Monster (Yamorijin)",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "neo-shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "majin",
+   "nome": "Almirante Majin",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "neo-shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gingaoh",
+   "nome": "Gingaoh",
+   "papel": "vilão",
+   "especie": "alienigena",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "professor-doc",
+   "nome": "Professor Doc",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "neo-shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "doutor-meteor",
+   "nome": "Doutor Meteor",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "neo-shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "doutor-x",
+   "nome": "Doutor X",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "neo-shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "grande-lider",
+   "nome": "Grande Líder",
+   "papel": "vilão",
+   "especie": "alienigena",
+   "afiliacoes": [
+    {
+     "org": "neo-shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zol",
+   "nome": "Coronel Zol",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shibirayjin",
+   "nome": "Shibirayjin",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "neo-shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hayato",
+   "nome": "Kamen Rider 2",
+   "papel": "herói",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "stronger",
+   "nome": "Stronger",
+   "papel": "herói",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "genero": "m"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-w:dois-num-so",
+   "nivel": 3,
+   "universo": "kamen-rider-w",
+   "nome": "dois num só",
+   "def": "dois heróis se juntam num só corpo para lutar",
+   "pais": [
+    "grupo-formado"
+   ],
+   "exemplos": [
+    "ev-w"
+   ],
+   "fontes": [
+    "wp-kr-w"
+   ]
+  },
+  {
+   "id": "kamen-rider-w:familia-traficante",
+   "nivel": 3,
+   "universo": "kamen-rider-w",
+   "nome": "a família traficante",
+   "def": "uma família rica vende poderes a criminosos",
+   "pais": [
+    "vilao-revela-plano",
+    "segredo-de-familia"
+   ],
+   "exemplos": [
+    "ev-raito",
+    "ev-w"
+   ],
+   "fontes": [
+    "wp-kr-w"
+   ]
+  },
+  {
+   "id": "kamen-rider-w:detetive-herdeiro",
+   "nivel": 3,
+   "universo": "kamen-rider-w",
+   "nome": "o detetive herdeiro",
+   "def": "o aprendiz herda o chapéu e a agência do mentor morto",
+   "pais": [
+    "morte-do-mentor",
+    "heranca"
+   ],
+   "exemplos": [
+    "ev-sokichi"
+   ],
+   "fontes": [
+    "wp-kr-w"
+   ]
+  },
+  {
+   "id": "kamen-rider-w:irma-sacrificada",
+   "nivel": 3,
+   "universo": "kamen-rider-w",
+   "nome": "a irmã que se sacrifica",
+   "def": "uma irmã dá a vida ou a existência para salvar o irmão",
+   "pais": [
+    "sacrificio-por-ele"
+   ],
+   "exemplos": [
+    "ev-saeko",
+    "ev-wakana"
+   ],
+   "fontes": [
+    "wp-kr-w"
+   ]
+  },
+  {
+   "id": "kamen-rider-w:parceiro-que-volta",
+   "nivel": 3,
+   "universo": "kamen-rider-w",
+   "nome": "o parceiro que volta",
+   "def": "o parceiro some e volta depois de um ano",
+   "pais": [
+    "partida-de-alguem",
+    "volta-para-casa"
+   ],
+   "exemplos": [
+    "ev-philip-some",
+    "ev-volta"
+   ],
+   "fontes": [
+    "wp-kr-w"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-revice"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Revice (2021–2022)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-revice"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "dimensao-giff",
+   "nome": "dimensão de Giff",
+   "descricao": "o estômago metafísico de Giff, para onde vão os sacrificados",
+   "fontes": [
+    "wp-kr-revice-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "contrato-vice",
+   "nome": "o contrato de infância",
+   "descricao": "as transformações de Revi apagam as memórias de Ikki sobre a família",
+   "fontes": [
+    "wp-kr-revice-personagens"
+   ]
+  }
+ ]
+}

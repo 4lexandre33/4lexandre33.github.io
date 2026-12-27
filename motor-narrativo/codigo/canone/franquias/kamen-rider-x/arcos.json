@@ -1,0 +1,25 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-x",
+   "nome": "X contra a G.O.D.",
+   "ordem": 1,
+   "obra": "kamen-rider-x",
+   "eventos": [
+    "ev-ataque",
+    "ev-x",
+    "ev-vinganca",
+    "ev-kiriko",
+    "ev-ryoko",
+    "ev-apollogeist",
+    "ev-apollogeist-volta",
+    "ev-king-dark",
+    "ev-noroi",
+    "ev-cinco-riders"
+   ],
+   "fontes": [
+    "wp-kr-x"
+   ]
+  }
+ ]
+}

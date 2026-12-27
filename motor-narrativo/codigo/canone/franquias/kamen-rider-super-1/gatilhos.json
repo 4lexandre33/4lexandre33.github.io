@@ -1,0 +1,89 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-super-1:astronauta-ciborgue",
+   "nivel": 3,
+   "universo": "kamen-rider-super-1",
+   "nome": "o astronauta ciborgue",
+   "def": "um corpo feito para explorar o espaço vira arma contra uma organização",
+   "pais": [
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-voluntario",
+    "ev-super-1"
+   ],
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "kamen-rider-super-1:base-destruida",
+   "nivel": 3,
+   "universo": "kamen-rider-super-1",
+   "nome": "a base destruída",
+   "def": "o inimigo mata todos os cientistas, e só o herói escapa",
+   "pais": [
+    "massacre-da-familia",
+    "juramento-de-vinganca"
+   ],
+   "exemplos": [
+    "ev-ataque"
+   ],
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "kamen-rider-super-1:mestre-marcial",
+   "nivel": 3,
+   "universo": "kamen-rider-super-1",
+   "nome": "o mestre de artes marciais",
+   "def": "o herói aprende uma arte marcial para completar o poder",
+   "pais": [
+    "treino-com-mestre"
+   ],
+   "exemplos": [
+    "ev-genkai"
+   ],
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "kamen-rider-super-1:formas-finais",
+   "nivel": 3,
+   "universo": "kamen-rider-super-1",
+   "nome": "as formas finais",
+   "def": "cada chefe revela a forma monstruosa final antes de cair",
+   "pais": [
+    "lider-cai",
+    "rival-mais-forte"
+   ],
+   "exemplos": [
+    "ev-megirl",
+    "ev-terror-macro",
+    "ev-demon"
+   ],
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "kamen-rider-super-1:reino-sucessor",
+   "nivel": 3,
+   "universo": "kamen-rider-super-1",
+   "nome": "o reino sucessor",
+   "def": "caído o primeiro inimigo, outro surge dos restos",
+   "pais": [
+    "inimigo-volta"
+   ],
+   "exemplos": [
+    "ev-jin-dogma"
+   ],
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  }
+ ]
+}

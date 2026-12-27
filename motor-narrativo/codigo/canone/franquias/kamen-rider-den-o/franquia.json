@@ -1,0 +1,55 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-den-o",
+   "titulo": "Kamen Rider Den-O — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Den-O"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-den-o",
+   "titulo": "Kamen Rider Den-O",
+   "tipo": "tokusatsu",
+   "anos": "2007–2008",
+   "cont": "serie"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider Den-O",
+   "canonicidade": "principal"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "heisei"
+ ],
+ "id": "kamen-rider-den-o",
+ "nome": "Kamen Rider Den-O",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "Den-O pelo tempo"
+  ],
+  "fonte": "wp-kr-den-o",
+  "personagensNomeados": 22,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

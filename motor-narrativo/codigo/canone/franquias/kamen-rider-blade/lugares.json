@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "um-pais-estrangeiro",
+   "nome": "um país estrangeiro",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "board-sede",
+   "nome": "sede da BOARD",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "escavacao",
+   "nome": "sítio de escavação",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "casa-kurihara",
+   "nome": "casa dos Kurihara",
+   "fontes": [
+    "fandom-hajime"
+   ]
+  }
+ ]
+}

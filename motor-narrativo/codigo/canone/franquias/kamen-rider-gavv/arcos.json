@@ -1,0 +1,26 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-gavv",
+   "nome": "Os doces da felicidade",
+   "ordem": 1,
+   "obra": "kamen-rider-gavv",
+   "eventos": [
+    "ev-shoma",
+    "ev-hanto",
+    "ev-rakia",
+    "ev-doces-claros",
+    "ev-clones",
+    "ev-bocca",
+    "ev-lango",
+    "ev-portais",
+    "ev-jiip",
+    "ev-final"
+   ],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "neo-shocker-t",
+   "termo": "Neo-Shocker",
+   "original": "Neo-Shocker",
+   "def": "a organização terrorista refeita",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "shocker-t",
+   "termo": "Shocker",
+   "original": "Shocker",
+   "def": "a versão anterior da organização",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "sky-rider-t",
+   "termo": "Sky Rider",
+   "original": "Sky Rider",
+   "def": "a identidade de Hiroshi",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "grande-lider-t",
+   "termo": "Grande Líder",
+   "original": "Great Leader",
+   "def": "o dragão alienígena da Neo-Shocker",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "nebulosa-t",
+   "termo": "Nebulosa Escura B-26",
+   "original": "Dark Nebula B-26",
+   "def": "o lar do Grande Líder",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "ari",
+   "termo": "Comandos Ari",
+   "original": "Ari Commandos",
+   "def": "soldados pretos como formigas",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "caveira",
+   "termo": "Esquadrão Caveira",
+   "original": "Skull Assassination Squad",
+   "def": "guarda de elite de máscara de caveira",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "shiroari",
+   "termo": "Comandos Shiroari",
+   "original": "Shiroari Commandos",
+   "def": "cientistas como cupins que convertem humanos",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "plus-alpha",
+   "termo": "Bomba Plus-Alpha",
+   "original": "Plus-Alpha Bomb",
+   "def": "explosivo que Sky Rider desarma",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "comite-t",
+   "termo": "Comitê Anti-Neo-Shocker",
+   "original": "Anti-Neo-Shocker Committee",
+   "def": "grupo de Shido no exterior",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "olho-t",
+   "termo": "olho vermelho",
+   "original": "Red eye",
+   "def": "aviso de execução",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "sky-kick",
+   "termo": "Sky Kick",
+   "original": "Sky Kick",
+   "def": "o golpe que executa General Monster",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "chute-triplo",
+   "termo": "chute triplo",
+   "original": "Triple kick",
+   "def": "o ataque conjunto contra Majin",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "dragonfly",
+   "termo": "Dragonfly Chute",
+   "original": "Dragonfly Chute",
+   "def": "ataque que destrói Majin revivido",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "powered",
+   "termo": "Powered Sky Rider",
+   "original": "Powered Sky Rider",
+   "def": "a forma reforçada",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "ciborgue-t",
+   "termo": "ciborgue",
+   "original": "Cyborg",
+   "def": "humano reconstruído com peças de máquina",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "gingaoh-t",
+   "termo": "Gingaoh",
+   "original": "Gingaoh",
+   "def": "\"Rei da Galáxia\", invasor mecânico",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "yamorijin",
+   "termo": "Yamorijin",
+   "original": "Yamorijin",
+   "def": "a forma de lagartixa de General Monster",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "electro-shock",
+   "termo": "Electro Shock",
+   "original": "Electro Shock",
+   "def": "o ataque de Stronger",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "ponto-cego",
+   "termo": "ponto cego de 0,5 segundo",
+   "original": "0.5-second blind spot",
+   "def": "a maior fraqueza de Sky Rider",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "new-masked",
+   "termo": "New Masked Rider",
+   "original": "New Masked Rider",
+   "def": "o título nas Filipinas",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

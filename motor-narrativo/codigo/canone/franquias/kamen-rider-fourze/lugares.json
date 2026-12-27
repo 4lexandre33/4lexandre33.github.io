@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "aghs",
+   "nome": "Escola Amanogawa",
+   "fontes": [
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "rabbit-hatch",
+   "nome": "Rabbit Hatch",
+   "fontes": [
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "m-bus",
+   "nome": "M-BUS",
+   "fontes": [
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "subaruboshi",
+   "nome": "Escola Subaruboshi",
+   "fontes": [
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "kyoto",
+   "nome": "Kyoto",
+   "fontes": [
+    "wp-kr-fourze-personagens"
+   ]
+  }
+ ]
+}

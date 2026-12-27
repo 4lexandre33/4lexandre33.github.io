@@ -1,0 +1,235 @@
+{
+ "eventos": [
+  {
+   "id": "ev-familia",
+   "titulo": "Shiro Kazami vê a Destron cometer um assassinato, e a Destron mata a família dele",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "shiro",
+    "lider-destron"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "massacre-da-familia",
+    "assassinato-testemunhado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "arco": "arco-kamen-rider-v3"
+  },
+  {
+   "id": "ev-v3",
+   "titulo": "Shiro pede a Takeshi e Hayato que o tornem Rider; depois de se sacrificar para salvá-los, eles o reconstroem como V3",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "shiro",
+    "takeshi",
+    "hayato"
+   ],
+   "causas": [
+    "ev-familia"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "arco": "arco-kamen-rider-v3"
+  },
+  {
+   "id": "ev-double-riders",
+   "titulo": "os Double Riders parecem morrer salvando Tóquio, e V3 continua a luta com Tobei Tachibana e o Corpo Infantil",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "takeshi",
+    "hayato",
+    "shiro",
+    "tobei",
+    "shigeru-tama"
+   ],
+   "causas": [
+    "ev-v3"
+   ],
+   "gatilhos": [
+    "morte-anunciada",
+    "heranca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "arco": "arco-kamen-rider-v3",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-joji",
+   "titulo": "Joji Yuki, ex-cientista da Destron, é incriminado pelo General Yoroi, perde o braço direito e depois se alia a V3",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "joji",
+    "yoroi",
+    "tadokoro"
+   ],
+   "causas": [
+    "ev-double-riders"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao",
+    "rival-deserta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "arco": "arco-kamen-rider-v3"
+  },
+  {
+   "id": "ev-generais",
+   "titulo": "V3 vence um a um os generais Doutor G, Barão Kiba, Arcebispo Tsubasa e General Yoroi",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "shiro",
+    "doutor-g",
+    "kiba",
+    "tsubasa",
+    "yoroi"
+   ],
+   "causas": [
+    "ev-joji"
+   ],
+   "gatilhos": [
+    "lider-cai",
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "doutor-g",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kiba",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "tsubasa",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "yoroi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "arco": "arco-kamen-rider-v3"
+  },
+  {
+   "id": "ev-voltam",
+   "titulo": "revela-se que os Double Riders sobreviveram e lutavam contra a Destron no exterior",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "takeshi",
+    "hayato"
+   ],
+   "causas": [
+    "ev-generais"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "volta-para-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "arco": "arco-kamen-rider-v3"
+  },
+  {
+   "id": "ev-numero-quatro",
+   "titulo": "Joji morre salvando o Japão, e V3 o chama de Kamen Rider Número Quatro",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "joji",
+    "shiro"
+   ],
+   "causas": [
+    "ev-voltam"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "heranca"
+   ],
+   "muda": [
+    {
+     "personagem": "joji",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "arco": "arco-kamen-rider-v3"
+  },
+  {
+   "id": "ev-batalha-final",
+   "titulo": "na batalha final, V3 acaba com a Destron como organização",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "shiro",
+    "lider-destron"
+   ],
+   "causas": [
+    "ev-numero-quatro"
+   ],
+   "gatilhos": [
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "arco": "arco-kamen-rider-v3"
+  },
+  {
+   "id": "ev-deus-morte",
+   "titulo": "o Líder da Destron sobrevive como um \"Deus da Morte\" esquelético, e a sede se autodestrói; V3 escapa",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "lider-destron",
+    "shiro"
+   ],
+   "causas": [
+    "ev-batalha-final"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "destruicao-do-lar"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "arco": "arco-kamen-rider-v3"
+  }
+ ]
+}

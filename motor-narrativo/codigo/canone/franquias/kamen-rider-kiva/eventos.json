@@ -1,0 +1,246 @@
+{
+ "eventos": [
+  {
+   "id": "ev-1986",
+   "titulo": "em 1986, Otoya Kurenai, Yuri Aso e os sobreviventes das raças de monstros Jiro, Ramon e Riki lutam contra Fangires recém-nascidos com o sistema Ixa Ver. I",
+   "ordem": 5,
+   "era": "era-1986",
+   "participantes": [
+    "otoya",
+    "yuri",
+    "jiro",
+    "ramon",
+    "riki"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "grupo-formado",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "arco": "arco-kamen-rider-kiva"
+  },
+  {
+   "id": "ev-maya",
+   "titulo": "a ex-Rainha Fangire Maya se redime e passa a viver entre os humanos",
+   "ordem": 6,
+   "era": "era-1986",
+   "participantes": [
+    "maya",
+    "otoya"
+   ],
+   "causas": [
+    "ev-1986"
+   ],
+   "gatilhos": [
+    "rival-deserta",
+    "triangulo-amoroso"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "arco": "arco-kamen-rider-kiva"
+  },
+  {
+   "id": "ev-kivat2",
+   "titulo": "Kivat II abandona o Rei Fangire, o primeiro Dark Kiva",
+   "ordem": 7,
+   "era": "era-1986",
+   "participantes": [
+    "kivat2",
+    "rei-fangire"
+   ],
+   "causas": [
+    "ev-maya"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "arco": "arco-kamen-rider-kiva"
+  },
+  {
+   "id": "ev-otoya",
+   "titulo": "Otoya se sacrifica como o segundo Dark Kiva para destruir o líder Fangire que odeia a humanidade",
+   "ordem": 8,
+   "era": "era-1986",
+   "participantes": [
+    "otoya",
+    "rei-fangire",
+    "kivat2"
+   ],
+   "causas": [
+    "ev-kivat2"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [
+    {
+     "personagem": "otoya",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "rei-fangire",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "arco": "arco-kamen-rider-kiva"
+  },
+  {
+   "id": "ev-2008",
+   "titulo": "em 2008, 22 anos depois do sumiço do pai, Wataru Kurenai vive numa \"casa assombrada\" e está destinado a virar Kiva",
+   "ordem": 20,
+   "era": "era-serie",
+   "participantes": [
+    "wataru"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "profecia",
+    "heranca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "arco": "arco-kamen-rider-kiva",
+   "lugar": "casa-assombrada"
+  },
+  {
+   "id": "ev-fangires",
+   "titulo": "os Fangires, vampiros que drenam vida, são o inimigo; os Riders Ixa e Saga também entram na história",
+   "ordem": 21,
+   "era": "era-serie",
+   "participantes": [
+    "wataru",
+    "nago",
+    "taiga"
+   ],
+   "causas": [
+    "ev-2008"
+   ],
+   "gatilhos": [
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "arco": "arco-kamen-rider-kiva"
+  },
+  {
+   "id": "ev-equipe-2008",
+   "titulo": "Wataru, Keisuke Nago e Megumi Aso enfrentam os Fangires hostis que restam",
+   "ordem": 22,
+   "era": "era-serie",
+   "participantes": [
+    "wataru",
+    "nago",
+    "megumi"
+   ],
+   "causas": [
+    "ev-fangires"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "alianca-instavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "arco": "arco-kamen-rider-kiva"
+  },
+  {
+   "id": "ev-rei-volta",
+   "titulo": "o Rei Fangire é ressuscitado",
+   "ordem": 23,
+   "era": "era-serie",
+   "participantes": [
+    "rei-fangire"
+   ],
+   "causas": [
+    "ev-equipe-2008"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [
+    {
+     "personagem": "rei-fangire",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "arco": "arco-kamen-rider-kiva"
+  },
+  {
+   "id": "ev-taiga",
+   "titulo": "o ex-inimigo Taiga Nobori, meio-irmão de Wataru, se junta aos heróis; no final, Saga vira o Dark Kiva do presente",
+   "ordem": 24,
+   "era": "era-serie",
+   "participantes": [
+    "taiga",
+    "wataru"
+   ],
+   "causas": [
+    "ev-rei-volta"
+   ],
+   "gatilhos": [
+    "rivalidade-de-irmaos",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "arco": "arco-kamen-rider-kiva"
+  },
+  {
+   "id": "ev-fim",
+   "titulo": "o Rei Fangire é destruído de vez, a paz se mantém, e Keisuke e Megumi se casam",
+   "ordem": 25,
+   "era": "era-serie",
+   "participantes": [
+    "rei-fangire",
+    "wataru",
+    "nago",
+    "megumi"
+   ],
+   "causas": [
+    "ev-taiga"
+   ],
+   "gatilhos": [
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "rei-fangire",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "arco": "arco-kamen-rider-kiva"
+  }
+ ]
+}

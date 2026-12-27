@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "detetive-sid",
+   "nome": "ser detetive da Divisão de Investigações Especiais",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-secreto",
+   "fontes": [
+    "wp-kr-drive"
+   ]
+  },
+  {
+   "id": "vitima-congelamento",
+   "nome": "ter vivido o Congelamento Global",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-hayase",
+   "fontes": [
+    "wp-kr-drive"
+   ]
+  },
+  {
+   "id": "corpo-de-shinnosuke",
+   "nome": "ser Shinnosuke Tomari depois de ferir o parceiro",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-hayase",
+   "corpo": "shinnosuke",
+   "fontes": [
+    "wp-kr-drive"
+   ]
+  }
+ ]
+}

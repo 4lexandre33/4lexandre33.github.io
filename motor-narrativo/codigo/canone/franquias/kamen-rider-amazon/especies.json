@@ -1,0 +1,19 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "homem-fera",
+   "nome": "Homem-Fera",
+   "descricao": "os monstros da Gedon e da Garanda",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  }
+ ]
+}

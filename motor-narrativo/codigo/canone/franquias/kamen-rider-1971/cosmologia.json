@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider (1971) (1971–1973)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-shocker",
+   "nome": "Japão e o mundo sob a ameaça da Shocker",
+   "descricao": "a Shocker age no Japão, na Suíça, no Sudeste Asiático e na África",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "kaizo-ningen",
+   "nome": "humano modificado",
+   "descricao": "a Shocker implanta DNA de animal ou inseto e peças robóticas em humanos, criando ciborgues mais fortes e rápidos",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  }
+ ]
+}

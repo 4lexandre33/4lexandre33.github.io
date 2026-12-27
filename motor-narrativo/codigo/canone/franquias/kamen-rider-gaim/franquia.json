@@ -1,0 +1,60 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-gaim",
+   "titulo": "Kamen Rider Gaim — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Gaim"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "wp-kr-gaim-personagens",
+   "titulo": "List of Kamen Rider Gaim characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Gaim_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-gaim",
+   "titulo": "Kamen Rider Gaim",
+   "tipo": "tokusatsu",
+   "anos": "2013–2014",
+   "cont": "serie"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider Gaim",
+   "canonicidade": "principal"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "heisei"
+ ],
+ "id": "kamen-rider-gaim",
+ "nome": "Kamen Rider Gaim",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "A guerra de Zawame"
+  ],
+  "fonte": "wp-kr-gaim",
+  "personagensNomeados": 21,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "em parte: a base é viagem no tempo e cronocinese; Tsukuyomi e os Time Jackers controlam o tempo",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-zi-o"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "os Ride Watches com os poderes dos Riders anteriores, no Ziku-Driver",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-zi-o"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "reunindo os Ride Watches dos antecessores; os Time Jackers transformam pessoas com Another Watches",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a forma Revive pode matar Geiz se usada demais; virar Ohma Zi-O é o destino que Sougo quer evitar",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "os Another Riders só caem com o Ride Watch certo ou uma forma mais forte; Swartz tira a cronocinese dos Time Jackers quando quer",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem tem os Ride Watches e o cinto",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "os poderes dos 19 Riders Heisei anteriores passam a Sougo; o título de Woz passa entre versões",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "o Ziku-Driver, o Time Mazine e os Ride Watches",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Geiz morre e volta com o reinício da linha do tempo; Heure e Ora morrem e também voltam na nova linha do tempo",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "viagem no tempo entre o presente e 2068; convergência de multiversos; o reinício da linha do tempo; o Outro Mundo de Swartz",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, androides e Imagin",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  }
+ ]
+}

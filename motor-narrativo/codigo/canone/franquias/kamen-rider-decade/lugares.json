@@ -1,0 +1,88 @@
+{
+ "lugares": [
+  {
+   "id": "mundo-de-natsumi",
+   "nome": "Mundo de Natsumi",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "mundo-de-kuuga",
+   "nome": "Mundo de Kuuga",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "mundo-de-kiva",
+   "nome": "Mundo de Kiva",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "mundo-de-ryuki",
+   "nome": "Mundo de Ryuki",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "mundo-de-blade",
+   "nome": "Mundo de Blade",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "mundo-de-faiz",
+   "nome": "Mundo de Faiz",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "mundo-de-agito",
+   "nome": "Mundo de Agito",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "mundo-de-den-o",
+   "nome": "Mundo de Den-O",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "mundo-de-kabuto",
+   "nome": "Mundo de Kabuto",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "mundo-de-hibiki",
+   "nome": "Mundo de Hibiki",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "mundo-de-amazon",
+   "nome": "Mundo de Amazon",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "mundo-de-diend",
+   "nome": "Mundo de Diend",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  }
+ ]
+}

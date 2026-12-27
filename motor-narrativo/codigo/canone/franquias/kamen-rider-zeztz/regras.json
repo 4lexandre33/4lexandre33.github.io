@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: os Nightmares atacam pelos sonhos, e a luta acontece no mundo dos sonhos e no real",
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-zeztz"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o ZEZTZ Driver com Capsems, somado ao sonho lúcido treinado pela CODE",
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-zeztz"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "o Comandante Zero recruta Baku e lhe dá o cinto; ele foi treinado em sonho lúcido desde criança",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não descreve custos; Baku morre e volta ao começo",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve limites explícitos; os Nightmares consomem quem sonha com malícia",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "agentes da CODE treinados em sonho lúcido",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "os Code Numbers passam entre agentes; Sieg foi o Code Number One",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "o ZEZTZ Driver, as Capsems e o androide CODE Zeroider",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Baku é morto e acorda no hospital antes do acidente; o Code Number Three é eliminado",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há o mundo dos sonhos e o real; Baku volta ao início da história depois de morrer; Sieg ficou mil anos preso",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, Nightmares e androides",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  }
+ ]
+}

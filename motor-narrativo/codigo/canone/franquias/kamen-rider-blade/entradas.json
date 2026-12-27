@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "pesquisador-board",
+   "nome": "ser pesquisador da BOARD",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-rider-system",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "familia-kurihara-e",
+   "nome": "morar com a família Kurihara",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-chalice",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "corpo-de-kenzaki",
+   "nome": "ser Kazuma Kenzaki ao entrar na BOARD",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-desselados",
+   "corpo": "kenzaki",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "lugares": [
+  {
+   "id": "festival",
+   "nome": "barracas de festival",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "escola-yuriko",
+   "nome": "escola onde Yuriko dá aula",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "restaurante-mitsuba",
+   "nome": "restaurante de Mitsuba",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "izakaya",
+   "nome": "izakaya de Futaba",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "dojo-tigre",
+   "nome": "dojo do Mestre Tigre",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "casa-ichiyo",
+   "nome": "casa de Ichiyo na montanha",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "tokyo-dome",
+   "nome": "Tokyo Dome",
+   "fontes": [
+    "wp-tojima"
+   ]
+  }
+ ]
+}

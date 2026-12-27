@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "toquio",
+   "nome": "Tóquio",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "yubari",
+   "nome": "Yubari",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "onigashima",
+   "nome": "Onigashima",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "passo-do-diabo",
+   "nome": "Passo do Diabo",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  }
+ ]
+}

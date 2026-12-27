@@ -1,0 +1,459 @@
+{
+ "personagens": [
+  {
+   "id": "takeshi",
+   "nome": "Takeshi Hongo (Kamen Rider 1)",
+   "papel": "herói",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hayato",
+   "nome": "Hayato Ichimonji (Kamen Rider 2)",
+   "papel": "herói",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tobei",
+   "nome": "Tobei Tachibana",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "taki",
+   "nome": "Kazuya Taki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "midorikawa",
+   "nome": "Hiroshi Midorikawa",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ruriko",
+   "nome": "Ruriko Midorikawa",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hiromi",
+   "nome": "Hiromi Nohara",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shiro",
+   "nome": "Shiro",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuri",
+   "nome": "Yuri",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rider-girls"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mari",
+   "nome": "Mari",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rider-girls"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "michi",
+   "nome": "Michi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rider-girls"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "emi",
+   "nome": "Emi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mika",
+   "nome": "Mika",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tokko",
+   "nome": "Tokko",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yokko",
+   "nome": "Yokko",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "corpo-infantil"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "choko",
+   "nome": "Choko",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rider-girls"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "goro",
+   "nome": "Goro Ishikura",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "naoki",
+   "nome": "Naoki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "corpo-infantil"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mitsuru",
+   "nome": "Mitsuru",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "corpo-infantil"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lider-shocker",
+   "nome": "Líder da Shocker",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shocker"
+    },
+    {
+     "org": "gel-shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zol",
+   "nome": "Coronel Zol (Homem-Lobo)",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "doutor-morte",
+   "nome": "Doutor Morte (Ikadevil)",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "embaixador-inferno",
+   "nome": "Embaixador do Inferno (Garagaranda)",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "general-black",
+   "nome": "General Black",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "gel-shocker"
+    },
+    {
+     "org": "geldam"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "homem-aranha",
+   "nome": "Homem-Aranha (monstro)",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "homem-morcego",
+   "nome": "Homem-Morcego",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "homem-escorpiao",
+   "nome": "Homem-Escorpião",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mulher-vespa",
+   "nome": "Mulher-Vespa",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tokageron",
+   "nome": "Tokageron (Ken Nomoto)",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "genero": "m"
+  }
+ ]
+}

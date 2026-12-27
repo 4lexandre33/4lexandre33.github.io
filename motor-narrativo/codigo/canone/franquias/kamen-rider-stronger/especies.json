@@ -1,0 +1,18 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "ciborgue",
+   "nome": "ciborgue",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  }
+ ]
+}

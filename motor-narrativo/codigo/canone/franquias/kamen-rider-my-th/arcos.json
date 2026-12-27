@@ -1,0 +1,27 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-my-th",
+   "nome": "O Meister e a jovem senhora",
+   "ordem": 1,
+   "obra": "kamen-rider-my-th",
+   "eventos": [
+    "ev-meister",
+    "ev-despertar",
+    "ev-tatsuomi",
+    "ev-rid",
+    "ev-datt",
+    "ev-shiori",
+    "ev-jyao",
+    "ev-poderoso",
+    "ev-capturados"
+   ],
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "bingebase-my-th"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "organizacoes": [
+  {
+   "id": "takeshi",
+   "nome": "Takeshi",
+   "lideres": [
+    "ichiro"
+   ],
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "filial-kanto",
+   "nome": "filial de Kanto",
+   "lideres": [
+    "ichiro"
+   ],
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  }
+ ]
+}

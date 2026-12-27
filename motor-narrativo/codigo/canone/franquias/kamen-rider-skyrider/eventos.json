@@ -1,0 +1,238 @@
+{
+ "eventos": [
+  {
+   "id": "ev-shido-preso",
+   "titulo": "a Neo-Shocker sequestra o cientista Keitaro Shido pela robótica dele",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "shido",
+    "general-monster"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "reliquia-roubada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "arco": "arco-kamen-rider-skyrider"
+  },
+  {
+   "id": "ev-sky-rider",
+   "titulo": "Shido convence a Neo-Shocker a deixá-lo operar o campista ferido Hiroshi Tsukuba e transforma a cirurgia no nascimento de Sky Rider",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "shido",
+    "hiroshi"
+   ],
+   "causas": [
+    "ev-shido-preso"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "arco": "arco-kamen-rider-skyrider"
+  },
+  {
+   "id": "ev-fuga",
+   "titulo": "Hiroshi é ferido de morte tentando salvar Shido, e os dois fogem",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "hiroshi",
+    "shido"
+   ],
+   "causas": [
+    "ev-sky-rider"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "arco": "arco-kamen-rider-skyrider"
+  },
+  {
+   "id": "ev-general-monster",
+   "titulo": "Sky Rider luta contra a filial japonesa, e o primeiro chefe, General Monster, é executado pelo Sky Kick",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "hiroshi",
+    "general-monster"
+   ],
+   "causas": [
+    "ev-fuga"
+   ],
+   "gatilhos": [
+    "lider-cai",
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "general-monster",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "arco": "arco-kamen-rider-skyrider"
+  },
+  {
+   "id": "ev-bomba",
+   "titulo": "Sky Rider e Shido desarmam uma Bomba Plus-Alpha; Shido parte para o Comitê Anti-Neo-Shocker",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "hiroshi",
+    "shido"
+   ],
+   "causas": [
+    "ev-general-monster"
+   ],
+   "gatilhos": [
+    "partida-de-alguem",
+    "tempo-se-esgotando"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "arco": "arco-kamen-rider-skyrider"
+  },
+  {
+   "id": "ev-blanca",
+   "titulo": "o Café Blanca de Genjiro Tani vira a base; o Doutor Meteor morre pelo Electro Shock de Stronger e o Professor Doc é morto por Shibirayjin",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "tani",
+    "doutor-meteor",
+    "professor-doc",
+    "stronger",
+    "shibirayjin"
+   ],
+   "causas": [
+    "ev-bomba"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "traicao-da-organizacao"
+   ],
+   "muda": [
+    {
+     "personagem": "doutor-meteor",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "professor-doc",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "arco": "arco-kamen-rider-skyrider",
+   "lugar": "cafe-blanca"
+  },
+  {
+   "id": "ev-majin",
+   "titulo": "o Almirante Majin, último chefe, é executado pelo chute triplo de Kamen Rider 2, Stronger e Sky Rider",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "majin",
+    "hayato",
+    "stronger",
+    "hiroshi"
+   ],
+   "causas": [
+    "ev-blanca"
+   ],
+   "gatilhos": [
+    "lider-cai",
+    "grupo-formado"
+   ],
+   "muda": [
+    {
+     "personagem": "majin",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "arco": "arco-kamen-rider-skyrider"
+  },
+  {
+   "id": "ev-gingaoh",
+   "titulo": "no filme, Gingaoh, invasor alienígena aliado da Neo-Shocker, é destruído com sua nave diante dos oito Riders",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "gingaoh",
+    "hiroshi"
+   ],
+   "causas": [
+    "ev-majin"
+   ],
+   "gatilhos": [
+    "invasao",
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "gingaoh",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "arco": "arco-kamen-rider-skyrider"
+  },
+  {
+   "id": "ev-grande-lider",
+   "titulo": "o Grande Líder é destruído por uma bomba pelos Riders reunidos",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "grande-lider",
+    "hiroshi"
+   ],
+   "causas": [
+    "ev-gingaoh"
+   ],
+   "gatilhos": [
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "grande-lider",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "arco": "arco-kamen-rider-skyrider"
+  }
+ ]
+}

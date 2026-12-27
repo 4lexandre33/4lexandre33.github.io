@@ -1,0 +1,231 @@
+{
+ "eventos": [
+  {
+   "id": "ev-smart-brain",
+   "titulo": "a corporação Smart Brain usa em segredo os Orphnoch para matar a humanidade e dominar o mundo",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "governo-mundial-esconde",
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "arco": "arco-kamen-rider-555"
+  },
+  {
+   "id": "ev-hanagata",
+   "titulo": "Hanagata, Orphnoch Bode e ex-chefe da Smart Brain, rouba as Rider Gears e as dá aos filhos adotivos, os Ryuseiji",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "hanagata",
+    "mari",
+    "keitaro",
+    "kusaka",
+    "mihara"
+   ],
+   "causas": [
+    "ev-smart-brain"
+   ],
+   "gatilhos": [
+    "reliquia-roubada",
+    "familia-adotiva"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "arco": "arco-kamen-rider-555"
+  },
+  {
+   "id": "ev-faiz",
+   "titulo": "Takumi Inui vira Kamen Rider Faiz para salvar Mari Sonoda",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "takumi",
+    "mari"
+   ],
+   "causas": [
+    "ev-hanagata"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "arco": "arco-kamen-rider-555"
+  },
+  {
+   "id": "ev-caca",
+   "titulo": "a Smart Brain caça Takumi para recuperar a Faiz Gear",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "takumi"
+   ],
+   "causas": [
+    "ev-faiz"
+   ],
+   "gatilhos": [
+    "jogo-mortal-anunciado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "arco": "arco-kamen-rider-555"
+  },
+  {
+   "id": "ev-coexistir",
+   "titulo": "alguns Orphnoch querem viver com os humanos e resistem à Smart Brain, que passa a caçá-los também",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "kiba",
+    "yuka",
+    "kaido"
+   ],
+   "causas": [
+    "ev-caca"
+   ],
+   "gatilhos": [
+    "rival-deserta",
+    "injustica-social"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "arco": "arco-kamen-rider-555"
+  },
+  {
+   "id": "ev-renegados",
+   "titulo": "a maioria dos Orphnoch renegados morre, fica neutra ou se une aos Ryuseiji",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "kiba",
+    "yuka",
+    "kaido"
+   ],
+   "causas": [
+    "ev-coexistir"
+   ],
+   "gatilhos": [
+    "alianca-instavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "arco": "arco-kamen-rider-555"
+  },
+  {
+   "id": "ev-policia",
+   "titulo": "a polícia de Tóquio descobre que os Orphnoch estão por trás dos assassinatos e faz experiências com os capturados sem entender as facções",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [],
+   "causas": [
+    "ev-renegados"
+   ],
+   "gatilhos": [
+    "injustica-social"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "arco": "arco-kamen-rider-555",
+   "lugar": "laboratorio-da-policia"
+  },
+  {
+   "id": "ev-mari",
+   "titulo": "Mari morre (episódio 33); antes, os testes de cinto de Hanagata mataram quem os usou",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "mari"
+   ],
+   "causas": [
+    "ev-policia"
+   ],
+   "gatilhos": [
+    "morte-do-amor"
+   ],
+   "muda": [
+    {
+     "personagem": "mari",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "arco": "arco-kamen-rider-555"
+  },
+  {
+   "id": "ev-rei",
+   "titulo": "o Rei Orphnoch desperta em Teruo Suzuki, menino amigo de Naoya Kaido e Keitaro Kikuchi",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "teruo",
+    "rei-orphnoch",
+    "kaido",
+    "keitaro"
+   ],
+   "causas": [
+    "ev-mari"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "crianca-sob-cuidado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "arco": "arco-kamen-rider-555"
+  },
+  {
+   "id": "ev-kusaka",
+   "titulo": "Masato Kusaka morre (episódio 48), e os portadores das Gears se unem para defender a humanidade",
+   "ordem": 19,
+   "era": "era-serie",
+   "participantes": [
+    "kusaka",
+    "takumi",
+    "mihara"
+   ],
+   "causas": [
+    "ev-rei"
+   ],
+   "gatilhos": [
+    "morte-de-amigo",
+    "grupo-formado"
+   ],
+   "muda": [
+    {
+     "personagem": "kusaka",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "arco": "arco-kamen-rider-555"
+  }
+ ]
+}

@@ -1,0 +1,253 @@
+{
+ "eventos": [
+  {
+   "id": "ev-congelamento",
+   "titulo": "uns seis meses antes da série, os Roidmudes, androides que desaceleram o tempo, provocam o Congelamento Global",
+   "ordem": 1,
+   "era": "era-antes",
+   "participantes": [
+    "heart",
+    "brain",
+    "medic"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "ataque-surpresa",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-drive-personagens"
+   ],
+   "lugar": "nordeste-asiatico"
+  },
+  {
+   "id": "ev-hayase",
+   "titulo": "o detetive Shinnosuke Tomari deixa sem querer o parceiro Akira Hayase gravemente ferido, perde a motivação e vai para a Divisão de Investigações Especiais",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "shinnosuke",
+    "hayase"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "culpa-por-morte",
+    "queda-em-desgraca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "arco": "arco-kamen-rider-drive",
+   "lugar": "centro-kuruma"
+  },
+  {
+   "id": "ev-belt",
+   "titulo": "Mr. Belt, IA que foi o cientista Krim Steinbelt antes de ser morto pelos Roidmudes, escolhe Shinnosuke para ser Kamen Rider Drive",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "belt",
+    "shinnosuke"
+   ],
+   "causas": [
+    "ev-hayase"
+   ],
+   "gatilhos": [
+    "guardiao-escolhido",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "arco": "arco-kamen-rider-drive"
+  },
+  {
+   "id": "ev-secreto",
+   "titulo": "Drive luta contra os Roidmudes em segredo, com o apoio da divisão",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "shinnosuke",
+    "kiriko",
+    "honganji",
+    "rinna",
+    "saijo"
+   ],
+   "causas": [
+    "ev-belt"
+   ],
+   "gatilhos": [
+    "identidade-dupla",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "arco": "arco-kamen-rider-drive"
+  },
+  {
+   "id": "ev-mach",
+   "titulo": "Go Shijima, irmão de Kiriko, vira Kamen Rider Mach",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "go",
+    "kiriko"
+   ],
+   "causas": [
+    "ev-secreto"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "arco": "arco-kamen-rider-drive"
+  },
+  {
+   "id": "ev-chase",
+   "titulo": "Chase, ex-Roidmude, rompe com eles, ganha emoções humanas e é ajudado por Kiriko",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "chase",
+    "kiriko"
+   ],
+   "causas": [
+    "ev-mach"
+   ],
+   "gatilhos": [
+    "rival-deserta",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "arco": "arco-kamen-rider-drive"
+  },
+  {
+   "id": "ev-banno",
+   "titulo": "Tenjuro Banno volta como Gold Drive e tenta um segundo Congelamento Global com o Sigma Circular; Go e Chase o detêm, e Chase se sacrifica",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "banno",
+    "go",
+    "chase"
+   ],
+   "causas": [
+    "ev-chase"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "chase",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "arco": "arco-kamen-rider-drive"
+  },
+  {
+   "id": "ev-brain-heart",
+   "titulo": "Brain se sacrifica para salvar Medic; Heart morre em paz, acreditando que humanos e Roidmudes podem conviver",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "brain",
+    "medic",
+    "heart"
+   ],
+   "causas": [
+    "ev-banno"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "reconciliacao"
+   ],
+   "muda": [
+    {
+     "personagem": "brain",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "heart",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "arco": "arco-kamen-rider-drive"
+  },
+  {
+   "id": "ev-final",
+   "titulo": "no final, a maioria dos Roidmudes é destruída, a divisão se desfaz, Mr. Belt é selado e Shinnosuke é promovido",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "shinnosuke",
+    "belt"
+   ],
+   "causas": [
+    "ev-brain-heart"
+   ],
+   "gatilhos": [
+    "primeira-vitoria",
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "arco": "arco-kamen-rider-drive",
+   "lugar": "policia-metro"
+  },
+  {
+   "id": "ev-filhos",
+   "titulo": "em filmes posteriores, Shinnosuke se casa com Kiriko e eles têm um filho, Eiji",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "shinnosuke",
+    "kiriko",
+    "eiji"
+   ],
+   "causas": [
+    "ev-final"
+   ],
+   "gatilhos": [
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ],
+   "arco": "arco-kamen-rider-drive"
+  }
+ ]
+}

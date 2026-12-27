@@ -1,0 +1,215 @@
+{
+ "eventos": [
+  {
+   "id": "ev-sahara",
+   "titulo": "depois da queda da Gorgom, Kotaro vive em paz com a família Sahara",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "kotaro",
+    "shunkichi",
+    "utako",
+    "shigeru",
+    "hitomi"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "familia-adotiva",
+    "volta-para-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "arco": "arco-kamen-rider-black-rx"
+  },
+  {
+   "id": "ev-crise",
+   "titulo": "o Império Crise chega para acabar com a humanidade e dominar a Terra",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "grande-senhor",
+    "jark"
+   ],
+   "causas": [
+    "ev-sahara"
+   ],
+   "gatilhos": [
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "arco": "arco-kamen-rider-black-rx"
+  },
+  {
+   "id": "ev-recusa",
+   "titulo": "Kotaro se recusa a ajudá-los, e o Império o lança de volta à Terra com o cinto quebrado",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "kotaro",
+    "jark"
+   ],
+   "causas": [
+    "ev-crise"
+   ],
+   "gatilhos": [
+    "exilio",
+    "perda-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "arco": "arco-kamen-rider-black-rx"
+  },
+  {
+   "id": "ev-rx",
+   "titulo": "ele acorda e descobre que os raios do sol lhe deram o poder de Kamen Rider Black RX",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "kotaro"
+   ],
+   "causas": [
+    "ev-recusa"
+   ],
+   "gatilhos": [
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "arco": "arco-kamen-rider-black-rx"
+  },
+  {
+   "id": "ev-formas",
+   "titulo": "pelos títulos dos episódios, surgem Robo Rider (ep. 15) e Bio Rider (ep. 17)",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "kotaro"
+   ],
+   "causas": [
+    "ev-rx"
+   ],
+   "gatilhos": [
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "arco": "arco-kamen-rider-black-rx"
+  },
+  {
+   "id": "ev-shadow-moon",
+   "titulo": "Shadow Moon aparece (ep. 22), e as forças do General Jark seguem atacando, como na vingança de Bosgan (ep. 26)",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "shadow-moon",
+    "jark",
+    "bosgan"
+   ],
+   "causas": [
+    "ev-formas"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "arco": "arco-kamen-rider-black-rx"
+  },
+  {
+   "id": "ev-deserto",
+   "titulo": "uma falta de água transforma Tóquio num deserto (eps. 29–30)",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "kotaro"
+   ],
+   "causas": [
+    "ev-shadow-moon"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "arco": "arco-kamen-rider-black-rx",
+   "lugar": "toquio-deserta"
+  },
+  {
+   "id": "ev-ponte-seto",
+   "titulo": "uma batalha decisiva na Ponte Seto (ep. 33)",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "kotaro"
+   ],
+   "causas": [
+    "ev-deserto"
+   ],
+   "gatilhos": [
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "arco": "arco-kamen-rider-black-rx",
+   "lugar": "ponte-seto"
+  },
+  {
+   "id": "ev-investida",
+   "titulo": "os Riders fazem uma investida final (ep. 46)",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "kotaro"
+   ],
+   "causas": [
+    "ev-ponte-seto"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "arco": "arco-kamen-rider-black-rx"
+  },
+  {
+   "id": "ev-final",
+   "titulo": "o último episódio, \"Um Amanhã Brilhante!\" (ep. 47)",
+   "ordem": 19,
+   "era": "era-serie",
+   "participantes": [
+    "kotaro",
+    "grande-senhor"
+   ],
+   "causas": [
+    "ev-investida"
+   ],
+   "gatilhos": [
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "arco": "arco-kamen-rider-black-rx"
+  }
+ ]
+}

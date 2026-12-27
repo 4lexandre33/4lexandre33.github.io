@@ -1,0 +1,52 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-zi-o"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Zi-O (2018–2019)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-zi-o"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "futuro-2068",
+   "nome": "o futuro de 2068",
+   "descricao": "a distopia de Ohma Zi-O",
+   "fontes": [
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "outro-mundo",
+   "nome": "Outro Mundo",
+   "descricao": "dimensão de bolso de Swartz para invocar Riders",
+   "fontes": [
+    "wp-kr-zi-o-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "dia-ohma",
+   "nome": "Dia de Ohma",
+   "descricao": "a data em que Sougo estava destinado a virar Ohma Zi-O",
+   "fontes": [
+    "wp-kr-zi-o-personagens"
+   ]
+  }
+ ]
+}

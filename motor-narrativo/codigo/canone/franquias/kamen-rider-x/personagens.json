@@ -1,0 +1,257 @@
+{
+ "personagens": [
+  {
+   "id": "keisuke",
+   "nome": "Keisuke Jin (Kamen Rider X)",
+   "papel": "herói",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "keitaro",
+   "nome": "Keitaro Jin",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryoko",
+   "nome": "Ryoko Mizuki",
+   "papel": "aliado",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "god"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kiriko",
+   "nome": "Kiriko Mizuki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "interpol"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tobei",
+   "nome": "Tobei Tachibana",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chiko",
+   "nome": "Chiko",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mako",
+   "nome": "Mako",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "comandante-god",
+   "nome": "Comandante-Geral da G.O.D.",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "god"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "apollogeist",
+   "nome": "Apollogeist",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "god"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "king-dark",
+   "nome": "King Dark",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "god"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "noroi",
+   "nome": "Dr. Noroi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "god"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "atlas",
+   "nome": "Atlas Braço-Forte",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "god"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hercules",
+   "nome": "Hércules",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "god"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sayoko",
+   "nome": "Sayoko",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kibara",
+   "nome": "Kibara",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hayato",
+   "nome": "Hayato Ichimonji (Kamen Rider 2)",
+   "papel": "herói",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shiro",
+   "nome": "Shiro Kazami (Kamen Rider V3)",
+   "papel": "herói",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "genero": "m"
+  }
+ ]
+}

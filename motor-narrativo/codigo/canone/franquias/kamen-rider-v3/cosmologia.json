@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider V3 (1973–1974)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-destron",
+   "nome": "Japão e as divisões da Destron",
+   "descricao": "a Destron tem generais vindos da Alemanha, da África, do Tibete e da Mongólia",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "26-poderes",
+   "nome": "os 26 poderes de V3",
+   "descricao": "V3 tem 26 poderes especiais, a maioria revelada ao longo da série",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  }
+ ]
+}

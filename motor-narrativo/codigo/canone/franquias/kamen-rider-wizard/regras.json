@@ -1,0 +1,106 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: magia, Fantasmas nascidos do desespero dos Portadores e rituais como o Sabbath",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-wizard"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a mana, usada pelos Wizard Rings, e os Fantasmas interiores como WizarDragon e Beast Chimera",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-wizard"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Haruto domina o Fantasma interior durante o Sabbath; Kosuke faz um pacto com Chimera; os Magos usam formas em série",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "Chimera devora Kosuke se não for alimentada; o Sabbath mata Portadores para criar Fantasmas",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "as formas Dragon precisam de WizarDragon; a magia pode ser perdida; os Fantasmas só se regeneram com mana suficiente",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "os Portadores que resistem ao Fantasma interior",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Kosuke e Wajima tomam aprendizes no final",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "anéis mágicos feitos por Wajima e os cintos WizarDriver e Beast Driver",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a Pedra Filosofal mantém Koyomi meio viva; tirá-la a mata de novo; Medusa e Fueki morrem",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há o Submundo, a Terra Mágica e o Mundo dentro da Pedra Mágica",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses; Amadum governa o mundo da Pedra Mágica",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, Portadores e Fantasmas",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  }
+ ]
+}

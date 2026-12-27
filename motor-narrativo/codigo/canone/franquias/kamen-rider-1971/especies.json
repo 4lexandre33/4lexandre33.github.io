@@ -1,0 +1,19 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "ciborgue",
+   "nome": "humano modificado (kaizō ningen)",
+   "descricao": "ciborgue feito pela Shocker",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  }
+ ]
+}

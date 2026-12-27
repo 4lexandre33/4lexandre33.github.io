@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Stronger (1975)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao-black-satan",
+   "nome": "Japão sob a Black Satan",
+   "descricao": "a Black Satan e depois o Exército Delza agem no Japão",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "charge-up-limite",
+   "nome": "limite do Charge Up",
+   "descricao": "a forma Charge Up tem de ser usada em menos de um minuto, senão Stronger explode",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  }
+ ]
+}

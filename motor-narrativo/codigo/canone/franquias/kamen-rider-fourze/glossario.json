@@ -1,0 +1,305 @@
+{
+ "termos": [
+  {
+   "id": "zodiarts-t",
+   "termo": "Zodiarts",
+   "original": "Zodiarts",
+   "def": "monstros feitos de quem usa Switches",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "switchers",
+   "termo": "Switchers",
+   "original": "Switchers",
+   "def": "humanos que usam Zodiarts Switches",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "zodiarts-switch",
+   "termo": "Zodiarts Switch",
+   "original": "Zodiarts Switch",
+   "def": "aparelho que converte energia em Zodiarts",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "horoscopes-t",
+   "termo": "Horoscopes",
+   "original": "Horoscopes",
+   "def": "Zodiarts poderosos do zodíaco",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "dustards",
+   "termo": "Dustards",
+   "original": "Dustards",
+   "def": "soldados criados pelos Horoscopes",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "apresentadores",
+   "termo": "Apresentadores",
+   "original": "Presenters",
+   "def": "alienígenas que mandaram o Core Switch",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "core-switch",
+   "termo": "Core Switch",
+   "original": "Core Switch",
+   "def": "a origem do Fourze System e dos Switches",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "energia-cosmica-t",
+   "termo": "Energia Cósmica",
+   "original": "Cosmic Energy",
+   "def": "fonte da tecnologia",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "fourze-system",
+   "termo": "Fourze System",
+   "original": "Fourze System",
+   "def": "traje, cinto e Astroswitches",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "astroswitches",
+   "termo": "Astroswitches",
+   "original": "Astroswitches",
+   "def": "40 switches numerados",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "fourze-driver",
+   "termo": "Fourze Driver",
+   "original": "Fourze Driver",
+   "def": "o cinto com os Astroswitches",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "base-states",
+   "termo": "Base States",
+   "original": "Base States",
+   "def": "a forma básica branca",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "modulos",
+   "termo": "Módulos Fourze",
+   "original": "Fourze Modules",
+   "def": "acessórios para ataques",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "limit-break",
+   "termo": "Limit Break",
+   "original": "Limit Break",
+   "def": "ataque final",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "states",
+   "termo": "States",
+   "original": "States",
+   "def": "formas como Elek, Fire, Magnet e Cosmic",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "osto-t",
+   "termo": "OSTO",
+   "original": "OSTO",
+   "def": "a organização que criou a tecnologia espacial",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "supernova",
+   "termo": "Supernova",
+   "original": "Supernova",
+   "def": "poder avançado de um Horoscope",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "estrela-ressurreicao",
+   "termo": "Estrela da Ressurreição",
+   "original": "Resurrection Star",
+   "def": "gema que faz Switchers virarem Horoscopes",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "dia-despertar",
+   "termo": "Dia do Despertar",
+   "original": "Day of Awakening",
+   "def": "o dia do contato planejado por Gamou",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "powerdizer",
+   "termo": "Powerdizer",
+   "original": "Powerdizer",
+   "def": "exotraje pilotado por Shun",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "meteor-driver",
+   "termo": "Meteor Driver",
+   "original": "Meteor Driver",
+   "def": "o cinto de Meteor",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "zeber",
+   "termo": "Zeber",
+   "original": "Zeber",
+   "def": "aparelho que rouba energia psíquica",
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

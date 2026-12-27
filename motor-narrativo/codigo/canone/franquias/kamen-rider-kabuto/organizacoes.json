@@ -1,0 +1,21 @@
+{
+ "organizacoes": [
+  {
+   "id": "zect",
+   "nome": "ZECT",
+   "lideres": [
+    "kagami"
+   ],
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "zectroopers",
+   "nome": "ZECTroopers",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  }
+ ]
+}

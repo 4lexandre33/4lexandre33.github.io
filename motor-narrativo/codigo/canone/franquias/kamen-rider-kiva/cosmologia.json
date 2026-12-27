@@ -1,0 +1,54 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Kiva (2008–2009)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "era-1986",
+   "nome": "1986",
+   "ancora": "obra",
+   "ordem": 0.5,
+   "descricao": "a luta de Otoya Kurenai contra os Fangire",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-demonio",
+   "nome": "Mundo Demoníaco",
+   "descricao": "cenário do filme O Rei do Castelo no Mundo Demoníaco",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "kiva-rei",
+   "nome": "Kiva, o rei dos vampiros",
+   "descricao": "\"Kiva\" abrevia \"King of Vampire\"",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  }
+ ]
+}

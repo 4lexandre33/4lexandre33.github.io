@@ -1,0 +1,41 @@
+{
+ "organizacoes": [
+  {
+   "id": "clube-kr",
+   "nome": "Clube Kamen Rider",
+   "lideres": [
+    "gentaro"
+   ],
+   "fontes": [
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "horoscopes",
+   "nome": "Horoscopes",
+   "lideres": [
+    "gamou"
+   ],
+   "fontes": [
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "osto",
+   "nome": "OSTO",
+   "fontes": [
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "liga-monstros",
+   "nome": "Liga dos Monstros",
+   "lideres": [
+    "saburo"
+   ],
+   "fontes": [
+    "wp-kr-fourze-personagens"
+   ]
+  }
+ ]
+}

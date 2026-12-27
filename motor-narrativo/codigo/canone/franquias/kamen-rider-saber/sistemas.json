@@ -1,0 +1,25 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-saber",
+   "nome": "Wonder Ride Books e Seiken",
+   "recurso": "livros e espadas sagradas",
+   "regras": [
+    "os Riders se transformam com um Wonder Ride Book e uma Seiken ou um cinto",
+    "livros do mesmo elemento do Rider dão mais poder",
+    "a SworDriver combina até três livros"
+   ],
+   "limites": [
+    "o Primitive Dragon possuía Touma até ele fazer amizade com o livro",
+    "os Megid se regeneram até os Alter Ride Books serem destruídos"
+   ],
+   "niveis": [
+    "Wonder Rider",
+    "Wonder Combo"
+   ],
+   "fontes": [
+    "wp-kr-saber-personagens"
+   ]
+  }
+ ]
+}

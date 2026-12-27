@@ -16,7 +16,7 @@ L.elenco([('sento','Sento Kiryu (Build)','herói',[]),('ryuga','Ryuga Banjo (Cro
 L.linha('A guerra das três nações',[
  ('ev-nascita','o físico genial e sem memória Sento Kiryu é acolhido por Soichi Isurugi no café Nascita',['sento','soichi','misora'],['perda-de-memoria','familia-adotiva'],'nascita'),
  ('ev-ryuga','Ryuga Banjo, que nasceu com a essência de Evolto, é acusado do assassinato de Taro Satou e depois se une a Sento',['ryuga','sento'],['lei-injusta','aliado-improvavel']),
- ('ev-pandora','a Faust, as Indústrias Namba e a Tribo do Sangue disputam a Caixa de Pandora, e o Desastre do Skywall devasta o mundo',['soichi','namba-juzaburo','evolto'],['artefato-encontrado','fim-do-mundo-iminente']),
+ ('ev-pandora','a Faust, as Indústrias Namba e a Tribo do Sangue disputam a Caixa de Pandora, e o Desastre do Skywall divide o Japão em três territórios',['soichi','namba-juzaburo','evolto'],['artefato-encontrado','fim-do-mundo-iminente']),
  ('ev-katsuragi','revela-se que Sento é Takumi Katsuragi, que teve a memória apagada e o rosto trocado com o músico Taro Satou',['sento','shinobu'],['identidade-dupla','segredo-de-familia']),
  ('ev-hard-smash','os Hard Smash de Hokuto lutam pela nação; Aoba morre em batalha e Kiba morre protegendo Kazumi',['aoba','kiba','kazumi','akaba'],['guerra-declarada','sacrificio-por-ele'],'hokuto',[('aoba','vivo',False),('kiba','vivo',False)]),
  ('ev-kazumi','Kazumi Sawatari morre ao se transformar com a Grease Blizzard apesar do aviso de overdose de Gás Nebula',['kazumi'],['sacrificio-por-ele','morte-de-amigo'],None,[('kazumi','vivo',False)]),

@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-geats:reality-mortal",
+   "nivel": 3,
+   "universo": "kamen-rider-geats",
+   "nome": "o reality show mortal",
+   "def": "gente do futuro assiste a um torneio de sobrevivência como diversão",
+   "pais": [
+    "jogo-mortal-anunciado"
+   ],
+   "exemplos": [
+    "ev-keiwa",
+    "ev-royale"
+   ],
+   "fontes": [
+    "wp-kr-geats"
+   ]
+  },
+  {
+   "id": "kamen-rider-geats:reencarnado-eterno",
+   "nivel": 3,
+   "universo": "kamen-rider-geats",
+   "nome": "o reencarnado eterno",
+   "def": "o herói reencarna por séculos procurando a mãe",
+   "pais": [
+    "renascer-com-memorias",
+    "memorias-de-outra-vida"
+   ],
+   "exemplos": [
+    "ev-nascimento",
+    "ev-vidas"
+   ],
+   "fontes": [
+    "wp-kr-geats"
+   ]
+  },
+  {
+   "id": "kamen-rider-geats:desejo-do-vencedor",
+   "nivel": 3,
+   "universo": "kamen-rider-geats",
+   "nome": "o desejo do vencedor",
+   "def": "o vencedor pode refazer o mundo com um desejo, com consequências",
+   "pais": [
+    "negociacao",
+    "mundo-novo"
+   ],
+   "exemplos": [
+    "ev-desejo-keiwa"
+   ],
+   "fontes": [
+    "wp-kr-geats"
+   ]
+  },
+  {
+   "id": "kamen-rider-geats:heroi-vira-criador",
+   "nivel": 3,
+   "universo": "kamen-rider-geats",
+   "nome": "o herói que vira criador",
+   "def": "o herói ganha o poder de criação e o usa para acabar com o jogo",
+   "pais": [
+    "ascensao-ao-poder",
+    "sacrificio-por-ele"
+   ],
+   "exemplos": [
+    "ev-deus",
+    "ev-apagar"
+   ],
+   "fontes": [
+    "wp-kr-geats"
+   ]
+  },
+  {
+   "id": "kamen-rider-geats:amigo-do-lado-inimigo",
+   "nivel": 3,
+   "universo": "kamen-rider-geats",
+   "nome": "o amigo do lado inimigo",
+   "def": "um competidor vence o torneio dos monstros e vira o deus deles",
+   "pais": [
+    "amigo-feito-inimigo"
+   ],
+   "exemplos": [
+    "ev-jyamashin"
+   ],
+   "fontes": [
+    "wp-kr-geats"
+   ]
+  }
+ ]
+}

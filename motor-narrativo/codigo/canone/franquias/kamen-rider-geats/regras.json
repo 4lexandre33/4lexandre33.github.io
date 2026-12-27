@@ -1,0 +1,106 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: Ace reencarna, há uma Deusa da Criação que realiza desejos e um Deus da Criação",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-geats"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o Desire Driver com ID Core e Raise Buckles fornecidos pelo DGP",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-geats"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "sendo escolhido para o DGP e recebendo o cinto; mais buckles vêm de lutar contra Jyamato",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "quem perde esquece tudo e perde a motivação; os Jyamato Buckles transformam em Jyamato",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "até dois buckles por vez; o Boost é ejetado depois do golpe final; o Boost Mark II faz desmaiar",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "os jogadores escolhidos e a equipe do DGP",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Ace é filho de uma navegadora do DGP e de um Dezashin",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "Desire Drivers, ID Cores, Raise Buckles e o Spider Phone",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "reversível por desejos e soros: a família de Keiwa é revivida e morre de novo, Sara é revivida; Suel é morto de vez",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "o DGP vem de uma Terra futura em ruínas; Ace reencarna desde 21 a.C.",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a Deusa da Criação realiza desejos; Ace vira o Deus da Criação; Jyamashin e Dezashin são títulos divinos",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, gente do futuro e Jyamato",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  }
+ ]
+}

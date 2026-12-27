@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-gavv:familia-monstruosa",
+   "nivel": 3,
+   "universo": "kamen-rider-gavv",
+   "nome": "a família monstruosa",
+   "def": "o herói é filho da família que comanda os monstros e foge dela",
+   "pais": [
+    "exilio",
+    "rivalidade-de-irmaos"
+   ],
+   "exemplos": [
+    "ev-shoma",
+    "ev-lango"
+   ],
+   "fontes": [
+    "wp-kr-gavv"
+   ]
+  },
+  {
+   "id": "kamen-rider-gavv:felicidade-roubada",
+   "nivel": 3,
+   "universo": "kamen-rider-gavv",
+   "nome": "a felicidade roubada",
+   "def": "os monstros transformam a felicidade das pessoas em doces viciantes",
+   "pais": [
+    "vilao-revela-plano",
+    "epidemia"
+   ],
+   "exemplos": [
+    "ev-doces-claros"
+   ],
+   "fontes": [
+    "wp-kr-gavv"
+   ]
+  },
+  {
+   "id": "kamen-rider-gavv:orgao-implantado",
+   "nivel": 3,
+   "universo": "kamen-rider-gavv",
+   "nome": "o órgão implantado",
+   "def": "um cientista dá ao humano o órgão dos monstros para ele lutar",
+   "pais": [
+    "despertar-de-poder",
+    "maldicao"
+   ],
+   "exemplos": [
+    "ev-hanto"
+   ],
+   "fontes": [
+    "wp-kr-gavv"
+   ]
+  },
+  {
+   "id": "kamen-rider-gavv:irmao-vingador",
+   "nivel": 3,
+   "universo": "kamen-rider-gavv",
+   "nome": "o irmão vingador",
+   "def": "um monstro se infiltra na empresa da família que matou seu irmão",
+   "pais": [
+    "espiao-no-grupo",
+    "juramento-de-vinganca"
+   ],
+   "exemplos": [
+    "ev-rakia"
+   ],
+   "fontes": [
+    "wp-kr-gavv"
+   ]
+  },
+  {
+   "id": "kamen-rider-gavv:portais-fechados",
+   "nivel": 3,
+   "universo": "kamen-rider-gavv",
+   "nome": "os portais fechados",
+   "def": "fechar a passagem entre os mundos deixa muitos presos do lado errado",
+   "pais": [
+    "exilio",
+    "portal-para-outro-reino"
+   ],
+   "exemplos": [
+    "ev-portais",
+    "ev-final"
+   ],
+   "fontes": [
+    "wp-kr-gavv"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Blade (2004–2005)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "era-batalha-antiga",
+   "nome": "a Batalha Real antiga",
+   "ancora": "antes-da-obra",
+   "ordem": -1,
+   "descricao": "há uns 10 mil anos, 52 Undead lutaram, e o Undead Humano venceu",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra-blade",
+   "nome": "Terra",
+   "descricao": "o prêmio da Batalha Real",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "batalha-real",
+   "nome": "Batalha Real dos Undead",
+   "descricao": "os Undead lutam pelo domínio da Terra; se o Joker vencer, toda a vida acaba",
+   "fontes": [
+    "wp-kr-blade",
+    "wp-kr-blade-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+ "termos": [
+  {
+   "id": "eyecon",
+   "termo": "Eyecon",
+   "original": "Eyecon",
+   "def": "recipiente de espírito usado para transformar",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "gamma-t",
+   "termo": "Gamma",
+   "original": "Gamma",
+   "def": "seres extradimensionais",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "gammisers",
+   "termo": "Gammisers",
+   "original": "Gammisers",
+   "def": "o panteão de IAs de segurança dos Gamma",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "grande-olho",
+   "termo": "Grande Olho",
+   "original": "Great Eye",
+   "def": "consciência coletiva onipotente",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "damashii",
+   "termo": "Damashii",
+   "original": "Damashii",
+   "def": "a forma \"espírito\" de um Rider",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "hoodie",
+   "termo": "Hoodie Ghosts",
+   "original": "Hoodie Ghosts",
+   "def": "espíritos de figuras históricas",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "eyecons-heroicos",
+   "termo": "Eyecons heroicos",
+   "original": "Heroic Eyecons",
+   "def": "os 15 Eyecons com esses espíritos",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "gamma-assault",
+   "termo": "Gamma Assault",
+   "original": "Gamma Assault",
+   "def": "soldado Gamma básico",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "gamma-superior",
+   "termo": "Gamma Superior",
+   "original": "Gamma Superior",
+   "def": "Gamma que toma forma humana",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "gamma-ultima",
+   "termo": "Gamma Ultima",
+   "original": "Gamma Ultima",
+   "def": "Gamma real ou promovido",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "gamma-gigante",
+   "termo": "Gamma Gigante",
+   "original": "Giant Gamma",
+   "def": "Gamma que absorveu um Hoodie Ghost",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "projeto-demia",
+   "termo": "Projeto Demia",
+   "original": "Demia Project",
+   "def": "plano de Adonis de guardar almas",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "ghost-driver",
+   "termo": "Ghost Driver",
+   "original": "Ghost Driver",
+   "def": "o cinto dos Eyecons",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "eyecon-driver-g",
+   "termo": "Eyecon Driver G",
+   "original": "Eyecon Driver G",
+   "def": "cinto da Grateful Damashii",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "grateful",
+   "termo": "Grateful Damashii",
+   "original": "Grateful Damashii",
+   "def": "forma com os 15 Eyecons heroicos",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "mugen",
+   "termo": "Mugen Damashii",
+   "original": "Mugen Damashii",
+   "def": "forma final movida pelas emoções dos amigos",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "toucon",
+   "termo": "Toucon Boost Damashii",
+   "original": "Toucon Boost Damashii",
+   "def": "forma movida pela alma de Ryu",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "gan-gun-saber",
+   "termo": "Gan Gun Saber",
+   "original": "Gan Gun Saber",
+   "def": "arma reconfigurável",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "omega-drive",
+   "termo": "Omega Drive",
+   "original": "Omega Drive",
+   "def": "o golpe final de Ghost",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "eyeser",
+   "termo": "Great Eyeser",
+   "original": "Great Eyeser",
+   "def": "os Gammisers fundidos ao Grande Olho",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "shiranui",
+   "termo": "spray Shiranui",
+   "original": "Shiranui spray",
+   "def": "deixa ver os Gamma sem Eyecon",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "personagens": [
+  {
+   "id": "daisuke",
+   "nome": "Daisuke Yamamoto (Kamen Rider Amazon)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tobei",
+   "nome": "Tobei Tachibana",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "masahiko",
+   "nome": "Masahiko Okamura",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ritsuko",
+   "nome": "Ritsuko Okamura",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "bago",
+   "nome": "Ancião Bago",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kosaka",
+   "nome": "Professor Kosaka",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "toupeira",
+   "nome": "Homem-Fera Toupeira",
+   "papel": "aliado",
+   "especie": "homem-fera",
+   "afiliacoes": [
+    {
+     "org": "gedon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gorgos",
+   "nome": "Demônio de Dez Faces Gorgos",
+   "papel": "vilão",
+   "especie": "homem-fera",
+   "afiliacoes": [
+    {
+     "org": "gedon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zero",
+   "nome": "Imperador Zero",
+   "papel": "vilão",
+   "especie": "homem-fera",
+   "afiliacoes": [
+    {
+     "org": "garanda"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cogumelo",
+   "nome": "Homem-Fera Cogumelo",
+   "papel": "vilão",
+   "especie": "homem-fera",
+   "afiliacoes": [
+    {
+     "org": "garanda"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "megaloptera",
+   "nome": "Homem-Fera Megalóptero",
+   "papel": "vilão",
+   "especie": "homem-fera",
+   "afiliacoes": [
+    {
+     "org": "gedon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gengoro",
+   "nome": "Homem-Fera Gengoro",
+   "papel": "vilão",
+   "especie": "homem-fera",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pre-amazon",
+   "nome": "Pré-Amazon",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kitty",
+   "nome": "Kitty",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jungler",
+   "nome": "Jungler",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "genero": "m"
+  }
+ ]
+}

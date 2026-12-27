@@ -1,0 +1,28 @@
+{
+ "organizacoes": [
+  {
+   "id": "policia",
+   "nome": "polícia (unidade G3)",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "ga",
+   "nome": "GA",
+   "lideres": [
+    "risa"
+   ],
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "lords-org",
+   "nome": "raça dos Lords",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  }
+ ]
+}

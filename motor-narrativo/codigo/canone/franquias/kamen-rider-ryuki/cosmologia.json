@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Ryuki (2002–2003)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-espelho",
+   "nome": "Mundo do Espelho",
+   "descricao": "dimensão paralela de monstros onde só os Riders podem existir",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "so-um-rider",
+   "nome": "só um Rider sobrevive",
+   "descricao": "a regra única do criador: só um Rider pode restar, e o vencedor ganha um desejo",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  }
+ ]
+}

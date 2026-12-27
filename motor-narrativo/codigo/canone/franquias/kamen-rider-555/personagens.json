@@ -1,0 +1,266 @@
+{
+ "personagens": [
+  {
+   "id": "takumi",
+   "nome": "Takumi Inui (Faiz)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mari",
+   "nome": "Mari Sonoda",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ryuseiji"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "keitaro",
+   "nome": "Keitaro Kikuchi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ryuseiji"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kiba",
+   "nome": "Yuji Kiba (Orga)",
+   "papel": "neutro",
+   "especie": "orphnoch",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuka",
+   "nome": "Yuka Osada",
+   "papel": "neutro",
+   "especie": "orphnoch",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kaido",
+   "nome": "Naoya Kaido",
+   "papel": "neutro",
+   "especie": "orphnoch",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kusaka",
+   "nome": "Masato Kusaka (Kaixa)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ryuseiji"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mihara",
+   "nome": "Shuji Mihara (Delta)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ryuseiji"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hanagata",
+   "nome": "Hanagata (Orphnoch Bode)",
+   "papel": "neutro",
+   "especie": "orphnoch",
+   "afiliacoes": [
+    {
+     "org": "ryuseiji"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "teruo",
+   "nome": "Teruo Suzuki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rei-orphnoch",
+   "nome": "Rei Orphnoch",
+   "papel": "vilão",
+   "especie": "orphnoch",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takuma",
+   "nome": "Itsuro Takuma",
+   "papel": "vilão",
+   "especie": "orphnoch",
+   "afiliacoes": [
+    {
+     "org": "lucky-clover"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kitazaki",
+   "nome": "Kitazaki",
+   "papel": "vilão",
+   "especie": "androide",
+   "afiliacoes": [
+    {
+     "org": "lucky-clover"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arch",
+   "nome": "Arch Orphnoch",
+   "papel": "vilão",
+   "especie": "orphnoch",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "caranguejo",
+   "nome": "Orphnoch Caranguejo",
+   "papel": "vilão",
+   "especie": "orphnoch",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chie",
+   "nome": "Chie Morishita",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "toda",
+   "nome": "Eiichi Toda",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aoki",
+   "nome": "Shigehisa Aoki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-555"
+   ],
+   "genero": "m"
+  }
+ ]
+}

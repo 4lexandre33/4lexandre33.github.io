@@ -1,0 +1,60 @@
+{
+ "lugares": [
+  {
+   "id": "hokkaido",
+   "nome": "Hokkaido",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "nagano",
+   "nome": "Nagano",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "departamento-de-policia-metropolitana-de-toquio",
+   "nome": "Departamento de Polícia Metropolitana de Tóquio",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "universidade-johnan",
+   "nome": "Universidade Johnan",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "cafe-pole-pole",
+   "nome": "café Pole Pole",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "creche-wakaba",
+   "nome": "Creche Wakaba",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "hospital-universitario-kanto",
+   "nome": "Hospital Universitário Kanto",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "estacao-ochanomizu",
+   "nome": "Estação Ochanomizu",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  }
+ ]
+}

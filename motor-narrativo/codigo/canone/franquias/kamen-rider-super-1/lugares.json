@@ -1,0 +1,60 @@
+{
+ "lugares": [
+  {
+   "id": "estados-unidos",
+   "nome": "Estados Unidos",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "vila-yamabiko",
+   "nome": "vila Yamabiko",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "terra-dourada-do-dogma",
+   "nome": "Terra Dourada do Dogma",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "cemiterio-dos-monstros",
+   "nome": "Cemitério dos Monstros",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "farol",
+   "nome": "farol",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "zoologico",
+   "nome": "zoológico",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "mansao-ninho-de-aranha",
+   "nome": "Mansão Ninho de Aranha",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  }
+ ]
+}

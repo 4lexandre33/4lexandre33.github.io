@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider X (1974)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao-god",
+   "nome": "Japão sob a filial da G.O.D.",
+   "descricao": "a G.O.D., apoiada por nações estrangeiras, age no Japão",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "kaizorg",
+   "nome": "Kaizorg",
+   "descricao": "ciborgue feito para exploração marinha, o tipo de X",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  }
+ ]
+}

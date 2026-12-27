@@ -1,0 +1,106 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: os Granute vêm de outro mundo e transformam felicidade humana em doces; os Gochizo são familiares vivos",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-gavv"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "os Gochizo inseridos no órgão Gavv do abdômen",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-gavv"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Shoma nasce com o órgão Gavv por ser meio-Granute; Suga implanta um órgão em Hanto",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o Chocold pode matar, o Jelly Custom pode parar o coração e o Caking drena energia",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "muitas formas duram pouco porque os Gochizo derretem; o Fuwamallow derrete no calor; o Gochipod precisa de 100 Gochizo",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem tem um órgão Gavv, natural ou implantado",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Shoma herda o órgão do pai Granute e o sobrenome da mãe humana",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "os órgãos implantados de Suga, o Gochipod e os portais entre mundos",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva: Michiru, Sae, Shioya, Comel, Lango, Jiip e Dente morrem",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há o Mundo Granute, ligado ao humano por portais que Rakia destrói",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses; Bocca Jaldak é o ditador do Mundo Granute",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, Granute, Gochizo e híbridos",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  }
+ ]
+}

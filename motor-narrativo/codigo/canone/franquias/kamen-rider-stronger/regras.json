@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não; os poderes vêm da cirurgia de supersoldado com poderes elétricos",
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-stronger"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a cirurgia de supersoldado da Black Satan, depois reforçada por Shigeru no Charge Up",
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-stronger"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Shigeru se submete à cirurgia de propósito e foge antes da lavagem cerebral; Yuriko foi criada ciborgue pela Black Satan",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o Charge Up mata Stronger se passar de um minuto",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "o Charge Up dura menos de um minuto; a fonte não descreve os limites de Tackle",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "ciborgues da Black Satan e do Exército Delza",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "os seis Riders anteriores voltam para a batalha final ao lado de Stronger",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "cirurgia de ciborgue e a autoprocedimento que libera o Charge Up",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva para Numata e Yuriko; Titan é revivido como Titan de Cem Olhos e destruído de novo",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo; há um episódio no Reino Subterrâneo",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses; o Comandante Supremo é um gigante de pedra por trás das organizações",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e ciborgues",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  }
+ ]
+}

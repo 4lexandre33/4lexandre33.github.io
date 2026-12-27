@@ -1,0 +1,118 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: os Fukashigi são uma raça misteriosa, e a aliança dos Doze Signos dormiu cem anos",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-my-th"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o My-Th Driver; Sora luta com poderes de rato e tem a Wolf Frame; os Riders da aliança têm poderes de signo",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-my-th"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "a fonte não explica como Sora ganhou o poder; Tatsuomi vira Rid com a fivela deixada por Tigre e o My-Th Driver",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não descreve custos",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve limites; um Fukashigi chega a bloquear o golpe final de My-Th",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "os Riders da Zyunishi Doumei e Sora, o Meister",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "houve um My-Th anterior; Yuna é a hospedeira do Phoenix Ride Egg",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "o My-Th Driver e as fivelas da aliança",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte não registra mortes até agora",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a aliança dormiu cem anos; a fonte não descreve viagem no tempo",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e Fukashigi",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th"
+   ]
+  }
+ ]
+}

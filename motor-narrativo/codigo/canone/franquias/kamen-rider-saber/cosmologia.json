@@ -1,0 +1,52 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-saber"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Saber (2020–2021)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-saber"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-maravilha",
+   "nome": "Mundo Maravilha",
+   "descricao": "o reino dos Wonder Ride Books, guardado por Tassel",
+   "fontes": [
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "vazio",
+   "nome": "Vazio",
+   "descricao": "o reino onde Luna ficou presa",
+   "fontes": [
+    "wp-kr-saber-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "livro-onipotente",
+   "nome": "Livro Onipotente",
+   "descricao": "relíquia capaz de destruir ou refazer os mundos",
+   "fontes": [
+    "wp-kr-saber-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+ "termos": [
+  {
+   "id": "greeed-t",
+   "termo": "Greeed",
+   "original": "Greeed",
+   "def": "criaturas de metal que comem desejos",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "yummy-t",
+   "termo": "Yummy",
+   "original": "Yummy",
+   "def": "monstros que caçam Cell Medals",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "core-medals",
+   "termo": "Core Medals",
+   "original": "Core Medals",
+   "def": "medalhas de espécies animais que transformam",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "cell-medals",
+   "termo": "Cell Medals",
+   "original": "Cell Medals",
+   "def": "as medalhas que movem a Birth e que os Greeed caçam",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "ankh-t",
+   "termo": "Ankh",
+   "original": "Ankh",
+   "def": "um braço de Greeed sem corpo",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "kougami-t",
+   "termo": "Fundação Kougami",
+   "original": "Kougami Foundation",
+   "def": "grupo misterioso que ajuda Eiji",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "ooo-t",
+   "termo": "Kamen Rider OOO",
+   "original": "Kamen Rider OOO",
+   "def": "a identidade de Eiji",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "ooo-driver",
+   "termo": "OOO Driver",
+   "original": "OOO Driver",
+   "def": "o cinto de Eiji",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "combo",
+   "termo": "Combo",
+   "original": "Combo",
+   "def": "forma feita de três Medals",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "ooz",
+   "termo": "Ooz",
+   "original": "Ooz",
+   "def": "outra grafia do nome, lida \"O's\"",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "birth-t",
+   "termo": "Birth",
+   "original": "Birth",
+   "def": "o traje de Date e Goto",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "ressurreicao",
+   "termo": "Medal da Ressurreição",
+   "original": "Core Medal of Resurrection",
+   "def": "título de um V-Cinema",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "greeedificacao",
+   "termo": "Greeedificação",
+   "original": "Greeedification",
+   "def": "termo de título de episódio",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "proto-birth",
+   "termo": "Proto Birth",
+   "original": "Proto Birth",
+   "def": "termo de título de episódio",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "o-scanner",
+   "termo": "O-Scanner",
+   "original": "O-Scanner",
+   "def": "aparelho com voz de Akira Kushida",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "medagabryu",
+   "termo": "Medagabryu",
+   "original": "Medagabryu",
+   "def": "aparelho com voz de Akira Kushida",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "canguru",
+   "termo": "Medal Canguru",
+   "original": "Kangaroo Medal",
+   "def": "dá poderes de canguru a braços ou pernas",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "roxos",
+   "termo": "Medals roxos",
+   "original": "Purple Medals",
+   "def": "os Medals de Maki que corrompem Eiji",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "kyouryu",
+   "termo": "Greeed Kyouryu",
+   "original": "Kyouryu Greeed",
+   "def": "a forma de Greeed de Maki",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "taka",
+   "termo": "Medal Taka",
+   "original": "Taka Medal",
+   "def": "o Medal de Ankh que Maki quebra",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "sala-rei",
+   "termo": "Sala do Rei",
+   "original": "King's Room",
+   "def": "o porão do Museu Kougami com o sarcófago",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

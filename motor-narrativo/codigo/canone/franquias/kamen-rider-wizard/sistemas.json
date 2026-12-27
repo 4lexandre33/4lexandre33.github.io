@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-wizard",
+   "nome": "magia dos anéis",
+   "recurso": "mana",
+   "regras": [
+    "Haruto usa Wizard Rings, a mana dos Fantasmas e o laço com WizarDragon",
+    "o poder de Kosuke vem de Beast Chimera"
+   ],
+   "limites": [
+    "as formas Dragon precisam da cooperação de WizarDragon",
+    "Beast Chimera precisa ser alimentada com Fantasmas ou frutas, senão devora Kosuke",
+    "a magia pode ser perdida"
+   ],
+   "niveis": [
+    "Style",
+    "Dragon Style",
+    "All Dragon",
+    "Hyper"
+   ],
+   "fontes": [
+    "wp-kr-wizard-personagens"
+   ]
+  }
+ ]
+}

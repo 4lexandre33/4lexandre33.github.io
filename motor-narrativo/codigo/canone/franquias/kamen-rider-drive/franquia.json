@@ -1,0 +1,60 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-drive",
+   "titulo": "Kamen Rider Drive — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Drive"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "wp-kr-drive-personagens",
+   "titulo": "List of Kamen Rider Drive characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Drive_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-drive",
+   "titulo": "Kamen Rider Drive",
+   "tipo": "tokusatsu",
+   "anos": "2014–2015",
+   "cont": "serie"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider Drive",
+   "canonicidade": "principal"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "heisei"
+ ],
+ "id": "kamen-rider-drive",
+ "nome": "Kamen Rider Drive",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "Drive contra os Roidmudes"
+  ],
+  "fonte": "wp-kr-drive",
+  "personagensNomeados": 21,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

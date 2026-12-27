@@ -1,0 +1,243 @@
+{
+ "eventos": [
+  {
+   "id": "ev-nascita",
+   "titulo": "o físico genial e sem memória Sento Kiryu é acolhido por Soichi Isurugi no café Nascita",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "sento",
+    "soichi",
+    "misora"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "perda-de-memoria",
+    "familia-adotiva"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "arco": "arco-kamen-rider-build",
+   "lugar": "nascita"
+  },
+  {
+   "id": "ev-ryuga",
+   "titulo": "Ryuga Banjo, que nasceu com a essência de Evolto, é acusado do assassinato de Taro Satou e depois se une a Sento",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "ryuga",
+    "sento"
+   ],
+   "causas": [
+    "ev-nascita"
+   ],
+   "gatilhos": [
+    "lei-injusta",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "arco": "arco-kamen-rider-build"
+  },
+  {
+   "id": "ev-pandora",
+   "titulo": "a Faust, as Indústrias Namba e a Tribo do Sangue disputam a Caixa de Pandora, e o Desastre do Skywall divide o Japão em três territórios",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "soichi",
+    "namba-juzaburo",
+    "evolto"
+   ],
+   "causas": [
+    "ev-ryuga"
+   ],
+   "gatilhos": [
+    "artefato-encontrado",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "arco": "arco-kamen-rider-build"
+  },
+  {
+   "id": "ev-katsuragi",
+   "titulo": "revela-se que Sento é Takumi Katsuragi, que teve a memória apagada e o rosto trocado com o músico Taro Satou",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "sento",
+    "shinobu"
+   ],
+   "causas": [
+    "ev-pandora"
+   ],
+   "gatilhos": [
+    "identidade-dupla",
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "arco": "arco-kamen-rider-build"
+  },
+  {
+   "id": "ev-hard-smash",
+   "titulo": "os Hard Smash de Hokuto lutam pela nação; Aoba morre em batalha e Kiba morre protegendo Kazumi",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "aoba",
+    "kiba",
+    "kazumi",
+    "akaba"
+   ],
+   "causas": [
+    "ev-katsuragi"
+   ],
+   "gatilhos": [
+    "guerra-declarada",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "aoba",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kiba",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "arco": "arco-kamen-rider-build",
+   "lugar": "hokuto"
+  },
+  {
+   "id": "ev-kazumi",
+   "titulo": "Kazumi Sawatari morre ao se transformar com a Grease Blizzard apesar do aviso de overdose de Gás Nebula",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "kazumi"
+   ],
+   "causas": [
+    "ev-hard-smash"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "kazumi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "arco": "arco-kamen-rider-build"
+  },
+  {
+   "id": "ev-gentoku",
+   "titulo": "Gentoku Himuro, livre da corrupção de Night Rogue, se sacrifica para ajudar a vencer Evolto",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "gentoku",
+    "evolto"
+   ],
+   "causas": [
+    "ev-kazumi"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "reconciliacao"
+   ],
+   "muda": [
+    {
+     "personagem": "gentoku",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "arco": "arco-kamen-rider-build"
+  },
+  {
+   "id": "ev-evolto",
+   "titulo": "Evolto é vencido na batalha final, e Sento e Ryuga vão para o \"novo mundo\", o universo principal de Kamen Rider",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "evolto",
+    "sento",
+    "ryuga"
+   ],
+   "causas": [
+    "ev-gentoku"
+   ],
+   "gatilhos": [
+    "mundo-novo",
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "evolto",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "arco": "arco-kamen-rider-build",
+   "lugar": "torre-pandora"
+  },
+  {
+   "id": "nm-killbus",
+   "titulo": "em filmes e V-Cinemas, Killbus e a Downfall ameaçam o novo mundo e são vencidos",
+   "ordem": 40,
+   "era": "era-serie",
+   "participantes": [
+    "killbus",
+    "uraga",
+    "sento",
+    "ryuga"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-build-personagens"
+   ],
+   "cont": "novo-mundo"
+  }
+ ]
+}

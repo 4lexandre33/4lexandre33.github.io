@@ -1,0 +1,239 @@
+{
+ "eventos": [
+  {
+   "id": "ev-nascimento",
+   "titulo": "Ace Ukiyo nasce em 21 a.C. de Mitsume, ex-navegadora do DGP, e de um Dezashin anterior, e ganha a capacidade de reencarnar",
+   "ordem": 1,
+   "era": "era-ace-antigo",
+   "participantes": [
+    "ace",
+    "mitsume"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "renascer-com-memorias",
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "ev-vidas",
+   "titulo": "por séculos e várias vidas, Ace vence torneios do DGP, vira celebridade e faz de Tsumuri e Girori sua família para descobrir por que Mitsume sumiu",
+   "ordem": 2,
+   "era": "era-ace-antigo",
+   "participantes": [
+    "ace",
+    "tsumuri",
+    "girori"
+   ],
+   "causas": [
+    "ev-nascimento"
+   ],
+   "gatilhos": [
+    "memorias-de-outra-vida",
+    "familia-adotiva"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "ev-keiwa",
+   "titulo": "os pais de Keiwa Sakurai morreram num DGP anterior; ele, Neon Kurama e Michinaga Azuma entram no torneio",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "keiwa",
+    "neon",
+    "michinaga"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "jogo-mortal-anunciado",
+    "massacre-da-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "arco": "arco-kamen-rider-geats"
+  },
+  {
+   "id": "ev-regras",
+   "titulo": "as regras limitam Ace, e ele declara guerra ao DGP ao saber o que o organizador Suel fez com seus pais",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "ace",
+    "suel"
+   ],
+   "causas": [
+    "ev-keiwa"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca",
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "arco": "arco-kamen-rider-geats"
+  },
+  {
+   "id": "ev-desejo-keiwa",
+   "titulo": "possuído por um demônio interior, Keiwa faz um desejo que revive criminosos e a família dele, que morre de novo",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "keiwa"
+   ],
+   "causas": [
+    "ev-regras"
+   ],
+   "gatilhos": [
+    "negociacao",
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "arco": "arco-kamen-rider-geats"
+  },
+  {
+   "id": "ev-sara",
+   "titulo": "Sara é revivida pelo soro de Daichi",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "sara",
+    "daichi"
+   ],
+   "causas": [
+    "ev-desejo-keiwa"
+   ],
+   "gatilhos": [
+    "renascer-com-memorias"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "arco": "arco-kamen-rider-geats"
+  },
+  {
+   "id": "ev-jyamashin",
+   "titulo": "Michinaga vence o Jyamato Grand Prix e vira o Jyamashin",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "michinaga",
+    "archimedel"
+   ],
+   "causas": [
+    "ev-sara"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "amigo-feito-inimigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "arco": "arco-kamen-rider-geats",
+   "lugar": "jardim-archimedel"
+  },
+  {
+   "id": "ev-royale",
+   "titulo": "Suel promove um segundo Desire Royale como distração enquanto planeja apagar o mundo",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "suel",
+    "zitt"
+   ],
+   "causas": [
+    "ev-jyamashin"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "arco": "arco-kamen-rider-geats"
+  },
+  {
+   "id": "ev-deus",
+   "titulo": "Ace desperta o poder de criação e vira o Deus da Criação; Geats IX vence Suel, que depois é morto de vez",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "ace",
+    "suel"
+   ],
+   "causas": [
+    "ev-royale"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "suel",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "arco": "arco-kamen-rider-geats"
+  },
+  {
+   "id": "ev-apagar",
+   "titulo": "Ace apaga o DGP ao custo de todos esquecerem dele, menos Tsumuri, Ziin e Kyuun; Keiwa, Neon, Michinaga e Win seguem a vida",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "ace",
+    "tsumuri",
+    "ziin",
+    "kyuun",
+    "keiwa",
+    "neon",
+    "michinaga",
+    "win"
+   ],
+   "causas": [
+    "ev-deus"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "perda-de-memoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "arco": "arco-kamen-rider-geats"
+  }
+ ]
+}

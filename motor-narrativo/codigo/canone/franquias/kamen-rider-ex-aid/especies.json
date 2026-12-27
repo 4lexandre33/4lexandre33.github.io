@@ -1,0 +1,19 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "bugster",
+   "nome": "Bugster",
+   "descricao": "monstro consciente nascido do vírus",
+   "fontes": [
+    "wp-kr-ex-aid-personagens"
+   ]
+  }
+ ]
+}

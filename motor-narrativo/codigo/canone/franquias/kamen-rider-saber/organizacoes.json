@@ -1,0 +1,24 @@
+{
+ "organizacoes": [
+  {
+   "id": "espada-logos",
+   "nome": "Espada de Logos",
+   "lideres": [
+    "isaac"
+   ],
+   "fontes": [
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "megids-org",
+   "nome": "os Megid",
+   "lideres": [
+    "storious"
+   ],
+   "fontes": [
+    "wp-kr-saber-personagens"
+   ]
+  }
+ ]
+}

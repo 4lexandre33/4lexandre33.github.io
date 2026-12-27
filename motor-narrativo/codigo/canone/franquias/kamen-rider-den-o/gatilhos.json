@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-den-o:trem-do-tempo",
+   "nivel": 3,
+   "universo": "kamen-rider-den-o",
+   "nome": "o trem do tempo",
+   "def": "um trem leva o herói pelo tempo para proteger o passado",
+   "pais": [
+    "regressao-no-tempo",
+    "viajante-entre-mundos"
+   ],
+   "exemplos": [
+    "ev-denliner"
+   ],
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "kamen-rider-den-o:possessao-amiga",
+   "nivel": 3,
+   "universo": "kamen-rider-den-o",
+   "nome": "a possessão amiga",
+   "def": "o herói fraco é possuído por um ser que o ajuda a lutar",
+   "pais": [
+    "maldicao",
+    "aliado-improvavel"
+   ],
+   "exemplos": [
+    "ev-possuido",
+    "ev-den-o"
+   ],
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "kamen-rider-den-o:desejo-com-preco",
+   "nivel": 3,
+   "universo": "kamen-rider-den-o",
+   "nome": "o desejo com preço",
+   "def": "um ser realiza o desejo de alguém fraco e cobra destruindo suas memórias",
+   "pais": [
+    "negociacao",
+    "perda-de-memoria"
+   ],
+   "exemplos": [
+    "ev-possuido"
+   ],
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "kamen-rider-den-o:versao-jovem",
+   "nivel": 3,
+   "universo": "kamen-rider-den-o",
+   "nome": "a versão mais jovem",
+   "def": "o herói conhece a versão jovem de alguém que sumiu no presente",
+   "pais": [
+    "dois-mundos-dois-tempos",
+    "segredo-de-familia"
+   ],
+   "exemplos": [
+    "ev-zeronos"
+   ],
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "kamen-rider-den-o:ponto-de-juncao",
+   "nivel": 3,
+   "universo": "kamen-rider-den-o",
+   "nome": "o ponto de junção",
+   "def": "uma pessoa é a chave que liga os mistérios do tempo",
+   "pais": [
+    "misterio",
+    "verdade-do-mundo"
+   ],
+   "exemplos": [
+    "ev-juncao"
+   ],
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  }
+ ]
+}

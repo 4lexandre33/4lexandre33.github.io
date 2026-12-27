@@ -1,0 +1,25 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-fourze",
+   "nome": "O Clube Kamen Rider",
+   "ordem": 1,
+   "obra": "kamen-rider-fourze",
+   "eventos": [
+    "ev-transferencia",
+    "ev-rabbit-hatch",
+    "ev-fourze",
+    "ev-meteor",
+    "ev-kengo",
+    "ev-despertar",
+    "ev-core",
+    "ev-gamou",
+    "ev-professor"
+   ],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ]
+  }
+ ]
+}

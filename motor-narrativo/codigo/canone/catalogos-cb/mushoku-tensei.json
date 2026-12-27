@@ -1,0 +1,243 @@
+{
+ "formato": 1,
+ "descricao": "sistema de magia (níveis, categorias e escolas), estilos de espada e raças de Mushoku Tensei",
+ "fontes": [
+  {
+   "id": "fandom-mushoku-cura",
+   "titulo": "Healing Magic — Mushoku Tensei Wiki",
+   "url": "https://mushokutensei.fandom.com/wiki/Healing_Magic"
+  },
+  {
+   "id": "fandom-mushoku-feiticos",
+   "titulo": "Magic Spells — Mushoku Tensei Wiki",
+   "url": "https://mushokutensei.fandom.com/wiki/File:MT-AN-S1-E03-WEBM-01.webm"
+  },
+  {
+   "id": "anibase-mushoku",
+   "titulo": "Mushoku Tensei Cour 2 — Anibase",
+   "url": "https://anibase.net/en/anime/1DYR4/Mushoku-Tensei-Jobless-Reincarnation-Cour-2"
+  },
+  {
+   "id": "escapist-mushoku",
+   "titulo": "Mushoku Tensei Power Ranking Explained — The Escapist",
+   "url": "https://www.escapistmagazine.com/mushoku-tensei-power-ranking-explained/"
+  },
+  {
+   "id": "animenew-mushoku",
+   "titulo": "The Ranks of Mushoku Tensei — AnimeNew",
+   "url": "https://animenew.com.br/en/learn-about-the-mushoku-tensei-ranks-with-us-"
+  }
+ ],
+ "niveis": [
+  {
+   "ordem": 1,
+   "nome": "Iniciante",
+   "fontes": [
+    "fandom-mushoku-cura",
+    "anibase-mushoku"
+   ]
+  },
+  {
+   "ordem": 2,
+   "nome": "Intermediário",
+   "fontes": [
+    "fandom-mushoku-cura",
+    "anibase-mushoku"
+   ]
+  },
+  {
+   "ordem": 3,
+   "nome": "Avançado",
+   "fontes": [
+    "fandom-mushoku-cura",
+    "anibase-mushoku"
+   ]
+  },
+  {
+   "ordem": 4,
+   "nome": "Santo",
+   "fontes": [
+    "fandom-mushoku-cura",
+    "anibase-mushoku"
+   ]
+  },
+  {
+   "ordem": 5,
+   "nome": "Rei",
+   "fontes": [
+    "fandom-mushoku-cura",
+    "anibase-mushoku"
+   ]
+  },
+  {
+   "ordem": 6,
+   "nome": "Imperador",
+   "fontes": [
+    "fandom-mushoku-cura",
+    "anibase-mushoku"
+   ]
+  },
+  {
+   "ordem": 7,
+   "nome": "Deus",
+   "fontes": [
+    "fandom-mushoku-cura",
+    "anibase-mushoku"
+   ]
+  }
+ ],
+ "categorias": [
+  {
+   "categoria": "Ataque",
+   "escolas": [
+    "Fogo",
+    "Água (inclui raio)",
+    "Terra",
+    "Vento"
+   ],
+   "fontes": [
+    "anibase-mushoku"
+   ]
+  },
+  {
+   "categoria": "Cura",
+   "escolas": [
+    "Cura",
+    "Desintoxicação",
+    "Sagrada (exorcismo)",
+    "Barreira"
+   ],
+   "fontes": [
+    "anibase-mushoku"
+   ]
+  },
+  {
+   "categoria": "Invocação",
+   "escolas": [
+    "Invocação de feras",
+    "Invocação de espíritos"
+   ],
+   "fontes": [
+    "anibase-mushoku"
+   ]
+  },
+  {
+   "categoria": "Transferência",
+   "escolas": [
+    "deslocamento espacial, hoje quase todo proibido"
+   ],
+   "fontes": [
+    "anibase-mushoku"
+   ]
+  }
+ ],
+ "regras": [
+  {
+   "regra": "a forma mais comum de lançar magia é o encantamento falado",
+   "fontes": [
+    "anibase-mushoku"
+   ]
+  },
+  {
+   "regra": "o lançamento silencioso, sem encantamento, dá vantagem a quem o domina, como Rudeus",
+   "fontes": [
+    "escapist-mushoku"
+   ]
+  },
+  {
+   "regra": "a magia usa a mana guardada no corpo",
+   "fontes": [
+    "fandom-mushoku-feiticos"
+   ]
+  },
+  {
+   "regra": "a cura vai de feridas leves (Healing) a ossos (X-Healing) e grandes feridas e membros recém-cortados (Shine Healing), sem refazer partes perdidas",
+   "fontes": [
+    "fandom-mushoku-feiticos"
+   ]
+  }
+ ],
+ "estilosDeEspada": {
+  "estilos": [
+   "Deus da Espada",
+   "Deus da Água",
+   "Deus do Norte"
+  ],
+  "niveis": [
+   "Intermediário",
+   "Avançado",
+   "Santo",
+   "Rei",
+   "Imperador",
+   "Deus"
+  ],
+  "fontes": [
+   "animenew-mushoku"
+  ]
+ },
+ "racas": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "elfo",
+   "nome": "elfo",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "anao",
+   "nome": "anão",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "demonio",
+   "nome": "raça demoníaca",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "superd",
+   "nome": "Superd",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "migurd",
+   "nome": "Migurd",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "fera",
+   "nome": "raça das feras",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "dragao",
+   "nome": "raça dos dragões",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "celeste",
+   "nome": "raça celeste",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  }
+ ]
+}

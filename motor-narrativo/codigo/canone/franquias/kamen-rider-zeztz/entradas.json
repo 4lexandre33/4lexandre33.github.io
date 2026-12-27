@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "agente-code",
+   "nome": "ser agente da CODE",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-recrutado",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "policial-paranormal",
+   "nome": "ser policial da Divisão de Assuntos Paranormais",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-premonicao",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "corpo-de-baku",
+   "nome": "ser Baku Yorozu antes do acidente",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-recrutado",
+   "corpo": "baku",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  }
+ ]
+}

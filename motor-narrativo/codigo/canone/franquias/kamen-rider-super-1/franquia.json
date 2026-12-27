@@ -1,0 +1,76 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-super-1",
+   "titulo": "Kamen Rider Super-1 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Super-1"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "fandom-kr-spirits",
+   "titulo": "Kamen Rider Spirits — Kamen Rider Wiki (livros oficiais)",
+   "url": "https://kamenrider.fandom.com/wiki/Kamen_Rider_Spirits"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-super-1",
+   "titulo": "Kamen Rider Super-1",
+   "tipo": "tokusatsu",
+   "anos": "1980–1981",
+   "cont": "serie"
+  },
+  {
+   "id": "manga-obra",
+   "titulo": "Kamen Rider Super-1 (mangá)",
+   "tipo": "manga",
+   "anos": "sem data na fonte",
+   "cont": "manga"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider Super-1",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "fandom-kr-spirits",
+    "nota": "mangá listado entre os livros oficiais; a fonte não registra mudanças de enredo"
+   }
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "showa"
+ ],
+ "id": "kamen-rider-super-1",
+ "nome": "Kamen Rider Super-1",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "Super-1 contra o Dogma"
+  ],
+  "fonte": "wp-kr-super-1",
+  "personagensNomeados": 18,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

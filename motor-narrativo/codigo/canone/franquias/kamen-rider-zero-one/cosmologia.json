@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-zero-one"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Zero-One (2019–2020)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-zero-one"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao-humagears",
+   "nome": "Japão com Humagears",
+   "descricao": "androides com IA trabalham ao lado dos humanos",
+   "fontes": [
+    "wp-kr-zero-one-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "magia",
+   "nome": "Magia",
+   "descricao": "Humagears corrompidos viram monstros",
+   "fontes": [
+    "wp-kr-zero-one-personagens"
+   ]
+  }
+ ]
+}

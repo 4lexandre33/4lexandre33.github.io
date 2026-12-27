@@ -1,0 +1,24 @@
+{
+ "organizacoes": [
+  {
+   "id": "forca-tarefa",
+   "nome": "força-tarefa da polícia",
+   "lideres": [
+    "matsukura"
+   ],
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "gurongi-org",
+   "nome": "tribo Gurongi",
+   "lideres": [
+    "daguva"
+   ],
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  }
+ ]
+}

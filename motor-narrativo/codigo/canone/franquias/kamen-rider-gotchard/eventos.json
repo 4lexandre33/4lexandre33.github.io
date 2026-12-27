@@ -1,0 +1,232 @@
+{
+ "eventos": [
+  {
+   "id": "ev-driver",
+   "titulo": "Fuga Kudo confia a Houtaro o GotcharDriver e os Chemies restantes, e Houtaro entra na Academia de Alquimistas",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "fuga",
+    "houtaro"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "heranca",
+    "escola-de-herois"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "arco": "arco-kamen-rider-gotchard",
+   "lugar": "academia"
+  },
+  {
+   "id": "ev-hopper1",
+   "titulo": "Houtaro reencontra o Hopper1 da infância e cresce como Rider, juntando Chemies e enfrentando Malgams",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "houtaro",
+    "hopper1",
+    "rinne"
+   ],
+   "causas": [
+    "ev-driver"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "criatura-encontrada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "arco": "arco-kamen-rider-gotchard"
+  },
+  {
+   "id": "ev-glion",
+   "titulo": "revela-se que Glion, que incriminou Fuga e fez lavagem cerebral na União dos Alquimistas, é o mestre das Três Irmãs Sombrias; anos antes, ele matou os pais de Supana",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "glion",
+    "fuga",
+    "supana"
+   ],
+   "causas": [
+    "ev-hopper1"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao",
+    "massacre-da-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "arco": "arco-kamen-rider-gotchard"
+  },
+  {
+   "id": "ev-reis",
+   "titulo": "os Reis Sombrios voltam, a rivalidade entre Houtaro e Supana cresce, e o público passa a desconfiar dos Chemies",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "houtaro",
+    "supana"
+   ],
+   "causas": [
+    "ev-glion"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "injustica-social"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "arco": "arco-kamen-rider-gotchard"
+  },
+  {
+   "id": "ev-irmas",
+   "titulo": "Clotho morre atacando Glion com o DreaDriver, Atropos se sacrifica para salvar Rinne, e Lachesis é morta por Glion",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "clotho",
+    "atropos",
+    "lachesis",
+    "glion",
+    "rinne"
+   ],
+   "causas": [
+    "ev-reis"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "traicao-da-organizacao"
+   ],
+   "muda": [
+    {
+     "personagem": "clotho",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "lachesis",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "arco": "arco-kamen-rider-gotchard"
+  },
+  {
+   "id": "ev-ouro",
+   "titulo": "Glion ameaça transformar a Terra em ouro; Houtaro cria uma segunda Terra para os Chemies e o vence",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "glion",
+    "houtaro"
+   ],
+   "causas": [
+    "ev-irmas"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "mundo-novo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "arco": "arco-kamen-rider-gotchard",
+   "lugar": "segunda-terra-l"
+  },
+  {
+   "id": "ev-porta",
+   "titulo": "quando Glion abre a Porta da Escuridão, Houtaro perde amigos e o olho direito e fica amargo, o que cria a linha do Houtaro do futuro",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "houtaro",
+    "houtaro-futuro",
+    "glion"
+   ],
+   "causas": [
+    "ev-ouro"
+   ],
+   "gatilhos": [
+    "efeito-borboleta",
+    "morte-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "arco": "arco-kamen-rider-gotchard",
+   "lugar": "porta-escuridao"
+  },
+  {
+   "id": "ev-daybreak",
+   "titulo": "o Houtaro do futuro, como Gotchard Shining Daybreak, vence Dorado e o Rei Sombrio e cria um paradoxo de causalidade",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "houtaro-futuro",
+    "dorado"
+   ],
+   "causas": [
+    "ev-porta"
+   ],
+   "gatilhos": [
+    "regressao-no-tempo",
+    "dois-mundos-dois-tempos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "arco": "arco-kamen-rider-gotchard"
+  },
+  {
+   "id": "ev-formatura",
+   "titulo": "depois da formatura, Houtaro estuda para ser cozinheiro, Rinne vai estudar no Reino Unido e Minato se casa com Kyoka",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "houtaro",
+    "rinne",
+    "minato",
+    "kyoka"
+   ],
+   "causas": [
+    "ev-daybreak"
+   ],
+   "gatilhos": [
+    "partida-de-alguem",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "arco": "arco-kamen-rider-gotchard",
+   "lugar": "kitchen-ichinose"
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "eventos": [
+  {
+   "id": "ev-gaim",
+   "titulo": "Kota Kazuraba acha uma Sengoku Driver e uma Lockseed na Floresta de Helheim e vira o Kamen Rider Gaim",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "kota"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "artefato-encontrado",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "arco": "arco-kamen-rider-gaim",
+   "lugar": "helheim-l"
+  },
+  {
+   "id": "ev-yuya",
+   "titulo": "Kota descobre que o amigo Yuya Sumii, líder desaparecido do Time Gaim, virou Inves ao comer uma fruta de Helheim e que o matou sem saber",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "kota",
+    "yuya"
+   ],
+   "causas": [
+    "ev-gaim"
+   ],
+   "gatilhos": [
+    "culpa-por-morte",
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "yuya",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "arco": "arco-kamen-rider-gaim"
+  },
+  {
+   "id": "ev-ryugen",
+   "titulo": "Mitsuzane Kureshima vira Kamen Rider Ryugen",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "mitsuzane"
+   ],
+   "causas": [
+    "ev-yuya"
+   ],
+   "gatilhos": [
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "arco": "arco-kamen-rider-gaim"
+  },
+  {
+   "id": "ev-baron",
+   "titulo": "Kaito Kumon, líder do Time Baron, vira Baron; quer poder para sobreviver e odeia a Yggdrasill, que comprou a construtora do pai dele",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "kaito"
+   ],
+   "causas": [
+    "ev-ryugen"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca",
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "arco": "arco-kamen-rider-gaim"
+  },
+  {
+   "id": "ev-yggdrasill",
+   "titulo": "a Yggdrasill culpa os Beat Riders pelos ataques dos Inves e esconde a pesquisa sobre Helheim; Kota continua lutando contra ela",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "kota",
+    "takatora",
+    "ryoma",
+    "sid"
+   ],
+   "causas": [
+    "ev-baron"
+   ],
+   "gatilhos": [
+    "governo-mundial-esconde",
+    "injustica-social"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "arco": "arco-kamen-rider-gaim",
+   "lugar": "torre-yggdrasill"
+  },
+  {
+   "id": "ev-mitsuzane-loucura",
+   "titulo": "Mitsuzane enlouquece e é manipulado pelos Overlords e por Ryoma",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "mitsuzane",
+    "ryoma",
+    "redyue"
+   ],
+   "causas": [
+    "ev-yggdrasill"
+   ],
+   "gatilhos": [
+    "amigo-feito-inimigo",
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "arco": "arco-kamen-rider-gaim"
+  },
+  {
+   "id": "ev-overlords",
+   "titulo": "os Overlords de Helheim invadem a Terra; Kaito é infectado e vira Lorde Baron",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "redyue",
+    "roshuo",
+    "kaito"
+   ],
+   "causas": [
+    "ev-mitsuzane-loucura"
+   ],
+   "gatilhos": [
+    "invasao",
+    "ascensao-ao-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "arco": "arco-kamen-rider-gaim"
+  },
+  {
+   "id": "ev-mai",
+   "titulo": "Mai fica presa numa linha do tempo alternativa; Kota vence Kaito, resgata Mai e fica com a Fruta Proibida",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "kota",
+    "kaito",
+    "mai"
+   ],
+   "causas": [
+    "ev-overlords"
+   ],
+   "gatilhos": [
+    "primeira-vitoria",
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "arco": "arco-kamen-rider-gaim"
+  },
+  {
+   "id": "ev-reis",
+   "titulo": "Kota e Mai viram governantes de Helheim depois que a influência dela é levada a outro planeta",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "kota",
+    "mai"
+   ],
+   "causas": [
+    "ev-mai"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "arco": "arco-kamen-rider-gaim"
+  },
+  {
+   "id": "ev-reconstrucao",
+   "titulo": "Mitsuzane e Takatora se reconciliam com Kota, e Takatora ajuda a reconstruir Zawame",
+   "ordem": 19,
+   "era": "era-serie",
+   "participantes": [
+    "mitsuzane",
+    "takatora",
+    "kota"
+   ],
+   "causas": [
+    "ev-reis"
+   ],
+   "gatilhos": [
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "arco": "arco-kamen-rider-gaim",
+   "lugar": "zawame"
+  }
+ ]
+}

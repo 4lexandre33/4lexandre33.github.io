@@ -1,0 +1,52 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-gotchard"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Gotchard (2023–2024)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-gotchard"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-ouroboros",
+   "nome": "Mundo Ouroboros",
+   "descricao": "reino escondido da alquimia onde Fuga escondeu os Chemies",
+   "fontes": [
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "segunda-terra",
+   "nome": "Segunda Terra",
+   "descricao": "cópia da Terra criada para os Chemies",
+   "fontes": [
+    "wp-kr-gotchard-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "chemies-101",
+   "nome": "os 101 Chemies",
+   "descricao": "monstros criados por acidente que servem de familiares aos Riders",
+   "fontes": [
+    "wp-kr-gotchard-personagens"
+   ]
+  }
+ ]
+}

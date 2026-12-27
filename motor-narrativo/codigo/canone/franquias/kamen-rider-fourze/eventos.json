@@ -1,0 +1,232 @@
+{
+ "eventos": [
+  {
+   "id": "ev-transferencia",
+   "titulo": "Gentaro Kisaragi se transfere para a Escola Amanogawa e forma o Clube Kamen Rider, inspirado nos Riders do passado",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "gentaro"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "grupo-formado",
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "arco": "arco-kamen-rider-fourze",
+   "lugar": "aghs"
+  },
+  {
+   "id": "ev-rabbit-hatch",
+   "titulo": "Kengo Utahoshi e Yuki Jojima acham o Rabbit Hatch, uma base lunar que vira sede do clube, e Gentaro se junta",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "kengo",
+    "yuki",
+    "gentaro"
+   ],
+   "causas": [
+    "ev-transferencia"
+   ],
+   "gatilhos": [
+    "artefato-encontrado",
+    "portal-para-outro-reino"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "arco": "arco-kamen-rider-fourze",
+   "lugar": "rabbit-hatch"
+  },
+  {
+   "id": "ev-fourze",
+   "titulo": "Gentaro vira Kamen Rider Fourze para lutar contra os Zodiarts, monstros criados por quem usa Zodiarts Switches",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "gentaro"
+   ],
+   "causas": [
+    "ev-rabbit-hatch"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "identidade-dupla"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "arco": "arco-kamen-rider-fourze"
+  },
+  {
+   "id": "ev-meteor",
+   "titulo": "Ryusei Sakuta, como Kamen Rider Meteor, ajuda a vencer as maiores ameaças",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "ryusei"
+   ],
+   "causas": [
+    "ev-fourze"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "espiao-no-grupo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "arco": "arco-kamen-rider-fourze"
+  },
+  {
+   "id": "ev-kengo",
+   "titulo": "Kengo descobre que o pai, Rokuro, está morto e que ele mesmo é um construto feito de Energia Cósmica",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "kengo",
+    "rokuro"
+   ],
+   "causas": [
+    "ev-meteor"
+   ],
+   "gatilhos": [
+    "segredo-de-familia",
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "arco": "arco-kamen-rider-fourze"
+  },
+  {
+   "id": "ev-despertar",
+   "titulo": "o diretor Gamou tenta usar a escola e o Buraco para criar Horoscopes e chegar aos alienígenas Apresentadores; Kengo frustra o Dia do Despertar",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "gamou",
+    "kengo"
+   ],
+   "causas": [
+    "ev-kengo"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "arco": "arco-kamen-rider-fourze"
+  },
+  {
+   "id": "ev-core",
+   "titulo": "Gamou destrói o Core Switch, o que dissolve Kengo, mas depois o revive como humano",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "gamou",
+    "kengo"
+   ],
+   "causas": [
+    "ev-despertar"
+   ],
+   "gatilhos": [
+    "morte-de-amigo",
+    "renascer-com-memorias"
+   ],
+   "muda": [
+    {
+     "personagem": "kengo",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kengo",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "arco": "arco-kamen-rider-fourze"
+  },
+  {
+   "id": "ev-gamou",
+   "titulo": "Gamou morre, e o traidor Kuniteru Emoto é morto por Kou Tatsugami",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "gamou",
+    "emoto",
+    "tatsugami"
+   ],
+   "causas": [
+    "ev-core"
+   ],
+   "gatilhos": [
+    "lider-cai",
+    "traicao-da-organizacao"
+   ],
+   "muda": [
+    {
+     "personagem": "gamou",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "emoto",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "arco": "arco-kamen-rider-fourze"
+  },
+  {
+   "id": "ev-professor",
+   "titulo": "cinco anos depois, Gentaro é professor e abre mão dos poderes de Rider para ajudar o aluno Saburo Kazeta a vencer Kageto Banba",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "gentaro",
+    "saburo",
+    "banba"
+   ],
+   "causas": [
+    "ev-gamou"
+   ],
+   "gatilhos": [
+    "heranca",
+    "aposentado-volta-a-ativa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "arco": "arco-kamen-rider-fourze"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "lugares": [
+  {
+   "id": "ponte-seto",
+   "nome": "Ponte Seto",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "shikoku",
+   "nome": "Shikoku",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "toquio-deserta",
+   "nome": "Tóquio deserta",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "vale-milagroso",
+   "nome": "Vale Milagroso",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "campo-dos-ossos-brancos",
+   "nome": "Campo dos Ossos Brancos",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "conjunto-residencial-fantasma",
+   "nome": "conjunto residencial fantasma",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  }
+ ]
+}

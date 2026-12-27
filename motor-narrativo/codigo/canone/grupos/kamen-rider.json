@@ -1,0 +1,469 @@
+{
+ "id": "kamen-rider",
+ "nome": "Kamen Rider",
+ "membros": [
+  "kamen-rider-1971",
+  "kamen-rider-v3",
+  "kamen-rider-x",
+  "kamen-rider-amazon",
+  "kamen-rider-stronger",
+  "kamen-rider-skyrider",
+  "kamen-rider-super-1",
+  "kamen-rider-black",
+  "kamen-rider-black-rx",
+  "kamen-rider-kuuga",
+  "kamen-rider-agito",
+  "kamen-rider-ryuki",
+  "kamen-rider-555",
+  "kamen-rider-blade",
+  "kamen-rider-hibiki",
+  "kamen-rider-kabuto",
+  "kamen-rider-den-o",
+  "kamen-rider-kiva",
+  "kamen-rider-decade",
+  "kamen-rider-w",
+  "kamen-rider-ooo",
+  "kamen-rider-fourze",
+  "kamen-rider-wizard",
+  "kamen-rider-gaim",
+  "kamen-rider-drive",
+  "kamen-rider-ghost",
+  "kamen-rider-ex-aid",
+  "kamen-rider-build",
+  "kamen-rider-zi-o",
+  "kamen-rider-zero-one",
+  "kamen-rider-saber",
+  "kamen-rider-revice",
+  "kamen-rider-geats",
+  "kamen-rider-gotchard",
+  "kamen-rider-gavv",
+  "kamen-rider-zeztz",
+  "kamen-rider-my-th",
+  "kamen-rider-tojima"
+ ],
+ "fontes": [
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "wp-kr-decade",
+   "titulo": "Kamen Rider Decade — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Decade"
+  },
+  {
+   "id": "wp-kr-zi-o-personagens",
+   "titulo": "List of Kamen Rider Zi-O characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Zi-O_characters"
+  },
+  {
+   "id": "wp-kr-x",
+   "titulo": "Kamen Rider X — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_X"
+  },
+  {
+   "id": "wp-kr-stronger",
+   "titulo": "Kamen Rider Stronger — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Stronger"
+  },
+  {
+   "id": "wp-kr-v3",
+   "titulo": "Kamen Rider V3 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_V3"
+  },
+  {
+   "id": "wp-kr-skyrider",
+   "titulo": "Kamen Rider (Skyrider) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_(Skyrider)"
+  },
+  {
+   "id": "wp-kr-black-rx",
+   "titulo": "Kamen Rider Black RX — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Black_RX"
+  },
+  {
+   "id": "wp-kr-agito",
+   "titulo": "Kamen Rider Agito — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Agito"
+  },
+  {
+   "id": "wp-kr-wizard-personagens",
+   "titulo": "List of Kamen Rider Wizard characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Wizard_characters"
+  },
+  {
+   "id": "wp-tojima",
+   "titulo": "Tojima Wants to Be a Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tojima_Wants_to_Be_a_Kamen_Rider"
+  }
+ ],
+ "pontes": [
+  {
+   "id": "decade-kuuga",
+   "de": {
+    "franquia": "kamen-rider-decade",
+    "evento": "ev-mundos"
+   },
+   "para": {
+    "franquia": "kamen-rider-kuuga"
+   },
+   "descricao": "Decade visita o mundo de Kuuga, uma versão alternativa da série",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "decade-kiva",
+   "de": {
+    "franquia": "kamen-rider-decade",
+    "evento": "ev-mundos"
+   },
+   "para": {
+    "franquia": "kamen-rider-kiva"
+   },
+   "descricao": "Decade visita o mundo de Kiva, uma versão alternativa da série",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "decade-ryuki",
+   "de": {
+    "franquia": "kamen-rider-decade",
+    "evento": "ev-mundos"
+   },
+   "para": {
+    "franquia": "kamen-rider-ryuki"
+   },
+   "descricao": "Decade visita o mundo de Ryuki, uma versão alternativa da série",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "decade-blade",
+   "de": {
+    "franquia": "kamen-rider-decade",
+    "evento": "ev-mundos"
+   },
+   "para": {
+    "franquia": "kamen-rider-blade"
+   },
+   "descricao": "Decade visita o mundo de Blade, uma versão alternativa da série",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "decade-555",
+   "de": {
+    "franquia": "kamen-rider-decade",
+    "evento": "ev-mundos"
+   },
+   "para": {
+    "franquia": "kamen-rider-555"
+   },
+   "descricao": "Decade visita o mundo de Faiz, uma versão alternativa da série",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "decade-agito",
+   "de": {
+    "franquia": "kamen-rider-decade",
+    "evento": "ev-mundos"
+   },
+   "para": {
+    "franquia": "kamen-rider-agito"
+   },
+   "descricao": "Decade visita o mundo de Agito, uma versão alternativa da série",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "decade-den-o",
+   "de": {
+    "franquia": "kamen-rider-decade",
+    "evento": "ev-mundos"
+   },
+   "para": {
+    "franquia": "kamen-rider-den-o"
+   },
+   "descricao": "Decade visita o mundo de Den-O, uma versão alternativa da série",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "decade-kabuto",
+   "de": {
+    "franquia": "kamen-rider-decade",
+    "evento": "ev-mundos"
+   },
+   "para": {
+    "franquia": "kamen-rider-kabuto"
+   },
+   "descricao": "Decade visita o mundo de Kabuto, uma versão alternativa da série",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "decade-hibiki",
+   "de": {
+    "franquia": "kamen-rider-decade",
+    "evento": "ev-mundos"
+   },
+   "para": {
+    "franquia": "kamen-rider-hibiki"
+   },
+   "descricao": "Decade visita o mundo de Hibiki, uma versão alternativa da série",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "decade-amazon",
+   "de": {
+    "franquia": "kamen-rider-decade",
+    "evento": "ev-mundos"
+   },
+   "para": {
+    "franquia": "kamen-rider-amazon"
+   },
+   "descricao": "Decade passa pelo Mundo de Amazon",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "zi-o-decade",
+   "de": {
+    "franquia": "kamen-rider-zi-o",
+    "evento": "ev-another"
+   },
+   "para": {
+    "franquia": "kamen-rider-decade"
+   },
+   "descricao": "Tsukasa Kadoya guia Sougo em segredo como antecessor",
+   "fontes": [
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "zi-o-heisei",
+   "de": {
+    "franquia": "kamen-rider-zi-o",
+    "evento": "ev-another"
+   },
+   "para": {
+    "franquia": "kamen-rider-build"
+   },
+   "descricao": "os Ride Watches reúnem os poderes dos Riders Heisei anteriores, até Build",
+   "fontes": [
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "zi-o-gaim",
+   "de": {
+    "franquia": "kamen-rider-zi-o"
+   },
+   "para": {
+    "franquia": "kamen-rider-gaim"
+   },
+   "descricao": "Helheim aparece em Zi-O ligada ao Another Gaim",
+   "fontes": [
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "x-riders",
+   "de": {
+    "franquia": "kamen-rider-x",
+    "evento": "ev-cinco-riders"
+   },
+   "para": {
+    "franquia": "kamen-rider-v3"
+   },
+   "descricao": "X se une a Kamen Rider 2 e V3 contra a G.O.D.",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "x-1971",
+   "de": {
+    "franquia": "kamen-rider-x",
+    "evento": "ev-cinco-riders"
+   },
+   "para": {
+    "franquia": "kamen-rider-1971"
+   },
+   "descricao": "Hayato Ichimonji (Rider 2) luta ao lado de X",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "v3-1971",
+   "de": {
+    "franquia": "kamen-rider-v3",
+    "evento": "ev-v3"
+   },
+   "para": {
+    "franquia": "kamen-rider-1971",
+    "evento": "ev-final"
+   },
+   "descricao": "os Riders 1 e 2 reconstroem Shiro Kazami como V3",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "stronger-1971",
+   "de": {
+    "franquia": "kamen-rider-stronger",
+    "evento": "ev-seis-riders"
+   },
+   "para": {
+    "franquia": "kamen-rider-1971"
+   },
+   "descricao": "os Riders anteriores voltam para destruir o Exército Delza com Stronger",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "stronger-v3",
+   "de": {
+    "franquia": "kamen-rider-stronger",
+    "evento": "ev-seis-riders"
+   },
+   "para": {
+    "franquia": "kamen-rider-v3"
+   },
+   "descricao": "os Riders anteriores voltam para destruir o Exército Delza com Stronger",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "stronger-x",
+   "de": {
+    "franquia": "kamen-rider-stronger",
+    "evento": "ev-seis-riders"
+   },
+   "para": {
+    "franquia": "kamen-rider-x"
+   },
+   "descricao": "os Riders anteriores voltam para destruir o Exército Delza com Stronger",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "stronger-amazon",
+   "de": {
+    "franquia": "kamen-rider-stronger",
+    "evento": "ev-seis-riders"
+   },
+   "para": {
+    "franquia": "kamen-rider-amazon"
+   },
+   "descricao": "os Riders anteriores voltam para destruir o Exército Delza com Stronger",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "skyrider-stronger",
+   "de": {
+    "franquia": "kamen-rider-skyrider",
+    "evento": "ev-majin"
+   },
+   "para": {
+    "franquia": "kamen-rider-stronger"
+   },
+   "descricao": "Kamen Rider 2, Stronger e Sky Rider executam o Almirante Majin",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "rx-black",
+   "de": {
+    "franquia": "kamen-rider-black-rx",
+    "evento": "ev-sahara"
+   },
+   "para": {
+    "franquia": "kamen-rider-black",
+    "evento": "ev-ultimo-dia"
+   },
+   "descricao": "Black RX continua Black depois da queda da Gorgom",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "agito-kuuga",
+   "de": {
+    "franquia": "kamen-rider-agito",
+    "evento": "ev-unknown"
+   },
+   "para": {
+    "franquia": "kamen-rider-kuuga",
+    "evento": "ev-daguva"
+   },
+   "descricao": "Agito se passa dois anos depois do caso das Formas de Vida Não Identificadas de Kuuga; o G3 é baseado no traje de Kuuga",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "wizard-crossover",
+   "de": {
+    "franquia": "kamen-rider-wizard"
+   },
+   "para": {
+    "franquia": "kamen-rider-gaim"
+   },
+   "descricao": "Tsukasa Kadoya e Kota Kazuraba aparecem como aliados em crossovers de Wizard",
+   "fontes": [
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "tojima-1971",
+   "de": {
+    "franquia": "kamen-rider-tojima",
+    "evento": "ev-yuriko"
+   },
+   "para": {
+    "franquia": "kamen-rider-1971"
+   },
+   "descricao": "no mundo de Tojima, a Shocker da série de TV se revela real; Takeshi Hongo aparece no anime",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "tojima-stronger",
+   "de": {
+    "franquia": "kamen-rider-tojima",
+    "evento": "ev-yuriko"
+   },
+   "para": {
+    "franquia": "kamen-rider-stronger"
+   },
+   "descricao": "Yuriko treinou para ser Tackle, de Kamen Rider Stronger",
+   "fontes": [
+    "wp-tojima"
+   ]
+  }
+ ],
+ "nota": "cada série é uma franquia; as pontes são encontros oficiais entre séries"
+}

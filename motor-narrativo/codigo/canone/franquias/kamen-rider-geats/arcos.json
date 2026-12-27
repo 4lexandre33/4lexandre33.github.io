@@ -1,0 +1,24 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-geats",
+   "nome": "O Desire Grand Prix",
+   "ordem": 1,
+   "obra": "kamen-rider-geats",
+   "eventos": [
+    "ev-keiwa",
+    "ev-regras",
+    "ev-desejo-keiwa",
+    "ev-sara",
+    "ev-jyamashin",
+    "ev-royale",
+    "ev-deus",
+    "ev-apagar"
+   ],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  }
+ ]
+}

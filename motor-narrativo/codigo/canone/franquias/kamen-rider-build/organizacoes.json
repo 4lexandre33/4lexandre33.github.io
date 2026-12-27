@@ -1,0 +1,34 @@
+{
+ "organizacoes": [
+  {
+   "id": "faust",
+   "nome": "Faust",
+   "lideres": [
+    "soichi"
+   ],
+   "fontes": [
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "namba",
+   "nome": "Indústrias Namba",
+   "lideres": [
+    "namba-juzaburo"
+   ],
+   "fontes": [
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "hard-smash",
+   "nome": "Hard Smash de Hokuto",
+   "lideres": [
+    "kazumi"
+   ],
+   "fontes": [
+    "wp-kr-build-personagens"
+   ]
+  }
+ ]
+}

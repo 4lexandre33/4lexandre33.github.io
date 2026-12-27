@@ -743,44 +743,44 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CB-D12 | Núcleo canônico de DC nos filmes (DCEU, DCU e outros) (DCEU (2013–2023), DCU (desde 2025), trilogia Batman de Nolan e outros filmes) | undefined | concluida |
 | CB-D13 | Núcleo canônico de DC em animação (DCAU (Batman: TAS, Superman: TAS, Liga da Justiça), Young Justice, Teen Titans, DCAMU e outras) | undefined | concluida |
 | CB-D14 | Núcleo canônico de DC em mangá (Batman: Justice Buster, Batman Ninja, Superman vs. Meshi, Batman e a Liga da Justiça (mangá) e outros) | undefined | concluida |
-| CB-D15 | Núcleo canônico de Kamen Rider (1971) (série de TV de 1971 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D16 | Núcleo canônico de Kamen Rider V3 (série de TV de 1973 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D17 | Núcleo canônico de Kamen Rider X (série de TV de 1974 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D18 | Núcleo canônico de Kamen Rider Amazon (série de TV de 1974 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D19 | Núcleo canônico de Kamen Rider Stronger (série de TV de 1975 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D20 | Núcleo canônico de Kamen Rider (Skyrider) (série de TV de 1979 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D21 | Núcleo canônico de Kamen Rider Super-1 (série de TV de 1980 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D22 | Núcleo canônico de Kamen Rider Black (série de TV de 1987 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D23 | Núcleo canônico de Kamen Rider Black RX (série de TV de 1988 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D24 | Núcleo canônico de Kamen Rider Kuuga (série de TV de 2000 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D25 | Núcleo canônico de Kamen Rider Agito (série de TV de 2001 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D26 | Núcleo canônico de Kamen Rider Ryuki (série de TV de 2002 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D27 | Núcleo canônico de Kamen Rider 555 (Faiz) (série de TV de 2003 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D28 | Núcleo canônico de Kamen Rider Blade (série de TV de 2004 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D29 | Núcleo canônico de Kamen Rider Hibiki (série de TV de 2005 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D30 | Núcleo canônico de Kamen Rider Kabuto (série de TV de 2006 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D31 | Núcleo canônico de Kamen Rider Den-O (série de TV de 2007 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D32 | Núcleo canônico de Kamen Rider Kiva (série de TV de 2008 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D33 | Núcleo canônico de Kamen Rider Decade (série de TV de 2009 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D34 | Núcleo canônico de Kamen Rider W (série de TV de 2009 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D35 | Núcleo canônico de Kamen Rider OOO (série de TV de 2010 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D36 | Núcleo canônico de Kamen Rider Fourze (série de TV de 2011 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D37 | Núcleo canônico de Kamen Rider Wizard (série de TV de 2012 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D38 | Núcleo canônico de Kamen Rider Gaim (série de TV de 2013 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D39 | Núcleo canônico de Kamen Rider Drive (série de TV de 2014 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D40 | Núcleo canônico de Kamen Rider Ghost (série de TV de 2015 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D41 | Núcleo canônico de Kamen Rider Ex-Aid (série de TV de 2016 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D42 | Núcleo canônico de Kamen Rider Build (série de TV de 2017 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D43 | Núcleo canônico de Kamen Rider Zi-O (série de TV de 2018 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D44 | Núcleo canônico de Kamen Rider Zero-One (série de TV de 2019 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D45 | Núcleo canônico de Kamen Rider Saber (série de TV de 2020 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D46 | Núcleo canônico de Kamen Rider Revice (série de TV de 2021 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D47 | Núcleo canônico de Kamen Rider Geats (série de TV de 2022 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D48 | Núcleo canônico de Kamen Rider Gotchard (série de TV de 2023 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D49 | Núcleo canônico de Kamen Rider Gavv (série de TV de 2024 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D50 | Núcleo canônico de Kamen Rider Zeztz (série de TV de 2025 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D51 | Núcleo canônico de Kamen Rider MY-TH (série de TV de 2026 (principal), filmes, especiais e mangás) | undefined | pendente |
-| CB-D52 | Núcleo canônico de Tojima Tanzaburo Wants to Be a Kamen Rider (mangá (principal) e anime (2025–2026)) | undefined | pendente |
+| CB-D15 | Núcleo canônico de Kamen Rider (1971) (série de TV de 1971 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D16 | Núcleo canônico de Kamen Rider V3 (série de TV de 1973 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D17 | Núcleo canônico de Kamen Rider X (série de TV de 1974 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D18 | Núcleo canônico de Kamen Rider Amazon (série de TV de 1974 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D19 | Núcleo canônico de Kamen Rider Stronger (série de TV de 1975 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D20 | Núcleo canônico de Kamen Rider (Skyrider) (série de TV de 1979 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D21 | Núcleo canônico de Kamen Rider Super-1 (série de TV de 1980 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D22 | Núcleo canônico de Kamen Rider Black (série de TV de 1987 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D23 | Núcleo canônico de Kamen Rider Black RX (série de TV de 1988 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D24 | Núcleo canônico de Kamen Rider Kuuga (série de TV de 2000 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D25 | Núcleo canônico de Kamen Rider Agito (série de TV de 2001 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D26 | Núcleo canônico de Kamen Rider Ryuki (série de TV de 2002 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D27 | Núcleo canônico de Kamen Rider 555 (Faiz) (série de TV de 2003 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D28 | Núcleo canônico de Kamen Rider Blade (série de TV de 2004 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D29 | Núcleo canônico de Kamen Rider Hibiki (série de TV de 2005 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D30 | Núcleo canônico de Kamen Rider Kabuto (série de TV de 2006 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D31 | Núcleo canônico de Kamen Rider Den-O (série de TV de 2007 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D32 | Núcleo canônico de Kamen Rider Kiva (série de TV de 2008 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D33 | Núcleo canônico de Kamen Rider Decade (série de TV de 2009 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D34 | Núcleo canônico de Kamen Rider W (série de TV de 2009 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D35 | Núcleo canônico de Kamen Rider OOO (série de TV de 2010 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D36 | Núcleo canônico de Kamen Rider Fourze (série de TV de 2011 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D37 | Núcleo canônico de Kamen Rider Wizard (série de TV de 2012 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D38 | Núcleo canônico de Kamen Rider Gaim (série de TV de 2013 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D39 | Núcleo canônico de Kamen Rider Drive (série de TV de 2014 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D40 | Núcleo canônico de Kamen Rider Ghost (série de TV de 2015 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D41 | Núcleo canônico de Kamen Rider Ex-Aid (série de TV de 2016 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D42 | Núcleo canônico de Kamen Rider Build (série de TV de 2017 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D43 | Núcleo canônico de Kamen Rider Zi-O (série de TV de 2018 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D44 | Núcleo canônico de Kamen Rider Zero-One (série de TV de 2019 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D45 | Núcleo canônico de Kamen Rider Saber (série de TV de 2020 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D46 | Núcleo canônico de Kamen Rider Revice (série de TV de 2021 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D47 | Núcleo canônico de Kamen Rider Geats (série de TV de 2022 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D48 | Núcleo canônico de Kamen Rider Gotchard (série de TV de 2023 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D49 | Núcleo canônico de Kamen Rider Gavv (série de TV de 2024 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D50 | Núcleo canônico de Kamen Rider Zeztz (série de TV de 2025 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D51 | Núcleo canônico de Kamen Rider MY-TH (série de TV de 2026 (principal), filmes, especiais e mangás) | undefined | concluida |
+| CB-D52 | Núcleo canônico de Tojima Tanzaburo Wants to Be a Kamen Rider (mangá (principal) e anime (2025–2026)) | undefined | concluida |
 | CB-E01 | Aprofundar Cowboy Bebop: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CB-E02 | Aprofundar Blade & Soul: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CB-E03 | Aprofundar Mushoku Tensei: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
@@ -795,60 +795,60 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CB-E12 | Aprofundar DC nos filmes (DCEU, DCU e outros): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CB-E13 | Aprofundar DC em animação: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CB-E14 | Aprofundar DC em mangá: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
-| CB-E15 | Aprofundar Kamen Rider (1971): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E16 | Aprofundar Kamen Rider V3: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E17 | Aprofundar Kamen Rider X: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E18 | Aprofundar Kamen Rider Amazon: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E19 | Aprofundar Kamen Rider Stronger: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E20 | Aprofundar Kamen Rider (Skyrider): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E21 | Aprofundar Kamen Rider Super-1: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E22 | Aprofundar Kamen Rider Black: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E23 | Aprofundar Kamen Rider Black RX: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E24 | Aprofundar Kamen Rider Kuuga: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E25 | Aprofundar Kamen Rider Agito: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E26 | Aprofundar Kamen Rider Ryuki: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E27 | Aprofundar Kamen Rider 555 (Faiz): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E28 | Aprofundar Kamen Rider Blade: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E29 | Aprofundar Kamen Rider Hibiki: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E30 | Aprofundar Kamen Rider Kabuto: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E31 | Aprofundar Kamen Rider Den-O: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E32 | Aprofundar Kamen Rider Kiva: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E33 | Aprofundar Kamen Rider Decade: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E34 | Aprofundar Kamen Rider W: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E35 | Aprofundar Kamen Rider OOO: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E36 | Aprofundar Kamen Rider Fourze: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E37 | Aprofundar Kamen Rider Wizard: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E38 | Aprofundar Kamen Rider Gaim: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E39 | Aprofundar Kamen Rider Drive: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E40 | Aprofundar Kamen Rider Ghost: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E41 | Aprofundar Kamen Rider Ex-Aid: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E42 | Aprofundar Kamen Rider Build: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E43 | Aprofundar Kamen Rider Zi-O: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E44 | Aprofundar Kamen Rider Zero-One: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E45 | Aprofundar Kamen Rider Saber: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E46 | Aprofundar Kamen Rider Revice: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E47 | Aprofundar Kamen Rider Geats: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E48 | Aprofundar Kamen Rider Gotchard: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E49 | Aprofundar Kamen Rider Gavv: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E50 | Aprofundar Kamen Rider Zeztz: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E51 | Aprofundar Kamen Rider MY-TH: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E52 | Aprofundar Tojima Tanzaburo Wants to Be a Kamen Rider: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-F01 | One Piece: linha do tempo datada da Library of Ohara (thelibraryofohara.com), do passado remoto ao presente, conferida com as outras fontes | undefined | pendente |
-| CB-F02 | Rosario + Vampire: o mangá inteiro (Temporadas I e II), com elenco, eventos e glossário do mangá separados do anime | undefined | pendente |
-| CB-F03 | Mangá em toda franquia: toda adaptação ou obra em mangá registrada como continuidade, com eventos próprios ou sem divergência registrada | undefined | pendente |
-| CB-F04 | Marvel e DC: eras editoriais, grandes eventos e as Terras do multiverso | undefined | pendente |
-| CB-F05 | Filmes de Marvel e DC: cada filme e série com o lugar na linha do tempo (fases, sagas, universos) | undefined | pendente |
-| CB-F06 | Kamen Rider: catálogo de Riders de todas as séries (usuário, dispositivo de transformação, formas principais) | undefined | pendente |
-| CB-F07 | Harry Potter: feitiços, criaturas, objetos mágicos, Casas e as regras da magia | undefined | pendente |
-| CB-F08 | Mushoku Tensei: sistema de magia (níveis, escolas, encantamentos), estilos de espada e raças | undefined | pendente |
-| CB-F09 | Guilty Gear: linha do tempo dos jogos (Cruzada, Gears, Magia) e o elenco jogável de cada jogo | undefined | pendente |
-| CB-F10 | Matrix: regras da simulação, versões da Matrix e ciclos do Escolhido, e as obras derivadas na ordem | undefined | pendente |
-| CB-F11 | Blade & Soul (escolas marciais, classes e raças) e Cowboy Bebop (sistema solar colonizado, Gates, sindicatos) | undefined | pendente |
-| CB-G01 | Matriz de compatibilidade ampliada às franquias novas, a partir das regras do mundo (magia, tecnologia, tokusatsu, quadrinhos) | undefined | pendente |
-| CB-G02 | Gerar um capítulo de transmigração ou reencarnação em cada franquia nova | undefined | pendente |
-| CB-G03 | Demonstração: um viajante atravessa Harry Potter, Matrix e Kamen Rider, com memória, inventário e poderes convertidos pelas regras do mundo | undefined | pendente |
-| CB-H01 | Auditoria de amostra (franquias novas e regras do mundo) contra as fontes citadas, por revisores separados | undefined | pendente |
-| CB-H02 | Consistência temporal e de estado em todas as franquias (novas e antigas) | undefined | pendente |
-| CB-H03 | Relatório final de cobertura (níveis A, B, C e R) de todas as franquias, com as lacunas | undefined | pendente |
-| CB-H04 | Manual do autor atualizado: regras do mundo, grupos de franquias, quadrinhos, tokusatsu e livros | undefined | pendente |
-| CB-H05 | Encerrar o programa CB: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte | undefined | pendente |
+| CB-E15 | Aprofundar Kamen Rider (1971): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E16 | Aprofundar Kamen Rider V3: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E17 | Aprofundar Kamen Rider X: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E18 | Aprofundar Kamen Rider Amazon: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E19 | Aprofundar Kamen Rider Stronger: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E20 | Aprofundar Kamen Rider (Skyrider): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E21 | Aprofundar Kamen Rider Super-1: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E22 | Aprofundar Kamen Rider Black: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E23 | Aprofundar Kamen Rider Black RX: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E24 | Aprofundar Kamen Rider Kuuga: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E25 | Aprofundar Kamen Rider Agito: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E26 | Aprofundar Kamen Rider Ryuki: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E27 | Aprofundar Kamen Rider 555 (Faiz): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E28 | Aprofundar Kamen Rider Blade: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E29 | Aprofundar Kamen Rider Hibiki: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E30 | Aprofundar Kamen Rider Kabuto: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E31 | Aprofundar Kamen Rider Den-O: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E32 | Aprofundar Kamen Rider Kiva: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E33 | Aprofundar Kamen Rider Decade: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E34 | Aprofundar Kamen Rider W: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E35 | Aprofundar Kamen Rider OOO: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E36 | Aprofundar Kamen Rider Fourze: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E37 | Aprofundar Kamen Rider Wizard: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E38 | Aprofundar Kamen Rider Gaim: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E39 | Aprofundar Kamen Rider Drive: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E40 | Aprofundar Kamen Rider Ghost: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E41 | Aprofundar Kamen Rider Ex-Aid: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E42 | Aprofundar Kamen Rider Build: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E43 | Aprofundar Kamen Rider Zi-O: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E44 | Aprofundar Kamen Rider Zero-One: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E45 | Aprofundar Kamen Rider Saber: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E46 | Aprofundar Kamen Rider Revice: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E47 | Aprofundar Kamen Rider Geats: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E48 | Aprofundar Kamen Rider Gotchard: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E49 | Aprofundar Kamen Rider Gavv: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E50 | Aprofundar Kamen Rider Zeztz: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E51 | Aprofundar Kamen Rider MY-TH: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E52 | Aprofundar Tojima Tanzaburo Wants to Be a Kamen Rider: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-F01 | One Piece: linha do tempo datada da Library of Ohara (thelibraryofohara.com), do passado remoto ao presente, conferida com as outras fontes | undefined | concluida |
+| CB-F02 | Rosario + Vampire: o mangá inteiro (Temporadas I e II), com elenco, eventos e glossário do mangá separados do anime | undefined | concluida |
+| CB-F03 | Mangá em toda franquia: toda adaptação ou obra em mangá registrada como continuidade, com eventos próprios ou sem divergência registrada | undefined | concluida |
+| CB-F04 | Marvel e DC: eras editoriais, grandes eventos e as Terras do multiverso | undefined | concluida |
+| CB-F05 | Filmes de Marvel e DC: cada filme e série com o lugar na linha do tempo (fases, sagas, universos) | undefined | concluida |
+| CB-F06 | Kamen Rider: catálogo de Riders de todas as séries (usuário, dispositivo de transformação, formas principais) | undefined | concluida |
+| CB-F07 | Harry Potter: feitiços, criaturas, objetos mágicos, Casas e as regras da magia | undefined | concluida |
+| CB-F08 | Mushoku Tensei: sistema de magia (níveis, escolas, encantamentos), estilos de espada e raças | undefined | concluida |
+| CB-F09 | Guilty Gear: linha do tempo dos jogos (Cruzada, Gears, Magia) e o elenco jogável de cada jogo | undefined | concluida |
+| CB-F10 | Matrix: regras da simulação, versões da Matrix e ciclos do Escolhido, e as obras derivadas na ordem | undefined | concluida |
+| CB-F11 | Blade & Soul (escolas marciais, classes e raças) e Cowboy Bebop (sistema solar colonizado, Gates, sindicatos) | undefined | concluida |
+| CB-G01 | Matriz de compatibilidade ampliada às franquias novas, a partir das regras do mundo (magia, tecnologia, tokusatsu, quadrinhos) | undefined | concluida |
+| CB-G02 | Gerar um capítulo de transmigração ou reencarnação em cada franquia nova | undefined | concluida |
+| CB-G03 | Demonstração: um viajante atravessa Harry Potter, Matrix e Kamen Rider, com memória, inventário e poderes convertidos pelas regras do mundo | undefined | concluida |
+| CB-H01 | Auditoria de amostra (franquias novas e regras do mundo) contra as fontes citadas, por revisores separados | undefined | concluida |
+| CB-H02 | Consistência temporal e de estado em todas as franquias (novas e antigas) | undefined | concluida |
+| CB-H03 | Relatório final de cobertura (níveis A, B, C e R) de todas as franquias, com as lacunas | undefined | concluida |
+| CB-H04 | Manual do autor atualizado: regras do mundo, grupos de franquias, quadrinhos, tokusatsu e livros | undefined | concluida |
+| CB-H05 | Encerrar o programa CB: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte | undefined | concluida |

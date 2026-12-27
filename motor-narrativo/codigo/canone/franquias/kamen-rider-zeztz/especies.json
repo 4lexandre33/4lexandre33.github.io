@@ -1,0 +1,27 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "nightmare",
+   "nome": "Nightmare",
+   "descricao": "monstro que ataca nos sonhos e na realidade",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "androide",
+   "nome": "androide",
+   "descricao": "como o CODE Zeroider",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  }
+ ]
+}

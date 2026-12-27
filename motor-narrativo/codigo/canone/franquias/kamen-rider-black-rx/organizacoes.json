@@ -1,0 +1,28 @@
+{
+ "organizacoes": [
+  {
+   "id": "imperio-crise",
+   "nome": "Império Crise",
+   "lideres": [
+    "grande-senhor"
+   ],
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "familia-sahara",
+   "nome": "família Sahara",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "tropa-ninja",
+   "nome": "Tropa Ninja dos Homens-Fera",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  }
+ ]
+}

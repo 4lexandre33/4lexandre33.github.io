@@ -1,0 +1,27 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "demonio",
+   "nome": "demônio interior",
+   "descricao": "o demônio dentro de cada pessoa",
+   "fontes": [
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "deadman",
+   "nome": "Deadman",
+   "descricao": "monstro nascido do demônio interior de alguém",
+   "fontes": [
+    "wp-kr-revice-personagens"
+   ]
+  }
+ ]
+}

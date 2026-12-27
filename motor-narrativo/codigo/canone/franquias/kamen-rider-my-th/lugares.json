@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "mansao-mizuki",
+   "nome": "mansão Mizuki",
+   "fontes": [
+    "plex-my-th"
+   ]
+  },
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "fontes": [
+    "wp-kr-my-th"
+   ]
+  },
+  {
+   "id": "esconderijo-fukashigi",
+   "nome": "esconderijo dos Fukashigi",
+   "fontes": [
+    "tmdb-my-th-16"
+   ]
+  },
+  {
+   "id": "escola-yuna",
+   "nome": "escola de Yuna",
+   "fontes": [
+    "mydramalist-my-th-1"
+   ]
+  },
+  {
+   "id": "sede-zyunishi",
+   "nome": "sede da Zyunishi Doumei",
+   "fontes": [
+    "mydramalist-my-th-1"
+   ]
+  }
+ ]
+}

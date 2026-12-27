@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "agente-zect",
+   "nome": "ser agente da ZECT",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-gatack",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "sobrevivente-shibuya",
+   "nome": "ser sobrevivente da queda do meteoro em Shibuya",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-treino",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "corpo-de-tendou",
+   "nome": "ser Souji Tendou durante o treino",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-treino",
+   "corpo": "tendou",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  }
+ ]
+}

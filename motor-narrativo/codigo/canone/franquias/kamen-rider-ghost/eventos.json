@@ -1,0 +1,225 @@
+{
+ "eventos": [
+  {
+   "id": "ev-morte",
+   "titulo": "Takeru Tenkuji, herdeiro de Daitenku-ji, é morto por um Gamma no aniversário de 18 anos, depois de receber um Eyecon",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "takeru"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "morte-e-mundo-espiritual",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "arco": "arco-kamen-rider-ghost",
+   "lugar": "daitenkuji"
+  },
+  {
+   "id": "ev-ghost",
+   "titulo": "o eremita (Edith disfarçada) o revive como fantasma e o torna Kamen Rider Ghost, com 99 dias para juntar 15 Eyecons heroicos",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "edith",
+    "takeru",
+    "onari"
+   ],
+   "causas": [
+    "ev-morte"
+   ],
+   "gatilhos": [
+    "tempo-se-esgotando",
+    "negociacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "arco": "arco-kamen-rider-ghost"
+  },
+  {
+   "id": "ev-specter",
+   "titulo": "Makoto Fukami vira o frio Kamen Rider Specter depois que o corpo da irmã, Kanon, morre e a alma dela fica presa num Eyecon Gamma; Takeru abre mão da própria volta para salvá-la",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "makoto",
+    "kanon",
+    "takeru"
+   ],
+   "causas": [
+    "ev-ghost"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "ameaca-a-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "arco": "arco-kamen-rider-ghost"
+  },
+  {
+   "id": "ev-ryu",
+   "titulo": "Takeru descobre que o pai, Ryu, o envolveu para trazer paz entre os mundos; a alma de Ryu está num Eyecon, e os dois somem se o corpo não voltar em 99 dias",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "ryu",
+    "takeru"
+   ],
+   "causas": [
+    "ev-specter"
+   ],
+   "gatilhos": [
+    "segredo-de-familia",
+    "tempo-se-esgotando"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "arco": "arco-kamen-rider-ghost"
+  },
+  {
+   "id": "ev-adel",
+   "titulo": "Adel derruba o pai, Adonis, e incrimina Alain; Adonis se sacrifica, e Alain depois é perdoado",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "adel",
+    "adonis",
+    "alain"
+   ],
+   "causas": [
+    "ev-ryu"
+   ],
+   "gatilhos": [
+    "golpe-de-estado",
+    "rivalidade-de-irmaos"
+   ],
+   "muda": [
+    {
+     "personagem": "adonis",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "arco": "arco-kamen-rider-ghost",
+   "lugar": "mundo-gamma"
+  },
+  {
+   "id": "ev-gammisers",
+   "titulo": "Takeru e os aliados vencem os Gammisers; o Grande Olho concede um desejo, e Takeru volta a viver e à escola",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "takeru",
+    "makoto",
+    "alain"
+   ],
+   "causas": [
+    "ev-adel"
+   ],
+   "gatilhos": [
+    "primeira-vitoria",
+    "volta-para-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "arco": "arco-kamen-rider-ghost"
+  },
+  {
+   "id": "ev-eyeser",
+   "titulo": "os Gammisers se fundem com Adel e o Grande Olho no Great Eyeser; Takeru o destrói, e o Grande Olho deixa a Terra",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "adel",
+    "takeru"
+   ],
+   "causas": [
+    "ev-gammisers"
+   ],
+   "gatilhos": [
+    "lider-cai",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [
+    {
+     "personagem": "adel",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "arco": "arco-kamen-rider-ghost"
+  },
+  {
+   "id": "ev-reconstrucao",
+   "titulo": "Alain reconstrói o Mundo Gamma com Makoto e Kanon",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "alain",
+    "makoto",
+    "kanon"
+   ],
+   "causas": [
+    "ev-eyeser"
+   ],
+   "gatilhos": [
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "arco": "arco-kamen-rider-ghost",
+   "lugar": "mundo-gamma"
+  },
+  {
+   "id": "nv-ayumu",
+   "titulo": "no romance, Takeru se casa com Chloe e tem um filho, Ayumu, que anos depois mata a Grande Demia e liberta o pai",
+   "ordem": 40,
+   "era": "era-serie",
+   "participantes": [
+    "takeru",
+    "chloe",
+    "ayumu",
+    "demia"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "heranca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ghost-personagens"
+   ],
+   "cont": "romance"
+  }
+ ]
+}

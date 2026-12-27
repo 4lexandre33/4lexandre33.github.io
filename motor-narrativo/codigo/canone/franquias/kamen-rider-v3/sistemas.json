@@ -1,0 +1,20 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-v3",
+   "nome": "corpo de ciborgue",
+   "recurso": "26 poderes especiais",
+   "regras": [
+    "Shiro foi reconstruído como ciborgue pelos Riders 1 e 2",
+    "Joji ganha poderes de um braço mecânico que substitui o braço queimado"
+   ],
+   "limites": [
+    "a fonte não descreve limites específicos"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  }
+ ]
+}

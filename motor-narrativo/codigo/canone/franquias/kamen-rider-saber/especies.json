@@ -1,0 +1,19 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "megid",
+   "nome": "Megid",
+   "descricao": "monstros que ameaçam os mundos",
+   "fontes": [
+    "wp-kr-saber-personagens"
+   ]
+  }
+ ]
+}

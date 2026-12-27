@@ -1,0 +1,398 @@
+{
+ "personagens": [
+  {
+   "id": "yusuke",
+   "nome": "Yusuke Godai (Kuuga)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ichijo",
+   "nome": "Kaoru Ichijo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "forca-tarefa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sakurako",
+   "nome": "Sakurako Sawatari",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "minori",
+   "nome": "Minori Godai",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tsubaki",
+   "nome": "Shuichi Tsubaki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hikari",
+   "nome": "Hikari Enokida",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "forca-tarefa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tamasaburo",
+   "nome": "Tamasaburo Kazari",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nana",
+   "nome": "Nana Asahina",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jean",
+   "nome": "Jean Michel Sorrel",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "matsukura",
+   "nome": "Sadao Matsukura",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "forca-tarefa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sugita",
+   "nome": "Morimichi Sugita",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "forca-tarefa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sakurai",
+   "nome": "Tsuyoshi Sakurai",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "forca-tarefa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nozomi",
+   "nome": "Nozomi Sasayama",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "forca-tarefa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mika",
+   "nome": "Mika Natsume",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kanzaki",
+   "nome": "Akiji Kanzaki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chono",
+   "nome": "Junichi Chono",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "riku",
+   "nome": "Riku",
+   "papel": "herói",
+   "especie": "linto",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jose",
+   "nome": "Padre José",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "daguva",
+   "nome": "N·Daguva·Zeba",
+   "papel": "vilão",
+   "especie": "gurongi",
+   "afiliacoes": [
+    {
+     "org": "gurongi-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "balva",
+   "nome": "La·Balva·De",
+   "papel": "vilão",
+   "especie": "gurongi",
+   "afiliacoes": [
+    {
+     "org": "gurongi-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "goma",
+   "nome": "Xu·Goma·Gu",
+   "papel": "vilão",
+   "especie": "gurongi",
+   "afiliacoes": [
+    {
+     "org": "gurongi-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zain",
+   "nome": "Xu·Zain·Da",
+   "papel": "vilão",
+   "especie": "gurongi",
+   "afiliacoes": [
+    {
+     "org": "gurongi-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "galme",
+   "nome": "Me·Galme·Re",
+   "papel": "vilão",
+   "especie": "gurongi",
+   "afiliacoes": [
+    {
+     "org": "gurongi-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "garima",
+   "nome": "Me·Garima·Ba",
+   "papel": "vilão",
+   "especie": "gurongi",
+   "afiliacoes": [
+    {
+     "org": "gurongi-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "badaa",
+   "nome": "Go·Badaa·Ba",
+   "papel": "vilão",
+   "especie": "gurongi",
+   "afiliacoes": [
+    {
+     "org": "gurongi-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gadol",
+   "nome": "Go·Gadol·Ba",
+   "papel": "vilão",
+   "especie": "gurongi",
+   "afiliacoes": [
+    {
+     "org": "gurongi-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "genero": "m"
+  }
+ ]
+}

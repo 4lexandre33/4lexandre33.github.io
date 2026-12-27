@@ -1,0 +1,54 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Kuuga (2000–2001)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "era-linto",
+   "nome": "Era dos Linto",
+   "ancora": "antes-da-obra",
+   "ordem": -1,
+   "descricao": "os Gurongi aterrorizam os Linto até o guerreiro Riku selar Daguva",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao-kuuga",
+   "nome": "Japão de 2000",
+   "descricao": "o Japão onde a força-tarefa da polícia caça os Gurongi",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "escuridao-suprema",
+   "nome": "Escuridão Suprema",
+   "descricao": "o objetivo dos Gurongi de tornar a humanidade tão violenta quanto eles",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  }
+ ]
+}

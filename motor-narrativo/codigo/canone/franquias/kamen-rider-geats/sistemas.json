@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-geats",
+   "nome": "Desire Driver e Raise Buckles",
+   "recurso": "buckles e ID Cores",
+   "regras": [
+    "cada jogador usa até dois Raise Buckles; lutar contra Jyamato rende mais buckles"
+   ],
+   "limites": [
+    "o Boost Buckle é ejetado depois do golpe final",
+    "o Boost Mark II faz desmaiar depois de muito uso",
+    "os Jyamato Buckles podem transformar em Jyamato",
+    "quem perde ou é eliminado perde a memória e a motivação"
+   ],
+   "niveis": [
+    "Entry",
+    "Boost",
+    "Command",
+    "Geats IX"
+   ],
+   "fontes": [
+    "wp-kr-geats-personagens"
+   ]
+  }
+ ]
+}

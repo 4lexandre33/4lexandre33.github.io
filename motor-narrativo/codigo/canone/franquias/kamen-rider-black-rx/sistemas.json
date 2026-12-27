@@ -1,0 +1,20 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-black-rx",
+   "nome": "luz do sol",
+   "recurso": "poder de RX",
+   "regras": [
+    "os raios do sol dão o poder a Kotaro depois de o cinto se quebrar",
+    "RX tem as formas Robo Rider e Bio Rider"
+   ],
+   "limites": [
+    "a fonte não descreve limites"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  }
+ ]
+}

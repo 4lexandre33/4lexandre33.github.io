@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "unknown-t",
+   "termo": "Desconhecidos",
+   "original": "Unknown",
+   "def": "seres que a polícia não consegue identificar",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "lords-t",
+   "termo": "Lords",
+   "original": "Lords",
+   "def": "monstros que se veem como defensores da humanidade",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "lords-formiga",
+   "termo": "Lords Formiga",
+   "original": "Ant Lords",
+   "def": "Lords do filme",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "lord-besouro",
+   "termo": "Lord Besouro",
+   "original": "Beetle Lord",
+   "def": "Lord do especial",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "corvus",
+   "termo": "Corvus Canosus",
+   "original": "Corvus Canosus",
+   "def": "um Lord",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "hydrozoa",
+   "termo": "Lord Hydrozoa",
+   "original": "Hydrozoa Lord",
+   "def": "Lord da história S.I.C.",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "raca-lord",
+   "termo": "raça Lord",
+   "original": "Lord race",
+   "def": "os Lords como um todo",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "g3-t",
+   "termo": "G3",
+   "original": "G3",
+   "def": "o traje de Makoto",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "g3x",
+   "termo": "G3-X",
+   "original": "G3-X",
+   "def": "o G3 melhorado",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "g3-mild",
+   "termo": "G3 Mild",
+   "original": "G3 Mild",
+   "def": "forma mais leve do especial",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "g4-t",
+   "termo": "G4",
+   "original": "G4",
+   "def": "traje feito com projetos roubados de Ozawa",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "g4x",
+   "termo": "G4-X",
+   "original": "G4-X",
+   "def": "G4 melhorado da história S.I.C.",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "gills-t",
+   "termo": "Kamen Rider Gills",
+   "original": "Kamen Rider Gills",
+   "def": "a forma pré-Agito de Ryo",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "agito-t",
+   "termo": "Agito",
+   "original": "Agito",
+   "def": "o Rider de Shoichi",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "burning-t",
+   "termo": "Burning Form",
+   "original": "Burning Form",
+   "def": "forma que sai do controle",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "shining-t",
+   "termo": "Shining Form",
+   "original": "Shining Form",
+   "def": "forma do especial",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "antares",
+   "termo": "Antares",
+   "original": "Antares",
+   "def": "arma especial do G3",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "ga-t",
+   "termo": "GA",
+   "original": "GA",
+   "def": "o grupo militar que quer Sayaka",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "kingstones",
+   "termo": "Kingstones",
+   "original": "Kingstones",
+   "def": "o que o vilão do jogo quer",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "teleppi",
+   "termo": "Teleppi",
+   "original": "Teleppi",
+   "def": "o mascote da Televi-Kun",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "caso-ulf",
+   "termo": "caso das Formas de Vida Não Identificadas",
+   "original": "Unidentified Lifeform case",
+   "def": "o incidente que terminou dois anos antes",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

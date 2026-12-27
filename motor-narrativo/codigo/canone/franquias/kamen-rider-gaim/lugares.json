@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "zawame",
+   "nome": "Zawame",
+   "fontes": [
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "helheim-l",
+   "nome": "Floresta de Helheim",
+   "fontes": [
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "torre-yggdrasill",
+   "nome": "Torre Yggdrasill",
+   "fontes": [
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "drupers",
+   "nome": "Drupers",
+   "fontes": [
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "mundo-futebol",
+   "nome": "Mundo do Futebol",
+   "fontes": [
+    "wp-kr-gaim-personagens"
+   ]
+  }
+ ]
+}

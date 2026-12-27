@@ -1,0 +1,76 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-v3",
+   "titulo": "Kamen Rider V3 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_V3"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "fandom-kr-spirits",
+   "titulo": "Kamen Rider Spirits — Kamen Rider Wiki (livros oficiais)",
+   "url": "https://kamenrider.fandom.com/wiki/Kamen_Rider_Spirits"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-v3",
+   "titulo": "Kamen Rider V3",
+   "tipo": "tokusatsu",
+   "anos": "1973–1974",
+   "cont": "serie"
+  },
+  {
+   "id": "manga-obra",
+   "titulo": "Kamen Rider V3 (mangá)",
+   "tipo": "manga",
+   "anos": "sem data na fonte",
+   "cont": "manga"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider V3",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "fandom-kr-spirits",
+    "nota": "mangá listado entre os livros oficiais; a fonte não registra mudanças de enredo"
+   }
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "showa"
+ ],
+ "id": "kamen-rider-v3",
+ "nome": "Kamen Rider V3",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "Shiro contra a Destron"
+  ],
+  "fonte": "wp-kr-v3",
+  "personagensNomeados": 20,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

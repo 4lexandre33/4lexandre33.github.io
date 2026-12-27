@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "aprendiz-oni",
+   "nome": "ser aprendiz de Oni na filial de Kanto",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-aprendiz",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "colega-asumu",
+   "nome": "ser colega de escola de Asumu e Hitomi",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-aprendiz",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "corpo-de-asumu",
+   "nome": "ser Asumu Adachi ao conhecer Hibiki",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-aprendiz",
+   "corpo": "asumu",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "organizacoes": [
+  {
+   "id": "ore-journal",
+   "nome": "ORE Journal",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "luta-riders",
+   "nome": "Luta dos Riders",
+   "lideres": [
+    "shiro"
+   ],
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  }
+ ]
+}

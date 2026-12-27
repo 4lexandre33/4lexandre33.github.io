@@ -1,0 +1,76 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-skyrider",
+   "titulo": "Kamen Rider (Skyrider) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_(Skyrider)"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "fandom-kr-spirits",
+   "titulo": "Kamen Rider Spirits — Kamen Rider Wiki (livros oficiais)",
+   "url": "https://kamenrider.fandom.com/wiki/Kamen_Rider_Spirits"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-skyrider",
+   "titulo": "Kamen Rider (Skyrider)",
+   "tipo": "tokusatsu",
+   "anos": "1979–1980",
+   "cont": "serie"
+  },
+  {
+   "id": "manga-obra",
+   "titulo": "Skyrider (mangá)",
+   "tipo": "manga",
+   "anos": "sem data na fonte",
+   "cont": "manga"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider (Skyrider)",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "fandom-kr-spirits",
+    "nota": "mangá listado entre os livros oficiais; a fonte não registra mudanças de enredo"
+   }
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "showa"
+ ],
+ "id": "kamen-rider-skyrider",
+ "nome": "Kamen Rider (Skyrider)",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "Sky Rider contra a Neo-Shocker"
+  ],
+  "fonte": "wp-kr-skyrider",
+  "personagensNomeados": 22,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

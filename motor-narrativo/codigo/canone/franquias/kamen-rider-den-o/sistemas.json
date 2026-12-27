@@ -1,0 +1,20 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-den-o",
+   "nome": "Den-O e o passe",
+   "recurso": "poder dos Imagin aliados",
+   "regras": [
+    "Ryotaro vira Den-O com a ajuda de Momotaros, depois que um Imagin o possui"
+   ],
+   "limites": [
+    "a fonte não descreve limites",
+    "um Imagin que perde a forma humanoide vira o gigante Gigandeath"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  }
+ ]
+}

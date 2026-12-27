@@ -1,0 +1,77 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-w",
+   "titulo": "Kamen Rider W — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_W"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "wp-kr-w-personagens",
+   "titulo": "List of Kamen Rider W characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_W_characters"
+  },
+  {
+   "id": "wp-fuuto-pi",
+   "titulo": "Fuuto PI — Wikipedia",
+   "url": "https://www.wikipedia.org/wiki/Fuuto_PI"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-w",
+   "titulo": "Kamen Rider W",
+   "tipo": "tokusatsu",
+   "anos": "2009–2010",
+   "cont": "serie"
+  },
+  {
+   "id": "fuuto-pi-obra",
+   "titulo": "Fuuto PI (mangá de Riku Sanjo e Masaki Sato)",
+   "tipo": "manga",
+   "anos": "2017–",
+   "cont": "fuuto-pi"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider W",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "fuuto-pi",
+   "nome": "Fuuto PI (continuação em mangá)",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "heisei"
+ ],
+ "id": "kamen-rider-w",
+ "nome": "Kamen Rider W",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "Os detetives de Fuuto"
+  ],
+  "fonte": "wp-kr-w",
+  "personagensNomeados": 22,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-tojima",
+   "nome": "treino e crença",
+   "recurso": "força humana treinada",
+   "regras": [
+    "Tojima e os outros humanos ganham força com anos de treino, sem poder sobrenatural",
+    "Ichiyo se \"transforma\" sem fantasia, crendo que sua alma é V3"
+   ],
+   "limites": [
+    "Tojima usa só uma máscara barata",
+    "Mitsuba se destransforma ao tirar o capacete"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-tojima"
+   ]
+  }
+ ]
+}

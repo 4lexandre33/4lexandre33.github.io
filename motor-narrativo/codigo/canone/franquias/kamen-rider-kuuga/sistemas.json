@@ -1,0 +1,30 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-kuuga",
+   "nome": "Arcle e a pedra Amadam",
+   "recurso": "formas de Kuuga",
+   "regras": [
+    "Yusuke se funde ao cinto Arcle",
+    "choques elétricos dão as formas Rising, temporárias"
+   ],
+   "limites": [
+    "ferido, ele cai na Growing Form e não se transforma por duas horas",
+    "a Pegasus Form dura 50 segundos antes da sobrecarga dos sentidos",
+    "a Ultimate Form arrisca a perda de controle, e os olhos ficam pretos"
+   ],
+   "niveis": [
+    "Growing",
+    "Mighty",
+    "Dragon",
+    "Pegasus",
+    "Titan",
+    "Amazing Mighty",
+    "Ultimate"
+   ],
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  }
+ ]
+}

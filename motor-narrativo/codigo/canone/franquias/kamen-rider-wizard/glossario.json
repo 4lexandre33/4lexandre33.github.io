@@ -1,0 +1,305 @@
+{
+ "termos": [
+  {
+   "id": "portador-t",
+   "termo": "Portador",
+   "original": "Gate",
+   "def": "humano com potencial mágico",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "fantasma-t",
+   "termo": "Fantasma",
+   "original": "Phantom",
+   "def": "monstro nascido de um Portador",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "sabbath-t",
+   "termo": "Sabbath",
+   "original": "Sabbath",
+   "def": "ritual para reviver os mortos",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "pedra-filosofal",
+   "termo": "Pedra Filosofal",
+   "original": "Philosopher's Stone",
+   "def": "fonte de poder que revive ou mata",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "submundo-t",
+   "termo": "Submundo",
+   "original": "Underworld",
+   "def": "a mente de um Portador",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "fantasma-interior",
+   "termo": "Fantasma interior",
+   "original": "Inner Phantom",
+   "def": "o monstro dentro de um Portador",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "wizard-ring",
+   "termo": "Wizard Ring",
+   "original": "Wizard Ring",
+   "def": "anel que dá um poder ou forma",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "anel-transformacao",
+   "termo": "Anel de Transformação",
+   "original": "Transformation Ring",
+   "def": "anel que aciona a transformação",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "wizardriver",
+   "termo": "WizarDriver",
+   "original": "WizarDriver",
+   "def": "o cinto de Haruto",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "style",
+   "termo": "Style",
+   "original": "Style",
+   "def": "uma forma alternativa",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "dragon-style",
+   "termo": "Dragon Style",
+   "original": "Dragon Style",
+   "def": "Style movido por WizarDragon",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "all-dragon",
+   "termo": "All Dragon",
+   "original": "All Dragon",
+   "def": "a superforma combinada",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "mage",
+   "termo": "Mago",
+   "original": "Mage",
+   "def": "forma de Rider em série dos magos",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "carbuncle",
+   "termo": "Carbuncle",
+   "original": "Carbuncle",
+   "def": "Fantasma artificial usado para criar Wiseman",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "dragorise",
+   "termo": "Dragorise",
+   "original": "Dragorise",
+   "def": "anel que invoca WizarDragon",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "chimarise",
+   "termo": "Chimarise",
+   "original": "Chimarise",
+   "def": "anel que invoca Beast Chimera",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "beast-driver",
+   "termo": "Beast Driver",
+   "original": "Beast Driver",
+   "def": "o cinto de Kosuke",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "manto",
+   "termo": "Manto",
+   "original": "Mantle",
+   "def": "capa de animal de Kosuke",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "hyper-t",
+   "termo": "Hyper Form",
+   "original": "Hyper Form",
+   "def": "a forma final de Kosuke",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "akumaizer",
+   "termo": "Akumaizer",
+   "original": "Akumaizer",
+   "def": "clã demoníaco vencido pelos Riders",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "secao-zero-t",
+   "termo": "Seção Zero",
+   "original": "Section Zero",
+   "def": "unidade secreta da polícia",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "strike-wizard",
+   "termo": "Strike Wizard",
+   "original": "Strike Wizard",
+   "def": "o chute final de Haruto",
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

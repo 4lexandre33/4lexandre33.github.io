@@ -1,0 +1,524 @@
+{
+ "formato": 1,
+ "id": "one-piece-ohara",
+ "franquia": "one-piece",
+ "descricao": "linha do tempo datada da Library of Ohara (versão 5.0, até o capítulo 1103), contada a partir de 1524 do Círculo do Mar; conferida com os eventos da franquia one-piece",
+ "presente": 1524,
+ "fontes": [
+  {
+   "id": "libraryofohara-timeline",
+   "titulo": "The One Piece Timeline — The Library of Ohara",
+   "url": "https://thelibraryofohara.com/the-one-piece-timeline/"
+  }
+ ],
+ "eventos": [
+  {
+   "id": "dinossauros",
+   "titulo": "começa a Era dos Dinossauros",
+   "anosAntes": 100000000,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "arvore",
+   "titulo": "a Árvore do Conhecimento brota em Ohara (pela idade que Clover lhe dá)",
+   "anosAntes": 5000,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "alubarna",
+   "titulo": "o Palácio de Alubarna é erguido em Sandy Island; a ligação com Alabasta é incerta",
+   "anosAntes": 4000,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "kaienreki",
+   "titulo": "ano 0 do Calendário do Círculo do Mar (Kaienreki), o calendário global atual",
+   "anosAntes": 1524,
+   "anoCirculoDoMar": 0,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "tenreki",
+   "titulo": "ano 0 do Calendário do Céu (Tenreki); a própria fonte duvida da validade histórica",
+   "anosAntes": 1500,
+   "anoCirculoDoMar": 24,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "birka",
+   "titulo": "o povo da Lua coloniza a Lua e funda Birka",
+   "anosAntes": 1120,
+   "anoCirculoDoMar": 404,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "shandora",
+   "titulo": "Shandora prospera em Jaya",
+   "anosAntes": 1120,
+   "anoCirculoDoMar": 402,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "zunesha",
+   "titulo": "nasce o elefante Zunesha",
+   "anosAntes": 1000,
+   "anoCirculoDoMar": 524,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "braco-perna",
+   "titulo": "começa o Conflito de Mil Anos entre Braços Longos e Pernas Longas",
+   "anosAntes": 1000,
+   "anoCirculoDoMar": 524,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "seculo-vazio",
+   "titulo": "começa o Século Vazio",
+   "anosAntes": 924,
+   "anoCirculoDoMar": 600,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ],
+   "confereCom": "ev-seculo-vazio",
+   "divergencia": "a fonte situa o fim do Século Vazio em 700 SC (824 anos antes), mas data a fundação do Governo Mundial em \"uns 800 anos\": as duas cifras não batem"
+  },
+  {
+   "id": "dressrosa",
+   "titulo": "Dressrosa é fundada, e os Donquixote escravizam os Tontatta",
+   "anosAntes": 900,
+   "anoCirculoDoMar": 624,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "belly",
+   "titulo": "o Belly passa a ser a moeda",
+   "anosAntes": 900,
+   "anoCirculoDoMar": 624,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "gigante-ferro",
+   "titulo": "o reino do clã D. constrói o Gigante de Ferro",
+   "anosAntes": 900,
+   "anoCirculoDoMar": 624,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "akuma-no-mi",
+   "titulo": "surgem as Frutas do Diabo mais antigas que se conhecem",
+   "anosAntes": 830,
+   "anoCirculoDoMar": 694,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "toki",
+   "titulo": "Toki salta 800 anos para o futuro",
+   "anosAntes": 830,
+   "anoCirculoDoMar": 694,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "ilha-tritoes",
+   "titulo": "a Ilha dos Tritões é povoada",
+   "anosAntes": 800,
+   "anoCirculoDoMar": 724,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "wano-fecha",
+   "titulo": "Wano fecha as fronteiras",
+   "anosAntes": 800,
+   "anoCirculoDoMar": 724,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "pluton",
+   "titulo": "o navio de guerra Pluton é construído em Water 7",
+   "anosAntes": 800,
+   "anoCirculoDoMar": 724,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "joy-boy",
+   "titulo": "Joy Boy morre; a fruta Nika renasce e foge por uns 800 anos",
+   "anosAntes": 800,
+   "anoCirculoDoMar": 724,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "poneglyphs",
+   "titulo": "o reino e o clã Kouzuki entalham os Poneglyphs",
+   "anosAntes": 800,
+   "anoCirculoDoMar": 724,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "guerra-seculo",
+   "titulo": "Guerra do Século Vazio: 20 reis aliados derrotam o reino",
+   "anosAntes": 800,
+   "anoCirculoDoMar": 724,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "governo-mundial",
+   "titulo": "o Governo Mundial é fundado em Mary Geoise, com o Pacto do Trono Vazio, e o Século Vazio é apagado dos registros",
+   "anosAntes": 800,
+   "anoCirculoDoMar": 724,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ],
+   "confereCom": "ev-seculo-vazio"
+  },
+  {
+   "id": "enies-lobby",
+   "titulo": "Enies Lobby é fundada e a CP9 é criada",
+   "anosAntes": 800,
+   "anoCirculoDoMar": 724,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "oars",
+   "titulo": "nasce Oars no North Blue",
+   "anosAntes": 659,
+   "anoCirculoDoMar": 865,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "febre-arvore",
+   "titulo": "a peste Febre da Árvore mata umas 100 mil pessoas",
+   "anosAntes": 462,
+   "anoCirculoDoMar": 1062,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "noland-nasce",
+   "titulo": "nasce Mont Blanc Noland",
+   "anosAntes": 435,
+   "anoCirculoDoMar": 1089,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "noland-jaya",
+   "titulo": "Noland chega a Jaya",
+   "anosAntes": 402,
+   "anoCirculoDoMar": 1122,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "knock-up",
+   "titulo": "um Knock-up Stream ergue metade de Jaya e começa a Guerra do Céu",
+   "anosAntes": 398,
+   "anoCirculoDoMar": 1126,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "noland-executado",
+   "titulo": "Noland é executado em Lvneel",
+   "anosAntes": 396,
+   "anoCirculoDoMar": 1128,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "roger-nasce",
+   "titulo": "nasce Gol D. Roger",
+   "anosAntes": 77,
+   "anoCirculoDoMar": 1447,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "fisher-tiger-nasce",
+   "titulo": "nasce Fisher Tiger",
+   "anosAntes": 60,
+   "anoCirculoDoMar": 1464,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "era-rocks",
+   "titulo": "começa a Era de Rocks, sob Rocks D. Xebec",
+   "anosAntes": 44,
+   "anoCirculoDoMar": 1480,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "shanks-nasce",
+   "titulo": "nasce Shanks, na família Figarland",
+   "anosAntes": 39,
+   "anoCirculoDoMar": 1485,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "god-valley",
+   "titulo": "Incidente de God Valley: os Piratas Rocks se desfazem e começa a era de Roger",
+   "anosAntes": 38,
+   "anoCirculoDoMar": 1486,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "edd-war",
+   "titulo": "Batalha de Edd War: a frota de Roger vence a de Shiki",
+   "anosAntes": 27,
+   "anoCirculoDoMar": 1497,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "laugh-tale",
+   "titulo": "o bando de Roger chega a Laugh Tale e dá nome à ilha",
+   "anosAntes": 25,
+   "anoCirculoDoMar": 1499,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "roger-executado",
+   "titulo": "Roger é executado em Loguetown e começa a Grande Era dos Piratas",
+   "anosAntes": 24,
+   "anoCirculoDoMar": 1500,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ],
+   "confereCom": "ev-roger-executado"
+  },
+  {
+   "id": "ohara",
+   "titulo": "Incidente de Ohara: o Buster Call destrói a ilha e Robin escapa",
+   "anosAntes": 22,
+   "anoCirculoDoMar": 1502,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ],
+   "confereCom": "ev-ohara",
+   "divergencia": "antes do salto de dois anos, a história fala em \"20 anos atrás\"; a fonte conta a partir de 1524, depois do salto"
+  },
+  {
+   "id": "ace-nasce",
+   "titulo": "Ace nasce em 1º de janeiro",
+   "anosAntes": 22,
+   "anoCirculoDoMar": 1502,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "revolucionarios",
+   "titulo": "o Exército Revolucionário é fundado sob Dragon",
+   "anosAntes": 22,
+   "anoCirculoDoMar": 1502,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "oden",
+   "titulo": "Oden é fervido vivo e executado por Kaido",
+   "anosAntes": 20,
+   "anoCirculoDoMar": 1504,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ],
+   "confereCom": "ev-oden-morre"
+  },
+  {
+   "id": "luffy-nasce",
+   "titulo": "Luffy nasce em 5 de maio",
+   "anosAntes": 19,
+   "anoCirculoDoMar": 1505,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "fisher-tiger",
+   "titulo": "Fisher Tiger ataca Mary Geoise e liberta escravos",
+   "anosAntes": 15,
+   "anoCirculoDoMar": 1509,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "shanks-braco",
+   "titulo": "Luffy come a Gomu Gomu; Shanks perde o braço salvando-o e lhe dá o chapéu de palha",
+   "anosAntes": 12,
+   "anoCirculoDoMar": 1512,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ],
+   "confereCom": "ev-shanks-braco"
+  },
+  {
+   "id": "grey-terminal",
+   "titulo": "incêndio do Grey Terminal; Sabo, Ace e Luffy viram irmãos jurados",
+   "anosAntes": 12,
+   "anoCirculoDoMar": 1512,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ],
+   "confereCom": "ev-irmaos"
+  },
+  {
+   "id": "otohime",
+   "titulo": "a rainha Otohime é assassinada por Hody Jones",
+   "anosAntes": 10,
+   "anoCirculoDoMar": 1514,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ],
+   "confereCom": "ev-otohime"
+  },
+  {
+   "id": "dressrosa-golpe",
+   "titulo": "Doflamingo toma o trono de Dressrosa, e Scarlet é morta",
+   "anosAntes": 10,
+   "anoCirculoDoMar": 1514,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "kuma-tratamento",
+   "titulo": "começa o tratamento de Kuma e Bonney em Egghead",
+   "anosAntes": 4,
+   "anoCirculoDoMar": 1520,
+   "incerto": true,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "barba-negra",
+   "titulo": "Thatch é morto e Barba Negra forma o próprio bando",
+   "anosAntes": 3,
+   "anoCirculoDoMar": 1521,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ]
+  },
+  {
+   "id": "luffy-parte",
+   "titulo": "Luffy parte da Vila Foosha, por volta de fevereiro",
+   "anosAntes": 2,
+   "anoCirculoDoMar": 1522,
+   "incerto": false,
+   "fontes": [
+    "libraryofohara-timeline"
+   ],
+   "confereCom": "ev-alvida"
+  }
+ ]
+}

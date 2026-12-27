@@ -1,0 +1,191 @@
+{
+ "eventos": [
+  {
+   "id": "ev-rei-morre",
+   "titulo": "o Rei da Criação do culto Gorgom está morrendo, e um sucessor eleito herdará seu poder",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "rei-criacao"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "rei-ou-reino-em-crise",
+    "heranca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "arco": "arco-kamen-rider-black"
+  },
+  {
+   "id": "ev-sequestro",
+   "titulo": "no aniversário de 19 anos, os irmãos de criação Kotaro Minami e Nobuhiko Akizuki são sequestrados pela Gorgom",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "kotaro",
+    "nobuhiko"
+   ],
+   "causas": [
+    "ev-rei-morre"
+   ],
+   "gatilhos": [
+    "ameaca-a-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "arco": "arco-kamen-rider-black"
+  },
+  {
+   "id": "ev-cirurgia",
+   "titulo": "os dois passam pela cirurgia de ciborgue mutante para virar candidatos a Rei da Criação, destinados a lutar entre si",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "kotaro",
+    "nobuhiko"
+   ],
+   "causas": [
+    "ev-sequestro"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "rivalidade-de-irmaos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "arco": "arco-kamen-rider-black"
+  },
+  {
+   "id": "ev-fuga",
+   "titulo": "Kotaro foge antes da lavagem cerebral com a ajuda do pai de criação, Soichiro, e se volta contra a Gorgom",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "kotaro",
+    "soichiro"
+   ],
+   "causas": [
+    "ev-cirurgia"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "arco": "arco-kamen-rider-black"
+  },
+  {
+   "id": "ev-segredo",
+   "titulo": "Soichiro revela que a Gorgom matou os pais de Kotaro e que os dois nasceram num eclipse, por isso Black Sun e Shadow Moon",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "soichiro",
+    "kotaro"
+   ],
+   "causas": [
+    "ev-fuga"
+   ],
+   "gatilhos": [
+    "segredo-de-familia",
+    "profecia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "arco": "arco-kamen-rider-black"
+  },
+  {
+   "id": "ev-black",
+   "titulo": "Kotaro vira Kamen Rider Black para salvar Nobuhiko e proteger o Japão",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "kotaro"
+   ],
+   "causas": [
+    "ev-segredo"
+   ],
+   "gatilhos": [
+    "identidade-dupla",
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "arco": "arco-kamen-rider-black"
+  },
+  {
+   "id": "ev-shadow-moon",
+   "titulo": "Nobuhiko surge como Shadow Moon e luta com Kotaro; quem sobreviver será o Rei da Criação",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "nobuhiko",
+    "kotaro"
+   ],
+   "causas": [
+    "ev-black"
+   ],
+   "gatilhos": [
+    "amigo-feito-inimigo",
+    "rivalidade-de-irmaos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "arco": "arco-kamen-rider-black"
+  },
+  {
+   "id": "ev-ultimo-dia",
+   "titulo": "a série termina com o episódio \"O Último Dia da Gorgom\" (1988)",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "kotaro",
+    "rei-criacao"
+   ],
+   "causas": [
+    "ev-shadow-moon"
+   ],
+   "gatilhos": [
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "arco": "arco-kamen-rider-black"
+  },
+  {
+   "id": "mg-black",
+   "titulo": "o mangá de Black reconta e reimagina a continuidade de Black e RX",
+   "ordem": 1,
+   "era": "era-serie",
+   "participantes": [
+    "kotaro"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "o-enredo-diverge"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kamen-rider-manga"
+   ],
+   "cont": "manga"
+  }
+ ]
+}

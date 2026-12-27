@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "dancarino-beat",
+   "nome": "ser dançarino de uma equipe dos Beat Riders",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-gaim",
+   "fontes": [
+    "wp-kr-gaim"
+   ]
+  },
+  {
+   "id": "funcionario-yggdrasill",
+   "nome": "trabalhar na Yggdrasill",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-yggdrasill",
+   "fontes": [
+    "wp-kr-gaim"
+   ]
+  },
+  {
+   "id": "corpo-de-kota",
+   "nome": "ser Kota Kazuraba antes de achar a Driver",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-gaim",
+   "corpo": "kota",
+   "fontes": [
+    "wp-kr-gaim"
+   ]
+  }
+ ]
+}

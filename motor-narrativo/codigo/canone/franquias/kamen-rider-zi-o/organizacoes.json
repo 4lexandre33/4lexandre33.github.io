@@ -1,0 +1,31 @@
+{
+ "organizacoes": [
+  {
+   "id": "time-jackers",
+   "nome": "Time Jackers",
+   "lideres": [
+    "swartz"
+   ],
+   "fontes": [
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "quartzers",
+   "nome": "Quartzers",
+   "fontes": [
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "resistencia",
+   "nome": "resistência de 2068",
+   "lideres": [
+    "geiz"
+   ],
+   "fontes": [
+    "wp-kr-zi-o-personagens"
+   ]
+  }
+ ]
+}

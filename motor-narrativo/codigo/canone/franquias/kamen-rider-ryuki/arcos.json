@@ -1,0 +1,23 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-ryuki",
+   "nome": "A Luta dos Riders",
+   "ordem": 1,
+   "obra": "kamen-rider-ryuki",
+   "eventos": [
+    "ev-sumicos",
+    "ev-deck",
+    "ev-dragreder",
+    "ev-yui",
+    "ev-proteger",
+    "ev-rivais",
+    "ev-licao",
+    "ev-regra"
+   ],
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  }
+ ]
+}

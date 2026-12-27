@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-ex-aid"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Ex-Aid (2016–2017)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-ex-aid"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-jogo",
+   "nome": "Mundo do Jogo",
+   "descricao": "o reino digital dos Bugsters",
+   "fontes": [
+    "wp-kr-ex-aid-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "doenca-jogo",
+   "nome": "Doença do Jogo",
+   "descricao": "a infecção pelo Vírus Bugster",
+   "fontes": [
+    "wp-kr-ex-aid-personagens"
+   ]
+  }
+ ]
+}

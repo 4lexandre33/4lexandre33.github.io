@@ -10,6 +10,11 @@
    "id": "wp-ol-episodios",
    "titulo": "List of Overlord episodes — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_Overlord_episodes"
+  },
+  {
+   "id": "wp-overlord-novel",
+   "titulo": "Overlord (novel series) — Wikipedia",
+   "url": "https://Www.Wikipedia.org/wiki/Overlord_(anime)"
   }
  ],
  "obras": [
@@ -26,6 +31,13 @@
    "tipo": "anime",
    "anos": "",
    "cont": "anime"
+  },
+  {
+   "id": "manga-obra",
+   "titulo": "Overlord (mangá de Satoshi Oshio e Hugin Miyama)",
+   "tipo": "manga",
+   "anos": "2014–2023",
+   "cont": "manga"
   }
  ],
  "continuidades": [
@@ -40,6 +52,15 @@
    "canonicidade": "secundaria",
    "semDivergenciaRegistrada": {
     "fonte": "wp-ol-episodios"
+   }
+  },
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-overlord-novel",
+    "nota": "adaptação dos light novels, serializada na Comp Ace"
    }
   }
  ],

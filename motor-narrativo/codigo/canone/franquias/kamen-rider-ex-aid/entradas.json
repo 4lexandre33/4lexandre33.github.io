@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "residente-seito",
+   "nome": "ser médico residente no Hospital Seito",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-cr",
+   "fontes": [
+    "wp-kr-ex-aid"
+   ]
+  },
+  {
+   "id": "ride-player",
+   "nome": "ser um jogador do Kamen Rider Chronicle",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-chronicle",
+   "fontes": [
+    "wp-kr-ex-aid"
+   ]
+  },
+  {
+   "id": "corpo-de-emu",
+   "nome": "ser Emu Hojo como estagiário",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-cr",
+   "corpo": "emu",
+   "fontes": [
+    "wp-kr-ex-aid"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-gaim:fruta-proibida-g",
+   "nivel": 3,
+   "universo": "kamen-rider-gaim",
+   "nome": "a fruta proibida",
+   "def": "uma fruta de outro mundo dá poder ou transforma em monstro",
+   "pais": [
+    "maldicao",
+    "artefato-encontrado"
+   ],
+   "exemplos": [
+    "ev-yuya",
+    "ev-mai"
+   ],
+   "fontes": [
+    "wp-kr-gaim"
+   ]
+  },
+  {
+   "id": "kamen-rider-gaim:guerra-de-gangues",
+   "nivel": 3,
+   "universo": "kamen-rider-gaim",
+   "nome": "a guerra das equipes",
+   "def": "grupos de jovens que disputavam palcos viram exércitos de Riders",
+   "pais": [
+    "grupo-dividido",
+    "rival-mais-forte"
+   ],
+   "exemplos": [
+    "ev-baron",
+    "ev-yggdrasill"
+   ],
+   "fontes": [
+    "wp-kr-gaim"
+   ]
+  },
+  {
+   "id": "kamen-rider-gaim:corporacao-mentirosa",
+   "nivel": 3,
+   "universo": "kamen-rider-gaim",
+   "nome": "a corporação mentirosa",
+   "def": "uma empresa culpa os jovens para esconder o que sabe",
+   "pais": [
+    "governo-mundial-esconde",
+    "injustica-social"
+   ],
+   "exemplos": [
+    "ev-yggdrasill"
+   ],
+   "fontes": [
+    "wp-kr-gaim"
+   ]
+  },
+  {
+   "id": "kamen-rider-gaim:irmao-corrompido",
+   "nivel": 3,
+   "universo": "kamen-rider-gaim",
+   "nome": "o irmão corrompido",
+   "def": "o amigo mais novo enlouquece e é usado pelos inimigos",
+   "pais": [
+    "amigo-feito-inimigo"
+   ],
+   "exemplos": [
+    "ev-mitsuzane-loucura"
+   ],
+   "fontes": [
+    "wp-kr-gaim"
+   ]
+  },
+  {
+   "id": "kamen-rider-gaim:heroi-vira-deus",
+   "nivel": 3,
+   "universo": "kamen-rider-gaim",
+   "nome": "o herói que vira deus",
+   "def": "o herói vence, ganha o poder supremo e deixa a Terra",
+   "pais": [
+    "ascensao-ao-poder",
+    "partida-de-alguem"
+   ],
+   "exemplos": [
+    "ev-reis"
+   ],
+   "fontes": [
+    "wp-kr-gaim"
+   ]
+  }
+ ]
+}

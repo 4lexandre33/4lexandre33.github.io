@@ -32,6 +32,44 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 | InuYasha | A sacerdotisa Midoriko → O General Cão → 1496: Kikyo e Inuyasha | A busca pelos fragmentos (1546) | Depois da Joia | Japão do período Sengoku, Tóquio moderna |
 | JoJo's Bizarre Adventure | Os Homens-Pilar e a Máscara de Pedra | Inglaterra vitoriana (Parte 1) → 1938 (Parte 2) → 1989 (Parte 3) → 1999, Morioh (Parte 4) → 2001, Nápoles (Parte 5) → 2011, Flórida (Parte 6) → Steel Ball Run (Parte 7) → JoJolion e The JoJoLands (Partes 8 e 9) | — | mundo real com forças sobrenaturais |
 | Jujutsu Kaisen | Era Heian, a era de ouro do jujutsu → Séculos seguintes (Edo e Meiji) → Juventude de Gojo e Geto (2006–2007) → Ano de Yuta (2017) | A história principal (2018) | Depois de Shinjuku | o mundo comum |
+| Kamen Rider (1971) | Antes da série | Kamen Rider (1971) (1971–1973) | — | Japão e o mundo sob a ameaça da Shocker |
+| Kamen Rider 555 | Antes da série | Kamen Rider 555 (2003–2004) | — | Tóquio |
+| Kamen Rider Agito | Antes da série | Kamen Rider Agito (2001–2002) | — | a cidade dos assassinatos |
+| Kamen Rider Amazon | Antes da série | Kamen Rider Amazon (1974–1975) | — | Amazônia e Japão |
+| Kamen Rider Black | Antes da série | Kamen Rider Black (1987–1988) | — | Japão sob a Gorgom |
+| Kamen Rider Black RX | Antes da série | Kamen Rider Black RX (1988–1989) | — | mundo Kaima |
+| Kamen Rider Blade | a Batalha Real antiga → Antes da série | Kamen Rider Blade (2004–2005) | — | Terra |
+| Kamen Rider Build | Antes da série | Kamen Rider Build (2017–2018) | — | Japão dividido em três, o "novo mundo" |
+| Kamen Rider Decade | Antes da série | Kamen Rider Decade (2009) | — | mundos A.R., Mundo Negativo |
+| Kamen Rider Den-O | Antes da série | Kamen Rider Den-O (2007–2008) | — | a linha do tempo, Estação Terminal dos Imagin |
+| Kamen Rider Drive | Antes da série | Kamen Rider Drive (2014–2015) | — | Japão depois do Congelamento Global |
+| Kamen Rider Ex-Aid | Antes da série | Kamen Rider Ex-Aid (2016–2017) | — | Mundo do Jogo |
+| Kamen Rider Fourze | Antes da série | Kamen Rider Fourze (2011–2012) | — | Nebulosa Escura, o Buraco |
+| Kamen Rider Gaim | Antes da série | Kamen Rider Gaim (2013–2014) | — | Floresta de Helheim |
+| Kamen Rider Gavv | Antes da série | Kamen Rider Gavv (2024–2025) | — | Mundo Granute |
+| Kamen Rider Geats | As vidas de Ace → Antes da série | Kamen Rider Geats (2022–2023) | — | Terra futura em ruínas |
+| Kamen Rider Ghost | Antes da série | Kamen Rider Ghost (2015–2016) | — | Mundo Gamma |
+| Kamen Rider Gotchard | Antes da série | Kamen Rider Gotchard (2023–2024) | — | Mundo Ouroboros, Segunda Terra |
+| Kamen Rider Hibiki | Antes da série | Kamen Rider Hibiki (2005–2006) | — | Japão dos Oni |
+| Kamen Rider Kabuto | Antes da série | Kamen Rider Kabuto (2006–2007) | — | Tóquio depois do meteoro |
+| Kamen Rider Kiva | Antes da série | 1986 → Kamen Rider Kiva (2008–2009) | — | Mundo Demoníaco |
+| Kamen Rider Kuuga | Era dos Linto → Antes da série | Kamen Rider Kuuga (2000–2001) | — | Japão de 2000 |
+| Kamen Rider MY-TH | A aliança dos Doze Signos → Antes da série | Kamen Rider MY-TH (2026–) | — | Japão |
+| Kamen Rider OOO | o Primeiro OOO → Antes da série | Kamen Rider OOO (2010–2011) | — | Japão |
+| Kamen Rider Revice | Antes da série | Kamen Rider Revice (2021–2022) | — | dimensão de Giff |
+| Kamen Rider Ryuki | Antes da série | Kamen Rider Ryuki (2002–2003) | — | Mundo do Espelho |
+| Kamen Rider Saber | Antes da série | Kamen Rider Saber (2020–2021) | — | Mundo Maravilha, Vazio |
+| Kamen Rider (Skyrider) | Antes da série | Kamen Rider (Skyrider) (1979–1980) | — | Nebulosa Escura B-26 |
+| Kamen Rider Stronger | Antes da série | Kamen Rider Stronger (1975) | — | Japão sob a Black Satan |
+| Kamen Rider Super-1 | Antes da série | Kamen Rider Super-1 (1980–1981) | — | Nebulosa Escura B-26 |
+| Tojima Tanzaburo quer ser Kamen Rider | Antes da série | Tojima Tanzaburo quer ser Kamen Rider (mangá; anime 2025–2026) | — | Japão onde Kamen Rider é ficção |
+| Kamen Rider V3 | Antes da série | Kamen Rider V3 (1973–1974) | — | Japão e as divisões da Destron |
+| Kamen Rider W | Antes da série | Kamen Rider W (2009–2010) | — | Fuuto, consciência da Terra |
+| Kamen Rider Wizard | Antes da série | Kamen Rider Wizard (2012–2013) | — | Submundo, Terra Mágica e o Mundo dentro da Pedra Mágica |
+| Kamen Rider X | Antes da série | Kamen Rider X (1974) | — | Japão sob a filial da G.O.D. |
+| Kamen Rider Zero-One | Antes da série | Kamen Rider Zero-One (2019–2020) | — | Japão com Humagears |
+| Kamen Rider ZEZTZ | Antes da série | Kamen Rider ZEZTZ (2025–2026) | — | o mundo dos sonhos |
+| Kamen Rider Zi-O | Antes da série | Kamen Rider Zi-O (2018–2019) | — | o futuro de 2068, Outro Mundo |
 | Lord of the Mysteries | Primeira Época (Caos) → Segunda Época → Terceira Época (Cataclismo) → Quarta Época (dos Deuses) | Quinta Época | — | mundo de Lord of the Mysteries, acima da Névoa Cinza |
 | Magi: The Labyrinth of Magic e Adventure of Sinbad | Alma Torran → As aventuras de Sinbad | A jornada de Aladdin → A Aliança Internacional | — | mundo de Solomon, Alma Torran |
 | Marvel (quadrinhos) | O Omniverso e os Celestiais → Era Timely (1939–1950s) | Era de Prata (1961–1970) → Bronze e os anos 1980 → Anos 1990 → Da Queda dos Vingadores ao Cerco (2004–2012) → De Infinito a Rainha de Preto (2013–2026) | — | Terra-616, Multiverso |
@@ -89,6 +127,44 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 - **InuYasha**: A sacerdotisa Midoriko — Midoriko purifica almas de demônios e a Joia de Quatro Almas surge
 - **JoJo's Bizarre Adventure**: Os Homens-Pilar e a Máscara de Pedra — os Homens-Pilar criam a Máscara de Pedra e adormecem
 - **Jujutsu Kaisen**: Era Heian, a era de ouro do jujutsu — ainda no ventre, Sukuna devora o irmão gêmeo, cuja alma renasce na linhagem de Yuji
+- **Kamen Rider (1971)**: Antes da série
+- **Kamen Rider 555**: Antes da série
+- **Kamen Rider Agito**: Antes da série
+- **Kamen Rider Amazon**: Antes da série
+- **Kamen Rider Black**: Antes da série
+- **Kamen Rider Black RX**: Antes da série
+- **Kamen Rider Blade**: a Batalha Real antiga — há uns 10 mil anos, 52 Undead lutam numa Batalha Real; o Undead Humano vence e a Terra fica com a humanidade
+- **Kamen Rider Build**: Antes da série
+- **Kamen Rider Decade**: Antes da série
+- **Kamen Rider Den-O**: Antes da série
+- **Kamen Rider Drive**: Antes da série — uns seis meses antes da série, os Roidmudes, androides que desaceleram o tempo, provocam o Congelamento Global
+- **Kamen Rider Ex-Aid**: Antes da série — dezesseis anos antes, Kuroto infecta o pequeno Emu com o Vírus Bugster, que cria o alter ego Parado
+- **Kamen Rider Fourze**: Antes da série
+- **Kamen Rider Gaim**: Antes da série
+- **Kamen Rider Gavv**: Antes da série
+- **Kamen Rider Geats**: As vidas de Ace — Ace Ukiyo nasce em 21 a.C. de Mitsume, ex-navegadora do DGP, e de um Dezashin anterior, e ganha a capacidade de reencarnar
+- **Kamen Rider Ghost**: Antes da série
+- **Kamen Rider Gotchard**: Antes da série
+- **Kamen Rider Hibiki**: Antes da série
+- **Kamen Rider Kabuto**: Antes da série — sete anos antes da série, um meteorito cai em Shibuya e libera os Worms alienígenas
+- **Kamen Rider Kiva**: Antes da série
+- **Kamen Rider Kuuga**: Era dos Linto — há muito tempo, o guerreiro Riku, com o poder de Kuuga, sela o líder Gurongi Daguva numa caverna
+- **Kamen Rider MY-TH**: A aliança dos Doze Signos — a Zyunishi Doumei, que também luta contra os Fukashigi, desperta de um sono de cem anos
+- **Kamen Rider OOO**: o Primeiro OOO — há 800 anos, o Primeiro OOO, rei de uma civilização europeia perdida, cria os Greeed e, dominado pelo poder deles, é selado em pedra
+- **Kamen Rider Revice**: Antes da série
+- **Kamen Rider Ryuki**: Antes da série
+- **Kamen Rider Saber**: Antes da série
+- **Kamen Rider (Skyrider)**: Antes da série
+- **Kamen Rider Stronger**: Antes da série
+- **Kamen Rider Super-1**: Antes da série
+- **Tojima Tanzaburo quer ser Kamen Rider**: Antes da série
+- **Kamen Rider V3**: Antes da série
+- **Kamen Rider W**: Antes da série
+- **Kamen Rider Wizard**: Antes da série
+- **Kamen Rider X**: Antes da série
+- **Kamen Rider Zero-One**: Antes da série
+- **Kamen Rider ZEZTZ**: Antes da série
+- **Kamen Rider Zi-O**: Antes da série
 - **Lord of the Mysteries**: Primeira Época (Caos) — o Criador Original acorda do caos e os 22 caminhos se concentram na Terra
 - **Magi: The Labyrinth of Magic e Adventure of Sinbad**: Alma Torran — em Alma Torran, Solomon lidera a rebelião contra os magos ortodoxos de David
 - **Marvel (quadrinhos)**: O Omniverso e os Celestiais — os Celestiais fazem experiências com os primeiros humanos e criam Eternos, Deviantes e mutantes

@@ -1,0 +1,46 @@
+{
+ "lugares": [
+  {
+   "id": "mundo-granute-l",
+   "nome": "Mundo Granute",
+   "fontes": [
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "sede-stomach",
+   "nome": "sede da Stomach Inc.",
+   "fontes": [
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "hapipare",
+   "nome": "loja Hapipare",
+   "fontes": [
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "hidamari",
+   "nome": "Hidamari",
+   "fontes": [
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "clinica-kato",
+   "nome": "clínica de Kato",
+   "fontes": [
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "lab-suga",
+   "nome": "laboratório de Suga",
+   "fontes": [
+    "wp-kr-gavv-personagens"
+   ]
+  }
+ ]
+}

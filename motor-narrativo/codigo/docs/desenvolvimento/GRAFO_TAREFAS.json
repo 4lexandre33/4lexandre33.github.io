@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-27T20:22:09.672Z",
+ "gerado": "2026-12-27T21:49:02.076Z",
  "estados": [
   "pendente",
   "pronta",
@@ -38551,9 +38551,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-1971 ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D15 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -38594,9 +38600,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-v3 ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D16 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -38637,9 +38649,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-x ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D17 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -38680,9 +38698,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-amazon ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D18 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -38723,9 +38747,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-stronger ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D19 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -38766,9 +38796,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-skyrider ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D20 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -38809,9 +38845,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-super-1 ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D21 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -38852,9 +38894,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-black ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D22 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -38895,9 +38943,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-black-rx ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D23 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -38938,9 +38992,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-kuuga ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D24 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -38981,9 +39041,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-agito ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D25 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39024,9 +39090,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-ryuki ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D26 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39067,9 +39139,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-555 ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D27 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39110,9 +39188,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-blade ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D28 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39153,9 +39237,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-hibiki ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D29 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39196,9 +39286,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-kabuto ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D30 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39239,9 +39335,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-den-o ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D31 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39282,9 +39384,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-kiva ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D32 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39325,9 +39433,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-decade ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D33 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39368,9 +39482,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-w ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D34 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39411,9 +39531,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-ooo ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D35 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39454,9 +39580,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-fourze ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D36 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39497,9 +39629,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-wizard ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D37 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39540,9 +39678,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-gaim ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D38 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39583,9 +39727,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-drive ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D39 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39626,9 +39776,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-ghost ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D40 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39669,9 +39825,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-ex-aid ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D41 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39712,9 +39874,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-build ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D42 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39755,9 +39923,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-zi-o ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D43 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39798,9 +39972,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-zero-one ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D44 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39841,9 +40021,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-saber ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D45 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39884,9 +40070,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-revice ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D46 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39927,9 +40119,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-geats ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D47 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -39970,9 +40168,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-gotchard ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D48 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -40013,9 +40217,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-gavv ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D49 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -40056,9 +40266,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-zeztz ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D50 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -40099,9 +40315,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-my-th ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D51 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -40142,9 +40364,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-tojima ingerido pelo ajudante _kr.py, com fonte da página da série (e da lista de personagens quando havia): elenco, linha do tempo, gatilhos, entradas e regras do mundo R; membro do grupo kamen-rider.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D52 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -40841,9 +41069,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-1971 no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E15 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -40882,9 +41116,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-v3 no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E16 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -40923,9 +41163,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-x no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E17 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -40964,9 +41210,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-amazon no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E18 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41005,9 +41257,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-stronger no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E19 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41046,9 +41304,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-skyrider no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E20 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41087,9 +41351,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-super-1 no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E21 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41128,9 +41398,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-black no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E22 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41169,9 +41445,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-black-rx no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E23 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41210,9 +41492,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-kuuga no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E24 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41251,9 +41539,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-agito no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E25 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41292,9 +41586,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-ryuki no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E26 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41333,9 +41633,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-555 no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E27 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41374,9 +41680,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-blade no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E28 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41415,9 +41727,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-hibiki no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E29 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41456,9 +41774,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-kabuto no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E30 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41497,9 +41821,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-den-o no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E31 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41538,9 +41868,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-kiva no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E32 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41579,9 +41915,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-decade no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E33 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41620,9 +41962,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-w no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E34 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41661,9 +42009,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-ooo no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E35 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41702,9 +42056,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-fourze no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E36 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41743,9 +42103,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-wizard no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E37 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41784,9 +42150,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-gaim no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E38 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41825,9 +42197,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-drive no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E39 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41866,9 +42244,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-ghost no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E40 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41907,9 +42291,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-ex-aid no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E41 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41948,9 +42338,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-build no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E42 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -41989,9 +42385,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-zi-o no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E43 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -42030,9 +42432,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-zero-one no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E44 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -42071,9 +42479,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-saber no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E45 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -42112,9 +42526,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-revice no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E46 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -42153,9 +42573,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-geats no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E47 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -42194,9 +42620,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-gotchard no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E48 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -42235,9 +42667,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-gavv no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E49 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -42276,9 +42714,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-zeztz no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E50 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -42317,9 +42761,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-my-th no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E51 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -42358,9 +42808,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "kamen-rider-tojima no nível B: elenco igual ao total de personagens citados nas fontes, arco com 5+ eventos encadeados, glossário de 30+ termos (série e franquia).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E52 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -42399,9 +42855,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "canone/catalogos-cb/one-piece-ohara.json (gerado por tools/canone/gerar-ohara-cb.py): 50 eventos da linha do tempo da Library of Ohara, do passado remoto a 1524 do Círculo do Mar, em ordem, com anos relativos, ligados aos eventos da franquia; divergências (Século Vazio, Ohara) marcadas como incertas",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/catalogos.test.js › CB-F01 eventos datados com o ano relativo; divergências com as outras fontes marcadas como incertas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-F"
@@ -42440,9 +42902,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Rosario + Vampire: arcos da Temporada II do mangá com a obra manga-2; eventos das duas temporadas no mangá principal e o anime como continuidade divergente com eventos próprios (Apsara, Kuyo, Issa)",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/catalogos.test.js › CB-F02 eventos do mangá nas duas temporadas; o anime continua divergente e marcado",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-F",
@@ -42534,9 +43002,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "canone/catalogos-cb/mangas.json (tools/canone/gerar-mangas-cb.py): 61 das 92 franquias com mangá, cada uma com a continuidade do mangá e eventos próprios ou sem divergência registrada com fonte (Code Geass, Digimon V-Tamer, Overlord, Kamen Rider Showa, Kuuga, W/Fuuto PI); Marvel e DC apontam para as franquias -manga",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/catalogos.test.js › CB-F03 nenhuma franquia com mangá conhecido sem a continuidade do mangá, com fonte",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-F",
@@ -42577,9 +43051,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "canone/catalogos-cb/marvel-dc-eras.json (tools/canone/gerar-catalogos-cb.mjs): eras editoriais com anos, grandes eventos com ano e fonte, e as Terras (616, 1610, MCU, 10005, 70019, Nova Terra, Terra-2, Terra-3, Ponto de Ignição) ligadas à franquia e à continuidade",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/catalogos.test.js › CB-F04 cada era e cada grande evento com ano e fonte; Terras com a continuidade de cada uma",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-F",
@@ -42620,9 +43100,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "canone/catalogos-cb/filmes-marvel-dc.json: filmes do MCU por fase e saga, séries do MCU, Fox X-Men, Raimi, Amazing, DCEU, Snyder, DCU e Nolan, com ordem em cada continuidade e fonte",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/catalogos.test.js › CB-F05 todos os filmes e séries listados na fonte, com ordem e continuidade",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-F",
@@ -42698,9 +43184,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "canone/catalogos-cb/kamen-rider-riders.json: 38 séries, 134 Riders (usuário e nome de Rider) e os dispositivos de transformação tirados dos glossários, cada um com fonte",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/catalogos.test.js › CB-F06 cada série com os Riders principais e os dispositivos, com fonte",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-F"
@@ -42739,9 +43231,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "canone/catalogos-cb/harry-potter.json: quatro Casas, feitiços (as três Imperdoáveis), objetos mágicos, criaturas do lago e da Câmara e sete regras da magia ligadas às regras do mundo da franquia",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/catalogos.test.js › CB-F07 catálogos com fonte; regras da magia ligadas às regras do mundo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-F"
@@ -42780,9 +43278,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "canone/catalogos-cb/mushoku-tensei.json: sete níveis de magia, quatro categorias com as escolas (ataque, cura, invocação, transferência), regras de encantamento e mana, três estilos de espada com os níveis e as raças",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/catalogos.test.js › CB-F08 níveis e escolas completos pela fonte",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-F"
@@ -42821,9 +43325,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "canone/catalogos-cb/guilty-gear.json: os seis jogos principais (1998–2021) com enredo tirado dos eventos da franquia e elenco jogável, mais Magia, Gears e Cruzadas antes dos jogos",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/catalogos.test.js › CB-F09 cada jogo principal com enredo e elenco, com fonte",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-F"
@@ -42862,9 +43372,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "canone/catalogos-cb/matrix.json: as 12 regras da simulação, os ciclos do Escolhido (Arquiteto, acordo, reinício, Analista) e as obras na ordem interna, com Animatrix e jogos",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/catalogos.test.js › CB-F10 regras e ciclos com fonte; Animatrix e jogos na linha do tempo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-F"
@@ -42904,9 +43420,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "canone/catalogos-cb/blade-and-soul-bebop.json: Blade & Soul (quatro raças com o símbolo, 14 classes com as raças, escolas e regras do mundo) e Cowboy Bebop (lugares do sistema solar, sindicatos, glossário, o acidente do portal e as regras do mundo)",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/catalogos.test.js › CB-F11 catálogos com fonte, ligados às regras do mundo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-F"
@@ -43038,9 +43560,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "canone/crossover/familias-cb.json (92 franquias; as 40 do CA iguais) e compatibilidade-cb.json (tools/canone/gerar-familias-cb.mjs): 8372 pares, converter 2236, enfraquecer 5772, proibir 364; cada motivo traz a regra de origem (fonte do poder) e de destino (há sobrenatural?) com as fontes; Matrix proíbe porque as habilidades só existem na simulação",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/crossover.test.js › CB-G01 todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-G"
@@ -43132,9 +43660,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "as 52 franquias do CB compilam um capítulo de transmigração ou reencarnação, passam no validador e respeitam os marcos depois do corte e o elenco vivo",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/crossover.test.js › CB-G02 todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-G"
@@ -43177,9 +43711,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "tools/canone/demo-cb.mjs: Ren, bruxo de Harry Potter, vai à Matrix (enfraquecer) e a Kamen Rider W (converter), com memória e inventário acumulados e cada conversão explicada pelas regras do mundo (docs/desenvolvimento/execucoes/cb-g03/VIAGEM.md)",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/crossover.test.js › CB-G03 obra de demonstração gerada com as conversões explicadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-G"
@@ -43313,9 +43853,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "auditoria por sete revisores separados de 196 afirmações (evento, personagem e regra de cada franquia nova; regra de cada franquia do CA): 141 confirmadas de primeira (71,9%), 54 parciais e 1 não confirmada; as 55 foram corrigidas nos lotes e regras ou reconferidas (canone/auditoria/auditoria-cb-h01.json)",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/encerramento.test.js › CB-H01 amostra de cada franquia nova e das regras do mundo conferida; erros corrigidos e taxa registrada",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-H",
@@ -43407,9 +43953,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "verificador de consistência sem contradição nas 92 franquias; grupos validados",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/encerramento.test.js › CB-H02 verificador sem contradição em todas as franquias",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-H"
@@ -43551,9 +44103,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "docs/desenvolvimento/RELATORIO_FINAL_CB.md gerado por tools/canone/relatorio-final-cb.mjs: níveis A, B, C e R das 92 franquias, totais, grupos, catálogos, matriz e auditoria, sem número escrito à mão",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/encerramento.test.js › CB-H03 relatório gerado pelos dados, sem número escrito à mão",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-H"
@@ -43594,9 +44152,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "manual do autor com as seções 8 a 12 (regras do mundo, grupos, quadrinhos, livros, tokusatsu) e o exemplo exemplos/canone/manual-autor-cb.mjs, que roda em Kamen Rider Decade",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/encerramento.test.js › CB-H04 manual com exemplo que roda em uma franquia nova",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-H"
@@ -43639,9 +44203,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "encerramento: 166 tarefas CB com dependências dentro do programa, 165 concluídas com evidência que existe; nas 92 franquias todo registro cita fonte do manifesto, grupos e catálogos com fonte; validador sem erro",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/encerramento.test.js › CB-H05 teste de encerramento passa",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-H",

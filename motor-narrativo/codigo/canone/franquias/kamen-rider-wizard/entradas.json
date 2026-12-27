@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "portador-salvo",
+   "nome": "ser um Portador salvo por Haruto",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-wizard",
+   "fontes": [
+    "wp-kr-wizard"
+   ]
+  },
+  {
+   "id": "freguês-omokagedo",
+   "nome": "frequentar a loja Omokagedo de Wajima",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-wizard",
+   "fontes": [
+    "wp-kr-wizard"
+   ]
+  },
+  {
+   "id": "corpo-de-haruto",
+   "nome": "ser Haruto Soma no Sabbath",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-sabbath",
+   "corpo": "haruto",
+   "fontes": [
+    "wp-kr-wizard"
+   ]
+  }
+ ]
+}

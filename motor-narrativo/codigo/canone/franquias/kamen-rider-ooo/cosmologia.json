@@ -1,0 +1,55 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-ooo"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider OOO (2010–2011)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-ooo"
+   ]
+  },
+  {
+   "id": "era-primeiro-ooo",
+   "nome": "o Primeiro OOO",
+   "ancora": "antes-da-obra",
+   "ordem": -1,
+   "descricao": "há 800 anos, um rei de uma civilização europeia perdida cria os Greeed e acaba selado em pedra",
+   "fontes": [
+    "wp-kr-ooo-personagens"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao-ooo",
+   "nome": "Japão",
+   "descricao": "onde os Greeed despertam",
+   "fontes": [
+    "wp-kr-ooo"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "desejo",
+   "nome": "o desejo",
+   "descricao": "os Greeed se alimentam dos desejos humanos; Eiji só se cura dos Medals roxos ao lembrar o próprio desejo",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,254 @@
+{
+ "eventos": [
+  {
+   "id": "ev-infeccao",
+   "titulo": "dezesseis anos antes, Kuroto infecta o pequeno Emu com o Vírus Bugster, que cria o alter ego Parado",
+   "ordem": 1,
+   "era": "era-antes",
+   "participantes": [
+    "kuroto",
+    "emu",
+    "parado"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "segredo-guardado",
+    "maldicao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "ev-genome",
+   "titulo": "cientistas do Instituto Next Genome raptam Emu para tirar o vírus para Kuroto; Parado se separa dele, e Emu segue a medicina",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "emu",
+    "parado",
+    "zaizen"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "segredo-de-familia",
+    "perda-de-memoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "arco": "arco-kamen-rider-ex-aid",
+   "lugar": "next-genome"
+  },
+  {
+   "id": "ev-cr",
+   "titulo": "a CR do Hospital Seito desenvolve Gamer Drivers e Gashats para que médicos imunizados virem Kamen Riders",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "emu",
+    "hiiro",
+    "haima",
+    "poppy"
+   ],
+   "causas": [
+    "ev-genome"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "escola-de-herois"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "arco": "arco-kamen-rider-ex-aid",
+   "lugar": "cr"
+  },
+  {
+   "id": "ev-dia-zero",
+   "titulo": "no Dia Zero, a mãe de Kuroto, Sakurako, morre infectada; Kuroto provoca o surto e culpa Masamune",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "kuroto",
+    "sakurako",
+    "masamune"
+   ],
+   "causas": [
+    "ev-cr"
+   ],
+   "gatilhos": [
+    "epidemia",
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [
+    {
+     "personagem": "sakurako",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "arco": "arco-kamen-rider-ex-aid"
+  },
+  {
+   "id": "ev-saki",
+   "titulo": "Saki Momose morre quando o Bugster Graphite sai dela; Taiga não consegue salvá-la",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "saki",
+    "graphite",
+    "taiga",
+    "hiiro"
+   ],
+   "causas": [
+    "ev-dia-zero"
+   ],
+   "gatilhos": [
+    "morte-do-amor",
+    "culpa-por-morte"
+   ],
+   "muda": [
+    {
+     "personagem": "saki",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "arco": "arco-kamen-rider-ex-aid"
+  },
+  {
+   "id": "ev-kiriya",
+   "titulo": "Kuroto mata Kiriya Kujo, que quase o desmascara, e cria o jogo Kamen Rider Chronicle para reviver Sakurako",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "kuroto",
+    "kiriya"
+   ],
+   "causas": [
+    "ev-saki"
+   ],
+   "gatilhos": [
+    "assassinato-testemunhado",
+    "jogo-mortal-anunciado"
+   ],
+   "muda": [
+    {
+     "personagem": "kiriya",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "arco": "arco-kamen-rider-ex-aid",
+   "lugar": "genm"
+  },
+  {
+   "id": "ev-chronicle",
+   "titulo": "Masamune toma o Chronicle, e Gamedeus vira o chefe final",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "masamune",
+    "gamedeus",
+    "nico"
+   ],
+   "causas": [
+    "ev-kiriya"
+   ],
+   "gatilhos": [
+    "golpe-de-estado",
+    "jogo-mortal-anunciado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "arco": "arco-kamen-rider-ex-aid"
+  },
+  {
+   "id": "ev-kuroto",
+   "titulo": "Parado mata Kuroto; depois Poppy o revive como Bugster",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "parado",
+    "kuroto",
+    "poppy"
+   ],
+   "causas": [
+    "ev-chronicle"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "renascer-com-memorias"
+   ],
+   "muda": [
+    {
+     "personagem": "kuroto",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kuroto",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "arco": "arco-kamen-rider-ex-aid"
+  },
+  {
+   "id": "ev-masamune",
+   "titulo": "Emu, Parado e Poppy vencem Masamune; Poppy e Parado se sacrificam, e Masamune morre pelas próprias mãos",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "emu",
+    "parado",
+    "poppy",
+    "masamune"
+   ],
+   "causas": [
+    "ev-kuroto"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "lider-cai"
+   ],
+   "muda": [
+    {
+     "personagem": "masamune",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "arco": "arco-kamen-rider-ex-aid"
+  }
+ ]
+}

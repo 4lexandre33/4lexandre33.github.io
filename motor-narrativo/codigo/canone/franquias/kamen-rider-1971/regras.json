@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não há magia; os poderes vêm de cirurgia: a Shocker cria ciborgues com DNA de animal ou inseto e peças robóticas",
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-1971"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a cirurgia de modificação da Shocker, que deixa o corpo mais forte, rápido e resistente",
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-1971"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "sendo modificado pela Shocker; Takeshi fugiu antes da lavagem cerebral e Hayato foi salvo dela",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não descreve um custo físico; o herói perde a vida comum e vive em guerra contra a organização",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve limites completos; há um episódio em que Takeshi não consegue se transformar",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem passou pela cirurgia da Shocker, sejam Riders ou monstros",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "o papel passa adiante: Hayato assume a proteção do Japão quando Takeshi vai ao exterior",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "cirurgia de ciborgues, o Emblema da Shocker por onde o líder fala, bombas como a Bola Destruidora de Barreira",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva para os comandantes: Zol, Doutor Morte e o Embaixador do Inferno morrem; a Shocker renasce como Gel-Shocker",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte cita uma Máquina de Modificar a História só em séries posteriores; nesta série não há viagem no tempo",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses; o Líder da Shocker é uma figura oculta",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e humanos modificados (ciborgues), entre Riders e monstros",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  }
+ ]
+}

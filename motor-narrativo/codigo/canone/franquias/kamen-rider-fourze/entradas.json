@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "aluno-aghs",
+   "nome": "ser aluno da Escola Amanogawa",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-transferencia",
+   "fontes": [
+    "wp-kr-fourze"
+   ]
+  },
+  {
+   "id": "membro-clube-kr",
+   "nome": "entrar no Clube Kamen Rider",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-rabbit-hatch",
+   "fontes": [
+    "wp-kr-fourze"
+   ]
+  },
+  {
+   "id": "corpo-de-gentaro",
+   "nome": "ser Gentaro Kisaragi ao se transferir",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-transferencia",
+   "corpo": "gentaro",
+   "fontes": [
+    "wp-kr-fourze"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "organizacoes": [
+  {
+   "id": "dai-shocker",
+   "nome": "Dai-Shocker",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "shade",
+   "nome": "Shade",
+   "lideres": [
+    "oda"
+   ],
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-blade",
+   "titulo": "Kamen Rider Blade — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Blade"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "wp-kr-blade-personagens",
+   "titulo": "List of Kamen Rider Blade characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Blade_characters"
+  },
+  {
+   "id": "fandom-kr-blade",
+   "titulo": "Kamen Rider Blade — Kamen Rider Wiki",
+   "url": "https://kamenrider.fandom.com/wiki/Kamen_Rider_Blade"
+  },
+  {
+   "id": "fandom-hajime",
+   "titulo": "Hajime Aikawa — Kamen Rider Wiki",
+   "url": "https://kamenrider.fandom.com/wiki/Hajime_Aikawa"
+  },
+  {
+   "id": "tmdb-blade-46",
+   "titulo": "Kamen Rider Blade, episódio 46 — TMDB",
+   "url": "https://themoviedb.org/tv/2661/season/14/episode/46"
+  },
+  {
+   "id": "tvtropes-kr-blade",
+   "titulo": "Kamen Rider Blade — TV Tropes",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Series/KamenRiderBlade"
+  },
+  {
+   "id": "wp-missing-ace",
+   "titulo": "Kamen Rider Blade: Missing Ace — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Blade:_Missing_Ace"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-blade",
+   "titulo": "Kamen Rider Blade",
+   "tipo": "tokusatsu",
+   "anos": "2004–2005",
+   "cont": "serie"
+  },
+  {
+   "id": "missing-ace",
+   "titulo": "Kamen Rider Blade: Missing Ace",
+   "tipo": "filme",
+   "anos": "2004",
+   "cont": "missing-ace"
+  },
+  {
+   "id": "romance",
+   "titulo": "romance de Kamen Rider Blade",
+   "tipo": "livro",
+   "anos": "sem data na fonte",
+   "cont": "romance"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider Blade",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "missing-ace",
+   "nome": "Missing Ace (final alternativo)",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "romance",
+   "nome": "romance (300 anos depois)",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "heisei"
+ ],
+ "id": "kamen-rider-blade",
+ "nome": "Kamen Rider Blade",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "A nova Batalha Real"
+  ],
+  "fonte": "wp-kr-blade",
+  "personagensNomeados": 23,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

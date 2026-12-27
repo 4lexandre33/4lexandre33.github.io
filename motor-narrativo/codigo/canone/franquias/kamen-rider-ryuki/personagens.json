@@ -1,0 +1,332 @@
+{
+ "personagens": [
+  {
+   "id": "shinji",
+   "nome": "Shinji Kido (Ryuki)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ore-journal"
+    },
+    {
+     "org": "luta-riders"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ren",
+   "nome": "Ren Akiyama (Knight)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "luta-riders"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yui",
+   "nome": "Yui Kanzaki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shiro",
+   "nome": "Shiro Kanzaki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "luta-riders"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kitaoka",
+   "nome": "Shuichi Kitaoka (Zolda)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "luta-riders"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "asakura",
+   "nome": "Takeshi Asakura (Ouja)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "luta-riders"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sakakibara",
+   "nome": "Koichi Sakakibara (Ryuki anterior)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "luta-riders"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "raia",
+   "nome": "Raia",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "luta-riders"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "scissors",
+   "nome": "Scissors",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "luta-riders"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryuga",
+   "nome": "Ryuga",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "luta-riders"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "miho",
+   "nome": "Miho Kirishima (Femme)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "luta-riders"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "odin",
+   "nome": "Odin",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "luta-riders"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dragreder",
+   "nome": "Dragreder",
+   "papel": "aliado",
+   "especie": "monstro-espelho",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mispider",
+   "nome": "Mispider",
+   "papel": "vilão",
+   "especie": "monstro-espelho",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "verde",
+   "nome": "Verde",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "luta-riders"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "abyss",
+   "nome": "Abyss",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "luta-riders"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "goro",
+   "nome": "Goro Yura",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sudo",
+   "nome": "Masashi Sudo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tojo",
+   "nome": "Satoru Tojo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "megumi",
+   "nome": "Megumi Asano",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kagawa",
+   "nome": "Hideyuki Kagawa",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "genero": "m"
+  }
+ ]
+}

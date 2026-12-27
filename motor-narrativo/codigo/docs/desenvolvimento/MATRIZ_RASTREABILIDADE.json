@@ -7921,48 +7921,48 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
   "evidencias": [
    {
@@ -8013,6 +8013,216 @@
    {
     "tipo": "teste",
     "ref": "tests/cb/franquias-nucleo.test.js › CB-D10 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D11 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D13 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D14 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D15 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D16 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D17 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D18 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D19 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D20 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D21 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D22 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D23 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D24 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D25 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D26 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D27 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D28 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D29 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D30 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D31 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D32 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D33 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D34 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D35 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D36 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D37 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D38 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D39 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D40 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D41 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D42 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D43 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D44 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D45 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D46 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D47 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D48 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D49 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D50 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D51 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D52 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
     "data": "2026-12-27"
    }
   ]
@@ -8085,48 +8295,48 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
   "evidencias": [
    {
@@ -8178,6 +8388,216 @@
     "tipo": "teste",
     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E10 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
     "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E11 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E12 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E13 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E14 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E15 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E16 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E17 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E18 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E19 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E20 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E21 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E22 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E23 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E24 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E25 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E26 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E27 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E28 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E29 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E30 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E31 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E32 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E33 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E34 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E35 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E36 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E37 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E38 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E39 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E40 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E41 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E42 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E43 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E44 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E45 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E46 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E47 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E48 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E49 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E50 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E51 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E52 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
    }
   ]
  },
@@ -8198,19 +8618,75 @@
    "CB-F11"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/catalogos.test.js › CB-F01 eventos datados com o ano relativo; divergências com as outras fontes marcadas como incertas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/catalogos.test.js › CB-F02 eventos do mangá nas duas temporadas; o anime continua divergente e marcado",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/catalogos.test.js › CB-F03 nenhuma franquia com mangá conhecido sem a continuidade do mangá, com fonte",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/catalogos.test.js › CB-F04 cada era e cada grande evento com ano e fonte; Terras com a continuidade de cada uma",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/catalogos.test.js › CB-F05 todos os filmes e séries listados na fonte, com ordem e continuidade",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/catalogos.test.js › CB-F06 cada série com os Riders principais e os dispositivos, com fonte",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/catalogos.test.js › CB-F07 catálogos com fonte; regras da magia ligadas às regras do mundo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/catalogos.test.js › CB-F08 níveis e escolas completos pela fonte",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/catalogos.test.js › CB-F09 cada jogo principal com enredo e elenco, com fonte",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/catalogos.test.js › CB-F10 regras e ciclos com fonte; Animatrix e jogos na linha do tempo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/catalogos.test.js › CB-F11 catálogos com fonte, ligados às regras do mundo",
+    "data": "2026-12-27"
+   }
+  ]
  },
  {
   "requisito": "REQ-CB-G",
@@ -8221,11 +8697,27 @@
    "CB-G03"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/crossover.test.js › CB-G01 todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/crossover.test.js › CB-G02 todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/crossover.test.js › CB-G03 obra de demonstração gerada com as conversões explicadas",
+    "data": "2026-12-27"
+   }
+  ]
  },
  {
   "requisito": "REQ-CB-H",
@@ -8238,13 +8730,34 @@
    "CB-H05"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/encerramento.test.js › CB-H01 amostra de cada franquia nova e das regras do mundo conferida; erros corrigidos e taxa registrada",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/encerramento.test.js › CB-H02 verificador sem contradição em todas as franquias",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/encerramento.test.js › CB-H03 relatório gerado pelos dados, sem número escrito à mão",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/encerramento.test.js › CB-H04 manual com exemplo que roda em uma franquia nova",
+    "data": "2026-12-27"
+   }
+  ]
  },
  {
   "requisito": "REQ-CB-CR-01",
@@ -8555,8 +9068,8 @@
   "estados": [
    "concluida",
    "concluida",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida"
   ],
   "evidencias": [
    {
@@ -8567,6 +9080,16 @@
    {
     "tipo": "teste",
     "ref": "tests/cb/fase-a.test.js › CB-A03 grupo com pontes válidas; ponte para franquia inexistente recusada; crossover usa a ponte",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/catalogos.test.js › CB-F04 cada era e cada grande evento com ano e fonte; Terras com a continuidade de cada uma",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/catalogos.test.js › CB-F05 todos os filmes e séries listados na fonte, com ordem e continuidade",
     "data": "2026-12-27"
    }
   ]
@@ -8579,10 +9102,21 @@
    "CB-F03"
   ],
   "estados": [
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/catalogos.test.js › CB-F02 eventos do mangá nas duas temporadas; o anime continua divergente e marcado",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/catalogos.test.js › CB-F03 nenhuma franquia com mangá conhecido sem a continuidade do mangá, com fonte",
+    "data": "2026-12-27"
+   }
+  ]
  },
  {
   "requisito": "REQ-CB-CR-04",
@@ -8592,9 +9126,15 @@
    "CB-H05"
   ],
   "estados": [
-   "pendente",
+   "concluida",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/encerramento.test.js › CB-H01 amostra de cada franquia nova e das regras do mundo conferida; erros corrigidos e taxa registrada",
+    "data": "2026-12-27"
+   }
+  ]
  }
 ]

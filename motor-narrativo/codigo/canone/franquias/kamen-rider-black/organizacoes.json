@@ -1,0 +1,14 @@
+{
+ "organizacoes": [
+  {
+   "id": "gorgom",
+   "nome": "Gorgom",
+   "lideres": [
+    "rei-criacao"
+   ],
+   "fontes": [
+    "wp-kr-black"
+   ]
+  }
+ ]
+}

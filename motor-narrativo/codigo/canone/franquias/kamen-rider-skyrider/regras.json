@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não; os poderes vêm de cirurgia de ciborgue; o líder inimigo é um dragão alienígena",
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-skyrider"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a cirurgia de Shido, que transforma Hiroshi em ciborgue",
+   "fontes": [
+    "wp-kr-skyrider"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-skyrider"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Shido opera Hiroshi ferido no lugar da cirurgia que a Neo-Shocker queria",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "Hiroshi quase morre ao salvar Shido; os chefes da Neo-Shocker são executados quando falham",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "o ponto cego de 0,5 segundo; mais tarde surge a forma Powered Sky Rider",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "ciborgues criados por cirurgia",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a fonte não descreve herança do poder",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "cirurgia de ciborgue, a Bomba Plus-Alpha e a nave de Gingaoh",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva para os chefes executados; Majin é revivido e destruído de novo pelo Dragonfly Chute",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo; o Grande Líder vem da Nebulosa Escura B-26",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses; o Grande Líder é um dragão alienígena gigante",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, ciborgues e alienígenas",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  }
+ ]
+}

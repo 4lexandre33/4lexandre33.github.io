@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "centro-kuruma",
+   "nome": "Centro de Habilitação Kuruma",
+   "fontes": [
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "policia-metro",
+   "nome": "Polícia Metropolitana",
+   "fontes": [
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "kaishima",
+   "nome": "Kaishima",
+   "fontes": [
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "nordeste-asiatico",
+   "nome": "Nordeste da Ásia",
+   "fontes": [
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "estados-unidos",
+   "nome": "Estados Unidos",
+   "fontes": [
+    "wp-kr-drive-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "vizinho-sahara",
+   "nome": "ser vizinho da família Sahara",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-sahara",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "refugiado-kaima",
+   "nome": "ser um Kaima que foge do Império Crise",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-crise",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "corpo-de-kotaro-rx",
+   "nome": "ser Kotaro Minami depois da Gorgom",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-sahara",
+   "corpo": "kotaro",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  }
+ ]
+}

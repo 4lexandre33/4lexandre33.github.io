@@ -1,0 +1,88 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-kiva:duas-epocas",
+   "nivel": 3,
+   "universo": "kamen-rider-kiva",
+   "nome": "as duas épocas",
+   "def": "a história alterna entre o pai no passado e o filho no presente",
+   "pais": [
+    "dois-mundos-dois-tempos",
+    "heranca"
+   ],
+   "exemplos": [
+    "ev-1986",
+    "ev-2008"
+   ],
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "kamen-rider-kiva:rainha-redimida",
+   "nivel": 3,
+   "universo": "kamen-rider-kiva",
+   "nome": "a rainha redimida",
+   "def": "uma rainha inimiga se apaixona e passa a viver entre os humanos",
+   "pais": [
+    "rival-deserta",
+    "triangulo-amoroso"
+   ],
+   "exemplos": [
+    "ev-maya"
+   ],
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "kamen-rider-kiva:pai-sacrificado",
+   "nivel": 3,
+   "universo": "kamen-rider-kiva",
+   "nome": "o pai sacrificado",
+   "def": "o pai dá a vida usando um poder proibido para salvar o mundo do filho",
+   "pais": [
+    "sacrificio-por-ele"
+   ],
+   "exemplos": [
+    "ev-otoya"
+   ],
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "kamen-rider-kiva:meio-irmao-rival",
+   "nivel": 3,
+   "universo": "kamen-rider-kiva",
+   "nome": "o meio-irmão rival",
+   "def": "o rival é meio-irmão do herói e acaba do lado dele",
+   "pais": [
+    "rivalidade-de-irmaos",
+    "reconciliacao"
+   ],
+   "exemplos": [
+    "ev-taiga"
+   ],
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "kamen-rider-kiva:rei-ressuscitado",
+   "nivel": 3,
+   "universo": "kamen-rider-kiva",
+   "nome": "o rei ressuscitado",
+   "def": "o vilão derrotado no passado volta no presente",
+   "pais": [
+    "inimigo-volta"
+   ],
+   "exemplos": [
+    "ev-rei-volta"
+   ],
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  }
+ ]
+}

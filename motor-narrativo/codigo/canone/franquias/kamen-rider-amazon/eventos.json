@@ -1,0 +1,234 @@
+{
+ "eventos": [
+  {
+   "id": "ev-queda",
+   "titulo": "um avião cai na Amazônia e deixa o pequeno Daisuke Yamamoto sozinho",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "daisuke"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "crianca-sob-cuidado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "arco": "arco-kamen-rider-amazon",
+   "lugar": "floresta-amazonica"
+  },
+  {
+   "id": "ev-tribo",
+   "titulo": "uma tribo inca o adota como \"Amazon\", e ele cresce vivendo da terra",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "daisuke",
+    "bago"
+   ],
+   "causas": [
+    "ev-queda"
+   ],
+   "gatilhos": [
+    "familia-adotiva"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "arco": "arco-kamen-rider-amazon"
+  },
+  {
+   "id": "ev-massacre",
+   "titulo": "o Demônio de Dez Faces Gorgos massacra a aldeia atrás do Bracelete GiGi",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "gorgos"
+   ],
+   "causas": [
+    "ev-tribo"
+   ],
+   "gatilhos": [
+    "massacre-da-familia",
+    "reliquia-roubada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "arco": "arco-kamen-rider-amazon",
+   "lugar": "floresta-amazonica"
+  },
+  {
+   "id": "ev-bago",
+   "titulo": "o ancião Bago dá o bracelete a Amazon e o transforma em Kamen Rider com magia inca; depois morre",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "bago",
+    "daisuke"
+   ],
+   "causas": [
+    "ev-massacre"
+   ],
+   "gatilhos": [
+    "morte-do-mentor",
+    "despertar-de-poder"
+   ],
+   "muda": [
+    {
+     "personagem": "bago",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "arco": "arco-kamen-rider-amazon"
+  },
+  {
+   "id": "ev-kosaka",
+   "titulo": "no Japão, Amazon luta contra a Gedon sem saber por quê; o professor Kosaka, que sabia o segredo, é morto",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "daisuke",
+    "kosaka",
+    "tobei"
+   ],
+   "causas": [
+    "ev-bago"
+   ],
+   "gatilhos": [
+    "segredo-guardado",
+    "morte-do-mentor"
+   ],
+   "muda": [
+    {
+     "personagem": "kosaka",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "arco": "arco-kamen-rider-amazon",
+   "lugar": "japao"
+  },
+  {
+   "id": "ev-sobrinhos",
+   "titulo": "Amazon fica amigo de Masahiko e Ritsuko, sobrinhos de Kosaka, e descobre a natureza do bracelete",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "daisuke",
+    "masahiko",
+    "ritsuko"
+   ],
+   "causas": [
+    "ev-kosaka"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "arco": "arco-kamen-rider-amazon",
+   "lugar": "yurigaoka"
+  },
+  {
+   "id": "ev-toupeira",
+   "titulo": "o Homem-Fera Toupeira deixa a Gedon, é exilado e morre envenenado pela Garanda; Amazon lhe ergue um memorial",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "toupeira",
+    "cogumelo",
+    "daisuke"
+   ],
+   "causas": [
+    "ev-sobrinhos"
+   ],
+   "gatilhos": [
+    "rival-deserta",
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "toupeira",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "arco": "arco-kamen-rider-amazon"
+  },
+  {
+   "id": "ev-gorgos",
+   "titulo": "Amazon arranca o braço com o Bracelete GaGa; o bracelete é levado e Gorgos explode",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "gorgos",
+    "daisuke"
+   ],
+   "causas": [
+    "ev-toupeira"
+   ],
+   "gatilhos": [
+    "lider-cai",
+    "reliquia-roubada"
+   ],
+   "muda": [
+    {
+     "personagem": "gorgos",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "arco": "arco-kamen-rider-amazon"
+  },
+  {
+   "id": "ev-zero",
+   "titulo": "o Império Garanda do Imperador Zero aterroriza Tóquio; Amazon destrói a base e decapita Zero, que explode",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "zero",
+    "daisuke"
+   ],
+   "causas": [
+    "ev-gorgos"
+   ],
+   "gatilhos": [
+    "invasao",
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "zero",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "arco": "arco-kamen-rider-amazon",
+   "lugar": "base-subterranea-da-garanda"
+  }
+ ]
+}

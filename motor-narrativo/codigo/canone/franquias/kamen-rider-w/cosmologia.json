@@ -1,0 +1,52 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-w"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider W (2009–2010)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-w"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "fuuto",
+   "nome": "Fuuto",
+   "descricao": "a \"Cidade do Vento\", movida a energia eólica",
+   "fontes": [
+    "wp-kr-w"
+   ]
+  },
+  {
+   "id": "consciencia-terra",
+   "nome": "consciência da Terra",
+   "descricao": "onde Raito cai e de onde volta como humano de dados",
+   "fontes": [
+    "wp-kr-w-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "loucura-memoria",
+   "nome": "o risco das Gaia Memories",
+   "descricao": "o uso sem limite enlouquece e pode matar quem usa",
+   "fontes": [
+    "wp-kr-w"
+   ]
+  }
+ ]
+}

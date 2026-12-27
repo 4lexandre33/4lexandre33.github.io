@@ -1,0 +1,27 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "inves",
+   "nome": "Inves",
+   "descricao": "monstros de Helheim",
+   "fontes": [
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "overlord",
+   "nome": "Overlord Inves",
+   "descricao": "Inves inteligentes e evoluídos",
+   "fontes": [
+    "wp-kr-gaim-personagens"
+   ]
+  }
+ ]
+}

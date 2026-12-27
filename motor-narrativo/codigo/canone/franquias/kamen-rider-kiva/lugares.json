@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "casa-assombrada",
+   "nome": "casa assombrada",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "cafe-mald-amour",
+   "nome": "Café mald'amour",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "castelo-do-dragao",
+   "nome": "Castelo do Dragão",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "kagoshima",
+   "nome": "Kagoshima",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  }
+ ]
+}

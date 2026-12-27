@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "rx-t",
+   "termo": "Kamen Rider Black RX",
+   "original": "Kamen Rider Black RX",
+   "def": "a forma de Kotaro",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "crise-t",
+   "termo": "Império Crise",
+   "original": "Crisis Empire",
+   "def": "a força alienígena inimiga",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "gorgom-t",
+   "termo": "Gorgom",
+   "original": "Gorgom",
+   "def": "o inimigo já derrotado",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "kaima-t",
+   "termo": "Kaima",
+   "original": "Kaima",
+   "def": "raça de monstros",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "mundo-kaima-t",
+   "termo": "mundo Kaima",
+   "original": "Kaima world",
+   "def": "o reino deles",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "rideron",
+   "termo": "Rideron",
+   "original": "Rideron",
+   "def": "o \"Carro de Luz\"",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "robo-rider",
+   "termo": "Robo Rider",
+   "original": "Robo Rider",
+   "def": "uma forma de RX",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "bio-rider",
+   "termo": "Bio Rider",
+   "original": "Bio Rider",
+   "def": "uma forma de RX",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "shadow-moon-t",
+   "termo": "Shadow Moon",
+   "original": "Shadow Moon",
+   "def": "antagonista com poderes como os de RX",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "king-stones",
+   "termo": "King Stones",
+   "original": "King Stones",
+   "def": "fontes de poder que Shadow Moon absorve",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "sol-artificial",
+   "termo": "Sol Artificial",
+   "original": "Artificial Sun",
+   "def": "uma arma de terror do episódio 19",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "sahara-t",
+   "termo": "família Sahara",
+   "original": "Sahara family",
+   "def": "a família com quem Kotaro vive",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "grande-senhor-t",
+   "termo": "Grande Senhor Crise",
+   "original": "Grand Lord Crisis",
+   "def": "o soberano do Império",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "jark-t",
+   "termo": "General Jark",
+   "original": "General Jark",
+   "def": "o comandante do Império",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "ponte-t",
+   "termo": "Ponte Seto",
+   "original": "Seto Great Bridge",
+   "def": "local da batalha decisiva",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "tokyo-deserto",
+   "termo": "Tóquio deserta",
+   "original": "Tokyo desert",
+   "def": "Tóquio depois da falta de água",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "cavaleiro-vento",
+   "termo": "Cavaleiro do Vento",
+   "original": "Knight of the Wind",
+   "def": "um rival do episódio 3",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "tropa-ninja-t",
+   "termo": "Tropa Ninja dos Homens-Fera",
+   "original": "Beastman Ninja Troop",
+   "def": "unidade de ninjas do episódio 37",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "bruxa-cem-olhos",
+   "termo": "Bruxa dos Cem Olhos",
+   "original": "Hag of 100 Eyes",
+   "def": "vilã do episódio 41",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "cinto-quebrado",
+   "termo": "cinto quebrado",
+   "original": "shattered belt",
+   "def": "como Kotaro volta à Terra",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "amanha-brilhante",
+   "termo": "Um Amanhã Brilhante!",
+   "original": "A Shining Tomorrow!",
+   "def": "o último episódio",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

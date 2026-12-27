@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: os Undead são uma espécie antiga e imortal selada em cartas",
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-blade"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o Rider System, que copia o poder de Undead selados",
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-blade"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "a BOARD equipa os escolhidos com o Rider System; Hajime é o próprio Joker",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o Rider System pode controlar quem o usa, como em Mutsuki",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve limites em detalhe; o sistema pode ser usado contra quem o usa",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem a BOARD equipa e os próprios Undead",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "o Rider System herda a capacidade do Joker de copiar Undead",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "o Rider System, os Rouzers e as cartas de selar",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "os Undead não morrem, são selados; no filme alternativo, Hajime se sacrifica",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo; o romance se passa 300 anos depois",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e Undead (o Undead Humano venceu a primeira Batalha)",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  }
+ ]
+}

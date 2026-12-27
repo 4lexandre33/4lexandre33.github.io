@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-drive",
+   "nome": "Drive Driver e Shift Cars",
+   "recurso": "Core Driviars",
+   "regras": [
+    "Mr. Belt escolhe Shinnosuke",
+    "cada Shift Car dá velocidade, força, inteligência ou armas"
+   ],
+   "limites": [
+    "as formas Dead Zone e Dead Heat arriscam perda de controle",
+    "a Type Formula arrisca choque mecânico"
+   ],
+   "niveis": [
+    "Type Speed",
+    "Type Wild",
+    "Type Technic",
+    "Type Formula",
+    "Type Tridoron"
+   ],
+   "fontes": [
+    "wp-kr-drive-personagens"
+   ]
+  }
+ ]
+}

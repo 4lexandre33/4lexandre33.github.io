@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "clube-asa-delta",
+   "nome": "ser membro do Clube de Asa-Delta Shido",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-shido-preso",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "freguês-blanca",
+   "nome": "frequentar o Café Blanca",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-blanca",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "corpo-de-hiroshi",
+   "nome": "ser Hiroshi Tsukuba no acampamento",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-shido-preso",
+   "corpo": "hiroshi",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+[
+ {
+  "mundo": "harry-potter",
+  "nome": "Harry Potter",
+  "viagem": {
+   "indice": 0,
+   "mundos": [
+    "harry-potter",
+    "matrix",
+    "kamen-rider-w"
+   ],
+   "memoria": [],
+   "inventario": [
+    {
+     "nome": "uma varinha de azevinho",
+     "origem": "harry-potter"
+    }
+   ],
+   "poderes": {
+    "origem": "harry-potter",
+    "regra": "converter",
+    "fator": 1,
+    "motivo": "mundo de origem",
+    "ativos": [
+     "Expelliarmus"
+    ],
+    "selados": []
+   }
+  },
+  "conversao": null,
+  "marcos": [],
+  "capitulos": [
+   {
+    "titulo": "Capítulo 1 — O começo",
+    "palavras": 777
+   }
+  ]
+ },
+ {
+  "mundo": "matrix",
+  "nome": "Matrix",
+  "viagem": {
+   "indice": 1,
+   "mundos": [
+    "harry-potter",
+    "matrix",
+    "kamen-rider-w"
+   ],
+   "memoria": [
+    {
+     "mundo": "harry-potter",
+     "oque": "o que viu em Harry Potter"
+    }
+   ],
+   "inventario": [
+    {
+     "nome": "uma varinha de azevinho",
+     "origem": "harry-potter"
+    },
+    {
+     "nome": "uma lembrança de Little Whinging (Rua dos Alfeneiros)",
+     "origem": "harry-potter"
+    }
+   ],
+   "poderes": {
+    "origem": "harry-potter",
+    "regra": "enfraquecer",
+    "fator": 0.6,
+    "motivo": "o objeto viaja junto, mas o destino não tem nada parecido",
+    "ativos": [
+     "Expelliarmus"
+    ],
+    "selados": []
+   }
+  },
+  "conversao": {
+   "regra": "enfraquecer",
+   "fator": 0.6,
+   "motivo": "o objeto viaja junto, mas o destino não tem nada parecido. Na origem, um talento inato dos bruxos, que se aperfeiçoa com estudo e prática; no destino, não no mundo real; dentro da Matrix, quem entende a simulação dobra as leis físicas dela e ganha habilidades sobre-humanas",
+   "regrasDoMundo": {
+    "origem": {
+     "pergunta": "fonte-do-poder",
+     "resposta": "um talento inato dos bruxos, que se aperfeiçoa com estudo e prática",
+     "fontes": [
+      "wp-hp-magia"
+     ]
+    },
+    "destino": {
+     "pergunta": "sobrenatural",
+     "resposta": "não no mundo real; dentro da Matrix, quem entende a simulação dobra as leis físicas dela e ganha habilidades sobre-humanas",
+     "fontes": [
+      "wp-matrix"
+     ]
+    }
+   }
+  },
+  "marcos": [],
+  "capitulos": [
+   {
+    "titulo": "Capítulo 1 — O começo",
+    "palavras": 737
+   }
+  ]
+ },
+ {
+  "mundo": "kamen-rider-w",
+  "nome": "Kamen Rider W",
+  "viagem": {
+   "indice": 2,
+   "mundos": [
+    "harry-potter",
+    "matrix",
+    "kamen-rider-w"
+   ],
+   "memoria": [
+    {
+     "mundo": "harry-potter",
+     "oque": "o que viu em Harry Potter"
+    },
+    {
+     "mundo": "matrix",
+     "oque": "o que viu em Matrix"
+    }
+   ],
+   "inventario": [
+    {
+     "nome": "uma varinha de azevinho",
+     "origem": "harry-potter"
+    },
+    {
+     "nome": "uma lembrança de Little Whinging (Rua dos Alfeneiros)",
+     "origem": "harry-potter"
+    },
+    {
+     "nome": "uma lembrança de cidade sem nome de 1999",
+     "origem": "matrix"
+    }
+   ],
+   "poderes": {
+    "origem": "harry-potter",
+    "regra": "converter",
+    "fator": 0.9,
+    "motivo": "o poder mora num objeto que viaja junto, e o destino tem um sistema vizinho",
+    "ativos": [
+     "Expelliarmus"
+    ],
+    "selados": []
+   }
+  },
+  "conversao": {
+   "regra": "converter",
+   "fator": 0.9,
+   "motivo": "o poder mora num objeto que viaja junto, e o destino tem um sistema vizinho. Na origem, um talento inato dos bruxos, que se aperfeiçoa com estudo e prática; no destino, em parte: as Gaia Memories guardam o poder da consciência da Terra; Philip renasce como humano de dados",
+   "regrasDoMundo": {
+    "origem": {
+     "pergunta": "fonte-do-poder",
+     "resposta": "um talento inato dos bruxos, que se aperfeiçoa com estudo e prática",
+     "fontes": [
+      "wp-hp-magia"
+     ]
+    },
+    "destino": {
+     "pergunta": "sobrenatural",
+     "resposta": "em parte: as Gaia Memories guardam o poder da consciência da Terra; Philip renasce como humano de dados",
+     "fontes": [
+      "wp-kr-w",
+      "wp-kr-w-personagens"
+     ]
+    }
+   }
+  },
+  "marcos": [],
+  "capitulos": [
+   {
+    "titulo": "Capítulo 1 — O começo",
+    "palavras": 754
+   }
+  ]
+ }
+]

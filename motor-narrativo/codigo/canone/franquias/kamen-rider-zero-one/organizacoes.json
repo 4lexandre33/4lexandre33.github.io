@@ -1,0 +1,44 @@
+{
+ "organizacoes": [
+  {
+   "id": "hiden-org",
+   "nome": "Hiden Intelligence",
+   "lideres": [
+    "aruto"
+   ],
+   "fontes": [
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "zaia-org",
+   "nome": "ZAIA",
+   "lideres": [
+    "gai"
+   ],
+   "fontes": [
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "aims",
+   "nome": "A.I.M.S.",
+   "lideres": [
+    "fuwa"
+   ],
+   "fontes": [
+    "wp-kr-zero-one-personagens"
+   ]
+  },
+  {
+   "id": "metsubou",
+   "nome": "MetsubouJinrai.net",
+   "lideres": [
+    "horobi"
+   ],
+   "fontes": [
+    "wp-kr-zero-one-personagens"
+   ]
+  }
+ ]
+}

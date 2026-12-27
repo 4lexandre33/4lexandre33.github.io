@@ -1,0 +1,24 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-skyrider",
+   "nome": "Sky Rider contra a Neo-Shocker",
+   "ordem": 1,
+   "obra": "kamen-rider-skyrider",
+   "eventos": [
+    "ev-shido-preso",
+    "ev-sky-rider",
+    "ev-fuga",
+    "ev-general-monster",
+    "ev-bomba",
+    "ev-blanca",
+    "ev-majin",
+    "ev-gingaoh",
+    "ev-grande-lider"
+   ],
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  }
+ ]
+}

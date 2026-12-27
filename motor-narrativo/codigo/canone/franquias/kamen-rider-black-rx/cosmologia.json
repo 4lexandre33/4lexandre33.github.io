@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Black RX (1988–1989)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-kaima",
+   "nome": "mundo Kaima",
+   "descricao": "o reino da raça Kaima",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "raios-sol",
+   "nome": "o poder do sol",
+   "descricao": "os raios do sol dão a Kotaro o poder de Black RX",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  }
+ ]
+}

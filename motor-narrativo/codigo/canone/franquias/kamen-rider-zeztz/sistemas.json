@@ -1,0 +1,20 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-zeztz",
+   "nome": "ZEZTZ Driver e Capsems",
+   "recurso": "sonho lúcido",
+   "regras": [
+    "Baku vira Rider usando o ZEZTZ Driver com Capsems",
+    "o treino da CODE lhe deu o sonho lúcido"
+   ],
+   "limites": [
+    "a fonte não descreve limites explícitos; os Nightmares consomem quem sonha com malícia"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  }
+ ]
+}

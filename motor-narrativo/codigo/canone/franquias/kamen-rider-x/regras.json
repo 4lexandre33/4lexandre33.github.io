@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não; os poderes vêm de robótica e cirurgia de ciborgue; há uma menina esper com poderes psíquicos",
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-x"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a cirurgia de ciborgue com a última tecnologia de robótica de Keitaro Jin",
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-x"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Keisuke é transformado pelo pai moribundo; Ryoko vira ciborgue ao se infiltrar na G.O.D.",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "Keisuke perde o pai, e a Estação Jin se autodestrói para que ele não dependa dela",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve as habilidades e fraquezas de X em detalhe",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem passa pela cirurgia de ciborgue, seja Rider ou monstro",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a mente de Keitaro foi copiada na Estação Jin; X carrega a tecnologia do pai",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "ciborgues de exploração marinha, fitas de ordens que se autodestroem e a autodestruição de King Dark",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Apollogeist é revivido por doutores da G.O.D. e morre de novo; as outras mortes são definitivas",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo nem outras dimensões",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses; o nome G.O.D. é a sigla de Governo das Trevas",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e ciborgues",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  }
+ ]
+}

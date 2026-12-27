@@ -1,0 +1,27 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "orphnoch",
+   "nome": "Orphnoch",
+   "descricao": "o \"próximo estágio da humanidade\"",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "androide",
+   "nome": "androide",
+   "descricao": "como o clone Kitazaki",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  }
+ ]
+}

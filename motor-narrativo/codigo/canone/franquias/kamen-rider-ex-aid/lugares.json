@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "hospital-seito",
+   "nome": "Hospital Universitário Seito",
+   "fontes": [
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "cr",
+   "nome": "CR (Sala Ciberneural)",
+   "fontes": [
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "genm",
+   "nome": "Genm Corp.",
+   "fontes": [
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "next-genome",
+   "nome": "Instituto Next Genome",
+   "fontes": [
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "machina",
+   "nome": "Machina Vision",
+   "fontes": [
+    "wp-kr-ex-aid-personagens"
+   ]
+  }
+ ]
+}

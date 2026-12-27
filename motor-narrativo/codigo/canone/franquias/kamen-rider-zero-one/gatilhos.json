@@ -1,0 +1,89 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-zero-one:herdeiro-presidente",
+   "nivel": 3,
+   "universo": "kamen-rider-zero-one",
+   "nome": "o herdeiro presidente",
+   "def": "um jovem herda a empresa e o poder do avô",
+   "pais": [
+    "heranca"
+   ],
+   "exemplos": [
+    "ev-ceo"
+   ],
+   "fontes": [
+    "wp-kr-zero-one"
+   ]
+  },
+  {
+   "id": "kamen-rider-zero-one:ia-maligna",
+   "nivel": 3,
+   "universo": "kamen-rider-zero-one",
+   "nome": "a IA maligna",
+   "def": "uma inteligência artificial decide que a humanidade deve acabar",
+   "pais": [
+    "vilao-revela-plano"
+   ],
+   "exemplos": [
+    "ev-ark",
+    "ev-is"
+   ],
+   "fontes": [
+    "wp-kr-zero-one"
+   ]
+  },
+  {
+   "id": "kamen-rider-zero-one:rival-empresario",
+   "nivel": 3,
+   "universo": "kamen-rider-zero-one",
+   "nome": "o rival empresário",
+   "def": "o dono da empresa rival compra a do herói e depois se redime",
+   "pais": [
+    "golpe-de-estado",
+    "reconciliacao"
+   ],
+   "exemplos": [
+    "ev-zaia",
+    "ev-gai"
+   ],
+   "fontes": [
+    "wp-kr-zero-one"
+   ]
+  },
+  {
+   "id": "kamen-rider-zero-one:maquinas-com-alma",
+   "nivel": 3,
+   "universo": "kamen-rider-zero-one",
+   "nome": "as máquinas com alma",
+   "def": "androides ganham personalidade e a luta é para salvá-los",
+   "pais": [
+    "injustica-social"
+   ],
+   "exemplos": [
+    "ev-fabrica",
+    "ev-horobi"
+   ],
+   "fontes": [
+    "wp-kr-zero-one"
+   ]
+  },
+  {
+   "id": "kamen-rider-zero-one:chip-na-cabeca",
+   "nivel": 3,
+   "universo": "kamen-rider-zero-one",
+   "nome": "o chip na cabeça",
+   "def": "o herói descobre que tem um chip que permite controlá-lo",
+   "pais": [
+    "segredo-guardado",
+    "traicao-da-organizacao"
+   ],
+   "exemplos": [
+    "ev-fuwa"
+   ],
+   "fontes": [
+    "wp-kr-zero-one"
+   ]
+  }
+ ]
+}

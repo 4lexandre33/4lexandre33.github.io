@@ -1,0 +1,27 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "smash",
+   "nome": "Smash",
+   "descricao": "monstro criado por experimentos com Gás Nebula",
+   "fontes": [
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "tribo-sangue",
+   "nome": "Tribo do Sangue",
+   "descricao": "grupo extraterrestre de Evolto",
+   "fontes": [
+    "wp-kr-build-personagens"
+   ]
+  }
+ ]
+}

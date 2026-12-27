@@ -20,6 +20,11 @@
    "id": "wp-cg-resurrection",
    "titulo": "Code Geass Lelouch of the Re;surrection — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Code_Geass_Lelouch_of_the_Re;surrection"
+  },
+  {
+   "id": "wp-code-geass-capitulos",
+   "titulo": "List of Code Geass chapters — Wikipedia",
+   "url": "https://en.wikipedia.com/wiki/List_of_Code_Geass_chapters"
   }
  ],
  "obras": [
@@ -57,6 +62,13 @@
    "tipo": "filme",
    "anos": "2024",
    "cont": "filmes"
+  },
+  {
+   "id": "manga-obra",
+   "titulo": "Code Geass: Lelouch of the Rebellion (mangá de Majiko!)",
+   "tipo": "manga",
+   "anos": "2006–2010",
+   "cont": "manga"
   }
  ],
  "continuidades": [
@@ -74,6 +86,15 @@
    "id": "akito",
    "nome": "Akito the Exiled",
    "canonicidade": "secundaria"
+  },
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-code-geass-capitulos",
+    "nota": "o primeiro mangá segue Lelouch com poucas diferenças da série; a Kadokawa fez cinco mangás, cada um com enredo alternativo"
+   }
   }
  ],
  "generos": [

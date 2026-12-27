@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: os Fangires são vampiros, e há raças de monstros como Wolfen, Merman e Franken",
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-kiva"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o destino de Kiva, ligado ao companheiro Kivat, e os sistemas humanos Ixa",
+   "fontes": [
+    "wp-kr-kiva"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-kiva"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Wataru está destinado a ser Kiva; a fonte não descreve o processo",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o Dark Kiva custa a vida de Otoya",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não especifica outros limites",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem está destinado a Kiva, quem usa os sistemas Ixa e Fangires como Taiga (Saga)",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Wataru herda o caminho do pai, Otoya; Taiga, meio-irmão de Wataru, vira o Dark Kiva do presente",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "os sistemas Ixa Ver. I e Ver. X",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Otoya morre em 1986; o Rei Fangire é ressuscitado em 2008 e destruído de vez",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a história alterna 1986 e 2008, mas sem viagem no tempo; há o Mundo Demoníaco do filme",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses; o Rei Fangire governa a espécie",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, Fangires, Wolfen, Merman, Franken e os Kivat",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  }
+ ]
+}

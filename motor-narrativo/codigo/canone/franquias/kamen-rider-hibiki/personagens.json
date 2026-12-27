@@ -1,0 +1,320 @@
+{
+ "personagens": [
+  {
+   "id": "hibiki",
+   "nome": "Hibiki (Hitoshi Hidaka)",
+   "papel": "herói",
+   "especie": "oni",
+   "afiliacoes": [
+    {
+     "org": "takeshi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "asumu",
+   "nome": "Asumu Adachi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ibuki",
+   "nome": "Ibuki (Iori Izumi)",
+   "papel": "herói",
+   "especie": "oni",
+   "afiliacoes": [
+    {
+     "org": "takeshi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akira",
+   "nome": "Akira Amami",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "takeshi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "todoroki",
+   "nome": "Todoroki (Tomizo Todayama)",
+   "papel": "herói",
+   "especie": "oni",
+   "afiliacoes": [
+    {
+     "org": "takeshi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zanki",
+   "nome": "Zanki (Zaoumaru Zaitsuhara)",
+   "papel": "herói",
+   "especie": "oni",
+   "afiliacoes": [
+    {
+     "org": "takeshi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ichiro",
+   "nome": "Ichiro Tachibana",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "takeshi"
+    },
+    {
+     "org": "filial-kanto"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kasumi",
+   "nome": "Kasumi Tachibana",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "takeshi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hinaka",
+   "nome": "Hinaka Tachibana",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "takeshi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "midori",
+   "nome": "Midori Takizawa",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "takeshi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kogure",
+   "nome": "Konosuke Kogure",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "takeshi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hitomi",
+   "nome": "Hitomi Mochida",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kiriya",
+   "nome": "Kyosuke Kiriya",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ikuko",
+   "nome": "Ikuko Adachi",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shuki",
+   "nome": "Shuki (Shiori Shinagawa)",
+   "papel": "neutro",
+   "especie": "oni",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "notsugo",
+   "nome": "Notsugo",
+   "papel": "vilão",
+   "especie": "makamou",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "homem-casa",
+   "nome": "Homem da Casa de Estilo Ocidental",
+   "papel": "vilão",
+   "especie": "clone",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mulher-casa",
+   "nome": "Mulher da Casa de Estilo Ocidental",
+   "papel": "vilão",
+   "especie": "clone",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "super-douji",
+   "nome": "Super Douji",
+   "papel": "vilão",
+   "especie": "clone",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "super-hime",
+   "nome": "Super Hime",
+   "papel": "vilão",
+   "especie": "clone",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kodama",
+   "nome": "Kodama",
+   "papel": "vilão",
+   "especie": "makamou",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "genero": "m"
+  }
+ ]
+}

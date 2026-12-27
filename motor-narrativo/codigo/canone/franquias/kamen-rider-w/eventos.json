@@ -1,0 +1,288 @@
+{
+ "eventos": [
+  {
+   "id": "ev-raito",
+   "titulo": "Raito Sonozaki, filho dos Sonozaki, morre ao cair na consciência da Terra e volta como humano de dados; Ryubee apaga sua memória e o usa para fabricar Gaia Memories para o Museu",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "philip",
+    "ryubee"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "segredo-de-familia",
+    "perda-de-memoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ],
+   "arco": "arco-kamen-rider-w"
+  },
+  {
+   "id": "ev-sokichi",
+   "titulo": "Sokichi Narumi resgata Philip, dá a ele o nome de Philip Marlowe e morre depois de entregar o chapéu a Shotaro, seu sucessor",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "sokichi",
+    "philip",
+    "shotaro"
+   ],
+   "causas": [
+    "ev-raito"
+   ],
+   "gatilhos": [
+    "morte-do-mentor",
+    "heranca"
+   ],
+   "muda": [
+    {
+     "personagem": "sokichi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ],
+   "arco": "arco-kamen-rider-w"
+  },
+  {
+   "id": "ev-w",
+   "titulo": "Shotaro e Philip se transformam e se combinam em Kamen Rider W com o Double Driver, contra os Dopants que a família Sonozaki cria vendendo Gaia Memories",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "shotaro",
+    "philip",
+    "akiko"
+   ],
+   "causas": [
+    "ev-sokichi"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ],
+   "arco": "arco-kamen-rider-w",
+   "lugar": "fuuto-l"
+  },
+  {
+   "id": "ev-accel",
+   "titulo": "Isaka, com a Weather Memory dada por Shroud, mata várias pessoas, entre elas a família de Ryu Terui, que vira Kamen Rider Accel para se vingar",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "isaka",
+    "shroud",
+    "terui"
+   ],
+   "causas": [
+    "ev-w"
+   ],
+   "gatilhos": [
+    "massacre-da-familia",
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ],
+   "arco": "arco-kamen-rider-w"
+  },
+  {
+   "id": "ev-kirihiko",
+   "titulo": "Saeko mata Kirihiko para proteger seus planos e fica com a Nasca Memory",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "saeko",
+    "kirihiko"
+   ],
+   "causas": [
+    "ev-accel"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao"
+   ],
+   "muda": [
+    {
+     "personagem": "kirihiko",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ],
+   "arco": "arco-kamen-rider-w"
+  },
+  {
+   "id": "ev-ryubee",
+   "titulo": "Ryubee morre nas ruínas em chamas da mansão depois de vencido por W e Accel, contente por achar que o Gaia Impact deu certo",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "ryubee",
+    "shotaro",
+    "philip",
+    "terui"
+   ],
+   "causas": [
+    "ev-kirihiko"
+   ],
+   "gatilhos": [
+    "lider-cai"
+   ],
+   "muda": [
+    {
+     "personagem": "ryubee",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ],
+   "arco": "arco-kamen-rider-w",
+   "lugar": "mansao-sonozaki"
+  },
+  {
+   "id": "ev-saeko",
+   "titulo": "Saeko, nomeada chefe do Museu por Kazu, se sacrifica lutando contra Kazu para salvar Wakana",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "saeko",
+    "kazu",
+    "wakana"
+   ],
+   "causas": [
+    "ev-ryubee"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "saeko",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ],
+   "arco": "arco-kamen-rider-w"
+  },
+  {
+   "id": "ev-philip-some",
+   "titulo": "Philip entra na True Gaia Memory para salvar Wakana e deixa a Lost Driver a Shotaro",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "philip",
+    "wakana",
+    "shotaro"
+   ],
+   "causas": [
+    "ev-saeko"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ],
+   "arco": "arco-kamen-rider-w"
+  },
+  {
+   "id": "ev-wakana",
+   "titulo": "Wakana sacrifica a própria existência para usar a Xtreme Memory e refazer o corpo de Philip",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "wakana",
+    "philip"
+   ],
+   "causas": [
+    "ev-philip-some"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "wakana",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ],
+   "arco": "arco-kamen-rider-w"
+  },
+  {
+   "id": "ev-volta",
+   "titulo": "Philip reaparece um ano depois e volta a proteger Fuuto com Shotaro",
+   "ordem": 19,
+   "era": "era-serie",
+   "participantes": [
+    "philip",
+    "shotaro"
+   ],
+   "causas": [
+    "ev-wakana"
+   ],
+   "gatilhos": [
+    "volta-para-casa",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ],
+   "arco": "arco-kamen-rider-w",
+   "lugar": "fuuto-l"
+  },
+  {
+   "id": "mg-fuuto-pi",
+   "titulo": "em Fuuto PI, dois anos depois do fim da série, Shotaro Hidari e Philip voltam a investigar em Fuuto",
+   "ordem": 100,
+   "era": "era-serie",
+   "participantes": [
+    "shotaro",
+    "philip"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "volta-para-casa",
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fuuto-pi"
+   ],
+   "cont": "fuuto-pi"
+  }
+ ]
+}

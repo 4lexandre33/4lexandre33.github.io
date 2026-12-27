@@ -1,0 +1,28 @@
+{
+ "organizacoes": [
+  {
+   "id": "god",
+   "nome": "G.O.D. (Governo das Trevas)",
+   "lideres": [
+    "noroi"
+   ],
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "interpol",
+   "nome": "Interpol",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  },
+  {
+   "id": "agentes-god",
+   "nome": "Agentes de Guerra da G.O.D.",
+   "fontes": [
+    "wp-kr-x"
+   ]
+  }
+ ]
+}

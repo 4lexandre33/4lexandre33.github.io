@@ -1,0 +1,31 @@
+{
+ "organizacoes": [
+  {
+   "id": "black-satan",
+   "nome": "Black Satan",
+   "lideres": [
+    "grande-chefe"
+   ],
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "delza",
+   "nome": "Exército Delza",
+   "lideres": [
+    "comandante-supremo"
+   ],
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "corpo-kaijin",
+   "nome": "Corpo Kaijin",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  }
+ ]
+}

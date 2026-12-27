@@ -1,0 +1,106 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: Helheim é uma floresta de outra realidade cujas frutas dão poder ou transformam em monstro",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-gaim"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a Sengoku Driver ou a Genesis Driver com Lockseeds, ligadas à energia de Helheim",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-gaim"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "encontrando ou recebendo um cinto e Lockseeds; a Fruta Proibida dá o poder supremo",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "comer a fruta de Helheim transforma em Inves; algumas formas causam dor ou fúria",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a Jimber Peach sofre com sons agudos; a Yomotsuheguri causa dor; formas como King Durian deixam em fúria",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem tem um cinto e Lockseeds",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Kota e Mai herdam o domínio de Helheim",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "os cintos da Yggdrasill, as Lockseeds, as Lock Vehicles e os Kurokage Troopers",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva: Yuya morre como Inves; Ryoma causa mortes e traições",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "Helheim é outra realidade; Mai fica presa numa linha do tempo alternativa; há o Mundo do Futebol",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "Kota e Mai viram os governantes de Helheim, o Homem e a Mulher do Começo",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, Inves e Overlords",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  }
+ ]
+}

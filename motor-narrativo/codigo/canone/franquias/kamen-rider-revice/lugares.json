@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "shiawaseyu",
+   "nome": "Shiawaseyu",
+   "fontes": [
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "base-fenix",
+   "nome": "Base Aérea da Fenix",
+   "fontes": [
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "ararat",
+   "nome": "ARARAT",
+   "fontes": [
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "base-deadmans",
+   "nome": "base dos Deadmans",
+   "fontes": [
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "dimensao-giff-l",
+   "nome": "dimensão de Giff",
+   "fontes": [
+    "wp-kr-revice-personagens"
+   ]
+  }
+ ]
+}

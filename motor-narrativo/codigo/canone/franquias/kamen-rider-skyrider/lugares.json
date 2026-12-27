@@ -1,0 +1,60 @@
+{
+ "lugares": [
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "cafe-blanca",
+   "nome": "Café Blanca",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "clube-de-asa-delta-shido",
+   "nome": "Clube de Asa-Delta Shido",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "lago-mashu",
+   "nome": "Lago Mashu",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "sapporo",
+   "nome": "Sapporo",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "toquio",
+   "nome": "Tóquio",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "vila-hyakki",
+   "nome": "Vila Hyakki",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "vale-do-inferno",
+   "nome": "Vale do Inferno",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  }
+ ]
+}

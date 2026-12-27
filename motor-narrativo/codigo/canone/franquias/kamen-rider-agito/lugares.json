@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "cidade-dos-assassinatos",
+   "nome": "cidade dos assassinatos",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "instalacao-militar",
+   "nome": "instalação militar",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "lago-do-episodio-12",
+   "nome": "lago do episódio 12",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "navio-akatsuki-go",
+   "nome": "navio Akatsuki-go",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "esconderijo-da-velha-shocker",
+   "nome": "esconderijo da velha Shocker",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  }
+ ]
+}

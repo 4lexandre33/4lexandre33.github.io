@@ -1,0 +1,72 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-zi-o",
+   "titulo": "Kamen Rider Zi-O — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Zi-O"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "wp-kr-zi-o-personagens",
+   "titulo": "List of Kamen Rider Zi-O characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Zi-O_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-zi-o",
+   "titulo": "Kamen Rider Zi-O",
+   "tipo": "tokusatsu",
+   "anos": "2018–2019",
+   "cont": "serie"
+  },
+  {
+   "id": "over-quartzer",
+   "titulo": "Kamen Rider Zi-O: Over Quartzer",
+   "tipo": "filme",
+   "anos": "2019",
+   "cont": "over-quartzer"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider Zi-O",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "over-quartzer",
+   "nome": "Over Quartzer (filme)",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "heisei"
+ ],
+ "id": "kamen-rider-zi-o",
+ "nome": "Kamen Rider Zi-O",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "O rei do tempo"
+  ],
+  "fonte": "wp-kr-zi-o",
+  "personagensNomeados": 21,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

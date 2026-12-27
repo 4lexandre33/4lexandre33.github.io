@@ -1,0 +1,72 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-ghost",
+   "titulo": "Kamen Rider Ghost — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Ghost"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "wp-kr-ghost-personagens",
+   "titulo": "List of Kamen Rider Ghost characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Ghost_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-ghost",
+   "titulo": "Kamen Rider Ghost",
+   "tipo": "tokusatsu",
+   "anos": "2015–2016",
+   "cont": "serie"
+  },
+  {
+   "id": "romance",
+   "titulo": "romance de Kamen Rider Ghost",
+   "tipo": "livro",
+   "anos": "sem data na fonte",
+   "cont": "romance"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider Ghost",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "romance",
+   "nome": "romance",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "heisei"
+ ],
+ "id": "kamen-rider-ghost",
+ "nome": "Kamen Rider Ghost",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "Os 99 dias de Ghost"
+  ],
+  "fonte": "wp-kr-ghost",
+  "personagensNomeados": 23,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

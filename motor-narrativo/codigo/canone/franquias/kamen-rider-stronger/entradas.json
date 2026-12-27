@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "amigo-numata",
+   "nome": "ser amigo de Goro Numata antes do assassinato",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-numata",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "ciborgue-satan",
+   "nome": "ser outro ciborgue da Black Satan que foge com Yuriko",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-tackle",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "corpo-de-shigeru",
+   "nome": "ser Shigeru Jo ao entrar na Black Satan",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-infiltra",
+   "corpo": "shigeru",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  }
+ ]
+}

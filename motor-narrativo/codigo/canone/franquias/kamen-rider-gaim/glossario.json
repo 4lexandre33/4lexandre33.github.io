@@ -1,0 +1,295 @@
+{
+ "termos": [
+  {
+   "id": "sengoku-driver",
+   "termo": "Sengoku Driver",
+   "original": "Sengoku Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "lockseed",
+   "termo": "Lockseed",
+   "original": "Lockseed",
+   "def": "item em forma de cadeado que invoca Arms",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "arms",
+   "termo": "Arms",
+   "original": "Arms",
+   "def": "as formas de transformação",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "inves-t",
+   "termo": "Inves",
+   "original": "Inves",
+   "def": "monstros de Helheim",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "helheim-t",
+   "termo": "Helheim",
+   "original": "Helheim",
+   "def": "a floresta alternativa",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "fendas",
+   "termo": "Fendas",
+   "original": "Cracks",
+   "def": "portais por onde os Inves entram",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "beat-riders-t",
+   "termo": "Beat Riders",
+   "original": "Beat Riders",
+   "def": "equipes de dança",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "armored-riders",
+   "termo": "Armored Riders",
+   "original": "Armored Riders",
+   "def": "os Kamen Riders da história",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "jogos-inves",
+   "termo": "Jogos Inves",
+   "original": "Inves Games",
+   "def": "disputas entre os Beat Riders",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "fruta-t",
+   "termo": "Fruta Proibida",
+   "original": "Forbidden Fruit",
+   "def": "o objeto de poder do final",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "fruta-dourada",
+   "termo": "Fruta Dourada",
+   "original": "Golden Fruit",
+   "def": "fonte de poder relacionada",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "overlord-t",
+   "termo": "Overlord Inves",
+   "original": "Overlord Inves",
+   "def": "Inves inteligentes",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "homem-comeco",
+   "termo": "Homem do Começo",
+   "original": "Man of the Beginning",
+   "def": "o soberano de Helheim",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "mulher-comeco",
+   "termo": "Mulher do Começo",
+   "original": "Woman of the Beginning",
+   "def": "o papel de Mai",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "genesis-driver",
+   "termo": "Genesis Driver",
+   "original": "Genesis Driver",
+   "def": "cinto para Energy Lockseeds",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "genesis-core",
+   "termo": "Genesis Core",
+   "original": "Genesis Core Unit",
+   "def": "acessório para Jimber Arms",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "lock-vehicle",
+   "termo": "Lock Vehicle",
+   "original": "Lock Vehicle",
+   "def": "a moto invocada",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "musou-saber",
+   "termo": "Musou Saber",
+   "original": "Musou Saber",
+   "def": "a espada de Gaim",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "kiwami",
+   "termo": "Kiwami Arms",
+   "original": "Kiwami Arms",
+   "def": "a forma final de Gaim",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "projeto-arca",
+   "termo": "Projeto Arca",
+   "original": "Project Ark",
+   "def": "plano da Yggdrasill com os nutrientes de Helheim",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "kurokage-troopers",
+   "termo": "Kurokage Troopers",
+   "original": "Kurokage Troopers",
+   "def": "soldados da Yggdrasill",
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

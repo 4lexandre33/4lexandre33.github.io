@@ -1,0 +1,55 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-my-th"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider MY-TH (2026–)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-my-th"
+   ]
+  },
+  {
+   "id": "era-alianca",
+   "nome": "A aliança dos Doze Signos",
+   "ancora": "antes-da-obra",
+   "ordem": -1,
+   "descricao": "há muito tempo, os Doze Signos formam a Zyunishi Doumei e entram num sono de cem anos",
+   "fontes": [
+    "tmdb-my-th-16",
+    "plex-my-th"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao-my-th",
+   "nome": "Japão",
+   "descricao": "onde os Fukashigi atacam pessoas",
+   "fontes": [
+    "wp-kr-my-th"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "sono-cem-anos",
+   "nome": "o sono de cem anos",
+   "descricao": "os membros da Zyunishi Doumei dormiram cem anos esperando a batalha contra os Fukashigi",
+   "fontes": [
+    "tmdb-my-th-16"
+   ]
+  }
+ ]
+}

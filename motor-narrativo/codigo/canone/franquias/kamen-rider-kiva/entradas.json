@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "cacador-1986",
+   "nome": "ser Caçador de Fangire em 1986",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-1986",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "vizinho-wataru",
+   "nome": "ser vizinho da casa assombrada de Wataru",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-2008",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "corpo-de-wataru",
+   "nome": "ser Wataru Kurenai em 2008",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-2008",
+   "corpo": "wataru",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  }
+ ]
+}

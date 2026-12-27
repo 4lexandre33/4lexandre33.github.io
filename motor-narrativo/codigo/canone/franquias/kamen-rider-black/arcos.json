@@ -1,0 +1,23 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-black",
+   "nome": "Black contra a Gorgom",
+   "ordem": 1,
+   "obra": "kamen-rider-black",
+   "eventos": [
+    "ev-rei-morre",
+    "ev-sequestro",
+    "ev-cirurgia",
+    "ev-fuga",
+    "ev-segredo",
+    "ev-black",
+    "ev-shadow-moon",
+    "ev-ultimo-dia"
+   ],
+   "fontes": [
+    "wp-kr-black"
+   ]
+  }
+ ]
+}

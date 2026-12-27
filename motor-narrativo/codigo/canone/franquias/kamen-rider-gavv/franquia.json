@@ -1,0 +1,60 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-gavv",
+   "titulo": "Kamen Rider Gavv — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Gavv"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "wp-kr-gavv-personagens",
+   "titulo": "List of Kamen Rider Gavv characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Gavv_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-gavv",
+   "titulo": "Kamen Rider Gavv",
+   "tipo": "tokusatsu",
+   "anos": "2024–2025",
+   "cont": "serie"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider Gavv",
+   "canonicidade": "principal"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "reiwa"
+ ],
+ "id": "kamen-rider-gavv",
+ "nome": "Kamen Rider Gavv",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "Os doces da felicidade"
+  ],
+  "fonte": "wp-kr-gavv",
+  "personagensNomeados": 21,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

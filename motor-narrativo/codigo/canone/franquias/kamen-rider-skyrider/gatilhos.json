@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-skyrider:cirurgia-sabotada",
+   "nivel": 3,
+   "universo": "kamen-rider-skyrider",
+   "nome": "a cirurgia sabotada",
+   "def": "o cientista capturado usa a operação que o inimigo pediu para criar um herói",
+   "pais": [
+    "traicao-da-organizacao",
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-sky-rider"
+   ],
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "kamen-rider-skyrider:chefes-executados",
+   "nivel": 3,
+   "universo": "kamen-rider-skyrider",
+   "nome": "os chefes executados",
+   "def": "cada chefe da filial cai, e o próximo é mais perigoso",
+   "pais": [
+    "lider-cai"
+   ],
+   "exemplos": [
+    "ev-general-monster",
+    "ev-majin"
+   ],
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "kamen-rider-skyrider:lider-alienigena",
+   "nivel": 3,
+   "universo": "kamen-rider-skyrider",
+   "nome": "o líder alienígena",
+   "def": "por trás da organização há um ser de outro mundo",
+   "pais": [
+    "invasao",
+    "identidade-do-vilao"
+   ],
+   "exemplos": [
+    "ev-gingaoh",
+    "ev-grande-lider"
+   ],
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "kamen-rider-skyrider:cafe-base",
+   "nivel": 3,
+   "universo": "kamen-rider-skyrider",
+   "nome": "o café que vira base",
+   "def": "um lugar comum serve de quartel para o herói e os amigos",
+   "pais": [
+    "aliado-improvavel"
+   ],
+   "exemplos": [
+    "ev-blanca"
+   ],
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "kamen-rider-skyrider:veteranos-ajudam",
+   "nivel": 3,
+   "universo": "kamen-rider-skyrider",
+   "nome": "os veteranos que ajudam",
+   "def": "Riders anteriores aparecem para dar o golpe final",
+   "pais": [
+    "grupo-formado",
+    "aliado-improvavel"
+   ],
+   "exemplos": [
+    "ev-blanca",
+    "ev-majin"
+   ],
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  }
+ ]
+}

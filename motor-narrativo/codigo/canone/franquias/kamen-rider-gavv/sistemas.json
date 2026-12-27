@@ -1,0 +1,25 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-gavv",
+   "nome": "órgão Gavv e Gochizo",
+   "recurso": "doces",
+   "regras": [
+    "os Riders ganham poder colocando um Gochizo no órgão Gavv, no abdômen"
+   ],
+   "limites": [
+    "muitas formas têm tempo limitado porque os Gochizo derretem",
+    "o Chocold pode matar e o Jelly Custom pode parar o coração",
+    "o Gochipod só recarrega depois de absorver 100 Gochizo"
+   ],
+   "niveis": [
+    "assist forms",
+    "Over Energy",
+    "Master Taste"
+   ],
+   "fontes": [
+    "wp-kr-gavv-personagens"
+   ]
+  }
+ ]
+}

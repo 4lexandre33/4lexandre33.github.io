@@ -1,0 +1,231 @@
+{
+ "eventos": [
+  {
+   "id": "ev-revice",
+   "titulo": "Ikki Igarashi, ex-jogador de futebol, entra na agência Fenix quando os Deadmans ameaçam a família; o contrato de infância com o demônio Vice volta quando ele recebe o Revice Driver",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "ikki",
+    "vice"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "ameaca-a-familia",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "arco": "arco-kamen-rider-revice",
+   "lugar": "shiawaseyu"
+  },
+  {
+   "id": "ev-daiji",
+   "titulo": "Daiji fica traumatizado quando Hiromi Kadota falha ao usar o Revice Driver; o demônio dele, Kagero, toma o corpo, e Daiji depois retoma o controle",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "daiji",
+    "hiromi",
+    "kagero"
+   ],
+   "causas": [
+    "ev-revice"
+   ],
+   "gatilhos": [
+    "maldicao",
+    "amigo-feito-inimigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "arco": "arco-kamen-rider-revice"
+  },
+  {
+   "id": "ev-sakura",
+   "titulo": "Sakura ganha o próprio equipamento pelo Weekend, e o demônio dela, Lovekov, evolui para lutar ao lado",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "sakura",
+    "lovekov"
+   ],
+   "causas": [
+    "ev-daiji"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "arco": "arco-kamen-rider-revice"
+  },
+  {
+   "id": "ev-wakabayashi",
+   "titulo": "o comandante da Fenix, Yujiro Wakabayashi, é assassinado pelo Deadman Camaleão",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "wakabayashi"
+   ],
+   "causas": [
+    "ev-sakura"
+   ],
+   "gatilhos": [
+    "assassinato-testemunhado",
+    "lider-cai"
+   ],
+   "muda": [
+    {
+     "personagem": "wakabayashi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "arco": "arco-kamen-rider-revice"
+  },
+  {
+   "id": "ev-vail",
+   "titulo": "Vail se liberta e retoma Genta, que depois recebe uma transfusão de células de Giff para criar o Giffard Rex Vistamp",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "vail",
+    "genta"
+   ],
+   "causas": [
+    "ev-wakabayashi"
+   ],
+   "gatilhos": [
+    "segredo-de-familia",
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "arco": "arco-kamen-rider-revice"
+  },
+  {
+   "id": "ev-giff",
+   "titulo": "Hideo Akaishi revive Giff; o culto dos Deadmans sacrifica Orteca, e Giff absorve os Deadmen vencidos e volta por completo",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "akaishi",
+    "giff"
+   ],
+   "causas": [
+    "ev-vail"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "arco": "arco-kamen-rider-revice"
+  },
+  {
+   "id": "ev-vice",
+   "titulo": "Vice se sacrifica para Ikki recuperar as memórias; Ikki esquece Vice e volta ao time de futebol",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "vice",
+    "ikki"
+   ],
+   "causas": [
+    "ev-giff"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "perda-de-memoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "arco": "arco-kamen-rider-revice"
+  },
+  {
+   "id": "ev-blue-bird",
+   "titulo": "Giff é vencido; a Base Aérea da Fenix já tinha sido destruída, e os sobreviventes se juntam ao Weekend no Blue Bird, sob Daiji",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "giff",
+    "daiji"
+   ],
+   "causas": [
+    "ev-vice"
+   ],
+   "gatilhos": [
+    "primeira-vitoria",
+    "grupo-formado"
+   ],
+   "muda": [
+    {
+     "personagem": "giff",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "arco": "arco-kamen-rider-revice"
+  },
+  {
+   "id": "ev-akaishi",
+   "titulo": "Akaishi é morto por Daiji depois de vencido por Hikaru; Sakura planeja cursar medicina, e Aguilera entra no Blue Bird",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "akaishi",
+    "daiji",
+    "hikaru",
+    "sakura",
+    "aguilera"
+   ],
+   "causas": [
+    "ev-blue-bird"
+   ],
+   "gatilhos": [
+    "lider-cai",
+    "reconciliacao"
+   ],
+   "muda": [
+    {
+     "personagem": "akaishi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "arco": "arco-kamen-rider-revice"
+  }
+ ]
+}

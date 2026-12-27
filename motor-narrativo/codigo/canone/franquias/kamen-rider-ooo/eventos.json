@@ -1,0 +1,297 @@
+{
+ "eventos": [
+  {
+   "id": "ev-800",
+   "titulo": "há 800 anos, o Primeiro OOO, rei de uma civilização europeia perdida, cria os Greeed e, dominado pelo poder deles, é selado em pedra",
+   "ordem": 1,
+   "era": "era-primeiro-ooo",
+   "participantes": [
+    "primeiro-ooo"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "maldicao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "ev-passado",
+   "titulo": "filho de político, Eiji Hino tentou ajudar uma aldeia africana com sua fortuna, mas financiou sem querer uma guerra civil que matou uma menina amiga; ele renuncia à riqueza",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "eiji"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "culpa-por-morte",
+    "exilio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "arco": "arco-kamen-rider-ooo",
+   "lugar": "aldeia-africana"
+  },
+  {
+   "id": "ev-greeed",
+   "titulo": "os Greeed acordam depois de 800 anos e atacam humanos para se alimentar de seus desejos; Ankh rouba parte dos Core Medals deles",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "ankh",
+    "kazari",
+    "uva",
+    "gamel",
+    "mezool"
+   ],
+   "causas": [
+    "ev-passado"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "reliquia-roubada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "arco": "arco-kamen-rider-ooo",
+   "lugar": "museu-kougami"
+  },
+  {
+   "id": "ev-ooo",
+   "titulo": "Ankh dá a Eiji um cinto e três Medals em troca de lutar pelos Cell Medals; Eiji aceita se puder usar o poder para ajudar os outros",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "ankh",
+    "eiji"
+   ],
+   "causas": [
+    "ev-greeed"
+   ],
+   "gatilhos": [
+    "negociacao",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "arco": "arco-kamen-rider-ooo"
+  },
+  {
+   "id": "ev-shingo",
+   "titulo": "Ankh possui Shingo Izumi, detetive ferido de morte, e passa a invejar os humanos; Hina, irmã de Shingo, cuida do corpo dele",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "ankh",
+    "shingo",
+    "hina"
+   ],
+   "causas": [
+    "ev-ooo"
+   ],
+   "gatilhos": [
+    "maldicao",
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "arco": "arco-kamen-rider-ooo",
+   "lugar": "cous-coussier"
+  },
+  {
+   "id": "ev-kougami",
+   "titulo": "Eiji se alia à Fundação Kougami de Kosei Kougami, descendente do Primeiro OOO",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "eiji",
+    "kosei",
+    "erika"
+   ],
+   "causas": [
+    "ev-shingo"
+   ],
+   "gatilhos": [
+    "alianca-instavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "arco": "arco-kamen-rider-ooo"
+  },
+  {
+   "id": "ev-birth",
+   "titulo": "Kiyoto Maki cria o traje Birth; Akira Date o usa primeiro, e Shintaro Goto vira aprendiz e depois herdeiro",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "maki",
+    "date",
+    "goto"
+   ],
+   "causas": [
+    "ev-kougami"
+   ],
+   "gatilhos": [
+    "heranca",
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "arco": "arco-kamen-rider-ooo"
+  },
+  {
+   "id": "ev-greeed-caem",
+   "titulo": "Mezool é destruída por Eiji com os Medals roxos; Gamel, em luto, é morto por Goto e Date; Maki rouba os Medals de Kazari e o deixa morrer; Uva vira um recipiente de Medals que Eiji destrói",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "mezool",
+    "gamel",
+    "goto",
+    "date",
+    "kazari",
+    "uva",
+    "maki",
+    "eiji"
+   ],
+   "causas": [
+    "ev-birth"
+   ],
+   "gatilhos": [
+    "lider-cai",
+    "traicao-da-organizacao"
+   ],
+   "muda": [
+    {
+     "personagem": "mezool",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "gamel",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kazari",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "uva",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "arco": "arco-kamen-rider-ooo"
+  },
+  {
+   "id": "ev-roxos",
+   "titulo": "os Medals roxos de Maki corrompem Eiji, que por não ter desejos egoístas começa a virar Greeed",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "eiji",
+    "maki"
+   ],
+   "causas": [
+    "ev-greeed-caem"
+   ],
+   "gatilhos": [
+    "maldicao",
+    "perda-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "arco": "arco-kamen-rider-ooo"
+  },
+  {
+   "id": "ev-cura",
+   "titulo": "Kougami diz que Eiji precisa de um desejo próprio; ele lembra o desejo de ajudar os outros e expulsa os Medals roxos",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "eiji",
+    "kosei"
+   ],
+   "causas": [
+    "ev-roxos"
+   ],
+   "gatilhos": [
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "arco": "arco-kamen-rider-ooo"
+  },
+  {
+   "id": "ev-ankh",
+   "titulo": "Ankh, incapaz de matar Eiji, trai Maki, dá a Eiji os Medals que tem e morre; Maki, que matara a irmã na infância, cai num buraco negro que absorve os Medals",
+   "ordem": 19,
+   "era": "era-serie",
+   "participantes": [
+    "ankh",
+    "eiji",
+    "maki",
+    "hina"
+   ],
+   "causas": [
+    "ev-cura"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "ankh",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "maki",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "arco": "arco-kamen-rider-ooo",
+   "lugar": "lab-kougami"
+  }
+ ]
+}

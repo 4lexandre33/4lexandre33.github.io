@@ -48,5 +48,14 @@ class Lote:
         if os.path.exists(rp):
             R=json.load(open(rp)); ids={f['id'] for f in s.fontes}
             s.fontes+= [f for f in R.get('fontes',[]) if f['id'] not in ids]; s.d['regras']+=R['regras']
+        # mangá (CB-F03): canone/mangas/<id>.json acrescenta a continuidade do mangá, com obra, fontes e eventos próprios
+        mp=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','mangas',s.fid+'.json')
+        if os.path.exists(mp):
+            Mg=json.load(open(mp)); ids={f['id'] for f in s.fontes}
+            s.fontes+= [f for f in Mg.get('fontes',[]) if f['id'] not in ids]
+            franquia.setdefault('obras',[]); franquia.setdefault('continuidades',[])
+            franquia['obras']+= [o for o in Mg['obras'] if o['id'] not in {x['id'] for x in franquia['obras']}]
+            franquia['continuidades']+= [c for c in Mg['continuidades'] if c['id'] not in {x['id'] for x in franquia['continuidades']}]
+            s.d['eventos']+= Mg.get('eventos',[])
         lote={'franquia':franquia,'fontes':s.fontes,'cosmologia':s.cosmo,**s.d}
         json.dump(lote,open(sys.argv[1],'w'),ensure_ascii=False,indent=1); print(len(s.d['personagens']),len(s.d['eventos']),len(s.d['arcos']))

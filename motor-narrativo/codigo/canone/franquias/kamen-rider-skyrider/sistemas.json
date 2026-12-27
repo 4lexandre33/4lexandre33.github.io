@@ -1,0 +1,19 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-skyrider",
+   "nome": "corpo de ciborgue",
+   "recurso": "voo e força",
+   "regras": [
+    "Shido opera Hiroshi ferido e o transforma no ciborgue Sky Rider"
+   ],
+   "limites": [
+    "um título de episódio chama o ponto cego de 0,5 segundo de maior fraqueza de Sky Rider"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  }
+ ]
+}

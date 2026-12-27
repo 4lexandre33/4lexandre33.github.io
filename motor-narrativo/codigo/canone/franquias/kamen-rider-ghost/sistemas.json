@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-ghost",
+   "nome": "Eyecons e Damashii",
+   "recurso": "almas guardadas em Eyecons",
+   "regras": [
+    "cada Eyecon num Ghost Driver dá uma forma Damashii",
+    "as Hoodie Ghosts guardam espíritos de figuras históricas"
+   ],
+   "limites": [
+    "a Grateful Damashii falha se um espírito heroico se recusar a cooperar",
+    "Necrom tira o livre-arbítrio de Alain",
+    "a Deep Specter fica descontrolada se não for usada pelo bem"
+   ],
+   "niveis": [
+    "Ore",
+    "Toucon Boost",
+    "Grateful",
+    "Mugen"
+   ],
+   "fontes": [
+    "wp-kr-ghost-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "personagens": [
+  {
+   "id": "kenzaki",
+   "nome": "Kazuma Kenzaki (Blade)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "board"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tachibana",
+   "nome": "Sakuya Tachibana (Garren)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "board"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hajime",
+   "nome": "Hajime Aikawa (Chalice, o Joker)",
+   "papel": "herói",
+   "especie": "undead",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mutsuki",
+   "nome": "Mutsuki Kamijo (Leangle)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shiori",
+   "nome": "Shiori Hirose",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shirai",
+   "nome": "Kotaro Shirai",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "amane",
+   "nome": "Amane Kurihara",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-kurihara"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "karasuma",
+   "nome": "Kei Karasuma",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "board"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yoshito",
+   "nome": "Yoshito Hirose",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tennoji",
+   "nome": "Hiroshi Tennoji",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "board"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sayoko",
+   "nome": "Sayoko Fukasawa",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "isaka",
+   "nome": "Isaka",
+   "papel": "vilão",
+   "especie": "undead",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "miyuki",
+   "nome": "Miyuki Yoshinaga",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shima",
+   "nome": "Noboru Shima",
+   "papel": "neutro",
+   "especie": "undead",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "king",
+   "nome": "King",
+   "papel": "vilão",
+   "especie": "undead",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hikaru",
+   "nome": "Hikaru Jo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kanai",
+   "nome": "Kanai",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "haruka",
+   "nome": "Haruka Kurihara",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-kurihara"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nozomi",
+   "nome": "Nozomi Yamanaka",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ryo",
+   "nome": "Ryo Mikami",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shimura",
+   "nome": "Junichi Shimura (Glaive, Joker Albino)",
+   "papel": "vilão",
+   "especie": "undead",
+   "afiliacoes": [
+    {
+     "org": "board"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "natsumi",
+   "nome": "Natsumi Miwa (Larc)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "board"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lance",
+   "nome": "Lance",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "board"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "genero": "m"
+  }
+ ]
+}

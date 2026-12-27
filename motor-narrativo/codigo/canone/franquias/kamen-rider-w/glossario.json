@@ -1,0 +1,295 @@
+{
+ "termos": [
+  {
+   "id": "gaia-memory",
+   "termo": "Gaia Memory",
+   "original": "Gaia Memory",
+   "def": "aparelho em forma de pen drive que dá poderes",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "dopant-t",
+   "termo": "Dopant",
+   "original": "Dopant",
+   "def": "criminoso com poder de uma Gaia Memory",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "double-driver",
+   "termo": "Double Driver",
+   "original": "Double Driver",
+   "def": "o cinto para virar W",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "w-t",
+   "termo": "Kamen Rider W",
+   "original": "Kamen Rider W",
+   "def": "Shotaro e Philip combinados",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "accel-t",
+   "termo": "Kamen Rider Accel",
+   "original": "Kamen Rider Accel",
+   "def": "a forma de Ryu Terui",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "skull-t",
+   "termo": "Kamen Rider Skull",
+   "original": "Kamen Rider Skull",
+   "def": "a antiga forma de Sokichi",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "eternal-t",
+   "termo": "Kamen Rider Eternal",
+   "original": "Kamen Rider Eternal",
+   "def": "a forma de Katsumi Daido",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "cyclone-t",
+   "termo": "Kamen Rider Cyclone",
+   "original": "Kamen Rider Cyclone",
+   "def": "a forma de Philip no romance",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "fangjoker",
+   "termo": "FangJoker",
+   "original": "W FangJoker",
+   "def": "uma forma de W",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "cyclonejoker",
+   "termo": "CycloneJoker",
+   "original": "CycloneJoker",
+   "def": "uma forma de W",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "heatmetal",
+   "termo": "HeatMetal",
+   "original": "HeatMetal",
+   "def": "uma forma de W",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "lunatrigger",
+   "termo": "LunaTrigger",
+   "original": "LunaTrigger",
+   "def": "uma forma de W",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "museu-t",
+   "termo": "Museu",
+   "original": "Museum",
+   "def": "a organização por trás das Memories",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "sonozaki-t",
+   "termo": "família Sonozaki",
+   "original": "Sonozaki Family",
+   "def": "os vendedores de Memories",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "fundacao-x-t",
+   "termo": "Fundação X",
+   "original": "Foundation X",
+   "def": "grupo antagonista",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "wind-wave",
+   "termo": "Wind Wave",
+   "original": "Wind Wave",
+   "def": "rádio fictícia da série",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "fuuto-pi",
+   "termo": "Fuuto PI",
+   "original": "Fuuto PI",
+   "def": "a continuação em mangá",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "lost-driver",
+   "termo": "Lost Driver",
+   "original": "Lost Driver",
+   "def": "o cinto que Philip deixa a Shotaro",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "xtreme",
+   "termo": "Xtreme Memory",
+   "original": "Xtreme Memory",
+   "def": "a Memory que refaz o corpo de Philip",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "weather",
+   "termo": "Weather Memory",
+   "original": "Weather Memory",
+   "def": "a Memory de Isaka",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "nasca",
+   "termo": "Nasca Memory",
+   "original": "Nasca Memory",
+   "def": "a Memory que Saeko toma",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

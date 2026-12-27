@@ -1,0 +1,30 @@
+{
+ "fontes": [
+  {
+   "id": "fandom-kr-spirits",
+   "titulo": "Kamen Rider Spirits — Kamen Rider Wiki (livros oficiais)",
+   "url": "https://kamenrider.fandom.com/wiki/Kamen_Rider_Spirits"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga-obra",
+   "titulo": "Kamen Rider X (mangá)",
+   "tipo": "manga",
+   "anos": "sem data na fonte",
+   "cont": "manga"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "fandom-kr-spirits",
+    "nota": "mangá listado entre os livros oficiais; a fonte não registra mudanças de enredo"
+   }
+  }
+ ],
+ "eventos": []
+}

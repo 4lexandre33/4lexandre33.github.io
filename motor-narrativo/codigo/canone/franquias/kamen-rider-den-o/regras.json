@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: os Imagin vêm de um futuro alternativo e possuem pessoas",
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-den-o"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a possessão por Imagin aliados, como Momotaros, que permite a Ryotaro virar Den-O",
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-den-o"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Ryotaro é possuído por um Imagin e, com a ajuda de Momotaros, vira Den-O",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "os Imagin cobram os desejos destruindo a lembrança mais preciosa da pessoa",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve limites; um Imagin que perde a forma humanoide vira Gigandeath",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem um Imagin possui",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Yuto é uma versão mais jovem do noivo desaparecido de Airi",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "o DenLiner, trem que viaja no tempo, e o passe",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte não descreve mortes",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "o DenLiner viaja pelo tempo; os Imagin tentam mudar o passado; há um futuro alternativo",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e Imagin",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  }
+ ]
+}

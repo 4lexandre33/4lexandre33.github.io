@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-fourze:clube-de-herois",
+   "nivel": 3,
+   "universo": "kamen-rider-fourze",
+   "nome": "o clube de heróis",
+   "def": "estudantes formam um clube na escola para enfrentar monstros",
+   "pais": [
+    "grupo-formado",
+    "escola-de-herois"
+   ],
+   "exemplos": [
+    "ev-transferencia",
+    "ev-rabbit-hatch"
+   ],
+   "fontes": [
+    "wp-kr-fourze"
+   ]
+  },
+  {
+   "id": "kamen-rider-fourze:aluno-monstro",
+   "nivel": 3,
+   "universo": "kamen-rider-fourze",
+   "nome": "o aluno que vira monstro",
+   "def": "colegas e professores viram monstros com um aparelho tentador",
+   "pais": [
+    "maldicao"
+   ],
+   "exemplos": [
+    "ev-fourze"
+   ],
+   "fontes": [
+    "wp-kr-fourze"
+   ]
+  },
+  {
+   "id": "kamen-rider-fourze:amigo-artificial",
+   "nivel": 3,
+   "universo": "kamen-rider-fourze",
+   "nome": "o amigo artificial",
+   "def": "o melhor amigo descobre que não é humano",
+   "pais": [
+    "segredo-de-familia",
+    "verdade-do-mundo"
+   ],
+   "exemplos": [
+    "ev-kengo",
+    "ev-core"
+   ],
+   "fontes": [
+    "wp-kr-fourze"
+   ]
+  },
+  {
+   "id": "kamen-rider-fourze:diretor-vilao",
+   "nivel": 3,
+   "universo": "kamen-rider-fourze",
+   "nome": "o diretor vilão",
+   "def": "quem comanda a escola é quem cria os monstros",
+   "pais": [
+    "identidade-do-vilao",
+    "vilao-revela-plano"
+   ],
+   "exemplos": [
+    "ev-despertar",
+    "ev-gamou"
+   ],
+   "fontes": [
+    "wp-kr-fourze"
+   ]
+  },
+  {
+   "id": "kamen-rider-fourze:poder-da-amizade",
+   "nivel": 3,
+   "universo": "kamen-rider-fourze",
+   "nome": "o poder da amizade",
+   "def": "a forma mais forte depende de todas as amizades estarem inteiras",
+   "pais": [
+    "reconciliacao"
+   ],
+   "exemplos": [
+    "ev-fourze",
+    "ev-meteor"
+   ],
+   "fontes": [
+    "wp-kr-fourze"
+   ]
+  }
+ ]
+}

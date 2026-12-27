@@ -1,0 +1,74 @@
+{
+ "lugares": [
+  {
+   "id": "jonan",
+   "nome": "Universidade Jonan",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "amigo",
+   "nome": "Snack Amigo",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "tachibana-auto",
+   "nome": "Tachibana Auto Corner",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "clube-tachibana",
+   "nome": "Clube de Corrida Tachibana",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "suica",
+   "nome": "Suíça",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "sudeste-asiatico",
+   "nome": "Sudeste Asiático",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "africa",
+   "nome": "África",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "castelo-osaka",
+   "nome": "Castelo de Osaka",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "hokkaido",
+   "nome": "Hokkaido",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  },
+  {
+   "id": "sakurajima",
+   "nome": "Sakurajima",
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  }
+ ]
+}

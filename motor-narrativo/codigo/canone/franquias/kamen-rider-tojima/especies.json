@@ -1,0 +1,27 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "combatente",
+   "nome": "combatente",
+   "descricao": "humano convertido em soldado da Shocker",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "kaijin-t",
+   "nome": "kaijin",
+   "descricao": "monstro da Shocker",
+   "fontes": [
+    "wp-tojima"
+   ]
+  }
+ ]
+}

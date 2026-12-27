@@ -1,0 +1,193 @@
+{
+ "eventos": [
+  {
+   "id": "ev-treino",
+   "titulo": "Souji Tendou treina por sete anos esperando o Kabuto Zecter",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "tendou"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "treino-de-montanha",
+    "profecia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "arco": "arco-kamen-rider-kabuto"
+  },
+  {
+   "id": "ev-inimigos",
+   "titulo": "Tendou faz muitos inimigos e encontra outros Riders de origem misteriosa; quer destruir todo Worm que ameace a humanidade",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "tendou",
+    "yaguruma",
+    "kageyama",
+    "tsurugi",
+    "kazama"
+   ],
+   "causas": [
+    "ev-treino"
+   ],
+   "gatilhos": [
+    "rival-mais-forte",
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "arco": "arco-kamen-rider-kabuto"
+  },
+  {
+   "id": "ev-gatack",
+   "titulo": "o agente da ZECT Arata Kagami vira Kamen Rider Gatack",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "kagami"
+   ],
+   "causas": [
+    "ev-inimigos"
+   ],
+   "gatilhos": [
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "arco": "arco-kamen-rider-kabuto"
+  },
+  {
+   "id": "ev-dupla",
+   "titulo": "Tendou e Kagami se unem contra os Worms",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "tendou",
+    "kagami"
+   ],
+   "causas": [
+    "ev-gatack"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "arco": "arco-kamen-rider-kabuto"
+  },
+  {
+   "id": "ev-conspiracao",
+   "titulo": "eles descobrem conspirações na ZECT e o papel dos Nativos, Worms que chegaram 35 anos antes",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "tendou",
+    "kagami",
+    "mishima"
+   ],
+   "causas": [
+    "ev-dupla"
+   ],
+   "gatilhos": [
+    "governo-mundial-esconde",
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "arco": "arco-kamen-rider-kabuto"
+  },
+  {
+   "id": "ev-nativos",
+   "titulo": "os Nativos criaram os Zecters e os deram aos humanos para se defender de Worms futuros",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "tendou"
+   ],
+   "causas": [
+    "ev-conspiracao"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "arco": "arco-kamen-rider-kabuto"
+  },
+  {
+   "id": "ev-adeus",
+   "titulo": "os títulos \"Adeus, Gon\" (18) e \"Adeus, Tsurugi!!\" (46) indicam que esses personagens saem da história",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "gon",
+    "tsurugi"
+   ],
+   "causas": [
+    "ev-nativos"
+   ],
+   "gatilhos": [
+    "partida-de-alguem",
+    "morte-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "arco": "arco-kamen-rider-kabuto"
+  },
+  {
+   "id": "ev-tendou",
+   "titulo": "o episódio 48 se chama \"Tendou morre!!\", e o final, \"O Caminho do Céu\"",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "tendou"
+   ],
+   "causas": [
+    "ev-adeus"
+   ],
+   "gatilhos": [
+    "morte-anunciada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "arco": "arco-kamen-rider-kabuto"
+  },
+  {
+   "id": "ev-meteoro",
+   "titulo": "sete anos antes da série, um meteorito cai em Shibuya e libera os Worms alienígenas",
+   "ordem": 1,
+   "era": "era-antes",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "invasao",
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-kabuto"
+   ],
+   "lugar": "shibuya"
+  }
+ ]
+}

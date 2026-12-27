@@ -1,0 +1,21 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-black",
+   "nome": "cirurgia de ciborgue mutante",
+   "recurso": "poder do Rei do Século",
+   "regras": [
+    "a cirurgia faz dos candidatos Reis do Século",
+    "o poder do Rei da Criação passa ao sucessor eleito"
+   ],
+   "limites": [
+    "a lavagem cerebral de Kotaro não foi concluída",
+    "a rivalidade é de vida ou morte: o vencedor leva tudo"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-kr-black"
+   ]
+  }
+ ]
+}

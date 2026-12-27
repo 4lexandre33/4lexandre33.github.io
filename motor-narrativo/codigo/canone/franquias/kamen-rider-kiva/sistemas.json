@@ -1,0 +1,25 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-kiva",
+   "nome": "Kiva e os sistemas Ixa",
+   "recurso": "formas de Kiva",
+   "regras": [
+    "Wataru está destinado a virar Kiva",
+    "o sistema Ixa é a arma humana contra os Fangire"
+   ],
+   "limites": [
+    "a forma Dark Kiva custa a vida de Otoya"
+   ],
+   "niveis": [
+    "Garulu",
+    "Basshaa",
+    "Dogga",
+    "Emperor"
+   ],
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  }
+ ]
+}

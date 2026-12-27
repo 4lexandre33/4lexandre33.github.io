@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "undead-t",
+   "termo": "Undead",
+   "original": "Undead",
+   "def": "espécie antiga selada em cartas",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "batalha-t",
+   "termo": "Batalha Real",
+   "original": "Battle Royal",
+   "def": "a disputa dos 52 Undead",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "undead-humano",
+   "termo": "Undead Humano",
+   "original": "Human Undead",
+   "def": "o vencedor, Categoria Dois de Copas",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "board-t",
+   "termo": "BOARD",
+   "original": "BOARD",
+   "def": "o órgão que cuida dos Riders",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "rider-system-t",
+   "termo": "Rider System",
+   "original": "Rider System",
+   "def": "equipamento que cria Riders",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "joker-t",
+   "termo": "Joker",
+   "original": "Joker",
+   "def": "o Undead cuja cópia é a base do Rider System",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "selar",
+   "termo": "selar",
+   "original": "Sealing",
+   "def": "como os Riders neutralizam Undead",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "category-ace",
+   "termo": "Category Ace",
+   "original": "Category Ace",
+   "def": "um Undead selado",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "category-king",
+   "termo": "Category King",
+   "original": "Category King",
+   "def": "uma categoria de Undead",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "vanity",
+   "termo": "Vanity Card",
+   "original": "Vanity Card",
+   "def": "a carta em que Amane é presa",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "albino",
+   "termo": "Joker Albino",
+   "original": "Albino Joker",
+   "def": "versão branca do Joker, revelada como Glaive",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "joker-card",
+   "termo": "Joker Card",
+   "original": "Joker Card",
+   "def": "onde Hajime fica selado",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "rouzers",
+   "termo": "Rouzers",
+   "original": "Rouzers",
+   "def": "os aparelhos do Rider System",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "rouse-absorber",
+   "termo": "Rouse Absorber",
+   "original": "Rouse Absorber",
+   "def": "um Rouzer",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "king-rouzer",
+   "termo": "King Rouzer",
+   "original": "King Rouzer",
+   "def": "um Rouzer",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "wild-slasher",
+   "termo": "Wild Slasher",
+   "original": "Wild Slasher",
+   "def": "item ligado aos Rouzers",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "blay-rouzer",
+   "termo": "Blay Rouzer",
+   "original": "Blay Rouzer",
+   "def": "o aparelho de Blade",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "missing-ace-t",
+   "termo": "Missing Ace",
+   "original": "Missing Ace",
+   "def": "o filme de 2004",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "navy-joker",
+   "termo": "Navy Joker",
+   "original": "Navy Joker",
+   "def": "a identidade de Kenzaki no romance",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "baralho",
+   "termo": "motivo de baralho",
+   "original": "playing card motif",
+   "def": "o tema de cartas de Blade, ao lado do inseto",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "king-form",
+   "termo": "King Form",
+   "original": "King Form",
+   "def": "a forma com que Blade parte o Joker Albino",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "cous-coussier-e",
+   "nome": "trabalhar no restaurante Cous Coussier com Hina",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-shingo",
+   "fontes": [
+    "wp-kr-ooo"
+   ]
+  },
+  {
+   "id": "funcionario-kougami",
+   "nome": "ser funcionário da Fundação Kougami",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-kougami",
+   "fontes": [
+    "wp-kr-ooo"
+   ]
+  },
+  {
+   "id": "corpo-de-eiji",
+   "nome": "ser Eiji Hino ao voltar ao Japão",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-passado",
+   "corpo": "eiji",
+   "fontes": [
+    "wp-kr-ooo"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-v3:vinganca-da-familia",
+   "nivel": 3,
+   "universo": "kamen-rider-v3",
+   "nome": "a vingança pela família",
+   "def": "a organização mata a família do herói, que pede para virar Rider",
+   "pais": [
+    "massacre-da-familia",
+    "juramento-de-vinganca"
+   ],
+   "exemplos": [
+    "ev-familia",
+    "ev-v3"
+   ],
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "kamen-rider-v3:herdeiro-dos-riders",
+   "nivel": 3,
+   "universo": "kamen-rider-v3",
+   "nome": "o herdeiro dos Riders",
+   "def": "os Riders anteriores criam o novo herói e somem, deixando a luta com ele",
+   "pais": [
+    "heranca",
+    "morte-anunciada"
+   ],
+   "exemplos": [
+    "ev-v3",
+    "ev-double-riders"
+   ],
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "kamen-rider-v3:cientista-desertor",
+   "nivel": 3,
+   "universo": "kamen-rider-v3",
+   "nome": "o cientista desertor",
+   "def": "um cientista do inimigo, traído pelos chefes, passa para o lado do herói",
+   "pais": [
+    "traicao-da-organizacao",
+    "rival-deserta"
+   ],
+   "exemplos": [
+    "ev-joji"
+   ],
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "kamen-rider-v3:generais-estrangeiros",
+   "nivel": 3,
+   "universo": "kamen-rider-v3",
+   "nome": "os generais estrangeiros",
+   "def": "a organização traz um general de cada país, e o herói vence um a um",
+   "pais": [
+    "lider-cai"
+   ],
+   "exemplos": [
+    "ev-generais"
+   ],
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "kamen-rider-v3:lider-imortal",
+   "nivel": 3,
+   "universo": "kamen-rider-v3",
+   "nome": "o líder que não morre",
+   "def": "mesmo derrotada a organização, o chefe oculto sobrevive",
+   "pais": [
+    "inimigo-volta"
+   ],
+   "exemplos": [
+    "ev-deus-morte"
+   ],
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  }
+ ]
+}

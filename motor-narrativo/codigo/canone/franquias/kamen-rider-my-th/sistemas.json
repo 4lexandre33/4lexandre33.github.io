@@ -1,0 +1,24 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-my-th",
+   "nome": "My-Th Driver",
+   "recurso": "poderes de signo",
+   "regras": [
+    "Sora luta com poderes de rato",
+    "My-Th muda para a Wolf Frame"
+   ],
+   "limites": [
+    "a fonte não explica como os poderes são obtidos nem seus limites"
+   ],
+   "niveis": [
+    "Wolf Frame"
+   ],
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "cliente-livraria",
+   "nome": "frequentar a Livraria Fantásica Kamiyama",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-livraria",
+   "fontes": [
+    "wp-kr-saber"
+   ]
+  },
+  {
+   "id": "espadachim-logos",
+   "nome": "ser espadachim da Espada de Logos",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-calibur",
+   "fontes": [
+    "wp-kr-saber"
+   ]
+  },
+  {
+   "id": "corpo-de-touma",
+   "nome": "ser Touma Kamiyama antes do ataque",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-livraria",
+   "corpo": "touma",
+   "fontes": [
+    "wp-kr-saber"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "eventos": [
+  {
+   "id": "ev-desselados",
+   "titulo": "no presente, arqueólogos tiram o selo dos Undead sem querer, e começa uma nova Batalha Real",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "inimigo-volta",
+    "portal-para-outro-reino"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "arco": "arco-kamen-rider-blade",
+   "lugar": "escavacao"
+  },
+  {
+   "id": "ev-rider-system",
+   "titulo": "a BOARD cria o Rider System, baseado na capacidade do Joker de copiar Undead selados",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "karasuma"
+   ],
+   "causas": [
+    "ev-desselados"
+   ],
+   "gatilhos": [
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "arco": "arco-kamen-rider-blade"
+  },
+  {
+   "id": "ev-blade-garren",
+   "titulo": "a BOARD equipa Kazuma Kenzaki (Blade) e Sakuya Tachibana (Garren) para selar os Undead",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "kenzaki",
+    "tachibana"
+   ],
+   "causas": [
+    "ev-rider-system"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "arco": "arco-kamen-rider-blade",
+   "lugar": "board-sede"
+  },
+  {
+   "id": "ev-chalice",
+   "titulo": "o misterioso Hajime Aikawa também luta como Chalice, por motivos desconhecidos",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "hajime"
+   ],
+   "causas": [
+    "ev-blade-garren"
+   ],
+   "gatilhos": [
+    "misterio",
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "arco": "arco-kamen-rider-blade"
+  },
+  {
+   "id": "ev-leangle",
+   "titulo": "Mutsuki Kamijo luta como Leangle tentando se livrar do controle dos Undead selados que movem seu Rider System",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "mutsuki"
+   ],
+   "causas": [
+    "ev-chalice"
+   ],
+   "gatilhos": [
+    "maldicao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "arco": "arco-kamen-rider-blade"
+  },
+  {
+   "id": "ev-joker",
+   "titulo": "revela-se que Hajime é o Joker, um Undead cuja vitória na Batalha acabaria com toda a vida na Terra; aos poucos ele vira amigo de Kenzaki",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "hajime",
+    "kenzaki",
+    "tachibana"
+   ],
+   "causas": [
+    "ev-leangle"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao",
+    "amigo-feito-inimigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "arco": "arco-kamen-rider-blade"
+  },
+  {
+   "id": "ev-king",
+   "titulo": "Kenzaki descobre como o Joker virou Hajime; King e o Undead Escaravelho atacam, e Hajime ajuda a selar o Escaravelho",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "kenzaki",
+    "hajime",
+    "king"
+   ],
+   "causas": [
+    "ev-joker"
+   ],
+   "gatilhos": [
+    "segredo-guardado",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "arco": "arco-kamen-rider-blade"
+  },
+  {
+   "id": "ev-segundo-joker",
+   "titulo": "para impedir o fim do mundo, Kenzaki abre mão da humanidade e vira um segundo Joker Undead, reiniciando a Batalha",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "kenzaki",
+    "hajime"
+   ],
+   "causas": [
+    "ev-king"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "mundo-novo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "arco": "arco-kamen-rider-blade"
+  },
+  {
+   "id": "ma-selado",
+   "titulo": "num final alternativo, Kazuma sela Hajime na batalha final",
+   "ordem": 40,
+   "era": "era-serie",
+   "participantes": [
+    "kenzaki",
+    "hajime"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "o-enredo-diverge"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "cont": "missing-ace"
+  },
+  {
+   "id": "ma-quatro-anos",
+   "titulo": "quatro anos depois, Amane virou delinquente sem Hajime; surgem Glaive, Larc e Lance numa BOARD liderada por Tachibana",
+   "ordem": 41,
+   "era": "era-serie",
+   "participantes": [
+    "amane",
+    "shimura",
+    "natsumi",
+    "lance",
+    "tachibana"
+   ],
+   "causas": [
+    "ma-selado"
+   ],
+   "gatilhos": [
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "cont": "missing-ace"
+  },
+  {
+   "id": "ma-albino",
+   "titulo": "Glaive se revela o Joker Albino e sela Amane na Vanity Card; Hajime é libertado, troca a vida pela de Amane e se deixa destruir, e Blade parte o inimigo ao meio com a King Form",
+   "ordem": 42,
+   "era": "era-serie",
+   "participantes": [
+    "shimura",
+    "amane",
+    "hajime",
+    "kenzaki"
+   ],
+   "causas": [
+    "ma-quatro-anos"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "identidade-do-vilao"
+   ],
+   "muda": [
+    {
+     "personagem": "hajime",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "shimura",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-blade",
+    "wp-missing-ace"
+   ],
+   "cont": "missing-ace"
+  },
+  {
+   "id": "nv-300",
+   "titulo": "no romance, 300 anos depois, Kenzaki quer morrer; sobrevive à tortura, vira fotógrafo de guerra, entra num exército estrangeiro e pisa em minas",
+   "ordem": 50,
+   "era": "era-serie",
+   "participantes": [
+    "kenzaki"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "memorias-de-outra-vida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-blade"
+   ],
+   "lugar": "um-pais-estrangeiro",
+   "cont": "romance"
+  },
+  {
+   "id": "ev-antiga",
+   "titulo": "há uns 10 mil anos, 52 Undead lutam numa Batalha Real; o Undead Humano vence e a Terra fica com a humanidade",
+   "ordem": 1,
+   "era": "era-batalha-antiga",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "jogo-mortal-anunciado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  }
+ ]
+}

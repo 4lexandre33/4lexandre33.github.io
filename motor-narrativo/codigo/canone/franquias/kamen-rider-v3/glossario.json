@@ -1,0 +1,283 @@
+{
+ "termos": [
+  {
+   "id": "destron-t",
+   "termo": "Destron",
+   "original": "Destron",
+   "def": "grupo terrorista formado pelos sobreviventes da Gel-Shocker",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "gel-shocker-t",
+   "termo": "Gel-Shocker",
+   "original": "Gel-Shocker",
+   "def": "a organização anterior",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "grande-lider",
+   "termo": "Grande Líder",
+   "original": "Great Leader",
+   "def": "o chefe secreto da Destron",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "combatmen",
+   "termo": "Combatmen",
+   "original": "Combatmen",
+   "def": "soldados mascarados da Destron",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "combatwomen",
+   "termo": "Combatwomen",
+   "original": "Combatwomen",
+   "def": "soldadas da Destron",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "corpo-cientistas",
+   "termo": "Corpo de Cientistas",
+   "original": "Scientist Corps",
+   "def": "pesquisadores de uniforme branco",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "guarda-costas",
+   "termo": "Guarda-costas",
+   "original": "Bodyguards",
+   "def": "tropa de elite do líder",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "corpo-racer",
+   "termo": "Corpo Racer Hell",
+   "original": "Racer Hell Corps",
+   "def": "motociclistas transformados em servos",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "corpo-ranger",
+   "termo": "Corpo Ranger",
+   "original": "Ranger Corps",
+   "def": "legionários treinados pelo Louva-a-Deus Bumerangue",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "exercito-mecanico",
+   "termo": "Exército Mecânico",
+   "original": "Mechanical Army",
+   "def": "monstros ciborgues do líder",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "tribo-presa",
+   "termo": "Tribo da Presa",
+   "original": "Fang Tribe",
+   "def": "o culto de Kiba, que usa magia Doovoo",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "unidade-asa-t",
+   "termo": "Unidade Asa",
+   "original": "Wing Unit",
+   "def": "os monstros alados de Tsubasa",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "divisao-t",
+   "termo": "Divisão Blindada",
+   "original": "Armored Division",
+   "def": "os monstros mais fortes de Yoroi",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "hurricane",
+   "termo": "Hurricane",
+   "original": "Hurricane",
+   "def": "a moto nuclear de Shiro",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "v3-hopper",
+   "termo": "V3 Hopper",
+   "original": "V3 Hopper",
+   "def": "aparelho para rastrear inimigos",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "v3-reverse",
+   "termo": "V3 Reverse Kick",
+   "original": "V3 Reverse Kick",
+   "def": "um dos golpes de V3",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "v3-thunder",
+   "termo": "V3 Thunder",
+   "original": "V3 Thunder",
+   "def": "um dos golpes mais fortes de V3",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "musculos",
+   "termo": "Músculos à Prova de Bala",
+   "original": "Bulletproof Muscles",
+   "def": "um dos 26 poderes de V3",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "satanum",
+   "termo": "satanum",
+   "original": "satanum",
+   "def": "mineral mais forte que o urânio e nocivo",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "riderman-t",
+   "termo": "Riderman",
+   "original": "Riderman",
+   "def": "a identidade de Joji com o braço mecânico",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "numero-quatro",
+   "termo": "Kamen Rider Número Quatro",
+   "original": "Kamen Rider Number Four",
+   "def": "o título que V3 dá a Joji",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "corpo-infantil-t",
+   "termo": "Corpo Infantil Rider",
+   "original": "Rider Kid Corps",
+   "def": "escoteiros que avisam de atividades suspeitas",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

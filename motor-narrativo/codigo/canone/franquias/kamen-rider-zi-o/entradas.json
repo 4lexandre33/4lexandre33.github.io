@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "colega-hikarigamori",
+   "nome": "ser colega de Sougo na Escola Hikarigamori",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-sougo",
+   "fontes": [
+    "wp-kr-zi-o"
+   ]
+  },
+  {
+   "id": "soldado-2068",
+   "nome": "ser soldado da resistência de 2068",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-geiz",
+   "fontes": [
+    "wp-kr-zi-o"
+   ]
+  },
+  {
+   "id": "corpo-de-sougo",
+   "nome": "ser Sougo Tokiwa antes da visita do futuro",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-sougo",
+   "corpo": "sougo",
+   "fontes": [
+    "wp-kr-zi-o"
+   ]
+  }
+ ]
+}

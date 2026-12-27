@@ -1,0 +1,346 @@
+{
+ "formato": 1,
+ "descricao": "linha do tempo dos jogos principais de Guilty Gear com enredo e elenco jogável",
+ "fontes": [
+  {
+   "id": "wp-gg",
+   "titulo": "Guilty Gear — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Guilty_Gear"
+  },
+  {
+   "id": "wp-gg1",
+   "titulo": "Guilty Gear (video game) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Guilty_Gear_(video_game)"
+  },
+  {
+   "id": "wp-ggx",
+   "titulo": "Guilty Gear X — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Guilty_Gear_X"
+  },
+  {
+   "id": "wp-ggxx",
+   "titulo": "Guilty Gear XX — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Guilty_Gear_XX"
+  },
+  {
+   "id": "wp-gg2",
+   "titulo": "Guilty Gear 2: Overture — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Guilty_Gear_2:_Overture"
+  },
+  {
+   "id": "wp-ggxrd",
+   "titulo": "Guilty Gear Xrd — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Guilty_Gear_Xrd"
+  },
+  {
+   "id": "wp-ggst",
+   "titulo": "Guilty Gear Strive — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Guilty_Gear_Strive"
+  },
+  {
+   "id": "sk-ggdr-1",
+   "titulo": "Guilty Gear Strive: Dual Rulers episode 1 — Sportskeeda",
+   "url": "https://www.sportskeeda.com/anime/guilty-gear-strive-dual-rulers-episode-1-unika-crashes-ky-dizzy-s-wedding-sin-s-journey-begins"
+  },
+  {
+   "id": "sk-ggdr-2",
+   "titulo": "Guilty Gear Strive: Dual Rulers episode 2 review — Sportskeeda",
+   "url": "https://sportskeeda.com/anime/guilty-gear-strive-dual-rulers-episode-2-review-a-compelling-story-falls-short-delivery"
+  },
+  {
+   "id": "sk-ggdr-4",
+   "titulo": "Guilty Gear Strive: Dual Rulers episode 4 review — Sportskeeda",
+   "url": "https://www.sportskeeda.com/anime/guilty-gear-strive-dual-rulers-episode-4-review-sanzigen-stepped-bring-true-potential"
+  },
+  {
+   "id": "sk-ggdr-5",
+   "titulo": "Guilty Gear Strive: Dual Rulers episode 5 review — Sportskeeda",
+   "url": "https://www.sportskeeda.com/anime/guilty-gear-strive-dual-rulers-episode-5-review-sanzigen-brings-renewed-momentum-enhanced-quality-storytelling"
+  },
+  {
+   "id": "au-ggdr",
+   "titulo": "Guilty Gear Strive: Dual Rulers anime gets April 2025 release date — Automaton",
+   "url": "https://automaton-media.com/en/?p=43058"
+  }
+ ],
+ "antesDosJogos": [
+  {
+   "id": "ev-magia",
+   "titulo": "por volta de 2000, a tecnologia moderna falha, e os \"apóstolos\" trazem a magia como nova energia",
+   "fontes": [
+    "wp-gg1"
+   ]
+  },
+  {
+   "id": "ev-gears",
+   "titulo": "Asuka R. Kreutz, Frederick Bulsara e Aria Hale combinam magia com humanos e criaturas e criam os Gears",
+   "fontes": [
+    "wp-gg1"
+   ]
+  },
+  {
+   "id": "ev-cruzadas",
+   "titulo": "os Gears se voltam contra a humanidade e começam as Cruzadas",
+   "fontes": [
+    "wp-gg1"
+   ]
+  }
+ ],
+ "jogos": [
+  {
+   "ordem": 1,
+   "titulo": "Guilty Gear",
+   "ano": 1998,
+   "fonte": "wp-gg1",
+   "enredo": [
+    {
+     "id": "ev-magia",
+     "titulo": "por volta de 2000, a tecnologia moderna falha, e os \"apóstolos\" trazem a magia como nova energia"
+    },
+    {
+     "id": "ev-gears",
+     "titulo": "Asuka R. Kreutz, Frederick Bulsara e Aria Hale combinam magia com humanos e criaturas e criam os Gears"
+    },
+    {
+     "id": "ev-cruzadas",
+     "titulo": "os Gears se voltam contra a humanidade e começam as Cruzadas"
+    },
+    {
+     "id": "ev-justice-selada",
+     "titulo": "depois de um século, a Sacra Ordem vence Justice e a prende numa prisão dimensional"
+    },
+    {
+     "id": "ev-testament",
+     "titulo": "em 2180, Testament começa a reviver Justice, e a União das Nações responde com um torneio"
+    },
+    {
+     "id": "ev-torneio-sagrado",
+     "titulo": "dez lutadores entram no Segundo Torneio da Sacra Ordem e descobrem aos poucos o objetivo real"
+    },
+    {
+     "id": "ev-sol-testament",
+     "titulo": "Sol vence Testament na penúltima fase, mas chega tarde para impedir a volta de Justice"
+    },
+    {
+     "id": "ev-sol-justice",
+     "titulo": "depois de uma luta difícil, Sol vence Justice e a paz volta por um tempo"
+    }
+   ],
+   "elenco": [
+    "Axl Low",
+    "Baiken",
+    "Chipp Zanuff",
+    "Faust",
+    "Justice",
+    "Kliff Undersn",
+    "Ky Kiske",
+    "May",
+    "Millia Rage",
+    "Potemkin",
+    "Sol Badguy",
+    "Testament",
+    "Zato-1"
+   ],
+   "fontesElenco": [
+    "wp-gg"
+   ]
+  },
+  {
+   "ordem": 2,
+   "titulo": "Guilty Gear X",
+   "ano": 2000,
+   "fonte": "wp-ggx",
+   "enredo": [
+    {
+     "id": "ev-dizzy-recompensa",
+     "titulo": "em 2181, surge a notícia de um novo Gear de comando, e um torneio oferece 500 mil dólares mundiais por Dizzy"
+    },
+    {
+     "id": "ev-sol-poupa",
+     "titulo": "Dizzy é vencida, mas Sol a poupa porque ela não é uma ameaça"
+    },
+    {
+     "id": "ev-dizzy-piratas",
+     "titulo": "Ky encontra Dizzy e a confia a Johnny e May, dos Piratas Aéreos Água-Viva"
+    },
+    {
+     "id": "ev-jam",
+     "titulo": "Jam Kuradoberi assume o sumiço de Dizzy para receber a recompensa e abrir o restaurante"
+    }
+   ],
+   "elenco": [
+    "Anji Mito",
+    "Axl Low",
+    "Baiken",
+    "Chipp Zanuff",
+    "Dizzy",
+    "Faust",
+    "Jam Kuradoberi",
+    "Johnny",
+    "Ky Kiske",
+    "May",
+    "Millia Rage",
+    "Potemkin",
+    "Sol Badguy",
+    "Testament",
+    "Venom",
+    "Zato-1"
+   ],
+   "fontesElenco": [
+    "wp-gg"
+   ]
+  },
+  {
+   "ordem": 3,
+   "titulo": "Guilty Gear X2",
+   "ano": 2002,
+   "fonte": "wp-ggxx",
+   "enredo": [
+    {
+     "id": "ev-robo-ky",
+     "titulo": "duas semanas depois, a Agência de Administração do Pós-Guerra investiga Gears e lutadores e cria cópias mecânicas de Ky"
+    },
+    {
+     "id": "ev-i-no",
+     "titulo": "os lutadores caem numa realidade fora de controle manipulada por I-No, que é serva do Homem, criador dos Gears"
+    }
+   ],
+   "elenco": [
+    "Bridget",
+    "I-No",
+    "Slayer",
+    "Zappa",
+    "Sol Badguy",
+    "Ky Kiske",
+    "Dizzy",
+    "Jam Kuradoberi",
+    "Robo-Ky"
+   ],
+   "fontesElenco": [
+    "wp-gg"
+   ]
+  },
+  {
+   "ordem": 4,
+   "titulo": "Guilty Gear 2: Overture",
+   "ano": 2007,
+   "fonte": "wp-gg2",
+   "enredo": [
+    {
+     "id": "ev-sol-sin",
+     "titulo": "em 2185, Sol viaja com o jovem guerreiro Sin"
+    },
+    {
+     "id": "ev-illyria-atacada",
+     "titulo": "Ky, rei de Illyria, descobre que os Gears selados estão sumindo e põe um cartaz de procurado com o rosto de Sol, que os dois leem como pedido de ajuda"
+    },
+    {
+     "id": "ev-izuna",
+     "titulo": "em Illyria, Sol e Sin são cercados por bonecas com chaves inglesas gigantes; o espírito-raposa Izuna fala na cabeça deles e passa a viajar junto"
+    },
+    {
+     "id": "ev-cubo",
+     "titulo": "o Homem testa até onde vai Sol como Gear, enquanto Valentine corre para chegar ao Cubo com a Chave"
+    },
+    {
+     "id": "ev-sin-filho",
+     "titulo": "revela-se que Sin é filho de Ky e que o amor de Ky, um Gear, está desaparecendo"
+    }
+   ],
+   "elenco": [
+    "Dr. Paradigm",
+    "Izuna",
+    "Ky Kiske",
+    "Raven",
+    "Sin Kiske",
+    "Sol Badguy",
+    "Valentine"
+   ],
+   "fontesElenco": [
+    "wp-gg"
+   ]
+  },
+  {
+   "ordem": 5,
+   "titulo": "Guilty Gear Xrd (-SIGN- e -REVELATOR-)",
+   "ano": 2014,
+   "fonte": "wp-ggxrd",
+   "enredo": [
+    {
+     "id": "ev-ramlethal",
+     "titulo": "em 2187, Ramlethal Valentine é capturada no Conclave, e começa o arco de Justice"
+    },
+    {
+     "id": "ev-elphelt",
+     "titulo": "começa o arco de Elphelt Valentine, que segue com o de Jack-O'"
+    }
+   ],
+   "elenco": [
+    "Answer",
+    "Bedman",
+    "Elphelt Valentine",
+    "Kum Haehyun",
+    "Leo Whitefang",
+    "Sin Kiske",
+    "Ramlethal Valentine",
+    "Sol Badguy",
+    "Ky Kiske"
+   ],
+   "fontesElenco": [
+    "wp-gg"
+   ]
+  },
+  {
+   "ordem": 6,
+   "titulo": "Guilty Gear Strive",
+   "ano": 2021,
+   "fonte": "wp-ggst",
+   "enredo": [
+    {
+     "id": "ev-chaos-livre",
+     "titulo": "três semanas depois da queda de Ariels, I-No liberta Happy Chaos; Asuka se entrega ao presidente Vernon para ir à cúpula do G4"
+    },
+    {
+     "id": "ev-cupula",
+     "titulo": "na cúpula, Chaos faz lavagem cerebral nos guardas da Casa Branca e toma os líderes como reféns; Sol e Vernon escapam"
+    },
+    {
+     "id": "ev-casa-branca-voa",
+     "titulo": "Chaos leva a Casa Branca voando para o México; Nagoriyuki se deixa vencer para escapar do controle; Asuka engana Chaos com uma cápsula de fuga"
+    },
+    {
+     "id": "ev-chaos-deus",
+     "titulo": "Chaos toma o Livro da Origem de Asuka e se funde a I-No, virando deus"
+    },
+    {
+     "id": "ev-sol-canhao",
+     "titulo": "Sol transforma a espada Outrage num canhão de laser com baterias do Salão Oval e, com a fraqueza revelada por Nagoriyuki, fere I-No de morte"
+    },
+    {
+     "id": "ev-funeral-frederick",
+     "titulo": "Sol ganha um funeral com o nome original, Frederick; Asuka apresenta um programa de rádio; Axl reencontra Megumi; Chaos aparece sozinho numa praia"
+    }
+   ],
+   "elenco": [
+    "Anji Mito",
+    "Axl Low",
+    "Chipp Zanuff",
+    "Faust",
+    "Giovanna",
+    "I-No",
+    "Ky Kiske",
+    "Leo Whitefang",
+    "May",
+    "Millia Rage",
+    "Nagoriyuki",
+    "Potemkin",
+    "Ramlethal Valentine",
+    "Sol Badguy",
+    "Zato-1"
+   ],
+   "fontesElenco": [
+    "wp-gg"
+   ]
+  }
+ ]
+}

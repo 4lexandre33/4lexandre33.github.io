@@ -1,0 +1,306 @@
+{
+ "personagens": [
+  {
+   "id": "ryotaro",
+   "nome": "Ryotaro Nogami (Den-O)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "momotaros",
+   "nome": "Momotaros",
+   "papel": "aliado",
+   "especie": "imagin",
+   "afiliacoes": [
+    {
+     "org": "taro"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "urataros",
+   "nome": "Urataros",
+   "papel": "aliado",
+   "especie": "imagin",
+   "afiliacoes": [
+    {
+     "org": "taro"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kintaros",
+   "nome": "Kintaros",
+   "papel": "aliado",
+   "especie": "imagin",
+   "afiliacoes": [
+    {
+     "org": "taro"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryutaros",
+   "nome": "Ryutaros",
+   "papel": "aliado",
+   "especie": "imagin",
+   "afiliacoes": [
+    {
+     "org": "taro"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "deneb",
+   "nome": "Deneb",
+   "papel": "aliado",
+   "especie": "imagin",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuto",
+   "nome": "Yuto Sakurai (Zeronos)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sakurai",
+   "nome": "Sakurai",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hana",
+   "nome": "Hana (Kohana)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "airi",
+   "nome": "Airi Nogami",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "naomi",
+   "nome": "Naomi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "owner",
+   "nome": "o Dono",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kai",
+   "nome": "Kai",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ozaki",
+   "nome": "Seigi Ozaki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "miura",
+   "nome": "Issei Miura",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "homem-passado",
+   "nome": "Homem do Passado",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sieg",
+   "nome": "Sieg",
+   "papel": "aliado",
+   "especie": "imagin",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gaoh",
+   "nome": "Gaoh",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "makoto",
+   "nome": "Makoto",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuka",
+   "nome": "Yuka Sawada",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "masuda",
+   "nome": "Akio Masuda",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "toyama",
+   "nome": "Shuji Toyama",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-den-o"
+   ],
+   "genero": "m"
+  }
+ ]
+}

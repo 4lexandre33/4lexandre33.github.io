@@ -1,0 +1,344 @@
+{
+ "personagens": [
+  {
+   "id": "ikki",
+   "nome": "Ikki Igarashi (Revi)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fenix"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vice",
+   "nome": "Vice",
+   "papel": "herói",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "daiji",
+   "nome": "Daiji Igarashi (Live)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fenix"
+    },
+    {
+     "org": "blue-bird"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kagero",
+   "nome": "Kagero (Evil)",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sakura",
+   "nome": "Sakura Igarashi (Jeanne)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "weekend"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lovekov",
+   "nome": "Lovekov",
+   "papel": "aliado",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yukimi",
+   "nome": "Yukimi Igarashi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "genta",
+   "nome": "Genta Igarashi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "irabu",
+   "nome": "Shozo Irabu",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wakabayashi",
+   "nome": "Yujiro Wakabayashi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fenix"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akaishi",
+   "nome": "Hideo Akaishi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fenix"
+    },
+    {
+     "org": "deadmans"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akemi",
+   "nome": "Akemi Mikoshiba",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fenix"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "aguilera",
+   "nome": "Aguilera (Hana Natsuki)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "deadmans"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kudo",
+   "nome": "Yasushi Kudo",
+   "papel": "vilão",
+   "especie": "deadman",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "haitani",
+   "nome": "Amahiko Haitani",
+   "papel": "vilão",
+   "especie": "deadman",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kanae",
+   "nome": "Kanae Motomura",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "deadmans"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chigusa",
+   "nome": "Chigusa Yamagiri",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fenix"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "vail",
+   "nome": "Vail",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "giff",
+   "nome": "Giff",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hiromi",
+   "nome": "Hiromi Kadota",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fenix"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hikaru",
+   "nome": "Hikaru Ushijima",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

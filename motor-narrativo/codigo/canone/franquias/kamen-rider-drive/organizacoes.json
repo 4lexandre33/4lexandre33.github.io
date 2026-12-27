@@ -1,0 +1,24 @@
+{
+ "organizacoes": [
+  {
+   "id": "sid",
+   "nome": "Divisão de Investigações Especiais",
+   "lideres": [
+    "honganji"
+   ],
+   "fontes": [
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "roidmudes-org",
+   "nome": "os Roidmudes",
+   "lideres": [
+    "heart"
+   ],
+   "fontes": [
+    "wp-kr-drive-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "fontes": [
+  {
+   "id": "wp-kr-1971",
+   "titulo": "Kamen Rider (1971 TV series) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_(1971_TV_series)"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga-obra",
+   "titulo": "Kamen Rider (mangá de Shotaro Ishinomori)",
+   "tipo": "manga",
+   "anos": "1971",
+   "cont": "manga"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "eventos": [
+  {
+   "id": "mg-cerebro",
+   "titulo": "no mangá, o cérebro de Takeshi sobrevive ao ferimento mortal e guia o corpo de Hayato, e os dois lutam como um só",
+   "ordem": 1,
+   "era": "era-serie",
+   "participantes": [
+    "takeshi",
+    "hayato"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "memorias-de-outra-vida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "cont": "manga"
+  },
+  {
+   "id": "mg-outubro",
+   "titulo": "no mangá, a Shocker põe em marcha o Projeto Outubro, uma lavagem cerebral por supercomputador; o comandante Big Machine aparece só no mangá",
+   "ordem": 2,
+   "era": "era-serie",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "cont": "manga"
+  }
+ ]
+}

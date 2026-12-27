@@ -1,0 +1,26 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-w",
+   "nome": "Os detetives de Fuuto",
+   "ordem": 1,
+   "obra": "kamen-rider-w",
+   "eventos": [
+    "ev-raito",
+    "ev-sokichi",
+    "ev-w",
+    "ev-accel",
+    "ev-kirihiko",
+    "ev-ryubee",
+    "ev-saeko",
+    "ev-philip-some",
+    "ev-wakana",
+    "ev-volta"
+   ],
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  }
+ ]
+}

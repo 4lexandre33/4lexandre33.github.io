@@ -1,0 +1,374 @@
+{
+ "personagens": [
+  {
+   "id": "takeru",
+   "nome": "Takeru Tenkuji (Ghost)",
+   "papel": "herói",
+   "especie": "fantasma",
+   "afiliacoes": [
+    {
+     "org": "templo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akari",
+   "nome": "Akari Tsukimura",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "makoto",
+   "nome": "Makoto Fukami (Specter)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kanon",
+   "nome": "Kanon Fukami",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "alain",
+   "nome": "Alain (Necrom)",
+   "papel": "neutro",
+   "especie": "gamma",
+   "afiliacoes": [
+    {
+     "org": "gammas-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "adel",
+   "nome": "Adel",
+   "papel": "vilão",
+   "especie": "gamma",
+   "afiliacoes": [
+    {
+     "org": "gammas-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "adonis",
+   "nome": "Adonis",
+   "papel": "neutro",
+   "especie": "gamma",
+   "afiliacoes": [
+    {
+     "org": "gammas-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alia",
+   "nome": "Alia",
+   "papel": "neutro",
+   "especie": "gamma",
+   "afiliacoes": [
+    {
+     "org": "gammas-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "igor",
+   "nome": "Igor",
+   "papel": "vilão",
+   "especie": "gamma",
+   "afiliacoes": [
+    {
+     "org": "gammas-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "edith",
+   "nome": "Edith (o eremita)",
+   "papel": "neutro",
+   "especie": "gamma",
+   "afiliacoes": [
+    {
+     "org": "gammas-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ryu",
+   "nome": "Ryu Tenkuji",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "onari",
+   "nome": "Onari Yamanouchi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "templo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shibuya",
+   "nome": "Shibuya Hachioji",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "templo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "narita",
+   "nome": "Narita Kisarazu",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "templo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "javel",
+   "nome": "Javel",
+   "papel": "neutro",
+   "especie": "gamma",
+   "afiliacoes": [
+    {
+     "org": "gammas-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gyro",
+   "nome": "Gyro",
+   "papel": "vilão",
+   "especie": "gamma",
+   "afiliacoes": [
+    {
+     "org": "gammas-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "danton",
+   "nome": "Danton",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chloe",
+   "nome": "Chloe",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "daigo",
+   "nome": "Daigo Fukami",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "saionji",
+   "nome": "Chikara Saionji",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ayumu",
+   "nome": "Ayumu Tenkuji",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "demia",
+   "nome": "Demia",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yurusen",
+   "nome": "Yurusen",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

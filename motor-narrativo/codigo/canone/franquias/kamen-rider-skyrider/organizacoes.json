@@ -1,0 +1,31 @@
+{
+ "organizacoes": [
+  {
+   "id": "neo-shocker",
+   "nome": "Neo-Shocker",
+   "lideres": [
+    "grande-lider"
+   ],
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "comite-anti",
+   "nome": "Comitê Anti-Neo-Shocker",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "clube-shido",
+   "nome": "Clube de Asa-Delta Shido",
+   "lideres": [
+    "shido"
+   ],
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  }
+ ]
+}

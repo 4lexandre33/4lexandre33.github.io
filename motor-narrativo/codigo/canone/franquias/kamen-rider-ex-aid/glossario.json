@@ -1,0 +1,295 @@
+{
+ "termos": [
+  {
+   "id": "virus-bugster",
+   "termo": "Vírus Bugster",
+   "original": "Bugster Virus",
+   "def": "vírus de computador que causa a Doença do Jogo",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "bugster-t",
+   "termo": "Bugster",
+   "original": "Bugster",
+   "def": "monstro nascido do vírus",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "doenca-t",
+   "termo": "Doença do Jogo",
+   "original": "Game Disease",
+   "def": "a infecção",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "gamer-driver",
+   "termo": "Gamer Driver",
+   "original": "Gamer Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "rider-gashat",
+   "termo": "Rider Gashat",
+   "original": "Rider Gashat",
+   "def": "cartucho que dá poder aos Riders",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "chronicle-t",
+   "termo": "Kamen Rider Chronicle",
+   "original": "Kamen Rider Chronicle",
+   "def": "jogo mortal de realidade aumentada",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "dia-zero-t",
+   "termo": "Dia Zero",
+   "original": "Zero Day",
+   "def": "o primeiro surto em massa",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "area-jogo",
+   "termo": "Área de Jogo",
+   "original": "Game Area",
+   "def": "campo digital com itens",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "item-energia",
+   "termo": "Item de Energia",
+   "original": "Energy Item",
+   "def": "reforço escondido na Área de Jogo",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "gashacon",
+   "termo": "Gashacon Weapon",
+   "original": "Gashacon Weapon",
+   "def": "arma de várias formas",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "level-up",
+   "termo": "Level Up",
+   "original": "Level Up",
+   "def": "a subida do Nível 1 ao 2",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "stage-select",
+   "termo": "Stage Select",
+   "original": "Stage Select",
+   "def": "muda o lugar da luta",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "critical-strike",
+   "termo": "Critical Strike",
+   "original": "Critical Strike",
+   "def": "golpe final",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "kimewaza",
+   "termo": "Kimewaza Slot Holder",
+   "original": "Kimewaza Slot Holder",
+   "def": "aparelho dos golpes finais",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "bugster-union",
+   "termo": "Bugster Union",
+   "original": "Bugster Union",
+   "def": "forma gigante de um hospedeiro",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "proto-gashat",
+   "termo": "Proto Gashat",
+   "original": "Proto Gashat",
+   "def": "cartucho protótipo instável",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "ride-player-t",
+   "termo": "Ride-Player",
+   "original": "Ride-Player",
+   "def": "civil que joga o Chronicle",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "gashatrophy",
+   "termo": "Gashatrophy",
+   "original": "Gashatrophy",
+   "def": "item colecionável do Chronicle",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "muteki",
+   "termo": "Muteki Mode",
+   "original": "Muteki Mode",
+   "def": "invencibilidade com tempo limitado",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "buggle-driver",
+   "termo": "Buggle Driver",
+   "original": "Buggle Driver",
+   "def": "cinto baseado em Bugster",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "pause",
+   "termo": "Pausa e Reinício",
+   "original": "Pause and Reset",
+   "def": "os poderes de tempo de Cronus",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

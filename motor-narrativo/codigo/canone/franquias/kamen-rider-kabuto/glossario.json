@@ -1,0 +1,283 @@
+{
+ "termos": [
+  {
+   "id": "worms-t",
+   "termo": "Worms",
+   "original": "Worms",
+   "def": "alienígenas parecidos com insetos",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "zect-t",
+   "termo": "ZECT",
+   "original": "ZECT",
+   "def": "organização que defende a Terra dos Worms",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "nativos-t",
+   "termo": "Nativos",
+   "original": "Natives",
+   "def": "espécie de Worm que criou os Zecters",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "zecters",
+   "termo": "Zecters",
+   "original": "Zecters",
+   "def": "aparelhos que dão a transformação",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "masked-system",
+   "termo": "Masked Rider System",
+   "original": "Masked Rider System",
+   "def": "o conjunto dos Zecters",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "masked-form",
+   "termo": "Masked Form",
+   "original": "Masked Form",
+   "def": "forma blindada e pesada",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "rider-form",
+   "termo": "Rider Form",
+   "original": "Rider Form",
+   "def": "forma mais leve com Clock Up",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "clock-up",
+   "termo": "Clock Up",
+   "original": "Clock Up",
+   "def": "movimento em alta velocidade",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "zectroopers-t",
+   "termo": "ZECTroopers",
+   "original": "ZECTroopers",
+   "def": "soldados de apoio da ZECT",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "kabuto-zecter",
+   "termo": "Kabuto Zecter",
+   "original": "Kabuto Zecter",
+   "def": "transforma em Kabuto",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "gatack-zecter",
+   "termo": "Gatack Zecter",
+   "original": "Gatack Zecter",
+   "def": "transforma em Gatack",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "perfect-zecter",
+   "termo": "Perfect Zecter",
+   "original": "Perfect Zecter",
+   "def": "a arma principal de Kabuto",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "hyper-zecter",
+   "termo": "Hyper Zecter",
+   "original": "Hyper Zecter",
+   "def": "reforça um Zecter",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "kabutech",
+   "termo": "Kabutech Riders",
+   "original": "Kabutech Riders",
+   "def": "Riders sem duas formas",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "hopper",
+   "termo": "Hopper Riders",
+   "original": "Hopper Riders",
+   "def": "Riders sem duas formas",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "thebee",
+   "termo": "TheBee",
+   "original": "Kamen Rider TheBee",
+   "def": "um dos oito Riders",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "drake",
+   "termo": "Drake",
+   "original": "Kamen Rider Drake",
+   "def": "um dos oito Riders",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "sasword",
+   "termo": "Sasword",
+   "original": "Kamen Rider Sasword",
+   "def": "Rider de aracnídeo",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "kick-hopper",
+   "termo": "Kick Hopper",
+   "original": "Kamen Rider Kick Hopper",
+   "def": "um Hopper Rider",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "punch-hopper",
+   "termo": "Punch Hopper",
+   "original": "Kamen Rider Punch Hopper",
+   "def": "um Hopper Rider",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "dark-kabuto",
+   "termo": "Dark Kabuto",
+   "original": "Kamen Rider Dark Kabuto",
+   "def": "um dos oito Riders",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "projeto-masked",
+   "termo": "Masked Rider Project",
+   "original": "Masked Rider Project",
+   "def": "projeto que a série diz ter começado em 3 de abril de 1971",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

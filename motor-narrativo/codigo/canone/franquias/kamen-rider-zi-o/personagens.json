@@ -1,0 +1,322 @@
+{
+ "personagens": [
+  {
+   "id": "sougo",
+   "nome": "Sougo Tokiwa (Zi-O)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "geiz",
+   "nome": "Geiz Myokoin",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "resistencia"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tsukuyomi",
+   "nome": "Tsukuyomi (Alpina)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "resistencia"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "swartz",
+   "nome": "Swartz",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-jackers"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "woz-preto",
+   "nome": "Woz Preto",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "woz-branco",
+   "nome": "Woz Branco",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "heure",
+   "nome": "Heure",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-jackers"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ora",
+   "nome": "Ora",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-jackers"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kakogawa",
+   "nome": "Hiryu Kakogawa (Another Zi-O)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tsukasa",
+   "nome": "Tsukasa Kadoya",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "junichiro",
+   "nome": "Junichiro Tokiwa",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ohma",
+   "nome": "Ohma Zi-O",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "woz-terceiro",
+   "nome": "Terceiro Woz",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "finis",
+   "nome": "Finis",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-jackers"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sougo-espelho",
+   "nome": "Sougo do Espelho",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tid",
+   "nome": "Tid",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kagura",
+   "nome": "Rentaro Kagura",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "doan",
+   "nome": "Mondo Doan (Quiz)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "makina",
+   "nome": "Rento Makina (Kikai)",
+   "papel": "herói",
+   "especie": "androide",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nobunaga",
+   "nome": "Oda Nobunaga",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "futaros",
+   "nome": "Futaros",
+   "papel": "aliado",
+   "especie": "imagin",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

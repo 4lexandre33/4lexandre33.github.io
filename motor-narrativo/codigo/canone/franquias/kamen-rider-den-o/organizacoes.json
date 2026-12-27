@@ -1,0 +1,14 @@
+{
+ "organizacoes": [
+  {
+   "id": "taro",
+   "nome": "os Taros",
+   "lideres": [
+    "momotaros"
+   ],
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  }
+ ]
+}

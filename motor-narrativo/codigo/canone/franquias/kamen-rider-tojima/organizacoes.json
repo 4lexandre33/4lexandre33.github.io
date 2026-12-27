@@ -1,0 +1,21 @@
+{
+ "organizacoes": [
+  {
+   "id": "shocker",
+   "nome": "Shocker",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "combat-girls",
+   "nome": "Combat Girls",
+   "lideres": [
+    "bat-man"
+   ],
+   "fontes": [
+    "wp-tojima"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+ "termos": [
+  {
+   "id": "ride-watch",
+   "termo": "Ride Watch",
+   "original": "Ride Watch",
+   "def": "item que dá o poder de um Rider",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "ziku-driver",
+   "termo": "Ziku-Driver",
+   "original": "Ziku-Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "rider-armor",
+   "termo": "Rider Armor",
+   "original": "Rider Armor",
+   "def": "forma vinda do Ride Watch de um antecessor",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "time-break",
+   "termo": "Time Break",
+   "original": "Time Break",
+   "def": "o golpe final de Zi-O",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "zikan-girade",
+   "termo": "Zikan Girade",
+   "original": "Zikan Girade",
+   "def": "a espada-pistola de Zi-O",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "time-mazine",
+   "termo": "Time Mazine",
+   "original": "Time Mazine",
+   "def": "robô pessoal de viagem no tempo",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "time-jackers-t",
+   "termo": "Time Jackers",
+   "original": "Time Jackers",
+   "def": "vilões que congelam o tempo",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "another-watch",
+   "termo": "Another Watch",
+   "original": "Another Watch",
+   "def": "transforma pessoas em Another Riders",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "another-rider",
+   "termo": "Another Rider",
+   "original": "Another Rider",
+   "def": "Rider corrompido criado pelos Time Jackers",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "ohma-t",
+   "termo": "Ohma Zi-O",
+   "original": "Ohma Zi-O",
+   "def": "o tirano do futuro",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "dia-ohma-t",
+   "termo": "Dia de Ohma",
+   "original": "Ohma's Day",
+   "def": "a data do destino de Sougo",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "quartzers-t",
+   "termo": "Quartzers",
+   "original": "Quartzers",
+   "def": "supervisores da história",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "miride",
+   "termo": "MiRide Watch",
+   "original": "MiRide Watch",
+   "def": "o relógio de Woz",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "futurering",
+   "termo": "Futurering",
+   "original": "Futurering",
+   "def": "forma de Rider do futuro",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "woz-t",
+   "termo": "Woz",
+   "original": "Woz",
+   "def": "título de profeta passado entre o Woz Preto e o Branco",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "time-burst",
+   "termo": "Time Burst",
+   "original": "Time Burst",
+   "def": "o golpe final de Geiz",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "grand-zi-o",
+   "termo": "Grand Zi-O",
+   "original": "Grand Zi-O",
+   "def": "a forma final de Sougo",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "trinity",
+   "termo": "Zi-O Trinity",
+   "original": "Zi-O Trinity",
+   "def": "fusão de Zi-O, Geiz e Woz",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "geiz-revive",
+   "termo": "Geiz Revive",
+   "original": "Geiz Revive",
+   "def": "a forma final de Geiz",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "calendario",
+   "termo": "Calendário do Advento de Ohma",
+   "original": "Ohma Advent Calendar",
+   "def": "o livro de profecias do Woz Preto",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "mirai-driver",
+   "termo": "Mirai Driver",
+   "original": "Mirai Driver",
+   "def": "cinto dos Riders do futuro",
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

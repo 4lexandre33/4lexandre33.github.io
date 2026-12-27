@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "cada mundo segue suas regras; Decade atravessa mundos e enfrenta monstros de todas as séries Heisei",
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-decade"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "cintos e cartas: DecaDriver, DienDriver e K-Touch",
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-decade"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Tsukasa vira Decade quando os monstros atacam o mundo de Natsumi; Daiki usa cartas como a de Diend",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não descreve custo; a profecia diz que Decade vai destruir os mundos",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve limites; na Guerra dos Riders, Decade e a Ultimate Form de Kuuga se destroem",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem tem os cintos e as cartas",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "as cartas reproduzem os Riders das outras séries",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "o DecaDriver, o DienDriver, o K-Touch e as cartas",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte não descreve mortes na série; o fim fica em aberto",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há nove mundos A.R. paralelos, um para cada série, e o Mundo Negativo; Decade viaja entre eles",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e as espécies dos mundos visitados (Fangires, Imagin, Worms e outras)",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  }
+ ]
+}

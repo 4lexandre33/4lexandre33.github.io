@@ -1,0 +1,20 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-stronger",
+   "nome": "corpo de supersoldado",
+   "recurso": "eletricidade",
+   "regras": [
+    "Shigeru ganha poderes como supersoldado da Black Satan e foge antes da lavagem cerebral",
+    "ele mesmo faz o procedimento que libera o Charge Up"
+   ],
+   "limites": [
+    "o Charge Up dura menos de um minuto, senão ele explode"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  }
+ ]
+}

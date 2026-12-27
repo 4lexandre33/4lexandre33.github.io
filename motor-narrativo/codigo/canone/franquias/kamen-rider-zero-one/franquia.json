@@ -1,0 +1,60 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-zero-one",
+   "titulo": "Kamen Rider Zero-One — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Zero-One"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "wp-kr-zero-one-personagens",
+   "titulo": "List of Kamen Rider Zero-One characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Zero-One_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-zero-one",
+   "titulo": "Kamen Rider Zero-One",
+   "tipo": "tokusatsu",
+   "anos": "2019–2020",
+   "cont": "serie"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider Zero-One",
+   "canonicidade": "principal"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "reiwa"
+ ],
+ "id": "kamen-rider-zero-one",
+ "nome": "Kamen Rider Zero-One",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "Humanos e Humagears"
+  ],
+  "fonte": "wp-kr-zero-one",
+  "personagensNomeados": 20,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

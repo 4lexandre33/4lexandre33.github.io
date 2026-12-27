@@ -1,0 +1,334 @@
+{
+ "personagens": [
+  {
+   "id": "sento",
+   "nome": "Sento Kiryu (Build)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryuga",
+   "nome": "Ryuga Banjo (Cross-Z)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "misora",
+   "nome": "Misora Isurugi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sawa",
+   "nome": "Sawa Takigawa",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "namba"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "soichi",
+   "nome": "Soichi Isurugi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "faust"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "evolto",
+   "nome": "Evolto",
+   "papel": "vilão",
+   "especie": "tribo-sangue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gentoku",
+   "nome": "Gentoku Himuro (Rogue)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "faust"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kazumi",
+   "nome": "Kazumi Sawatari (Grease)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hard-smash"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akaba",
+   "nome": "Akaba",
+   "papel": "neutro",
+   "especie": "smash",
+   "afiliacoes": [
+    {
+     "org": "hard-smash"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aoba",
+   "nome": "Aoba",
+   "papel": "neutro",
+   "especie": "smash",
+   "afiliacoes": [
+    {
+     "org": "hard-smash"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kiba",
+   "nome": "Kiba",
+   "papel": "neutro",
+   "especie": "smash",
+   "afiliacoes": [
+    {
+     "org": "hard-smash"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "namba-juzaburo",
+   "nome": "Juzaburo Namba",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "namba"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "utsumi",
+   "nome": "Nariaki Utsumi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "faust"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "washio",
+   "nome": "irmãos Washio",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "taizan",
+   "nome": "Taizan Himuro",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tajimi",
+   "nome": "Yoshiko Tajimi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mido",
+   "nome": "Masakuni Mido",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shinobu",
+   "nome": "Shinobu Katsuragi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mogami",
+   "nome": "Kaisei Mogami",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "killbus",
+   "nome": "Killbus",
+   "papel": "vilão",
+   "especie": "tribo-sangue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "uraga",
+   "nome": "Keiji Uraga",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

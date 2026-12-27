@@ -1,0 +1,38 @@
+{
+ "organizacoes": [
+  {
+   "id": "dogma",
+   "nome": "Reino Dogma",
+   "lideres": [
+    "terror-macro"
+   ],
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "jin-dogma",
+   "nome": "Jin Dogma",
+   "lideres": [
+    "demon"
+   ],
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "guardas-dogma",
+   "nome": "Guarda-costas Dogma",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "esquadrao-junior",
+   "nome": "Esquadrão Rider Júnior",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  }
+ ]
+}

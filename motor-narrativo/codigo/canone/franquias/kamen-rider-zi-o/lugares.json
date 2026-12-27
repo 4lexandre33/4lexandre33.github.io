@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "hikarigamori",
+   "nome": "Escola Hikarigamori",
+   "fontes": [
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "kujigojido",
+   "nome": "Kujigojido",
+   "fontes": [
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "futuro-2068-l",
+   "nome": "futuro de 2068",
+   "fontes": [
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "mundo-espelho",
+   "nome": "Mundo do Espelho",
+   "fontes": [
+    "wp-kr-zi-o-personagens"
+   ]
+  },
+  {
+   "id": "helheim",
+   "nome": "Helheim",
+   "fontes": [
+    "wp-kr-zi-o-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+ "termos": [
+  {
+   "id": "congelamento-t",
+   "termo": "Congelamento Global",
+   "original": "Global Freeze",
+   "def": "o ataque que congelou boa parte do mundo",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "roidmude-t",
+   "termo": "Roidmude",
+   "original": "Roidmude",
+   "def": "androide que desacelera o tempo",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "peso-t",
+   "termo": "Peso",
+   "original": "Heavy Acceleration",
+   "def": "campo que deixa tudo mais lento",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "super-peso",
+   "termo": "Super Peso",
+   "original": "Super Heavy Acceleration",
+   "def": "campo mais forte da modificação de Medic",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "core-driviars",
+   "termo": "Core Driviars",
+   "original": "Core Driviars",
+   "def": "tecnologia dos Shift Cars e do Tridoron",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "drive-driver",
+   "termo": "Drive Driver",
+   "original": "Drive Driver",
+   "def": "o cinto de Drive",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "shift-brace",
+   "termo": "Shift Brace",
+   "original": "Shift Brace",
+   "def": "o bracelete de Drive",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "shift-car",
+   "termo": "Shift Car",
+   "original": "Shift Car",
+   "def": "carrinho que dá poderes a Drive",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "signal-bike",
+   "termo": "Signal Bike",
+   "original": "Signal Bike",
+   "def": "moto de Mach e Chaser",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "tridoron",
+   "termo": "Tridoron",
+   "original": "Tridoron",
+   "def": "o carro esportivo de Shinnosuke",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "viral-core",
+   "termo": "Viral Core",
+   "original": "Viral Core",
+   "def": "aparelho que sustenta e faz evoluir os Roidmudes",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "core",
+   "termo": "núcleo",
+   "original": "Core",
+   "def": "a essência de um Roidmude",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "estagios",
+   "termo": "estágios dos Roidmudes",
+   "original": "Plain / Advanced / Giant Roidmude",
+   "def": "as fases de evolução",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "super-evoluido",
+   "termo": "forma superevoluída",
+   "original": "Over-Evolved Form",
+   "def": "a evolução final dourada",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "neo-viral",
+   "termo": "Neo Viral Core",
+   "original": "Neo Viral Core",
+   "def": "permite fundir Roidmude e humano",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "dead-zone",
+   "termo": "Dead Zone",
+   "original": "Dead Zone",
+   "def": "poder descontrolado que fere quem usa",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "troca-pneu",
+   "termo": "Troca de Pneu",
+   "original": "Tire Exchange",
+   "def": "técnica de trocar habilidades",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "mistura-pneu",
+   "termo": "Mistura de Pneus",
+   "original": "Tire Blending",
+   "def": "fusão de três carros",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "sigma",
+   "termo": "Sigma Circular",
+   "original": "Sigma Circular",
+   "def": "a máquina de Banno",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "banno-driver",
+   "termo": "Banno Driver",
+   "original": "Banno Driver",
+   "def": "imitação do Drive Driver",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "mach-driver",
+   "termo": "Mach Driver Honoh",
+   "original": "Mach Driver Honoh",
+   "def": "cinto de Mach e Chaser",
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

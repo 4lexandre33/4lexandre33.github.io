@@ -1,0 +1,217 @@
+{
+ "eventos": [
+  {
+   "id": "ev-ceo",
+   "titulo": "Aruto Hiden vira presidente da Hiden Intelligence depois da morte do avô, Korenosuke, e ganha o poder de Kamen Rider Zero-One",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "aruto",
+    "korenosuke",
+    "is"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "heranca",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "arco": "arco-kamen-rider-zero-one",
+   "lugar": "hiden"
+  },
+  {
+   "id": "ev-fuwa",
+   "titulo": "Isamu Fuwa, capitão da A.I.M.S., luta contra Humagears rebeldes; Gai troca o chip de IA dele",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "fuwa",
+    "gai"
+   ],
+   "causas": [
+    "ev-ceo"
+   ],
+   "gatilhos": [
+    "segredo-guardado",
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "arco": "arco-kamen-rider-zero-one"
+  },
+  {
+   "id": "ev-zaia",
+   "titulo": "a ZAIA compra a Hiden Intelligence; Yua Yaiba trabalha em segredo para Gai",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "gai",
+    "yua",
+    "aruto"
+   ],
+   "causas": [
+    "ev-fuwa"
+   ],
+   "gatilhos": [
+    "golpe-de-estado",
+    "espiao-no-grupo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "arco": "arco-kamen-rider-zero-one",
+   "lugar": "zaia"
+  },
+  {
+   "id": "ev-fabrica",
+   "titulo": "depois de perder uma disputa para o rival Gai Amatsu, Aruto salva em segredo os dados de personalidade dos Humagears e funda a Hiden Manufacturing",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "aruto",
+    "gai"
+   ],
+   "causas": [
+    "ev-zaia"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "arco": "arco-kamen-rider-zero-one"
+  },
+  {
+   "id": "ev-ark",
+   "titulo": "surge a IA maligna Ark; Aruto e Gai acabam se unindo contra ela",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "ark",
+    "aruto",
+    "gai"
+   ],
+   "causas": [
+    "ev-fabrica"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "arco": "arco-kamen-rider-zero-one",
+   "lugar": "satelite-ark"
+  },
+  {
+   "id": "ev-is",
+   "titulo": "Horobi destrói Is, a secretária de Aruto; As faz de Aruto o primeiro hospedeiro humano da Ark, e Soreo o ajuda a se libertar",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "horobi",
+    "is",
+    "as",
+    "aruto",
+    "soreo"
+   ],
+   "causas": [
+    "ev-ark"
+   ],
+   "gatilhos": [
+    "morte-do-amor",
+    "maldicao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "arco": "arco-kamen-rider-zero-one"
+  },
+  {
+   "id": "ev-horobi",
+   "titulo": "Horobi, manipulado pela Ark, se reconcilia com Aruto",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "horobi",
+    "aruto"
+   ],
+   "causas": [
+    "ev-is"
+   ],
+   "gatilhos": [
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "arco": "arco-kamen-rider-zero-one"
+  },
+  {
+   "id": "ev-jin",
+   "titulo": "Jin é reconstruído num corpo novo por Williamson Yotagaki",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "jin",
+    "yotagaki"
+   ],
+   "causas": [
+    "ev-horobi"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "arco": "arco-kamen-rider-zero-one"
+  },
+  {
+   "id": "ev-gai",
+   "titulo": "Gai se redime depois da ascensão da Ark, é rebaixado e devolve a empresa a Aruto",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "gai",
+    "aruto"
+   ],
+   "causas": [
+    "ev-jin"
+   ],
+   "gatilhos": [
+    "reconciliacao",
+    "queda-em-desgraca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "arco": "arco-kamen-rider-zero-one",
+   "lugar": "hiden"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-kabuto:meteoro-invasor",
+   "nivel": 3,
+   "universo": "kamen-rider-kabuto",
+   "nome": "o meteoro invasor",
+   "def": "um meteorito traz alienígenas que se misturam aos humanos",
+   "pais": [
+    "invasao"
+   ],
+   "exemplos": [
+    "ev-meteoro"
+   ],
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "kamen-rider-kabuto:heroi-que-espera",
+   "nivel": 3,
+   "universo": "kamen-rider-kabuto",
+   "nome": "o herói que espera",
+   "def": "o herói passa anos se preparando para o dia em que receberá o poder",
+   "pais": [
+    "treino-de-montanha",
+    "profecia"
+   ],
+   "exemplos": [
+    "ev-treino"
+   ],
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "kamen-rider-kabuto:arma-dos-inimigos",
+   "nivel": 3,
+   "universo": "kamen-rider-kabuto",
+   "nome": "a arma vinda dos inimigos",
+   "def": "o poder dos heróis foi criado por uma facção dos próprios invasores",
+   "pais": [
+    "verdade-do-mundo",
+    "segredo-guardado"
+   ],
+   "exemplos": [
+    "ev-nativos"
+   ],
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "kamen-rider-kabuto:organizacao-corrupta",
+   "nivel": 3,
+   "universo": "kamen-rider-kabuto",
+   "nome": "a organização corrupta",
+   "def": "a organização de defesa esconde conspirações",
+   "pais": [
+    "governo-mundial-esconde",
+    "traicao-da-organizacao"
+   ],
+   "exemplos": [
+    "ev-conspiracao"
+   ],
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "kamen-rider-kabuto:riders-rivais",
+   "nivel": 3,
+   "universo": "kamen-rider-kabuto",
+   "nome": "os Riders rivais",
+   "def": "cada novo Rider chega com seus próprios objetivos",
+   "pais": [
+    "rival-mais-forte"
+   ],
+   "exemplos": [
+    "ev-inimigos",
+    "ev-gatack"
+   ],
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  }
+ ]
+}

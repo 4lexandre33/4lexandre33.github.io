@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "colega-obra",
+   "nome": "ser colega de obra de Tojima",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-festival",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "fa-tackle",
+   "nome": "ser aluno de Yuriko e fã de Tackle",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-yuriko",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "corpo-de-tojima",
+   "nome": "ser Tanzaburo Tojima antes do festival",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-festival",
+   "corpo": "tojima",
+   "fontes": [
+    "wp-tojima"
+   ]
+  }
+ ]
+}

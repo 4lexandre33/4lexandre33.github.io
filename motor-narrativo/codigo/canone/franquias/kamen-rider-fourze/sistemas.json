@@ -1,0 +1,28 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-fourze",
+   "nome": "Fourze System e Switches",
+   "recurso": "Energia Cósmica",
+   "regras": [
+    "Gentaro usa a Fourze Driver e os 40 Astroswitches",
+    "o Zodiarts Switch carrega com o tempo; no último estágio, a mente vai para o corpo de monstro"
+   ],
+   "limites": [
+    "a Cosmic States exige que todas as amizades do clube estejam intactas",
+    "a Magnet States limita o movimento",
+    "o uso excessivo de Switches vicia e dissolve em poeira estelar"
+   ],
+   "niveis": [
+    "Base",
+    "Elek",
+    "Fire",
+    "Magnet",
+    "Cosmic"
+   ],
+   "fontes": [
+    "wp-kr-fourze-personagens"
+   ]
+  }
+ ]
+}

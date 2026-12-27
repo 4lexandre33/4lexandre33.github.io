@@ -1,0 +1,52 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-wizard"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Wizard (2012–2013)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-wizard"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "submundo",
+   "nome": "Submundo",
+   "descricao": "a mente de um Portador, onde se luta contra o Fantasma interior",
+   "fontes": [
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "terra-magica",
+   "nome": "Terra Mágica e o Mundo dentro da Pedra Mágica",
+   "descricao": "mundos alternativos",
+   "fontes": [
+    "wp-kr-wizard-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "sabbath",
+   "nome": "Sabbath",
+   "descricao": "ritual que usa Fantasmas e Portadores para reviver os mortos",
+   "fontes": [
+    "wp-kr-wizard-personagens"
+   ]
+  }
+ ]
+}

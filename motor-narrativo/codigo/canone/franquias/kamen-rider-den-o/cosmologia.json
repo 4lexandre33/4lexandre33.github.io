@@ -1,0 +1,52 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Den-O (2007–2008)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "linha-do-tempo",
+   "nome": "a linha do tempo",
+   "descricao": "os Imagin vêm de um futuro alternativo e tentam mudar o passado",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "estacao-imagin",
+   "nome": "Estação Terminal dos Imagin",
+   "descricao": "cenário de episódios e curtas",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "desejos-imagin",
+   "nome": "os desejos dos Imagin",
+   "descricao": "os Imagin realizam desejos de humanos fracos e depois destroem a lembrança mais preciosa da pessoa",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  }
+ ]
+}

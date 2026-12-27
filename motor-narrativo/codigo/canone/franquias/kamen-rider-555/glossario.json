@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "orphnoch-t",
+   "termo": "Orphnoch",
+   "original": "Orphnoch",
+   "def": "o \"próximo estágio da humanidade\"",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "rei-t",
+   "termo": "Rei Orphnoch",
+   "original": "Orphnoch King",
+   "def": "quem pode consertar o defeito no DNA",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "rider-gear",
+   "termo": "Rider Gear",
+   "original": "Rider Gear",
+   "def": "armaduras feitas para os Orphnoch",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "smart-brain-t",
+   "termo": "Smart Brain",
+   "original": "Smart Brain",
+   "def": "a corporação",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "smart-buckle",
+   "termo": "Smart Buckle",
+   "original": "Smart Buckle",
+   "def": "cinto em série que cria Riotroopers",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "riotrooper",
+   "termo": "Riotrooper",
+   "original": "Riotrooper",
+   "def": "soldado blindado genérico",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "ryuseiji-t",
+   "termo": "Ryuseiji",
+   "original": "Ryuseiji",
+   "def": "os filhos adotivos de Hanagata",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "faiz-gear",
+   "termo": "Faiz Gear",
+   "original": "Faiz Gear",
+   "def": "traje Φ de Takumi",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "kaixa-gear",
+   "termo": "Kaixa Gear",
+   "original": "Kaixa Gear",
+   "def": "traje Χ de Masato",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "delta-gear",
+   "termo": "Delta Gear",
+   "original": "Delta Gear",
+   "def": "traje Δ de Shuji",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "psyga",
+   "termo": "Psyga Gear",
+   "original": "Psyga Gear",
+   "def": "traje Ψ do filme",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "orga",
+   "termo": "Orga Gear",
+   "original": "Orga Gear",
+   "def": "traje Ω do filme",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "muez",
+   "termo": "Muez Gear",
+   "original": "Muez Gear",
+   "def": "traje μ da continuação",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "alpha",
+   "termo": "Alpha Gear",
+   "original": "Alpha Gear",
+   "def": "traje α do teatro",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "beta",
+   "termo": "Beta Gear",
+   "original": "Beta Gear",
+   "def": "traje β do teatro",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "gamma",
+   "termo": "Gamma Gear",
+   "original": "Gamma Gear",
+   "def": "traje γ do teatro",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "goroawase",
+   "termo": "goroawase",
+   "original": "Goroawase",
+   "def": "leitura de números como palavras, como 9-1-3 para \"Ka-I-Sa\"",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "lucky-clover-t",
+   "termo": "Lucky Clover",
+   "original": "Lucky Clover",
+   "def": "o grupo de Takuma",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "dark-clover",
+   "termo": "Dark Clover",
+   "original": "Dark Clover",
+   "def": "a fase sombria do grupo",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "smart-lady",
+   "termo": "Smart Lady",
+   "original": "Smart Lady",
+   "def": "a personagem da Smart Brain",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "letras-gregas",
+   "termo": "motivo das letras gregas",
+   "original": "Greek-letter motif",
+   "def": "cada armadura segue uma letra grega",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

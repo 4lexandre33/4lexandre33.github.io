@@ -1,0 +1,20 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-super-1",
+   "nome": "corpo de ciborgue espacial e as Cinco Mãos",
+   "recurso": "poderes de Super Rider",
+   "regras": [
+    "a cirurgia permite sobreviver no espaço",
+    "o mestre Genkai ensina o Punho Shaolin Sekishin"
+   ],
+   "limites": [
+    "um episódio se chama \"A troca das Cinco Mãos é impossível\""
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  }
+ ]
+}

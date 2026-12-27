@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-blade:batalha-das-especies",
+   "nivel": 3,
+   "universo": "kamen-rider-blade",
+   "nome": "a batalha das espécies",
+   "def": "espécies antigas lutam até restar uma, e quem vence herda a Terra",
+   "pais": [
+    "jogo-mortal-anunciado",
+    "verdade-do-mundo"
+   ],
+   "exemplos": [
+    "ev-desselados",
+    "ev-joker"
+   ],
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "kamen-rider-blade:poder-dos-selados",
+   "nivel": 3,
+   "universo": "kamen-rider-blade",
+   "nome": "o poder dos selados",
+   "def": "o herói usa o poder dos monstros que ele mesmo selou",
+   "pais": [
+    "artefato-encontrado",
+    "maldicao"
+   ],
+   "exemplos": [
+    "ev-rider-system",
+    "ev-leangle"
+   ],
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "kamen-rider-blade:amigo-monstro",
+   "nivel": 3,
+   "universo": "kamen-rider-blade",
+   "nome": "o amigo monstro",
+   "def": "um aliado misterioso é o monstro cuja vitória destruiria o mundo",
+   "pais": [
+    "identidade-do-vilao",
+    "amigo-feito-inimigo"
+   ],
+   "exemplos": [
+    "ev-chalice",
+    "ev-joker"
+   ],
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "kamen-rider-blade:virar-o-monstro",
+   "nivel": 3,
+   "universo": "kamen-rider-blade",
+   "nome": "virar o monstro",
+   "def": "o herói desiste da humanidade para salvar o mundo e o amigo",
+   "pais": [
+    "sacrificio-por-ele"
+   ],
+   "exemplos": [
+    "ev-segundo-joker"
+   ],
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "kamen-rider-blade:carta-que-prende",
+   "nivel": 3,
+   "universo": "kamen-rider-blade",
+   "nome": "a carta que prende",
+   "def": "os seres são presos em cartas, e o vilão usa uma carta contra quem o herói ama",
+   "pais": [
+    "maldicao"
+   ],
+   "exemplos": [
+    "ma-albino"
+   ],
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  }
+ ]
+}

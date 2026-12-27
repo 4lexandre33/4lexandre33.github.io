@@ -1,0 +1,46 @@
+{
+ "lugares": [
+  {
+   "id": "toquio",
+   "nome": "Tóquio",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "shikoku",
+   "nome": "Shikoku",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "alemanha",
+   "nome": "Alemanha",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "africa",
+   "nome": "África",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "tibete",
+   "nome": "Tibete",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "mongolia",
+   "nome": "Mongólia",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  }
+ ]
+}

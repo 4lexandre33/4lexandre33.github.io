@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "jardim-jyamar",
+   "nome": "Jardim Jyamar",
+   "fontes": [
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "area-jyamar",
+   "nome": "Área Jyamar",
+   "fontes": [
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "arvore-conhecimento",
+   "nome": "Árvore do Conhecimento",
+   "fontes": [
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "jardim-archimedel",
+   "nome": "jardim de Archimedel",
+   "fontes": [
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "terra-futura-l",
+   "nome": "Terra futura em ruínas",
+   "fontes": [
+    "wp-kr-geats-personagens"
+   ]
+  }
+ ]
+}

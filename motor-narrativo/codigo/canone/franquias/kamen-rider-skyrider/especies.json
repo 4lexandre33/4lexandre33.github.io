@@ -1,0 +1,27 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "ciborgue",
+   "nome": "ciborgue",
+   "descricao": "humano reconstruído com peças de máquina",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  },
+  {
+   "id": "alienigena",
+   "nome": "alienígena",
+   "descricao": "como o Grande Líder e Gingaoh",
+   "fontes": [
+    "wp-kr-skyrider"
+   ]
+  }
+ ]
+}

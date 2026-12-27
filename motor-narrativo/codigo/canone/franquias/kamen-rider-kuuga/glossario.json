@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "kuuga-t",
+   "termo": "Kuuga",
+   "original": "Kuuga",
+   "def": "o poder do guerreiro e a forma de Yusuke",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "gurongi-t",
+   "termo": "Gurongi",
+   "original": "Gurongi",
+   "def": "a tribo de monstros",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "linto-t",
+   "termo": "Linto",
+   "original": "Linto",
+   "def": "os ancestrais da humanidade",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "gegeru",
+   "termo": "Gegeru",
+   "original": "Gegeru",
+   "def": "o jogo de matar dos Gurongi",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "gerizagibas",
+   "termo": "Gerizagibas Gegeru",
+   "original": "Gerizagibas Gegeru",
+   "def": "a semifinal do jogo",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "zagibas",
+   "termo": "Zagibas Gegeru",
+   "original": "Zagibas Gegeru",
+   "def": "o duelo final pela liderança",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "escuridao-t",
+   "termo": "Escuridão Suprema",
+   "original": "Ultimate Darkness",
+   "def": "o objetivo dos Gurongi",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "arcle",
+   "termo": "Arcle",
+   "original": "Arcle",
+   "def": "o cinto que se funde a Yusuke",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "amadam",
+   "termo": "Amadam",
+   "original": "Amadam",
+   "def": "a pedra espiritual do Arcle",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "gouram",
+   "termo": "Gouram",
+   "original": "Gouram",
+   "def": "máquina-armadura de besouro que se liga às motos",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "try-chaser",
+   "termo": "Try Chaser 2000",
+   "original": "Try Chaser 2000",
+   "def": "moto da polícia",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "beat-chaser",
+   "termo": "Beat Chaser 2000",
+   "original": "Beat Chaser 2000",
+   "def": "moto da polícia",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "golden-power",
+   "termo": "Poder Dourado",
+   "original": "Golden Power",
+   "def": "o reforço temporário dos choques",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "geburon",
+   "termo": "Geburon",
+   "original": "Geburon",
+   "def": "a pedra mágica no cinto de cada Gurongi",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "gedorudo",
+   "termo": "Gedorudo",
+   "original": "Gedorudo",
+   "def": "o cinto dos Gurongi",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "ulf",
+   "termo": "ULF",
+   "original": "ULF",
+   "def": "Formas de Vida Não Identificadas, como a polícia chama os Gurongi",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "dodozo",
+   "termo": "Dodozo",
+   "original": "Dodozo",
+   "def": "o quadro onde os Gurongi escrevem nomes",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "bagundada",
+   "termo": "Bagundada",
+   "original": "Bagundada",
+   "def": "o ábaco que conta as mortes",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "guzepa",
+   "termo": "Guzepa",
+   "original": "Guzepa",
+   "def": "o bracelete que marca as mortes",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "patentes",
+   "termo": "Go, Me, Xu, La, Be",
+   "original": "Go, Me, Xu, La, Be",
+   "def": "os grupos de patente dos Gurongi",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "bagibuson",
+   "termo": "Bagibuson",
+   "original": "Bagibuson",
+   "def": "a moto de Badaa",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

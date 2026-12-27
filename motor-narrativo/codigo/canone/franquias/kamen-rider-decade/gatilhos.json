@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-decade:viajante-de-mundos",
+   "nivel": 3,
+   "universo": "kamen-rider-decade",
+   "nome": "o viajante de mundos",
+   "def": "o herói precisa passar por vários mundos para salvar o seu",
+   "pais": [
+    "viajante-entre-mundos",
+    "viagem-obrigatoria"
+   ],
+   "exemplos": [
+    "ev-missao",
+    "ev-mundos"
+   ],
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "kamen-rider-decade:heroi-profetizado-destruidor",
+   "nivel": 3,
+   "universo": "kamen-rider-decade",
+   "nome": "o herói profetizado como destruidor",
+   "def": "uma profecia diz que o próprio herói vai destruir os mundos",
+   "pais": [
+    "profecia"
+   ],
+   "exemplos": [
+    "ev-narutaki",
+    "ev-sonho"
+   ],
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "kamen-rider-decade:alianca-de-viloes",
+   "nivel": 3,
+   "universo": "kamen-rider-decade",
+   "nome": "a aliança de vilões",
+   "def": "vilões de vários mundos se unem contra o herói",
+   "pais": [
+    "alianca-instavel",
+    "vilao-revela-plano"
+   ],
+   "exemplos": [
+    "ev-dai-shocker"
+   ],
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "kamen-rider-decade:versoes-dos-herois",
+   "nivel": 3,
+   "universo": "kamen-rider-decade",
+   "nome": "as versões dos heróis",
+   "def": "cada mundo tem sua própria versão de um herói conhecido",
+   "pais": [
+    "memorias-de-outra-vida"
+   ],
+   "exemplos": [
+    "ev-aliados",
+    "ev-mundos"
+   ],
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "kamen-rider-decade:fim-em-aberto",
+   "nivel": 3,
+   "universo": "kamen-rider-decade",
+   "nome": "o fim em aberto",
+   "def": "a história para sem dizer se o herói salva ou destrói tudo",
+   "pais": [
+    "misterio",
+    "tempo-se-esgotando"
+   ],
+   "exemplos": [
+    "ev-destruidor"
+   ],
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  }
+ ]
+}

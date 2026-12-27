@@ -1,0 +1,46 @@
+{
+ "lugares": [
+  {
+   "id": "daitenkuji",
+   "nome": "Daitenku-ji",
+   "fontes": [
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "ilha-eyecons",
+   "nome": "Ilha dos Eyecons",
+   "fontes": [
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "deep-connect",
+   "nome": "Deep Connect",
+   "fontes": [
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "prisao-gamma",
+   "nome": "Prisão Gamma",
+   "fontes": [
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "fumin",
+   "nome": "Fumin",
+   "fontes": [
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "mundo-gamma",
+   "nome": "Mundo Gamma",
+   "fontes": [
+    "wp-kr-ghost-personagens"
+   ]
+  }
+ ]
+}

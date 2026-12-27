@@ -1,0 +1,328 @@
+{
+ "personagens": [
+  {
+   "id": "emu",
+   "nome": "Emu Hojo (Ex-Aid)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cr-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "parado",
+   "nome": "Parado",
+   "papel": "neutro",
+   "especie": "bugster",
+   "afiliacoes": [
+    {
+     "org": "bugsters-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kuroto",
+   "nome": "Kuroto Dan (Genm)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "genm-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "masamune",
+   "nome": "Masamune Dan (Cronus)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "genm-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hiiro",
+   "nome": "Hiiro Kagami (Brave)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cr-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "taiga",
+   "nome": "Taiga Hanaya (Snipe)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "poppy",
+   "nome": "Poppy Pipopapo",
+   "papel": "aliado",
+   "especie": "bugster",
+   "afiliacoes": [
+    {
+     "org": "cr-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kiriya",
+   "nome": "Kiriya Kujo (Lazer)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "saki",
+   "nome": "Saki Momose",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "graphite",
+   "nome": "Graphite",
+   "papel": "vilão",
+   "especie": "bugster",
+   "afiliacoes": [
+    {
+     "org": "bugsters-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lovrica",
+   "nome": "Lovrica",
+   "papel": "vilão",
+   "especie": "bugster",
+   "afiliacoes": [
+    {
+     "org": "bugsters-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gamedeus",
+   "nome": "Gamedeus",
+   "papel": "vilão",
+   "especie": "bugster",
+   "afiliacoes": [
+    {
+     "org": "bugsters-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nico",
+   "nome": "Nico Saiba",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hinata",
+   "nome": "Kyotaro Hinata",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "haima",
+   "nome": "Haima Kagami",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cr-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "koboshi",
+   "nome": "Tsukuru Koboshi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "genm-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nagumo",
+   "nome": "Kagenari Nagumo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sakurako",
+   "nome": "Sakurako Dan",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zaizen",
+   "nome": "Michihiko Zaizen",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kiyonaga",
+   "nome": "Kiyonaga Hojo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

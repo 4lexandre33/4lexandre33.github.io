@@ -1,0 +1,312 @@
+{
+ "personagens": [
+  {
+   "id": "kotaro",
+   "nome": "Kotaro Minami (Kamen Rider Black RX)",
+   "papel": "herói",
+   "especie": "mutante",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "reiko",
+   "nome": "Reiko Shiratori",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shunkichi",
+   "nome": "Shunkichi Sahara",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-sahara"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "utako",
+   "nome": "Utako Sahara",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-sahara"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "joe",
+   "nome": "Joe da Névoa",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kyoko",
+   "nome": "Kyoko Matoba",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "goro",
+   "nome": "Goro",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shigeru",
+   "nome": "Shigeru Sahara",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-sahara"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hitomi",
+   "nome": "Hitomi Sahara",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-sahara"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "garonia",
+   "nome": "Princesa Garonia",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hayato-hayami",
+   "nome": "Hayato Hayami",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jark",
+   "nome": "General Jark",
+   "papel": "vilão",
+   "especie": "kaima",
+   "afiliacoes": [
+    {
+     "org": "imperio-crise"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "maribaron",
+   "nome": "Maribaron",
+   "papel": "neutro",
+   "especie": "kaima",
+   "afiliacoes": [
+    {
+     "org": "imperio-crise"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dasmader",
+   "nome": "Dasmader",
+   "papel": "vilão",
+   "especie": "kaima",
+   "afiliacoes": [
+    {
+     "org": "imperio-crise"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "grande-senhor",
+   "nome": "Grande Senhor Crise",
+   "papel": "vilão",
+   "especie": "kaima",
+   "afiliacoes": [
+    {
+     "org": "imperio-crise"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bosgan",
+   "nome": "Bosgan",
+   "papel": "vilão",
+   "especie": "kaima",
+   "afiliacoes": [
+    {
+     "org": "imperio-crise"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gatezone",
+   "nome": "Gatezone",
+   "papel": "vilão",
+   "especie": "kaima",
+   "afiliacoes": [
+    {
+     "org": "imperio-crise"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gedorian",
+   "nome": "Gedorian",
+   "papel": "vilão",
+   "especie": "kaima",
+   "afiliacoes": [
+    {
+     "org": "imperio-crise"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chakram",
+   "nome": "Chakram",
+   "papel": "vilão",
+   "especie": "kaima",
+   "afiliacoes": [
+    {
+     "org": "imperio-crise"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shadow-moon",
+   "nome": "Shadow Moon",
+   "papel": "vilão",
+   "especie": "mutante",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "genero": "m"
+  }
+ ]
+}

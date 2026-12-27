@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-drive"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Drive (2014–2015)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-drive"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao-drive",
+   "nome": "Japão depois do Congelamento Global",
+   "descricao": "os Roidmudes congelaram boa parte do mundo seis meses antes da série",
+   "fontes": [
+    "wp-kr-drive-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "peso",
+   "nome": "Peso",
+   "descricao": "campo dos Roidmudes que deixa tudo em volta mais lento",
+   "fontes": [
+    "wp-kr-drive-personagens"
+   ]
+  }
+ ]
+}

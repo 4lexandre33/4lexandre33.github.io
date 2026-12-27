@@ -1,0 +1,337 @@
+{
+ "termos": [
+  {
+   "id": "fukashigi-t",
+   "termo": "Fukashigi",
+   "original": "Fukashigi",
+   "def": "a raça misteriosa de monstros",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "fanbolt-my-th"
+   ]
+  },
+  {
+   "id": "zyunishi-t",
+   "termo": "Zyunishi Doumei",
+   "original": "Zyunishi Doumei",
+   "def": "a aliança dos Riders dos doze signos",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "fanbolt-my-th"
+   ]
+  },
+  {
+   "id": "meister-t",
+   "termo": "Meister",
+   "original": "Meister",
+   "def": "o título de Sora como criado da família Mizuki",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "fanbolt-my-th"
+   ]
+  },
+  {
+   "id": "ovo-fenix",
+   "termo": "Phoenix Ride Egg",
+   "original": "Phoenix Ride Egg",
+   "def": "o ovo cujo hospedeiro é Yuna",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "fanbolt-my-th"
+   ]
+  },
+  {
+   "id": "rid-t",
+   "termo": "Rid",
+   "original": "Kamen Rider Rid",
+   "def": "o Rider de Tatsuomi",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "fanbolt-my-th"
+   ]
+  },
+  {
+   "id": "maou-t",
+   "termo": "Maou",
+   "original": "Kamen Rider Maou",
+   "def": "o Rider de Kamuri",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "fanbolt-my-th"
+   ]
+  },
+  {
+   "id": "valtz-t",
+   "termo": "Valtz",
+   "original": "Kamen Rider Valtz",
+   "def": "o Rider de Akira, ex-membro da aliança",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "fanbolt-my-th"
+   ]
+  },
+  {
+   "id": "doze-signos",
+   "termo": "Doze Signos",
+   "original": "Twelve Animal Signs",
+   "def": "quem formou a aliança",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "fanbolt-my-th"
+   ]
+  },
+  {
+   "id": "sono-t",
+   "termo": "sono de cem anos",
+   "original": "100-year slumber",
+   "def": "o sono da aliança",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "fanbolt-my-th"
+   ]
+  },
+  {
+   "id": "wolf-frame",
+   "termo": "Wolf Frame",
+   "original": "Wolf Frame",
+   "def": "uma forma de My-Th",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "fanbolt-my-th"
+   ]
+  },
+  {
+   "id": "my-th-driver",
+   "termo": "My-Th Driver",
+   "original": "My-Th Driver",
+   "def": "o aparelho de transformação de Sora",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "fanbolt-my-th"
+   ]
+  },
+  {
+   "id": "buckle-tigre",
+   "termo": "fivela de Tigre",
+   "original": "Buckle left by Tigre",
+   "def": "a fivela que Tatsuomi usa para virar Rid",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "fanbolt-my-th"
+   ]
+  },
+  {
+   "id": "poder-rato",
+   "termo": "poderes de rato",
+   "original": "mouse powers",
+   "def": "como My-Th derrota os monstros",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "fanbolt-my-th"
+   ]
+  },
+  {
+   "id": "tigre-t",
+   "termo": "Tigre",
+   "original": "Kamen Rider Tigre",
+   "def": "Rider da aliança",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "fanbolt-my-th"
+   ]
+  },
+  {
+   "id": "datt-t",
+   "termo": "Datt",
+   "original": "Kamen Rider Datt",
+   "def": "Rider da aliança com grande salto",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "fanbolt-my-th"
+   ]
+  },
+  {
+   "id": "jyao-t",
+   "termo": "Jyao",
+   "original": "Kamen Rider Jyao",
+   "def": "Rider que quer o aparelho de My-Th",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "fanbolt-my-th"
+   ]
+  },
+  {
+   "id": "vanken-t",
+   "termo": "Vanken",
+   "original": "Kamen Rider Vanken",
+   "def": "Rider da aliança",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "fanbolt-my-th"
+   ]
+  },
+  {
+   "id": "mutn-t",
+   "termo": "Mutn",
+   "original": "Kamen Rider Mutn",
+   "def": "Rider da aliança",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "fanbolt-my-th"
+   ]
+  },
+  {
+   "id": "kei-t",
+   "termo": "Kei",
+   "original": "Kamen Rider Kei",
+   "def": "Rider da aliança",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "fanbolt-my-th"
+   ]
+  },
+  {
+   "id": "mizuki-t",
+   "termo": "família Mizuki",
+   "original": "Mizuki family",
+   "def": "a família a quem Sora serve",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "fanbolt-my-th"
+   ]
+  },
+  {
+   "id": "oitavo-reiwa",
+   "termo": "oitava série Reiwa",
+   "original": "8th Reiwa entry",
+   "def": "a posição de MY-TH na franquia",
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "fanbolt-my-th"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

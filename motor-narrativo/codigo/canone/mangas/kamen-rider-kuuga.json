@@ -1,0 +1,46 @@
+{
+ "fontes": [
+  {
+   "id": "prh-kuuga-manga",
+   "titulo": "Kamen Rider Kuuga (mangá) — Penguin Random House",
+   "url": "https://penguinrandomhouse.com/series/0VN/kamen-rider-kuuga"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga-obra",
+   "titulo": "Kamen Rider Kuuga (mangá)",
+   "tipo": "manga",
+   "anos": "2014–",
+   "cont": "manga"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "eventos": [
+  {
+   "id": "mg-kuuga-agito",
+   "titulo": "no mangá de Kuuga, que reconta a série, Kamen Rider Agito também aparece",
+   "ordem": 1,
+   "era": "era-serie",
+   "participantes": [
+    "yusuke"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "aliado-improvavel",
+    "o-enredo-diverge"
+   ],
+   "muda": [],
+   "fontes": [
+    "prh-kuuga-manga"
+   ],
+   "cont": "manga"
+  }
+ ]
+}

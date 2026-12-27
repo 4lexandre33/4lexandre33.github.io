@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "aluno-academia",
+   "nome": "ser aluno da Academia de Alquimistas",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-driver",
+   "fontes": [
+    "wp-kr-gotchard"
+   ]
+  },
+  {
+   "id": "cliente-kitchen",
+   "nome": "frequentar a Kitchen Ichinose",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-hopper1",
+   "fontes": [
+    "wp-kr-gotchard"
+   ]
+  },
+  {
+   "id": "corpo-de-houtaro",
+   "nome": "ser Houtaro Ichinose antes de receber o cinto",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-driver",
+   "corpo": "houtaro",
+   "fontes": [
+    "wp-kr-gotchard"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "organizacoes": [
+  {
+   "id": "gammas-org",
+   "nome": "império Gamma",
+   "lideres": [
+    "adonis"
+   ],
+   "fontes": [
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "templo",
+   "nome": "Daitenku-ji",
+   "lideres": [
+    "onari"
+   ],
+   "fontes": [
+    "wp-kr-ghost-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "quase tudo é tecnologia de ciborgues; a Tribo da Presa de Kiba usa magia Doovoo",
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-v3"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a cirurgia de ciborgue: os Riders 1 e 2 reconstroem Shiro; Joji usa um braço mecânico",
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-v3"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Shiro é reconstruído depois de se sacrificar; Joji ganha o braço mecânico depois de perder o seu",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "Shiro perde a família antes de virar Rider; Joji perde o braço e depois a vida",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve limites específicos dos 26 poderes",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "ciborgues criados por Riders ou pela Destron",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "os Double Riders passam a luta a V3, e V3 passa o título de Rider a Joji",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "ciborgues, a moto nuclear Hurricane e o V3 Hopper",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Joji morre salvando o Japão; os Double Riders parecem morrer e voltam vivos",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo nem outras dimensões",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses; o líder sobrevive como um \"Deus da Morte\" esquelético",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, os kaijin ciborgues da Destron e o líder esquelético da Destron",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  }
+ ]
+}

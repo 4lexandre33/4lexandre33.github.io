@@ -1,0 +1,60 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-ex-aid",
+   "titulo": "Kamen Rider Ex-Aid — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Ex-Aid"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "wp-kr-ex-aid-personagens",
+   "titulo": "List of Kamen Rider Ex-Aid characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Ex-Aid_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-ex-aid",
+   "titulo": "Kamen Rider Ex-Aid",
+   "tipo": "tokusatsu",
+   "anos": "2016–2017",
+   "cont": "serie"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider Ex-Aid",
+   "canonicidade": "principal"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "heisei"
+ ],
+ "id": "kamen-rider-ex-aid",
+ "nome": "Kamen Rider Ex-Aid",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "A medicina contra os Bugsters"
+  ],
+  "fonte": "wp-kr-ex-aid",
+  "personagensNomeados": 20,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

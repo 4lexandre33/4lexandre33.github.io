@@ -1,0 +1,106 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não; os Bugsters nascem de um vírus de computador que infecta pessoas",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-ex-aid"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "os Gashats inseridos no Gamer Driver, por médicos imunizados contra o vírus",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-ex-aid"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "a CR dá Gamer Drivers e Gashats a médicos imunizados",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "os Proto Gashats ferem quem usa; quem sai do Chronicle arrisca perder dados ou morrer",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "é preciso imunidade ao vírus; o Muteki Mode dura 10 segundos; os anticorpos incompletos de Taiga limitam o poder de Cronus",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem é imune ao Vírus Bugster",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Parado nasce do vírus dentro de Emu; o vírus de Emu foi criado sem querer pelo pai dele",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "Gamer Drivers, Gashats, a Área de Jogo e o jogo Chronicle",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Kuroto morre e volta como Bugster; Saki, Kiriya, Sakurako e Masamune morrem; Poppy e Parado se sacrificam",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há o Mundo do Jogo digital; Cronus pausa e reinicia o tempo",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses; Gamedeus é o chefe final do jogo",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e Bugsters",
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  }
+ ]
+}

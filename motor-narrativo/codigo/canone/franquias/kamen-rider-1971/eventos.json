@@ -1,0 +1,294 @@
+{
+ "eventos": [
+  {
+   "id": "ev-shocker",
+   "titulo": "a Shocker, grupo terrorista mundial de raízes nazistas, sequestra pessoas e as transforma em ciborgues",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "lider-shocker"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "arco": "arco-kamen-rider-1971"
+  },
+  {
+   "id": "ev-takeshi",
+   "titulo": "Takeshi Hongo vira ciborgue gafanhoto, mas foge antes da lavagem cerebral e se torna Kamen Rider 1",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "takeshi",
+    "homem-aranha"
+   ],
+   "causas": [
+    "ev-shocker"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "identidade-dupla"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "arco": "arco-kamen-rider-1971"
+  },
+  {
+   "id": "ev-midorikawa",
+   "titulo": "o professor Midorikawa, que libertou Takeshi, é morto pelo Homem-Aranha",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "midorikawa",
+    "homem-aranha",
+    "ruriko"
+   ],
+   "causas": [
+    "ev-takeshi"
+   ],
+   "gatilhos": [
+    "morte-do-mentor",
+    "culpa-por-morte"
+   ],
+   "muda": [
+    {
+     "personagem": "midorikawa",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "arco": "arco-kamen-rider-1971"
+  },
+  {
+   "id": "ev-hayato",
+   "titulo": "Takeshi salva o fotógrafo Hayato Ichimonji da lavagem cerebral, e ele vira Kamen Rider 2",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "takeshi",
+    "hayato"
+   ],
+   "causas": [
+    "ev-midorikawa"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "arco": "arco-kamen-rider-1971"
+  },
+  {
+   "id": "ev-exterior",
+   "titulo": "Takeshi vai lutar no exterior e deixa Hayato protegendo o Japão, com o apoio de Tobei Tachibana e do agente Kazuya Taki",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "takeshi",
+    "hayato",
+    "tobei",
+    "taki"
+   ],
+   "causas": [
+    "ev-hayato"
+   ],
+   "gatilhos": [
+    "partida-de-alguem",
+    "heranca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "arco": "arco-kamen-rider-1971",
+   "lugar": "suica"
+  },
+  {
+   "id": "ev-zol",
+   "titulo": "o Coronel Zol morre ao cair de um penhasco depois do Rider Punch de Hayato",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "zol",
+    "hayato"
+   ],
+   "causas": [
+    "ev-exterior"
+   ],
+   "gatilhos": [
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "zol",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "arco": "arco-kamen-rider-1971"
+  },
+  {
+   "id": "ev-doutor-morte",
+   "titulo": "o Doutor Morte assume e morre numa queda depois do Rider Chop de Takeshi",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "doutor-morte",
+    "takeshi"
+   ],
+   "causas": [
+    "ev-zol"
+   ],
+   "gatilhos": [
+    "lider-cai"
+   ],
+   "muda": [
+    {
+     "personagem": "doutor-morte",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "arco": "arco-kamen-rider-1971"
+  },
+  {
+   "id": "ev-embaixador",
+   "titulo": "o Embaixador do Inferno lidera a Shocker no Japão e morre numa explosão depois do Rider Kick de Takeshi; a Shocker desmorona",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "embaixador-inferno",
+    "takeshi"
+   ],
+   "causas": [
+    "ev-doutor-morte"
+   ],
+   "gatilhos": [
+    "lider-cai",
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "embaixador-inferno",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "arco": "arco-kamen-rider-1971",
+   "lugar": "sudeste-asiatico"
+  },
+  {
+   "id": "ev-gel-shocker",
+   "titulo": "os restos da Shocker formam a Gel-Shocker sob um novo líder, que massacra os soldados que sobraram",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "general-black",
+    "lider-shocker"
+   ],
+   "causas": [
+    "ev-embaixador"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "massacre-da-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "arco": "arco-kamen-rider-1971",
+   "lugar": "africa"
+  },
+  {
+   "id": "ev-final",
+   "titulo": "os Riders destroem a Gel-Shocker e seu líder; Kazuya volta aos Estados Unidos",
+   "ordem": 19,
+   "era": "era-serie",
+   "participantes": [
+    "takeshi",
+    "hayato",
+    "general-black",
+    "lider-shocker",
+    "taki"
+   ],
+   "causas": [
+    "ev-gel-shocker"
+   ],
+   "gatilhos": [
+    "primeira-vitoria",
+    "volta-para-casa"
+   ],
+   "muda": [
+    {
+     "personagem": "general-black",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "arco": "arco-kamen-rider-1971"
+  },
+  {
+   "id": "mg-cerebro",
+   "titulo": "no mangá, o cérebro de Takeshi sobrevive ao ferimento mortal e guia o corpo de Hayato, e os dois lutam como um só",
+   "ordem": 1,
+   "era": "era-serie",
+   "participantes": [
+    "takeshi",
+    "hayato"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "memorias-de-outra-vida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "cont": "manga"
+  },
+  {
+   "id": "mg-outubro",
+   "titulo": "no mangá, a Shocker põe em marcha o Projeto Outubro, uma lavagem cerebral por supercomputador; o comandante Big Machine aparece só no mangá",
+   "ordem": 2,
+   "era": "era-serie",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-1971"
+   ],
+   "cont": "manga"
+  }
+ ]
+}

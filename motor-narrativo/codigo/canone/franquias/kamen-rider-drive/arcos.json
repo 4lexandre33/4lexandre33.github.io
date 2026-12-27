@@ -1,0 +1,25 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-drive",
+   "nome": "Drive contra os Roidmudes",
+   "ordem": 1,
+   "obra": "kamen-rider-drive",
+   "eventos": [
+    "ev-hayase",
+    "ev-belt",
+    "ev-secreto",
+    "ev-mach",
+    "ev-chase",
+    "ev-banno",
+    "ev-brain-heart",
+    "ev-final",
+    "ev-filhos"
+   ],
+   "fontes": [
+    "wp-kr-drive",
+    "wp-kr-drive-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-kuuga",
+   "titulo": "Kamen Rider Kuuga — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Kuuga"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "prh-kuuga-manga",
+   "titulo": "Kamen Rider Kuuga (mangá) — Penguin Random House",
+   "url": "https://penguinrandomhouse.com/series/0VN/kamen-rider-kuuga"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-kuuga",
+   "titulo": "Kamen Rider Kuuga",
+   "tipo": "tokusatsu",
+   "anos": "2000–2001",
+   "cont": "serie"
+  },
+  {
+   "id": "manga-obra",
+   "titulo": "Kamen Rider Kuuga (mangá)",
+   "tipo": "manga",
+   "anos": "2014–",
+   "cont": "manga"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider Kuuga",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "heisei"
+ ],
+ "id": "kamen-rider-kuuga",
+ "nome": "Kamen Rider Kuuga",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "Kuuga contra os Gurongi"
+  ],
+  "fonte": "wp-kr-kuuga",
+  "personagensNomeados": 26,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

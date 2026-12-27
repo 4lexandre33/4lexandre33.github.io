@@ -1,6 +1,6 @@
 # Cobertura da base canônica
 
-Gerado por `tools/canone/cobertura.mjs` a partir de `canone/franquias/`. Franquias com dados: 54 de 40.
+Gerado por `tools/canone/cobertura.mjs` a partir de `canone/franquias/`. Franquias com dados: 92 de 40.
 
 Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundado (elenco nomeado, eventos por arco, continuidades secundárias, glossário), **C** exaustivo (catálogos contados contra a fonte).
 
@@ -22,7 +22,7 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | DC nos filmes (DCEU, DCU e outros) | completo | completo | — | 81 | 28 | 4 |
 | DC em mangá | completo | completo | — | 20 | 13 | 1 |
 | Demon Slayer (Kimetsu no Yaiba) | completo | completo | — | 93 | 48 | 8 |
-| Digimon | completo | completo | — | 110 | 66 | 8 |
+| Digimon | completo | completo | — | 110 | 67 | 8 |
 | Dragon Ball | completo | completo | — | 97 | 81 | 15 |
 | Neon Genesis Evangelion | completo | completo | — | 37 | 34 | 4 |
 | Fullmetal Alchemist | completo | completo | — | 74 | 46 | 7 |
@@ -34,6 +34,44 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | InuYasha | completo | completo | — | 90 | 34 | 5 |
 | JoJo's Bizarre Adventure | completo | completo | — | 127 | 66 | 9 |
 | Jujutsu Kaisen | completo | completo | — | 118 | 81 | 12 |
+| Kamen Rider (1971) | completo | completo | — | 29 | 12 | 1 |
+| Kamen Rider 555 | 13/14 | completo | — | 18 | 10 | 1 |
+| Kamen Rider Agito | completo | completo | — | 20 | 10 | 1 |
+| Kamen Rider Amazon | 13/14 | completo | — | 15 | 9 | 1 |
+| Kamen Rider Black | completo | completo | — | 20 | 9 | 1 |
+| Kamen Rider Black RX | completo | completo | — | 20 | 10 | 1 |
+| Kamen Rider Blade | completo | completo | — | 23 | 13 | 1 |
+| Kamen Rider Build | completo | completo | — | 21 | 9 | 1 |
+| Kamen Rider Decade | 13/14 | completo | — | 18 | 9 | 1 |
+| Kamen Rider Den-O | completo | completo | — | 22 | 8 | 1 |
+| Kamen Rider Drive | completo | completo | — | 21 | 10 | 1 |
+| Kamen Rider Ex-Aid | completo | completo | — | 20 | 9 | 1 |
+| Kamen Rider Fourze | 13/14 | completo | — | 19 | 9 | 1 |
+| Kamen Rider Gaim | completo | completo | — | 21 | 10 | 1 |
+| Kamen Rider Gavv | completo | completo | — | 21 | 10 | 1 |
+| Kamen Rider Geats | completo | completo | — | 21 | 10 | 1 |
+| Kamen Rider Ghost | completo | completo | — | 23 | 9 | 1 |
+| Kamen Rider Gotchard | completo | completo | — | 23 | 9 | 1 |
+| Kamen Rider Hibiki | completo | completo | — | 21 | 10 | 1 |
+| Kamen Rider Kabuto | 13/14 | completo | — | 19 | 9 | 1 |
+| Kamen Rider Kiva | completo | completo | — | 22 | 10 | 1 |
+| Kamen Rider Kuuga | completo | completo | — | 26 | 11 | 1 |
+| Kamen Rider MY-TH | 13/14 | completo | — | 16 | 10 | 1 |
+| Kamen Rider OOO | 13/14 | completo | — | 18 | 11 | 1 |
+| Kamen Rider Revice | completo | completo | — | 21 | 9 | 1 |
+| Kamen Rider Ryuki | completo | completo | — | 21 | 12 | 1 |
+| Kamen Rider Saber | completo | completo | — | 20 | 9 | 1 |
+| Kamen Rider (Skyrider) | completo | completo | — | 22 | 9 | 1 |
+| Kamen Rider Stronger | completo | completo | — | 26 | 9 | 1 |
+| Kamen Rider Super-1 | 13/14 | completo | — | 18 | 10 | 1 |
+| Tojima Tanzaburo quer ser Kamen Rider | completo | completo | — | 20 | 10 | 1 |
+| Kamen Rider V3 | completo | completo | — | 20 | 9 | 1 |
+| Kamen Rider W | completo | completo | — | 22 | 11 | 1 |
+| Kamen Rider Wizard | 13/14 | completo | — | 19 | 10 | 1 |
+| Kamen Rider X | 13/14 | completo | — | 17 | 10 | 1 |
+| Kamen Rider Zero-One | completo | completo | — | 20 | 9 | 1 |
+| Kamen Rider ZEZTZ | 13/14 | completo | — | 18 | 9 | 1 |
+| Kamen Rider Zi-O | completo | completo | — | 21 | 9 | 1 |
 | Lord of the Mysteries | completo | completo | — | 88 | 19 | 3 |
 | Magi: The Labyrinth of Magic e Adventure of Sinbad | completo | completo | — | 93 | 48 | 7 |
 | Marvel (quadrinhos) | completo | completo | — | 135 | 45 | 5 |
@@ -63,6 +101,17 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 
 ## Lacunas
 
+- **Kamen Rider 555**: A: personagens (18 de 20)
+- **Kamen Rider Amazon**: A: personagens (15 de 20)
+- **Kamen Rider Decade**: A: personagens (18 de 20)
+- **Kamen Rider Fourze**: A: personagens (19 de 20)
+- **Kamen Rider Kabuto**: A: personagens (19 de 20)
+- **Kamen Rider MY-TH**: A: personagens (16 de 20)
+- **Kamen Rider OOO**: A: personagens (18 de 20)
+- **Kamen Rider Super-1**: A: personagens (18 de 20)
+- **Kamen Rider Wizard**: A: personagens (19 de 20)
+- **Kamen Rider X**: A: personagens (17 de 20)
+- **Kamen Rider ZEZTZ**: A: personagens (18 de 20)
 
 ## Ainda sem dados
 

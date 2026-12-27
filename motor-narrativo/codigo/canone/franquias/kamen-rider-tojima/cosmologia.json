@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Tojima Tanzaburo quer ser Kamen Rider (mangá; anime 2025–2026)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-tojima"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao-tojima",
+   "nome": "Japão onde Kamen Rider é ficção",
+   "descricao": "no mundo da obra, Kamen Rider é uma série de TV, mas a Shocker se revela real",
+   "fontes": [
+    "wp-tojima"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lavagem-amor",
+   "nome": "a lavagem cerebral se desfaz com amor",
+   "descricao": "a lavagem da Shocker passa quando o combatente sente amor",
+   "fontes": [
+    "wp-tojima"
+   ]
+  }
+ ]
+}

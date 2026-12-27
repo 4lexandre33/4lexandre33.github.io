@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-gaim"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Gaim (2013–2014)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-gaim"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "helheim",
+   "nome": "Floresta de Helheim",
+   "descricao": "realidade alternativa de onde vêm os Inves e as frutas",
+   "fontes": [
+    "wp-kr-gaim-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "fruta-proibida",
+   "nome": "Fruta Proibida",
+   "descricao": "o objeto de poder disputado no final",
+   "fontes": [
+    "wp-kr-gaim-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,281 @@
+{
+ "eventos": [
+  {
+   "id": "ev-shoma",
+   "titulo": "Shoma, meio-humano meio-Granute, deixa a família Stomach depois que a mãe, Michiru, é morta, e adota o sobrenome dela, Inoue",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "shoma",
+    "michiru"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "morte-de-quem-cuidava",
+    "exilio"
+   ],
+   "muda": [
+    {
+     "personagem": "michiru",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "arco": "arco-kamen-rider-gavv"
+  },
+  {
+   "id": "ev-hanto",
+   "titulo": "a mãe de Hanto, Sae, é morta por Lango; depois o mentor Shioya é assassinado, e Suga implanta um órgão Granute em Hanto, que vira Kamen Rider Valen",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "hanto",
+    "sae",
+    "lango",
+    "shioya",
+    "suga"
+   ],
+   "causas": [
+    "ev-shoma"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca",
+    "despertar-de-poder"
+   ],
+   "muda": [
+    {
+     "personagem": "sae",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "shioya",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "arco": "arco-kamen-rider-gavv",
+   "lugar": "lab-suga"
+  },
+  {
+   "id": "ev-rakia",
+   "titulo": "Rakia se infiltra na Stomach Inc. para destruí-la depois que o irmão, Comel, é morto por Glotta",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "rakia",
+    "comel",
+    "glotta"
+   ],
+   "causas": [
+    "ev-hanto"
+   ],
+   "gatilhos": [
+    "espiao-no-grupo",
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "comel",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "arco": "arco-kamen-rider-gavv",
+   "lugar": "sede-stomach"
+  },
+  {
+   "id": "ev-doces-claros",
+   "titulo": "Shoma cria os Doces Claros para curar os ex-trabalhadores viciados",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "shoma",
+    "sachika"
+   ],
+   "causas": [
+    "ev-rakia"
+   ],
+   "gatilhos": [
+    "epidemia",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "arco": "arco-kamen-rider-gavv",
+   "lugar": "hapipare"
+  },
+  {
+   "id": "ev-clones",
+   "titulo": "os experimentos de Nyelv e Suga criam clones de Shoma Sombrio, depois destruídos",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "nyelv",
+    "suga",
+    "shoma"
+   ],
+   "causas": [
+    "ev-doces-claros"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "arco": "arco-kamen-rider-gavv"
+  },
+  {
+   "id": "ev-bocca",
+   "titulo": "Bocca Jaldak toma a Stomach Inc. com a ajuda de Jiip, e Lizel vira a presidente",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "bocca",
+    "jiip",
+    "lizel"
+   ],
+   "causas": [
+    "ev-clones"
+   ],
+   "gatilhos": [
+    "golpe-de-estado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "arco": "arco-kamen-rider-gavv"
+  },
+  {
+   "id": "ev-lango",
+   "titulo": "Lango morre num duelo final com Shoma depois de ajudar a vencer Bocca",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "lango",
+    "shoma",
+    "bocca"
+   ],
+   "causas": [
+    "ev-bocca"
+   ],
+   "gatilhos": [
+    "rivalidade-de-irmaos",
+    "aliado-improvavel"
+   ],
+   "muda": [
+    {
+     "personagem": "lango",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "arco": "arco-kamen-rider-gavv"
+  },
+  {
+   "id": "ev-portais",
+   "titulo": "Rakia destrói os portais entre os mundos, e muitos trabalhadores ficam presos no mundo humano",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "rakia"
+   ],
+   "causas": [
+    "ev-lango"
+   ],
+   "gatilhos": [
+    "exilio",
+    "portal-para-outro-reino"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "arco": "arco-kamen-rider-gavv"
+  },
+  {
+   "id": "ev-jiip",
+   "titulo": "Jiip se sacrifica para salvar Lizel, e Glotta mata Dente",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "jiip",
+    "lizel",
+    "glotta",
+    "dente"
+   ],
+   "causas": [
+    "ev-portais"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "traicao-da-organizacao"
+   ],
+   "muda": [
+    {
+     "personagem": "jiip",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "dente",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "arco": "arco-kamen-rider-gavv"
+  },
+  {
+   "id": "ev-final",
+   "titulo": "Hanto divulga a existência dos Granute, e Lizel volta para casa depois que um portal é restaurado",
+   "ordem": 19,
+   "era": "era-serie",
+   "participantes": [
+    "hanto",
+    "lizel"
+   ],
+   "causas": [
+    "ev-jiip"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "volta-para-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "arco": "arco-kamen-rider-gavv"
+  }
+ ]
+}

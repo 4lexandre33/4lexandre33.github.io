@@ -1,0 +1,21 @@
+{
+ "organizacoes": [
+  {
+   "id": "checkmate",
+   "nome": "Checkmate Four",
+   "lideres": [
+    "rei-fangire"
+   ],
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "cacadores",
+   "nome": "Caçadores de Fangire",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  }
+ ]
+}

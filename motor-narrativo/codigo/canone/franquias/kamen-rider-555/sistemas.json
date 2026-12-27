@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-555",
+   "nome": "Rider Gear",
+   "recurso": "armadura que aumenta a força",
+   "regras": [
+    "o Driver forma a armadura",
+    "só os Orphnoch usam as Gears naturalmente; humanos precisam de modificação genética",
+    "cada Gear tem um código digitado no teclado do celular, ou dito, no caso da Delta"
+   ],
+   "limites": [
+    "cintos com defeito mataram quem os usou",
+    "a Smart Buckle dá uma transformação mais fraca em Riotrooper"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-kr-555"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,283 @@
+{
+ "termos": [
+  {
+   "id": "gorgom-t",
+   "termo": "Gorgom",
+   "original": "Gorgom",
+   "def": "o culto do mal",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "rei-criacao-t",
+   "termo": "Rei da Criação",
+   "original": "Creation King",
+   "def": "o líder do culto, que passa o poder ao sucessor",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "reis-seculo",
+   "termo": "Reis do Século",
+   "original": "Century Kings",
+   "def": "os dois candidatos operados",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "black-sun",
+   "termo": "Black Sun",
+   "original": "Black Sun",
+   "def": "o nome de Kotaro pelo nascimento",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "shadow-moon-t",
+   "termo": "Shadow Moon",
+   "original": "Shadow Moon",
+   "def": "o nome de Nobuhiko pelo nascimento",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "cirurgia-t",
+   "termo": "cirurgia de ciborgue",
+   "original": "Cyborg surgery",
+   "def": "o processo que cria os candidatos",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "lavagem",
+   "termo": "lavagem cerebral",
+   "original": "Brainwashing",
+   "def": "a última etapa da cirurgia",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "shocker-t",
+   "termo": "Shocker",
+   "original": "Shocker",
+   "def": "vilões citados no jogo",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "gel-shocker-t",
+   "termo": "Gel-Shocker",
+   "original": "Gel-Shocker",
+   "def": "vilões citados no jogo",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "king-stone",
+   "termo": "King Stone",
+   "original": "King Stone",
+   "def": "fonte de poder dentro de Kotaro no jogo",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "battle-hopper",
+   "termo": "Battle Hopper",
+   "original": "Battle Hopper",
+   "def": "veículo no jogo",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "kensei-t",
+   "termo": "Kensei",
+   "original": "Kensei",
+   "def": "título de santo da espada",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "sacerdote",
+   "termo": "Alto Sacerdote",
+   "original": "High Priest",
+   "def": "posto da Gorgom",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "mbs",
+   "termo": "MBS",
+   "original": "MBS",
+   "def": "a emissora",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "jnn",
+   "termo": "JNN",
+   "original": "JNN",
+   "def": "a rede",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "manga-matsuri",
+   "termo": "Toei Manga Matsuri",
+   "original": "Toei Manga Matsuri",
+   "def": "o festival que lançou os filmes",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "masked-black",
+   "termo": "Masked Rider Black",
+   "original": "Masked Rider Black",
+   "def": "título internacional",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "rx-t",
+   "termo": "Kamen Rider Black RX",
+   "original": "Kamen Rider Black RX",
+   "def": "a série seguinte",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "black-sun-2022",
+   "termo": "Kamen Rider Black Sun",
+   "original": "Kamen Rider Black Sun",
+   "def": "o reboot de 2022",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "eclipse",
+   "termo": "eclipse solar",
+   "original": "solar eclipse",
+   "def": "quando os dois nasceram",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "ultimo-dia",
+   "termo": "O Último Dia da Gorgom",
+   "original": "Gorgom's Last Day",
+   "def": "o último episódio",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "mutantes-t",
+   "termo": "mutantes",
+   "original": "Mutants",
+   "def": "os monstros da Gorgom",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "super-1-t",
+   "termo": "Super-1",
+   "original": "Super-1",
+   "def": "o codinome de Kazuya",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "dogma-t",
+   "termo": "Reino Dogma",
+   "original": "Dogma Kingdom",
+   "def": "organização que quer dominar a Terra com ciborgues",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "jin-dogma-t",
+   "termo": "Jin Dogma",
+   "original": "Jin Dogma",
+   "def": "a sucessora do Reino Dogma",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "lutadores-dogma",
+   "termo": "Lutadores Dogma",
+   "original": "Dogma Fighters",
+   "def": "soldados do Reino Dogma",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "lutadores-jin",
+   "termo": "Lutadores Jin",
+   "original": "Jin Fighters",
+   "def": "soldados do Jin Dogma",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "guardas-t",
+   "termo": "Guarda-costas Dogma",
+   "original": "Dogma Bodyguards",
+   "def": "guarda de elite de Terror Macro",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "sekishin",
+   "termo": "Punho Shaolin Sekishin",
+   "original": "Sekishin Shaolin Fist",
+   "def": "a arte marcial de Kazuya",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "espada-relampago",
+   "termo": "Espada Relâmpago",
+   "original": "Lightning Sword",
+   "def": "destrói Satan Snake e Majoringa",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "cinco-maos",
+   "termo": "Cinco Mãos",
+   "original": "Five Hands",
+   "def": "ligadas ao sistema de transformação",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "baika",
+   "termo": "técnica da flor de ameixa",
+   "original": "Baika",
+   "def": "técnica mortal do episódio 13",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "moon-kick",
+   "termo": "Super Rider Moon Surface Kick",
+   "original": "Super Rider Moon Surface Kick",
+   "def": "o golpe final contra Kaiser Crow",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "spark-kick",
+   "termo": "Super Rider Spark Kick",
+   "original": "Super Rider Spark Kick",
+   "def": "o golpe final contra Death Buffalo",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "horizon-kick",
+   "termo": "Super Rider Horizon Kick",
+   "original": "Super Rider Horizon Kick",
+   "def": "contra Satan Doll e Onibibinba",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "sky-continual",
+   "termo": "Sky Continual Kick",
+   "original": "Sky Continual Kick",
+   "def": "contra Gold Ghost",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "kaiser-crow",
+   "termo": "Kaiser Crow",
+   "original": "Kaiser Crow",
+   "def": "forma final de Terror Macro",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "death-buffalo",
+   "termo": "Death Buffalo",
+   "original": "Death Buffalo",
+   "def": "forma final de Megirl",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "satan-snake",
+   "termo": "Satan Snake",
+   "original": "Satan Snake",
+   "def": "forma final de Demon",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "matagi",
+   "termo": "Matagi",
+   "original": "Matagi",
+   "def": "tribo da montanha do filme",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "fortaleza-dragao",
+   "termo": "Fortaleza do Dragão Voador",
+   "original": "Flying Dragon Fortress",
+   "def": "fortaleza sagrada roubada no filme",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "esquadrao-t",
+   "termo": "Esquadrão Rider Júnior",
+   "original": "Junior Rider Squad",
+   "def": "crianças que ajudam no episódio 24",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "baraga",
+   "termo": "Baraga",
+   "original": "Baraga",
+   "def": "o cavalo de Megirl",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

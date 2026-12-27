@@ -1,0 +1,26 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-kabuto",
+   "nome": "Masked Rider System",
+   "recurso": "Zecters",
+   "regras": [
+    "os Zecters vão da sede da ZECT a pessoas escolhidas",
+    "a maioria tem Masked Form e Rider Form; os Hopper e Kabutech têm só uma",
+    "na Rider Form, o Clock Up dá movimento em alta velocidade"
+   ],
+   "limites": [
+    "os Zecters podem rejeitar quem os usa",
+    "só Kabuto usou o Hyper Zecter na série"
+   ],
+   "niveis": [
+    "Masked Form",
+    "Rider Form",
+    "Hyper"
+   ],
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  }
+ ]
+}

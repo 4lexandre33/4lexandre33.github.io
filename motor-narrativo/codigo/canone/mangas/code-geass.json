@@ -1,0 +1,30 @@
+{
+ "fontes": [
+  {
+   "id": "wp-code-geass-capitulos",
+   "titulo": "List of Code Geass chapters — Wikipedia",
+   "url": "https://en.wikipedia.com/wiki/List_of_Code_Geass_chapters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga-obra",
+   "titulo": "Code Geass: Lelouch of the Rebellion (mangá de Majiko!)",
+   "tipo": "manga",
+   "anos": "2006–2010",
+   "cont": "manga"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-code-geass-capitulos",
+    "nota": "o primeiro mangá segue Lelouch com poucas diferenças da série; a Kadokawa fez cinco mangás, cada um com enredo alternativo"
+   }
+  }
+ ],
+ "eventos": []
+}

@@ -1,0 +1,34 @@
+{
+ "organizacoes": [
+  {
+   "id": "cr-org",
+   "nome": "CR",
+   "lideres": [
+    "haima"
+   ],
+   "fontes": [
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "genm-org",
+   "nome": "Genm Corp.",
+   "lideres": [
+    "kuroto"
+   ],
+   "fontes": [
+    "wp-kr-ex-aid-personagens"
+   ]
+  },
+  {
+   "id": "bugsters-org",
+   "nome": "os Bugsters",
+   "lideres": [
+    "parado"
+   ],
+   "fontes": [
+    "wp-kr-ex-aid-personagens"
+   ]
+  }
+ ]
+}

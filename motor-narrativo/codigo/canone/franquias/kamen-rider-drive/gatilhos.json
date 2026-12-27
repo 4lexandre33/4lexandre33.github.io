@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-drive:policial-heroi",
+   "nivel": 3,
+   "universo": "kamen-rider-drive",
+   "nome": "o policial herói",
+   "def": "um detetive culpado ganha uma segunda chance como herói",
+   "pais": [
+    "culpa-por-morte",
+    "identidade-dupla"
+   ],
+   "exemplos": [
+    "ev-hayase",
+    "ev-belt"
+   ],
+   "fontes": [
+    "wp-kr-drive"
+   ]
+  },
+  {
+   "id": "kamen-rider-drive:mentor-no-cinto",
+   "nivel": 3,
+   "universo": "kamen-rider-drive",
+   "nome": "o mentor no cinto",
+   "def": "o cientista morto vive como inteligência artificial no cinto do herói",
+   "pais": [
+    "guardiao-escolhido",
+    "morte-do-mentor"
+   ],
+   "exemplos": [
+    "ev-belt"
+   ],
+   "fontes": [
+    "wp-kr-drive"
+   ]
+  },
+  {
+   "id": "kamen-rider-drive:maquina-com-coracao",
+   "nivel": 3,
+   "universo": "kamen-rider-drive",
+   "nome": "a máquina com coração",
+   "def": "um androide inimigo ganha emoções e vira aliado",
+   "pais": [
+    "rival-deserta",
+    "reconciliacao"
+   ],
+   "exemplos": [
+    "ev-chase",
+    "ev-brain-heart"
+   ],
+   "fontes": [
+    "wp-kr-drive"
+   ]
+  },
+  {
+   "id": "kamen-rider-drive:congelar-o-mundo",
+   "nivel": 3,
+   "universo": "kamen-rider-drive",
+   "nome": "congelar o mundo",
+   "def": "o vilão para o tempo em escala global",
+   "pais": [
+    "fim-do-mundo-iminente"
+   ],
+   "exemplos": [
+    "ev-congelamento",
+    "ev-banno"
+   ],
+   "fontes": [
+    "wp-kr-drive"
+   ]
+  },
+  {
+   "id": "kamen-rider-drive:cientista-louco",
+   "nivel": 3,
+   "universo": "kamen-rider-drive",
+   "nome": "o cientista louco",
+   "def": "o criador dos androides volta para repetir a catástrofe",
+   "pais": [
+    "inimigo-volta",
+    "vilao-revela-plano"
+   ],
+   "exemplos": [
+    "ev-banno"
+   ],
+   "fontes": [
+    "wp-kr-drive"
+   ]
+  }
+ ]
+}

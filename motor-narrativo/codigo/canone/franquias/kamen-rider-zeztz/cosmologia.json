@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider ZEZTZ (2025–2026)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-sonhos",
+   "nome": "o mundo dos sonhos",
+   "descricao": "onde os Nightmares atacam e Nem aparece",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "sonho-lucido",
+   "nome": "sonho lúcido",
+   "descricao": "a habilidade em que a CODE treina seus agentes desde crianças",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  }
+ ]
+}

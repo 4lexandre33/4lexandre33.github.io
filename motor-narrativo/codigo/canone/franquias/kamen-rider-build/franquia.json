@@ -1,0 +1,72 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-build",
+   "titulo": "Kamen Rider Build — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Build"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "wp-kr-build-personagens",
+   "titulo": "List of Kamen Rider Build characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Build_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-build",
+   "titulo": "Kamen Rider Build",
+   "tipo": "tokusatsu",
+   "anos": "2017–2018",
+   "cont": "serie"
+  },
+  {
+   "id": "novo-mundo-obra",
+   "titulo": "filmes e V-Cinemas do novo mundo",
+   "tipo": "filme",
+   "anos": "2018–2019",
+   "cont": "novo-mundo"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider Build",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "novo-mundo",
+   "nome": "o novo mundo (filmes e V-Cinemas)",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "heisei"
+ ],
+ "id": "kamen-rider-build",
+ "nome": "Kamen Rider Build",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "A guerra das três nações"
+  ],
+  "fonte": "wp-kr-build",
+  "personagensNomeados": 21,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

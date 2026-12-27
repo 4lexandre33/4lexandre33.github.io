@@ -1,12 +1,14 @@
 # Manual do autor: a base canônica
 
-Este manual explica como usar a base canônica de 40 franquias (programa CA) para escrever histórias de transmigração, reencarnação e crossover. O exemplo completo, que roda, está em `exemplos/canone/manual-autor.mjs`:
+Este manual explica como usar a base canônica de 92 franquias (40 do programa CA e 52 do programa CB, que trouxe quadrinhos, livros, filmes, tokusatsu e jogos, mais as regras do mundo de todas) para escrever histórias de transmigração, reencarnação e crossover. O exemplo completo, que roda, está em `exemplos/canone/manual-autor.mjs`:
 
 ```
 node exemplos/canone/manual-autor.mjs
 ```
 
-O teste `tests/ca/encerramento.test.js › CA-H04` roda esse exemplo a cada suíte, então os trechos abaixo não ficam desatualizados sem aviso.
+As seções 8 a 12 têm o próprio exemplo, numa franquia do CB (Kamen Rider Decade): `node exemplos/canone/manual-autor-cb.mjs`.
+
+Os testes `tests/ca/encerramento.test.js › CA-H04` e `tests/cb/encerramento.test.js › CB-H04` rodam esses exemplos a cada suíte, então os trechos abaixo não ficam desatualizados sem aviso.
 
 ## 1. Franquia
 
@@ -68,3 +70,35 @@ node tools/canone/consistencia.mjs
 - `tools/canone/consistencia.mjs`: ninguém age depois de morto em nenhuma continuidade, idades possíveis, genealogia sem ciclo e afiliações sem repetição.
 - `tools/canone/amostra-auditoria.mjs`: sorteia a amostra que um revisor separado confere contra as fontes (`canone/auditoria/`).
 - `tools/canone/relatorio-final-ca.mjs`: relatório final gerado dos dados (`docs/desenvolvimento/RELATORIO_FINAL_CA.md`).
+- `tools/canone/relatorio-final-cb.mjs`: relatório final do CB, com os níveis A, B, C e R das 92 franquias (`docs/desenvolvimento/RELATORIO_FINAL_CB.md`).
+- `tools/canone/amostra-auditoria-cb.mjs`: amostra do CB (evento, personagem e regra do mundo das franquias novas; regra do mundo das antigas).
+
+## 8. Regras do mundo
+
+Toda franquia responde às 12 perguntas fixas de `M.PERGUNTAS_REGRAS` (há sobrenatural? de onde vem o poder? como se adquire? custo, limites, quem pode, herança, tecnologia, morte, tempo e dimensões, divindades, espécies). As respostas moram em `canone/regras/<id>.json`, cada uma com fonte; o lote as lê sozinho. Quando a fonte não trata de um ponto, a resposta diz isso ("a fonte não descreve…") em vez de inventar. A resposta de `fonte-do-poder` aponta o sistema de poder da franquia. O nível R da cobertura exige as 12.
+
+```js
+const regras = Object.fromEntries(F.regras.regras.map((r) => [r.id, r.resposta]));
+```
+
+## 9. Grupos de franquias
+
+Séries que dividem um universo (Kamen Rider, Marvel, DC) formam um grupo em `canone/grupos/<id>.json`: `membros` e `pontes`. Uma ponte liga um evento de uma franquia a outra franquia (ou a um evento dela) com descrição e fonte, como os nove mundos visitados por Decade ou o encontro dos Riders Showa. O validador é `validarGrupo` (`tools/canone/lib-grupos.mjs`). Cada membro continua sendo uma franquia completa, com relógio próprio.
+
+## 10. Quadrinhos, filmes e animações
+
+Em quadrinhos, cada Terra do multiverso é uma continuidade (a Terra principal é a `principal`; Ultimate, Terra-2 e Ponto de Ignição são secundárias ou divergentes) e cada relançamento editorial é uma era da principal. Filmes, animações e mangás de Marvel e DC são franquias à parte do mesmo grupo (`marvel-filmes`, `marvel-animacao`, `marvel-manga`; o mesmo para DC), porque têm elenco e linha do tempo próprios. Os catálogos `canone/catalogos-cb/marvel-dc-eras.json` e `filmes-marvel-dc.json` dão as eras com ano, os grandes eventos, as Terras e a ordem dos filmes (fases e sagas do MCU).
+
+## 11. Livros e outras mídias
+
+O tipo de cada obra vem de `TIPOS_OBRA` (`engine/src/canone-base.js`): além de mangá, anime e novel, há livro, peça, filme, série, live-action, animação, tokusatsu, jogo e quadrinho, e o validador recusa um tipo desconhecido. Harry Potter tem os livros como continuidade principal; os filmes são uma continuidade secundária marcada como sem divergência registrada, e Animais Fantásticos e A Criança Amaldiçoada são continuidades secundárias com eventos próprios, antes e depois dos livros. O mangá de uma obra que tem mangá é sempre uma continuidade: com eventos próprios quando diverge, ou marcado como sem divergência, com a fonte (`canone/catalogos-cb/mangas.json` lista as 92).
+
+## 12. Tokusatsu
+
+Cada série de Kamen Rider é uma franquia (38 ao todo), escrita com os ajudantes de `canone/lotes/_kr.py`, que já trazem os termos comuns (Rider, cinto, transformação) e o grupo. O catálogo `canone/catalogos-cb/kamen-rider-riders.json` dá, por série, os Riders principais (usuário e nome de Rider) e os dispositivos. Na transmigração, o viajante pode ocupar o corpo do protagonista logo depois do evento em que ele se transforma pela primeira vez:
+
+```js
+const pacote = M.compilarPacote(F, { apos: 'ev-decade', modo: 'transmigracao', corpo: 'tsukasa', viajante: { nome: 'Ren', genero: 'm' } });
+```
+
+Para levar o viajante a outro mundo, use a matriz do CB (`canone/crossover/familias-cb.json` com `M.planejarViagem`); `compatibilidade-cb.json` traz, para cada par, a regra e o motivo com as regras do mundo de origem (de onde vem o poder) e de destino (há sobrenatural?). A demonstração `tools/canone/demo-cb.mjs` leva um bruxo de Harry Potter à Matrix e a Kamen Rider W.

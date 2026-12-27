@@ -1,0 +1,266 @@
+{
+ "personagens": [
+  {
+   "id": "kazuya",
+   "nome": "Kazuya Oki (Kamen Rider Super-1)",
+   "papel": "herói",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "terror-macro",
+   "nome": "Imperador Terror Macro (Kaiser Crow)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dogma"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "megirl",
+   "nome": "General Megirl (Death Buffalo)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dogma"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "demon",
+   "nome": "Marechal Demon (Satan Snake)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jin-dogma"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yokai",
+   "nome": "Princesa Yokai (Satan Doll)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jin-dogma"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "onibi",
+   "nome": "Comandante Onibi (Onibibinba)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jin-dogma"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ghost",
+   "nome": "Doutor Ghost (Gold Ghost)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jin-dogma"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "witch",
+   "nome": "Oficial Witch (Majoringa)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jin-dogma"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "genkai",
+   "nome": "Mestre Genkai",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "henry",
+   "nome": "Professor Henry",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tani",
+   "nome": "Genjiro Tani",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "choro",
+   "nome": "Masao \"Choro\" Kozuka",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "harumi",
+   "nome": "Harumi Kusanami",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ryo",
+   "nome": "Ryo Kusanami",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "benkei",
+   "nome": "Benkei",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "masako",
+   "nome": "Masako Mizunuma",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "michiru",
+   "nome": "Michiru Ishikawa",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jiro",
+   "nome": "Jiro Tanihara",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "genero": "m"
+  }
+ ]
+}

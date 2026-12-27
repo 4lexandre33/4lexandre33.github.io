@@ -1,0 +1,25 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-revice",
+   "nome": "Vistamps",
+   "recurso": "demônios interiores",
+   "regras": [
+    "os Vistamps dão poderes, e cada Genome dá uma habilidade ou arma"
+   ],
+   "limites": [
+    "se Ikki morrer, Vice morre também",
+    "o Volcano Vistamp exige sincronia, ou a transformação pega fogo",
+    "usuários incompatíveis do Demons Driver viciam e envelhecem rápido"
+   ],
+   "niveis": [
+    "Genome",
+    "Remix",
+    "Ultimate"
+   ],
+   "fontes": [
+    "wp-kr-revice-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "eventos": [
+  {
+   "id": "ev-recrutado",
+   "titulo": "Baku Yorozu, rapaz azarado que sonha ser o Code Number Seven da CODE, entra numa luta contra Nightmares; o Comandante Zero o recruta e lhe dá o ZEZTZ Driver",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "baku",
+    "zero"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "despertar-de-poder",
+    "escola-de-herois"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "arco": "arco-kamen-rider-zeztz"
+  },
+  {
+   "id": "ev-treinado",
+   "titulo": "Baku descobre que a CODE o treinou desde criança, com outras crianças, para sonhar lucidamente, e descobre a verdade sobre a origem de Nem",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "baku",
+    "nem"
+   ],
+   "causas": [
+    "ev-recrutado"
+   ],
+   "gatilhos": [
+    "segredo-de-familia",
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "arco": "arco-kamen-rider-zeztz"
+  },
+  {
+   "id": "ev-nox",
+   "titulo": "NOX (Kensei Odaka) conserta o Knight Invoker e luta contra ZEZTZ como NOX Knight",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "nox",
+    "baku"
+   ],
+   "causas": [
+    "ev-treinado"
+   ],
+   "gatilhos": [
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "arco": "arco-kamen-rider-zeztz"
+  },
+  {
+   "id": "ev-dama",
+   "titulo": "a Dama ataca a CODE Japão; o Code Number Three trai Baku por ele proteger Nem, e Baku é morto",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "lady",
+    "code-tres",
+    "baku",
+    "nem"
+   ],
+   "causas": [
+    "ev-nox"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao",
+    "morte-anunciada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "arco": "arco-kamen-rider-zeztz",
+   "lugar": "code-japao"
+  },
+  {
+   "id": "ev-hospital",
+   "titulo": "Baku acorda num hospital logo depois do acidente inicial",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "baku"
+   ],
+   "causas": [
+    "ev-dama"
+   ],
+   "gatilhos": [
+    "regressao-no-tempo",
+    "renascer-com-memorias"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "arco": "arco-kamen-rider-zeztz",
+   "lugar": "hospital"
+  },
+  {
+   "id": "ev-premonicao",
+   "titulo": "ele decide que tudo foi uma premonição de um futuro perigoso, fica com o Driver e o que sabe, e reúne aliados",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "baku",
+    "fujimi",
+    "nasuka"
+   ],
+   "causas": [
+    "ev-hospital"
+   ],
+   "gatilhos": [
+    "profecia",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "arco": "arco-kamen-rider-zeztz"
+  },
+  {
+   "id": "ev-sieg",
+   "titulo": "Sieg, ex-Code Number One fundido a um Nightmare, volta depois de mil anos preso",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "sieg"
+   ],
+   "causas": [
+    "ev-premonicao"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "arco": "arco-kamen-rider-zeztz"
+  },
+  {
+   "id": "ev-arco-dois",
+   "titulo": "no segundo arco, Baku descobre que tudo foi um sonho e refaz o posto de comando no armário",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "baku"
+   ],
+   "causas": [
+    "ev-sieg"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "arco": "arco-kamen-rider-zeztz",
+   "lugar": "armario"
+  },
+  {
+   "id": "ev-casos-negros",
+   "titulo": "o Code Number Three é eliminado, mas a Somnia Capsem é roubada e usada em \"Casos Negros\", que transformam quem sonha com malícia em Nightmares; surge o Gore Nightmare Oblivion",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "code-tres",
+    "oblivion",
+    "baku"
+   ],
+   "causas": [
+    "ev-arco-dois"
+   ],
+   "gatilhos": [
+    "reliquia-roubada",
+    "maldicao"
+   ],
+   "muda": [
+    {
+     "personagem": "code-tres",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "arco": "arco-kamen-rider-zeztz",
+   "lugar": "mundo-sonhos-l"
+  }
+ ]
+}

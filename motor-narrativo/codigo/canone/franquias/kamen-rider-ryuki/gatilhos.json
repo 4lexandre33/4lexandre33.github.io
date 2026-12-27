@@ -1,0 +1,87 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-ryuki:batalha-real",
+   "nivel": 3,
+   "universo": "kamen-rider-ryuki",
+   "nome": "a batalha real",
+   "def": "os heróis são postos para lutar entre si até restar um, com um desejo de prêmio",
+   "pais": [
+    "jogo-mortal-anunciado"
+   ],
+   "exemplos": [
+    "ev-proteger",
+    "ev-regra"
+   ],
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "kamen-rider-ryuki:mundo-no-espelho",
+   "nivel": 3,
+   "universo": "kamen-rider-ryuki",
+   "nome": "o mundo no espelho",
+   "def": "os espelhos são portas para um mundo de monstros",
+   "pais": [
+    "portal-para-outro-reino"
+   ],
+   "exemplos": [
+    "ev-deck"
+   ],
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "kamen-rider-ryuki:contrato-com-monstro",
+   "nivel": 3,
+   "universo": "kamen-rider-ryuki",
+   "nome": "o contrato com o monstro",
+   "def": "o poder do herói vem de um monstro que ele precisa alimentar",
+   "pais": [
+    "negociacao",
+    "maldicao"
+   ],
+   "exemplos": [
+    "ev-dragreder"
+   ],
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "kamen-rider-ryuki:irmao-organizador",
+   "nivel": 3,
+   "universo": "kamen-rider-ryuki",
+   "nome": "o irmão organizador",
+   "def": "quem procura um parente descobre que ele organiza o jogo mortal",
+   "pais": [
+    "segredo-de-familia"
+   ],
+   "exemplos": [
+    "ev-yui",
+    "fl-tres-dias"
+   ],
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "kamen-rider-ryuki:final-escolhido",
+   "nivel": 3,
+   "universo": "kamen-rider-ryuki",
+   "nome": "o final escolhido",
+   "def": "a história tem finais diferentes conforme a escolha",
+   "pais": [
+    "o-enredo-diverge"
+   ],
+   "exemplos": [
+    "es-finais"
+   ],
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  }
+ ]
+}

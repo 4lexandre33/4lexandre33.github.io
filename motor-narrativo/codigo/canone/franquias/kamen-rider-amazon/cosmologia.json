@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Amazon (1974–1975)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "amazonia-japao",
+   "nome": "Amazônia e Japão",
+   "descricao": "a história começa na floresta amazônica e segue no Japão",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "ciencia-inca",
+   "nome": "ciência e magia incas",
+   "descricao": "a fonte da transformação de Amazon",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  }
+ ]
+}

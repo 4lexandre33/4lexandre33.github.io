@@ -1,0 +1,45 @@
+{
+ "fontes": [
+  {
+   "id": "wp-kamen-rider-manga",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://Www.Wikipedia.org/wiki/Kamen_Rider"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga-obra",
+   "titulo": "Kamen Rider Black (mangá)",
+   "tipo": "manga",
+   "anos": "1987–1988",
+   "cont": "manga"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "eventos": [
+  {
+   "id": "mg-black",
+   "titulo": "o mangá de Black reconta e reimagina a continuidade de Black e RX",
+   "ordem": 1,
+   "era": "era-serie",
+   "participantes": [
+    "kotaro"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "o-enredo-diverge"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kamen-rider-manga"
+   ],
+   "cont": "manga"
+  }
+ ]
+}

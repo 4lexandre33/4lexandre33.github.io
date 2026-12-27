@@ -10,7 +10,7 @@ lugares(L,['Ponte Seto','Shikoku','Tóquio deserta','Vale Milagroso','Campo dos 
 for i,n,l in [('imperio-crise','Império Crise',['grande-senhor']),('familia-sahara','família Sahara',None),('tropa-ninja','Tropa Ninja dos Homens-Fera',None)]: L.org(i,n,None,l,S)
 L.fem=set('reiko utako kyoko hitomi garonia maribaron'.split())
 L.elenco([('kotaro','Kotaro Minami (Kamen Rider Black RX)','herói',[],'mutante'),('reiko','Reiko Shiratori','aliado',[]),('shunkichi','Shunkichi Sahara','aliado',['familia-sahara']),('utako','Utako Sahara','aliado',['familia-sahara']),('joe','Joe da Névoa','aliado',[]),('kyoko','Kyoko Matoba','aliado',[]),('goro','Goro','aliado',[]),('shigeru','Shigeru Sahara','aliado',['familia-sahara']),('hitomi','Hitomi Sahara','aliado',['familia-sahara']),('garonia','Princesa Garonia','aliado',[]),('hayato-hayami','Hayato Hayami','neutro',[]),
- ('jark','General Jark','vilão',['imperio-crise'],'kaima'),('maribaron','Maribaron','vilão',['imperio-crise'],'kaima'),('dasmader','Dasmader','vilão',['imperio-crise'],'kaima'),('grande-senhor','Grande Senhor Crise','vilão',['imperio-crise'],'kaima'),('bosgan','Bosgan','vilão',['imperio-crise'],'kaima'),('gatezone','Gatezone','vilão',['imperio-crise'],'kaima'),('gedorian','Gedorian','vilão',['imperio-crise'],'kaima'),('chakram','Chakram','vilão',['imperio-crise'],'kaima'),('shadow-moon','Shadow Moon','vilão',[],'mutante')],S)
+ ('jark','General Jark','vilão',['imperio-crise'],'kaima'),('maribaron','Maribaron','neutro',['imperio-crise'],'kaima'),('dasmader','Dasmader','vilão',['imperio-crise'],'kaima'),('grande-senhor','Grande Senhor Crise','vilão',['imperio-crise'],'kaima'),('bosgan','Bosgan','vilão',['imperio-crise'],'kaima'),('gatezone','Gatezone','vilão',['imperio-crise'],'kaima'),('gedorian','Gedorian','vilão',['imperio-crise'],'kaima'),('chakram','Chakram','vilão',['imperio-crise'],'kaima'),('shadow-moon','Shadow Moon','vilão',[],'mutante')],S)
 L.linha('RX contra o Império Crise',[
  ('ev-sahara','depois da queda da Gorgom, Kotaro vive em paz com a família Sahara',['kotaro','shunkichi','utako','shigeru','hitomi'],['familia-adotiva','volta-para-casa']),
  ('ev-crise','o Império Crise chega para acabar com a humanidade e dominar a Terra',['grande-senhor','jark'],['invasao']),
@@ -21,7 +21,7 @@ L.linha('RX contra o Império Crise',[
  ('ev-deserto','uma falta de água transforma Tóquio num deserto (eps. 29–30)',['kotaro'],['fim-do-mundo-iminente'],'toquio-deserta'),
  ('ev-ponte-seto','uma batalha decisiva na Ponte Seto (ep. 33)',['kotaro'],['guerra-declarada'],'ponte-seto'),
  ('ev-investida','os Riders fazem uma investida final (ep. 46)',['kotaro'],['grupo-formado']),
- ('ev-final','o último episódio, "Um Amanhã Brilhante!" (ep. 47); o Império Crise é derrotado',['kotaro','grande-senhor'],['primeira-vitoria'])],S)
+ ('ev-final','o último episódio, "Um Amanhã Brilhante!" (ep. 47)',['kotaro','grande-senhor'],['primeira-vitoria'])],S)
 g=L.gat
 g('heroi-renascido-ao-sol','o herói renascido ao sol',3,'derrotado e sem o cinto, o herói ganha um poder novo da luz do sol',['perda-de-poder','despertar-de-poder'],['ev-recusa','ev-rx'])
 g('imperio-invasor','o império invasor',3,'um império de outro mundo quer acabar com a humanidade',['invasao'],['ev-crise'])

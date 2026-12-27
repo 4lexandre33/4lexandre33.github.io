@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "osaka",
+   "nome": "Osaka",
+   "fontes": [
+    "wp-kr-w"
+   ]
+  },
+  {
+   "id": "fukuoka",
+   "nome": "Fukuoka",
+   "fontes": [
+    "wp-kr-w"
+   ]
+  },
+  {
+   "id": "agencia-narumi",
+   "nome": "Agência de Detetives Narumi",
+   "fontes": [
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "mansao-sonozaki",
+   "nome": "mansão Sonozaki",
+   "fontes": [
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "fuuto-l",
+   "nome": "Fuuto",
+   "fontes": [
+    "wp-kr-w"
+   ]
+  }
+ ]
+}

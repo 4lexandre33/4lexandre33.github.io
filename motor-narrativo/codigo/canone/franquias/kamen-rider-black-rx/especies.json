@@ -1,0 +1,26 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kaima",
+   "nome": "Kaima",
+   "descricao": "raça de monstros do Império Crise",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "mutante",
+   "nome": "mutante",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  }
+ ]
+}

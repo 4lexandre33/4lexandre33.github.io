@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "gigi",
+   "termo": "Bracelete GiGi",
+   "original": "GiGi Armlet",
+   "def": "o artefato inca que dá poder ao Rider",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "gaga",
+   "termo": "Bracelete GaGa",
+   "original": "GaGa Armlet",
+   "def": "o bracelete de Gorgos",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "gedon-t",
+   "termo": "Gedon",
+   "original": "Gedon",
+   "def": "a organização amazônica que se alimenta de sangue humano",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "garanda-t",
+   "termo": "Império Garanda",
+   "original": "Garanda Empire",
+   "def": "a sucessora focada em Tóquio",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "akajusha-t",
+   "termo": "Akajusha",
+   "original": "Akajusha",
+   "def": "soldadas da Gedon",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "kurojusha-t",
+   "termo": "Kurojusha",
+   "original": "Kurojusha",
+   "def": "soldados da Garanda",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "homens-fera",
+   "termo": "Homens-Fera",
+   "original": "Beastmen",
+   "def": "os monstros das duas organizações",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "daisetsudan",
+   "termo": "Daisetsudan",
+   "original": "Daisetsudan",
+   "def": "o golpe que arranca um membro",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "super-daisetsudan",
+   "termo": "Super Daisetsudan",
+   "original": "Super Daisetsudan",
+   "def": "a versão que decapita",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "bomba-helio",
+   "termo": "Bomba de Hélio",
+   "original": "Helium Bomb",
+   "def": "arma da Garanda",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "op-mofo",
+   "termo": "Operação Mofo de Tóquio",
+   "original": "Tokyo Mold Destruction Operation",
+   "def": "plano da Garanda de espalhar mofo",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "op-chamas",
+   "termo": "Operação Mar de Chamas",
+   "original": "Tokyo Sea of Flames Operation",
+   "def": "plano de incendiar Tóquio",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "op-frigideira",
+   "termo": "Operação Frigideira",
+   "original": "Tokyo Frying Pan Operation",
+   "def": "plano de esquentar Tóquio",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "op-terremoto",
+   "termo": "Operação Grande Terremoto",
+   "original": "Massive Earthquake Operation",
+   "def": "plano de causar um terremoto",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "escrita-inca",
+   "termo": "escrita inca de cordas",
+   "original": "Incan rope-pattern writing",
+   "def": "a escrita ligada ao mistério",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "chu-chu",
+   "termo": "chu-chu",
+   "original": "Chu-chu chant",
+   "def": "o hábito do Homem-Fera Toupeira",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "ciencia-inca-t",
+   "termo": "ciência e magia incas",
+   "original": "Incan science and magic",
+   "def": "a fonte da transformação",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "imperador-real",
+   "termo": "Verdadeiro Grande Imperador Zero",
+   "original": "Real Great Emperor Zero",
+   "def": "o título de Zero",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "governante",
+   "termo": "o Governante",
+   "original": "Ruler",
+   "def": "o nome de Zero antes de se revelar",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "lanca-zero",
+   "termo": "lança de Zero",
+   "original": "Zero's lance",
+   "def": "anula o Bracelete GiGi",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "sic",
+   "termo": "prólogo S.I.C.",
+   "original": "S.I.C. prologue",
+   "def": "história separada com Pré-Amazon, Kitty e Jungler",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

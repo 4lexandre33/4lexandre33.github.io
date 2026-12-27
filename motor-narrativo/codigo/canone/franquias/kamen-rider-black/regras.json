@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "em parte: a Gorgom é um culto, e os poderes vêm de uma cirurgia de ciborgue mutante",
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-black"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a cirurgia que transforma os candidatos em Reis do Século; no jogo, a King Stone dentro de Kotaro",
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-black"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Kotaro e Nobuhiko são sequestrados e operados no aniversário de 19 anos",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a rivalidade é de vida ou morte: só um sobrevive para virar Rei da Criação",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve limites; a lavagem cerebral de Kotaro ficou incompleta",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "Kotaro e Nobuhiko, nascidos no mesmo eclipse e transformados pela Gorgom em candidatos a Rei da Criação",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "o poder do Rei da Criação passa ao sucessor eleito",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "cirurgia de ciborgue mutante",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte cita pelos títulos as mortes dos sacerdotes Bishum, Baraom e Darom, sem detalhes",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo nem outras dimensões",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses; o Rei da Criação é o líder de um culto",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e mutantes",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  }
+ ]
+}

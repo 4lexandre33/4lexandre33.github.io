@@ -1,0 +1,46 @@
+{
+ "lugares": [
+  {
+   "id": "furasu",
+   "nome": "Escola Furasu",
+   "fontes": [
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "academia",
+   "nome": "Academia de Alquimistas",
+   "fontes": [
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "ouroboros-l",
+   "nome": "Mundo Ouroboros",
+   "fontes": [
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "porta-escuridao",
+   "nome": "Porta da Escuridão",
+   "fontes": [
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "kitchen-ichinose",
+   "nome": "Kitchen Ichinose",
+   "fontes": [
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "segunda-terra-l",
+   "nome": "Segunda Terra",
+   "fontes": [
+    "wp-kr-gotchard-personagens"
+   ]
+  }
+ ]
+}

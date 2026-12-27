@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "em parte: a base é a cirurgia de ciborgue, mas o Jin Dogma tem uma feiticeira, a Oficial Witch",
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-super-1"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a cirurgia cibernética feita para o espaço e a transformação de Super Rider, completada pelo treino marcial",
+   "fontes": [
+    "wp-kr-super-1"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-super-1"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Kazuya se oferece para a cirurgia do programa espacial e depois treina com o mestre Genkai",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "os cientistas da base morrem no ataque do Dogma",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não especifica; um episódio sugere que a troca das Cinco Mãos pode falhar",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem recebeu a cirurgia espacial; o Dogma também usa ciborgues",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a fonte não descreve herança de poderes",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "cirurgia cibernética para o espaço e as Cinco Mãos ligadas à transformação",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva para os chefes do Dogma e do Jin Dogma",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo; o Dogma vem da Nebulosa Escura B-26",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e ciborgues",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  }
+ ]
+}

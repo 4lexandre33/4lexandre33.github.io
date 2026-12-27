@@ -1,0 +1,717 @@
+{
+ "formato": 1,
+ "descricao": "Blade & Soul (raças, classes e escolas) e Cowboy Bebop (sistema solar colonizado, portais e sindicatos), ligados às regras do mundo",
+ "bladeAndSoul": {
+  "fontes": [
+   {
+    "id": "fandom-bns-racas",
+    "titulo": "Races — Blade and Soul Wiki",
+    "url": "https://bladeandsoul.fandom.com/wiki/Races?cb=1227&"
+   },
+   {
+    "id": "wp-bns",
+    "titulo": "Blade & Soul — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Blade_%26_Soul"
+   },
+   {
+    "id": "tvt-bns",
+    "titulo": "Blade & Soul (video game) — TV Tropes",
+    "url": "https://tvtropes.org/pmwiki/pmwiki.php/Videogame/BladeAndSoul"
+   },
+   {
+    "id": "tvt-bns-anime",
+    "titulo": "Blade & Soul (anime) — TV Tropes",
+    "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/BladeAndSoul"
+   },
+   {
+    "id": "fd-bns-tomo",
+    "titulo": "Missão do Tomo Marcial (Act 0, Chapter 5) — Blade & Soul Wiki",
+    "url": "https://bladeandsoul.fandom.com/wiki/File:Skill_icon_destroyer_0-7-0.png"
+   },
+   {
+    "id": "fd-bns-mecanicas",
+    "titulo": "Mechanics — Blade & Soul Wiki",
+    "url": "https://bladeandsoul.fandom.com/wiki/Mechanics?cb=2380&"
+   },
+   {
+    "id": "gp-bns-soul-searching",
+    "titulo": "Soul Searching — Blade & Soul Wiki",
+    "url": "https://bladeandsoul.gamepedia.com/Soul_Searching"
+   },
+   {
+    "id": "tvmaze-bns",
+    "titulo": "Blade & Soul — TVmaze",
+    "url": "https://www.tvmaze.com/shows/5893/blade-soul"
+   },
+   {
+    "id": "pv-bns",
+    "titulo": "Blade and Soul — Prime Video",
+    "url": "https://primevideo.com/detail/Blade-and-Soul/0HVL7ZQKI0VULLA3EKM0JGWBPB"
+   },
+   {
+    "id": "tvdb-bns-3",
+    "titulo": "Blade & Soul, episódio 3 — TheTVDB",
+    "url": "https://thetvdb.com/series/blade-and-soul/episodes/4845718"
+   },
+   {
+    "id": "tvdb-bns-9",
+    "titulo": "Blade & Soul, episódio 9 — TheTVDB",
+    "url": "https://thetvdb.plex.tv/series/blade-and-soul/episodes/4845728"
+   },
+   {
+    "id": "techspot-bns",
+    "titulo": "Blade & Soul — TechSpot",
+    "url": "https://www.techspot.com/downloads/7313-blade-and-soul.html"
+   }
+  ],
+  "racas": [
+   {
+    "nome": "Gon",
+    "simbolo": "Dragão Azul",
+    "fontes": [
+     "wp-bns"
+    ]
+   },
+   {
+    "nome": "Jin",
+    "simbolo": "Tartaruga Negra",
+    "fontes": [
+     "wp-bns"
+    ]
+   },
+   {
+    "nome": "Yun",
+    "simbolo": "Pássaro Vermelhão",
+    "fontes": [
+     "wp-bns"
+    ]
+   },
+   {
+    "nome": "Lyn",
+    "simbolo": "Tigre Branco",
+    "fontes": [
+     "wp-bns"
+    ]
+   }
+  ],
+  "classes": [
+   {
+    "classe": "Assassin",
+    "racas": [
+     "Jin",
+     "Lyn"
+    ],
+    "fontes": [
+     "fandom-bns-racas"
+    ]
+   },
+   {
+    "classe": "Astromancer",
+    "racas": [
+     "Lyn"
+    ],
+    "fontes": [
+     "fandom-bns-racas"
+    ]
+   },
+   {
+    "classe": "Blade Dancer",
+    "racas": [
+     "Lyn"
+    ],
+    "fontes": [
+     "fandom-bns-racas"
+    ]
+   },
+   {
+    "classe": "Blade Master",
+    "racas": [
+     "Jin",
+     "Yun"
+    ],
+    "fontes": [
+     "fandom-bns-racas"
+    ]
+   },
+   {
+    "classe": "Destroyer",
+    "racas": [
+     "Gon"
+    ],
+    "fontes": [
+     "fandom-bns-racas"
+    ]
+   },
+   {
+    "classe": "Dual Blades",
+    "racas": [
+     "Jin",
+     "Yun"
+    ],
+    "fontes": [
+     "fandom-bns-racas"
+    ]
+   },
+   {
+    "classe": "Force Master",
+    "racas": [
+     "Gon",
+     "Yun",
+     "Lyn"
+    ],
+    "fontes": [
+     "fandom-bns-racas"
+    ]
+   },
+   {
+    "classe": "Gunslinger",
+    "racas": [
+     "Jin",
+     "Yun",
+     "Lyn"
+    ],
+    "fontes": [
+     "fandom-bns-racas"
+    ]
+   },
+   {
+    "classe": "Kung Fu Master",
+    "racas": [
+     "Gon",
+     "Jin",
+     "Yun"
+    ],
+    "fontes": [
+     "fandom-bns-racas"
+    ]
+   },
+   {
+    "classe": "Soul Fighter",
+    "racas": [
+     "Gon",
+     "Jin",
+     "Yun"
+    ],
+    "fontes": [
+     "fandom-bns-racas"
+    ]
+   },
+   {
+    "classe": "Summoner",
+    "racas": [
+     "Lyn"
+    ],
+    "fontes": [
+     "fandom-bns-racas"
+    ]
+   },
+   {
+    "classe": "Warden",
+    "racas": [
+     "Gon",
+     "Jin",
+     "Lyn"
+    ],
+    "fontes": [
+     "fandom-bns-racas"
+    ]
+   },
+   {
+    "classe": "Warlock",
+    "racas": [
+     "Jin",
+     "Lyn"
+    ],
+    "fontes": [
+     "fandom-bns-racas"
+    ]
+   },
+   {
+    "classe": "Zen Archer",
+    "racas": [
+     "Jin",
+     "Yun"
+    ],
+    "fontes": [
+     "fandom-bns-racas"
+    ]
+   }
+  ],
+  "escolas": [
+   {
+    "id": "hongmoon",
+    "nome": "Escola Hongmoon",
+    "fontes": [
+     "tvt-bns"
+    ]
+   },
+   {
+    "id": "dominio-talus",
+    "nome": "Domínio Talus",
+    "fontes": [
+     "tvt-bns"
+    ]
+   },
+   {
+    "id": "resistencia-skyhaven",
+    "nome": "Resistência Skyhaven",
+    "fontes": [
+     "tvt-bns"
+    ]
+   },
+   {
+    "id": "exercito-stratus",
+    "nome": "Exército Stratus",
+    "fontes": [
+     "tvt-bns"
+    ]
+   },
+   {
+    "id": "oito-mestres",
+    "nome": "Oito Mestres",
+    "fontes": [
+     "tvt-bns"
+    ]
+   },
+   {
+    "id": "guardioes",
+    "nome": "Guardiões",
+    "fontes": [
+     "tvt-bns"
+    ]
+   },
+   {
+    "id": "imperio-param",
+    "nome": "Império Param",
+    "fontes": [
+     "wp-bns"
+    ]
+   },
+   {
+    "id": "gangue-prazer",
+    "nome": "Gangue do Prazer",
+    "fontes": [
+     "tvdb-bns-3"
+    ]
+   }
+  ],
+  "regrasDoMundo": [
+   {
+    "id": "fonte-do-poder",
+    "resposta": "o chi, a energia vital de cada um",
+    "fontes": [
+     "tvt-bns"
+    ]
+   },
+   {
+    "id": "quem-pode",
+    "resposta": "artistas marciais das quatro raças, em classes como Mestre da Lâmina, Mestre da Força, Mestre do Kung Fu, Bruxo e Invocador",
+    "fontes": [
+     "tvt-bns"
+    ]
+   },
+   {
+    "id": "especies",
+    "resposta": "Jin, Gon, Lyn e Yun, além de demônios",
+    "fontes": [
+     "wp-bns",
+     "tvt-bns"
+    ]
+   }
+  ]
+ },
+ "cowboyBebop": {
+  "fontes": [
+   {
+    "id": "wp-bebop",
+    "titulo": "Cowboy Bebop — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Cowboy_Bebop"
+   },
+   {
+    "id": "wp-bebop-episodios",
+    "titulo": "List of Cowboy Bebop episodes — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes"
+   },
+   {
+    "id": "wp-bebop-personagens",
+    "titulo": "List of Cowboy Bebop characters — Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_characters"
+   }
+  ],
+  "lugares": [
+   {
+    "id": "terra",
+    "nome": "Terra",
+    "fontes": [
+     "wp-bebop"
+    ]
+   },
+   {
+    "id": "marte",
+    "nome": "Marte",
+    "fontes": [
+     "wp-bebop"
+    ]
+   },
+   {
+    "id": "ganimedes",
+    "nome": "Ganimedes",
+    "fontes": [
+     "wp-bebop"
+    ]
+   },
+   {
+    "id": "venus",
+    "nome": "Vênus",
+    "fontes": [
+     "wp-bebop-episodios"
+    ]
+   },
+   {
+    "id": "calisto",
+    "nome": "Calisto",
+    "fontes": [
+     "wp-bebop-episodios"
+    ]
+   },
+   {
+    "id": "tita",
+    "nome": "Titã",
+    "fontes": [
+     "wp-bebop-episodios"
+    ]
+   },
+   {
+    "id": "europa",
+    "nome": "Europa",
+    "fontes": [
+     "wp-bebop-episodios"
+    ]
+   },
+   {
+    "id": "tijuana",
+    "nome": "colônia do asteroide Tijuana",
+    "fontes": [
+     "wp-bebop-episodios"
+    ]
+   },
+   {
+    "id": "bebop-nave",
+    "nome": "a nave Bebop",
+    "fontes": [
+     "wp-bebop"
+    ]
+   },
+   {
+    "id": "loja-de-annie",
+    "nome": "loja de conveniência de Annie",
+    "fontes": [
+     "wp-bebop-personagens"
+    ]
+   },
+   {
+    "id": "parque-espacial",
+    "nome": "parque de diversões com tema espacial",
+    "fontes": [
+     "wp-bebop-episodios"
+    ]
+   }
+  ],
+  "organizacoes": [
+   {
+    "id": "tripulacao-bebop",
+    "nome": "tripulação da Bebop",
+    "fontes": [
+     "wp-bebop"
+    ]
+   },
+   {
+    "id": "dragao-vermelho",
+    "nome": "Sindicato Dragão Vermelho",
+    "fontes": [
+     "wp-bebop"
+    ]
+   },
+   {
+    "id": "issp",
+    "nome": "Polícia Interplanetária (ISSP)",
+    "fontes": [
+     "wp-bebop"
+    ]
+   },
+   {
+    "id": "anciaos",
+    "nome": "anciãos do sindicato (o Van)",
+    "fontes": [
+     "wp-bebop-personagens"
+    ]
+   },
+   {
+    "id": "big-shot",
+    "nome": "programa Big Shot",
+    "fontes": [
+     "wp-bebop-personagens"
+    ]
+   },
+   {
+    "id": "scratch",
+    "nome": "seita SCRATCH",
+    "fontes": [
+     "wp-bebop-episodios"
+    ]
+   }
+  ],
+  "glossario": [
+   {
+    "termo": "portal do hiperespaço",
+    "def": "o portal cujo acidente deixou a Terra quase inabitável",
+    "fontes": [
+     "wp-bebop"
+    ]
+   },
+   {
+    "termo": "ISSP",
+    "def": "a polícia do Sistema Solar que criou os contratos de recompensa",
+    "fontes": [
+     "wp-bebop"
+    ]
+   },
+   {
+    "termo": "cowboy",
+    "def": "caçador de recompensas registrado",
+    "fontes": [
+     "wp-bebop"
+    ]
+   },
+   {
+    "termo": "sistema de contratos",
+    "def": "criminosos entregues vivos em troca de recompensa",
+    "fontes": [
+     "wp-bebop"
+    ]
+   },
+   {
+    "termo": "Bebop",
+    "def": "a nave de onde a tripulação trabalha",
+    "fontes": [
+     "wp-bebop"
+    ]
+   },
+   {
+    "termo": "Dragão Vermelho",
+    "def": "o sindicato do crime central na história",
+    "fontes": [
+     "wp-bebop"
+    ]
+   },
+   {
+    "termo": "o Van",
+    "def": "os anciãos que comandam o Dragão Vermelho",
+    "fontes": [
+     "wp-bebop-personagens"
+    ]
+   },
+   {
+    "termo": "Bloody-Eye",
+    "def": "a droga que Vicious negocia em Calisto",
+    "fontes": [
+     "wp-bebop-episodios"
+    ]
+   },
+   {
+    "termo": "Portal Astral",
+    "def": "o portal de viagem com cabines de pedágio que Hex sabotou",
+    "fontes": [
+     "wp-bebop-episodios"
+    ]
+   },
+   {
+    "termo": "doença de Vênus",
+    "def": "a doença de Vênus que deixou Stella cega",
+    "fontes": [
+     "wp-bebop-personagens"
+    ]
+   },
+   {
+    "termo": "Grey Ash",
+    "def": "a planta que cura a doença de Vênus",
+    "fontes": [
+     "wp-bebop-personagens"
+    ]
+   },
+   {
+    "termo": "Big Shot",
+    "def": "o programa de TV sobre recompensas",
+    "fontes": [
+     "wp-bebop-personagens"
+    ]
+   },
+   {
+    "termo": "cão de dados",
+    "def": "o papel de Ein, corgi de inteligência quase humana",
+    "fontes": [
+     "wp-bebop"
+    ]
+   },
+   {
+    "termo": "sono criogênico",
+    "def": "o congelamento que salvou Faye e lhe tirou a memória",
+    "fontes": [
+     "wp-bebop"
+    ]
+   },
+   {
+    "termo": "olho artificial",
+    "def": "o olho que Spike tem",
+    "fontes": [
+     "wp-bebop"
+    ]
+   },
+   {
+    "termo": "braço cibernético",
+    "def": "o braço que Jet escolheu depois de perder o dele",
+    "fontes": [
+     "wp-bebop-personagens"
+    ]
+   },
+   {
+    "termo": "guerra de Titã",
+    "def": "a guerra de que Gren e Electra são veteranos",
+    "fontes": [
+     "wp-bebop-personagens"
+    ]
+   },
+   {
+    "termo": "nanomáquinas",
+    "def": "a arma que Vincent quer soltar no filme",
+    "fontes": [
+     "wp-bebop-personagens"
+    ]
+   },
+   {
+    "termo": "monorracer",
+    "def": "o veículo que Spike leva à Terra",
+    "fontes": [
+     "wp-bebop-episodios"
+    ]
+   },
+   {
+    "termo": "fita Betamax",
+    "def": "a fita com Faye adolescente",
+    "fontes": [
+     "wp-bebop-episodios"
+    ]
+   },
+   {
+    "termo": "SCRATCH",
+    "def": "a seita do Dr. Londes",
+    "fontes": [
+     "wp-bebop-episodios"
+    ]
+   },
+   {
+    "termo": "ecoterrorista",
+    "def": "Twinkle Maria Murdoch e seus mísseis de vírus",
+    "fontes": [
+     "wp-bebop-episodios"
+    ]
+   },
+   {
+    "termo": "supersoldado",
+    "def": "Mad Pierrot, assassino experimental",
+    "fontes": [
+     "wp-bebop-episodios"
+    ]
+   },
+   {
+    "termo": "colônia de Tijuana",
+    "def": "onde começa a primeira caçada",
+    "fontes": [
+     "wp-bebop-episodios"
+    ]
+   },
+   {
+    "termo": "lagosta de Ganimedes",
+    "def": "a origem da massa mutante que infesta a Bebop",
+    "fontes": [
+     "wp-bebop-episodios"
+    ]
+   },
+   {
+    "termo": "sindicato",
+    "def": "organização criminosa de Marte",
+    "fontes": [
+     "wp-bebop-episodios"
+    ]
+   },
+   {
+    "termo": "caçador de recompensas",
+    "def": "quem vive das recompensas da ISSP",
+    "fontes": [
+     "wp-bebop"
+    ]
+   },
+   {
+    "termo": "urso explosivo",
+    "def": "a arma do Teddy Bomber",
+    "fontes": [
+     "wp-bebop-episodios"
+    ]
+   },
+   {
+    "termo": "mina de asteroide",
+    "def": "onde Spike, Faye e V.T. ficam presos",
+    "fontes": [
+     "wp-bebop-episodios"
+    ]
+   },
+   {
+    "termo": "hacker",
+    "def": "o ofício de Ed, \"Radical Edward\"",
+    "fontes": [
+     "wp-bebop-personagens"
+    ]
+   },
+   {
+    "termo": "Musashi",
+    "def": "a persona de samurai que Andy adota",
+    "fontes": [
+     "wp-bebop-personagens"
+    ]
+   }
+  ],
+  "eventosDoMundo": [
+   {
+    "id": "ev-portal",
+    "titulo": "um acidente com um portal do hiperespaço deixa a Terra quase inabitável, e a humanidade coloniza o Sistema Solar",
+    "fontes": [
+     "wp-bebop"
+    ]
+   },
+   {
+    "id": "ev-issp-contratos",
+    "titulo": "com o crime em alta, a ISSP cria os contratos legais de recompensa",
+    "fontes": [
+     "wp-bebop"
+    ]
+   }
+  ],
+  "regrasDoMundo": [
+   {
+    "id": "sobrenatural",
+    "resposta": "não: o mundo é de ficção científica; a fonte não registra magia nem poderes sobrenaturais",
+    "fontes": [
+     "wp-bebop"
+    ]
+   },
+   {
+    "id": "tecnologia",
+    "resposta": "naves espaciais, o portal do hiperespaço (causa do desastre na Terra), hacking e cidades de estilo cyberpunk; Spike tem um olho artificial e Jet um braço cibernético; existem sono criogênico e um corgi geneticamente alterado",
+    "fontes": [
+     "wp-bebop",
+     "wp-bebop-personagens"
+    ]
+   }
+  ]
+ }
+}

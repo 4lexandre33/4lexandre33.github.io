@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Agito (2001–2002)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "cidade-agito",
+   "nome": "a cidade dos assassinatos",
+   "descricao": "a cidade sem nome onde os Desconhecidos matam",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "natureza-agito",
+   "nome": "a natureza de Agito",
+   "descricao": "a verdadeira natureza de Agito vai decidir o destino da humanidade",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  }
+ ]
+}

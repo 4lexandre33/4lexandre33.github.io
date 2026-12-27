@@ -50,7 +50,7 @@ class KRL(Lote):
         conts = [{'id': 'serie', 'nome': s.nome_serie, 'canonicidade': 'principal'}] + [c for _, c in cont_extra]
         s.gravar({'id': s.fid, 'formato': 1, 'nome': s.nome_serie, 'criadores': list(criadores), 'generos': list(generos), 'tags': ['kamen-rider', s.era_kr],
                   'grupo': 'kamen-rider', 'obras': obras, 'continuidades': conts,
-                  'referencias': {'arcos': [s.nome_serie], 'fonte': s.fonte, 'personagensNomeados': s._nomeados, 'personagensNomeadosNota': nota or 'personagens citados na página da série'}})
+                  'referencias': {'arcos': [a['nome'] for a in s.d['arcos']], 'fonte': s.fonte, 'personagensNomeados': s._nomeados, 'personagensNomeadosNota': nota or 'personagens citados na página da série'}})
     def nomeados(s, n): s._nomeados = n
 
 def regras(L, d, f):

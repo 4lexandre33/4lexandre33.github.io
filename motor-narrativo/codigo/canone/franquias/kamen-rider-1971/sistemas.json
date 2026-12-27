@@ -1,0 +1,20 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-1971",
+   "nome": "corpo de ciborgue",
+   "recurso": "força, velocidade e resistência",
+   "regras": [
+    "Takeshi deveria virar um híbrido de gafanhoto e fugiu antes da lavagem cerebral",
+    "Hayato foi salvo da lavagem cerebral por Takeshi"
+   ],
+   "limites": [
+    "a fonte só registra que há um episódio chamado \"Takeshi Hongo não consegue se transformar\""
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  }
+ ]
+}

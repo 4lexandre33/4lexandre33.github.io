@@ -1,0 +1,23 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-den-o",
+   "nome": "Den-O pelo tempo",
+   "ordem": 1,
+   "obra": "kamen-rider-den-o",
+   "eventos": [
+    "ev-passe",
+    "ev-possuido",
+    "ev-den-o",
+    "ev-denliner",
+    "ev-taros",
+    "ev-zeronos",
+    "ev-deneb",
+    "ev-juncao"
+   ],
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  }
+ ]
+}

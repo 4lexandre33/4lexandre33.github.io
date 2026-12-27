@@ -1,0 +1,24 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-build",
+   "nome": "A guerra das três nações",
+   "ordem": 1,
+   "obra": "kamen-rider-build",
+   "eventos": [
+    "ev-nascita",
+    "ev-ryuga",
+    "ev-pandora",
+    "ev-katsuragi",
+    "ev-hard-smash",
+    "ev-kazumi",
+    "ev-gentoku",
+    "ev-evolto"
+   ],
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+ "termos": [
+  {
+   "id": "vistamp",
+   "termo": "Vistamp",
+   "original": "Vistamp",
+   "def": "carimbo que usa o demônio interior",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "giff-stamp",
+   "termo": "Giff Stamp",
+   "original": "Giff Stamp",
+   "def": "o carimbo original de onde os Vistamps vieram",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "revice-driver",
+   "termo": "Revice Driver",
+   "original": "Revice Driver",
+   "def": "o cinto de Revi e Vice",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "rex-vistamp",
+   "termo": "Rex Vistamp",
+   "original": "Rex Vistamp",
+   "def": "Vistamp de dinossauro",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "remix",
+   "termo": "Remix",
+   "original": "Remix",
+   "def": "fusão num estado animal",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "buddy-buckle",
+   "termo": "Buddy Buckle",
+   "original": "Buddy Buckle",
+   "def": "cinto que liga Vice ao Revice Driver",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "genome",
+   "termo": "Genome",
+   "original": "Genome",
+   "def": "formas baseadas em Riders anteriores",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "genomix",
+   "termo": "Genomix",
+   "original": "Genomix",
+   "def": "o equivalente dos Demons",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "deadman-t",
+   "termo": "Deadman",
+   "original": "Deadman",
+   "def": "monstro do demônio interior",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "proto-vistamp",
+   "termo": "Proto Vistamp",
+   "original": "Proto Vistamp",
+   "def": "carimbo que cria Deadmen",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "fases",
+   "termo": "Fase 2 e Fase 3",
+   "original": "Phase 2 / Phase 3",
+   "def": "estágios de evolução dos Deadmen",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "gifftex",
+   "termo": "Gifftex Deadman",
+   "original": "Gifftex Deadman",
+   "def": "o Deadman mais avançado",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "gifftarian",
+   "termo": "Gifftarian",
+   "original": "Gifftarian",
+   "def": "demônio criado pelo Giff Stamp",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "giffdemos",
+   "termo": "Giffdemos",
+   "original": "Giffdemos",
+   "def": "demônio da energia de Giff",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "giff-junior",
+   "termo": "Giff Junior",
+   "original": "Giff Junior",
+   "def": "soldados dos Deadmans",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "demons-driver",
+   "termo": "Demons Driver",
+   "original": "Demons Driver",
+   "def": "cinto que contém Vail",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "sarcofago",
+   "termo": "Sarcófago de Giff",
+   "original": "Giff's Sarcophagus",
+   "def": "a crisálida de Giff",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "giffard-rex",
+   "termo": "Giffard Rex",
+   "original": "Giffard Rex",
+   "def": "Vistamp duplo do Ultimate Revice",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "fifty-gale",
+   "termo": "Fifty Gale",
+   "original": "Fifty Gale",
+   "def": "Vistamp de Kamen Rider Igarashi",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "desire-royale",
+   "termo": "Desire Royale",
+   "original": "Desire Royale",
+   "def": "torneio do filme Geats × Revice",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "blue-bird-t",
+   "termo": "Blue Bird",
+   "original": "Blue Bird",
+   "def": "a organização da fusão Fenix-Weekend",
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

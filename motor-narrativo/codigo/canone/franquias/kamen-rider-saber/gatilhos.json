@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-saber:escritor-heroi",
+   "nivel": 3,
+   "universo": "kamen-rider-saber",
+   "nome": "o escritor herói",
+   "def": "um romancista vira espadachim e protege o mundo das histórias",
+   "pais": [
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-livraria",
+    "ev-saber"
+   ],
+   "fontes": [
+    "wp-kr-saber"
+   ]
+  },
+  {
+   "id": "kamen-rider-saber:amiga-de-infancia-perdida",
+   "nivel": 3,
+   "universo": "kamen-rider-saber",
+   "nome": "a amiga de infância perdida",
+   "def": "o herói esqueceu a amiga raptada e luta para resgatá-la",
+   "pais": [
+    "perda-de-memoria",
+    "ameaca-a-familia"
+   ],
+   "exemplos": [
+    "ev-livro",
+    "ev-luna"
+   ],
+   "fontes": [
+    "wp-kr-saber"
+   ]
+  },
+  {
+   "id": "kamen-rider-saber:espadachim-traidor",
+   "nivel": 3,
+   "universo": "kamen-rider-saber",
+   "nome": "o espadachim traidor",
+   "def": "um espadachim da ordem trai os companheiros",
+   "pais": [
+    "traicao-da-organizacao"
+   ],
+   "exemplos": [
+    "ev-calibur"
+   ],
+   "fontes": [
+    "wp-kr-saber"
+   ]
+  },
+  {
+   "id": "kamen-rider-saber:ordem-corrupta",
+   "nivel": 3,
+   "universo": "kamen-rider-saber",
+   "nome": "a ordem corrupta",
+   "def": "a própria ordem do herói o acusa e esconde segredos",
+   "pais": [
+    "lei-injusta",
+    "governo-mundial-esconde"
+   ],
+   "exemplos": [
+    "ev-traidor",
+    "ev-conselho"
+   ],
+   "fontes": [
+    "wp-kr-saber"
+   ]
+  },
+  {
+   "id": "kamen-rider-saber:mundo-dos-livros",
+   "nivel": 3,
+   "universo": "kamen-rider-saber",
+   "nome": "o mundo dos livros",
+   "def": "existe um mundo feito de histórias, e seus livros dão poderes",
+   "pais": [
+    "portal-para-outro-reino",
+    "verdade-do-mundo"
+   ],
+   "exemplos": [
+    "ev-saber",
+    "ev-luna"
+   ],
+   "fontes": [
+    "wp-kr-saber"
+   ]
+  }
+ ]
+}

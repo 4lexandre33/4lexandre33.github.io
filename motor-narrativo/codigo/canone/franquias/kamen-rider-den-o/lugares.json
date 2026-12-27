@@ -1,0 +1,46 @@
+{
+ "lugares": [
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "kagoshima",
+   "nome": "Kagoshima",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "toquio",
+   "nome": "Tóquio",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "mundo-demoniaco",
+   "nome": "Mundo Demoníaco",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "pais-das-maravilhas",
+   "nome": "País das Maravilhas",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "denliner",
+   "nome": "DenLiner",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  }
+ ]
+}

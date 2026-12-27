@@ -1,0 +1,2908 @@
+{
+ "semente": "cb-h01",
+ "itens": [
+  {
+   "franquia": "akame-ga-kill",
+   "modulo": "regras",
+   "id": "divindades",
+   "afirmacao": "deuses ou seres superiores existem e intervêm? → a fonte não descreve deuses",
+   "fontes": [
+    {
+     "id": "wp-agk-personagens",
+     "titulo": "List of Akame ga Kill! characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Akame_ga_Kill!_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "astra-lost-in-space",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → a fonte não diz a origem da esfera",
+   "fontes": [
+    {
+     "id": "wp-astra",
+     "titulo": "Astra Lost in Space — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Astra_Lost_in_Space"
+    }
+   ]
+  },
+  {
+   "franquia": "basilisk",
+   "modulo": "regras",
+   "id": "limites",
+   "afirmacao": "o que o poder não pode fazer; fraquezas e regras que o contêm → a fonte só cita um limite: os olhos de Hyouma só funcionam à noite",
+   "fontes": [
+    {
+     "id": "wp-kouga-ninja-scrolls",
+     "titulo": "The Kouga Ninja Scrolls — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/The_Kouga_Ninja_Scrolls"
+    }
+   ]
+  },
+  {
+   "franquia": "berserk",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → Griffith pelo Behelit, os Apóstolos, Guts pela armadura e bruxas e magos como Flora, Schierke e Farnese",
+   "fontes": [
+    {
+     "id": "wp-berserk",
+     "titulo": "Berserk (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Berserk_(manga)"
+    }
+   ]
+  },
+  {
+   "franquia": "black-clover",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → a mana, o poder mágico com que todos nascem",
+   "fontes": [
+    {
+     "id": "wp-bc",
+     "titulo": "Black Clover — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Black_Clover"
+    }
+   ]
+  },
+  {
+   "franquia": "blade-and-soul",
+   "modulo": "eventos",
+   "id": "ev-brightstone",
+   "afirmacao": "a Vila Brightstone é atacada pelo Domínio Talus; no Ato 3, depois de matar Iksanun, Ilsim descobre pelo prefeito Taywo que ele era seu pai",
+   "fontes": [
+    {
+     "id": "tvt-bns",
+     "titulo": "Blade & Soul (video game) — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Videogame/BladeAndSoul"
+    }
+   ]
+  },
+  {
+   "franquia": "blade-and-soul",
+   "modulo": "personagens",
+   "id": "cricket",
+   "afirmacao": "Cricket · protagonista · artes Hongmoon",
+   "fontes": [
+    {
+     "id": "tvt-bns",
+     "titulo": "Blade & Soul (video game) — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Videogame/BladeAndSoul"
+    },
+    {
+     "id": "fd-bns-tomo",
+     "titulo": "Missão do Tomo Marcial (Act 0, Chapter 5) — Blade & Soul Wiki",
+     "url": "https://bladeandsoul.fandom.com/wiki/File:Skill_icon_destroyer_0-7-0.png"
+    }
+   ]
+  },
+  {
+   "franquia": "blade-and-soul",
+   "modulo": "regras",
+   "id": "heranca",
+   "afirmacao": "se o poder passa de pais para filhos ou por linhagem → a fonte não descreve herança do chi; as raças vêm dos Quatro Deuses",
+   "fontes": [
+    {
+     "id": "tvt-bns",
+     "titulo": "Blade & Soul (video game) — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Videogame/BladeAndSoul"
+    }
+   ]
+  },
+  {
+   "franquia": "bleach",
+   "modulo": "regras",
+   "id": "tecnologia",
+   "afirmacao": "o nível de tecnologia do mundo e como ela convive com o poder → cenário moderno, com carros e escola; a fonte não descreve a tecnologia da Soul Society",
+   "fontes": [
+    {
+     "id": "wp-bleach",
+     "titulo": "Bleach (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bleach_(manga)"
+    }
+   ]
+  },
+  {
+   "franquia": "cardcaptor-sakura",
+   "modulo": "regras",
+   "id": "divindades",
+   "afirmacao": "deuses ou seres superiores existem e intervêm? → Cerberus (Kero) e Yue são guardiões das cartas, e Yue é a forma verdadeira de Yukito; a fonte não os trata como deuses",
+   "fontes": [
+    {
+     "id": "wp-ccs",
+     "titulo": "Cardcaptor Sakura — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Cardcaptor_Sakura"
+    }
+   ]
+  },
+  {
+   "franquia": "chobits",
+   "modulo": "regras",
+   "id": "morte",
+   "afirmacao": "a morte é definitiva? há vida após a morte, ressurreição ou mundo dos mortos? → a fonte não trata de morte",
+   "fontes": [
+    {
+     "id": "wp-chobits",
+     "titulo": "Chobits — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chobits"
+    }
+   ]
+  },
+  {
+   "franquia": "code-geass",
+   "modulo": "regras",
+   "id": "sobrenatural",
+   "afirmacao": "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma? → sim: o Geass, o \"poder dos reis\", deixa o usuário mandar em qualquer um",
+   "fontes": [
+    {
+     "id": "wp-cg",
+     "titulo": "Code Geass — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Code_Geass"
+    }
+   ]
+  },
+  {
+   "franquia": "cowboy-bebop",
+   "modulo": "eventos",
+   "id": "ev-manga-tomato",
+   "afirmacao": "no mangá, Ed tem um amigo, Tomato, no orfanato",
+   "fontes": [
+    {
+     "id": "wp-bebop-personagens",
+     "titulo": "List of Cowboy Bebop characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "cowboy-bebop",
+   "modulo": "personagens",
+   "id": "giraffe",
+   "afirmacao": "Giraffe · neutro",
+   "fontes": [
+    {
+     "id": "wp-bebop-episodios",
+     "titulo": "List of Cowboy Bebop episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_episodes"
+    }
+   ]
+  },
+  {
+   "franquia": "cowboy-bebop",
+   "modulo": "regras",
+   "id": "tecnologia",
+   "afirmacao": "o nível de tecnologia do mundo e como ela convive com o poder → naves espaciais, o portal do hiperespaço (causa do desastre na Terra), hacking e cidades de estilo cyberpunk; Spike tem um olho artificial e Jet um braço cibernético; existem sono criogênico e um corgi geneticamente alterado",
+   "fontes": [
+    {
+     "id": "wp-bebop",
+     "titulo": "Cowboy Bebop — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Cowboy_Bebop"
+    },
+    {
+     "id": "wp-bebop-personagens",
+     "titulo": "List of Cowboy Bebop characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Cowboy_Bebop_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "dc",
+   "modulo": "eventos",
+   "id": "ev-crise-final",
+   "afirmacao": "Darkseid conquista a realidade, Batman parece morrer e o Caçador de Marte é assassinado (2008)",
+   "fontes": [
+    {
+     "id": "wp-dc-eventos",
+     "titulo": "List of DC Comics crossover events — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_DC_Comics_crossover_events"
+    }
+   ]
+  },
+  {
+   "franquia": "dc",
+   "modulo": "personagens",
+   "id": "azrael",
+   "afirmacao": "Jean-Paul Valley (Azrael) · neutro",
+   "fontes": [
+    {
+     "id": "wp-dc-eventos",
+     "titulo": "List of DC Comics crossover events — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_DC_Comics_crossover_events"
+    }
+   ]
+  },
+  {
+   "franquia": "dc",
+   "modulo": "regras",
+   "id": "especies",
+   "afirmacao": "que espécies ou povos inteligentes existem além dos humanos → kryptonianos, marcianos e marcianos brancos, amazonas, atlantes, gorilas telepatas, Guardiões do Universo, Khunds, Dominadores e Novos Deuses",
+   "fontes": [
+    {
+     "id": "wp-dc-universo",
+     "titulo": "DC Universe — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/DC_Universe"
+    }
+   ]
+  },
+  {
+   "franquia": "dc-animacao",
+   "modulo": "eventos",
+   "id": "mu-morte-superman",
+   "afirmacao": "A Morte do Superman e O Reinado dos Supermen revisitam a história do arco (2018–19)",
+   "fontes": [
+    {
+     "id": "wp-dcamu",
+     "titulo": "DC Animated Movie Universe",
+     "url": "https://en.wikipedia.org/wiki/DC_Animated_Movie_Universe"
+    }
+   ]
+  },
+  {
+   "franquia": "dc-animacao",
+   "modulo": "personagens",
+   "id": "brushogun",
+   "afirmacao": "Brushogun · vilão",
+   "fontes": [
+    {
+     "id": "wp-jovens-titas",
+     "titulo": "Teen Titans (TV series)",
+     "url": "https://en.wikipedia.org/wiki/Teen_Titans_(TV_series)"
+    }
+   ]
+  },
+  {
+   "franquia": "dc-animacao",
+   "modulo": "regras",
+   "id": "sobrenatural",
+   "afirmacao": "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma? → sim: meta-humanos, alienígenas, demônios como Trigon e Etrigan, magia (Zatanna, Constantine) e Novos Deuses",
+   "fontes": [
+    {
+     "id": "wp-dcau",
+     "titulo": "DC Animated Universe",
+     "url": "https://en.wikipedia.org/wiki/DC_Animated_Universe"
+    },
+    {
+     "id": "wp-jovens-titas",
+     "titulo": "Teen Titans (TV series)",
+     "url": "https://en.wikipedia.org/wiki/Teen_Titans_(TV_series)"
+    },
+    {
+     "id": "wp-dcamu",
+     "titulo": "DC Animated Movie Universe",
+     "url": "https://en.wikipedia.org/wiki/DC_Animated_Movie_Universe"
+    }
+   ]
+  },
+  {
+   "franquia": "dc-filmes",
+   "modulo": "eventos",
+   "id": "dcu-mensagem",
+   "afirmacao": "na Fortaleza, robôs curam Superman e tocam a mensagem estragada de Jor-El e Lara",
+   "fontes": [
+    {
+     "id": "wp-superman-2025",
+     "titulo": "Superman (2025 film)",
+     "url": "https://en.wikipedia.org/wiki/Superman_(2025_film)"
+    }
+   ]
+  },
+  {
+   "franquia": "dc-filmes",
+   "modulo": "personagens",
+   "id": "adao-negro",
+   "afirmacao": "Adão Negro · anti-herói",
+   "fontes": [
+    {
+     "id": "wp-dceu",
+     "titulo": "DC Extended Universe",
+     "url": "https://en.wikipedia.org/wiki/DC_Extended_Universe"
+    }
+   ]
+  },
+  {
+   "franquia": "dc-filmes",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → kryptonianos, amazonas, atlantes, meta-humanos e quem recebe magia ou um artefato",
+   "fontes": [
+    {
+     "id": "wp-dceu",
+     "titulo": "DC Extended Universe",
+     "url": "https://en.wikipedia.org/wiki/DC_Extended_Universe"
+    },
+    {
+     "id": "wp-batman-v-superman",
+     "titulo": "Batman v Superman: Dawn of Justice",
+     "url": "https://en.wikipedia.org/wiki/Batman_v_Superman:_Dawn_of_Justice"
+    }
+   ]
+  },
+  {
+   "franquia": "dc-manga",
+   "modulo": "eventos",
+   "id": "bn-traicao",
+   "afirmacao": "Grodd propõe aliança numa fonte termal, vencem Coringa e Arlequina, mas Grodd trai Batman por um acordo com Duas-Caras",
+   "fontes": [
+    {
+     "id": "wp-batman-ninja",
+     "titulo": "Batman Ninja — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Batman_Ninja"
+    }
+   ]
+  },
+  {
+   "franquia": "dc-manga",
+   "modulo": "personagens",
+   "id": "two-face",
+   "afirmacao": "Duas-Caras · vilão",
+   "fontes": [
+    {
+     "id": "wp-batman-ninja",
+     "titulo": "Batman Ninja — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Batman_Ninja"
+    }
+   ]
+  },
+  {
+   "franquia": "dc-manga",
+   "modulo": "regras",
+   "id": "sobrenatural",
+   "afirmacao": "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma? → sim: Batman Ninja tem viagem no tempo por máquina, robôs-castelo gigantes, Grodd com poderes psíquicos e o Batgod formado por macacos e morcegos; Justice Buster é ficção científica tecnológica",
+   "fontes": [
+    {
+     "id": "wp-batman-ninja",
+     "titulo": "Batman Ninja — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Batman_Ninja"
+    },
+    {
+     "id": "fandompost-justice-buster",
+     "titulo": "'Batman – Justice Buster' Manga Ending Scheduled — The Fandom Post",
+     "url": "https://www.fandompost.com/2024/05/17/batman-justice-buster-manga-by-eiichi-shimizu-tomohiro-shimoguchi-ending-scheduled"
+    }
+   ]
+  },
+  {
+   "franquia": "demon-slayer",
+   "modulo": "regras",
+   "id": "sobrenatural",
+   "afirmacao": "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma? → sim: os onis têm força, regeneração rápida e Artes Demoníacas de Sangue; os caçadores, todos humanos, usam as Respirações, que dão força e resistência acima do normal",
+   "fontes": [
+    {
+     "id": "wp-ds",
+     "titulo": "Demon Slayer: Kimetsu no Yaiba — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba"
+    }
+   ]
+  },
+  {
+   "franquia": "digimon",
+   "modulo": "regras",
+   "id": "sobrenatural",
+   "afirmacao": "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma? → sim: os Digimon mudam de forma pela digievolução, absorvendo dados; a Jogress (DNA Digievolução) funde dois ou mais Digimon",
+   "fontes": [
+    {
+     "id": "wp-digimon",
+     "titulo": "Digimon — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Digimon"
+    }
+   ]
+  },
+  {
+   "franquia": "dragon-ball",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → quase todos os lutadores voam; Goku aprende o teletransporte; a fusão junta dois personagens",
+   "fontes": [
+    {
+     "id": "wp-db",
+     "titulo": "Dragon Ball (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dragon_Ball_(manga)"
+    }
+   ]
+  },
+  {
+   "franquia": "evangelion",
+   "modulo": "regras",
+   "id": "sobrenatural",
+   "afirmacao": "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma? → em parte: as Evas são mechas biomecânicos com campo de força, e os Anjos têm o Campo AT, quase impenetrável",
+   "fontes": [
+    {
+     "id": "wp-nge",
+     "titulo": "Neon Genesis Evangelion — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Neon_Genesis_Evangelion"
+    }
+   ]
+  },
+  {
+   "franquia": "fullmetal-alchemist",
+   "modulo": "regras",
+   "id": "divindades",
+   "afirmacao": "deuses ou seres superiores existem e intervêm? → a Verdade, entidade quase divina que regula toda a alquimia; o Pai, criador dos homúnculos, busca a divindade absorvendo o ser além do Portão",
+   "fontes": [
+    {
+     "id": "wp-fma",
+     "titulo": "Fullmetal Alchemist — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Fullmetal_Alchemist"
+    }
+   ]
+  },
+  {
+   "franquia": "guilty-gear",
+   "modulo": "eventos",
+   "id": "ev-dr-america",
+   "afirmacao": "Sin e Sol seguem Unika até a América, onde se espera outro ataque; entram Bridget e Axl",
+   "fontes": [
+    {
+     "id": "sk-ggdr-2",
+     "titulo": "Guilty Gear Strive: Dual Rulers episode 2 review — Sportskeeda",
+     "url": "https://sportskeeda.com/anime/guilty-gear-strive-dual-rulers-episode-2-review-a-compelling-story-falls-short-delivery"
+    }
+   ]
+  },
+  {
+   "franquia": "guilty-gear",
+   "modulo": "personagens",
+   "id": "elphelt",
+   "afirmacao": "Elphelt Valentine · neutra",
+   "fontes": [
+    {
+     "id": "wp-ggxrd",
+     "titulo": "Guilty Gear Xrd — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Guilty_Gear_Xrd"
+    }
+   ]
+  },
+  {
+   "franquia": "guilty-gear",
+   "modulo": "regras",
+   "id": "divindades",
+   "afirmacao": "deuses ou seres superiores existem e intervêm? → Happy Chaos tira o Livro da Origem de Asuka e o usa para se fundir a I-No, que se torna deusa",
+   "fontes": [
+    {
+     "id": "wp-ggst",
+     "titulo": "Guilty Gear Strive — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Guilty_Gear_Strive"
+    }
+   ]
+  },
+  {
+   "franquia": "harry-potter",
+   "modulo": "eventos",
+   "id": "ev-centauros",
+   "afirmacao": "Hermione leva Umbridge à Floresta Proibida, onde os centauros a capturam",
+   "fontes": [
+    {
+     "id": "wp-hp5",
+     "titulo": "Harry Potter and the Order of the Phoenix — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Order_of_the_Phoenix"
+    }
+   ]
+  },
+  {
+   "franquia": "harry-potter",
+   "modulo": "personagens",
+   "id": "bellatrix",
+   "afirmacao": "Belatriz Lestrange · antagonista",
+   "fontes": [
+    {
+     "id": "wp-hp5",
+     "titulo": "Harry Potter and the Order of the Phoenix — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Order_of_the_Phoenix"
+    },
+    {
+     "id": "wp-hp7",
+     "titulo": "Harry Potter and the Deathly Hallows — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Deathly_Hallows"
+    }
+   ]
+  },
+  {
+   "franquia": "harry-potter",
+   "modulo": "regras",
+   "id": "especies",
+   "afirmacao": "que espécies ou povos inteligentes existem além dos humanos → elfos domésticos (escravizados), duendes, gigantes, centauros, dementadores, fênix, basiliscos, hipogrifos, dragões e lobisomens",
+   "fontes": [
+    {
+     "id": "wp-hp-serie",
+     "titulo": "Harry Potter — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Harry_Potter"
+    },
+    {
+     "id": "wp-hp5",
+     "titulo": "Harry Potter and the Order of the Phoenix — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Order_of_the_Phoenix"
+    },
+    {
+     "id": "wp-hp3",
+     "titulo": "Harry Potter and the Prisoner of Azkaban — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Prisoner_of_Azkaban"
+    },
+    {
+     "id": "wp-hp4",
+     "titulo": "Harry Potter and the Goblet of Fire — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Goblet_of_Fire"
+    }
+   ]
+  },
+  {
+   "franquia": "hells-paradise",
+   "modulo": "regras",
+   "id": "aquisicao",
+   "afirmacao": "como alguém obtém o poder (nasce com ele, treina, ganha, rouba, faz contrato, usa um aparelho) → os Tensen nasceram da mistura do Tao humano com o Tao das flores (naitanho); o elixir seria feito pelo processo gaitanho",
+   "fontes": [
+    {
+     "id": "wp-hp",
+     "titulo": "Hell's Paradise: Jigokuraku — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hell%27s_Paradise:_Jigokuraku"
+    }
+   ]
+  },
+  {
+   "franquia": "highschool-of-the-dead",
+   "modulo": "regras",
+   "id": "limites",
+   "afirmacao": "o que o poder não pode fazer; fraquezas e regras que o contêm → a fonte não descreve fraquezas dos zumbis",
+   "fontes": [
+    {
+     "id": "wp-hotd",
+     "titulo": "Highschool of the Dead — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Highschool_of_the_Dead"
+    }
+   ]
+  },
+  {
+   "franquia": "hunter-x-hunter",
+   "modulo": "regras",
+   "id": "morte",
+   "afirmacao": "a morte é definitiva? há vida após a morte, ressurreição ou mundo dos mortos? → a fonte não descreve vida após a morte nem Nen depois da morte; Hisoka é revivido",
+   "fontes": [
+    {
+     "id": "wp-hxh",
+     "titulo": "Hunter × Hunter — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hunter_%C3%97_Hunter"
+    }
+   ]
+  },
+  {
+   "franquia": "inuyasha",
+   "modulo": "regras",
+   "id": "tecnologia",
+   "afirmacao": "o nível de tecnologia do mundo e como ela convive com o poder → período Sengoku (Kagome chega em 1546), com guerras e samurais; a Tóquio moderna é a época de Kagome",
+   "fontes": [
+    {
+     "id": "wp-iy",
+     "titulo": "Inuyasha — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Inuyasha"
+    }
+   ]
+  },
+  {
+   "franquia": "jojo",
+   "modulo": "regras",
+   "id": "limites",
+   "afirmacao": "o que o poder não pode fazer; fraquezas e regras que o contêm → a fonte não descreve limites gerais",
+   "fontes": [
+    {
+     "id": "wp-jojo",
+     "titulo": "JoJo's Bizarre Adventure — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/JoJo%27s_Bizarre_Adventure"
+    }
+   ]
+  },
+  {
+   "franquia": "jujutsu-kaisen",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → a Restrição Celestial troca a saúde do corpo por força física ou energia; a energia que vaza sem controle dá origem a maldições",
+   "fontes": [
+    {
+     "id": "wp-jjk",
+     "titulo": "Jujutsu Kaisen — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-1971",
+   "modulo": "eventos",
+   "id": "ev-exterior",
+   "afirmacao": "Takeshi vai lutar no exterior e deixa Hayato protegendo o Japão, com o apoio de Tobei Tachibana e do agente Kazuya Taki",
+   "fontes": [
+    {
+     "id": "wp-kr-1971",
+     "titulo": "Kamen Rider (1971 TV series) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_(1971_TV_series)"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-1971",
+   "modulo": "personagens",
+   "id": "taki",
+   "afirmacao": "Kazuya Taki · aliado",
+   "fontes": [
+    {
+     "id": "wp-kr-1971",
+     "titulo": "Kamen Rider (1971 TV series) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_(1971_TV_series)"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-1971",
+   "modulo": "regras",
+   "id": "tecnologia",
+   "afirmacao": "o nível de tecnologia do mundo e como ela convive com o poder → cirurgia de ciborgues, o Emblema da Shocker por onde o líder fala, bombas como a Bola Destruidora de Barreira",
+   "fontes": [
+    {
+     "id": "wp-kr-1971",
+     "titulo": "Kamen Rider (1971 TV series) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_(1971_TV_series)"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-555",
+   "modulo": "eventos",
+   "id": "ev-caca",
+   "afirmacao": "a Smart Brain caça Takumi para recuperar a Faiz Gear",
+   "fontes": [
+    {
+     "id": "wp-kr-555",
+     "titulo": "Kamen Rider 555 — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_555"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-555",
+   "modulo": "personagens",
+   "id": "hanagata",
+   "afirmacao": "Hanagata (Orphnoch Bode) · neutro",
+   "fontes": [
+    {
+     "id": "wp-kr-555",
+     "titulo": "Kamen Rider 555 — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_555"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-555",
+   "modulo": "regras",
+   "id": "sobrenatural",
+   "afirmacao": "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma? → em parte: a Smart Brain vê os Orphnoch como o próximo estágio da evolução humana, e o poder dos Riders vem das armaduras Rider Gear",
+   "fontes": [
+    {
+     "id": "wp-kr-555",
+     "titulo": "Kamen Rider 555 — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_555"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-agito",
+   "modulo": "eventos",
+   "id": "ev-unknown",
+   "afirmacao": "dois anos depois do caso das Formas de Vida Não Identificadas, começam assassinatos inexplicáveis por seres que a polícia chama de \"Desconhecidos\"",
+   "fontes": [
+    {
+     "id": "wp-kr-agito",
+     "titulo": "Kamen Rider Agito — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Agito"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-agito",
+   "modulo": "personagens",
+   "id": "kaoru",
+   "afirmacao": "Kaoru Kino · neutro",
+   "fontes": [
+    {
+     "id": "wp-kr-agito",
+     "titulo": "Kamen Rider Agito — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Agito"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-agito",
+   "modulo": "regras",
+   "id": "morte",
+   "afirmacao": "a morte é definitiva? há vida após a morte, ressurreição ou mundo dos mortos? → a fonte cita pelos títulos \"Ryo morre...\" e \"A ressurreição de Gills\", sem detalhes",
+   "fontes": [
+    {
+     "id": "wp-kr-agito",
+     "titulo": "Kamen Rider Agito — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Agito"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-amazon",
+   "modulo": "eventos",
+   "id": "ev-gorgos",
+   "afirmacao": "Amazon arranca o braço com o Bracelete GaGa; o bracelete é levado e Gorgos explode",
+   "fontes": [
+    {
+     "id": "wp-kr-amazon",
+     "titulo": "Kamen Rider Amazon — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Amazon"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-amazon",
+   "modulo": "personagens",
+   "id": "toupeira",
+   "afirmacao": "Homem-Fera Toupeira · aliado",
+   "fontes": [
+    {
+     "id": "wp-kr-amazon",
+     "titulo": "Kamen Rider Amazon — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Amazon"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-amazon",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → a fonte não descreve viagem no tempo nem outras dimensões",
+   "fontes": [
+    {
+     "id": "wp-kr-amazon",
+     "titulo": "Kamen Rider Amazon — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Amazon"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-black",
+   "modulo": "eventos",
+   "id": "ev-segredo",
+   "afirmacao": "Soichiro revela que a Gorgom matou os pais de Kotaro e que os dois nasceram num eclipse, por isso Black Sun e Shadow Moon",
+   "fontes": [
+    {
+     "id": "wp-kr-black",
+     "titulo": "Kamen Rider Black — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Black"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-black",
+   "modulo": "personagens",
+   "id": "kimie",
+   "afirmacao": "Kimie Tadokoro · neutro",
+   "fontes": [
+    {
+     "id": "wp-kr-black",
+     "titulo": "Kamen Rider Black — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Black"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-black",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → Kotaro e Nobuhiko, nascidos no mesmo eclipse e transformados pela Gorgom em candidatos a Rei da Criação",
+   "fontes": [
+    {
+     "id": "wp-kr-black",
+     "titulo": "Kamen Rider Black — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Black"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-black-rx",
+   "modulo": "eventos",
+   "id": "ev-final",
+   "afirmacao": "o último episódio, \"Um Amanhã Brilhante!\" (ep. 47)",
+   "fontes": [
+    {
+     "id": "wp-kr-black-rx",
+     "titulo": "Kamen Rider Black RX — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Black_RX"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-black-rx",
+   "modulo": "personagens",
+   "id": "maribaron",
+   "afirmacao": "Maribaron · neutro",
+   "fontes": [
+    {
+     "id": "wp-kr-black-rx",
+     "titulo": "Kamen Rider Black RX — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Black_RX"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-black-rx",
+   "modulo": "regras",
+   "id": "divindades",
+   "afirmacao": "deuses ou seres superiores existem e intervêm? → a fonte não descreve deuses",
+   "fontes": [
+    {
+     "id": "wp-kr-black-rx",
+     "titulo": "Kamen Rider Black RX — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Black_RX"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-blade",
+   "modulo": "eventos",
+   "id": "ev-leangle",
+   "afirmacao": "Mutsuki Kamijo luta como Leangle tentando se livrar do controle dos Undead selados que movem seu Rider System",
+   "fontes": [
+    {
+     "id": "wp-kr-blade",
+     "titulo": "Kamen Rider Blade — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Blade"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-blade",
+   "modulo": "personagens",
+   "id": "miyuki",
+   "afirmacao": "Miyuki Yoshinaga · neutro",
+   "fontes": [
+    {
+     "id": "wp-kr-blade",
+     "titulo": "Kamen Rider Blade — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Blade"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-blade",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → o Rider System pode controlar quem o usa, como em Mutsuki",
+   "fontes": [
+    {
+     "id": "wp-kr-blade",
+     "titulo": "Kamen Rider Blade — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Blade"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-build",
+   "modulo": "eventos",
+   "id": "ev-pandora",
+   "afirmacao": "a Faust, as Indústrias Namba e a Tribo do Sangue disputam a Caixa de Pandora, e o Desastre do Skywall divide o Japão em três territórios",
+   "fontes": [
+    {
+     "id": "wp-kr-build",
+     "titulo": "Kamen Rider Build — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Build"
+    },
+    {
+     "id": "wp-kr-build-personagens",
+     "titulo": "List of Kamen Rider Build characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Build_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-build",
+   "modulo": "personagens",
+   "id": "mogami",
+   "afirmacao": "Kaisei Mogami · vilão",
+   "fontes": [
+    {
+     "id": "wp-kr-build",
+     "titulo": "Kamen Rider Build — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Build"
+    },
+    {
+     "id": "wp-kr-build-personagens",
+     "titulo": "List of Kamen Rider Build characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Build_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-build",
+   "modulo": "regras",
+   "id": "limites",
+   "afirmacao": "o que o poder não pode fazer; fraquezas e regras que o contêm → a Hazard Form arrisca perder o controle; Cross-Z não mistura Fullbottles; os Smash voltam a ser humanos se a essência for extraída",
+   "fontes": [
+    {
+     "id": "wp-kr-build",
+     "titulo": "Kamen Rider Build — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Build"
+    },
+    {
+     "id": "wp-kr-build-personagens",
+     "titulo": "List of Kamen Rider Build characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Build_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-decade",
+   "modulo": "eventos",
+   "id": "ev-dai-shocker",
+   "afirmacao": "a Dai-Shocker, aliança de vilões de muitos mundos, cruza o caminho deles nas viagens",
+   "fontes": [
+    {
+     "id": "wp-kr-decade",
+     "titulo": "Kamen Rider Decade — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Decade"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-decade",
+   "modulo": "personagens",
+   "id": "magaki",
+   "afirmacao": "Shin Magaki · neutro",
+   "fontes": [
+    {
+     "id": "wp-kr-decade",
+     "titulo": "Kamen Rider Decade — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Decade"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-decade",
+   "modulo": "regras",
+   "id": "tecnologia",
+   "afirmacao": "o nível de tecnologia do mundo e como ela convive com o poder → o DecaDriver, o DienDriver, o K-Touch e as cartas",
+   "fontes": [
+    {
+     "id": "wp-kr-decade",
+     "titulo": "Kamen Rider Decade — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Decade"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-den-o",
+   "modulo": "eventos",
+   "id": "ev-deneb",
+   "afirmacao": "Yuto luta ao lado do atrapalhado Imagin Deneb",
+   "fontes": [
+    {
+     "id": "wp-kr-den-o",
+     "titulo": "Kamen Rider Den-O — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Den-O"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-den-o",
+   "modulo": "personagens",
+   "id": "sieg",
+   "afirmacao": "Sieg · aliado",
+   "fontes": [
+    {
+     "id": "wp-kr-den-o",
+     "titulo": "Kamen Rider Den-O — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Den-O"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-den-o",
+   "modulo": "regras",
+   "id": "divindades",
+   "afirmacao": "deuses ou seres superiores existem e intervêm? → a fonte não descreve deuses",
+   "fontes": [
+    {
+     "id": "wp-kr-den-o",
+     "titulo": "Kamen Rider Den-O — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Den-O"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-drive",
+   "modulo": "eventos",
+   "id": "ev-chase",
+   "afirmacao": "Chase, ex-Roidmude, rompe com eles, ganha emoções humanas e é ajudado por Kiriko",
+   "fontes": [
+    {
+     "id": "wp-kr-drive",
+     "titulo": "Kamen Rider Drive — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Drive"
+    },
+    {
+     "id": "wp-kr-drive-personagens",
+     "titulo": "List of Kamen Rider Drive characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Drive_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-drive",
+   "modulo": "personagens",
+   "id": "medic",
+   "afirmacao": "Medic · vilão",
+   "fontes": [
+    {
+     "id": "wp-kr-drive",
+     "titulo": "Kamen Rider Drive — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Drive"
+    },
+    {
+     "id": "wp-kr-drive-personagens",
+     "titulo": "List of Kamen Rider Drive characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Drive_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-drive",
+   "modulo": "regras",
+   "id": "sobrenatural",
+   "afirmacao": "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma? → pouco: os Roidmudes são androides e os poderes vêm da tecnologia Core Driviars, mas Brain tem percepção extrassensorial",
+   "fontes": [
+    {
+     "id": "wp-kr-drive",
+     "titulo": "Kamen Rider Drive — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Drive"
+    },
+    {
+     "id": "wp-kr-drive-personagens",
+     "titulo": "List of Kamen Rider Drive characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Drive_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-ex-aid",
+   "modulo": "eventos",
+   "id": "ev-saki",
+   "afirmacao": "Saki Momose morre quando o Bugster Graphite sai dela; Taiga não consegue salvá-la",
+   "fontes": [
+    {
+     "id": "wp-kr-ex-aid",
+     "titulo": "Kamen Rider Ex-Aid — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Ex-Aid"
+    },
+    {
+     "id": "wp-kr-ex-aid-personagens",
+     "titulo": "List of Kamen Rider Ex-Aid characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Ex-Aid_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-ex-aid",
+   "modulo": "personagens",
+   "id": "hinata",
+   "afirmacao": "Kyotaro Hinata · aliado",
+   "fontes": [
+    {
+     "id": "wp-kr-ex-aid",
+     "titulo": "Kamen Rider Ex-Aid — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Ex-Aid"
+    },
+    {
+     "id": "wp-kr-ex-aid-personagens",
+     "titulo": "List of Kamen Rider Ex-Aid characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Ex-Aid_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-ex-aid",
+   "modulo": "regras",
+   "id": "heranca",
+   "afirmacao": "se o poder passa de pais para filhos ou por linhagem → Parado nasce do vírus dentro de Emu; o vírus de Emu foi criado sem querer pelo pai dele",
+   "fontes": [
+    {
+     "id": "wp-kr-ex-aid",
+     "titulo": "Kamen Rider Ex-Aid — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Ex-Aid"
+    },
+    {
+     "id": "wp-kr-ex-aid-personagens",
+     "titulo": "List of Kamen Rider Ex-Aid characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Ex-Aid_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-fourze",
+   "modulo": "eventos",
+   "id": "ev-rabbit-hatch",
+   "afirmacao": "Kengo Utahoshi e Yuki Jojima acham o Rabbit Hatch, uma base lunar que vira sede do clube, e Gentaro se junta",
+   "fontes": [
+    {
+     "id": "wp-kr-fourze",
+     "titulo": "Kamen Rider Fourze — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Fourze"
+    },
+    {
+     "id": "wp-kr-fourze-personagens",
+     "titulo": "List of Kamen Rider Fourze characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Fourze_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-fourze",
+   "modulo": "personagens",
+   "id": "ran",
+   "afirmacao": "Ran Kuroki · neutro",
+   "fontes": [
+    {
+     "id": "wp-kr-fourze",
+     "titulo": "Kamen Rider Fourze — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Fourze"
+    },
+    {
+     "id": "wp-kr-fourze-personagens",
+     "titulo": "List of Kamen Rider Fourze characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Fourze_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-fourze",
+   "modulo": "regras",
+   "id": "tecnologia",
+   "afirmacao": "o nível de tecnologia do mundo e como ela convive com o poder → o Rabbit Hatch na Lua, o Powerdizer, os Astroswitches e o satélite M-BUS",
+   "fontes": [
+    {
+     "id": "wp-kr-fourze",
+     "titulo": "Kamen Rider Fourze — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Fourze"
+    },
+    {
+     "id": "wp-kr-fourze-personagens",
+     "titulo": "List of Kamen Rider Fourze characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Fourze_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-gaim",
+   "modulo": "eventos",
+   "id": "ev-baron",
+   "afirmacao": "Kaito Kumon, líder do Time Baron, vira Baron; quer poder para sobreviver e odeia a Yggdrasill, que comprou a construtora do pai dele",
+   "fontes": [
+    {
+     "id": "wp-kr-gaim",
+     "titulo": "Kamen Rider Gaim — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Gaim"
+    },
+    {
+     "id": "wp-kr-gaim-personagens",
+     "titulo": "List of Kamen Rider Gaim characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Gaim_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-gaim",
+   "modulo": "personagens",
+   "id": "akira",
+   "afirmacao": "Akira Kazuraba · aliado",
+   "fontes": [
+    {
+     "id": "wp-kr-gaim",
+     "titulo": "Kamen Rider Gaim — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Gaim"
+    },
+    {
+     "id": "wp-kr-gaim-personagens",
+     "titulo": "List of Kamen Rider Gaim characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Gaim_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-gaim",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → Helheim é outra realidade; Mai fica presa numa linha do tempo alternativa; há o Mundo do Futebol",
+   "fontes": [
+    {
+     "id": "wp-kr-gaim",
+     "titulo": "Kamen Rider Gaim — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Gaim"
+    },
+    {
+     "id": "wp-kr-gaim-personagens",
+     "titulo": "List of Kamen Rider Gaim characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Gaim_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-gavv",
+   "modulo": "eventos",
+   "id": "ev-hanto",
+   "afirmacao": "a mãe de Hanto, Sae, é morta por Lango; depois o mentor Shioya é assassinado, e Suga implanta um órgão Granute em Hanto, que vira Kamen Rider Valen",
+   "fontes": [
+    {
+     "id": "wp-kr-gavv",
+     "titulo": "Kamen Rider Gavv — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Gavv"
+    },
+    {
+     "id": "wp-kr-gavv-personagens",
+     "titulo": "List of Kamen Rider Gavv characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Gavv_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-gavv",
+   "modulo": "personagens",
+   "id": "sachika",
+   "afirmacao": "Sachika Amane · aliado",
+   "fontes": [
+    {
+     "id": "wp-kr-gavv",
+     "titulo": "Kamen Rider Gavv — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Gavv"
+    },
+    {
+     "id": "wp-kr-gavv-personagens",
+     "titulo": "List of Kamen Rider Gavv characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Gavv_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-gavv",
+   "modulo": "regras",
+   "id": "tecnologia",
+   "afirmacao": "o nível de tecnologia do mundo e como ela convive com o poder → os órgãos implantados de Suga, o Gochipod e os portais entre mundos",
+   "fontes": [
+    {
+     "id": "wp-kr-gavv",
+     "titulo": "Kamen Rider Gavv — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Gavv"
+    },
+    {
+     "id": "wp-kr-gavv-personagens",
+     "titulo": "List of Kamen Rider Gavv characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Gavv_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-geats",
+   "modulo": "eventos",
+   "id": "ev-nascimento",
+   "afirmacao": "Ace Ukiyo nasce em 21 a.C. de Mitsume, ex-navegadora do DGP, e de um Dezashin anterior, e ganha a capacidade de reencarnar",
+   "fontes": [
+    {
+     "id": "wp-kr-geats-personagens",
+     "titulo": "List of Kamen Rider Geats characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Geats_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-geats",
+   "modulo": "personagens",
+   "id": "kyuun",
+   "afirmacao": "Kyuun · aliado",
+   "fontes": [
+    {
+     "id": "wp-kr-geats",
+     "titulo": "Kamen Rider Geats — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Geats"
+    },
+    {
+     "id": "wp-kr-geats-personagens",
+     "titulo": "List of Kamen Rider Geats characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Geats_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-geats",
+   "modulo": "regras",
+   "id": "divindades",
+   "afirmacao": "deuses ou seres superiores existem e intervêm? → a Deusa da Criação realiza desejos; Ace vira o Deus da Criação; Jyamashin e Dezashin são títulos divinos",
+   "fontes": [
+    {
+     "id": "wp-kr-geats",
+     "titulo": "Kamen Rider Geats — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Geats"
+    },
+    {
+     "id": "wp-kr-geats-personagens",
+     "titulo": "List of Kamen Rider Geats characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Geats_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-ghost",
+   "modulo": "eventos",
+   "id": "ev-specter",
+   "afirmacao": "Makoto Fukami vira o frio Kamen Rider Specter depois que o corpo da irmã, Kanon, morre e a alma dela fica presa num Eyecon Gamma; Takeru abre mão da própria volta para salvá-la",
+   "fontes": [
+    {
+     "id": "wp-kr-ghost",
+     "titulo": "Kamen Rider Ghost — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Ghost"
+    },
+    {
+     "id": "wp-kr-ghost-personagens",
+     "titulo": "List of Kamen Rider Ghost characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Ghost_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-ghost",
+   "modulo": "personagens",
+   "id": "igor",
+   "afirmacao": "Igor · vilão",
+   "fontes": [
+    {
+     "id": "wp-kr-ghost",
+     "titulo": "Kamen Rider Ghost — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Ghost"
+    },
+    {
+     "id": "wp-kr-ghost-personagens",
+     "titulo": "List of Kamen Rider Ghost characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Ghost_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-ghost",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → Takeru tem 99 dias para voltar a viver; Necrom obriga Alain a absorver outros Gamma para manter a energia",
+   "fontes": [
+    {
+     "id": "wp-kr-ghost",
+     "titulo": "Kamen Rider Ghost — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Ghost"
+    },
+    {
+     "id": "wp-kr-ghost-personagens",
+     "titulo": "List of Kamen Rider Ghost characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Ghost_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-gotchard",
+   "modulo": "eventos",
+   "id": "ev-reis",
+   "afirmacao": "os Reis Sombrios voltam, a rivalidade entre Houtaro e Supana cresce, e o público passa a desconfiar dos Chemies",
+   "fontes": [
+    {
+     "id": "wp-kr-gotchard",
+     "titulo": "Kamen Rider Gotchard — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Gotchard"
+    },
+    {
+     "id": "wp-kr-gotchard-personagens",
+     "titulo": "List of Kamen Rider Gotchard characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Gotchard_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-gotchard",
+   "modulo": "personagens",
+   "id": "hopper1",
+   "afirmacao": "Hopper1 · aliado",
+   "fontes": [
+    {
+     "id": "wp-kr-gotchard",
+     "titulo": "Kamen Rider Gotchard — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Gotchard"
+    },
+    {
+     "id": "wp-kr-gotchard-personagens",
+     "titulo": "List of Kamen Rider Gotchard characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Gotchard_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-gotchard",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → alquimistas com cinto e cartas",
+   "fontes": [
+    {
+     "id": "wp-kr-gotchard",
+     "titulo": "Kamen Rider Gotchard — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Gotchard"
+    },
+    {
+     "id": "wp-kr-gotchard-personagens",
+     "titulo": "List of Kamen Rider Gotchard characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Gotchard_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-hibiki",
+   "modulo": "eventos",
+   "id": "ev-shuki",
+   "afirmacao": "Shuki, ex-Oni que caça o Makamou Notsugo por ter matado sua família, fere o aprendiz Zanki e perde o título; depois volta de armadura, pega o bracelete de Todoroki e treina Akira",
+   "fontes": [
+    {
+     "id": "wp-kr-hibiki",
+     "titulo": "Kamen Rider Hibiki — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Hibiki"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-hibiki",
+   "modulo": "personagens",
+   "id": "ikuko",
+   "afirmacao": "Ikuko Adachi · família",
+   "fontes": [
+    {
+     "id": "wp-kr-hibiki",
+     "titulo": "Kamen Rider Hibiki — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Hibiki"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-hibiki",
+   "modulo": "regras",
+   "id": "especies",
+   "afirmacao": "que espécies ou povos inteligentes existem além dos humanos → humanos, Oni, Makamou e clones",
+   "fontes": [
+    {
+     "id": "wp-kr-hibiki",
+     "titulo": "Kamen Rider Hibiki — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Hibiki"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-kabuto",
+   "modulo": "eventos",
+   "id": "ev-gatack",
+   "afirmacao": "o agente da ZECT Arata Kagami vira Kamen Rider Gatack",
+   "fontes": [
+    {
+     "id": "wp-kr-kabuto",
+     "titulo": "Kamen Rider Kabuto — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Kabuto"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-kabuto",
+   "modulo": "personagens",
+   "id": "tsurugi",
+   "afirmacao": "Tsurugi Kamishiro · neutro",
+   "fontes": [
+    {
+     "id": "wp-kr-kabuto",
+     "titulo": "Kamen Rider Kabuto — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Kabuto"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-kabuto",
+   "modulo": "regras",
+   "id": "morte",
+   "afirmacao": "a morte é definitiva? há vida após a morte, ressurreição ou mundo dos mortos? → a fonte cita pelos títulos \"Tendou morre!!\" e a saída de Gon e Tsurugi, sem detalhes",
+   "fontes": [
+    {
+     "id": "wp-kr-kabuto",
+     "titulo": "Kamen Rider Kabuto — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Kabuto"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-kiva",
+   "modulo": "eventos",
+   "id": "ev-equipe-2008",
+   "afirmacao": "Wataru, Keisuke Nago e Megumi Aso enfrentam os Fangires hostis que restam",
+   "fontes": [
+    {
+     "id": "wp-kr-kiva",
+     "titulo": "Kamen Rider Kiva — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Kiva"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-kiva",
+   "modulo": "personagens",
+   "id": "rook",
+   "afirmacao": "Rook · neutro",
+   "fontes": [
+    {
+     "id": "wp-kr-kiva",
+     "titulo": "Kamen Rider Kiva — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Kiva"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-kiva",
+   "modulo": "regras",
+   "id": "limites",
+   "afirmacao": "o que o poder não pode fazer; fraquezas e regras que o contêm → a fonte não especifica outros limites",
+   "fontes": [
+    {
+     "id": "wp-kr-kiva",
+     "titulo": "Kamen Rider Kiva — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Kiva"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-kuuga",
+   "modulo": "eventos",
+   "id": "ev-gegeru",
+   "afirmacao": "os Gurongi fazem o jogo Gegeru; Galme mata o professor de teatro de Nana e depois é destruído pela Blast Pegasus",
+   "fontes": [
+    {
+     "id": "wp-kr-kuuga",
+     "titulo": "Kamen Rider Kuuga — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Kuuga"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-kuuga",
+   "modulo": "personagens",
+   "id": "sugita",
+   "afirmacao": "Morimichi Sugita · aliado",
+   "fontes": [
+    {
+     "id": "wp-kr-kuuga",
+     "titulo": "Kamen Rider Kuuga — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Kuuga"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-kuuga",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → o cinto Arcle com a pedra Amadam, que se funde a Yusuke",
+   "fontes": [
+    {
+     "id": "wp-kr-kuuga",
+     "titulo": "Kamen Rider Kuuga — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Kuuga"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-my-th",
+   "modulo": "eventos",
+   "id": "ev-alianca",
+   "afirmacao": "a Zyunishi Doumei, que também luta contra os Fukashigi, desperta de um sono de cem anos",
+   "fontes": [
+    {
+     "id": "tmdb-my-th-16",
+     "titulo": "Kamen Rider MY-TH S1E16 — TMDB",
+     "url": "https://www.themoviedb.org/tv/318445/season/1/episode/16"
+    },
+    {
+     "id": "plex-my-th",
+     "titulo": "Kamen Rider MY-TH Season 1 — Plex",
+     "url": "https://watch.plex.tv/show/kamen-rider-my-th/season/1"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-my-th",
+   "modulo": "personagens",
+   "id": "datt",
+   "afirmacao": "Datt · neutro",
+   "fontes": [
+    {
+     "id": "wp-kr-my-th",
+     "titulo": "Kamen Rider MY-TH — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_MY-TH"
+    },
+    {
+     "id": "fanbolt-my-th",
+     "titulo": "Kamen Rider MY-TH Cast — FanBolt",
+     "url": "https://www.fanbolt.com/title/tv/318445/kamen-rider-my-th/"
+    },
+    {
+     "id": "bingebase-my-th",
+     "titulo": "Kamen Rider MY-TH Season 1 — Bingebase",
+     "url": "https://bingebase.com/tv/kamen-rider-my-th-2026/season/1"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-my-th",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → os Riders da Zyunishi Doumei e Sora, o Meister",
+   "fontes": [
+    {
+     "id": "wp-kr-my-th",
+     "titulo": "Kamen Rider MY-TH — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_MY-TH"
+    },
+    {
+     "id": "tmdb-my-th-16",
+     "titulo": "Kamen Rider MY-TH S1E16 — TMDB",
+     "url": "https://www.themoviedb.org/tv/318445/season/1/episode/16"
+    },
+    {
+     "id": "plex-my-th",
+     "titulo": "Kamen Rider MY-TH Season 1 — Plex",
+     "url": "https://watch.plex.tv/show/kamen-rider-my-th/season/1"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-ooo",
+   "modulo": "eventos",
+   "id": "ev-cura",
+   "afirmacao": "Kougami diz que Eiji precisa de um desejo próprio; ele lembra o desejo de ajudar os outros e expulsa os Medals roxos",
+   "fontes": [
+    {
+     "id": "wp-kr-ooo",
+     "titulo": "Kamen Rider OOO — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_OOO"
+    },
+    {
+     "id": "wp-kr-ooo-personagens",
+     "titulo": "List of Kamen Rider OOO characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_OOO_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-ooo",
+   "modulo": "personagens",
+   "id": "kengo",
+   "afirmacao": "Kengo Utahoshi · neutro",
+   "fontes": [
+    {
+     "id": "wp-kr-ooo",
+     "titulo": "Kamen Rider OOO — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_OOO"
+    },
+    {
+     "id": "wp-kr-ooo-personagens",
+     "titulo": "List of Kamen Rider OOO characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_OOO_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-ooo",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → os Medals roxos transformam Eiji em Greeed aos poucos; o Primeiro OOO foi engolido pelo poder dos Greeed",
+   "fontes": [
+    {
+     "id": "wp-kr-ooo",
+     "titulo": "Kamen Rider OOO — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_OOO"
+    },
+    {
+     "id": "wp-kr-ooo-personagens",
+     "titulo": "List of Kamen Rider OOO characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_OOO_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-revice",
+   "modulo": "eventos",
+   "id": "ev-sakura",
+   "afirmacao": "Sakura ganha o próprio equipamento pelo Weekend, e o demônio dela, Lovekov, evolui para lutar ao lado",
+   "fontes": [
+    {
+     "id": "wp-kr-revice",
+     "titulo": "Kamen Rider Revice — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Revice"
+    },
+    {
+     "id": "wp-kr-revice-personagens",
+     "titulo": "List of Kamen Rider Revice characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Revice_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-revice",
+   "modulo": "personagens",
+   "id": "giff",
+   "afirmacao": "Giff · vilão",
+   "fontes": [
+    {
+     "id": "wp-kr-revice",
+     "titulo": "Kamen Rider Revice — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Revice"
+    },
+    {
+     "id": "wp-kr-revice-personagens",
+     "titulo": "List of Kamen Rider Revice characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Revice_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-revice",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → os Vistamps, que usam o demônio interior de quem os carimba",
+   "fontes": [
+    {
+     "id": "wp-kr-revice",
+     "titulo": "Kamen Rider Revice — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Revice"
+    },
+    {
+     "id": "wp-kr-revice-personagens",
+     "titulo": "List of Kamen Rider Revice characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Revice_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-ryuki",
+   "modulo": "eventos",
+   "id": "ev-deck",
+   "afirmacao": "ele acha um Card Deck num apartamento de espelhos cobertos e é puxado para o Mundo do Espelho",
+   "fontes": [
+    {
+     "id": "wp-kr-ryuki",
+     "titulo": "Kamen Rider Ryuki — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Ryuki"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-ryuki",
+   "modulo": "personagens",
+   "id": "scissors",
+   "afirmacao": "Scissors · neutro",
+   "fontes": [
+    {
+     "id": "wp-kr-ryuki",
+     "titulo": "Kamen Rider Ryuki — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Ryuki"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-ryuki",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → o contrato com um Monstro do Espelho, feito por meio de um Card Deck",
+   "fontes": [
+    {
+     "id": "wp-kr-ryuki",
+     "titulo": "Kamen Rider Ryuki — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Ryuki"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-saber",
+   "modulo": "eventos",
+   "id": "ev-livraria",
+   "afirmacao": "Touma perde a maior parte das lembranças de infância, guarda pesadelos com Luna e abre a Livraria Fantásica Kamiyama",
+   "fontes": [
+    {
+     "id": "wp-kr-saber",
+     "titulo": "Kamen Rider Saber — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Saber"
+    },
+    {
+     "id": "wp-kr-saber-personagens",
+     "titulo": "List of Kamen Rider Saber characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Saber_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-saber",
+   "modulo": "personagens",
+   "id": "hayato",
+   "afirmacao": "Hayato Fukamiya · vilão",
+   "fontes": [
+    {
+     "id": "wp-kr-saber",
+     "titulo": "Kamen Rider Saber — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Saber"
+    },
+    {
+     "id": "wp-kr-saber-personagens",
+     "titulo": "List of Kamen Rider Saber characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Saber_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-saber",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → os Wonder Ride Books, usados com as Seiken ou um cinto",
+   "fontes": [
+    {
+     "id": "wp-kr-saber",
+     "titulo": "Kamen Rider Saber — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Saber"
+    },
+    {
+     "id": "wp-kr-saber-personagens",
+     "titulo": "List of Kamen Rider Saber characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Saber_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-skyrider",
+   "modulo": "eventos",
+   "id": "ev-sky-rider",
+   "afirmacao": "Shido convence a Neo-Shocker a deixá-lo operar o campista ferido Hiroshi Tsukuba e transforma a cirurgia no nascimento de Sky Rider",
+   "fontes": [
+    {
+     "id": "wp-kr-skyrider",
+     "titulo": "Kamen Rider (Skyrider) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_(Skyrider)"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-skyrider",
+   "modulo": "personagens",
+   "id": "michi",
+   "afirmacao": "Michi Sugimura · neutro",
+   "fontes": [
+    {
+     "id": "wp-kr-skyrider",
+     "titulo": "Kamen Rider (Skyrider) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_(Skyrider)"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-skyrider",
+   "modulo": "regras",
+   "id": "heranca",
+   "afirmacao": "se o poder passa de pais para filhos ou por linhagem → a fonte não descreve herança do poder",
+   "fontes": [
+    {
+     "id": "wp-kr-skyrider",
+     "titulo": "Kamen Rider (Skyrider) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_(Skyrider)"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-stronger",
+   "modulo": "eventos",
+   "id": "ev-charge-up",
+   "afirmacao": "Shigeru se opera para liberar a forma Charge Up",
+   "fontes": [
+    {
+     "id": "wp-kr-stronger",
+     "titulo": "Kamen Rider Stronger — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Stronger"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-stronger",
+   "modulo": "personagens",
+   "id": "comandante-magnet",
+   "afirmacao": "Comandante Magnet · vilão",
+   "fontes": [
+    {
+     "id": "wp-kr-stronger",
+     "titulo": "Kamen Rider Stronger — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Stronger"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-stronger",
+   "modulo": "regras",
+   "id": "aquisicao",
+   "afirmacao": "como alguém obtém o poder (nasce com ele, treina, ganha, rouba, faz contrato, usa um aparelho) → Shigeru se submete à cirurgia de propósito e foge antes da lavagem cerebral; Yuriko foi criada ciborgue pela Black Satan",
+   "fontes": [
+    {
+     "id": "wp-kr-stronger",
+     "titulo": "Kamen Rider Stronger — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Stronger"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-super-1",
+   "modulo": "eventos",
+   "id": "ev-voluntario",
+   "afirmacao": "Kazuya Oki se oferece para uma cirurgia cibernética num programa espacial americano, para viver no espaço sem traje; recebe o codinome Super-1",
+   "fontes": [
+    {
+     "id": "wp-kr-super-1",
+     "titulo": "Kamen Rider Super-1 — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Super-1"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-super-1",
+   "modulo": "personagens",
+   "id": "tani",
+   "afirmacao": "Genjiro Tani · neutro",
+   "fontes": [
+    {
+     "id": "wp-kr-super-1",
+     "titulo": "Kamen Rider Super-1 — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Super-1"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-super-1",
+   "modulo": "regras",
+   "id": "morte",
+   "afirmacao": "a morte é definitiva? há vida após a morte, ressurreição ou mundo dos mortos? → definitiva para os chefes do Dogma e do Jin Dogma",
+   "fontes": [
+    {
+     "id": "wp-kr-super-1",
+     "titulo": "Kamen Rider Super-1 — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Super-1"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-tojima",
+   "modulo": "eventos",
+   "id": "ev-torneio",
+   "afirmacao": "na casa de Ichiyo, os aliados fazem um torneio para escolher o Rider mais forte; Mitsuba vence Ichiyo, Tojima vence Yukarisu e Yuriko fica com as finais",
+   "fontes": [
+    {
+     "id": "wp-tojima",
+     "titulo": "Tojima Wants to Be a Kamen Rider — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tojima_Wants_to_Be_a_Kamen_Rider"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-tojima",
+   "modulo": "personagens",
+   "id": "maki",
+   "afirmacao": "Maki Aikawa (Mestre Tigre) · mentor",
+   "fontes": [
+    {
+     "id": "wp-tojima",
+     "titulo": "Tojima Wants to Be a Kamen Rider — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tojima_Wants_to_Be_a_Kamen_Rider"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-tojima",
+   "modulo": "regras",
+   "id": "morte",
+   "afirmacao": "a morte é definitiva? há vida após a morte, ressurreição ou mundo dos mortos? → Nakao morre e volta como combatente; os avós dos Shimamura foram mortos pelo Homem-Morcego",
+   "fontes": [
+    {
+     "id": "wp-tojima",
+     "titulo": "Tojima Wants to Be a Kamen Rider — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tojima_Wants_to_Be_a_Kamen_Rider"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-v3",
+   "modulo": "eventos",
+   "id": "ev-numero-quatro",
+   "afirmacao": "Joji morre salvando o Japão, e V3 o chama de Kamen Rider Número Quatro",
+   "fontes": [
+    {
+     "id": "wp-kr-v3",
+     "titulo": "Kamen Rider V3 — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_V3"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-v3",
+   "modulo": "personagens",
+   "id": "embaixador",
+   "afirmacao": "Embaixador do Inferno · neutro",
+   "fontes": [
+    {
+     "id": "wp-kr-v3",
+     "titulo": "Kamen Rider V3 — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_V3"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-v3",
+   "modulo": "regras",
+   "id": "especies",
+   "afirmacao": "que espécies ou povos inteligentes existem além dos humanos → humanos, os kaijin ciborgues da Destron e o líder esquelético da Destron",
+   "fontes": [
+    {
+     "id": "wp-kr-v3",
+     "titulo": "Kamen Rider V3 — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_V3"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-w",
+   "modulo": "eventos",
+   "id": "ev-raito",
+   "afirmacao": "Raito Sonozaki, filho dos Sonozaki, morre ao cair na consciência da Terra e volta como humano de dados; Ryubee apaga sua memória e o usa para fabricar Gaia Memories para o Museu",
+   "fontes": [
+    {
+     "id": "wp-kr-w",
+     "titulo": "Kamen Rider W — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_W"
+    },
+    {
+     "id": "wp-kr-w-personagens",
+     "titulo": "List of Kamen Rider W characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_W_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-w",
+   "modulo": "personagens",
+   "id": "ryubee",
+   "afirmacao": "Ryubee Sonozaki · vilão",
+   "fontes": [
+    {
+     "id": "wp-kr-w",
+     "titulo": "Kamen Rider W — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_W"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-w",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → a fonte não descreve viagem no tempo; existem a consciência da Terra, a Shadow Fuuto e uma cidade em outra dimensão",
+   "fontes": [
+    {
+     "id": "wp-kr-w",
+     "titulo": "Kamen Rider W — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_W"
+    },
+    {
+     "id": "wp-kr-w-personagens",
+     "titulo": "List of Kamen Rider W characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_W_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-wizard",
+   "modulo": "eventos",
+   "id": "ev-final",
+   "afirmacao": "no final, Shunpei vira aprendiz de Wajima, e Kosuke toma Yuzuru como aprendiz e parte atrás de Chimera",
+   "fontes": [
+    {
+     "id": "wp-kr-wizard",
+     "titulo": "Kamen Rider Wizard — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Wizard"
+    },
+    {
+     "id": "wp-kr-wizard-personagens",
+     "titulo": "List of Kamen Rider Wizard characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Wizard_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-wizard",
+   "modulo": "personagens",
+   "id": "medusa",
+   "afirmacao": "Medusa · vilão",
+   "fontes": [
+    {
+     "id": "wp-kr-wizard",
+     "titulo": "Kamen Rider Wizard — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Wizard"
+    },
+    {
+     "id": "wp-kr-wizard-personagens",
+     "titulo": "List of Kamen Rider Wizard characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Wizard_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-wizard",
+   "modulo": "regras",
+   "id": "tecnologia",
+   "afirmacao": "o nível de tecnologia do mundo e como ela convive com o poder → anéis mágicos feitos por Wajima e os cintos WizarDriver e Beast Driver",
+   "fontes": [
+    {
+     "id": "wp-kr-wizard",
+     "titulo": "Kamen Rider Wizard — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Wizard"
+    },
+    {
+     "id": "wp-kr-wizard-personagens",
+     "titulo": "List of Kamen Rider Wizard characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Wizard_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-x",
+   "modulo": "eventos",
+   "id": "ev-x",
+   "afirmacao": "Keitaro recusa entrar na G.O.D., é ferido de morte e, com as últimas forças, reconstrói Keisuke como o ciborgue X",
+   "fontes": [
+    {
+     "id": "wp-kr-x",
+     "titulo": "Kamen Rider X — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_X"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-x",
+   "modulo": "personagens",
+   "id": "kiriko",
+   "afirmacao": "Kiriko Mizuki · aliado",
+   "fontes": [
+    {
+     "id": "wp-kr-x",
+     "titulo": "Kamen Rider X — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_X"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-x",
+   "modulo": "regras",
+   "id": "sobrenatural",
+   "afirmacao": "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma? → não; os poderes vêm de robótica e cirurgia de ciborgue; há uma menina esper com poderes psíquicos",
+   "fontes": [
+    {
+     "id": "wp-kr-x",
+     "titulo": "Kamen Rider X — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_X"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-zero-one",
+   "modulo": "eventos",
+   "id": "ev-fabrica",
+   "afirmacao": "depois de perder uma disputa para o rival Gai Amatsu, Aruto salva em segredo os dados de personalidade dos Humagears e funda a Hiden Manufacturing",
+   "fontes": [
+    {
+     "id": "wp-kr-zero-one",
+     "titulo": "Kamen Rider Zero-One — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Zero-One"
+    },
+    {
+     "id": "wp-kr-zero-one-personagens",
+     "titulo": "List of Kamen Rider Zero-One characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Zero-One_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-zero-one",
+   "modulo": "personagens",
+   "id": "lyon",
+   "afirmacao": "Lyon Arkland · vilão",
+   "fontes": [
+    {
+     "id": "wp-kr-zero-one",
+     "titulo": "Kamen Rider Zero-One — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Zero-One"
+    },
+    {
+     "id": "wp-kr-zero-one-personagens",
+     "titulo": "List of Kamen Rider Zero-One characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Zero-One_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-zero-one",
+   "modulo": "regras",
+   "id": "aquisicao",
+   "afirmacao": "como alguém obtém o poder (nasce com ele, treina, ganha, rouba, faz contrato, usa um aparelho) → Aruto herda o Zero-One Driver com a presidência; a A.I.M.S. usa o Shot Riser",
+   "fontes": [
+    {
+     "id": "wp-kr-zero-one",
+     "titulo": "Kamen Rider Zero-One — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Zero-One"
+    },
+    {
+     "id": "wp-kr-zero-one-personagens",
+     "titulo": "List of Kamen Rider Zero-One characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Zero-One_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-zeztz",
+   "modulo": "eventos",
+   "id": "ev-arco-dois",
+   "afirmacao": "no segundo arco, Baku descobre que tudo foi um sonho e refaz o posto de comando no armário",
+   "fontes": [
+    {
+     "id": "wp-kr-zeztz",
+     "titulo": "Kamen Rider ZEZTZ — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_ZEZTZ"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-zeztz",
+   "modulo": "personagens",
+   "id": "nox",
+   "afirmacao": "NOX (Kensei Odaka) · vilão",
+   "fontes": [
+    {
+     "id": "wp-kr-zeztz",
+     "titulo": "Kamen Rider ZEZTZ — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_ZEZTZ"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-zeztz",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → há o mundo dos sonhos e o real; Baku volta ao início da história depois de morrer; Sieg ficou mil anos preso",
+   "fontes": [
+    {
+     "id": "wp-kr-zeztz",
+     "titulo": "Kamen Rider ZEZTZ — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_ZEZTZ"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-zi-o",
+   "modulo": "eventos",
+   "id": "oq-quartzers",
+   "afirmacao": "em Over Quartzer, o Woz Preto toma os Ride Watches de Sougo, que se liberta e vence o líder dos Quartzers, uma versão má e futura de si mesmo",
+   "fontes": [
+    {
+     "id": "wp-kr-zi-o-personagens",
+     "titulo": "List of Kamen Rider Zi-O characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Zi-O_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-zi-o",
+   "modulo": "personagens",
+   "id": "makina",
+   "afirmacao": "Rento Makina (Kikai) · herói",
+   "fontes": [
+    {
+     "id": "wp-kr-zi-o",
+     "titulo": "Kamen Rider Zi-O — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Zi-O"
+    },
+    {
+     "id": "wp-kr-zi-o-personagens",
+     "titulo": "List of Kamen Rider Zi-O characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Zi-O_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "kamen-rider-zi-o",
+   "modulo": "regras",
+   "id": "morte",
+   "afirmacao": "a morte é definitiva? há vida após a morte, ressurreição ou mundo dos mortos? → Geiz morre e volta com o reinício da linha do tempo; Heure e Ora morrem e também voltam na nova linha do tempo",
+   "fontes": [
+    {
+     "id": "wp-kr-zi-o",
+     "titulo": "Kamen Rider Zi-O — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Zi-O"
+    },
+    {
+     "id": "wp-kr-zi-o-personagens",
+     "titulo": "List of Kamen Rider Zi-O characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Zi-O_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "lord-of-mysteries",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → quem bebe a poção; caminhos vizinhos, agrupados por autoridades, permitem trocar de caminho em Sequências altas, com risco",
+   "fontes": [
+    {
+     "id": "qd-lotm-poder",
+     "titulo": "诡秘之主 · 力量体系 — dicionário do Qidian",
+     "url": "https://m.qidian.com/dictionary/liliangtixi/"
+    },
+    {
+     "id": "gc-lotm-caminhos",
+     "titulo": "Lord of the Mysteries: All 22 Pathways and Their 10 Sequences Explained — GeekChamp",
+     "url": "https://geekchamp.com/lord-of-the-mysteries-all-22-pathways-and-their-10-sequences-explained/"
+    }
+   ]
+  },
+  {
+   "franquia": "magi",
+   "modulo": "regras",
+   "id": "limites",
+   "afirmacao": "o que o poder não pode fazer; fraquezas e regras que o contêm → o magoi precisa ser usado com cuidado; os Recipientes Familiares são mais fracos que os de Metal",
+   "fontes": [
+    {
+     "id": "wp-magi",
+     "titulo": "Magi: The Labyrinth of Magic — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Magi:_The_Labyrinth_of_Magic"
+    }
+   ]
+  },
+  {
+   "franquia": "marvel",
+   "modulo": "eventos",
+   "id": "ev-cerco",
+   "afirmacao": "Norman Osborn ataca Asgard, um dos últimos lugares fora do controle do M.A.R.T.E.L.O. (2010)",
+   "fontes": [
+    {
+     "id": "wp-marvel-eventos",
+     "titulo": "Publication history of Marvel Comics crossover events — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Publication_history_of_Marvel_Comics_crossover_events"
+    }
+   ]
+  },
+  {
+   "franquia": "marvel",
+   "modulo": "personagens",
+   "id": "arnim-zola",
+   "afirmacao": "Arnim Zola · neutro",
+   "fontes": [
+    {
+     "id": "wp-vingadores",
+     "titulo": "Avengers (comics) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Avengers_(comics)"
+    }
+   ]
+  },
+  {
+   "franquia": "marvel",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → várias: o gene X, a Névoa Terrígena, forças cósmicas, outras dimensões, magia e o gênio de inventores como Reed Richards",
+   "fontes": [
+    {
+     "id": "wp-marvel-universo",
+     "titulo": "Marvel Universe — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Marvel_Universe"
+    }
+   ]
+  },
+  {
+   "franquia": "marvel-animacao",
+   "modulo": "eventos",
+   "id": "s94-hobgoblin",
+   "afirmacao": "o Duende Macabro surge num episódio duplo",
+   "fontes": [
+    {
+     "id": "wp-aranha-94",
+     "titulo": "Spider-Man: The Animated Series",
+     "url": "https://en.wikipedia.org/wiki/Spider-Man:_The_Animated_Series"
+    }
+   ]
+  },
+  {
+   "franquia": "marvel-animacao",
+   "modulo": "personagens",
+   "id": "liz-sp",
+   "afirmacao": "Liz Allan · interesse-amoroso",
+   "fontes": [
+    {
+     "id": "wp-espetacular",
+     "titulo": "The Spectacular Spider-Man (TV series)",
+     "url": "https://en.wikipedia.org/wiki/The_Spectacular_Spider-Man_(TV_series)"
+    }
+   ]
+  },
+  {
+   "franquia": "marvel-animacao",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → habilidades mutantes (X-Men) e a picada de uma aranha geneticamente modificada (Homem-Aranha); cada série segue a sua",
+   "fontes": [
+    {
+     "id": "wp-xtas",
+     "titulo": "X-Men: The Animated Series",
+     "url": "https://en.wikipedia.org/wiki/X-Men:_The_Animated_Series"
+    },
+    {
+     "id": "wp-espetacular",
+     "titulo": "The Spectacular Spider-Man (TV series)",
+     "url": "https://en.wikipedia.org/wiki/The_Spectacular_Spider-Man_(TV_series)"
+    },
+    {
+     "id": "wp-emh",
+     "titulo": "The Avengers: Earth's Mightiest Heroes",
+     "url": "https://en.wikipedia.org/wiki/The_Avengers:_Earth%27s_Mightiest_Heroes"
+    }
+   ]
+  },
+  {
+   "franquia": "marvel-filmes",
+   "modulo": "eventos",
+   "id": "ev-guardioes",
+   "afirmacao": "Quill, Gamora, Drax, Rocket e Groot se unem contra Ronan; Groot se sacrifica e brota de novo como muda, e Ronan é destruído pela Joia do Poder",
+   "fontes": [
+    {
+     "id": "wp-guardioes",
+     "titulo": "Guardians of the Galaxy (film)",
+     "url": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)"
+    }
+   ]
+  },
+  {
+   "franquia": "marvel-filmes",
+   "modulo": "personagens",
+   "id": "tchalla",
+   "afirmacao": "T'Challa (Pantera Negra) · herói",
+   "fontes": [
+    {
+     "id": "wp-guerra-civil",
+     "titulo": "Captain America: Civil War",
+     "url": "https://en.wikipedia.org/wiki/Captain_America:_Civil_War"
+    },
+    {
+     "id": "wp-pantera-negra",
+     "titulo": "Black Panther (film)",
+     "url": "https://en.wikipedia.org/wiki/Black_Panther_(film)"
+    }
+   ]
+  },
+  {
+   "franquia": "marvel-filmes",
+   "modulo": "regras",
+   "id": "tecnologia",
+   "afirmacao": "o nível de tecnologia do mundo e como ela convive com o poder → armaduras Stark, IA como J.A.R.V.I.S. e Ultron, o sintezoide Visão, naves Chitauri e a tecnologia de vibranium de Wakanda",
+   "fontes": [
+    {
+     "id": "wp-homem-de-ferro",
+     "titulo": "Iron Man (2008 film)",
+     "url": "https://en.wikipedia.org/wiki/Iron_Man_(2008_film)"
+    },
+    {
+     "id": "wp-era-de-ultron",
+     "titulo": "Avengers: Age of Ultron",
+     "url": "https://en.wikipedia.org/wiki/Avengers:_Age_of_Ultron"
+    },
+    {
+     "id": "wp-vingadores-2012",
+     "titulo": "The Avengers (2012 film)",
+     "url": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)"
+    },
+    {
+     "id": "wp-pantera-negra",
+     "titulo": "Black Panther (film)",
+     "url": "https://en.wikipedia.org/wiki/Black_Panther_(film)"
+    }
+   ]
+  },
+  {
+   "franquia": "marvel-manga",
+   "modulo": "eventos",
+   "id": "sm-culpa",
+   "afirmacao": "Yu usa mal os poderes, mata alguém sem querer e, por culpa, vira o justiceiro mascarado Homem-Aranha",
+   "fontes": [
+    {
+     "id": "wp-spider-man-manga",
+     "titulo": "Spider-Man: The Manga",
+     "url": "https://en.wikipedia.org/wiki/Spider-Man:_The_Manga"
+    }
+   ]
+  },
+  {
+   "franquia": "marvel-manga",
+   "modulo": "personagens",
+   "id": "lucius",
+   "afirmacao": "Lucius Isaac · neutro",
+   "fontes": [
+    {
+     "id": "wp-marvel-anime",
+     "titulo": "Marvel Anime",
+     "url": "https://en.wikipedia.org/wiki/Marvel_Anime"
+    }
+   ]
+  },
+  {
+   "franquia": "marvel-manga",
+   "modulo": "regras",
+   "id": "especies",
+   "afirmacao": "que espécies ou povos inteligentes existem além dos humanos → humanos, mutantes, vampiros e meio-vampiros",
+   "fontes": [
+    {
+     "id": "wp-spider-man-manga",
+     "titulo": "Spider-Man: The Manga",
+     "url": "https://en.wikipedia.org/wiki/Spider-Man:_The_Manga"
+    },
+    {
+     "id": "wp-marvel-anime",
+     "titulo": "Marvel Anime",
+     "url": "https://en.wikipedia.org/wiki/Marvel_Anime"
+    }
+   ]
+  },
+  {
+   "franquia": "matrix",
+   "modulo": "eventos",
+   "id": "ev-m4-io",
+   "afirmacao": "Neo acorda num casulo ao lado de Trinity, é levado à Mnemosyne e a Io, onde reencontra Niobe idosa",
+   "fontes": [
+    {
+     "id": "wp-matrix-resurrections",
+     "titulo": "The Matrix Resurrections — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/The_Matrix_Resurrections"
+    }
+   ]
+  },
+  {
+   "franquia": "matrix",
+   "modulo": "personagens",
+   "id": "keymaker",
+   "afirmacao": "Keymaker · aliado · abre portas dos fundos",
+   "fontes": [
+    {
+     "id": "wp-matrix",
+     "titulo": "The Matrix (franchise) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/The_Matrix_(franchise)"
+    },
+    {
+     "id": "wp-matrix-reloaded",
+     "titulo": "The Matrix Reloaded — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/The_Matrix_Reloaded"
+    }
+   ]
+  },
+  {
+   "franquia": "matrix",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → dois planos: a Matrix, simulação da virada para o século XXI, e o mundo real; a estação Mobil Ave fica entre a Matrix e o mundo das máquinas",
+   "fontes": [
+    {
+     "id": "wp-matrix",
+     "titulo": "The Matrix (franchise) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/The_Matrix_(franchise)"
+    },
+    {
+     "id": "wp-matrix-revolutions",
+     "titulo": "The Matrix Revolutions — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/The_Matrix_Revolutions"
+    }
+   ]
+  },
+  {
+   "franquia": "mirai-nikki",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → Deus Ex Machina, deus do espaço e do tempo, transforma os celulares",
+   "fontes": [
+    {
+     "id": "wp-mn",
+     "titulo": "Future Diary — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Future_Diary"
+    }
+   ]
+  },
+  {
+   "franquia": "mushoku-tensei",
+   "modulo": "eventos",
+   "id": "ev-superd",
+   "afirmacao": "Ruijerd revela que é um Superd quando chantageiam Rudeus",
+   "fontes": [
+    {
+     "id": "wp-mt-t1",
+     "titulo": "Mushoku Tensei (season 1) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mushoku_Tensei_(season_1)"
+    }
+   ]
+  },
+  {
+   "franquia": "mushoku-tensei",
+   "modulo": "personagens",
+   "id": "jinas",
+   "afirmacao": "Jinas Halfas · neutro",
+   "fontes": [
+    {
+     "id": "wp-mt-personagens",
+     "titulo": "List of Mushoku Tensei characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Mushoku_Tensei_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "mushoku-tensei",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → há magos e espadachins de várias raças; os Migurd falam por telepatia; Zanoba tem força e resistência sobre-humanas",
+   "fontes": [
+    {
+     "id": "wp-mt-personagens",
+     "titulo": "List of Mushoku Tensei characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Mushoku_Tensei_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "my-hero-academia",
+   "modulo": "regras",
+   "id": "limites",
+   "afirmacao": "o que o poder não pode fazer; fraquezas e regras que o contêm → limites de uso e efeitos colaterais; vigilantes que usam individualidade estão fora da lei",
+   "fontes": [
+    {
+     "id": "wp-mha",
+     "titulo": "My Hero Academia — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/My_Hero_Academia"
+    }
+   ]
+  },
+  {
+   "franquia": "nanatsu-no-taizai",
+   "modulo": "regras",
+   "id": "sobrenatural",
+   "afirmacao": "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma? → sim: a magia, com poderes próprios de cada personagem (controle de elementos, invasão de mentes, devolver ataques) e as armas sagradas chamadas Tesouros Sagrados",
+   "fontes": [
+    {
+     "id": "wp-sds-personagens",
+     "titulo": "List of The Seven Deadly Sins characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_The_Seven_Deadly_Sins_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "naruto",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → o chakra, uma energia; as bestas com caudas guardam enormes quantidades dele",
+   "fontes": [
+    {
+     "id": "wp-naruto",
+     "titulo": "Naruto — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Naruto"
+    }
+   ]
+  },
+  {
+   "franquia": "negima",
+   "modulo": "regras",
+   "id": "aquisicao",
+   "afirmacao": "como alguém obtém o poder (nasce com ele, treina, ganha, rouba, faz contrato, usa um aparelho) → treino com as alunas, e a especialização de Negi em Magia Negra",
+   "fontes": [
+    {
+     "id": "wp-negima",
+     "titulo": "Negima! Magister Negi Magi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Negima!_Magister_Negi_Magi"
+    }
+   ]
+  },
+  {
+   "franquia": "one-piece",
+   "modulo": "regras",
+   "id": "sobrenatural",
+   "afirmacao": "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma? → sim: as Akuma no Mi dão poderes de transformação, e o Haki dá percepção e força de luta pela vontade",
+   "fontes": [
+    {
+     "id": "wp-op",
+     "titulo": "One Piece — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/One_Piece"
+    }
+   ]
+  },
+  {
+   "franquia": "overlord",
+   "modulo": "regras",
+   "id": "especies",
+   "afirmacao": "que espécies ou povos inteligentes existem além dos humanos → semi-humanos (homens-lagarto, Quagoa, elfos escuros e outros) e não humanos (vampiros, súcubos, dragões, autômatos, slimes, insetoides)",
+   "fontes": [
+    {
+     "id": "wp-ol-personagens",
+     "titulo": "List of Overlord characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Overlord_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "pokemon",
+   "modulo": "regras",
+   "id": "sobrenatural",
+   "afirmacao": "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma? → sim: os Pokémon usam golpes em batalhas por turnos; cada golpe tem um tipo, e os tipos se vencem como pedra, papel e tesoura; há habilidades que mudam o efeito na batalha",
+   "fontes": [
+    {
+     "id": "wp-serie-jogos",
+     "titulo": "Pokémon (video game series) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(video_game_series)"
+    }
+   ]
+  },
+  {
+   "franquia": "prison-school",
+   "modulo": "regras",
+   "id": "heranca",
+   "afirmacao": "se o poder passa de pais para filhos ou por linhagem → a fonte não fala em herança",
+   "fontes": [
+    {
+     "id": "wp-ps",
+     "titulo": "Prison School — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Prison_School"
+    }
+   ]
+  },
+  {
+   "franquia": "rosario-vampire",
+   "modulo": "regras",
+   "id": "divindades",
+   "afirmacao": "deuses ou seres superiores existem e intervêm? → Alucard é o vampiro Primeiro Ancestral original; há outros dois Senhores das Trevas; o Rei Mascarado é um clone da forma original de Alucard",
+   "fontes": [
+    {
+     "id": "wp-rv",
+     "titulo": "Rosario + Vampire — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Rosario_%2B_Vampire"
+    }
+   ]
+  },
+  {
+   "franquia": "rurouni-kenshin",
+   "modulo": "regras",
+   "id": "limites",
+   "afirmacao": "o que o poder não pode fazer; fraquezas e regras que o contêm → as lutas de Shishio têm limite de quinze minutos; a sakabatō de Kenshin tem poder letal bem menor quando usada do jeito comum",
+   "fontes": [
+    {
+     "id": "wp-rk-personagens",
+     "titulo": "List of Rurouni Kenshin characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Rurouni_Kenshin_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "sakamoto-days",
+   "modulo": "regras",
+   "id": "sobrenatural",
+   "afirmacao": "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma? → quase não: Shin é um assassino clarividente que lê mentes e fala com Sakamoto por telepatia; Atari é uma esper de previsões certeiras",
+   "fontes": [
+    {
+     "id": "wp-sd",
+     "titulo": "Sakamoto Days — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sakamoto_Days"
+    },
+    {
+     "id": "wp-sd-personagens",
+     "titulo": "List of Sakamoto Days characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Sakamoto_Days_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "sekirei",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → as Sekirei são uma raça extraterrestre e só liberam todo o poder depois do vínculo com um Ashikabi",
+   "fontes": [
+    {
+     "id": "wp-sekirei",
+     "titulo": "Sekirei — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sekirei"
+    }
+   ]
+  },
+  {
+   "franquia": "spy-x-family",
+   "modulo": "regras",
+   "id": "limites",
+   "afirmacao": "o que o poder não pode fazer; fraquezas e regras que o contêm → a fonte não descreve limites",
+   "fontes": [
+    {
+     "id": "wp-sxf",
+     "titulo": "Spy × Family — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Spy_%C3%97_Family"
+    }
+   ]
+  },
+  {
+   "franquia": "toriko",
+   "modulo": "regras",
+   "id": "limites",
+   "afirmacao": "o que o poder não pode fazer; fraquezas e regras que o contêm → a fonte não descreve limites",
+   "fontes": [
+    {
+     "id": "wp-toriko",
+     "titulo": "Toriko — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Toriko"
+    }
+   ]
+  },
+  {
+   "franquia": "yu-gi-oh",
+   "modulo": "regras",
+   "id": "aquisicao",
+   "afirmacao": "como alguém obtém o poder (nasce com ele, treina, ganha, rouba, faz contrato, usa um aparelho) → Yugi ganha o espírito ao montar o Enigma; a fonte não diz como os outros obtêm os Itens",
+   "fontes": [
+    {
+     "id": "wp-ygo",
+     "titulo": "Yu-Gi-Oh! — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Yu-Gi-Oh!"
+    }
+   ]
+  },
+  {
+   "franquia": "yu-yu-hakusho",
+   "modulo": "regras",
+   "id": "heranca",
+   "afirmacao": "se o poder passa de pais para filhos ou por linhagem → um ancestral de Yusuke passou um gene recessivo que ficou oculto até surgir um herdeiro forte o bastante; aí a linhagem demoníaca dele aparece",
+   "fontes": [
+    {
+     "id": "wp-yyh",
+     "titulo": "YuYu Hakusho — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/YuYu_Hakusho"
+    }
+   ]
+  },
+  {
+   "franquia": "zatch-bell",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → os mamodo vêm do mundo mamodo, um domínio paralelo; a força dos feitiços vem da energia do coração, criada pelo vínculo com o parceiro",
+   "fontes": [
+    {
+     "id": "wp-zatch",
+     "titulo": "Zatch Bell! — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Zatch_Bell!"
+    }
+   ]
+  }
+ ]
+}

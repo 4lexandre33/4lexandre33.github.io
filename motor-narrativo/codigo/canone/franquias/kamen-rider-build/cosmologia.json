@@ -1,0 +1,52 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-build"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Build (2017–2018)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-build"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao-dividido",
+   "nome": "Japão dividido em três",
+   "descricao": "Touto, Hokuto e Seito, depois do Desastre do Skywall",
+   "fontes": [
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "novo-mundo",
+   "nome": "o \"novo mundo\"",
+   "descricao": "o universo principal de Kamen Rider, para onde Sento e Ryuga vão no fim",
+   "fontes": [
+    "wp-kr-build-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "nivel-hazard",
+   "nome": "Nível Hazard",
+   "descricao": "a tolerância de uma pessoa ao Gás Nebula",
+   "fontes": [
+    "wp-kr-build-personagens"
+   ]
+  }
+ ]
+}

@@ -8,7 +8,7 @@ L.src(M2,'The Matrix Reloaded — Wikipedia','https://en.wikipedia.org/wiki/The_
 L.src(M3,'The Matrix Revolutions — Wikipedia','https://en.wikipedia.org/wiki/The_Matrix_Revolutions')
 L.src(M4,'The Matrix Resurrections — Wikipedia','https://en.wikipedia.org/wiki/The_Matrix_Resurrections')
 L.era('era-guerra','A guerra das máquinas','antes-da-obra',1,'no começo do século XXI, a IA gera máquinas conscientes que se rebelam; os humanos cobrem o céu de nuvens para cortar a energia solar, perdem a guerra e passam a ser fonte de energia em casulos',F)
-L.era('era-matrix','A Matrix e Zion','obra',2,'por volta de 2199, as mentes humanas vivem na simulação de 1999 enquanto os livres moram em Zion',M1)
+L.era('era-matrix','A Matrix e Zion','obra',2,'por volta de 2199, as mentes humanas vivem na simulação da virada para o século XXI enquanto os livres moram em Zion',M1)
 L.era('era-paz','A paz de Revolutions','obra',3,'depois de Neo derrotar Smith, a Matrix é reiniciada e quem quiser sair será libertado',M3)
 L.era('era-io','Sessenta anos depois','depois-da-obra',4,'o Analista reconstrói a Matrix; humanos e máquinas fundam juntos a cidade de Io',M4)
 L.plano('mundo-real','o mundo real','terra devastada, sob nuvens, com a Cidade das Máquinas e as cidades humanas',F); L.plano('matrix-plano','a Matrix','simulação quase impossível de distinguir da realidade, ligada às mentes por implantes',F)

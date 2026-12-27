@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "passageiro-denliner",
+   "nome": "ser passageiro do DenLiner",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-denliner",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "cliente-airi",
+   "nome": "frequentar o café de Airi",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-zeronos",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "corpo-de-ryotaro",
+   "nome": "ser Ryotaro antes de achar o passe",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-passe",
+   "corpo": "ryotaro",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-x",
+   "nome": "corpo Kaizorg",
+   "recurso": "força de ciborgue",
+   "regras": [
+    "Keisuke vira X por cirurgia com a última tecnologia do pai"
+   ],
+   "limites": [
+    "a Estação Jin se autodestrói para que Keisuke não dependa dela"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-kr-x"
+   ]
+  }
+ ]
+}

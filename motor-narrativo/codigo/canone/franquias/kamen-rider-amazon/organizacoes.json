@@ -1,0 +1,38 @@
+{
+ "organizacoes": [
+  {
+   "id": "gedon",
+   "nome": "Gedon",
+   "lideres": [
+    "gorgos"
+   ],
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "garanda",
+   "nome": "Império Garanda",
+   "lideres": [
+    "zero"
+   ],
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "akajusha",
+   "nome": "Akajusha",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "kurojusha",
+   "nome": "Kurojusha",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  }
+ ]
+}

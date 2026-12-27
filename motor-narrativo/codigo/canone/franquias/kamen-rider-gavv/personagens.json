@@ -1,0 +1,338 @@
+{
+ "personagens": [
+  {
+   "id": "shoma",
+   "nome": "Shoma Inoue (Gavv)",
+   "papel": "herói",
+   "especie": "hibrido",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hanto",
+   "nome": "Hanto Karakida (Valen)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sachika",
+   "nome": "Sachika Amane",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rakia",
+   "nome": "Rakia Amarga (Vram)",
+   "papel": "herói",
+   "especie": "granute",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lango",
+   "nome": "Lango Stomach",
+   "papel": "vilão",
+   "especie": "granute",
+   "afiliacoes": [
+    {
+     "org": "stomach"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "glotta",
+   "nome": "Glotta Stomach",
+   "papel": "vilão",
+   "especie": "granute",
+   "afiliacoes": [
+    {
+     "org": "stomach"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nyelv",
+   "nome": "Nyelv Stomach",
+   "papel": "vilão",
+   "especie": "granute",
+   "afiliacoes": [
+    {
+     "org": "stomach"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "siita",
+   "nome": "Siita Stomach",
+   "papel": "vilão",
+   "especie": "granute",
+   "afiliacoes": [
+    {
+     "org": "stomach"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jiip",
+   "nome": "Jiip Stomach",
+   "papel": "vilão",
+   "especie": "granute",
+   "afiliacoes": [
+    {
+     "org": "stomach"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dente",
+   "nome": "Dente Stomach",
+   "papel": "aliado",
+   "especie": "granute",
+   "afiliacoes": [
+    {
+     "org": "stomach"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bouche",
+   "nome": "Bouche Stomach",
+   "papel": "vilão",
+   "especie": "granute",
+   "afiliacoes": [
+    {
+     "org": "stomach"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zomb",
+   "nome": "Zomb Stomach",
+   "papel": "vilão",
+   "especie": "granute",
+   "afiliacoes": [
+    {
+     "org": "stomach"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "suga",
+   "nome": "Kenzo Suga",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bocca",
+   "nome": "Bocca Jaldak",
+   "papel": "vilão",
+   "especie": "granute",
+   "afiliacoes": [
+    {
+     "org": "jaldak"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lizel",
+   "nome": "Lizel Jaldak",
+   "papel": "neutro",
+   "especie": "granute",
+   "afiliacoes": [
+    {
+     "org": "jaldak"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "masaru",
+   "nome": "Masaru Inoue",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shioya",
+   "nome": "Soji Shioya",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "michiru",
+   "nome": "Michiru Inoue",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sae",
+   "nome": "Sae Karakida",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "comel",
+   "nome": "Comel",
+   "papel": "aliado",
+   "especie": "granute",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ayami",
+   "nome": "Ayami Kato",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ],
+   "genero": "f"
+  }
+ ]
+}

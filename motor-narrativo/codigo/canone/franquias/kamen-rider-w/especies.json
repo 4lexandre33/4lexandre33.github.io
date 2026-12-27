@@ -1,0 +1,27 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "dopant",
+   "nome": "Dopant",
+   "descricao": "criminoso com poder de uma Gaia Memory",
+   "fontes": [
+    "wp-kr-w"
+   ]
+  },
+  {
+   "id": "humano-dados",
+   "nome": "humano de dados",
+   "descricao": "como Philip depois de renascer",
+   "fontes": [
+    "wp-kr-w-personagens"
+   ]
+  }
+ ]
+}

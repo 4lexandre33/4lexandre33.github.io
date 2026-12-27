@@ -1,0 +1,86 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-black-rx:heroi-renascido-ao-sol",
+   "nivel": 3,
+   "universo": "kamen-rider-black-rx",
+   "nome": "o herói renascido ao sol",
+   "def": "derrotado e sem o cinto, o herói ganha um poder novo da luz do sol",
+   "pais": [
+    "perda-de-poder",
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-recusa",
+    "ev-rx"
+   ],
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "kamen-rider-black-rx:imperio-invasor",
+   "nivel": 3,
+   "universo": "kamen-rider-black-rx",
+   "nome": "o império invasor",
+   "def": "um império de outro mundo quer acabar com a humanidade",
+   "pais": [
+    "invasao"
+   ],
+   "exemplos": [
+    "ev-crise"
+   ],
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "kamen-rider-black-rx:formas-alternativas",
+   "nivel": 3,
+   "universo": "kamen-rider-black-rx",
+   "nome": "as formas alternativas",
+   "def": "o herói ganha outras formas, cada uma com seu jeito de lutar",
+   "pais": [
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-formas"
+   ],
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "kamen-rider-black-rx:rival-que-volta",
+   "nivel": 3,
+   "universo": "kamen-rider-black-rx",
+   "nome": "o rival que volta",
+   "def": "o rival da série anterior reaparece",
+   "pais": [
+    "inimigo-volta"
+   ],
+   "exemplos": [
+    "ev-shadow-moon"
+   ],
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "kamen-rider-black-rx:cidade-em-crise",
+   "nivel": 3,
+   "universo": "kamen-rider-black-rx",
+   "nome": "a cidade em crise",
+   "def": "o inimigo tira o essencial da cidade e a deixa à beira do fim",
+   "pais": [
+    "fim-do-mundo-iminente"
+   ],
+   "exemplos": [
+    "ev-deserto"
+   ],
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  }
+ ]
+}

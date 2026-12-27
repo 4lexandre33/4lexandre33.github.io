@@ -1,0 +1,46 @@
+{
+ "lugares": [
+  {
+   "id": "touto",
+   "nome": "Touto",
+   "fontes": [
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "hokuto",
+   "nome": "Hokuto",
+   "fontes": [
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "seito",
+   "nome": "Seito",
+   "fontes": [
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "nascita",
+   "nome": "Nascita",
+   "fontes": [
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "marte",
+   "nome": "Marte",
+   "fontes": [
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "torre-pandora",
+   "nome": "Torre Pandora",
+   "fontes": [
+    "wp-kr-build-personagens"
+   ]
+  }
+ ]
+}

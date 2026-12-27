@@ -1,0 +1,28 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "greeed",
+   "nome": "Greeed",
+   "descricao": "criaturas de metal que se alimentam de desejos",
+   "fontes": [
+    "wp-kr-ooo"
+   ]
+  },
+  {
+   "id": "yummy",
+   "nome": "Yummy",
+   "descricao": "monstros criados pelos Greeed para caçar Cell Medals",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  }
+ ]
+}

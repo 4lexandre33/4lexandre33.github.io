@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "policial-g3",
+   "nome": "ser da equipe da polícia que cuida do G3",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-g3",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "vitima-lords",
+   "nome": "ser um dos alvos dos Lords",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-lords",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "corpo-de-shoichi",
+   "nome": "ser Shoichi Tsugami ao acordar sem memória",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-shoichi",
+   "corpo": "shoichi",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  }
+ ]
+}

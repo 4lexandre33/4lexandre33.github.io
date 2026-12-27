@@ -1,0 +1,273 @@
+{
+ "eventos": [
+  {
+   "id": "ev-ataque",
+   "titulo": "a G.O.D. ataca o cientista de robótica Keitaro Jin e o filho Keisuke e rouba a tecnologia do pai",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "keitaro",
+    "keisuke",
+    "comandante-god"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "reliquia-roubada",
+    "ameaca-a-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "arco": "arco-kamen-rider-x"
+  },
+  {
+   "id": "ev-x",
+   "titulo": "Keitaro recusa entrar na G.O.D., é ferido de morte e, com as últimas forças, reconstrói Keisuke como o ciborgue X",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "keitaro",
+    "keisuke"
+   ],
+   "causas": [
+    "ev-ataque"
+   ],
+   "gatilhos": [
+    "morte-do-mentor",
+    "despertar-de-poder"
+   ],
+   "muda": [
+    {
+     "personagem": "keitaro",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "arco": "arco-kamen-rider-x",
+   "lugar": "estacao-jin"
+  },
+  {
+   "id": "ev-vinganca",
+   "titulo": "Keisuke jura vingar o pai e começa a lutar contra os monstros da filial japonesa da G.O.D.",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "keisuke"
+   ],
+   "causas": [
+    "ev-x"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "arco": "arco-kamen-rider-x"
+  },
+  {
+   "id": "ev-kiriko",
+   "titulo": "a agente da Interpol Kiriko Mizuki morre protegendo Keisuke de uma flecha de Atlas Braço-Forte",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "kiriko",
+    "atlas",
+    "keisuke"
+   ],
+   "causas": [
+    "ev-vinganca"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "kiriko",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "arco": "arco-kamen-rider-x"
+  },
+  {
+   "id": "ev-ryoko",
+   "titulo": "Ryoko, gêmea de Kiriko, se infiltra na G.O.D., vira ciborgue e é destruída pelo general depois de salvar uma criança",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "ryoko",
+    "atlas",
+    "comandante-god"
+   ],
+   "causas": [
+    "ev-kiriko"
+   ],
+   "gatilhos": [
+    "espiao-no-grupo",
+    "morte-do-amor"
+   ],
+   "muda": [
+    {
+     "personagem": "ryoko",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "arco": "arco-kamen-rider-x",
+   "lugar": "base-secreta-da-g-o-d"
+  },
+  {
+   "id": "ev-apollogeist",
+   "titulo": "Apollogeist, chefe de segurança da G.O.D., perde para o Finishing Kick de X e se destrói com a Bomba de Braço",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "apollogeist",
+    "keisuke"
+   ],
+   "causas": [
+    "ev-ryoko"
+   ],
+   "gatilhos": [
+    "rival-mais-forte",
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "apollogeist",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "arco": "arco-kamen-rider-x"
+  },
+  {
+   "id": "ev-apollogeist-volta",
+   "titulo": "dois doutores da G.O.D. revivem Apollogeist, que é destruído de novo pelo X Kick",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "apollogeist",
+    "keisuke"
+   ],
+   "causas": [
+    "ev-apollogeist"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [
+    {
+     "personagem": "apollogeist",
+     "campo": "vivo",
+     "valor": true
+    },
+    {
+     "personagem": "apollogeist",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "arco": "arco-kamen-rider-x"
+  },
+  {
+   "id": "ev-king-dark",
+   "titulo": "King Dark, líder da G.O.D., aparece e zomba de X; é destruído por uma autodestruição acionada pelo Dr. Noroi",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "king-dark",
+    "noroi",
+    "keisuke"
+   ],
+   "causas": [
+    "ev-apollogeist-volta"
+   ],
+   "gatilhos": [
+    "lider-cai",
+    "traicao-da-organizacao"
+   ],
+   "muda": [
+    {
+     "personagem": "king-dark",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "arco": "arco-kamen-rider-x"
+  },
+  {
+   "id": "ev-noroi",
+   "titulo": "o Dr. Noroi, o verdadeiro líder, é atingido pelo Ridol Whip e morre na destruição de King Dark",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "noroi",
+    "keisuke"
+   ],
+   "causas": [
+    "ev-king-dark"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao",
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "noroi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "arco": "arco-kamen-rider-x"
+  },
+  {
+   "id": "ev-cinco-riders",
+   "titulo": "X se une aos outros Riders para deter a G.O.D. e seus monstros revividos",
+   "ordem": 19,
+   "era": "era-serie",
+   "participantes": [
+    "keisuke",
+    "hayato",
+    "shiro"
+   ],
+   "causas": [
+    "ev-noroi"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-x"
+   ],
+   "arco": "arco-kamen-rider-x",
+   "lugar": "toquio"
+  }
+ ]
+}

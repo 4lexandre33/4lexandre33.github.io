@@ -1,0 +1,295 @@
+{
+ "termos": [
+  {
+   "id": "build-driver",
+   "termo": "Build Driver",
+   "original": "Build Driver",
+   "def": "cinto que combina Fullbottles",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "fullbottle",
+   "termo": "Fullbottle",
+   "original": "Fullbottle",
+   "def": "frasco com a essência da transformação",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "best-match",
+   "termo": "Best Match",
+   "original": "Best Match",
+   "def": "par ideal de Fullbottles",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "trial",
+   "termo": "Trial Form",
+   "original": "Trial Form",
+   "def": "par errado",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "hazard",
+   "termo": "Hazard Form",
+   "original": "Hazard Form",
+   "def": "superforma que arrisca perder o controle",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "super-best",
+   "termo": "Super Best Match",
+   "original": "Super Best Match",
+   "def": "versão mais forte do Best Match",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "hazard-trigger",
+   "termo": "Hazard Trigger",
+   "original": "Hazard Trigger",
+   "def": "adaptador da Hazard Form",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "genius",
+   "termo": "Genius Form",
+   "original": "Genius Form",
+   "def": "forma com os poderes de 60 Fullbottles",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "smash-t",
+   "termo": "Smash",
+   "original": "Smash",
+   "def": "monstro do Gás Nebula",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "nivel-hazard-t",
+   "termo": "Nível Hazard",
+   "original": "Hazard Level",
+   "def": "a tolerância ao Gás Nebula",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "gas-nebula",
+   "termo": "Gás Nebula",
+   "original": "Nebula Gas",
+   "def": "cria Smash e move as formas de Rider",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "lost-fullbottle",
+   "termo": "Lost Fullbottle",
+   "original": "Lost Fullbottle",
+   "def": "frasco artificial que causa agressividade",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "clone-smash",
+   "termo": "Clone Smash",
+   "original": "Clone Smash",
+   "def": "monstros de Gás Nebula puro",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "evol-driver",
+   "termo": "Evol-Driver",
+   "original": "Evol-Driver",
+   "def": "o cinto de Evolto",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "pandora-t",
+   "termo": "Caixa de Pandora",
+   "original": "Pandora Box",
+   "def": "artefato alienígena disputado por todos",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "sclash",
+   "termo": "Sclash Driver",
+   "original": "Sclash Driver",
+   "def": "cinto de Grease e Rogue",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "kaiser",
+   "termo": "Sistema Kaiser",
+   "original": "Kaiser System",
+   "def": "tecnologia de Mogami e Utsumi",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "enigma",
+   "termo": "Enigma",
+   "original": "Enigma",
+   "def": "portal interdimensional",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "liquido-fantasma",
+   "termo": "Líquido Fantasma",
+   "original": "Phantom Liquid",
+   "def": "substância mais forte que o Gás Nebula",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "skywall",
+   "termo": "Desastre do Skywall",
+   "original": "Skywall Disaster",
+   "def": "a catástrofe que dividiu o país",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "faust-t",
+   "termo": "Faust",
+   "original": "Faust",
+   "def": "grupo terrorista que faz experimentos em humanos",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

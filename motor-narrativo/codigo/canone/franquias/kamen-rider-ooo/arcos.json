@@ -1,0 +1,26 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-ooo",
+   "nome": "Os Medals do desejo",
+   "ordem": 1,
+   "obra": "kamen-rider-ooo",
+   "eventos": [
+    "ev-passado",
+    "ev-greeed",
+    "ev-ooo",
+    "ev-shingo",
+    "ev-kougami",
+    "ev-birth",
+    "ev-greeed-caem",
+    "ev-roxos",
+    "ev-cura",
+    "ev-ankh"
+   ],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  }
+ ]
+}

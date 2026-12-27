@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: a transformação vem da ciência e da magia incas, e os inimigos são Homens-Fera",
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-amazon"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o Bracelete GiGi, artefato inca, ativado pelo ritual do ancião Bago",
+   "fontes": [
+    "wp-kr-amazon"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-amazon"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "pelo ritual inca de Bago, que entrega o bracelete a Daisuke",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a aldeia de Amazon é massacrada pelo bracelete, e Bago morre depois do ritual",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a lança de Zero anula os poderes do Bracelete GiGi; fundido ao GaGa, o GiGi deixa Daisuke imune",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem recebe o Bracelete GiGi pelo ritual",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "o bracelete passa do último chefe inca, Bago, para Amazon",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "armas da Garanda como a Bomba de Hélio e planos de destruição de Tóquio",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva: Bago, Kosaka, o Homem-Fera Toupeira, Gorgos e Zero morrem",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo nem outras dimensões",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e Homens-Fera",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  }
+ ]
+}

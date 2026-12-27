@@ -1,0 +1,44 @@
+{
+ "fontes": [
+  {
+   "id": "anilist-v-tamer",
+   "titulo": "Digimon Adventure V-Tamer 01 — AniList",
+   "url": "https://anilist.co/manga/36774/social"
+  }
+ ],
+ "obras": [
+  {
+   "id": "v-tamer-obra",
+   "titulo": "Digimon Adventure V-Tamer 01",
+   "tipo": "manga",
+   "anos": "1998–2003",
+   "cont": "v-tamer"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "v-tamer",
+   "nome": "V-Tamer 01 (universo alternativo)",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "eventos": [
+  {
+   "id": "mg-v-tamer",
+   "titulo": "no mangá V-Tamer 01, Taichi é chamado ao Mundo Digital por Lord HolyAngemon e conhece Zeromaru, o Veedramon do seu V-Pet",
+   "ordem": 1,
+   "era": "era-adventure",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "viajante-entre-mundos",
+    "criatura-encontrada"
+   ],
+   "muda": [],
+   "fontes": [
+    "anilist-v-tamer"
+   ],
+   "cont": "v-tamer"
+  }
+ ]
+}

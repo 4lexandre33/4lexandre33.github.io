@@ -1,0 +1,254 @@
+{
+ "personagens": [
+  {
+   "id": "tsukasa",
+   "nome": "Tsukasa Kadoya (Decade)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "natsumi",
+   "nome": "Natsumi Hikari (Kiva-la)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "eijiro",
+   "nome": "Eijiro Hikari",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yusuke",
+   "nome": "Yusuke Onodera (Kuuga)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "daiki",
+   "nome": "Daiki Kaito (Diend)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "narutaki",
+   "nome": "Narutaki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dai-shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kibara",
+   "nome": "Kiva-la (Kibara)",
+   "papel": "aliado",
+   "especie": "fangire",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kotaro",
+   "nome": "Kotaro Minami",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wataru",
+   "nome": "Wataru Kurenai",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryotaro",
+   "nome": "Ryotaro Nogami",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "momotaros",
+   "nome": "Momotaros",
+   "papel": "aliado",
+   "especie": "imagin",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kenzaki",
+   "nome": "Kazuma Kenzaki",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takeru",
+   "nome": "Takeru Shiba (Shinkenger)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "goro",
+   "nome": "Goro (Kamen Rider G)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shade"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "oda",
+   "nome": "Daido Oda (Worm Phylloxera)",
+   "papel": "vilão",
+   "especie": "worm",
+   "afiliacoes": [
+    {
+     "org": "shade"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "magaki",
+   "nome": "Shin Magaki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dai-shocker"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "otoya",
+   "nome": "Otoya Kurenai",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "asumu",
+   "nome": "Asumu",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "genero": "m"
+  }
+ ]
+}

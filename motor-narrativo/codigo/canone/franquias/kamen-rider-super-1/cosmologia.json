@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Super-1 (1980–1981)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "nebulosa-b26",
+   "nome": "Nebulosa Escura B-26",
+   "descricao": "origem do Reino Dogma",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "corpo-espacial",
+   "nome": "corpo para o espaço",
+   "descricao": "a cirurgia de Kazuya foi feita para ele sobreviver no espaço sem traje",
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  }
+ ]
+}

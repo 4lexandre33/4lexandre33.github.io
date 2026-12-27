@@ -1,0 +1,24 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-kuuga",
+   "nome": "Kuuga contra os Gurongi",
+   "ordem": 1,
+   "obra": "kamen-rider-kuuga",
+   "eventos": [
+    "ev-libertado",
+    "ev-arcle",
+    "ev-forca-tarefa",
+    "ev-gegeru",
+    "ev-garima",
+    "ev-tres",
+    "ev-genocidio",
+    "ev-goma",
+    "ev-daguva"
+   ],
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  }
+ ]
+}

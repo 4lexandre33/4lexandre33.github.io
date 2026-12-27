@@ -1,0 +1,334 @@
+{
+ "personagens": [
+  {
+   "id": "gentaro",
+   "nome": "Gentaro Kisaragi (Fourze)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-kr"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kengo",
+   "nome": "Kengo Utahoshi",
+   "papel": "aliado",
+   "especie": "construto",
+   "afiliacoes": [
+    {
+     "org": "clube-kr"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuki",
+   "nome": "Yuki Jojima",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-kr"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "miu",
+   "nome": "Miu Kazashiro",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-kr"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jk",
+   "nome": "JK (Kaizo Jingu)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-kr"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shun",
+   "nome": "Shun Daimonji",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-kr"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tomoko",
+   "nome": "Tomoko Nozama",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-kr"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ryusei",
+   "nome": "Ryusei Sakuta (Meteor)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-kr"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rokuro",
+   "nome": "Rokuro Utahoshi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "osto"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ohsugi",
+   "nome": "Chuta Ohsugi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-kr"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gamou",
+   "nome": "Mitsuaki Gamou",
+   "papel": "vilão",
+   "especie": "zodiarts",
+   "afiliacoes": [
+    {
+     "org": "horoscopes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sonoda",
+   "nome": "Sarina Sonoda",
+   "papel": "vilão",
+   "especie": "zodiarts",
+   "afiliacoes": [
+    {
+     "org": "horoscopes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hayami",
+   "nome": "Kouhei Hayami",
+   "papel": "vilão",
+   "especie": "zodiarts",
+   "afiliacoes": [
+    {
+     "org": "horoscopes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "emoto",
+   "nome": "Kuniteru Emoto",
+   "papel": "neutro",
+   "especie": "zodiarts",
+   "afiliacoes": [
+    {
+     "org": "horoscopes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tatsugami",
+   "nome": "Kou Tatsugami",
+   "papel": "vilão",
+   "especie": "zodiarts",
+   "afiliacoes": [
+    {
+     "org": "horoscopes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kijima",
+   "nome": "Natsuji Kijima",
+   "papel": "vilão",
+   "especie": "zodiarts",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ran",
+   "nome": "Ran Kuroki",
+   "papel": "neutro",
+   "especie": "zodiarts",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "saburo",
+   "nome": "Saburo Kazeta (Inazuman)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-monstros"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "banba",
+   "nome": "Kageto Banba",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-fourze",
+    "wp-kr-fourze-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

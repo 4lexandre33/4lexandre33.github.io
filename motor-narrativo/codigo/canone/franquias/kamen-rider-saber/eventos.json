@@ -1,0 +1,224 @@
+{
+ "eventos": [
+  {
+   "id": "ev-livro",
+   "titulo": "o romancista Touma Kamiyama recebe um Wonder Ride Book vermelho de Daichi Kamijo depois que Hayato Fukamiya rapta Luna",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "touma",
+    "daichi",
+    "hayato",
+    "luna"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "artefato-encontrado",
+    "ameaca-a-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "arco": "arco-kamen-rider-saber"
+  },
+  {
+   "id": "ev-livraria",
+   "titulo": "Touma perde a maior parte das lembranças de infância, guarda pesadelos com Luna e abre a Livraria Fantásica Kamiyama",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "touma"
+   ],
+   "causas": [
+    "ev-livro"
+   ],
+   "gatilhos": [
+    "perda-de-memoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "arco": "arco-kamen-rider-saber",
+   "lugar": "livraria-kamiyama"
+  },
+  {
+   "id": "ev-saber",
+   "titulo": "um monstro do Mundo Maravilha ataca a cidade, e Touma vira Kamen Rider Saber",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "touma"
+   ],
+   "causas": [
+    "ev-livraria"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "arco": "arco-kamen-rider-saber"
+  },
+  {
+   "id": "ev-calibur",
+   "titulo": "Touma descobre que Daichi virou Calibur e traiu a Espada de Logos; Kento parece morrer, e Touma recupera a memória",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "daichi",
+    "kento",
+    "touma"
+   ],
+   "causas": [
+    "ev-saber"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao",
+    "renascer-com-memorias"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "arco": "arco-kamen-rider-saber"
+  },
+  {
+   "id": "ev-traidor",
+   "titulo": "a Base Sul acusa Touma de traidor, e ele foge com Mei e Yuri até os aliados saberem a verdade",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "touma",
+    "mei"
+   ],
+   "causas": [
+    "ev-calibur"
+   ],
+   "gatilhos": [
+    "lei-injusta",
+    "exilio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "arco": "arco-kamen-rider-saber",
+   "lugar": "base-sul"
+  },
+  {
+   "id": "ev-luna",
+   "titulo": "Touma resgata Luna do Vazio, e ela o torna guardião do Mundo Maravilha, papel que arrisca fazê-lo sumir",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "touma",
+    "luna"
+   ],
+   "causas": [
+    "ev-traidor"
+   ],
+   "gatilhos": [
+    "guardiao-escolhido",
+    "tempo-se-esgotando"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "arco": "arco-kamen-rider-saber"
+  },
+  {
+   "id": "ev-storious",
+   "titulo": "Touma ganha o Wonder Almighty, vence Storious, se revive e depois se aposenta para escrever",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "touma",
+    "storious"
+   ],
+   "causas": [
+    "ev-luna"
+   ],
+   "gatilhos": [
+    "primeira-vitoria",
+    "aposentado-volta-a-ativa"
+   ],
+   "muda": [
+    {
+     "personagem": "storious",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "arco": "arco-kamen-rider-saber"
+  },
+  {
+   "id": "ev-kento",
+   "titulo": "Kento vira Calibur por um tempo e volta ao normal ao saber que Hayato sobrevive como espírito guardião do Mundo Maravilha",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "kento",
+    "hayato"
+   ],
+   "causas": [
+    "ev-storious"
+   ],
+   "gatilhos": [
+    "segredo-de-familia",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "arco": "arco-kamen-rider-saber"
+  },
+  {
+   "id": "ev-conselho",
+   "titulo": "Luna se sacrifica, e a Espada de Logos troca a liderança por um conselho",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "luna",
+    "sophia"
+   ],
+   "causas": [
+    "ev-kento"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "era-mudou"
+   ],
+   "muda": [
+    {
+     "personagem": "luna",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "arco": "arco-kamen-rider-saber",
+   "lugar": "base-norte"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Kabuto (2006–2007)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "toquio-kabuto",
+   "nome": "Tóquio depois do meteoro",
+   "descricao": "Shibuya foi atingida por um meteorito que trouxe os Worms",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "zecters-escolhem",
+   "nome": "os Zecters escolhem",
+   "descricao": "os Zecters têm vontade própria e podem rejeitar quem os usa",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  }
+ ]
+}

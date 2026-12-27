@@ -20,7 +20,7 @@
    "id": "arco-fairy-tale",
    "nome": "Temporada II: Fairy Tale",
    "ordem": 2,
-   "obra": "manga",
+   "obra": "manga-2",
    "eventos": [
     "ev-koko",
     "ev-terra-mizore",
@@ -36,7 +36,7 @@
    "id": "arco-hong-kong",
    "nome": "Hong Kong e o Jardim Suspenso",
    "ordem": 3,
-   "obra": "manga",
+   "obra": "manga-2",
    "eventos": [
     "ev-verdade-akasha",
     "ev-aqua-captura",
@@ -52,7 +52,7 @@
    "id": "arco-final",
    "nome": "Final contra Alucard",
    "ordem": 4,
-   "obra": "manga",
+   "obra": "manga-2",
    "eventos": [
     "ev-rei-mascarado",
     "ev-moka-revive",

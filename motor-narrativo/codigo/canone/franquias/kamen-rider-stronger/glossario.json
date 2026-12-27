@@ -1,0 +1,283 @@
+{
+ "termos": [
+  {
+   "id": "black-satan-t",
+   "termo": "Black Satan",
+   "original": "Black Satan",
+   "def": "grupo terrorista formado com restos da Shocker",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "delza-t",
+   "termo": "Exército Delza",
+   "original": "Delza Army",
+   "def": "o exército de Shadow",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "shocker-t",
+   "termo": "Shocker",
+   "original": "Shocker",
+   "def": "a organização de onde veio a Black Satan",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "satan-bug",
+   "termo": "Satan Bug",
+   "original": "Satan Bug",
+   "def": "a forma de inseto do Grande Chefe",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "eletro-onda",
+   "termo": "Humano Eletro-Onda",
+   "original": "Electro-Wave Human",
+   "def": "a designação de Tackle",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "charge-up",
+   "termo": "Charge Up",
+   "original": "Charge Up form",
+   "def": "a forma reforçada de Stronger",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "electro-kick",
+   "termo": "Electro Kick",
+   "original": "Electro Kick",
+   "def": "o chute característico de Stronger",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "tres-passos",
+   "termo": "Super Electro Three-step Kick",
+   "original": "Super Electro Three-step Kick",
+   "def": "chute de vários golpes",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "lightning-kick",
+   "termo": "Super Electro Lightning Kick",
+   "original": "Super Electro Lightning Kick",
+   "def": "chute que destrói Shadow e General Wolf",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "drill-kick",
+   "termo": "Super Electron Drill Kick",
+   "original": "Super Electron Drill Kick",
+   "def": "chute usado em Major Skull e Barão Rock",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "diving-punch",
+   "termo": "Super Electro Speed Diving Punch",
+   "original": "Super Electro Speed Diving Punch",
+   "def": "soco que destrói Brank",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "big-wheel",
+   "termo": "Super Electro Big Wheel Kick",
+   "original": "Super Electro Big Wheel Kick",
+   "def": "chute que destrói a Mulher-Cobra",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "electro-punch",
+   "termo": "Electro Punch",
+   "original": "Electro Punch",
+   "def": "soco que destrói o Marechal Machine",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "fire-sub",
+   "termo": "Underwater Electro Fire",
+   "original": "Underwater Electro Fire",
+   "def": "ataque que destrói Wild Eagle",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "double-kick",
+   "termo": "Double Kick",
+   "original": "Double Kick",
+   "def": "ataque que destrói Titan revivido",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "ultra-cyclone",
+   "termo": "Ultra Cyclone",
+   "original": "Ultra Cyclone",
+   "def": "golpe de Tackle que destrói a Doutora Kate",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "trump-shoot",
+   "termo": "Trump Shoot",
+   "original": "Trump Shoot",
+   "def": "o golpe de Shadow",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "shadow-sword",
+   "termo": "Shadow Sword",
+   "original": "Shadow Sword",
+   "def": "a espada de Shadow",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "titan-cem-olhos",
+   "termo": "Titan de Cem Olhos",
+   "original": "Hundred-Eyed Titan",
+   "def": "Titan revivido",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "rock-great-leader",
+   "termo": "Rock Great Leader",
+   "original": "Rock Great Leader",
+   "def": "a forma gigante de pedra do Comandante Supremo",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "corpo-kaijin-t",
+   "termo": "Corpo Kaijin",
+   "original": "Kaijin Corps",
+   "def": "grupo de monstros revividos",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "ridol-t",
+   "termo": "Ridol",
+   "original": "Ridol",
+   "def": "a arma de X",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

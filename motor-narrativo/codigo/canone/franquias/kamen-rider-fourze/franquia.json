@@ -1,0 +1,60 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-fourze",
+   "titulo": "Kamen Rider Fourze — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Fourze"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "wp-kr-fourze-personagens",
+   "titulo": "List of Kamen Rider Fourze characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Fourze_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-fourze",
+   "titulo": "Kamen Rider Fourze",
+   "tipo": "tokusatsu",
+   "anos": "2011–2012",
+   "cont": "serie"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider Fourze",
+   "canonicidade": "principal"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "heisei"
+ ],
+ "id": "kamen-rider-fourze",
+ "nome": "Kamen Rider Fourze",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "O Clube Kamen Rider"
+  ],
+  "fonte": "wp-kr-fourze",
+  "personagensNomeados": 19,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

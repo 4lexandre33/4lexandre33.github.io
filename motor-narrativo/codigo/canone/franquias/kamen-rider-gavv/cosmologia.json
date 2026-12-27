@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-gavv"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Gavv (2024–2025)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-gavv"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-granute",
+   "nome": "Mundo Granute",
+   "descricao": "o mundo dos Granute, ligado ao humano por portais",
+   "fontes": [
+    "wp-kr-gavv-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "doces-escuros",
+   "nome": "os Doces Escuros",
+   "descricao": "doces viciantes feitos da felicidade humana",
+   "fontes": [
+    "wp-kr-gavv-personagens"
+   ]
+  }
+ ]
+}

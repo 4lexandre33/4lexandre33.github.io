@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: o Mundo do Espelho é uma dimensão de monstros, e os Riders fazem contrato com eles",
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-ryuki"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o contrato com um Monstro do Espelho, feito por meio de um Card Deck",
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-ryuki"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "recebendo um Card Deck e fazendo contrato com um monstro",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o monstro precisa ser alimentado com a vida das criaturas que o Rider destrói; os Riders são forçados a lutar entre si",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "só os Riders existem no Mundo do Espelho; só um Rider pode sobreviver",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem recebe um Card Deck",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "no especial, o Ryuki anterior, Koichi Sakakibara, passa o deck a Shinji",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "Card Decks, Advent Cards e os Visors de Odin",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "os Riders morrem na luta; no especial, Ren morre; um dos finais reinicia a luta",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "o Mundo do Espelho é uma dimensão paralela; há a carta Time Vent ligada ao tempo",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses; Shiro Kanzaki é o criador da luta",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e Monstros do Espelho",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  }
+ ]
+}

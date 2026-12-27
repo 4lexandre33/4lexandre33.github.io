@@ -1,0 +1,23 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-kabuto",
+   "nome": "Kabuto contra os Worms",
+   "ordem": 1,
+   "obra": "kamen-rider-kabuto",
+   "eventos": [
+    "ev-treino",
+    "ev-inimigos",
+    "ev-gatack",
+    "ev-dupla",
+    "ev-conspiracao",
+    "ev-nativos",
+    "ev-adeus",
+    "ev-tendou"
+   ],
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  }
+ ]
+}

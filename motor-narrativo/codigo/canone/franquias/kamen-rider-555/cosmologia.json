@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider 555 (2003–2004)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "toquio-555",
+   "nome": "Tóquio",
+   "descricao": "onde a polícia investiga os assassinatos dos Orphnoch",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "defeito-orphnoch",
+   "nome": "o defeito dos Orphnoch",
+   "descricao": "um defeito no DNA mata os Orphnoch, e só o Rei Orphnoch pode consertá-lo",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  }
+ ]
+}

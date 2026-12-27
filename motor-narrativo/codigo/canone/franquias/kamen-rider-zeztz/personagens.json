@@ -1,0 +1,262 @@
+{
+ "personagens": [
+  {
+   "id": "baku",
+   "nome": "Baku Yorozu (ZEZTZ)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "code"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nem",
+   "nome": "Nem",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fujimi",
+   "nome": "Tetsuya Fujimi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "paranormal"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nasuka",
+   "nome": "Nasuka Nagumo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "paranormal"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "minami",
+   "nome": "Minami Yorozu",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "code-tres",
+   "nome": "Code Number Three",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "code"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "code-cinco",
+   "nome": "Code Number Five",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "code"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kureha",
+   "nome": "Kureha Miyamoto",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zero",
+   "nome": "Comandante Zero (Code Number Zero)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "code"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nox",
+   "nome": "NOX (Kensei Odaka)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lady",
+   "nome": "a Dama",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sieg",
+   "nome": "Sieg",
+   "papel": "vilão",
+   "especie": "nightmare",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "oblivion",
+   "nome": "Oblivion",
+   "papel": "vilão",
+   "especie": "nightmare",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "todo",
+   "nome": "Tsukasa Todo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "asamiya",
+   "nome": "Miyuki Asamiya",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "papelao",
+   "nome": "Veterano de Papelão",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "suzuki",
+   "nome": "Haruka Suzuki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sannoh",
+   "nome": "Rentaro Sannoh",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zeztz"
+   ],
+   "genero": "m"
+  }
+ ]
+}

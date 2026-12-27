@@ -1,0 +1,23 @@
+{
+ "organizacoes": [
+  {
+   "id": "kougami",
+   "nome": "Fundação Kougami",
+   "lideres": [
+    "kosei"
+   ],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "greeed-org",
+   "nome": "os Greeed",
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  }
+ ]
+}

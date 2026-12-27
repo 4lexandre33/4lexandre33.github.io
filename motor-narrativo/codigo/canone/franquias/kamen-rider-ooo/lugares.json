@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "aldeia-africana",
+   "nome": "aldeia africana",
+   "fontes": [
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "cous-coussier",
+   "nome": "restaurante Cous Coussier",
+   "fontes": [
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "museu-kougami",
+   "nome": "Museu de Arte Kougami",
+   "fontes": [
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "lab-kougami",
+   "nome": "Laboratório Kougami Biotech",
+   "fontes": [
+    "wp-kr-ooo-personagens"
+   ]
+  },
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "fontes": [
+    "wp-kr-ooo"
+   ]
+  }
+ ]
+}

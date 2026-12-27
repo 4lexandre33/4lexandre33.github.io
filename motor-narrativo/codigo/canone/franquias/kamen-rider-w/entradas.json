@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "cliente-agencia",
+   "nome": "ser cliente da Agência de Detetives Narumi",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-w",
+   "fontes": [
+    "wp-kr-w"
+   ]
+  },
+  {
+   "id": "morador-fuuto",
+   "nome": "morar em Fuuto quando os Dopants aparecem",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-w",
+   "fontes": [
+    "wp-kr-w"
+   ]
+  },
+  {
+   "id": "corpo-de-shotaro",
+   "nome": "ser Shotaro Hidari antes da morte de Sokichi",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-raito",
+   "corpo": "shotaro",
+   "fontes": [
+    "wp-kr-w"
+   ]
+  }
+ ]
+}

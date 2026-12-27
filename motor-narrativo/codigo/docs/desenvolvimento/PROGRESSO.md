@@ -2,6 +2,22 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 194 · 2026-12-27 · v5.93.0 · programa CB concluído (166/166)
+
+- Fase F: dez catálogos em canone/catalogos-cb/. A linha do tempo da Library of Ohara tem 50 eventos datados e conferidos com One Piece, e as divergências ficam marcadas como incertas. Também há catálogos do mangá em toda franquia (61 das 92 têm mangá), das eras, eventos e Terras de Marvel e DC, dos filmes por fase, dos Riders e dispositivos das 38 séries, e de Harry Potter, Mushoku Tensei, Guilty Gear, Matrix, Blade & Soul e Cowboy Bebop. O mangá de Rosario + Vampire está separado em Temporada I e II, e o anime continua divergente.
+- Fase G: as famílias de poder cobrem as 92 franquias, e as 40 do CA não mudam. A matriz tem 8372 pares, e o motivo de cada par traz a regra do mundo de origem e a de destino, com fonte. As 52 franquias novas geram capítulo. A demonstração leva um bruxo de Harry Potter à Matrix (o poder fica mais fraco) e a Kamen Rider W (o poder é convertido).
+- Fase H: sete revisores separados conferiram 196 afirmações contra as fontes. 141 foram confirmadas de primeira (71,9%). As 55 restantes foram corrigidas nos lotes e nas regras ou reconferidas, quase sempre por papel de personagem sem apoio na fonte. O verificador não acha contradição nas 92 franquias. O relatório final foi gerado dos dados, e o manual ganhou as seções de regras do mundo, grupos, quadrinhos, livros e tokusatsu.
+- A v5.92.0 (Kamen Rider) foi preparada, mas não chegou a ser publicada à parte: sai junto com esta.
+
+## Incremento 193 · 2026-12-27 · v5.92.0 · programa CB em 147/166 (as 38 franquias de Kamen Rider)
+
+- As 37 séries de TV de Kamen Rider, de 1971 a MY-TH (em exibição), e o mangá e anime Tojima Tanzaburo quer ser Kamen Rider entraram como franquias próprias. Todas estão no nível B e têm as regras do mundo.
+- Os lotes usam o ajudante canone/lotes/_kr.py. Os elementos comuns da franquia (henshin, Driver, Rider Kick, kaijin, eras Showa, Heisei e Reiwa) vêm da página geral, e o resto vem da página de cada série e da lista de personagens dela.
+- Finais alternativos têm continuidade própria: o filme e o especial de Ryuki, Missing Ace e o romance de Blade, Project G4, Over Quartzer, o novo mundo de Build e o romance de Ghost.
+- O grupo canone/grupos/kamen-rider.json tem 38 membros e 26 pontes oficiais: Decade visita nove mundos, Zi-O recebe os Ride Watches dos Riders anteriores, os encontros dos Riders Showa, Agito continua Kuuga e Tojima tem a Shocker real.
+- Lacunas: em várias séries (Agito, Black RX, Den-O, Kabuto), as fontes só trazem a premissa e títulos de episódios. Os eventos tirados de títulos dizem isso no texto. MY-TH está em exibição e vai até o episódio 16.
+- A consistência continua sem contradições (92 franquias). Os hashes de controle do piloto não mudaram.
+
 ## Incremento 192 · 2026-12-27 · v5.91.0 · programa CB em 71/166 (Blade & Soul, Mushoku Tensei, Guilty Gear, Harry Potter, Marvel e DC)
 
 - Fases D e E concluídas para 14 franquias: Cowboy Bebop, Blade & Soul, Mushoku Tensei, Guilty Gear, Harry Potter, Matrix, Marvel (quadrinhos, filmes, animação, mangá) e DC (quadrinhos, filmes, animação, mangá).

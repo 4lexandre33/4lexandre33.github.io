@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-stronger:infiltrado-vingador",
+   "nivel": 3,
+   "universo": "kamen-rider-stronger",
+   "nome": "o infiltrado vingador",
+   "def": "o herói entra de propósito na organização que matou seu mentor para usar o poder dela",
+   "pais": [
+    "espiao-no-grupo",
+    "juramento-de-vinganca"
+   ],
+   "exemplos": [
+    "ev-infiltra",
+    "ev-stronger"
+   ],
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "kamen-rider-stronger:parceira-ciborgue",
+   "nivel": 3,
+   "universo": "kamen-rider-stronger",
+   "nome": "a parceira ciborgue",
+   "def": "uma ciborgue do inimigo vira parceira do herói e morre por ele",
+   "pais": [
+    "aliado-improvavel",
+    "sacrificio-por-ele"
+   ],
+   "exemplos": [
+    "ev-tackle",
+    "ev-yuriko"
+   ],
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "kamen-rider-stronger:poder-com-prazo",
+   "nivel": 3,
+   "universo": "kamen-rider-stronger",
+   "nome": "o poder com prazo",
+   "def": "uma forma mais forte tem um limite de tempo mortal",
+   "pais": [
+    "tempo-se-esgotando",
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-charge-up"
+   ],
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "kamen-rider-stronger:general-rival",
+   "nivel": 3,
+   "universo": "kamen-rider-stronger",
+   "nome": "o general rival",
+   "def": "um comandante deixa a organização para fundar a sua, e é tomado por outro",
+   "pais": [
+    "rival-deserta",
+    "golpe-de-estado"
+   ],
+   "exemplos": [
+    "ev-delza"
+   ],
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "kamen-rider-stronger:todos-os-riders",
+   "nivel": 3,
+   "universo": "kamen-rider-stronger",
+   "nome": "todos os Riders",
+   "def": "os heróis das séries anteriores voltam para a batalha final",
+   "pais": [
+    "grupo-formado"
+   ],
+   "exemplos": [
+    "ev-seis-riders"
+   ],
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  }
+ ]
+}

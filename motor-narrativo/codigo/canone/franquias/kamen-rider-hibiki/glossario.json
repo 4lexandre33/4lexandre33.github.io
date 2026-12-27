@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "oni-t",
+   "termo": "Oni",
+   "original": "Oni",
+   "def": "protetores que lutam contra Makamou com som",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "takeshi-t",
+   "termo": "Takeshi",
+   "original": "Takeshi",
+   "def": "a organização secreta dos Oni",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "makamou-t",
+   "termo": "Makamou",
+   "original": "Makamou",
+   "def": "feras devoradoras de gente",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "ongeki",
+   "termo": "Ongeki",
+   "original": "Ongeki",
+   "def": "golpes finais de som",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "ongekikou",
+   "termo": "Ongekikou",
+   "original": "Ongekikou",
+   "def": "fivela das armas de tambor",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "ongekimei",
+   "termo": "Ongekimei",
+   "original": "Ongekimei",
+   "def": "fivela das armas de sopro",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "ongekishin",
+   "termo": "Ongekishin",
+   "original": "Ongekishin",
+   "def": "fivela das armas de corda",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "onkaku",
+   "termo": "Onkaku",
+   "original": "Onkaku",
+   "def": "o diapasão de Hibiki",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "onteki",
+   "termo": "Onteki",
+   "original": "Onteki",
+   "def": "o apito de Ibuki",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "onjou",
+   "termo": "Onjou",
+   "original": "Onjou",
+   "def": "o bracelete de Todoroki",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "onka",
+   "termo": "Onka",
+   "original": "Onka",
+   "def": "o bracelete de Zanki",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "armed-saber",
+   "termo": "Armed Saber",
+   "original": "Armed Saber",
+   "def": "lâmina poderosa com modos",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "kengeki",
+   "termo": "Kengeki Mode",
+   "original": "Kengeki Mode",
+   "def": "modo espada",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "ongeki-mode",
+   "termo": "Ongeki Mode",
+   "original": "Ongeki Mode",
+   "def": "modo de som",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "orochi-t",
+   "termo": "Fenômeno Orochi",
+   "original": "Orochi Phenomenon",
+   "def": "quando todos os Makamou aparecem juntos",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "douji",
+   "termo": "Douji",
+   "original": "Douji",
+   "def": "clones servos do Homem",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "hime",
+   "termo": "Hime",
+   "original": "Hime",
+   "def": "clones servas da Mulher",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "disk-animals",
+   "termo": "Disk Animals",
+   "original": "Disk Animals",
+   "def": "companheiros falantes que trazem equipamento",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "kugutsu",
+   "termo": "Kugutsu",
+   "original": "Kugutsu",
+   "def": "clones que criam Makamou Pais",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "oni-yoroi",
+   "termo": "Oni no Yoroi",
+   "original": "Oni no Yoroi",
+   "def": "a armadura de Shuki",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "sobi-tai",
+   "termo": "Sōbi Tai",
+   "original": "Sōbi Tai",
+   "def": "o cinto de equipamentos",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

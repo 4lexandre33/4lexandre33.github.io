@@ -1,0 +1,47 @@
+{
+ "fontes": [
+  {
+   "id": "wp-fuuto-pi",
+   "titulo": "Fuuto PI — Wikipedia",
+   "url": "https://www.wikipedia.org/wiki/Fuuto_PI"
+  }
+ ],
+ "obras": [
+  {
+   "id": "fuuto-pi-obra",
+   "titulo": "Fuuto PI (mangá de Riku Sanjo e Masaki Sato)",
+   "tipo": "manga",
+   "anos": "2017–",
+   "cont": "fuuto-pi"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "fuuto-pi",
+   "nome": "Fuuto PI (continuação em mangá)",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "eventos": [
+  {
+   "id": "mg-fuuto-pi",
+   "titulo": "em Fuuto PI, dois anos depois do fim da série, Shotaro Hidari e Philip voltam a investigar em Fuuto",
+   "ordem": 100,
+   "era": "era-serie",
+   "participantes": [
+    "shotaro",
+    "philip"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "volta-para-casa",
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fuuto-pi"
+   ],
+   "cont": "fuuto-pi"
+  }
+ ]
+}

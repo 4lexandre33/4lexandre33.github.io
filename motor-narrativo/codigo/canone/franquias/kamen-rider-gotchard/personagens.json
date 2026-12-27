@@ -1,0 +1,370 @@
+{
+ "personagens": [
+  {
+   "id": "houtaro",
+   "nome": "Houtaro Ichinose (Gotchard)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "uniao-alquimistas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "houtaro-futuro",
+   "nome": "Houtaro do futuro",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rinne",
+   "nome": "Rinne Kudo (Majade)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "uniao-alquimistas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "supana",
+   "nome": "Supana Kurogane (Valvarad)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "uniao-alquimistas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "renge",
+   "nome": "Renge Icho",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "uniao-alquimistas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sabimaru",
+   "nome": "Sabimaru Tsuruhara",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "uniao-alquimistas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "minato",
+   "nome": "Minato",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "uniao-alquimistas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kajiki",
+   "nome": "Ryo Kajiki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tamami",
+   "nome": "Tamami Ichinose",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fuga",
+   "nome": "Fuga Kudo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kyoka",
+   "nome": "Kyoka Edami",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "uniao-alquimistas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "glion",
+   "nome": "Glion",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "irmas-sombrias"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "atropos",
+   "nome": "Atropos",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "irmas-sombrias"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "clotho",
+   "nome": "Clotho",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "irmas-sombrias"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lachesis",
+   "nome": "Lachesis",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "irmas-sombrias"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gigist",
+   "nome": "Gigist",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "germain",
+   "nome": "Germain",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gaelijah",
+   "nome": "Gaelijah",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaguya",
+   "nome": "Ho-Oh Kaguya Quartz",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "saruhara",
+   "nome": "Kenichi Saruhara",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "asahi",
+   "nome": "Koichiro Asahi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hopper1",
+   "nome": "Hopper1",
+   "papel": "aliado",
+   "especie": "chemy",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dorado",
+   "nome": "Dorado",
+   "papel": "vilão",
+   "especie": "rei-sombrio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

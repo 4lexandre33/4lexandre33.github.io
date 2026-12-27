@@ -1,0 +1,295 @@
+{
+ "termos": [
+  {
+   "id": "nightmare-t",
+   "termo": "Nightmare",
+   "original": "Nightmare",
+   "def": "monstro que ataca nos sonhos e na realidade",
+   "fontes": [
+    "wp-kr-zeztz",
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "capsem",
+   "termo": "Capsem",
+   "original": "Capsem",
+   "def": "cápsula usada na transformação",
+   "fontes": [
+    "wp-kr-zeztz",
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "zeztz-driver",
+   "termo": "ZEZTZ Driver",
+   "original": "ZEZTZ Driver",
+   "def": "o cinto de Baku",
+   "fontes": [
+    "wp-kr-zeztz",
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "code-t",
+   "termo": "CODE",
+   "original": "CODE",
+   "def": "organização de agentes secretos",
+   "fontes": [
+    "wp-kr-zeztz",
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "code-number",
+   "termo": "Code Number",
+   "original": "Code Number",
+   "def": "a designação dos agentes",
+   "fontes": [
+    "wp-kr-zeztz",
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "sonho-lucido-t",
+   "termo": "sonho lúcido",
+   "original": "Lucid dreaming",
+   "def": "a habilidade treinada pela CODE",
+   "fontes": [
+    "wp-kr-zeztz",
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "knight-invoker",
+   "termo": "Knight Invoker e NOX Knight",
+   "original": "Knight Invoker / NOX Knight",
+   "def": "a forma de cavaleiro de NOX",
+   "fontes": [
+    "wp-kr-zeztz",
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "nox-driver",
+   "termo": "NOX Driver",
+   "original": "NOX Driver",
+   "def": "o aparelho de NOX",
+   "fontes": [
+    "wp-kr-zeztz",
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "somnia",
+   "termo": "Somnia Capsem",
+   "original": "Somnia Capsem",
+   "def": "a Capsem roubada dos Casos Negros",
+   "fontes": [
+    "wp-kr-zeztz",
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "caso-negro",
+   "termo": "Caso Negro",
+   "original": "Black Case",
+   "def": "uso da Somnia Capsem que transforma em Nightmare",
+   "fontes": [
+    "wp-kr-zeztz",
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "gore",
+   "termo": "Gore Nightmare",
+   "original": "Gore Nightmare",
+   "def": "tipo poderoso de Nightmare",
+   "fontes": [
+    "wp-kr-zeztz",
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "paranormal-t",
+   "termo": "Divisão de Assuntos Paranormais",
+   "original": "Paranormal Affairs Division",
+   "def": "a unidade policial de casos sobrenaturais",
+   "fontes": [
+    "wp-kr-zeztz",
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "zeroider",
+   "termo": "CODE Zeroider",
+   "original": "CODE Zeroider",
+   "def": "o androide de Zero que vira moto",
+   "fontes": [
+    "wp-kr-zeztz",
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "code-seven",
+   "termo": "Code Number Seven",
+   "original": "Code Number Seven",
+   "def": "o posto que Baku sonha ter",
+   "fontes": [
+    "wp-kr-zeztz",
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "code-one",
+   "termo": "Code Number One",
+   "original": "Code Number One",
+   "def": "o antigo posto de Sieg",
+   "fontes": [
+    "wp-kr-zeztz",
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "premonicao-t",
+   "termo": "premonição",
+   "original": "premonition",
+   "def": "como Baku entende o primeiro arco",
+   "fontes": [
+    "wp-kr-zeztz",
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "posto-comando",
+   "termo": "posto de comando",
+   "original": "command post",
+   "def": "o que Baku refaz no armário",
+   "fontes": [
+    "wp-kr-zeztz",
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "mundo-sonhos-t",
+   "termo": "mundo dos sonhos",
+   "original": "dream world",
+   "def": "onde se luta contra os Nightmares",
+   "fontes": [
+    "wp-kr-zeztz",
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "farewell",
+   "termo": "Farewell Mission",
+   "original": "Farewell Mission",
+   "def": "o filme da série",
+   "fontes": [
+    "wp-kr-zeztz",
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "global",
+   "termo": "série global",
+   "original": "global-scale series",
+   "def": "a primeira série da Toei lançada no mundo todo ao mesmo tempo",
+   "fontes": [
+    "wp-kr-zeztz",
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "arco-dois-t",
+   "termo": "segundo arco",
+   "original": "Arc Two",
+   "def": "a fase em que o arco anterior se revela um sonho",
+   "fontes": [
+    "wp-kr-zeztz",
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

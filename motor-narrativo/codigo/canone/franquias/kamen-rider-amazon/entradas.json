@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "amigo-yurigaoka",
+   "nome": "ser vizinho dos Okamura em Yurigaoka",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-sobrinhos",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "membro-tribo",
+   "nome": "ser membro da tribo inca que adota Amazon",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-tribo",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "corpo-de-daisuke",
+   "nome": "ser Daisuke antes do massacre da aldeia",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-tribo",
+   "corpo": "daisuke",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  }
+ ]
+}

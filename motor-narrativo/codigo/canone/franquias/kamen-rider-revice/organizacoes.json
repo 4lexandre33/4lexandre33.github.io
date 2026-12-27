@@ -1,0 +1,41 @@
+{
+ "organizacoes": [
+  {
+   "id": "fenix",
+   "nome": "Fenix",
+   "lideres": [
+    "wakabayashi"
+   ],
+   "fontes": [
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "deadmans",
+   "nome": "Deadmans",
+   "lideres": [
+    "aguilera"
+   ],
+   "fontes": [
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "weekend",
+   "nome": "Weekend",
+   "fontes": [
+    "wp-kr-revice-personagens"
+   ]
+  },
+  {
+   "id": "blue-bird",
+   "nome": "Blue Bird",
+   "lideres": [
+    "daiji"
+   ],
+   "fontes": [
+    "wp-kr-revice-personagens"
+   ]
+  }
+ ]
+}

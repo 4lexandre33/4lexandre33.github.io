@@ -1,0 +1,19 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "imagin",
+   "nome": "Imagin",
+   "descricao": "seres de um futuro alternativo",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  }
+ ]
+}

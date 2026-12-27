@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-ex-aid:medico-heroi",
+   "nivel": 3,
+   "universo": "kamen-rider-ex-aid",
+   "nome": "o médico herói",
+   "def": "os heróis são médicos que curam doentes vencendo os monstros dentro deles",
+   "pais": [
+    "epidemia",
+    "escola-de-herois"
+   ],
+   "exemplos": [
+    "ev-cr"
+   ],
+   "fontes": [
+    "wp-kr-ex-aid"
+   ]
+  },
+  {
+   "id": "kamen-rider-ex-aid:alter-ego-virus",
+   "nivel": 3,
+   "universo": "kamen-rider-ex-aid",
+   "nome": "o alter ego vírus",
+   "def": "o vírus dentro do herói vira uma pessoa e um rival",
+   "pais": [
+    "maldicao",
+    "rival-de-infancia"
+   ],
+   "exemplos": [
+    "ev-infeccao",
+    "ev-genome"
+   ],
+   "fontes": [
+    "wp-kr-ex-aid"
+   ]
+  },
+  {
+   "id": "kamen-rider-ex-aid:jogo-mortal-real",
+   "nivel": 3,
+   "universo": "kamen-rider-ex-aid",
+   "nome": "o jogo mortal real",
+   "def": "um jogo de realidade aumentada mata quem perde",
+   "pais": [
+    "jogo-mortal-anunciado"
+   ],
+   "exemplos": [
+    "ev-kiriya",
+    "ev-chronicle"
+   ],
+   "fontes": [
+    "wp-kr-ex-aid"
+   ]
+  },
+  {
+   "id": "kamen-rider-ex-aid:pai-e-filho-viloes",
+   "nivel": 3,
+   "universo": "kamen-rider-ex-aid",
+   "nome": "pai e filho vilões",
+   "def": "pai e filho disputam o controle do desastre que causaram",
+   "pais": [
+    "golpe-de-estado",
+    "segredo-de-familia"
+   ],
+   "exemplos": [
+    "ev-dia-zero",
+    "ev-chronicle"
+   ],
+   "fontes": [
+    "wp-kr-ex-aid"
+   ]
+  },
+  {
+   "id": "kamen-rider-ex-aid:vilao-que-volta-como-virus",
+   "nivel": 3,
+   "universo": "kamen-rider-ex-aid",
+   "nome": "o vilão que volta como vírus",
+   "def": "o vilão morto volta como o próprio monstro que criou",
+   "pais": [
+    "inimigo-volta"
+   ],
+   "exemplos": [
+    "ev-kuroto"
+   ],
+   "fontes": [
+    "wp-kr-ex-aid"
+   ]
+  }
+ ]
+}

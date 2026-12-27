@@ -1,0 +1,24 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-ghost",
+   "nome": "Os 99 dias de Ghost",
+   "ordem": 1,
+   "obra": "kamen-rider-ghost",
+   "eventos": [
+    "ev-morte",
+    "ev-ghost",
+    "ev-specter",
+    "ev-ryu",
+    "ev-adel",
+    "ev-gammisers",
+    "ev-eyeser",
+    "ev-reconstrucao"
+   ],
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  }
+ ]
+}

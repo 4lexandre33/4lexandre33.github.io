@@ -1,0 +1,24 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-ex-aid",
+   "nome": "A medicina contra os Bugsters",
+   "ordem": 1,
+   "obra": "kamen-rider-ex-aid",
+   "eventos": [
+    "ev-genome",
+    "ev-cr",
+    "ev-dia-zero",
+    "ev-saki",
+    "ev-kiriya",
+    "ev-chronicle",
+    "ev-kuroto",
+    "ev-masamune"
+   ],
+   "fontes": [
+    "wp-kr-ex-aid",
+    "wp-kr-ex-aid-personagens"
+   ]
+  }
+ ]
+}

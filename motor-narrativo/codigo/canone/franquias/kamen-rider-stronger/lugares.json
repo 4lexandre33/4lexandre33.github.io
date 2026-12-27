@@ -1,0 +1,53 @@
+{
+ "lugares": [
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "sede-da-black-satan",
+   "nome": "sede da Black Satan",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "egito",
+   "nome": "Egito",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "esconderijo-sob-um-estadio",
+   "nome": "esconderijo sob um estádio",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "samegashima",
+   "nome": "Samegashima",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "reino-subterraneo",
+   "nome": "Reino Subterrâneo",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  },
+  {
+   "id": "grande-deserto",
+   "nome": "Grande Deserto",
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  }
+ ]
+}

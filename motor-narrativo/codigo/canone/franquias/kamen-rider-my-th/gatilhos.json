@@ -1,0 +1,88 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-my-th:mordomo-heroi",
+   "nivel": 3,
+   "universo": "kamen-rider-my-th",
+   "nome": "o mordomo herói",
+   "def": "o criado cínico de uma família rica protege a jovem senhora como herói",
+   "pais": [
+    "identidade-dupla"
+   ],
+   "exemplos": [
+    "ev-meister"
+   ],
+   "fontes": [
+    "wp-kr-my-th"
+   ]
+  },
+  {
+   "id": "kamen-rider-my-th:alianca-desperta",
+   "nivel": 3,
+   "universo": "kamen-rider-my-th",
+   "nome": "a aliança desperta",
+   "def": "guerreiros antigos acordam de um longo sono e veem o herói como ameaça",
+   "pais": [
+    "aposentado-volta-a-ativa",
+    "alianca-instavel"
+   ],
+   "exemplos": [
+    "ev-alianca",
+    "ev-despertar"
+   ],
+   "fontes": [
+    "wp-kr-my-th"
+   ]
+  },
+  {
+   "id": "kamen-rider-my-th:vigia-infiltrado",
+   "nivel": 3,
+   "universo": "kamen-rider-my-th",
+   "nome": "o vigia infiltrado",
+   "def": "o tutor da jovem é um espião da aliança",
+   "pais": [
+    "espiao-no-grupo"
+   ],
+   "exemplos": [
+    "ev-rid"
+   ],
+   "fontes": [
+    "wp-kr-my-th"
+   ]
+  },
+  {
+   "id": "kamen-rider-my-th:rivais-do-zodiaco",
+   "nivel": 3,
+   "universo": "kamen-rider-my-th",
+   "nome": "os rivais do zodíaco",
+   "def": "Riders de cada signo disputam os monstros e o poder do herói",
+   "pais": [
+    "rival-mais-forte",
+    "reliquia-roubada"
+   ],
+   "exemplos": [
+    "ev-datt",
+    "ev-jyao"
+   ],
+   "fontes": [
+    "wp-kr-my-th"
+   ]
+  },
+  {
+   "id": "kamen-rider-my-th:jovem-guardia",
+   "nivel": 3,
+   "universo": "kamen-rider-my-th",
+   "nome": "a jovem com o ovo",
+   "def": "a jovem protegida carrega um ovo de poder lendário",
+   "pais": [
+    "segredo-de-familia"
+   ],
+   "exemplos": [
+    "ev-meister"
+   ],
+   "fontes": [
+    "wp-kr-my-th"
+   ]
+  }
+ ]
+}

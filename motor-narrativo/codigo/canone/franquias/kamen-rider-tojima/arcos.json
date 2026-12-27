@@ -1,0 +1,25 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-tojima",
+   "nome": "O fã que quer ser Rider",
+   "ordem": 1,
+   "obra": "kamen-rider-tojima",
+   "eventos": [
+    "ev-festival",
+    "ev-yuriko",
+    "ev-shimamura",
+    "ev-torneio",
+    "ev-nakao",
+    "ev-futaba",
+    "ev-combat-girls",
+    "ev-raiko",
+    "ev-dome",
+    "ev-rider-kick"
+   ],
+   "fontes": [
+    "wp-tojima"
+   ]
+  }
+ ]
+}

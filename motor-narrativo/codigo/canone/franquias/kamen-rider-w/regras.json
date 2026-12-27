@@ -1,0 +1,106 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "em parte: as Gaia Memories guardam o poder da consciência da Terra; Philip renasce como humano de dados",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-w"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "as Gaia Memories inseridas num cinto, como o Double Driver",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-w"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "comprando ou recebendo uma Gaia Memory; os Riders usam Memories purificadas e cintos próprios",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o uso sem limite enlouquece e pode matar quem usa",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não diz como a purificação afeta as Memories de Philip; o perigo vem do uso sem limite",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "qualquer um que tenha uma Memory e um cinto, até o gato Mick",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Shotaro herda a agência e o chapéu de Sokichi; Philip é o filho dos Sonozaki",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "Gaia Memories, Double Driver, Lost Driver e a fabricação em série de Memories artificiais",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Raito morre e volta como humano de dados; Wakana deixa de existir para refazer Philip; Sokichi, Ryubee, Kirihiko e Saeko morrem",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo; existem a consciência da Terra, a Shadow Fuuto e uma cidade em outra dimensão",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses; o Museu busca o Gaia Impact",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, Dopants e humanos de dados",
+   "fontes": [
+    "wp-kr-w",
+    "wp-kr-w-personagens"
+   ]
+  }
+ ]
+}

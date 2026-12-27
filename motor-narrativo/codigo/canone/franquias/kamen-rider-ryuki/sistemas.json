@@ -1,0 +1,21 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-ryuki",
+   "nome": "Card Deck e contrato",
+   "recurso": "a força do monstro contratado",
+   "regras": [
+    "quem recebe um Card Deck faz contrato com um Monstro do Espelho e usa a força dele",
+    "os Advent Cards invocam monstros e ativam habilidades"
+   ],
+   "limites": [
+    "o monstro precisa ser alimentado com a vida das criaturas que o Rider destrói",
+    "só os Riders existem no Mundo do Espelho"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  }
+ ]
+}

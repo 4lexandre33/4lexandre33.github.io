@@ -1,0 +1,298 @@
+{
+ "personagens": [
+  {
+   "id": "haruto",
+   "nome": "Haruto Soma (Wizard)",
+   "papel": "herói",
+   "especie": "portador",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "koyomi",
+   "nome": "Koyomi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fueki",
+   "nome": "Sou Fueki (Wiseman, Mago Branco)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fantasmas-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wizardragon",
+   "nome": "WizarDragon",
+   "papel": "aliado",
+   "especie": "fantasma",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kosuke",
+   "nome": "Kosuke Nito (Beast)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chimera",
+   "nome": "Beast Chimera",
+   "papel": "aliado",
+   "especie": "fantasma",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rinko",
+   "nome": "Rinko Daimon",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "policia"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shunpei",
+   "nome": "Shunpei Nara",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wajima",
+   "nome": "Shigeru Wajima",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yu",
+   "nome": "Yu Kamimura",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kizaki",
+   "nome": "Masanori Kizaki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "secao-zero"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mayu",
+   "nome": "Mayu Inamori",
+   "papel": "aliado",
+   "especie": "portador",
+   "afiliacoes": [
+    {
+     "org": "policia"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuzuru",
+   "nome": "Yuzuru Iijima",
+   "papel": "neutro",
+   "especie": "portador",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yamamoto",
+   "nome": "Masahiro Yamamoto",
+   "papel": "neutro",
+   "especie": "portador",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takigawa",
+   "nome": "Sora Takigawa (Gremlin)",
+   "papel": "vilão",
+   "especie": "fantasma",
+   "afiliacoes": [
+    {
+     "org": "fantasmas-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "medusa",
+   "nome": "Medusa",
+   "papel": "vilão",
+   "especie": "fantasma",
+   "afiliacoes": [
+    {
+     "org": "fantasmas-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "phoenix",
+   "nome": "Phoenix",
+   "papel": "vilão",
+   "especie": "fantasma",
+   "afiliacoes": [
+    {
+     "org": "fantasmas-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kazuya",
+   "nome": "Kazuya Shinozaki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "amadum",
+   "nome": "Amadum",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

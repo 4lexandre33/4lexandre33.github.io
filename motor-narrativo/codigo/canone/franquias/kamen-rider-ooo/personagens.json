@@ -1,0 +1,296 @@
+{
+ "personagens": [
+  {
+   "id": "eiji",
+   "nome": "Eiji Hino (OOO)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ankh",
+   "nome": "Ankh",
+   "papel": "aliado",
+   "especie": "greeed",
+   "afiliacoes": [
+    {
+     "org": "greeed-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hina",
+   "nome": "Hina Izumi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shingo",
+   "nome": "Shingo Izumi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "goto",
+   "nome": "Shintaro Goto (Birth)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kougami"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "date",
+   "nome": "Akira Date (Birth)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kougami"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "erika",
+   "nome": "Erika Satonaka",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kougami"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chiyoko",
+   "nome": "Chiyoko Shiraishi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kosei",
+   "nome": "Kosei Kougami",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kougami"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "maki",
+   "nome": "Kiyoto Maki",
+   "papel": "vilão",
+   "especie": "greeed",
+   "afiliacoes": [
+    {
+     "org": "kougami"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kazari",
+   "nome": "Kazari",
+   "papel": "vilão",
+   "especie": "greeed",
+   "afiliacoes": [
+    {
+     "org": "greeed-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "uva",
+   "nome": "Uva",
+   "papel": "vilão",
+   "especie": "greeed",
+   "afiliacoes": [
+    {
+     "org": "greeed-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gamel",
+   "nome": "Gamel",
+   "papel": "vilão",
+   "especie": "greeed",
+   "afiliacoes": [
+    {
+     "org": "greeed-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mezool",
+   "nome": "Mezool",
+   "papel": "vilão",
+   "especie": "greeed",
+   "afiliacoes": [
+    {
+     "org": "greeed-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "primeiro-ooo",
+   "nome": "o Primeiro OOO",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hitomi",
+   "nome": "Hitomi Maki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "monta",
+   "nome": "Monta Haradoki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kengo",
+   "nome": "Kengo Utahoshi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

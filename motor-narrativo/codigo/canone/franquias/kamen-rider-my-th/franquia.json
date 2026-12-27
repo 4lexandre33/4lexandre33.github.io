@@ -1,0 +1,80 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-my-th",
+   "titulo": "Kamen Rider MY-TH — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_MY-TH"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "tmdb-my-th-16",
+   "titulo": "Kamen Rider MY-TH S1E16 — TMDB",
+   "url": "https://www.themoviedb.org/tv/318445/season/1/episode/16"
+  },
+  {
+   "id": "mydramalist-my-th-1",
+   "titulo": "Kamen Rider MY-TH Episode 1 — MyDramaList",
+   "url": "https://mydramalist.com/808284-kamen-rider-my-th/episode/1"
+  },
+  {
+   "id": "plex-my-th",
+   "titulo": "Kamen Rider MY-TH Season 1 — Plex",
+   "url": "https://watch.plex.tv/show/kamen-rider-my-th/season/1"
+  },
+  {
+   "id": "fanbolt-my-th",
+   "titulo": "Kamen Rider MY-TH Cast — FanBolt",
+   "url": "https://www.fanbolt.com/title/tv/318445/kamen-rider-my-th/"
+  },
+  {
+   "id": "bingebase-my-th",
+   "titulo": "Kamen Rider MY-TH Season 1 — Bingebase",
+   "url": "https://bingebase.com/tv/kamen-rider-my-th-2026/season/1"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-my-th",
+   "titulo": "Kamen Rider MY-TH",
+   "tipo": "tokusatsu",
+   "anos": "2026–",
+   "cont": "serie"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider MY-TH",
+   "canonicidade": "principal"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "reiwa"
+ ],
+ "id": "kamen-rider-my-th",
+ "nome": "Kamen Rider MY-TH",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "O Meister e a jovem senhora"
+  ],
+  "fonte": "wp-kr-my-th",
+  "personagensNomeados": 16,
+  "personagensNomeadosNota": "série em exibição; personagens das páginas da série até o episódio 16"
+ }
+}

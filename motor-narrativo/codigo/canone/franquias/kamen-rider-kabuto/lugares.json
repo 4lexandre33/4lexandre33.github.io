@@ -1,0 +1,46 @@
+{
+ "lugares": [
+  {
+   "id": "shibuya",
+   "nome": "Shibuya",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "toquio",
+   "nome": "Tóquio",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "bangkok",
+   "nome": "Bangkok",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "varanasi",
+   "nome": "Varanasi",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "arizona",
+   "nome": "Arizona",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  }
+ ]
+}

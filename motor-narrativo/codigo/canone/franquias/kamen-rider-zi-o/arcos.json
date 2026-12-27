@@ -1,0 +1,24 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-zi-o",
+   "nome": "O rei do tempo",
+   "ordem": 1,
+   "obra": "kamen-rider-zi-o",
+   "eventos": [
+    "ev-sougo",
+    "ev-geiz",
+    "ev-swartz",
+    "ev-another",
+    "ev-heure",
+    "ev-tsukuyomi",
+    "ev-convergencia",
+    "ev-reinicio"
+   ],
+   "fontes": [
+    "wp-kr-zi-o",
+    "wp-kr-zi-o-personagens"
+   ]
+  }
+ ]
+}

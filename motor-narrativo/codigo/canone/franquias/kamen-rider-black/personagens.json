@@ -1,0 +1,300 @@
+{
+ "personagens": [
+  {
+   "id": "kotaro",
+   "nome": "Kotaro Minami (Kamen Rider Black)",
+   "papel": "herói",
+   "especie": "mutante",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nobuhiko",
+   "nome": "Nobuhiko Akizuki (Shadow Moon)",
+   "papel": "vilão",
+   "especie": "mutante",
+   "afiliacoes": [
+    {
+     "org": "gorgom"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "soichiro",
+   "nome": "Soichiro Akizuki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kyoko",
+   "nome": "Kyoko Akizuki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "katsumi",
+   "nome": "Katsumi Kida",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kuromatsu",
+   "nome": "Hideomi Kuromatsu",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bishum",
+   "nome": "Alta Sacerdotisa Bishum",
+   "papel": "vilão",
+   "especie": "mutante",
+   "afiliacoes": [
+    {
+     "org": "gorgom"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "bilgenia",
+   "nome": "Kensei Bilgenia",
+   "papel": "vilão",
+   "especie": "mutante",
+   "afiliacoes": [
+    {
+     "org": "gorgom"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rei-criacao",
+   "nome": "Rei da Criação",
+   "papel": "vilão",
+   "especie": "mutante",
+   "afiliacoes": [
+    {
+     "org": "gorgom"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "darom",
+   "nome": "Alto Sacerdote Darom",
+   "papel": "vilão",
+   "especie": "mutante",
+   "afiliacoes": [
+    {
+     "org": "gorgom"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "baraom",
+   "nome": "Alto Sacerdote Baraom",
+   "papel": "vilão",
+   "especie": "mutante",
+   "afiliacoes": [
+    {
+     "org": "gorgom"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "todo",
+   "nome": "Masaru Todo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hayami",
+   "nome": "Hayami",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "morita",
+   "nome": "Morita",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "capanga",
+   "nome": "Capanga da Gorgom",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "gorgom"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ryusuke",
+   "nome": "Ryusuke Taki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kimie",
+   "nome": "Kimie Tadokoro",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "bufalo",
+   "nome": "Mutante Búfalo",
+   "papel": "vilão",
+   "especie": "mutante",
+   "afiliacoes": [
+    {
+     "org": "gorgom"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kuwagata",
+   "nome": "Mutante Kuwagata",
+   "papel": "vilão",
+   "especie": "mutante",
+   "afiliacoes": [
+    {
+     "org": "gorgom"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kujira",
+   "nome": "Mutante Kujira",
+   "papel": "aliado",
+   "especie": "mutante",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-black"
+   ],
+   "genero": "m"
+  }
+ ]
+}

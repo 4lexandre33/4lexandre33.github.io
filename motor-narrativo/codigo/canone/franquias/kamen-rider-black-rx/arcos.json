@@ -1,0 +1,25 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-black-rx",
+   "nome": "RX contra o Império Crise",
+   "ordem": 1,
+   "obra": "kamen-rider-black-rx",
+   "eventos": [
+    "ev-sahara",
+    "ev-crise",
+    "ev-recusa",
+    "ev-rx",
+    "ev-formas",
+    "ev-shadow-moon",
+    "ev-deserto",
+    "ev-ponte-seto",
+    "ev-investida",
+    "ev-final"
+   ],
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  }
+ ]
+}

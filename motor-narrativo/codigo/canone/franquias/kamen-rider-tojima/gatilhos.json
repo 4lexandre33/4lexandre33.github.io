@@ -1,0 +1,89 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-tojima:fa-vira-heroi",
+   "nivel": 3,
+   "universo": "kamen-rider-tojima",
+   "nome": "o fã que vira herói",
+   "def": "um adulto fã de heróis da TV tenta ser um de verdade e descobre que os vilões existem",
+   "pais": [
+    "identidade-dupla",
+    "verdade-do-mundo"
+   ],
+   "exemplos": [
+    "ev-festival",
+    "ev-yuriko"
+   ],
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "kamen-rider-tojima:ficcao-real",
+   "nivel": 3,
+   "universo": "kamen-rider-tojima",
+   "nome": "a ficção que é real",
+   "def": "a organização vilã da série de TV existe de verdade",
+   "pais": [
+    "verdade-do-mundo"
+   ],
+   "exemplos": [
+    "ev-yuriko",
+    "ev-futaba"
+   ],
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "kamen-rider-tojima:amor-quebra-lavagem",
+   "nivel": 3,
+   "universo": "kamen-rider-tojima",
+   "nome": "o amor que quebra a lavagem",
+   "def": "o soldado convertido volta a si quando sente amor",
+   "pais": [
+    "reconciliacao"
+   ],
+   "exemplos": [
+    "ev-combat-girls"
+   ],
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "kamen-rider-tojima:torneio-dos-fas",
+   "nivel": 3,
+   "universo": "kamen-rider-tojima",
+   "nome": "o torneio dos fãs",
+   "def": "os imitadores de heróis lutam para ver quem é o mais forte",
+   "pais": [
+    "torneio-de-artes-marciais"
+   ],
+   "exemplos": [
+    "ev-torneio"
+   ],
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "kamen-rider-tojima:chefe-convertido",
+   "nivel": 3,
+   "universo": "kamen-rider-tojima",
+   "nome": "o chefe convertido",
+   "def": "um criminoso morto pelos monstros implora para virar um deles e acaba treinado pelos heróis",
+   "pais": [
+    "negociacao",
+    "aliado-improvavel"
+   ],
+   "exemplos": [
+    "ev-nakao",
+    "ev-raiko"
+   ],
+   "fontes": [
+    "wp-tojima"
+   ]
+  }
+ ]
+}

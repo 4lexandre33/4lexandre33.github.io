@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "omokagedo",
+   "nome": "Omokagedo",
+   "fontes": [
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "donut-hungry",
+   "nome": "Donut Shop Hungry",
+   "fontes": [
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "toriizaka",
+   "nome": "Delegacia de Toriizaka",
+   "fontes": [
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "kirimine",
+   "nome": "Universidade Kirimine",
+   "fontes": [
+    "wp-kr-wizard-personagens"
+   ]
+  },
+  {
+   "id": "submundo-l",
+   "nome": "Submundo",
+   "fontes": [
+    "wp-kr-wizard-personagens"
+   ]
+  }
+ ]
+}

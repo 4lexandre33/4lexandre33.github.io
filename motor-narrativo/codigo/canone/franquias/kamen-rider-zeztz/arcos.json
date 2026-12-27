@@ -1,0 +1,24 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-zeztz",
+   "nome": "O agente dos sonhos",
+   "ordem": 1,
+   "obra": "kamen-rider-zeztz",
+   "eventos": [
+    "ev-recrutado",
+    "ev-treinado",
+    "ev-nox",
+    "ev-dama",
+    "ev-hospital",
+    "ev-premonicao",
+    "ev-sieg",
+    "ev-arco-dois",
+    "ev-casos-negros"
+   ],
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  }
+ ]
+}

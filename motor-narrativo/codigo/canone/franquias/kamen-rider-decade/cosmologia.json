@@ -1,0 +1,52 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Decade (2009)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundos-ar",
+   "nome": "mundos A.R.",
+   "descricao": "nove mundos de realidade alternativa, um para cada série Heisei anterior",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "mundo-negativo",
+   "nome": "Mundo Negativo",
+   "descricao": "a versão sombria de espelho",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "destruidor-de-mundos",
+   "nome": "o Destruidor de Mundos",
+   "descricao": "Narutaki profetiza que Tsukasa vai destruir os mundos",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  }
+ ]
+}

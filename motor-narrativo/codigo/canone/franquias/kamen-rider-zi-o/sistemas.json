@@ -1,0 +1,26 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-zi-o",
+   "nome": "Ride Watches",
+   "recurso": "poderes dos Riders anteriores",
+   "regras": [
+    "cada Ride Watch de um antecessor libera uma Rider Armor no Ziku-Driver",
+    "Grand Zi-O dá cronocinese e invoca os antecessores"
+   ],
+   "limites": [
+    "a forma Revive de Geiz pode matá-lo se usada demais",
+    "Swartz pode tirar a cronocinese de um Time Jacker",
+    "os Another Riders só caem com o Ride Watch correspondente ou uma forma mais forte"
+   ],
+   "niveis": [
+    "Rider Armor",
+    "Grand Zi-O",
+    "Ohma Zi-O"
+   ],
+   "fontes": [
+    "wp-kr-zi-o-personagens"
+   ]
+  }
+ ]
+}

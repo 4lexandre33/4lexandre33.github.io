@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "imagin-t",
+   "termo": "Imagin",
+   "original": "Imagin",
+   "def": "seres do futuro que tentam mudar o passado",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "gigandeath",
+   "termo": "Gigandeath",
+   "original": "Gigandeath",
+   "def": "a forma gigante de um Imagin descontrolado",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "denliner-t",
+   "termo": "DenLiner",
+   "original": "DenLiner",
+   "def": "o trem que viaja no tempo",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "juncao-t",
+   "termo": "Ponto de Junção",
+   "original": "Junction Point",
+   "def": "pessoa ligada aos mistérios dos Imagin",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "den-o-t",
+   "termo": "Den-O",
+   "original": "Den-O",
+   "def": "a forma de Rider de Ryotaro",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "zeronos-t",
+   "termo": "Zeronos",
+   "original": "Zeronos",
+   "def": "a forma de Rider de Yuto",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "passe",
+   "termo": "passe",
+   "original": "Pass",
+   "def": "o objeto que Ryotaro acha no início",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "double-action",
+   "termo": "Double-Action",
+   "original": "Double-Action",
+   "def": "a música de encerramento, com variantes por forma",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "climax-jump",
+   "termo": "Climax Jump",
+   "original": "Climax Jump",
+   "def": "a abertura, com variantes",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "taro-t",
+   "termo": "Taros",
+   "original": "Tarō",
+   "def": "o nome coletivo de Momotaros, Urataros, Kintaros e Ryutaros",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "heisei-t",
+   "termo": "período Heisei",
+   "original": "Heisei period",
+   "def": "a era em que a série foi feita",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "super-hero-time",
+   "termo": "Super Hero Time",
+   "original": "Super Hero Time",
+   "def": "o horário da TV",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "shocker-t",
+   "termo": "Shocker",
+   "original": "Shocker",
+   "def": "organização vilã da era Showa",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "grande-lider",
+   "termo": "Grande Líder",
+   "original": "Great Leader",
+   "def": "o líder da Shocker",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "kiva-t",
+   "termo": "Kamen Rider Kiva",
+   "original": "Kamen Rider Kiva",
+   "def": "série com filme em conjunto",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "nega-den-o",
+   "termo": "Nega Den-O",
+   "original": "Kamen Rider Nega Den-O",
+   "def": "um Rider relacionado",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "ova",
+   "termo": "OVA",
+   "original": "OVA",
+   "def": "a série de curtas animados",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "imagin-anime",
+   "termo": "Imagin Anime",
+   "original": "Imagin Anime",
+   "def": "as coletâneas de curtas",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "cho-den-o",
+   "termo": "Cho-Den-O",
+   "original": "Cho-Den-O",
+   "def": "a série de filmes depois da TV",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "showa-t",
+   "termo": "Showa",
+   "original": "Shōwa",
+   "def": "a era anterior de Kamen Rider",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "estacao-t",
+   "termo": "Estação Terminal dos Imagin",
+   "original": "Imagin Terminal Station",
+   "def": "cenário de episódios e curtas",
+   "fontes": [
+    "wp-kr-den-o"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

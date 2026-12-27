@@ -1,0 +1,88 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-gotchard:escola-de-alquimia",
+   "nivel": 3,
+   "universo": "kamen-rider-gotchard",
+   "nome": "a escola de alquimia",
+   "def": "o herói entra numa escola secreta de magia escondida sob a escola comum",
+   "pais": [
+    "escola-de-herois"
+   ],
+   "exemplos": [
+    "ev-driver"
+   ],
+   "fontes": [
+    "wp-kr-gotchard"
+   ]
+  },
+  {
+   "id": "kamen-rider-gotchard:colecionar-monstros",
+   "nivel": 3,
+   "universo": "kamen-rider-gotchard",
+   "nome": "colecionar os monstros",
+   "def": "o herói precisa reunir todos os monstros antes do inimigo",
+   "pais": [
+    "criatura-encontrada"
+   ],
+   "exemplos": [
+    "ev-hopper1",
+    "ev-reis"
+   ],
+   "fontes": [
+    "wp-kr-gotchard"
+   ]
+  },
+  {
+   "id": "kamen-rider-gotchard:mestre-incriminado",
+   "nivel": 3,
+   "universo": "kamen-rider-gotchard",
+   "nome": "o mestre incriminado",
+   "def": "o mentor do herói foi acusado pelo verdadeiro vilão",
+   "pais": [
+    "identidade-do-vilao"
+   ],
+   "exemplos": [
+    "ev-glion"
+   ],
+   "fontes": [
+    "wp-kr-gotchard"
+   ]
+  },
+  {
+   "id": "kamen-rider-gotchard:heroi-do-futuro",
+   "nivel": 3,
+   "universo": "kamen-rider-gotchard",
+   "nome": "o herói do futuro",
+   "def": "uma versão amarga do herói vem de um futuro pior para mudar o passado",
+   "pais": [
+    "regressao-no-tempo",
+    "efeito-borboleta"
+   ],
+   "exemplos": [
+    "ev-porta",
+    "ev-daybreak"
+   ],
+   "fontes": [
+    "wp-kr-gotchard"
+   ]
+  },
+  {
+   "id": "kamen-rider-gotchard:irmas-que-mudam",
+   "nivel": 3,
+   "universo": "kamen-rider-gotchard",
+   "nome": "as irmãs que mudam de lado",
+   "def": "as servas do vilão se voltam contra ele e pagam com a vida",
+   "pais": [
+    "traicao-da-organizacao",
+    "sacrificio-por-ele"
+   ],
+   "exemplos": [
+    "ev-irmas"
+   ],
+   "fontes": [
+    "wp-kr-gotchard"
+   ]
+  }
+ ]
+}

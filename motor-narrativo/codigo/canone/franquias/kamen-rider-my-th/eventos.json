@@ -1,0 +1,242 @@
+{
+ "eventos": [
+  {
+   "id": "ev-alianca",
+   "titulo": "a Zyunishi Doumei, que também luta contra os Fukashigi, desperta de um sono de cem anos",
+   "ordem": 1,
+   "era": "era-alianca",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "guardiao-escolhido",
+    "profecia"
+   ],
+   "muda": [],
+   "fontes": [
+    "tmdb-my-th-16",
+    "plex-my-th"
+   ]
+  },
+  {
+   "id": "ev-meister",
+   "titulo": "Sora Otosumi, o cínico Meister da família Mizuki, mora numa mansão com a jovem Yuna e luta contra os Fukashigi como Kamen Rider My-Th para protegê-la",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "sora",
+    "yuna"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "identidade-dupla",
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "bingebase-my-th"
+   ],
+   "arco": "arco-kamen-rider-my-th",
+   "lugar": "mansao-mizuki"
+  },
+  {
+   "id": "ev-despertar",
+   "titulo": "a Zyunishi Doumei, liderada por Kamuri Minetaka, acorda do sono de cem anos e volta à ativa",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "kamuri"
+   ],
+   "causas": [
+    "ev-meister"
+   ],
+   "gatilhos": [
+    "aposentado-volta-a-ativa",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "bingebase-my-th"
+   ],
+   "arco": "arco-kamen-rider-my-th",
+   "lugar": "sede-zyunishi"
+  },
+  {
+   "id": "ev-tatsuomi",
+   "titulo": "Tatsuomi Asao se envolve num incidente com um Fukashigi, e Sora se transforma diante dele",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "tatsuomi",
+    "sora"
+   ],
+   "causas": [
+    "ev-despertar"
+   ],
+   "gatilhos": [
+    "mascara-caida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "bingebase-my-th"
+   ],
+   "arco": "arco-kamen-rider-my-th"
+  },
+  {
+   "id": "ev-rid",
+   "titulo": "Tatsuomi, que vigiava Sora para a aliança, se transforma em Kamen Rider Rid",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "tatsuomi"
+   ],
+   "causas": [
+    "ev-tatsuomi"
+   ],
+   "gatilhos": [
+    "espiao-no-grupo",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "bingebase-my-th"
+   ],
+   "arco": "arco-kamen-rider-my-th"
+  },
+  {
+   "id": "ev-datt",
+   "titulo": "Datt aparece e transforma a luta contra um Fukashigi numa batalha a três",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "datt",
+    "sora"
+   ],
+   "causas": [
+    "ev-rid"
+   ],
+   "gatilhos": [
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "bingebase-my-th"
+   ],
+   "arco": "arco-kamen-rider-my-th"
+  },
+  {
+   "id": "ev-shiori",
+   "titulo": "Sora e Yuna lutam para trazer de volta o pai de Shiori, e Sora pede ajuda a Tatsuomi",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "sora",
+    "yuna",
+    "shiori",
+    "pai-shiori",
+    "tatsuomi"
+   ],
+   "causas": [
+    "ev-datt"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "bingebase-my-th"
+   ],
+   "arco": "arco-kamen-rider-my-th"
+  },
+  {
+   "id": "ev-jyao",
+   "titulo": "Jyao, que quer o aparelho de transformação de My-Th, interfere numa luta",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "jyao",
+    "sora"
+   ],
+   "causas": [
+    "ev-shiori"
+   ],
+   "gatilhos": [
+    "reliquia-roubada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "bingebase-my-th"
+   ],
+   "arco": "arco-kamen-rider-my-th"
+  },
+  {
+   "id": "ev-poderoso",
+   "titulo": "surge um Fukashigi nunca visto que bloqueia até o golpe final de My-Th",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "sora"
+   ],
+   "causas": [
+    "ev-jyao"
+   ],
+   "gatilhos": [
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "bingebase-my-th"
+   ],
+   "arco": "arco-kamen-rider-my-th"
+  },
+  {
+   "id": "ev-capturados",
+   "titulo": "Sora e Tatsuomi seguem os rastros dos Fukashigi e acham os desaparecidos; surge um Fukashigi com novos poderes, enquanto Ryuz começa a agir",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "sora",
+    "tatsuomi",
+    "ryuz"
+   ],
+   "causas": [
+    "ev-poderoso"
+   ],
+   "gatilhos": [
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "tmdb-my-th-16",
+    "plex-my-th",
+    "bingebase-my-th"
+   ],
+   "arco": "arco-kamen-rider-my-th",
+   "lugar": "esconderijo-fukashigi"
+  }
+ ]
+}

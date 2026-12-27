@@ -1,0 +1,106 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: almas, fantasmas e o Mundo Gamma; os Eyecons guardam espíritos",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-ghost"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "os Eyecons, recipientes de almas, usados no Ghost Driver",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-ghost"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Takeru recebe um Eyecon, morre e é revivido como fantasma pelo eremita; Alain usa o Mega Ulorder",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "Takeru tem 99 dias para voltar a viver; Necrom obriga Alain a absorver outros Gamma para manter a energia",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a Grateful Damashii falha se um espírito heroico recusar; a Deep Specter fica descontrolada se não for usada pelo bem",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem tem um Eyecon e um cinto",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "o pai de Takeru foi o Ghost anterior; no romance, o filho Ayumu liberta Takeru",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "o Ghost Driver, o spray Shiranui de Akari e o Projeto Demia",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "reversível: Takeru morre, vive como fantasma e volta a viver por um desejo do Grande Olho; Adonis e Adel morrem",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há o Mundo Gamma, extradimensional",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "o Grande Olho é uma consciência coletiva onipotente; os Gammisers são um panteão de IAs",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, fantasmas e Gamma",
+   "fontes": [
+    "wp-kr-ghost",
+    "wp-kr-ghost-personagens"
+   ]
+  }
+ ]
+}

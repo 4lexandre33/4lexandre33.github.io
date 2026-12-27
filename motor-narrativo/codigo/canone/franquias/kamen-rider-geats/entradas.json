@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "jogador-dgp",
+   "nome": "ser um jogador escolhido para o Desire Grand Prix",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-keiwa",
+   "fontes": [
+    "wp-kr-geats"
+   ]
+  },
+  {
+   "id": "espectador-futuro",
+   "nome": "ser um espectador do futuro que apoia um jogador",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-royale",
+   "fontes": [
+    "wp-kr-geats"
+   ]
+  },
+  {
+   "id": "corpo-de-ace",
+   "nome": "ser Ace Ukiyo numa de suas vidas",
+   "modos": [
+    "transmigracao",
+    "reencarnacao"
+   ],
+   "quando": "ev-vidas",
+   "corpo": "ace",
+   "fontes": [
+    "wp-kr-geats"
+   ]
+  }
+ ]
+}

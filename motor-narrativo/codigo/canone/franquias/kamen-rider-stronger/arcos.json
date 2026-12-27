@@ -1,0 +1,24 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-stronger",
+   "nome": "Stronger contra a Black Satan e o Exército Delza",
+   "ordem": 1,
+   "obra": "kamen-rider-stronger",
+   "eventos": [
+    "ev-numata",
+    "ev-infiltra",
+    "ev-stronger",
+    "ev-tackle",
+    "ev-yuriko",
+    "ev-charge-up",
+    "ev-delza",
+    "ev-shadow",
+    "ev-seis-riders"
+   ],
+   "fontes": [
+    "wp-kr-stronger"
+   ]
+  }
+ ]
+}

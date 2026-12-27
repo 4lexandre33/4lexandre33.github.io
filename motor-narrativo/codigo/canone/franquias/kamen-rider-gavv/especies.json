@@ -1,0 +1,35 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "granute",
+   "nome": "Granute",
+   "descricao": "raça de monstros",
+   "fontes": [
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "gochizo",
+   "nome": "Gochizo",
+   "descricao": "familiares de doce que dão poderes",
+   "fontes": [
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "hibrido",
+   "nome": "meio-humano meio-Granute",
+   "descricao": "como Shoma",
+   "fontes": [
+    "wp-kr-gavv-personagens"
+   ]
+  }
+ ]
+}

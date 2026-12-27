@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "shocker-t",
+   "termo": "Shocker",
+   "original": "Shocker",
+   "def": "a organização vilã da TV, que se revela real",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "combatente-t",
+   "termo": "combatente",
+   "original": "Combatant",
+   "def": "humano convertido em soldado da Shocker",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "kamen-rider-t",
+   "termo": "Kamen Rider",
+   "original": "Kamen Rider",
+   "def": "o herói mascarado que todos imitam",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "stronger-t",
+   "termo": "Kamen Rider Stronger",
+   "original": "Kamen Rider Stronger",
+   "def": "a série de Tackle",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "v3-t",
+   "termo": "Kamen Rider V3",
+   "original": "Kamen Rider V3",
+   "def": "a série que inspira Ichiyo",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "riderman-t",
+   "termo": "Riderman",
+   "original": "Riderman",
+   "def": "o parceiro de V3, copiado por Mitsuba",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "tackle-t",
+   "termo": "Humana Eletro-Onda Tackle",
+   "original": "Electro-Wave Human Tackle",
+   "def": "o ídolo de Yuriko, a primeira Rider mulher",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "yeee",
+   "termo": "Yeee!",
+   "original": "Yeee!",
+   "def": "o grito dos combatentes ao se transformar",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "saudacao",
+   "termo": "saudação da Shocker",
+   "original": "Shocker salute",
+   "def": "o gesto da transformação dos combatentes",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "rider-punch",
+   "termo": "Rider Punch",
+   "original": "Rider Punch",
+   "def": "o soco característico de Tojima",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "magnum",
+   "termo": ".44 Magnum",
+   "original": ".44 Magnum",
+   "def": "o soco especial de Nakao",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "rope-arm",
+   "termo": "Rope Arm",
+   "original": "Rope Arm",
+   "def": "a arma caseira de Mitsuba, que solta redes e fumaça",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "lavagem-t",
+   "termo": "lavagem cerebral",
+   "original": "Brainwashing",
+   "def": "o controle da Shocker, que passa com amor",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "kidult",
+   "termo": "kidult",
+   "original": "Kidult",
+   "def": "adulto infantil, como Futaba vê o grupo",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "chunibyo",
+   "termo": "chūnibyō",
+   "original": "Chūnibyō",
+   "def": "delírio adolescente, como Sena vê Kumota",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "aikido",
+   "termo": "aikido",
+   "original": "Aikido",
+   "def": "a arte marcial de Mitsuba",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "bajiquan",
+   "termo": "bajiquan",
+   "original": "Bajiquan",
+   "def": "a arte marcial de Hakkyoku",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "yakuza",
+   "termo": "yakuza",
+   "original": "Yakuza",
+   "def": "o crime organizado de Nakao",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "air-master",
+   "termo": "Air Master",
+   "original": "Air Master",
+   "def": "o mangá do Mestre Tigre",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "liden",
+   "termo": "Liden Films",
+   "original": "Liden Films",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "combat-girls-t",
+   "termo": "Combat Girls",
+   "original": "Combat Girls",
+   "def": "o grupo de ídolos do Homem-Morcego",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

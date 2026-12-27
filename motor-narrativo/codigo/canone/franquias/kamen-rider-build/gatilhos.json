@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-build:genio-sem-memoria",
+   "nivel": 3,
+   "universo": "kamen-rider-build",
+   "nome": "o gênio sem memória",
+   "def": "o herói descobre que foi o cientista responsável pela tragédia",
+   "pais": [
+    "perda-de-memoria",
+    "identidade-dupla"
+   ],
+   "exemplos": [
+    "ev-nascita",
+    "ev-katsuragi"
+   ],
+   "fontes": [
+    "wp-kr-build"
+   ]
+  },
+  {
+   "id": "kamen-rider-build:nacoes-em-guerra",
+   "nivel": 3,
+   "universo": "kamen-rider-build",
+   "nome": "as nações em guerra",
+   "def": "um desastre divide o país em nações que se enfrentam com Riders",
+   "pais": [
+    "guerra-declarada"
+   ],
+   "exemplos": [
+    "ev-pandora",
+    "ev-hard-smash"
+   ],
+   "fontes": [
+    "wp-kr-build"
+   ]
+  },
+  {
+   "id": "kamen-rider-build:alien-dentro",
+   "nivel": 3,
+   "universo": "kamen-rider-build",
+   "nome": "o alienígena dentro",
+   "def": "o parceiro carrega a essência do vilão desde o nascimento",
+   "pais": [
+    "segredo-de-familia",
+    "maldicao"
+   ],
+   "exemplos": [
+    "ev-ryuga"
+   ],
+   "fontes": [
+    "wp-kr-build"
+   ]
+  },
+  {
+   "id": "kamen-rider-build:caixa-de-pandora",
+   "nivel": 3,
+   "universo": "kamen-rider-build",
+   "nome": "a caixa de pandora",
+   "def": "todos disputam um artefato alienígena que pode destruir o mundo",
+   "pais": [
+    "artefato-encontrado",
+    "fim-do-mundo-iminente"
+   ],
+   "exemplos": [
+    "ev-pandora"
+   ],
+   "fontes": [
+    "wp-kr-build"
+   ]
+  },
+  {
+   "id": "kamen-rider-build:rivais-sacrificados",
+   "nivel": 3,
+   "universo": "kamen-rider-build",
+   "nome": "os rivais que se sacrificam",
+   "def": "antigos inimigos dão a vida para o herói vencer",
+   "pais": [
+    "sacrificio-por-ele",
+    "reconciliacao"
+   ],
+   "exemplos": [
+    "ev-kazumi",
+    "ev-gentoku"
+   ],
+   "fontes": [
+    "wp-kr-build"
+   ]
+  }
+ ]
+}

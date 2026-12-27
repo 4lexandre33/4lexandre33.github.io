@@ -1,0 +1,25 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-saber",
+   "nome": "O espadachim escritor",
+   "ordem": 1,
+   "obra": "kamen-rider-saber",
+   "eventos": [
+    "ev-livro",
+    "ev-livraria",
+    "ev-saber",
+    "ev-calibur",
+    "ev-traidor",
+    "ev-luna",
+    "ev-storious",
+    "ev-kento",
+    "ev-conselho"
+   ],
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  }
+ ]
+}

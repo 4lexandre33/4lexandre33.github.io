@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Hibiki (2005–2006)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao-oni",
+   "nome": "Japão dos Oni",
+   "descricao": "os escritórios da Takeshi se espalham pelo país",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "som-puro",
+   "nome": "o som puro",
+   "descricao": "os Makamou se desestabilizam e explodem expostos ao som puro; os do tipo verão só param se o original for destruído",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  }
+ ]
+}

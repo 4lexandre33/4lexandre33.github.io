@@ -1,0 +1,26 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-gaim",
+   "nome": "Sengoku Driver e Lockseeds",
+   "recurso": "Arms",
+   "regras": [
+    "cada Lockseed libera uma forma Arms",
+    "as formas Kiwami e Kachidoki dão poderes maiores"
+   ],
+   "limites": [
+    "comer a fruta de Helheim transforma em Inves",
+    "a Jimber Peach sobrecarrega os sentidos com sons agudos",
+    "a Yomotsuheguri Arms causa dor terrível"
+   ],
+   "niveis": [
+    "Arms",
+    "Kachidoki",
+    "Kiwami"
+   ],
+   "fontes": [
+    "wp-kr-gaim-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "colega-yuna",
+   "nome": "ser colega de escola de Yuna Mizuki",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-meister",
+   "fontes": [
+    "wp-kr-my-th"
+   ]
+  },
+  {
+   "id": "membro-zyunishi",
+   "nome": "ser membro da Zyunishi Doumei que acorda do sono",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-despertar",
+   "fontes": [
+    "wp-kr-my-th"
+   ]
+  },
+  {
+   "id": "corpo-de-sora",
+   "nome": "ser Sora Otosumi como Meister",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-meister",
+   "corpo": "sora",
+   "fontes": [
+    "wp-kr-my-th"
+   ]
+  }
+ ]
+}

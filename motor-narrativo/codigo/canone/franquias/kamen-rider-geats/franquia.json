@@ -1,0 +1,60 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-geats",
+   "titulo": "Kamen Rider Geats — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Geats"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "wp-kr-geats-personagens",
+   "titulo": "List of Kamen Rider Geats characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Geats_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-geats",
+   "titulo": "Kamen Rider Geats",
+   "tipo": "tokusatsu",
+   "anos": "2022–2023",
+   "cont": "serie"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider Geats",
+   "canonicidade": "principal"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "reiwa"
+ ],
+ "id": "kamen-rider-geats",
+ "nome": "Kamen Rider Geats",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "O Desire Grand Prix"
+  ],
+  "fonte": "wp-kr-geats",
+  "personagensNomeados": 21,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

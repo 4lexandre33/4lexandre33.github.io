@@ -1,0 +1,328 @@
+{
+ "personagens": [
+  {
+   "id": "shotaro",
+   "nome": "Shotaro Hidari (W)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "philip",
+   "nome": "Philip (Raito Sonozaki)",
+   "papel": "herói",
+   "especie": "humano-dados",
+   "afiliacoes": [
+    {
+     "org": "sonozaki"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akiko",
+   "nome": "Akiko Narumi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "terui",
+   "nome": "Ryu Terui (Accel)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sokichi",
+   "nome": "Sokichi Narumi (Skull)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryubee",
+   "nome": "Ryubee Sonozaki",
+   "papel": "vilão",
+   "especie": "dopant",
+   "afiliacoes": [
+    {
+     "org": "sonozaki"
+    },
+    {
+     "org": "museu"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "saeko",
+   "nome": "Saeko Sonozaki",
+   "papel": "vilão",
+   "especie": "dopant",
+   "afiliacoes": [
+    {
+     "org": "sonozaki"
+    },
+    {
+     "org": "museu"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "wakana",
+   "nome": "Wakana Sonozaki",
+   "papel": "neutro",
+   "especie": "dopant",
+   "afiliacoes": [
+    {
+     "org": "sonozaki"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kirihiko",
+   "nome": "Kirihiko Sudo",
+   "papel": "vilão",
+   "especie": "dopant",
+   "afiliacoes": [
+    {
+     "org": "sonozaki"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jinno",
+   "nome": "Mikio Jinno",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "makura",
+   "nome": "Shun Makura",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kazu",
+   "nome": "Jun Kazu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fundacao-x"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "isaka",
+   "nome": "Shinkuro Isaka",
+   "papel": "vilão",
+   "especie": "dopant",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shroud",
+   "nome": "Shroud",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "marina",
+   "nome": "Marina Tsumura",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kaga",
+   "nome": "Taizo Kaga",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chizuru",
+   "nome": "Chizuru Hoshino",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mai",
+   "nome": "Mai Asakawa",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "daido",
+   "nome": "Katsumi Daido (Eternal)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tokime",
+   "nome": "Tokime",
+   "papel": "aliado",
+   "especie": "dopant",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "bando",
+   "nome": "Yukiji Bando",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "street"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mick",
+   "nome": "Mick",
+   "papel": "vilão",
+   "especie": "dopant",
+   "afiliacoes": [
+    {
+     "org": "sonozaki"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-w"
+   ],
+   "genero": "m"
+  }
+ ]
+}

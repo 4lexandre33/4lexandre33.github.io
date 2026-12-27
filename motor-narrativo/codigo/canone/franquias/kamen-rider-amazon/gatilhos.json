@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-amazon:crianca-da-selva",
+   "nivel": 3,
+   "universo": "kamen-rider-amazon",
+   "nome": "a criança da selva",
+   "def": "um menino perdido é criado por uma tribo e volta à civilização sem entendê-la",
+   "pais": [
+    "familia-adotiva",
+    "estrangeiro-chega"
+   ],
+   "exemplos": [
+    "ev-queda",
+    "ev-tribo",
+    "ev-sobrinhos"
+   ],
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "kamen-rider-amazon:bracelete-cobicado",
+   "nivel": 3,
+   "universo": "kamen-rider-amazon",
+   "nome": "o bracelete cobiçado",
+   "def": "o herói carrega o artefato que o vilão quer e por isso é caçado",
+   "pais": [
+    "reliquia-roubada",
+    "artefato-encontrado"
+   ],
+   "exemplos": [
+    "ev-massacre",
+    "ev-gorgos"
+   ],
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "kamen-rider-amazon:monstro-desertor",
+   "nivel": 3,
+   "universo": "kamen-rider-amazon",
+   "nome": "o monstro desertor",
+   "def": "um monstro abandona o inimigo, vira amigo do herói e morre",
+   "pais": [
+    "rival-deserta",
+    "morte-de-amigo"
+   ],
+   "exemplos": [
+    "ev-toupeira"
+   ],
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "kamen-rider-amazon:aldeia-massacrada",
+   "nivel": 3,
+   "universo": "kamen-rider-amazon",
+   "nome": "a aldeia massacrada",
+   "def": "o vilão destrói a família adotiva do herói",
+   "pais": [
+    "massacre-da-familia"
+   ],
+   "exemplos": [
+    "ev-massacre"
+   ],
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "kamen-rider-amazon:segredo-do-professor",
+   "nivel": 3,
+   "universo": "kamen-rider-amazon",
+   "nome": "o segredo do professor",
+   "def": "quem sabia a verdade morre antes de contá-la",
+   "pais": [
+    "segredo-guardado",
+    "morte-do-mentor"
+   ],
+   "exemplos": [
+    "ev-kosaka"
+   ],
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  }
+ ]
+}

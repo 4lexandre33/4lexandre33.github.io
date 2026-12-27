@@ -1,0 +1,35 @@
+{
+ "organizacoes": [
+  {
+   "id": "smart-brain",
+   "nome": "Smart Brain",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "ryuseiji",
+   "nome": "Ryuseiji",
+   "lideres": [
+    "hanagata"
+   ],
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "lucky-clover",
+   "nome": "Lucky Clover",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "policia",
+   "nome": "polícia de Tóquio",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  }
+ ]
+}

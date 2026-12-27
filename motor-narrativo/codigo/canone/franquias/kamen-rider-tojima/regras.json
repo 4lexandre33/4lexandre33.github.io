@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "em parte: os heróis são humanos treinados, mas a Shocker tem monstros reais como o Homem-Aranha e o Homem-Morcego",
+   "fontes": [
+    "wp-tojima"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-tojima"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "anos de treino físico e a crença no ideal de Kamen Rider; do lado da Shocker, a conversão em combatente",
+   "fontes": [
+    "wp-tojima"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-tojima"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "treinando; os combatentes são convertidos pela mordida do Homem-Morcego e se transformam com a saudação e o \"Yeee!\"",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "Tojima luta só com uma máscara barata e se machuca de verdade",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "os humanos não têm poderes; o sangue do Homem-Morcego fortalece combatentes; a lavagem cerebral passa com amor",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "qualquer um que treine; só a Shocker cria combatentes",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "os heróis imitam os Riders da TV: Ichiyo imita V3, Mitsuba imita Riderman, Yuriko imita Tackle",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "armas caseiras como o Rope Arm de Mitsuba",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Nakao morre e volta como combatente; os avós dos Shimamura foram mortos pelo Homem-Morcego",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses",
+   "fontes": [
+    "wp-tojima"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, combatentes e kaijin",
+   "fontes": [
+    "wp-tojima"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "kiva-t",
+   "termo": "Kamen Rider Kiva",
+   "original": "Kamen Rider Kiva",
+   "def": "a identidade de Wataru",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "fangire-t",
+   "termo": "Fangire",
+   "original": "Fangire",
+   "def": "espécie de vampiro",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "ixa-t",
+   "termo": "Kamen Rider Ixa",
+   "original": "Kamen Rider Ixa",
+   "def": "o herói anti-Fangire",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "ixa-v1",
+   "termo": "Ixa Ver. I",
+   "original": "Ixa Ver. I system",
+   "def": "o sistema de 1986",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "ixa-vx",
+   "termo": "Ixa Ver. X",
+   "original": "Ixa Ver. X",
+   "def": "a versão de Keisuke",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "saga-t",
+   "termo": "Kamen Rider Saga",
+   "original": "Kamen Rider Saga",
+   "def": "a forma de Taiga",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "dark-kiva",
+   "termo": "Dark Kiva",
+   "original": "Dark Kiva",
+   "def": "variante de Kiva do Rei e depois de Otoya",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "cacador-t",
+   "termo": "Caçador de Fangire",
+   "original": "Fangire Hunter",
+   "def": "humano que luta contra Fangires",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "rei-t",
+   "termo": "Rei Fangire",
+   "original": "Fangire King",
+   "def": "o líder dos Fangires hostis",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "racas",
+   "termo": "Wolfen, Merman, Franken",
+   "original": "Wolfen, Merman, Franken",
+   "def": "as raças de Jiro, Ramon e Riki",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "kivat-t",
+   "termo": "Kivat",
+   "original": "Kivat",
+   "def": "o companheiro morcego de Kiva",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "tatsulot-t",
+   "termo": "Tatsulot",
+   "original": "Tatsulot",
+   "def": "companheiro que resume os episódios",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "garulu",
+   "termo": "Garulu Form",
+   "original": "Garulu Form",
+   "def": "forma de Kiva",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "basshaa",
+   "termo": "Basshaa Form",
+   "original": "Basshaa Form",
+   "def": "forma de Kiva",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "dogga",
+   "termo": "Dogga Form",
+   "original": "Dogga Form",
+   "def": "forma de Kiva",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "emperor",
+   "termo": "Emperor Form",
+   "original": "Emperor Form",
+   "def": "forma secreta de Kiva",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "checkmate-t",
+   "termo": "Checkmate Four",
+   "original": "Checkmate Four",
+   "def": "o grupo do Rei",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "sabbat",
+   "termo": "Sabbat",
+   "original": "Sabbat",
+   "def": "forma gigante do Fangire Leão",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "neo-fangire",
+   "termo": "Neo-Fangires",
+   "original": "Neo-Fangires",
+   "def": "Fangires protegidos no final",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "rey",
+   "termo": "Kamen Rider Rey",
+   "original": "Kamen Rider Rey",
+   "def": "o herói do filme",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "arc",
+   "termo": "Kamen Rider Arc",
+   "original": "Kamen Rider Arc",
+   "def": "o vilão do filme",
+   "fontes": [
+    "wp-kr-kiva"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

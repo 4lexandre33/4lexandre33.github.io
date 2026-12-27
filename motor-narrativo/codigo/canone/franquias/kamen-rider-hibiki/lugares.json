@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "yoshino",
+   "nome": "Yoshino",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "regiao-de-kanto",
+   "nome": "região de Kanto",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "floresta-de-kodama",
+   "nome": "Floresta de Kodama",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "casa-de-estilo-ocidental",
+   "nome": "Casa de Estilo Ocidental",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  }
+ ]
+}

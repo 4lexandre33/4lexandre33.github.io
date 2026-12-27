@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "funcionario-hiden",
+   "nome": "ser funcionário da Hiden Intelligence",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-ceo",
+   "fontes": [
+    "wp-kr-zero-one"
+   ]
+  },
+  {
+   "id": "agente-aims",
+   "nome": "ser agente da A.I.M.S.",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-fuwa",
+   "fontes": [
+    "wp-kr-zero-one"
+   ]
+  },
+  {
+   "id": "corpo-de-aruto",
+   "nome": "ser Aruto Hiden como comediante, antes da herança",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-ceo",
+   "corpo": "aruto",
+   "fontes": [
+    "wp-kr-zero-one"
+   ]
+  }
+ ]
+}

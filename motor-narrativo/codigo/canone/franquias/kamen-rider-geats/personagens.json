@@ -1,0 +1,350 @@
+{
+ "personagens": [
+  {
+   "id": "ace",
+   "nome": "Ace Ukiyo (Geats)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dgp"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "keiwa",
+   "nome": "Keiwa Sakurai (Tycoon)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dgp"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "neon",
+   "nome": "Neon Kurama (Na-Go)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dgp"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "michinaga",
+   "nome": "Michinaga Azuma (Buffa)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dgp"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tsumuri",
+   "nome": "Tsumuri",
+   "papel": "aliado",
+   "especie": "futuro",
+   "afiliacoes": [
+    {
+     "org": "dgp"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "girori",
+   "nome": "Girori",
+   "papel": "neutro",
+   "especie": "futuro",
+   "afiliacoes": [
+    {
+     "org": "dgp"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "win",
+   "nome": "Win Hareruya (PunkJack)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dgp"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "niramu",
+   "nome": "Niramu",
+   "papel": "neutro",
+   "especie": "futuro",
+   "afiliacoes": [
+    {
+     "org": "dgp"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "samas",
+   "nome": "Samas",
+   "papel": "neutro",
+   "especie": "futuro",
+   "afiliacoes": [
+    {
+     "org": "dgp"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chirami",
+   "nome": "Chirami",
+   "papel": "vilão",
+   "especie": "futuro",
+   "afiliacoes": [
+    {
+     "org": "dgp"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mitsume",
+   "nome": "Mitsume",
+   "papel": "aliado",
+   "especie": "futuro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "suel",
+   "nome": "Suel",
+   "papel": "vilão",
+   "especie": "futuro",
+   "afiliacoes": [
+    {
+     "org": "dgp"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zitt",
+   "nome": "Zitt",
+   "papel": "vilão",
+   "especie": "futuro",
+   "afiliacoes": [
+    {
+     "org": "dgp"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sara",
+   "nome": "Sara Sakurai (Hakubi)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kosei",
+   "nome": "Kosei Kurama",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "archimedel",
+   "nome": "Archimedel",
+   "papel": "vilão",
+   "especie": "jyamato",
+   "afiliacoes": [
+    {
+     "org": "jyamato-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "daichi",
+   "nome": "Daichi Isuzu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ziin",
+   "nome": "Ziin",
+   "papel": "aliado",
+   "especie": "futuro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kyuun",
+   "nome": "Kyuun",
+   "papel": "aliado",
+   "especie": "futuro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "beroba",
+   "nome": "Beroba",
+   "papel": "vilão",
+   "especie": "futuro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "constantine",
+   "nome": "Constantine",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

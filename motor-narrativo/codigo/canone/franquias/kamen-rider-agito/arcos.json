@@ -1,0 +1,23 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-agito",
+   "nome": "Agito, G3 e Gills",
+   "ordem": 1,
+   "obra": "kamen-rider-agito",
+   "eventos": [
+    "ev-unknown",
+    "ev-shoichi",
+    "ev-lords",
+    "ev-g3",
+    "ev-gills",
+    "ev-burning",
+    "ev-ryo",
+    "ev-destino"
+   ],
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  }
+ ]
+}

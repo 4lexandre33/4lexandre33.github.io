@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "em parte: o poder de RX vem da luz do sol, e os inimigos são uma raça de monstros de outro mundo",
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-black-rx"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "os raios do sol, que transformam Kotaro em Black RX depois de o cinto quebrar",
+   "fontes": [
+    "wp-kr-black-rx"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-black-rx"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Kotaro ganha o poder ao ser lançado de volta à Terra e banhado pelo sol",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não descreve um custo",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve limites",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "Kotaro; Shadow Moon tem poderes parecidos",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Kotaro vem de Black; Shadow Moon absorve as King Stones",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "o Rideron, \"Carro de Luz\", e o Sol Artificial do inimigo",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte não diz quem morre",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "o Império Crise vem do mundo Kaima, outro reino",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, Kaima e mutantes",
+   "fontes": [
+    "wp-kr-black-rx"
+   ]
+  }
+ ]
+}

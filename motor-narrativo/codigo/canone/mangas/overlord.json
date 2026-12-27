@@ -1,0 +1,30 @@
+{
+ "fontes": [
+  {
+   "id": "wp-overlord-novel",
+   "titulo": "Overlord (novel series) — Wikipedia",
+   "url": "https://Www.Wikipedia.org/wiki/Overlord_(anime)"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga-obra",
+   "titulo": "Overlord (mangá de Satoshi Oshio e Hugin Miyama)",
+   "tipo": "manga",
+   "anos": "2014–2023",
+   "cont": "manga"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-overlord-novel",
+    "nota": "adaptação dos light novels, serializada na Comp Ace"
+   }
+  }
+ ],
+ "eventos": []
+}

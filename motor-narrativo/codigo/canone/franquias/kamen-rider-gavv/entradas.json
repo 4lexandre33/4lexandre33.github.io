@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "cliente-hapipare",
+   "nome": "frequentar a loja Hapipare",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-doces-claros",
+   "fontes": [
+    "wp-kr-gavv"
+   ]
+  },
+  {
+   "id": "trabalhador-granute",
+   "nome": "ser um Granute contratado pela Stomach Inc.",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-rakia",
+   "fontes": [
+    "wp-kr-gavv"
+   ]
+  },
+  {
+   "id": "corpo-de-shoma",
+   "nome": "ser Shoma ao fugir da família Stomach",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-shoma",
+   "corpo": "shoma",
+   "fontes": [
+    "wp-kr-gavv"
+   ]
+  }
+ ]
+}

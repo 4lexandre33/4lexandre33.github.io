@@ -1,0 +1,53 @@
+{
+ "lugares": [
+  {
+   "id": "floresta-amazonica",
+   "nome": "floresta amazônica",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "toquio",
+   "nome": "Tóquio",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "yurigaoka",
+   "nome": "Yurigaoka",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "monte-fuji",
+   "nome": "Monte Fuji",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "escola-primaria-jonan",
+   "nome": "Escola Primária Jonan",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  },
+  {
+   "id": "base-subterranea-da-garanda",
+   "nome": "base subterrânea da Garanda",
+   "fontes": [
+    "wp-kr-amazon"
+   ]
+  }
+ ]
+}

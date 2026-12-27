@@ -1,0 +1,305 @@
+{
+ "termos": [
+  {
+   "id": "gavv-t",
+   "termo": "Gavv",
+   "original": "Gavv",
+   "def": "órgão no abdômen que permite transformar",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "gochizo-t",
+   "termo": "Gochizo",
+   "original": "Gochizo",
+   "def": "familiares de doce que dão poderes",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "granute-t",
+   "termo": "Granute",
+   "original": "Granute",
+   "def": "raça de monstros",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "human-press",
+   "termo": "Human Press",
+   "original": "Human Press",
+   "def": "vítimas transformadas em pratos",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "doces-escuros-t",
+   "termo": "Doces Escuros",
+   "original": "Dark Treats",
+   "def": "doces viciantes da felicidade humana",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "doces-claros",
+   "termo": "Doces Claros",
+   "original": "Light Treats",
+   "def": "a versão segura que cura",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "mimic-key",
+   "termo": "Mimic Key e Mimic Deviser",
+   "original": "Mimic Key / Mimic Deviser",
+   "def": "ferramentas para a forma humana",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "gochipod",
+   "termo": "Gochipod",
+   "original": "Gochipod",
+   "def": "aparelho que absorve 100 Gochizo para as formas finais",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "valen-buster",
+   "termo": "Valen Buster",
+   "original": "Valen Buster",
+   "def": "a arma de Valen",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "vrastum",
+   "termo": "Vrastum Gear",
+   "original": "Vrastum Gear",
+   "def": "o cinto de Vram",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "bitter-gavv",
+   "termo": "Bitter Gavv",
+   "original": "Bitter Gavv",
+   "def": "o órgão maligno",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "shoma-sombrio",
+   "termo": "Shoma Sombrio",
+   "original": "Dark Shoma",
+   "def": "clones maus",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "bake-magnum",
+   "termo": "Bake Magnum",
+   "original": "Bake Magnum",
+   "def": "a arma de Suga",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "breed-gavv",
+   "termo": "Breed Gavv",
+   "original": "Breed Gavv",
+   "def": "o órgão dos vilões do filme",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "agentes",
+   "termo": "Agentes",
+   "original": "Agents",
+   "def": "servos da Stomach",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "mordomos",
+   "termo": "Mordomos",
+   "original": "Butlers",
+   "def": "servos dos Jaldak",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "trabalhadores",
+   "termo": "trabalhadores temporários",
+   "original": "Part-timers",
+   "def": "Granutes viciados contratados para sequestrar",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "assist",
+   "termo": "assist forms",
+   "original": "Assist forms",
+   "def": "formas reforçadas",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "vrocan",
+   "termo": "Vrocan Buggy",
+   "original": "Vrocan Buggy",
+   "def": "o quadriciclo de Shoma",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "gavvwhipir",
+   "termo": "Gavvwhipir",
+   "original": "Gavvwhipir",
+   "def": "lança que invoca soldados",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "atari",
+   "termo": "Atari",
+   "original": "Atari",
+   "def": "habilidades de certas formas",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "over-energy",
+   "termo": "Over Energy e Master Taste",
+   "original": "Over Energy and Master Taste",
+   "def": "os modos do Gochipod",
+   "fontes": [
+    "wp-kr-gavv",
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: os Oni usam poder espiritual pelo som, e os Makamou são feras sobrenaturais; há feitiços",
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-hibiki"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o poder Oni, despertado por instrumentos de afinação ou braceletes e ampliado pelo treino",
+   "fontes": [
+    "wp-kr-hibiki"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-hibiki"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "pelo treino como aprendiz e pela transformação com o instrumento; Hibiki ganha a forma Kurenai no treino de verão",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o poder Oni consumiu Shuki; a Armed Saber tira a transformação por um mês; o feitiço de Zanki tem alto custo",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "os Makamou do tipo verão só param se o original for destruído",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem treina para ser Oni",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "os Oni passam o título e o instrumento aos aprendizes",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "as armas de som, as fivelas Ongeki e os Disk Animals",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva para Shuki e os clones; Zanki se mantém vivo por um feitiço proibido",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses; o Homem e a Mulher são clones de um par misterioso",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, Oni, Makamou e clones",
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  }
+ ]
+}

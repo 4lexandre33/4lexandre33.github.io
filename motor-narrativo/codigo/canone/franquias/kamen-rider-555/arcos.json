@@ -1,0 +1,25 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-555",
+   "nome": "Faiz contra a Smart Brain",
+   "ordem": 1,
+   "obra": "kamen-rider-555",
+   "eventos": [
+    "ev-smart-brain",
+    "ev-hanagata",
+    "ev-faiz",
+    "ev-caca",
+    "ev-coexistir",
+    "ev-renegados",
+    "ev-policia",
+    "ev-mari",
+    "ev-rei",
+    "ev-kusaka"
+   ],
+   "fontes": [
+    "wp-kr-555"
+   ]
+  }
+ ]
+}

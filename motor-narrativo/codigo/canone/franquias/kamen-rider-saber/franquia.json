@@ -1,0 +1,60 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-saber",
+   "titulo": "Kamen Rider Saber — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Saber"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  },
+  {
+   "id": "wp-kr-saber-personagens",
+   "titulo": "List of Kamen Rider Saber characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Saber_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-saber",
+   "titulo": "Kamen Rider Saber",
+   "tipo": "tokusatsu",
+   "anos": "2020–2021",
+   "cont": "serie"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider Saber",
+   "canonicidade": "principal"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "reiwa"
+ ],
+ "id": "kamen-rider-saber",
+ "nome": "Kamen Rider Saber",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "O espadachim escritor"
+  ],
+  "fonte": "wp-kr-saber",
+  "personagensNomeados": 20,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

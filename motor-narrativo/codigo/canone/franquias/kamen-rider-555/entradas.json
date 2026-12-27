@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "aluno-ryusei",
+   "nome": "ser aluno da Escola Ryusei com os Ryuseiji",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-hanagata",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "orphnoch-pacifico",
+   "nome": "ser um Orphnoch que quer viver com os humanos",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-coexistir",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "corpo-de-takumi",
+   "nome": "ser Takumi Inui antes de salvar Mari",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-hanagata",
+   "corpo": "takumi",
+   "fontes": [
+    "wp-kr-555"
+   ]
+  }
+ ]
+}

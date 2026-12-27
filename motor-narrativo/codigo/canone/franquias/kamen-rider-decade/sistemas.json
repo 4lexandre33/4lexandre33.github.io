@@ -1,0 +1,19 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-decade",
+   "nome": "DecaDriver e cartas",
+   "recurso": "transformação por cartas",
+   "regras": [
+    "Tsukasa, Daiki e Natsumi se transformam com cintos e cartas (DecaDriver, DienDriver e K-Touch)"
+   ],
+   "limites": [
+    "a fonte não descreve limites; na Guerra dos Riders, Decade e a Ultimate Form de Kuuga se destroem"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-agito:heroi-sem-memoria",
+   "nivel": 3,
+   "universo": "kamen-rider-agito",
+   "nome": "o herói sem memória",
+   "def": "o herói acorda sem lembrar quem é e se transforma sem saber por quê",
+   "pais": [
+    "perda-de-memoria",
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-shoichi"
+   ],
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "kamen-rider-agito:policia-com-armadura",
+   "nivel": 3,
+   "universo": "kamen-rider-agito",
+   "nome": "a polícia com armadura",
+   "def": "a polícia cria o próprio herói blindado com base num herói anterior",
+   "pais": [
+    "heranca"
+   ],
+   "exemplos": [
+    "ev-g3"
+   ],
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "kamen-rider-agito:monstros-protetores",
+   "nivel": 3,
+   "universo": "kamen-rider-agito",
+   "nome": "os monstros que se acham protetores",
+   "def": "os assassinos acreditam estar protegendo a humanidade",
+   "pais": [
+    "injustica-social",
+    "vilao-revela-plano"
+   ],
+   "exemplos": [
+    "ev-lords"
+   ],
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "kamen-rider-agito:tres-herois",
+   "nivel": 3,
+   "universo": "kamen-rider-agito",
+   "nome": "os três heróis desconfiados",
+   "def": "heróis de origens diferentes desconfiam uns dos outros antes de se unir",
+   "pais": [
+    "aliado-improvavel"
+   ],
+   "exemplos": [
+    "ev-gills"
+   ],
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "kamen-rider-agito:vidente-cobicada",
+   "nivel": 3,
+   "universo": "kamen-rider-agito",
+   "nome": "a vidente cobiçada",
+   "def": "uma jovem que vê o futuro é caçada por militares",
+   "pais": [
+    "crianca-sob-cuidado",
+    "profecia"
+   ],
+   "exemplos": [
+    "g4-sayaka"
+   ],
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  }
+ ]
+}

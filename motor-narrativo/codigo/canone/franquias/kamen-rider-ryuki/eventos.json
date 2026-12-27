@@ -1,0 +1,271 @@
+{
+ "eventos": [
+  {
+   "id": "ev-sumicos",
+   "titulo": "o estagiário Shinji Kido, do ORE Journal, investiga pessoas que somem pela cidade",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "shinji"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "arco": "arco-kamen-rider-ryuki"
+  },
+  {
+   "id": "ev-deck",
+   "titulo": "ele acha um Card Deck num apartamento de espelhos cobertos e é puxado para o Mundo do Espelho",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "shinji"
+   ],
+   "causas": [
+    "ev-sumicos"
+   ],
+   "gatilhos": [
+    "artefato-encontrado",
+    "portal-para-outro-reino"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "arco": "arco-kamen-rider-ryuki",
+   "lugar": "apartamento-de-espelhos-cobertos"
+  },
+  {
+   "id": "ev-dragreder",
+   "titulo": "o dragão Dragreder quase o mata, até Ren Akiyama (Knight) intervir",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "shinji",
+    "dragreder",
+    "ren"
+   ],
+   "causas": [
+    "ev-deck"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "arco": "arco-kamen-rider-ryuki"
+  },
+  {
+   "id": "ev-yui",
+   "titulo": "Ren trabalha com Yui Kanzaki, que procura o irmão desaparecido, Shiro, organizador da Luta dos Riders",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "ren",
+    "yui",
+    "shiro"
+   ],
+   "causas": [
+    "ev-dragreder"
+   ],
+   "gatilhos": [
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "arco": "arco-kamen-rider-ryuki"
+  },
+  {
+   "id": "ev-proteger",
+   "titulo": "Shinji entra na luta para proteger civis e impedir que os Riders se matem",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "shinji"
+   ],
+   "causas": [
+    "ev-yui"
+   ],
+   "gatilhos": [
+    "jogo-mortal-anunciado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "arco": "arco-kamen-rider-ryuki"
+  },
+  {
+   "id": "ev-rivais",
+   "titulo": "na luta, Shinji enfrenta outros Riders, como Zolda (Shuichi Kitaoka) e Ouja (Takeshi Asakura), e Riders como Raia e Scissors são derrotados",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "shinji",
+    "kitaoka",
+    "asakura",
+    "raia",
+    "scissors"
+   ],
+   "causas": [
+    "ev-proteger"
+   ],
+   "gatilhos": [
+    "rival-mais-forte",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "arco": "arco-kamen-rider-ryuki"
+  },
+  {
+   "id": "ev-licao",
+   "titulo": "ele aprende que algumas pessoas não podem ser salvas e que às vezes é preciso lutar para acabar com a luta",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "shinji",
+    "kitaoka",
+    "asakura"
+   ],
+   "causas": [
+    "ev-rivais"
+   ],
+   "gatilhos": [
+    "culpa-por-morte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "arco": "arco-kamen-rider-ryuki"
+  },
+  {
+   "id": "ev-regra",
+   "titulo": "a série termina com a regra de que só um Kamen Rider pode restar",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "shinji",
+    "ren",
+    "shiro"
+   ],
+   "causas": [
+    "ev-licao"
+   ],
+   "gatilhos": [
+    "jogo-mortal-anunciado",
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "arco": "arco-kamen-rider-ryuki"
+  },
+  {
+   "id": "fl-tres-dias",
+   "titulo": "no filme, restam seis Riders, que precisam encerrar a luta em três dias; Shinji descobre a verdade sobre Yui e o Mundo do Espelho e encontra o sósia Ryuga",
+   "ordem": 40,
+   "era": "era-serie",
+   "participantes": [
+    "shinji",
+    "yui",
+    "ryuga",
+    "miho"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "tempo-se-esgotando",
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "cont": "filme"
+  },
+  {
+   "id": "es-sakakibara",
+   "titulo": "no especial, Koichi Sakakibara, o Ryuki anterior, é ferido e passa o deck a Shinji",
+   "ordem": 50,
+   "era": "era-serie",
+   "participantes": [
+    "sakakibara",
+    "shinji",
+    "mispider"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "heranca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "cont": "especial"
+  },
+  {
+   "id": "es-ren",
+   "titulo": "Ren morre depois de dar seu deck a Shinji, e o deck de Shinji é destruído",
+   "ordem": 51,
+   "era": "era-serie",
+   "participantes": [
+    "ren",
+    "shinji",
+    "verde"
+   ],
+   "causas": [
+    "es-sakakibara"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "perda-de-poder"
+   ],
+   "muda": [
+    {
+     "personagem": "ren",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "cont": "especial"
+  },
+  {
+   "id": "es-finais",
+   "titulo": "o especial tem dois finais, escolhidos por votação: Shinji contra os Riders restantes, ou o reinício da Luta dos Riders",
+   "ordem": 52,
+   "era": "era-serie",
+   "participantes": [
+    "shinji"
+   ],
+   "causas": [
+    "es-ren"
+   ],
+   "gatilhos": [
+    "o-enredo-diverge",
+    "mundo-novo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-ryuki"
+   ],
+   "cont": "especial"
+  }
+ ]
+}

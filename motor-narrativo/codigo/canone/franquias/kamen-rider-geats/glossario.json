@@ -1,0 +1,295 @@
+{
+ "termos": [
+  {
+   "id": "dgp-t",
+   "termo": "Desire Grand Prix",
+   "original": "Desire Grand Prix",
+   "def": "o reality de sobrevivência",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "jyamato-t",
+   "termo": "Jyamato",
+   "original": "Jyamato",
+   "def": "monstros vegetais",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "desire-driver",
+   "termo": "Desire Driver",
+   "original": "Desire Driver",
+   "def": "o cinto dos participantes",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "id-core",
+   "termo": "ID Core",
+   "original": "ID Core",
+   "def": "disco pessoal que permite transformar",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "raise-buckle",
+   "termo": "Raise Buckle",
+   "original": "Raise Buckle",
+   "def": "item que dá poderes ou formas",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "form-raise",
+   "termo": "Form Raise Buckle",
+   "original": "Form Raise Buckle",
+   "def": "buckle grande para formas de armadura",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "armed-raise",
+   "termo": "Armed Raise Buckle",
+   "original": "Armed Raise Buckle",
+   "def": "buckle pequeno para armas",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "dual-on",
+   "termo": "Dual On e Revolve On",
+   "original": "Dual On / Revolve On",
+   "def": "combinar e inverter buckles",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "mission-box",
+   "termo": "Mission Box",
+   "original": "Mission Box",
+   "def": "de onde vêm os buckles",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "supporter",
+   "termo": "Supporter",
+   "original": "Supporter",
+   "def": "fã que ajuda um jogador",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "vision-driver",
+   "termo": "Vision Driver e Zillion Driver",
+   "original": "Vision Driver / Zillion Driver",
+   "def": "cintos da equipe do DGP",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "deusa-t",
+   "termo": "Deusa da Criação",
+   "original": "Creation Goddess",
+   "def": "a entidade que realiza desejos",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "game-master",
+   "termo": "Game Master",
+   "original": "Game Master",
+   "def": "quem comanda o DGP",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "guard-rider",
+   "termo": "Guard Rider",
+   "original": "Guard Rider",
+   "def": "o fiscal do DGP",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "dezastar",
+   "termo": "Dezastar",
+   "original": "Dezastar",
+   "def": "o vencedor secreto",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "desire-royale-t",
+   "termo": "Desire Royale",
+   "original": "Desire Royale",
+   "def": "o torneio da segunda temporada",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "grand-end",
+   "termo": "Grand End",
+   "original": "Grand End",
+   "def": "a iniciativa de apagar tudo",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "dezashin",
+   "termo": "Jyamashin e Dezashin",
+   "original": "Jyamashin / Dezashin",
+   "def": "títulos divinos",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "jgp",
+   "termo": "Jyamato Grand Prix",
+   "original": "Jyamato Grand Prix",
+   "def": "o torneio de invasão",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "fever-slot",
+   "termo": "Fever Slot Buckle",
+   "original": "Fever Slot Buckle",
+   "def": "buckle de sorteio",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "boost-mark-iii",
+   "termo": "Boost Mark III",
+   "original": "Boost Mark III",
+   "def": "o buckle evoluído de Ace",
+   "fontes": [
+    "wp-kr-geats",
+    "wp-kr-geats-personagens"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

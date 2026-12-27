@@ -1,0 +1,27 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "worm",
+   "nome": "Worm",
+   "descricao": "alienígenas parecidos com insetos",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  },
+  {
+   "id": "nativo",
+   "nome": "Nativo",
+   "descricao": "espécie de Worm que chegou 35 anos antes",
+   "fontes": [
+    "wp-kr-kabuto"
+   ]
+  }
+ ]
+}

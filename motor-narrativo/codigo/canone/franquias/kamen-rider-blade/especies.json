@@ -1,0 +1,19 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "undead",
+   "nome": "Undead",
+   "descricao": "espécie antiga que luta pelo domínio e é selada em cartas",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  }
+ ]
+}

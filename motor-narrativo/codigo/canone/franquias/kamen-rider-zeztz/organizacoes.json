@@ -1,0 +1,24 @@
+{
+ "organizacoes": [
+  {
+   "id": "code",
+   "nome": "CODE",
+   "lideres": [
+    "zero"
+   ],
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "paranormal",
+   "nome": "Divisão de Assuntos Paranormais",
+   "lideres": [
+    "fujimi"
+   ],
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  }
+ ]
+}

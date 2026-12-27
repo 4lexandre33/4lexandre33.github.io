@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "amigo-akizuki",
+   "nome": "ser amigo da família Akizuki",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-sequestro",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "candidato-gorgom",
+   "nome": "ser outro sequestrado pela Gorgom",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-cirurgia",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "corpo-de-kotaro",
+   "nome": "ser Kotaro Minami antes do aniversário",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-rei-morre",
+   "corpo": "kotaro",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  }
+ ]
+}

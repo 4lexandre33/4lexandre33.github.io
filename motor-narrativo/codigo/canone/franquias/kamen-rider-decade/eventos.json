@@ -1,0 +1,204 @@
+{
+ "eventos": [
+  {
+   "id": "ev-decade",
+   "titulo": "Tsukasa Kadoya, fotógrafo sem memória no mundo de Natsumi, vira Kamen Rider Decade quando monstros de séries Heisei anteriores atacam",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "tsukasa",
+    "natsumi"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "perda-de-memoria",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "arco": "arco-kamen-rider-decade",
+   "lugar": "mundo-de-natsumi"
+  },
+  {
+   "id": "ev-missao",
+   "titulo": "ele descobre que precisa salvar o mundo de Natsumi viajando por nove mundos alternativos",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "tsukasa"
+   ],
+   "causas": [
+    "ev-decade"
+   ],
+   "gatilhos": [
+    "viajante-entre-mundos",
+    "viagem-obrigatoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "arco": "arco-kamen-rider-decade"
+  },
+  {
+   "id": "ev-partida",
+   "titulo": "ele parte com Natsumi e o avô dela, Eijiro",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "tsukasa",
+    "natsumi",
+    "eijiro"
+   ],
+   "causas": [
+    "ev-missao"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "arco": "arco-kamen-rider-decade"
+  },
+  {
+   "id": "ev-aliados",
+   "titulo": "Yusuke Onodera (o Kuuga de seu mundo), Kiva-la e Daiki Kaito (Diend) se juntam a ele",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "yusuke",
+    "kibara",
+    "daiki"
+   ],
+   "causas": [
+    "ev-partida"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "arco": "arco-kamen-rider-decade",
+   "lugar": "mundo-de-kuuga"
+  },
+  {
+   "id": "ev-narutaki",
+   "titulo": "Narutaki avisa que Tsukasa é o destruidor de mundos profetizado",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "narutaki",
+    "tsukasa"
+   ],
+   "causas": [
+    "ev-aliados"
+   ],
+   "gatilhos": [
+    "profecia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "arco": "arco-kamen-rider-decade"
+  },
+  {
+   "id": "ev-dai-shocker",
+   "titulo": "a Dai-Shocker, aliança de vilões de muitos mundos, cruza o caminho deles nas viagens",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "narutaki",
+    "magaki"
+   ],
+   "causas": [
+    "ev-narutaki"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "alianca-instavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "arco": "arco-kamen-rider-decade"
+  },
+  {
+   "id": "ev-mundos",
+   "titulo": "eles visitam os mundos de Kuuga, Kiva, Ryuki, Blade, Faiz, Agito, Den-O, Kabuto e Hibiki",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "tsukasa",
+    "wataru",
+    "ryotaro",
+    "momotaros",
+    "kenzaki",
+    "asumu"
+   ],
+   "causas": [
+    "ev-dai-shocker"
+   ],
+   "gatilhos": [
+    "viajante-entre-mundos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "arco": "arco-kamen-rider-decade"
+  },
+  {
+   "id": "ev-sonho",
+   "titulo": "um sonho de Natsumi antecipa a Guerra dos Riders, em que Decade enfrenta um Exército de Riders e a Ultimate Form de Kuuga",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "natsumi",
+    "tsukasa",
+    "yusuke"
+   ],
+   "causas": [
+    "ev-mundos"
+   ],
+   "gatilhos": [
+    "profecia",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "arco": "arco-kamen-rider-decade"
+  },
+  {
+   "id": "ev-destruidor",
+   "titulo": "a série termina sem resolução em \"O Destruidor de Mundos\" (2009): fica aberto se Tsukasa salva ou destrói os mundos",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "tsukasa"
+   ],
+   "causas": [
+    "ev-sonho"
+   ],
+   "gatilhos": [
+    "tempo-se-esgotando",
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-decade"
+   ],
+   "arco": "arco-kamen-rider-decade"
+  }
+ ]
+}

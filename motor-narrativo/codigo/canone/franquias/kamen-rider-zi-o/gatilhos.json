@@ -1,0 +1,88 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-zi-o:destino-de-tirano",
+   "nivel": 3,
+   "universo": "kamen-rider-zi-o",
+   "nome": "o destino de tirano",
+   "def": "o herói sabe que vai virar um tirano e luta para mudar o próprio futuro",
+   "pais": [
+    "profecia"
+   ],
+   "exemplos": [
+    "ev-sougo",
+    "ev-convergencia"
+   ],
+   "fontes": [
+    "wp-kr-zi-o"
+   ]
+  },
+  {
+   "id": "kamen-rider-zi-o:assassino-do-futuro",
+   "nivel": 3,
+   "universo": "kamen-rider-zi-o",
+   "nome": "o assassino do futuro",
+   "def": "alguém volta no tempo para matar o herói antes que ele vire o vilão",
+   "pais": [
+    "regressao-no-tempo",
+    "rival-mais-forte"
+   ],
+   "exemplos": [
+    "ev-geiz"
+   ],
+   "fontes": [
+    "wp-kr-zi-o"
+   ]
+  },
+  {
+   "id": "kamen-rider-zi-o:herdeiro-dos-poderes",
+   "nivel": 3,
+   "universo": "kamen-rider-zi-o",
+   "nome": "o herdeiro de todos os poderes",
+   "def": "o herói reúne os poderes de todos os heróis anteriores",
+   "pais": [
+    "heranca"
+   ],
+   "exemplos": [
+    "ev-another"
+   ],
+   "fontes": [
+    "wp-kr-zi-o"
+   ]
+  },
+  {
+   "id": "kamen-rider-zi-o:manipulador-do-tempo",
+   "nivel": 3,
+   "universo": "kamen-rider-zi-o",
+   "nome": "o manipulador do tempo",
+   "def": "um vilão guia a história para criar o tirano que quer controlar",
+   "pais": [
+    "vilao-revela-plano",
+    "perda-de-memoria"
+   ],
+   "exemplos": [
+    "ev-swartz"
+   ],
+   "fontes": [
+    "wp-kr-zi-o"
+   ]
+  },
+  {
+   "id": "kamen-rider-zi-o:reinicio-da-linha",
+   "nivel": 3,
+   "universo": "kamen-rider-zi-o",
+   "nome": "o reinício da linha do tempo",
+   "def": "o herói abre mão do poder supremo para refazer o mundo",
+   "pais": [
+    "mundo-novo",
+    "sacrificio-por-ele"
+   ],
+   "exemplos": [
+    "ev-reinicio"
+   ],
+   "fontes": [
+    "wp-kr-zi-o"
+   ]
+  }
+ ]
+}

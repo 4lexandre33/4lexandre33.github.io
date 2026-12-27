@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "code-japao",
+   "nome": "CODE Japão",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "hospital",
+   "nome": "hospital",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "armario",
+   "nome": "armário de Baku",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "mundo-sonhos-l",
+   "nome": "mundo dos sonhos",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  },
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "fontes": [
+    "wp-kr-zeztz"
+   ]
+  }
+ ]
+}

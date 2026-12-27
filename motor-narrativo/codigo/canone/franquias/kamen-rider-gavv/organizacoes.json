@@ -1,0 +1,24 @@
+{
+ "organizacoes": [
+  {
+   "id": "stomach",
+   "nome": "Stomach Inc.",
+   "lideres": [
+    "lango"
+   ],
+   "fontes": [
+    "wp-kr-gavv-personagens"
+   ]
+  },
+  {
+   "id": "jaldak",
+   "nome": "casa Jaldak",
+   "lideres": [
+    "bocca"
+   ],
+   "fontes": [
+    "wp-kr-gavv-personagens"
+   ]
+  }
+ ]
+}

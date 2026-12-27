@@ -1,0 +1,88 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-ghost:heroi-morto",
+   "nivel": 3,
+   "universo": "kamen-rider-ghost",
+   "nome": "o herói morto",
+   "def": "o herói morre logo no início e luta como fantasma para voltar a viver",
+   "pais": [
+    "morte-e-mundo-espiritual",
+    "tempo-se-esgotando"
+   ],
+   "exemplos": [
+    "ev-morte",
+    "ev-ghost"
+   ],
+   "fontes": [
+    "wp-kr-ghost"
+   ]
+  },
+  {
+   "id": "kamen-rider-ghost:almas-dos-herois",
+   "nivel": 3,
+   "universo": "kamen-rider-ghost",
+   "nome": "as almas dos heróis",
+   "def": "o poder vem dos espíritos de figuras históricas",
+   "pais": [
+    "memorias-de-outra-vida"
+   ],
+   "exemplos": [
+    "ev-ghost"
+   ],
+   "fontes": [
+    "wp-kr-ghost"
+   ]
+  },
+  {
+   "id": "kamen-rider-ghost:irma-perdida",
+   "nivel": 3,
+   "universo": "kamen-rider-ghost",
+   "nome": "a irmã perdida",
+   "def": "o rival luta para recuperar a irmã presa em outro mundo",
+   "pais": [
+    "ameaca-a-familia"
+   ],
+   "exemplos": [
+    "ev-specter"
+   ],
+   "fontes": [
+    "wp-kr-ghost"
+   ]
+  },
+  {
+   "id": "kamen-rider-ghost:principe-traido",
+   "nivel": 3,
+   "universo": "kamen-rider-ghost",
+   "nome": "o príncipe traído",
+   "def": "o irmão toma o trono e incrimina o outro",
+   "pais": [
+    "golpe-de-estado",
+    "rivalidade-de-irmaos"
+   ],
+   "exemplos": [
+    "ev-adel"
+   ],
+   "fontes": [
+    "wp-kr-ghost"
+   ]
+  },
+  {
+   "id": "kamen-rider-ghost:desejo-final",
+   "nivel": 3,
+   "universo": "kamen-rider-ghost",
+   "nome": "o desejo final",
+   "def": "uma entidade concede um desejo, e o herói o usa para voltar a viver",
+   "pais": [
+    "negociacao",
+    "volta-para-casa"
+   ],
+   "exemplos": [
+    "ev-gammisers"
+   ],
+   "fontes": [
+    "wp-kr-ghost"
+   ]
+  }
+ ]
+}

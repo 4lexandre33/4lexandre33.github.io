@@ -1,0 +1,295 @@
+{
+ "termos": [
+  {
+   "id": "saber-t",
+   "termo": "Kamen Rider Saber",
+   "original": "Kamen Rider Saber",
+   "def": "a forma de Touma",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "wonder-ride-book",
+   "termo": "Wonder Ride Book",
+   "original": "Wonder Ride Book",
+   "def": "a fonte das transformações",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "seiken",
+   "termo": "Seiken",
+   "original": "Seiken",
+   "def": "as 11 espadas sagradas elementais",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "sworddriver",
+   "termo": "SworDriver",
+   "original": "SworDriver",
+   "def": "cinto que segura até três livros",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "wonder-rider",
+   "termo": "Wonder Rider",
+   "original": "Wonder Rider",
+   "def": "forma de um livro só",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "wonder-combo",
+   "termo": "Wonder Combo",
+   "original": "Wonder Combo",
+   "def": "forma de vários livros",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "megid-t",
+   "termo": "Megid",
+   "original": "Megid",
+   "def": "monstros que ameaçam os mundos",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "alter-ride-book",
+   "termo": "Alter Ride Book",
+   "original": "Alter Ride Book",
+   "def": "livro que cria e mantém os combatentes Megid",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "livro-onipotente-t",
+   "termo": "Livro Onipotente",
+   "original": "Almighty Book",
+   "def": "relíquia que destrói ou refaz os mundos",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "tomo",
+   "termo": "Tomo da Onisciência",
+   "original": "Tome of Omniscience",
+   "def": "a origem do Livro Onipotente",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "mestre-logos",
+   "termo": "Mestre Logos",
+   "original": "Master Logos",
+   "def": "título do líder da Espada de Logos",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "calibur-t",
+   "termo": "Calibur",
+   "original": "Calibur",
+   "def": "título do Espadachim das Trevas",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "kurayami",
+   "termo": "Ankokuken Kurayami",
+   "original": "Ankokuken Kurayami",
+   "def": "a espada de Calibur",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "jaou-dragon",
+   "termo": "Jaou Dragon",
+   "original": "Jaou Dragon",
+   "def": "o livro da forma final de Daichi",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "brave-dragon",
+   "termo": "Brave Dragon",
+   "original": "Brave Dragon",
+   "def": "o livro principal de Touma",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "primitive-dragon",
+   "termo": "Primitive Dragon",
+   "original": "Primitive Dragon",
+   "def": "o livro da superforma de Touma",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "xross-saber",
+   "termo": "Haouken Xross Saber",
+   "original": "Haouken Xross Saber",
+   "def": "dá a Touma acesso a todas as Seiken",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "falchion-t",
+   "termo": "Falchion",
+   "original": "Falchion",
+   "def": "título do Espadachim do Vazio",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "livro-ruina",
+   "termo": "Livro da Ruína",
+   "original": "Book of Ruin",
+   "def": "livro que sela Bahato",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "grimorio",
+   "termo": "Grimório",
+   "original": "Grimoire",
+   "def": "o livro com que Storious tenta destruir os mundos",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "shimii",
+   "termo": "Shimii",
+   "original": "Shimii",
+   "def": "soldados invocados pelos Megid",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

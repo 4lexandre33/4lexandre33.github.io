@@ -1,0 +1,21 @@
+{
+ "organizacoes": [
+  {
+   "id": "board",
+   "nome": "BOARD (Departamento de Pesquisa Arqueológica)",
+   "lideres": [
+    "tachibana"
+   ],
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  },
+  {
+   "id": "familia-kurihara",
+   "nome": "família Kurihara",
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  }
+ ]
+}

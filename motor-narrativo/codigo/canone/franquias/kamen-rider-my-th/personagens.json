@@ -1,0 +1,288 @@
+{
+ "personagens": [
+  {
+   "id": "sora",
+   "nome": "Sora Otosumi (My-Th)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "mizuki"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "fanbolt-my-th",
+    "bingebase-my-th"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuna",
+   "nome": "Yuna Mizuki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "mizuki"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "fanbolt-my-th",
+    "bingebase-my-th"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tatsuomi",
+   "nome": "Tatsuomi Asao (Rid)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zyunishi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "fanbolt-my-th",
+    "bingebase-my-th"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kamuri",
+   "nome": "Kamuri Minetaka (Maou)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zyunishi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "fanbolt-my-th",
+    "bingebase-my-th"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akira",
+   "nome": "Akira Amakata (Valtz)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "fanbolt-my-th",
+    "bingebase-my-th"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "my-th-anterior",
+   "nome": "o My-Th anterior",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "fanbolt-my-th",
+    "bingebase-my-th"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryuz",
+   "nome": "Ryuz",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zyunishi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "fanbolt-my-th",
+    "bingebase-my-th"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tigre",
+   "nome": "Tigre",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zyunishi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "fanbolt-my-th",
+    "bingebase-my-th"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "datt",
+   "nome": "Datt",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zyunishi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "fanbolt-my-th",
+    "bingebase-my-th"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jyao",
+   "nome": "Jyao",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zyunishi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "fanbolt-my-th",
+    "bingebase-my-th"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mutn",
+   "nome": "Mutn",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zyunishi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "fanbolt-my-th",
+    "bingebase-my-th"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ende",
+   "nome": "Ende",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "fanbolt-my-th",
+    "bingebase-my-th"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kei",
+   "nome": "Kei",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zyunishi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "fanbolt-my-th",
+    "bingebase-my-th"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vanken",
+   "nome": "Vanken",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zyunishi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "fanbolt-my-th",
+    "bingebase-my-th"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shiori",
+   "nome": "Shiori",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "fanbolt-my-th",
+    "bingebase-my-th"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "pai-shiori",
+   "nome": "pai de Shiori",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-my-th",
+    "fanbolt-my-th",
+    "bingebase-my-th"
+   ],
+   "genero": "m"
+  }
+ ]
+}

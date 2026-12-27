@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: Agito e Gills são poderes despertados, e os Lords são seres misteriosos",
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-agito"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o poder de Agito, que desperta perto dos Desconhecidos; Gills; e os trajes G3 e G4 da polícia e dos militares",
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-agito"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Shoichi se transforma sem saber por quê; Makoto recebe o G3 da polícia; Ryo vira Gills ao investigar o pai; Sayaka nasceu vidente",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte cita pelos títulos que Ryo morre e volta; a Burning Form pode sair do controle",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a Burning Form fica descontrolada até Shoichi aprender a controlá-la; a fonte não explica os limites completos de Agito",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem desperta como Agito ou Gills; humanos com os trajes G",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "o G3 é baseado no traje de Kuuga, da série anterior",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "os trajes G3, G3-X, G4 e a arma Antares",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte cita pelos títulos \"Ryo morre...\" e \"A ressurreição de Gills\", sem detalhes",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses; os Lords se veem como protetores da humanidade",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e Lords",
+   "fontes": [
+    "wp-kr-agito"
+   ]
+  }
+ ]
+}

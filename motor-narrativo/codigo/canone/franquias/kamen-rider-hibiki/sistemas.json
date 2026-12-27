@@ -1,0 +1,25 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-hibiki",
+   "nome": "poder Oni pelo som",
+   "recurso": "pirocinese, aerocinese, eletrocinese e sonocinese",
+   "regras": [
+    "os Oni se transformam com diapasões, apitos ou braceletes",
+    "a forma Kurenai de Hibiki vem do treino de verão"
+   ],
+   "limites": [
+    "a Armed Saber tira a transformação do Oni por um mês",
+    "o poder Oni consumiu Shuki",
+    "o feitiço proibido de Zanki o mantém vivo a um grande custo"
+   ],
+   "niveis": [
+    "Kurenai",
+    "Armed"
+   ],
+   "fontes": [
+    "wp-kr-hibiki"
+   ]
+  }
+ ]
+}

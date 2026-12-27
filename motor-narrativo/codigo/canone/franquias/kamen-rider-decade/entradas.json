@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "morador-mundo-ar",
+   "nome": "ser morador de um dos mundos A.R.",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-mundos",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "estudio-hikari",
+   "nome": "trabalhar no estúdio fotográfico dos Hikari",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-partida",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  },
+  {
+   "id": "corpo-de-tsukasa",
+   "nome": "ser Tsukasa Kadoya sem memória",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-decade",
+   "corpo": "tsukasa",
+   "fontes": [
+    "wp-kr-decade"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,261 @@
+{
+ "eventos": [
+  {
+   "id": "ev-futebol",
+   "titulo": "Haruto Soma larga o futebol profissional depois de machucar o melhor amigo, Kazuya Shinozaki, num teste",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "haruto",
+    "kazuya"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "culpa-por-morte",
+    "queda-em-desgraca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "arco": "arco-kamen-rider-wizard"
+  },
+  {
+   "id": "ev-sabbath",
+   "titulo": "Sou Fueki rapta Portadores para reviver a filha morta, Koyomi, no primeiro Sabbath, mas o ritual cria Fantasmas",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "fueki",
+    "koyomi"
+   ],
+   "causas": [
+    "ev-futebol"
+   ],
+   "gatilhos": [
+    "morte-de-filho",
+    "alquimia-proibida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "arco": "arco-kamen-rider-wizard"
+  },
+  {
+   "id": "ev-wizard",
+   "titulo": "Haruto resiste ao Fantasma interior, WizarDragon, e vira Kamen Rider; Fueki, como Mago Branco, lhe dá os poderes",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "haruto",
+    "wizardragon",
+    "fueki"
+   ],
+   "causas": [
+    "ev-sabbath"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "identidade-do-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "arco": "arco-kamen-rider-wizard"
+  },
+  {
+   "id": "ev-beast",
+   "titulo": "Kosuke Nito faz sem saber um pacto com Beast Chimera e vira Kamen Rider Beast",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "kosuke",
+    "chimera"
+   ],
+   "causas": [
+    "ev-wizard"
+   ],
+   "gatilhos": [
+    "negociacao",
+    "maldicao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "arco": "arco-kamen-rider-wizard"
+  },
+  {
+   "id": "ev-magos",
+   "titulo": "como Wiseman, Fueki faz lavagem cerebral em Yuzuru Iijima e Masahiro Yamamoto e os torna Magos para um segundo Sabbath",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "fueki",
+    "yuzuru",
+    "yamamoto"
+   ],
+   "causas": [
+    "ev-beast"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "arco": "arco-kamen-rider-wizard"
+  },
+  {
+   "id": "ev-medusa",
+   "titulo": "Wiseman mata Medusa, os disfarces de Fueki são expostos, e Kosuke e Chimera frustram o segundo Sabbath",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "fueki",
+    "medusa",
+    "kosuke",
+    "chimera"
+   ],
+   "causas": [
+    "ev-magos"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao",
+    "mascara-caida"
+   ],
+   "muda": [
+    {
+     "personagem": "medusa",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "arco": "arco-kamen-rider-wizard"
+  },
+  {
+   "id": "ev-takigawa",
+   "titulo": "Sora Takigawa engana e mata Fueki e tira a Pedra Filosofal de Koyomi, matando-a de novo",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "takigawa",
+    "fueki",
+    "koyomi"
+   ],
+   "causas": [
+    "ev-medusa"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao",
+    "morte-do-amor"
+   ],
+   "muda": [
+    {
+     "personagem": "fueki",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "koyomi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "arco": "arco-kamen-rider-wizard"
+  },
+  {
+   "id": "ev-pedra",
+   "titulo": "Haruto vence Takigawa e fica com a Pedra Filosofal, que depois esconde na Koyomi de seu Submundo",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "haruto",
+    "takigawa"
+   ],
+   "causas": [
+    "ev-takigawa"
+   ],
+   "gatilhos": [
+    "primeira-vitoria",
+    "segredo-guardado"
+   ],
+   "muda": [
+    {
+     "personagem": "takigawa",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "arco": "arco-kamen-rider-wizard"
+  },
+  {
+   "id": "ev-mayu",
+   "titulo": "Mayu Inamori se volta contra Wiseman, fica do lado de Haruto e entra na polícia com Rinko",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "mayu",
+    "rinko",
+    "haruto"
+   ],
+   "causas": [
+    "ev-pedra"
+   ],
+   "gatilhos": [
+    "rival-deserta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "arco": "arco-kamen-rider-wizard"
+  },
+  {
+   "id": "ev-final",
+   "titulo": "no final, Shunpei vira aprendiz de Wajima, e Kosuke toma Yuzuru como aprendiz e parte atrás de Chimera",
+   "ordem": 19,
+   "era": "era-serie",
+   "participantes": [
+    "shunpei",
+    "wajima",
+    "kosuke",
+    "yuzuru"
+   ],
+   "causas": [
+    "ev-mayu"
+   ],
+   "gatilhos": [
+    "treino-com-mestre",
+    "viagem-obrigatoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ],
+   "arco": "arco-kamen-rider-wizard"
+  }
+ ]
+}

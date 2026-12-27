@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "colega-ore",
+   "nome": "ser colega de Shinji no ORE Journal",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-sumicos",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "rider-novo",
+   "nome": "receber um Card Deck e entrar na Luta dos Riders",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-proteger",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "corpo-de-shinji",
+   "nome": "ser Shinji Kido antes de achar o deck",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-sumicos",
+   "corpo": "shinji",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  }
+ ]
+}

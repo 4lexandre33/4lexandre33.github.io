@@ -1,0 +1,25 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-1971",
+   "nome": "Shocker e Gel-Shocker",
+   "ordem": 1,
+   "obra": "kamen-rider-1971",
+   "eventos": [
+    "ev-shocker",
+    "ev-takeshi",
+    "ev-midorikawa",
+    "ev-hayato",
+    "ev-exterior",
+    "ev-zol",
+    "ev-doutor-morte",
+    "ev-embaixador",
+    "ev-gel-shocker",
+    "ev-final"
+   ],
+   "fontes": [
+    "wp-kr-1971"
+   ]
+  }
+ ]
+}

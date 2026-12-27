@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-555:corporacao-assassina",
+   "nivel": 3,
+   "universo": "kamen-rider-555",
+   "nome": "a corporação assassina",
+   "def": "uma empresa poderosa usa monstros em segredo para tomar o mundo",
+   "pais": [
+    "governo-mundial-esconde",
+    "vilao-revela-plano"
+   ],
+   "exemplos": [
+    "ev-smart-brain"
+   ],
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "kamen-rider-555:armaduras-roubadas",
+   "nivel": 3,
+   "universo": "kamen-rider-555",
+   "nome": "as armaduras roubadas",
+   "def": "um desertor rouba as armaduras do inimigo e as dá aos filhos",
+   "pais": [
+    "reliquia-roubada",
+    "familia-adotiva"
+   ],
+   "exemplos": [
+    "ev-hanagata"
+   ],
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "kamen-rider-555:monstros-que-querem-paz",
+   "nivel": 3,
+   "universo": "kamen-rider-555",
+   "nome": "os monstros que querem paz",
+   "def": "parte dos monstros quer viver com os humanos e vira alvo dos dois lados",
+   "pais": [
+    "rival-deserta",
+    "injustica-social"
+   ],
+   "exemplos": [
+    "ev-coexistir",
+    "ev-policia"
+   ],
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "kamen-rider-555:rei-numa-crianca",
+   "nivel": 3,
+   "universo": "kamen-rider-555",
+   "nome": "o rei numa criança",
+   "def": "o líder dos monstros desperta num menino inocente",
+   "pais": [
+    "crianca-sob-cuidado",
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-rei"
+   ],
+   "fontes": [
+    "wp-kr-555"
+   ]
+  },
+  {
+   "id": "kamen-rider-555:codigo-de-transformacao",
+   "nivel": 3,
+   "universo": "kamen-rider-555",
+   "nome": "o código de transformação",
+   "def": "a armadura só ativa com um código, e quem não é compatível morre",
+   "pais": [
+    "exame-ou-prova"
+   ],
+   "exemplos": [
+    "ev-faiz",
+    "ev-mari"
+   ],
+   "fontes": [
+    "wp-kr-555"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-fourze"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Fourze (2011–2012)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-fourze"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "nebulosa-escura",
+   "nome": "Nebulosa Escura",
+   "descricao": "labirinto extradimensional para onde os Zodiarts são mandados",
+   "fontes": [
+    "wp-kr-fourze-personagens"
+   ]
+  },
+  {
+   "id": "o-buraco",
+   "nome": "o Buraco",
+   "descricao": "vórtice atmosférico sobre a escola",
+   "fontes": [
+    "wp-kr-fourze-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "energia-cosmica",
+   "nome": "Energia Cósmica",
+   "descricao": "a fonte da maior parte da tecnologia da série",
+   "fontes": [
+    "wp-kr-fourze-personagens"
+   ]
+  }
+ ]
+}

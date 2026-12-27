@@ -1,0 +1,251 @@
+{
+ "eventos": [
+  {
+   "id": "ev-festival",
+   "titulo": "Tanzaburo Tojima, operário de 40 anos e fã de Kamen Rider a vida toda, ouve falar de crimes que imitam a Shocker e põe uma máscara barata para impedir um assalto num festival",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "tojima"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "identidade-dupla",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "arco": "arco-kamen-rider-tojima",
+   "lugar": "festival"
+  },
+  {
+   "id": "ev-yuriko",
+   "titulo": "Yuriko Okada, professora que treinou para ser Tackle, briga com Tojima e depois se junta a ele quando aparece um combatente de verdade da Shocker",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "yuriko",
+    "tojima"
+   ],
+   "causas": [
+    "ev-festival"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "arco": "arco-kamen-rider-tojima"
+  },
+  {
+   "id": "ev-shimamura",
+   "titulo": "os irmãos Shimamura contam que um monstro da Shocker, o Homem-Morcego, matou os avós deles; Yukarisu, namorada de Mitsuba, é uma espiã da Shocker",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "ichiyo",
+    "mitsuba",
+    "yukarisu",
+    "bat-man"
+   ],
+   "causas": [
+    "ev-yuriko"
+   ],
+   "gatilhos": [
+    "massacre-da-familia",
+    "espiao-no-grupo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "arco": "arco-kamen-rider-tojima"
+  },
+  {
+   "id": "ev-torneio",
+   "titulo": "na casa de Ichiyo, os aliados fazem um torneio para escolher o Rider mais forte; Mitsuba vence Ichiyo, Tojima vence Yukarisu e Yuriko fica com as finais",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "ichiyo",
+    "mitsuba",
+    "tojima",
+    "yukarisu",
+    "yuriko"
+   ],
+   "causas": [
+    "ev-shimamura"
+   ],
+   "gatilhos": [
+    "torneio-de-artes-marciais"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "arco": "arco-kamen-rider-tojima",
+   "lugar": "casa-ichiyo"
+  },
+  {
+   "id": "ev-nakao",
+   "titulo": "o Homem-Aranha mata o chefe yakuza Hachiro Nakao, que implora para entrar na Shocker e volta como combatente",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "spider-man",
+    "nakao"
+   ],
+   "causas": [
+    "ev-torneio"
+   ],
+   "gatilhos": [
+    "negociacao",
+    "renascer-com-memorias"
+   ],
+   "muda": [
+    {
+     "personagem": "nakao",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "nakao",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "arco": "arco-kamen-rider-tojima"
+  },
+  {
+   "id": "ev-futaba",
+   "titulo": "Futaba luta com o irmão e descobre que a Shocker é real quando Kumota quase a mata",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "futaba",
+    "ichiyo",
+    "spider-man"
+   ],
+   "causas": [
+    "ev-nakao"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "rivalidade-de-irmaos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "arco": "arco-kamen-rider-tojima",
+   "lugar": "izakaya"
+  },
+  {
+   "id": "ev-combat-girls",
+   "titulo": "o Homem-Morcego converte as ídolos das Combat Girls e seus fãs; Thunder Raiko caça combatentes cuja lavagem cerebral passou",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "bat-man",
+    "junko",
+    "raiko",
+    "takahashi"
+   ],
+   "causas": [
+    "ev-futaba"
+   ],
+   "gatilhos": [
+    "maldicao",
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "arco": "arco-kamen-rider-tojima"
+  },
+  {
+   "id": "ev-raiko",
+   "titulo": "Tojima e os aliados treinam Nakao, que vence Raiko; depois os subordinados de Nakao são convertidos",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "tojima",
+    "nakao",
+    "raiko",
+    "ito",
+    "ishige",
+    "sato"
+   ],
+   "causas": [
+    "ev-combat-girls"
+   ],
+   "gatilhos": [
+    "treino-com-mestre",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "arco": "arco-kamen-rider-tojima",
+   "lugar": "dojo-tigre"
+  },
+  {
+   "id": "ev-dome",
+   "titulo": "os aliados se infiltram num show das Combat Girls no Tokyo Dome; um incêndio deixa o público fugir e o Homem-Morcego se transforma",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "tojima",
+    "yuriko",
+    "bat-man"
+   ],
+   "causas": [
+    "ev-raiko"
+   ],
+   "gatilhos": [
+    "espiao-no-grupo",
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "arco": "arco-kamen-rider-tojima",
+   "lugar": "tokyo-dome"
+  },
+  {
+   "id": "ev-rider-kick",
+   "titulo": "Tojima vence o Homem-Morcego com um Rider Kick; o Homem-Aranha vai embora, e a série termina com novos assaltos da Shocker",
+   "ordem": 19,
+   "era": "era-serie",
+   "participantes": [
+    "tojima",
+    "bat-man",
+    "spider-man"
+   ],
+   "causas": [
+    "ev-dome"
+   ],
+   "gatilhos": [
+    "primeira-vitoria",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tojima"
+   ],
+   "arco": "arco-kamen-rider-tojima",
+   "lugar": "tokyo-dome"
+  }
+ ]
+}

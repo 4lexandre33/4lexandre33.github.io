@@ -1,0 +1,245 @@
+{
+ "formato": 1,
+ "descricao": "regras da simulação, ciclos do Escolhido e as obras na ordem interna",
+ "fontes": [
+  {
+   "id": "wp-matrix",
+   "titulo": "The Matrix (franchise) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Matrix_(franchise)"
+  },
+  {
+   "id": "wp-matrix-1999",
+   "titulo": "The Matrix — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Matrix"
+  },
+  {
+   "id": "wp-matrix-reloaded",
+   "titulo": "The Matrix Reloaded — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Matrix_Reloaded"
+  },
+  {
+   "id": "wp-matrix-revolutions",
+   "titulo": "The Matrix Revolutions — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Matrix_Revolutions"
+  },
+  {
+   "id": "wp-matrix-resurrections",
+   "titulo": "The Matrix Resurrections — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Matrix_Resurrections"
+  }
+ ],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "regra": "não no mundo real; dentro da Matrix, quem entende a simulação dobra as leis físicas dela e ganha habilidades sobre-humanas",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "regra": "a própria simulação: o poder é manipular o código da Matrix",
+   "fontes": [
+    "wp-matrix",
+    "wp-matrix-1999"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "regra": "despertar para a verdade (a pílula vermelha) e entrar na Matrix por implantes cibernéticos; Neo, o Escolhido, passa a enxergar o código ao voltar da morte",
+   "fontes": [
+    "wp-matrix",
+    "wp-matrix-1999"
+   ]
+  },
+  {
+   "id": "custo",
+   "regra": "morrer na Matrix é morrer no mundo real",
+   "fontes": [
+    "wp-matrix-1999"
+   ]
+  },
+  {
+   "id": "limites",
+   "regra": "os Agentes protegem o sistema; o PEM das naves derruba as Sentinelas mas também as defesas de quem o usa",
+   "fontes": [
+    "wp-matrix-1999",
+    "wp-matrix-revolutions"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "regra": "humanos despertos e programas; o Escolhido muda o código; o Analista manipula o tempo dentro da Matrix",
+   "fontes": [
+    "wp-matrix",
+    "wp-matrix-resurrections"
+   ]
+  },
+  {
+   "id": "heranca",
+   "regra": "a fonte não fala em herança; o Arquiteto revela que Neo é o sexto Escolhido de um ciclo",
+   "fontes": [
+    "wp-matrix-reloaded"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "regra": "máquinas conscientes, casulos que extraem energia bioelétrica, aerodeslizadores, Sentinelas e PEM",
+   "fontes": [
+    "wp-matrix",
+    "wp-matrix-1999"
+   ]
+  },
+  {
+   "id": "morte",
+   "regra": "morrer na Matrix mata o corpo; Neo volta da morte em 1999; Neo e Trinity são ressuscitados pelo Analista sessenta anos depois",
+   "fontes": [
+    "wp-matrix-1999",
+    "wp-matrix-resurrections"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "regra": "dois planos: a Matrix, simulação da virada para o século XXI, e o mundo real; a estação Mobil Ave fica entre a Matrix e o mundo das máquinas",
+   "fontes": [
+    "wp-matrix",
+    "wp-matrix-revolutions"
+   ]
+  },
+  {
+   "id": "divindades",
+   "regra": "não há deuses; Deus Ex Machina é o líder das máquinas, e o Arquiteto e o Oráculo são programas",
+   "fontes": [
+    "wp-matrix-revolutions",
+    "wp-matrix-reloaded"
+   ]
+  },
+  {
+   "id": "especies",
+   "regra": "humanos, máquinas conscientes e programas",
+   "fontes": [
+    "wp-matrix"
+   ]
+  }
+ ],
+ "ciclos": [
+  {
+   "evento": "ev-m2-arquiteto",
+   "titulo": "o Arquiteto diz a Neo que ele é o sexto Escolhido; Neo pode reiniciar a Matrix e salvar Zion ou salvar Trinity; escolhe Trinity",
+   "fontes": [
+    "wp-matrix-reloaded"
+   ]
+  },
+  {
+   "evento": "ev-m3-acordo",
+   "titulo": "Neo propõe a Deus Ex Machina deter Smith em troca da paz, e as Sentinelas param o ataque a Zion",
+   "fontes": [
+    "wp-matrix-revolutions"
+   ]
+  },
+  {
+   "evento": "ev-m3-reinicio",
+   "titulo": "a Matrix é reiniciada; o Arquiteto concorda em libertar quem quiser sair",
+   "fontes": [
+    "wp-matrix-revolutions"
+   ]
+  },
+  {
+   "evento": "ev-m4-historia",
+   "titulo": "Niobe conta que as máquinas brigaram por energia, que as que lembravam de Neo se voltaram para proteger os humanos e que Io foi fundada por humanos e máquinas",
+   "fontes": [
+    "wp-matrix-resurrections"
+   ]
+  },
+  {
+   "evento": "ev-m4-analista",
+   "titulo": "o Analista, terapeuta de Anderson, congela Neo manipulando o tempo e revela que ressuscitou os dois para estudá-los e tomou o poder do Arquiteto",
+   "fontes": [
+    "wp-matrix-resurrections"
+   ]
+  }
+ ],
+ "obras": [
+  {
+   "ordem": 1,
+   "titulo": "Bits and Pieces of Information (quadrinho) e The Second Renaissance (Animatrix)",
+   "quando": "prólogo: como começou a guerra entre humanos e máquinas e como a Matrix foi feita",
+   "tipo": "quadrinho/animatrix",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "ordem": 2,
+   "titulo": "The Matrix",
+   "quando": "1999",
+   "tipo": "filme",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "ordem": 3,
+   "titulo": "Final Flight of the Osiris (Animatrix) e Enter the Matrix (jogo)",
+   "quando": "logo antes e em paralelo a Reloaded",
+   "tipo": "animatrix/jogo",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "ordem": 4,
+   "titulo": "The Matrix Reloaded",
+   "quando": "2003, explica a história e o propósito da Matrix",
+   "tipo": "filme",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "ordem": 5,
+   "titulo": "The Matrix Revolutions",
+   "quando": "2003, estabelece um novo estado das coisas",
+   "tipo": "filme",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "ordem": 6,
+   "titulo": "The Matrix: Path of Neo",
+   "quando": "2005, o jogador controla Neo em cenas da trilogia",
+   "tipo": "jogo",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "ordem": 7,
+   "titulo": "The Matrix Online",
+   "quando": "2005–2009, continuação direta de Revolutions",
+   "tipo": "jogo",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "ordem": 8,
+   "titulo": "The Matrix Awakens",
+   "quando": "2021, demonstração de tecnologia",
+   "tipo": "jogo",
+   "fontes": [
+    "wp-matrix"
+   ]
+  },
+  {
+   "ordem": 9,
+   "titulo": "The Matrix Resurrections",
+   "quando": "2021, o quarto filme",
+   "tipo": "filme",
+   "fontes": [
+    "wp-matrix"
+   ]
+  }
+ ]
+}

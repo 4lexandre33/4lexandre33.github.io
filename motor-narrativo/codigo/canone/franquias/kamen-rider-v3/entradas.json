@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "corpo-infantil-e",
+   "nome": "ser escoteiro do Corpo Infantil Rider",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-double-riders",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "cientista-destron",
+   "nome": "ser cientista da Destron ao lado de Joji",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-joji",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "corpo-de-shiro",
+   "nome": "ser Shiro Kazami antes de virar V3",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-familia",
+   "corpo": "shiro",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-w",
+   "nome": "Gaia Memories",
+   "recurso": "poderes da Memory",
+   "regras": [
+    "a Memory inserida num cinto transforma em Dopant ou Kamen Rider",
+    "Shotaro e Philip usam o Double Driver e se combinam em W"
+   ],
+   "limites": [
+    "o uso sem limite enlouquece e pode matar"
+   ],
+   "niveis": [
+    "CycloneJoker",
+    "HeatMetal",
+    "LunaTrigger",
+    "FangJoker",
+    "Xtreme"
+   ],
+   "fontes": [
+    "wp-kr-w"
+   ]
+  }
+ ]
+}

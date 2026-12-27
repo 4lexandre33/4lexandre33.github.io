@@ -1,0 +1,364 @@
+{
+ "personagens": [
+  {
+   "id": "kota",
+   "nome": "Kota Kazuraba (Gaim)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-gaim"
+    },
+    {
+     "org": "beat-riders"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaito",
+   "nome": "Kaito Kumon (Baron)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-baron"
+    },
+    {
+     "org": "beat-riders"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mitsuzane",
+   "nome": "Mitsuzane Kureshima (Ryugen)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-gaim"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takatora",
+   "nome": "Takatora Kureshima (Zangetsu)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yggdrasill"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mai",
+   "nome": "Mai Takatsukasa",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-gaim"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ryoma",
+   "nome": "Ryoma Sengoku (Duke)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yggdrasill"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sid",
+   "nome": "Sid (Sigurd)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yggdrasill"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuya",
+   "nome": "Yuya Sumii",
+   "papel": "aliado",
+   "especie": "inves",
+   "afiliacoes": [
+    {
+     "org": "time-gaim"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akira",
+   "nome": "Akira Kazuraba",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zack",
+   "nome": "Zack (Knuckle)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-baron"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "peko",
+   "nome": "Peko",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-baron"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hase",
+   "nome": "Ryoji Hase (Kurokage)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "beat-riders"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jonouchi",
+   "nome": "Hideyasu Jonouchi (Gridon)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "beat-riders"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "oren",
+   "nome": "Alfonso Oren (Bravo)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bando",
+   "nome": "Kiyojiro Bando",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sagara",
+   "nome": "DJ Sagara",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "redyue",
+   "nome": "Redyue",
+   "papel": "vilão",
+   "especie": "overlord",
+   "afiliacoes": [
+    {
+     "org": "overlords"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "roshuo",
+   "nome": "Roshuo",
+   "papel": "vilão",
+   "especie": "overlord",
+   "afiliacoes": [
+    {
+     "org": "overlords"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kogane",
+   "nome": "Kogane",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kudo",
+   "nome": "Kugai Kudo (Saver)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "amagi",
+   "nome": "Amagi Kureshima",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yggdrasill"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-gaim",
+    "wp-kr-gaim-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

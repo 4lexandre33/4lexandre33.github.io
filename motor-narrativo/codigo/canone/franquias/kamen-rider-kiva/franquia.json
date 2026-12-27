@@ -1,0 +1,55 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-kiva",
+   "titulo": "Kamen Rider Kiva — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_Kiva"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-kiva",
+   "titulo": "Kamen Rider Kiva",
+   "tipo": "tokusatsu",
+   "anos": "2008–2009",
+   "cont": "serie"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider Kiva",
+   "canonicidade": "principal"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "heisei"
+ ],
+ "id": "kamen-rider-kiva",
+ "nome": "Kamen Rider Kiva",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "As duas épocas de Kiva"
+  ],
+  "fonte": "wp-kr-kiva",
+  "personagensNomeados": 22,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Black (1987–1988)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao-gorgom",
+   "nome": "Japão sob a Gorgom",
+   "descricao": "o culto Gorgom age no Japão",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "reis-do-seculo",
+   "nome": "os Reis do Século",
+   "descricao": "os dois candidatos operados lutam entre si, e o vencedor vira o Rei da Criação",
+   "fontes": [
+    "wp-kr-black"
+   ]
+  }
+ ]
+}

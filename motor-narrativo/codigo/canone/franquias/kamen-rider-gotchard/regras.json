@@ -1,0 +1,106 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: alquimia, os Chemies criados por um demônio e os Reis Sombrios que vêm pela Porta da Escuridão",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-gotchard"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "as Ride Chemy Cards com os Chemies, usadas no GotcharDriver",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-gotchard"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Houtaro recebe o cinto e os Chemies de Fuga Kudo; as formas vêm de pares de cartas",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o DreaDriver drena a vida de humanos comuns; Houtaro perde o olho direito na linha do futuro",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "o Fire Gotchard superaquece; o Iron Gotchard cansa; os Gotcharbrothers só aparecem com os 101 Chemies no time",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "alquimistas com cinto e cartas",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Fuga entrega o cinto a Houtaro; Germain fundou a alquimia",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a fonte trata o poder como alquimia: cartas, cintos, Chemy Riser",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Clotho e Lachesis morrem; Atropos revive Glion ao custo da existência de Germain",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "o Houtaro do futuro volta e cria um paradoxo; há o Mundo Ouroboros e a Segunda Terra",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses; Gigist é um demônio",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, Chemies, Malgams e Reis Sombrios",
+   "fontes": [
+    "wp-kr-gotchard",
+    "wp-kr-gotchard-personagens"
+   ]
+  }
+ ]
+}

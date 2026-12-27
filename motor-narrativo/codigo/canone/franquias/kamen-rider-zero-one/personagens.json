@@ -1,0 +1,343 @@
+{
+ "personagens": [
+  {
+   "id": "aruto",
+   "nome": "Aruto Hiden (Zero-One)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hiden-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "is",
+   "nome": "Is",
+   "papel": "aliado",
+   "especie": "humagear",
+   "afiliacoes": [
+    {
+     "org": "hiden-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gai",
+   "nome": "Gai Amatsu (Thouser)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zaia-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fuwa",
+   "nome": "Isamu Fuwa (Vulcan)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "aims"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yua",
+   "nome": "Yua Yaiba (Valkyrie)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "aims"
+    },
+    {
+     "org": "zaia-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "horobi",
+   "nome": "Horobi",
+   "papel": "vilão",
+   "especie": "humagear",
+   "afiliacoes": [
+    {
+     "org": "metsubou"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jin",
+   "nome": "Jin",
+   "papel": "vilão",
+   "especie": "humagear",
+   "afiliacoes": [
+    {
+     "org": "metsubou"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "korenosuke",
+   "nome": "Korenosuke Hiden",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hiden-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "soreo",
+   "nome": "Hiden Soreo",
+   "papel": "aliado",
+   "especie": "humagear",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fukuzoe",
+   "nome": "Jun Fukuzoe",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hiden-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yamashita",
+   "nome": "Sanzo Yamashita",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hiden-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shesta",
+   "nome": "Shesta",
+   "papel": "neutro",
+   "especie": "humagear",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yotagaki",
+   "nome": "Williamson Yotagaki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zaia-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ark",
+   "nome": "Ark",
+   "papel": "vilão",
+   "especie": "ia",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "as",
+   "nome": "As",
+   "papel": "vilão",
+   "especie": "ia",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ikazuchi",
+   "nome": "Ikazuchi",
+   "papel": "vilão",
+   "especie": "humagear",
+   "afiliacoes": [
+    {
+     "org": "metsubou"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "naki",
+   "nome": "Naki",
+   "papel": "vilão",
+   "especie": "humagear",
+   "afiliacoes": [
+    {
+     "org": "metsubou"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lyon",
+   "nome": "Lyon Arkland",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zaia-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "isshiki",
+   "nome": "Rihito Isshiki (S)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "koda",
+   "nome": "Kazuhiko Koda",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-zero-one",
+    "wp-kr-zero-one-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

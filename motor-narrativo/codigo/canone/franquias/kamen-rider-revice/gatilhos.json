@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "kamen-rider-revice:demonio-interior-g",
+   "nivel": 3,
+   "universo": "kamen-rider-revice",
+   "nome": "o demônio interior",
+   "def": "cada pessoa tem um demônio, e o herói luta lado a lado com o seu",
+   "pais": [
+    "maldicao",
+    "aliado-improvavel"
+   ],
+   "exemplos": [
+    "ev-revice",
+    "ev-daiji"
+   ],
+   "fontes": [
+    "wp-kr-revice"
+   ]
+  },
+  {
+   "id": "kamen-rider-revice:familia-heroica",
+   "nivel": 3,
+   "universo": "kamen-rider-revice",
+   "nome": "a família heroica",
+   "def": "os irmãos de uma família viram heróis cada um com seu demônio",
+   "pais": [
+    "grupo-formado",
+    "ameaca-a-familia"
+   ],
+   "exemplos": [
+    "ev-revice",
+    "ev-sakura"
+   ],
+   "fontes": [
+    "wp-kr-revice"
+   ]
+  },
+  {
+   "id": "kamen-rider-revice:poder-que-apaga",
+   "nivel": 3,
+   "universo": "kamen-rider-revice",
+   "nome": "o poder que apaga lembranças",
+   "def": "cada transformação apaga memórias da família do herói",
+   "pais": [
+    "perda-de-memoria"
+   ],
+   "exemplos": [
+    "ev-vice"
+   ],
+   "fontes": [
+    "wp-kr-revice"
+   ]
+  },
+  {
+   "id": "kamen-rider-revice:diretor-traidor",
+   "nivel": 3,
+   "universo": "kamen-rider-revice",
+   "nome": "o diretor traidor",
+   "def": "o chefe da agência de defesa é o fundador do culto inimigo",
+   "pais": [
+    "identidade-do-vilao",
+    "traicao-da-organizacao"
+   ],
+   "exemplos": [
+    "ev-giff",
+    "ev-akaishi"
+   ],
+   "fontes": [
+    "wp-kr-revice"
+   ]
+  },
+  {
+   "id": "kamen-rider-revice:pai-secreto",
+   "nivel": 3,
+   "universo": "kamen-rider-revice",
+   "nome": "o pai secreto",
+   "def": "o pai esconde uma identidade e um demônio do passado",
+   "pais": [
+    "segredo-de-familia"
+   ],
+   "exemplos": [
+    "ev-vail"
+   ],
+   "fontes": [
+    "wp-kr-revice"
+   ]
+  }
+ ]
+}

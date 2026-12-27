@@ -1,0 +1,289 @@
+{
+ "eventos": [
+  {
+   "id": "ev-libertado",
+   "titulo": "no presente, Daguva é libertado quando o cinto é escavado; mata o corpo adormecido de Riku e os arqueólogos",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "daguva",
+    "riku"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "inimigo-volta",
+    "massacre-da-familia"
+   ],
+   "muda": [
+    {
+     "personagem": "riku",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "arco": "arco-kamen-rider-kuuga"
+  },
+  {
+   "id": "ev-arcle",
+   "titulo": "Yusuke Godai é atraído pelo cinto Arcle e se torna o novo Kuuga",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "yusuke"
+   ],
+   "causas": [
+    "ev-libertado"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "heranca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "arco": "arco-kamen-rider-kuuga"
+  },
+  {
+   "id": "ev-forca-tarefa",
+   "titulo": "Yusuke se junta a Kaoru Ichijo e à força-tarefa; Goma mata o padre José e se esconde na igreja",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "yusuke",
+    "ichijo",
+    "goma",
+    "jose"
+   ],
+   "causas": [
+    "ev-arcle"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "assassinato-testemunhado"
+   ],
+   "muda": [
+    {
+     "personagem": "jose",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "arco": "arco-kamen-rider-kuuga",
+   "lugar": "departamento-de-policia-metropolitana-de-toquio"
+  },
+  {
+   "id": "ev-gegeru",
+   "titulo": "os Gurongi fazem o jogo Gegeru; Galme mata o professor de teatro de Nana e depois é destruído pela Blast Pegasus",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "galme",
+    "nana",
+    "yusuke"
+   ],
+   "causas": [
+    "ev-forca-tarefa"
+   ],
+   "gatilhos": [
+    "jogo-mortal-anunciado"
+   ],
+   "muda": [
+    {
+     "personagem": "galme",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "arco": "arco-kamen-rider-kuuga"
+  },
+  {
+   "id": "ev-garima",
+   "titulo": "Garima mata 288 passageiros de trem; as balas de Ichijo e os golpes de Kuuga afastam vários Gurongi",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "garima",
+    "ichijo",
+    "yusuke"
+   ],
+   "causas": [
+    "ev-gegeru"
+   ],
+   "gatilhos": [
+    "massacre-da-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "arco": "arco-kamen-rider-kuuga",
+   "lugar": "estacao-ochanomizu"
+  },
+  {
+   "id": "ev-tres",
+   "titulo": "Yusuke mata Zain com o Mighty Kick, Badaa na Beat Chaser e Gadol na forma Amazing Mighty",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "yusuke",
+    "zain",
+    "badaa",
+    "gadol"
+   ],
+   "causas": [
+    "ev-garima"
+   ],
+   "gatilhos": [
+    "primeira-vitoria",
+    "despertar-de-poder"
+   ],
+   "muda": [
+    {
+     "personagem": "zain",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "badaa",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "gadol",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "arco": "arco-kamen-rider-kuuga"
+  },
+  {
+   "id": "ev-genocidio",
+   "titulo": "sem Gadol, Daguva assume a forma perfeita e começa um genocídio pelo país sob chuva sem fim",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "daguva"
+   ],
+   "causas": [
+    "ev-tres"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "ascensao-ao-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "arco": "arco-kamen-rider-kuuga"
+  },
+  {
+   "id": "ev-goma",
+   "titulo": "Daguva mata Goma e usa o corpo para fazer balas; Ichijo atira em Balva, cujo corpo se perde no mar",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "daguva",
+    "goma",
+    "ichijo",
+    "balva"
+   ],
+   "causas": [
+    "ev-genocidio"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao"
+   ],
+   "muda": [
+    {
+     "personagem": "goma",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "arco": "arco-kamen-rider-kuuga"
+  },
+  {
+   "id": "ev-daguva",
+   "titulo": "Yusuke vence Daguva numa luta brutal; Daguva morre zombando, dizendo que Yusuke ficará tão violento quanto ele",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "yusuke",
+    "daguva"
+   ],
+   "causas": [
+    "ev-goma"
+   ],
+   "gatilhos": [
+    "primeira-vitoria",
+    "maldicao"
+   ],
+   "muda": [
+    {
+     "personagem": "daguva",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-kuuga"
+   ],
+   "arco": "arco-kamen-rider-kuuga"
+  },
+  {
+   "id": "ev-riku",
+   "titulo": "há muito tempo, o guerreiro Riku, com o poder de Kuuga, sela o líder Gurongi Daguva numa caverna",
+   "ordem": 1,
+   "era": "era-linto",
+   "participantes": [
+    "riku",
+    "daguva"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "guardiao-escolhido",
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "mg-kuuga-agito",
+   "titulo": "no mangá de Kuuga, que reconta a série, Kamen Rider Agito também aparece",
+   "ordem": 1,
+   "era": "era-serie",
+   "participantes": [
+    "yusuke"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "aliado-improvavel",
+    "o-enredo-diverge"
+   ],
+   "muda": [],
+   "fontes": [
+    "prh-kuuga-manga"
+   ],
+   "cont": "manga"
+  }
+ ]
+}

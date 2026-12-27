@@ -1,0 +1,19 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "monstro-espelho",
+   "nome": "Monstro do Espelho",
+   "descricao": "puxa pessoas para o Mundo do Espelho para se alimentar",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,325 @@
+{
+ "personagens": [
+  {
+   "id": "shiro",
+   "nome": "Shiro Kazami (Kamen Rider V3)",
+   "papel": "herói",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "joji",
+   "nome": "Joji Yuki (Riderman)",
+   "papel": "herói",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takeshi",
+   "nome": "Takeshi Hongo (Kamen Rider 1)",
+   "papel": "herói",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hayato",
+   "nome": "Hayato Ichimonji (Kamen Rider 2)",
+   "papel": "herói",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tobei",
+   "nome": "Tobei Tachibana",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "junko",
+   "nome": "Junko Tama",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shigeru-tama",
+   "nome": "Shigeru Tama",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "corpo-infantil"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sakuma",
+   "nome": "Ken Sakuma",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "interpol"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tadokoro",
+   "nome": "Tadokoro",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "destron"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lider-destron",
+   "nome": "Líder da Destron",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "destron"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "doutor-g",
+   "nome": "Doutor G",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "destron"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kiba",
+   "nome": "Barão Kiba",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "destron"
+    },
+    {
+     "org": "cla-kiba"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tsubasa",
+   "nome": "Arcebispo Tsubasa",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "destron"
+    },
+    {
+     "org": "unidade-asa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yoroi",
+   "nome": "General Yoroi",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "destron"
+    },
+    {
+     "org": "divisao-blindada"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zol",
+   "nome": "Coronel Zol",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "destron"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "doutor-morte",
+   "nome": "Doutor Morte",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "destron"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "embaixador",
+   "nome": "Embaixador do Inferno",
+   "papel": "neutro",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "destron"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "general-black",
+   "nome": "General Black",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "destron"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "okita",
+   "nome": "Tetsuo Okita",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "louva-bumerangue",
+   "nome": "Louva-a-Deus Bumerangue",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "destron"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kr-v3"
+   ],
+   "genero": "m"
+  }
+ ]
+}

@@ -13,7 +13,7 @@ for i,n,l in [('zyunishi','Zyunishi Doumei',['kamuri']),('mizuki','família Mizu
 L.fem=set('yuna datt mutn shiori'.split())
 L.elenco([('sora','Sora Otosumi (My-Th)','herói',['mizuki']),('yuna','Yuna Mizuki','aliado',['mizuki']),('tatsuomi','Tatsuomi Asao (Rid)','neutro',['zyunishi']),('kamuri','Kamuri Minetaka (Maou)','vilão',['zyunishi']),('akira','Akira Amakata (Valtz)','aliado',[]),('my-th-anterior','o My-Th anterior','neutro',[]),('ryuz','Ryuz','neutro',['zyunishi']),('tigre','Tigre','neutro',['zyunishi']),('datt','Datt','neutro',['zyunishi']),('jyao','Jyao','vilão',['zyunishi']),
  ('mutn','Mutn','neutro',['zyunishi']),('ende','Ende','neutro',[]),('kei','Kei','neutro',['zyunishi']),('vanken','Vanken','neutro',['zyunishi']),('shiori','Shiori','aliado',[]),('pai-shiori','pai de Shiori','neutro',[])],[S,FB,BB])
-L.ev('ev-alianca','há muito tempo, os Doze Signos formam a Zyunishi Doumei para proteger a humanidade dos Fukashigi e entram num sono de cem anos',1,'era-alianca',part=[],gat=['guardiao-escolhido','profecia'],f=[TM,PX])
+L.ev('ev-alianca','a Zyunishi Doumei, que também luta contra os Fukashigi, desperta de um sono de cem anos',1,'era-alianca',part=[],gat=['guardiao-escolhido','profecia'],f=[TM,PX])
 L.linha('O Meister e a jovem senhora',[
  ('ev-meister','Sora Otosumi, o cínico Meister da família Mizuki, mora numa mansão com a jovem Yuna e luta contra os Fukashigi como Kamen Rider My-Th para protegê-la',['sora','yuna'],['identidade-dupla','juramento-de-vinganca'],'mansao-mizuki'),
  ('ev-despertar','a Zyunishi Doumei, liderada por Kamuri Minetaka, acorda do sono de cem anos e volta à ativa',['kamuri'],['aposentado-volta-a-ativa','inimigo-volta'],'sede-zyunishi'),

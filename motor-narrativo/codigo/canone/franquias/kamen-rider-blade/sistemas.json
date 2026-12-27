@@ -1,0 +1,20 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-blade",
+   "nome": "Rider System",
+   "recurso": "poder copiado de Undead selados",
+   "regras": [
+    "o Rider System se baseia na capacidade do Joker de copiar Undead selados",
+    "os Riders selam os Undead em cartas"
+   ],
+   "limites": [
+    "o Rider System de Mutsuki é movido por Undead selados que o controlam"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-kr-blade"
+   ]
+  }
+ ]
+}

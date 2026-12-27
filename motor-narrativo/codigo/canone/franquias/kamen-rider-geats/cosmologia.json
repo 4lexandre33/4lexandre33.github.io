@@ -1,0 +1,54 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da série",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mundo antes de o primeiro Rider da série surgir",
+   "fontes": [
+    "wp-kr-geats"
+   ]
+  },
+  {
+   "id": "era-serie",
+   "nome": "Kamen Rider Geats (2022–2023)",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "os acontecimentos da série",
+   "fontes": [
+    "wp-kr-geats"
+   ]
+  },
+  {
+   "id": "era-ace-antigo",
+   "nome": "As vidas de Ace",
+   "ancora": "antes-da-obra",
+   "ordem": -1,
+   "descricao": "Ace nasce em 21 a.C. e reencarna por séculos vencendo o Desire Grand Prix",
+   "fontes": [
+    "wp-kr-geats-personagens"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra-futura",
+   "nome": "Terra futura em ruínas",
+   "descricao": "de onde vêm o Desire Grand Prix e os Jyamato",
+   "fontes": [
+    "wp-kr-geats-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "deusa-criacao",
+   "nome": "Deusa da Criação",
+   "descricao": "a entidade que realiza o desejo do vencedor",
+   "fontes": [
+    "wp-kr-geats-personagens"
+   ]
+  }
+ ]
+}

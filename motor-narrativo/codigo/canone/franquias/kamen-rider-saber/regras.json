@@ -1,0 +1,106 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: o Mundo Maravilha é feito de histórias, e livros mágicos dão poderes",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-saber"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "os Wonder Ride Books, usados com as Seiken ou um cinto",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-saber"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "recebendo um livro e uma Seiken; os Megid nascem de Alter Ride Books",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "ser guardião do Mundo Maravilha arrisca fazer Touma sumir; o Eternal Phoenix acelera a morte de Desast",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "livros de elemento diferente dão menos poder; o selo do Jaou Dragon só se desfaz se o dono for ferido de morte ou vencido",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "os espadachins da Espada de Logos e quem tem livros e espadas",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "os títulos de Calibur e Falchion passam entre portadores; Kento herda o caminho do pai",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a fonte trata livros e espadas como magia; há o Dooms Driver Buckle",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Storious e Luna morrem; Touma se revive com o Wonder Almighty; Hayato sobrevive como espírito",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há o Mundo Maravilha e o Vazio; Ryoga é o Espadachim do Tempo",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses; o Livro Onipotente pode refazer os mundos",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e Megid",
+   "fontes": [
+    "wp-kr-saber",
+    "wp-kr-saber-personagens"
+   ]
+  }
+ ]
+}

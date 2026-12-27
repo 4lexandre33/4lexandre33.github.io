@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "policial-forca",
+   "nome": "ser policial da força-tarefa",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-forca-tarefa",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "freguês-pole-pole",
+   "nome": "frequentar o café Pole Pole",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-arcle",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  },
+  {
+   "id": "corpo-de-yusuke",
+   "nome": "ser Yusuke Godai antes do Arcle",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-libertado",
+   "corpo": "yusuke",
+   "fontes": [
+    "wp-kr-kuuga"
+   ]
+  }
+ ]
+}

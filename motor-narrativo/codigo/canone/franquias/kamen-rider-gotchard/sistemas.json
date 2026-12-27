@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-gotchard",
+   "nome": "GotcharDriver e Ride Chemy Cards",
+   "recurso": "alquimia",
+   "regras": [
+    "cada par de cartas no GotcharDriver dá uma forma",
+    "algumas formas pedem duas cartas cujos Level Numbers somem 10"
+   ],
+   "limites": [
+    "o Fire Gotchard superaquece e queima se usado demais",
+    "o Iron Gotchard cansa",
+    "o DreaDriver drena a vida de humanos comuns"
+   ],
+   "niveis": [
+    "Gotchanko",
+    "Cross",
+    "Platina",
+    "Daybreak"
+   ],
+   "fontes": [
+    "wp-kr-gotchard-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-super-1",
+   "nome": "Super-1 contra o Dogma",
+   "ordem": 1,
+   "obra": "kamen-rider-super-1",
+   "eventos": [
+    "ev-voluntario",
+    "ev-ataque",
+    "ev-genkai",
+    "ev-super-1",
+    "ev-megirl",
+    "ev-terror-macro",
+    "ev-jin-dogma",
+    "ev-demon",
+    "ev-quatro",
+    "ev-espaco"
+   ],
+   "fontes": [
+    "wp-kr-super-1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não; os poderes vêm do Gás Nebula e de tecnologia ligada a um artefato alienígena, a Caixa de Pandora",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-build"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "os Fullbottles com essências do Gás Nebula, combinados no Build Driver",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ],
+   "sistemas": [
+    "poderes-kamen-rider-build"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "combinando Fullbottles num cinto; quem tem Nível Hazard alto tolera o Gás Nebula",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a overdose de Gás Nebula mata, como aconteceu com Kazumi",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a Hazard Form arrisca perder o controle; Cross-Z não mistura Fullbottles; os Smash voltam a ser humanos se a essência for extraída",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem tem Nível Hazard suficiente",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Ryuga nasceu com a essência de Evolto; o pai de Takumi, Shinobu, criou o Rider System",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "Build Driver, Fullbottles, Sclash Driver, Sistema Kaiser e o portal Enigma",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva: Kazumi, Gentoku, Aoba e Kiba morrem",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "o Enigma é um portal entre dimensões; no fim, Sento e Ryuga vão a um novo mundo",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses; a Tribo do Sangue é extraterrestre",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, Smash e a Tribo do Sangue",
+   "fontes": [
+    "wp-kr-build",
+    "wp-kr-build-personagens"
+   ]
+  }
+ ]
+}

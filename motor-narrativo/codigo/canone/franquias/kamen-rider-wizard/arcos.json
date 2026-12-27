@@ -1,0 +1,26 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-wizard",
+   "nome": "O mago da esperança",
+   "ordem": 1,
+   "obra": "kamen-rider-wizard",
+   "eventos": [
+    "ev-futebol",
+    "ev-sabbath",
+    "ev-wizard",
+    "ev-beast",
+    "ev-magos",
+    "ev-medusa",
+    "ev-takigawa",
+    "ev-pedra",
+    "ev-mayu",
+    "ev-final"
+   ],
+   "fontes": [
+    "wp-kr-wizard",
+    "wp-kr-wizard-personagens"
+   ]
+  }
+ ]
+}

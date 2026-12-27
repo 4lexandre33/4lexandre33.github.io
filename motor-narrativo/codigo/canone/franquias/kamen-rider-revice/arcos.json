@@ -1,0 +1,25 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kamen-rider-revice",
+   "nome": "A família Igarashi",
+   "ordem": 1,
+   "obra": "kamen-rider-revice",
+   "eventos": [
+    "ev-revice",
+    "ev-daiji",
+    "ev-sakura",
+    "ev-wakabayashi",
+    "ev-vail",
+    "ev-giff",
+    "ev-vice",
+    "ev-blue-bird",
+    "ev-akaishi"
+   ],
+   "fontes": [
+    "wp-kr-revice",
+    "wp-kr-revice-personagens"
+   ]
+  }
+ ]
+}

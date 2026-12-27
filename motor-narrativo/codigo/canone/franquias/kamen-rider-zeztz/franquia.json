@@ -1,0 +1,55 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kr-zeztz",
+   "titulo": "Kamen Rider ZEZTZ — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider_ZEZTZ"
+  },
+  {
+   "id": "wp-kamen-rider",
+   "titulo": "Kamen Rider — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kamen_Rider"
+  }
+ ],
+ "obras": [
+  {
+   "id": "kamen-rider-zeztz",
+   "titulo": "Kamen Rider ZEZTZ",
+   "tipo": "tokusatsu",
+   "anos": "2025–2026",
+   "cont": "serie"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "serie",
+   "nome": "Kamen Rider ZEZTZ",
+   "canonicidade": "principal"
+  }
+ ],
+ "generos": [
+  "tokusatsu",
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "kamen-rider",
+  "reiwa"
+ ],
+ "id": "kamen-rider-zeztz",
+ "nome": "Kamen Rider ZEZTZ",
+ "criadores": [
+  "Shotaro Ishinomori",
+  "Toei"
+ ],
+ "grupo": "kamen-rider",
+ "referencias": {
+  "arcos": [
+   "O agente dos sonhos"
+  ],
+  "fonte": "wp-kr-zeztz",
+  "personagensNomeados": 18,
+  "personagensNomeadosNota": "personagens citados na página da série"
+ }
+}

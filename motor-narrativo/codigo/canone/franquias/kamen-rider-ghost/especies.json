@@ -1,0 +1,27 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "gamma",
+   "nome": "Gamma",
+   "descricao": "seres extradimensionais parecidos com fantasmas",
+   "fontes": [
+    "wp-kr-ghost-personagens"
+   ]
+  },
+  {
+   "id": "fantasma",
+   "nome": "fantasma",
+   "descricao": "como Takeru depois de morto",
+   "fontes": [
+    "wp-kr-ghost-personagens"
+   ]
+  }
+ ]
+}

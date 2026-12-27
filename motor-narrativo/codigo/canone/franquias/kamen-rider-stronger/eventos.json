@@ -1,0 +1,235 @@
+{
+ "eventos": [
+  {
+   "id": "ev-numata",
+   "titulo": "Goro Numata, amigo e mentor de Shigeru Jo, é assassinado",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [
+    "numata"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "morte-do-mentor"
+   ],
+   "muda": [
+    {
+     "personagem": "numata",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "arco": "arco-kamen-rider-stronger"
+  },
+  {
+   "id": "ev-infiltra",
+   "titulo": "Shigeru entra na Black Satan, sabendo que ela matou Numata, e passa pela cirurgia de supersoldado para usá-la",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "shigeru",
+    "grande-chefe"
+   ],
+   "causas": [
+    "ev-numata"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca",
+    "espiao-no-grupo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "arco": "arco-kamen-rider-stronger",
+   "lugar": "sede-da-black-satan"
+  },
+  {
+   "id": "ev-stronger",
+   "titulo": "ele foge antes da lavagem cerebral e vira Kamen Rider Stronger",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [
+    "shigeru"
+   ],
+   "causas": [
+    "ev-infiltra"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "arco": "arco-kamen-rider-stronger",
+   "lugar": "sede-da-black-satan"
+  },
+  {
+   "id": "ev-tackle",
+   "titulo": "Shigeru conhece Yuriko Misaki, ciborgue da Black Satan que vira Tackle, e os dois se unem a Tobei Tachibana",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "shigeru",
+    "yuriko",
+    "tobei"
+   ],
+   "causas": [
+    "ev-stronger"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "arco": "arco-kamen-rider-stronger"
+  },
+  {
+   "id": "ev-yuriko",
+   "titulo": "envenenada, Yuriko mata a Doutora Kate para salvar Shigeru e morre",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "yuriko",
+    "doutora-kate",
+    "shigeru"
+   ],
+   "causas": [
+    "ev-tackle"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "morte-do-amor"
+   ],
+   "muda": [
+    {
+     "personagem": "yuriko",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "doutora-kate",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "arco": "arco-kamen-rider-stronger"
+  },
+  {
+   "id": "ev-charge-up",
+   "titulo": "Shigeru se opera para liberar a forma Charge Up",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "shigeru"
+   ],
+   "causas": [
+    "ev-yuriko"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "tempo-se-esgotando"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "arco": "arco-kamen-rider-stronger"
+  },
+  {
+   "id": "ev-delza",
+   "titulo": "o General Shadow deixa a Black Satan e funda o Exército Delza, que depois o Marechal Machine toma",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "shadow",
+    "marechal-machine"
+   ],
+   "causas": [
+    "ev-charge-up"
+   ],
+   "gatilhos": [
+    "rival-deserta",
+    "golpe-de-estado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "arco": "arco-kamen-rider-stronger"
+  },
+  {
+   "id": "ev-shadow",
+   "titulo": "Stronger destrói o General Shadow com o Super Electro Lightning Kick",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "shadow",
+    "shigeru"
+   ],
+   "causas": [
+    "ev-delza"
+   ],
+   "gatilhos": [
+    "lider-cai"
+   ],
+   "muda": [
+    {
+     "personagem": "shadow",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "arco": "arco-kamen-rider-stronger"
+  },
+  {
+   "id": "ev-seis-riders",
+   "titulo": "os seis Riders anteriores voltam e ajudam Stronger a destruir o Exército Delza",
+   "ordem": 18,
+   "era": "era-serie",
+   "participantes": [
+    "shigeru",
+    "takeshi",
+    "hayato",
+    "shiro",
+    "joji",
+    "keisuke",
+    "daisuke",
+    "comandante-supremo"
+   ],
+   "causas": [
+    "ev-shadow"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "comandante-supremo",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kr-stronger"
+   ],
+   "arco": "arco-kamen-rider-stronger",
+   "lugar": "esconderijo-sob-um-estadio"
+  }
+ ]
+}

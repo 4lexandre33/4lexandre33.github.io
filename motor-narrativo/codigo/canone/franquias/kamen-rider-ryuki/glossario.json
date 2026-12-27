@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "luta-t",
+   "termo": "Luta dos Riders",
+   "original": "Rider Fight",
+   "def": "a batalha real dos Riders",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "mundo-espelho-t",
+   "termo": "Mundo do Espelho",
+   "original": "Mirror World",
+   "def": "a dimensão de monstros",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "card-deck",
+   "termo": "Card Deck",
+   "original": "Card Deck",
+   "def": "o aparelho que liga o Rider a um monstro",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "advent",
+   "termo": "Advent Card",
+   "original": "Advent Card",
+   "def": "carta que invoca monstros e habilidades",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "contrato-t",
+   "termo": "Monstro Contratado",
+   "original": "Contract Monster",
+   "def": "o monstro ligado a um Rider",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "monstro-t",
+   "termo": "Monstro do Espelho",
+   "original": "Mirror Monster",
+   "def": "puxa pessoas para se alimentar",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "ryuki-t",
+   "termo": "Ryuki",
+   "original": "Ryuki",
+   "def": "o Rider de Shinji",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "knight-t",
+   "termo": "Knight",
+   "original": "Knight",
+   "def": "o Rider de Ren",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "zolda-t",
+   "termo": "Zolda",
+   "original": "Zolda",
+   "def": "o Rider de Kitaoka",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "ouja-t",
+   "termo": "Ouja",
+   "original": "Ouja",
+   "def": "o Rider de Asakura",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "ryuga-t",
+   "termo": "Ryuga",
+   "original": "Ryuga",
+   "def": "o sósia de Shinji no espelho",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "odin-t",
+   "termo": "Odin",
+   "original": "Odin",
+   "def": "o Rider dos Visors",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "visor",
+   "termo": "Visor",
+   "original": "Visor",
+   "def": "o equipamento de Odin",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "slash-visor",
+   "termo": "Slash Visor",
+   "original": "Slash Visor",
+   "def": "um item visor",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "survive",
+   "termo": "Survive",
+   "original": "Survive",
+   "def": "forma reforçada das histórias S.I.C.",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "alternative",
+   "termo": "Alternative",
+   "original": "Alternative",
+   "def": "Riders alternativos do filme",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "time-vent",
+   "termo": "Time Vent",
+   "original": "Time Vent",
+   "def": "carta de habilidade ligada ao tempo",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "imperer",
+   "termo": "Imperer",
+   "original": "Imperer",
+   "def": "Rider citado no episódio 41",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "femme-t",
+   "termo": "Femme",
+   "original": "Femme",
+   "def": "a Rider do filme",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "verde-t",
+   "termo": "Verde",
+   "original": "Verde",
+   "def": "o décimo terceiro Rider",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "abyss-t",
+   "termo": "Abyss",
+   "original": "Abyss",
+   "def": "Rider da continuação de 2019",
+   "fontes": [
+    "wp-kr-ryuki"
+   ]
+  },
+  {
+   "id": "kr-henshin",
+   "termo": "henshin",
+   "original": "Henshin!",
+   "def": "o grito de transformação do Rider",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-driver",
+   "termo": "Driver",
+   "original": "Driver",
+   "def": "o cinto de transformação",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-kick",
+   "termo": "Rider Kick",
+   "original": "Rider Kick",
+   "def": "o chute voador que finaliza a luta",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-rider-machine",
+   "termo": "Rider Machine",
+   "original": "Rider Machine",
+   "def": "o veículo do Rider, em geral uma moto",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-kaijin",
+   "termo": "kaijin",
+   "original": "kaijin",
+   "def": "monstro criado em geral por uma organização do mal",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-monstro-semana",
+   "termo": "monstro da semana",
+   "original": "monster of the week",
+   "def": "a estrutura de episódios com um inimigo por vez",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-tokusatsu",
+   "termo": "tokusatsu",
+   "original": "tokusatsu",
+   "def": "gênero japonês de efeitos especiais ao vivo",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "a produtora das séries",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  },
+  {
+   "id": "kr-ishinomori",
+   "termo": "Shotaro Ishinomori",
+   "original": "Shotaro Ishinomori",
+   "def": "o criador da franquia",
+   "fontes": [
+    "wp-kamen-rider"
+   ]
+  }
+ ]
+}

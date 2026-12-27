@@ -1,0 +1,213 @@
+{
+ "eventos": [
+  {
+   "id": "ev-unknown",
+   "titulo": "dois anos depois do caso das Formas de Vida Não Identificadas, começam assassinatos inexplicáveis por seres que a polícia chama de \"Desconhecidos\"",
+   "ordem": 10,
+   "era": "era-serie",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "misterio",
+    "assassinato-testemunhado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "arco": "arco-kamen-rider-agito"
+  },
+  {
+   "id": "ev-shoichi",
+   "titulo": "Shoichi Tsugami acorda sem memória e vira Agito perto dos Desconhecidos",
+   "ordem": 11,
+   "era": "era-serie",
+   "participantes": [
+    "shoichi"
+   ],
+   "causas": [
+    "ev-unknown"
+   ],
+   "gatilhos": [
+    "perda-de-memoria",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "arco": "arco-kamen-rider-agito"
+  },
+  {
+   "id": "ev-lords",
+   "titulo": "os Lords, que se veem como protetores da humanidade, matam certas pessoas numa série de assassinatos",
+   "ordem": 12,
+   "era": "era-serie",
+   "participantes": [],
+   "causas": [
+    "ev-shoichi"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "injustica-social"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "arco": "arco-kamen-rider-agito"
+  },
+  {
+   "id": "ev-g3",
+   "titulo": "a polícia põe Makoto Hikawa no traje G3, baseado no traje de Kuuga",
+   "ordem": 13,
+   "era": "era-serie",
+   "participantes": [
+    "makoto",
+    "sumiko"
+   ],
+   "causas": [
+    "ev-lords"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "heranca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "arco": "arco-kamen-rider-agito"
+  },
+  {
+   "id": "ev-gills",
+   "titulo": "Shoichi e Makoto desconfiam um do outro e depois se juntam a Ryo Ashihara, que vira Gills ao investigar o suicídio do pai",
+   "ordem": 14,
+   "era": "era-serie",
+   "participantes": [
+    "shoichi",
+    "makoto",
+    "ryo"
+   ],
+   "causas": [
+    "ev-g3"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "arco": "arco-kamen-rider-agito"
+  },
+  {
+   "id": "ev-burning",
+   "titulo": "a psicóloga Azuma Kunieda ajuda Shoichi a controlar a Burning Form, que tinha saído do controle (especial)",
+   "ordem": 15,
+   "era": "era-serie",
+   "participantes": [
+    "azuma",
+    "shoichi"
+   ],
+   "causas": [
+    "ev-gills"
+   ],
+   "gatilhos": [
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "arco": "arco-kamen-rider-agito"
+  },
+  {
+   "id": "ev-ryo",
+   "titulo": "os títulos dos episódios falam em \"Ryo morre...\" (ep. 27) e \"A ressurreição de Gills\" (ep. 32)",
+   "ordem": 16,
+   "era": "era-serie",
+   "participantes": [
+    "ryo"
+   ],
+   "causas": [
+    "ev-burning"
+   ],
+   "gatilhos": [
+    "morte-anunciada",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "arco": "arco-kamen-rider-agito"
+  },
+  {
+   "id": "ev-destino",
+   "titulo": "a série caminha para a revelação de que a natureza de Agito decide o destino da humanidade; o último episódio se chama \"AGITΩ\"",
+   "ordem": 17,
+   "era": "era-serie",
+   "participantes": [
+    "shoichi"
+   ],
+   "causas": [
+    "ev-ryo"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "profecia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "arco": "arco-kamen-rider-agito"
+  },
+  {
+   "id": "g4-sayaka",
+   "titulo": "no filme Project G4, Shoichi conhece Sayaka Kahara, que prevê o futuro e fugiu de uma instalação militar; o grupo GA quer o poder dela para o sistema G4",
+   "ordem": 30,
+   "era": "era-serie",
+   "participantes": [
+    "shoichi",
+    "sayaka",
+    "risa"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "crianca-sob-cuidado",
+    "profecia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "lugar": "instalacao-militar",
+   "cont": "project-g4"
+  },
+  {
+   "id": "g4-formigas",
+   "titulo": "Agito e Gills lutam contra os Lords Formiga, enquanto G3 e G4 resolvem a rivalidade",
+   "ordem": 31,
+   "era": "era-serie",
+   "participantes": [
+    "shoichi",
+    "ryo",
+    "makoto"
+   ],
+   "causas": [
+    "g4-sayaka"
+   ],
+   "gatilhos": [
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kr-agito"
+   ],
+   "cont": "project-g4"
+  }
+ ]
+}

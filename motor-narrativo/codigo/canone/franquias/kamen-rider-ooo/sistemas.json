@@ -1,0 +1,23 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-kamen-rider-ooo",
+   "nome": "Core Medals",
+   "recurso": "combos de três Medals",
+   "regras": [
+    "três Core Medals de espécies animais transformam e dão poderes",
+    "a Birth é movida a Cell Medals"
+   ],
+   "limites": [
+    "os Medals roxos corrompem Eiji por ele não ter desejos egoístas"
+   ],
+   "niveis": [
+    "Combo"
+   ],
+   "fontes": [
+    "wp-kr-ooo",
+    "wp-kr-ooo-personagens"
+   ]
+  }
+ ]
+}

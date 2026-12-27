@@ -1,0 +1,58 @@
+{
+ "organizacoes": [
+  {
+   "id": "destron",
+   "nome": "Destron",
+   "lideres": [
+    "lider-destron"
+   ],
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "cla-kiba",
+   "nome": "Clã Kiba",
+   "lideres": [
+    "kiba"
+   ],
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "unidade-asa",
+   "nome": "Unidade Asa",
+   "lideres": [
+    "tsubasa"
+   ],
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "divisao-blindada",
+   "nome": "Divisão Blindada",
+   "lideres": [
+    "yoroi"
+   ],
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "corpo-infantil",
+   "nome": "Corpo Infantil Rider",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  },
+  {
+   "id": "interpol",
+   "nome": "Interpol",
+   "fontes": [
+    "wp-kr-v3"
+   ]
+  }
+ ]
+}
