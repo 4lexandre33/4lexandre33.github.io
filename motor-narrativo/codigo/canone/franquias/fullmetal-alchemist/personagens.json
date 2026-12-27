@@ -919,6 +919,462 @@
     "wp-fma-personagens"
    ],
    "genero": "f"
+  },
+  {
+   "id": "isaac",
+   "nome": "Isaac McDougal",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "basque",
+   "nome": "Basque Grand",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sheska",
+   "nome": "Sheska",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "slicer",
+   "nome": "Slicer",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "brosh",
+   "nome": "Denny Brosh",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ross",
+   "nome": "Maria Ross",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gracia",
+   "nome": "Gracia Hughes",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "elicia",
+   "nome": "Elicia Hughes",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "paninya",
+   "nome": "Paninya",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dominic",
+   "nome": "Dominic",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "roa",
+   "nome": "Roa",
+   "papel": "neutro",
+   "especie": "quimera",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dolcetto",
+   "nome": "Dolcetto",
+   "papel": "neutro",
+   "especie": "quimera",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "martel",
+   "nome": "Martel",
+   "papel": "neutra",
+   "especie": "quimera",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ulchi",
+   "nome": "Ulchi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "comanche",
+   "nome": "Giolio Comanche",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yoki",
+   "nome": "Yoki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "grumman",
+   "nome": "Grumman",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "raven",
+   "nome": "Raven",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "heinkel",
+   "nome": "Heinkel",
+   "papel": "aliado",
+   "especie": "quimera",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "darius",
+   "nome": "Darius",
+   "papel": "aliado",
+   "especie": "quimera",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zampano",
+   "nome": "Zampano",
+   "papel": "aliado",
+   "especie": "quimera",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jerso",
+   "nome": "Jerso",
+   "papel": "aliado",
+   "especie": "quimera",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bido",
+   "nome": "Bido",
+   "papel": "neutro",
+   "especie": "quimera",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "clemin",
+   "nome": "Clemin",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gardiner",
+   "nome": "Gardiner",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alexander",
+   "nome": "Alexander (cão de Nina)",
+   "papel": "neutro",
+   "especie": "animal",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "xiao-mei",
+   "nome": "Xiao Mei (panda de May)",
+   "papel": "aliado",
+   "especie": "animal",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "black-hayate",
+   "nome": "Black Hayate (cão de Riza)",
+   "papel": "aliado",
+   "especie": "animal",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "archer",
+   "nome": "Frank Archer",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "truth",
+   "nome": "a Verdade",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lyra",
+   "nome": "Lyra",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "russell",
+   "nome": "Russell Tringham",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fletcher",
+   "nome": "Fletcher Tringham",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nash",
+   "nome": "Nash Tringham",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dante",
+   "nome": "Dante",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "cont": "anime-2003",
+   "genero": "f"
   }
  ]
 }

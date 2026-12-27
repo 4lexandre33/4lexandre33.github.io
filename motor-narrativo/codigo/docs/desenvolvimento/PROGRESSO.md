@@ -2,6 +2,12 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 184 · 2026-12-27 · v5.83.0 · programa CA: 80/114 (Demon Slayer e Fullmetal Alchemist no nível aprofundado)
+
+- **E05 Demon Slayer**: 93 personagens e 48 eventos nos 8 arcos, das temporadas 1 e 2 e da lista de personagens; as mortes de Gyomei, Obanai e Mitsuri saíram do evento da queda de Muzan e viraram eventos próprios.
+- **E40 Fullmetal Alchemist**: 74 personagens e 46 eventos pela lista de episódios de Brotherhood; eventos próprios de Brotherhood e do anime de 2003. Referência de elenco: 66 (decisão 317).
+- Suíte completa: 893 ok, 1 falha esperada. Controles do piloto inalterados.
+
 ## Incremento 183 · 2026-12-27 · v5.82.0 · programa CA: 78/114 (Basilisk, Highschool of the Dead e Cardcaptor Sakura no nível aprofundado)
 
 - **E17 Basilisk**: as baixas da guerra dos dez, uma a uma, pela lista de episódios (28 eventos); anime sem divergência registrada.

@@ -360,14 +360,14 @@
     "nome": "Japão da era Taishō",
     "ancora": "obra",
     "primeiro": "Doma mata Kanae Kocho",
-    "eventos": 16
+    "eventos": 43
    },
    {
     "id": "era-moderna",
     "nome": "Japão moderno",
     "ancora": "depois-da-obra",
     "primeiro": "no Japão de hoje, os descendentes vivem num mundo sem demônios",
-    "eventos": 1
+    "eventos": 3
    }
   ]
  },
@@ -542,14 +542,14 @@
     "nome": "Os irmãos Elric",
     "ancora": "obra",
     "primeiro": "os irmãos tentam a transmutação humana; Ed perde a perna e Al o corpo",
-    "eventos": 9
+    "eventos": 29
    },
    {
     "id": "era-dia-prometido",
     "nome": "O Dia Prometido",
     "ancora": "obra",
     "primeiro": "no Dia Prometido Pai faz a transmutação no eclipse",
-    "eventos": 3
+    "eventos": 8
    },
    {
     "id": "era-epilogo",

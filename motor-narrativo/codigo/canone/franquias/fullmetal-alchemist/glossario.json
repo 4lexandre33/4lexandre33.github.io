@@ -44,6 +44,231 @@
    "fontes": [
     "wp-fma-personagens"
    ]
+  },
+  {
+   "id": "alquimista-federal",
+   "termo": "Alquimista Federal",
+   "original": "State Alchemist",
+   "def": "o título militar de Ed",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "transmutacao-humana",
+   "termo": "transmutação humana",
+   "original": "human transmutation",
+   "def": "o tabu que custa a perna de Ed e o corpo de Al",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "quimera",
+   "termo": "quimera",
+   "original": "chimera",
+   "def": "ser fundido por alquimia, como Nina e Alexander",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "circulo",
+   "termo": "círculo de transmutação",
+   "original": "transmutation circle",
+   "def": "o desenho que guia a alquimia; os túneis formam um gigante",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "verdade",
+   "termo": "a Verdade",
+   "original": "Truth",
+   "def": "o ser diante do Portão",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "furher",
+   "termo": "Führer",
+   "original": "Führer",
+   "def": "o título de King Bradley",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "ishval-t",
+   "termo": "guerra de Ishval",
+   "original": "Ishval",
+   "def": "o extermínio que Envy começou",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "xerxes-t",
+   "termo": "Xerxes",
+   "original": "Xerxes",
+   "def": "o reino absorvido por Pai e Hohenheim",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "amestris",
+   "termo": "Amestris",
+   "original": "Amestris",
+   "def": "o país dos Elric",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "xing-t",
+   "termo": "Xing",
+   "original": "Xing",
+   "def": "o império de Ling e May",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "drachma",
+   "termo": "Drachma",
+   "original": "Drachma",
+   "def": "o país vencido por Briggs",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "briggs-t",
+   "termo": "Briggs",
+   "original": "Briggs",
+   "def": "a fortaleza do norte de Olivier",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "rush-valley",
+   "termo": "Rush Valley",
+   "original": "Rush Valley",
+   "def": "a cidade dos mecânicos de automail",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "east-city",
+   "termo": "East City",
+   "original": "East City",
+   "def": "onde Scar ataca os irmãos",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "laboratorio-5-t",
+   "termo": "Laboratório 5",
+   "original": "fifth laboratory",
+   "def": "onde se faziam pedras com presos",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "dia-prometido-t",
+   "termo": "Dia Prometido",
+   "original": "Promised Day",
+   "def": "o eclipse em que Pai faz a transmutação do país",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "manequins",
+   "termo": "soldados manequins",
+   "original": "mannequin soldiers",
+   "def": "os corpos vazios que acordam no Dia Prometido",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "sacrificios",
+   "termo": "cinco sacrifícios",
+   "original": "five sacrifices",
+   "def": "os alquimistas que Pai precisa",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "pedra-incompleta",
+   "termo": "pedra incompleta",
+   "original": "incomplete stone",
+   "def": "o que os homúnculos comem no anime de 2003",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "thule",
+   "termo": "Sociedade Thule",
+   "original": "Thule Society",
+   "def": "o grupo de O Conquistador de Shamballa",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "shamballa",
+   "termo": "O Conquistador de Shamballa",
+   "original": "Conqueror of Shamballa",
+   "def": "o filme do anime de 2003",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "hohenheim-luz",
+   "termo": "Hohenheim da Luz",
+   "original": "Hohenheim of Light",
+   "def": "o título de Hohenheim no anime de 2003",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "braco-direito",
+   "termo": "braço de Scar",
+   "original": "arm",
+   "def": "o braço tatuado que o irmão deu a Scar",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "tabu",
+   "termo": "tabu",
+   "original": "taboo",
+   "def": "a regra que proíbe transmutar pessoas",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "alma-presa",
+   "termo": "alma presa na armadura",
+   "original": "soul",
+   "def": "o estado de Al",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
   }
  ]
 }

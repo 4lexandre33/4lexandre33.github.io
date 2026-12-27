@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-27 · v5.83.0 · Programa CA: Demon Slayer e Fullmetal Alchemist aprofundados
+
+Demon Slayer e Fullmetal Alchemist chegaram ao nível aprofundado. Em Fullmetal Alchemist, o anime de 2003, que inventa um final próprio, fica numa versão separada da história do mangá e de Brotherhood.
+
 ## 2026-12-27 · v5.82.0 · Programa CA: mais três franquias aprofundadas
 
 Basilisk, Highschool of the Dead e Cardcaptor Sakura chegaram ao nível aprofundado. Em Basilisk, cada morte da guerra entre os clãs está registrada na ordem em que acontece. Em Cardcaptor Sakura, as diferenças do anime (como Meiling, que não existe no mangá) ficam numa versão separada.

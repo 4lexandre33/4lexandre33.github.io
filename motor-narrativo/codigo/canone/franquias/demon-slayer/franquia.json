@@ -2,6 +2,16 @@
  "formato": 1,
  "fontes": [
   {
+   "id": "wp-ds-t1",
+   "titulo": "Demon Slayer: Kimetsu no Yaiba season 1 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1"
+  },
+  {
+   "id": "wp-ds-t2",
+   "titulo": "Demon Slayer: Kimetsu no Yaiba season 2 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_2"
+  },
+  {
    "id": "wp-ds",
    "titulo": "Demon Slayer: Kimetsu no Yaiba — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba"
@@ -37,7 +47,11 @@
   {
    "id": "anime",
    "nome": "anime e filmes (adaptação)",
-   "canonicidade": "secundaria"
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-ds-t1",
+    "nota": "as páginas das temporadas resumem cada episódio sem registrar mudanças em relação ao mangá"
+   }
   }
  ],
  "generos": [

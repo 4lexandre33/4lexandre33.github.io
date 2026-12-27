@@ -2,6 +2,11 @@
  "formato": 1,
  "fontes": [
   {
+   "id": "wp-fmab-episodios",
+   "titulo": "List of Fullmetal Alchemist: Brotherhood episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Fullmetal_Alchemist:_Brotherhood_episodes"
+  },
+  {
    "id": "wp-fma-personagens",
    "titulo": "List of Fullmetal Alchemist characters — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_Fullmetal_Alchemist_characters"
@@ -71,6 +76,7 @@
    "Dia Prometido"
   ],
   "fonte": "wp-fma-personagens",
-  "personagensNomeados": 80
+  "personagensNomeados": 66,
+  "notaPersonagens": "a lista de personagens da fonte nomeia cerca de 66 personagens"
  }
 }

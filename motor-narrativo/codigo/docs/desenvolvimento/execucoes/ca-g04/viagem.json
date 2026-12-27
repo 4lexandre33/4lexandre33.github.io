@@ -90,28 +90,25 @@
   },
   "marcos": [
    {
-    "marco": "ev-encontro-com-muzan",
+    "marco": "ev-demonio-maos",
     "capitulo": 2,
-    "evento": "ev_000043",
+    "evento": "ev_000042",
     "gatilhos": [
-     "demon-slayer:cura-para-o-demonio",
-     "aliado-improvavel"
+     "juramento-de-vinganca"
     ],
     "participantes": [
-     "tanjiro-kamado",
-     "muzan-kibutsuji",
-     "nezuko-kamado"
+     "tanjiro-kamado"
     ]
    }
   ],
   "capitulos": [
    {
     "titulo": "Capítulo 1 — O começo",
-    "palavras": 920
+    "palavras": 924
    },
    {
     "titulo": "Capítulo 2 — O desfecho",
-    "palavras": 793
+    "palavras": 806
    }
   ]
  },
@@ -132,7 +129,7 @@
     },
     {
      "mundo": "demon-slayer",
-     "oque": "em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko"
+     "oque": "na Seleção Final Tanjiro enfrenta o Demônio das Mãos, que caçava os alunos de Urokodaki, e o decapita com a Respiração da Água"
     }
    ],
    "inventario": [
@@ -177,11 +174,11 @@
   "capitulos": [
    {
     "titulo": "Capítulo 1 — O começo",
-    "palavras": 918
+    "palavras": 966
    },
    {
     "titulo": "Capítulo 2 — O desfecho",
-    "palavras": 978
+    "palavras": 964
    }
   ]
  }

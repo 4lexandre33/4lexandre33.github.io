@@ -466,6 +466,726 @@
    "lugar": "central"
   },
   {
+   "id": "ev-bh-isaac",
+   "titulo": "em Brotherhood, Bradley e Mustang mandam os irmãos atrás do alquimista Isaac McDougal, que tenta enterrar Central no gelo e é morto pelo Führer",
+   "ordem": 10.5,
+   "era": "era-irmaos",
+   "participantes": [
+    "ed",
+    "al",
+    "isaac",
+    "wrath",
+    "roy"
+   ],
+   "causas": [
+    "ev-transmutacao"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [
+    {
+     "personagem": "isaac",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "lugar": "central",
+   "cont": "brotherhood"
+  },
+  {
+   "id": "ev-izumi-confessa",
+   "titulo": "Izumi e Sig recebem os irmãos, e Izumi admite que também tentou a transmutação humana",
+   "ordem": 12,
+   "era": "era-irmaos",
+   "participantes": [
+    "izumi",
+    "sig",
+    "ed",
+    "al"
+   ],
+   "causas": [
+    "ev-alquimista-federal"
+   ],
+   "gatilhos": [
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-transmutacao"
+  },
+  {
+   "id": "ev-basque",
+   "titulo": "Scar mata Basque Grand",
+   "ordem": 20.5,
+   "era": "era-irmaos",
+   "participantes": [
+    "scar",
+    "basque"
+   ],
+   "causas": [
+    "ev-liore",
+    "ev-ishval"
+   ],
+   "gatilhos": [
+    "fullmetal-alchemist:vinganca-de-ishval"
+   ],
+   "muda": [
+    {
+     "personagem": "basque",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-liore",
+   "lugar": "central"
+  },
+  {
+   "id": "ev-scar-ataca",
+   "titulo": "Scar ataca os irmãos em East City e destrói o braço direito de Ed; Mustang descobre que ele é ishvalano",
+   "ordem": 21.5,
+   "era": "era-irmaos",
+   "participantes": [
+    "scar",
+    "ed",
+    "al",
+    "roy"
+   ],
+   "causas": [
+    "ev-tucker"
+   ],
+   "gatilhos": [
+    "fullmetal-alchemist:vinganca-de-ishval",
+    "perda-de-membro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-liore"
+  },
+  {
+   "id": "ev-automail",
+   "titulo": "em Resembool, Winry refaz o automail de Ed, e os irmãos conhecem Tim Marcoh, médico da guerra de Ishval",
+   "ordem": 22,
+   "era": "era-irmaos",
+   "participantes": [
+    "winry",
+    "ed",
+    "al",
+    "alex",
+    "marcoh"
+   ],
+   "causas": [
+    "ev-scar-ataca"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-liore",
+   "lugar": "resembool"
+  },
+  {
+   "id": "ev-biblioteca",
+   "titulo": "a pesquisa de Marcoh queima na biblioteca, Sheska a recita de memória, e Ed descobre que a Pedra Filosofal exige sacrifício humano",
+   "ordem": 29,
+   "era": "era-irmaos",
+   "participantes": [
+    "sheska",
+    "ed",
+    "al",
+    "marcoh"
+   ],
+   "causas": [
+    "ev-automail"
+   ],
+   "gatilhos": [
+    "fullmetal-alchemist:pedra-filosofal",
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-lab5",
+   "lugar": "central"
+  },
+  {
+   "id": "ev-slicer",
+   "titulo": "no Laboratório 5, Al luta com Barry e Ed com Slicer; Lust e Envy destroem o laboratório",
+   "ordem": 29.5,
+   "era": "era-irmaos",
+   "participantes": [
+    "al",
+    "barry",
+    "ed",
+    "slicer",
+    "lust",
+    "envy",
+    "brosh",
+    "ross"
+   ],
+   "causas": [
+    "ev-biblioteca"
+   ],
+   "gatilhos": [
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-lab5",
+   "lugar": "laboratorio-5"
+  },
+  {
+   "id": "ev-al-boneco",
+   "titulo": "Al se pergunta se é um boneco criado por Ed, e os irmãos brigam",
+   "ordem": 31,
+   "era": "era-irmaos",
+   "participantes": [
+    "al",
+    "ed",
+    "winry"
+   ],
+   "causas": [
+    "ev-lab5"
+   ],
+   "gatilhos": [
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-lab5"
+  },
+  {
+   "id": "ev-nao-era-a-mae",
+   "titulo": "Izumi confirma que o filho que transmutou não era dela, o que mostra que o corpo não era a mãe dos Elric; Ed decide devolver o corpo de Al",
+   "ordem": 42,
+   "era": "era-irmaos",
+   "participantes": [
+    "izumi",
+    "ed",
+    "al"
+   ],
+   "causas": [
+    "ev-izumi-confessa",
+    "ev-hughes"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-transmutacao"
+  },
+  {
+   "id": "ev-ross-presa",
+   "titulo": "Maria Ross é presa pela morte de Hughes",
+   "ordem": 43,
+   "era": "era-irmaos",
+   "participantes": [
+    "ross",
+    "ed",
+    "al",
+    "gracia"
+   ],
+   "causas": [
+    "ev-hughes"
+   ],
+   "gatilhos": [
+    "falsa-acusacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-hughes",
+   "lugar": "central"
+  },
+  {
+   "id": "ev-ross-fuga",
+   "titulo": "Barry tira Ross da prisão, Mustang finge matá-la com fogo, e Breda conta a Ed que ela está viva",
+   "ordem": 44,
+   "era": "era-irmaos",
+   "participantes": [
+    "ross",
+    "roy",
+    "breda",
+    "ed"
+   ],
+   "causas": [
+    "ev-ross-presa"
+   ],
+   "gatilhos": [
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-lab5",
+   "lugar": "central"
+  },
+  {
+   "id": "ev-ling-chega",
+   "titulo": "Yoki e May Chang aparecem, e Ling e os guarda-costas Lan Fan e Fu enfrentam os Elric em Rush Valley",
+   "ordem": 50.5,
+   "era": "era-irmaos",
+   "participantes": [
+    "yoki",
+    "may",
+    "lin",
+    "lan-fan",
+    "fu",
+    "ed",
+    "al"
+   ],
+   "causas": [
+    "ev-xing"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-xing"
+  },
+  {
+   "id": "ev-gluttony-capturado",
+   "titulo": "Ling captura Gluttony e conta ao grupo que Bradley é um homúnculo",
+   "ordem": 51,
+   "era": "era-irmaos",
+   "participantes": [
+    "lin",
+    "gluttony",
+    "riza",
+    "ed"
+   ],
+   "causas": [
+    "ev-ling-chega"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-xing",
+   "lugar": "central"
+  },
+  {
+   "id": "ev-dentro-gluttony",
+   "titulo": "engolidos por Gluttony, Ed e Ling encontram Envy, que revela ter começado a guerra de Ishval",
+   "ordem": 52.5,
+   "era": "era-irmaos",
+   "participantes": [
+    "ed",
+    "lin",
+    "envy",
+    "al"
+   ],
+   "causas": [
+    "ev-gluttony-capturado"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-xing"
+  },
+  {
+   "id": "ev-al-portao",
+   "titulo": "Ed usa as almas da pedra para abrir o Portão e escapar, e encontra lá o corpo magro de Al",
+   "ordem": 52.8,
+   "era": "era-irmaos",
+   "participantes": [
+    "ed",
+    "al",
+    "truth"
+   ],
+   "causas": [
+    "ev-dentro-gluttony"
+   ],
+   "gatilhos": [
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-transmutacao"
+  },
+  {
+   "id": "ev-pai-desliga",
+   "titulo": "Pai desliga a alquimia dos irmãos, e Scar e May ajudam o grupo a fugir",
+   "ordem": 53,
+   "era": "era-irmaos",
+   "participantes": [
+    "pai",
+    "ed",
+    "al",
+    "scar",
+    "may"
+   ],
+   "causas": [
+    "ev-al-portao"
+   ],
+   "gatilhos": [
+    "perda-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-xing",
+   "lugar": "central"
+  },
+  {
+   "id": "ev-sloth-surge",
+   "titulo": "Sloth sai debaixo da terra em Briggs; Olivier o domina, e Ed e Falman deduzem que os túneis formam um círculo de transmutação gigante",
+   "ordem": 61,
+   "era": "era-irmaos",
+   "participantes": [
+    "sloth",
+    "olivier",
+    "ed",
+    "falman"
+   ],
+   "causas": [
+    "ev-briggs"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-briggs",
+   "lugar": "briggs"
+  },
+  {
+   "id": "ev-pride",
+   "titulo": "Hawkeye descobre que Selim é o homúnculo Pride",
+   "ordem": 61.5,
+   "era": "era-irmaos",
+   "participantes": [
+    "riza",
+    "pride"
+   ],
+   "causas": [
+    "ev-briggs"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-briggs",
+   "lugar": "central"
+  },
+  {
+   "id": "ev-raven",
+   "titulo": "Olivier mata o general Raven, e Kimblee leva Winry aos Elric como refém",
+   "ordem": 62,
+   "era": "era-irmaos",
+   "participantes": [
+    "olivier",
+    "raven",
+    "kimblee",
+    "winry",
+    "ed",
+    "al"
+   ],
+   "causas": [
+    "ev-sloth-surge"
+   ],
+   "gatilhos": [
+    "membro-capturado"
+   ],
+   "muda": [
+    {
+     "personagem": "raven",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-briggs",
+   "lugar": "briggs"
+  },
+  {
+   "id": "ev-winry-perdoa",
+   "titulo": "Winry perdoa Scar, que matou os pais dela, e Miles aceita ajudar",
+   "ordem": 63,
+   "era": "era-irmaos",
+   "participantes": [
+    "winry",
+    "scar",
+    "miles"
+   ],
+   "causas": [
+    "ev-raven"
+   ],
+   "gatilhos": [
+    "pedido-de-perdao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-briggs"
+  },
+  {
+   "id": "ev-drachma",
+   "titulo": "Briggs vence o exército de Drachma, e Marcoh destrói a pedra de Envy",
+   "ordem": 64,
+   "era": "era-irmaos",
+   "participantes": [
+    "olivier",
+    "buccaneer",
+    "marcoh",
+    "envy"
+   ],
+   "causas": [
+    "ev-winry-perdoa"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-briggs",
+   "lugar": "briggs"
+  },
+  {
+   "id": "ev-envy-revela",
+   "titulo": "Mustang queima os soldados manequins e depois Envy, que se revela o assassino de Hughes",
+   "ordem": 70.5,
+   "era": "era-dia-prometido",
+   "participantes": [
+    "roy",
+    "envy",
+    "riza"
+   ],
+   "causas": [
+    "ev-dia-prometido"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca",
+    "identidade-do-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-hughes",
+   "lugar": "central"
+  },
+  {
+   "id": "ev-mustang-raiva",
+   "titulo": "Ed, Hawkeye e Scar contêm a fúria de Mustang",
+   "ordem": 70.6,
+   "era": "era-dia-prometido",
+   "participantes": [
+    "ed",
+    "riza",
+    "scar",
+    "roy"
+   ],
+   "causas": [
+    "ev-envy-revela"
+   ],
+   "gatilhos": [
+    "dilema"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-hughes",
+   "lugar": "central"
+  },
+  {
+   "id": "ev-mustang-portao",
+   "titulo": "forçado a fazer a transmutação humana, Mustang atravessa o Portão e perde a visão",
+   "ordem": 71.5,
+   "era": "era-dia-prometido",
+   "participantes": [
+    "roy",
+    "riza"
+   ],
+   "causas": [
+    "ev-homunculos-caem"
+   ],
+   "gatilhos": [
+    "perda-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-dia-prometido",
+   "lugar": "central"
+  },
+  {
+   "id": "ev-al-troca",
+   "titulo": "Al troca a própria alma pelo braço de Ed",
+   "ordem": 71.8,
+   "era": "era-dia-prometido",
+   "participantes": [
+    "al",
+    "ed"
+   ],
+   "causas": [
+    "ev-mustang-portao"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-dia-prometido",
+   "lugar": "central"
+  },
+  {
+   "id": "ev-ed-troca",
+   "titulo": "Ed troca sua alquimia para trazer Al de volta",
+   "ordem": 72.5,
+   "era": "era-dia-prometido",
+   "participantes": [
+    "ed",
+    "al",
+    "truth"
+   ],
+   "causas": [
+    "ev-pai-cai"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fmab-episodios"
+   ],
+   "arco": "arco-dia-prometido",
+   "lugar": "central"
+  },
+  {
+   "id": "ev-2003-dante",
+   "titulo": "no anime de 2003, os homúnculos nascem de transmutações humanas fracassadas, comem pedras incompletas e são comandados por Dante",
+   "ordem": 30,
+   "era": "era-irmaos",
+   "participantes": [
+    "dante"
+   ],
+   "causas": [
+    "ev-transmutacao"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "cont": "anime-2003"
+  },
+  {
+   "id": "ev-2003-sloth",
+   "titulo": "no anime de 2003, Sloth é a forma revivida de Trisha, e Wrath nasce da tentativa fracassada de Izumi",
+   "ordem": 31.5,
+   "era": "era-irmaos",
+   "participantes": [
+    "sloth",
+    "izumi",
+    "wrath"
+   ],
+   "causas": [
+    "ev-2003-dante"
+   ],
+   "gatilhos": [
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "cont": "anime-2003"
+  },
+  {
+   "id": "ev-2003-hohenheim",
+   "titulo": "no anime de 2003, Hohenheim troca de corpo com uma Pedra Filosofal e é levado a um mundo paralelo",
+   "ordem": 60.5,
+   "era": "era-irmaos",
+   "participantes": [
+    "hohenheim"
+   ],
+   "causas": [
+    "ev-2003-dante"
+   ],
+   "gatilhos": [
+    "dois-mundos-dois-tempos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "cont": "anime-2003"
+  },
+  {
+   "id": "ev-2003-shamballa",
+   "titulo": "em O Conquistador de Shamballa, a Sociedade Thule captura Hohenheim e Envy, e Al usa Wrath e Gluttony como sacrifício para abrir o Portão",
+   "ordem": 75,
+   "era": "era-dia-prometido",
+   "participantes": [
+    "hohenheim",
+    "al"
+   ],
+   "causas": [
+    "ev-2003-hohenheim"
+   ],
+   "gatilhos": [
+    "dois-mundos-dois-tempos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "cont": "anime-2003"
+  },
+  {
    "id": "ev-epilogo",
    "titulo": "Hohenheim morre no túmulo de Trisha; Lin vira imperador de Xing; Olivier assume o governo; Ed e Winry se casam",
    "ordem": 80,

@@ -632,7 +632,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-E02 | Aprofundar Dragon Ball: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E03 | Aprofundar Naruto e Boruto: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E04 | Aprofundar Bleach: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E05 | Aprofundar Demon Slayer (Kimetsu no Yaiba): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E05 | Aprofundar Demon Slayer (Kimetsu no Yaiba): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E06 | Aprofundar My Hero Academia (Boku no Hero Academia): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E07 | Aprofundar The Seven Deadly Sins (Nanatsu no Taizai): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E08 | Aprofundar One Piece: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
@@ -667,7 +667,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-E37 | Aprofundar Magi (The Labyrinth of Magic e Adventure of Sinbad): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E38 | Aprofundar Astra Lost in Space: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E39 | Aprofundar Chobits: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
-| CA-E40 | Aprofundar Fullmetal Alchemist: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E40 | Aprofundar Fullmetal Alchemist: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-F01 | Pokémon: todas as espécies e formas (tipos, geração, evoluções, região) e o enredo de cada jogo principal | undefined | concluida |
 | CA-F02 | Pokémon: golpes, habilidades, tabela de tipos e itens-chave | undefined | concluida |
 | CA-F03 | Digimon: espécies, níveis de evolução e atributos do elenco das séries | undefined | pendente |

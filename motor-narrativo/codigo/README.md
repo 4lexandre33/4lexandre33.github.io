@@ -696,6 +696,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.83.0 · Programa CA: 14 franquias no nível aprofundado
+
+- Demon Slayer e Fullmetal Alchemist no nível B.
+
 ## v5.82.0 · Programa CA: 12 franquias no nível aprofundado
 
 - Basilisk, Highschool of the Dead e Cardcaptor Sakura juntam-se às nove da v5.81.

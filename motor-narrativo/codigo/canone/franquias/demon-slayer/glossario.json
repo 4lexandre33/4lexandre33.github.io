@@ -53,6 +53,222 @@
    "fontes": [
     "wp-ds-personagens"
    ]
+  },
+  {
+   "id": "agua",
+   "termo": "Respiração da Água",
+   "original": "water breathing",
+   "def": "o estilo que Tanjiro aprende com Urokodaki",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "trovao",
+   "termo": "Respiração do Trovão",
+   "original": "thunder breathing",
+   "def": "o estilo de Zenitsu, que luta dormindo",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "hinokami",
+   "termo": "Hinokami Kagura",
+   "original": "Hinokami Kagura",
+   "def": "a dança do fogo que Tanjiro desperta contra Rui",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "selecao",
+   "termo": "Seleção Final",
+   "original": "Final Selection",
+   "def": "a prova no Monte Sagiri para entrar na Tropa",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "kasugai",
+   "termo": "corvo Kasugai",
+   "original": "Kasugai crow",
+   "def": "o corvo que leva as missões",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "kakushi",
+   "termo": "Kakushi",
+   "original": "Kakushi",
+   "def": "os ajudantes da Tropa que limpam depois das lutas",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "luas-superiores",
+   "termo": "Luas Superiores",
+   "original": "Upper Ranks",
+   "def": "os seis demônios mais fortes de Muzan",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "luas-inferiores",
+   "termo": "Luas Inferiores",
+   "original": "Lower Ranks",
+   "def": "os seis demônios de baixo, quase todos mortos por Muzan",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "mansao-borboleta",
+   "termo": "Mansão Borboleta",
+   "original": "Butterfly Mansion",
+   "def": "a casa de Shinobu onde os feridos treinam",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "yoshiwara",
+   "termo": "Yoshiwara",
+   "original": "Yoshiwara",
+   "def": "o distrito do entretenimento",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "oiran",
+   "termo": "oiran",
+   "original": "oiran",
+   "def": "a cortesã que Daki finge ser, Warabihime",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "obi",
+   "termo": "faixa obi",
+   "original": "obi",
+   "def": "onde Daki prende as vítimas",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "sagiri",
+   "termo": "Monte Sagiri",
+   "original": "Mt. Sagiri",
+   "def": "onde Urokodaki treina Tanjiro",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "natagumo",
+   "termo": "Monte Natagumo",
+   "original": "Mt. Natagumo",
+   "def": "a montanha da família aranha",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "trem-mugen-t",
+   "termo": "Trem Mugen",
+   "original": "Mugen Train",
+   "def": "o trem fundido a Enmu",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "castelo-infinito",
+   "termo": "Castelo Infinito",
+   "original": "Infinity Castle",
+   "def": "a fortaleza de Muzan",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "droga",
+   "termo": "droga composta",
+   "original": "composite drug",
+   "def": "o veneno de Tamayo e Shinobu que enfraquece Muzan",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "espada-negra",
+   "termo": "espada negra",
+   "original": "black blade",
+   "def": "a cor que a lâmina de Tanjiro assume",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "temari",
+   "termo": "temari",
+   "original": "temari",
+   "def": "as bolas de Susamaru",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "julgamento-hashira",
+   "termo": "julgamento dos Hashira",
+   "original": "Hashira trial",
+   "def": "onde Kagaya aceita Nezuko",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "kaburamaru",
+   "termo": "Kaburamaru",
+   "original": "Kaburamaru",
+   "def": "a cobra de Obanai",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "talisma",
+   "termo": "talismã",
+   "original": "talisman",
+   "def": "o papel de Yushiro que esconde quem o usa",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "demonio-maos",
+   "termo": "Demônio das Mãos",
+   "original": "Hand Demon",
+   "def": "o demônio da Seleção que caçava alunos de Urokodaki",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "id": "ume",
+   "termo": "Ume",
+   "original": "Ume",
+   "def": "o nome humano de Daki",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
   }
  ]
 }

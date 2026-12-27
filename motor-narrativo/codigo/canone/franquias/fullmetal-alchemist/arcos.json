@@ -7,7 +7,10 @@
    "obra": "manga",
    "eventos": [
     "ev-transmutacao",
-    "ev-alquimista-federal"
+    "ev-alquimista-federal",
+    "ev-izumi-confessa",
+    "ev-nao-era-a-mae",
+    "ev-al-portao"
    ],
    "fontes": [
     "wp-fma-personagens"
@@ -20,7 +23,10 @@
    "obra": "manga",
    "eventos": [
     "ev-liore",
-    "ev-tucker"
+    "ev-tucker",
+    "ev-basque",
+    "ev-scar-ataca",
+    "ev-automail"
    ],
    "fontes": [
     "wp-fma-personagens"
@@ -32,7 +38,11 @@
    "ordem": 3,
    "obra": "manga",
    "eventos": [
-    "ev-lab5"
+    "ev-lab5",
+    "ev-biblioteca",
+    "ev-slicer",
+    "ev-al-boneco",
+    "ev-ross-fuga"
    ],
    "fontes": [
     "wp-fma-personagens"
@@ -45,7 +55,10 @@
    "obra": "manga",
    "eventos": [
     "ev-hughes",
-    "ev-lust"
+    "ev-lust",
+    "ev-ross-presa",
+    "ev-envy-revela",
+    "ev-mustang-raiva"
    ],
    "fontes": [
     "wp-fma-personagens"
@@ -57,7 +70,11 @@
    "ordem": 5,
    "obra": "manga",
    "eventos": [
-    "ev-xing"
+    "ev-xing",
+    "ev-ling-chega",
+    "ev-gluttony-capturado",
+    "ev-dentro-gluttony",
+    "ev-pai-desliga"
    ],
    "fontes": [
     "wp-fma-personagens"
@@ -69,7 +86,12 @@
    "ordem": 6,
    "obra": "manga",
    "eventos": [
-    "ev-briggs"
+    "ev-briggs",
+    "ev-sloth-surge",
+    "ev-pride",
+    "ev-raven",
+    "ev-winry-perdoa",
+    "ev-drachma"
    ],
    "fontes": [
     "wp-fma-personagens"
@@ -83,7 +105,10 @@
    "eventos": [
     "ev-dia-prometido",
     "ev-homunculos-caem",
-    "ev-pai-cai"
+    "ev-pai-cai",
+    "ev-mustang-portao",
+    "ev-al-troca",
+    "ev-ed-troca"
    ],
    "fontes": [
     "wp-fma-personagens"

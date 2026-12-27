@@ -28,6 +28,13 @@
    "fontes": [
     "wp-fma-personagens"
    ]
+  },
+  {
+   "id": "animal",
+   "nome": "animal",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
   }
  ]
 }

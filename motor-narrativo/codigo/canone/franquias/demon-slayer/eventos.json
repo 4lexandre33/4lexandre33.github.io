@@ -69,7 +69,7 @@
   },
   {
    "id": "ev-familia-massacrada",
-   "titulo": "a família de Tanjiro é morta; Nezuko vira demônio; Giyu poupa os dois e manda Tanjiro a Urokodaki",
+   "titulo": "a família de Tanjiro é morta e Nezuko vira demônio",
    "ordem": 10,
    "era": "era-taisho",
    "participantes": [
@@ -194,31 +194,25 @@
   },
   {
    "id": "ev-rengoku-morre",
-   "titulo": "no Trem Mugen, Rengoku ajuda a vencer Enmu e é morto por Akaza",
+   "titulo": "depois do descarrilamento, Rengoku fere Akaza de morte mas morre; antes, deixa recados a Tanjiro e aceita Nezuko na Tropa",
    "ordem": 20,
    "era": "era-taisho",
    "participantes": [
     "kyojuro-rengoku",
     "akaza",
-    "enmu",
     "tanjiro-kamado",
     "zenitsu-agatsuma",
     "inosuke-hashibira",
     "nezuko-kamado"
    ],
    "causas": [
-    "ev-rui-derrotado"
+    "ev-akaza-recruta"
    ],
    "gatilhos": [
     "mestre-se-sacrifica",
     "demon-slayer:hashira-cai"
    ],
    "muda": [
-    {
-     "personagem": "enmu",
-     "campo": "vivo",
-     "valor": false
-    },
     {
      "personagem": "kyojuro-rengoku",
      "campo": "vivo",
@@ -246,7 +240,7 @@
     "nezuko-kamado"
    ],
    "causas": [
-    "ev-rengoku-morre"
+    "ev-gyutaro"
    ],
    "gatilhos": [
     "missao-de-infiltracao",
@@ -535,17 +529,607 @@
      "personagem": "nakime",
      "campo": "vivo",
      "valor": false
-    },
+    }
+   ],
+   "fontes": [
+    "wp-ds"
+   ],
+   "arco": "arco-batalha-final"
+  },
+  {
+   "id": "ev-giyu-poupa",
+   "titulo": "Giyu poupa Nezuko e manda Tanjiro procurar Urokodaki",
+   "ordem": 10.02,
+   "era": "era-taisho",
+   "participantes": [
+    "giyu-tomioka",
+    "tanjiro-kamado",
+    "nezuko-kamado"
+   ],
+   "causas": [
+    "ev-familia-massacrada"
+   ],
+   "gatilhos": [
+    "demonio-que-nao-ataca",
+    "encontro-com-mentor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-t1"
+   ],
+   "arco": "arco-abertura",
+   "lugar": "casa-kamado"
+  },
+  {
+   "id": "ev-templo",
+   "titulo": "a caminho, Tanjiro enfrenta um demônio num templo e conhece Urokodaki",
+   "ordem": 10.04,
+   "era": "era-taisho",
+   "participantes": [
+    "tanjiro-kamado",
+    "nezuko-kamado",
+    "sakonji-urokodaki"
+   ],
+   "causas": [
+    "ev-giyu-poupa"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-t1"
+   ],
+   "arco": "arco-abertura"
+  },
+  {
+   "id": "ev-monte-sagiri",
+   "titulo": "Urokodaki testa Tanjiro fazendo-o descer o Monte Sagiri",
+   "ordem": 10.06,
+   "era": "era-taisho",
+   "participantes": [
+    "tanjiro-kamado",
+    "sakonji-urokodaki"
+   ],
+   "causas": [
+    "ev-templo"
+   ],
+   "gatilhos": [
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-t1"
+   ],
+   "arco": "arco-abertura",
+   "lugar": "monte-sagiri"
+  },
+  {
+   "id": "ev-pedra",
+   "titulo": "Tanjiro treina com Sabito e Makomo e enfim corta a pedra ao meio",
+   "ordem": 10.08,
+   "era": "era-taisho",
+   "participantes": [
+    "tanjiro-kamado",
+    "sabito",
+    "makomo"
+   ],
+   "causas": [
+    "ev-monte-sagiri"
+   ],
+   "gatilhos": [
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-t1"
+   ],
+   "arco": "arco-abertura",
+   "lugar": "monte-sagiri"
+  },
+  {
+   "id": "ev-demonio-maos",
+   "titulo": "na Seleção Final Tanjiro enfrenta o Demônio das Mãos, que caçava os alunos de Urokodaki, e o decapita com a Respiração da Água",
+   "ordem": 11.1,
+   "era": "era-taisho",
+   "participantes": [
+    "tanjiro-kamado"
+   ],
+   "causas": [
+    "ev-selecao-final"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-t1"
+   ],
+   "arco": "arco-selecao-e-asakusa",
+   "lugar": "monte-sagiri"
+  },
+  {
+   "id": "ev-espada-negra",
+   "titulo": "Haganezuka forja a espada de Tanjiro, que fica negra, e o corvo Kasugai lhe dá a primeira missão",
+   "ordem": 11.2,
+   "era": "era-taisho",
+   "participantes": [
+    "hotaru-haganezuka",
+    "tanjiro-kamado"
+   ],
+   "causas": [
+    "ev-selecao-final"
+   ],
+   "gatilhos": [
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-t1"
+   ],
+   "arco": "arco-selecao-e-asakusa"
+  },
+  {
+   "id": "ev-pantano",
+   "titulo": "numa vila, Tanjiro e Nezuko vencem o Demônio do Pântano e seus clones para salvar uma moça",
+   "ordem": 11.3,
+   "era": "era-taisho",
+   "participantes": [
+    "tanjiro-kamado",
+    "nezuko-kamado"
+   ],
+   "causas": [
+    "ev-espada-negra"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-t1"
+   ],
+   "arco": "arco-selecao-e-asakusa"
+  },
+  {
+   "id": "ev-susamaru",
+   "titulo": "Susamaru e Yahaba atacam; Tanjiro decapita Yahaba, Nezuko perde uma perna, e Tamayo mata Susamaru com uma maldição",
+   "ordem": 12.1,
+   "era": "era-taisho",
+   "participantes": [
+    "susamaru",
+    "yahaba",
+    "tanjiro-kamado",
+    "nezuko-kamado",
+    "tamayo",
+    "yushiro"
+   ],
+   "causas": [
+    "ev-encontro-com-muzan"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [
     {
-     "personagem": "mitsuri-kanroji",
+     "personagem": "susamaru",
      "campo": "vivo",
      "valor": false
     },
     {
-     "personagem": "obanai-iguro",
+     "personagem": "yahaba",
      "campo": "vivo",
      "valor": false
-    },
+    }
+   ],
+   "fontes": [
+    "wp-ds-t1"
+   ],
+   "arco": "arco-selecao-e-asakusa",
+   "lugar": "asakusa"
+  },
+  {
+   "id": "ev-casa-tambor",
+   "titulo": "numa casa assombrada, Tanjiro e Zenitsu procuram crianças sumidas, Inosuke aparece e Tanjiro decapita Kyogai",
+   "ordem": 12.5,
+   "era": "era-taisho",
+   "participantes": [
+    "tanjiro-kamado",
+    "zenitsu-agatsuma",
+    "inosuke-hashibira",
+    "kyogai"
+   ],
+   "causas": [
+    "ev-susamaru"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [
+    {
+     "personagem": "kyogai",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ds-t1"
+   ],
+   "arco": "arco-primeiras-missoes"
+  },
+  {
+   "id": "ev-mae-aranha",
+   "titulo": "no Monte Natagumo, Tanjiro e Inosuke vencem os fantoches da Mãe aranha, e Tanjiro lhe dá uma morte sem dor quando ela se rende",
+   "ordem": 12.7,
+   "era": "era-taisho",
+   "participantes": [
+    "tanjiro-kamado",
+    "inosuke-hashibira",
+    "mae-aranha"
+   ],
+   "causas": [
+    "ev-casa-tambor"
+   ],
+   "gatilhos": [
+    "inimigo-ferido-a-merce"
+   ],
+   "muda": [
+    {
+     "personagem": "mae-aranha",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ds-t1"
+   ],
+   "arco": "arco-primeiras-missoes",
+   "lugar": "monte-natagumo"
+  },
+  {
+   "id": "ev-filho-aranha",
+   "titulo": "envenenado, Zenitsu vence o Filho aranha",
+   "ordem": 12.8,
+   "era": "era-taisho",
+   "participantes": [
+    "zenitsu-agatsuma",
+    "filho-aranha"
+   ],
+   "causas": [
+    "ev-casa-tambor"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [
+    {
+     "personagem": "filho-aranha",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ds-t1"
+   ],
+   "arco": "arco-primeiras-missoes",
+   "lugar": "monte-natagumo"
+  },
+  {
+   "id": "ev-julgamento-hashira",
+   "titulo": "no julgamento dos Hashira, Sanemi ataca Nezuko, que resiste; Kagaya aceita os irmãos pela carta de Urokodaki e jura matar Muzan",
+   "ordem": 13.2,
+   "era": "era-taisho",
+   "participantes": [
+    "sanemi-shinazugawa",
+    "nezuko-kamado",
+    "kagaya-ubuyashiki",
+    "tanjiro-kamado"
+   ],
+   "causas": [
+    "ev-rui-derrotado"
+   ],
+   "gatilhos": [
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-t1"
+   ],
+   "arco": "arco-primeiras-missoes"
+  },
+  {
+   "id": "ev-mansao-borboleta",
+   "titulo": "na Mansão Borboleta, o trio treina, Shinobu conta que odeia demônios porque mataram sua irmã, e Tanjiro vence Kanao",
+   "ordem": 13.4,
+   "era": "era-taisho",
+   "participantes": [
+    "tanjiro-kamado",
+    "zenitsu-agatsuma",
+    "inosuke-hashibira",
+    "shinobu-kocho",
+    "kanao-tsuyuri"
+   ],
+   "causas": [
+    "ev-julgamento-hashira"
+   ],
+   "gatilhos": [
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-t1"
+   ],
+   "arco": "arco-primeiras-missoes"
+  },
+  {
+   "id": "ev-expurgo",
+   "titulo": "Muzan mata a maioria das Luas Inferiores e poupa Enmu",
+   "ordem": 13.6,
+   "era": "era-taisho",
+   "participantes": [
+    "muzan-kibutsuji",
+    "enmu"
+   ],
+   "causas": [
+    "ev-rui-derrotado"
+   ],
+   "gatilhos": [
+    "lua-ou-escalao-demonio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-t1"
+   ],
+   "arco": "arco-primeiras-missoes"
+  },
+  {
+   "id": "ev-sono",
+   "titulo": "no Trem Mugen, Enmu põe todos para dormir com sangue nas passagens; Nezuko acorda Tanjiro",
+   "ordem": 19.5,
+   "era": "era-taisho",
+   "participantes": [
+    "enmu",
+    "tanjiro-kamado",
+    "nezuko-kamado",
+    "kyojuro-rengoku"
+   ],
+   "causas": [
+    "ev-expurgo"
+   ],
+   "gatilhos": [
+    "armadilha"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-t2"
+   ],
+   "arco": "arco-trem-mugen",
+   "lugar": "trem-mugen"
+  },
+  {
+   "id": "ev-enmu-cai",
+   "titulo": "Enmu se funde ao trem, e Tanjiro o decapita com a Hinokami Kagura enquanto o trem descarrila",
+   "ordem": 19.7,
+   "era": "era-taisho",
+   "participantes": [
+    "tanjiro-kamado",
+    "inosuke-hashibira",
+    "enmu"
+   ],
+   "causas": [
+    "ev-sono"
+   ],
+   "gatilhos": [
+    "demon-slayer:respiracao-do-sol-desperta"
+   ],
+   "muda": [
+    {
+     "personagem": "enmu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ds-t2"
+   ],
+   "arco": "arco-trem-mugen",
+   "lugar": "trem-mugen"
+  },
+  {
+   "id": "ev-akaza-recruta",
+   "titulo": "Akaza, a Terceira Lua Superior, tenta convencer Rengoku a virar demônio; Rengoku recusa",
+   "ordem": 19.8,
+   "era": "era-taisho",
+   "participantes": [
+    "akaza",
+    "kyojuro-rengoku"
+   ],
+   "causas": [
+    "ev-enmu-cai"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-t2"
+   ],
+   "arco": "arco-trem-mugen",
+   "lugar": "trem-mugen"
+  },
+  {
+   "id": "ev-visita-rengoku",
+   "titulo": "Tanjiro visita o pai e o irmão de Rengoku, Shinjuro e Senjuro",
+   "ordem": 20.5,
+   "era": "era-taisho",
+   "participantes": [
+    "tanjiro-kamado",
+    "shinjuro-rengoku",
+    "senjuro-rengoku"
+   ],
+   "causas": [
+    "ev-rengoku-morre"
+   ],
+   "gatilhos": [
+    "perda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-t2"
+   ],
+   "arco": "arco-trem-mugen"
+  },
+  {
+   "id": "ev-yoshiwara",
+   "titulo": "as esposas de Tengen somem em três bordéis, e ele disfarça o trio para se infiltrar em Yoshiwara",
+   "ordem": 20.7,
+   "era": "era-taisho",
+   "participantes": [
+    "tengen-uzui",
+    "makio",
+    "suma",
+    "hinatsuru",
+    "tanjiro-kamado",
+    "zenitsu-agatsuma",
+    "inosuke-hashibira"
+   ],
+   "causas": [
+    "ev-visita-rengoku"
+   ],
+   "gatilhos": [
+    "missao-de-infiltracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-t2"
+   ],
+   "arco": "arco-luas-superiores",
+   "lugar": "distrito-do-prazer"
+  },
+  {
+   "id": "ev-gyutaro",
+   "titulo": "Tengen decapita Daki, mas o irmão dela, Gyutaro, surge, a cura e luta contra Tengen",
+   "ordem": 20.9,
+   "era": "era-taisho",
+   "participantes": [
+    "tengen-uzui",
+    "daki",
+    "gyutaro"
+   ],
+   "causas": [
+    "ev-yoshiwara"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-t2"
+   ],
+   "arco": "arco-luas-superiores",
+   "lugar": "distrito-do-prazer"
+  },
+  {
+   "id": "ev-ume",
+   "titulo": "Nezuko queima as lâminas de sangue, Daki morre com o nome humano Ume, e os irmãos se reconciliam no além",
+   "ordem": 21.1,
+   "era": "era-taisho",
+   "participantes": [
+    "nezuko-kamado",
+    "tanjiro-kamado"
+   ],
+   "causas": [
+    "ev-distrito-do-prazer"
+   ],
+   "gatilhos": [
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-t2"
+   ],
+   "arco": "arco-luas-superiores",
+   "lugar": "distrito-do-prazer"
+  },
+  {
+   "id": "ev-giyu-braco",
+   "titulo": "Giyu está entre os primeiros a enfrentar Muzan, perde o braço esquerdo e sobrevive",
+   "ordem": 35,
+   "era": "era-taisho",
+   "participantes": [
+    "giyu-tomioka",
+    "muzan-kibutsuji"
+   ],
+   "causas": [
+    "ev-tamayo-morre"
+   ],
+   "gatilhos": [
+    "perda-de-membro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "arco": "arco-batalha-final"
+  },
+  {
+   "id": "ev-kiriya-comanda",
+   "titulo": "depois da morte de Kagaya, Kiriya comanda a Tropa na batalha final, com a ajuda de Kuina e Kanata",
+   "ordem": 36,
+   "era": "era-taisho",
+   "participantes": [
+    "kiriya-ubuyashiki",
+    "kuina-ubuyashiki",
+    "kanata-ubuyashiki"
+   ],
+   "causas": [
+    "ev-kagaya-se-sacrifica"
+   ],
+   "gatilhos": [
+    "lider-cai"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "arco": "arco-batalha-final"
+  },
+  {
+   "id": "ev-yushiro-nakime",
+   "titulo": "Yushiro ajuda os feridos, enfrenta Nakime e com seus talismãs ajuda Tanjiro e os amigos a fugir de Muzan",
+   "ordem": 37,
+   "era": "era-taisho",
+   "participantes": [
+    "yushiro",
+    "nakime",
+    "tanjiro-kamado"
+   ],
+   "causas": [
+    "ev-tamayo-morre"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "arco": "arco-batalha-final"
+  },
+  {
+   "id": "ev-gyomei-morre",
+   "titulo": "Gyomei, que perdeu uma perna, morre dos ferimentos depois da derrota de Muzan",
+   "ordem": 40.2,
+   "era": "era-taisho",
+   "participantes": [
+    "gyomei-himejima"
+   ],
+   "causas": [
+    "ev-muzan-cai"
+   ],
+   "gatilhos": [
+    "mestre-se-sacrifica"
+   ],
+   "muda": [
     {
      "personagem": "gyomei-himejima",
      "campo": "vivo",
@@ -553,9 +1137,103 @@
     }
    ],
    "fontes": [
-    "wp-ds"
+    "wp-ds-personagens"
    ],
    "arco": "arco-batalha-final"
+  },
+  {
+   "id": "ev-obanai-mitsuri",
+   "titulo": "feridos de morte, Obanai e Mitsuri declaram o amor que sentem e morrem juntos",
+   "ordem": 40.4,
+   "era": "era-taisho",
+   "participantes": [
+    "obanai-iguro",
+    "mitsuri-kanroji"
+   ],
+   "causas": [
+    "ev-muzan-cai"
+   ],
+   "gatilhos": [
+    "morte-do-amor"
+   ],
+   "muda": [
+    {
+     "personagem": "obanai-iguro",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "mitsuri-kanroji",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "arco": "arco-batalha-final"
+  },
+  {
+   "id": "ev-kanao-medica",
+   "titulo": "Kanao cuida de Kaburamaru, a cobra de Obanai, e vira médica",
+   "ordem": 42,
+   "era": "era-taisho",
+   "participantes": [
+    "kanao-tsuyuri"
+   ],
+   "causas": [
+    "ev-tropa-dissolvida"
+   ],
+   "gatilhos": [
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-yushiro-pintor",
+   "titulo": "Yushiro vive até os dias de hoje como pintor",
+   "ordem": 51,
+   "era": "era-moderna",
+   "participantes": [
+    "yushiro"
+   ],
+   "causas": [
+    "ev-tropa-dissolvida"
+   ],
+   "gatilhos": [
+    "sobrevivente-unico"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-familias-hoje",
+   "titulo": "Sumihiko e Kanata Kamado descendem de Tanjiro e Kanao; Tojuro descende dos Rengoku; há descendentes de Sanemi, policial, e de Murata, diretor de escola",
+   "ordem": 52,
+   "era": "era-moderna",
+   "participantes": [
+    "sumihiko-kamado",
+    "kanata-kamado",
+    "tojuro-rengoku"
+   ],
+   "causas": [
+    "ev-descendentes"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "arco": "arco-epilogo"
   },
   {
    "id": "ev-tropa-dissolvida",

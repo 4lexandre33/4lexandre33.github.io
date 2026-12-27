@@ -15,11 +15,11 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | Cardcaptor Sakura | completo | completo | — | 30 | 28 | 4 |
 | Chobits | completo | completo | — | 17 | 19 | 3 |
 | Code Geass | completo | 0/4 | — | 38 | 15 | 6 |
-| Demon Slayer (Kimetsu no Yaiba) | completo | 0/4 | — | 50 | 19 | 8 |
+| Demon Slayer (Kimetsu no Yaiba) | completo | completo | — | 93 | 48 | 8 |
 | Digimon | completo | 0/4 | — | 50 | 18 | 8 |
 | Dragon Ball | completo | 0/4 | — | 68 | 37 | 15 |
 | Neon Genesis Evangelion | completo | completo | — | 37 | 34 | 4 |
-| Fullmetal Alchemist | completo | 0/4 | — | 39 | 16 | 7 |
+| Fullmetal Alchemist | completo | completo | — | 74 | 46 | 7 |
 | Hell's Paradise (Jigokuraku) | completo | 1/4 | — | 38 | 9 | 3 |
 | Highschool of the Dead | completo | completo | — | 23 | 22 | 4 |
 | Hunter x Hunter | completo | 0/4 | — | 56 | 30 | 8 |
@@ -53,10 +53,8 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 - **Black Clover**: B: elenco nomeado da fonte (62 de 150); B: arcos com pelo menos 5 eventos (0 de 4); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 2); B: glossário (4 de 30)
 - **Bleach**: B: elenco nomeado da fonte (67 de 150); B: arcos com pelo menos 5 eventos (2 de 7); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 1); B: glossário (10 de 30)
 - **Code Geass**: B: elenco nomeado da fonte (38 de 80); B: arcos com pelo menos 5 eventos (0 de 6); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (1 de 2); B: glossário (5 de 30)
-- **Demon Slayer (Kimetsu no Yaiba)**: B: elenco nomeado da fonte (50 de 100); B: arcos com pelo menos 5 eventos (1 de 8); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 1); B: glossário (6 de 30)
 - **Digimon**: B: elenco nomeado da fonte (50 de 120); B: arcos com pelo menos 5 eventos (0 de 8); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (1 de 8); B: glossário (5 de 30)
 - **Dragon Ball**: B: elenco nomeado da fonte (68 de 80); B: arcos com pelo menos 5 eventos (2 de 15); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 1); B: glossário (8 de 30)
-- **Fullmetal Alchemist**: B: elenco nomeado da fonte (39 de 80); B: arcos com pelo menos 5 eventos (0 de 7); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 2); B: glossário (5 de 30)
 - **Hell's Paradise (Jigokuraku)**: B: arcos com pelo menos 5 eventos (0 de 3); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 1); B: glossário (4 de 30)
 - **Hunter x Hunter**: B: elenco nomeado da fonte (56 de 80); B: arcos com pelo menos 5 eventos (1 de 8); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 2); B: glossário (6 de 30)
 - **InuYasha**: B: elenco nomeado da fonte (51 de 90); B: arcos com pelo menos 5 eventos (1 de 5); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (1 de 2); B: glossário (4 de 30)

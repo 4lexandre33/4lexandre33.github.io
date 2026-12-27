@@ -1263,6 +1263,565 @@
     "wp-ds-personagens"
    ],
    "genero": "f"
+  },
+  {
+   "id": "takeo-kamado",
+   "nome": "Takeo Kamado",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hanako-kamado",
+   "nome": "Hanako Kamado",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shigeru-kamado",
+   "nome": "Shigeru Kamado",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rokuta-kamado",
+   "nome": "Rokuta Kamado",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sumiyoshi-kamado",
+   "nome": "Sumiyoshi Kamado",
+   "papel": "descendente",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sumihiko-kamado",
+   "nome": "Sumihiko Kamado",
+   "papel": "descendente",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kanata-kamado",
+   "nome": "Kanata Kamado",
+   "papel": "descendente",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hinaki-ubuyashiki",
+   "nome": "Hinaki Ubuyashiki",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nichika-ubuyashiki",
+   "nome": "Nichika Ubuyashiki",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kuina-ubuyashiki",
+   "nome": "Kuina Ubuyashiki",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kanata-ubuyashiki",
+   "nome": "Kanata Ubuyashiki",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "goto",
+   "nome": "Goto",
+   "papel": "kakushi",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sumi-nakahara",
+   "nome": "Sumi Nakahara",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "naho-takada",
+   "nome": "Naho Takada",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kiyo-terauchi",
+   "nome": "Kiyo Terauchi",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ruka-rengoku",
+   "nome": "Ruka Rengoku",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tojuro-rengoku",
+   "nome": "Tojuro Rengoku",
+   "papel": "descendente",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kozo-kanamori",
+   "nome": "Kozo Kanamori",
+   "papel": "ferreiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tecchin",
+   "nome": "Tecchin Tecchikawahara",
+   "papel": "ferreiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tetsuido",
+   "nome": "Tetsuido",
+   "papel": "ferreiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kotetsu",
+   "nome": "Kotetsu",
+   "papel": "ferreiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ukogi",
+   "nome": "Ukogi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "saburo",
+   "nome": "Saburo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "toyo",
+   "nome": "Toyo",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "teruko",
+   "nome": "Teruko",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shoichi",
+   "nome": "Shoichi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kiyoshi",
+   "nome": "Kiyoshi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hisa",
+   "nome": "Hisa",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "keizo",
+   "nome": "Keizo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "koyuki",
+   "nome": "Koyuki",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sekido",
+   "nome": "Sekido",
+   "papel": "demônio",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "karaku",
+   "nome": "Karaku",
+   "papel": "demônio",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aizetsu",
+   "nome": "Aizetsu",
+   "papel": "demônio",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "urogi",
+   "nome": "Urogi",
+   "papel": "demônio",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zohakuten",
+   "nome": "Zohakuten",
+   "papel": "demônio",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kamanue",
+   "nome": "Kamanue",
+   "papel": "demônio",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mukago",
+   "nome": "Mukago",
+   "papel": "demônio",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wakuraba",
+   "nome": "Wakuraba",
+   "papel": "demônio",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rokuro",
+   "nome": "Rokuro",
+   "papel": "demônio",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yahaba",
+   "nome": "Yahaba",
+   "papel": "demônio",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "susamaru",
+   "nome": "Susamaru",
+   "papel": "demônio",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mae-aranha",
+   "nome": "Mãe aranha",
+   "papel": "demônio",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "filho-aranha",
+   "nome": "Filho aranha",
+   "papel": "demônio",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ds-personagens"
+   ],
+   "genero": "m"
   }
  ]
 }

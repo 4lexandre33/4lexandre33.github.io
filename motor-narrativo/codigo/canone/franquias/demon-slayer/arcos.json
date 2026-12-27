@@ -6,7 +6,11 @@
    "ordem": 1,
    "obra": "manga",
    "eventos": [
-    "ev-familia-massacrada"
+    "ev-familia-massacrada",
+    "ev-giyu-poupa",
+    "ev-templo",
+    "ev-monte-sagiri",
+    "ev-pedra"
    ],
    "fontes": [
     "wp-ds"
@@ -19,7 +23,11 @@
    "obra": "manga",
    "eventos": [
     "ev-selecao-final",
-    "ev-encontro-com-muzan"
+    "ev-encontro-com-muzan",
+    "ev-demonio-maos",
+    "ev-espada-negra",
+    "ev-pantano",
+    "ev-susamaru"
    ],
    "fontes": [
     "wp-ds"
@@ -31,7 +39,13 @@
    "ordem": 3,
    "obra": "manga",
    "eventos": [
-    "ev-rui-derrotado"
+    "ev-rui-derrotado",
+    "ev-casa-tambor",
+    "ev-mae-aranha",
+    "ev-filho-aranha",
+    "ev-julgamento-hashira",
+    "ev-mansao-borboleta",
+    "ev-expurgo"
    ],
    "fontes": [
     "wp-ds"
@@ -43,7 +57,11 @@
    "ordem": 4,
    "obra": "manga",
    "eventos": [
-    "ev-rengoku-morre"
+    "ev-rengoku-morre",
+    "ev-sono",
+    "ev-enmu-cai",
+    "ev-akaza-recruta",
+    "ev-visita-rengoku"
    ],
    "fontes": [
     "wp-ds"
@@ -56,7 +74,10 @@
    "obra": "manga",
    "eventos": [
     "ev-distrito-do-prazer",
-    "ev-vila-dos-ferreiros"
+    "ev-vila-dos-ferreiros",
+    "ev-yoshiwara",
+    "ev-gyutaro",
+    "ev-ume"
    ],
    "fontes": [
     "wp-ds"
@@ -85,7 +106,12 @@
    "ordem": 7,
    "obra": "manga",
    "eventos": [
-    "ev-muzan-cai"
+    "ev-muzan-cai",
+    "ev-giyu-braco",
+    "ev-kiriya-comanda",
+    "ev-yushiro-nakime",
+    "ev-gyomei-morre",
+    "ev-obanai-mitsuri"
    ],
    "fontes": [
     "wp-ds"
@@ -97,6 +123,9 @@
    "ordem": 8,
    "obra": "manga",
    "eventos": [
+    "ev-kanao-medica",
+    "ev-yushiro-pintor",
+    "ev-familias-hoje",
     "ev-tropa-dissolvida",
     "ev-descendentes"
    ],
