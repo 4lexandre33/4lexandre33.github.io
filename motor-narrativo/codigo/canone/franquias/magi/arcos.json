@@ -6,6 +6,9 @@
    "ordem": 1,
    "obra": "manga",
    "eventos": [
+    "ev-jamil",
+    "ev-amon-revela",
+    "ev-separados",
     "ev-encontro",
     "ev-amon"
    ],
@@ -19,6 +22,10 @@
    "ordem": 2,
    "obra": "manga",
    "eventos": [
+    "ev-rashid-fogo",
+    "ev-escravos",
+    "ev-sinbad-encontro",
+    "ev-ahbmad-asilo",
     "ev-balbadd",
     "ev-balbadd-republica"
    ],
@@ -32,6 +39,10 @@
    "ordem": 3,
    "obra": "manga",
    "eventos": [
+    "ev-hakuryuu-amigo",
+    "ev-mestres",
+    "ev-ithnan",
+    "ev-separacao",
     "ev-sindria-treino"
    ],
    "fontes": [
@@ -44,6 +55,11 @@
    "ordem": 4,
    "obra": "manga",
    "eventos": [
+    "ev-academia",
+    "ev-titus",
+    "ev-medium-negro",
+    "ev-titus-sacrificio",
+    "ev-mogamett-rukh",
     "ev-magnostadt"
    ],
    "fontes": [
@@ -56,6 +72,10 @@
    "ordem": 5,
    "obra": "manga",
    "eventos": [
+    "ev-solomon-rebeliao",
+    "ev-arba-trai",
+    "ev-wahid",
+    "ev-cupula",
     "ev-revelacao",
     "ev-alibaba-morre"
    ],
@@ -69,6 +89,12 @@
    "ordem": 6,
    "obra": "manga",
    "eventos": [
+    "ev-judar-hakuryuu",
+    "ev-judar-trai",
+    "ev-feridos",
+    "ev-kouen-exilio",
+    "ev-arba-hakuei",
+    "ev-kougyoku",
     "ev-guerra-kou"
    ],
    "fontes": [
@@ -81,6 +107,10 @@
    "ordem": 7,
    "obra": "manga",
    "eventos": [
+    "ev-mae-dragao",
+    "ev-economia-kou",
+    "ev-olba-toto",
+    "ev-reim-abolicao",
     "ev-alianca",
     "ev-rukh-reescrito",
     "ev-final"

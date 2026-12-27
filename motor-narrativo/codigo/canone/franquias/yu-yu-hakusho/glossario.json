@@ -35,6 +35,240 @@
    "fontes": [
     "wp-yyh-personagens"
    ]
+  },
+  {
+   "id": "reiken",
+   "termo": "Espada Espiritual",
+   "original": "Reiken",
+   "def": "espada feita da própria aura",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "jigen-to",
+   "termo": "Espada Dimensional",
+   "original": "Jigen Tō",
+   "def": "espada que corta entre dimensões",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "espelho-trevas",
+   "termo": "Espelho das Trevas",
+   "original": "Mirror of Darkness",
+   "def": "realiza um desejo ao custo da vida",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "lamina-conjuracao",
+   "termo": "Lâmina de Conjuração",
+   "original": "Conjuring Blade",
+   "def": "transforma em demônio quem ela corta",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "jagan",
+   "termo": "Jagan",
+   "original": "Jagan",
+   "def": "o terceiro olho de Hiei",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "chama-negra",
+   "termo": "Chama Negra do Dragão",
+   "original": "Black Dragon Unholy Fire",
+   "def": "as chamas negras de Hiei",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "holy-chi",
+   "termo": "Aura Sagrada",
+   "original": "Holy Chi",
+   "def": "a aura mais pura de Sensui",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "maos-sombra",
+   "termo": "Mãos de Sombra",
+   "original": "Shadow Hands",
+   "def": "o poder de Itsuki de cruzar dimensões",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "shiseiju",
+   "termo": "Quatro Feras",
+   "original": "Shiseijū",
+   "def": "a organização criminosa da Cidade Demônio",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "ankoku",
+   "termo": "Torneio das Trevas",
+   "original": "Ankoku Bujutsukai",
+   "def": "o torneio central da obra",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "torneio-makai",
+   "termo": "Torneio de Unificação do Makai",
+   "original": "Makai Tōitsu Tōnamento",
+   "def": "o torneio que decide o Makai",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "time-urameshi",
+   "termo": "Time Urameshi",
+   "original": "Team Urameshi",
+   "def": "o time de Yusuke no Torneio das Trevas",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "escuta",
+   "termo": "Escuta",
+   "original": "Tappingu",
+   "def": "o poder de Murota de ouvir pensamentos",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "insetos-virus",
+   "termo": "insetos-vírus",
+   "original": "virus insects",
+   "def": "os insetos de Kamiya",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "capitulo-negro",
+   "termo": "Capítulo Negro",
+   "original": "Black Chapter",
+   "def": "a fita que Sensui usa para recrutar",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "sete-sensui",
+   "termo": "Sete de Sensui",
+   "original": "Sensui Seven",
+   "def": "os aliados de Sensui",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "portal-makai",
+   "termo": "portal do Makai",
+   "original": "Demon Plane portal",
+   "def": "a passagem que Sensui quer abrir",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "trio-oculto",
+   "termo": "Trio Oculto",
+   "original": "Occult Threesome",
+   "def": "o nome de ídolos de Luka, Hiei e o Lutador Mascarado",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "chupeta",
+   "termo": "chupeta de Koenma",
+   "original": "pacifier",
+   "def": "o objeto que revive Amanuma",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "gourmet",
+   "termo": "Gourmet",
+   "original": "Gourmet",
+   "def": "criatura que devora Murota",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "lagrima-gelo",
+   "termo": "Lágrima de Gelo",
+   "original": "Tear of Ice",
+   "def": "pedra que leva Hiei até a irmã",
+   "fontes": [
+    "wp-yyh-netflix"
+   ]
+  },
+  {
+   "id": "koorime",
+   "termo": "koorime",
+   "original": "Korime",
+   "def": "o povo de Yukina",
+   "fontes": [
+    "wp-yyh-netflix"
+   ]
+  },
+  {
+   "id": "mundo-inferior",
+   "termo": "Mundo Inferior",
+   "original": "Netherworld",
+   "def": "o mundo banido por Enma",
+   "fontes": [
+    "wp-yyh-poltergeist"
+   ]
+  },
+  {
+   "id": "tres-demonios",
+   "termo": "Três Demônios Sagrados",
+   "original": "Three Sacred Demons",
+   "def": "os servos de Yakumo",
+   "fontes": [
+    "wp-yyh-poltergeist"
+   ]
+  },
+  {
+   "id": "rio-estige",
+   "termo": "Rio Estige",
+   "original": "River Styx",
+   "def": "o rio do Mundo Espiritual",
+   "fontes": [
+    "wp-yyh-poltergeist"
+   ]
+  },
+  {
+   "id": "detetive-espiritual",
+   "termo": "Detetive Espiritual",
+   "original": "Underworld Detective",
+   "def": "o cargo que Koenma dá a Yusuke",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
   }
  ]
 }

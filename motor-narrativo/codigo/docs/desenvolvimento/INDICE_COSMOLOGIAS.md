@@ -68,7 +68,7 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 - **JoJo's Bizarre Adventure**: Os Homens-Pilar e a Máscara de Pedra — os Homens-Pilar criam a Máscara de Pedra e adormecem
 - **Jujutsu Kaisen**: Era Heian, a era de ouro do jujutsu — ainda no ventre, Sukuna devora o irmão gêmeo, cuja alma renasce na linhagem de Yuji
 - **Lord of the Mysteries**: Primeira Época (Caos) — o Criador Original acorda do caos e os 22 caminhos se concentram na Terra
-- **Magi: The Labyrinth of Magic e Adventure of Sinbad**: Alma Torran — Arba e Ill Ilah destroem Alma Torran; Sheba morre; Solomon cria o mundo atual
+- **Magi: The Labyrinth of Magic e Adventure of Sinbad**: Alma Torran — em Alma Torran, Solomon lidera a rebelião contra os magos ortodoxos de David
 - **Mirai Nikki (Future Diary)**: O deus que está morrendo — Deus Ex Machina, perto do fim, cria o jogo dos diários para escolher o sucessor
 - **My Hero Academia (Boku no Hero Academia)**: Surgimento das individualidades — All For One dá um poder ao irmão Yoichi; unido ao dom de Yoichi, nasce o One For All
 - **The Seven Deadly Sins (Nanatsu no Taizai)**: Caos cria os dois soberanos — Caos cria o Rei Demônio e a Deusa Suprema

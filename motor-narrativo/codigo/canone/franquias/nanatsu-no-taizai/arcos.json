@@ -6,6 +6,9 @@
    "ordem": 1,
    "obra": "manga",
    "eventos": [
+    "ev-diane-recrutada",
+    "ev-ban-recrutado",
+    "ev-escanor-ultimo",
     "ev-elizabeth-procura",
     "ev-reuniao"
    ],
@@ -19,6 +22,10 @@
    "ordem": 2,
    "obra": "manga",
    "eventos": [
+    "ev-golpe-cavaleiros",
+    "ev-king-helbram",
+    "ev-diane-howzer",
+    "ev-hendrickson-cai",
     "ev-liones-libertada"
    ],
    "fontes": [
@@ -31,6 +38,12 @@
    "ordem": 3,
    "obra": "manga",
    "eventos": [
+    "ev-mandamentos-soltos",
+    "ev-galand-camelot",
+    "ev-melascula",
+    "ev-grayroad",
+    "ev-drole-teste",
+    "ev-galand-despedacado",
     "ev-mandamentos-libertos",
     "ev-escanor-vence-galand",
     "ev-drole-e-gloxinia"
@@ -45,6 +58,7 @@
    "ordem": 4,
    "obra": "manga",
    "eventos": [
+    "ev-gowther-mael",
     "ev-monspeet-e-derieri",
     "ev-mael-recupera",
     "ev-ludociel-se-sacrifica",
@@ -62,6 +76,10 @@
    "ordem": 5,
    "obra": "manga",
    "eventos": [
+    "ev-deathpierce",
+    "ev-talisker",
+    "ev-varghese",
+    "ev-caos-galand",
     "ev-meliodas-rei",
     "ev-escanor-revivido",
     "ev-quatro-cavaleiros"

@@ -6,6 +6,9 @@
    "ordem": 1,
    "obra": "light-novel",
    "eventos": [
+    "ev-npcs",
+    "ev-enri-trompas",
+    "ev-brita-pocao",
     "ev-transporte",
     "ev-carne"
    ],
@@ -19,6 +22,9 @@
    "ordem": 2,
    "obra": "light-novel",
    "eventos": [
+    "ev-momon-espadas",
+    "ev-lizzie",
+    "ev-brain-homens",
     "ev-e-rantel",
     "ev-shalltear"
    ],
@@ -32,6 +38,10 @@
    "ordem": 3,
    "obra": "light-novel",
    "eventos": [
+    "ev-zaryusu-une",
+    "ev-cocytus-enviado",
+    "ev-lagartos-veneram",
+    "ev-crusch",
     "ev-lagartos"
    ],
    "fontes": [
@@ -44,6 +54,10 @@
    "ordem": 4,
    "obra": "light-novel",
    "eventos": [
+    "ev-zero-sequestra",
+    "ev-seis-bracos",
+    "ev-demiurge-oito",
+    "ev-hilma",
     "ev-sebas-tuare"
    ],
    "fontes": [
@@ -56,6 +70,12 @@
    "ordem": 5,
    "obra": "light-novel",
    "eventos": [
+    "ev-trabalhadores",
+    "ev-jircniv",
+    "ev-katze",
+    "ev-philip",
+    "ev-anoes",
+    "ev-philip-familia",
     "ev-gazef",
     "ev-primeira-guerra",
     "ev-reino-feiticeiro",
@@ -71,6 +91,10 @@
    "ordem": 6,
    "obra": "light-novel",
    "eventos": [
+    "ev-beebeezee",
+    "ev-demi-humanos",
+    "ev-calca",
+    "ev-antilene",
     "ev-jaldabaoth",
     "ev-libertacao"
    ],

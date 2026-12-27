@@ -35,6 +35,249 @@
    "fontes": [
     "wp-ol-personagens"
    ]
+  },
+  {
+   "id": "escritura-luz-solar",
+   "termo": "Escritura da Luz Solar",
+   "original": "Sunlight Scripture",
+   "def": "a tropa da Teocracia que ataca Carne",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "escritura-negra",
+   "termo": "Escritura Negra",
+   "original": "Black Scripture",
+   "def": "a tropa de elite da Teocracia Slane",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "teocracia-slane",
+   "termo": "Teocracia Slane",
+   "original": "Slane Theocracy",
+   "def": "o país que faz lavagem cerebral em Shalltear",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "oito-dedos-t",
+   "termo": "Oito Dedos",
+   "original": "Eight Fingers",
+   "def": "a organização criminosa de Re-Estize",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "seis-bracos-t",
+   "termo": "Seis Braços",
+   "original": "Six Arms",
+   "def": "os guerreiros dos Oito Dedos",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "espadas-escuridao-t",
+   "termo": "Espadas da Escuridão",
+   "original": "Swords of Darkness",
+   "def": "o grupo de aventureiros de Peter",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "trabalhadores",
+   "termo": "trabalhadores",
+   "original": "workers",
+   "def": "aventureiros sem guilda que invadem Nazarick",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "foresight",
+   "termo": "Foresight",
+   "original": "Foresight",
+   "def": "o grupo de Hekkeran e Arche",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "katze",
+   "termo": "Planícies Katze",
+   "original": "Katze Plains",
+   "def": "onde acontece o massacre",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "reino-feiticeiro-t",
+   "termo": "Reino Feiticeiro",
+   "original": "Sorcerer Kingdom",
+   "def": "o país de Ainz",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "baharuth-t",
+   "termo": "Império Baharuth",
+   "original": "Baharuth Empire",
+   "def": "o império de Jircniv",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "re-estize-t",
+   "termo": "Reino de Re-Estize",
+   "original": "Re-Estize Kingdom",
+   "def": "o reino de Gazef e Renner",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "roble",
+   "termo": "Reino Santo de Roble",
+   "original": "Roble Holy Kingdom",
+   "def": "o reino atacado por Jaldabaoth",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "abelion",
+   "termo": "Colinas Abelion",
+   "original": "Abelion Hills",
+   "def": "as colinas dos demi-humanos",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "quagoa",
+   "termo": "Quagoa",
+   "original": "Quagoa",
+   "def": "o povo massacrado por Aura e Shalltear",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "dragao-gelido",
+   "termo": "Senhor Dragão Gélido",
+   "original": "Frost Dragon Lord",
+   "def": "o dragão que Ainz mata",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "trompa-goblin",
+   "termo": "trompa de invocar goblins",
+   "original": "Goblin-Summoning Horn",
+   "def": "o presente de Ainz a Enri",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "pocao-vermelha",
+   "termo": "poção vermelha",
+   "original": "red potion",
+   "def": "a poção que Brita recebe",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "guardioes-andar",
+   "termo": "Guardiões dos Andares",
+   "original": "Floor Guardians",
+   "def": "os NPCs que guardam Nazarick",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "pleiades-t",
+   "termo": "Plêiades",
+   "original": "Pleiades",
+   "def": "as empregadas de combate de Nazarick",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "alianca-demi",
+   "termo": "Aliança Demi-Humana",
+   "original": "demi-humans",
+   "def": "o exército de Jaldabaoth",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "doppelganger",
+   "termo": "doppelganger",
+   "original": "doppelganger",
+   "def": "o ser que substitui Caspond",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "homens-lagarto",
+   "termo": "homens-lagarto",
+   "original": "Lizardmen",
+   "def": "o povo de Zaryusu",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "momon-t",
+   "termo": "Momon",
+   "original": "Momon",
+   "def": "o disfarce de Ainz como aventureiro",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "nabe",
+   "termo": "Nabe",
+   "original": "Nabe",
+   "def": "o disfarce de Narberal",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "jaldabaoth-t",
+   "termo": "Jaldabaoth",
+   "original": "Jaldabaoth",
+   "def": "o disfarce de Demiurge",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "tenmu",
+   "termo": "Tenmu",
+   "original": "Tenmu",
+   "def": "o grupo de trabalhadores de Erya",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
   }
  ]
 }

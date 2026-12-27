@@ -830,6 +830,499 @@
    ],
    "cont": "akito",
    "genero": "f"
+  },
+  {
+   "id": "mao",
+   "nome": "Mao",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vv",
+   "nome": "V.V.",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "genbu",
+   "nome": "Genbu Kururugi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "naoto",
+   "nome": "Naoto Kouzuki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shogo-asahina",
+   "nome": "Shōgo Asahina",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nagisa-chiba",
+   "nome": "Nagisa Chiba",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ryoga-senba",
+   "nome": "Ryōga Senba",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kosetsu-urabe",
+   "nome": "Kōsetsu Urabe",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ayame-futaba",
+   "nome": "Ayame Futaba",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "arthur",
+   "nome": "Arthur",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dorothea-ernst",
+   "nome": "Dorothea Ernst",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nonette-enneagram",
+   "nome": "Nonette Enneagram",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "monica-kruszewski",
+   "nome": "Monica Kruszewski",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "marika-soresi",
+   "nome": "Marika Soresi",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "liliana-vergamon",
+   "nome": "Liliana Vergamon",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bartley",
+   "nome": "Bartley Asprius",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "darlton",
+   "nome": "Andreas Darlton",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kewell",
+   "nome": "Kewell Soresi",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kanon-maldini",
+   "nome": "Kanon Maldini",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alicia-lohmeyer",
+   "nome": "Alicia Lohmeyer",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gao-hai",
+   "nome": "Gao Hai",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zhao-hao",
+   "nome": "Zhào Hào",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "xia-wang",
+   "nome": "Xià Wàng",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cheng-zhong",
+   "nome": "Chéng Zhōng",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "xiang-sheng",
+   "nome": "Xiàng Shèng",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryo-sayama",
+   "nome": "Ryo Sayama",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-akito"
+   ],
+   "cont": "akito",
+   "genero": "m"
+  },
+  {
+   "id": "ayano-kosaka",
+   "nome": "Ayano Kosaka",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-akito"
+   ],
+   "cont": "akito",
+   "genero": "f"
+  },
+  {
+   "id": "yukiya-naruse",
+   "nome": "Yukiya Naruse",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-akito"
+   ],
+   "cont": "akito",
+   "genero": "m"
+  },
+  {
+   "id": "shin-hyuga",
+   "nome": "Shin Hyuga",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-akito"
+   ],
+   "cont": "akito",
+   "genero": "m"
+  },
+  {
+   "id": "ashley-ashra",
+   "nome": "Ashley Ashra",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-akito"
+   ],
+   "cont": "akito",
+   "genero": "m"
+  },
+  {
+   "id": "jean-rowe",
+   "nome": "Jean Rowe",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-akito"
+   ],
+   "cont": "akito",
+   "genero": "f"
+  },
+  {
+   "id": "anou",
+   "nome": "Comandante Anou",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-akito"
+   ],
+   "cont": "akito",
+   "genero": "m"
+  },
+  {
+   "id": "michele-manfredi",
+   "nome": "Michele Manfredi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-akito"
+   ],
+   "cont": "akito",
+   "genero": "m"
+  },
+  {
+   "id": "klaus-warwick",
+   "nome": "Klaus Warwick",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-akito"
+   ],
+   "cont": "akito",
+   "genero": "m"
+  },
+  {
+   "id": "gene-smilas",
+   "nome": "Gene Smilas",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-akito"
+   ],
+   "cont": "akito",
+   "genero": "m"
+  },
+  {
+   "id": "shalio",
+   "nome": "Shalio",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-resurrection"
+   ],
+   "cont": "filmes",
+   "genero": "m"
+  },
+  {
+   "id": "shamna",
+   "nome": "Shamna",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cg-resurrection"
+   ],
+   "cont": "filmes",
+   "genero": "f"
   }
  ]
 }

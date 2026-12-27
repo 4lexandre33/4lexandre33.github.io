@@ -2,6 +2,14 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 188 · 2026-12-27 · v5.87.0 · programa CA: 99/114 (Code Geass, Yu Yu Hakusho, Overlord, Magi e The Seven Deadly Sins)
+
+- As cinco franquias que antes ficaram sem fonte por episódio chegaram ao nível aprofundado pelas listas de personagens, que trazem os fatos de enredo de cada um.
+- **E15 Code Geass**: 75 personagens, 40 eventos; Akito the Exiled e Re;surrection entram nas próprias continuidades.
+- **E29 Yu Yu Hakusho**: 77 personagens, 51 eventos; o filme Poltergeist Report e a série da Netflix têm eventos próprios. Sensui morre da doença terminal, como diz a fonte.
+- **E36 Overlord**: 110 personagens, 37 eventos. **E37 Magi**: 93 personagens, 47 eventos. **E07 The Seven Deadly Sins**: 112 personagens, 38 eventos, com o filme Prisioneiros do Céu no anime.
+- Suíte completa: 914 ok, 1 falha esperada. Controles do piloto inalterados.
+
 ## Incremento 187 · 2026-12-27 · v5.86.0 · programa CA: 94/114 (dez franquias no nível aprofundado)
 
 - **E02 Dragon Ball**: 97 personagens, 81 eventos nos 15 arcos, pelas listas de episódios de Dragon Ball e Z, pela lista de capítulos de Super e pelo filme O Renascimento de F (evento do anime). O Capitão Ginyu não morre mais na luta com Vegeta.

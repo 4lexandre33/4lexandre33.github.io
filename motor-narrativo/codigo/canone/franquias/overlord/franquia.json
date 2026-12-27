@@ -5,6 +5,11 @@
    "id": "wp-ol-personagens",
    "titulo": "List of Overlord characters — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_Overlord_characters"
+  },
+  {
+   "id": "wp-ol-episodios",
+   "titulo": "List of Overlord episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Overlord_episodes"
   }
  ],
  "obras": [
@@ -32,7 +37,10 @@
   {
    "id": "anime",
    "nome": "anime",
-   "canonicidade": "secundaria"
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-ol-episodios"
+   }
   }
  ],
  "generos": [

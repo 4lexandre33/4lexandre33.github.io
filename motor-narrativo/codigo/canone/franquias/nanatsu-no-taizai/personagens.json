@@ -1290,6 +1290,815 @@
     "wp-sds-personagens"
    ],
    "genero": "f"
+  },
+  {
+   "id": "nadja",
+   "nome": "Nadja",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "guila",
+   "nome": "Guila",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "golgius",
+   "nome": "Golgius",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ruin",
+   "nome": "Ruin",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jude",
+   "nome": "Jude",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "slader",
+   "nome": "Slader",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "simon",
+   "nome": "Simon",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wine-height",
+   "nome": "Wine Height",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jillian",
+   "nome": "Jillian",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hugo",
+   "nome": "Hugo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pelio",
+   "nome": "Pelio",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "freesia",
+   "nome": "Freesia",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "arden",
+   "nome": "Arden",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "deldry",
+   "nome": "Deldry",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dogedo",
+   "nome": "Dogedo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "waillo",
+   "nome": "Waillo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "donny",
+   "nome": "Donny",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "anghalhad",
+   "nome": "Anghalhad",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chion",
+   "nome": "Chion",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "isolde",
+   "nome": "Isolde",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jade",
+   "nome": "Jade",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nanashi",
+   "nome": "Nanashi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "talisker",
+   "nome": "Talisker",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mortlach",
+   "nome": "Mortlach",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ardbeg",
+   "nome": "Ardbeg",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pellegarde",
+   "nome": "Pellegarde",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "worreldane",
+   "nome": "Worreldane",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "beltreipe",
+   "nome": "Beltreipe",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "diodora",
+   "nome": "Diodora",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "deathpierce",
+   "nome": "Deathpierce",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "varghese",
+   "nome": "Varghese",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "teaninich",
+   "nome": "Teaninich",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "macduff",
+   "nome": "Macduff",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fiddich",
+   "nome": "Fiddich",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "elgin",
+   "nome": "Elgin",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "doronach",
+   "nome": "Doronach",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "burgie",
+   "nome": "Burgie",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tamdhu",
+   "nome": "Tamdhu",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cath",
+   "nome": "Cath",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "oslo",
+   "nome": "Oslo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dama-do-lago",
+   "nome": "Dama do Lago",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cain",
+   "nome": "Cain Barzard",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jenna",
+   "nome": "Jenna",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zaneri",
+   "nome": "Zaneri",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zhivago",
+   "nome": "Zhivago",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dubs",
+   "nome": "Dubs",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "guinevere",
+   "nome": "Guinevere",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nerobasta",
+   "nome": "Nerobasta",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "izraf",
+   "nome": "Izraf",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "orlandi",
+   "nome": "Orlandi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "anne",
+   "nome": "Anne",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sin",
+   "nome": "Sin",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rou",
+   "nome": "Rou",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gerharde",
+   "nome": "Gerharde",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "glariza",
+   "nome": "Glariza",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "solaseed",
+   "nome": "Solaseed",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kay",
+   "nome": "Kay Pendragon",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cassandra",
+   "nome": "Cassandra",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "carfen",
+   "nome": "Carfen",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "solaad",
+   "nome": "Solaad",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-filme-ceu"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "bellion",
+   "nome": "Bellion",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-filme-ceu"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "ellatte",
+   "nome": "Ellatte",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sds-filme-ceu"
+   ],
+   "cont": "anime",
+   "genero": "f"
   }
  ]
 }

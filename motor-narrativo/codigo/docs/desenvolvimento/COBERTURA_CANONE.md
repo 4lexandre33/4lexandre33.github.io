@@ -14,7 +14,7 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | Bleach | completo | completo | — | 143 | 46 | 7 |
 | Cardcaptor Sakura | completo | completo | — | 30 | 28 | 4 |
 | Chobits | completo | completo | — | 17 | 19 | 3 |
-| Code Geass | completo | 0/4 | — | 38 | 15 | 6 |
+| Code Geass | completo | completo | — | 75 | 40 | 6 |
 | Demon Slayer (Kimetsu no Yaiba) | completo | completo | — | 93 | 48 | 8 |
 | Digimon | completo | 0/4 | — | 50 | 18 | 8 |
 | Dragon Ball | completo | completo | — | 97 | 81 | 15 |
@@ -27,14 +27,14 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | JoJo's Bizarre Adventure | completo | completo | — | 127 | 66 | 9 |
 | Jujutsu Kaisen | completo | completo | — | 118 | 81 | 12 |
 | Lord of the Mysteries | completo | 0/4 | — | 44 | 14 | 3 |
-| Magi: The Labyrinth of Magic e Adventure of Sinbad | completo | 0/4 | — | 47 | 17 | 7 |
+| Magi: The Labyrinth of Magic e Adventure of Sinbad | completo | completo | — | 93 | 48 | 7 |
 | Mirai Nikki (Future Diary) | completo | completo | — | 28 | 24 | 4 |
 | My Hero Academia (Boku no Hero Academia) | completo | completo | — | 112 | 59 | 9 |
-| The Seven Deadly Sins (Nanatsu no Taizai) | completo | 0/4 | — | 50 | 18 | 5 |
+| The Seven Deadly Sins (Nanatsu no Taizai) | completo | completo | — | 112 | 38 | 5 |
 | Naruto e Boruto | completo | completo | — | 92 | 74 | 11 |
 | Mahou Sensei Negima! e UQ Holder! | completo | 0/4 | — | 47 | 19 | 7 |
 | One Piece | completo | completo | — | 200 | 76 | 11 |
-| Overlord | completo | 0/4 | — | 65 | 13 | 6 |
+| Overlord | completo | completo | — | 110 | 37 | 6 |
 | Pokémon | completo | 0/4 | completo | 62 | 32 | 19 |
 | Prison School | completo | 1/4 | — | 16 | 12 | 5 |
 | Rosario + Vampire | completo | completo | — | 56 | 25 | 4 |
@@ -44,24 +44,19 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | Spy x Family | completo | completo | — | 51 | 36 | 6 |
 | Toriko | completo | completo | — | 57 | 20 | 3 |
 | Yu-Gi-Oh! | completo | 0/4 | — | 41 | 15 | 8 |
-| Yu Yu Hakusho | completo | 0/4 | — | 43 | 17 | 7 |
+| Yu Yu Hakusho | completo | completo | — | 77 | 52 | 7 |
 | Zatch Bell! (Konjiki no Gash!!) | completo | completo | — | 107 | 35 | 5 |
 
 ## Lacunas
 
-- **Code Geass**: B: elenco nomeado da fonte (38 de 80); B: arcos com pelo menos 5 eventos (0 de 6); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (1 de 2); B: glossário (5 de 30)
 - **Digimon**: B: elenco nomeado da fonte (50 de 120); B: arcos com pelo menos 5 eventos (0 de 8); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (1 de 8); B: glossário (5 de 30)
 - **Hell's Paradise (Jigokuraku)**: B: arcos com pelo menos 5 eventos (0 de 3); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 1); B: glossário (4 de 30)
 - **Lord of the Mysteries**: B: elenco nomeado da fonte (44 de 100); B: arcos com pelo menos 5 eventos (1 de 3); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 1); B: glossário (5 de 30)
-- **Magi: The Labyrinth of Magic e Adventure of Sinbad**: B: elenco nomeado da fonte (47 de 100); B: arcos com pelo menos 5 eventos (0 de 7); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 1); B: glossário (5 de 30)
-- **The Seven Deadly Sins (Nanatsu no Taizai)**: B: elenco nomeado da fonte (50 de 120); B: arcos com pelo menos 5 eventos (1 de 5); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 1); B: glossário (5 de 30)
 - **Mahou Sensei Negima! e UQ Holder!**: B: elenco nomeado da fonte (47 de 70); B: arcos com pelo menos 5 eventos (0 de 7); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 3); B: glossário (4 de 30)
-- **Overlord**: B: elenco nomeado da fonte (65 de 120); B: arcos com pelo menos 5 eventos (0 de 6); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 1); B: glossário (4 de 30)
 - **Pokémon**: B: elenco nomeado da fonte (62 de 120); B: arcos com pelo menos 5 eventos (0 de 19); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (1 de 2); B: glossário (8 de 30)
 - **Prison School**: B: arcos com pelo menos 5 eventos (0 de 5); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 2); B: glossário (3 de 30)
 - **Sekirei**: B: elenco nomeado da fonte (41 de 60); B: arcos com pelo menos 5 eventos (0 de 5); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 1); B: glossário (4 de 30)
 - **Yu-Gi-Oh!**: B: elenco nomeado da fonte (41 de 150); B: arcos com pelo menos 5 eventos (0 de 8); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (1 de 8); B: glossário (5 de 30)
-- **Yu Yu Hakusho**: B: elenco nomeado da fonte (43 de 80); B: arcos com pelo menos 5 eventos (0 de 7); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 3); B: glossário (4 de 30)
 
 ## Ainda sem dados
 

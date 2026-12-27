@@ -6,6 +6,9 @@
    "ordem": 1,
    "obra": "r1",
    "eventos": [
+    "ev-marianne-morta",
+    "ev-conquista",
+    "ev-shinjuku",
     "ev-geass",
     "ev-clovis-morto"
    ],
@@ -20,6 +23,10 @@
    "ordem": 2,
    "obra": "r1",
    "eventos": [
+    "ev-narita",
+    "ev-jlf",
+    "ev-mao",
+    "ev-shirley-villetta",
     "ev-zero"
    ],
    "fontes": [
@@ -33,6 +40,9 @@
    "ordem": 3,
    "obra": "r1",
    "eventos": [
+    "ev-tohdoh",
+    "ev-ohgi-baleado",
+    "ev-kaguya-foge",
     "ev-euphemia",
     "ev-rebeliao-negra"
    ],
@@ -47,6 +57,10 @@
    "ordem": 4,
    "obra": "r2",
    "eventos": [
+    "ev-nunnally-vice",
+    "ev-federacao",
+    "ev-traicao",
+    "ev-fleija",
     "ev-memorias-voltam",
     "ev-shirley-morta",
     "ev-rolo-morre",
@@ -63,8 +77,11 @@
    "ordem": 5,
    "obra": "r2",
    "eventos": [
+    "ev-refens",
+    "ev-schneizel-segue",
     "ev-imperador-lelouch",
-    "ev-requiem-zero"
+    "ev-requiem-zero",
+    "ev-depois"
    ],
    "fontes": [
     "wp-cg-personagens"
@@ -77,6 +94,12 @@
    "ordem": 6,
    "obra": "akito",
    "eventos": [
+    "ev-narva",
+    "ev-w0-recrutas",
+    "ev-slonim",
+    "ev-arca",
+    "ev-ashley-muda",
+    "ev-shin-morre",
     "ev-akito"
    ],
    "fontes": [

@@ -146,6 +146,714 @@
    ]
   },
   {
+   "id": "ev-solomon-rebeliao",
+   "titulo": "em Alma Torran, Solomon lidera a rebelião contra os magos ortodoxos de David",
+   "ordem": 0.5,
+   "era": "era-alma-torran",
+   "participantes": [
+    "solomon",
+    "david",
+    "sheba",
+    "arba"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-alma-torran"
+  },
+  {
+   "id": "ev-arba-trai",
+   "titulo": "Arba trai Solomon e cria Ill Ilah",
+   "ordem": 0.7,
+   "era": "era-alma-torran",
+   "participantes": [
+    "arba",
+    "solomon"
+   ],
+   "causas": [
+    "ev-solomon-rebeliao"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-alma-torran"
+  },
+  {
+   "id": "ev-wahid",
+   "titulo": "Wahid se sacrifica para virar o meio de Ill Ilah",
+   "ordem": 0.8,
+   "era": "era-alma-torran",
+   "participantes": [
+    "wahid"
+   ],
+   "causas": [
+    "ev-arba-trai"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "wahid",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-alma-torran"
+  },
+  {
+   "id": "ev-mariadel",
+   "titulo": "Sinbad é escravizado pela companhia Mariadel de Aum Madaura e foge; a Companhia de Comércio Sindria a supera",
+   "ordem": 3.5,
+   "era": "era-sinbad",
+   "participantes": [
+    "sinbad",
+    "madaura"
+   ],
+   "causas": [
+    "ev-badr"
+   ],
+   "gatilhos": [
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "ev-rashid-fogo",
+   "titulo": "o incêndio no palácio provocado por Cassim, que roubava o tesouro real, leva à morte do rei Rashid",
+   "ordem": 9,
+   "era": "era-aladdin",
+   "participantes": [
+    "cassim",
+    "rashid",
+    "alibaba"
+   ],
+   "causas": [
+    "ev-oito-generais"
+   ],
+   "gatilhos": [
+    "morte-de-quem-cuidava",
+    "culpa-por-morte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-balbadd",
+   "lugar": "balbadd"
+  },
+  {
+   "id": "ev-jamil",
+   "titulo": "Aladdin e Alibaba vencem o escravista Jamil e Goltas e libertam Morgiana do controle",
+   "ordem": 10.5,
+   "era": "era-aladdin",
+   "participantes": [
+    "aladdin",
+    "alibaba",
+    "jamil",
+    "goltas",
+    "morgiana"
+   ],
+   "causas": [
+    "ev-encontro"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi"
+   ],
+   "arco": "arco-amon"
+  },
+  {
+   "id": "ev-amon-revela",
+   "titulo": "Amon revela que Aladdin é um Magi e Alibaba o candidato escolhido",
+   "ordem": 11.2,
+   "era": "era-aladdin",
+   "participantes": [
+    "aladdin",
+    "alibaba"
+   ],
+   "causas": [
+    "ev-amon"
+   ],
+   "gatilhos": [
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi"
+   ],
+   "arco": "arco-amon",
+   "lugar": "masmorra-amon"
+  },
+  {
+   "id": "ev-separados",
+   "titulo": "a masmorra desaba; Aladdin vai parar longe e Alibaba volta a Balbadd",
+   "ordem": 11.4,
+   "era": "era-aladdin",
+   "participantes": [
+    "aladdin",
+    "alibaba"
+   ],
+   "causas": [
+    "ev-amon-revela"
+   ],
+   "gatilhos": [
+    "grupo-dividido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi"
+   ],
+   "arco": "arco-amon",
+   "lugar": "masmorra-amon"
+  },
+  {
+   "id": "ev-escravos",
+   "titulo": "com o tesouro de Amon, Alibaba liberta escravos, entre eles Morgiana",
+   "ordem": 11.6,
+   "era": "era-aladdin",
+   "participantes": [
+    "alibaba",
+    "morgiana"
+   ],
+   "causas": [
+    "ev-separados"
+   ],
+   "gatilhos": [
+    "heranca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi"
+   ],
+   "arco": "arco-balbadd"
+  },
+  {
+   "id": "ev-sinbad-encontro",
+   "titulo": "o trio se reencontra e conhece Sinbad, rei de Sindria",
+   "ordem": 12,
+   "era": "era-aladdin",
+   "participantes": [
+    "aladdin",
+    "alibaba",
+    "morgiana",
+    "sinbad"
+   ],
+   "causas": [
+    "ev-escravos"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi"
+   ],
+   "arco": "arco-balbadd",
+   "lugar": "balbadd"
+  },
+  {
+   "id": "ev-ahbmad-asilo",
+   "titulo": "a monarquia de Balbadd acaba e Ahbmad e Sahbmad recebem asilo a pedido de Sinbad",
+   "ordem": 21.5,
+   "era": "era-aladdin",
+   "participantes": [
+    "ahbmad",
+    "sahbmad",
+    "sinbad"
+   ],
+   "causas": [
+    "ev-balbadd-republica"
+   ],
+   "gatilhos": [
+    "colapso-da-ordem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-balbadd",
+   "lugar": "balbadd"
+  },
+  {
+   "id": "ev-hakuryuu-amigo",
+   "titulo": "em Sindria, Hakuryuu fica amigo do grupo",
+   "ordem": 30.1,
+   "era": "era-aladdin",
+   "participantes": [
+    "hakuryuu",
+    "aladdin",
+    "alibaba",
+    "morgiana"
+   ],
+   "causas": [
+    "ev-sindria-treino"
+   ],
+   "gatilhos": [
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-sindria",
+   "lugar": "sindria"
+  },
+  {
+   "id": "ev-mestres",
+   "titulo": "em Sindria, Sharrkan vira mestre de Alibaba, Yamraiha toma Aladdin como aprendiz e Masrur treina Morgiana",
+   "ordem": 30.2,
+   "era": "era-aladdin",
+   "participantes": [
+    "sharrkan",
+    "alibaba",
+    "yamraiha",
+    "aladdin",
+    "masrur",
+    "morgiana"
+   ],
+   "causas": [
+    "ev-sindria-treino"
+   ],
+   "gatilhos": [
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-sindria",
+   "lugar": "sindria"
+  },
+  {
+   "id": "ev-ithnan",
+   "titulo": "na masmorra de Zagan, Alibaba corta a cabeça de Ithnan, da Al-Thamen, que depois reaparece no braço de Hakuryuu",
+   "ordem": 30.5,
+   "era": "era-aladdin",
+   "participantes": [
+    "alibaba",
+    "ithnan",
+    "hakuryuu",
+    "aladdin"
+   ],
+   "causas": [
+    "ev-mestres"
+   ],
+   "gatilhos": [
+    "masmorra-ou-labirinto",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-sindria"
+  },
+  {
+   "id": "ev-separacao",
+   "titulo": "o grupo se separa: Aladdin vai à Academia de Magnostadt, Alibaba treina em Reim, Hakuryuu volta para casa e Morgiana vai ao Continente Negro",
+   "ordem": 31,
+   "era": "era-aladdin",
+   "participantes": [
+    "aladdin",
+    "alibaba",
+    "hakuryuu",
+    "morgiana"
+   ],
+   "causas": [
+    "ev-ithnan"
+   ],
+   "gatilhos": [
+    "grupo-dividido",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi"
+   ],
+   "arco": "arco-sindria"
+  },
+  {
+   "id": "ev-academia",
+   "titulo": "Aladdin entra na Academia de Magnostadt para investigar a ligação dela com a Al-Thamen; divide o quarto com Sphintus",
+   "ordem": 39.3,
+   "era": "era-aladdin",
+   "participantes": [
+    "aladdin",
+    "sphintus"
+   ],
+   "causas": [
+    "ev-separacao"
+   ],
+   "gatilhos": [
+    "missao-de-infiltracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-magnostadt",
+   "lugar": "magnostadt"
+  },
+  {
+   "id": "ev-titus",
+   "titulo": "Titus se infiltra em Magnostadt; Mogamett se recusa a devolvê-lo a Reim, que invade",
+   "ordem": 39.6,
+   "era": "era-aladdin",
+   "participantes": [
+    "titus",
+    "mogamett",
+    "scheherazade"
+   ],
+   "causas": [
+    "ev-academia"
+   ],
+   "gatilhos": [
+    "missao-de-infiltracao",
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-magnostadt",
+   "lugar": "magnostadt"
+  },
+  {
+   "id": "ev-medium-negro",
+   "titulo": "com as tropas de Kou chegando, Mogamett solta o Rukh negro guardado e invoca djinns sombrios sem fim",
+   "ordem": 39.7,
+   "era": "era-aladdin",
+   "participantes": [
+    "mogamett",
+    "kouen",
+    "aladdin"
+   ],
+   "causas": [
+    "ev-titus"
+   ],
+   "gatilhos": [
+    "magi:rukh-negro",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-magnostadt",
+   "lugar": "magnostadt"
+  },
+  {
+   "id": "ev-titus-sacrificio",
+   "titulo": "Titus se sacrifica para enfraquecer a corrupção de Mogamett; Ugo o revive e ele vira o novo Magi de Reim",
+   "ordem": 39.8,
+   "era": "era-aladdin",
+   "participantes": [
+    "titus",
+    "ugo",
+    "mogamett"
+   ],
+   "causas": [
+    "ev-medium-negro"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-magnostadt",
+   "lugar": "magnostadt"
+  },
+  {
+   "id": "ev-mogamett-rukh",
+   "titulo": "Aladdin e Yamraiha alcançam Mogamett pela Sabedoria de Solomon e o Rukh dele volta ao Grande Fluxo",
+   "ordem": 39.9,
+   "era": "era-aladdin",
+   "participantes": [
+    "aladdin",
+    "yamraiha",
+    "mogamett"
+   ],
+   "causas": [
+    "ev-titus-sacrificio"
+   ],
+   "gatilhos": [
+    "pedido-de-perdao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-magnostadt",
+   "lugar": "magnostadt"
+  },
+  {
+   "id": "ev-cupula",
+   "titulo": "forma-se uma aliança global contra o plano da Al-Thamen de reviver Ill Ilah; numa cúpula, Aladdin revela a origem da humanidade",
+   "ordem": 50.5,
+   "era": "era-aladdin",
+   "participantes": [
+    "aladdin",
+    "sinbad",
+    "kouen"
+   ],
+   "causas": [
+    "ev-revelacao"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca",
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi"
+   ],
+   "arco": "arco-alma-torran"
+  },
+  {
+   "id": "ev-judar-hakuryuu",
+   "titulo": "Hakuryuu se alia a Judar e conquista uma segunda masmorra",
+   "ordem": 59.5,
+   "era": "era-aladdin",
+   "participantes": [
+    "hakuryuu",
+    "judar"
+   ],
+   "causas": [
+    "ev-alibaba-morre"
+   ],
+   "gatilhos": [
+    "masmorra-ou-labirinto",
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-kou"
+  },
+  {
+   "id": "ev-judar-trai",
+   "titulo": "depois de enfrentar Belial, Judar trai a Al-Thamen e fica com Hakuryuu",
+   "ordem": 59.7,
+   "era": "era-aladdin",
+   "participantes": [
+    "judar",
+    "hakuryuu"
+   ],
+   "causas": [
+    "ev-judar-hakuryuu"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-kou"
+  },
+  {
+   "id": "ev-feridos",
+   "titulo": "Alibaba e Aladdin não conseguem deter Hakuryuu; Alibaba e Judar ficam feridos de morte",
+   "ordem": 60.3,
+   "era": "era-aladdin",
+   "participantes": [
+    "alibaba",
+    "aladdin",
+    "hakuryuu",
+    "judar"
+   ],
+   "causas": [
+    "ev-guerra-kou"
+   ],
+   "gatilhos": [
+    "amigo-feito-inimigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi"
+   ],
+   "arco": "arco-kou",
+   "lugar": "imperio-kou"
+  },
+  {
+   "id": "ev-kouen-exilio",
+   "titulo": "Kouen dá a Hakuryuu os próprios membros no lugar dos perdidos e é banido",
+   "ordem": 60.5,
+   "era": "era-aladdin",
+   "participantes": [
+    "kouen",
+    "hakuryuu"
+   ],
+   "causas": [
+    "ev-guerra-kou"
+   ],
+   "gatilhos": [
+    "exilio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-kou",
+   "lugar": "imperio-kou"
+  },
+  {
+   "id": "ev-arba-hakuei",
+   "titulo": "Arba possui Hakuei; Aladdin restaura o corpo dela por alquimia e vence Arba",
+   "ordem": 60.7,
+   "era": "era-aladdin",
+   "participantes": [
+    "arba",
+    "hakuei",
+    "aladdin"
+   ],
+   "causas": [
+    "ev-guerra-kou"
+   ],
+   "gatilhos": [
+    "mudanca-de-corpo",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-kou",
+   "lugar": "imperio-kou"
+  },
+  {
+   "id": "ev-kougyoku",
+   "titulo": "Hakuryuu abdica e Kougyoku vira imperatriz",
+   "ordem": 61,
+   "era": "era-aladdin",
+   "participantes": [
+    "hakuryuu",
+    "kougyoku"
+   ],
+   "causas": [
+    "ev-kouen-exilio"
+   ],
+   "gatilhos": [
+    "eleicao-ou-sucessao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-kou",
+   "lugar": "imperio-kou"
+  },
+  {
+   "id": "ev-mae-dragao",
+   "titulo": "revivido, Alibaba aprende com a Mãe Dragão, ao lado de Judar, que David corrompeu Ill Ilah",
+   "ordem": 69.5,
+   "era": "era-alianca",
+   "participantes": [
+    "alibaba",
+    "judar",
+    "david"
+   ],
+   "causas": [
+    "ev-kougyoku"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi"
+   ],
+   "arco": "arco-final"
+  },
+  {
+   "id": "ev-economia-kou",
+   "titulo": "três anos depois, Alibaba estabiliza a economia de Kou e volta aos amigos contra Arba",
+   "ordem": 69.8,
+   "era": "era-alianca",
+   "participantes": [
+    "alibaba",
+    "kougyoku",
+    "aladdin"
+   ],
+   "causas": [
+    "ev-mae-dragao"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi"
+   ],
+   "arco": "arco-final",
+   "lugar": "imperio-kou"
+  },
+  {
+   "id": "ev-olba-toto",
+   "titulo": "Olba e Toto se casam",
+   "ordem": 72.5,
+   "era": "era-alianca",
+   "participantes": [
+    "olba",
+    "toto"
+   ],
+   "causas": [
+    "ev-final"
+   ],
+   "gatilhos": [
+    "declaracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-final"
+  },
+  {
+   "id": "ev-reim-abolicao",
+   "titulo": "Reim fica fora da Aliança, mas também abole a escravidão; o Império Kou entra em declínio",
+   "ordem": 72.7,
+   "era": "era-alianca",
+   "participantes": [
+    "titus"
+   ],
+   "causas": [
+    "ev-final"
+   ],
+   "gatilhos": [
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-final",
+   "lugar": "reim"
+  },
+  {
    "id": "ev-encontro",
    "titulo": "Aladdin conhece Alibaba",
    "ordem": 10,

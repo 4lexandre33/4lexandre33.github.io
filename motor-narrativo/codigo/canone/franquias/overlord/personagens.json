@@ -1191,6 +1191,591 @@
     "wp-ol-personagens"
    ],
    "genero": "m"
+  },
+  {
+   "id": "kyouhukou",
+   "nome": "Kyouhukou",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gashokukochuuou",
+   "nome": "Gashokukochuuou",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chacmool",
+   "nome": "Chacmool",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pestonya",
+   "nome": "Pestonya Shortcake Wanko",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "eclair",
+   "nome": "Eclair Ecleir Eicler",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "touch-me",
+   "nome": "Touch Me",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ulbert",
+   "nome": "Ulbert Alain Odle",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "peroroncino",
+   "nome": "Peroroncino",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bukubukuchagama",
+   "nome": "Bukubukuchagama",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "herohero",
+   "nome": "Herohero",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tabula",
+   "nome": "Tabula Smaragdina",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yamaiko",
+   "nome": "Yamaiko",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "punitto-moe",
+   "nome": "Punitto Moe",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "brita",
+   "nome": "Brita",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kyuku-zuzu",
+   "nome": "Kyuku Zuzu",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sukyu-juju",
+   "nome": "Sukyu Juju",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cocco-doll",
+   "nome": "Cocco Doll",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "succulent",
+   "nome": "Succulent",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "edstrom",
+   "nome": "Edström",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "peshurian",
+   "nome": "Peshurian",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "malmvist",
+   "nome": "Malmvist",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "beebeezee",
+   "nome": "Beebeezee",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "buser",
+   "nome": "Buser",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vijar",
+   "nome": "Vijar Rajandala",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nasrene",
+   "nome": "Nasrene Belt Cure",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "halisha",
+   "nome": "Halisha Ankara",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lukrut",
+   "nome": "Lukrut Volve",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dyne",
+   "nome": "Dyne Woodwonder",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tia-ol",
+   "nome": "Tia",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tina",
+   "nome": "Tina",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tira",
+   "nome": "Tira",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "imina",
+   "nome": "Imina",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "roberdyck",
+   "nome": "Roberdyck Goltron",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "parpatra",
+   "nome": "Parpatra Ogrion",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gringham",
+   "nome": "Gringham",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "erya",
+   "nome": "Erya Uzruth",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "caspond",
+   "nome": "Caspond Bessarez",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gustav",
+   "nome": "Gustav Montagnés",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "orlando",
+   "nome": "Orlando Campano",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pe-riyuro",
+   "nome": "Pe Riyuro",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mekongawa",
+   "nome": "Beast King Mekongawa",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tigris",
+   "nome": "Tigris Euphrates",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nishikienrai",
+   "nome": "Nishikienrai",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bujintakemikazuchi",
+   "nome": "Bujintakemikazuchi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "blue-planet",
+   "nome": "Blue Planet",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
   }
  ]
 }

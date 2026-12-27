@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "nota": "Nível e atributo vêm dos dados oficiais do jogo de cartas (coleções BT1–BT8, EX1–EX2, ST1–ST10, raspados do site oficial). Espécies sem carta nesse recorte ficam sem nível e atributo até haver fonte.",
+ "nota": "Nível e atributo vêm dos dados oficiais do jogo de cartas (coleções BT1–BT8, EX1–EX2, ST1–ST10) e, para as espécies sem carta nesse recorte, do Digimon Reference Book (digimon.net), na cópia do projeto DigimonQL. Os Appmon não são Digimon: no lugar de nível e atributo têm grau e tipo, do Appmon Reference Book. Bebês (In-Training) não têm atributo no Reference Book: o valor é 'None'.",
  "series": [
   {
    "id": "adventure",
@@ -728,10 +728,13 @@
   },
   {
    "nome": "Amphimon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Mega",
+   "atributo": "Data",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Amphimon"
   },
   {
    "nome": "Angemon",
@@ -753,10 +756,13 @@
   },
   {
    "nome": "Angoramon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Rookie",
+   "atributo": "Vaccine",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Angoramon"
   },
   {
    "nome": "Ankylomon",
@@ -796,10 +802,13 @@
   },
   {
    "nome": "Arresterdramon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Champion",
+   "atributo": "Vaccine",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Arresterdramon"
   },
   {
    "nome": "Beelzemon",
@@ -848,10 +857,13 @@
   },
   {
    "nome": "BishopChessmon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Ultimate",
+   "atributo": "Virus",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "BishopChessmon"
   },
   {
    "nome": "Biyomon",
@@ -864,19 +876,23 @@
   },
   {
    "nome": "Botamon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "In-Training 1",
+   "atributo": "None",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Botamon"
   },
   {
    "nome": "Bukamon",
-   "nivel": "In-Training",
-   "atributo": null,
-   "cartaDeReferencia": "BT4-002",
+   "nivel": "In-Training 2",
+   "atributo": "None",
    "fontes": [
-    "https://github.com/shawak/digidata"
-   ]
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Bukamon"
   },
   {
    "nome": "BurningGreymon",
@@ -889,17 +905,23 @@
   },
   {
    "nome": "Canoweissmon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Ultimate",
+   "atributo": "Vaccine",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Canoweissmon"
   },
   {
    "nome": "Chibomon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "In-Training 1",
+   "atributo": "None",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Chibomon"
   },
   {
    "nome": "Chirinmon",
@@ -930,47 +952,64 @@
   },
   {
    "nome": "Darabbitmon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Mega",
+   "atributo": "Vaccine",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Diarbbitmon"
   },
   {
    "nome": "DeckerGreymon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Ultimate",
+   "atributo": "Virus",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "DeckerGreymon"
   },
   {
    "nome": "DemiVeemon",
-   "nivel": "In-Training",
-   "atributo": null,
-   "cartaDeReferencia": "BT2-002",
+   "nivel": "In-Training 2",
+   "atributo": "None",
    "fontes": [
-    "https://github.com/shawak/digidata"
-   ]
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "DemiVeemon"
   },
   {
    "nome": "Dokamon",
-   "nivel": null,
-   "atributo": null,
+   "nivel": "Grade Standard (Appmon)",
+   "atributo": "tipo Game (Appmon)",
    "cartaDeReferencia": null,
-   "fontes": []
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Digimon_Universe:_App_Monsters_characters",
+    "https://wikimon.net/Appmon_(species)"
+   ],
+   "appmon": true
   },
   {
    "nome": "Dorulumon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Champion",
+   "atributo": "Virus",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Dorulumon"
   },
   {
    "nome": "Duskmon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Hybrid",
+   "atributo": "Variable",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Duskmon"
   },
   {
    "nome": "EmperorGreymon",
@@ -1064,10 +1103,14 @@
   },
   {
    "nome": "Gatchmon",
-   "nivel": null,
-   "atributo": null,
+   "nivel": "Grade Standard (Appmon)",
+   "atributo": "tipo Social (Appmon)",
    "cartaDeReferencia": null,
-   "fontes": []
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Digimon_Universe:_App_Monsters_characters",
+    "https://wikimon.net/Appmon_(species)"
+   ],
+   "appmon": true
   },
   {
    "nome": "Gatomon",
@@ -1080,10 +1123,13 @@
   },
   {
    "nome": "Gekkomon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Rookie",
+   "atributo": "Data",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "GEKKOMON"
   },
   {
    "nome": "GeoGreymon",
@@ -1141,31 +1187,43 @@
   },
   {
    "nome": "GulusGammamon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Champion",
+   "atributo": "Virus",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "GulusGammamon"
   },
   {
    "nome": "Gumdramon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Rookie",
+   "atributo": "Vaccine",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Gumdramon"
   },
   {
    "nome": "Gwappamon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Champion",
+   "atributo": "Data",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Gawappamon"
   },
   {
    "nome": "Hackmon",
-   "nivel": null,
-   "atributo": null,
+   "nivel": "Grade Standard (Appmon)",
+   "atributo": "tipo System (Appmon)",
    "cartaDeReferencia": null,
-   "fontes": []
+   "fontes": [
+    "https://www.grindosaur.com/en/fan-wikis/digimon/appmon-list"
+   ],
+   "appmon": true
   },
   {
    "nome": "Hawkmon",
@@ -1214,24 +1272,33 @@
   },
   {
    "nome": "Jellymon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Rookie",
+   "atributo": "Data",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Jellymon"
   },
   {
    "nome": "Justimon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Mega",
+   "atributo": "Vaccine",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Justimon: Accel Arm"
   },
   {
    "nome": "JägerLöwemon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Hybrid",
+   "atributo": "Variable",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "JagerLoweemon"
   },
   {
    "nome": "Kabuterimon",
@@ -1244,17 +1311,23 @@
   },
   {
    "nome": "Kamemon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Rookie",
+   "atributo": "Data",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Kamemon"
   },
   {
    "nome": "KausGammamon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Champion",
+   "atributo": "Data",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "KausGammamon"
   },
   {
    "nome": "Kazemon",
@@ -1285,10 +1358,13 @@
   },
   {
    "nome": "KnightChessmon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Champion",
+   "atributo": "Virus",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "KnightChessmon (White)"
   },
   {
    "nome": "Korikakumon",
@@ -1301,12 +1377,13 @@
   },
   {
    "nome": "Koromon",
-   "nivel": "In-Training",
-   "atributo": null,
-   "cartaDeReferencia": "BT4-003",
+   "nivel": "In-Training 2",
+   "atributo": "None",
    "fontes": [
-    "https://github.com/shawak/digidata"
-   ]
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Koromon"
   },
   {
    "nome": "Kudamon",
@@ -1346,17 +1423,23 @@
   },
   {
    "nome": "Lamortmon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Ultimate",
+   "atributo": "Vaccine",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Lamortmon"
   },
   {
    "nome": "Leafmon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "In-Training 1",
+   "atributo": "None",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Leafmon"
   },
   {
    "nome": "Leomon",
@@ -1405,10 +1488,13 @@
   },
   {
    "nome": "Löwemon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Hybrid",
+   "atributo": "Variable",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Loweemon"
   },
   {
    "nome": "MachGaogamon",
@@ -1511,12 +1597,13 @@
   },
   {
    "nome": "Minomon",
-   "nivel": "In-Training",
-   "atributo": null,
-   "cartaDeReferencia": "BT3-004",
+   "nivel": "In-Training 2",
+   "atributo": "None",
    "fontes": [
-    "https://github.com/shawak/digidata"
-   ]
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Minomon"
   },
   {
    "nome": "MirageGaogamon",
@@ -1538,42 +1625,54 @@
   },
   {
    "nome": "Motimon",
-   "nivel": "In-Training",
-   "atributo": null,
-   "cartaDeReferencia": "ST4-01",
+   "nivel": "In-Training 2",
+   "atributo": "None",
    "fontes": [
-    "https://github.com/shawak/digidata"
-   ]
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Motimon"
   },
   {
    "nome": "Musimon",
-   "nivel": null,
-   "atributo": null,
+   "nivel": "Grade Standard (Appmon)",
+   "atributo": "tipo Entertainment (Appmon)",
    "cartaDeReferencia": null,
-   "fontes": []
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Digimon_Universe:_App_Monsters_characters",
+    "https://wikimon.net/Appmon_(species)"
+   ],
+   "appmon": true
   },
   {
    "nome": "Nyaromon",
-   "nivel": "In-Training",
-   "atributo": null,
-   "cartaDeReferencia": "BT2-003",
+   "nivel": "In-Training 2",
+   "atributo": "None",
    "fontes": [
-    "https://github.com/shawak/digidata"
-   ]
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Nyaromon"
   },
   {
    "nome": "Nyokimon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "In-Training 1",
+   "atributo": "None",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Nyokimon"
   },
   {
    "nome": "Offmon",
-   "nivel": null,
-   "atributo": null,
+   "nivel": "Grade Standard (Appmon)",
+   "atributo": "tipo Game (Appmon)",
    "cartaDeReferencia": null,
-   "fontes": []
+   "fontes": [
+    "https://wikimon.net/offmon"
+   ],
+   "appmon": true
   },
   {
    "nome": "OmniShoutmon",
@@ -1595,10 +1694,13 @@
   },
   {
    "nome": "Pabumon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "In-Training 1",
+   "atributo": "None",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Pabumon"
   },
   {
    "nome": "Paildramon",
@@ -1629,10 +1731,13 @@
   },
   {
    "nome": "PawnChessmon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Rookie",
+   "atributo": "Virus",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "PawnChessmon (Black)"
   },
   {
    "nome": "Phoenixmon",
@@ -1645,40 +1750,53 @@
   },
   {
    "nome": "Pichimon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "In-Training 1",
+   "atributo": "None",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Pichimon"
   },
   {
    "nome": "Poromon",
-   "nivel": "In-Training",
-   "atributo": null,
-   "cartaDeReferencia": "BT3-001",
+   "nivel": "In-Training 2",
+   "atributo": "None",
    "fontes": [
-    "https://github.com/shawak/digidata"
-   ]
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Poromon"
   },
   {
    "nome": "Poyomon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "In-Training 1",
+   "atributo": "None",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Poyomon"
   },
   {
    "nome": "Punimon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "In-Training 1",
+   "atributo": "None",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Punimon"
   },
   {
    "nome": "Pururumon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "In-Training 1",
+   "atributo": "None",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Pururumon"
   },
   {
    "nome": "Rapidmon",
@@ -1691,10 +1809,13 @@
   },
   {
    "nome": "Regulusmon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Ultimate",
+   "atributo": "Virus",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Regulusmon"
   },
   {
    "nome": "Renamon",
@@ -1725,10 +1846,13 @@
   },
   {
    "nome": "RookChessmon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Ultimate",
+   "atributo": "Virus",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "RookChessmon"
   },
   {
    "nome": "Rosemon",
@@ -1777,10 +1901,13 @@
   },
   {
    "nome": "Shawjamon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Ultimate",
+   "atributo": "Virus",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Shaujinmon"
   },
   {
    "nome": "ShineGreymon",
@@ -1811,17 +1938,23 @@
   },
   {
    "nome": "Siriusmon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Mega",
+   "atributo": "Vaccine",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Siriusmon"
   },
   {
    "nome": "Sparrowmon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Rookie",
+   "atributo": "Data",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Sparrowmon"
   },
   {
    "nome": "Stingmon",
@@ -1843,19 +1976,23 @@
   },
   {
    "nome": "SymbareAngoramon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Champion",
+   "atributo": "Vaccine",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "SymbareAngoramon"
   },
   {
    "nome": "Tanemon",
-   "nivel": "In-Training",
-   "atributo": null,
-   "cartaDeReferencia": "BT1-007",
+   "nivel": "In-Training 2",
+   "atributo": "None",
    "fontes": [
-    "https://github.com/shawak/digidata"
-   ]
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Tanemon"
   },
   {
    "nome": "Taomon",
@@ -1886,17 +2023,23 @@
   },
   {
    "nome": "TeslaJellymon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Champion",
+   "atributo": "Data",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "TeslaJellymon"
   },
   {
    "nome": "Thetismon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Ultimate",
+   "atributo": "Data",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Thetismon"
   },
   {
    "nome": "Togemon",
@@ -1909,37 +2052,43 @@
   },
   {
    "nome": "Tokomon",
-   "nivel": "In-Training",
-   "atributo": null,
-   "cartaDeReferencia": "ST3-01",
+   "nivel": "In-Training 2",
+   "atributo": "None",
    "fontes": [
-    "https://github.com/shawak/digidata"
-   ]
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Tokomon"
   },
   {
    "nome": "Tsubumon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "In-Training 1",
+   "atributo": "None",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Tsubumon"
   },
   {
    "nome": "Tsunomon",
-   "nivel": "In-Training",
-   "atributo": null,
-   "cartaDeReferencia": "BT5-002",
+   "nivel": "In-Training 2",
+   "atributo": "None",
    "fontes": [
-    "https://github.com/shawak/digidata"
-   ]
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Tsunomon"
   },
   {
    "nome": "Upamon",
-   "nivel": "In-Training",
-   "atributo": null,
-   "cartaDeReferencia": "BT1-003",
+   "nivel": "In-Training 2",
+   "atributo": "None",
    "fontes": [
-    "https://github.com/shawak/digidata"
-   ]
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Upamon"
   },
   {
    "nome": "Veemon",
@@ -1952,10 +2101,13 @@
   },
   {
    "nome": "Velgemon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Hybrid",
+   "atributo": "Variable",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Velgrmon"
   },
   {
    "nome": "Vikemon",
@@ -1995,10 +2147,13 @@
   },
   {
    "nome": "WezenGammamon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Champion",
+   "atributo": "Data",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "WezenGammamon"
   },
   {
    "nome": "Wormmon",
@@ -2011,26 +2166,33 @@
   },
   {
    "nome": "Yokomon",
-   "nivel": "In-Training",
-   "atributo": null,
-   "cartaDeReferencia": "BT1-001",
+   "nivel": "In-Training 2",
+   "atributo": "None",
    "fontes": [
-    "https://github.com/shawak/digidata"
-   ]
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Yokomon"
   },
   {
    "nome": "Yuramon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "In-Training 1",
+   "atributo": "None",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "Yuramon"
   },
   {
    "nome": "ZekeGreymon",
-   "nivel": null,
-   "atributo": null,
-   "cartaDeReferencia": null,
-   "fontes": []
+   "nivel": "Mega",
+   "atributo": "Virus",
+   "fontes": [
+    "https://digimon.net/reboot/",
+    "https://github.com/SaxyPandaBear/DigimonQL"
+   ],
+   "nomeNoLivroDeReferencia": "ZeigGreymon"
   },
   {
    "nome": "Zephyrmon",
@@ -2051,6 +2213,6 @@
    ]
   }
  ],
- "comNivelEAtributo": 100,
+ "comNivelEAtributo": 161,
  "total": 161
 }

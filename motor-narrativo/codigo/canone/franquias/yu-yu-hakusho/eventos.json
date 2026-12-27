@@ -62,6 +62,862 @@
    "lugar": "sarayashiki"
   },
   {
+   "id": "ev-hiei-keiko",
+   "titulo": "Yusuke tira Keiko das mãos de Hiei, que a feriu com a Lâmina de Conjuração, com ajuda de Kurama e Botan",
+   "ordem": 11.3,
+   "era": "era-detetive",
+   "participantes": [
+    "yusuke",
+    "hiei",
+    "keiko",
+    "kurama",
+    "botan"
+   ],
+   "causas": [
+    "ev-yusuke-morre"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "reliquia-roubada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-casos",
+   "lugar": "sarayashiki"
+  },
+  {
+   "id": "ev-kurama-espelho",
+   "titulo": "Kurama rouba o Espelho das Trevas para curar a mãe; Yusuke o salva e os dois viram aliados",
+   "ordem": 11.5,
+   "era": "era-detetive",
+   "participantes": [
+    "kurama",
+    "yusuke"
+   ],
+   "causas": [
+    "ev-hiei-keiko"
+   ],
+   "gatilhos": [
+    "doenca-grave",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-casos",
+   "lugar": "sarayashiki"
+  },
+  {
+   "id": "ev-anime-espelho",
+   "titulo": "no anime, o espelho cancela o sacrifício de Yusuke e Kurama",
+   "ordem": 11.6,
+   "era": "era-detetive",
+   "participantes": [
+    "yusuke",
+    "kurama"
+   ],
+   "causas": [
+    "ev-kurama-espelho"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-casos",
+   "lugar": "sarayashiki",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-musashi",
+   "titulo": "Kuwabara vence Musashi com a nova Espada Espiritual",
+   "ordem": 11.7,
+   "era": "era-detetive",
+   "participantes": [
+    "kuwabara",
+    "musashi"
+   ],
+   "causas": [
+    "ev-kurama-espelho"
+   ],
+   "gatilhos": [
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-casos",
+   "lugar": "sarayashiki"
+  },
+  {
+   "id": "ev-torneio-genkai",
+   "titulo": "Genkai faz um torneio nas montanhas para achar um sucessor; Yusuke e Kuwabara entram, e Yusuke procura Rando",
+   "ordem": 19.3,
+   "era": "era-detetive",
+   "participantes": [
+    "genkai",
+    "yusuke",
+    "kuwabara"
+   ],
+   "causas": [
+    "ev-tesouros"
+   ],
+   "gatilhos": [
+    "torneio",
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh"
+   ],
+   "arco": "arco-genkai",
+   "lugar": "templo-genkai"
+  },
+  {
+   "id": "ev-kazemaru",
+   "titulo": "Yusuke vence Kazemaru, mais por sorte",
+   "ordem": 19.5,
+   "era": "era-detetive",
+   "participantes": [
+    "yusuke",
+    "kazemaru"
+   ],
+   "causas": [
+    "ev-torneio-genkai"
+   ],
+   "gatilhos": [
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-genkai",
+   "lugar": "templo-genkai"
+  },
+  {
+   "id": "ev-kibano",
+   "titulo": "Yusuke derrota Kibano com esperteza",
+   "ordem": 19.7,
+   "era": "era-detetive",
+   "participantes": [
+    "yusuke",
+    "kibano"
+   ],
+   "causas": [
+    "ev-kazemaru"
+   ],
+   "gatilhos": [
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-genkai",
+   "lugar": "templo-genkai"
+  },
+  {
+   "id": "ev-treino-genkai",
+   "titulo": "depois do torneio, Yusuke treina meses com Genkai e controla melhor a aura",
+   "ordem": 20.3,
+   "era": "era-detetive",
+   "participantes": [
+    "yusuke",
+    "genkai"
+   ],
+   "causas": [
+    "ev-rando"
+   ],
+   "gatilhos": [
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh"
+   ],
+   "arco": "arco-genkai",
+   "lugar": "templo-genkai"
+  },
+  {
+   "id": "ev-insetos",
+   "titulo": "as Quatro Feras soltam insetos parasitas para forçar a entrada no Mundo Espiritual e Yusuke vai ao Castelo Labirinto",
+   "ordem": 29.5,
+   "era": "era-detetive",
+   "participantes": [
+    "yusuke",
+    "koenma",
+    "suzaku"
+   ],
+   "causas": [
+    "ev-treino-genkai"
+   ],
+   "gatilhos": [
+    "ameaca",
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-feras",
+   "lugar": "castelo-labirinto"
+  },
+  {
+   "id": "ev-genbu",
+   "titulo": "Kurama vence Genbu; Kuwabara vence Byakko",
+   "ordem": 29.6,
+   "era": "era-detetive",
+   "participantes": [
+    "kurama",
+    "genbu",
+    "kuwabara",
+    "byakko"
+   ],
+   "causas": [
+    "ev-insetos"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-feras",
+   "lugar": "castelo-labirinto"
+  },
+  {
+   "id": "ev-byakko",
+   "titulo": "Seiryu mata Byakko",
+   "ordem": 29.7,
+   "era": "era-detetive",
+   "participantes": [
+    "seiryu",
+    "byakko"
+   ],
+   "causas": [
+    "ev-genbu"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "byakko",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-feras",
+   "lugar": "castelo-labirinto"
+  },
+  {
+   "id": "ev-seiryu",
+   "titulo": "Hiei corta Seiryu em pedaços",
+   "ordem": 29.8,
+   "era": "era-detetive",
+   "participantes": [
+    "hiei",
+    "seiryu"
+   ],
+   "causas": [
+    "ev-byakko"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [
+    {
+     "personagem": "seiryu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-feras",
+   "lugar": "castelo-labirinto"
+  },
+  {
+   "id": "ev-roto",
+   "titulo": "contra o Time Diabo Alegre, Hiei fere Zeru e uma planta plantada por Kurama mata Roto",
+   "ordem": 40.3,
+   "era": "era-detetive",
+   "participantes": [
+    "hiei",
+    "zeru",
+    "kurama",
+    "roto"
+   ],
+   "causas": [
+    "ev-convite"
+   ],
+   "gatilhos": [
+    "torneio"
+   ],
+   "muda": [
+    {
+     "personagem": "roto",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-trevas",
+   "lugar": "ilha-enfrentamento"
+  },
+  {
+   "id": "ev-ichigaki",
+   "titulo": "contra o Time Ichigaki, o Lutador Mascarado destrói os nós que escravizavam o sangue e vence a rodada",
+   "ordem": 40.5,
+   "era": "era-detetive",
+   "participantes": [
+    "genkai",
+    "ichigaki",
+    "yusuke"
+   ],
+   "causas": [
+    "ev-roto"
+   ],
+   "gatilhos": [
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-trevas",
+   "lugar": "ilha-enfrentamento"
+  },
+  {
+   "id": "ev-risho",
+   "titulo": "contra o Time dos Canalizadores das Sombras, Kuwabara vence Risho depois de ser curado por Yukina",
+   "ordem": 40.6,
+   "era": "era-detetive",
+   "participantes": [
+    "kuwabara",
+    "risho",
+    "yukina"
+   ],
+   "causas": [
+    "ev-ichigaki"
+   ],
+   "gatilhos": [
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-trevas",
+   "lugar": "ilha-enfrentamento"
+  },
+  {
+   "id": "ev-toguro-velho",
+   "titulo": "na final, Kuwabara vence o Toguro mais velho",
+   "ordem": 41.5,
+   "era": "era-detetive",
+   "participantes": [
+    "kuwabara",
+    "toguro-velho",
+    "toguro"
+   ],
+   "causas": [
+    "ev-genkai-morta"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-trevas",
+   "lugar": "ilha-enfrentamento"
+  },
+  {
+   "id": "ev-karasu",
+   "titulo": "Kurama mata Karasu, que vence por um detalhe; Hiei vence Bui",
+   "ordem": 41.7,
+   "era": "era-detetive",
+   "participantes": [
+    "kurama",
+    "karasu",
+    "hiei",
+    "bui"
+   ],
+   "causas": [
+    "ev-toguro-velho"
+   ],
+   "gatilhos": [
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-trevas",
+   "lugar": "ilha-enfrentamento"
+  },
+  {
+   "id": "ev-anime-sakyo",
+   "titulo": "no anime, Sakyo corteja Shizuru",
+   "ordem": 41.8,
+   "era": "era-detetive",
+   "participantes": [
+    "sakyo",
+    "shizuru"
+   ],
+   "causas": [
+    "ev-convite"
+   ],
+   "gatilhos": [
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-trevas",
+   "lugar": "ilha-enfrentamento",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-mitarai",
+   "titulo": "Kuwabara vence Mitarai com a Espada Dimensional",
+   "ordem": 50.3,
+   "era": "era-detetive",
+   "participantes": [
+    "kuwabara",
+    "mitarai"
+   ],
+   "causas": [
+    "ev-sensui-portal"
+   ],
+   "gatilhos": [
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-sensui"
+  },
+  {
+   "id": "ev-hagiri",
+   "titulo": "Hiei poupa Hagiri, que depois aparece vivo",
+   "ordem": 50.4,
+   "era": "era-detetive",
+   "participantes": [
+    "hiei",
+    "hagiri"
+   ],
+   "causas": [
+    "ev-sensui-portal"
+   ],
+   "gatilhos": [
+    "inimigo-ferido-a-merce"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-sensui"
+  },
+  {
+   "id": "ev-kamiya",
+   "titulo": "Yusuke mata Kamiya, que é revivido e preso",
+   "ordem": 50.5,
+   "era": "era-detetive",
+   "participantes": [
+    "yusuke",
+    "kamiya"
+   ],
+   "causas": [
+    "ev-sensui-portal"
+   ],
+   "gatilhos": [
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-sensui"
+  },
+  {
+   "id": "ev-amanuma",
+   "titulo": "Kurama mata Amanuma, revivido pela chupeta de Koenma",
+   "ordem": 50.6,
+   "era": "era-detetive",
+   "participantes": [
+    "kurama",
+    "amanuma",
+    "koenma"
+   ],
+   "causas": [
+    "ev-sensui-portal"
+   ],
+   "gatilhos": [
+    "culpa-por-morte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-sensui"
+  },
+  {
+   "id": "ev-sensui-morre",
+   "titulo": "Sensui morre de uma doença terminal e deseja renascer como demônio",
+   "ordem": 52.5,
+   "era": "era-detetive",
+   "participantes": [
+    "sensui",
+    "itsuki",
+    "yusuke"
+   ],
+   "causas": [
+    "ev-sensui-cai"
+   ],
+   "gatilhos": [
+    "morte-anunciada"
+   ],
+   "muda": [
+    {
+     "personagem": "sensui",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-sensui",
+   "lugar": "terras-makai"
+  },
+  {
+   "id": "ev-mukuro-hiei",
+   "titulo": "Mukuro recruta Hiei; Yomi, Mukuro e Raizen disputam o Makai",
+   "ordem": 60.5,
+   "era": "era-makai",
+   "participantes": [
+    "mukuro",
+    "hiei",
+    "yomi"
+   ],
+   "causas": [
+    "ev-raizen-morre"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro",
+    "eleicao-ou-sucessao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-makai",
+   "lugar": "terras-makai"
+  },
+  {
+   "id": "ev-shigure",
+   "titulo": "no torneio, Hiei perde para Mukuro e Shigure perde para Kurama",
+   "ordem": 61.5,
+   "era": "era-makai",
+   "participantes": [
+    "hiei",
+    "mukuro",
+    "shigure",
+    "kurama"
+   ],
+   "causas": [
+    "ev-torneio-makai"
+   ],
+   "gatilhos": [
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-makai",
+   "lugar": "terras-makai"
+  },
+  {
+   "id": "ev-anime-shigure",
+   "titulo": "no anime, Shigure aparentemente se mata",
+   "ordem": 61.7,
+   "era": "era-makai",
+   "participantes": [
+    "shigure"
+   ],
+   "causas": [
+    "ev-shigure"
+   ],
+   "gatilhos": [
+    "perda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-makai",
+   "lugar": "terras-makai",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-pedido-keiko",
+   "titulo": "Yusuke parte para o Makai, promete voltar e pede Keiko em casamento",
+   "ordem": 70.5,
+   "era": "era-portas-abertas",
+   "participantes": [
+    "yusuke",
+    "keiko"
+   ],
+   "causas": [
+    "ev-koenma-rei"
+   ],
+   "gatilhos": [
+    "juramento",
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-fim",
+   "lugar": "sarayashiki"
+  },
+  {
+   "id": "ev-kuwabara-exames",
+   "titulo": "Kuwabara estuda para os exames do colegial",
+   "ordem": 71.3,
+   "era": "era-portas-abertas",
+   "participantes": [
+    "kuwabara"
+   ],
+   "causas": [
+    "ev-koenma-rei"
+   ],
+   "gatilhos": [
+    "sonho-de-ser-o-maior"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-fim"
+  },
+  {
+   "id": "ev-depois-yyh",
+   "titulo": "Keiko entra na faculdade para ser professora; Hiei patrulha o Makai; Yukina mora com os Kuwabara",
+   "ordem": 71.5,
+   "era": "era-portas-abertas",
+   "participantes": [
+    "keiko",
+    "hiei",
+    "yukina"
+   ],
+   "causas": [
+    "ev-pedido-keiko"
+   ],
+   "gatilhos": [
+    "volta-para-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-fim"
+  },
+  {
+   "id": "ev-filme-yakumo",
+   "titulo": "em Poltergeist Report, Yakumo, servo do Mundo Inferior, sela o Mundo Espiritual e sequestra Botan; Yusuke o derruba com o Reigun",
+   "ordem": 80,
+   "era": "era-portas-abertas",
+   "participantes": [
+    "yakumo",
+    "yusuke",
+    "botan",
+    "kurama",
+    "hiei",
+    "kuwabara",
+    "hinageshi"
+   ],
+   "causas": [
+    "ev-trevas-final"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [
+    {
+     "personagem": "yakumo",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-yyh-poltergeist"
+   ],
+   "cont": "filmes"
+  },
+  {
+   "id": "ev-filme-raiko",
+   "titulo": "no filme, Kurama mata um demônio disfarçado de Kuronue; Hiei mata Raiko; Kuwabara vence Majari",
+   "ordem": 79,
+   "era": "era-portas-abertas",
+   "participantes": [
+    "kurama",
+    "hiei",
+    "kuwabara",
+    "raiko",
+    "majari"
+   ],
+   "causas": [
+    "ev-trevas-final"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "traicao-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "raiko",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-yyh-poltergeist"
+   ],
+   "cont": "filmes"
+  },
+  {
+   "id": "ev-nf-yusuke",
+   "titulo": "na série da Netflix, Yusuke morre salvando uma criança de um motorista infectado por uma criatura do Makai e aceita voltar como Detetive Espiritual",
+   "ordem": 90,
+   "era": "era-detetive",
+   "participantes": [
+    "yusuke",
+    "keiko",
+    "koenma"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "morte-e-mundo-espiritual"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-netflix"
+   ],
+   "lugar": "sarayashiki",
+   "cont": "netflix"
+  },
+  {
+   "id": "ev-nf-yukina",
+   "titulo": "na Netflix, Hiei acha uma Lágrima de Gelo que leva à koorime presa, sua irmã Yukina",
+   "ordem": 91,
+   "era": "era-detetive",
+   "participantes": [
+    "hiei",
+    "yukina",
+    "yusuke"
+   ],
+   "causas": [
+    "ev-nf-yusuke"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-netflix"
+   ],
+   "cont": "netflix"
+  },
+  {
+   "id": "ev-nf-toguro",
+   "titulo": "na Netflix, Sakyo põe os Toguro para guardar Tarukane; o Toguro mais novo mata Genkai",
+   "ordem": 92,
+   "era": "era-detetive",
+   "participantes": [
+    "sakyo",
+    "toguro",
+    "toguro-velho",
+    "tarukane",
+    "genkai"
+   ],
+   "causas": [
+    "ev-nf-yukina"
+   ],
+   "gatilhos": [
+    "morte-do-mentor"
+   ],
+   "muda": [
+    {
+     "personagem": "genkai",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-yyh-netflix"
+   ],
+   "cont": "netflix"
+  },
+  {
+   "id": "ev-nf-fim",
+   "titulo": "na Netflix, Yusuke vence o Toguro mais novo com o Reigun; Sakyo fecha a fenda para o Makai e se mata",
+   "ordem": 93,
+   "era": "era-detetive",
+   "participantes": [
+    "yusuke",
+    "toguro",
+    "sakyo",
+    "koenma"
+   ],
+   "causas": [
+    "ev-nf-toguro"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [
+    {
+     "personagem": "toguro",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "sakyo",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-yyh-netflix"
+   ],
+   "cont": "netflix"
+  },
+  {
    "id": "ev-tesouros",
    "titulo": "Yusuke recupera três tesouros roubados por Hiei, Kurama e Goki",
    "ordem": 11,
@@ -112,7 +968,7 @@
   },
   {
    "id": "ev-quatro-feras",
-   "titulo": "Yusuke, Kuwabara, Kurama e Hiei derrotam as Quatro Feras no Castelo Labirinto",
+   "titulo": "Yusuke vence Suzaku, o líder das Quatro Feras, que se divide em sete corpos",
    "ordem": 30,
    "era": "era-detetive",
    "participantes": [
@@ -120,30 +976,16 @@
     "kuwabara",
     "kurama",
     "hiei",
-    "suzaku",
-    "genbu",
-    "byakko",
-    "seiryu"
+    "suzaku"
    ],
    "causas": [
-    "ev-rando"
+    "ev-seiryu"
    ],
    "gatilhos": [
     "grupo-formado",
     "vila-atacada-pelo-vilao"
    ],
-   "muda": [
-    {
-     "personagem": "byakko",
-     "campo": "vivo",
-     "valor": false
-    },
-    {
-     "personagem": "seiryu",
-     "campo": "vivo",
-     "valor": false
-    }
-   ],
+   "muda": [],
    "fontes": [
     "wp-yyh"
    ],
@@ -346,13 +1188,7 @@
     "yu-yu-hakusho:sangue-de-raizen",
     "derrota-esmagadora"
    ],
-   "muda": [
-    {
-     "personagem": "sensui",
-     "campo": "vivo",
-     "valor": false
-    }
-   ],
+   "muda": [],
    "fontes": [
     "wp-yyh"
    ],

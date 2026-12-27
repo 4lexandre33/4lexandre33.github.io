@@ -44,6 +44,240 @@
    "fontes": [
     "wp-cg-personagens"
    ]
+  },
+  {
+   "id": "cavaleiros-negros-t",
+   "termo": "Cavaleiros Negros",
+   "original": "Kuro no Kishidan",
+   "def": "o exército de Zero contra Britannia",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "flj",
+   "termo": "Frente de Libertação do Japão",
+   "original": "Nippon Kaihō Sensen",
+   "def": "a maior resistência antes dos Cavaleiros Negros",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "quatro-espadas",
+   "termo": "Quatro Espadas Sagradas",
+   "original": "Shiseiken",
+   "def": "a unidade de elite de Tohdoh",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "seis-casas",
+   "termo": "Seis Casas de Kyoto",
+   "original": "Kyōto Rokke",
+   "def": "a sociedade secreta da antiga elite japonesa",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "tavola-redonda",
+   "termo": "Cavaleiros da Távola Redonda",
+   "original": "Knights of the Round",
+   "def": "os doze cavaleiros do imperador",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "lancelot",
+   "termo": "Lancelot",
+   "original": "Lancelot",
+   "def": "o Knightmare de Suzaku",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "guren",
+   "termo": "Guren Mk-II",
+   "original": "Guren Nishiki",
+   "def": "o Knightmare de Kallen",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "shinkiro",
+   "termo": "Shinkirō",
+   "original": "Shinkirō",
+   "def": "o Knightmare de Zero na segunda temporada",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "ikaruga",
+   "termo": "Ikaruga",
+   "original": "Ikaruga",
+   "def": "a nau capitânia dos Cavaleiros Negros",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "ragnarok",
+   "termo": "Conexão Ragnarök",
+   "original": "Ragnarök Connection",
+   "def": "o plano de Charles para refazer o mundo",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "espada-akasha",
+   "termo": "Espada de Akasha",
+   "original": "Sword of Akasha",
+   "def": "a arma da Conexão Ragnarök",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "geass-canceler",
+   "termo": "Geass Canceler",
+   "original": "Geass Canceler",
+   "def": "o Geass que anula outros Geass",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "gefjun",
+   "termo": "Gefjun Disturber",
+   "original": "Gefjun Disturber",
+   "def": "campo que desliga a tecnologia de sakuradite",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "fleija-t",
+   "termo": "F.L.E.I.J.A.",
+   "original": "F.L.E.I.J.A.",
+   "def": "bomba que vaporiza tudo num raio",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "sakuradite",
+   "termo": "sakuradite",
+   "original": "sakuradite",
+   "def": "o mineral que move a tecnologia",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "zona-especial",
+   "termo": "Zona Administrativa Especial do Japão",
+   "original": "Special Administrative Zone of Japan",
+   "def": "a terra japonesa anunciada por Euphemia",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "britannia-t",
+   "termo": "Sacro Império da Britannia",
+   "original": "Holy Britannian Empire",
+   "def": "a superpotência de Charles",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "fun",
+   "termo": "Federação Unida das Nações",
+   "original": "United Federation of Nations",
+   "def": "a aliança cujos soldados são os Cavaleiros Negros",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "federacao-chinesa",
+   "termo": "Federação Chinesa",
+   "original": "Chinese Federation",
+   "def": "a monarquia da Tianzi",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "grandes-eunucos",
+   "termo": "Grandes Eunucos",
+   "original": "High Eunuchs",
+   "def": "os oito que mandam na Federação Chinesa",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "europia",
+   "termo": "República Unida da Europia",
+   "original": "United Republic of Europia",
+   "def": "a superpotência democrática da Europa",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "camelot",
+   "termo": "Camelot",
+   "original": "Camelot",
+   "def": "a divisão de pesquisa de Lloyd",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "puristas",
+   "termo": "Puristas",
+   "original": "Purebloods",
+   "def": "a facção de Jeremiah e Kewell",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "britannico-honorario",
+   "termo": "britânico honorário",
+   "original": "Honorary Britannian",
+   "def": "status de japoneses que servem a Britannia",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "elevens",
+   "termo": "Onze",
+   "original": "Elevens",
+   "def": "termo pejorativo para os japoneses",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
+  },
+  {
+   "id": "mundo-c",
+   "termo": "Mundo C",
+   "original": "C's World",
+   "def": "o mundo para onde Shamna quer levar Nunnally",
+   "fontes": [
+    "wp-cg-personagens"
+   ]
   }
  ]
 }

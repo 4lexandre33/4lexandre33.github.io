@@ -314,22 +314,22 @@
     "id": "era-r1",
     "nome": "Lelouch of the Rebellion (R1)",
     "ancora": "obra",
-    "primeiro": "em Shinjuku, C.C. dá o Geass a Lelouch",
-    "eventos": 5
+    "primeiro": "Clovis ordena arrasar o gueto de Shinjuku depois que a cápsula de C.C. é roubada",
+    "eventos": 13
    },
    {
     "id": "era-r2",
     "nome": "R2 e o Réquiem Zero",
     "ancora": "obra",
     "primeiro": "Lelouch recupera as memórias com C.C. e volta a ser Zero",
-    "eventos": 6
+    "eventos": 11
    },
    {
     "id": "era-depois",
     "nome": "Depois do Réquiem",
     "ancora": "depois-da-obra",
     "primeiro": "Suzaku assume o manto de Zero; Ohgi vira primeiro-ministro; Jeremiah e Anya plantam laranjas",
-    "eventos": 1
+    "eventos": 2
    }
   ]
  },
@@ -891,29 +891,29 @@
     "id": "era-alma-torran",
     "nome": "Alma Torran",
     "ancora": "antes-da-obra",
-    "primeiro": "Arba e Ill Ilah destroem Alma Torran; Sheba morre; Solomon cria o mundo atual",
-    "eventos": 1
+    "primeiro": "em Alma Torran, Solomon lidera a rebelião contra os magos ortodoxos de David",
+    "eventos": 4
    },
    {
     "id": "era-sinbad",
     "nome": "As aventuras de Sinbad",
     "ancora": "antes-da-obra",
     "primeiro": "Sinbad conquista Baal aos 14 anos; Esra morre depois que ele volta",
-    "eventos": 4
+    "eventos": 5
    },
    {
     "id": "era-aladdin",
     "nome": "A jornada de Aladdin",
     "ancora": "obra",
-    "primeiro": "Aladdin conhece Alibaba",
-    "eventos": 9
+    "primeiro": "o incêndio no palácio provocado por Cassim, que roubava o tesouro real, leva à morte do rei Rashid",
+    "eventos": 32
    },
    {
     "id": "era-alianca",
     "nome": "A Aliança Internacional",
     "ancora": "obra",
-    "primeiro": "forma-se a Aliança Internacional; escravidão e recrutamento forçado são abolidos",
-    "eventos": 3
+    "primeiro": "revivido, Alibaba aprende com a Mãe Dragão, ao lado de Judar, que David corrompeu Ill Ilah",
+    "eventos": 7
    }
   ]
  },
@@ -1028,15 +1028,15 @@
     "id": "era-obra",
     "nome": "Britannia na história",
     "ancora": "obra",
-    "primeiro": "Elizabeth procura Meliodas na taverna Chapéu de Javali para limpar o nome dos Pecados",
-    "eventos": 12
+    "primeiro": "os Cavaleiros Sacros dão um golpe em Liones e tomam o controle",
+    "eventos": 26
    },
    {
     "id": "era-four-knights",
     "nome": "Era dos Quatro Cavaleiros",
     "ancora": "depois-da-obra",
     "primeiro": "Meliodas casa com Elizabeth e vira rei de Liones; Diane casa com King; Ban com Elaine",
-    "eventos": 3
+    "eventos": 7
    }
   ]
  },
@@ -1217,14 +1217,14 @@
     "nome": "O Novo Mundo",
     "ancora": "obra",
     "primeiro": "YGGDRASIL desliga e Ainz e os NPCs vão parar no Novo Mundo",
-    "eventos": 6
+    "eventos": 20
    },
    {
     "id": "era-reino-feiticeiro",
     "nome": "O Reino Feiticeiro",
     "ancora": "obra",
-    "primeiro": "Gazef morre num duelo com Ainz, que impede a ressurreição dele",
-    "eventos": 6
+    "primeiro": "grupos de trabalhadores invadem Nazarick e morrem, entre eles a Foresight; Shalltear mata Arche e Hamsuke mata Erya",
+    "eventos": 16
    }
   ]
  },
@@ -1553,21 +1553,21 @@
     "nome": "O detetive espiritual",
     "ancora": "obra",
     "primeiro": "Yusuke morre salvando uma criança e volta à vida pelas provas de Koenma",
-    "eventos": 11
+    "eventos": 32
    },
    {
     "id": "era-makai",
     "nome": "A sucessão do Mundo dos Demônios",
     "ancora": "obra",
     "primeiro": "Raizen morre de fome e Yusuke herda seu território",
-    "eventos": 2
+    "eventos": 4
    },
    {
     "id": "era-portas-abertas",
     "nome": "As portas abertas",
     "ancora": "depois-da-obra",
     "primeiro": "Koenma substitui o Rei Enma e abre a passagem entre os mundos",
-    "eventos": 2
+    "eventos": 5
    }
   ]
  },

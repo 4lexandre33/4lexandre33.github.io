@@ -44,6 +44,231 @@
    "fontes": [
     "wp-sds-personagens"
    ]
+  },
+  {
+   "id": "full-counter",
+   "termo": "Full Counter",
+   "original": "Full Counter",
+   "def": "o poder de Meliodas de devolver magias",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "criacao",
+   "termo": "Criação",
+   "original": "Creation",
+   "def": "o poder de Diane sobre a terra",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "sete-pecados-t",
+   "termo": "Sete Pecados Capitais",
+   "original": "Seven Deadly Sins",
+   "def": "os sete cavaleiros com marcas de animal",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "cavaleiro-sacro",
+   "termo": "Cavaleiro Sacro",
+   "original": "Holy Knight",
+   "def": "os cavaleiros de elite de Liones",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "dez-mandamentos-t",
+   "termo": "Dez Mandamentos",
+   "original": "Ten Commandments",
+   "def": "os demônios com fragmentos da alma do Rei Demônio",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "sol",
+   "termo": "Sol",
+   "original": "Sunshine",
+   "def": "a Graça de Mael usada por Escanor",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "purgatorio",
+   "termo": "Purgatório",
+   "original": "Purgatory",
+   "def": "para onde vai a alma de Meliodas",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "quatro-males",
+   "termo": "Quatro Males",
+   "original": "Four Evils",
+   "def": "os cavaleiros de Camelot de Ironside",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "cajados-caos",
+   "termo": "Cajados do Caos",
+   "original": "Chaos Staves",
+   "def": "cajados para usar a magia do Caos",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "talismas-negros",
+   "termo": "Talismãs Negros",
+   "original": "Dark Talismans",
+   "def": "cavaleiros sacros assassinos",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "cla-demonio",
+   "termo": "Clã dos Demônios",
+   "original": "Demon Clan",
+   "def": "a raça que lutou contra as Deusas",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "raca-deusas",
+   "termo": "Raça das Deusas",
+   "original": "Goddess Race",
+   "def": "a raça da Deusa Suprema",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "stigma",
+   "termo": "Stigma",
+   "original": "Stigma",
+   "def": "a aliança de humanos, gigantes e fadas",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "caos-t",
+   "termo": "Caos",
+   "original": "Chaos",
+   "def": "a entidade que criou o Rei Demônio e a Deusa Suprema",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "sete-coracoes",
+   "termo": "sete corações",
+   "original": "seven hearts",
+   "def": "a vitalidade dos demônios de alto escalão",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "induras",
+   "termo": "Indura",
+   "original": "Indura",
+   "def": "demônios que trocam os corações por poder",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "fogo-purgatorio",
+   "termo": "fogo do Purgatório",
+   "original": "Purgatory Fire",
+   "def": "o fogo dos demônios menores",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "demonios-cores",
+   "termo": "demônios vermelhos, cinzas e azuis",
+   "original": "Red, Gray, Blue Demons",
+   "def": "as classes de demônios menores",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "albion",
+   "termo": "Albion",
+   "original": "Albion",
+   "def": "golem de guerra feito pelos demônios",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "caixao-trevas",
+   "termo": "Caixão das Trevas Eternas",
+   "original": "Coffin of Eternal Darkness",
+   "def": "o selo que prende os demônios",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "mae-caos",
+   "termo": "Mãe do Caos",
+   "original": "Mother of Chaos",
+   "def": "a casca que selava o Caos",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "necropole",
+   "termo": "Necrópole",
+   "original": "Necropolis",
+   "def": "a dimensão dos mortos",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "istal",
+   "termo": "Istal",
+   "original": "Istal",
+   "def": "a terra sagrada dos druidas",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "seis-cavaleiros-negros",
+   "termo": "Seis Cavaleiros Negros",
+   "original": "Six Knights of Black",
+   "def": "os vilões do filme Prisioneiros do Céu",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
+  },
+  {
+   "id": "espada-alada",
+   "termo": "Espada Alada",
+   "original": "Winged Sword",
+   "def": "a espada que fere Meliodas no filme",
+   "fontes": [
+    "wp-sds-personagens"
+   ]
   }
  ]
 }

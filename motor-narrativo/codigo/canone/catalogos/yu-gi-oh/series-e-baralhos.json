@@ -5,7 +5,7 @@
    "id": "manga",
    "nome": "Yu-Gi-Oh! (mangá)",
    "protagonista": "Yugi Mutou / Atem",
-   "rival": null,
+   "rival": "Seto Kaiba",
    "regras": [
     "Jogos das Sombras: o espírito do Enigma do Milênio desafia pessoas e revela quem são; quem perde sofre um Jogo de Punição"
    ],
@@ -32,10 +32,12 @@
    "rival": "Zane Truesdale e Chazz Princeton",
    "regras": [
     "foco na Invocação por Fusão",
-    "Super Polimerização funde Jaden a Yubel"
+    "Super Polimerização funde Jaden a Yubel",
+    "dormitórios Slifer Vermelho, Rá Amarelo e Obelisco Azul; Jogos das Sombras selam a alma de quem perde numa carta"
    ],
    "fontes": [
-    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_GX"
+    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_GX",
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_GX_characters"
    ]
   },
   {
@@ -46,10 +48,12 @@
    "regras": [
     "Invocação Sincro: Tuner + não-Tuner somando o nível",
     "Duelos sobre D-Wheels (Turbo Duel)",
-    "Sincro Sombria (só no anime)"
+    "Sincro Sombria (só no anime)",
+    "no formato do WRGP, cada um começa com 4000 pontos e o próximo da equipe assume quando os pontos chegam a zero"
    ],
    "fontes": [
-    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_5D%27s"
+    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_5D%27s",
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_5D%27s_characters"
    ]
   },
   {
@@ -63,7 +67,8 @@
     "Duelos em realidade aumentada (Duel Gazer)"
    ],
    "fontes": [
-    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Zexal"
+    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Zexal",
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_Zexal_characters"
    ]
   },
   {
@@ -73,23 +78,27 @@
    "rival": "Silvio Sawatari",
    "regras": [
     "Invocação Pêndulo: escalas nas Zonas de Pêndulo",
-    "Duelos de Ação com hologramas sólidos"
+    "Duelos de Ação com hologramas sólidos",
+    "quatro métodos de invocação: Fusão, Sincro, Xyz e Pêndulo"
    ],
    "fontes": [
-    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Arc-V"
+    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Arc-V",
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_Arc-V_characters"
    ]
   },
   {
    "id": "vrains",
    "nome": "VRAINS",
-   "protagonista": "Yusaku Fujiki (Playmaker)",
-   "rival": null,
+   "protagonista": "Yusaku Fujiki",
+   "rival": "Varis",
    "regras": [
     "Invocação Link: setas de Link e a Zona de Monstro Extra",
-    "Speed Duels (formato de 2019: 20 a 30 cartas, três zonas, uma Skill)"
+    "Speed Duels (formato de 2019: 20 a 30 cartas, três zonas, uma Skill)",
+    "Skills: a Storm Access de Yusaku põe um monstro Link da Tempestade de Dados no Extra Deck quando os PV dele caem a 1000 ou menos"
    ],
    "fontes": [
-    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_VRAINS"
+    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_VRAINS",
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_VRAINS_characters"
    ]
   },
   {
@@ -101,20 +110,26 @@
     "Rush Duel: invocações normais ilimitadas, efeitos uma vez por turno por cópia, Cartas Lenda"
    ],
    "fontes": [
-    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Sevens"
+    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Sevens",
+    "https://yugipedia.com/wiki/Yuga_Ohdo_(Duel_Links)"
    ]
   },
   {
    "id": "go-rush",
    "nome": "Go Rush!!",
-   "protagonista": "Yudias Velgear, Yuhi e Yuamu",
+   "protagonista": "Yudias Velgear",
    "rival": null,
    "regras": [
     "tipo de monstro Galáxia",
     "Regra Mestra Rush 2 (uma Carta Lenda por tipo)"
    ],
    "fontes": [
-    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Go_Rush!!"
+    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Go_Rush!!",
+    "https://yugipedia.com/wiki/Yudias"
+   ],
+   "coprotagonistas": [
+    "Yuhi",
+    "Yuamu"
    ]
   }
  ],
@@ -192,13 +207,134 @@
    ]
   },
   {
+   "duelista": "Yugi Mutou",
+   "serie": "manga",
+   "baralho": "Mago Negro (ás)",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_characters"
+   ]
+  },
+  {
+   "duelista": "Atem",
+   "serie": "manga",
+   "baralho": "Mago Negro (ás, pela forma Ka)",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_characters"
+   ]
+  },
+  {
+   "duelista": "Jaden Yuki",
+   "serie": "gx",
+   "baralho": "Heróis Elementares (fusão); ás: Herói Elementar Flame Wingman; depois Neo-Espaciais com Herói Elementar Neos, e os dois baralhos juntos",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_GX_characters"
+   ]
+  },
+  {
+   "duelista": "Zane Truesdale",
+   "serie": "gx",
+   "baralho": "Dragão Cibernético; ás: Dragão Cibernético Final; depois Cyberdark, e os dois juntos",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_GX_characters"
+   ]
+  },
+  {
+   "duelista": "Chazz Princeton",
+   "serie": "gx",
+   "baralho": "Ctônicos, depois VWXYZ, Dragão Armado e Ojama; por fim tudo junto (sem ás único)",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_GX_characters"
+   ]
+  },
+  {
+   "duelista": "Yusei Fudo",
+   "serie": "5ds",
+   "baralho": "Sincro com monstros pequenos de vários níveis (Junk); ás: Dragão da Poeira Estelar",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_5D%27s_characters"
+   ]
+  },
+  {
+   "duelista": "Jack Atlas",
+   "serie": "5ds",
+   "baralho": "baralho de \"Poder\"; ás: Arquidemônio Dragão Vermelho",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_5D%27s_characters"
+   ]
+  },
+  {
+   "duelista": "Yuma Tsukumo",
+   "serie": "zexal",
+   "baralho": "baralho herdado do pai, de monstros Luz e Terra; ás: Número 39: Utopia",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_Zexal_characters"
+   ]
+  },
+  {
+   "duelista": "Shark",
+   "serie": "zexal",
+   "baralho": "Peixes da água e das trevas; ases: Número 32: Shark Drake e Black Ray Lancer",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_Zexal_characters"
+   ]
+  },
+  {
    "duelista": "Yuya Sakaki",
    "serie": "arc-v",
-   "baralho": "aparece com Dragão Fantasma de Olhos Ímpares (a página não diz que é o ás)",
+   "baralho": "Performapal, Mágicos e Olhos Ímpares; ás: Dragão Pêndulo de Olhos Ímpares",
    "fontes": [
-    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Arc-V"
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_Arc-V_characters"
+   ]
+  },
+  {
+   "duelista": "Silvio Sawatari",
+   "serie": "arc-v",
+   "baralho": "trocou de baralho (Dardos, Monarcas, Yosenju) até ficar no Abyss Actor (sem ás nomeado)",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_Arc-V_characters"
+   ]
+  },
+  {
+   "duelista": "Yusaku Fujiki",
+   "serie": "vrains",
+   "baralho": "Cyberse de Invocação Link; ases: Decode Talker e Dragão Firewall",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_VRAINS_characters"
+   ]
+  },
+  {
+   "duelista": "Varis",
+   "serie": "vrains",
+   "baralho": "Rokket; ás: Dragão Borreload",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_VRAINS_characters"
+   ]
+  },
+  {
+   "duelista": "Yuga Ohdo",
+   "serie": "sevens",
+   "baralho": "Mágicos (Spellcaster); ás: Mágico de Sevens Road",
+   "fontes": [
+    "https://yugipedia.com/wiki/Yuga_Ohdo_(Duel_Links)",
+    "https://ygorganization.com/?p=52266"
+   ]
+  },
+  {
+   "duelista": "Yudias Velgear",
+   "serie": "go-rush",
+   "baralho": "Galáxia (tipo Galaxy)",
+   "fontes": [
+    "https://yugipedia.com/wiki/Yudias"
+   ]
+  },
+  {
+   "duelista": "Seto Kaiba",
+   "serie": "manga",
+   "baralho": "Olhos Azuis; ás: Dragão Branco de Olhos Azuis",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_characters"
    ]
   }
  ],
- "lacunas": "As páginas lidas não dizem o baralho de Jaden, Zane, Chazz, Yuma, Shark, Silvio, Yusaku, Yuga e Yudias, nem o de Bakura e Marik."
+ "lacunas": "Sevens e Go Rush!! não têm rival fixo nas fontes lidas; Go Rush!! tem Yudias como protagonista (Yugipedia), e o baralho dos gêmeos Yuhi e Yuamu não aparece nas fontes. Os baralhos de Bakura e Marik também não."
 }

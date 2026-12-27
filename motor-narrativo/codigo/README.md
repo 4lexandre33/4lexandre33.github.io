@@ -696,6 +696,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.87.0 · Programa CA: 32 franquias no nível aprofundado
+
+Code Geass, Yu Yu Hakusho, Overlord, Magi e The Seven Deadly Sins entraram no nível aprofundado, com eventos tirados das listas de personagens e, quando existem, dos filmes e das séries derivadas.
+
 ## v5.86.0 · Programa CA: 27 franquias no nível aprofundado
 
 Dez franquias novas no nível aprofundado: Dragon Ball, Naruto, Bleach, My Hero Academia, One Piece, Zatch Bell!, Berserk, Black Clover, JoJo e InuYasha. Os eventos vêm dos resumos de episódios, das listas de personagens e dos artigos de cada parte, com fonte em cada registro.

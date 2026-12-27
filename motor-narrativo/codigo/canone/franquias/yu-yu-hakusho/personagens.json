@@ -991,6 +991,448 @@
     "wp-yyh-personagens"
    ],
    "genero": "m"
+  },
+  {
+   "id": "kuroda",
+   "nome": "Kuroda",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chinpo",
+   "nome": "Chinpo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "musashi",
+   "nome": "Musashi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kazemaru",
+   "nome": "Kazemaru",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kibano",
+   "nome": "Kibano",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "roto",
+   "nome": "Roto",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zeru",
+   "nome": "Zeru",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "imajin",
+   "nome": "Imajin",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gaou",
+   "nome": "Gaou",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gama",
+   "nome": "Gama",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bakuken",
+   "nome": "Bakuken",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "risho",
+   "nome": "Risho",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kintaro",
+   "nome": "Kintaro",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "momotaro",
+   "nome": "Menino Pêssego Venenoso",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "urashima",
+   "nome": "Urashima",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shishiwakamaru",
+   "nome": "Shishiwakamaru",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "suzuki",
+   "nome": "Suzuki",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ichigaki",
+   "nome": "Dr. Ichigaki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "koto",
+   "nome": "Koto",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "juri",
+   "nome": "Juri",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "luka",
+   "nome": "Luka",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sasuga",
+   "nome": "Sasuga",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "natsume",
+   "nome": "Natsume",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "murota",
+   "nome": "Shigeru Murota",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kirishima",
+   "nome": "Kirishima",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "okubo",
+   "nome": "Okubo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sawamura",
+   "nome": "Sawamura",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jorge",
+   "nome": "Jorge Saotome",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "goki",
+   "nome": "Goki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hinageshi",
+   "nome": "Hinageshi",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-poltergeist"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yakumo",
+   "nome": "Yakumo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-poltergeist"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "raiko",
+   "nome": "Raiko",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-poltergeist"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "majari",
+   "nome": "Majari",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-poltergeist"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kuronue",
+   "nome": "Kuronue",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-poltergeist"
+   ],
+   "genero": "m"
   }
  ]
 }

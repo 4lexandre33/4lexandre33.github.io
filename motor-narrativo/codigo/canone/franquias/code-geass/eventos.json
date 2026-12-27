@@ -25,7 +25,8 @@
    ],
    "fontes": [
     "wp-cg-personagens"
-   ]
+   ],
+   "arco": "arco-geass"
   },
   {
    "id": "ev-conquista",
@@ -47,7 +48,621 @@
    "fontes": [
     "wp-cg"
    ],
+   "arco": "arco-geass",
    "lugar": "area-11"
+  },
+  {
+   "id": "ev-shinjuku",
+   "titulo": "Clovis ordena arrasar o gueto de Shinjuku depois que a cápsula de C.C. é roubada",
+   "ordem": 9.5,
+   "era": "era-r1",
+   "participantes": [
+    "clovis",
+    "cc",
+    "lelouch",
+    "suzaku"
+   ],
+   "causas": [
+    "ev-conquista"
+   ],
+   "gatilhos": [
+    "invasao",
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-geass",
+   "lugar": "shinjuku-gueto"
+  },
+  {
+   "id": "ev-narita",
+   "titulo": "na batalha de Narita, Kallen vence Jeremiah",
+   "ordem": 12.3,
+   "era": "era-r1",
+   "participantes": [
+    "kallen",
+    "jeremiah-gottwald",
+    "lelouch",
+    "cornelia"
+   ],
+   "causas": [
+    "ev-zero"
+   ],
+   "gatilhos": [
+    "guerra-declarada",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-cavaleiros-negros"
+  },
+  {
+   "id": "ev-jlf",
+   "titulo": "a campanha de Cornelia na Área 11 acaba com a Frente de Libertação do Japão",
+   "ordem": 12.5,
+   "era": "era-r1",
+   "participantes": [
+    "cornelia",
+    "kyoshiro-tohdoh",
+    "guilford"
+   ],
+   "causas": [
+    "ev-narita"
+   ],
+   "gatilhos": [
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-cavaleiros-negros",
+   "lugar": "area-11"
+  },
+  {
+   "id": "ev-mao",
+   "titulo": "Mao manipula Shirley para tentar matar Lelouch",
+   "ordem": 12.7,
+   "era": "era-r1",
+   "participantes": [
+    "mao",
+    "shirley-fenette",
+    "lelouch",
+    "cc"
+   ],
+   "causas": [
+    "ev-narita"
+   ],
+   "gatilhos": [
+    "assassino-entre-nos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-cavaleiros-negros"
+  },
+  {
+   "id": "ev-shirley-villetta",
+   "titulo": "Shirley atira em Villetta para guardar o segredo de Lelouch, que apaga as memórias dela sobre ele",
+   "ordem": 12.8,
+   "era": "era-r1",
+   "participantes": [
+    "shirley-fenette",
+    "villetta-nu",
+    "lelouch"
+   ],
+   "causas": [
+    "ev-mao"
+   ],
+   "gatilhos": [
+    "perda-de-memoria",
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-cavaleiros-negros"
+  },
+  {
+   "id": "ev-tohdoh",
+   "titulo": "Tohdoh é capturado e depois resgatado pelos Cavaleiros Negros",
+   "ordem": 19.5,
+   "era": "era-r1",
+   "participantes": [
+    "kyoshiro-tohdoh",
+    "lelouch",
+    "kallen"
+   ],
+   "causas": [
+    "ev-jlf"
+   ],
+   "gatilhos": [
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-rebeliao-negra"
+  },
+  {
+   "id": "ev-ohgi-baleado",
+   "titulo": "na rebelião, Villetta atira em Ohgi",
+   "ordem": 20.5,
+   "era": "era-r1",
+   "participantes": [
+    "villetta-nu",
+    "kaname-ohgi"
+   ],
+   "causas": [
+    "ev-euphemia"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-rebeliao-negra",
+   "lugar": "toquio-concessao"
+  },
+  {
+   "id": "ev-kaguya-foge",
+   "titulo": "depois da rebelião, Kaguya escapa",
+   "ordem": 21.2,
+   "era": "era-r1",
+   "participantes": [
+    "kaguya-sumeragi"
+   ],
+   "causas": [
+    "ev-rebeliao-negra"
+   ],
+   "gatilhos": [
+    "fuga-de-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-rebeliao-negra"
+  },
+  {
+   "id": "ev-nunnally-vice",
+   "titulo": "Nunnally é nomeada vice-rei da Área 11",
+   "ordem": 30.2,
+   "era": "era-r2",
+   "participantes": [
+    "nunnally",
+    "suzaku"
+   ],
+   "causas": [
+    "ev-memorias-voltam"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-r2",
+   "lugar": "area-11"
+  },
+  {
+   "id": "ev-federacao",
+   "titulo": "Li Xingke ajuda os Cavaleiros Negros num golpe que impede o casamento de Odysseus com a Tianzi; os Grandes Eunucos são executados",
+   "ordem": 30.5,
+   "era": "era-r2",
+   "participantes": [
+    "li-xingke",
+    "tianzi",
+    "odysseus",
+    "lelouch"
+   ],
+   "causas": [
+    "ev-memorias-voltam"
+   ],
+   "gatilhos": [
+    "casamento-arranjado",
+    "golpe-de-estado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-r2"
+  },
+  {
+   "id": "ev-traicao",
+   "titulo": "no Ikaruga, Schneizel revela quem é Zero e os Cavaleiros Negros o traem; Diethard anuncia a morte de Zero",
+   "ordem": 32.3,
+   "era": "era-r2",
+   "participantes": [
+    "schneizel",
+    "lelouch",
+    "kaname-ohgi",
+    "diethard-ried"
+   ],
+   "causas": [
+    "ev-shirley-morta"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao",
+    "identidade-dupla"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-r2"
+  },
+  {
+   "id": "ev-fleija",
+   "titulo": "sob Geass, Suzaku dispara a F.L.E.I.J.A. de Nina sobre Tóquio, com mais de 35 milhões de vítimas",
+   "ordem": 31.5,
+   "era": "era-r2",
+   "participantes": [
+    "suzaku",
+    "nina-einstein",
+    "lelouch",
+    "nunnally"
+   ],
+   "causas": [
+    "ev-shirley-morta"
+   ],
+   "gatilhos": [
+    "code-geass:geass-descontrolado",
+    "culpa-por-morte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-r2",
+   "lugar": "toquio-concessao"
+  },
+  {
+   "id": "ev-refens",
+   "titulo": "Lelouch conquista o Japão, toma como reféns os líderes da Federação Unida das Nações e vira imperador",
+   "ordem": 39.5,
+   "era": "era-r2",
+   "participantes": [
+    "lelouch",
+    "suzaku"
+   ],
+   "causas": [
+    "ev-charles-dissolvido"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-requiem"
+  },
+  {
+   "id": "ev-schneizel-segue",
+   "titulo": "Schneizel continua sob o Geass, agora seguindo Suzaku",
+   "ordem": 50.5,
+   "era": "era-depois",
+   "participantes": [
+    "schneizel",
+    "suzaku"
+   ],
+   "causas": [
+    "ev-requiem-zero"
+   ],
+   "gatilhos": [
+    "poder-de-comando"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-personagens"
+   ],
+   "arco": "arco-requiem"
+  },
+  {
+   "id": "ev-narva",
+   "titulo": "em Narva, a W-0 abre uma rota de fuga; Leila assume o comando e Akito é o único da W-0 que volta vivo",
+   "ordem": 25.1,
+   "era": "era-r1",
+   "participantes": [
+    "akito-hyuga",
+    "leila-malcal"
+   ],
+   "causas": [
+    "ev-akito"
+   ],
+   "gatilhos": [
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-akito"
+   ],
+   "arco": "arco-akito",
+   "cont": "akito"
+  },
+  {
+   "id": "ev-w0-recrutas",
+   "titulo": "Akito vira primeiro-tenente, Leila comanda a W-0 e o grupo de Ryo Sayama entra na unidade",
+   "ordem": 25.2,
+   "era": "era-r1",
+   "participantes": [
+    "akito-hyuga",
+    "leila-malcal",
+    "ryo-sayama",
+    "yukiya-naruse",
+    "ayano-kosaka"
+   ],
+   "causas": [
+    "ev-narva"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-akito"
+   ],
+   "arco": "arco-akito",
+   "cont": "akito"
+  },
+  {
+   "id": "ev-slonim",
+   "titulo": "em Slonim, a W-0 cai numa emboscada de Shin Hyuga; sob o Geass do irmão, Akito quase mata Ashley",
+   "ordem": 25.3,
+   "era": "era-r1",
+   "participantes": [
+    "akito-hyuga",
+    "shin-hyuga",
+    "ashley-ashra"
+   ],
+   "causas": [
+    "ev-w0-recrutas"
+   ],
+   "gatilhos": [
+    "ataque-surpresa",
+    "rivalidade-de-irmaos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-akito"
+   ],
+   "arco": "arco-akito",
+   "cont": "akito"
+  },
+  {
+   "id": "ev-arca",
+   "titulo": "Shin planeja lançar mísseis contra Pendragon; Akito afasta Leila dele e Yukiya destrói a Arca",
+   "ordem": 25.4,
+   "era": "era-r1",
+   "participantes": [
+    "shin-hyuga",
+    "akito-hyuga",
+    "leila-malcal",
+    "yukiya-naruse"
+   ],
+   "causas": [
+    "ev-slonim"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "yukiya-naruse",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-cg-akito"
+   ],
+   "arco": "arco-akito",
+   "cont": "akito"
+  },
+  {
+   "id": "ev-ashley-muda",
+   "titulo": "traído por Shin, Ashley Ashra passa para os Wyverns e as forças unidas atacam o castelo Weisswolf",
+   "ordem": 25.5,
+   "era": "era-r1",
+   "participantes": [
+    "ashley-ashra",
+    "jean-rowe",
+    "akito-hyuga"
+   ],
+   "causas": [
+    "ev-arca"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-akito"
+   ],
+   "arco": "arco-akito",
+   "cont": "akito"
+  },
+  {
+   "id": "ev-shin-morre",
+   "titulo": "Leila desperta o Geass; Akito e Shin duelam até Jean atirar em Shin e ser trespassada; Shin morre ao lado dela",
+   "ordem": 25.6,
+   "era": "era-r1",
+   "participantes": [
+    "leila-malcal",
+    "akito-hyuga",
+    "shin-hyuga",
+    "jean-rowe"
+   ],
+   "causas": [
+    "ev-ashley-muda"
+   ],
+   "gatilhos": [
+    "rivalidade-de-irmaos",
+    "grande-guerra-final"
+   ],
+   "muda": [
+    {
+     "personagem": "shin-hyuga",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "jean-rowe",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-cg-akito"
+   ],
+   "arco": "arco-akito",
+   "cont": "akito"
+  },
+  {
+   "id": "ev-re-nunnally",
+   "titulo": "um ano depois do Réquiem, Nunnally e Suzaku, como Zero, são emboscados num país do deserto e levados",
+   "ordem": 60,
+   "era": "era-depois",
+   "participantes": [
+    "nunnally",
+    "suzaku"
+   ],
+   "causas": [
+    "ev-depois"
+   ],
+   "gatilhos": [
+    "sequestro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-resurrection"
+   ],
+   "cont": "filmes"
+  },
+  {
+   "id": "ev-re-zilkhstan",
+   "titulo": "Shalio e Shamna, governantes de Zilkhstan, querem usar Nunnally para chegar ao Mundo C",
+   "ordem": 61,
+   "era": "era-depois",
+   "participantes": [
+    "shalio",
+    "shamna",
+    "nunnally"
+   ],
+   "causas": [
+    "ev-re-nunnally"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cg-resurrection"
+   ],
+   "cont": "filmes"
+  },
+  {
+   "id": "ev-re-lelouch",
+   "titulo": "Kallen, Sayoko e Lloyd acham C.C. e um Lelouch revivido mas sem alma; C.C. usa um Portão Aramu e o revive de vez",
+   "ordem": 62,
+   "era": "era-depois",
+   "participantes": [
+    "kallen",
+    "sayoko-shinozaki",
+    "lloyd-asplund",
+    "cc",
+    "lelouch",
+    "suzaku"
+   ],
+   "causas": [
+    "ev-re-zilkhstan"
+   ],
+   "gatilhos": [
+    "renascer-com-memorias"
+   ],
+   "muda": [
+    {
+     "personagem": "lelouch",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-cg-resurrection"
+   ],
+   "cont": "filmes"
+  },
+  {
+   "id": "ev-re-shamna",
+   "titulo": "Lelouch mata Shamna, que volta seis horas com o Geass; ele a vence e tira Nunnally do Mundo C",
+   "ordem": 63,
+   "era": "era-depois",
+   "participantes": [
+    "lelouch",
+    "shamna",
+    "nunnally",
+    "cc"
+   ],
+   "causas": [
+    "ev-re-lelouch"
+   ],
+   "gatilhos": [
+    "regressao-no-tempo"
+   ],
+   "muda": [
+    {
+     "personagem": "shamna",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-cg-resurrection"
+   ],
+   "cont": "filmes"
+  },
+  {
+   "id": "ev-re-ll",
+   "titulo": "Suzaku mata Shalio; Lelouch devolve o título de Zero e parte com C.C. como \"L.L.\"",
+   "ordem": 64,
+   "era": "era-depois",
+   "participantes": [
+    "suzaku",
+    "shalio",
+    "lelouch",
+    "cc"
+   ],
+   "causas": [
+    "ev-re-shamna"
+   ],
+   "gatilhos": [
+    "partida-de-alguem"
+   ],
+   "muda": [
+    {
+     "personagem": "shalio",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-cg-resurrection"
+   ],
+   "cont": "filmes"
   },
   {
    "id": "ev-geass",
@@ -400,7 +1015,8 @@
    "muda": [],
    "fontes": [
     "wp-cg-personagens"
-   ]
+   ],
+   "arco": "arco-requiem"
   },
   {
    "id": "ev-akito",

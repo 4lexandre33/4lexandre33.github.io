@@ -19,6 +19,650 @@
    ]
   },
   {
+   "id": "ev-npcs",
+   "titulo": "os NPCs ganham consciência e leem mal os planos de Ainz, que passa a seguir a versão deles",
+   "ordem": 10.5,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "ainz",
+    "albedo",
+    "demiurge"
+   ],
+   "causas": [
+    "ev-transporte"
+   ],
+   "gatilhos": [
+    "overlord:subordinados-que-veneram",
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "nazarick"
+  },
+  {
+   "id": "ev-enri-trompas",
+   "titulo": "depois do resgate da vila Carne, Enri recebe as trompas de invocar goblins",
+   "ordem": 11.3,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "enri",
+    "ainz",
+    "nemu"
+   ],
+   "causas": [
+    "ev-carne"
+   ],
+   "gatilhos": [
+    "oferta-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "carne"
+  },
+  {
+   "id": "ev-brita-pocao",
+   "titulo": "Brita recebe uma poção vermelha e Gazef passa a respeitar Ainz pelo resgate",
+   "ordem": 11.4,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "brita",
+    "gazef",
+    "ainz"
+   ],
+   "causas": [
+    "ev-carne"
+   ],
+   "gatilhos": [
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "carne"
+  },
+  {
+   "id": "ev-momon-espadas",
+   "titulo": "como Momon, com Narberal como Nabe, Ainz entra no grupo das Espadas da Escuridão",
+   "ordem": 19.5,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "ainz",
+    "narberal",
+    "peter",
+    "ninya",
+    "lukrut",
+    "dyne"
+   ],
+   "causas": [
+    "ev-carne"
+   ],
+   "gatilhos": [
+    "identidade-dupla",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-shalltear",
+   "lugar": "e-rantel"
+  },
+  {
+   "id": "ev-lizzie",
+   "titulo": "Clementine captura Nfirea e Lizzie dá tudo a Momon para salvá-lo",
+   "ordem": 19.8,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "lizzie",
+    "nfirea",
+    "clementine",
+    "ainz"
+   ],
+   "causas": [
+    "ev-momon-espadas"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "pedido-de-ajuda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-shalltear",
+   "lugar": "e-rantel"
+  },
+  {
+   "id": "ev-brain-homens",
+   "titulo": "Shalltear massacra os homens de Brain",
+   "ordem": 20.5,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "shalltear",
+    "brain"
+   ],
+   "causas": [
+    "ev-e-rantel"
+   ],
+   "gatilhos": [
+    "vila-atacada-pelo-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-shalltear"
+  },
+  {
+   "id": "ev-zaryusu-une",
+   "titulo": "Zaryusu une as tribos dos homens-lagarto",
+   "ordem": 29.3,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "zaryusu",
+    "crusch",
+    "shasuryu",
+    "zenberu"
+   ],
+   "causas": [
+    "ev-shalltear"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-lagartos",
+   "lugar": "grande-lago"
+  },
+  {
+   "id": "ev-cocytus-enviado",
+   "titulo": "Cocytus é mandado massacrar os homens-lagarto, mas os subjuga",
+   "ordem": 29.5,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "cocytus",
+    "ainz"
+   ],
+   "causas": [
+    "ev-zaryusu-une"
+   ],
+   "gatilhos": [
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-lagartos",
+   "lugar": "grande-lago"
+  },
+  {
+   "id": "ev-lagartos-veneram",
+   "titulo": "Ainz ressuscita os homens-lagarto, que passam a adorá-lo",
+   "ordem": 30.5,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "ainz",
+    "crusch",
+    "zenberu"
+   ],
+   "causas": [
+    "ev-lagartos"
+   ],
+   "gatilhos": [
+    "overlord:subordinados-que-veneram"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-lagartos",
+   "lugar": "grande-lago"
+  },
+  {
+   "id": "ev-crusch",
+   "titulo": "Crusch pede a ressurreição de Zaryusu, que jura servir Ainz",
+   "ordem": 30.6,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "crusch",
+    "zaryusu",
+    "ainz"
+   ],
+   "causas": [
+    "ev-lagartos-veneram"
+   ],
+   "gatilhos": [
+    "juramento",
+    "pedido-de-ajuda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-lagartos",
+   "lugar": "grande-lago"
+  },
+  {
+   "id": "ev-zero-sequestra",
+   "titulo": "Zero sequestra Tuare",
+   "ordem": 39.5,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "zero",
+    "tuare",
+    "sebas"
+   ],
+   "causas": [
+    "ev-lagartos"
+   ],
+   "gatilhos": [
+    "sequestro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-oito-dedos",
+   "lugar": "re-estize"
+  },
+  {
+   "id": "ev-seis-bracos",
+   "titulo": "Sebas mata Edström, Peshurian e Malmvist, dos Seis Braços",
+   "ordem": 39.8,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "sebas",
+    "edstrom",
+    "peshurian",
+    "malmvist"
+   ],
+   "causas": [
+    "ev-zero-sequestra"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "edstrom",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "peshurian",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "malmvist",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-oito-dedos",
+   "lugar": "re-estize"
+  },
+  {
+   "id": "ev-demiurge-oito",
+   "titulo": "Ainz manda destruir os Oito Dedos, mas Demiurge toma o controle da organização",
+   "ordem": 40.5,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "ainz",
+    "demiurge",
+    "hilma",
+    "cocco-doll"
+   ],
+   "causas": [
+    "ev-sebas-tuare"
+   ],
+   "gatilhos": [
+    "golpe-de-estado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-oito-dedos",
+   "lugar": "re-estize"
+  },
+  {
+   "id": "ev-hilma",
+   "titulo": "Hilma e Cocco Doll são capturados e torturados",
+   "ordem": 40.6,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "hilma",
+    "cocco-doll"
+   ],
+   "causas": [
+    "ev-demiurge-oito"
+   ],
+   "gatilhos": [
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-oito-dedos",
+   "lugar": "re-estize"
+  },
+  {
+   "id": "ev-trabalhadores",
+   "titulo": "grupos de trabalhadores invadem Nazarick e morrem, entre eles a Foresight; Shalltear mata Arche e Hamsuke mata Erya",
+   "ordem": 49.3,
+   "era": "era-reino-feiticeiro",
+   "participantes": [
+    "hekkeran",
+    "imina",
+    "arche",
+    "erya",
+    "shalltear",
+    "hamsuke",
+    "roberdyck"
+   ],
+   "causas": [
+    "ev-sebas-tuare"
+   ],
+   "gatilhos": [
+    "lugar-proibido",
+    "armadilha"
+   ],
+   "muda": [
+    {
+     "personagem": "hekkeran",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "imina",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "arche",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "erya",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-guerra",
+   "lugar": "nazarick"
+  },
+  {
+   "id": "ev-jircniv",
+   "titulo": "Jircniv planeja culpar Re-Estize, é descoberto, pede desculpas e propõe aliança; Fluder jura lealdade a Ainz",
+   "ordem": 49.5,
+   "era": "era-reino-feiticeiro",
+   "participantes": [
+    "jircniv",
+    "fluder",
+    "ainz"
+   ],
+   "causas": [
+    "ev-trabalhadores"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca",
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-guerra",
+   "lugar": "baharuth"
+  },
+  {
+   "id": "ev-katze",
+   "titulo": "o massacre das Planícies Katze traumatiza Elias, que depois é chantageado por Albedo",
+   "ordem": 51.5,
+   "era": "era-reino-feiticeiro",
+   "participantes": [
+    "raeven",
+    "albedo",
+    "ainz"
+   ],
+   "causas": [
+    "ev-primeira-guerra"
+   ],
+   "gatilhos": [
+    "chantagem",
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-guerra",
+   "lugar": "re-estize"
+  },
+  {
+   "id": "ev-philip",
+   "titulo": "o ataque de Philip a um transporte de comida faz o Reino Feiticeiro declarar guerra",
+   "ordem": 52.5,
+   "era": "era-reino-feiticeiro",
+   "participantes": [
+    "philip",
+    "ainz",
+    "albedo"
+   ],
+   "causas": [
+    "ev-reino-feiticeiro"
+   ],
+   "gatilhos": [
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-guerra",
+   "lugar": "re-estize"
+  },
+  {
+   "id": "ev-anoes",
+   "titulo": "Ainz negocia com os anões para retomar a capital deles e mata o Senhor Dragão Gélido; Hejinmal se rende; Aura e Shalltear massacram os Quagoa e Pe Riyuro jura servir",
+   "ordem": 52.7,
+   "era": "era-reino-feiticeiro",
+   "participantes": [
+    "ainz",
+    "gondo",
+    "hejinmal",
+    "aura",
+    "shalltear",
+    "pe-riyuro"
+   ],
+   "causas": [
+    "ev-reino-feiticeiro"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-guerra",
+   "lugar": "reino-anao"
+  },
+  {
+   "id": "ev-philip-familia",
+   "titulo": "Albedo mata a família de Philip e o tortura",
+   "ordem": 54,
+   "era": "era-reino-feiticeiro",
+   "participantes": [
+    "albedo",
+    "philip"
+   ],
+   "causas": [
+    "ev-re-estize-cai"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-guerra",
+   "lugar": "re-estize"
+  },
+  {
+   "id": "ev-beebeezee",
+   "titulo": "Neia e CZ2128 resgatam Beebeezee",
+   "ordem": 60.3,
+   "era": "era-reino-feiticeiro",
+   "participantes": [
+    "neia",
+    "cz",
+    "beebeezee"
+   ],
+   "causas": [
+    "ev-jaldabaoth"
+   ],
+   "gatilhos": [
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-reino-santo",
+   "lugar": "reino-santo"
+  },
+  {
+   "id": "ev-demi-humanos",
+   "titulo": "Ainz mata Buser, Vijar, Nasrene e Halisha",
+   "ordem": 60.5,
+   "era": "era-reino-feiticeiro",
+   "participantes": [
+    "ainz",
+    "buser",
+    "vijar",
+    "nasrene",
+    "halisha"
+   ],
+   "causas": [
+    "ev-jaldabaoth"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [
+    {
+     "personagem": "buser",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "vijar",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "nasrene",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "halisha",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-reino-santo",
+   "lugar": "colinas-abelion"
+  },
+  {
+   "id": "ev-calca",
+   "titulo": "Jaldabaoth mata Orlando e captura Calca, que depois morre; Caspond é trocado por um doppelganger",
+   "ordem": 60.7,
+   "era": "era-reino-feiticeiro",
+   "participantes": [
+    "demiurge",
+    "orlando",
+    "calca",
+    "caspond"
+   ],
+   "causas": [
+    "ev-jaldabaoth"
+   ],
+   "gatilhos": [
+    "membro-capturado",
+    "identidade-dupla"
+   ],
+   "muda": [
+    {
+     "personagem": "orlando",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "calca",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-reino-santo",
+   "lugar": "reino-santo"
+  },
+  {
+   "id": "ev-antilene",
+   "titulo": "Ainz toma as Colinas Abelion; Mare vence Antilene, da Escritura Negra, e a captura",
+   "ordem": 61.5,
+   "era": "era-reino-feiticeiro",
+   "participantes": [
+    "ainz",
+    "mare",
+    "antilene"
+   ],
+   "causas": [
+    "ev-libertacao"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-reino-santo",
+   "lugar": "colinas-abelion"
+  },
+  {
    "id": "ev-transporte",
    "titulo": "YGGDRASIL desliga e Ainz e os NPCs vão parar no Novo Mundo",
    "ordem": 10,

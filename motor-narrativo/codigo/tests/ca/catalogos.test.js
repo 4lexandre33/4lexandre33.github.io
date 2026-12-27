@@ -69,3 +69,24 @@ describe('programa CA · fase F (poderes)', () => {
     }
   });
 });
+
+describe('programa CA · fase F (Digimon e Yu-Gi-Oh!)', () => {
+  const ler = (c, n) => JSON.parse(readFileSync(new URL(`../../canone/catalogos/${c}/${n}.json`, import.meta.url), 'utf8'));
+  it('CA-F03 parceiros e evoluções de todas as séries; espécies com nível e atributo', () => {
+    const d = ler('digimon', 'parceiros');
+    expect(d.series.map((s) => s.id)).toEqual(['adventure', 'adventure-02', 'tamers', 'frontier', 'data-squad', 'fusion', 'app-monsters', 'adventure-2020', 'ghost-game', 'beatbreak']);
+    const esp = new Map(d.especies.map((e) => [e.nome, e])); expect(esp.size).toBe(d.especies.length); expect(d.total).toBe(d.especies.length);
+    for (const s of d.series) { expect(s.parceiros.length, s.id).toBeGreaterThan(0);
+      for (const p of s.parceiros) { expect(p.humano, s.id).toBeTruthy(); expect(p.formas.length, `${s.id} ${p.parceiro}`).toBeGreaterThanOrEqual(1); expect(p.fontes.length).toBeGreaterThan(0); for (const f of p.formas) expect(esp.has(f), `${s.id} ${f}`).toBe(true); } }
+    for (const e of d.especies) { expect(e.nivel, e.nome).toBeTruthy(); expect(e.atributo, e.nome).toBeTruthy(); expect(e.fontes.length, e.nome).toBeGreaterThan(0); }
+    expect(d.comNivelEAtributo).toBe(d.total);
+  });
+  it('CA-F05 baralho principal de cada protagonista e rival; regras por série', () => {
+    const y = ler('yu-gi-oh', 'series-e-baralhos'); const nomes = (t) => (t ? t.split(/ \/ | e |, /).map((n) => n.replace(/\s*\(.*\)$/, '').trim()).filter(Boolean) : []);
+    expect(y.series).toHaveLength(9);
+    for (const s of y.series) {
+      expect(s.regras.length, s.id).toBeGreaterThan(0); expect(s.fontes.length, s.id).toBeGreaterThan(0);
+      for (const n of [...nomes(s.protagonista), ...nomes(s.rival)]) { const b = y.baralhos.find((x) => x.serie === s.id && x.duelista === n); expect(b, `${s.id}: ${n}`).toBeTruthy(); expect(b.baralho.length).toBeGreaterThan(3); expect(b.fontes.length).toBeGreaterThan(0); }
+    }
+  });
+});

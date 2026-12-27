@@ -1056,6 +1056,604 @@
     "wp-magi-personagens"
    ],
    "genero": "m"
+  },
+  {
+   "id": "sahbmad",
+   "nome": "Sahbmad",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jamil",
+   "nome": "Jamil",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "goltas",
+   "nome": "Goltas",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wahid",
+   "nome": "Wahid",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "madaura",
+   "nome": "Aum Madaura",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sphintus",
+   "nome": "Sphintus",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "toto",
+   "nome": "Toto",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "olba",
+   "nome": "Olba",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rametoto",
+   "nome": "Rametoto",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pipirika",
+   "nome": "Pipirika",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "darius",
+   "nome": "Darius Leoxses",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nanaumi",
+   "nome": "Nanaumi",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "koutoku",
+   "nome": "Koutoku",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "seishun",
+   "nome": "Seishun Ri",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "koubun",
+   "nome": "Koubun Ka",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nerva",
+   "nome": "Nerva",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ignatius",
+   "nome": "Ignatius",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "myron",
+   "nome": "Myron",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lolo",
+   "nome": "Lo'lo'",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shambal",
+   "nome": "Shambal",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "marga",
+   "nome": "Marga",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "irene",
+   "nome": "Irene",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "myers",
+   "nome": "Myers",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "doron",
+   "nome": "Doron",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dunya",
+   "nome": "Dunya",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "isaac",
+   "nome": "Isaac",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "falan",
+   "nome": "Falan",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zurmudd",
+   "nome": "Zurmudd",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "apollonius",
+   "nome": "Apollonius",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "byoln",
+   "nome": "Byoln",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "markkio",
+   "nome": "Markkio",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "setta",
+   "nome": "Setta",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "amon-dj",
+   "nome": "Amon",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "baal",
+   "nome": "Baal",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "valefor",
+   "nome": "Valefor",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zepar",
+   "nome": "Zepar",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "focalor",
+   "nome": "Focalor",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vepar",
+   "nome": "Vepar",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zagan",
+   "nome": "Zagan",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "belial",
+   "nome": "Belial",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "astaroth",
+   "nome": "Astaroth",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "agares",
+   "nome": "Agares",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "phenex",
+   "nome": "Phenex",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "crocell",
+   "nome": "Crocell",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "furfur",
+   "nome": "Furfur",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "maader",
+   "nome": "Maader",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
   }
  ]
 }

@@ -7,6 +7,10 @@
    "obra": "manga",
    "eventos": [
     "ev-yusuke-morre",
+    "ev-hiei-keiko",
+    "ev-kurama-espelho",
+    "ev-anime-espelho",
+    "ev-musashi",
     "ev-tesouros"
    ],
    "fontes": [
@@ -19,6 +23,10 @@
    "ordem": 2,
    "obra": "manga",
    "eventos": [
+    "ev-torneio-genkai",
+    "ev-kazemaru",
+    "ev-kibano",
+    "ev-treino-genkai",
     "ev-rando"
    ],
    "fontes": [
@@ -31,6 +39,10 @@
    "ordem": 3,
    "obra": "manga",
    "eventos": [
+    "ev-insetos",
+    "ev-genbu",
+    "ev-byakko",
+    "ev-seiryu",
     "ev-quatro-feras"
    ],
    "fontes": [
@@ -43,6 +55,12 @@
    "ordem": 4,
    "obra": "manga",
    "eventos": [
+    "ev-roto",
+    "ev-ichigaki",
+    "ev-risho",
+    "ev-toguro-velho",
+    "ev-karasu",
+    "ev-anime-sakyo",
     "ev-convite",
     "ev-genkai-morta",
     "ev-trevas-final",
@@ -58,6 +76,11 @@
    "ordem": 5,
    "obra": "manga",
    "eventos": [
+    "ev-mitarai",
+    "ev-hagiri",
+    "ev-kamiya",
+    "ev-amanuma",
+    "ev-sensui-morre",
     "ev-sensui-portal",
     "ev-yusuke-morre-2",
     "ev-sensui-cai"
@@ -72,6 +95,9 @@
    "ordem": 6,
    "obra": "manga",
    "eventos": [
+    "ev-mukuro-hiei",
+    "ev-shigure",
+    "ev-anime-shigure",
     "ev-raizen-morre",
     "ev-torneio-makai"
    ],
@@ -85,6 +111,9 @@
    "ordem": 7,
    "obra": "manga",
    "eventos": [
+    "ev-pedido-keiko",
+    "ev-kuwabara-exames",
+    "ev-depois-yyh",
     "ev-koenma-rei",
     "ev-genkai-fim"
    ],

@@ -5,6 +5,16 @@
    "id": "wp-magi-personagens",
    "titulo": "List of Magi: The Labyrinth of Magic characters — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_Magi:_The_Labyrinth_of_Magic_characters"
+  },
+  {
+   "id": "wp-magi",
+   "titulo": "Magi: The Labyrinth of Magic — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Magi:_The_Labyrinth_of_Magic"
+  },
+  {
+   "id": "wp-magi-episodios",
+   "titulo": "List of Magi: The Labyrinth of Magic episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Magi:_The_Labyrinth_of_Magic_episodes"
   }
  ],
  "obras": [
@@ -39,7 +49,10 @@
   {
    "id": "anime",
    "nome": "anime",
-   "canonicidade": "secundaria"
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-magi-episodios"
+   }
   }
  ],
  "generos": [

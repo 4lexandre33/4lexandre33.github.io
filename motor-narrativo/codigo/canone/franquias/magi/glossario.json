@@ -44,6 +44,240 @@
    "fontes": [
     "wp-magi-personagens"
    ]
+  },
+  {
+   "id": "rei-recipiente",
+   "termo": "Recipiente do Rei",
+   "original": "King Vessel",
+   "def": "o escolhido de um Magi para ser rei",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "rukh-negro",
+   "termo": "Rukh negro",
+   "original": "Black Rukh",
+   "def": "o Rukh corrompido",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "masmorra",
+   "termo": "masmorra",
+   "original": "dungeon",
+   "def": "onde os djinns ficam selados",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "conquistador",
+   "termo": "conquistador de masmorra",
+   "original": "dungeon capturer",
+   "def": "quem conquista uma masmorra",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "recipiente-casa",
+   "termo": "recipiente da casa",
+   "original": "Household Vessel",
+   "def": "recipiente de um membro da casa do rei",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "djinn-equip",
+   "termo": "Djinn Equip",
+   "original": "Djinn Equip",
+   "def": "a transformação completa com o djinn",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "assimilacao",
+   "termo": "assimilação",
+   "original": "assimilation",
+   "def": "forma de dragão que custa a forma humana",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "magia-extrema",
+   "termo": "magia extrema",
+   "original": "Extreme Magic",
+   "def": "o golpe mais forte de um djinn",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "fanalis",
+   "termo": "Fanalis",
+   "original": "Fanalis",
+   "def": "povo guerreiro de força sobre-humana",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "al-thamen",
+   "termo": "Al-Thamen",
+   "original": "Al-Thamen",
+   "def": "a organização antiga inimiga",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "sabedoria-solomon",
+   "termo": "Sabedoria de Solomon",
+   "original": "Wisdom of Solomon",
+   "def": "o poder de Aladdin de falar com os mortos",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "grande-fluxo",
+   "termo": "Grande Fluxo",
+   "original": "Great Flow",
+   "def": "para onde vão as almas",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "meio",
+   "termo": "meio",
+   "original": "medium",
+   "def": "o hospedeiro de Ill Ilah",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "singularidade",
+   "termo": "singularidade",
+   "original": "Singularity",
+   "def": "quem vive séculos, para David",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "palacio-dourado",
+   "termo": "Palácio Dourado",
+   "original": "Golden Palace",
+   "def": "o lugar dos planos da Al-Thamen",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "alianca-sete-mares",
+   "termo": "Aliança dos Sete Mares",
+   "original": "Alliance of Seven Seas",
+   "def": "a aliança de Sinbad",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "alianca-internacional",
+   "termo": "Aliança Internacional",
+   "original": "International Alliance",
+   "def": "a aliança que abole a escravidão",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "trupe-nevoa",
+   "termo": "Trupe da Névoa",
+   "original": "Fog Troupe",
+   "def": "o grupo de Cassim em Balbadd",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "gladiadores-yambala",
+   "termo": "Gladiadores de Yambala",
+   "original": "Yambala Gladiators",
+   "def": "guerreiros que usam magoi no corpo",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "goi",
+   "termo": "Goi",
+   "original": "Goi",
+   "def": "o nome de Mogamett para quem não é mago",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "magos-ortodoxos",
+   "termo": "magos ortodoxos",
+   "original": "Orthodox magicians",
+   "def": "os magos de David em Alma Torran",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "ill-ilah",
+   "termo": "Ill Ilah",
+   "original": "Ill Ilah",
+   "def": "o ser que destrói Alma Torran",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "continente-negro",
+   "termo": "Continente Negro",
+   "original": "Dark Continent",
+   "def": "a terra dos Fanalis",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "medium-negro",
+   "termo": "Médium Negro",
+   "original": "Black Medium",
+   "def": "o Rukh negro que Mogamett solta",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "djinn-sombrio",
+   "termo": "djinn sombrio",
+   "original": "Dark Djinn",
+   "def": "djinn feito de Rukh negro",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "academia-magnostadt",
+   "termo": "Academia de Magnostadt",
+   "original": "Magnostadt Academy",
+   "def": "a escola de magos",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
   }
  ]
 }

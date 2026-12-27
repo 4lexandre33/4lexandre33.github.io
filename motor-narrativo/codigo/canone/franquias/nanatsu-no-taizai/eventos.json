@@ -79,6 +79,472 @@
    ]
   },
   {
+   "id": "ev-golpe-cavaleiros",
+   "titulo": "os Cavaleiros Sacros dão um golpe em Liones e tomam o controle",
+   "ordem": 9.5,
+   "era": "era-obra",
+   "participantes": [
+    "hendrickson",
+    "dreyfus",
+    "gilthunder"
+   ],
+   "causas": [
+    "ev-pecados-incriminados"
+   ],
+   "gatilhos": [
+    "golpe-de-estado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-liones",
+   "lugar": "liones"
+  },
+  {
+   "id": "ev-diane-recrutada",
+   "titulo": "Diane, condenada à decapitação, é recrutada por Meliodas",
+   "ordem": 10.4,
+   "era": "era-obra",
+   "participantes": [
+    "diane",
+    "meliodas"
+   ],
+   "causas": [
+    "ev-elizabeth-procura"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-reuniao"
+  },
+  {
+   "id": "ev-ban-recrutado",
+   "titulo": "Ban, preso, é recrutado por Meliodas",
+   "ordem": 10.6,
+   "era": "era-obra",
+   "participantes": [
+    "ban",
+    "meliodas"
+   ],
+   "causas": [
+    "ev-diane-recrutada"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro",
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-reuniao"
+  },
+  {
+   "id": "ev-escanor-ultimo",
+   "titulo": "Escanor é o último Pecado recrutado",
+   "ordem": 11.5,
+   "era": "era-obra",
+   "participantes": [
+    "escanor",
+    "meliodas"
+   ],
+   "causas": [
+    "ev-reuniao"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-reuniao"
+  },
+  {
+   "id": "ev-king-helbram",
+   "titulo": "King mata Helbram",
+   "ordem": 11.7,
+   "era": "era-obra",
+   "participantes": [
+    "king",
+    "helbram"
+   ],
+   "causas": [
+    "ev-reuniao"
+   ],
+   "gatilhos": [
+    "amigo-feito-inimigo"
+   ],
+   "muda": [
+    {
+     "personagem": "helbram",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-liones",
+   "lugar": "liones"
+  },
+  {
+   "id": "ev-diane-howzer",
+   "titulo": "Diane vence Howzer e Freesia",
+   "ordem": 11.8,
+   "era": "era-obra",
+   "participantes": [
+    "diane",
+    "howzer",
+    "freesia"
+   ],
+   "causas": [
+    "ev-reuniao"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-liones",
+   "lugar": "liones"
+  },
+  {
+   "id": "ev-hendrickson-cai",
+   "titulo": "Meliodas derrota Hendrickson; Hawk morre protegendo Meliodas e volta como leitão",
+   "ordem": 12.5,
+   "era": "era-obra",
+   "participantes": [
+    "meliodas",
+    "hendrickson",
+    "hawk"
+   ],
+   "causas": [
+    "ev-liones-libertada"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-liones",
+   "lugar": "liones"
+  },
+  {
+   "id": "ev-mandamentos-soltos",
+   "titulo": "os Pecados se separam; Hendrickson solta os Dez Mandamentos e começa uma nova Guerra Santa",
+   "ordem": 19.5,
+   "era": "era-obra",
+   "participantes": [
+    "hendrickson",
+    "meliodas"
+   ],
+   "causas": [
+    "ev-hendrickson-cai"
+   ],
+   "gatilhos": [
+    "grupo-dividido",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-mandamentos"
+  },
+  {
+   "id": "ev-galand-camelot",
+   "titulo": "Galand ataca Camelot e impõe seu Mandamento a Merlin; Gowther o engana fazendo-o crer que matou os Pecados",
+   "ordem": 20.3,
+   "era": "era-obra",
+   "participantes": [
+    "galand",
+    "merlin",
+    "gowther"
+   ],
+   "causas": [
+    "ev-mandamentos-libertos"
+   ],
+   "gatilhos": [
+    "nanatsu-no-taizai:mandamento-imposto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-mandamentos",
+   "lugar": "camelot"
+  },
+  {
+   "id": "ev-melascula",
+   "titulo": "Melascula ergue um exército de zumbis e se queima no bar de Escanor; Elizabeth a purifica e Merlin a prende num tubo de ensaio",
+   "ordem": 20.5,
+   "era": "era-obra",
+   "participantes": [
+    "melascula",
+    "escanor",
+    "elizabeth-liones",
+    "merlin"
+   ],
+   "causas": [
+    "ev-mandamentos-libertos"
+   ],
+   "gatilhos": [
+    "ataque-surpresa",
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-mandamentos"
+  },
+  {
+   "id": "ev-grayroad",
+   "titulo": "Merlin se mostra imune ao Mandamento de Grayroad e a prende num tubo de ensaio",
+   "ordem": 20.6,
+   "era": "era-obra",
+   "participantes": [
+    "merlin",
+    "grayroad"
+   ],
+   "causas": [
+    "ev-mandamentos-libertos"
+   ],
+   "gatilhos": [
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-mandamentos"
+  },
+  {
+   "id": "ev-drole-teste",
+   "titulo": "Drole e Gloxinia testam King e Diane e deixam o grupo depois que King poupa Rou e Diane escolhe fugir",
+   "ordem": 20.8,
+   "era": "era-obra",
+   "participantes": [
+    "drole",
+    "gloxinia",
+    "king",
+    "diane",
+    "rou"
+   ],
+   "causas": [
+    "ev-mandamentos-libertos"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "inimigo-ferido-a-merce"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-mandamentos"
+  },
+  {
+   "id": "ev-galand-despedacado",
+   "titulo": "Estarossa despedaça Galand para tomar o Mandamento dele",
+   "ordem": 21.5,
+   "era": "era-obra",
+   "participantes": [
+    "estarossa",
+    "galand"
+   ],
+   "causas": [
+    "ev-escanor-vence-galand"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-mandamentos"
+  },
+  {
+   "id": "ev-gowther-mael",
+   "titulo": "Gowther ajuda a encerrar a Guerra Santa reescrevendo a identidade de Mael",
+   "ordem": 31.5,
+   "era": "era-obra",
+   "participantes": [
+    "gowther",
+    "estarossa"
+   ],
+   "causas": [
+    "ev-mael-recupera"
+   ],
+   "gatilhos": [
+    "perda-de-memoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-guerra-santa"
+  },
+  {
+   "id": "ev-deathpierce",
+   "titulo": "Tristan e Lancelot vencem Deathpierce",
+   "ordem": 41.3,
+   "era": "era-four-knights",
+   "participantes": [
+    "tristan",
+    "lancelot",
+    "deathpierce"
+   ],
+   "causas": [
+    "ev-quatro-cavaleiros"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-talisker",
+   "titulo": "Percival mata Talisker",
+   "ordem": 41.4,
+   "era": "era-four-knights",
+   "participantes": [
+    "percival",
+    "talisker"
+   ],
+   "causas": [
+    "ev-quatro-cavaleiros"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [
+    {
+     "personagem": "talisker",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-varghese",
+   "titulo": "Ironside mata Varghese",
+   "ordem": 41.5,
+   "era": "era-four-knights",
+   "participantes": [
+    "ironside",
+    "varghese"
+   ],
+   "causas": [
+    "ev-quatro-cavaleiros"
+   ],
+   "gatilhos": [
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [
+    {
+     "personagem": "varghese",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-caos-galand",
+   "titulo": "Arthur revive Galand e Melascula com o Caos; Gawain e Percival vencem Galand, Tristan vence Melascula e os dois se fundem",
+   "ordem": 41.6,
+   "era": "era-four-knights",
+   "participantes": [
+    "arthur",
+    "galand",
+    "melascula",
+    "gawain",
+    "percival",
+    "tristan"
+   ],
+   "causas": [
+    "ev-quatro-cavaleiros"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-personagens"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-filme-ceu",
+   "titulo": "no filme Prisioneiros do Céu, Meliodas e Hawk caem no Palácio do Céu e Solaad os leva aos Celestiais, atacados pelos Seis Cavaleiros Negros",
+   "ordem": 45,
+   "era": "era-obra",
+   "participantes": [
+    "meliodas",
+    "hawk",
+    "solaad",
+    "bellion"
+   ],
+   "causas": [
+    "ev-liones-libertada"
+   ],
+   "gatilhos": [
+    "acaso",
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-filme-ceu"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "ev-filme-indura",
+   "titulo": "no filme, Bellion fere Meliodas de morte com a Espada Alada; Solaad o revive e destrói o Indura com os Celestiais, os Pecados e Elizabeth",
+   "ordem": 46,
+   "era": "era-obra",
+   "participantes": [
+    "bellion",
+    "meliodas",
+    "solaad",
+    "elizabeth-liones"
+   ],
+   "causas": [
+    "ev-filme-ceu"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sds-filme-ceu"
+   ],
+   "cont": "anime"
+  },
+  {
    "id": "ev-elizabeth-procura",
    "titulo": "Elizabeth procura Meliodas na taverna Chapéu de Javali para limpar o nome dos Pecados",
    "ordem": 10,
