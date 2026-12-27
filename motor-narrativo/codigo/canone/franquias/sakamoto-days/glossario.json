@@ -35,6 +35,240 @@
    "fontes": [
     "wp-sd-personagens"
    ]
+  },
+  {
+   "id": "new-order",
+   "termo": "Nova Ordem",
+   "original": "New Order",
+   "def": "o grupo de Uzuki, também chamado tripulação de X",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "al-kamar",
+   "termo": "orfanato Al-Kamar",
+   "original": "Al-Kamar",
+   "def": "a origem do grupo de Uzuki, que ensinava a matar sem emoção",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "corredor",
+   "termo": "presos do corredor da morte",
+   "original": "death row prisoners",
+   "def": "Dump, Saw, Apart e Minimalist",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "loja-sakamoto-t",
+   "termo": "Loja Sakamoto",
+   "original": "Sakamoto Store",
+   "def": "a loja de conveniência da família",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "dondenkai-t",
+   "termo": "Dondenkai",
+   "original": "Dondenkai",
+   "def": "agência de assassinos de Boiled",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "kyoto-kansai",
+   "termo": "Academia de Assassinos de Kyoto Kansai",
+   "original": "Kyoto Kansai Killing Academy",
+   "def": "a escola dos irmãos Saionji",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "triade",
+   "termo": "Tríade",
+   "original": "Triad",
+   "def": "o grupo criminoso de Lu Xiaotang e Lu Wutang",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "esper",
+   "termo": "esper",
+   "original": "esper",
+   "def": "como chamam a telepatia de Shin",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "caminhos",
+   "termo": "caminhos",
+   "original": "paths",
+   "def": "as rotas letais que Akira e Rion enxergam",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "clarividente",
+   "termo": "Clarividente",
+   "original": "Clairvoyant",
+   "def": "o apelido de Shin",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "kill-airlines",
+   "termo": "Kill Airlines",
+   "original": "Kill Airlines",
+   "def": "companhia aérea do mundo dos assassinos",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "onsoku",
+   "termo": "Onsoku",
+   "original": "Onsoku",
+   "def": "os sapatos de Kindaka",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "database",
+   "termo": "Database",
+   "original": "Database",
+   "def": "o apelido de Byodo",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "prisao-jaa",
+   "termo": "prisão da JAA",
+   "original": "JAA prison",
+   "def": "onde Boiled fica preso e Tenkyu se infiltra",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "regra-nao-matar",
+   "termo": "regra de não matar",
+   "original": "no-kill rule",
+   "def": "a promessa que Aoi exige de Sakamoto",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "recompensa",
+   "termo": "recompensa por Sakamoto",
+   "original": "bounty",
+   "def": "o prêmio publicado pela conta de Rion",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "x-t",
+   "termo": "X",
+   "original": "X",
+   "def": "outro nome de Uzuki, o Slur",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "batalha-final-t",
+   "termo": "batalha final",
+   "original": "final battle",
+   "def": "a fase do mangá iniciada em 2025",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "exame-transferencia",
+   "termo": "exame de transferência",
+   "original": "transfer exam",
+   "def": "a prova da JCC com Usami, Mizuno e Ato",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "exame-admissao",
+   "termo": "exame de admissão",
+   "original": "entrance exam",
+   "def": "a prova em que Sakamoto conhece Akira",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "kill-baby",
+   "termo": "Kill Baby",
+   "original": "Kill Baby",
+   "def": "o apelido de Jay Erk",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "persona-rion",
+   "termo": "persona de Rion",
+   "original": "Rion persona",
+   "def": "a identidade de Rion que publica a recompensa sem saber que ele se aposentou",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "aposentado",
+   "termo": "assassino aposentado",
+   "original": "retired hitman",
+   "def": "o que Sakamoto é no começo",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "japan-clear-creation",
+   "termo": "Japan Clear Creation",
+   "original": "Japan Clear Creation",
+   "def": "o nome completo da JCC",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "japan-assassin-association",
+   "termo": "Japan Assassin Association",
+   "original": "Japan Assassin Association",
+   "def": "o nome completo da JAA",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "coma-sete-anos",
+   "termo": "sete anos de coma",
+   "original": "seven years",
+   "def": "o tempo que Kindaka passa desacordado",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
   }
  ]
 }

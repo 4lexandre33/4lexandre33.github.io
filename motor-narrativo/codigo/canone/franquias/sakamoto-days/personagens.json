@@ -1063,6 +1063,306 @@
     "wp-sd-personagens"
    ],
    "genero": "f"
+  },
+  {
+   "id": "piisuke",
+   "nome": "Piisuke (papagaio)",
+   "papel": "mascote",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "toramaru",
+   "nome": "Nao Toramaru",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaji",
+   "nome": "Joichiro Kaji",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jay",
+   "nome": "Jay Erk (Kill Baby)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shinaya",
+   "nome": "Shinaya",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "satoda",
+   "nome": "Etsuko Satoda",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "usami",
+   "nome": "Usami",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mizuno",
+   "nome": "Mizuno",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ato",
+   "nome": "Ato",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "muto",
+   "nome": "Erio Muto",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jaa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shackles",
+   "nome": "Jo Shackles",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jaa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "daikyo",
+   "nome": "Daikyo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jaa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hoshi",
+   "nome": "Hoshi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jaa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gozu",
+   "nome": "Gozu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-slur"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "club-jam",
+   "nome": "Club Jam",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-slur"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "carolina",
+   "nome": "Carolina Reaper",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-slur"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "horiguchi",
+   "nome": "Mad Horiguchi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-slur"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "obiguro",
+   "nome": "Obiguro",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dondenkai"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tatsu",
+   "nome": "Tatsu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dondenkai"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ikari",
+   "nome": "Ikari",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
   }
  ]
 }

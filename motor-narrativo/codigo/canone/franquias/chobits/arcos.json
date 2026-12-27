@@ -7,7 +7,10 @@
    "obra": "manga",
    "eventos": [
     "ev-encontra",
-    "ev-sumomo"
+    "ev-sumomo",
+    "ev-ensina",
+    "ev-takako",
+    "ev-chiroru"
    ],
    "fontes": [
     "wp-chobits"
@@ -21,6 +24,8 @@
    "eventos": [
     "ev-minoru",
     "ev-livro",
+    "ev-visoes",
+    "ev-yumi",
     "ev-kojima"
    ],
    "fontes": [
@@ -35,6 +40,8 @@
    "eventos": [
     "ev-programa",
     "ev-yuzuki",
+    "ev-zima-mente",
+    "ev-zima-segura",
     "ev-escolha"
    ],
    "fontes": [

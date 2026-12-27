@@ -696,6 +696,11 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.81.0 · Programa CA: nove franquias no nível aprofundado
+
+- Astra Lost in Space, Chobits, Evangelion, Mirai Nikki, Spy x Family, Sakamoto Days, Rosario + Vampire, Toriko e Akame ga Kill! no nível B da cobertura (`docs/desenvolvimento/COBERTURA_CANONE.md`).
+- Continuidade secundária fiel: `semDivergenciaRegistrada: { fonte }` na continuidade.
+
 ## v5.80.0 · Programa CA: marcos canônicos, viagem e catálogos
 
 - `escreverObra({ gatilhosCatalogo, marcosCanonicos })`: diário de gatilhos com nível e marcos do cânone virando cenas.

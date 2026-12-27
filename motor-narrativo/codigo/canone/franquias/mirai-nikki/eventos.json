@@ -73,8 +73,8 @@
   },
   {
    "id": "ev-tsubaki",
-   "titulo": "Yukiteru destrói o diário de Tsubaki com um dardo no templo do culto",
-   "ordem": 12,
+   "titulo": "no templo do culto Omekata, Tsubaki oferece trocar Minene por ajuda e depois os trai; Yuno corta a mão dela e Yukiteru fura o diário com um dardo",
+   "ordem": 13,
    "era": "era-jogo",
    "participantes": [
     "yukiteru",
@@ -104,8 +104,8 @@
   },
   {
    "id": "ev-reisuke",
-   "titulo": "Yuno mata Reisuke Houjou",
-   "ordem": 13,
+   "titulo": "Reisuke Houjou, de cinco anos, tenta matar Yuno várias vezes; Yukiteru o detém com um dardo, e ele morre depois de entregar o antídoto a Yuno",
+   "ordem": 14,
    "era": "era-jogo",
    "participantes": [
     "yuno",
@@ -130,8 +130,32 @@
    "arco": "arco-inicio"
   },
   {
+   "id": "ev-minene-escola",
+   "titulo": "Minene aterroriza a escola de Yukiteru; Kurusu ajuda Yukiteru e Yuno contra ela, Yukiteru a cega de um olho, e Kurusu se alia aos dois",
+   "ordem": 12,
+   "era": "era-jogo",
+   "participantes": [
+    "minene",
+    "kurusu",
+    "yukiteru",
+    "yuno"
+   ],
+   "causas": [
+    "ev-takao"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "arco": "arco-inicio",
+   "lugar": "escola"
+  },
+  {
    "id": "ev-tsukishima",
-   "titulo": "Kurusu mata Tsukishima e incrimina Yukiteru e Yuno",
+   "titulo": "Tsukishima morre, e Kurusu incrimina Yukiteru e Yuno pela morte",
    "ordem": 20,
    "era": "era-jogo",
    "participantes": [
@@ -417,6 +441,145 @@
    "arco": "arco-bacchus"
   },
   {
+   "id": "ev-corpos",
+   "titulo": "Aru e Nishijima investigam três corpos na casa de Yuno, e a identidade dela fica em dúvida",
+   "ordem": 24,
+   "era": "era-jogo",
+   "participantes": [
+    "aru",
+    "nishijima",
+    "yuno"
+   ],
+   "causas": [
+    "ev-hirasaka"
+   ],
+   "gatilhos": [
+    "mirai-nikki:segredo-de-yuno",
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mn"
+   ],
+   "arco": "arco-policia"
+  },
+  {
+   "id": "ev-anime-kurosaki",
+   "titulo": "no anime, é Minene quem tortura e mata Ryuji Kurosaki, e não os homens de Bacchus",
+   "ordem": 33,
+   "era": "era-jogo",
+   "participantes": [
+    "minene",
+    "kurosaki"
+   ],
+   "causas": [
+    "ev-diarios-cidade"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "kurosaki",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "ev-paradox",
+   "titulo": "em Paradox, numa linha alternativa, Aru recebe o papel de dono de diário ao lado de Murumuru",
+   "ordem": 11,
+   "era": "era-jogo",
+   "participantes": [
+    "aru",
+    "murumuru"
+   ],
+   "causas": [
+    "ev-yuki-diario"
+   ],
+   "gatilhos": [
+    "o-enredo-diverge"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mn"
+   ],
+   "cont": "paradox"
+  },
+  {
+   "id": "ev-volta-no-tempo",
+   "titulo": "ao saber que nem um deus revive os mortos, Yuno volta no tempo e cria outra linha; Murumuru se revela a mentora",
+   "ordem": 37,
+   "era": "era-terceiro-mundo",
+   "participantes": [
+    "yuno",
+    "murumuru"
+   ],
+   "causas": [
+    "ev-aru"
+   ],
+   "gatilhos": [
+    "regressao-no-tempo",
+    "mirai-nikki:segredo-de-yuno"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mn"
+   ],
+   "arco": "arco-final"
+  },
+  {
+   "id": "ev-terceira-viagem",
+   "titulo": "Yuno e Murumuru voltam de novo e criam um terceiro mundo; Yukiteru e Minene vão atrás",
+   "ordem": 38,
+   "era": "era-terceiro-mundo",
+   "participantes": [
+    "yuno",
+    "murumuru",
+    "yukiteru",
+    "minene"
+   ],
+   "causas": [
+    "ev-volta-no-tempo"
+   ],
+   "gatilhos": [
+    "regressao-no-tempo",
+    "cacada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mn"
+   ],
+   "arco": "arco-final"
+  },
+  {
+   "id": "ev-sonho",
+   "titulo": "Yuno prende Yukiteru num mundo de sonho, e ele foge com a Murumuru do segundo mundo",
+   "ordem": 39,
+   "era": "era-terceiro-mundo",
+   "participantes": [
+    "yuno",
+    "yukiteru",
+    "murumuru"
+   ],
+   "causas": [
+    "ev-terceira-viagem"
+   ],
+   "gatilhos": [
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mn"
+   ],
+   "arco": "arco-final"
+  },
+  {
    "id": "ev-terceiro-mundo",
    "titulo": "no terceiro mundo Yuno mata a si mesma alternativa; Yukiteru vira deus e Yuno se mata",
    "ordem": 40,
@@ -427,7 +590,7 @@
     "murumuru"
    ],
    "causas": [
-    "ev-aru"
+    "ev-sonho"
    ],
    "gatilhos": [
     "mirai-nikki:segredo-de-yuno",
@@ -488,7 +651,8 @@
    "muda": [],
    "fontes": [
     "wp-mn"
-   ]
+   ],
+   "arco": "arco-final"
   }
  ]
 }

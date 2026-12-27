@@ -35,6 +35,240 @@
    "fontes": [
     "wp-agk-personagens"
    ]
+  },
+  {
+   "id": "incursio",
+   "termo": "Incursio",
+   "original": "Incursio",
+   "def": "a armadura Teigu de Bulat, depois de Tatsumi",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "murasame",
+   "termo": "Murasame",
+   "original": "Murasame",
+   "def": "a espada envenenada de Akame",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "pumpkin",
+   "termo": "Pumpkin",
+   "original": "Pumpkin",
+   "def": "a arma de Mine",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "koro",
+   "termo": "Koro",
+   "original": "Koro",
+   "def": "a Teigu viva de Seryu que devora Sheele",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "shambhala",
+   "termo": "Shambhala",
+   "original": "Shambhala",
+   "def": "a Teigu de Syura",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "shikoutazer",
+   "termo": "Shikoutazer",
+   "original": "Shikoutazer",
+   "def": "a Teigu gigante do Imperador, chamada Primus Imperator no anime",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "susanoo-t",
+   "termo": "Susanoo",
+   "original": "Susanoo",
+   "def": "a Teigu viva que passa a servir Najenda",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "bestas",
+   "termo": "Bestas Perigosas",
+   "original": "kikenshu",
+   "def": "feras perigosas do mundo",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "capital-t",
+   "termo": "a Capital",
+   "original": "Capital",
+   "def": "a sede corrupta do Império",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "imperio-t",
+   "termo": "o Império",
+   "original": "Empire",
+   "def": "o regime que a revolução derruba",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "tres-feras-t",
+   "termo": "Três Feras",
+   "original": "Three Beasts",
+   "def": "Liver, Daidara e Nyau",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "rakshasa",
+   "termo": "Quatro Demônios Rakshasa",
+   "original": "Four Rakshasa Demons",
+   "def": "Ibara, Sten, Mez e Suzuka",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "sete-elite",
+   "termo": "Sete de Elite",
+   "original": "Elite Seven",
+   "def": "o grupo de assassinos em que Akame cresceu",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "wild-hunt",
+   "termo": "Wild Hunt",
+   "original": "Wild Hunt",
+   "def": "o grupo de Syura criado por Honest",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "lubora",
+   "termo": "vírus Lubora",
+   "original": "Lubora Virus",
+   "def": "a doença que mata Ieyasu",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "ministro-interior",
+   "termo": "Ministro do Interior",
+   "original": "Minister of Home Affairs",
+   "def": "o cargo de Run depois da guerra",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "tribos-norte",
+   "termo": "Tribos do Norte",
+   "original": "Northern Tribes",
+   "def": "povo de um dos atiradores do mundo",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "tribo-ban",
+   "termo": "tribo Ban",
+   "original": "Ban tribe",
+   "def": "povo de um sobrevivente citado na fonte",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "bonecos",
+   "termo": "bonecos de cadáver",
+   "original": "corpse puppets",
+   "def": "os mortos que Kurome controla",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "dragao",
+   "termo": "dragão",
+   "original": "dragon",
+   "def": "a forma final de Tatsumi no mangá",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "zanku",
+   "termo": "Headhunter Zanku",
+   "original": "Zanku",
+   "def": "o nome de Zank no anime",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "akame-zero",
+   "termo": "Akame ga Kill! Zero",
+   "original": "Zero",
+   "def": "a prequela sobre o passado de Akame",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "hinowa",
+   "termo": "Hinowa ga Crush!",
+   "original": "Hinowa ga Crush!",
+   "def": "a série derivada em que Akame aparece",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "esconderijo",
+   "termo": "esconderijo da Night Raid",
+   "original": "hideout",
+   "def": "onde a Night Raid derrota Dr. Stylish",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "primus",
+   "termo": "Primus Imperator",
+   "original": "Primus Imperator",
+   "def": "o nome da Shikoutazer no anime",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "veneno-murasame",
+   "termo": "veneno de Murasame",
+   "original": "curse",
+   "def": "o corte que mata e faz Esdeath cortar o braço",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
   }
  ]
 }

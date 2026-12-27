@@ -35,6 +35,240 @@
    "fontes": [
     "wp-rv-personagens"
    ]
+  },
+  {
+   "id": "academia-youkai",
+   "termo": "Academia Youkai",
+   "original": "Yokai Academy",
+   "def": "internato onde monstros aprendem a conviver disfarçados com humanos",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "clube-jornal-t",
+   "termo": "Clube de Jornal",
+   "original": "Newspaper Club",
+   "def": "o clube de Tsukune e das amigas",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "yokai-gazette",
+   "termo": "Yokai Gazette",
+   "original": "Yokai Gazette",
+   "def": "como o anime chama o jornal do clube",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "fairy-tale-t",
+   "termo": "Fairy Tale",
+   "original": "Fairy Tale",
+   "def": "a organização que quer destruir o mundo humano",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "setimo-ramo-t",
+   "termo": "7º Ramo",
+   "original": "Seventh Branch",
+   "def": "a filial do Fairy Tale que enfrenta o clube",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "anti-escola",
+   "termo": "Anti-Escolares",
+   "original": "Anti-Schoolers",
+   "def": "o grupo que ameaça a barreira entre os mundos",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "monstrels",
+   "termo": "Monstrels",
+   "original": "Monstrels",
+   "def": "a facção que importuna o clube",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "senhores-trevas",
+   "termo": "Senhores das Trevas",
+   "original": "Dark Lords",
+   "def": "os três grandes monstros que enfrentaram Alucard",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "barreira",
+   "termo": "barreira entre os mundos",
+   "original": "barrier",
+   "def": "o que separa o mundo humano do dos monstros",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "jardim-suspenso-t",
+   "termo": "Jardim Suspenso",
+   "original": "Hanging Garden",
+   "def": "a fortaleza do Fairy Tale no céu",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "rei-mascarado",
+   "termo": "Rei Mascarado",
+   "original": "Masked King",
+   "def": "o clone da forma original de Alucard",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "mansao-huang",
+   "termo": "mansão Huang",
+   "original": "Huang manor",
+   "def": "a casa da família mafiosa de Fangfang em Hong Kong",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "familia-shuzen-t",
+   "termo": "família Shuzen",
+   "original": "Shuzen",
+   "def": "a família vampira de Moka",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "kapu-chuu",
+   "termo": "\"kapu chuu\"",
+   "original": "kapu chuu",
+   "def": "o som de Moka bebendo sangue, que dá nome a Capu2",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "capu2",
+   "termo": "Capu2",
+   "original": "Capu2",
+   "def": "a segunda temporada do anime",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "feiticeira",
+   "termo": "bruxa",
+   "original": "witch",
+   "def": "o que Ruby é",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "sucubo",
+   "termo": "súcubo",
+   "original": "succubus",
+   "def": "o que Kurumu é",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "mulher-de-neve",
+   "termo": "mulher das neves",
+   "original": "snow woman",
+   "def": "o que Mizore é",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "girassois",
+   "termo": "campo de girassóis",
+   "original": "sunflower field",
+   "def": "o lugar que Ruby defende",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "clube-de-fas",
+   "termo": "Coalizão dos Fã-Clubes",
+   "original": "Fan Club Coalition",
+   "def": "o trio que só existe no anime",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "yokai-sq",
+   "termo": "Yokai SQ.",
+   "original": "Yokai SQ.",
+   "def": "o clube de jornal rival de Keito no anime",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "selo",
+   "termo": "selo",
+   "original": "seal",
+   "def": "o que o rosário mantém sobre a Moka interior",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "moka-interior",
+   "termo": "Moka interior",
+   "original": "inner Moka",
+   "def": "a personalidade poderosa liberada sem o rosário",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "coexistencia",
+   "termo": "convivência",
+   "original": "coexistence",
+   "def": "o que fica mais difícil quando os humanos descobrem os monstros",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "mundo-humano",
+   "termo": "mundo humano",
+   "original": "human world",
+   "def": "para onde o clube viaja e o que o Fairy Tale quer destruir",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "epilogo-jump",
+   "termo": "epílogo",
+   "original": "epilogue",
+   "def": "o capítulo extra de 2014 na Jump SQ.19",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
   }
  ]
 }

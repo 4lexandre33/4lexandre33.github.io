@@ -8,7 +8,9 @@
    "eventos": [
     "ev-strix",
     "ev-adota-anya",
-    "ev-casamento"
+    "ev-anya-sequestrada",
+    "ev-casamento",
+    "ev-ladrao"
    ],
    "fontes": [
     "wp-sxf-personagens"
@@ -21,7 +23,12 @@
    "obra": "manga",
    "eventos": [
     "ev-entrevista",
-    "ev-anya-entra"
+    "ev-aceita",
+    "ev-anya-entra",
+    "ev-tonitrus",
+    "ev-yuri-visita",
+    "ev-queimada",
+    "ev-primeira-stella"
    ],
    "fontes": [
     "wp-sxf-personagens"
@@ -33,19 +40,11 @@
    "ordem": 3,
    "obra": "manga",
    "eventos": [
-    "ev-bond"
-   ],
-   "fontes": [
-    "wp-sxf-personagens"
-   ]
-  },
-  {
-   "id": "arco-onibus",
-   "nome": "Sequestro do ônibus",
-   "ordem": 4,
-   "obra": "manga",
-   "eventos": [
-    "ev-onibus"
+    "ev-kepler",
+    "ev-visao",
+    "ev-bomba",
+    "ev-bond",
+    "ev-incendio"
    ],
    "fontes": [
     "wp-sxf-personagens"
@@ -54,9 +53,13 @@
   {
    "id": "arco-cruzeiro",
    "nome": "Cruzeiro Princess Lorelei",
-   "ordem": 5,
+   "ordem": 4,
    "obra": "manga",
    "eventos": [
+    "ev-cruzeiro-missao",
+    "ev-assassinos-aliam",
+    "ev-circo",
+    "ev-convés",
     "ev-cruzeiro"
    ],
    "fontes": [
@@ -64,13 +67,32 @@
    ]
   },
   {
-   "id": "arco-red-circus",
-   "nome": "Red Circus",
+   "id": "arco-onibus",
+   "nome": "Sequestro dos ônibus pelo Red Circus",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-melinda",
+    "ev-onibus",
+    "ev-bomba-falsa",
+    "ev-biddy",
+    "ev-red-circus",
+    "ev-damian-desculpa"
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "arco-wheeler",
+   "nome": "Wheeler e os esgotos",
    "ordem": 6,
    "obra": "manga",
    "eventos": [
-    "ev-red-circus",
+    "ev-wheeler-foge",
+    "ev-esgotos",
     "ev-wheeler",
+    "ev-braco-ferido",
     "ev-partido-cai"
    ],
    "fontes": [

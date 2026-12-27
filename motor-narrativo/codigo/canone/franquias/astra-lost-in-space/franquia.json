@@ -32,7 +32,11 @@
   {
    "id": "anime",
    "nome": "anime",
-   "canonicidade": "secundaria"
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-astra",
+    "nota": "12 episódios (2019) que vão do acampamento ao fim da história; a fonte não registra mudanças em relação ao mangá"
+   }
   }
  ],
  "generos": [

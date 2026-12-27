@@ -44,6 +44,231 @@
    "fontes": [
     "wp-sxf-personagens"
    ]
+  },
+  {
+   "id": "wise-t",
+   "termo": "WISE",
+   "original": "WISE",
+   "def": "o serviço de espionagem de Westalis",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "sss-t",
+   "termo": "SSS",
+   "original": "SSS",
+   "def": "a polícia secreta de Ostania",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "jardim-t",
+   "termo": "o Jardim",
+   "original": "Garden",
+   "def": "a organização de assassinos de Yor",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "westalis-t",
+   "termo": "Westalis",
+   "original": "Westalis",
+   "def": "o país de Twilight",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "ostania-t",
+   "termo": "Ostania",
+   "original": "Ostania",
+   "def": "o país onde a família vive",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "berlint-t",
+   "termo": "Berlint",
+   "original": "Berlint",
+   "def": "a capital de Ostania",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "eden-t",
+   "termo": "Academia Eden",
+   "original": "Eden Academy",
+   "def": "a escola de elite de Anya",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "princesa-espinho",
+   "termo": "Princesa Espinho",
+   "original": "Thorn Princess",
+   "def": "o codinome de assassina de Yor",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "twilight-t",
+   "termo": "Twilight",
+   "original": "Twilight",
+   "def": "o codinome de Loid",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "nightfall-t",
+   "termo": "Nightfall",
+   "original": "Nightfall",
+   "def": "o codinome de Fiona",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "handler-t",
+   "termo": "Handler",
+   "original": "Handler",
+   "def": "o codinome de Sylvia",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "projeto-apple",
+   "termo": "Projeto Apple",
+   "original": "Project Apple",
+   "def": "os experimentos que criaram Bond",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "cobaia-007",
+   "termo": "cobaia 007",
+   "original": "Test Subject 007",
+   "def": "o número de Anya nos experimentos",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "spy-wars",
+   "termo": "Spy Wars",
+   "original": "Spy Wars",
+   "def": "o desenho de espiões favorito de Anya",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "princess-lorelei",
+   "termo": "Princess Lorelei",
+   "original": "Princess Lorelei",
+   "def": "o navio do cruzeiro",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "red-circus-t",
+   "termo": "Red Circus",
+   "original": "Red Circus",
+   "def": "o grupo que sequestra os ônibus da Eden",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "frigis",
+   "termo": "Frigis",
+   "original": "Frigis",
+   "def": "a região do filme Code: White",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "microfilme",
+   "termo": "microfilme",
+   "original": "microfilm",
+   "def": "o segredo escondido no chocolate do filme",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "meremere",
+   "termo": "Meremere",
+   "original": "Meremere",
+   "def": "a sobremesa favorita do diretor no filme",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "estilete",
+   "termo": "estilete",
+   "original": "stiletto",
+   "def": "a arma de Yor",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "cao-bomba",
+   "termo": "cães-bomba",
+   "original": "bomb dogs",
+   "def": "os cães de Keith Kepler",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "guerra-fria-t",
+   "termo": "guerra fria",
+   "original": "Cold War",
+   "def": "a paz armada entre os dois países",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "telepatia-t",
+   "termo": "telepatia",
+   "original": "telepathy",
+   "def": "o poder de Anya",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "precognicao-t",
+   "termo": "precognição",
+   "original": "precognition",
+   "def": "o poder de Bond",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "queimada",
+   "termo": "queimada",
+   "original": "dodgeball",
+   "def": "o jogo em que Bill vence Anya e Damian",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
   }
  ]
 }

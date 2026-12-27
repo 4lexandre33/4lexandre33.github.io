@@ -838,6 +838,362 @@
    ],
    "origem": "prisao-do-mel",
    "genero": "f"
+  },
+  {
+   "id": "zongeh",
+   "nome": "Zongeh",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jerry",
+   "nome": "Jerry Boy",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bishokukai"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "barry",
+   "nome": "Barry Gamon",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bogie",
+   "nome": "Bogie Woods",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cedre",
+   "nome": "Cedre",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bishokukai"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "joejoe",
+   "nome": "Joejoe",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "neo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dores",
+   "nome": "Dores",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "neo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "niceny",
+   "nome": "Niceny",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "neo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kuromado",
+   "nome": "Kuromado",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "neo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "boneless",
+   "nome": "Boneless",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "neo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kariu",
+   "nome": "Kariu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "neo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alfaro",
+   "nome": "Alfaro",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bishokukai"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "limon",
+   "nome": "Limon",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "bile",
+   "nome": "Bile",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bei",
+   "nome": "Bei",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ray",
+   "nome": "Ray",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "igo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kuribou",
+   "nome": "Kuribou",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "igo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryuu",
+   "nome": "Ryuu",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "match",
+   "nome": "Match",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wagon",
+   "nome": "Wagon",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zaragira",
+   "nome": "Zaragira",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gur",
+   "nome": "Gur",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "terry",
+   "nome": "Terry (filhote de lobo)",
+   "papel": "aliado",
+   "especie": "fera",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "quinn",
+   "nome": "Quinn (Cobra-Mãe)",
+   "papel": "aliada",
+   "especie": "fera",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "f"
   }
  ]
 }

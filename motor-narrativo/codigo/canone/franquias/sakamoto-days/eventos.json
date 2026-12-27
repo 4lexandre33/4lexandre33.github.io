@@ -205,6 +205,119 @@
    "lugar": "jcc"
   },
   {
+   "id": "ev-akira",
+   "titulo": "no exame de admissão Sakamoto fica amigo de Akira, que entra na JCC para saber onde Rion está",
+   "ordem": 22,
+   "era": "era-aposentado",
+   "participantes": [
+    "sakamoto",
+    "akao-akira"
+   ],
+   "causas": [
+    "ev-exame-jcc"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-jcc",
+   "lugar": "jcc"
+  },
+  {
+   "id": "ev-jay",
+   "titulo": "Sakamoto e Akira formam equipe com Jay Erk no exame",
+   "ordem": 23,
+   "era": "era-aposentado",
+   "participantes": [
+    "sakamoto",
+    "akao-akira",
+    "jay"
+   ],
+   "causas": [
+    "ev-akira"
+   ],
+   "gatilhos": [
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-jcc",
+   "lugar": "jcc"
+  },
+  {
+   "id": "ev-toramaru",
+   "titulo": "Nao Toramaru mira em Shin ao perceber que ele também admira Sakamoto",
+   "ordem": 24,
+   "era": "era-aposentado",
+   "participantes": [
+    "toramaru",
+    "shin"
+   ],
+   "causas": [
+    "ev-exame-jcc"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-jcc",
+   "lugar": "jcc"
+  },
+  {
+   "id": "ev-banco-de-dados",
+   "titulo": "Shin e Natsuki, mesmo se irritando, se aliam para achar o banco de dados dos alunos, e Akira se junta a eles",
+   "ordem": 25,
+   "era": "era-aposentado",
+   "participantes": [
+    "shin",
+    "natsuki",
+    "akao-akira"
+   ],
+   "causas": [
+    "ev-toramaru"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-jcc",
+   "lugar": "jcc"
+  },
+  {
+   "id": "ev-saionji",
+   "titulo": "Gozu e Torres recrutam Shiina e Kippei para a Nova Ordem de Slur",
+   "ordem": 26,
+   "era": "era-aposentado",
+   "participantes": [
+    "gozu",
+    "torres",
+    "shiina",
+    "kippei"
+   ],
+   "causas": [
+    "ev-exame-jcc"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-jcc"
+  },
+  {
    "id": "ev-saw",
    "titulo": "Shin e Lu derrotam Saw; Hyo o mata",
    "ordem": 30,
@@ -408,16 +521,60 @@
    "lugar": "sede-jaa"
   },
   {
+   "id": "ev-akira-vinga",
+   "titulo": "Akira larga o grupo para vingar Rion e, ao saber a verdade, passa a ajudar Uzuki; a persona de Rion a manda fugir",
+   "ordem": 43,
+   "era": "era-guerra",
+   "participantes": [
+    "akao-akira",
+    "uzuki",
+    "rion"
+   ],
+   "causas": [
+    "ev-kindaka-acorda"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca",
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-jaa"
+  },
+  {
+   "id": "ev-tenkyu",
+   "titulo": "Tenkyu se infiltra na prisão da JAA",
+   "ordem": 44,
+   "era": "era-guerra",
+   "participantes": [
+    "tenkyu"
+   ],
+   "causas": [
+    "ev-museu"
+   ],
+   "gatilhos": [
+    "missao-de-infiltracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-jaa"
+  },
+  {
    "id": "ev-batalha-final",
    "titulo": "a série entra na sua \"batalha final\"",
-   "ordem": 43,
+   "ordem": 45,
    "era": "era-guerra",
    "participantes": [
     "sakamoto",
     "uzuki"
    ],
    "causas": [
-    "ev-kindaka-acorda"
+    "ev-akira-vinga",
+    "ev-tenkyu"
    ],
    "gatilhos": [
     "grande-guerra-final"

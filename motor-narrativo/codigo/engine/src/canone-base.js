@@ -37,7 +37,7 @@ export function validarFranquia(F, { catalogoBase } = {}) {
   const fontes = new Set((m.fontes || []).map((f) => f.id)); for (const f of m.fontes || []) if (!f.id || !(f.titulo && (f.url || f.ref))) E(`fonte incompleta: ${f.id ?? '?'} (precisa de id, título e url ou ref)`);
   const conts = new Map((m.continuidades || []).map((c) => [c.id, c])); const principal = (m.continuidades || []).find((c) => c.canonicidade === 'principal');
   if (!principal) E('nenhuma continuidade principal');
-  for (const c of m.continuidades || []) { if (!CANONICIDADES.includes(c.canonicidade)) E(`continuidade ${c.id}: canonicidade desconhecida ${c.canonicidade}`); if (c.divergeDe && !conts.has(c.divergeDe)) E(`continuidade ${c.id}: diverge de ${c.divergeDe}, que não existe`); }
+  for (const c of m.continuidades || []) { if (!CANONICIDADES.includes(c.canonicidade)) E(`continuidade ${c.id}: canonicidade desconhecida ${c.canonicidade}`); if (c.divergeDe && !conts.has(c.divergeDe)) E(`continuidade ${c.id}: diverge de ${c.divergeDe}, que não existe`); if (c.semDivergenciaRegistrada && (c.canonicidade !== 'secundaria' || !c.semDivergenciaRegistrada.fonte)) E(`continuidade ${c.id}: sem divergência registrada só vale para continuidade secundária e com fonte`); }
   const obras = new Set((m.obras || []).map((o) => o.id)); for (const o of m.obras || []) { if (!TIPOS_OBRA.includes(o.tipo)) E(`obra ${o.id}: tipo desconhecido ${o.tipo}`); if (!conts.has(o.cont)) E(`obra ${o.id}: continuidade ${o.cont} não existe`); }
   /* ids por módulo e índice global */
   const idx = {}; for (const mod of MODULOS_CANONE.filter((x) => x !== 'franquia')) { idx[mod] = new Map(); for (const r of listaDe(F, mod)) { if (!r?.id) { E(`${mod}: registro sem id`); continue; } if (idx[mod].has(r.id)) E(`${mod}: id repetido ${r.id}`); idx[mod].set(r.id, r); } }
@@ -152,7 +152,7 @@ export function coberturaFranquia(F, { personagensMinimos = 20 } = {}) {
   const B = [
     c('elenco nomeado da fonte', pers.length, ref.personagensNomeados || Infinity, ref.personagensNomeados ? pers.length >= 0.9 * ref.personagensNomeados : false),
     c('arcos com pelo menos 5 eventos', porArco.filter((n) => n >= 5).length, arcos.length || 1),
-    c('continuidades secundárias com eventos marcados', m.continuidades.filter((x) => x.canonicidade !== 'principal' && evs.some((e) => e.cont === x.id)).length, m.continuidades.filter((x) => x.canonicidade !== 'principal').length),
+    c('continuidades secundárias com eventos marcados ou sem divergência registrada na fonte', m.continuidades.filter((x) => x.canonicidade !== 'principal' && (evs.some((e) => e.cont === x.id) || (x.canonicidade === 'secundaria' && !!x.semDivergenciaRegistrada?.fonte))).length, m.continuidades.filter((x) => x.canonicidade !== 'principal').length),
     c('glossário', listaDe(F, 'glossario').length, 30),
   ];
   const C = Object.entries(ref.catalogos || {}).map(([mod, alvo]) => c(`catálogo ${mod}`, listaDe(F, mod).length, alvo));

@@ -763,6 +763,123 @@
     "wp-agk-personagens"
    ],
    "genero": "f"
+  },
+  {
+   "id": "holimaca",
+   "nome": "Holimaca",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "najasho",
+   "nome": "Najasho",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "guy",
+   "nome": "Guy",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pony",
+   "nome": "Pony",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "green",
+   "nome": "Green",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tsukushi",
+   "nome": "Tsukushi",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "natala",
+   "nome": "Natala",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "taeko",
+   "nome": "Taeko",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dorothea",
+   "nome": "Dorothea",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "f"
   }
  ]
 }

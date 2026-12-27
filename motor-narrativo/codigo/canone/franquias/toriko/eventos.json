@@ -110,9 +110,51 @@
    "lugar": "hotel-gourmet"
   },
   {
+   "id": "ev-yuu-sopa",
+   "titulo": "Yuu, pilotando o GT Robo, derruba Komatsu e leva a Sopa do Século",
+   "ordem": 12,
+   "era": "era-gourmet",
+   "participantes": [
+    "yuu",
+    "komatsu"
+   ],
+   "causas": [
+    "ev-sopa"
+   ],
+   "gatilhos": [
+    "ingrediente-lendario"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "arco": "arco-sopa"
+  },
+  {
+   "id": "ev-combo",
+   "titulo": "Komatsu e Toriko formam a dupla de cozinheiro e caçador",
+   "ordem": 13,
+   "era": "era-gourmet",
+   "participantes": [
+    "komatsu",
+    "toriko"
+   ],
+   "causas": [
+    "ev-sopa"
+   ],
+   "gatilhos": [
+    "primeiro-parceiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "arco": "arco-sopa"
+  },
+  {
    "id": "ev-zebra-solto",
    "titulo": "Zebra é tirado da Prisão do Mel",
-   "ordem": 12,
+   "ordem": 14,
    "era": "era-gourmet",
    "participantes": [
     "zebra",
@@ -196,6 +238,134 @@
     "wp-toriko-personagens"
    ],
    "arco": "arco-festival"
+  },
+  {
+   "id": "ev-zebra-mata",
+   "titulo": "Zebra mata Zaragira e Gur, cada um com um único golpe",
+   "ordem": 22,
+   "era": "era-gourmet",
+   "participantes": [
+    "zebra",
+    "zaragira",
+    "gur"
+   ],
+   "causas": [
+    "ev-festival"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [
+    {
+     "personagem": "zaragira",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "gur",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "arco": "arco-festival"
+  },
+  {
+   "id": "ev-umeda-chefes",
+   "titulo": "Uumen Umeda, membro secreto da NEO, mata pessoalmente os outros chefes de departamento da IGO",
+   "ordem": 23,
+   "era": "era-gourmet",
+   "participantes": [
+    "umeda"
+   ],
+   "causas": [
+    "ev-neo-surge"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "arco": "arco-festival"
+  },
+  {
+   "id": "ev-desercao",
+   "titulo": "Dores, Niceny, Kuromado, Boneless, Kariu, Joejoe e Kaitora passam para a NEO",
+   "ordem": 24,
+   "era": "era-gourmet",
+   "participantes": [
+    "dores",
+    "niceny",
+    "kuromado",
+    "boneless",
+    "kariu",
+    "joejoe",
+    "kaitora"
+   ],
+   "causas": [
+    "ev-neo-surge"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "arco": "arco-festival"
+  },
+  {
+   "id": "ev-wagon",
+   "titulo": "Chiyo mata Wagon defendendo o Templo Shokurin",
+   "ordem": 25,
+   "era": "era-gourmet",
+   "participantes": [
+    "chiyo-t",
+    "wagon"
+   ],
+   "causas": [
+    "ev-neo-surge"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [
+    {
+     "personagem": "wagon",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "arco": "arco-festival",
+   "lugar": "templo-shokurin"
+  },
+  {
+   "id": "ev-anime-crossover",
+   "titulo": "no anime, o primeiro episódio é um especial com One Piece, e o especial Dream 9 junta Toriko, One Piece e Dragon Ball Z",
+   "ordem": 15,
+   "era": "era-gourmet",
+   "participantes": [
+    "toriko",
+    "komatsu"
+   ],
+   "causas": [
+    "ev-toriko-komatsu"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-toriko"
+   ],
+   "cont": "anime"
   },
   {
    "id": "ev-eclipse",

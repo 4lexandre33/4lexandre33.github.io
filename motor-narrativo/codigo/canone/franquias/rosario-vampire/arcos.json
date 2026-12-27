@@ -23,7 +23,9 @@
    "obra": "manga",
    "eventos": [
     "ev-koko",
+    "ev-terra-mizore",
     "ev-setimo-ramo",
+    "ev-fangfang",
     "ev-rosario-quebra"
    ],
    "fontes": [
@@ -37,6 +39,7 @@
    "obra": "manga",
    "eventos": [
     "ev-verdade-akasha",
+    "ev-aqua-captura",
     "ev-tsukune-alterado",
     "ev-jardim",
     "ev-gyokuro-devorada"
@@ -51,6 +54,7 @@
    "ordem": 4,
    "obra": "manga",
    "eventos": [
+    "ev-rei-mascarado",
     "ev-moka-revive",
     "ev-alucard-cidades",
     "ev-mikogami-tohofuhai",

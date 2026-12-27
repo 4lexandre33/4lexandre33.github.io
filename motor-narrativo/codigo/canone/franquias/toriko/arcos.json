@@ -8,6 +8,8 @@
    "eventos": [
     "ev-toriko-komatsu",
     "ev-sopa",
+    "ev-yuu-sopa",
+    "ev-combo",
     "ev-zebra-solto"
    ],
    "fontes": [
@@ -21,7 +23,11 @@
    "obra": "manga",
    "eventos": [
     "ev-festival",
-    "ev-neo-surge"
+    "ev-neo-surge",
+    "ev-zebra-mata",
+    "ev-umeda-chefes",
+    "ev-desercao",
+    "ev-wagon"
    ],
    "fontes": [
     "wp-toriko-personagens"

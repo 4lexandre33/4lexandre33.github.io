@@ -2,6 +2,26 @@
  "formato": 1,
  "fontes": [
   {
+   "id": "wp-sxf-t1",
+   "titulo": "Spy × Family season 1 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Spy_%C3%97_Family_season_1"
+  },
+  {
+   "id": "wp-sxf-t2",
+   "titulo": "Spy × Family season 2 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Spy_%C3%97_Family_season_2"
+  },
+  {
+   "id": "wp-sxf-t3",
+   "titulo": "Spy × Family season 3 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Spy_%C3%97_Family_season_3"
+  },
+  {
+   "id": "wp-sxf-code-white",
+   "titulo": "Spy × Family Code: White — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Spy_%C3%97_Family_Code:_White"
+  },
+  {
    "id": "wp-sxf",
    "titulo": "Spy × Family — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Spy_%C3%97_Family"
@@ -44,7 +64,11 @@
   {
    "id": "anime",
    "nome": "anime",
-   "canonicidade": "secundaria"
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-sxf-t3",
+    "nota": "as temporadas adaptam os capítulos do mangá e algumas histórias extras; as páginas das três temporadas não registram mudanças"
+   }
   },
   {
    "id": "filme",
@@ -70,9 +94,9 @@
    "Família falsa",
    "Entrada na Eden",
    "Bond",
-   "Sequestro do ônibus",
    "Cruzeiro Princess Lorelei",
-   "Red Circus"
+   "Sequestro dos ônibus pelo Red Circus",
+   "Wheeler e os esgotos"
   ],
   "fonte": "wp-sxf-personagens",
   "personagensNomeados": 55

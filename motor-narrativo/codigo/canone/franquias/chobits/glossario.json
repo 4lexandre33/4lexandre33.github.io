@@ -26,6 +26,249 @@
    "fontes": [
     "wp-chobits-personagens"
    ]
+  },
+  {
+   "id": "seki",
+   "termo": "cursinho Seki",
+   "original": "Seki",
+   "def": "o cursinho de Tóquio onde Hideki estuda",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "ronin",
+   "termo": "ronin",
+   "original": "rōnin",
+   "def": "quem repetiu o exame e estuda um ano para tentar de novo",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "my-pleasure-t",
+   "termo": "My Pleasure",
+   "original": "Yorokonde",
+   "def": "o izakaya onde Hideki trabalha",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "izakaya",
+   "termo": "izakaya",
+   "original": "izakaya",
+   "def": "bar japonês de comida e bebida",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "chiroru-t",
+   "termo": "Chiroru",
+   "original": "Chiroru",
+   "def": "a padaria de Ueda onde Chi trabalha",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "persocom-movel",
+   "termo": "persocom móvel",
+   "original": "mobile persocom",
+   "def": "persocom pequena de levar, como Sumomo",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "persocom-portatil",
+   "termo": "persocom do tamanho de um notebook",
+   "original": "laptop-sized persocom",
+   "def": "o tamanho de Kotoko",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "sob-medida",
+   "termo": "persocom feita sob medida",
+   "original": "custom-built",
+   "def": "persocom montada à mão, fora de série, como Chi e Yuzuki",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "tamanho-humano",
+   "termo": "persocom de tamanho humano",
+   "original": "human-sized persocom",
+   "def": "as persocoms grandes, que mexem com o complexo de Yumi",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "rede-paralela",
+   "termo": "rede paralela de persocoms",
+   "original": "parallel network",
+   "def": "o arranjo de Kojima para invadir Chi",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "reconhecimento",
+   "termo": "reconhecimento de pessoas",
+   "original": "person recognition",
+   "def": "a capacidade das persocoms que o programa final apagaria",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "programa-final-t",
+   "termo": "programa final",
+   "original": "final program",
+   "def": "o programa escondido em Chi",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "execucao-preliminar",
+   "termo": "execução preliminar",
+   "original": "preliminary execution",
+   "def": "o programa final rodando em parte quando Chi corre perigo",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "elda-t",
+   "termo": "Elda",
+   "original": "Elda",
+   "def": "o nome original de Chi",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "freya-t",
+   "termo": "Freya",
+   "original": "Freya",
+   "def": "a irmã gêmea de Chi",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "coracao-freya",
+   "termo": "coração de Freya",
+   "original": "Freya's heart",
+   "def": "as memórias de Freya guardadas em Elda",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "apagar-se",
+   "termo": "apagar-se",
+   "original": "self-terminate",
+   "def": "a escolha de Freya quando adoece",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "piffle-t",
+   "termo": "Piffle Princess",
+   "original": "Piffle Princess",
+   "def": "a empresa de Mihara",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "dragonfly",
+   "termo": "Dragonfly",
+   "original": "Dragonfly",
+   "def": "o apelido de Kojima",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "persocom-governo",
+   "termo": "persocoms do governo",
+   "original": "government persocoms",
+   "def": "Zima e Dita, encarregados de deter o programa final",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "rei-persocoms",
+   "termo": "Rei das Persocoms",
+   "original": "King of Persocoms",
+   "def": "como o anime chama Zima",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "dados-kaede",
+   "termo": "dados de personalidade",
+   "original": "personality data",
+   "def": "o que Minoru pôs em Yuzuki para lembrar Kaede",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "pessoa-so-para-mim-t",
+   "termo": "pessoa só para mim",
+   "original": "person just for me",
+   "def": "quem Chi procura e acha em Hideki",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "angelic-layer",
+   "termo": "Angelic Layer",
+   "original": "Angelic Layer",
+   "def": "a outra obra da CLAMP que divide o mesmo mundo",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "chi-som",
+   "termo": "\"chi\"",
+   "original": "chii",
+   "def": "a única palavra que Chi diz no começo",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "mesada",
+   "termo": "mesada cortada",
+   "original": "allowance",
+   "def": "o motivo de Hideki ter de trabalhar",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "invasao",
+   "termo": "tentativa de invasão",
+   "original": "hacking attempt",
+   "def": "o ataque a Zima que apaga dados de Yuzuki",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
   }
  ]
 }

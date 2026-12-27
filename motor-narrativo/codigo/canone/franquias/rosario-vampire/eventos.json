@@ -146,18 +146,110 @@
    "lugar": "casa-tsukune"
   },
   {
+   "id": "ev-anime-apsara",
+   "titulo": "no anime, a professora de culinária Apsara controla os alunos com curry",
+   "ordem": 13,
+   "era": "era-academia",
+   "participantes": [
+    "apsara",
+    "tsukune",
+    "moka"
+   ],
+   "causas": [
+    "ev-clube"
+   ],
+   "gatilhos": [
+    "ataque-a-escola"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "ev-anime-kuyo",
+   "titulo": "no anime é Moka, e não Tsukune, quem vence Kuyo",
+   "ordem": 14,
+   "era": "era-academia",
+   "participantes": [
+    "moka",
+    "kuyo",
+    "tsukune"
+   ],
+   "causas": [
+    "ev-clube"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "ev-anime-issa",
+   "titulo": "na segunda temporada do anime, Issa ocupa o lugar de Akasha como terceiro Senhor das Trevas, é quem fez o rosário de Moka e é o último antagonista",
+   "ordem": 25,
+   "era": "era-fairy-tale",
+   "participantes": [
+    "issa",
+    "moka",
+    "tsukune"
+   ],
+   "causas": [
+    "ev-clube"
+   ],
+   "gatilhos": [
+    "pai-ausente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "cont": "anime"
+  },
+  {
    "id": "ev-koko",
-   "titulo": "Koko se matricula; numa viagem à terra de Mizore o clube descobre o Fairy Tale",
+   "titulo": "Koko, meia-irmã de Moka, se matricula e entra no Clube de Jornal com Ruby e Mizore",
    "ordem": 20,
    "era": "era-fairy-tale",
    "participantes": [
     "koko",
     "mizore",
+    "ruby",
     "tsukune",
     "moka"
    ],
    "causas": [
     "ev-kyoko"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv"
+   ],
+   "arco": "arco-fairy-tale",
+   "lugar": "academia-youkai"
+  },
+  {
+   "id": "ev-terra-mizore",
+   "titulo": "numa viagem à terra de Mizore o clube descobre o Fairy Tale, que quer destruir o mundo humano",
+   "ordem": 21,
+   "era": "era-fairy-tale",
+   "participantes": [
+    "mizore",
+    "tsukune",
+    "moka",
+    "koko",
+    "tsurara"
+   ],
+   "causas": [
+    "ev-koko"
    ],
    "gatilhos": [
     "rosario-vampire:fairy-tale",
@@ -173,7 +265,7 @@
   {
    "id": "ev-setimo-ramo",
    "titulo": "no mundo humano o clube encontra San e luta contra o 7º Ramo do Fairy Tale",
-   "ordem": 21,
+   "ordem": 22,
    "era": "era-fairy-tale",
    "participantes": [
     "san",
@@ -181,7 +273,7 @@
     "tsukune"
    ],
    "causas": [
-    "ev-koko"
+    "ev-terra-mizore"
    ],
    "gatilhos": [
     "rosario-vampire:fairy-tale"
@@ -193,9 +285,31 @@
    "arco": "arco-fairy-tale"
   },
   {
+   "id": "ev-fangfang",
+   "titulo": "Fangfang Huang tenta recrutar Tsukune para a família mafiosa dele",
+   "ordem": 23,
+   "era": "era-fairy-tale",
+   "participantes": [
+    "fangfang",
+    "tsukune"
+   ],
+   "causas": [
+    "ev-setimo-ramo"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv"
+   ],
+   "arco": "arco-fairy-tale",
+   "lugar": "academia-youkai"
+  },
+  {
    "id": "ev-rosario-quebra",
-   "titulo": "a Moka interior toma o controle e o clube vai à China consertar o rosário; Fangfang tenta recrutar Tsukune",
-   "ordem": 22,
+   "titulo": "a Moka interior assume por um dia de aula e não consegue voltar ao selo, e o clube vai a Hong Kong",
+   "ordem": 24,
    "era": "era-fairy-tale",
    "participantes": [
     "fangfang",
@@ -203,7 +317,7 @@
     "tsukune"
    ],
    "causas": [
-    "ev-setimo-ramo"
+    "ev-fangfang"
    ],
    "gatilhos": [
     "rosario-vampire:rosario-selado",
@@ -218,7 +332,7 @@
   },
   {
    "id": "ev-verdade-akasha",
-   "titulo": "em Hong Kong o grupo descobre o sacrifício de Akasha; Aqua captura Moka para o Fairy Tale",
+   "titulo": "em Hong Kong o grupo descobre que Akasha deu a Moka sangue de Primeiro Ancestral e se sacrificou contra Alucard",
    "ordem": 30,
    "era": "era-fairy-tale",
    "participantes": [
@@ -242,16 +356,39 @@
    "lugar": "hong-kong"
   },
   {
-   "id": "ev-tsukune-alterado",
-   "titulo": "Tohofuhai altera o corpo de Tsukune",
+   "id": "ev-aqua-captura",
+   "titulo": "Aqua se infiltra na mansão Huang e captura Moka para o Fairy Tale",
    "ordem": 31,
+   "era": "era-fairy-tale",
+   "participantes": [
+    "aqua",
+    "moka",
+    "fangfang"
+   ],
+   "causas": [
+    "ev-verdade-akasha"
+   ],
+   "gatilhos": [
+    "sequestro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv"
+   ],
+   "arco": "arco-hong-kong",
+   "lugar": "hong-kong"
+  },
+  {
+   "id": "ev-tsukune-alterado",
+   "titulo": "Tohofuhai altera o corpo de Tsukune enquanto os amigos treinam",
+   "ordem": 32,
    "era": "era-fairy-tale",
    "participantes": [
     "tohofuhai",
     "tsukune"
    ],
    "causas": [
-    "ev-verdade-akasha"
+    "ev-aqua-captura"
    ],
    "gatilhos": [
     "transformacao"
@@ -266,7 +403,7 @@
   {
    "id": "ev-jardim",
    "titulo": "o grupo invade o Jardim Suspenso; Gyokuro pega o rosário de Moka para controlar Alucard",
-   "ordem": 32,
+   "ordem": 33,
    "era": "era-fairy-tale",
    "participantes": [
     "tsukune",
@@ -295,7 +432,7 @@
   {
    "id": "ev-gyokuro-devorada",
    "titulo": "Alucard devora Gyokuro",
-   "ordem": 33,
+   "ordem": 34,
    "era": "era-fairy-tale",
    "participantes": [
     "alucard",
@@ -321,16 +458,38 @@
    "lugar": "jardim-suspenso"
   },
   {
+   "id": "ev-rei-mascarado",
+   "titulo": "o Rei Mascarado, clone da forma original de Alucard, se funde a ele, e Alucard devasta Tóquio",
+   "ordem": 40,
+   "era": "era-fairy-tale",
+   "participantes": [
+    "miyabi",
+    "alucard"
+   ],
+   "causas": [
+    "ev-gyokuro-devorada"
+   ],
+   "gatilhos": [
+    "monstro-solto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv"
+   ],
+   "arco": "arco-final",
+   "lugar": "toquio"
+  },
+  {
    "id": "ev-moka-revive",
    "titulo": "Moka é ferida de morte e Tsukune a salva virando vampiro Primeiro Ancestral",
-   "ordem": 40,
+   "ordem": 41,
    "era": "era-fairy-tale",
    "participantes": [
     "moka",
     "tsukune"
    ],
    "causas": [
-    "ev-gyokuro-devorada"
+    "ev-rei-mascarado"
    ],
    "gatilhos": [
     "sacrificio-por-ele",
@@ -346,7 +505,7 @@
   {
    "id": "ev-alucard-cidades",
    "titulo": "Alucard revive e choca ovos nas grandes cidades do Japão; aliados e Senhores das Trevas enfrentam os clones",
-   "ordem": 41,
+   "ordem": 42,
    "era": "era-fairy-tale",
    "participantes": [
     "alucard",
@@ -373,7 +532,7 @@
   {
    "id": "ev-mikogami-tohofuhai",
    "titulo": "Mikogami e Tohofuhai dão a vida contra Alucard",
-   "ordem": 42,
+   "ordem": 43,
    "era": "era-fairy-tale",
    "participantes": [
     "mikogami",
@@ -407,7 +566,7 @@
   {
    "id": "ev-fim-alucard",
    "titulo": "Tsukune põe o rosário em Alucard, Akasha desperta dentro dele e os dois se desintegram",
-   "ordem": 43,
+   "ordem": 44,
    "era": "era-fairy-tale",
    "participantes": [
     "tsukune",

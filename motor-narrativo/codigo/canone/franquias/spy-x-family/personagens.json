@@ -733,6 +733,241 @@
     "wp-sxf-personagens"
    ],
    "genero": "m"
+  },
+  {
+   "id": "edgar",
+   "nome": "Edgar",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dominic",
+   "nome": "Dominic",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-t1"
+   ],
+   "origem": "prefeitura-berlint",
+   "genero": "m"
+  },
+  {
+   "id": "daybreak",
+   "nome": "Daybreak",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "espião amador",
+     "sistema": "espionagem"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cavi",
+   "nome": "Cavi Campbell",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "barnaby",
+   "nome": "Barnaby",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "assassino",
+     "sistema": "espionagem"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-t2"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "perkin",
+   "nome": "Franklin Perkin",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-t2"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "green",
+   "nome": "Sr. Green",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "eden-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-t2"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wellman",
+   "nome": "Jonas Wellman",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-t3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gorey",
+   "nome": "Gorey",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-t3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vadim",
+   "nome": "Vadim",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "red-circus"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-t3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "biddy",
+   "nome": "Biddy Squire",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "squire"
+    }
+   ],
+   "fontes": [
+    "wp-sxf-t3"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "austin",
+   "nome": "Austin",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-t3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "quill",
+   "nome": "Sr. Quill",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-t3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "snidel",
+   "nome": "coronel Snidel",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-code-white"
+   ],
+   "cont": "filme",
+   "genero": "m"
+  },
+  {
+   "id": "dmitri",
+   "nome": "Dmitri",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-code-white"
+   ],
+   "cont": "filme",
+   "genero": "m"
+  },
+  {
+   "id": "luka",
+   "nome": "Luka",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-code-white"
+   ],
+   "cont": "filme",
+   "genero": "m"
   }
  ]
 }

@@ -23,7 +23,12 @@
    "obra": "manga",
    "eventos": [
     "ev-exame-jcc",
-    "ev-amane-vira"
+    "ev-amane-vira",
+    "ev-akira",
+    "ev-jay",
+    "ev-toramaru",
+    "ev-banco-de-dados",
+    "ev-saionji"
    ],
    "fontes": [
     "wp-sd-personagens"
@@ -54,6 +59,8 @@
     "ev-museu",
     "ev-nagumo-incriminado",
     "ev-kindaka-acorda",
+    "ev-akira-vinga",
+    "ev-tenkyu",
     "ev-batalha-final"
    ],
    "fontes": [

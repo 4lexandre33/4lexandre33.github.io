@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-27T03:12:07.242Z",
+ "gerado": "2026-12-27T05:02:17.757Z",
  "estados": [
   "pendente",
   "pronta",
@@ -33153,9 +33153,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.81: Evangelion no nível B (37 personagens, 34 eventos em 4 arcos com os Anjos da série, 31 termos); o mangá de Sadamoto e Rebuild têm eventos próprios marcados (fontes: lista de episódios, The End of Evangelion, Rebuild e mangá).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E10 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-E"
@@ -33563,9 +33569,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.81: Toriko no nível B (57 personagens, 20 eventos, 30 termos); o anime tem evento próprio (os especiais com One Piece e Dragon Ball Z).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E20 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-E"
@@ -33645,9 +33657,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.81: Rosario + Vampire no nível B (56 personagens, 25 eventos, 30 termos); o anime, divergente, tem eventos próprios (Apsara, Kuyo, Issa como terceiro Senhor das Trevas). Removida a duplicata Aqua/Akua Shuzen.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E22 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-E"
@@ -33768,9 +33786,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.81: Sakamoto Days no nível B (64 personagens, 25 eventos, 30 termos); o anime conta como continuidade sem divergência registrada (decisão 321).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E25 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-E"
@@ -33809,9 +33833,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.81: Mirai Nikki no nível B (28 personagens, 24 eventos, 30 termos, com os nomes dos diários); anime e Paradox com eventos próprios. Corrigida a morte de Reisuke (Yukiteru o detém; ele morre depois de dar o antídoto) e retirado quem mata Tsukishima, que as duas fontes contam diferente.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E26 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-E"
@@ -33850,9 +33880,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.81: Spy x Family no nível B (51 personagens, 36 eventos das três temporadas, 30 termos); o filme Code: White tem eventos próprios e o anime conta como continuidade sem divergência registrada. Os arcos foram refeitos: o sequestro dos ônibus é do Red Circus e vem depois do cruzeiro.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E27 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-E"
@@ -34178,9 +34214,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.81: Akame ga Kill! no nível B (45 personagens, toda a lista da fonte; 25 eventos; 30 termos); o anime tem eventos próprios (Tatsumi morre; Esdeath se congela com o corpo dele). A referência de elenco caiu de 60 para 45 porque a fonte nomeia 45 (decisão 317).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E35 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-E"
@@ -34301,9 +34343,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.81: Astra Lost in Space no nível B (17/17 personagens, 5 arcos com 5 ou mais eventos, 30 termos); o anime conta como continuidade fiel porque a fonte o descreve inteiro sem registrar mudanças (decisão 321).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E38 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-E"
@@ -34342,9 +34390,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.81: Chobits no nível B (17 personagens, 19 eventos, 30 termos); o anime tem eventos próprios (a queda de Freya, o episódio extra da faculdade).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E39 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-E"

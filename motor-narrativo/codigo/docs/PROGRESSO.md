@@ -4,6 +4,12 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-27 · v5.81.0 · Programa CA: nove franquias aprofundadas
+
+Nove franquias chegaram ao nível aprofundado: Astra Lost in Space, Chobits, Evangelion, Mirai Nikki, Spy x Family, Sakamoto Days, Rosario + Vampire, Toriko e Akame ga Kill!. Cada uma tem o elenco que a fonte nomeia, pelo menos cinco acontecimentos em cada arco, trinta termos de glossário e as versões alternativas marcadas (o mangá e os filmes Rebuild de Evangelion, o filme de Spy x Family, os animes que mudam a história).
+
+Quando o anime conta a mesma história sem mudanças registradas, ele passa a contar como versão fiel, desde que a fonte o descreva. A conferência também achou erros antigos, que foram corrigidos: uma morte contada errada em Mirai Nikki, uma personagem duplicada em Rosario e a ordem dos arcos de Spy x Family.
+
 ## 2026-12-27 · v5.80.0 · Programa CA: os marcos da história acontecem na obra
 
 Quando o motor escreve a partir de um ponto da história de uma franquia, os próximos acontecimentos canônicos agora viram cenas, e cada um fica registrado com o gatilho do cânone e a cadeia completa, do gatilho às consequências. O motor também registra, para cada ação com objetivo, o gatilho e o nível dele, sem mudar uma palavra do texto.

@@ -1,5 +1,5 @@
 {
- "gerado": "2026-12-27T03:57:46.229Z",
+ "gerado": "2026-12-27T05:30:03.464Z",
  "totais": {
   "modulos": 280,
   "linhas": 33885,
@@ -810,7 +810,7 @@
   },
   "canone-base.js": {
    "linhas": 162,
-   "kb": 16.5,
+   "kb": 16.8,
    "exportacoes": 14,
    "imports": [
     "gatilhos.js"

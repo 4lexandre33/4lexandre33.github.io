@@ -321,3 +321,4 @@
 318. **Fato disputado fica de fora** (CA-D26, D35 e outras): se a obra e a lista de personagens (ou duas fontes) discordam, nenhum dos lados é registrado; a nota da tarefa diz o quê.
 319. **Diário de gatilhos à parte** (CA-B06): os eventos do núcleo são congelados; o gatilho e o nível vão num diário paralelo devolvido pela obra, que não muda texto nem estado. Sem marco canônico, registra-se o primitivo, nunca um gatilho de franquia escolhido por semelhança.
 320. **Marcos canônicos só com opção** (CA-G05): o enredo genérico só encena os marcos do ponto de corte com `marcosCanonicos`; sem a opção, nada muda.
+321. **Continuidade fiel conta no nível B** (CA-E): uma continuidade secundária conta quando tem eventos próprios marcados ou quando declara `semDivergenciaRegistrada` com uma fonte que a descreve sem registrar mudanças. Inventar divergências para cumprir o critério seria pior. O validador recusa a marca sem fonte ou numa continuidade divergente.

@@ -37,7 +37,11 @@
   {
    "id": "anime",
    "nome": "anime",
-   "canonicidade": "secundaria"
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-sd",
+    "nota": "temporada 1 da TMS (2025, 22 episódios); a fonte não registra mudanças em relação ao mangá"
+   }
   }
  ],
  "generos": [

@@ -44,6 +44,240 @@
    "fontes": [
     "wp-nge-personagens"
    ]
+  },
+  {
+   "id": "unidade-01",
+   "termo": "Unidade 01",
+   "original": "shogoki",
+   "def": "a Eva de Shinji",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "unidade-00",
+   "termo": "Unidade 00",
+   "original": "reigoki",
+   "def": "a Eva de Rei",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "unidade-02",
+   "termo": "Unidade 02",
+   "original": "nigoki",
+   "def": "a Eva de Asuka",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "unidade-03",
+   "termo": "Unidade 03",
+   "original": "sangoki",
+   "def": "a Eva que Toji pilota e que vira Anjo",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "nerv-t",
+   "termo": "NERV",
+   "original": "Nerv",
+   "def": "a agência que comanda as Evas",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "seele-t",
+   "termo": "SEELE",
+   "original": "Seele",
+   "def": "o comitê secreto que controla a NERV",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "gehirn-t",
+   "termo": "Gehirn",
+   "original": "Gehirn",
+   "def": "o órgão anterior à NERV",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "magi",
+   "termo": "Magi",
+   "original": "Magi",
+   "def": "os supercomputadores da NERV",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "casper",
+   "termo": "Casper",
+   "original": "Casper",
+   "def": "o Magi que recusa a ordem de autodestruição",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "terminal-dogma-t",
+   "termo": "Terminal Dogma",
+   "original": "Terminal Dogma",
+   "def": "o fundo da NERV, onde está Lilith",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "geofront-t",
+   "termo": "Geofront",
+   "original": "Geofront",
+   "def": "a caverna sob Tokyo-3 onde fica a NERV",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "lanca",
+   "termo": "Lança de Longinus",
+   "original": "Lance of Longinus",
+   "def": "a arma que Rei usa contra Arael",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "dummy-plug",
+   "termo": "dummy plug",
+   "original": "dummy plug",
+   "def": "o piloto automático que move a Unidade 01 sem a vontade de Shinji",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "rifle-positrons",
+   "termo": "rifle de pósitrons",
+   "original": "positron rifle",
+   "def": "a arma que derruba Ramiel",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "jet-alone",
+   "termo": "Jet Alone",
+   "original": "Jet Alone",
+   "def": "o robô rival que sai de controle",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "segundo-impacto-t",
+   "termo": "Segundo Impacto",
+   "original": "Second Impact",
+   "def": "a catástrofe de 2000",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "terceiro-impacto-t",
+   "termo": "Terceiro Impacto",
+   "original": "Third Impact",
+   "def": "o fim que Lilith começa",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "tokyo-3-t",
+   "termo": "Tokyo-3",
+   "original": "Tokyo-3",
+   "def": "a cidade fortaleza atacada pelos Anjos",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "nucleo",
+   "termo": "núcleo",
+   "original": "core",
+   "def": "o ponto vital de um Anjo",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "quarta-crianca-t",
+   "termo": "Quarta Criança",
+   "original": "Fourth Children",
+   "def": "o título de Toji como piloto",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "evas-producao",
+   "termo": "Evas de produção em massa",
+   "original": "Mass Production Evangelions",
+   "def": "as Evas da SEELE no fim",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "wille-t",
+   "termo": "WILLE",
+   "original": "Wille",
+   "def": "a rival da NERV em Rebuild",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "dilema-porco-espinho",
+   "termo": "dilema do porco-espinho",
+   "original": "hedgehog's dilemma",
+   "def": "quanto mais perto, mais se machucam",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "lilith-t",
+   "termo": "Lilith",
+   "original": "Lilith",
+   "def": "o ser guardado no Terminal Dogma",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "adam-t",
+   "termo": "Adam",
+   "original": "Adam",
+   "def": "o corpo que Gendo quer unir a Lilith",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
+  },
+  {
+   "id": "sincronia-t",
+   "termo": "sincronia",
+   "original": "synchronization",
+   "def": "o quanto o piloto e a Eva agem juntos",
+   "fontes": [
+    "wp-nge-personagens"
+   ]
   }
  ]
 }

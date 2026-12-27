@@ -119,7 +119,7 @@
   {
    "id": "ev-asuka-chega",
    "titulo": "Asuka chega e entra como piloto",
-   "ordem": 11,
+   "ordem": 20,
    "era": "era-tokyo-3",
    "participantes": [
     "asuka-langley-soryu",
@@ -142,7 +142,7 @@
   {
    "id": "ev-toji-perde-a-perna",
    "titulo": "Toji pilota a Unidade 03, que é vencida; ele perde a perna esquerda",
-   "ordem": 12,
+   "ordem": 24,
    "era": "era-tokyo-3",
    "participantes": [
     "toji-suzuhara",
@@ -164,7 +164,7 @@
   {
    "id": "ev-kaji-morre",
    "titulo": "Kaji é morto depois da batalha contra Zeruel",
-   "ordem": 13,
+   "ordem": 27,
    "era": "era-tokyo-3",
    "participantes": [
     "ryoji-kaji",
@@ -193,8 +193,8 @@
   },
   {
    "id": "ev-asuka-desaba",
-   "titulo": "Asuka desaba depois do ataque de Arael e é substituída",
-   "ordem": 14,
+   "titulo": "Asuka desaba quando o ataque telepático de Arael desliga a Unidade 02 e é substituída",
+   "ordem": 28,
    "era": "era-tokyo-3",
    "participantes": [
     "asuka-langley-soryu",
@@ -206,13 +206,7 @@
    "gatilhos": [
     "limite-atingido"
    ],
-   "muda": [
-    {
-     "personagem": "arael",
-     "campo": "vivo",
-     "valor": false
-    }
-   ],
+   "muda": [],
    "fontes": [
     "wp-nge"
    ],
@@ -221,7 +215,7 @@
   {
    "id": "ev-kaworu",
    "titulo": "Kaworu, o último Anjo, fica amigo de Shinji e pede para ser morto",
-   "ordem": 15,
+   "ordem": 45,
    "era": "era-tokyo-3",
    "participantes": [
     "kaworu-nagisa",
@@ -229,7 +223,7 @@
     "lilith"
    ],
    "causas": [
-    "ev-asuka-desaba"
+    "ev-kaworu-02"
    ],
    "gatilhos": [
     "inimigo-ferido-a-merce",
@@ -249,9 +243,509 @@
    "lugar": "terminal-dogma"
   },
   {
+   "id": "ev-misato-tutora",
+   "titulo": "Shinji acorda no hospital e Misato passa a ser a responsável por ele",
+   "ordem": 11,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "shinji-ikari",
+    "misato-katsuragi"
+   ],
+   "causas": [
+    "ev-shinji-chega"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-nge-episodios"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "apartamento-misato"
+  },
+  {
+   "id": "ev-shamshel",
+   "titulo": "Shinji começa na escola, enfrenta Shamshel e entra em fúria no corpo a corpo; Toji deixa de lado o rancor",
+   "ordem": 12,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "shinji-ikari",
+    "toji-suzuhara",
+    "kensuke-aida",
+    "shamshel"
+   ],
+   "causas": [
+    "ev-misato-tutora"
+   ],
+   "gatilhos": [
+    "evangelion:anjo-ataca-tokyo-3",
+    "reconciliacao"
+   ],
+   "muda": [
+    {
+     "personagem": "shamshel",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-nge-episodios"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "escola-2a"
+  },
+  {
+   "id": "ev-foge",
+   "titulo": "Shinji foge, é trazido de volta, pede para sair e fica depois de se acertar com Misato",
+   "ordem": 13,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "shinji-ikari",
+    "misato-katsuragi"
+   ],
+   "causas": [
+    "ev-shamshel"
+   ],
+   "gatilhos": [
+    "reconciliacao",
+    "limite-atingido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-nge-episodios"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "tokyo-3"
+  },
+  {
+   "id": "ev-ramiel",
+   "titulo": "Ramiel quase mata Shinji; ele o destrói com um rifle de pósitrons enquanto Rei o protege e a Unidade 00 quase é destruída",
+   "ordem": 14,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "shinji-ikari",
+    "rei-ayanami",
+    "ramiel"
+   ],
+   "causas": [
+    "ev-foge"
+   ],
+   "gatilhos": [
+    "evangelion:anjo-ataca-tokyo-3",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "ramiel",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-nge-episodios"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "tokyo-3"
+  },
+  {
+   "id": "ev-jet-alone",
+   "titulo": "o robô Jet Alone sai de controle, Shinji o para, e Misato descobre que o derretimento foi sabotagem",
+   "ordem": 15,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "shinji-ikari",
+    "misato-katsuragi"
+   ],
+   "causas": [
+    "ev-ramiel"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-nge-episodios"
+   ],
+   "arco": "arco-chegada"
+  },
+  {
+   "id": "ev-israfel",
+   "titulo": "Israfel se divide em dois; Shinji e Asuka sincronizam um ataque e destroem as duas metades",
+   "ordem": 21,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "shinji-ikari",
+    "asuka-langley-soryu",
+    "israfel"
+   ],
+   "causas": [
+    "ev-asuka-chega"
+   ],
+   "gatilhos": [
+    "evangelion:anjo-ataca-tokyo-3",
+    "proposta-de-alianca"
+   ],
+   "muda": [
+    {
+     "personagem": "israfel",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-nge-episodios"
+   ],
+   "arco": "arco-pilotos",
+   "lugar": "tokyo-3"
+  },
+  {
+   "id": "ev-sahaquiel",
+   "titulo": "os três pilotos impedem Sahaquiel de cair sobre Tokyo-3, e Gendo elogia Shinji",
+   "ordem": 22,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "shinji-ikari",
+    "asuka-langley-soryu",
+    "rei-ayanami",
+    "gendo-ikari",
+    "sahaquiel"
+   ],
+   "causas": [
+    "ev-israfel"
+   ],
+   "gatilhos": [
+    "evangelion:anjo-ataca-tokyo-3",
+    "proposta-de-alianca"
+   ],
+   "muda": [
+    {
+     "personagem": "sahaquiel",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-nge-episodios"
+   ],
+   "arco": "arco-pilotos",
+   "lugar": "tokyo-3"
+  },
+  {
+   "id": "ev-leliel",
+   "titulo": "Leliel absorve Shinji, que encontra a mãe por dentro; a Unidade 01 escapa e destrói o Anjo",
+   "ordem": 23,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "shinji-ikari",
+    "leliel"
+   ],
+   "causas": [
+    "ev-sahaquiel"
+   ],
+   "gatilhos": [
+    "evangelion:alma-na-maquina"
+   ],
+   "muda": [
+    {
+     "personagem": "leliel",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-nge-episodios"
+   ],
+   "arco": "arco-pilotos",
+   "lugar": "tokyo-3"
+  },
+  {
+   "id": "ev-zeruel",
+   "titulo": "Shinji volta para enfrentar Zeruel na Unidade 01, que vence e devora o núcleo do Anjo",
+   "ordem": 26,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "shinji-ikari",
+    "zeruel"
+   ],
+   "causas": [
+    "ev-toji-perde-a-perna"
+   ],
+   "gatilhos": [
+    "evangelion:alma-na-maquina",
+    "evangelion:anjo-ataca-tokyo-3"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-nge-episodios"
+   ],
+   "arco": "arco-pilotos",
+   "lugar": "geofront"
+  },
+  {
+   "id": "ev-manga-toji",
+   "titulo": "no mangá, Toji morre no volume 6 em vez de perder a perna",
+   "ordem": 25,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "toji-suzuhara"
+   ],
+   "causas": [
+    "ev-toji-perde-a-perna"
+   ],
+   "gatilhos": [
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "toji-suzuhara",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-nge-manga"
+   ],
+   "cont": "manga"
+  },
+  {
+   "id": "ev-manga-kaji",
+   "titulo": "no mangá, Kaji conta seu passado a Shinji num depósito escondido depois da luta contra Bardiel",
+   "ordem": 26,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "ryoji-kaji",
+    "shinji-ikari"
+   ],
+   "causas": [
+    "ev-toji-perde-a-perna"
+   ],
+   "gatilhos": [
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-nge-manga"
+   ],
+   "cont": "manga"
+  },
+  {
+   "id": "ev-lanca",
+   "titulo": "Rei destrói Arael com a Lança de Longinus",
+   "ordem": 40,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "rei-ayanami",
+    "arael"
+   ],
+   "causas": [
+    "ev-asuka-desaba"
+   ],
+   "gatilhos": [
+    "evangelion:anjo-ataca-tokyo-3"
+   ],
+   "muda": [
+    {
+     "personagem": "arael",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-nge-episodios"
+   ],
+   "arco": "arco-ultimo-anjo",
+   "lugar": "tokyo-3"
+  },
+  {
+   "id": "ev-armisael",
+   "titulo": "Armisael se funde à Unidade 00, e Rei autodestrói a Eva para matar o Anjo",
+   "ordem": 41,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "rei-ayanami",
+    "armisael",
+    "shinji-ikari"
+   ],
+   "causas": [
+    "ev-lanca"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "armisael",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-nge-episodios"
+   ],
+   "arco": "arco-ultimo-anjo",
+   "lugar": "tokyo-3"
+  },
+  {
+   "id": "ev-manga-armisael",
+   "titulo": "no mangá, Kaworu chega antes e luta contra Armisael ao lado de Rei, na Unidade 02",
+   "ordem": 41,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "kaworu-nagisa",
+    "rei-ayanami",
+    "armisael"
+   ],
+   "causas": [
+    "ev-lanca"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-nge-manga"
+   ],
+   "cont": "manga"
+  },
+  {
+   "id": "ev-ritsuko-trai",
+   "titulo": "depois da perda da Unidade 00, Ritsuko trai Gendo",
+   "ordem": 42,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "ritsuko-akagi",
+    "gendo-ikari"
+   ],
+   "causas": [
+    "ev-armisael"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-nge-episodios"
+   ],
+   "arco": "arco-ultimo-anjo",
+   "lugar": "terminal-dogma"
+  },
+  {
+   "id": "ev-kaworu-02",
+   "titulo": "Kaworu, que é o Anjo Tabris, toma a Unidade 02; Shinji a vence com a Unidade 01",
+   "ordem": 44,
+   "era": "era-tokyo-3",
+   "participantes": [
+    "kaworu-nagisa",
+    "shinji-ikari"
+   ],
+   "causas": [
+    "ev-ritsuko-trai"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo",
+    "evangelion:anjo-ataca-tokyo-3"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-nge-episodios"
+   ],
+   "arco": "arco-ultimo-anjo",
+   "lugar": "terminal-dogma"
+  },
+  {
+   "id": "ev-coma",
+   "titulo": "abalado por ter matado Kaworu, Shinji visita Asuka em coma no hospital",
+   "ordem": 46,
+   "era": "era-terceiro-impacto",
+   "participantes": [
+    "shinji-ikari",
+    "asuka-langley-soryu"
+   ],
+   "causas": [
+    "ev-kaworu"
+   ],
+   "gatilhos": [
+    "perda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-eoe"
+   ],
+   "arco": "arco-end"
+  },
+  {
+   "id": "ev-rebuild-mari",
+   "titulo": "em Rebuild 2.0, aparece Mari Illustrious Makinami, e Asuka vem com outro sobrenome",
+   "ordem": 60,
+   "era": "era-terceiro-impacto",
+   "participantes": [
+    "mari-makinami",
+    "asuka-langley-soryu",
+    "shinji-ikari"
+   ],
+   "causas": [
+    "ev-asuka-chega"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rebuild"
+   ],
+   "cont": "rebuild"
+  },
+  {
+   "id": "ev-rebuild-14",
+   "titulo": "em Rebuild 3.0, catorze anos depois, a WILLE enfrenta a NERV, e Kaworu fica perto de Shinji",
+   "ordem": 61,
+   "era": "era-terceiro-impacto",
+   "participantes": [
+    "shinji-ikari",
+    "kaworu-nagisa",
+    "misato-katsuragi",
+    "sakura-suzuhara"
+   ],
+   "causas": [
+    "ev-rebuild-mari"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rebuild"
+   ],
+   "cont": "rebuild"
+  },
+  {
+   "id": "ev-rebuild-fim",
+   "titulo": "em Rebuild 3.0+1.0, a última luta opõe a NERV à WILLE e Gendo a Shinji",
+   "ordem": 62,
+   "era": "era-terceiro-impacto",
+   "participantes": [
+    "shinji-ikari",
+    "gendo-ikari",
+    "misato-katsuragi",
+    "mari-makinami"
+   ],
+   "causas": [
+    "ev-rebuild-14"
+   ],
+   "gatilhos": [
+    "pai-ausente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rebuild"
+   ],
+   "cont": "rebuild"
+  },
+  {
    "id": "ev-seele-ataca",
    "titulo": "a SEELE manda tropas tomar a NERV; Misato salva Shinji e morre; Gendo mata Ritsuko",
-   "ordem": 20,
+   "ordem": 47,
    "era": "era-terceiro-impacto",
    "participantes": [
     "misato-katsuragi",
@@ -288,7 +782,7 @@
   {
    "id": "ev-asuka-contra-as-evas",
    "titulo": "Asuka volta a lutar e é destroçada pelas Evas de produção em massa",
-   "ordem": 21,
+   "ordem": 48,
    "era": "era-terceiro-impacto",
    "participantes": [
     "asuka-langley-soryu"
@@ -307,7 +801,7 @@
   {
    "id": "ev-instrumentalidade",
    "titulo": "Rei trai Gendo, toma Adam e se funde a Lilith; começa o Terceiro Impacto e as almas se fundem",
-   "ordem": 22,
+   "ordem": 49,
    "era": "era-terceiro-impacto",
    "participantes": [
     "rei-ayanami",
@@ -333,7 +827,7 @@
   {
    "id": "ev-escolha-de-shinji",
    "titulo": "Shinji recusa a consciência única; Yui diz que quem quiser pode voltar; Shinji e Asuka acordam na praia",
-   "ordem": 23,
+   "ordem": 50,
    "era": "era-terceiro-impacto",
    "participantes": [
     "shinji-ikari",

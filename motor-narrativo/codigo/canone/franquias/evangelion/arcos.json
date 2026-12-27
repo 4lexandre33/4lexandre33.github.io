@@ -6,7 +6,12 @@
    "ordem": 1,
    "obra": "serie",
    "eventos": [
-    "ev-shinji-chega"
+    "ev-shinji-chega",
+    "ev-misato-tutora",
+    "ev-shamshel",
+    "ev-foge",
+    "ev-ramiel",
+    "ev-jet-alone"
    ],
    "fontes": [
     "wp-nge"
@@ -21,7 +26,11 @@
     "ev-asuka-chega",
     "ev-toji-perde-a-perna",
     "ev-kaji-morre",
-    "ev-asuka-desaba"
+    "ev-asuka-desaba",
+    "ev-israfel",
+    "ev-sahaquiel",
+    "ev-leliel",
+    "ev-zeruel"
    ],
    "fontes": [
     "wp-nge"
@@ -33,7 +42,11 @@
    "ordem": 3,
    "obra": "serie",
    "eventos": [
-    "ev-kaworu"
+    "ev-kaworu",
+    "ev-lanca",
+    "ev-armisael",
+    "ev-ritsuko-trai",
+    "ev-kaworu-02"
    ],
    "fontes": [
     "wp-nge"
@@ -45,6 +58,7 @@
    "ordem": 4,
    "obra": "end",
    "eventos": [
+    "ev-coma",
     "ev-seele-ataca",
     "ev-asuka-contra-as-evas",
     "ev-instrumentalidade",

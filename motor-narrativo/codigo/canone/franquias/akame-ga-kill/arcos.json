@@ -22,7 +22,9 @@
    "ordem": 2,
    "obra": "manga",
    "eventos": [
+    "ev-daidara",
     "ev-bulat",
+    "ev-nyau",
     "ev-stylish",
     "ev-najenda"
    ],
@@ -53,9 +55,11 @@
    "obra": "manga",
    "eventos": [
     "ev-imperador",
+    "ev-susanoo",
     "ev-esdeath-cai",
     "ev-kurome",
-    "ev-honest"
+    "ev-honest",
+    "ev-tatsumi-dragao"
    ],
    "fontes": [
     "wp-agk-personagens"

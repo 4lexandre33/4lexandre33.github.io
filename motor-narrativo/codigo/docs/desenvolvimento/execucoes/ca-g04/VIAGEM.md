@@ -196,19 +196,19 @@ Capítulo 1 — O começo
 
 Havia o eco dos próprios passos em templo do culto Omekata, e incenso queimado. Ren chegou a templo do culto Omekata. Ren reparou primeiro na pedra lisa do piso. Alguma coisa estava para acontecer. Ren decidiu não esperar mais: não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko.
 
-Em torre do Sétimo, asfalto quente e comida de rua; e o brilho dos letreiros. Ren e Yukiteru Amano ficaram um pouco mais perto do que estavam. O mundo seguia o seu passo. Ren decidiu não esperar mais: proteger uma lembrança de casa da família Kamado.
+Em torre do Sétimo, asfalto quente e comida de rua; e o brilho dos letreiros. Ren e Yuno Gasai ficaram um pouco mais perto do que estavam. O mundo seguia o seu passo. Ren decidiu não esperar mais: proteger uma lembrança de casa da família Kamado.
 
 Ren ainda pensava nisso: de onde tinha vindo uma bandana de Konoha. Ren e Deus Ex Machina ficaram um pouco mais perto do que estavam. De onde tinha vindo uma bandana de Konoha? Ren escolheu, de vez: proteger uma lembrança de casa da família Kamado.
 
-O empurrão da multidão — era assim em orfanato de Kamado. E o brilho dos letreiros. Os dias seguiam iguais, um atrás do outro. Ren se lembrou de como as coisas eram antes.
+O empurrão da multidão — era assim em cofre do banco. E o brilho dos letreiros. Os dias seguiam iguais, um atrás do outro. Ren se lembrou de como as coisas eram antes.
 
 Em torre do Sétimo, o trem passando ao longe; e o brilho dos letreiros. Ren chegou a torre do Sétimo. Ren reparou no brilho dos letreiros. O que vinha pela frente ainda não tinha nome.
 
-O brilho dos letreiros — era assim em orfanato de Kamado. E o empurrão da multidão. Ren e Deus Ex Machina riram da mesma coisa, pela primeira vez. Naquela época, ninguém fazia muitas perguntas. Ren pesou o que perdia e o que ganhava, e escolheu proteger uma lembrança de casa da família Kamado.
+O brilho dos letreiros — era assim em cofre do banco. E o empurrão da multidão. Ren e Deus Ex Machina riram da mesma coisa, pela primeira vez. Naquela época, ninguém fazia muitas perguntas. Ren pesou o que perdia e o que ganhava, e escolheu proteger uma lembrança de casa da família Kamado.
 
-Ren guardou o que sentia para mais tarde. Ren e Yuno Gasai ficaram um pouco mais perto do que estavam. Ren queria entender de onde tinha vindo uma bandana de Konoha. Ren escolheu, de vez: não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko.
+Ren guardou o que sentia para mais tarde. Ren e Yukiteru Amano ficaram um pouco mais perto do que estavam. Ren queria entender de onde tinha vindo uma bandana de Konoha. Ren escolheu, de vez: não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko.
 
-A pergunta não saía da cabeça de Ren: de onde tinha vindo uma bandana de Konoha? John Bacchus se pôs no caminho de Ren. Alguma coisa entre Ren e John Bacchus se fechou. Algo estava por vir, e ninguém sabia o quê. Ren resolveu, sem dizer nada a ninguém: proteger uma lembrança de casa da família Kamado.
+A pergunta não saía da cabeça de Ren: de onde tinha vindo uma bandana de Konoha? Keigo Kurusu se pôs no caminho de Ren. Alguma coisa entre Ren e Keigo Kurusu se fechou. Algo estava por vir, e ninguém sabia o quê. Ren resolveu, sem dizer nada a ninguém: proteger uma lembrança de casa da família Kamado.
 
 Em cidade de Sakurami, o brilho dos letreiros; e o empurrão da multidão. Ren chegou a cidade de Sakurami. Ren reparou primeiro no brilho dos letreiros. Faltava pouco para tudo mudar. Ren entendeu que, se não fosse agora, não seria nunca: proteger uma lembrança de casa da família Kamado.
 
@@ -218,19 +218,19 @@ Por dentro, Ren ainda não sabia o que fazer com aquilo. Ficou mais fácil conve
 
 Incenso queimado — era assim em templo do culto Omekata. E um sino ao longe. Os dias seguiam iguais, um atrás do outro. Ren lembrou de uma tarde parecida, muito tempo antes.
 
-Asfalto quente e comida de rua — era assim em cofre do banco. E buzinas e passos apressados. Ren chegou a cofre do banco. Ren reparou logo no empurrão da multidão. Alguma coisa estava para acontecer.
+Asfalto quente e comida de rua — era assim em orfanato de Kamado. E buzinas e passos apressados. Ren chegou a orfanato de Kamado. Ren reparou logo no empurrão da multidão. Alguma coisa estava para acontecer.
 
 O sinal distante — era assim em escola de Yukiteru. E a carteira fria sob as mãos. Ren e Deus Ex Machina ficaram um pouco mais perto do que estavam. Naquela época, ninguém fazia muitas perguntas.
 
-Ren respirou fundo e não disse nada. Ren e Yukiteru Amano riram da mesma coisa, pela primeira vez. Ren queria entender de onde tinha vindo uma bandana de Konoha. Ren tomou partido — proteger uma lembrança de casa da família Kamado.
+Ren respirou fundo e não disse nada. Ren e Yuno Gasai riram da mesma coisa, pela primeira vez. Ren queria entender de onde tinha vindo uma bandana de Konoha. Ren tomou partido — proteger uma lembrança de casa da família Kamado.
 
-A pergunta não saía da cabeça de Ren: de onde tinha vindo uma bandana de Konoha? John Bacchus chegou antes e atrapalhou o que Ren pretendia. Ren saiu sem se despedir de John Bacchus. O que vinha pela frente ainda não tinha nome. Ren entendeu que, se não fosse agora, não seria nunca: não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko.
+A pergunta não saía da cabeça de Ren: de onde tinha vindo uma bandana de Konoha? Keigo Kurusu chegou antes e atrapalhou o que Ren pretendia. Ren saiu sem se despedir de Keigo Kurusu. O que vinha pela frente ainda não tinha nome. Ren entendeu que, se não fosse agora, não seria nunca: não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko.
 
-Buzinas e passos apressados — era assim em cofre do banco. E o brilho dos letreiros. Quando Ren chegou a cofre do banco, já era tarde. Ren reparou logo em buzinas e passos apressados. Algo estava por vir, e ninguém sabia o quê.
+Buzinas e passos apressados — era assim em orfanato de Kamado. E o brilho dos letreiros. Quando Ren chegou a orfanato de Kamado, já era tarde. Ren reparou logo em buzinas e passos apressados. Algo estava por vir, e ninguém sabia o quê.
 
-O empurrão da multidão — era assim em torre do Sétimo. E o brilho dos letreiros. Ren e Yuno Gasai riram da mesma coisa, pela primeira vez. O mundo seguia o seu passo. Ren riscou as outras saídas e ficou com uma só: proteger uma lembrança de casa da família Kamado.
+O empurrão da multidão — era assim em torre do Sétimo. E o brilho dos letreiros. Ren e Yukiteru Amano riram da mesma coisa, pela primeira vez. O mundo seguia o seu passo. Ren riscou as outras saídas e ficou com uma só: proteger uma lembrança de casa da família Kamado.
 
-Ren ainda pensava nisso: de onde tinha vindo uma bandana de Konoha. Yuno Gasai ofereceu ajuda, e Ren aceitou. De onde tinha vindo uma bandana de Konoha? Ren tomou partido — não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko.
+Ren ainda pensava nisso: de onde tinha vindo uma bandana de Konoha. Yukiteru Amano ofereceu ajuda, e Ren aceitou. De onde tinha vindo uma bandana de Konoha? Ren tomou partido — não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko.
 
 Em torre do Sétimo, nada parecia ter mudado. Os dias seguiam iguais, um atrás do outro. Veio a lembrança de casa, sem pedir licença.
 
@@ -238,19 +238,19 @@ Capítulo 2 — O desfecho
 
 Yuno Gasai não recuou, e Yukiteru Amano também não. E assim ficou resolvido o que Yukiteru Amano queria saber. Yukiteru Amano ainda pensava nisso: Yukiteru mata Takao Hiyama atingindo o diário dele com um dardo.
 
-Ren queria entender de onde tinha vindo uma bandana de Konoha. O plano de Ren esbarrou em John Bacchus. A conversa com John Bacchus esfriou de vez. Faltava pouco para tudo mudar. Ren riscou as outras saídas e ficou com uma só: não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko.
+Ren queria entender de onde tinha vindo uma bandana de Konoha. O plano de Ren esbarrou em Keigo Kurusu. A conversa com Keigo Kurusu esfriou de vez. Faltava pouco para tudo mudar. Ren riscou as outras saídas e ficou com uma só: não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko.
 
 Naquela época, ninguém fazia muitas perguntas. Ren decidiu: não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko. Alguma coisa estava para acontecer. Ren assumiu o risco: não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko.
 
 Ren reparou logo em velas tremendo. Foi ali que Ren entendeu: uma bandana de Konoha tinha vindo de Naruto e Boruto. Ren ficou pensando no que aquilo mudava. Ren assumiu o risco: proteger uma lembrança de casa da família Kamado. Deus Ex Machina prometeu a Ren ajudar no que pudesse.
 
-De onde tinha vindo uma lembrança de País do Fogo? Yuno Gasai contou a Ren que uma lembrança de País do Fogo tinha vindo de Naruto e Boruto. Ren ainda pensava nisso: de onde tinha vindo uma lembrança de País do Fogo. Naquela hora, Ren decidiu não esperar mais: não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko.
+De onde tinha vindo uma lembrança de País do Fogo? Yukiteru Amano contou a Ren que uma lembrança de País do Fogo tinha vindo de Naruto e Boruto. Ren ainda pensava nisso: de onde tinha vindo uma lembrança de País do Fogo. Naquela hora, Ren decidiu não esperar mais: não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko.
 
 Havia a carteira fria sob as mãos em escola de Yukiteru, e o sinal distante. O mundo seguia o seu passo. Ren se lembrou de como as coisas eram antes.
 
 Os dias seguiam iguais, um atrás do outro. Ren decidiu: proteger uma lembrança de casa da família Kamado. O que vinha pela frente ainda não tinha nome. Naquela hora, Ren decidiu não esperar mais: proteger uma lembrança de casa da família Kamado.
 
-De onde tinha vindo uma lembrança de casa da família Kamado? John Bacchus fez questão de ficar no meio do caminho. Ren percebeu que não podia mais contar com John Bacchus. Algo estava por vir, e ninguém sabia o quê. Naquela hora, Ren escolheu, de vez: não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko.
+De onde tinha vindo uma lembrança de casa da família Kamado? Keigo Kurusu fez questão de ficar no meio do caminho. Ren percebeu que não podia mais contar com Keigo Kurusu. Algo estava por vir, e ninguém sabia o quê. Naquela hora, Ren escolheu, de vez: não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko.
 
 Ren reparou primeiro em buzinas e passos apressados. Foi ali que Ren entendeu: uma lembrança de casa da família Kamado tinha vindo de Demon Slayer (Kimetsu no Yaiba). Ren ainda pensava nisso: de onde tinha vindo uma lembrança de casa da família Kamado. Naquela hora, Ren pesou o que perdia e o que ganhava, e escolheu não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko.
 
@@ -264,16 +264,16 @@ Um sino ao longe — era assim em templo do culto Omekata. E a pedra lisa do pis
 
 Ren se lembrou de como as coisas eram antes. O que viria depois? Estava decidido: não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko. Naquela hora, Ren resolveu, sem dizer nada a ninguém: não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko.
 
-Ren guardou o que sentia para mais tarde. Ficou mais fácil conversar com Yuno Gasai depois daquilo. Ren não sabia o que esperar. Naquela hora, Ren pesou o que perdia e o que ganhava, e escolheu proteger uma lembrança de casa da família Kamado.
+Ren guardou o que sentia para mais tarde. Ficou mais fácil conversar com Yukiteru Amano depois daquilo. Ren não sabia o que esperar. Naquela hora, Ren pesou o que perdia e o que ganhava, e escolheu proteger uma lembrança de casa da família Kamado.
 
 Ren reparou primeiro em asfalto quente e comida de rua. Ren se perguntou o que vinha a seguir. Por dentro, Ren ainda não sabia o que fazer com aquilo.
 
 Ren reparou primeiro no empurrão da multidão. Ren respirou fundo e não disse nada. Ren ficou um tempo com aquilo por dentro.
 
-Havia o brilho dos letreiros em cidade de Sakurami, e o empurrão da multidão. Ren lembrou de uma tarde parecida, muito tempo antes. Yukiteru Amano ofereceu ajuda, e Ren aceitou. Ren guardou o que sentia para mais tarde.
+Havia o brilho dos letreiros em cidade de Sakurami, e o empurrão da multidão. Ren lembrou de uma tarde parecida, muito tempo antes. Yuno Gasai ofereceu ajuda, e Ren aceitou. Ren guardou o que sentia para mais tarde.
 
-John Bacchus não recuou, e Ren também não. Alguma coisa entre Ren e John Bacchus se fechou. Ren escolheu o caminho mais difícil — proteger uma lembrança de casa da família Kamado. Naquela hora, Ren resolveu, sem dizer nada a ninguém: proteger uma lembrança de casa da família Kamado. John Bacchus disse a Ren que haveria troco.
+Keigo Kurusu não recuou, e Ren também não. Alguma coisa entre Ren e Keigo Kurusu se fechou. Ren escolheu o caminho mais difícil — proteger uma lembrança de casa da família Kamado. Naquela hora, Ren resolveu, sem dizer nada a ninguém: proteger uma lembrança de casa da família Kamado. Keigo Kurusu disse a Ren que haveria troco.
 
-John Bacchus cobrou de Ren uma resposta que não vinha. E assim ficou resolvido. Por dentro, Ren ainda não sabia o que fazer com aquilo. Naquela hora, Ren entendeu que, se não fosse agora, não seria nunca: não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko.
+Keigo Kurusu cobrou de Ren uma resposta que não vinha. E assim ficou resolvido. Por dentro, Ren ainda não sabia o que fazer com aquilo. Naquela hora, Ren entendeu que, se não fosse agora, não seria nunca: não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko.
 
 Ren respirou fundo e não disse nada. Ren escolheu o caminho mais difícil — não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko. No fim, a questão se fechou do jeito que Ren queria. Naquela hora, Ren tomou partido — não esquecer em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko.

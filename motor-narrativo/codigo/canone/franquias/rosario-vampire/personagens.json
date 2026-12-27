@@ -692,23 +692,6 @@
    "genero": "f"
   },
   {
-   "id": "akua",
-   "nome": "Akua Shuzen",
-   "papel": "antagonista",
-   "especie": "humano",
-   "afiliacoes": [
-    {
-     "org": "familia-shuzen"
-    }
-   ],
-   "poderes": [],
-   "familia": [],
-   "fontes": [
-    "wp-rv-personagens"
-   ],
-   "genero": "f"
-  },
-  {
    "id": "issa",
    "nome": "Issa Shuzen",
    "papel": "mentor",
@@ -904,6 +887,231 @@
    "fontes": [
     "wp-rv-personagens"
    ],
+   "genero": "f"
+  },
+  {
+   "id": "saizo",
+   "nome": "Saizo Komiya",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wanibuchi",
+   "nome": "Tadashi Wanibuchi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tamao",
+   "nome": "Tamao Ichinose",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nagare",
+   "nome": "Nagare Kano",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "junya",
+   "nome": "Junya Inui",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "keito",
+   "nome": "Keito",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ludie",
+   "nome": "Ludie",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tonko",
+   "nome": "Tonko Oniyama",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shijimi",
+   "nome": "Shijimi Chono",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sumae",
+   "nome": "Sumae Mizuno",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nurari",
+   "nome": "motorista do ônibus (Nurari)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ko",
+   "nome": "morcego misterioso (Ko)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jasmine",
+   "nome": "Jasmine",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kasahara",
+   "nome": "Kozo Kasahara",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "nagai",
+   "nome": "Kubisaku Nagai",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "taira",
+   "nome": "Bosaburo Taira",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "apsara",
+   "nome": "Apsara",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "cont": "anime",
    "genero": "f"
   }
  ]

@@ -9,7 +9,8 @@
     "ev-yuki-diario",
     "ev-takao",
     "ev-tsubaki",
-    "ev-reisuke"
+    "ev-reisuke",
+    "ev-minene-escola"
    ],
    "fontes": [
     "wp-mn"
@@ -24,7 +25,8 @@
     "ev-tsukishima",
     "ev-torre",
     "ev-kurusu",
-    "ev-hirasaka"
+    "ev-hirasaka",
+    "ev-corpos"
    ],
    "fontes": [
     "wp-mn"
@@ -52,8 +54,12 @@
    "ordem": 4,
    "obra": "manga",
    "eventos": [
+    "ev-volta-no-tempo",
+    "ev-terceira-viagem",
+    "ev-sonho",
     "ev-terceiro-mundo",
-    "ev-deus-morre"
+    "ev-deus-morre",
+    "ev-reencontro"
    ],
    "fontes": [
     "wp-mn"

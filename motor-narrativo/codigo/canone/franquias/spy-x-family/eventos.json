@@ -65,9 +65,32 @@
    "lugar": "casa-forger"
   },
   {
-   "id": "ev-casamento",
-   "titulo": "Loid se casa com Yor para completar a família falsa; cada um esconde quem é",
+   "id": "ev-anya-sequestrada",
+   "titulo": "Anya revela onde moram e é sequestrada; Loid a resgata e força Edgar a recuar",
    "ordem": 12,
+   "era": "era-strix",
+   "participantes": [
+    "anya",
+    "loid",
+    "edgar"
+   ],
+   "causas": [
+    "ev-adota-anya"
+   ],
+   "gatilhos": [
+    "sequestro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t1"
+   ],
+   "arco": "arco-familia",
+   "lugar": "berlint"
+  },
+  {
+   "id": "ev-casamento",
+   "titulo": "numa festa, Loid chama Yor de esposa sem querer, e os dois aceitam um casamento falso; cada um esconde quem é",
+   "ordem": 13,
    "era": "era-strix",
    "participantes": [
     "loid",
@@ -75,7 +98,7 @@
     "anya"
    ],
    "causas": [
-    "ev-adota-anya"
+    "ev-anya-sequestrada"
    ],
    "gatilhos": [
     "spy-x-family:familia-de-segredos",
@@ -83,14 +106,37 @@
    ],
    "muda": [],
    "fontes": [
-    "wp-sxf-personagens"
+    "wp-sxf-t1"
    ],
    "arco": "arco-familia",
    "lugar": "casa-forger"
   },
   {
+   "id": "ev-ladrao",
+   "titulo": "Yor se muda, Loid leva a família a passeios de treino para a entrevista, e os Forger detêm um ladrão que roubava uma senhora",
+   "ordem": 14,
+   "era": "era-strix",
+   "participantes": [
+    "loid",
+    "yor",
+    "anya"
+   ],
+   "causas": [
+    "ev-casamento"
+   ],
+   "gatilhos": [
+    "crime-cometido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t1"
+   ],
+   "arco": "arco-familia",
+   "lugar": "berlint"
+  },
+  {
    "id": "ev-entrevista",
-   "titulo": "na entrevista de admissão da Eden, Swan sabota os Forger",
+   "titulo": "na entrevista da Eden, os Forger impressionam Henderson, Swan os provoca e Henderson dá um soco em Swan",
    "ordem": 20,
    "era": "era-strix",
    "participantes": [
@@ -101,7 +147,7 @@
     "henderson"
    ],
    "causas": [
-    "ev-casamento"
+    "ev-ladrao"
    ],
    "gatilhos": [
     "exame-ou-prova",
@@ -109,7 +155,30 @@
    ],
    "muda": [],
    "fontes": [
-    "wp-sxf-personagens"
+    "wp-sxf-t1"
+   ],
+   "arco": "arco-eden",
+   "lugar": "eden"
+  },
+  {
+   "id": "ev-aceita",
+   "titulo": "com a ajuda de Henderson, Anya fica na lista de espera e depois é aceita; Loid encena um resgate de Spy Wars com outros agentes",
+   "ordem": 21,
+   "era": "era-strix",
+   "participantes": [
+    "anya",
+    "loid",
+    "henderson"
+   ],
+   "causas": [
+    "ev-entrevista"
+   ],
+   "gatilhos": [
+    "convite-para-escola"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t1"
    ],
    "arco": "arco-eden",
    "lugar": "eden"
@@ -117,7 +186,7 @@
   {
    "id": "ev-anya-entra",
    "titulo": "Anya entra na Eden, briga com Damian e faz amizade com Becky",
-   "ordem": 21,
+   "ordem": 22,
    "era": "era-strix",
    "participantes": [
     "anya",
@@ -126,7 +195,7 @@
     "henderson"
    ],
    "causas": [
-    "ev-entrevista"
+    "ev-aceita"
    ],
    "gatilhos": [
     "convite-para-escola",
@@ -140,18 +209,181 @@
    "lugar": "eden"
   },
   {
-   "id": "ev-bond",
-   "titulo": "Bond é adotado depois de um ataque a bomba em que sua precognição protege Anya e Loid",
+   "id": "ev-tonitrus",
+   "titulo": "depois das aulas de defesa pessoal de Yor, Anya dá um soco em Damian e ganha um Tonitrus Bolt",
+   "ordem": 23,
+   "era": "era-strix",
+   "participantes": [
+    "anya",
+    "damian",
+    "yor"
+   ],
+   "causas": [
+    "ev-anya-entra"
+   ],
+   "gatilhos": [
+    "spy-x-family:stella-ou-tonitrus"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t1"
+   ],
+   "arco": "arco-eden",
+   "lugar": "eden"
+  },
+  {
+   "id": "ev-yuri-visita",
+   "titulo": "Yuri descobre o casamento de Yor e questiona o casal; Loid deduz que ele é da SSS; Yuri exige um beijo e depois impede",
+   "ordem": 24,
+   "era": "era-strix",
+   "participantes": [
+    "yuri",
+    "yor",
+    "loid"
+   ],
+   "causas": [
+    "ev-casamento"
+   ],
+   "gatilhos": [
+    "spy-x-family:irmao-da-sss"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t1"
+   ],
+   "arco": "arco-eden",
+   "lugar": "casa-forger"
+  },
+  {
+   "id": "ev-queimada",
+   "titulo": "Anya e Damian perdem a queimada para Bill Watkins, e Damian protege Anya",
+   "ordem": 25,
+   "era": "era-strix",
+   "participantes": [
+    "anya",
+    "damian",
+    "bill"
+   ],
+   "causas": [
+    "ev-tonitrus"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t1"
+   ],
+   "arco": "arco-eden",
+   "lugar": "eden"
+  },
+  {
+   "id": "ev-primeira-stella",
+   "titulo": "Anya salva um menino que se afogava e ganha sua primeira Stella; a família decide ter um cachorro",
+   "ordem": 26,
+   "era": "era-strix",
+   "participantes": [
+    "anya",
+    "loid",
+    "yor"
+   ],
+   "causas": [
+    "ev-queimada"
+   ],
+   "gatilhos": [
+    "spy-x-family:stella-ou-tonitrus"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t1"
+   ],
+   "arco": "arco-eden"
+  },
+  {
+   "id": "ev-kepler",
+   "titulo": "Loid é chamado para deter os cães-bomba de Keith Kepler; Anya segue o cão branco até o esconderijo dos terroristas",
    "ordem": 30,
+   "era": "era-strix",
+   "participantes": [
+    "loid",
+    "anya",
+    "bond",
+    "kepler"
+   ],
+   "causas": [
+    "ev-primeira-stella"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t1"
+   ],
+   "arco": "arco-bond",
+   "lugar": "berlint"
+  },
+  {
+   "id": "ev-visao",
+   "titulo": "pela visão do cão, Anya vê que Loid vai morrer, e os dois impedem; Loid, disfarçado, persegue Keith",
+   "ordem": 31,
+   "era": "era-strix",
+   "participantes": [
+    "anya",
+    "bond",
+    "loid",
+    "kepler"
+   ],
+   "causas": [
+    "ev-kepler"
+   ],
+   "gatilhos": [
+    "spy-x-family:cobaia-fugida",
+    "profecia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t1"
+   ],
+   "arco": "arco-bond",
+   "lugar": "berlint"
+  },
+  {
+   "id": "ev-bomba",
+   "titulo": "Loid desarma a bomba e Yor chuta o carro de Keith",
+   "ordem": 32,
+   "era": "era-strix",
+   "participantes": [
+    "loid",
+    "yor",
+    "kepler"
+   ],
+   "causas": [
+    "ev-visao"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t1"
+   ],
+   "arco": "arco-bond",
+   "lugar": "berlint"
+  },
+  {
+   "id": "ev-bond",
+   "titulo": "a família adota o cão branco, que ganha o nome de Bond",
+   "ordem": 33,
    "era": "era-strix",
    "participantes": [
     "bond",
     "anya",
     "loid",
-    "kepler"
+    "yor"
    ],
    "causas": [
-    "ev-anya-entra"
+    "ev-bomba"
    ],
    "gatilhos": [
     "criatura-encontrada",
@@ -159,50 +391,48 @@
    ],
    "muda": [],
    "fontes": [
-    "wp-sxf-personagens"
+    "wp-sxf-t1"
    ],
    "arco": "arco-bond",
-   "lugar": "berlint"
+   "lugar": "casa-forger"
   },
   {
-   "id": "ev-onibus",
-   "titulo": "no sequestro do ônibus Damian se oferece para ficar no lugar de Anya como refém; Becky e Bill ganham Stellas",
-   "ordem": 40,
+   "id": "ev-incendio",
+   "titulo": "Bond salva um filhote de um prédio em chamas e pega o incendiário; Loid o repreende mas confirma que ele é da família",
+   "ordem": 58,
    "era": "era-strix",
    "participantes": [
-    "damian",
-    "anya",
-    "becky",
-    "bill"
+    "bond",
+    "loid",
+    "anya"
    ],
    "causas": [
     "ev-bond"
    ],
    "gatilhos": [
-    "sequestro",
-    "sacrificio-por-ele"
+    "ataque-surpresa"
    ],
    "muda": [],
    "fontes": [
-    "wp-sxf-personagens"
+    "wp-sxf-t2"
    ],
-   "arco": "arco-onibus",
-   "lugar": "eden"
+   "arco": "arco-bond",
+   "lugar": "berlint"
   },
   {
-   "id": "ev-cruzeiro",
-   "titulo": "no cruzeiro Princess Lorelei Yor protege Olka dos assassinos de Hapoon",
+   "id": "ev-cruzeiro-missao",
+   "titulo": "Yor é escalada para proteger Olka Gretcher e o filho no cruzeiro Princess Lorelei, onde Loid e Anya também ganham uma viagem",
    "ordem": 50,
    "era": "era-strix",
    "participantes": [
     "yor",
     "olka",
-    "hapoon",
     "loid",
-    "anya"
+    "anya",
+    "mcmahon"
    ],
    "causas": [
-    "ev-onibus"
+    "ev-bond"
    ],
    "gatilhos": [
     "spy-x-family:familia-de-segredos",
@@ -210,45 +440,254 @@
    ],
    "muda": [],
    "fontes": [
-    "wp-sxf-personagens"
+    "wp-sxf-t2"
    ],
    "arco": "arco-cruzeiro",
    "lugar": "princesa-lorelei"
   },
   {
-   "id": "ev-red-circus",
-   "titulo": "Anya e os amigos frustram o plano de sequestro do Red Circus; Billy Squire se rende",
-   "ordem": 60,
+   "id": "ev-assassinos-aliam",
+   "titulo": "Matthew percebe que a missão vazou e os assassinos se aliam; Anya distrai Loid enquanto Yor enfrenta o assassino Barnaby",
+   "ordem": 51,
+   "era": "era-strix",
+   "participantes": [
+    "mcmahon",
+    "barnaby",
+    "yor",
+    "anya",
+    "loid",
+    "hapoon"
+   ],
+   "causas": [
+    "ev-cruzeiro-missao"
+   ],
+   "gatilhos": [
+    "alianca-instavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t2"
+   ],
+   "arco": "arco-cruzeiro",
+   "lugar": "princesa-lorelei"
+  },
+  {
+   "id": "ev-circo",
+   "titulo": "Anya faz o público achar que a luta de Yor com Barnaby é um número de circo; Matthew repreende Yor",
+   "ordem": 52,
    "era": "era-strix",
    "participantes": [
     "anya",
-    "damian",
-    "becky",
-    "squire"
+    "yor",
+    "barnaby",
+    "mcmahon"
+   ],
+   "causas": [
+    "ev-assassinos-aliam"
+   ],
+   "gatilhos": [
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t2"
+   ],
+   "arco": "arco-cruzeiro",
+   "lugar": "princesa-lorelei"
+  },
+  {
+   "id": "ev-convés",
+   "titulo": "Yor e Matthew lutam contra assassinos no convés até um espadachim derrubar Matthew; as lembranças da família dão força a Yor",
+   "ordem": 53,
+   "era": "era-strix",
+   "participantes": [
+    "yor",
+    "mcmahon"
+   ],
+   "causas": [
+    "ev-circo"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t2"
+   ],
+   "arco": "arco-cruzeiro",
+   "lugar": "princesa-lorelei"
+  },
+  {
+   "id": "ev-cruzeiro",
+   "titulo": "Loid desarma as bombas do informante, Anya devolve o estilete de Yor, que vence o espadachim, e Matthew dá à família umas férias",
+   "ordem": 54,
+   "era": "era-strix",
+   "participantes": [
+    "loid",
+    "anya",
+    "yor",
+    "mcmahon",
+    "olka"
+   ],
+   "causas": [
+    "ev-convés"
+   ],
+   "gatilhos": [
+    "spy-x-family:familia-de-segredos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t2"
+   ],
+   "arco": "arco-cruzeiro",
+   "lugar": "princesa-lorelei"
+  },
+  {
+   "id": "ev-melinda",
+   "titulo": "Yor salva Melinda Desmond de uma queda e fica amiga dela; Loid vê nisso um caminho até Donovan",
+   "ordem": 59,
+   "era": "era-strix",
+   "participantes": [
+    "yor",
+    "melinda",
+    "loid"
    ],
    "causas": [
     "ev-cruzeiro"
    ],
    "gatilhos": [
-    "sequestro",
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t3"
+   ],
+   "arco": "arco-onibus"
+  },
+  {
+   "id": "ev-onibus",
+   "titulo": "o Red Circus de Billy Squire sequestra os ônibus da Eden, com Anya num deles",
+   "ordem": 60,
+   "era": "era-strix",
+   "participantes": [
+    "squire",
+    "anya",
+    "damian",
+    "becky"
+   ],
+   "causas": [
+    "ev-melinda"
+   ],
+   "gatilhos": [
+    "sequestro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t3"
+   ],
+   "arco": "arco-onibus",
+   "lugar": "eden"
+  },
+  {
+   "id": "ev-bomba-falsa",
+   "titulo": "Anya acha os ônibus, é pega e recebe uma bomba, mas lendo mentes descobre que as bombas são falsas; Yuri vai atrás do segundo ônibus",
+   "ordem": 61,
+   "era": "era-strix",
+   "participantes": [
+    "anya",
+    "squire",
+    "yuri"
+   ],
+   "causas": [
+    "ev-onibus"
+   ],
+   "gatilhos": [
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t3"
+   ],
+   "arco": "arco-onibus"
+  },
+  {
+   "id": "ev-biddy",
+   "titulo": "Billy conta a Henderson sobre a filha Biddy, e a equipe de Yuri resgata o segundo ônibus",
+   "ordem": 62,
+   "era": "era-strix",
+   "participantes": [
+    "squire",
+    "henderson",
+    "yuri",
+    "biddy"
+   ],
+   "causas": [
+    "ev-bomba-falsa"
+   ],
+   "gatilhos": [
     "negociacao"
    ],
    "muda": [],
    "fontes": [
-    "wp-sxf-personagens"
+    "wp-sxf-t3"
    ],
-   "arco": "arco-red-circus",
-   "lugar": "berlint"
+   "arco": "arco-onibus"
   },
   {
-   "id": "ev-wheeler",
-   "titulo": "Winston Wheeler, toupeira de Ostania, é capturado em Shellbury",
-   "ordem": 61,
+   "id": "ev-red-circus",
+   "titulo": "a coragem de Anya convence Billy a se render, e Martha detém Vadim, que tinha feito Anya refém",
+   "ordem": 63,
+   "era": "era-strix",
+   "participantes": [
+    "anya",
+    "squire",
+    "martha",
+    "vadim"
+   ],
+   "causas": [
+    "ev-biddy"
+   ],
+   "gatilhos": [
+    "membro-capturado",
+    "negociacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t3"
+   ],
+   "arco": "arco-onibus"
+  },
+  {
+   "id": "ev-damian-desculpa",
+   "titulo": "depois do cerco, Damian pede desculpas a Anya",
+   "ordem": 64,
+   "era": "era-strix",
+   "participantes": [
+    "damian",
+    "anya"
+   ],
+   "causas": [
+    "ev-red-circus"
+   ],
+   "gatilhos": [
+    "pedido-de-perdao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t3"
+   ],
+   "arco": "arco-onibus",
+   "lugar": "eden"
+  },
+  {
+   "id": "ev-wheeler-foge",
+   "titulo": "Wheeler foge de Ostania com arquivos roubados; a armadilha da SSS revela que o \"Wheeler\" do encontro era Loid disfarçado",
+   "ordem": 70,
    "era": "era-strix",
    "participantes": [
     "wheeler",
     "loid",
-    "fiona"
+    "yuri"
    ],
    "causas": [
     "ev-strix"
@@ -258,14 +697,84 @@
    ],
    "muda": [],
    "fontes": [
-    "wp-sxf-personagens"
+    "wp-sxf-t3"
    ],
-   "arco": "arco-red-circus"
+   "arco": "arco-wheeler"
+  },
+  {
+   "id": "ev-esgotos",
+   "titulo": "nos esgotos Loid luta com Yuri e o poupa, depois é vencido por Wheeler; Fiona quebra o braço de Wheeler e o dela",
+   "ordem": 71,
+   "era": "era-strix",
+   "participantes": [
+    "loid",
+    "yuri",
+    "wheeler",
+    "fiona"
+   ],
+   "causas": [
+    "ev-wheeler-foge"
+   ],
+   "gatilhos": [
+    "spy-x-family:irmao-da-sss",
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t3"
+   ],
+   "arco": "arco-wheeler"
+  },
+  {
+   "id": "ev-wheeler",
+   "titulo": "Loid impede Fiona de matar Wheeler, que é capturado, e a WISE escapa da SSS",
+   "ordem": 72,
+   "era": "era-strix",
+   "participantes": [
+    "wheeler",
+    "loid",
+    "fiona"
+   ],
+   "causas": [
+    "ev-esgotos"
+   ],
+   "gatilhos": [
+    "espiao-no-grupo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t3"
+   ],
+   "arco": "arco-wheeler"
+  },
+  {
+   "id": "ev-braco-ferido",
+   "titulo": "em casa Yor acalma Loid, e Yuri começa a desconfiar do ferimento no braço dele",
+   "ordem": 73,
+   "era": "era-strix",
+   "participantes": [
+    "yor",
+    "loid",
+    "yuri"
+   ],
+   "causas": [
+    "ev-wheeler"
+   ],
+   "gatilhos": [
+    "spy-x-family:irmao-da-sss",
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-t3"
+   ],
+   "arco": "arco-wheeler",
+   "lugar": "casa-forger"
   },
   {
    "id": "ev-partido-cai",
    "titulo": "o partido de Donovan perde o poder",
-   "ordem": 62,
+   "ordem": 74,
    "era": "era-strix",
    "participantes": [
     "donovan"
@@ -280,7 +789,53 @@
    "fontes": [
     "wp-sxf-personagens"
    ],
-   "arco": "arco-red-circus"
+   "arco": "arco-wheeler"
+  },
+  {
+   "id": "ev-filme-frigis",
+   "titulo": "no filme Code: White, Loid leva a família a Frigis atrás da sobremesa favorita do diretor; no trem Anya come um chocolate que esconde um microfilme",
+   "ordem": 80,
+   "era": "era-strix",
+   "participantes": [
+    "loid",
+    "anya",
+    "yor",
+    "bond"
+   ],
+   "causas": [
+    "ev-bond"
+   ],
+   "gatilhos": [
+    "spy-x-family:familia-de-segredos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-code-white"
+   ],
+   "cont": "filme"
+  },
+  {
+   "id": "ev-filme-snidel",
+   "titulo": "o coronel Snidel, que quer usar o microfilme para provocar uma guerra, captura Anya num dirigível; Loid e Yor a resgatam e Loid recupera o microfilme",
+   "ordem": 81,
+   "era": "era-strix",
+   "participantes": [
+    "snidel",
+    "anya",
+    "loid",
+    "yor"
+   ],
+   "causas": [
+    "ev-filme-frigis"
+   ],
+   "gatilhos": [
+    "sequestro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-code-white"
+   ],
+   "cont": "filme"
   }
  ]
 }

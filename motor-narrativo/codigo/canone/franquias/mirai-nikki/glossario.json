@@ -26,6 +26,249 @@
    "fontes": [
     "wp-mn-personagens"
    ]
+  },
+  {
+   "id": "random-diary",
+   "termo": "Diário Aleatório",
+   "original": "Random Diary",
+   "def": "o diário de Yukiteru, que conta o que acontece ao redor dele, mas não a ele",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "yukiteru-diary",
+   "termo": "Diário Yukiteru",
+   "original": "Yukiteru Diary",
+   "def": "o diário de Yuno, que relata o que Yukiteru fará dez minutos depois",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "murder-diary",
+   "termo": "Diário do Assassinato",
+   "original": "Murder Diary",
+   "def": "o diário de Takao",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "investigacao",
+   "termo": "Diário de Investigação Criminal",
+   "original": "Criminal Investigation Diary",
+   "def": "o diário de Kurusu, que prevê crimes",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "hyper-vision",
+   "termo": "Diário Hiper Visão",
+   "original": "Hyper Vision Diary",
+   "def": "o livro de colorir de Reisuke, com três entradas por dia",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "clarividencia",
+   "termo": "Diário da Clarividência",
+   "original": "Clairvoyance Diary",
+   "def": "o pergaminho de Tsubaki",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "troca",
+   "termo": "Diários de Troca",
+   "original": "Exchange Diaries",
+   "def": "os diários de Marco e Ai, cada um sobre o futuro do outro",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "blog",
+   "termo": "Diário Blog",
+   "original": "Blog Diary",
+   "def": "o servidor de Kamado, que distribui diários aprendizes",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "aprendiz",
+   "termo": "diário aprendiz",
+   "original": "Apprentice Diary",
+   "def": "diário secundário dado por um dono a outra pessoa",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "fuga",
+   "termo": "Diário da Fuga",
+   "original": "Escape Diary",
+   "def": "o diário de Minene, que mostra a melhor rota de fuga",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "criador",
+   "termo": "Diário do Criador",
+   "original": "Breeder’s Diary",
+   "def": "o diário de Tsukishima, que comanda os cães",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "observador",
+   "termo": "Diário do Observador",
+   "original": "Watcher Diary",
+   "def": "o diário de Bacchus, que lê os dos outros",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "justica",
+   "termo": "Diário da Justiça",
+   "original": "Justice Diary",
+   "def": "o gravador de Hirasaka, que prevê maldades e hipnotiza",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "video",
+   "termo": "Diário em Vídeo",
+   "original": "Video Diary",
+   "def": "o diário da Décima Terceira, só no jogo de PSP",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "dono",
+   "termo": "dono de diário",
+   "original": "diary holder",
+   "def": "cada um dos doze jogadores",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "omekata",
+   "termo": "culto Omekata",
+   "original": "Omekata",
+   "def": "o culto de Tsubaki",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "sucessor",
+   "termo": "sucessor de Deus",
+   "original": "successor",
+   "def": "o prêmio de quem sobrevive",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "noventa-dias",
+   "termo": "noventa dias",
+   "original": "90 days",
+   "def": "o alcance do diário de Yukiteru",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "segundo-mundo",
+   "termo": "segundo mundo",
+   "original": "second world",
+   "def": "a linha que Yuno cria ao voltar no tempo",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "terceiro-mundo-t",
+   "termo": "terceiro mundo",
+   "original": "third world",
+   "def": "a linha da segunda volta",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "cofre",
+   "termo": "cofre do banco",
+   "original": "bank vault",
+   "def": "onde Bacchus se tranca",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "retina",
+   "termo": "leitor de retina",
+   "original": "retinal scanner",
+   "def": "o que só Bacchus e os Gasai abrem",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "diario-reserva",
+   "termo": "diário reserva",
+   "original": "spare diary",
+   "def": "o segundo celular de Yuno",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "humano-artificial",
+   "termo": "humano artificial",
+   "original": "artificial human",
+   "def": "o que Deus diz que Yukiteru é",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "muros",
+   "termo": "muros entre mundos",
+   "original": "walls between worlds",
+   "def": "o que a Yuno do terceiro mundo atravessa",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "decimo-terceiro",
+   "termo": "Décimo Terceiro dono",
+   "original": "13th Diary Owner",
+   "def": "o dono que só aparece no jogo de PSP",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "another-world",
+   "termo": "Another:World",
+   "original": "Another:World",
+   "def": "o drama de TV com enredo próprio",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
   }
  ]
 }

@@ -174,19 +174,44 @@
    "lugar": "capital"
   },
   {
-   "id": "ev-bulat",
-   "titulo": "Bulat e Liver morrem envenenados; Tatsumi herda o Incursio e mata Nyau",
+   "id": "ev-daidara",
+   "titulo": "Bulat corta Daidara ao meio",
    "ordem": 20,
    "era": "era-revolucao",
    "participantes": [
     "bulat",
-    "liver",
-    "tatsumi",
-    "nyau",
     "daidara"
    ],
    "causas": [
     "ev-sheele"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [
+    {
+     "personagem": "daidara",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "arco": "arco-tres-feras"
+  },
+  {
+   "id": "ev-bulat",
+   "titulo": "no duelo, Bulat e Liver morrem do veneno de Liver; Bulat passa o Incursio a Tatsumi",
+   "ordem": 21,
+   "era": "era-revolucao",
+   "participantes": [
+    "bulat",
+    "liver",
+    "tatsumi"
+   ],
+   "causas": [
+    "ev-daidara"
    ],
    "gatilhos": [
     "mestre-se-sacrifica",
@@ -202,14 +227,31 @@
      "personagem": "liver",
      "campo": "vivo",
      "valor": false
-    },
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "arco": "arco-tres-feras"
+  },
+  {
+   "id": "ev-nyau",
+   "titulo": "Tatsumi mata Nyau, sua primeira vitória com o Incursio",
+   "ordem": 22,
+   "era": "era-revolucao",
+   "participantes": [
+    "tatsumi",
+    "nyau"
+   ],
+   "causas": [
+    "ev-bulat"
+   ],
+   "gatilhos": [
+    "akame-ga-kill:teigu-herdada"
+   ],
+   "muda": [
     {
      "personagem": "nyau",
-     "campo": "vivo",
-     "valor": false
-    },
-    {
-     "personagem": "daidara",
      "campo": "vivo",
      "valor": false
     }
@@ -222,7 +264,7 @@
   {
    "id": "ev-stylish",
    "titulo": "a Night Raid derrota Dr. Stylish e suas Bestas Perigosas",
-   "ordem": 21,
+   "ordem": 23,
    "era": "era-revolucao",
    "participantes": [
     "stylish",
@@ -231,7 +273,7 @@
     "najenda"
    ],
    "causas": [
-    "ev-bulat"
+    "ev-nyau"
    ],
    "gatilhos": [
     "invasao"
@@ -252,7 +294,7 @@
   {
    "id": "ev-najenda",
    "titulo": "Najenda perde um braço e um olho para Esdeath e ganha Susanoo",
-   "ordem": 22,
+   "ordem": 24,
    "era": "era-revolucao",
    "participantes": [
     "najenda",
@@ -455,9 +497,37 @@
    "lugar": "palacio"
   },
   {
-   "id": "ev-esdeath-cai",
-   "titulo": "Akame mata Esdeath",
+   "id": "ev-susanoo",
+   "titulo": "Esdeath mata Susanoo",
    "ordem": 41,
+   "era": "era-revolucao",
+   "participantes": [
+    "esdeath",
+    "susanoo"
+   ],
+   "causas": [
+    "ev-imperador"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [
+    {
+     "personagem": "susanoo",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "arco": "arco-revolucao",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-esdeath-cai",
+   "titulo": "Esdeath corta o próprio braço por causa do veneno de Murasame, mas Akame a mata com o trunfo da espada",
+   "ordem": 42,
    "era": "era-revolucao",
    "participantes": [
     "akame",
@@ -465,7 +535,7 @@
     "tatsumi"
    ],
    "causas": [
-    "ev-imperador"
+    "ev-susanoo"
    ],
    "gatilhos": [
     "akame-ga-kill:general-de-gelo",
@@ -487,7 +557,7 @@
   {
    "id": "ev-kurome",
    "titulo": "Akame mata Kurome",
-   "ordem": 42,
+   "ordem": 43,
    "era": "era-revolucao",
    "participantes": [
     "akame",
@@ -516,7 +586,7 @@
   {
    "id": "ev-honest",
    "titulo": "Honest atira em Leone; ela o mata a socos e morre em paz; a revolução acaba com o Império",
-   "ordem": 43,
+   "ordem": 44,
    "era": "era-revolucao",
    "participantes": [
     "honest",
@@ -547,6 +617,72 @@
    ],
    "arco": "arco-revolucao",
    "lugar": "palacio"
+  },
+  {
+   "id": "ev-tatsumi-dragao",
+   "titulo": "no mangá, Tatsumi sobrevive fundido ao Incursio na forma de um dragão",
+   "ordem": 45,
+   "era": "era-revolucao",
+   "participantes": [
+    "tatsumi"
+   ],
+   "causas": [
+    "ev-imperador"
+   ],
+   "gatilhos": [
+    "transformacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "arco": "arco-revolucao"
+  },
+  {
+   "id": "ev-anime-tatsumi",
+   "titulo": "no anime, Tatsumi morre na luta final",
+   "ordem": 42,
+   "era": "era-revolucao",
+   "participantes": [
+    "tatsumi"
+   ],
+   "causas": [
+    "ev-imperador"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "tatsumi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "ev-anime-esdeath",
+   "titulo": "no anime, Esdeath se congela junto ao corpo de Tatsumi",
+   "ordem": 43,
+   "era": "era-revolucao",
+   "participantes": [
+    "esdeath"
+   ],
+   "causas": [
+    "ev-anime-tatsumi"
+   ],
+   "gatilhos": [
+    "perda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "cont": "anime"
   },
   {
    "id": "ev-depois",

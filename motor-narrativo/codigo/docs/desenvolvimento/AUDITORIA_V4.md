@@ -86,7 +86,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | emocoes.js | 167 | 13.5 | 2 | 2 | não | Leitor de emoções, motivos, gatilhos, oposição, obstáculos e necessidade em QUALQUER texto (Parte 23, faixa 161). |
 | catalogo.js | 166 | 15.5 | 4 | 4 | não | Catálogo do mundo narrativo: o que existe na história, por categoria e subtipo. |
 | pontuacao.js | 165 | 17.8 | 10 | 6 | sim | Fase 7 · pontuação multidimensional (seção 50), restrições obrigatórias (49) e calibração das métricas. |
-| canone-base.js | 162 | 16.5 | 14 | 4 | não | Motor narrativo — CA-C01, CA-C05, CA-C07: base canônica por franquia (formato 1). |
+| canone-base.js | 162 | 16.8 | 14 | 4 | não | Motor narrativo — CA-C01, CA-C05, CA-C07: base canônica por franquia (formato 1). |
 | agentes-base.js | 161 | 14 | 7 | 5 | sim | Motor narrativo — v5.47 · P15-A-01: a base de agentes.js (tabelas e auxiliares do nível do módulo), separada |
 | analiseobra.js | 161 | 10.1 | 4 | 2 | não | Motor narrativo — v1.7 · Análise da obra (forma + narratologia). |
 | fabula-discurso.js | 159 | 14.1 | 6 | 1 | não | Motor narrativo — v4.49 · P08-A: separação entre fábula e discurso (seção 73). |
@@ -637,7 +637,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-E07 | Aprofundar The Seven Deadly Sins (Nanatsu no Taizai): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E08 | Aprofundar One Piece: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E09 | Aprofundar Sekirei: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E10 | Aprofundar Neon Genesis Evangelion: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E10 | Aprofundar Neon Genesis Evangelion: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E11 | Aprofundar Pokémon: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E12 | Aprofundar Digimon: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E13 | Aprofundar Yu-Gi-Oh!: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
@@ -647,14 +647,14 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-E17 | Aprofundar Basilisk: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E18 | Aprofundar Hell's Paradise (Jigokuraku): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E19 | Aprofundar Hunter x Hunter: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E20 | Aprofundar Toriko: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E20 | Aprofundar Toriko: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E21 | Aprofundar Prison School: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E22 | Aprofundar Rosario + Vampire: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E22 | Aprofundar Rosario + Vampire: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E23 | Aprofundar Mahou Sensei Negima! e UQ Holder!: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E24 | Aprofundar Lord of Mysteries: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E25 | Aprofundar Sakamoto Days: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E26 | Aprofundar Mirai Nikki (Future Diary): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E27 | Aprofundar Spy x Family: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E25 | Aprofundar Sakamoto Days: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CA-E26 | Aprofundar Mirai Nikki (Future Diary): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CA-E27 | Aprofundar Spy x Family: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E28 | Aprofundar Black Clover: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E29 | Aprofundar Yu Yu Hakusho: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E30 | Aprofundar JoJo's Bizarre Adventure: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
@@ -662,11 +662,11 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-E32 | Aprofundar Cardcaptor Sakura: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E33 | Aprofundar InuYasha: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E34 | Aprofundar Rurouni Kenshin (Samurai X): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E35 | Aprofundar Akame ga Kill!: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E35 | Aprofundar Akame ga Kill!: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E36 | Aprofundar Overlord: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E37 | Aprofundar Magi (The Labyrinth of Magic e Adventure of Sinbad): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E38 | Aprofundar Astra Lost in Space: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E39 | Aprofundar Chobits: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E38 | Aprofundar Astra Lost in Space: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CA-E39 | Aprofundar Chobits: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E40 | Aprofundar Fullmetal Alchemist: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-F01 | Pokémon: todas as espécies e formas (tipos, geração, evoluções, região) e o enredo de cada jogo principal | undefined | concluida |
 | CA-F02 | Pokémon: golpes, habilidades, tabela de tipos e itens-chave | undefined | concluida |

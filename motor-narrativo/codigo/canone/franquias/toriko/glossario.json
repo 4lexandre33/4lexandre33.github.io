@@ -35,6 +35,240 @@
    "fontes": [
     "wp-toriko-personagens"
    ]
+  },
+  {
+   "id": "mundo-humano-t",
+   "termo": "Mundo Humano",
+   "original": "Ningen-kai",
+   "def": "a parte do planeta onde a história começa",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "mundo-gourmet-t",
+   "termo": "Mundo Gourmet",
+   "original": "Gurume-kai",
+   "def": "a parte perigosa e enorme do planeta",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "era-gourmet-t",
+   "termo": "Era Gourmet",
+   "original": "Gourmet Age",
+   "def": "a época em que tudo gira em torno da comida",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "igo-t",
+   "termo": "IGO",
+   "original": "IGO",
+   "def": "a organização internacional que regula a comida",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "cacador-gourmet",
+   "termo": "caçador gourmet",
+   "original": "Gourmet Hunter",
+   "def": "quem caça ingredientes raros, como Toriko",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "g7-t",
+   "termo": "Gourmet 7",
+   "original": "Gourmet 7",
+   "def": "os sete grandes do mundo gourmet",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "bishokukai-t",
+   "termo": "Bishoku-kai",
+   "original": "Gourmet Corps",
+   "def": "o grupo que quer controlar a comida do mundo",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "god-t",
+   "termo": "GOD",
+   "original": "GOD",
+   "def": "o ingrediente que Acacia usou para acabar uma guerra quinhentos anos antes",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "sopa-seculo",
+   "termo": "Sopa do Século",
+   "original": "Century Soup",
+   "def": "a sopa que Komatsu recria",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "festival-t",
+   "termo": "Festival de Culinária",
+   "original": "Cooking Festival",
+   "def": "o evento que o Bishoku-kai ataca",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "neo-t",
+   "termo": "NEO",
+   "original": "NEO",
+   "def": "o grupo de Joa",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "gt-robo",
+   "termo": "GT Robo",
+   "original": "GT Robo",
+   "def": "o robô controlado à distância do Bishoku-kai",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "cabelo-satanas",
+   "termo": "Cabelo de Satã",
+   "original": "Satan Hair",
+   "def": "a técnica de Sunny que mata Tommyrod",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "sorte-comida",
+   "termo": "sorte com a comida",
+   "original": "Food Luck",
+   "def": "o que Midora drena de Joa",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "troca-sabor",
+   "termo": "Troca de Sabor",
+   "original": "Taste Change",
+   "def": "o controle que prende Shigematsu",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "templo-shokurin-t",
+   "termo": "Templo Shokurin",
+   "original": "Shokurin Temple",
+   "def": "o templo que Chiyo defende",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "cataratas-morte",
+   "termo": "Cataratas da Morte",
+   "original": "Death Falls",
+   "def": "onde Chin Chinchin manda a Toriko um pedaço de montanha",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "yakuza-gourmet",
+   "termo": "Yakuza Gourmet",
+   "original": "Gourmet Yakuza",
+   "def": "o grupo de Ryuu e Match",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "cavaleiros-t",
+   "termo": "Cavaleiros Gourmet",
+   "original": "Gourmet Knights",
+   "def": "o grupo de Aimaru",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "bishoku-ya",
+   "termo": "bishoku-ya",
+   "original": "bishoku-ya",
+   "def": "o caçador que forma dupla com um cozinheiro",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "dupla",
+   "termo": "dupla de cozinheiro e caçador",
+   "original": "combo",
+   "def": "a parceria de Komatsu e Toriko",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "guerra-500",
+   "termo": "guerra de quinhentos anos atrás",
+   "original": "war",
+   "def": "a guerra que Acacia encerrou com GOD",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "bolas-vida",
+   "termo": "bolas de vida",
+   "original": "Life balls",
+   "def": "o que Midora destrói em Joa",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "agente-duplo",
+   "termo": "agente duplo",
+   "original": "double agent",
+   "def": "Kuribou, da IGO, infiltrado na NEO",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "dream-9",
+   "termo": "Dream 9",
+   "original": "Dream 9",
+   "def": "o especial que junta três séries no anime",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "quatro-reis-t",
+   "termo": "Quatro Reis Celestiais",
+   "original": "Four Heavenly Kings",
+   "def": "Toriko, Coco, Sunny e Zebra",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
   }
  ]
 }

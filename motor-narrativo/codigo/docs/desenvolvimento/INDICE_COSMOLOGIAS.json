@@ -18,7 +18,7 @@
     "nome": "A revolução",
     "ancora": "obra",
     "primeiro": "Tatsumi deixa a vila, é enganado e acolhido por Aria",
-    "eventos": 17
+    "eventos": 21
    },
    {
     "id": "era-depois",
@@ -291,7 +291,7 @@
     "nome": "Chi e Hideki",
     "ancora": "obra",
     "primeiro": "Hideki acha uma persocom jogada fora, Chi, e a leva para casa",
-    "eventos": 8
+    "eventos": 15
    }
   ]
  },
@@ -505,14 +505,14 @@
     "nome": "Tokyo-3 em 2015",
     "ancora": "obra",
     "primeiro": "Gendo chama Shinji, que pilota a Unidade 01 contra um Anjo",
-    "eventos": 6
+    "eventos": 19
    },
    {
     "id": "era-terceiro-impacto",
     "nome": "Terceiro Impacto",
     "ancora": "depois-da-obra",
-    "primeiro": "a SEELE manda tropas tomar a NERV; Misato salva Shinji e morre; Gendo mata Ritsuko",
-    "eventos": 4
+    "primeiro": "abalado por ter matado Kaworu, Shinji visita Asuka em coma no hospital",
+    "eventos": 5
    }
   ]
  },
@@ -938,14 +938,14 @@
     "nome": "O jogo de sobrevivência",
     "ancora": "obra",
     "primeiro": "Deus transforma o celular de Yukiteru num diário do futuro; Yuno passa a protegê-lo",
-    "eventos": 13
+    "eventos": 15
    },
    {
     "id": "era-terceiro-mundo",
     "nome": "O terceiro mundo",
     "ancora": "obra",
-    "primeiro": "no terceiro mundo Yuno mata a si mesma alternativa; Yukiteru vira deus e Yuno se mata",
-    "eventos": 2
+    "primeiro": "ao saber que nem um deus revive os mortos, Yuno volta no tempo e cria outra linha; Murumuru se revela a mentora",
+    "eventos": 5
    },
    {
     "id": "era-dez-mil-anos",
@@ -1329,8 +1329,8 @@
     "id": "era-fairy-tale",
     "nome": "A guerra contra o Fairy Tale",
     "ancora": "obra",
-    "primeiro": "Koko se matricula; numa viagem à terra de Mizore o clube descobre o Fairy Tale",
-    "eventos": 11
+    "primeiro": "Koko, meia-irmã de Moka, se matricula e entra no Clube de Jornal com Ruby e Mizore",
+    "eventos": 15
    },
    {
     "id": "era-depois",
@@ -1390,14 +1390,14 @@
     "nome": "A loja de Sakamoto",
     "ancora": "obra",
     "primeiro": "Shin falha em matar Sakamoto e passa a trabalhar na loja dele",
-    "eventos": 7
+    "eventos": 12
    },
    {
     "id": "era-guerra",
     "nome": "Slur contra a JAA",
     "ancora": "obra",
     "primeiro": "Shin e Lu derrotam Saw; Hyo o mata",
-    "eventos": 9
+    "eventos": 11
    }
   ]
  },
@@ -1458,7 +1458,7 @@
     "nome": "A Operação Strix",
     "ancora": "obra",
     "primeiro": "Twilight recebe a Operação Strix: pôr uma criança na Eden para chegar a Donovan Desmond",
-    "eventos": 11
+    "eventos": 33
    }
   ]
  },
@@ -1489,7 +1489,7 @@
     "nome": "A Era Gourmet",
     "ancora": "obra",
     "primeiro": "Komatsu passa a viajar com Toriko em busca de ingredientes raros",
-    "eventos": 5
+    "eventos": 11
    },
    {
     "id": "era-mundo-gourmet",

@@ -2,6 +2,16 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 182 · 2026-12-27 · v5.81.0 · programa CA: 75/114 (nove franquias no nível aprofundado)
+
+- **Nível B** (elenco nomeado da fonte, todo arco com 5 ou mais eventos, continuidades secundárias, 30 termos) em Astra Lost in Space, Chobits, Evangelion, Mirai Nikki, Spy x Family, Sakamoto Days, Rosario + Vampire, Toriko e Akame ga Kill! (E38, E39, E10, E26, E27, E25, E22, E20, E35).
+- **Decisão 321**: continuidade secundária fiel conta quando declara `semDivergenciaRegistrada` com fonte; o validador recusa a marca sem fonte ou em continuidade divergente (teste positivo e negativo em CA-C03).
+- Continuidades com eventos próprios, todos com fonte: o mangá e Rebuild de Evangelion, o anime e Paradox de Mirai Nikki, o filme Code: White, os animes de Chobits, Rosario, Toriko e Akame.
+- Correções de dado: a morte de Reisuke (Mirai Nikki) segue a fonte; quem mata Tsukishima saiu porque as duas páginas discordam; a duplicata Aqua/Akua Shuzen foi removida; os arcos de Spy x Family foram refeitos (o sequestro dos ônibus é do Red Circus, depois do cruzeiro).
+- Akame ga Kill!: a referência de elenco caiu de 60 para 45, o total que a fonte nomeia (decisão 317).
+- Ficaram sem fonte suficiente para o nível B, por ora: Hell's Paradise (a Wikipedia só resume o volume 1) e Sekirei (a fonte não diz em que estágio cai cada luta).
+- Suíte completa antes da ingestão dos últimos cinco lotes: 883 ok, 1 falha esperada; depois, testes do programa CA e dos artefatos gerados conferidos. Controles do piloto inalterados.
+
 ## Incremento 181 · 2026-12-27 · v5.80.0 · programa CA: 66/114 (gatilhos no diário, marcos canônicos no gerador, viagem por três mundos, catálogos)
 
 - **B06**: `escreverObra({ gatilhosCatalogo })` devolve um diário de gatilhos à parte (os eventos do núcleo são congelados): cada evento motivado com gatilho e nível. Sem marco canônico fica o primitivo G0; não se adivinha gatilho de franquia. Texto idêntico com e sem a opção.

@@ -44,6 +44,13 @@ describe('CA-C', () => {
     const md = readFileSync(new URL('../../docs/desenvolvimento/COBERTURA_CANONE.md', import.meta.url), 'utf8'); expect(md).toMatch(/Gerado por `tools\/canone\/cobertura.mjs`/); expect(md).toMatch(/## Lacunas/); expect(md).toMatch(/## Ainda sem dados/);
     const J = JSON.parse(readFileSync(new URL('../../docs/desenvolvimento/COBERTURA_CANONE.json', import.meta.url))); expect(J.franquias.length + J.semDados.length).toBe(40);
   });
+  it('CA-C03 continuidade secundária fiel conta no nível B só com fonte; divergente nunca', () => {
+    const crit = (F) => M.coberturaFranquia(F, { personagensMinimos: 5 }).B.criterios.find((x) => x.criterio.startsWith('continuidades secundárias'));
+    const fiel = (fonte) => { const F = novo(); const c = F.franquia.continuidades[1]; c.canonicidade = 'secundaria'; delete c.divergeDe; delete c.divergeEm; c.semDivergenciaRegistrada = fonte ? { fonte } : { nota: 'sem fonte' }; F.eventos.eventos = F.eventos.eventos.filter((e) => e.cont !== c.id); return F; };
+    expect(crit(fiel(novo().franquia.fontes[0].id))).toMatchObject({ ok: true }); expect(validar(fiel(novo().franquia.fontes[0].id)).erros).toEqual([]);
+    expect(crit(fiel(null))).toMatchObject({ ok: false }); expect(validar(fiel(null)).erros.join(' | ')).toMatch(/sem divergência registrada/);
+    expect(muda((F) => { F.franquia.continuidades[1].semDivergenciaRegistrada = { fonte: F.franquia.fontes[0].id }; })).toMatch(/sem divergência registrada só vale para continuidade secundária/);
+  });
   it('CA-C05 perguntas sobre dois pontos diferentes dão respostas diferentes e certas', () => {
     const F = novo(); const a = M.estadoNoPonto(F, { apos: 'ev-chegada' }); const b = M.estadoNoPonto(F, { apos: 'ev-rei-cai' });
     expect(a.personagens.kai.poderes).toEqual([]); expect(b.personagens.kai.poderes).toEqual(['maré azul']);

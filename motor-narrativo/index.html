@@ -4243,7 +4243,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.80.0";
+  var VERSAO = "5.81.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -35131,7 +35131,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.80.0";
+  var VERSAO_CHECKPOINT = "5.81.0";
   function escreverObra(opcoes = {}) {
     const { gatilhosCatalogo, ...resto } = opcoes;
     const it = gerarObra(gatilhosCatalogo ? resto : opcoes);
@@ -45593,6 +45593,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     for (const c2 of m.continuidades || []) {
       if (!CANONICIDADES.includes(c2.canonicidade)) E2(`continuidade ${c2.id}: canonicidade desconhecida ${c2.canonicidade}`);
       if (c2.divergeDe && !conts.has(c2.divergeDe)) E2(`continuidade ${c2.id}: diverge de ${c2.divergeDe}, que não existe`);
+      if (c2.semDivergenciaRegistrada && (c2.canonicidade !== "secundaria" || !c2.semDivergenciaRegistrada.fonte)) E2(`continuidade ${c2.id}: sem divergência registrada só vale para continuidade secundária e com fonte`);
     }
     const obras = new Set((m.obras || []).map((o) => o.id));
     for (const o of m.obras || []) {
@@ -45801,7 +45802,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
     const B = [
       c2("elenco nomeado da fonte", pers.length, ref2.personagensNomeados || Infinity, ref2.personagensNomeados ? pers.length >= 0.9 * ref2.personagensNomeados : false),
       c2("arcos com pelo menos 5 eventos", porArco.filter((n) => n >= 5).length, arcos.length || 1),
-      c2("continuidades secundárias com eventos marcados", m.continuidades.filter((x) => x.canonicidade !== "principal" && evs.some((e) => e.cont === x.id)).length, m.continuidades.filter((x) => x.canonicidade !== "principal").length),
+      c2("continuidades secundárias com eventos marcados ou sem divergência registrada na fonte", m.continuidades.filter((x) => x.canonicidade !== "principal" && (evs.some((e) => e.cont === x.id) || x.canonicidade === "secundaria" && !!x.semDivergenciaRegistrada?.fonte)).length, m.continuidades.filter((x) => x.canonicidade !== "principal").length),
       c2("glossário", listaDe(F2, "glossario").length, 30)
     ];
     const C2 = Object.entries(ref2.catalogos || {}).map(([mod, alvo]) => c2(`catálogo ${mod}`, listaDe(F2, mod).length, alvo));
