@@ -6,6 +6,9 @@
    "ordem": 1,
    "obra": "manga",
    "eventos": [
+    "ev-snake-lord",
+    "ev-puck-entra",
+    "ev-vinganca-corkus",
     "ev-guts-no-falcao",
     "ev-espadachim-negro"
    ],
@@ -19,6 +22,10 @@
    "ordem": 2,
    "obra": "manga",
    "eventos": [
+    "ev-duelo-griffith",
+    "ev-zodd-encontro",
+    "ev-julius",
+    "ev-doldrey",
     "ev-guts-parte",
     "ev-resgate-de-griffith",
     "ev-eclipse",
@@ -34,6 +41,10 @@
    "ordem": 3,
    "obra": "manga",
    "eventos": [
+    "ev-farnese-refem",
+    "ev-serpico-duelo",
+    "ev-casca-fogueira",
+    "ev-griffith-volta",
     "ev-rosine",
     "ev-st-albion"
    ],
@@ -47,6 +58,12 @@
    "ordem": 4,
    "obra": "manga",
    "eventos": [
+    "ev-zodd-duelo",
+    "ev-rickert-recusa",
+    "ev-mule",
+    "ev-farnese-segue",
+    "ev-slan",
+    "ev-grunbeld",
     "ev-armadura",
     "ev-falconia"
    ],
@@ -60,6 +77,10 @@
    "ordem": 5,
    "obra": "manga",
    "eventos": [
+    "ev-viagem-elfhelm",
+    "ev-armadura-origem",
+    "ev-kushan-navio",
+    "ev-rakshas-trolls",
     "ev-casca-restaurada",
     "ev-casca-levada",
     "ev-guts-no-tumulo"

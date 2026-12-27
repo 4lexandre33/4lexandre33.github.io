@@ -44,6 +44,240 @@
    "fontes": [
     "wp-berserk"
    ]
+  },
+  {
+   "id": "dragonslayer",
+   "termo": "Matadora de Dragões",
+   "original": "Doragon Sureiyā",
+   "def": "a espada enorme de Guts",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "armadura-berserker",
+   "termo": "Armadura Berserker",
+   "original": "kyōsenshi no yoroi",
+   "def": "a armadura que tira os limites do corpo",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "bando-falcao",
+   "termo": "Bando do Falcão",
+   "original": "Taka no Dan",
+   "def": "os mercenários de Griffith",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "marca-sacrificio",
+   "termo": "marca do sacrifício",
+   "original": "sasage no shirushi",
+   "def": "a marca que atrai os espíritos",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "femto",
+   "termo": "Femto",
+   "original": "Femuto",
+   "def": "o nome de Griffith na Mão de Deus",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "ovo-mundo-perfeito",
+   "termo": "Ovo do Mundo Perfeito",
+   "original": "Kanzen Sekai no Tamago",
+   "def": "o Apóstolo que se sacrifica pela volta de Griffith",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "torre-conviccao",
+   "termo": "Torre da Convicção",
+   "original": "Danzai no Tō",
+   "def": "a torre de tortura de St. Albion",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "qliphoth",
+   "termo": "Qliphoth",
+   "original": "Kurifotto",
+   "def": "a caverna dos espíritos malignos",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "plano-astral",
+   "termo": "plano astral",
+   "original": "kasō",
+   "def": "o mundo dos espíritos",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "reino-das-ideias",
+   "termo": "Reino das Ideias",
+   "original": "idea no kai",
+   "def": "o lugar dos pensamentos humanos",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "cavaleiros-corrente",
+   "termo": "Cavaleiros da Corrente de Ferro Sagrada",
+   "original": "Seitetsu Kusari Kishidan",
+   "def": "a ordem de Farnese",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "filho-demonio-t",
+   "termo": "Filho Demônio",
+   "original": "Mashō no Ko",
+   "def": "o filho deformado de Guts e Casca",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "kushan-t",
+   "termo": "Kushan",
+   "original": "Kushan",
+   "def": "o império do leste de Ganishka",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "elfhelm-t",
+   "termo": "Elfhelm",
+   "original": "Erufuheimu",
+   "def": "a ilha dos elfos",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "mao-esquerda",
+   "termo": "braço de ferro",
+   "original": "gishu",
+   "def": "o braço mecânico de Guts com um canhão",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "daiba-t",
+   "termo": "brâmanes",
+   "original": "Baramon",
+   "def": "os feiticeiros kushan",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "troll",
+   "termo": "troll",
+   "original": "torōru",
+   "def": "monstro que ataca aldeias",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "sereia",
+   "termo": "sereia",
+   "original": "meroū",
+   "def": "povo do mar de Isma",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "donzela-ferro",
+   "termo": "donzela de ferro",
+   "original": "tetsu no otome",
+   "def": "instrumento de tortura",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "vritannis",
+   "termo": "Vritannis",
+   "original": "Vuritanisu",
+   "def": "o porto onde o grupo embarca",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "cavalo-mar",
+   "termo": "Seahorse",
+   "original": "Shīhōsu",
+   "def": "o navio da viagem a Elfhelm",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "falconia-t",
+   "termo": "Falconia",
+   "original": "Farukonia",
+   "def": "a capital de Griffith",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "espadachim-negro-t",
+   "termo": "Espadachim Negro",
+   "original": "Kuro no Kenshi",
+   "def": "o nome de Guts quando caça Apóstolos",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "cavaleiro-caveira-t",
+   "termo": "Cavaleiro Caveira",
+   "original": "Dokuro no Kishi",
+   "def": "o cavaleiro que salva Guts",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "neo-bando",
+   "termo": "novo Bando do Falcão",
+   "original": "Shin Taka no Dan",
+   "def": "o exército de Griffith depois da volta",
+   "fontes": [
+    "wp-berserk"
+   ]
+  },
+  {
+   "id": "pishaca",
+   "termo": "Pishaca",
+   "original": "Pishācha",
+   "def": "monstros dos feiticeiros kushan",
+   "fontes": [
+    "wp-berserk"
+   ]
   }
  ]
 }

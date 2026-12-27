@@ -116,15 +116,15 @@
     "id": "era-era-de-ouro",
     "nome": "A Era de Ouro (o Bando do Falcão)",
     "ancora": "obra",
-    "primeiro": "Guts entra no Bando do Falcão de Griffith",
-    "eventos": 5
+    "primeiro": "Guts desafia Griffith, é ferido e depois vencido; Griffith o recruta",
+    "eventos": 9
    },
    {
     "id": "era-espadachim-negro",
     "nome": "O Espadachim Negro e depois",
     "ancora": "obra",
-    "primeiro": "Guts caça Apóstolos como o Espadachim Negro e mata o Conde",
-    "eventos": 8
+    "primeiro": "no castelo de Koka, Guts enfrenta o Snake Lord e o deixa queimar",
+    "eventos": 25
    },
    {
     "id": "era-atual",
@@ -162,14 +162,14 @@
     "nome": "Asta nos Cavaleiros Mágicos",
     "ancora": "obra",
     "primeiro": "Asta, órfão sem mana, recebe o grimório de cinco folhas com antimagia; Yuno recebe o de quatro folhas",
-    "eventos": 5
+    "eventos": 12
    },
    {
     "id": "era-espadas",
     "nome": "A guerra contra o Reino de Espadas",
     "ancora": "obra",
     "primeiro": "a Tríade Sombria, com demônios, ataca o Reino Trevo; Zenon mata Hamon e Siren",
-    "eventos": 8
+    "eventos": 12
    }
   ]
  },
@@ -210,28 +210,28 @@
     "nome": "Shinigami substituto",
     "ancora": "obra",
     "primeiro": "Ichigo recebe os poderes de Rukia e passa a proteger Karakura com Orihime, Chad e Uryū",
-    "eventos": 1
+    "eventos": 5
    },
    {
     "id": "era-soul-society-e-aizen",
     "nome": "Soul Society, Hueco Mundo e Aizen",
     "ancora": "obra",
     "primeiro": "a Soul Society leva Rukia e a condena à morte",
-    "eventos": 9
+    "eventos": 19
    },
    {
     "id": "era-fullbring-e-guerra",
     "nome": "Fullbring e a Guerra Sangrenta de Mil Anos",
     "ancora": "obra",
-    "primeiro": "Ginjō e a Xcution tiram o fullbring de Ichigo; ele descobre a traição, vence Ginjō e recupera o lugar de shinigami",
-    "eventos": 6
+    "primeiro": "dezessete meses depois de Aizen, Ginjō explica o Fullbring, e Ichigo o desperta usando o distintivo de substituto",
+    "eventos": 12
    },
    {
     "id": "era-epilogo",
     "nome": "Dez anos depois",
     "ancora": "depois-da-obra",
     "primeiro": "Rukia comanda o 13º Esquadrão; nascem Ichika e Kazui",
-    "eventos": 2
+    "eventos": 5
    }
   ]
  },
@@ -453,21 +453,21 @@
     "nome": "Juventude de Goku",
     "ancora": "obra",
     "primeiro": "Goku e Bulma saem atrás das esferas; o desejo de Pilaf é frustrado por Oolong",
-    "eventos": 9
+    "eventos": 21
    },
    {
     "id": "era-z",
     "nome": "Era Z",
     "ancora": "obra",
     "primeiro": "Raditz chega, revela que Goku é saiyajin e leva Gohan",
-    "eventos": 17
+    "eventos": 20
    },
    {
     "id": "era-super",
     "nome": "Entre Boo e o epílogo (Super)",
     "ancora": "obra",
-    "primeiro": "Bills procura o Super Saiyajin Deus; Goku o alcança e Bills poupa a Terra",
-    "eventos": 8
+    "primeiro": "Bills sonha com um Super Saiyajin Deus e ataca Goku",
+    "eventos": 36
    },
    {
     "id": "era-epilogo",
@@ -700,7 +700,7 @@
     "nome": "A busca pelos fragmentos (1546)",
     "ancora": "obra",
     "primeiro": "no aniversário de 15 anos, um demônio centopeia puxa Kagome pelo poço até 1546; a Joia sai do corpo dela; ela solta Inuyasha e Kaede o domina com o colar",
-    "eventos": 13
+    "eventos": 24
    },
    {
     "id": "era-depois",
@@ -730,42 +730,42 @@
     "nome": "Inglaterra vitoriana (Parte 1)",
     "ancora": "obra",
     "primeiro": "Dio Brando é adotado pelos Joestar; envenena o pai Dario",
-    "eventos": 4
+    "eventos": 6
    },
    {
     "id": "era-1938",
     "nome": "1938 (Parte 2)",
     "ancora": "obra",
-    "primeiro": "os Homens-Pilar acordam em 1938; Joseph os enfrenta com Caesar e Lisa Lisa",
-    "eventos": 5
+    "primeiro": "Joseph derrota Straizo na Ponte do Brooklyn; Straizo se destrói",
+    "eventos": 10
    },
    {
     "id": "era-1989",
     "nome": "1989 (Parte 3)",
     "ancora": "obra",
     "primeiro": "Dio volta em 1989 e o Stand de Holly começa a matá-la",
-    "eventos": 4
+    "eventos": 7
    },
    {
     "id": "era-1999",
     "nome": "1999, Morioh (Parte 4)",
     "ancora": "obra",
-    "primeiro": "em Morioh, Josuke e Jotaro caçam o assassino Yoshikage Kira",
-    "eventos": 3
+    "primeiro": "Josuke conhece o grupo de Joseph e descobre ser filho ilegítimo dele",
+    "eventos": 7
    },
    {
     "id": "era-2001",
     "nome": "2001, Nápoles (Parte 5)",
     "ancora": "obra",
     "primeiro": "Giorno e Bucciarati se rebelam contra o chefe da Passione para proteger a filha dele, Trish",
-    "eventos": 3
+    "eventos": 5
    },
    {
     "id": "era-2011",
     "nome": "2011, Flórida (Parte 6)",
     "ancora": "obra",
     "primeiro": "Jolyne é incriminada e presa; enfrenta Pucci, seguidor de Dio",
-    "eventos": 3
+    "eventos": 7
    },
    {
     "id": "era-sbr",
@@ -981,15 +981,15 @@
     "id": "era-ua",
     "nome": "Anos de Deku na U.A.",
     "ancora": "obra",
-    "primeiro": "Izuku, sem individualidade, herda o One For All de All Might e entra na U.A.",
-    "eventos": 14
+    "primeiro": "Izuku, sem individualidade, é salvo do vilão de lodo por All Might e pergunta se alguém assim pode ser herói",
+    "eventos": 48
    },
    {
     "id": "era-epilogo",
     "nome": "Oito anos depois da guerra",
     "ancora": "depois-da-obra",
     "primeiro": "oito anos depois, Deku sem individualidade dá aula na U.A. e volta à ativa com o traje de All Might",
-    "eventos": 1
+    "eventos": 6
    }
   ]
  },
@@ -1074,29 +1074,29 @@
     "id": "era-parte-1",
     "nome": "Parte I",
     "ancora": "obra",
-    "primeiro": "Naruto entra no Time 7 com Sasuke e Sakura, sob Kakashi",
-    "eventos": 5
+    "primeiro": "Mizuki engana Naruto para roubar um pergaminho, e Iruka revela que a Nove-Caudas está selada nele",
+    "eventos": 18
    },
    {
     "id": "era-parte-2",
     "nome": "Parte II (Shippuden)",
     "ancora": "obra",
-    "primeiro": "a Akatsuki captura Gaara; ele morre e é revivido por Chiyo",
-    "eventos": 14
+    "primeiro": "Sakura e Chiyo enfrentam Sasori, neto de Chiyo, e Sakura destrói o Terceiro Kazekage dele",
+    "eventos": 19
    },
    {
     "id": "era-boruto",
     "nome": "Era de Boruto",
     "ancora": "depois-da-obra",
-    "primeiro": "Momoshiki e Kinshiki sequestram Naruto para reviver a Árvore Divina; Boruto e Sasuke o salvam; Momoshiki marca Boruto",
-    "eventos": 4
+    "primeiro": "Boruto treina com Sasuke e entra no Exame Chūnin com Sarada e Mitsuki, mas é desclassificado por usar engenhocas",
+    "eventos": 17
    },
    {
     "id": "era-two-blue-vortex",
     "nome": "Two Blue Vortex",
     "ancora": "depois-da-obra",
     "primeiro": "três anos depois, Code ataca Konoha e prende Sasuke numa árvore; Boruto ganha Kashin Koji como mestre",
-    "eventos": 2
+    "eventos": 6
    }
   ]
  },
@@ -1178,15 +1178,15 @@
     "id": "era-paraiso",
     "nome": "A primeira metade da Grand Line",
     "ancora": "obra",
-    "primeiro": "Luffy vence Buggy, Don Krieg e Arlong e recruta Zoro, Nami, Usopp e Sanji",
-    "eventos": 9
+    "primeiro": "Luffy vence Alvida com a Pistola de Borracha e liberta Coby, que vai para a Marinha",
+    "eventos": 38
    },
    {
     "id": "era-novo-mundo",
     "nome": "O Novo Mundo",
     "ancora": "obra",
-    "primeiro": "na Ilha dos Tritões, Luffy vence Hody Jones; Jimbei promete entrar depois",
-    "eventos": 7
+    "primeiro": "depois de dois anos, o bando se reencontra em Sabaody, onde impostores fingem ser eles",
+    "eventos": 31
    },
    {
     "id": "era-saga-final",
@@ -1591,14 +1591,14 @@
     "nome": "A batalha pelo trono",
     "ancora": "obra",
     "primeiro": "Zatch chega à Terra e Kiyo vira seu parceiro",
-    "eventos": 11
+    "eventos": 29
    },
    {
     "id": "era-epilogo",
     "nome": "Depois da batalha",
     "ancora": "depois-da-obra",
-    "primeiro": "uma carta de Zatch diz que tudo vai bem",
-    "eventos": 1
+    "primeiro": "Sherry volta para a família",
+    "eventos": 2
    }
   ]
  }

@@ -6,6 +6,12 @@
    "ordem": 1,
    "obra": "manga",
    "eventos": [
+    "ev-eshros",
+    "ev-robnos",
+    "ev-maruss",
+    "ev-kikuropu",
+    "ev-wonrei",
+    "ev-baltro",
     "ev-zatch-e-kiyo",
     "ev-reycom",
     "ev-brago",
@@ -21,6 +27,9 @@
    "ordem": 2,
    "obra": "manga",
    "eventos": [
+    "ev-penny",
+    "ev-zoboron",
+    "ev-koko-memorias",
     "ev-zofis",
     "ev-zofis-cai"
    ],
@@ -34,6 +43,11 @@
    "ordem": 3,
    "obra": "manga",
    "eventos": [
+    "ev-maldicao-rioh",
+    "ev-bari",
+    "ev-gyaron",
+    "ev-anime-zeno",
+    "ev-faudo-parado",
     "ev-faudo",
     "ev-zeno-pede-perdao"
    ],
@@ -47,6 +61,9 @@
    "ordem": 4,
    "obra": "manga",
    "eventos": [
+    "ev-gorm",
+    "ev-white",
+    "ev-vino",
     "ev-clear-note",
     "ev-clear-note-cai"
    ],
@@ -60,6 +77,10 @@
    "ordem": 5,
    "obra": "manga",
    "eventos": [
+    "ev-dois-restantes",
+    "ev-anime-fim",
+    "ev-formatura",
+    "ev-sherry-familia",
     "ev-zatch-rei",
     "ev-carta"
    ],

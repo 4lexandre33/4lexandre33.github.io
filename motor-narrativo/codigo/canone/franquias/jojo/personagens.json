@@ -1624,6 +1624,725 @@
    ],
    "cont": "universo-2",
    "genero": "m"
+  },
+  {
+   "id": "danny",
+   "nome": "Danny",
+   "papel": "aliado",
+   "especie": "cao",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jack",
+   "nome": "Jack, o Estripador",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "poco",
+   "nome": "Poco",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "j-geil",
+   "nome": "J. Geil",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ndoul",
+   "nome": "N’Doul",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "terence",
+   "nome": "Terence T. D’Arby",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "boingo",
+   "nome": "Boingo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kosaku",
+   "nome": "Kosaku Kawajiri",
+   "papel": "vítima",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aya",
+   "nome": "Aya Tsuji",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuya",
+   "nome": "Yuya Fungami",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "terunosuke",
+   "nome": "Terunosuke Miyamoto",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yoshihiro",
+   "nome": "Yoshihiro Kira",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "prosciutto",
+   "nome": "Prosciutto",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pesci",
+   "nome": "Pesci",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "carne",
+   "nome": "Carne",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "green-baby",
+   "nome": "Bebê Verde",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-stone-ocean"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sports-maxx",
+   "nome": "Sports Maxx",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-stone-ocean"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gwess",
+   "nome": "Gwess",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-stone-ocean"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "johngalli",
+   "nome": "Johngalli A.",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-stone-ocean"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rikiel",
+   "nome": "Rikiel",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-stone-ocean"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ungalo",
+   "nome": "Ungalo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-stone-ocean"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "miu-miu",
+   "nome": "Miuccia Miuller",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-stone-ocean"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "irene",
+   "nome": "Irene",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-stone-ocean"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "steven",
+   "nome": "Steven Steel",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sbr"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "hot-pants",
+   "nome": "Hot Pants",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sbr"
+   ],
+   "cont": "universo-2",
+   "genero": "f"
+  },
+  {
+   "id": "wekapipo",
+   "nome": "Wekapipo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sbr"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "mountain-tim",
+   "nome": "Mountain Tim",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sbr"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "pocoloco",
+   "nome": "Pocoloco",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sbr"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "ferdinand",
+   "nome": "Dr. Ferdinand",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sbr"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "ringo",
+   "nome": "Ringo Roadagain",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sbr"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "oyecomova",
+   "nome": "Oyecomova",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sbr"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "diego-alt",
+   "nome": "Diego Brando (de outra dimensão)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sbr"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "rina",
+   "nome": "Rina Higashikata",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sbr"
+   ],
+   "cont": "universo-2",
+   "genero": "f"
+  },
+  {
+   "id": "josefumi",
+   "nome": "Josefumi Kujo",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojolion"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "mamezuku",
+   "nome": "Rai Mamezuku",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojolion"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "tsurugi",
+   "nome": "Tsurugi Higashikata",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojolion"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "kaato",
+   "nome": "Kaato Higashikata",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojolion"
+   ],
+   "cont": "universo-2",
+   "genero": "f"
+  },
+  {
+   "id": "holy",
+   "nome": "Holy Joestar-Kira",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojolion"
+   ],
+   "cont": "universo-2",
+   "genero": "f"
+  },
+  {
+   "id": "kei",
+   "nome": "Kei Nijimura",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojolion"
+   ],
+   "cont": "universo-2",
+   "genero": "f"
+  },
+  {
+   "id": "akefu",
+   "nome": "Satoru Akefu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojolion"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "joshu",
+   "nome": "Joshu Higashikata",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojolion"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "daiya",
+   "nome": "Daiya Higashikata",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojolion"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "hato",
+   "nome": "Hato Higashikata",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojolion"
+   ],
+   "cont": "universo-2",
+   "genero": "f"
+  },
+  {
+   "id": "mitsuba",
+   "nome": "Mitsuba Higashikata",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojolion"
+   ],
+   "cont": "universo-2",
+   "genero": "f"
+  },
+  {
+   "id": "paco",
+   "nome": "Paco Laburantes",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojolands"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "usagi",
+   "nome": "Usagi Alohaoe",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojolands"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "charming-man",
+   "nome": "Charming Man",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojolands"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "lulu",
+   "nome": "Lulu",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojolands"
+   ],
+   "cont": "universo-2",
+   "genero": "f"
+  },
+  {
+   "id": "bobby-jean",
+   "nome": "Bobby Jean",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojolands"
+   ],
+   "cont": "universo-2",
+   "genero": "f"
+  },
+  {
+   "id": "key-west",
+   "nome": "Key West",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojolands"
+   ],
+   "cont": "universo-2",
+   "genero": "f"
+  },
+  {
+   "id": "laem",
+   "nome": "Laem Chabang",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojolands"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "ningbo",
+   "nome": "Ningbo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojolands"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "rohan-9",
+   "nome": "Rohan Kishibe (The JoJoLands)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojolands"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
   }
  ]
 }

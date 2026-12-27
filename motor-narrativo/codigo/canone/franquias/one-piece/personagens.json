@@ -1481,6 +1481,1761 @@
     "wp-op-personagens"
    ],
    "genero": "m"
+  },
+  {
+   "id": "coby",
+   "nome": "Coby",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alvida",
+   "nome": "Alvida",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "morgan",
+   "nome": "Morgan",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "helmeppo",
+   "nome": "Helmeppo",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rika",
+   "nome": "Rika",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kuro",
+   "nome": "Kuro",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaya",
+   "nome": "Kaya",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jango",
+   "nome": "Jango",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "merry",
+   "nome": "Merry",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gaimon",
+   "nome": "Gaimon",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kuina",
+   "nome": "Kuina",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "johnny",
+   "nome": "Johnny",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yosaku",
+   "nome": "Yosaku",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zeff",
+   "nome": "Zeff",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "patty",
+   "nome": "Patty",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "carne",
+   "nome": "Carne",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gin",
+   "nome": "Gin",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fullbody",
+   "nome": "Fullbody",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nojiko",
+   "nome": "Nojiko",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "genzo",
+   "nome": "Genzo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hatchan",
+   "nome": "Hatchan",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kuroobi",
+   "nome": "Kuroobi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chew",
+   "nome": "Chew",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nezumi",
+   "nome": "Nezumi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mohji",
+   "nome": "Mohji",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cabaji",
+   "nome": "Cabaji",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "boodle",
+   "nome": "Boodle",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chouchou",
+   "nome": "Chouchou",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "apis",
+   "nome": "Apis",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "higuma",
+   "nome": "Higuma",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "makino",
+   "nome": "Makino",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mr-1",
+   "nome": "Mr. 1",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t4"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mr-2",
+   "nome": "Mr. 2 (Bon Clay)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t4"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mr-3",
+   "nome": "Mr. 3",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t4"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mr-4",
+   "nome": "Mr. 4",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t4"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "miss-doublefinger",
+   "nome": "Miss Doublefinger",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t4"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "miss-merry-christmas",
+   "nome": "Miss Merry Christmas",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t4"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cobra",
+   "nome": "Nefertari Cobra",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t4"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "igaram",
+   "nome": "Igaram",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t4"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "koza",
+   "nome": "Koza",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t4"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pell",
+   "nome": "Pell",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t4"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chaka",
+   "nome": "Chaka",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t4"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "karoo",
+   "nome": "Karoo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t4"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hina",
+   "nome": "Hina",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t4"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kureha",
+   "nome": "Kureha",
+   "papel": "mentora",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hiriluk",
+   "nome": "Hiriluk",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dalton",
+   "nome": "Dalton",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "laboon",
+   "nome": "Laboon",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "crocus",
+   "nome": "Crocus",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bellamy",
+   "nome": "Bellamy",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t6"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "satori",
+   "nome": "Satori",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t6"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shura",
+   "nome": "Shura",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t6"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ohm",
+   "nome": "Ohm",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t6"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gedatsu",
+   "nome": "Gedatsu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t6"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gan-fall",
+   "nome": "Gan Fall",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t6"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wyper",
+   "nome": "Wyper",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t6"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "braham",
+   "nome": "Braham",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t6"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aisa",
+   "nome": "Aisa",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t6"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "conis",
+   "nome": "Conis",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t6"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "pagaya",
+   "nome": "Pagaya",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t6"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "montblanc-cricket",
+   "nome": "Montblanc Cricket",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t6"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "noland",
+   "nome": "Mont Blanc Noland",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t6"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "calgara",
+   "nome": "Calgara",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t6"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "iceburg",
+   "nome": "Iceburg",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t9"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "paulie",
+   "nome": "Paulie",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t9"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kokoro",
+   "nome": "Kokoro",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t9"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chimney",
+   "nome": "Chimney",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t9"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lucci",
+   "nome": "Rob Lucci",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t9"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaku",
+   "nome": "Kaku",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t9"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jabra",
+   "nome": "Jabra",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t9"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kalifa",
+   "nome": "Kalifa",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t9"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "blueno",
+   "nome": "Blueno",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t9"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "spandam",
+   "nome": "Spandam",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t9"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "saul",
+   "nome": "Jaguar D. Saul",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t9"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "clover",
+   "nome": "Professor Clover",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t9"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "don-accino",
+   "nome": "Don Accino",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t9"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "puzzle",
+   "nome": "Puzzle",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t9"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "perona",
+   "nome": "Perona",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t10"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "absalom",
+   "nome": "Absalom",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t10"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hogback",
+   "nome": "Hogback",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t10"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryuma",
+   "nome": "Ryuma",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t10"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "oars",
+   "nome": "Oars",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t10"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lola",
+   "nome": "Lola",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t10"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "magellan",
+   "nome": "Magellan",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t13"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ivankov",
+   "nome": "Emporio Ivankov",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t13"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hannyabal",
+   "nome": "Hannyabal",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t13"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shiryu",
+   "nome": "Shiryu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t13"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "inazuma",
+   "nome": "Inazuma",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t13"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "marco",
+   "nome": "Marco",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t14"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jozu",
+   "nome": "Jozu",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t14"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vista",
+   "nome": "Vista",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t14"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "squard",
+   "nome": "Squard",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t14"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kidd",
+   "nome": "Eustass Kid",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t14"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "neptune",
+   "nome": "Neptune",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t15"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "otohime",
+   "nome": "Otohime",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t15"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shirahoshi",
+   "nome": "Shirahoshi",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t15"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fukaboshi",
+   "nome": "Fukaboshi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t15"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "camie",
+   "nome": "Camie",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t15"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fisher-tiger",
+   "nome": "Fisher Tiger",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t15"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "koala",
+   "nome": "Koala",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t15"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "vander-decken",
+   "nome": "Vander Decken IX",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t15"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rebecca",
+   "nome": "Rebecca",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t17"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kyros",
+   "nome": "Kyros",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t17"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "viola",
+   "nome": "Viola",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t17"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "riku",
+   "nome": "Riku Dold III",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t17"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cavendish",
+   "nome": "Cavendish",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t17"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bartolomeo",
+   "nome": "Bartolomeo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t17"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sugar",
+   "nome": "Sugar",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t17"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "trebol",
+   "nome": "Trebol",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t17"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "diamante",
+   "nome": "Diamante",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t17"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pica",
+   "nome": "Pica",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t17"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "baby-5",
+   "nome": "Baby 5",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t17"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "corazon",
+   "nome": "Corazon",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t17"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kanjuro",
+   "nome": "Kanjuro",
+   "papel": "traidor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t17"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kinemon",
+   "nome": "Kin'emon",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t17"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pedro",
+   "nome": "Pedro",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t19"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pekoms",
+   "nome": "Pekoms",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t19"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "carrot",
+   "nome": "Carrot",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t19"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "pudding",
+   "nome": "Charlotte Pudding",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t19"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "perospero",
+   "nome": "Charlotte Perospero",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t19"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cracker",
+   "nome": "Charlotte Cracker",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t19"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "capone-bege",
+   "nome": "Capone Bege",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t19"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vinsmoke-ichiji",
+   "nome": "Vinsmoke Ichiji",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t19"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vinsmoke-niji",
+   "nome": "Vinsmoke Niji",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t19"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vinsmoke-yonji",
+   "nome": "Vinsmoke Yonji",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t19"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "o-tama",
+   "nome": "O-Tama",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t20"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "queen",
+   "nome": "Queen",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t20"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "king",
+   "nome": "King",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t20"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "killer",
+   "nome": "Killer",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t20"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hawkins",
+   "nome": "Basil Hawkins",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t20"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "raizo",
+   "nome": "Raizo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t20"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kawamatsu",
+   "nome": "Kawamatsu",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t20"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kikunojo",
+   "nome": "Kikunojo",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t20"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yasuie",
+   "nome": "Shimotsuki Yasuie",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t20"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hyogoro",
+   "nome": "Hyogoro",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-op-t20"
+   ],
+   "genero": "m"
   }
  ]
 }

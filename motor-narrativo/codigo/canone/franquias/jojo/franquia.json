@@ -10,6 +10,31 @@
    "id": "wp-jojo-personagens",
    "titulo": "List of JoJo's Bizarre Adventure characters — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_JoJo%27s_Bizarre_Adventure_characters"
+  },
+  {
+   "id": "wp-stone-ocean",
+   "titulo": "Stone Ocean — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Stone_Ocean"
+  },
+  {
+   "id": "wp-sbr",
+   "titulo": "Steel Ball Run — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Steel_Ball_Run"
+  },
+  {
+   "id": "wp-jojolion",
+   "titulo": "JoJolion — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/JoJolion"
+  },
+  {
+   "id": "wp-jojolands",
+   "titulo": "The JoJoLands — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_JoJoLands"
+  },
+  {
+   "id": "wp-jojo-episodios",
+   "titulo": "List of JoJo's Bizarre Adventure episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_JoJo%27s_Bizarre_Adventure_episodes"
   }
  ],
  "obras": [
@@ -49,7 +74,10 @@
   {
    "id": "anime",
    "nome": "anime",
-   "canonicidade": "secundaria"
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-jojo-episodios"
+   }
   }
  ],
  "generos": [

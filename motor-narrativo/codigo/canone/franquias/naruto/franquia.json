@@ -15,6 +15,36 @@
    "id": "wp-boruto",
    "titulo": "Boruto: Naruto Next Generations — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Boruto:_Naruto_Next_Generations"
+  },
+  {
+   "id": "wp-naruto-t1",
+   "titulo": "Naruto season 1 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Naruto_season_1"
+  },
+  {
+   "id": "wp-naruto-t3",
+   "titulo": "Naruto season 3 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Naruto_season_3"
+  },
+  {
+   "id": "wp-shippuden-t1",
+   "titulo": "Naruto: Shippuden season 1 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_1"
+  },
+  {
+   "id": "wp-shippuden-t8",
+   "titulo": "Naruto: Shippuden season 8 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Naruto:_Shippuden_season_8"
+  },
+  {
+   "id": "wp-the-last",
+   "titulo": "The Last: Naruto the Movie — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Last:_Naruto_the_Movie"
+  },
+  {
+   "id": "wp-boruto-capitulos",
+   "titulo": "List of Boruto: Naruto Next Generations chapters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Boruto:_Naruto_Next_Generations_chapters"
   }
  ],
  "obras": [
@@ -55,7 +85,7 @@
   },
   {
    "id": "anime",
-   "nome": "anime (adaptação com episódios originais)",
+   "nome": "anime (adaptação com episódios originais) e filmes",
    "canonicidade": "secundaria"
   }
  ],

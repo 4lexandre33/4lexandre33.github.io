@@ -7,7 +7,11 @@
    "obra": "manga",
    "eventos": [
     "ev-kagome-cai",
-    "ev-joia-quebra"
+    "ev-joia-quebra",
+    "ev-yura",
+    "ev-tetsusaiga",
+    "ev-shippo",
+    "ev-lua-nova"
    ],
    "fontes": [
     "wp-iy"
@@ -22,7 +26,9 @@
     "ev-grupo",
     "ev-exterminadores",
     "ev-kikyo-revive",
-    "ev-goshinki"
+    "ev-goshinki",
+    "ev-naraku-revela",
+    "ev-rin"
    ],
    "fontes": [
     "wp-iy"
@@ -35,7 +41,12 @@
    "obra": "manga",
    "eventos": [
     "ev-bando",
-    "ev-bankotsu"
+    "ev-bankotsu",
+    "ev-kyokotsu",
+    "ev-mukotsu",
+    "ev-ginkotsu",
+    "ev-suikotsu",
+    "ev-renkotsu"
    ],
    "fontes": [
     "wp-iy"
@@ -63,6 +74,11 @@
    "ordem": 5,
    "obra": "yashahime",
    "eventos": [
+    "ev-towa",
+    "ev-reencontro-gemeas",
+    "ev-tenseiga-towa",
+    "ev-zero",
+    "ev-cometa",
     "ev-yashahime"
    ],
    "fontes": [

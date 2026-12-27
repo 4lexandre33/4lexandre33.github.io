@@ -1440,6 +1440,1059 @@
     "wp-bc-personagens"
    ],
    "genero": "m"
+  },
+  {
+   "id": "owen",
+   "nome": "Owen",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "princia",
+   "nome": "Princia Funnybunny",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jester",
+   "nome": "Jester Garandros",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "edward",
+   "nome": "Edward Avalaché",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "finnes",
+   "nome": "Finnes Calmreich",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "alecdora",
+   "nome": "Alecdora Sandler",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hamon",
+   "nome": "Hamon Caseus",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "letoile",
+   "nome": "Letoile Becquerel",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "david-swallow",
+   "nome": "David Swallow",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "siren",
+   "nome": "Siren Tium",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "randall",
+   "nome": "Randall Luftair",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "en",
+   "nome": "En Ringard",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sekke",
+   "nome": "Sekke Bronzazza",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sol",
+   "nome": "Sol Marron",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gueldre",
+   "nome": "Gueldre Poizot",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaiser",
+   "nome": "Kaiser Granvorka",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "revchi",
+   "nome": "Revchi Salik",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "xerx",
+   "nome": "Xerx Lugner",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rill",
+   "nome": "Rill Boismortier",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fragil",
+   "nome": "Fragil Tormenta",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kirsch",
+   "nome": "Kirsch Vermillion",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gifso",
+   "nome": "Gifso",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gio",
+   "nome": "Gio",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kiato",
+   "nome": "Kiato",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kahono",
+   "nome": "Kahono",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "leviathan",
+   "nome": "Leviathan",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "undine",
+   "nome": "Undine",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gadjah",
+   "nome": "Gadjah",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ralph",
+   "nome": "Ralph Niaflem",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "allen",
+   "nome": "Allen Fiarain",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fumito",
+   "nome": "Fumito Mikuriya",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jozo",
+   "nome": "Jozo Hanegatsuji",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "daizaemon",
+   "nome": "Daizaemon O'oka",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "komori",
+   "nome": "Komori Imari",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ginnojo",
+   "nome": "Ginnojomorifuyu Kezokaku",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yosuga",
+   "nome": "Yosuga Mushogatake",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fujio",
+   "nome": "Fujio Tenmanyashiki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "valtos",
+   "nome": "Valtos",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rades",
+   "nome": "Rades Spirito",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sally",
+   "nome": "Sally",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "catherine",
+   "nome": "Catherine",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rhya",
+   "nome": "Rhya",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lotus",
+   "nome": "Lotus Whomalt",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ladros",
+   "nome": "Ladros",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "broccos",
+   "nome": "Broccos",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ragus",
+   "nome": "Ragus",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yagos",
+   "nome": "Yagos",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "feremena",
+   "nome": "Feremena",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gaderois",
+   "nome": "Gaderois",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "foyal",
+   "nome": "Foyal",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "svenkin",
+   "nome": "Svenkin",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sivoir",
+   "nome": "Sivoir",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "halbet",
+   "nome": "Halbet",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hischer",
+   "nome": "Hischer",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "robero",
+   "nome": "Robero",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lilith",
+   "nome": "Lilith",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "naamah",
+   "nome": "Naamah",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gimodelo",
+   "nome": "Gimodelo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "slotos",
+   "nome": "Slotos",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "plumede",
+   "nome": "Plumede",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "walgner",
+   "nome": "Walgner",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "adrammelech",
+   "nome": "Adrammelech",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lucifugus",
+   "nome": "Lucifugus",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "baal",
+   "nome": "Baal",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "orsi",
+   "nome": "Orsi Orfai",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lily",
+   "nome": "Lily Aquaria",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rebecca",
+   "nome": "Rebecca Scarlet",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "theresa",
+   "nome": "Theresa Rapual",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "marie",
+   "nome": "Marie Adlai",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "neige",
+   "nome": "Neige",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "baro",
+   "nome": "Baro",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fanzell",
+   "nome": "Fanzell Kruger",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dominante",
+   "nome": "Dominante Code",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mariella",
+   "nome": "Mariella",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nathan",
+   "nome": "Nathan Agrippa",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jonna",
+   "nome": "Jonna Agrippa",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "roxanne",
+   "nome": "Roxanne Agrippa",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nilenia",
+   "nome": "Nilenia Agrippa",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dryad",
+   "nome": "Dryad",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "eclat",
+   "nome": "Eclat",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tetia",
+   "nome": "Tetia",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
   }
  ]
 }

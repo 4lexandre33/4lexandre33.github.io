@@ -154,6 +154,1315 @@
    ]
   },
   {
+   "id": "ev-alvida",
+   "titulo": "Luffy vence Alvida com a Pistola de Borracha e liberta Coby, que vai para a Marinha",
+   "ordem": 6,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "coby",
+    "alvida"
+   ],
+   "causas": [
+    "ev-irmaos"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "sonho-de-ser-o-maior"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "arco": "saga-east-blue",
+   "lugar": "east-blue"
+  },
+  {
+   "id": "ev-zoro-entra",
+   "titulo": "Luffy e Coby derrubam o capitão Morgan; Zoro é solto e entra no bando em troca das três espadas",
+   "ordem": 7,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "coby",
+    "zoro",
+    "morgan",
+    "helmeppo",
+    "rika"
+   ],
+   "causas": [
+    "ev-alvida"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro",
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "arco": "saga-east-blue",
+   "lugar": "east-blue"
+  },
+  {
+   "id": "ev-usopp-entra",
+   "titulo": "Luffy vence Kuro; Kaya dá ao bando o Going Merry e Usopp entra",
+   "ordem": 8,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "usopp",
+    "kuro",
+    "kaya",
+    "jango"
+   ],
+   "causas": [
+    "ev-zoro-entra"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro",
+    "assassino-entre-nos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "arco": "saga-east-blue",
+   "lugar": "east-blue"
+  },
+  {
+   "id": "ev-mihawk-zoro",
+   "titulo": "Mihawk vence Zoro num duelo; Zoro jura não perder outra vez antes de vencê-lo",
+   "ordem": 8.5,
+   "era": "era-paraiso",
+   "participantes": [
+    "mihawk",
+    "zoro",
+    "luffy",
+    "don-krieg"
+   ],
+   "causas": [
+    "ev-usopp-entra"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "juramento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "arco": "saga-east-blue",
+   "lugar": "east-blue"
+  },
+  {
+   "id": "ev-nami-entra",
+   "titulo": "Luffy derrota Arlong e Nami entra oficialmente no bando",
+   "ordem": 9,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "nami",
+    "arlong",
+    "nojiko",
+    "genzo"
+   ],
+   "causas": [
+    "ev-mihawk-zoro"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "arco": "saga-east-blue",
+   "lugar": "arlong-park"
+  },
+  {
+   "id": "ev-ace-chega",
+   "titulo": "Luffy reencontra Ace, que luta contra Smoker e segue um tempo com o bando atrás de Barba Negra",
+   "ordem": 10.3,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "ace",
+    "smoker",
+    "barba-negra"
+   ],
+   "causas": [
+    "ev-tripulacao-east-blue"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "cacada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t4"
+   ],
+   "arco": "saga-alabasta",
+   "lugar": "alabasta"
+  },
+  {
+   "id": "ev-crocodile-1",
+   "titulo": "Sanji tira o bando da jaula; Crocodile vence Luffy no primeiro duelo e Miss All-Sunday o salva",
+   "ordem": 10.5,
+   "era": "era-paraiso",
+   "participantes": [
+    "sanji",
+    "crocodile",
+    "luffy",
+    "nico-robin",
+    "mr-3"
+   ],
+   "causas": [
+    "ev-ace-chega"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t4"
+   ],
+   "arco": "saga-alabasta",
+   "lugar": "alabasta"
+  },
+  {
+   "id": "ev-mr-1",
+   "titulo": "Zoro aprende a sentir o ritmo das coisas e corta o corpo de aço de Mr. 1",
+   "ordem": 10.7,
+   "era": "era-paraiso",
+   "participantes": [
+    "zoro",
+    "mr-1"
+   ],
+   "causas": [
+    "ev-crocodile-1"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t4"
+   ],
+   "arco": "saga-alabasta",
+   "lugar": "alabasta"
+  },
+  {
+   "id": "ev-pell",
+   "titulo": "Pell leva a bomba para o céu para salvar a capital",
+   "ordem": 10.8,
+   "era": "era-paraiso",
+   "participantes": [
+    "pell",
+    "vivi",
+    "koza"
+   ],
+   "causas": [
+    "ev-mr-1"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t4"
+   ],
+   "arco": "saga-alabasta",
+   "lugar": "alabasta"
+  },
+  {
+   "id": "ev-robin-entra",
+   "titulo": "Miss All-Sunday se revela Nico Robin e convence o bando a aceitá-la como sétima tripulante",
+   "ordem": 11.2,
+   "era": "era-paraiso",
+   "participantes": [
+    "nico-robin",
+    "luffy"
+   ],
+   "causas": [
+    "ev-alabasta"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t4"
+   ],
+   "arco": "saga-alabasta",
+   "lugar": "alabasta"
+  },
+  {
+   "id": "ev-bellamy",
+   "titulo": "Luffy derruba Bellamy com um soco",
+   "ordem": 11.5,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "bellamy"
+   ],
+   "causas": [
+    "ev-robin-entra"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t6"
+   ],
+   "arco": "saga-skypiea"
+  },
+  {
+   "id": "ev-satori",
+   "titulo": "Luffy e Sanji vencem o sacerdote Satori",
+   "ordem": 11.6,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "sanji",
+    "satori"
+   ],
+   "causas": [
+    "ev-bellamy"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t6"
+   ],
+   "arco": "saga-skypiea",
+   "lugar": "skypiea"
+  },
+  {
+   "id": "ev-shura",
+   "titulo": "Wyper vence Shura; Zoro vence o guerreiro shandiano Braham",
+   "ordem": 11.7,
+   "era": "era-paraiso",
+   "participantes": [
+    "wyper",
+    "shura",
+    "zoro",
+    "braham"
+   ],
+   "causas": [
+    "ev-satori"
+   ],
+   "gatilhos": [
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t6"
+   ],
+   "arco": "saga-skypiea",
+   "lugar": "skypiea"
+  },
+  {
+   "id": "ev-ohm",
+   "titulo": "Zoro vence o sacerdote Ohm",
+   "ordem": 11.8,
+   "era": "era-paraiso",
+   "participantes": [
+    "zoro",
+    "ohm"
+   ],
+   "causas": [
+    "ev-shura"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t6"
+   ],
+   "arco": "saga-skypiea",
+   "lugar": "skypiea"
+  },
+  {
+   "id": "ev-blueno",
+   "titulo": "o bando chega a Enies Lobby; Luffy vence Blueno com o Second Gear",
+   "ordem": 12.3,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "blueno",
+    "franky",
+    "nico-robin"
+   ],
+   "causas": [
+    "ev-skypiea"
+   ],
+   "gatilhos": [
+    "membro-capturado",
+    "nova-transformacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t9"
+   ],
+   "arco": "saga-water-7",
+   "lugar": "enies-lobby"
+  },
+  {
+   "id": "ev-ohara",
+   "titulo": "o passado de Robin: a Marinha destrói Ohara com um Buster Call e Robin foge com ajuda de Aokiji",
+   "ordem": 12.5,
+   "era": "era-paraiso",
+   "participantes": [
+    "nico-robin",
+    "nico-olvia",
+    "saul",
+    "aokiji"
+   ],
+   "causas": [
+    "ev-blueno"
+   ],
+   "gatilhos": [
+    "one-piece:historia-proibida",
+    "destruicao-do-lar"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t9"
+   ],
+   "arco": "saga-water-7",
+   "lugar": "enies-lobby"
+  },
+  {
+   "id": "ev-robin-salva",
+   "titulo": "Usopp atira em Spandam da torre e Franky solta as algemas de Robin",
+   "ordem": 12.7,
+   "era": "era-paraiso",
+   "participantes": [
+    "usopp",
+    "spandam",
+    "franky",
+    "nico-robin"
+   ],
+   "causas": [
+    "ev-ohara"
+   ],
+   "gatilhos": [
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t9"
+   ],
+   "arco": "saga-water-7",
+   "lugar": "enies-lobby"
+  },
+  {
+   "id": "ev-lucci",
+   "titulo": "na Ponte da Hesitação, Luffy vence Rob Lucci enquanto o Buster Call começa",
+   "ordem": 12.8,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "lucci"
+   ],
+   "causas": [
+    "ev-robin-salva"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t9"
+   ],
+   "arco": "saga-water-7",
+   "lugar": "enies-lobby"
+  },
+  {
+   "id": "ev-merry",
+   "titulo": "o Going Merry volta para resgatar o bando e depois é queimado e afunda",
+   "ordem": 12.9,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "usopp",
+    "sanji",
+    "nico-robin"
+   ],
+   "causas": [
+    "ev-lucci"
+   ],
+   "gatilhos": [
+    "perda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t9"
+   ],
+   "arco": "saga-water-7",
+   "lugar": "enies-lobby"
+  },
+  {
+   "id": "ev-anime-accino",
+   "titulo": "no arco próprio do anime, a Família Accino prende o bando no gelo; Luffy vence Don Accino e o bando recupera as bandeiras",
+   "ordem": 13.8,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "franky",
+    "nami",
+    "sanji",
+    "nico-robin",
+    "don-accino",
+    "puzzle"
+   ],
+   "causas": [
+    "ev-enies-lobby"
+   ],
+   "gatilhos": [
+    "cacada",
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t9"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "ev-brook",
+   "titulo": "na névoa, o bando acha Brook num navio e Luffy o convida",
+   "ordem": 13.5,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "brook"
+   ],
+   "causas": [
+    "ev-enies-lobby"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro",
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t10"
+   ],
+   "arco": "saga-thriller-bark",
+   "lugar": "thriller-bark"
+  },
+  {
+   "id": "ev-taralan",
+   "titulo": "Brook ajuda Franky e Robin e vence o zumbi Taralan",
+   "ordem": 13.6,
+   "era": "era-paraiso",
+   "participantes": [
+    "brook",
+    "franky",
+    "nico-robin"
+   ],
+   "causas": [
+    "ev-brook"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t10"
+   ],
+   "arco": "saga-thriller-bark",
+   "lugar": "thriller-bark"
+  },
+  {
+   "id": "ev-ryuma",
+   "titulo": "Zoro vence o zumbi espadachim Ryuma e Brook recupera a sombra",
+   "ordem": 13.7,
+   "era": "era-paraiso",
+   "participantes": [
+    "zoro",
+    "ryuma",
+    "brook"
+   ],
+   "causas": [
+    "ev-taralan"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t10"
+   ],
+   "arco": "saga-thriller-bark",
+   "lugar": "thriller-bark"
+  },
+  {
+   "id": "ev-kuma-zoro",
+   "titulo": "Kuma arrasa Thriller Bark; Zoro se oferece no lugar de Luffy e Kuma passa a dor de Luffy para ele",
+   "ordem": 14.3,
+   "era": "era-paraiso",
+   "participantes": [
+    "kuma",
+    "zoro",
+    "luffy",
+    "sanji"
+   ],
+   "causas": [
+    "ev-thriller-bark"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t10"
+   ],
+   "arco": "saga-thriller-bark",
+   "lugar": "thriller-bark"
+  },
+  {
+   "id": "ev-brook-entra",
+   "titulo": "Brook pede para entrar e Luffy aceita; o bando parte de Thriller Bark",
+   "ordem": 14.5,
+   "era": "era-paraiso",
+   "participantes": [
+    "brook",
+    "luffy"
+   ],
+   "causas": [
+    "ev-kuma-zoro"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t10"
+   ],
+   "arco": "saga-thriller-bark",
+   "lugar": "thriller-bark"
+  },
+  {
+   "id": "ev-magellan",
+   "titulo": "Magellan envenena Luffy em Impel Down; Ivankov o cura com os hormônios",
+   "ordem": 21.2,
+   "era": "era-paraiso",
+   "participantes": [
+    "magellan",
+    "luffy",
+    "ivankov",
+    "buggy"
+   ],
+   "causas": [
+    "ev-impel-down"
+   ],
+   "gatilhos": [
+    "doenca-grave",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t13"
+   ],
+   "arco": "saga-guerra-de-cupula",
+   "lugar": "impel-down"
+  },
+  {
+   "id": "ev-shiryu",
+   "titulo": "Barba Negra invade Impel Down, solta Shiryu e anula os poderes de Luffy",
+   "ordem": 21.5,
+   "era": "era-paraiso",
+   "participantes": [
+    "barba-negra",
+    "shiryu",
+    "luffy",
+    "magellan"
+   ],
+   "causas": [
+    "ev-magellan"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t13"
+   ],
+   "arco": "saga-guerra-de-cupula",
+   "lugar": "impel-down"
+  },
+  {
+   "id": "ev-guerra-comeca",
+   "titulo": "Ace chega ao cadafalso; Sengoku revela ao mundo quem é o pai dele e a frota de Barba Branca chega",
+   "ordem": 21.8,
+   "era": "era-paraiso",
+   "participantes": [
+    "ace",
+    "sengoku",
+    "barba-branca",
+    "marco"
+   ],
+   "causas": [
+    "ev-shiryu"
+   ],
+   "gatilhos": [
+    "one-piece:execucao-publica",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t14"
+   ],
+   "arco": "saga-guerra-de-cupula",
+   "lugar": "marineford"
+  },
+  {
+   "id": "ev-tremor",
+   "titulo": "Barba Negra toma os poderes de tremor de Barba Branca e anuncia uma nova era",
+   "ordem": 22.3,
+   "era": "era-paraiso",
+   "participantes": [
+    "barba-negra"
+   ],
+   "causas": [
+    "ev-marineford"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t14"
+   ],
+   "arco": "saga-guerra-de-cupula",
+   "lugar": "marineford"
+  },
+  {
+   "id": "ev-shanks-guerra",
+   "titulo": "Shanks para Akainu e convence todos os lados a encerrar a guerra",
+   "ordem": 22.5,
+   "era": "era-paraiso",
+   "participantes": [
+    "shanks",
+    "akainu",
+    "sengoku"
+   ],
+   "causas": [
+    "ev-tremor"
+   ],
+   "gatilhos": [
+    "declaracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t14"
+   ],
+   "arco": "saga-guerra-de-cupula",
+   "lugar": "marineford"
+  },
+  {
+   "id": "ev-reencontro",
+   "titulo": "depois de dois anos, o bando se reencontra em Sabaody, onde impostores fingem ser eles",
+   "ordem": 29,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "luffy",
+    "zoro",
+    "nami",
+    "usopp",
+    "sanji",
+    "chopper",
+    "nico-robin",
+    "franky",
+    "brook"
+   ],
+   "causas": [
+    "ev-dois-anos"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "identidade-dupla"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t15"
+   ],
+   "arco": "saga-ilha-dos-tritoes",
+   "lugar": "sabaody"
+  },
+  {
+   "id": "ev-profecia",
+   "titulo": "Madame Shyarly prevê que Luffy vai destruir a Ilha dos Tritões",
+   "ordem": 29.3,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "shyarly",
+    "luffy"
+   ],
+   "causas": [
+    "ev-reencontro"
+   ],
+   "gatilhos": [
+    "profecia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t15"
+   ],
+   "arco": "saga-ilha-dos-tritoes",
+   "lugar": "ilha-dos-tritoes"
+  },
+  {
+   "id": "ev-palacio",
+   "titulo": "Hody Jones ataca o Palácio Ryugu e o inunda; Zoro luta com ele",
+   "ordem": 29.5,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "hody-jones",
+    "zoro",
+    "neptune",
+    "shirahoshi"
+   ],
+   "causas": [
+    "ev-profecia"
+   ],
+   "gatilhos": [
+    "golpe-de-estado",
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t15"
+   ],
+   "arco": "saga-ilha-dos-tritoes",
+   "lugar": "ilha-dos-tritoes"
+  },
+  {
+   "id": "ev-otohime",
+   "titulo": "Hody confessa ter assassinado a rainha Otohime",
+   "ordem": 29.7,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "hody-jones",
+    "neptune",
+    "fukaboshi"
+   ],
+   "causas": [
+    "ev-palacio"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "assassinato-testemunhado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t15"
+   ],
+   "arco": "saga-ilha-dos-tritoes",
+   "lugar": "ilha-dos-tritoes"
+  },
+  {
+   "id": "ev-noah",
+   "titulo": "a arca Noah vai bater na ilha; Shirahoshi nada para desviá-la e os Reis do Mar a seguram",
+   "ordem": 30.3,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "shirahoshi",
+    "luffy",
+    "hody-jones"
+   ],
+   "causas": [
+    "ev-ilha-dos-tritoes"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t15"
+   ],
+   "arco": "saga-ilha-dos-tritoes",
+   "lugar": "ilha-dos-tritoes"
+  },
+  {
+   "id": "ev-coliseu",
+   "titulo": "Luffy entra no Coliseu Corrida disfarçado de Lucy",
+   "ordem": 30.5,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "luffy",
+    "rebecca",
+    "bartolomeo",
+    "cavendish"
+   ],
+   "causas": [
+    "ev-noah"
+   ],
+   "gatilhos": [
+    "liga-ou-campeonato",
+    "identidade-dupla"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t17"
+   ],
+   "arco": "saga-dressrosa",
+   "lugar": "dressrosa"
+  },
+  {
+   "id": "ev-law-baleado",
+   "titulo": "Doflamingo atira em Law na ponte de ferro diante do Coliseu",
+   "ordem": 30.6,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "doflamingo",
+    "law"
+   ],
+   "causas": [
+    "ev-coliseu"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo",
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t17"
+   ],
+   "arco": "saga-dressrosa",
+   "lugar": "dressrosa"
+  },
+  {
+   "id": "ev-sugar",
+   "titulo": "o tiro de longe de Usopp atinge Sugar e a desmaia",
+   "ordem": 30.7,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "usopp",
+    "sugar",
+    "kyros",
+    "rebecca"
+   ],
+   "causas": [
+    "ev-law-baleado"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t17"
+   ],
+   "arco": "saga-dressrosa",
+   "lugar": "dressrosa"
+  },
+  {
+   "id": "ev-sabo-revelado",
+   "titulo": "Lucy se revela Sabo, chefe de estado-maior do Exército Revolucionário",
+   "ordem": 30.8,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "sabo",
+    "luffy",
+    "koala"
+   ],
+   "causas": [
+    "ev-sugar"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "identidade-dupla"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t17"
+   ],
+   "arco": "saga-dressrosa",
+   "lugar": "dressrosa"
+  },
+  {
+   "id": "ev-gaiola",
+   "titulo": "Doflamingo ativa a Gaiola, fecha a ilha em fios e obriga o povo a lutar entre si",
+   "ordem": 30.9,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "doflamingo",
+    "luffy",
+    "law",
+    "fujitora"
+   ],
+   "causas": [
+    "ev-sabo-revelado"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t17"
+   ],
+   "arco": "saga-dressrosa",
+   "lugar": "dressrosa"
+  },
+  {
+   "id": "ev-noivado",
+   "titulo": "o bando entra no território de Big Mom para resgatar Sanji, pressionado a um casamento político pelos Vinsmoke",
+   "ordem": 31.3,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "luffy",
+    "sanji",
+    "nami",
+    "chopper",
+    "brook",
+    "pedro",
+    "vinsmoke-judge",
+    "vinsmoke-reiju"
+   ],
+   "causas": [
+    "ev-dressrosa"
+   ],
+   "gatilhos": [
+    "casamento-arranjado",
+    "pai-ausente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t19"
+   ],
+   "arco": "saga-whole-cake",
+   "lugar": "whole-cake"
+  },
+  {
+   "id": "ev-pudding",
+   "titulo": "Pudding, noiva de Sanji, ajuda o grupo e depois revela o plano de matá-lo no casamento",
+   "ordem": 31.4,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "pudding",
+    "sanji",
+    "big-mom"
+   ],
+   "causas": [
+    "ev-noivado"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo",
+    "casamento-arranjado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t19"
+   ],
+   "arco": "saga-whole-cake",
+   "lugar": "whole-cake"
+  },
+  {
+   "id": "ev-jimbei-sai",
+   "titulo": "Jimbei pede para deixar a tripulação de Big Mom e anuncia que vai entrar no Chapéu de Palha",
+   "ordem": 31.5,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "jimbei",
+    "big-mom",
+    "luffy"
+   ],
+   "causas": [
+    "ev-pudding"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro",
+    "lealdade-dividida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t19"
+   ],
+   "arco": "saga-whole-cake",
+   "lugar": "whole-cake"
+  },
+  {
+   "id": "ev-cha",
+   "titulo": "Luffy, Bege e os Vinsmoke tentam matar Big Mom no chá; o plano falha e eles fogem do castelo que desaba",
+   "ordem": 31.6,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "luffy",
+    "capone-bege",
+    "vinsmoke-judge",
+    "big-mom",
+    "sanji"
+   ],
+   "causas": [
+    "ev-jimbei-sai"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca",
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t19"
+   ],
+   "arco": "saga-whole-cake",
+   "lugar": "whole-cake"
+  },
+  {
+   "id": "ev-pedro",
+   "titulo": "Pedro, dominado por Perospero, detona explosivos e solta o Thousand Sunny",
+   "ordem": 31.7,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "pedro",
+    "perospero"
+   ],
+   "causas": [
+    "ev-cha"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "pedro",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-op-t19"
+   ],
+   "arco": "saga-whole-cake",
+   "lugar": "whole-cake"
+  },
+  {
+   "id": "ev-tama",
+   "titulo": "em Wano, Luffy salva O-Tama e descobre que Ace passou pela vila dela",
+   "ordem": 32.6,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "luffy",
+    "o-tama"
+   ],
+   "causas": [
+    "ev-whole-cake"
+   ],
+   "gatilhos": [
+    "crianca-sob-cuidado",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t20"
+   ],
+   "arco": "saga-wano",
+   "lugar": "wano"
+  },
+  {
+   "id": "ev-kaido-vence",
+   "titulo": "Luffy enfrenta Kaido e perde",
+   "ordem": 32.7,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "luffy",
+    "kaido"
+   ],
+   "causas": [
+    "ev-tama"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t20"
+   ],
+   "arco": "saga-wano",
+   "lugar": "wano"
+  },
+  {
+   "id": "ev-udon",
+   "titulo": "preso em Udon, Luffy vence as lutas de sumô de Queen, aprende o haki avançado e liberta os presos",
+   "ordem": 32.8,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "luffy",
+    "queen"
+   ],
+   "causas": [
+    "ev-kaido-vence"
+   ],
+   "gatilhos": [
+    "prisao",
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t20"
+   ],
+   "arco": "saga-wano",
+   "lugar": "wano"
+  },
+  {
+   "id": "ev-hiyori",
+   "titulo": "Komurasaki se revela Hiyori, irmã de Momonosuke; Yasuie é executado",
+   "ordem": 32.85,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "kozuki-hiyori",
+    "momonosuke",
+    "yasuie",
+    "kurozumi-orochi"
+   ],
+   "causas": [
+    "ev-udon"
+   ],
+   "gatilhos": [
+    "identidade-dupla",
+    "one-piece:execucao-publica"
+   ],
+   "muda": [
+    {
+     "personagem": "yasuie",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-op-t20"
+   ],
+   "arco": "saga-wano",
+   "lugar": "wano"
+  },
+  {
+   "id": "ev-alianca-imperadores",
+   "titulo": "Kaido e Big Mom se aliam em Onigashima",
+   "ordem": 32.9,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "kaido",
+    "big-mom"
+   ],
+   "causas": [
+    "ev-hiyori"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t20"
+   ],
+   "arco": "saga-wano",
+   "lugar": "wano"
+  },
+  {
+   "id": "ev-chega-egghead",
+   "titulo": "o bando chega a Egghead; Bonney reconhece no Pacifista da CP0 o pai, Kuma",
+   "ordem": 39.3,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "luffy",
+    "jewelry-bonney",
+    "kuma",
+    "vegapunk"
+   ],
+   "causas": [
+    "ev-wano"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "pai-ausente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t21"
+   ],
+   "arco": "saga-egghead-elbaph",
+   "lugar": "egghead"
+  },
+  {
+   "id": "ev-lucci-egghead",
+   "titulo": "Lucci desobedece ordens para lutar com Luffy e os dois despertam suas formas",
+   "ordem": 39.5,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "lucci",
+    "luffy"
+   ],
+   "causas": [
+    "ev-chega-egghead"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "nova-transformacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t21"
+   ],
+   "arco": "saga-egghead-elbaph",
+   "lugar": "egghead"
+  },
+  {
+   "id": "ev-kizaru-g5",
+   "titulo": "Luffy entra no Gear 5 e agarra Kizaru, que avançava sobre Vegapunk",
+   "ordem": 39.7,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "luffy",
+    "kizaru",
+    "vegapunk"
+   ],
+   "causas": [
+    "ev-lucci-egghead"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t21"
+   ],
+   "arco": "saga-egghead-elbaph",
+   "lugar": "egghead"
+  },
+  {
+   "id": "ev-transmissao",
+   "titulo": "a Marinha inicia o Buster Call e Vegapunk transmite uma mensagem ao mundo",
+   "ordem": 39.9,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "vegapunk",
+    "luffy",
+    "saturn"
+   ],
+   "causas": [
+    "ev-kizaru-g5"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t21"
+   ],
+   "arco": "saga-egghead-elbaph",
+   "lugar": "egghead"
+  },
+  {
    "id": "ev-tripulacao-east-blue",
    "titulo": "Luffy vence Buggy, Don Krieg e Arlong e recruta Zoro, Nami, Usopp e Sanji",
    "ordem": 10,

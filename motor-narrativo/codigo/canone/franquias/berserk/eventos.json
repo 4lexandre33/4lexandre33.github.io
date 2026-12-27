@@ -26,6 +26,507 @@
    ]
   },
   {
+   "id": "ev-duelo-griffith",
+   "titulo": "Guts desafia Griffith, é ferido e depois vencido; Griffith o recruta",
+   "ordem": 9.5,
+   "era": "era-era-de-ouro",
+   "participantes": [
+    "guts",
+    "griffith",
+    "casca"
+   ],
+   "causas": [
+    "ev-gambino"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk-episodios"
+   ],
+   "arco": "arco-era-de-ouro",
+   "lugar": "midland"
+  },
+  {
+   "id": "ev-zodd-encontro",
+   "titulo": "Zodd massacra os homens de Guts e poupa Griffith ao ver o Behelit",
+   "ordem": 10.5,
+   "era": "era-era-de-ouro",
+   "participantes": [
+    "zodd",
+    "guts",
+    "griffith"
+   ],
+   "causas": [
+    "ev-guts-no-falcao"
+   ],
+   "gatilhos": [
+    "monstro-solto",
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk-episodios"
+   ],
+   "arco": "arco-era-de-ouro",
+   "lugar": "midland"
+  },
+  {
+   "id": "ev-julius",
+   "titulo": "Griffith vira conde; uma trama contra ele termina com Guts matando Julius",
+   "ordem": 11,
+   "era": "era-era-de-ouro",
+   "participantes": [
+    "guts",
+    "griffith",
+    "julius"
+   ],
+   "causas": [
+    "ev-zodd-encontro"
+   ],
+   "gatilhos": [
+    "assassinato-testemunhado",
+    "ascensao-ao-poder"
+   ],
+   "muda": [
+    {
+     "personagem": "julius",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-berserk-episodios"
+   ],
+   "arco": "arco-era-de-ouro",
+   "lugar": "windham"
+  },
+  {
+   "id": "ev-doldrey",
+   "titulo": "o Bando do Falcão toma a fortaleza de Doldrey; Casca vence Adon e Guts mata Boscogn com uma espada dada por Zodd",
+   "ordem": 12,
+   "era": "era-era-de-ouro",
+   "participantes": [
+    "guts",
+    "casca",
+    "griffith",
+    "adon",
+    "boscogn",
+    "zodd"
+   ],
+   "causas": [
+    "ev-julius"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "desafio-de-rival"
+   ],
+   "muda": [
+    {
+     "personagem": "boscogn",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-berserk-episodios"
+   ],
+   "arco": "arco-era-de-ouro",
+   "lugar": "midland"
+  },
+  {
+   "id": "ev-snake-lord",
+   "titulo": "no castelo de Koka, Guts enfrenta o Snake Lord e o deixa queimar",
+   "ordem": 29.5,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "guts",
+    "snake-lord"
+   ],
+   "causas": [
+    "ev-eclipse"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "snake-lord",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "arco": "arco-espadachim-negro"
+  },
+  {
+   "id": "ev-puck-entra",
+   "titulo": "depois da luta com o Conde, Puck vira o primeiro companheiro de Guts",
+   "ordem": 30.3,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "puck",
+    "guts"
+   ],
+   "causas": [
+    "ev-espadachim-negro"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "arco": "arco-espadachim-negro"
+  },
+  {
+   "id": "ev-vinganca-corkus",
+   "titulo": "Guts se vinga da Apóstola que matou Corkus no Eclipse",
+   "ordem": 30.5,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "guts"
+   ],
+   "causas": [
+    "ev-puck-entra"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "arco": "arco-espadachim-negro"
+  },
+  {
+   "id": "ev-farnese-refem",
+   "titulo": "Farnese interroga Guts, mas Puck o solta e ela vira refém",
+   "ordem": 31.3,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "farnese",
+    "guts",
+    "puck",
+    "serpico"
+   ],
+   "causas": [
+    "ev-rosine"
+   ],
+   "gatilhos": [
+    "prisao",
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk-2016"
+   ],
+   "arco": "arco-conviccao"
+  },
+  {
+   "id": "ev-serpico-duelo",
+   "titulo": "Serpico duela com Guts num penhasco e é desarmado",
+   "ordem": 31.5,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "serpico",
+    "guts"
+   ],
+   "causas": [
+    "ev-farnese-refem"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk-2016"
+   ],
+   "arco": "arco-conviccao"
+  },
+  {
+   "id": "ev-casca-fogueira",
+   "titulo": "Mozgus põe Casca numa donzela de ferro; Isidro a solta da fogueira com roldanas",
+   "ordem": 31.7,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "mozgus",
+    "casca",
+    "isidro",
+    "nina"
+   ],
+   "causas": [
+    "ev-serpico-duelo"
+   ],
+   "gatilhos": [
+    "membro-capturado",
+    "lei-injusta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk-2016"
+   ],
+   "arco": "arco-conviccao",
+   "lugar": "st-albion"
+  },
+  {
+   "id": "ev-griffith-volta",
+   "titulo": "o Ovo do Mundo Perfeito se sacrifica e o Filho Demônio vira o corpo de Griffith, que volta ao mundo",
+   "ordem": 32.5,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "griffith",
+    "filho-demonio"
+   ],
+   "causas": [
+    "ev-st-albion"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk-2016"
+   ],
+   "arco": "arco-conviccao",
+   "lugar": "st-albion"
+  },
+  {
+   "id": "ev-zodd-duelo",
+   "titulo": "Guts duela com Zodd e a espada de Zodd quebra contra a Matadora de Dragões",
+   "ordem": 33,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "guts",
+    "zodd",
+    "silat"
+   ],
+   "causas": [
+    "ev-griffith-volta"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk-2016"
+   ],
+   "arco": "arco-falcao-do-milenio"
+  },
+  {
+   "id": "ev-rickert-recusa",
+   "titulo": "Griffith oferece a Rickert um lugar no novo Bando do Falcão; Rickert recusa também a vingança de Guts",
+   "ordem": 33.2,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "griffith",
+    "rickert",
+    "guts"
+   ],
+   "causas": [
+    "ev-zodd-duelo"
+   ],
+   "gatilhos": [
+    "lealdade-dividida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk-2016"
+   ],
+   "arco": "arco-falcao-do-milenio"
+  },
+  {
+   "id": "ev-mule",
+   "titulo": "o novo Bando do Falcão vence a legião kushan de Mule Wolflame e liberta uma cidade",
+   "ordem": 33.5,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "griffith",
+    "mule",
+    "sonia"
+   ],
+   "causas": [
+    "ev-rickert-recusa"
+   ],
+   "gatilhos": [
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk-2016"
+   ],
+   "arco": "arco-falcao-do-milenio"
+  },
+  {
+   "id": "ev-farnese-segue",
+   "titulo": "Farnese corta o cabelo e segue Guts; Serpico entra no grupo como guarda-costas dela",
+   "ordem": 33.7,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "farnese",
+    "serpico",
+    "guts"
+   ],
+   "causas": [
+    "ev-mule"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk-2016"
+   ],
+   "arco": "arco-falcao-do-milenio"
+  },
+  {
+   "id": "ev-slan",
+   "titulo": "em Qliphoth, Guts empala Slan, da Mão de Deus",
+   "ordem": 35,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "guts",
+    "slan",
+    "schierke"
+   ],
+   "causas": [
+    "ev-farnese-segue"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk-2016"
+   ],
+   "arco": "arco-falcao-do-milenio"
+  },
+  {
+   "id": "ev-grunbeld",
+   "titulo": "com a Armadura Berserker, Guts mata vários Apóstolos e enfrenta Grunbeld em forma de dragão",
+   "ordem": 40.5,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "guts",
+    "grunbeld",
+    "schierke",
+    "isidro"
+   ],
+   "causas": [
+    "ev-armadura"
+   ],
+   "gatilhos": [
+    "limite-atingido",
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk-2016"
+   ],
+   "arco": "arco-falcao-do-milenio"
+  },
+  {
+   "id": "ev-viagem-elfhelm",
+   "titulo": "na viagem, o grupo enfrenta um monstro marinho e piratas mortos-vivos; Farnese estuda magia com Schierke e a sereia Isma entra",
+   "ordem": 49.5,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "guts",
+    "farnese",
+    "schierke",
+    "isma",
+    "filho-demonio"
+   ],
+   "causas": [
+    "ev-falconia"
+   ],
+   "gatilhos": [
+    "viagem-obrigatoria",
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "arco": "arco-fantasia"
+  },
+  {
+   "id": "ev-armadura-origem",
+   "titulo": "o Cavaleiro Caveira revela a origem sombria da Armadura Berserker e o passado com Void",
+   "ordem": 50.3,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "cavaleiro-caveira",
+    "guts",
+    "void"
+   ],
+   "causas": [
+    "ev-casca-restaurada"
+   ],
+   "gatilhos": [
+    "revelacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "arco": "arco-fantasia",
+   "lugar": "elfhelm"
+  },
+  {
+   "id": "ev-kushan-navio",
+   "titulo": "guerreiros kushan de Silat, Daiba e Rickert sobem no navio com Guts desacordado",
+   "ordem": 51.5,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "silat",
+    "daiba",
+    "rickert",
+    "guts"
+   ],
+   "causas": [
+    "ev-casca-levada"
+   ],
+   "gatilhos": [
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "arco": "arco-fantasia"
+  },
+  {
+   "id": "ev-rakshas-trolls",
+   "titulo": "Rakshas solta trolls numa reunião real; Silat organiza a defesa e a magia de Farnese repele o Apóstolo",
+   "ordem": 51.7,
+   "era": "era-espadachim-negro",
+   "participantes": [
+    "rakshas",
+    "silat",
+    "farnese",
+    "guts"
+   ],
+   "causas": [
+    "ev-kushan-navio"
+   ],
+   "gatilhos": [
+    "ataque-surpresa",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "arco": "arco-fantasia",
+   "lugar": "kushan"
+  },
+  {
    "id": "ev-guts-no-falcao",
    "titulo": "Guts entra no Bando do Falcão de Griffith",
    "ordem": 10,

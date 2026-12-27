@@ -792,6 +792,513 @@
     "wp-berserk-personagens"
    ],
    "genero": "m"
+  },
+  {
+   "id": "gaston",
+   "nome": "Gaston",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ivalera",
+   "nome": "Ivalera",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "manifico",
+   "nome": "Manifico",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "azan",
+   "nome": "Azan",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "roderick",
+   "nome": "Roderick",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "isma",
+   "nome": "Isma",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "snake-lord",
+   "nome": "Snake Lord",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "julius",
+   "nome": "Julius",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "foss",
+   "nome": "Foss",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "laban",
+   "nome": "Laban",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "owen",
+   "nome": "Owen",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "adon",
+   "nome": "Adon",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "boscogn",
+   "nome": "Boscogn",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "luca",
+   "nome": "Luca",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "federico",
+   "nome": "Federico de Vandimion III",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bonebeard",
+   "nome": "Bonebeard",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rita",
+   "nome": "Rita",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "balzac",
+   "nome": "Balzac",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eriza",
+   "nome": "Eriza",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "charles",
+   "nome": "Charles",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shisu",
+   "nome": "Shisu",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "haakon",
+   "nome": "Haakon",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "samson",
+   "nome": "Samson",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "job",
+   "nome": "Job",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "niko",
+   "nome": "Niko",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "annette",
+   "nome": "Annette",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "vargas",
+   "nome": "Vargas",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "elise",
+   "nome": "Elise",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jerome",
+   "nome": "Jerome",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nina",
+   "nome": "Nina",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gaiseric",
+   "nome": "Gaiseric",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "peekaf",
+   "nome": "Peekaf",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "elaine",
+   "nome": "Elaine",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "abecassis",
+   "nome": "Abecassis",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "danann",
+   "nome": "Danann",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gannon",
+   "nome": "Gannon",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bazuso",
+   "nome": "Bazuso",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "morgan-b",
+   "nome": "Morgan",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "adonis",
+   "nome": "Adonis",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-berserk-personagens"
+   ],
+   "genero": "m"
   }
  ]
 }

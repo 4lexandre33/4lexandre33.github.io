@@ -478,11 +478,6 @@
      "personagem": "jeice",
      "campo": "vivo",
      "valor": false
-    },
-    {
-     "personagem": "capitao-ginyu",
-     "campo": "vivo",
-     "valor": false
     }
    ],
    "fontes": [
@@ -1091,6 +1086,1050 @@
     "wp-db-super"
    ],
    "arco": "arco-super-hero"
+  },
+  {
+   "id": "ev-nuvem",
+   "titulo": "Goku e Bulma levam uma tartaruga gigante ao mar, e o Mestre Kame dá a Nuvem Voadora a Goku",
+   "ordem": 10.2,
+   "era": "era-dragon-ball",
+   "participantes": [
+    "goku",
+    "bulma",
+    "mestre-kame"
+   ],
+   "causas": [
+    "ev-busca-das-esferas"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "arco": "arco-pilaf"
+  },
+  {
+   "id": "ev-oolong",
+   "titulo": "Goku vence Oolong, que aterrorizava uma vila, e ganha a esfera de seis estrelas",
+   "ordem": 10.3,
+   "era": "era-dragon-ball",
+   "participantes": [
+    "goku",
+    "oolong",
+    "bulma"
+   ],
+   "causas": [
+    "ev-nuvem"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "arco": "arco-pilaf"
+  },
+  {
+   "id": "ev-yamcha",
+   "titulo": "o bandido Yamcha embosca o grupo e foge ao ver Bulma",
+   "ordem": 10.4,
+   "era": "era-dragon-ball",
+   "participantes": [
+    "yamcha",
+    "puar",
+    "goku",
+    "bulma"
+   ],
+   "causas": [
+    "ev-oolong"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "arco": "arco-pilaf"
+  },
+  {
+   "id": "ev-kamehameha",
+   "titulo": "o Mestre Kame apaga a Montanha de Fogo com o Kamehameha, destruindo a montanha, e Goku aprende a técnica",
+   "ordem": 10.5,
+   "era": "era-dragon-ball",
+   "participantes": [
+    "mestre-kame",
+    "goku",
+    "rei-cutelo",
+    "chi-chi"
+   ],
+   "causas": [
+    "ev-yamcha"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "arco": "arco-pilaf"
+  },
+  {
+   "id": "ev-oozaru",
+   "titulo": "na lua cheia Goku vira um Macaco Gigante e destrói o castelo de Pilaf até Yamcha cortar a cauda dele",
+   "ordem": 10.7,
+   "era": "era-dragon-ball",
+   "participantes": [
+    "goku",
+    "yamcha",
+    "pilaf",
+    "bulma"
+   ],
+   "causas": [
+    "ev-kamehameha"
+   ],
+   "gatilhos": [
+    "transformacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "arco": "arco-pilaf"
+  },
+  {
+   "id": "ev-kuririn-chega",
+   "titulo": "Kuririn chega pedindo para treinar com o Mestre Kame, e Lunch entra no grupo",
+   "ordem": 11.2,
+   "era": "era-dragon-ball",
+   "participantes": [
+    "kuririn",
+    "mestre-kame",
+    "lunch",
+    "goku"
+   ],
+   "causas": [
+    "ev-treino-com-kame"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "arco": "arco-torneio",
+   "lugar": "kame-house"
+  },
+  {
+   "id": "ev-jackie-chun",
+   "titulo": "no torneio, o Mestre Kame disfarçado de Jackie Chun vence Yamcha e Kuririn, e Goku vence Nam e Giran",
+   "ordem": 11.6,
+   "era": "era-dragon-ball",
+   "participantes": [
+    "mestre-kame",
+    "yamcha",
+    "kuririn",
+    "goku",
+    "nam",
+    "giran"
+   ],
+   "causas": [
+    "ev-kuririn-chega"
+   ],
+   "gatilhos": [
+    "identidade-dupla",
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "arco": "arco-torneio"
+  },
+  {
+   "id": "ev-silver",
+   "titulo": "Goku vence o Coronel Silver do Exército Red Ribbon pela esfera de cinco estrelas",
+   "ordem": 12.2,
+   "era": "era-dragon-ball",
+   "participantes": [
+    "goku",
+    "colonel-silver"
+   ],
+   "causas": [
+    "ev-primeiro-torneio"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "arco": "arco-red-ribbon"
+  },
+  {
+   "id": "ev-torre-muscular",
+   "titulo": "Goku sobe a Torre Muscular, liberta o Androide 8 e vence o General White",
+   "ordem": 12.4,
+   "era": "era-dragon-ball",
+   "participantes": [
+    "goku",
+    "androide-8",
+    "general-white",
+    "murasaki"
+   ],
+   "causas": [
+    "ev-silver"
+   ],
+   "gatilhos": [
+    "crianca-sob-cuidado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "arco": "arco-red-ribbon"
+  },
+  {
+   "id": "ev-general-blue",
+   "titulo": "Goku vence o General Blue numa caverna que desaba",
+   "ordem": 12.6,
+   "era": "era-dragon-ball",
+   "participantes": [
+    "goku",
+    "general-blue",
+    "kuririn",
+    "bulma"
+   ],
+   "causas": [
+    "ev-torre-muscular"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "arco": "arco-red-ribbon"
+  },
+  {
+   "id": "ev-bora",
+   "titulo": "o mercenário Taopaipai mata Bora diante de Upa e Goku, e Goku sobe a Torre de Karin",
+   "ordem": 12.8,
+   "era": "era-dragon-ball",
+   "participantes": [
+    "taopaipai",
+    "bora",
+    "upa",
+    "goku",
+    "korin"
+   ],
+   "causas": [
+    "ev-general-blue"
+   ],
+   "gatilhos": [
+    "morte-de-quem-cuidava",
+    "treino-de-montanha"
+   ],
+   "muda": [
+    {
+     "personagem": "bora",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "arco": "arco-red-ribbon",
+   "lugar": "torre-karin"
+  },
+  {
+   "id": "ev-gohan-treino",
+   "titulo": "Gohan passa por um treino duro de sobrevivência entre dinossauros",
+   "ordem": 31.5,
+   "era": "era-z",
+   "participantes": [
+    "gohan",
+    "piccolo"
+   ],
+   "causas": [
+    "ev-goku-morre-contra-raditz"
+   ],
+   "gatilhos": [
+    "treino-de-montanha"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbz-episodios"
+   ],
+   "arco": "arco-saiyajin"
+  },
+  {
+   "id": "ev-troca-ginyu",
+   "titulo": "o Capitão Ginyu troca de corpo com Goku",
+   "ordem": 40.8,
+   "era": "era-z",
+   "participantes": [
+    "capitao-ginyu",
+    "goku"
+   ],
+   "causas": [
+    "ev-viagem-a-namek"
+   ],
+   "gatilhos": [
+    "mudanca-de-corpo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbz-episodios"
+   ],
+   "arco": "arco-freeza"
+  },
+  {
+   "id": "ev-vegeta-sacrificio",
+   "titulo": "Vegeta se sacrifica pelos que ama",
+   "ordem": 61.5,
+   "era": "era-z",
+   "participantes": [
+    "vegeta",
+    "majin-boo"
+   ],
+   "causas": [
+    "ev-babidi-desperta-boo"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbz-episodios"
+   ],
+   "arco": "arco-boo"
+  },
+  {
+   "id": "ev-sonho-bills",
+   "titulo": "Bills sonha com um Super Saiyajin Deus e ataca Goku",
+   "ordem": 69.5,
+   "era": "era-super",
+   "participantes": [
+    "bills",
+    "goku"
+   ],
+   "causas": [
+    "ev-genki-dama-final"
+   ],
+   "gatilhos": [
+    "profecia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-deuses"
+  },
+  {
+   "id": "ev-whis-treina",
+   "titulo": "Whis treina Goku e Vegeta até o Super Saiyajin Blue",
+   "ordem": 70.5,
+   "era": "era-super",
+   "participantes": [
+    "whis",
+    "goku",
+    "vegeta"
+   ],
+   "causas": [
+    "ev-bills-desperta"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-deuses"
+  },
+  {
+   "id": "ev-botamo",
+   "titulo": "Bills e Champa começam o torneio dos Universos 6 e 7; Goku vence Botamo e depois enfrenta Frost",
+   "ordem": 71.5,
+   "era": "era-super",
+   "participantes": [
+    "bills",
+    "champa",
+    "goku",
+    "botamo",
+    "frost"
+   ],
+   "causas": [
+    "ev-freeza-revive"
+   ],
+   "gatilhos": [
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-universo-6"
+  },
+  {
+   "id": "ev-frost",
+   "titulo": "Frost trapaceia com uma agulha envenenada e é desclassificado; Vegeta vence Frost, Magetta e Cabba",
+   "ordem": 71.6,
+   "era": "era-super",
+   "participantes": [
+    "frost",
+    "vegeta",
+    "magetta",
+    "cabba"
+   ],
+   "causas": [
+    "ev-botamo"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-universo-6"
+  },
+  {
+   "id": "ev-hit",
+   "titulo": "Hit vence Vegeta e depois entrega a luta a Monaka; Zeno anuncia um torneio maior",
+   "ordem": 71.8,
+   "era": "era-super",
+   "participantes": [
+    "hit",
+    "vegeta",
+    "monaka",
+    "zeno"
+   ],
+   "causas": [
+    "ev-frost"
+   ],
+   "gatilhos": [
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-universo-6"
+  },
+  {
+   "id": "ev-zamas-revelado",
+   "titulo": "Trunks chega do futuro avisando de Goku Black, e Zamas, do Universo 10, se revela o culpado",
+   "ordem": 72.4,
+   "era": "era-super",
+   "participantes": [
+    "trunks-do-futuro",
+    "zamasu",
+    "bills",
+    "whis"
+   ],
+   "causas": [
+    "ev-hit"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-goku-black"
+  },
+  {
+   "id": "ev-mafuba",
+   "titulo": "Goku aprende o Mafuba, e Vegeta enfrenta Goku Black",
+   "ordem": 72.5,
+   "era": "era-super",
+   "participantes": [
+    "goku",
+    "vegeta",
+    "zamasu"
+   ],
+   "causas": [
+    "ev-zamas-revelado"
+   ],
+   "gatilhos": [
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-goku-black"
+  },
+  {
+   "id": "ev-zamas-deus",
+   "titulo": "Zamas e Goku Black se fundem com os brincos Potara; Goku e Vegeta formam o instável Vegerot",
+   "ordem": 72.7,
+   "era": "era-super",
+   "participantes": [
+    "zamasu",
+    "goku",
+    "vegeta",
+    "trunks-do-futuro"
+   ],
+   "causas": [
+    "ev-mafuba"
+   ],
+   "gatilhos": [
+    "transformacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-goku-black"
+  },
+  {
+   "id": "ev-zeno-futuro",
+   "titulo": "o ataque de Goku falha quando o deus Zamas se divide, e o botão de Zeno chama o Zeno do futuro, que apaga aquela linha do tempo",
+   "ordem": 72.9,
+   "era": "era-super",
+   "participantes": [
+    "goku",
+    "zamasu",
+    "zeno",
+    "trunks-do-futuro"
+   ],
+   "causas": [
+    "ev-zamas-deus"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-goku-black"
+  },
+  {
+   "id": "ev-toppo",
+   "titulo": "Goku perde uma exibição para Toppo, que aponta Jiren como o mais forte do Universo 11; Freeza é revivido por um dia para o time do 7",
+   "ordem": 73.5,
+   "era": "era-super",
+   "participantes": [
+    "goku",
+    "toppo",
+    "jiren",
+    "freeza"
+   ],
+   "causas": [
+    "ev-goku-black"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-torneio-do-poder"
+  },
+  {
+   "id": "ev-universo-9",
+   "titulo": "no Mundo do Vazio, o Universo 9 é apagado primeiro, e Freeza trai Frost",
+   "ordem": 73.6,
+   "era": "era-super",
+   "participantes": [
+    "freeza",
+    "frost",
+    "zeno"
+   ],
+   "causas": [
+    "ev-toppo"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-torneio-do-poder"
+  },
+  {
+   "id": "ev-kefla",
+   "titulo": "Kale vira Super Saiyajin e perde o controle; Cabba se sacrifica, Caulifla e Kale se fundem em Kefla, e o Universo 6 é apagado",
+   "ordem": 73.7,
+   "era": "era-super",
+   "participantes": [
+    "kale",
+    "caulifla",
+    "cabba",
+    "goku"
+   ],
+   "causas": [
+    "ev-universo-9"
+   ],
+   "gatilhos": [
+    "transformacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-torneio-do-poder"
+  },
+  {
+   "id": "ev-ultra-instinto",
+   "titulo": "o Mestre Kame ensina Goku, que alcança o Instinto Superior por um instante e depois o verdadeiro, mas não o mantém; Freeza se sacrifica para tirar Jiren",
+   "ordem": 73.9,
+   "era": "era-super",
+   "participantes": [
+    "mestre-kame",
+    "goku",
+    "freeza",
+    "jiren"
+   ],
+   "causas": [
+    "ev-kefla"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor",
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-torneio-do-poder"
+  },
+  {
+   "id": "ev-moro-namek",
+   "titulo": "Moro suga a energia de Namek e ataca Goku e Vegeta; Cranberry faz desejos com as esferas e é morto por Moro",
+   "ordem": 74.5,
+   "era": "era-super",
+   "participantes": [
+    "moro",
+    "goku",
+    "vegeta",
+    "cranberry"
+   ],
+   "causas": [
+    "ev-torneio-do-poder"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [
+    {
+     "personagem": "cranberry",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-moro"
+  },
+  {
+   "id": "ev-saganbo",
+   "titulo": "o terceiro desejo de Moro solta os presos, a Brigada de Bandidos Galácticos ataca a Terra, e Saganbo morre dos reforços de Moro",
+   "ordem": 74.6,
+   "era": "era-super",
+   "participantes": [
+    "moro",
+    "saganbo",
+    "androide-17",
+    "androide-18"
+   ],
+   "causas": [
+    "ev-moro-namek"
+   ],
+   "gatilhos": [
+    "prisao",
+    "inimigo-volta"
+   ],
+   "muda": [
+    {
+     "personagem": "saganbo",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-moro"
+  },
+  {
+   "id": "ev-merus",
+   "titulo": "Merus destrói os cristais do corpo de Moro e deixa de existir; Goku aperfeiçoa o Instinto Superior",
+   "ordem": 74.8,
+   "era": "era-super",
+   "participantes": [
+    "merus",
+    "moro",
+    "goku"
+   ],
+   "causas": [
+    "ev-saganbo"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-moro"
+  },
+  {
+   "id": "ev-fissao",
+   "titulo": "a Fissão Espiritual Forçada de Vegeta liberta as almas que Moro absorveu e revive os namekuseijins",
+   "ordem": 74.9,
+   "era": "era-super",
+   "participantes": [
+    "vegeta",
+    "moro"
+   ],
+   "causas": [
+    "ev-merus"
+   ],
+   "gatilhos": [
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-moro"
+  },
+  {
+   "id": "ev-granola-desejo",
+   "titulo": "Granola usa as esferas cerelianas para ser o mais forte e encurta a vida para três anos",
+   "ordem": 76.2,
+   "era": "era-super",
+   "participantes": [
+    "granola"
+   ],
+   "causas": [
+    "ev-granola"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-granola"
+  },
+  {
+   "id": "ev-bardock",
+   "titulo": "Monaito revela que Bardock salvou Granola e a mãe quarenta anos antes; Elec matou a mãe de Granola",
+   "ordem": 76.4,
+   "era": "era-super",
+   "participantes": [
+    "monaito",
+    "bardock",
+    "granola",
+    "elec",
+    "gas"
+   ],
+   "causas": [
+    "ev-granola-desejo"
+   ],
+   "gatilhos": [
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-granola"
+  },
+  {
+   "id": "ev-gas",
+   "titulo": "Goku persegue Gas de planeta em planeta para dar tempo a Monaito de curar Granola, e a gravação no rastreador de Bardock aparece",
+   "ordem": 76.6,
+   "era": "era-super",
+   "participantes": [
+    "goku",
+    "gas",
+    "monaito",
+    "granola"
+   ],
+   "causas": [
+    "ev-bardock"
+   ],
+   "gatilhos": [
+    "pai-ausente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-granola"
+  },
+  {
+   "id": "ev-black-freeza",
+   "titulo": "Granola se recusa a matar Gas; Freeza mata Gas e Elec e mostra o Black Freeza",
+   "ordem": 76.8,
+   "era": "era-super",
+   "participantes": [
+    "granola",
+    "freeza",
+    "gas",
+    "elec",
+    "goku",
+    "vegeta"
+   ],
+   "causas": [
+    "ev-gas"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [
+    {
+     "personagem": "gas",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "elec",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-granola"
+  },
+  {
+   "id": "ev-saiyaman",
+   "titulo": "Trunks e Goten viram os heróis Saiyaman X-1 e X-2 e acham o disco de dados do Dr. Gero",
+   "ordem": 76.9,
+   "era": "era-super",
+   "participantes": [
+    "trunks",
+    "goten"
+   ],
+   "causas": [
+    "ev-black-freeza"
+   ],
+   "gatilhos": [
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-super-hero"
+  },
+  {
+   "id": "ev-hedo",
+   "titulo": "Magenta e Carmine reerguem o Exército Red Ribbon e convencem o Dr. Hedo, neto de Gero, a construir androides contra Goku",
+   "ordem": 76.95,
+   "era": "era-super",
+   "participantes": [
+    "magenta",
+    "carmine",
+    "dr-hedo"
+   ],
+   "causas": [
+    "ev-saiyaman"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-super-hero"
+  },
+  {
+   "id": "ev-gamma",
+   "titulo": "Piccolo chega ao Piccolo Laranja; Gohan e Piccolo enfrentam Gamma 1 e 2, que percebem que o Red Ribbon é mau; Hedo mata Magenta",
+   "ordem": 77.2,
+   "era": "era-super",
+   "participantes": [
+    "piccolo",
+    "gohan",
+    "gamma-1",
+    "gamma-2",
+    "dr-hedo",
+    "magenta"
+   ],
+   "causas": [
+    "ev-hedo"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao"
+   ],
+   "muda": [
+    {
+     "personagem": "magenta",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-super-hero"
+  },
+  {
+   "id": "ev-gamma-2",
+   "titulo": "Gamma 2 se sacrifica para cortar o braço de Cell Max, e Gohan destrói Cell Max",
+   "ordem": 77.4,
+   "era": "era-super",
+   "participantes": [
+    "gamma-2",
+    "gohan",
+    "piccolo"
+   ],
+   "causas": [
+    "ev-gamma"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "gamma-2",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-super-hero"
+  },
+  {
+   "id": "ev-forma-fera",
+   "titulo": "Goku testa a forma Fera de Gohan no planeta de Bills, com Broly",
+   "ordem": 77.6,
+   "era": "era-super",
+   "participantes": [
+    "goku",
+    "gohan",
+    "broly",
+    "bills"
+   ],
+   "causas": [
+    "ev-super-hero"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-super-hero"
+  },
+  {
+   "id": "ev-anime-freeza-dourado",
+   "titulo": "no filme O Renascimento de F, Freeza vira Golden Freeza, destrói a Terra e mata Vegeta; Whis volta o tempo três minutos e Goku mata Freeza com um Kamehameha",
+   "ordem": 71.3,
+   "era": "era-super",
+   "participantes": [
+    "freeza",
+    "goku",
+    "vegeta",
+    "whis",
+    "bills",
+    "gohan",
+    "piccolo"
+   ],
+   "causas": [
+    "ev-freeza-revive"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-resurrection-f"
+   ],
+   "arco": "arco-deuses",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-bacterian",
+   "titulo": "no torneio, Kuririn vence Bacterian, paralisado pelo próprio fedor",
+   "ordem": 11.5,
+   "era": "era-dragon-ball",
+   "participantes": [
+    "kuririn",
+    "bacterian"
+   ],
+   "causas": [
+    "ev-kuririn-chega"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "arco": "arco-torneio",
+   "lugar": "arena-tenkaichi"
+  },
+  {
+   "id": "ev-proposta-champa",
+   "titulo": "Bills e o gêmeo Champa marcam um torneio: o vencedor leva a Terra do Universo 7 e usa as Super Esferas do Dragão",
+   "ordem": 71.3,
+   "era": "era-super",
+   "participantes": [
+    "bills",
+    "champa"
+   ],
+   "causas": [
+    "ev-bills-desperta"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-universo-6"
+  },
+  {
+   "id": "ev-terra-u6",
+   "titulo": "Bills vence e usa as Super Esferas para restaurar os humanos da Terra do Universo 6",
+   "ordem": 71.9,
+   "era": "era-super",
+   "participantes": [
+    "bills",
+    "champa"
+   ],
+   "causas": [
+    "ev-hit"
+   ],
+   "gatilhos": [
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "arco": "arco-universo-6"
   },
   {
    "id": "ev-goku-e-oob",

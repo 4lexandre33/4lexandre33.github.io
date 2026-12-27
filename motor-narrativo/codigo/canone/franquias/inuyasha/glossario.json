@@ -35,6 +35,249 @@
    "fontes": [
     "wp-iy-personagens"
    ]
+  },
+  {
+   "id": "poco",
+   "termo": "Poço Come-Ossos",
+   "original": "Bone-Eater's Well",
+   "def": "a passagem entre a era moderna e a feudal",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "fragmentos",
+   "termo": "fragmentos da Joia",
+   "original": "Jewel shards",
+   "def": "os pedaços espalhados pelo Japão",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "ferida-vento",
+   "termo": "Ferida do Vento",
+   "original": "Wind Scar",
+   "def": "o golpe da Tessaiga",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "buraco-vento",
+   "termo": "Buraco do Vento",
+   "original": "Wind Tunnel",
+   "def": "a maldição na mão de Miroku",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "tenseiga-t",
+   "termo": "Tenseiga",
+   "original": "Tenseiga",
+   "def": "a espada de Sesshomaru que revive os mortos",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "tokijin",
+   "termo": "Tokijin",
+   "original": "Tokijin",
+   "def": "a espada de Kaijinbo que vai para Sesshomaru",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "lua-nova",
+   "termo": "lua nova",
+   "original": "new moon",
+   "def": "a noite em que Inuyasha vira humano",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "colar",
+   "termo": "colar de contas",
+   "original": "subjugation beads",
+   "def": "o que Kaede põe em Inuyasha",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "banryu",
+   "termo": "Banryu",
+   "original": "Banryu",
+   "def": "a alabarda de Bankotsu",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "monte-hakurei",
+   "termo": "Monte Hakurei",
+   "original": "Mount Hakurei",
+   "def": "a montanha sagrada da barreira de Hakushin",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "bando-sete",
+   "termo": "Bando dos Sete",
+   "original": "Band of Seven",
+   "def": "os mercenários ressuscitados",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "cometa",
+   "termo": "Cometa Sinistro",
+   "original": "Grim Comet",
+   "def": "o que Kirinmaru quer destruir em Yashahime",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "borboleta-sonhos",
+   "termo": "Borboleta dos Sonhos",
+   "original": "Dream Butterfly",
+   "def": "o que tirou a memória de Setsuna",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "arvore-sagrada",
+   "termo": "Árvore Sagrada das Eras",
+   "original": "Sacred Tree of Ages",
+   "def": "a passagem de Towa em Yashahime",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "era-feudal",
+   "termo": "era feudal",
+   "original": "Feudal Japan",
+   "def": "o tempo para onde Kagome vai",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "irmaos-trovao",
+   "termo": "Irmãos Trovão",
+   "original": "Thunder Brothers",
+   "def": "os demônios que raptam Kagome",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "onigumo",
+   "termo": "Onigumo",
+   "original": "Onigumo",
+   "def": "o ladrão que virou Naraku",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "exterminadores",
+   "termo": "exterminadores de demônios",
+   "original": "demon slayers",
+   "def": "o clã de Sango e Kohaku",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "lobos",
+   "termo": "tribo dos lobos",
+   "original": "wolf tribe",
+   "def": "o povo de Koga",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "yokai",
+   "termo": "yokai",
+   "original": "yōkai",
+   "def": "criatura sobrenatural",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "meio-demonio",
+   "termo": "meio-demônio",
+   "original": "hanyō",
+   "def": "filho de demônio e humano, como Inuyasha",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "sacerdotisa",
+   "termo": "sacerdotisa",
+   "original": "miko",
+   "def": "o papel de Kikyo e Kagome",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "monge",
+   "termo": "monge",
+   "original": "hōshi",
+   "def": "o papel de Miroku",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "tumulo-toga",
+   "termo": "túmulo de Tōga",
+   "original": "tomb",
+   "def": "onde estava a Tessaiga",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "alabarda",
+   "termo": "alabarda",
+   "original": "halberd",
+   "def": "a arma que Bankotsu busca num castelo",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "barreira",
+   "termo": "barreira de Hakushin",
+   "original": "barrier",
+   "def": "a proteção do Monte Hakurei",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "pao-de-ossos",
+   "termo": "vila de Kaede",
+   "original": "Kaede's village",
+   "def": "onde o grupo se abriga",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
   }
  ]
 }

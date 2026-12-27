@@ -53,7 +53,7 @@ ev('ev-kurome','Akame mata Kurome',43,'era-revolucao','arco-revolucao',['akame',
 ev('ev-honest','Honest atira em Leone; ela o mata a socos e morre em paz; a revolução acaba com o Império',44,'era-revolucao','arco-revolucao',['honest','leone','najenda'],'palacio',causas=['ev-kurome'],gat=['colapso-da-ordem','sacrificio-por-ele'],muda=[('honest','vivo',False),('leone','vivo',False)],f=P)
 ev('ev-tatsumi-dragao','no mangá, Tatsumi sobrevive fundido ao Incursio na forma de um dragão',45,'era-revolucao','arco-revolucao',['tatsumi'],None,causas=['ev-imperador'],gat=['transformacao'],f=P)
 ev('ev-anime-tatsumi','no anime, Tatsumi morre na luta final',42,'era-revolucao',part=['tatsumi'],causas=['ev-imperador'],gat=['sacrificio-por-ele'],muda=[('tatsumi','vivo',False)],cont='anime',f=P)
-ev('ev-anime-esdeath','no anime, Esdeath se congela junto ao corpo de Tatsumi',43,'era-revolucao',part=['esdeath'],causas=['ev-anime-tatsumi'],gat=['perda'],cont='anime',f=P)
+ev('ev-anime-esdeath','no anime, Esdeath se congela junto ao corpo de Tatsumi',43,'era-revolucao',part=['esdeath'],causas=['ev-anime-tatsumi'],gat=['morte-do-amor'],cont='anime',f=P)
 ev('ev-depois','Run vira ministro do Interior; Akame deixa o país',50,'era-depois',part=['run','akame','najenda'],causas=['ev-honest'],gat=['partida-de-alguem','era-mudou'],f=P)
 g=L.gat
 g('assassinos-contra-o-imperio','assassinos contra o Império',3,'um grupo de assassinos mata os corruptos para preparar a revolução',['grupo-de-assassinos-contra-o-imperio','injustica-social'],['ev-aria'])

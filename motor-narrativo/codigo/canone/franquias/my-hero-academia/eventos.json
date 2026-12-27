@@ -504,6 +504,919 @@
    "arco": "arco-guerra-final"
   },
   {
+   "id": "ev-salvo-lama",
+   "titulo": "Izuku, sem individualidade, é salvo do vilão de lodo por All Might e pergunta se alguém assim pode ser herói",
+   "ordem": 9.1,
+   "era": "era-ua",
+   "participantes": [
+    "izuku-midoriya",
+    "all-might"
+   ],
+   "causas": [
+    "ev-all-might-ferido"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t1"
+   ],
+   "arco": "arco-heranca"
+  },
+  {
+   "id": "ev-salva-bakugo",
+   "titulo": "Izuku descobre que All Might está fraco, salva Bakugo do vilão de lodo, e All Might diz que ele pode ser herói",
+   "ordem": 9.2,
+   "era": "era-ua",
+   "participantes": [
+    "izuku-midoriya",
+    "katsuki-bakugo",
+    "all-might"
+   ],
+   "causas": [
+    "ev-salvo-lama"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t1"
+   ],
+   "arco": "arco-heranca"
+  },
+  {
+   "id": "ev-dez-meses",
+   "titulo": "All Might explica o One For All e treina Izuku por dez meses antes de passar o poder pelo DNA",
+   "ordem": 9.3,
+   "era": "era-ua",
+   "participantes": [
+    "all-might",
+    "izuku-midoriya"
+   ],
+   "causas": [
+    "ev-salva-bakugo"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor",
+    "heranca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t1"
+   ],
+   "arco": "arco-heranca"
+  },
+  {
+   "id": "ev-exame-entrada",
+   "titulo": "no exame de entrada, Izuku salva Ochaco de um robô gigante, quebra o braço e é aprovado pelos pontos de resgate",
+   "ordem": 9.4,
+   "era": "era-ua",
+   "participantes": [
+    "izuku-midoriya",
+    "ochaco-uraraka"
+   ],
+   "causas": [
+    "ev-dez-meses"
+   ],
+   "gatilhos": [
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t1"
+   ],
+   "arco": "arco-heranca",
+   "lugar": "ua"
+  },
+  {
+   "id": "ev-batalha-treino",
+   "titulo": "no treino de batalha, Izuku redireciona a explosão de Bakugo para Ochaco vencer",
+   "ordem": 10.3,
+   "era": "era-ua",
+   "participantes": [
+    "izuku-midoriya",
+    "katsuki-bakugo",
+    "ochaco-uraraka"
+   ],
+   "causas": [
+    "ev-deku-herda"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t1"
+   ],
+   "arco": "arco-heranca",
+   "lugar": "ua"
+  },
+  {
+   "id": "ev-usj",
+   "titulo": "na USJ, Kurogiri espalha os alunos, e Ida é escolhido para buscar ajuda",
+   "ordem": 10.8,
+   "era": "era-ua",
+   "participantes": [
+    "kurogiri",
+    "izuku-midoriya",
+    "tsuyu-asui",
+    "minoru-mineta",
+    "tenya-ida"
+   ],
+   "causas": [
+    "ev-batalha-treino"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t1"
+   ],
+   "arco": "arco-ataque-da-liga",
+   "lugar": "usj"
+  },
+  {
+   "id": "ev-aizawa-cai",
+   "titulo": "Aizawa e Thirteen são derrotados, e Shigaraki tenta matar Izuku antes de All Might chegar",
+   "ordem": 11.2,
+   "era": "era-ua",
+   "participantes": [
+    "shota-aizawa",
+    "thirteen",
+    "tomura-shigaraki",
+    "izuku-midoriya"
+   ],
+   "causas": [
+    "ev-liga-ataca"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t1"
+   ],
+   "arco": "arco-ataque-da-liga"
+  },
+  {
+   "id": "ev-nomu",
+   "titulo": "All Might passa do limite para vencer o Nomu",
+   "ordem": 11.4,
+   "era": "era-ua",
+   "participantes": [
+    "all-might"
+   ],
+   "causas": [
+    "ev-aizawa-cai"
+   ],
+   "gatilhos": [
+    "limite-atingido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t1"
+   ],
+   "arco": "arco-ataque-da-liga"
+  },
+  {
+   "id": "ev-uma-hora",
+   "titulo": "Izuku segura Shigaraki até os professores chegarem, e o tempo diário de All Might cai para uma hora",
+   "ordem": 11.6,
+   "era": "era-ua",
+   "participantes": [
+    "izuku-midoriya",
+    "tomura-shigaraki",
+    "all-might"
+   ],
+   "causas": [
+    "ev-nomu"
+   ],
+   "gatilhos": [
+    "perda-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t1"
+   ],
+   "arco": "arco-ataque-da-liga"
+  },
+  {
+   "id": "ev-cavalaria",
+   "titulo": "Izuku vence a corrida de obstáculos e, com Ochaco, Tokoyami e Mei, avança na batalha de cavalaria",
+   "ordem": 12.1,
+   "era": "era-ua",
+   "participantes": [
+    "izuku-midoriya",
+    "ochaco-uraraka",
+    "fumikage-tokoyami",
+    "mei-hatsume",
+    "shoto-todoroki"
+   ],
+   "causas": [
+    "ev-festival"
+   ],
+   "gatilhos": [
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t2"
+   ],
+   "arco": "arco-festival-e-stain",
+   "lugar": "ua"
+  },
+  {
+   "id": "ev-shinso",
+   "titulo": "Izuku se livra da lavagem cerebral de Shinso e vence",
+   "ordem": 12.2,
+   "era": "era-ua",
+   "participantes": [
+    "izuku-midoriya",
+    "hitoshi-shinso"
+   ],
+   "causas": [
+    "ev-cavalaria"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t2"
+   ],
+   "arco": "arco-festival-e-stain",
+   "lugar": "ua"
+  },
+  {
+   "id": "ev-lado-esquerdo",
+   "titulo": "Izuku convence Todoroki a usar o lado esquerdo, e Todoroki vence o empurrando para fora",
+   "ordem": 12.3,
+   "era": "era-ua",
+   "participantes": [
+    "izuku-midoriya",
+    "shoto-todoroki",
+    "enji-todoroki"
+   ],
+   "causas": [
+    "ev-shinso"
+   ],
+   "gatilhos": [
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t2"
+   ],
+   "arco": "arco-festival-e-stain",
+   "lugar": "ua"
+  },
+  {
+   "id": "ev-bakugo-ouro",
+   "titulo": "Todoroki para de usar o lado esquerdo e perde para Bakugo, que discute com All Might pela medalha de ouro",
+   "ordem": 12.4,
+   "era": "era-ua",
+   "participantes": [
+    "shoto-todoroki",
+    "katsuki-bakugo",
+    "all-might"
+   ],
+   "causas": [
+    "ev-lado-esquerdo"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t2"
+   ],
+   "arco": "arco-festival-e-stain",
+   "lugar": "ua"
+  },
+  {
+   "id": "ev-gran-torino",
+   "titulo": "Izuku escolhe o nome Deku e aprende a controlar o One For All contra a velocidade de Gran Torino",
+   "ordem": 12.6,
+   "era": "era-ua",
+   "participantes": [
+    "izuku-midoriya",
+    "gran-torino"
+   ],
+   "causas": [
+    "ev-festival"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t2"
+   ],
+   "arco": "arco-festival-e-stain"
+  },
+  {
+   "id": "ev-anime-tsuyu",
+   "titulo": "num episódio só do anime, Tsuyu estagia no mar e, com Selkie, detém o contrabandista Innsmouth",
+   "ordem": 13.2,
+   "era": "era-ua",
+   "participantes": [
+    "tsuyu-asui",
+    "selkie",
+    "innsmouth"
+   ],
+   "causas": [
+    "ev-gran-torino"
+   ],
+   "gatilhos": [
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t2"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "ev-exames-finais",
+   "titulo": "Izuku e Bakugo se unem contra All Might e passam no exame depois que Izuku o acerta com um Smash",
+   "ordem": 13.5,
+   "era": "era-ua",
+   "participantes": [
+    "izuku-midoriya",
+    "katsuki-bakugo",
+    "all-might"
+   ],
+   "causas": [
+    "ev-stain"
+   ],
+   "gatilhos": [
+    "exame-ou-prova",
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t2"
+   ],
+   "arco": "arco-acampamento",
+   "lugar": "ua"
+  },
+  {
+   "id": "ev-shigaraki-shopping",
+   "titulo": "Shigaraki faz Izuku de refém por um momento num shopping",
+   "ordem": 13.7,
+   "era": "era-ua",
+   "participantes": [
+    "tomura-shigaraki",
+    "izuku-midoriya"
+   ],
+   "causas": [
+    "ev-exames-finais"
+   ],
+   "gatilhos": [
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t2"
+   ],
+   "arco": "arco-acampamento"
+  },
+  {
+   "id": "ev-kota",
+   "titulo": "no acampamento, Muscular tenta matar Kota, que odeia heróis, e Izuku o impede; Kota passa a vê-lo como herói",
+   "ordem": 13.9,
+   "era": "era-ua",
+   "participantes": [
+    "muscular",
+    "kota",
+    "izuku-midoriya"
+   ],
+   "causas": [
+    "ev-shigaraki-shopping"
+   ],
+   "gatilhos": [
+    "crianca-sob-cuidado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t3"
+   ],
+   "arco": "arco-acampamento"
+  },
+  {
+   "id": "ev-kamino",
+   "titulo": "em Kamino, Bakugo se recusa a entrar na Liga, e All For One reaparece e vence Best Jeanist",
+   "ordem": 14.5,
+   "era": "era-ua",
+   "participantes": [
+    "katsuki-bakugo",
+    "tomura-shigaraki",
+    "all-for-one",
+    "best-jeanist"
+   ],
+   "causas": [
+    "ev-bakugo-sequestrado"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t3"
+   ],
+   "arco": "arco-acampamento",
+   "lugar": "kamino"
+  },
+  {
+   "id": "ev-anime-joias",
+   "titulo": "num episódio só do anime, os alunos fazem um treino de roubo de joias encenado por All Might",
+   "ordem": 15.3,
+   "era": "era-ua",
+   "participantes": [
+    "all-might",
+    "izuku-midoriya"
+   ],
+   "causas": [
+    "ev-all-for-one-preso"
+   ],
+   "gatilhos": [
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t3"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "ev-overhaul-liga",
+   "titulo": "Overhaul engana Twice para chegar à Liga e recruta o grupo de Shigaraki",
+   "ordem": 16.5,
+   "era": "era-ua",
+   "participantes": [
+    "overhaul",
+    "twice",
+    "tomura-shigaraki"
+   ],
+   "causas": [
+    "ev-all-for-one-preso"
+   ],
+   "gatilhos": [
+    "alianca-instavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t4"
+   ],
+   "arco": "arco-shie-hassaikai"
+  },
+  {
+   "id": "ev-nighteye-agencia",
+   "titulo": "Izuku entra na agência de Sir Nighteye, que no fundo quer que ele entregue o One For All a Mirio",
+   "ordem": 17,
+   "era": "era-ua",
+   "participantes": [
+    "izuku-midoriya",
+    "sir-nighteye",
+    "mirio-togata"
+   ],
+   "causas": [
+    "ev-overhaul-liga"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t4"
+   ],
+   "arco": "arco-shie-hassaikai"
+  },
+  {
+   "id": "ev-tamaki",
+   "titulo": "Tamaki vence sozinho três dos Oito Preceitos",
+   "ordem": 18,
+   "era": "era-ua",
+   "participantes": [
+    "tamaki-amajiki"
+   ],
+   "causas": [
+    "ev-nighteye-agencia"
+   ],
+   "gatilhos": [
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t4"
+   ],
+   "arco": "arco-shie-hassaikai"
+  },
+  {
+   "id": "ev-red-riot",
+   "titulo": "Kirishima e Fat Gum vencem Rappa e Tengai",
+   "ordem": 18.5,
+   "era": "era-ua",
+   "participantes": [
+    "eijiro-kirishima",
+    "fat-gum",
+    "rappa"
+   ],
+   "causas": [
+    "ev-nighteye-agencia"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t4"
+   ],
+   "arco": "arco-shie-hassaikai"
+  },
+  {
+   "id": "ev-cem-por-cento",
+   "titulo": "com a Rebobinagem de Eri o protegendo, Izuku usa força total e vence Overhaul",
+   "ordem": 19.5,
+   "era": "era-ua",
+   "participantes": [
+    "izuku-midoriya",
+    "eri",
+    "overhaul"
+   ],
+   "causas": [
+    "ev-tamaki",
+    "ev-red-riot"
+   ],
+   "gatilhos": [
+    "limite-atingido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t4"
+   ],
+   "arco": "arco-shie-hassaikai"
+  },
+  {
+   "id": "ev-hawks-dabi",
+   "titulo": "Hawks encontra Dabi, e o papel de espião de Hawks é revelado",
+   "ordem": 20.3,
+   "era": "era-ua",
+   "participantes": [
+    "hawks",
+    "dabi"
+   ],
+   "causas": [
+    "ev-nighteye-morre"
+   ],
+   "gatilhos": [
+    "missao-de-infiltracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t5"
+   ],
+   "arco": "arco-libertacao"
+  },
+  {
+   "id": "ev-gigantomachia",
+   "titulo": "Gigantomachia ataca a Liga, e Shigaraki precisa vencê-lo para ganhar a lealdade dele",
+   "ordem": 20.5,
+   "era": "era-ua",
+   "participantes": [
+    "gigantomachia",
+    "tomura-shigaraki"
+   ],
+   "causas": [
+    "ev-hawks-dabi"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t5"
+   ],
+   "arco": "arco-libertacao"
+  },
+  {
+   "id": "ev-deika",
+   "titulo": "Re-Destro convida a Liga a Deika, a festa vira emboscada, e Toga enfrenta Curious",
+   "ordem": 20.7,
+   "era": "era-ua",
+   "participantes": [
+    "re-destro",
+    "himiko-toga",
+    "curious",
+    "twice"
+   ],
+   "causas": [
+    "ev-gigantomachia"
+   ],
+   "gatilhos": [
+    "armadilha"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t5"
+   ],
+   "arco": "arco-libertacao",
+   "lugar": "deika"
+  },
+  {
+   "id": "ev-tenko",
+   "titulo": "Re-Destro destrói a mão esquerda de Shigaraki, e se mostra a infância de Tenko e a Decomposição matando a família dele",
+   "ordem": 20.8,
+   "era": "era-ua",
+   "participantes": [
+    "re-destro",
+    "tomura-shigaraki"
+   ],
+   "causas": [
+    "ev-deika"
+   ],
+   "gatilhos": [
+    "verdadeira-origem",
+    "massacre-da-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t5"
+   ],
+   "arco": "arco-libertacao",
+   "lugar": "deika"
+  },
+  {
+   "id": "ev-garaki",
+   "titulo": "Hawks descobre o papel do Dr. Garaki, e começam os experimentos para Shigaraki superar All For One",
+   "ordem": 21.5,
+   "era": "era-ua",
+   "participantes": [
+    "hawks",
+    "garaki",
+    "tomura-shigaraki"
+   ],
+   "causas": [
+    "ev-frente-de-libertacao"
+   ],
+   "gatilhos": [
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t5"
+   ],
+   "arco": "arco-libertacao"
+  },
+  {
+   "id": "ev-jaku",
+   "titulo": "Endeavor e Eraser Head desmascaram o duplo do Dr. Garaki no Hospital Geral de Jaku",
+   "ordem": 29.1,
+   "era": "era-ua",
+   "participantes": [
+    "enji-todoroki",
+    "shota-aizawa",
+    "garaki"
+   ],
+   "causas": [
+    "ev-garaki"
+   ],
+   "gatilhos": [
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t6"
+   ],
+   "arco": "arco-guerra-paranormal",
+   "lugar": "jaku"
+  },
+  {
+   "id": "ev-mirko",
+   "titulo": "Mirko enfrenta quatro High-Ends e perde o braço esquerdo",
+   "ordem": 29.2,
+   "era": "era-ua",
+   "participantes": [
+    "mirko"
+   ],
+   "causas": [
+    "ev-jaku"
+   ],
+   "gatilhos": [
+    "perda-de-membro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t6"
+   ],
+   "arco": "arco-guerra-paranormal",
+   "lugar": "jaku"
+  },
+  {
+   "id": "ev-shigaraki-desperta",
+   "titulo": "Mirko e Endeavor destroem a cápsula de Shigaraki a 75%, e ele desperta",
+   "ordem": 29.5,
+   "era": "era-ua",
+   "participantes": [
+    "mirko",
+    "enji-todoroki",
+    "tomura-shigaraki"
+   ],
+   "causas": [
+    "ev-mirko"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t6"
+   ],
+   "arco": "arco-guerra-paranormal",
+   "lugar": "jaku"
+  },
+  {
+   "id": "ev-perna-aizawa",
+   "titulo": "atingido por uma bala que destrói individualidades, Eraser Head corta a própria perna; Deku usa a Flutuação de Nana, e Bakugo recebe um golpe que era para Deku",
+   "ordem": 30.5,
+   "era": "era-ua",
+   "participantes": [
+    "shota-aizawa",
+    "izuku-midoriya",
+    "katsuki-bakugo",
+    "tomura-shigaraki"
+   ],
+   "causas": [
+    "ev-guerra-paranormal"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "perda-de-membro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t6"
+   ],
+   "arco": "arco-guerra-paranormal"
+  },
+  {
+   "id": "ev-dabi-toya",
+   "titulo": "Toga revela que Dabi é Toya Todoroki, e Skeptic transmite a confissão dele",
+   "ordem": 30.7,
+   "era": "era-ua",
+   "participantes": [
+    "himiko-toga",
+    "dabi",
+    "skeptic",
+    "enji-todoroki"
+   ],
+   "causas": [
+    "ev-perna-aizawa"
+   ],
+   "gatilhos": [
+    "segredo-de-familia",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t6"
+   ],
+   "arco": "arco-guerra-paranormal"
+  },
+  {
+   "id": "ev-tartaro",
+   "titulo": "Shigaraki e All For One invadem Tártaro e libertam prisioneiros, entre eles Stain",
+   "ordem": 30.9,
+   "era": "era-ua",
+   "participantes": [
+    "tomura-shigaraki",
+    "all-for-one",
+    "stain"
+   ],
+   "causas": [
+    "ev-dabi-toya"
+   ],
+   "gatilhos": [
+    "prisao",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-t6"
+   ],
+   "arco": "arco-guerra-paranormal",
+   "lugar": "tartarus"
+  },
+  {
+   "id": "ev-endeavor-aposenta",
+   "titulo": "Endeavor, numa cadeira de rodas pelos ferimentos, se aposenta e tenta reparar o mal à família, visitando Toya na prisão",
+   "ordem": 40.2,
+   "era": "era-epilogo",
+   "participantes": [
+    "enji-todoroki",
+    "dabi"
+   ],
+   "causas": [
+    "ev-dabi-detido"
+   ],
+   "gatilhos": [
+    "pedido-de-perdao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-hawks-comissao",
+   "titulo": "Hawks se aposenta depois de perder a individualidade e vira presidente da Comissão de Segurança dos Heróis",
+   "ordem": 40.3,
+   "era": "era-epilogo",
+   "participantes": [
+    "hawks"
+   ],
+   "causas": [
+    "ev-tomura-cai"
+   ],
+   "gatilhos": [
+    "perda-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-big3",
+   "titulo": "os Três Grandes voltam à U.A. para uma formatura de verdade",
+   "ordem": 40.4,
+   "era": "era-epilogo",
+   "participantes": [
+    "mirio-togata",
+    "tamaki-amajiki",
+    "nejire-hado"
+   ],
+   "causas": [
+    "ev-tomura-cai"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "arco": "arco-epilogo",
+   "lugar": "ua"
+  },
+  {
+   "id": "ev-mirio-n1",
+   "titulo": "oito anos depois, Mirio é o novo herói número um do Japão",
+   "ordem": 40.5,
+   "era": "era-epilogo",
+   "participantes": [
+    "mirio-togata"
+   ],
+   "causas": [
+    "ev-big3"
+   ],
+   "gatilhos": [
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-aoyama",
+   "titulo": "Aoyama é perdoado mas deixa a U.A. para se redimir, prometendo voltar um dia como herói",
+   "ordem": 40.6,
+   "era": "era-epilogo",
+   "participantes": [
+    "yuga-aoyama"
+   ],
+   "causas": [
+    "ev-tomura-cai"
+   ],
+   "gatilhos": [
+    "pedido-de-perdao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "arco": "arco-epilogo",
+   "lugar": "ua"
+  },
+  {
    "id": "ev-deku-professor",
    "titulo": "oito anos depois, Deku sem individualidade dá aula na U.A. e volta à ativa com o traje de All Might",
    "ordem": 40,

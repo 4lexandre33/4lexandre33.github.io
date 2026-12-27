@@ -10,6 +10,16 @@
    "id": "wp-bc-personagens",
    "titulo": "List of Black Clover characters — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_Black_Clover_characters"
+  },
+  {
+   "id": "wp-bc-t1",
+   "titulo": "Black Clover season 1 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Black_Clover_season_1"
+  },
+  {
+   "id": "wp-bc-filme",
+   "titulo": "Black Clover: Sword of the Wizard King — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Black_Clover:_Sword_of_the_Wizard_King"
   }
  ],
  "obras": [
@@ -44,7 +54,11 @@
   {
    "id": "anime",
    "nome": "anime",
-   "canonicidade": "secundaria"
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-bc-t1",
+    "nota": "a página da temporada resume os episódios sem registrar mudanças em relação ao mangá"
+   }
   },
   {
    "id": "filme",

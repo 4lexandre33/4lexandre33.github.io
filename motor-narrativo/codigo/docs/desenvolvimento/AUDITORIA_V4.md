@@ -629,21 +629,21 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-D39 | Núcleo canônico de Chobits (mangá, anime) | undefined | concluida |
 | CA-D40 | Núcleo canônico de Fullmetal Alchemist (mangá e Brotherhood (principal), anime 2003 (continuidade divergente)) | undefined | concluida |
 | CA-E01 | Aprofundar Jujutsu Kaisen: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
-| CA-E02 | Aprofundar Dragon Ball: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E03 | Aprofundar Naruto e Boruto: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E04 | Aprofundar Bleach: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E02 | Aprofundar Dragon Ball: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CA-E03 | Aprofundar Naruto e Boruto: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CA-E04 | Aprofundar Bleach: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E05 | Aprofundar Demon Slayer (Kimetsu no Yaiba): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
-| CA-E06 | Aprofundar My Hero Academia (Boku no Hero Academia): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E06 | Aprofundar My Hero Academia (Boku no Hero Academia): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E07 | Aprofundar The Seven Deadly Sins (Nanatsu no Taizai): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E08 | Aprofundar One Piece: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E08 | Aprofundar One Piece: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E09 | Aprofundar Sekirei: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E10 | Aprofundar Neon Genesis Evangelion: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E11 | Aprofundar Pokémon: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E12 | Aprofundar Digimon: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E13 | Aprofundar Yu-Gi-Oh!: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E14 | Aprofundar Zatch Bell! (Konjiki no Gash!!): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E14 | Aprofundar Zatch Bell! (Konjiki no Gash!!): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E15 | Aprofundar Code Geass: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E16 | Aprofundar Berserk: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E16 | Aprofundar Berserk: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E17 | Aprofundar Basilisk: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E18 | Aprofundar Hell's Paradise (Jigokuraku): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E19 | Aprofundar Hunter x Hunter: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
@@ -655,12 +655,12 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-E25 | Aprofundar Sakamoto Days: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E26 | Aprofundar Mirai Nikki (Future Diary): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E27 | Aprofundar Spy x Family: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
-| CA-E28 | Aprofundar Black Clover: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E28 | Aprofundar Black Clover: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E29 | Aprofundar Yu Yu Hakusho: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E30 | Aprofundar JoJo's Bizarre Adventure: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E30 | Aprofundar JoJo's Bizarre Adventure: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E31 | Aprofundar Highschool of the Dead: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E32 | Aprofundar Cardcaptor Sakura: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
-| CA-E33 | Aprofundar InuYasha: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E33 | Aprofundar InuYasha: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E34 | Aprofundar Rurouni Kenshin (Samurai X): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E35 | Aprofundar Akame ga Kill!: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E36 | Aprofundar Overlord: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |

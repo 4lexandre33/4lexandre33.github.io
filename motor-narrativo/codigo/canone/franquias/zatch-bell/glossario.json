@@ -35,6 +35,276 @@
    "fontes": [
     "wp-zatch"
    ]
+  },
+  {
+   "id": "bao-zakeruga",
+   "termo": "Bao Zakeruga",
+   "original": "Baō Zakeruga",
+   "def": "o feitiço mais forte de Zatch, um dragão elétrico",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "bao",
+   "termo": "Bao",
+   "original": "Baō",
+   "def": "o espírito de dragão elétrico dentro de Zatch",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "godufa",
+   "termo": "Godufa",
+   "original": "Godufa",
+   "def": "reforço de Faudo que desgasta o corpo de quem o recebe",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "naguru",
+   "termo": "Gear",
+   "original": "Naguru",
+   "def": "feitiços de Ted que aumentam a resistência em ordem",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "turbo-naguru",
+   "termo": "Top Gear",
+   "original": "Tābo Fazu Naguru",
+   "def": "o nível mais alto dos feitiços de Ted",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "answer-talker",
+   "termo": "Answer Talker",
+   "original": "Ansā Tōkā",
+   "def": "a capacidade de achar a resposta na hora",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "forca-coracao",
+   "termo": "força do coração",
+   "original": "kokoro no chikara",
+   "def": "a energia que o parceiro gasta ao ler o feitiço",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "energia-coracao",
+   "termo": "energia do coração",
+   "original": "kokoro no enerugī",
+   "def": "o que decide a força de um feitiço",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "pedra-da-lua",
+   "termo": "Pedra da Lua",
+   "original": "Tsuki no Ishi",
+   "def": "cristal de Zofis que cura e fortalece",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "sala-negra",
+   "termo": "Sala Negra",
+   "original": "Kuroi Heya",
+   "def": "a zona ligada pelos portais de Gorm",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "quatro-supremos",
+   "termo": "Quatro Supremos",
+   "original": "Shitennō",
+   "def": "os quatro mamodos mais fortes de Zofis",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "mamodos-mil-anos",
+   "termo": "mamodos de mil anos atrás",
+   "original": "Sennenmae no Mamono",
+   "def": "os quarenta mamodos antigos de Zofis",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "meru-meru-me",
+   "termo": "Meru Meru Me",
+   "original": "Meru Meru Me",
+   "def": "as únicas palavras de Ponygon",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "rei-bondoso",
+   "termo": "rei bondoso",
+   "original": "kind king",
+   "def": "o rei que Zatch quer ser",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "very-melon",
+   "termo": "Very Melon",
+   "original": "Berīmeron",
+   "def": "a canção de Victoream no anime",
+   "fontes": [
+    "wp-zatch-personagens"
+   ]
+  },
+  {
+   "id": "zakeru",
+   "termo": "Zaker",
+   "original": "Zakeru",
+   "def": "feitiço de raio",
+   "fontes": [
+    "jawp-gash"
+   ]
+  },
+  {
+   "id": "barugirudo",
+   "termo": "Bargildo Zakeruga",
+   "original": "Barugirudo Zakeruga",
+   "def": "feitiço de raio que revive a dor sofrida",
+   "fontes": [
+    "jawp-gash"
+   ]
+  },
+  {
+   "id": "doragunon",
+   "termo": "Doragunon Dionaguru",
+   "original": "Doragunon Dionaguru",
+   "def": "feitiço de Ted",
+   "fontes": [
+    "jawp-gash"
+   ]
+  },
+  {
+   "id": "suou-giakuru",
+   "termo": "Suou Giakuru",
+   "original": "Suou Giakuru",
+   "def": "feitiço que destruiu a Pedra da Lua",
+   "fontes": [
+    "jawp-gash"
+   ]
+  },
+  {
+   "id": "zemoruku",
+   "termo": "Zemoruku",
+   "original": "Zemoruku",
+   "def": "feitiço de Demolt",
+   "fontes": [
+    "jawp-gash"
+   ]
+  },
+  {
+   "id": "saifojio",
+   "termo": "Saifojio",
+   "original": "Saifojio",
+   "def": "feitiço de cura de Tia",
+   "fontes": [
+    "jawp-gash"
+   ]
+  },
+  {
+   "id": "ragikoru",
+   "termo": "Ragikoru Fang",
+   "original": "Ragikoru Fangu",
+   "def": "feitiço de Furigaro",
+   "fontes": [
+    "jawp-gash"
+   ]
+  },
+  {
+   "id": "pendaramu",
+   "termo": "Pendaramu Faruga",
+   "original": "Pendaramu Faruga",
+   "def": "feitiço de Pamoon",
+   "fontes": [
+    "jawp-gash"
+   ]
+  },
+  {
+   "id": "medoru",
+   "termo": "Medoru",
+   "original": "Medoru",
+   "def": "feitiço que desfaz a pedra dos mamodos",
+   "fontes": [
+    "jawp-gash"
+   ]
+  },
+  {
+   "id": "maryoku",
+   "termo": "poder mágico",
+   "original": "maryoku",
+   "def": "a energia que corre no corpo do mamodo",
+   "fontes": [
+    "jawp-gash"
+   ]
+  },
+  {
+   "id": "privilegio-rei",
+   "termo": "privilégio do rei",
+   "original": "Ō no Tokken",
+   "def": "o direito do último mamodo de refazer o mundo mamodo",
+   "fontes": [
+    "jawp-gash"
+   ]
+  },
+  {
+   "id": "goryoku",
+   "termo": "fusão de força",
+   "original": "gōryoku",
+   "def": "unir-se ao poder do feitiço, com risco de vida",
+   "fontes": [
+    "jawp-gash"
+   ]
+  },
+  {
+   "id": "cetro",
+   "termo": "cetro real",
+   "original": "Ōjō",
+   "def": "cetro que sela os feitiços em volta",
+   "fontes": [
+    "jawp-gash"
+   ]
+  },
+  {
+   "id": "espada-varusere",
+   "termo": "Espada de Varusere",
+   "original": "Varuseēre no Ken",
+   "def": "a espada de Arth que suga poder",
+   "fontes": [
+    "jawp-gash"
+   ]
+  },
+  {
+   "id": "gou",
+   "termo": "Gou",
+   "original": "Gō",
+   "def": "sufixo dos feitiços de força",
+   "fontes": [
+    "jawp-gash"
+   ]
   }
  ]
 }

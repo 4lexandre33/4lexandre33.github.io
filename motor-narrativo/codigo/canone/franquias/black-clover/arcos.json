@@ -7,7 +7,12 @@
    "obra": "manga",
    "eventos": [
     "ev-grimorio-asta",
-    "ev-touros"
+    "ev-touros",
+    "ev-exame-cavaleiros",
+    "ev-manto",
+    "ev-masmorra",
+    "ev-rades",
+    "ev-fuegoleon-braco"
    ],
    "fontes": [
     "wp-bc-personagens"
@@ -21,7 +26,9 @@
    "eventos": [
     "ev-patry",
     "ev-possessao",
-    "ev-zagred"
+    "ev-zagred",
+    "ev-licht-gauche",
+    "ev-templo-submarino"
    ],
    "fontes": [
     "wp-bc-personagens"
@@ -33,6 +40,7 @@
    "ordem": 3,
    "obra": "manga",
    "eventos": [
+    "ev-lucifero",
     "ev-triade-ataca",
     "ev-yuno-zenon",
     "ev-dante",
@@ -48,6 +56,9 @@
    "ordem": 4,
    "obra": "manga",
    "eventos": [
+    "ev-lucius-sacrifica",
+    "ev-dragao-cinco",
+    "ev-yami-morgen",
     "ev-lucius",
     "ev-terra-do-sol",
     "ev-acier",

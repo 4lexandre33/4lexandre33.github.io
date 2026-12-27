@@ -10,6 +10,36 @@
    "id": "wp-mha-personagens",
    "titulo": "List of My Hero Academia characters — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_My_Hero_Academia_characters"
+  },
+  {
+   "id": "wp-mha-t1",
+   "titulo": "My Hero Academia season 1 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/My_Hero_Academia_season_1"
+  },
+  {
+   "id": "wp-mha-t2",
+   "titulo": "My Hero Academia season 2 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/My_Hero_Academia_season_2"
+  },
+  {
+   "id": "wp-mha-t3",
+   "titulo": "My Hero Academia season 3 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/My_Hero_Academia_season_3"
+  },
+  {
+   "id": "wp-mha-t4",
+   "titulo": "My Hero Academia season 4 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/My_Hero_Academia_season_4"
+  },
+  {
+   "id": "wp-mha-t5",
+   "titulo": "My Hero Academia season 5 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/My_Hero_Academia_season_5"
+  },
+  {
+   "id": "wp-mha-t6",
+   "titulo": "My Hero Academia season 6 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/My_Hero_Academia_season_6"
   }
  ],
  "obras": [
@@ -44,7 +74,8 @@
   {
    "id": "anime",
    "nome": "anime e filmes",
-   "canonicidade": "secundaria"
+   "canonicidade": "secundaria",
+   "nota": "tem episódios só do anime, como o estágio de Tsuyu no mar e o treino do roubo de joias"
   }
  ],
  "generos": [

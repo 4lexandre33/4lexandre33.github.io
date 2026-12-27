@@ -6,7 +6,12 @@
    "ordem": 1,
    "obra": "manga",
    "eventos": [
-    "ev-ichigo-recebe-poderes"
+    "ev-ichigo-recebe-poderes",
+    "ev-acidwire",
+    "ev-kon",
+    "ev-grand-fisher",
+    "ev-uryu-desafio",
+    "ev-zangetsu"
    ],
    "fontes": [
     "wp-bleach"
@@ -19,7 +24,12 @@
    "obra": "manga",
    "eventos": [
     "ev-rukia-condenada",
-    "ev-invasao-da-soul-society"
+    "ev-invasao-da-soul-society",
+    "ev-bankai-yoruichi",
+    "ev-mayuri",
+    "ev-renji-bankai",
+    "ev-sokyoku",
+    "ev-ichigo-byakuya"
    ],
    "fontes": [
     "wp-bleach"
@@ -31,7 +41,11 @@
    "ordem": 3,
    "obra": "manga",
    "eventos": [
-    "ev-aizen-trai"
+    "ev-aizen-trai",
+    "ev-hitsugaya-gin",
+    "ev-central46",
+    "ev-komamura",
+    "ev-rukia-fica"
    ],
    "fontes": [
     "wp-bleach"
@@ -60,7 +74,12 @@
    "ordem": 5,
    "obra": "manga",
    "eventos": [
-    "ev-xcution"
+    "ev-xcution",
+    "ev-fullbring",
+    "ev-tsukishima-lava",
+    "ev-ginjo-revela",
+    "ev-rukia-espada",
+    "ev-tsukishima-cai"
    ],
    "fontes": [
     "wp-bleach"
@@ -76,7 +95,8 @@
     "ev-yamamoto-morre",
     "ev-unohana-morre",
     "ev-uryu-com-yhwach",
-    "ev-yhwach-cai"
+    "ev-yhwach-cai",
+    "ev-ukitake-rei"
    ],
    "fontes": [
     "wp-bleach"
@@ -88,6 +108,9 @@
    "ordem": 7,
    "obra": "manga",
    "eventos": [
+    "ev-ichika-cadete",
+    "ev-kensei-rose",
+    "ev-kazui",
     "ev-filhos",
     "ev-inferno"
    ],

@@ -10,6 +10,16 @@
    "id": "wp-berserk-personagens",
    "titulo": "List of Berserk characters — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_Berserk_characters"
+  },
+  {
+   "id": "wp-berserk-episodios",
+   "titulo": "List of Berserk episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Berserk_episodes"
+  },
+  {
+   "id": "wp-berserk-2016",
+   "titulo": "Berserk (2016 TV series) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Berserk_(2016_TV_series)"
   }
  ],
  "obras": [
@@ -51,7 +61,10 @@
   {
    "id": "anime",
    "nome": "adaptações animadas",
-   "canonicidade": "secundaria"
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-berserk-episodios"
+   }
   }
  ],
  "generos": [

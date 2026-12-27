@@ -22,6 +22,1022 @@
    ]
   },
   {
+   "id": "ev-dio-danny",
+   "titulo": "Dio mata Danny, o cão de Jonathan, e depois congela Dire até a morte",
+   "ordem": 11.5,
+   "era": "era-1880",
+   "participantes": [
+    "dio",
+    "danny",
+    "dire",
+    "jonathan"
+   ],
+   "causas": [
+    "ev-dio-vampiro"
+   ],
+   "gatilhos": [
+    "morte-de-amigo",
+    "monstro-solto"
+   ],
+   "muda": [
+    {
+     "personagem": "danny",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "dire",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-1",
+   "lugar": "mansao-joestar"
+  },
+  {
+   "id": "ev-jonathan-vence",
+   "titulo": "Jonathan derrota Bruford, Jack, o Estripador, e Wang Chan, e vence Dio na mansão; Dio sobrevive",
+   "ordem": 12.5,
+   "era": "era-1880",
+   "participantes": [
+    "jonathan",
+    "dio",
+    "bruford",
+    "jack",
+    "wang-chan",
+    "poco",
+    "speedwagon"
+   ],
+   "causas": [
+    "ev-zeppeli"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "inimigo-volta"
+   ],
+   "muda": [
+    {
+     "personagem": "bruford",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "jack",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "wang-chan",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-1",
+   "lugar": "mansao-joestar"
+  },
+  {
+   "id": "ev-straizo",
+   "titulo": "Joseph derrota Straizo na Ponte do Brooklyn; Straizo se destrói",
+   "ordem": 19.5,
+   "era": "era-1938",
+   "participantes": [
+    "joseph",
+    "straizo",
+    "speedwagon"
+   ],
+   "causas": [
+    "ev-jonathan-morre"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao",
+    "desafio-de-rival"
+   ],
+   "muda": [
+    {
+     "personagem": "straizo",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-2",
+   "lugar": "nova-york"
+  },
+  {
+   "id": "ev-santana",
+   "titulo": "Joseph resgata Speedwagon de Stroheim; Stroheim se explode e ajuda Joseph a petrificar Santana",
+   "ordem": 19.8,
+   "era": "era-1938",
+   "participantes": [
+    "joseph",
+    "speedwagon",
+    "stroheim",
+    "santana"
+   ],
+   "causas": [
+    "ev-straizo"
+   ],
+   "gatilhos": [
+    "monstro-solto",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-2"
+  },
+  {
+   "id": "ev-esidisi",
+   "titulo": "Joseph derrota Esidisi, que morre ao sol depois de ser expulso do corpo de Suzi Q",
+   "ordem": 20.5,
+   "era": "era-1938",
+   "participantes": [
+    "joseph",
+    "caesar",
+    "esidisi",
+    "suzi-q"
+   ],
+   "causas": [
+    "ev-homens-pilar"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "mudanca-de-corpo"
+   ],
+   "muda": [
+    {
+     "personagem": "esidisi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-2"
+  },
+  {
+   "id": "ev-wamuu",
+   "titulo": "Joseph vence Wamuu numa corrida de bigas",
+   "ordem": 21.5,
+   "era": "era-1938",
+   "participantes": [
+    "joseph",
+    "wamuu"
+   ],
+   "causas": [
+    "ev-caesar"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "wamuu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-2"
+  },
+  {
+   "id": "ev-lisa-lisa",
+   "titulo": "Lisa Lisa se revela Elizabeth, mãe de Joseph; Joseph casa com Suzi Q",
+   "ordem": 22.5,
+   "era": "era-1938",
+   "participantes": [
+    "joseph",
+    "lisa-lisa",
+    "suzi-q"
+   ],
+   "causas": [
+    "ev-kars-espaco"
+   ],
+   "gatilhos": [
+    "verdadeira-origem",
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-2"
+  },
+  {
+   "id": "ev-kakyoin-entra",
+   "titulo": "Jotaro salva Kakyoin, que entra no grupo; Avdol derrota Polnareff, que também entra",
+   "ordem": 30.5,
+   "era": "era-1989",
+   "participantes": [
+    "jotaro",
+    "kakyoin",
+    "avdol",
+    "polnareff"
+   ],
+   "causas": [
+    "ev-dio-volta"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-3"
+  },
+  {
+   "id": "ev-geil",
+   "titulo": "Polnareff, com Kakyoin, mata J. Geil; Enya é morta pelos próprios aliados",
+   "ordem": 31.3,
+   "era": "era-1989",
+   "participantes": [
+    "polnareff",
+    "kakyoin",
+    "j-geil",
+    "enya"
+   ],
+   "causas": [
+    "ev-cruzados"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "j-geil",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "enya",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-3"
+  },
+  {
+   "id": "ev-ndoul",
+   "titulo": "Jotaro derrota N’Doul, que se mata, e vence D’Arby e Terence",
+   "ordem": 31.6,
+   "era": "era-1989",
+   "participantes": [
+    "jotaro",
+    "ndoul",
+    "darby",
+    "terence"
+   ],
+   "causas": [
+    "ev-geil"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "ataque-surpresa"
+   ],
+   "muda": [
+    {
+     "personagem": "ndoul",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-3",
+   "lugar": "egito"
+  },
+  {
+   "id": "ev-josuke-filho",
+   "titulo": "Josuke conhece o grupo de Joseph e descobre ser filho ilegítimo dele",
+   "ordem": 39.5,
+   "era": "era-1999",
+   "participantes": [
+    "josuke",
+    "joseph",
+    "jotaro"
+   ],
+   "causas": [
+    "ev-dio-morre"
+   ],
+   "gatilhos": [
+    "verdadeira-origem",
+    "pai-ausente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-4",
+   "lugar": "morioh"
+  },
+  {
+   "id": "ev-koichi",
+   "titulo": "Keicho fere Koichi com a Flecha; Koichi sobrevive e desperta um Stand",
+   "ordem": 40.3,
+   "era": "era-1999",
+   "participantes": [
+    "keicho",
+    "koichi",
+    "okuyasu",
+    "josuke"
+   ],
+   "causas": [
+    "ev-morioh"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-4",
+   "lugar": "morioh"
+  },
+  {
+   "id": "ev-otoishi",
+   "titulo": "Josuke derrota Akira Otoishi",
+   "ordem": 41.5,
+   "era": "era-1999",
+   "participantes": [
+    "josuke",
+    "otoishi",
+    "okuyasu"
+   ],
+   "causas": [
+    "ev-keicho"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-4",
+   "lugar": "morioh"
+  },
+  {
+   "id": "ev-terunosuke",
+   "titulo": "Yuya Fungami ajuda na luta contra Terunosuke Miyamoto",
+   "ordem": 41.7,
+   "era": "era-1999",
+   "participantes": [
+    "yuya",
+    "terunosuke",
+    "josuke"
+   ],
+   "causas": [
+    "ev-morioh"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-4",
+   "lugar": "morioh"
+  },
+  {
+   "id": "ev-narancia",
+   "titulo": "Diavolo mata Narancia durante a luta do Silver Chariot Requiem",
+   "ordem": 51.5,
+   "era": "era-2001",
+   "participantes": [
+    "diavolo",
+    "narancia",
+    "giorno",
+    "polnareff"
+   ],
+   "causas": [
+    "ev-abbacchio"
+   ],
+   "gatilhos": [
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "narancia",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-5",
+   "lugar": "roma"
+  },
+  {
+   "id": "ev-polnareff-flecha",
+   "titulo": "Diavolo aleija Polnareff, que usa a última Flecha em si mesmo",
+   "ordem": 51.7,
+   "era": "era-2001",
+   "participantes": [
+    "diavolo",
+    "polnareff",
+    "bucciarati"
+   ],
+   "causas": [
+    "ev-narancia"
+   ],
+   "gatilhos": [
+    "nova-transformacao",
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-5",
+   "lugar": "roma"
+  },
+  {
+   "id": "ev-stone-free",
+   "titulo": "Jolyne fura o dedo no pingente do pai e seu Stand, Stone Free, desperta",
+   "ordem": 60.1,
+   "era": "era-2011",
+   "participantes": [
+    "jolyne"
+   ],
+   "causas": [
+    "ev-jolyne-presa"
+   ],
+   "gatilhos": [
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-stone-ocean"
+   ],
+   "arco": "parte-6",
+   "lugar": "prisao-green-dolphin"
+  },
+  {
+   "id": "ev-discos",
+   "titulo": "Jotaro vem libertar a filha, mas Whitesnake tira dele memórias e Star Platinum em dois discos",
+   "ordem": 60.2,
+   "era": "era-2011",
+   "participantes": [
+    "jotaro",
+    "jolyne",
+    "pucci"
+   ],
+   "causas": [
+    "ev-stone-free"
+   ],
+   "gatilhos": [
+    "ataque-surpresa",
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-stone-ocean"
+   ],
+   "arco": "parte-6",
+   "lugar": "prisao-green-dolphin"
+  },
+  {
+   "id": "ev-pucci-revelado",
+   "titulo": "o usuário de Whitesnake se revela o capelão Enrico Pucci; o Bebê Verde nasce de um osso de Dio",
+   "ordem": 60.5,
+   "era": "era-2011",
+   "participantes": [
+    "pucci",
+    "jolyne",
+    "emporio",
+    "ermes",
+    "anasui",
+    "weather",
+    "foo-fighters"
+   ],
+   "causas": [
+    "ev-discos"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "revelacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-stone-ocean"
+   ],
+   "arco": "parte-6",
+   "lugar": "prisao-green-dolphin"
+  },
+  {
+   "id": "ev-foo-fighters",
+   "titulo": "Foo Fighters é ferida de morte salvando Anasui e recuperando um disco; Pucci se funde ao Bebê Verde",
+   "ordem": 60.7,
+   "era": "era-2011",
+   "participantes": [
+    "foo-fighters",
+    "anasui",
+    "pucci",
+    "jolyne"
+   ],
+   "causas": [
+    "ev-pucci-revelado"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "nova-transformacao"
+   ],
+   "muda": [
+    {
+     "personagem": "foo-fighters",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-stone-ocean"
+   ],
+   "arco": "parte-6",
+   "lugar": "prisao-green-dolphin"
+  },
+  {
+   "id": "ev-tusk",
+   "titulo": "uma esfera de Gyro devolve por instantes os passos a Johnny; ele entra na corrida e desperta o Tusk",
+   "ordem": 70.3,
+   "era": "era-sbr",
+   "participantes": [
+    "johnny",
+    "gyro"
+   ],
+   "causas": [
+    "ev-sbr"
+   ],
+   "gatilhos": [
+    "treino-com-mestre",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sbr"
+   ],
+   "arco": "parte-7",
+   "lugar": "eua-1890",
+   "cont": "universo-2"
+  },
+  {
+   "id": "ev-ferdinand",
+   "titulo": "assassinos atacam a dupla; o Scary Monsters do Dr. Ferdinand transforma aldeões em dinossauros",
+   "ordem": 70.6,
+   "era": "era-sbr",
+   "participantes": [
+    "johnny",
+    "gyro",
+    "ferdinand",
+    "diego"
+   ],
+   "causas": [
+    "ev-tusk"
+   ],
+   "gatilhos": [
+    "ataque-surpresa",
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sbr"
+   ],
+   "arco": "parte-7",
+   "lugar": "eua-1890",
+   "cont": "universo-2"
+  },
+  {
+   "id": "ev-lucy-cadaver",
+   "titulo": "Lucy Steel descobre o plano de Valentine, é capturada e se funde ao Cadáver",
+   "ordem": 71.5,
+   "era": "era-sbr",
+   "participantes": [
+    "lucy",
+    "valentine",
+    "steven"
+   ],
+   "causas": [
+    "ev-sandman"
+   ],
+   "gatilhos": [
+    "membro-capturado",
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sbr"
+   ],
+   "arco": "parte-7",
+   "lugar": "eua-1890",
+   "cont": "universo-2"
+  },
+  {
+   "id": "ev-gyro-morre",
+   "titulo": "Valentine, com o Cadáver completo, vence a dupla e mata Gyro",
+   "ordem": 72.3,
+   "era": "era-sbr",
+   "participantes": [
+    "valentine",
+    "gyro",
+    "johnny"
+   ],
+   "causas": [
+    "ev-diego"
+   ],
+   "gatilhos": [
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "gyro",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-sbr"
+   ],
+   "arco": "parte-7",
+   "lugar": "eua-1890",
+   "cont": "universo-2"
+  },
+  {
+   "id": "ev-valentine-morre",
+   "titulo": "Johnny aperfeiçoa a Rotação e mata Valentine, que oferecia trazer Gyro de volta",
+   "ordem": 72.5,
+   "era": "era-sbr",
+   "participantes": [
+    "johnny",
+    "valentine"
+   ],
+   "causas": [
+    "ev-gyro-morre"
+   ],
+   "gatilhos": [
+    "oferta-de-poder",
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "valentine",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-sbr"
+   ],
+   "arco": "parte-7",
+   "lugar": "eua-1890",
+   "cont": "universo-2"
+  },
+  {
+   "id": "ev-diego-alt",
+   "titulo": "o Diego de outra dimensão rouba o Cadáver e chega em primeiro; Lucy o destrói e Pocoloco fica com a vitória",
+   "ordem": 72.8,
+   "era": "era-sbr",
+   "participantes": [
+    "diego-alt",
+    "johnny",
+    "lucy",
+    "pocoloco"
+   ],
+   "causas": [
+    "ev-valentine-morre"
+   ],
+   "gatilhos": [
+    "reliquia-roubada",
+    "liga-ou-campeonato"
+   ],
+   "muda": [
+    {
+     "personagem": "diego-alt",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-sbr"
+   ],
+   "arco": "parte-7",
+   "lugar": "eua-1890",
+   "cont": "universo-2"
+  },
+  {
+   "id": "ev-josuke-origem",
+   "titulo": "Josuke descobre ser a fusão de Yoshikage Kira e Josefumi Kujo",
+   "ordem": 80.3,
+   "era": "era-jojolion",
+   "participantes": [
+    "josuke-8",
+    "yasuho",
+    "holy"
+   ],
+   "causas": [
+    "ev-jojolion"
+   ],
+   "gatilhos": [
+    "verdadeira-origem",
+    "perda-de-memoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojolion"
+   ],
+   "arco": "parte-8",
+   "lugar": "morioh",
+   "cont": "universo-2"
+  },
+  {
+   "id": "ev-pomar",
+   "titulo": "Jobin incendeia o pomar dos Higashikata; Tsurugi engana os Humanos-Rocha com um galho falso",
+   "ordem": 80.5,
+   "era": "era-jojolion",
+   "participantes": [
+    "jobin",
+    "tsurugi",
+    "josuke-8",
+    "norisuke"
+   ],
+   "causas": [
+    "ev-josuke-origem"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao",
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojolion"
+   ],
+   "arco": "parte-8",
+   "lugar": "morioh",
+   "cont": "universo-2"
+  },
+  {
+   "id": "ev-mamezuku",
+   "titulo": "Mamezuku é ferido de morte numa emboscada e desperta a Rotação no Stand de Josuke",
+   "ordem": 80.7,
+   "era": "era-jojolion",
+   "participantes": [
+    "mamezuku",
+    "josuke-8",
+    "yasuho",
+    "toru"
+   ],
+   "causas": [
+    "ev-pomar"
+   ],
+   "gatilhos": [
+    "mestre-se-sacrifica",
+    "despertar-de-poder"
+   ],
+   "muda": [
+    {
+     "personagem": "mamezuku",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojolion"
+   ],
+   "arco": "parte-8",
+   "lugar": "morioh",
+   "cont": "universo-2"
+  },
+  {
+   "id": "ev-kaato",
+   "titulo": "Kaato obriga Toru a levar a maldição de Tsurugi e os dois morrem; Jobin morre pela calamidade",
+   "ordem": 80.9,
+   "era": "era-jojolion",
+   "participantes": [
+    "kaato",
+    "toru",
+    "tsurugi",
+    "jobin",
+    "norisuke"
+   ],
+   "causas": [
+    "ev-mamezuku"
+   ],
+   "gatilhos": [
+    "maldicao",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "kaato",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "jobin",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojolion"
+   ],
+   "arco": "parte-8",
+   "lugar": "morioh",
+   "cont": "universo-2"
+  },
+  {
+   "id": "ev-jojolion-fim",
+   "titulo": "Josuke visita Holy, aceita não ser nem Josefumi nem Kira, e a família se reúne numa confeitaria",
+   "ordem": 81.5,
+   "era": "era-jojolion",
+   "participantes": [
+    "josuke-8",
+    "holy",
+    "yasuho",
+    "norisuke",
+    "tsurugi"
+   ],
+   "causas": [
+    "ev-toru"
+   ],
+   "gatilhos": [
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojolion"
+   ],
+   "arco": "parte-8",
+   "lugar": "morioh",
+   "cont": "universo-2"
+  },
+  {
+   "id": "ev-rohan-assalto",
+   "titulo": "Jodio, Dragona, Paco e Usagi vão roubar Rohan Kishibe na Ilha Grande; o November Rain o derruba",
+   "ordem": 89.5,
+   "era": "era-jojolion",
+   "participantes": [
+    "jodio",
+    "dragona",
+    "paco",
+    "usagi",
+    "rohan-9"
+   ],
+   "causas": [
+    "ev-toru"
+   ],
+   "gatilhos": [
+    "roubo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojolands"
+   ],
+   "arco": "parte-9",
+   "lugar": "havai",
+   "cont": "universo-2"
+  },
+  {
+   "id": "ev-bobby-jean",
+   "titulo": "Jodio mata Bobby Jean e captura Lulu num hospital",
+   "ordem": 90.5,
+   "era": "era-jojolion",
+   "participantes": [
+    "jodio",
+    "bobby-jean",
+    "lulu"
+   ],
+   "causas": [
+    "ev-jojolands"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [
+    {
+     "personagem": "bobby-jean",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojolands"
+   ],
+   "arco": "parte-9",
+   "lugar": "havai",
+   "cont": "universo-2"
+  },
+  {
+   "id": "ev-ningbo",
+   "titulo": "Paco e Usagi matam Ningbo; Lulu sufoca Laem Chabang com seu Stand",
+   "ordem": 90.7,
+   "era": "era-jojolion",
+   "participantes": [
+    "paco",
+    "usagi",
+    "ningbo",
+    "laem",
+    "lulu",
+    "meryl"
+   ],
+   "causas": [
+    "ev-bobby-jean"
+   ],
+   "gatilhos": [
+    "ataque-surpresa",
+    "aliado-improvavel"
+   ],
+   "muda": [
+    {
+     "personagem": "ningbo",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "laem",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojolands"
+   ],
+   "arco": "parte-9",
+   "lugar": "havai",
+   "cont": "universo-2"
+  },
+  {
+   "id": "ev-key-west",
+   "titulo": "Key West rouba a Rocha de Lava, mas Jodio e Dragona a vencem e retomam a pedra",
+   "ordem": 91.5,
+   "era": "era-jojolion",
+   "participantes": [
+    "key-west",
+    "jodio",
+    "dragona"
+   ],
+   "causas": [
+    "ev-ningbo"
+   ],
+   "gatilhos": [
+    "reliquia-roubada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojolands"
+   ],
+   "arco": "parte-9",
+   "lugar": "havai",
+   "cont": "universo-2"
+  },
+  {
+   "id": "ev-hacca-foge",
+   "titulo": "preso pela Marinha, Hacca assina a transferência, mata um agente e some; a Rocha de Lava se desfaz",
+   "ordem": 92,
+   "era": "era-jojolion",
+   "participantes": [
+    "hacca",
+    "jodio",
+    "dragona",
+    "charming-man"
+   ],
+   "causas": [
+    "ev-key-west"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "perda-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojolands"
+   ],
+   "arco": "parte-9",
+   "lugar": "havai",
+   "cont": "universo-2"
+  },
+  {
    "id": "ev-dio-adotado",
    "titulo": "Dio Brando é adotado pelos Joestar; envenena o pai Dario",
    "ordem": 10,
@@ -204,33 +1220,20 @@
   },
   {
    "id": "ev-kars-espaco",
-   "titulo": "Kars é lançado ao espaço e congela; Esidisi e Wamuu morrem",
+   "titulo": "Joseph usa o Super Aja num vulcão e Kars é lançado ao espaço, onde congela",
    "ordem": 22,
    "era": "era-1938",
    "participantes": [
     "joseph",
-    "kars",
-    "esidisi",
-    "wamuu"
+    "kars"
    ],
    "causas": [
-    "ev-caesar"
+    "ev-wamuu"
    ],
    "gatilhos": [
     "grande-guerra-final"
    ],
-   "muda": [
-    {
-     "personagem": "esidisi",
-     "campo": "vivo",
-     "valor": false
-    },
-    {
-     "personagem": "wamuu",
-     "campo": "vivo",
-     "valor": false
-    }
-   ],
+   "muda": [],
    "fontes": [
     "wp-jojo-personagens"
    ],
@@ -573,11 +1576,10 @@
     "giorno",
     "bucciarati",
     "diavolo",
-    "narancia",
     "polnareff"
    ],
    "causas": [
-    "ev-abbacchio"
+    "ev-polnareff-flecha"
    ],
    "gatilhos": [
     "grande-guerra-final",
@@ -586,11 +1588,6 @@
    "muda": [
     {
      "personagem": "bucciarati",
-     "campo": "vivo",
-     "valor": false
-    },
-    {
-     "personagem": "narancia",
      "campo": "vivo",
      "valor": false
     }

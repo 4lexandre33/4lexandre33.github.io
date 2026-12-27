@@ -896,6 +896,877 @@
     "wp-zatch-personagens"
    ],
    "genero": "m"
+  },
+  {
+   "id": "dauwan-bell",
+   "nome": "Dauwan Bell",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "seitaro",
+   "nome": "Seitaro Takamine",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hana",
+   "nome": "Hana Takamine",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "suzy",
+   "nome": "Suzy Mizuno",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "li-akron",
+   "nome": "Li-akron",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "white",
+   "nome": "White",
+   "papel": "neutro",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "faudo",
+   "nome": "Faudo",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hyde",
+   "nome": "Hyde",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eido",
+   "nome": "Eido Kubozuka",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shin-akiyama",
+   "nome": "Shin Akiyama",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ruku",
+   "nome": "Ruku",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "steng",
+   "nome": "Steng",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "british-gentleman",
+   "nome": "Cavalheiro Britânico",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rops",
+   "nome": "Rops",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "apollo",
+   "nome": "Apollo Genesis",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "danny-z",
+   "nome": "Danny",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "goldo",
+   "nome": "Mr. Goldo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zaruchim",
+   "nome": "Zaruchim",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cherish",
+   "nome": "Cherish",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "riya",
+   "nome": "Riya",
+   "papel": "aliado",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aleshie",
+   "nome": "Aleshie",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nicole",
+   "nome": "Nicole",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "momon",
+   "nome": "Momon",
+   "papel": "aliado",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "elle",
+   "nome": "Elle Chivas",
+   "papel": "parceira",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "laushin",
+   "nome": "Laushin Mo",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fango",
+   "nome": "Fango",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alder",
+   "nome": "Adler",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jedun",
+   "nome": "Jedun",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ashron",
+   "nome": "Ashron",
+   "papel": "aliado",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gensou",
+   "nome": "Gensou",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pamoon",
+   "nome": "Pamoon",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "belgim",
+   "nome": "Belgim E.O.",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tsao-lon",
+   "nome": "Tsao-lon",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dalia",
+   "nome": "Dalia Anjé",
+   "papel": "parceira",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lance",
+   "nome": "Lance",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "naomi",
+   "nome": "Naomi",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kory",
+   "nome": "Kory",
+   "papel": "aliado",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dartagnan",
+   "nome": "Professor D'Artagnan",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kane",
+   "nome": "Kane",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yamanaka",
+   "nome": "Yamanaka",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "iwajima",
+   "nome": "Iwajima",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mariko",
+   "nome": "Marylou",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "victoream",
+   "nome": "Victoream",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mir",
+   "nome": "Mir",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shelby",
+   "nome": "Shelby",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "roberto-vile",
+   "nome": "Roberto Vile",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "willy",
+   "nome": "Willy",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "goren",
+   "nome": "Goren",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "maurice",
+   "nome": "Maurice",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "john-owen",
+   "nome": "John Owen",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gelios",
+   "nome": "Gelios",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "albert",
+   "nome": "Albert",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alm",
+   "nome": "Alm",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dalmos",
+   "nome": "Dalmos",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rin-vise",
+   "nome": "Rin Visé",
+   "papel": "parceiro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eshros",
+   "nome": "Eshros",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "robnos",
+   "nome": "Robnos",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kikuropu",
+   "nome": "Kikuropu",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "baltro",
+   "nome": "Baltro",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "demolt",
+   "nome": "Demolt",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "byonko",
+   "nome": "Byonko",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zoboron",
+   "nome": "Zoboron",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "keith",
+   "nome": "Keith",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gyaron",
+   "nome": "Gyaron",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ted",
+   "nome": "Ted",
+   "papel": "aliado",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kardio",
+   "nome": "Kardio",
+   "papel": "aliado",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gorm",
+   "nome": "Gorm",
+   "papel": "vilão",
+   "especie": "mamodo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "genero": "m"
   }
  ]
 }

@@ -1930,6 +1930,331 @@
     "wp-naruto-personagens"
    ],
    "genero": "f"
+  },
+  {
+   "id": "iruka",
+   "nome": "Iruka Umino",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mizuki",
+   "nome": "Mizuki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gato",
+   "nome": "Gato",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tazuna",
+   "nome": "Tazuna",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ibiki",
+   "nome": "Ibiki Morino",
+   "papel": "examinador",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jirobo",
+   "nome": "Jirobo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-t3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kidomaru",
+   "nome": "Kidomaru",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-t3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sakon",
+   "nome": "Sakon e Ukon",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-t3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tayuya",
+   "nome": "Tayuya",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-t3"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kimimaro",
+   "nome": "Kimimaro",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-naruto-t3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chiyo",
+   "nome": "Chiyo",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-shippuden-t1"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fukasaku",
+   "nome": "Fukasaku",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-shippuden-t8"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "toneri",
+   "nome": "Toneri Ōtsutsuki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-the-last"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hanabi",
+   "nome": "Hanabi Hyūga",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-the-last"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tento",
+   "nome": "Tento",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mugino",
+   "nome": "Mugino",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ao",
+   "nome": "Ao",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "koji",
+   "nome": "Koji Kashin",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "delta",
+   "nome": "Delta",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "boro",
+   "nome": "Boro",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "daemon",
+   "nome": "Daemon",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jura",
+   "nome": "Jura",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hidari",
+   "nome": "Hidari",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryu",
+   "nome": "Ryu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "matsuri",
+   "nome": "Matsuri",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "genero": "f"
   }
  ]
 }

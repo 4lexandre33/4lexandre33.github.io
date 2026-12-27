@@ -710,6 +710,995 @@
    "lugar": "vale-do-fim"
   },
   {
+   "id": "ev-iruka",
+   "titulo": "Mizuki engana Naruto para roubar um pergaminho, e Iruka revela que a Nove-Caudas está selada nele",
+   "ordem": 29.5,
+   "era": "era-parte-1",
+   "participantes": [
+    "naruto-uzumaki",
+    "iruka",
+    "mizuki"
+   ],
+   "causas": [
+    "ev-kurama-selada"
+   ],
+   "gatilhos": [
+    "verdadeira-origem",
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-naruto-t1"
+   ],
+   "arco": "arco-time-7",
+   "lugar": "konoha"
+  },
+  {
+   "id": "ev-sinos",
+   "titulo": "Kakashi aplica o teste dos sinos e aprova o Time 7 quando Sasuke e Sakura dividem a comida com Naruto",
+   "ordem": 30.2,
+   "era": "era-parte-1",
+   "participantes": [
+    "kakashi-hatake",
+    "naruto-uzumaki",
+    "sasuke-uchiha",
+    "sakura-haruno"
+   ],
+   "causas": [
+    "ev-time-7-formado"
+   ],
+   "gatilhos": [
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-naruto-t1"
+   ],
+   "arco": "arco-time-7",
+   "lugar": "konoha"
+  },
+  {
+   "id": "ev-sharingan-sasuke",
+   "titulo": "Sasuke desperta o Sharingan e recebe um golpe destinado a Naruto, que, furioso, usa o chakra da Nove-Caudas",
+   "ordem": 30.6,
+   "era": "era-parte-1",
+   "participantes": [
+    "sasuke-uchiha",
+    "naruto-uzumaki",
+    "haku"
+   ],
+   "causas": [
+    "ev-sinos"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-naruto-t1"
+   ],
+   "arco": "arco-time-7",
+   "lugar": "pais-das-ondas"
+  },
+  {
+   "id": "ev-ponte-naruto",
+   "titulo": "Zabuza mata Gato antes de morrer, o Time 7 enterra Zabuza e Haku, e a ponte ganha o nome de Naruto",
+   "ordem": 31.2,
+   "era": "era-parte-1",
+   "participantes": [
+    "naruto-uzumaki",
+    "gato",
+    "tazuna"
+   ],
+   "causas": [
+    "ev-zabuza-e-haku"
+   ],
+   "gatilhos": [
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "gato",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-naruto-t1"
+   ],
+   "arco": "arco-time-7",
+   "lugar": "pais-das-ondas"
+  },
+  {
+   "id": "ev-primeira-fase",
+   "titulo": "na primeira fase do Exame Chūnin, Ibiki revela que a décima pergunta testa a determinação, e Naruto passa sem responder nada",
+   "ordem": 31.5,
+   "era": "era-parte-1",
+   "participantes": [
+    "ibiki",
+    "naruto-uzumaki"
+   ],
+   "causas": [
+    "ev-ponte-naruto"
+   ],
+   "gatilhos": [
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-naruto-t1"
+   ],
+   "arco": "arco-exame-chunin",
+   "lugar": "konoha"
+  },
+  {
+   "id": "ev-selo-amaldicoado",
+   "titulo": "na Floresta da Morte, Orochimaru disfarçado deixa uma marca em Sasuke",
+   "ordem": 31.7,
+   "era": "era-parte-1",
+   "participantes": [
+    "orochimaru",
+    "sasuke-uchiha",
+    "naruto-uzumaki",
+    "sakura-haruno"
+   ],
+   "causas": [
+    "ev-primeira-fase"
+   ],
+   "gatilhos": [
+    "poder-selado-dentro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-naruto-t1"
+   ],
+   "arco": "arco-exame-chunin",
+   "lugar": "floresta-da-morte"
+  },
+  {
+   "id": "ev-gaara-chuva",
+   "titulo": "Gaara mata uma equipe de genins da Chuva diante do Time 8",
+   "ordem": 31.8,
+   "era": "era-parte-1",
+   "participantes": [
+    "gaara",
+    "hinata-hyuga",
+    "kiba-inuzuka",
+    "shino-aburame"
+   ],
+   "causas": [
+    "ev-primeira-fase"
+   ],
+   "gatilhos": [
+    "monstro-solto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-naruto-t1"
+   ],
+   "arco": "arco-exame-chunin",
+   "lugar": "floresta-da-morte"
+  },
+  {
+   "id": "ev-anime-konohamaru",
+   "titulo": "num episódio só do anime, a turma de Konohamaru faz uma reportagem com entrevistas antes da segunda fase",
+   "ordem": 31.6,
+   "era": "era-parte-1",
+   "participantes": [
+    "konohamaru-sarutobi",
+    "naruto-uzumaki"
+   ],
+   "causas": [
+    "ev-primeira-fase"
+   ],
+   "gatilhos": [
+    "acaso"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-naruto-t1"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "ev-itachi-konoha",
+   "titulo": "Itachi e Kisame atacam Naruto, o Tsukuyomi derruba Sasuke, e Jiraiya expulsa os dois",
+   "ordem": 32.5,
+   "era": "era-parte-1",
+   "participantes": [
+    "itachi-uchiha",
+    "kisame-hoshigaki",
+    "naruto-uzumaki",
+    "sasuke-uchiha",
+    "jiraiya"
+   ],
+   "causas": [
+    "ev-invasao-de-orochimaru"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-naruto-t3"
+   ],
+   "arco": "arco-partida-de-sasuke"
+  },
+  {
+   "id": "ev-rasengan",
+   "titulo": "Naruto vence Kabuto com o Rasengan completo, e Tsunade o protege de Orochimaru",
+   "ordem": 32.8,
+   "era": "era-parte-1",
+   "participantes": [
+    "naruto-uzumaki",
+    "kabuto-yakushi",
+    "tsunade-senju",
+    "orochimaru"
+   ],
+   "causas": [
+    "ev-itachi-konoha"
+   ],
+   "gatilhos": [
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-naruto-t3"
+   ],
+   "arco": "arco-exame-chunin"
+  },
+  {
+   "id": "ev-telhado",
+   "titulo": "Naruto e Sasuke lutam no telhado do hospital até Kakashi separar os dois",
+   "ordem": 33.5,
+   "era": "era-parte-1",
+   "participantes": [
+    "naruto-uzumaki",
+    "sasuke-uchiha",
+    "kakashi-hatake"
+   ],
+   "causas": [
+    "ev-tsunade-hokage"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-naruto-t3"
+   ],
+   "arco": "arco-partida-de-sasuke",
+   "lugar": "konoha"
+  },
+  {
+   "id": "ev-quarteto-som",
+   "titulo": "o Quarteto do Som enfraquece Sasuke, que desacorda Sakura e vai embora",
+   "ordem": 33.7,
+   "era": "era-parte-1",
+   "participantes": [
+    "sasuke-uchiha",
+    "sakura-haruno",
+    "jirobo",
+    "kidomaru",
+    "sakon",
+    "tayuya"
+   ],
+   "causas": [
+    "ev-telhado"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-naruto-t3"
+   ],
+   "arco": "arco-partida-de-sasuke",
+   "lugar": "konoha"
+  },
+  {
+   "id": "ev-esquadrao-resgate",
+   "titulo": "Shikamaru forma o esquadrão de resgate de Sasuke com Naruto, Neji, Choji e Kiba; Choji toma as três pílulas e vence Jirobo",
+   "ordem": 33.8,
+   "era": "era-parte-1",
+   "participantes": [
+    "shikamaru-nara",
+    "naruto-uzumaki",
+    "neji-hyuga",
+    "choji-akimichi",
+    "kiba-inuzuka",
+    "jirobo"
+   ],
+   "causas": [
+    "ev-quarteto-som"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-naruto-t3"
+   ],
+   "arco": "arco-partida-de-sasuke"
+  },
+  {
+   "id": "ev-kimimaro",
+   "titulo": "os irmãos da Areia chegam; Kankuro mata Sakon e Ukon, Temari vence Tayuya, e Gaara enterra Kimimaro, que morre",
+   "ordem": 33.9,
+   "era": "era-parte-1",
+   "participantes": [
+    "gaara",
+    "kankuro",
+    "temari",
+    "kimimaro",
+    "sakon",
+    "tayuya",
+    "rock-lee"
+   ],
+   "causas": [
+    "ev-esquadrao-resgate"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca"
+   ],
+   "muda": [
+    {
+     "personagem": "kimimaro",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "sakon",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-naruto-t3"
+   ],
+   "arco": "arco-partida-de-sasuke"
+  },
+  {
+   "id": "ev-sasori-luta",
+   "titulo": "Sakura e Chiyo enfrentam Sasori, neto de Chiyo, e Sakura destrói o Terceiro Kazekage dele",
+   "ordem": 39.8,
+   "era": "era-parte-2",
+   "participantes": [
+    "sakura-haruno",
+    "chiyo",
+    "sasori"
+   ],
+   "causas": [
+    "ev-sasuke-parte"
+   ],
+   "gatilhos": [
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-shippuden-t1"
+   ],
+   "arco": "arco-akatsuki",
+   "lugar": "suna"
+  },
+  {
+   "id": "ev-chiyo-morre",
+   "titulo": "Chiyo dá a vida para reviver Gaara",
+   "ordem": 40.5,
+   "era": "era-parte-2",
+   "participantes": [
+    "chiyo",
+    "gaara",
+    "naruto-uzumaki"
+   ],
+   "causas": [
+    "ev-gaara-resgatado"
+   ],
+   "gatilhos": [
+    "mestre-se-sacrifica"
+   ],
+   "muda": [
+    {
+     "personagem": "chiyo",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-shippuden-t1"
+   ],
+   "arco": "arco-akatsuki",
+   "lugar": "suna"
+  },
+  {
+   "id": "ev-modo-sabio",
+   "titulo": "em Myoboku, Fukasaku ensina o Modo Sábio a Naruto",
+   "ordem": 50.5,
+   "era": "era-parte-2",
+   "participantes": [
+    "naruto-uzumaki",
+    "fukasaku"
+   ],
+   "causas": [
+    "ev-jiraiya-morre"
+   ],
+   "gatilhos": [
+    "treino-de-montanha"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-shippuden-t8"
+   ],
+   "arco": "arco-pain",
+   "lugar": "monte-myoboku"
+  },
+  {
+   "id": "ev-kakashi-cai",
+   "titulo": "Kakashi enfrenta o Caminho Asura de Pain, usa o Kamui para salvar Choji e cai",
+   "ordem": 50.7,
+   "era": "era-parte-2",
+   "participantes": [
+    "kakashi-hatake",
+    "nagato",
+    "choji-akimichi"
+   ],
+   "causas": [
+    "ev-modo-sabio"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-shippuden-t8"
+   ],
+   "arco": "arco-pain",
+   "lugar": "konoha"
+  },
+  {
+   "id": "ev-hinata-confessa",
+   "titulo": "Hinata declara seu amor a Naruto e é atingida por Pain; Naruto perde o controle, e Minato aparece na mente dele revelando ser seu pai",
+   "ordem": 50.9,
+   "era": "era-parte-2",
+   "participantes": [
+    "hinata-hyuga",
+    "naruto-uzumaki",
+    "nagato"
+   ],
+   "causas": [
+    "ev-kakashi-cai"
+   ],
+   "gatilhos": [
+    "declaracao",
+    "pai-ausente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-shippuden-t8"
+   ],
+   "arco": "arco-pain",
+   "lugar": "konoha"
+  },
+  {
+   "id": "ev-lua-cai",
+   "titulo": "dois anos depois da guerra, a lua começa a cair por causa de Toneri",
+   "ordem": 59.2,
+   "era": "era-parte-2",
+   "participantes": [
+    "toneri",
+    "kakashi-hatake"
+   ],
+   "causas": [
+    "ev-naruto-vs-sasuke"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-the-last"
+   ],
+   "arco": "arco-epilogo",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-hanabi",
+   "titulo": "Toneri tenta levar Hinata, leva Hanabi no lugar dela, e Kakashi manda Naruto, Hinata, Sakura, Sai e Shikamaru resgatá-la",
+   "ordem": 59.3,
+   "era": "era-parte-2",
+   "participantes": [
+    "toneri",
+    "hinata-hyuga",
+    "hanabi",
+    "naruto-uzumaki",
+    "sakura-haruno",
+    "sai",
+    "shikamaru-nara"
+   ],
+   "causas": [
+    "ev-lua-cai"
+   ],
+   "gatilhos": [
+    "sequestro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-the-last"
+   ],
+   "arco": "arco-epilogo",
+   "lugar": "konoha",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-tenseigan",
+   "titulo": "o grupo destrói o Tenseigan, Naruto salva Hinata, e a lua para",
+   "ordem": 59.4,
+   "era": "era-parte-2",
+   "participantes": [
+    "naruto-uzumaki",
+    "hinata-hyuga",
+    "sakura-haruno",
+    "sai",
+    "shikamaru-nara"
+   ],
+   "causas": [
+    "ev-hanabi"
+   ],
+   "gatilhos": [
+    "reliquia-roubada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-the-last"
+   ],
+   "arco": "arco-epilogo",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-toneri",
+   "titulo": "na lua, Naruto vence Toneri com um soco, poupa a vida dele, e Toneri fica na lua para se redimir",
+   "ordem": 59.5,
+   "era": "era-parte-2",
+   "participantes": [
+    "naruto-uzumaki",
+    "toneri"
+   ],
+   "causas": [
+    "ev-tenseigan"
+   ],
+   "gatilhos": [
+    "inimigo-ferido-a-merce"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-the-last"
+   ],
+   "arco": "arco-epilogo",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-cachecol",
+   "titulo": "Naruto conta que o cachecol foi presente da mãe; ele e Hinata se declaram, e os créditos mostram o casamento",
+   "ordem": 59.6,
+   "era": "era-parte-2",
+   "participantes": [
+    "naruto-uzumaki",
+    "hinata-hyuga"
+   ],
+   "causas": [
+    "ev-toneri"
+   ],
+   "gatilhos": [
+    "declaracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-the-last"
+   ],
+   "arco": "arco-epilogo",
+   "lugar": "konoha",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-chunin-boruto",
+   "titulo": "Boruto treina com Sasuke e entra no Exame Chūnin com Sarada e Mitsuki, mas é desclassificado por usar engenhocas",
+   "ordem": 69.5,
+   "era": "era-boruto",
+   "participantes": [
+    "boruto-uzumaki",
+    "sasuke-uchiha",
+    "sarada-uchiha",
+    "mitsuki"
+   ],
+   "causas": [
+    "ev-naruto-hokage"
+   ],
+   "gatilhos": [
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "arco": "arco-otsutsuki",
+   "lugar": "konoha"
+  },
+  {
+   "id": "ev-tento",
+   "titulo": "Boruto vira justiceiro, protege Tento dos bandidos Mujina, e a marca de Momoshiki sela o chakra dele",
+   "ordem": 70.3,
+   "era": "era-boruto",
+   "participantes": [
+    "boruto-uzumaki",
+    "tento"
+   ],
+   "causas": [
+    "ev-momoshiki"
+   ],
+   "gatilhos": [
+    "poder-selado-dentro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "arco": "arco-otsutsuki"
+  },
+  {
+   "id": "ev-kara-descoberta",
+   "titulo": "Sasuke descobre a Kara, organização que caça quem tem marcas",
+   "ordem": 70.4,
+   "era": "era-boruto",
+   "participantes": [
+    "sasuke-uchiha"
+   ],
+   "causas": [
+    "ev-tento"
+   ],
+   "gatilhos": [
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "arco": "arco-otsutsuki"
+  },
+  {
+   "id": "ev-mugino",
+   "titulo": "Mugino morre para os outros fugirem, o time de Konohamaru vence Ao, e o selo de Boruto absorve a técnica de Koji",
+   "ordem": 70.5,
+   "era": "era-boruto",
+   "participantes": [
+    "mugino",
+    "konohamaru-sarutobi",
+    "ao",
+    "boruto-uzumaki",
+    "koji"
+   ],
+   "causas": [
+    "ev-kara-descoberta"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "mugino",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "arco": "arco-otsutsuki"
+  },
+  {
+   "id": "ev-delta",
+   "titulo": "Koji e Delta se infiltram na vila; Naruto vence Delta",
+   "ordem": 71.2,
+   "era": "era-boruto",
+   "participantes": [
+    "koji",
+    "delta",
+    "naruto-uzumaki",
+    "kawaki"
+   ],
+   "causas": [
+    "ev-kawaki-adotado"
+   ],
+   "gatilhos": [
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "arco": "arco-kara",
+   "lugar": "konoha"
+  },
+  {
+   "id": "ev-jigen-sela",
+   "titulo": "Jigen ataca Konoha, sela Naruto num caixão em outra dimensão e fere Sasuke; Isshiki se revela dentro dele",
+   "ordem": 71.4,
+   "era": "era-boruto",
+   "participantes": [
+    "jigen",
+    "naruto-uzumaki",
+    "sasuke-uchiha",
+    "isshiki-otsutsuki"
+   ],
+   "causas": [
+    "ev-delta"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "arco": "arco-kara",
+   "lugar": "konoha"
+  },
+  {
+   "id": "ev-boro",
+   "titulo": "Momoshiki toma o corpo de Boruto e mata Boro; Amado se mostra aliado de Koji",
+   "ordem": 71.6,
+   "era": "era-boruto",
+   "participantes": [
+    "boruto-uzumaki",
+    "boro",
+    "amado"
+   ],
+   "causas": [
+    "ev-jigen-sela"
+   ],
+   "gatilhos": [
+    "mudanca-de-corpo"
+   ],
+   "muda": [
+    {
+     "personagem": "boro",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "arco": "arco-kara"
+  },
+  {
+   "id": "ev-baryon",
+   "titulo": "Naruto e Kurama usam o Modo Bárion e se sacrificam para deter Isshiki; Kurama morre",
+   "ordem": 71.9,
+   "era": "era-boruto",
+   "participantes": [
+    "naruto-uzumaki",
+    "kurama",
+    "isshiki-otsutsuki"
+   ],
+   "causas": [
+    "ev-boro"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "arco": "arco-kara",
+   "lugar": "konoha"
+  },
+  {
+   "id": "ev-rinnegan",
+   "titulo": "Momoshiki, no controle de Boruto, destrói o Rinnegan de Sasuke, e Boruto retoma o controle",
+   "ordem": 72.2,
+   "era": "era-boruto",
+   "participantes": [
+    "boruto-uzumaki",
+    "sasuke-uchiha"
+   ],
+   "causas": [
+    "ev-isshiki-morre"
+   ],
+   "gatilhos": [
+    "perda-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "arco": "arco-kara"
+  },
+  {
+   "id": "ev-code-recruta",
+   "titulo": "Code recruta Eida e Daemon; Eida tem o Senrigan e encanta as pessoas",
+   "ordem": 72.5,
+   "era": "era-boruto",
+   "participantes": [
+    "code",
+    "eida",
+    "daemon"
+   ],
+   "causas": [
+    "ev-isshiki-morre"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "arco": "arco-onipotencia"
+  },
+  {
+   "id": "ev-kawaki-capturado",
+   "titulo": "Kawaki deixa a vila e é capturado por Code; Boruto chega e manifesta o Byakugan de Momoshiki",
+   "ordem": 72.6,
+   "era": "era-boruto",
+   "participantes": [
+    "kawaki",
+    "code",
+    "boruto-uzumaki"
+   ],
+   "causas": [
+    "ev-code-recruta"
+   ],
+   "gatilhos": [
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "arco": "arco-onipotencia"
+  },
+  {
+   "id": "ev-daemon",
+   "titulo": "Code captura Amado, mas Daemon vence Code, que jura vingança",
+   "ordem": 72.8,
+   "era": "era-boruto",
+   "participantes": [
+    "code",
+    "amado",
+    "daemon"
+   ],
+   "causas": [
+    "ev-kawaki-capturado"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "arco": "arco-onipotencia"
+  },
+  {
+   "id": "ev-eida-deserta",
+   "titulo": "Eida e Daemon passam para Konoha; Amado conta que Delta é clone da filha dele; Code parte a Dez-Caudas em monstros",
+   "ordem": 72.9,
+   "era": "era-boruto",
+   "participantes": [
+    "eida",
+    "daemon",
+    "amado",
+    "delta",
+    "code"
+   ],
+   "causas": [
+    "ev-daemon"
+   ],
+   "gatilhos": [
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "arco": "arco-onipotencia",
+   "lugar": "konoha"
+  },
+  {
+   "id": "ev-himawari",
+   "titulo": "Jura e Hidari vão atrás de Himawari, que carrega o renascimento de Kurama e usa o Modo Bijū",
+   "ordem": 81.3,
+   "era": "era-two-blue-vortex",
+   "participantes": [
+    "jura",
+    "hidari",
+    "himawari-uzumaki"
+   ],
+   "causas": [
+    "ev-clones-da-arvore"
+   ],
+   "gatilhos": [
+    "naruto:arvore-divina"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "arco": "arco-two-blue-vortex",
+   "lugar": "konoha"
+  },
+  {
+   "id": "ev-jura-fere",
+   "titulo": "Jura fere Boruto gravemente; Boruto lembra do treino com Koji e do Jippō, e Gaara é atacado no País do Vento",
+   "ordem": 81.5,
+   "era": "era-two-blue-vortex",
+   "participantes": [
+    "jura",
+    "boruto-uzumaki",
+    "gaara"
+   ],
+   "causas": [
+    "ev-himawari"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "arco": "arco-two-blue-vortex"
+  },
+  {
+   "id": "ev-matsuri",
+   "titulo": "Konohamaru e os ninjas da Areia enfrentam os clones Ryu e Matsuri, e Konohamaru precisa trair Matsuri",
+   "ordem": 81.7,
+   "era": "era-two-blue-vortex",
+   "participantes": [
+    "konohamaru-sarutobi",
+    "ryu",
+    "matsuri"
+   ],
+   "causas": [
+    "ev-jura-fere"
+   ],
+   "gatilhos": [
+    "lealdade-dividida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "arco": "arco-two-blue-vortex",
+   "lugar": "suna"
+  },
+  {
+   "id": "ev-ohirume",
+   "titulo": "Sarada desperta o Mangekyō Sharingan e cria Ōhirume; Boruto e Kawaki se unem contra Jura até Delta tirar os dois de lá",
+   "ordem": 81.9,
+   "era": "era-two-blue-vortex",
+   "participantes": [
+    "sarada-uchiha",
+    "boruto-uzumaki",
+    "kawaki",
+    "jura",
+    "delta"
+   ],
+   "causas": [
+    "ev-matsuri"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca",
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-boruto-capitulos"
+   ],
+   "arco": "arco-two-blue-vortex"
+  },
+  {
    "id": "ev-naruto-hokage",
    "titulo": "Kakashi vira o Sexto Hokage; Naruto casa com Hinata e vira o Sétimo",
    "ordem": 60,

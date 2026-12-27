@@ -15,6 +15,26 @@
    "id": "wp-db-super",
    "titulo": "Dragon Ball Super — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Super"
+  },
+  {
+   "id": "wp-db-episodios",
+   "titulo": "List of Dragon Ball episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_episodes"
+  },
+  {
+   "id": "wp-dbz-episodios",
+   "titulo": "List of Dragon Ball Z episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_Z_episodes"
+  },
+  {
+   "id": "wp-dbs-capitulos",
+   "titulo": "List of Dragon Ball Super chapters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_Super_chapters"
+  },
+  {
+   "id": "wp-resurrection-f",
+   "titulo": "Dragon Ball Z: Resurrection 'F' — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z:_Resurrection_%27F%27"
   }
  ],
  "obras": [

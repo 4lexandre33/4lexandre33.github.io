@@ -1173,6 +1173,513 @@
     "wp-iy-personagens"
    ],
    "genero": "f"
+  },
+  {
+   "id": "a-un",
+   "nome": "A-Un",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "demonio-joia",
+   "nome": "Demônio da Joia de Quatro Almas",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "juromaru",
+   "nome": "Juromaru",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kageromaru",
+   "nome": "Kageromaru",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "muso",
+   "nome": "Muso (Onigumo)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "moryomaru",
+   "nome": "Moryomaru",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "infante",
+   "nome": "o Infante",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shiori",
+   "nome": "Shiori",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "goryomaru",
+   "nome": "Goryomaru",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hosenki-1",
+   "nome": "Hosenki I",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hosenki-2",
+   "nome": "Hosenki II",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "naohi",
+   "nome": "Naohi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takechiyo",
+   "nome": "Takechiyo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "riku",
+   "nome": "Riku",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jyubei",
+   "nome": "Jyubei",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rion",
+   "nome": "Rion",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "osamu-kirin",
+   "nome": "Osamu Kirin",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kyuki",
+   "nome": "Kyūki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tokotsu",
+   "nome": "Tōkotsu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "konton",
+   "nome": "Konton",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "totetsu",
+   "nome": "Tōtetsu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jakotsumaru",
+   "nome": "Jakotsumaru",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "buyo",
+   "nome": "Buyo (gato)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ayumi",
+   "nome": "Ayumi",
+   "papel": "amiga",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "eri",
+   "nome": "Eri",
+   "papel": "amiga",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuka",
+   "nome": "Yuka",
+   "papel": "amiga",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gyokuto",
+   "nome": "Gyokuto",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mei-higurashi",
+   "nome": "Mei Higurashi",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "moe-higurashi",
+   "nome": "Moe Higurashi",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yotsume",
+   "nome": "Yotsume",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yawaragi",
+   "nome": "Yawaragi",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sakasa",
+   "nome": "Sakasa",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tsukuyomaru",
+   "nome": "Tsukuyomaru",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shizu",
+   "nome": "Shizu",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kaijinbo",
+   "nome": "Kaijinbo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "entei",
+   "nome": "Entei",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mo-mo",
+   "nome": "Mo-Mo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yura",
+   "nome": "Yura",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-t1"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "akuru",
+   "nome": "Akuru",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yashahime"
+   ],
+   "genero": "m"
   }
  ]
 }

@@ -1,6 +1,13 @@
 {
  "lugares": [
   {
+   "id": "deika",
+   "nome": "Deika",
+   "fontes": [
+    "wp-mha-t5"
+   ]
+  },
+  {
    "id": "shizuoka",
    "nome": "Shizuoka",
    "fontes": [

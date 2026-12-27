@@ -39,8 +39,8 @@
   {
    "id": "sharingan",
    "termo": "Sharingan",
-   "original": "sharingan",
-   "def": "olho do clã Uchiha",
+   "original": "Sharingan",
+   "def": "o olho dos Uchiha",
    "fontes": [
     "wp-naruto-personagens"
    ]
@@ -66,8 +66,8 @@
   {
    "id": "rasengan",
    "termo": "Rasengan",
-   "original": "rasengan",
-   "def": "esfera de chakra giratória",
+   "original": "Rasengan",
+   "def": "a esfera de chakra que Naruto aprende",
    "fontes": [
     "wp-naruto-personagens"
    ]
@@ -86,6 +86,195 @@
    "termo": "ninshu",
    "original": "ninshū",
    "def": "a doutrina de Hagoromo que deu origem ao ninjutsu",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "teste-sinos",
+   "termo": "teste dos sinos",
+   "original": "bell test",
+   "def": "a prova de Kakashi para o Time 7",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "mangekyo",
+   "termo": "Mangekyō Sharingan",
+   "original": "Mangekyō Sharingan",
+   "def": "a forma avançada do Sharingan",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "rasen-shuriken",
+   "termo": "Rasen-Shuriken",
+   "original": "Rasen-Shuriken",
+   "def": "o Rasengan de vento de Naruto",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "modo-sabio",
+   "termo": "Modo Sábio",
+   "original": "Sage Mode",
+   "def": "o uso da energia natural aprendido em Myoboku",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "energia-natural",
+   "termo": "energia natural",
+   "original": "Natural Energy",
+   "def": "a força que o Modo Sábio reúne",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "floresta-morte",
+   "termo": "Floresta da Morte",
+   "original": "Forest of Death",
+   "def": "a segunda fase do Exame Chūnin",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "selo-maldicao",
+   "termo": "Selo Amaldiçoado",
+   "original": "Curse Seal",
+   "def": "a marca que Orochimaru deixa em Sasuke",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "quarteto-som",
+   "termo": "Quarteto do Som",
+   "original": "Sound Four",
+   "def": "os guardas de Orochimaru",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "tres-pilulas",
+   "termo": "três pílulas",
+   "original": "Three Colored Pills",
+   "def": "o que Choji toma contra Jirobo",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "tsukuyomi",
+   "termo": "Tsukuyomi",
+   "original": "Tsukuyomi",
+   "def": "a ilusão de Itachi",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "kamui",
+   "termo": "Kamui",
+   "original": "Kamui",
+   "def": "a técnica de Kakashi",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "caminhos-pain",
+   "termo": "Seis Caminhos de Pain",
+   "original": "Six Paths of Pain",
+   "def": "os corpos controlados por Nagato",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "tenseigan",
+   "termo": "Tenseigan",
+   "original": "Tenseigan",
+   "def": "o olho que Toneri quer",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "karma",
+   "termo": "Karma",
+   "original": "Karma",
+   "def": "a marca que deixa um Ōtsutsuki renascer no hospedeiro",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "modo-barion",
+   "termo": "Modo Bárion",
+   "original": "Baryon Mode",
+   "def": "o poder que custa a vida de Kurama",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "onipotencia",
+   "termo": "Onipotência",
+   "original": "Omnipotence",
+   "def": "o poder de Eida que reescreve as memórias",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "shinju",
+   "termo": "Shinju",
+   "original": "Shinju",
+   "def": "os seres da Árvore Divina",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "ohirume",
+   "termo": "Ōhirume",
+   "original": "Ōhirume",
+   "def": "a técnica do Mangekyō de Sarada",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "exame-chunin-t",
+   "termo": "Exame Chūnin",
+   "original": "Chūnin Exams",
+   "def": "a prova de promoção dos genins",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "esquadrao-resgate",
+   "termo": "esquadrão de resgate de Sasuke",
+   "original": "Sasuke Retrieval Squad",
+   "def": "o grupo de Shikamaru",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "id": "dez-caudas",
+   "termo": "Dez-Caudas",
+   "original": "Ten-Tails",
+   "def": "a fera que Code parte em monstros",
    "fontes": [
     "wp-naruto-personagens"
    ]

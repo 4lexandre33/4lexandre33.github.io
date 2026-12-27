@@ -227,8 +227,8 @@
   },
   {
    "id": "ev-bando",
-   "titulo": "o Bando dos Sete volta da morte; Jakotsu mata Suikotsu, Bankotsu mata Renkotsu, Sesshomaru mata Mukotsu",
-   "ordem": 30,
+   "titulo": "o Bando dos Sete volta da morte com fragmentos da Joia",
+   "ordem": 29,
    "era": "era-1546",
    "participantes": [
     "bankotsu",
@@ -236,8 +236,8 @@
     "suikotsu",
     "renkotsu",
     "mukotsu",
-    "sesshomaru",
-    "inuyasha"
+    "kyokotsu",
+    "ginkotsu"
    ],
    "causas": [
     "ev-goshinki"
@@ -246,23 +246,7 @@
     "inimigo-volta",
     "grupo-de-mercenarios"
    ],
-   "muda": [
-    {
-     "personagem": "suikotsu",
-     "campo": "vivo",
-     "valor": false
-    },
-    {
-     "personagem": "renkotsu",
-     "campo": "vivo",
-     "valor": false
-    },
-    {
-     "personagem": "mukotsu",
-     "campo": "vivo",
-     "valor": false
-    }
-   ],
+   "muda": [],
    "fontes": [
     "wp-iy-personagens"
    ],
@@ -280,7 +264,7 @@
     "koga"
    ],
    "causas": [
-    "ev-bando"
+    "ev-renkotsu"
    ],
    "gatilhos": [
     "desafio-de-rival"
@@ -426,6 +410,429 @@
    ],
    "arco": "arco-final",
    "lugar": "poco"
+  },
+  {
+   "id": "ev-yura",
+   "titulo": "Yura rouba um fragmento, e Kagome a mata e liberta Inuyasha da teia de cabelos",
+   "ordem": 11.2,
+   "era": "era-1546",
+   "participantes": [
+    "kagome",
+    "inuyasha",
+    "kaede",
+    "yura"
+   ],
+   "causas": [
+    "ev-joia-quebra"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [
+    {
+     "personagem": "yura",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-iy-t1"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "vila-kaede"
+  },
+  {
+   "id": "ev-tetsusaiga",
+   "titulo": "no túmulo de Tōga, Kagome entrega a Tetsusaiga a Inuyasha, que vence Sesshomaru",
+   "ordem": 11.4,
+   "era": "era-1546",
+   "participantes": [
+    "kagome",
+    "inuyasha",
+    "sesshomaru",
+    "myoga"
+   ],
+   "causas": [
+    "ev-yura"
+   ],
+   "gatilhos": [
+    "heranca",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-iy-t1"
+   ],
+   "arco": "arco-chegada"
+  },
+  {
+   "id": "ev-shippo",
+   "titulo": "Shippo entra no grupo, e Inuyasha vence os Irmãos Trovão fundidos com a Tetsusaiga",
+   "ordem": 11.6,
+   "era": "era-1546",
+   "participantes": [
+    "shippo",
+    "inuyasha",
+    "kagome"
+   ],
+   "causas": [
+    "ev-tetsusaiga"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-iy-t1"
+   ],
+   "arco": "arco-chegada"
+  },
+  {
+   "id": "ev-lua-nova",
+   "titulo": "na lua nova, Inuyasha vira humano e mesmo assim vence um falso monge",
+   "ordem": 11.8,
+   "era": "era-1546",
+   "participantes": [
+    "inuyasha",
+    "kagome"
+   ],
+   "causas": [
+    "ev-shippo"
+   ],
+   "gatilhos": [
+    "perda-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-iy-t1"
+   ],
+   "arco": "arco-chegada"
+  },
+  {
+   "id": "ev-naraku-revela",
+   "titulo": "Kaede conta a história de Onigumo, o ladrão que virou Naraku, e Naraku revela que corrompeu Kikyo e Inuyasha para ter a Joia",
+   "ordem": 22.5,
+   "era": "era-1546",
+   "participantes": [
+    "kaede",
+    "naraku",
+    "inuyasha",
+    "kagome"
+   ],
+   "causas": [
+    "ev-kikyo-revive"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "identidade-do-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-iy-t1"
+   ],
+   "arco": "arco-fragmentos"
+  },
+  {
+   "id": "ev-rin",
+   "titulo": "na briga pelas espadas, Sesshomaru revive Rin com a Tenseiga",
+   "ordem": 23.5,
+   "era": "era-1546",
+   "participantes": [
+    "sesshomaru",
+    "rin",
+    "inuyasha",
+    "totosai"
+   ],
+   "causas": [
+    "ev-goshinki"
+   ],
+   "gatilhos": [
+    "crianca-sob-cuidado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-iy-t1"
+   ],
+   "arco": "arco-fragmentos"
+  },
+  {
+   "id": "ev-kyokotsu",
+   "titulo": "Koga mata Kyokotsu, que atacou a tribo dos lobos",
+   "ordem": 29.2,
+   "era": "era-1546",
+   "participantes": [
+    "koga",
+    "kyokotsu"
+   ],
+   "causas": [
+    "ev-bando"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "kyokotsu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-iy-t3"
+   ],
+   "arco": "arco-bando"
+  },
+  {
+   "id": "ev-mukotsu",
+   "titulo": "Mukotsu envenena Kagome, Miroku e Sango, e Sesshomaru o mata tirando o fragmento dele",
+   "ordem": 29.4,
+   "era": "era-1546",
+   "participantes": [
+    "mukotsu",
+    "sesshomaru",
+    "kagome",
+    "miroku",
+    "sango"
+   ],
+   "causas": [
+    "ev-bando"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [
+    {
+     "personagem": "mukotsu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-iy-t3"
+   ],
+   "arco": "arco-bando"
+  },
+  {
+   "id": "ev-ginkotsu",
+   "titulo": "Renkotsu e Ginkotsu atacam Koga, e Ginkotsu se explode passando o fragmento a Renkotsu",
+   "ordem": 29.6,
+   "era": "era-1546",
+   "participantes": [
+    "renkotsu",
+    "ginkotsu",
+    "koga"
+   ],
+   "causas": [
+    "ev-bando"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "ginkotsu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-iy-t3"
+   ],
+   "arco": "arco-bando"
+  },
+  {
+   "id": "ev-suikotsu",
+   "titulo": "Kikyo purifica Suikotsu, e Jakotsu o mata e rouba o fragmento",
+   "ordem": 29.8,
+   "era": "era-1546",
+   "participantes": [
+    "kikyo",
+    "suikotsu",
+    "jakotsu",
+    "sesshomaru"
+   ],
+   "causas": [
+    "ev-bando"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "suikotsu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-iy-t3"
+   ],
+   "arco": "arco-bando"
+  },
+  {
+   "id": "ev-renkotsu",
+   "titulo": "Inuyasha vence Jakotsu, Renkotsu pega o fragmento dele, Bankotsu mata Renkotsu, e Hakushin desfaz a barreira",
+   "ordem": 30.5,
+   "era": "era-1546",
+   "participantes": [
+    "inuyasha",
+    "jakotsu",
+    "renkotsu",
+    "bankotsu"
+   ],
+   "causas": [
+    "ev-suikotsu"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "renkotsu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-iy-t3"
+   ],
+   "arco": "arco-bando"
+  },
+  {
+   "id": "ev-towa",
+   "titulo": "dez anos depois de Naraku, Towa se separa da gêmea Setsuna e fica presa na era moderna, criada pela família Higurashi",
+   "ordem": 60.2,
+   "era": "era-depois",
+   "participantes": [
+    "towa",
+    "setsuna",
+    "sota"
+   ],
+   "causas": [
+    "ev-yashahime"
+   ],
+   "gatilhos": [
+    "dois-mundos-dois-tempos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yashahime"
+   ],
+   "arco": "arco-yashahime",
+   "cont": "yashahime"
+  },
+  {
+   "id": "ev-reencontro-gemeas",
+   "titulo": "Towa atravessa a Árvore Sagrada e reencontra Setsuna, caçadora de demônios sob Kohaku e sem memória por causa da Borboleta dos Sonhos",
+   "ordem": 60.3,
+   "era": "era-depois",
+   "participantes": [
+    "towa",
+    "setsuna",
+    "kohaku",
+    "moroha"
+   ],
+   "causas": [
+    "ev-towa"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "perda-de-memoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yashahime"
+   ],
+   "arco": "arco-yashahime",
+   "cont": "yashahime"
+  },
+  {
+   "id": "ev-tenseiga-towa",
+   "titulo": "Kirinmaru parece matar Setsuna, e Towa a revive com a Tenseiga",
+   "ordem": 60.4,
+   "era": "era-depois",
+   "participantes": [
+    "kirinmaru",
+    "setsuna",
+    "towa"
+   ],
+   "causas": [
+    "ev-reencontro-gemeas"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yashahime"
+   ],
+   "arco": "arco-yashahime",
+   "cont": "yashahime"
+  },
+  {
+   "id": "ev-zero",
+   "titulo": "Zero desfaz a maldição e morre, e as gêmeas reencontram Rin",
+   "ordem": 60.5,
+   "era": "era-depois",
+   "participantes": [
+    "zero",
+    "towa",
+    "setsuna",
+    "rin"
+   ],
+   "causas": [
+    "ev-tenseiga-towa"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [
+    {
+     "personagem": "zero",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-yashahime"
+   ],
+   "arco": "arco-yashahime",
+   "cont": "yashahime"
+  },
+  {
+   "id": "ev-cometa",
+   "titulo": "Kirinmaru quer destruir o Cometa Sinistro e governar humanos e demônios; Akuru se sacrifica para reabrir a passagem, e a família se reencontra",
+   "ordem": 60.6,
+   "era": "era-depois",
+   "participantes": [
+    "kirinmaru",
+    "akuru",
+    "towa",
+    "setsuna",
+    "moroha",
+    "sesshomaru",
+    "inuyasha",
+    "kagome"
+   ],
+   "causas": [
+    "ev-zero"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "akuru",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-yashahime"
+   ],
+   "arco": "arco-yashahime",
+   "cont": "yashahime"
   },
   {
    "id": "ev-casamento",

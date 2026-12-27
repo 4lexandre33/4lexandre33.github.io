@@ -1,6 +1,21 @@
 {
  "lugares": [
   {
+   "id": "floresta-da-morte",
+   "nome": "Floresta da Morte",
+   "fontes": [
+    "wp-naruto-t1"
+   ]
+  },
+  {
+   "id": "monte-myoboku",
+   "nome": "Monte Myōboku",
+   "fontes": [
+    "wp-shippuden-t8",
+    "wp-naruto-personagens"
+   ]
+  },
+  {
    "id": "pais-do-fogo",
    "nome": "País do Fogo",
    "fontes": [
@@ -60,13 +75,6 @@
   {
    "id": "vale-do-fim",
    "nome": "Vale do Fim",
-   "fontes": [
-    "wp-naruto-personagens"
-   ]
-  },
-  {
-   "id": "monte-myoboku",
-   "nome": "Monte Myōboku",
    "fontes": [
     "wp-naruto-personagens"
    ]

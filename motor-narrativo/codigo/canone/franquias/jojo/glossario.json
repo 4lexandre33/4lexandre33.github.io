@@ -35,6 +35,240 @@
    "fontes": [
     "wp-jojo-personagens"
    ]
+  },
+  {
+   "id": "mascara-pedra",
+   "termo": "Máscara de Pedra",
+   "original": "Stone Mask",
+   "def": "máscara que faz de quem a usa um vampiro",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "flecha",
+   "termo": "Flecha",
+   "original": "Stand Arrow",
+   "def": "a flecha que desperta Stands em quem fere",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "cadaver-santo",
+   "termo": "Cadáver Santo",
+   "original": "Saint's Corpse",
+   "def": "partes de um corpo sagrado disputadas na Steel Ball Run",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "rotacao",
+   "termo": "Rotação",
+   "original": "Spin",
+   "def": "a técnica das esferas dos Zeppeli",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "locacaca",
+   "termo": "Locacaca",
+   "original": "Locacaca",
+   "def": "fruta que cura trocando o dano com outra pessoa",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "humanos-rocha",
+   "termo": "Humanos-Rocha",
+   "original": "Rock Humans",
+   "def": "seres de pedra que traficam a Locacaca",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "paredes-olho",
+   "termo": "Paredes-Olho",
+   "original": "Wall Eyes",
+   "def": "paredes que surgem em Morioh depois do terremoto",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "rocha-lava",
+   "termo": "Rocha de Lava",
+   "original": "Lava Rock",
+   "def": "pedra que atrai coisas de valor a quem a toca",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "passione-t",
+   "termo": "Passione",
+   "original": "Passione",
+   "def": "a máfia de Nápoles",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "sbr-t",
+   "termo": "Steel Ball Run",
+   "original": "Steel Ball Run",
+   "def": "corrida de San Diego a Nova York",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "fundacao-t",
+   "termo": "Fundação Speedwagon",
+   "original": "Speedwagon Foundation",
+   "def": "fundação que apoia os Joestar",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "super-aja",
+   "termo": "Super Aja",
+   "original": "Super Aja",
+   "def": "a pedra vermelha que Kars quer",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "homens-pilar-t",
+   "termo": "Homens-Pilar",
+   "original": "Pillar Men",
+   "def": "os seres antigos que criaram a Máscara",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "usuario-stand",
+   "termo": "usuário de Stand",
+   "original": "Stand User",
+   "def": "quem tem um Stand",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "the-world",
+   "termo": "The World",
+   "original": "The World",
+   "def": "o Stand de Dio, que para o tempo",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "star-platinum",
+   "termo": "Star Platinum",
+   "original": "Star Platinum",
+   "def": "o Stand de Jotaro",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "made-in-heaven",
+   "termo": "Made in Heaven",
+   "original": "Made in Heaven",
+   "def": "o Stand final de Pucci, que acelera o tempo",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "ger",
+   "termo": "Gold Experience Requiem",
+   "original": "Gold Experience Requiem",
+   "def": "o Stand de Giorno depois da Flecha",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "killer-queen",
+   "termo": "Killer Queen",
+   "original": "Killer Queen",
+   "def": "o Stand de Kira",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "d4c",
+   "termo": "D4C",
+   "original": "Dirty Deeds Done Dirt Cheap",
+   "def": "o Stand de Valentine, que passa entre dimensões",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "tusk",
+   "termo": "Tusk",
+   "original": "Tusk",
+   "def": "o Stand de Johnny, que evolui com a Rotação",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "soft-wet",
+   "termo": "Soft & Wet",
+   "original": "Soft & Wet",
+   "def": "o Stand do Josuke de JoJolion",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "november-rain",
+   "termo": "November Rain",
+   "original": "November Rain",
+   "def": "o Stand de Jodio",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "disco",
+   "termo": "disco",
+   "original": "disc",
+   "def": "os discos de Whitesnake, com memórias ou Stands",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "bebe-verde",
+   "termo": "Bebê Verde",
+   "original": "Green Baby",
+   "def": "homúnculo nascido de um osso de Dio",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "calamidade",
+   "termo": "calamidade",
+   "original": "calamity",
+   "def": "o infortúnio que persegue a família Higashikata",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
   }
  ]
 }

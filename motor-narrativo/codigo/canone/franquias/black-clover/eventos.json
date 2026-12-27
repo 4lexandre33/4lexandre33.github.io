@@ -172,6 +172,305 @@
    "lugar": "reino-trevo"
   },
   {
+   "id": "ev-exame-cavaleiros",
+   "titulo": "no exame dos Cavaleiros Mágicos, Asta vence Sekke; Yuno é escolhido pelos nove esquadrões, e Asta só pelos Touros Negros",
+   "ordem": 10.5,
+   "era": "era-asta",
+   "participantes": [
+    "asta",
+    "sekke",
+    "yuno",
+    "yami"
+   ],
+   "causas": [
+    "ev-grimorio-asta"
+   ],
+   "gatilhos": [
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc-t1"
+   ],
+   "arco": "arco-cavaleiros"
+  },
+  {
+   "id": "ev-manto",
+   "titulo": "Asta ganha o manto de Yami passando nos testes e vencendo Magna",
+   "ordem": 11.2,
+   "era": "era-asta",
+   "participantes": [
+    "asta",
+    "yami",
+    "magna"
+   ],
+   "causas": [
+    "ev-touros"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc-t1"
+   ],
+   "arco": "arco-cavaleiros"
+  },
+  {
+   "id": "ev-masmorra",
+   "titulo": "numa masmorra perto do Reino Diamante, Luck perde o controle contra Lotus e Mars, e Asta vence Mars e ganha uma segunda espada negra",
+   "ordem": 11.5,
+   "era": "era-asta",
+   "participantes": [
+    "asta",
+    "luck",
+    "lotus",
+    "mars",
+    "yuno"
+   ],
+   "causas": [
+    "ev-manto"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc-t1"
+   ],
+   "arco": "arco-cavaleiros"
+  },
+  {
+   "id": "ev-rades",
+   "titulo": "Rades ataca a capital com zumbis, e Fuegoleon o derrota; Leopold decide ser rival de Asta",
+   "ordem": 11.7,
+   "era": "era-asta",
+   "participantes": [
+    "rades",
+    "fuegoleon",
+    "asta",
+    "noelle",
+    "leopold"
+   ],
+   "causas": [
+    "ev-masmorra"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc-t1"
+   ],
+   "arco": "arco-cavaleiros"
+  },
+  {
+   "id": "ev-fuegoleon-braco",
+   "titulo": "Valtos tira um braço de Fuegoleon; o Olho do Sol da Meia-Noite captura Asta, e Julius o resgata",
+   "ordem": 11.9,
+   "era": "era-asta",
+   "participantes": [
+    "valtos",
+    "fuegoleon",
+    "asta",
+    "julius"
+   ],
+   "causas": [
+    "ev-rades"
+   ],
+   "gatilhos": [
+    "perda-de-membro",
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc-t1"
+   ],
+   "arco": "arco-cavaleiros"
+  },
+  {
+   "id": "ev-licht-gauche",
+   "titulo": "Yami e Asta enfrentam Licht numa caverna, e o Reflexo Total de Gauche o derrota; o Terceiro Olho resgata Licht",
+   "ordem": 20.5,
+   "era": "era-asta",
+   "participantes": [
+    "yami",
+    "asta",
+    "licht",
+    "gauche"
+   ],
+   "causas": [
+    "ev-patry"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc-t1"
+   ],
+   "arco": "arco-elfos"
+  },
+  {
+   "id": "ev-templo-submarino",
+   "titulo": "no Templo Submarino, Asta vence Vetto com os fios de Vanessa e os portais de Finral, e Yami o para com um corte dimensional",
+   "ordem": 20.7,
+   "era": "era-asta",
+   "participantes": [
+    "asta",
+    "vetto",
+    "vanessa",
+    "finral",
+    "yami",
+    "noelle"
+   ],
+   "causas": [
+    "ev-licht-gauche"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc-t1"
+   ],
+   "arco": "arco-elfos",
+   "lugar": "templo-submarino"
+  },
+  {
+   "id": "ev-lucifero",
+   "titulo": "a União Demoníaca aperfeiçoada de Asta derrota Lucifero",
+   "ordem": 34.5,
+   "era": "era-espadas",
+   "participantes": [
+    "asta",
+    "lucifero",
+    "liebe"
+   ],
+   "causas": [
+    "ev-dante"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "arco": "arco-espadas"
+  },
+  {
+   "id": "ev-lucius-sacrifica",
+   "titulo": "Lucius sacrifica Marx, Gueldre e Revchi para mostrar a reencarnação pelos grimórios e absorve a magia deles",
+   "ordem": 40.5,
+   "era": "era-espadas",
+   "participantes": [
+    "lucius",
+    "marx",
+    "gueldre",
+    "revchi"
+   ],
+   "causas": [
+    "ev-lucius"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano"
+   ],
+   "muda": [
+    {
+     "personagem": "marx",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "gueldre",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "revchi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "arco": "arco-lucius"
+  },
+  {
+   "id": "ev-dragao-cinco",
+   "titulo": "a Paladina Lily Aquaria ataca a Terra do Sol, a Ryuzen Sete defende o povo, e Asta vence o Dragão de Cinco Cabeças",
+   "ordem": 41.3,
+   "era": "era-espadas",
+   "participantes": [
+    "lily",
+    "asta",
+    "ryuya",
+    "ichika"
+   ],
+   "causas": [
+    "ev-terra-do-sol"
+   ],
+   "gatilhos": [
+    "monstro-solto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "arco": "arco-lucius",
+   "lugar": "terra-do-sol"
+  },
+  {
+   "id": "ev-yami-morgen",
+   "titulo": "Ichika e Yami unem a Magia das Trevas; Yami aceita um pacto com Adrammelech, ganha Magia da Luz e vence o Paladino Morgen",
+   "ordem": 41.6,
+   "era": "era-espadas",
+   "participantes": [
+    "ichika",
+    "yami",
+    "adrammelech",
+    "morgen"
+   ],
+   "causas": [
+    "ev-dragao-cinco"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "arco": "arco-lucius",
+   "lugar": "terra-do-sol"
+  },
+  {
+   "id": "ev-filme-conrad",
+   "titulo": "no filme, Conrad Leto, antecessor de Julius selado por ele, volta com a Espada Imperial e revive três antigos Reis Magos para destruir o Reino Trevo",
+   "ordem": 44,
+   "era": "era-espadas",
+   "participantes": [
+    "conrad",
+    "princia",
+    "jester",
+    "edward",
+    "julius"
+   ],
+   "causas": [
+    "ev-lucius-cai"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc-filme"
+   ],
+   "cont": "filme"
+  },
+  {
    "id": "ev-loyce",
    "titulo": "a Tríade Sombria mata Loyce Grinberryall, rei de Espadas e pai de Yuno",
    "ordem": 3,

@@ -1495,6 +1495,383 @@
     "wp-db-super"
    ],
    "genero": "m"
+  },
+  {
+   "id": "nam",
+   "nome": "Nam",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "giran",
+   "nome": "Giran",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "colonel-silver",
+   "nome": "Coronel Silver",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "general-white",
+   "nome": "General White",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "androide-8",
+   "nome": "Androide 8",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "murasaki",
+   "nome": "Murasaki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "general-blue",
+   "nome": "General Blue",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "taopaipai",
+   "nome": "Taopaipai",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bora",
+   "nome": "Bora",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "upa",
+   "nome": "Upa",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arale",
+   "nome": "Arale",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "botamo",
+   "nome": "Botamo",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "frost",
+   "nome": "Frost",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "magetta",
+   "nome": "Magetta",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cabba",
+   "nome": "Cabba",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "monaka",
+   "nome": "Monaka",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kale",
+   "nome": "Kale",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "caulifla",
+   "nome": "Caulifla",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "merus",
+   "nome": "Merus",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cranberry",
+   "nome": "Cranberry",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "saganbo",
+   "nome": "Saganbo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "monaito",
+   "nome": "Monaito",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gas",
+   "nome": "Gas",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "elec",
+   "nome": "Elec",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gamma-1",
+   "nome": "Gamma 1",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gamma-2",
+   "nome": "Gamma 2",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "carmine",
+   "nome": "Carmine",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jaco",
+   "nome": "Jaco",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dbs-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bacterian",
+   "nome": "Bacterian",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-db-episodios"
+   ],
+   "genero": "m"
   }
  ]
 }

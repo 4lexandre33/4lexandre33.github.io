@@ -6,7 +6,12 @@
    "ordem": 1,
    "obra": "manga",
    "eventos": [
-    "ev-deku-herda"
+    "ev-deku-herda",
+    "ev-salvo-lama",
+    "ev-salva-bakugo",
+    "ev-dez-meses",
+    "ev-exame-entrada",
+    "ev-batalha-treino"
    ],
    "fontes": [
     "wp-mha"
@@ -18,7 +23,11 @@
    "ordem": 2,
    "obra": "manga",
    "eventos": [
-    "ev-liga-ataca"
+    "ev-liga-ataca",
+    "ev-usj",
+    "ev-aizawa-cai",
+    "ev-nomu",
+    "ev-uma-hora"
    ],
    "fontes": [
     "wp-mha"
@@ -31,7 +40,12 @@
    "obra": "manga",
    "eventos": [
     "ev-festival",
-    "ev-stain"
+    "ev-stain",
+    "ev-cavalaria",
+    "ev-shinso",
+    "ev-lado-esquerdo",
+    "ev-bakugo-ouro",
+    "ev-gran-torino"
    ],
    "fontes": [
     "wp-mha"
@@ -44,7 +58,11 @@
    "obra": "manga",
    "eventos": [
     "ev-bakugo-sequestrado",
-    "ev-all-for-one-preso"
+    "ev-all-for-one-preso",
+    "ev-exames-finais",
+    "ev-shigaraki-shopping",
+    "ev-kota",
+    "ev-kamino"
    ],
    "fontes": [
     "wp-mha"
@@ -56,7 +74,12 @@
    "ordem": 5,
    "obra": "manga",
    "eventos": [
-    "ev-nighteye-morre"
+    "ev-nighteye-morre",
+    "ev-overhaul-liga",
+    "ev-nighteye-agencia",
+    "ev-tamaki",
+    "ev-red-riot",
+    "ev-cem-por-cento"
    ],
    "fontes": [
     "wp-mha"
@@ -68,7 +91,12 @@
    "ordem": 6,
    "obra": "manga",
    "eventos": [
-    "ev-frente-de-libertacao"
+    "ev-frente-de-libertacao",
+    "ev-hawks-dabi",
+    "ev-gigantomachia",
+    "ev-deika",
+    "ev-tenko",
+    "ev-garaki"
    ],
    "fontes": [
     "wp-mha"
@@ -80,7 +108,13 @@
    "ordem": 7,
    "obra": "manga",
    "eventos": [
-    "ev-guerra-paranormal"
+    "ev-guerra-paranormal",
+    "ev-jaku",
+    "ev-mirko",
+    "ev-shigaraki-desperta",
+    "ev-perna-aizawa",
+    "ev-dabi-toya",
+    "ev-tartaro"
    ],
    "fontes": [
     "wp-mha"
@@ -108,6 +142,11 @@
    "ordem": 9,
    "obra": "manga",
    "eventos": [
+    "ev-endeavor-aposenta",
+    "ev-hawks-comissao",
+    "ev-big3",
+    "ev-mirio-n1",
+    "ev-aoyama",
     "ev-deku-professor"
    ],
    "fontes": [

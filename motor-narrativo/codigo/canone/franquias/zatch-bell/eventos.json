@@ -35,6 +35,488 @@
    ]
   },
   {
+   "id": "ev-eshros",
+   "titulo": "Zatch elimina Eshros por um detalhe depois de ouvir o plano dele de destruir um pátio de escola",
+   "ordem": 11.2,
+   "era": "era-batalha",
+   "participantes": [
+    "zatch-bell",
+    "kiyo-takamine",
+    "eshros"
+   ],
+   "causas": [
+    "ev-reycom"
+   ],
+   "gatilhos": [
+    "ameaca",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "arco": "arco-inicio",
+   "lugar": "mochinoki"
+  },
+  {
+   "id": "ev-robnos",
+   "titulo": "num armazém gelado, um improviso de Kiyo faz Zatch eliminar Robnos",
+   "ordem": 11.4,
+   "era": "era-batalha",
+   "participantes": [
+    "zatch-bell",
+    "kiyo-takamine",
+    "robnos"
+   ],
+   "causas": [
+    "ev-eshros"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "arco": "arco-inicio"
+  },
+  {
+   "id": "ev-maruss",
+   "titulo": "no show de Megumi, Zatch elimina Maruss com ajuda de Tia e Megumi",
+   "ordem": 12.5,
+   "era": "era-batalha",
+   "participantes": [
+    "zatch-bell",
+    "kiyo-takamine",
+    "maruss",
+    "tia",
+    "megumi-oumi"
+   ],
+   "causas": [
+    "ev-brago"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "arco": "arco-inicio"
+  },
+  {
+   "id": "ev-kikuropu",
+   "titulo": "Zatch usa a Bao Zakeruga e Yopopo dá o golpe final em Kikuropu",
+   "ordem": 12.7,
+   "era": "era-batalha",
+   "participantes": [
+    "zatch-bell",
+    "yopopo",
+    "kikuropu"
+   ],
+   "causas": [
+    "ev-maruss"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "arco": "arco-inicio"
+  },
+  {
+   "id": "ev-wonrei",
+   "titulo": "Zatch tira Wonrei da prisão e ele vira aliado; Kanchomé também se junta",
+   "ordem": 13.5,
+   "era": "era-batalha",
+   "participantes": [
+    "zatch-bell",
+    "wonrei",
+    "li-en",
+    "kanchome",
+    "parco-folgore"
+   ],
+   "causas": [
+    "ev-kolulu"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "arco": "arco-inicio"
+  },
+  {
+   "id": "ev-baltro",
+   "titulo": "Zeno elimina Baltro",
+   "ordem": 13.7,
+   "era": "era-batalha",
+   "participantes": [
+    "zeno-bell",
+    "baltro"
+   ],
+   "causas": [
+    "ev-kolulu"
+   ],
+   "gatilhos": [
+    "ameaca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "arco": "arco-inicio"
+  },
+  {
+   "id": "ev-penny",
+   "titulo": "Penny destrói a Pedra da Lua e é eliminada por Demolt; Demolt também elimina Byonko",
+   "ordem": 20.3,
+   "era": "era-batalha",
+   "participantes": [
+    "penny",
+    "demolt",
+    "byonko",
+    "zatch-bell"
+   ],
+   "causas": [
+    "ev-zofis"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "arco": "arco-zofis",
+   "lugar": "ruinas-de-devolo"
+  },
+  {
+   "id": "ev-zoboron",
+   "titulo": "Zatch e Tia vencem Zoboron e Tia o elimina",
+   "ordem": 20.5,
+   "era": "era-batalha",
+   "participantes": [
+    "zatch-bell",
+    "tia",
+    "zoboron"
+   ],
+   "causas": [
+    "ev-penny"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "arco": "arco-zofis",
+   "lugar": "ruinas-de-devolo"
+  },
+  {
+   "id": "ev-koko-memorias",
+   "titulo": "Brago obriga Zofis a apagar as memórias de Koko sobre a batalha",
+   "ordem": 21.5,
+   "era": "era-batalha",
+   "participantes": [
+    "brago",
+    "zofis",
+    "koko",
+    "sherry-belmont"
+   ],
+   "causas": [
+    "ev-zofis-cai"
+   ],
+   "gatilhos": [
+    "perda-de-memoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "arco": "arco-zofis",
+   "lugar": "ruinas-de-devolo"
+  },
+  {
+   "id": "ev-maldicao-rioh",
+   "titulo": "Rioh amaldiçoa parceiros humanos, entre eles Li-en, para soltar Faudo",
+   "ordem": 29.5,
+   "era": "era-batalha",
+   "participantes": [
+    "rioh",
+    "li-en",
+    "wonrei",
+    "zatch-bell"
+   ],
+   "causas": [
+    "ev-zofis-cai"
+   ],
+   "gatilhos": [
+    "maldicao",
+    "chantagem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "arco": "arco-faudo",
+   "lugar": "faudo-lugar"
+  },
+  {
+   "id": "ev-bari",
+   "titulo": "Bari elimina Keith, é ferido de morte e acaba eliminado por Sunbeam",
+   "ordem": 30.3,
+   "era": "era-batalha",
+   "participantes": [
+    "vincent-bari",
+    "keith",
+    "kafk-sunbeam"
+   ],
+   "causas": [
+    "ev-maldicao-rioh"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "arco": "arco-faudo",
+   "lugar": "faudo-lugar"
+  },
+  {
+   "id": "ev-gyaron",
+   "titulo": "Gyaron elimina Ted; Kardio cai defendendo Ellie",
+   "ordem": 30.5,
+   "era": "era-batalha",
+   "participantes": [
+    "gyaron",
+    "ted",
+    "kardio",
+    "ellie"
+   ],
+   "causas": [
+    "ev-bari"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "arco": "arco-faudo",
+   "lugar": "faudo-lugar"
+  },
+  {
+   "id": "ev-anime-zeno",
+   "titulo": "no anime, Kiyo não morre e Zeno nunca se arrepende",
+   "ordem": 31,
+   "era": "era-batalha",
+   "participantes": [
+    "zeno-bell",
+    "kiyo-takamine",
+    "zatch-bell"
+   ],
+   "causas": [
+    "ev-faudo"
+   ],
+   "gatilhos": [
+    "rivalidade-de-irmaos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch"
+   ],
+   "arco": "arco-faudo",
+   "lugar": "faudo-lugar",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-faudo-parado",
+   "titulo": "Zatch usa a Bao Zakeruga para parar Faudo",
+   "ordem": 31.5,
+   "era": "era-batalha",
+   "participantes": [
+    "zatch-bell",
+    "kiyo-takamine"
+   ],
+   "causas": [
+    "ev-zeno-pede-perdao"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "arco": "arco-faudo",
+   "lugar": "faudo-lugar"
+  },
+  {
+   "id": "ev-gorm",
+   "titulo": "Gorm, agente de Clear Note, vence Arth",
+   "ordem": 40.3,
+   "era": "era-batalha",
+   "participantes": [
+    "gorm",
+    "arth",
+    "clear-note"
+   ],
+   "causas": [
+    "ev-clear-note"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "arco": "arco-clear-note"
+  },
+  {
+   "id": "ev-white",
+   "titulo": "Clear Note renasce como um bebê chamado White",
+   "ordem": 41.5,
+   "era": "era-batalha",
+   "participantes": [
+    "clear-note",
+    "zatch-bell"
+   ],
+   "causas": [
+    "ev-clear-note-cai"
+   ],
+   "gatilhos": [
+    "renascer-com-memorias"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "arco": "arco-clear-note"
+  },
+  {
+   "id": "ev-vino",
+   "titulo": "o Dr. Riddles adota Vino",
+   "ordem": 41.7,
+   "era": "era-batalha",
+   "participantes": [
+    "dr-riddles",
+    "vino"
+   ],
+   "causas": [
+    "ev-white"
+   ],
+   "gatilhos": [
+    "crianca-sob-cuidado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "arco": "arco-clear-note"
+  },
+  {
+   "id": "ev-dois-restantes",
+   "titulo": "depois de Clear Note, todos os aliados de Zatch caem e só ele e Brago ficam na Terra",
+   "ordem": 45,
+   "era": "era-batalha",
+   "participantes": [
+    "zatch-bell",
+    "brago",
+    "kiyo-takamine",
+    "sherry-belmont"
+   ],
+   "causas": [
+    "ev-clear-note-cai"
+   ],
+   "gatilhos": [
+    "perda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch"
+   ],
+   "arco": "arco-final"
+  },
+  {
+   "id": "ev-anime-fim",
+   "titulo": "o anime pula Clear Note e termina com Zatch e Brago se preparando para lutar, sem revelar o vencedor",
+   "ordem": 46,
+   "era": "era-batalha",
+   "participantes": [
+    "zatch-bell",
+    "brago"
+   ],
+   "causas": [
+    "ev-faudo"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch"
+   ],
+   "arco": "arco-final",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-formatura",
+   "titulo": "depois da formatura de Kiyo, Zatch e Brago fazem o duelo final",
+   "ordem": 49,
+   "era": "era-batalha",
+   "participantes": [
+    "zatch-bell",
+    "brago",
+    "kiyo-takamine",
+    "sherry-belmont"
+   ],
+   "causas": [
+    "ev-dois-restantes"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch"
+   ],
+   "arco": "arco-final"
+  },
+  {
+   "id": "ev-sherry-familia",
+   "titulo": "Sherry volta para a família",
+   "ordem": 50.5,
+   "era": "era-epilogo",
+   "participantes": [
+    "sherry-belmont"
+   ],
+   "causas": [
+    "ev-zatch-rei"
+   ],
+   "gatilhos": [
+    "volta-para-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-zatch-personagens"
+   ],
+   "arco": "arco-final"
+  },
+  {
    "id": "ev-zatch-e-kiyo",
    "titulo": "Zatch chega à Terra e Kiyo vira seu parceiro",
    "ordem": 10,

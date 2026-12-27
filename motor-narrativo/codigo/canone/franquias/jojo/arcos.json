@@ -6,6 +6,8 @@
    "ordem": 1,
    "obra": "manga",
    "eventos": [
+    "ev-dio-danny",
+    "ev-jonathan-vence",
     "ev-dio-adotado",
     "ev-dio-vampiro",
     "ev-zeppeli",
@@ -21,6 +23,11 @@
    "ordem": 2,
    "obra": "manga",
    "eventos": [
+    "ev-straizo",
+    "ev-santana",
+    "ev-esidisi",
+    "ev-wamuu",
+    "ev-lisa-lisa",
     "ev-homens-pilar",
     "ev-caesar",
     "ev-kars-espaco",
@@ -36,6 +43,9 @@
    "ordem": 3,
    "obra": "manga",
    "eventos": [
+    "ev-kakyoin-entra",
+    "ev-geil",
+    "ev-ndoul",
     "ev-dio-volta",
     "ev-cruzados",
     "ev-vanilla",
@@ -51,6 +61,10 @@
    "ordem": 4,
    "obra": "manga",
    "eventos": [
+    "ev-josuke-filho",
+    "ev-koichi",
+    "ev-otoishi",
+    "ev-terunosuke",
     "ev-morioh",
     "ev-keicho",
     "ev-kira-morre"
@@ -65,6 +79,8 @@
    "ordem": 5,
    "obra": "manga",
    "eventos": [
+    "ev-narancia",
+    "ev-polnareff-flecha",
     "ev-passione",
     "ev-abbacchio",
     "ev-diavolo-cai"
@@ -79,6 +95,10 @@
    "ordem": 6,
    "obra": "manga",
    "eventos": [
+    "ev-stone-free",
+    "ev-discos",
+    "ev-pucci-revelado",
+    "ev-foo-fighters",
     "ev-jolyne-presa",
     "ev-weather",
     "ev-reset"
@@ -93,6 +113,12 @@
    "ordem": 7,
    "obra": "manga",
    "eventos": [
+    "ev-tusk",
+    "ev-ferdinand",
+    "ev-lucy-cadaver",
+    "ev-gyro-morre",
+    "ev-valentine-morre",
+    "ev-diego-alt",
     "ev-sbr",
     "ev-sandman",
     "ev-diego"
@@ -108,6 +134,11 @@
    "ordem": 8,
    "obra": "manga",
    "eventos": [
+    "ev-josuke-origem",
+    "ev-pomar",
+    "ev-mamezuku",
+    "ev-kaato",
+    "ev-jojolion-fim",
     "ev-jojolion",
     "ev-toru"
    ],
@@ -122,6 +153,11 @@
    "ordem": 9,
    "obra": "manga",
    "eventos": [
+    "ev-rohan-assalto",
+    "ev-bobby-jean",
+    "ev-ningbo",
+    "ev-key-west",
+    "ev-hacca-foge",
     "ev-jojolands",
     "ev-jojolands-2"
    ],

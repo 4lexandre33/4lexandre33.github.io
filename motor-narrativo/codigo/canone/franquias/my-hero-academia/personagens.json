@@ -1441,6 +1441,721 @@
     "wp-mha"
    ],
    "genero": "m"
+  },
+  {
+   "id": "juzo-honenuki",
+   "nome": "Juzo Honenuki",
+   "papel": "aluno",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nirengeki-shoda",
+   "nome": "Nirengeki Shoda",
+   "papel": "aluno",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yosetsu-awase",
+   "nome": "Yosetsu Awase",
+   "papel": "aluno",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kosei-tsuburaba",
+   "nome": "Kosei Tsuburaba",
+   "papel": "aluno",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sen-kaibara",
+   "nome": "Sen Kaibara",
+   "papel": "aluno",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kojiro-bondo",
+   "nome": "Kojiro Bondo",
+   "papel": "aluno",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "reiko-yanagi",
+   "nome": "Reiko Yanagi",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jurota-shishida",
+   "nome": "Jurota Shishida",
+   "papel": "aluno",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yui-kodai",
+   "nome": "Yui Kodai",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hiryu-rin",
+   "nome": "Hiryu Rin",
+   "papel": "aluno",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kinoko-komori",
+   "nome": "Kinoko Komori",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "togaru-kamakiri",
+   "nome": "Togaru Kamakiri",
+   "papel": "aluno",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pony-tsunotori",
+   "nome": "Pony Tsunotori",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "setsuna-tokage",
+   "nome": "Setsuna Tokage",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shihai-kuroiro",
+   "nome": "Shihai Kuroiro",
+   "papel": "aluno",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "manga-fukidashi",
+   "nome": "Manga Fukidashi",
+   "papel": "aluno",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "susugu-mitarai",
+   "nome": "Susugu Mitarai",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yoroi-musha",
+   "nome": "Yoroi Musha",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "thirteen",
+   "nome": "Thirteen",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cementoss",
+   "nome": "Cementoss",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t2"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ectoplasm",
+   "nome": "Ectoplasm",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t2"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "power-loader",
+   "nome": "Power Loader",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t2"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vlad-king",
+   "nome": "Vlad King",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "selkie",
+   "nome": "Selkie",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t2"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "innsmouth",
+   "nome": "Innsmouth",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t2"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kota",
+   "nome": "Kota Izumi",
+   "papel": "criança",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "muscular",
+   "nome": "Muscular",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "moonfish",
+   "nome": "Moonfish",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mustard",
+   "nome": "Mustard",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "inasa-yoarashi",
+   "nome": "Inasa Yoarashi",
+   "papel": "aluno",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "camie",
+   "nome": "Camie Utsushimi",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t3"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "seiji-shishikura",
+   "nome": "Seiji Shishikura",
+   "papel": "aluno",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gang-orca",
+   "nome": "Gang Orca",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "taneo-tokuda",
+   "nome": "Taneo Tokuda",
+   "papel": "jornalista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t4"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bubble-girl",
+   "nome": "Bubble Girl",
+   "papel": "heroína",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t4"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rappa",
+   "nome": "Kendo Rappa",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t4"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hekiji-tengai",
+   "nome": "Hekiji Tengai",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t4"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nemoto",
+   "nome": "Nemoto",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t4"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "irinaka",
+   "nome": "Irinaka",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t4"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gentle-criminal",
+   "nome": "Gentle Criminal",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t4"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "la-brava",
+   "nome": "La Brava",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t4"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "re-destro",
+   "nome": "Re-Destro",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t5"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gigantomachia",
+   "nome": "Gigantomachia",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t5"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "curious",
+   "nome": "Curious",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t5"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "skeptic",
+   "nome": "Skeptic",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t5"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "garaki",
+   "nome": "Dr. Kyudai Garaki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t5"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fuyumi-todoroki",
+   "nome": "Fuyumi Todoroki",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t5"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "natsuo-todoroki",
+   "nome": "Natsuo Todoroki",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t5"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "oboro-shirakumo",
+   "nome": "Oboro Shirakumo",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t5"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ending",
+   "nome": "Ending",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t5"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mirko",
+   "nome": "Mirko",
+   "papel": "heroína",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t6"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "x-less",
+   "nome": "X-Less",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t6"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lady-nagant",
+   "nome": "Lady Nagant",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t6"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "stain",
+   "nome": "Stain",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t2"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "inko-midoriya",
+   "nome": "Inko Midoriya",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mha-t3"
+   ],
+   "genero": "f"
   }
  ]
 }

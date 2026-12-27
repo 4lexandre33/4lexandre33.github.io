@@ -89,6 +89,186 @@
    "fontes": [
     "wp-bleach"
    ]
+  },
+  {
+   "id": "hollow",
+   "termo": "hollow",
+   "original": "hollow",
+   "def": "alma corrompida que caça outras almas",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "quincy-t",
+   "termo": "quincy",
+   "original": "Quincy",
+   "def": "humano que caça hollows com arco de energia",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "karakura-t",
+   "termo": "Karakura",
+   "original": "Karakura",
+   "def": "a cidade de Ichigo",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "seireitei-t",
+   "termo": "Seireitei",
+   "original": "Seireitei",
+   "def": "o centro da Soul Society",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "sokyoku-t",
+   "termo": "Sōkyoku",
+   "original": "Sōkyoku",
+   "def": "a arma de execução de Rukia",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "central-46",
+   "termo": "Central 46",
+   "original": "Central 46",
+   "def": "o conselho que julga a Soul Society",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "alma-modificada",
+   "termo": "alma modificada",
+   "original": "mod soul",
+   "def": "como Kon",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "fullbring-t",
+   "termo": "Fullbring",
+   "original": "Fullbring",
+   "def": "o poder dos humanos da Xcution",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "xcution-t",
+   "termo": "Xcution",
+   "original": "Xcution",
+   "def": "o grupo de Ginjō",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "distintivo",
+   "termo": "distintivo de shinigami substituto",
+   "original": "substitute badge",
+   "def": "o objeto que Ichigo usa para despertar o Fullbring",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "getsuga",
+   "termo": "Getsuga Tenshō",
+   "original": "Getsuga Tenshō",
+   "def": "o golpe de Zangetsu",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "tensa-zangetsu",
+   "termo": "Tensa Zangetsu",
+   "original": "Tensa Zangetsu",
+   "def": "o bankai de Ichigo",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "hollow-interior",
+   "termo": "hollow interior",
+   "original": "inner hollow",
+   "def": "o lado hollow de Ichigo",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "menos",
+   "termo": "Menos Grande",
+   "original": "Menos Grande",
+   "def": "hollow gigante",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "bount-t",
+   "termo": "Bount",
+   "original": "Bount",
+   "def": "os comedores de almas do arco original do anime",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "bitto",
+   "termo": "bitto",
+   "original": "bitto",
+   "def": "os insetos que comem almas criados por Kariya",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "wandenreich",
+   "termo": "Wandenreich",
+   "original": "Wandenreich",
+   "def": "o império quincy de Yhwach",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "rei-almas",
+   "termo": "Rei das Almas",
+   "original": "Soul King",
+   "def": "o ser que sustenta os mundos",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "primeiro-substituto",
+   "termo": "primeiro shinigami substituto",
+   "original": "first Substitute Soul Reaper",
+   "def": "o que Ginjō foi",
+   "fontes": [
+    "wp-bleach"
+   ]
+  },
+  {
+   "id": "luva-sanrei",
+   "termo": "luva sanrei",
+   "original": "sanrei glove",
+   "def": "o treino que Uryū tira para vencer Mayuri",
+   "fontes": [
+    "wp-bleach"
+   ]
   }
  ]
 }

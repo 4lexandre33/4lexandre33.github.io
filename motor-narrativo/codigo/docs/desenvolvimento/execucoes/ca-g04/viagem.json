@@ -29,25 +29,26 @@
   },
   "marcos": [
    {
-    "marco": "ev-zabuza-e-haku",
+    "marco": "ev-sinos",
     "capitulo": 2,
-    "evento": "ev_000048",
-    "gatilhos": [],
+    "evento": "ev_000050",
+    "gatilhos": [
+     "exame-ou-prova"
+    ],
     "participantes": [
      "naruto-uzumaki",
-     "sasuke-uchiha",
-     "kakashi-hatake"
+     "sasuke-uchiha"
     ]
    }
   ],
   "capitulos": [
    {
     "titulo": "Capítulo 1 — O começo",
-    "palavras": 818
+    "palavras": 830
    },
    {
     "titulo": "Capítulo 2 — O desfecho",
-    "palavras": 816
+    "palavras": 808
    }
   ]
  },
@@ -64,7 +65,7 @@
    "memoria": [
     {
      "mundo": "naruto",
-     "oque": "no País das Ondas, o Time 7 enfrenta Zabuza e Haku, que morrem"
+     "oque": "Kakashi aplica o teste dos sinos e aprova o Time 7 quando Sasuke e Sakura dividem a comida com Naruto"
     }
    ],
    "inventario": [
@@ -73,7 +74,7 @@
      "origem": "naruto"
     },
     {
-     "nome": "uma lembrança de País do Fogo",
+     "nome": "uma lembrança de Floresta da Morte",
      "origem": "naruto"
     }
    ],
@@ -92,7 +93,7 @@
    {
     "marco": "ev-demonio-maos",
     "capitulo": 2,
-    "evento": "ev_000042",
+    "evento": "ev_000041",
     "gatilhos": [
      "juramento-de-vinganca"
     ],
@@ -104,11 +105,11 @@
   "capitulos": [
    {
     "titulo": "Capítulo 1 — O começo",
-    "palavras": 924
+    "palavras": 968
    },
    {
     "titulo": "Capítulo 2 — O desfecho",
-    "palavras": 806
+    "palavras": 819
    }
   ]
  },
@@ -125,7 +126,7 @@
    "memoria": [
     {
      "mundo": "naruto",
-     "oque": "no País das Ondas, o Time 7 enfrenta Zabuza e Haku, que morrem"
+     "oque": "Kakashi aplica o teste dos sinos e aprova o Time 7 quando Sasuke e Sakura dividem a comida com Naruto"
     },
     {
      "mundo": "demon-slayer",
@@ -138,7 +139,7 @@
      "origem": "naruto"
     },
     {
-     "nome": "uma lembrança de País do Fogo",
+     "nome": "uma lembrança de Floresta da Morte",
      "origem": "naruto"
     },
     {

@@ -7,6 +7,11 @@
    "obra": "manga",
    "eventos": [
     "ev-roger-executado",
+    "ev-alvida",
+    "ev-zoro-entra",
+    "ev-usopp-entra",
+    "ev-mihawk-zoro",
+    "ev-nami-entra",
     "ev-tripulacao-east-blue"
    ],
    "fontes": [
@@ -19,6 +24,11 @@
    "ordem": 2,
    "obra": "manga",
    "eventos": [
+    "ev-ace-chega",
+    "ev-crocodile-1",
+    "ev-mr-1",
+    "ev-pell",
+    "ev-robin-entra",
     "ev-alabasta"
    ],
    "fontes": [
@@ -31,6 +41,10 @@
    "ordem": 3,
    "obra": "manga",
    "eventos": [
+    "ev-bellamy",
+    "ev-satori",
+    "ev-shura",
+    "ev-ohm",
     "ev-skypiea"
    ],
    "fontes": [
@@ -43,6 +57,11 @@
    "ordem": 4,
    "obra": "manga",
    "eventos": [
+    "ev-blueno",
+    "ev-ohara",
+    "ev-robin-salva",
+    "ev-lucci",
+    "ev-merry",
     "ev-enies-lobby"
    ],
    "fontes": [
@@ -55,6 +74,11 @@
    "ordem": 5,
    "obra": "manga",
    "eventos": [
+    "ev-brook",
+    "ev-taralan",
+    "ev-ryuma",
+    "ev-kuma-zoro",
+    "ev-brook-entra",
     "ev-thriller-bark"
    ],
    "fontes": [
@@ -67,6 +91,11 @@
    "ordem": 6,
    "obra": "manga",
    "eventos": [
+    "ev-magellan",
+    "ev-shiryu",
+    "ev-guerra-comeca",
+    "ev-tremor",
+    "ev-shanks-guerra",
     "ev-sabaody",
     "ev-impel-down",
     "ev-marineford",
@@ -82,6 +111,11 @@
    "ordem": 7,
    "obra": "manga",
    "eventos": [
+    "ev-reencontro",
+    "ev-profecia",
+    "ev-palacio",
+    "ev-otohime",
+    "ev-noah",
     "ev-ilha-dos-tritoes"
    ],
    "fontes": [
@@ -94,6 +128,11 @@
    "ordem": 8,
    "obra": "manga",
    "eventos": [
+    "ev-coliseu",
+    "ev-law-baleado",
+    "ev-sugar",
+    "ev-sabo-revelado",
+    "ev-gaiola",
     "ev-dressrosa"
    ],
    "fontes": [
@@ -106,6 +145,11 @@
    "ordem": 9,
    "obra": "manga",
    "eventos": [
+    "ev-noivado",
+    "ev-pudding",
+    "ev-jimbei-sai",
+    "ev-cha",
+    "ev-pedro",
     "ev-whole-cake"
    ],
    "fontes": [
@@ -118,6 +162,11 @@
    "ordem": 10,
    "obra": "manga",
    "eventos": [
+    "ev-tama",
+    "ev-kaido-vence",
+    "ev-udon",
+    "ev-hiyori",
+    "ev-alianca-imperadores",
     "ev-wano",
     "ev-reverie"
    ],
@@ -131,6 +180,10 @@
    "ordem": 11,
    "obra": "manga",
    "eventos": [
+    "ev-chega-egghead",
+    "ev-lucci-egghead",
+    "ev-kizaru-g5",
+    "ev-transmissao",
     "ev-egghead",
     "ev-elbaph"
    ],

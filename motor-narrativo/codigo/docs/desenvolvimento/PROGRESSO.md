@@ -2,6 +2,17 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 187 · 2026-12-27 · v5.86.0 · programa CA: 94/114 (dez franquias no nível aprofundado)
+
+- **E02 Dragon Ball**: 97 personagens, 81 eventos nos 15 arcos, pelas listas de episódios de Dragon Ball e Z, pela lista de capítulos de Super e pelo filme O Renascimento de F (evento do anime). O Capitão Ginyu não morre mais na luta com Vegeta.
+- **E03 Naruto**, **E04 Bleach**, **E06 My Hero Academia**, **E28 Black Clover** e **E33 InuYasha**: aprofundados pelas temporadas do anime, com eventos próprios do anime e, em Black Clover, do filme Code.
+- **E08 One Piece**: 200 personagens e 76 eventos nos 11 arcos, pelos resumos de doze temporadas; o arco Ice Hunter entra como evento só do anime. Elbaph ficou com um evento só, porque a temporada dele não tem resumos.
+- **E14 Zatch Bell!**: 107 personagens e 35 eventos; os termos vêm também da Wikipedia em japonês; o anime divergente tem eventos próprios.
+- **E16 Berserk**: 79 personagens e 35 eventos, pelo anime de 1997, pela série de 2016 e pelo artigo do mangá. Só fatos de enredo.
+- **E30 JoJo**: 127 personagens e 66 eventos nas 9 partes, pelos artigos de Stone Ocean, Steel Ball Run, JoJolion e The JoJoLands.
+- Quatro marcos tinham gatilho G0 (perda) e passaram a G1 (morte-de-amigo, morte-do-amor): o teste CA-G05 pedia isso.
+- Suíte completa: 907 ok, 1 falha esperada. Controles do piloto inalterados.
+
 ## Incremento 186 · 2026-12-27 · v5.85.0 · programa CA: 84/114 (Hunter x Hunter e Samurai X no nível aprofundado)
 
 - **E19 Hunter x Hunter**: 85 personagens e 48 eventos nos 8 arcos, pela lista de episódios de 2011 e pela lista de personagens; os animes de 1999 e de 2011 contam como continuidades sem divergência registrada.

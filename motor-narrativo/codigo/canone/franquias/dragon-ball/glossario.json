@@ -38,9 +38,9 @@
   },
   {
    "id": "senzu",
-   "termo": "semente dos deuses",
+   "termo": "feijão senzu",
    "original": "senzu",
-   "def": "cura e alimenta",
+   "def": "o feijão que cura de Karin",
    "fontes": [
     "wp-db"
    ]
@@ -68,6 +68,213 @@
    "termo": "fusão",
    "original": "fyūjon",
    "def": "dois lutadores viram um",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "nuvem",
+   "termo": "Nuvem Voadora",
+   "original": "Kinto'un",
+   "def": "a nuvem que o Mestre Kame dá a Goku",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "kamehameha-t",
+   "termo": "Kamehameha",
+   "original": "Kamehameha",
+   "def": "a onda de energia do Mestre Kame",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "macaco-gigante",
+   "termo": "Macaco Gigante",
+   "original": "Ōzaru",
+   "def": "a forma dos saiyajins na lua cheia",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "torneio-artes-marciais",
+   "termo": "Torneio de Artes Marciais",
+   "original": "Tenkaichi Budōkai",
+   "def": "o torneio mundial",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "red-ribbon-t",
+   "termo": "Exército Red Ribbon",
+   "original": "Red Ribbon Army",
+   "def": "o exército que caça as esferas",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "torre-muscular",
+   "termo": "Torre Muscular",
+   "original": "Muscle Tower",
+   "def": "a fortaleza do General White",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "torre-karin-t",
+   "termo": "Torre de Karin",
+   "original": "Korin Tower",
+   "def": "a torre que Goku escala",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "ssj-deus",
+   "termo": "Super Saiyajin Deus",
+   "original": "Super Saiyan God",
+   "def": "a forma que Bills procura",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "ssj-blue",
+   "termo": "Super Saiyajin Blue",
+   "original": "Super Saiyan Blue",
+   "def": "a forma ensinada por Whis",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "instinto-superior",
+   "termo": "Instinto Superior",
+   "original": "Ultra Instinct",
+   "def": "o estado que Goku alcança no Torneio do Poder",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "ego-superior",
+   "termo": "Ego Superior",
+   "original": "Ultra Ego",
+   "def": "a forma de Vegeta",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "mundo-vazio",
+   "termo": "Mundo do Vazio",
+   "original": "World of Void",
+   "def": "o lugar do Torneio do Poder",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "potara",
+   "termo": "brincos Potara",
+   "original": "Potara earrings",
+   "def": "os brincos que fundem dois seres",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "mafuba",
+   "termo": "Mafuba",
+   "original": "Mafuba",
+   "def": "a técnica de selamento",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "patrulha-galactica",
+   "termo": "Patrulha Galáctica",
+   "original": "Galactic Patrol",
+   "def": "a polícia espacial de Jaco e Merus",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "fissao",
+   "termo": "Fissão Espiritual Forçada",
+   "original": "Forced Spirit Fission",
+   "def": "a técnica de Vegeta contra Moro",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "cerelianos",
+   "termo": "cerelianos",
+   "original": "Cerealians",
+   "def": "o povo de Granola",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "forma-fera",
+   "termo": "forma Fera",
+   "original": "Beast",
+   "def": "a forma de Gohan",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "golden-freeza",
+   "termo": "Golden Freeza",
+   "original": "Golden Frieza",
+   "def": "a forma dourada de Freeza",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "black-freeza",
+   "termo": "Black Freeza",
+   "original": "Black Frieza",
+   "def": "a nova forma de Freeza",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "hakaishin",
+   "termo": "Deus da Destruição",
+   "original": "Hakaishin",
+   "def": "o deus que destrói, como Bills e Champa",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "super-esferas",
+   "termo": "Super Esferas do Dragão",
+   "original": "Chō Doragon Bōru",
+   "def": "as esferas gigantes dos universos 6 e 7",
+   "fontes": [
+    "wp-db"
+   ]
+  },
+  {
+   "id": "rastreador",
+   "termo": "radar do dragão",
+   "original": "Doragon Rēdā",
+   "def": "o aparelho de Bulma que acha as esferas",
    "fontes": [
     "wp-db"
    ]

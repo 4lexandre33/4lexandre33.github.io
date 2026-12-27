@@ -35,6 +35,240 @@
    "fontes": [
     "wp-bc-personagens"
    ]
+  },
+  {
+   "id": "touros-negros",
+   "termo": "Touros Negros",
+   "original": "Black Bulls",
+   "def": "o esquadrão de Yami",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "aurora-dourada",
+   "termo": "Aurora Dourada",
+   "original": "Golden Dawn",
+   "def": "o esquadrão de William",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "leoes-escarlates",
+   "termo": "Leões Escarlates",
+   "original": "Crimson Lion Kings",
+   "def": "o esquadrão de Fuegoleon",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "aguias-prateadas",
+   "termo": "Águias Prateadas",
+   "original": "Silver Eagles",
+   "def": "o esquadrão de Nozel",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "olho-sol",
+   "termo": "Olho do Sol da Meia-Noite",
+   "original": "Eye of the Midnight Sun",
+   "def": "o grupo dos elfos reencarnados",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "terceiro-olho",
+   "termo": "Terceiro Olho",
+   "original": "Third Eye",
+   "def": "os guardas de Licht",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "triade-sombria",
+   "termo": "Tríade Sombria",
+   "original": "Dark Triad",
+   "def": "Dante, Zenon e Vanica",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "uniao-demoniaca",
+   "termo": "União Demoníaca",
+   "original": "Devil Union",
+   "def": "a fusão de Asta com Liebe",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "espada-matadora",
+   "termo": "Espada Matadora de Demônios",
+   "original": "Demon-Slayer",
+   "def": "uma das espadas de Asta",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "espada-moradora",
+   "termo": "Espada Moradora de Demônios",
+   "original": "Demon-Dweller",
+   "def": "outra espada de Asta",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "cinco-folhas",
+   "termo": "grimório de cinco folhas",
+   "original": "five-leaf grimoire",
+   "def": "o grimório negro de Asta",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "exame-cavaleiros",
+   "termo": "exame dos Cavaleiros Mágicos",
+   "original": "Magic Knight exam",
+   "def": "a prova em que os esquadrões escolhem os novatos",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "masmorra",
+   "termo": "masmorra",
+   "original": "dungeon",
+   "def": "a ruína perto do Reino Diamante",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "templo-submarino-t",
+   "termo": "Templo Submarino",
+   "original": "Underwater Temple",
+   "def": "onde os Touros enfrentam Vetto",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "reflexo-total",
+   "termo": "Reflexo Total",
+   "original": "Full Reflection",
+   "def": "o feitiço de Gauche",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "zetten",
+   "termo": "Zetten",
+   "original": "Zetten",
+   "def": "o estilo de luta da Terra do Sol",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "ryuzen-sete",
+   "termo": "Ryuzen Sete",
+   "original": "Ryuzen Seven",
+   "def": "os guerreiros da Terra do Sol",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "paladinos",
+   "termo": "Paladinos",
+   "original": "Paladins",
+   "def": "os servos de Lucius",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "espada-imperial",
+   "termo": "Espada Imperial",
+   "original": "Imperial Sword",
+   "def": "a arma de Conrad no filme",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "dragao-cinco",
+   "termo": "Dragão de Cinco Cabeças",
+   "original": "Five-Headed Dragon",
+   "def": "a fera que Asta vence",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "magia-luz",
+   "termo": "Magia da Luz",
+   "original": "Light Magic",
+   "def": "o poder de Licht e depois de Yami",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "reencarnacao-grimorio",
+   "termo": "reencarnação pelos grimórios",
+   "original": "grimoire reincarnation",
+   "def": "o que Lucius demonstra sacrificando cavaleiros",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "mercado-negro",
+   "termo": "Mercado Negro",
+   "original": "Black Market",
+   "def": "onde Asta persegue um ladrão",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "reino-coracao-t",
+   "termo": "Reino de Coração",
+   "original": "Heart Kingdom",
+   "def": "o reino de Lolopechka",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "reis-magos-antigos",
+   "termo": "antigos Reis Magos",
+   "original": "former Wizard Kings",
+   "def": "os que Conrad revive",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "mana",
+   "termo": "mana",
+   "original": "mana",
+   "def": "a energia mágica que Asta não tem",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
   }
  ]
 }

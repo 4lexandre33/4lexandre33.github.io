@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-27 · v5.86.0 · Programa CA: dez franquias aprofundadas
+
+Dragon Ball, Naruto, Bleach, My Hero Academia, One Piece, Zatch Bell!, Berserk, Black Clover, JoJo e InuYasha chegaram ao nível aprofundado: elenco perto do total da fonte, cinco eventos ou mais em cada arco, continuidades secundárias com eventos ou sem divergência registrada, e 30 termos de glossário. O programa está em 94 de 114 tarefas.
+
 ## 2026-12-27 · v5.85.0 · Programa CA: Hunter x Hunter e Samurai X aprofundados
 
 Hunter x Hunter e Samurai X chegaram ao nível aprofundado. Em Samurai X, a conferência corrigiu quem mata Usui.

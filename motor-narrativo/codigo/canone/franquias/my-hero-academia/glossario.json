@@ -53,6 +53,222 @@
    "fontes": [
     "wp-mha-personagens"
    ]
+  },
+  {
+   "id": "usj-t",
+   "termo": "USJ",
+   "original": "USJ",
+   "def": "o centro de treino de resgate atacado pela Liga",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "vilao-lodo",
+   "termo": "vilão de lodo",
+   "original": "sludge villain",
+   "def": "o vilão de quem All Might salva Izuku",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "exame-entrada",
+   "termo": "exame de entrada",
+   "original": "entrance exam",
+   "def": "a prova com robôs e pontos de resgate",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "pontos-resgate",
+   "termo": "pontos de resgate",
+   "original": "rescue points",
+   "def": "o que garante a vaga de Izuku",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "festival-esportivo",
+   "termo": "Festival Esportivo",
+   "original": "Sports Festival",
+   "def": "a competição televisionada da U.A.",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "cavalaria",
+   "termo": "batalha de cavalaria",
+   "original": "Cavalry Battle",
+   "def": "a segunda prova do festival",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "matador-herois",
+   "termo": "Matador de Heróis",
+   "original": "Hero Killer",
+   "def": "o título de Stain",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "estagio",
+   "termo": "estágio",
+   "original": "internship",
+   "def": "o trabalho dos alunos em agências",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "licenca-provisoria",
+   "termo": "licença provisória",
+   "original": "provisional license",
+   "def": "a licença que os alunos tiram no exame",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "full-cowling",
+   "termo": "Full Cowling",
+   "original": "Full Cowling",
+   "def": "o modo de Izuku que espalha o poder pelo corpo",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "oito-preceitos",
+   "termo": "Oito Preceitos",
+   "original": "Eight Bullets",
+   "def": "os capangas de Overhaul",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "rebobinagem",
+   "termo": "Rebobinagem",
+   "original": "Rewind",
+   "def": "a individualidade de Eri",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "bala-destruidora",
+   "termo": "bala que destrói individualidades",
+   "original": "Quirk-Destroying Bullet",
+   "def": "a arma que tira o poder de Mirio",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "festival-escolar",
+   "termo": "festival escolar",
+   "original": "school festival",
+   "def": "o evento em que Eri sorri pela primeira vez",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "high-end",
+   "termo": "High-End",
+   "original": "High-End",
+   "def": "os Nomu mais fortes",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "decomposicao",
+   "termo": "Decomposição",
+   "original": "Decay",
+   "def": "a individualidade de Shigaraki",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "deika-t",
+   "termo": "Deika",
+   "original": "Deika",
+   "def": "a cidade do Exército de Libertação Meta",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "exercito-meta",
+   "termo": "Exército de Libertação Meta",
+   "original": "Meta Liberation Army",
+   "def": "o grupo de Re-Destro",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "frente-paranormal",
+   "termo": "Frente de Libertação Paranormal",
+   "original": "Paranormal Liberation Front",
+   "def": "a união da Liga com o Exército",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "tartaro-t",
+   "termo": "Tártaro",
+   "original": "Tartarus",
+   "def": "a prisão de onde All For One foge",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "flutuacao",
+   "termo": "Flutuação",
+   "original": "Float",
+   "def": "a individualidade de Nana que Deku usa",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "chicote-negro",
+   "termo": "Chicote Negro",
+   "original": "Blackwhip",
+   "def": "o poder herdado que se manifesta no treino conjunto",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "treino-conjunto",
+   "termo": "treino conjunto",
+   "original": "Joint Training",
+   "def": "as lutas entre as turmas 1-A e 1-B",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "id": "comissao",
+   "termo": "Comissão de Segurança dos Heróis",
+   "original": "Hero Public Safety Commission",
+   "def": "o órgão que Hawks passa a presidir",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
   }
  ]
 }

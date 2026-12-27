@@ -7,7 +7,11 @@
    "obra": "manga",
    "eventos": [
     "ev-time-7-formado",
-    "ev-zabuza-e-haku"
+    "ev-zabuza-e-haku",
+    "ev-iruka",
+    "ev-sinos",
+    "ev-sharingan-sasuke",
+    "ev-ponte-naruto"
    ],
    "fontes": [
     "wp-naruto"
@@ -20,7 +24,11 @@
    "obra": "manga",
    "eventos": [
     "ev-invasao-de-orochimaru",
-    "ev-tsunade-hokage"
+    "ev-tsunade-hokage",
+    "ev-primeira-fase",
+    "ev-selo-amaldicoado",
+    "ev-gaara-chuva",
+    "ev-rasengan"
    ],
    "fontes": [
     "wp-naruto"
@@ -32,7 +40,12 @@
    "ordem": 3,
    "obra": "manga",
    "eventos": [
-    "ev-sasuke-parte"
+    "ev-sasuke-parte",
+    "ev-itachi-konoha",
+    "ev-telhado",
+    "ev-quarteto-som",
+    "ev-esquadrao-resgate",
+    "ev-kimimaro"
    ],
    "fontes": [
     "wp-naruto"
@@ -47,7 +60,9 @@
     "ev-gaara-resgatado",
     "ev-asuma-morre",
     "ev-deidara-morre",
-    "ev-itachi-morre"
+    "ev-itachi-morre",
+    "ev-sasori-luta",
+    "ev-chiyo-morre"
    ],
    "fontes": [
     "wp-naruto"
@@ -61,7 +76,10 @@
    "eventos": [
     "ev-jiraiya-morre",
     "ev-pain-ataca-konoha",
-    "ev-danzo-morre"
+    "ev-danzo-morre",
+    "ev-modo-sabio",
+    "ev-kakashi-cai",
+    "ev-hinata-confessa"
    ],
    "fontes": [
     "wp-naruto"
@@ -90,6 +108,11 @@
    "ordem": 7,
    "obra": "manga",
    "eventos": [
+    "ev-lua-cai",
+    "ev-hanabi",
+    "ev-tenseigan",
+    "ev-toneri",
+    "ev-cachecol",
     "ev-naruto-hokage"
    ],
    "fontes": [
@@ -102,6 +125,10 @@
    "ordem": 8,
    "obra": "boruto",
    "eventos": [
+    "ev-chunin-boruto",
+    "ev-tento",
+    "ev-kara-descoberta",
+    "ev-mugino",
     "ev-momoshiki"
    ],
    "fontes": [
@@ -114,6 +141,11 @@
    "ordem": 9,
    "obra": "boruto",
    "eventos": [
+    "ev-delta",
+    "ev-jigen-sela",
+    "ev-boro",
+    "ev-baryon",
+    "ev-rinnegan",
     "ev-kawaki-adotado",
     "ev-isshiki-morre"
    ],
@@ -127,6 +159,10 @@
    "ordem": 10,
    "obra": "boruto",
    "eventos": [
+    "ev-code-recruta",
+    "ev-kawaki-capturado",
+    "ev-daemon",
+    "ev-eida-deserta",
     "ev-onipotencia"
    ],
    "fontes": [
@@ -139,6 +175,10 @@
    "ordem": 11,
    "obra": "two-blue-vortex",
    "eventos": [
+    "ev-himawari",
+    "ev-jura-fere",
+    "ev-matsuri",
+    "ev-ohirume",
     "ev-code-ataca",
     "ev-clones-da-arvore"
    ],

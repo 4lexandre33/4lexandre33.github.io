@@ -383,12 +383,11 @@
    "era": "era-fullbring-e-guerra",
    "participantes": [
     "kugo-ginjo",
-    "shukuro-tsukishima",
     "ichigo-kurosaki",
     "rukia-kuchiki"
    ],
    "causas": [
-    "ev-aizen-derrotado"
+    "ev-tsukishima-cai"
    ],
    "gatilhos": [
     "traicao-do-mestre",
@@ -581,6 +580,582 @@
     "wp-bleach"
    ],
    "arco": "arco-guerra-de-mil-anos"
+  },
+  {
+   "id": "ev-acidwire",
+   "titulo": "Ichigo descobre que o irmão de Orihime virou o hollow Acidwire e manda o espírito dele para a Soul Society",
+   "ordem": 10.1,
+   "era": "era-substituto",
+   "participantes": [
+    "ichigo-kurosaki",
+    "orihime-inoue"
+   ],
+   "causas": [
+    "ev-ichigo-recebe-poderes"
+   ],
+   "gatilhos": [
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-t1"
+   ],
+   "arco": "arco-substituto",
+   "lugar": "karakura"
+  },
+  {
+   "id": "ev-kon",
+   "titulo": "uma alma modificada toma o corpo de Ichigo e acaba num leão de pelúcia chamado Kon",
+   "ordem": 10.2,
+   "era": "era-substituto",
+   "participantes": [
+    "kon",
+    "ichigo-kurosaki",
+    "rukia-kuchiki",
+    "kisuke-urahara"
+   ],
+   "causas": [
+    "ev-ichigo-recebe-poderes"
+   ],
+   "gatilhos": [
+    "mudanca-de-corpo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-t1"
+   ],
+   "arco": "arco-substituto",
+   "lugar": "karakura"
+  },
+  {
+   "id": "ev-grand-fisher",
+   "titulo": "no túmulo da mãe, Ichigo enfrenta o Grand Fisher, o hollow que a matou, e o vence com raiva",
+   "ordem": 10.3,
+   "era": "era-substituto",
+   "participantes": [
+    "ichigo-kurosaki",
+    "karin-kurosaki",
+    "yuzu-kurosaki"
+   ],
+   "causas": [
+    "ev-kon"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-t1"
+   ],
+   "arco": "arco-substituto",
+   "lugar": "karakura"
+  },
+  {
+   "id": "ev-uryu-desafio",
+   "titulo": "Uryū, um quincy, desafia Ichigo a caçar hollows; a disputa atrai centenas deles, e Chad e Orihime despertam seus poderes",
+   "ordem": 10.5,
+   "era": "era-substituto",
+   "participantes": [
+    "uryu-ishida",
+    "ichigo-kurosaki",
+    "chad",
+    "orihime-inoue"
+   ],
+   "causas": [
+    "ev-grand-fisher"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "despertar-na-crise"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-t1"
+   ],
+   "arco": "arco-substituto",
+   "lugar": "karakura"
+  },
+  {
+   "id": "ev-zangetsu",
+   "titulo": "depois de Byakuya vencê-lo, Ichigo quase vira hollow no treino de Urahara, conhece Zangetsu e libera o shikai",
+   "ordem": 11.5,
+   "era": "era-soul-society-e-aizen",
+   "participantes": [
+    "ichigo-kurosaki",
+    "byakuya-kuchiki",
+    "kisuke-urahara",
+    "zangetsu"
+   ],
+   "causas": [
+    "ev-rukia-condenada"
+   ],
+   "gatilhos": [
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-t1"
+   ],
+   "arco": "arco-substituto",
+   "lugar": "karakura"
+  },
+  {
+   "id": "ev-bankai-yoruichi",
+   "titulo": "Yoruichi tira Ichigo de perto de Byakuya e começa a treiná-lo para o bankai",
+   "ordem": 12.2,
+   "era": "era-soul-society-e-aizen",
+   "participantes": [
+    "yoruichi-shihoin",
+    "ichigo-kurosaki"
+   ],
+   "causas": [
+    "ev-invasao-da-soul-society"
+   ],
+   "gatilhos": [
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-t3"
+   ],
+   "arco": "arco-resgate-de-rukia",
+   "lugar": "seireitei"
+  },
+  {
+   "id": "ev-mayuri",
+   "titulo": "Uryū vence a paralisia de Mayuri tirando a luva sanrei, e Mayuri foge em forma líquida",
+   "ordem": 12.3,
+   "era": "era-soul-society-e-aizen",
+   "participantes": [
+    "uryu-ishida",
+    "mayuri-kurotsuchi"
+   ],
+   "causas": [
+    "ev-invasao-da-soul-society"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-t3"
+   ],
+   "arco": "arco-resgate-de-rukia",
+   "lugar": "seireitei"
+  },
+  {
+   "id": "ev-renji-bankai",
+   "titulo": "Renji enfrenta Byakuya com o bankai, mas a zanpakutō se quebra e ele cai",
+   "ordem": 12.4,
+   "era": "era-soul-society-e-aizen",
+   "participantes": [
+    "renji-abarai",
+    "byakuya-kuchiki"
+   ],
+   "causas": [
+    "ev-invasao-da-soul-society"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-t3"
+   ],
+   "arco": "arco-resgate-de-rukia",
+   "lugar": "seireitei"
+  },
+  {
+   "id": "ev-hitsugaya-gin",
+   "titulo": "Hitsugaya enfrenta Gin pela morte de Aizen até Matsumoto intervir",
+   "ordem": 12.5,
+   "era": "era-soul-society-e-aizen",
+   "participantes": [
+    "toshiro-hitsugaya",
+    "gin-ichimaru",
+    "rangiku-matsumoto",
+    "momo-hinamori"
+   ],
+   "causas": [
+    "ev-invasao-da-soul-society"
+   ],
+   "gatilhos": [
+    "falsa-acusacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-t3"
+   ],
+   "arco": "arco-traicao-de-aizen",
+   "lugar": "seireitei"
+  },
+  {
+   "id": "ev-sokyoku",
+   "titulo": "Ichigo para o Sōkyoku, Kyōraku e Ukitake o destroem, e Ichigo vence três tenentes",
+   "ordem": 12.6,
+   "era": "era-soul-society-e-aizen",
+   "participantes": [
+    "ichigo-kurosaki",
+    "shunsui-kyoraku",
+    "ukitake",
+    "rukia-kuchiki"
+   ],
+   "causas": [
+    "ev-renji-bankai"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-t3"
+   ],
+   "arco": "arco-resgate-de-rukia",
+   "lugar": "seireitei"
+  },
+  {
+   "id": "ev-ichigo-byakuya",
+   "titulo": "Ichigo contém o hollow interior e vence Byakuya, que admite que Ichigo o convenceu a poupar Rukia",
+   "ordem": 12.8,
+   "era": "era-soul-society-e-aizen",
+   "participantes": [
+    "ichigo-kurosaki",
+    "byakuya-kuchiki"
+   ],
+   "causas": [
+    "ev-sokyoku"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-t3"
+   ],
+   "arco": "arco-resgate-de-rukia",
+   "lugar": "seireitei"
+  },
+  {
+   "id": "ev-central46",
+   "titulo": "Hitsugaya e Matsumoto acham os membros da Central 46 mortos, e Aizen trespassa Hinamori e vence Hitsugaya",
+   "ordem": 12.9,
+   "era": "era-soul-society-e-aizen",
+   "participantes": [
+    "toshiro-hitsugaya",
+    "rangiku-matsumoto",
+    "sosuke-aizen",
+    "momo-hinamori"
+   ],
+   "causas": [
+    "ev-ichigo-byakuya"
+   ],
+   "gatilhos": [
+    "traicao-do-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-t3"
+   ],
+   "arco": "arco-traicao-de-aizen",
+   "lugar": "seireitei"
+  },
+  {
+   "id": "ev-komamura",
+   "titulo": "Aizen luta com Ichigo e Renji e vence Komamura antes de revelar o plano do Hōgyoku",
+   "ordem": 13.05,
+   "era": "era-soul-society-e-aizen",
+   "participantes": [
+    "sosuke-aizen",
+    "ichigo-kurosaki",
+    "renji-abarai",
+    "sajin-komamura"
+   ],
+   "causas": [
+    "ev-central46"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-t3"
+   ],
+   "arco": "arco-traicao-de-aizen",
+   "lugar": "seireitei"
+  },
+  {
+   "id": "ev-rukia-fica",
+   "titulo": "de volta ao mundo humano, os amigos partem, e Rukia decide ficar na Soul Society",
+   "ordem": 13.3,
+   "era": "era-soul-society-e-aizen",
+   "participantes": [
+    "rukia-kuchiki",
+    "ichigo-kurosaki"
+   ],
+   "causas": [
+    "ev-aizen-trai"
+   ],
+   "gatilhos": [
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-t3"
+   ],
+   "arco": "arco-traicao-de-aizen",
+   "lugar": "seireitei"
+  },
+  {
+   "id": "ev-anime-bount",
+   "titulo": "no arco original do anime, Ichigo e os aliados enfrentam os Bount, seres que comem almas, liderados por Jin Kariya; Ugaki morre num desabamento, e Uryū abre a passagem para a Soul Society",
+   "ordem": 13.5,
+   "era": "era-soul-society-e-aizen",
+   "participantes": [
+    "ichigo-kurosaki",
+    "uryu-ishida",
+    "jin-kariya",
+    "ugaki",
+    "yoshino-soma"
+   ],
+   "causas": [
+    "ev-rukia-fica"
+   ],
+   "gatilhos": [
+    "ameaca"
+   ],
+   "muda": [
+    {
+     "personagem": "ugaki",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "yoshino-soma",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bleach-t4"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "ev-fullbring",
+   "titulo": "dezessete meses depois de Aizen, Ginjō explica o Fullbring, e Ichigo o desperta usando o distintivo de substituto",
+   "ordem": 29.2,
+   "era": "era-fullbring-e-guerra",
+   "participantes": [
+    "kugo-ginjo",
+    "ichigo-kurosaki",
+    "chad",
+    "riruka-dokugamine",
+    "giriko-kutsuzawa"
+   ],
+   "causas": [
+    "ev-aizen-derrotado"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor",
+    "despertar-na-crise"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-t16"
+   ],
+   "arco": "arco-fullbring",
+   "lugar": "karakura"
+  },
+  {
+   "id": "ev-tsukishima-lava",
+   "titulo": "Tsukishima, fundador da Xcution, implanta lembranças falsas nos amigos e nas irmãs de Ichigo",
+   "ordem": 29.4,
+   "era": "era-fullbring-e-guerra",
+   "participantes": [
+    "shukuro-tsukishima",
+    "orihime-inoue",
+    "chad",
+    "karin-kurosaki",
+    "yuzu-kurosaki"
+   ],
+   "causas": [
+    "ev-fullbring"
+   ],
+   "gatilhos": [
+    "falsa-acusacao",
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-t16"
+   ],
+   "arco": "arco-fullbring",
+   "lugar": "karakura"
+  },
+  {
+   "id": "ev-ginjo-revela",
+   "titulo": "Ginjō se revela o verdadeiro agressor de Uryū e rouba o Fullbring de Ichigo",
+   "ordem": 29.6,
+   "era": "era-fullbring-e-guerra",
+   "participantes": [
+    "kugo-ginjo",
+    "uryu-ishida",
+    "ichigo-kurosaki"
+   ],
+   "causas": [
+    "ev-tsukishima-lava"
+   ],
+   "gatilhos": [
+    "traicao-do-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-t16"
+   ],
+   "arco": "arco-fullbring",
+   "lugar": "karakura"
+  },
+  {
+   "id": "ev-rukia-espada",
+   "titulo": "Rukia atravessa Ichigo com uma espada que devolve os poderes de shinigami, e o Getsuga Tenshō corta a mansão de Tsukishima ao meio",
+   "ordem": 29.7,
+   "era": "era-fullbring-e-guerra",
+   "participantes": [
+    "rukia-kuchiki",
+    "ichigo-kurosaki"
+   ],
+   "causas": [
+    "ev-ginjo-revela"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-t16"
+   ],
+   "arco": "arco-fullbring",
+   "lugar": "karakura"
+  },
+  {
+   "id": "ev-tsukishima-cai",
+   "titulo": "Byakuya derrota Tsukishima com o bankai",
+   "ordem": 29.8,
+   "era": "era-fullbring-e-guerra",
+   "participantes": [
+    "byakuya-kuchiki",
+    "shukuro-tsukishima"
+   ],
+   "causas": [
+    "ev-rukia-espada"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [
+    {
+     "personagem": "shukuro-tsukishima",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bleach-t16"
+   ],
+   "arco": "arco-fullbring",
+   "lugar": "karakura"
+  },
+  {
+   "id": "ev-ukitake-rei",
+   "titulo": "na segunda invasão do Wandenreich, Ukitake sacrifica o corpo para reviver o Rei das Almas",
+   "ordem": 43.5,
+   "era": "era-fullbring-e-guerra",
+   "participantes": [
+    "ukitake"
+   ],
+   "causas": [
+    "ev-uryu-com-yhwach"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "ukitake",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "arco": "arco-guerra-de-mil-anos"
+  },
+  {
+   "id": "ev-ichika-cadete",
+   "titulo": "dez anos depois, Ichika é cadete shinigami, e Rukia é capitã do 13º Esquadrão",
+   "ordem": 50.5,
+   "era": "era-epilogo",
+   "participantes": [
+    "ichika-abarai",
+    "rukia-kuchiki",
+    "renji-abarai"
+   ],
+   "causas": [
+    "ev-filhos"
+   ],
+   "gatilhos": [
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-kensei-rose",
+   "titulo": "Kensei e Rose aparecem curados, dez anos depois da derrota de Yhwach",
+   "ordem": 50.6,
+   "era": "era-epilogo",
+   "participantes": [
+    "kensei-muguruma",
+    "rose"
+   ],
+   "causas": [
+    "ev-yhwach-cai"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-kazui",
+   "titulo": "Kazui, filho de Ichigo e Orihime, cresce aventureiro",
+   "ordem": 50.7,
+   "era": "era-epilogo",
+   "participantes": [
+    "kazui-kurosaki",
+    "ichigo-kurosaki",
+    "orihime-inoue"
+   ],
+   "causas": [
+    "ev-filhos"
+   ],
+   "gatilhos": [
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bleach-personagens"
+   ],
+   "arco": "arco-epilogo"
   },
   {
    "id": "ev-filhos",

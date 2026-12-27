@@ -62,6 +62,213 @@
    "fontes": [
     "wp-op"
    ]
+  },
+  {
+   "id": "logia",
+   "termo": "Logia",
+   "original": "rogia",
+   "def": "tipo de fruta que vira um elemento",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "paramecia",
+   "termo": "Paramecia",
+   "original": "paramishia",
+   "def": "tipo de fruta que dá um poder ao corpo ou ao ambiente",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "zoan",
+   "termo": "Zoan",
+   "original": "zoan",
+   "def": "tipo de fruta que transforma num animal",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "kairoseki",
+   "termo": "pedra do mar",
+   "original": "kairōseki",
+   "def": "pedra que anula os poderes das frutas",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "buster-call",
+   "termo": "Buster Call",
+   "original": "basutā kōru",
+   "def": "ataque naval que arrasa uma ilha",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "cp9",
+   "termo": "CP9",
+   "original": "CP9",
+   "def": "agência secreta do Governo em Enies Lobby",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "cp0",
+   "termo": "CP0",
+   "original": "CP0",
+   "def": "a agência acima da CP9",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "pacifista",
+   "termo": "Pacifista",
+   "original": "pashifisuta",
+   "def": "ciborgues de Vegapunk à imagem de Kuma",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "governo-mundial",
+   "termo": "Governo Mundial",
+   "original": "sekai seifu",
+   "def": "o governo dos países ligados à Marinha",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "marinha",
+   "termo": "Marinha",
+   "original": "kaigun",
+   "def": "a força militar do Governo Mundial",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "exercito-revolucionario",
+   "termo": "Exército Revolucionário",
+   "original": "kakumeigun",
+   "def": "o exército de Dragon contra o Governo",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "nobres-mundiais",
+   "termo": "Nobres Mundiais",
+   "original": "tenryūbito",
+   "def": "descendentes dos fundadores do Governo",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "red-line",
+   "termo": "Red Line",
+   "original": "reddo rain",
+   "def": "o continente que divide o mundo",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "going-merry",
+   "termo": "Going Merry",
+   "original": "Gōingu Merī",
+   "def": "o primeiro navio do bando",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "thousand-sunny",
+   "termo": "Thousand Sunny",
+   "original": "Sauzando Sanī",
+   "def": "o navio que Franky constrói",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "second-gear",
+   "termo": "Second Gear",
+   "original": "gia sekando",
+   "def": "a técnica que acelera o sangue de Luffy",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "gear-5",
+   "termo": "Gear 5",
+   "original": "gia fifusu",
+   "def": "o despertar da fruta de Luffy",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "gaiola",
+   "termo": "Gaiola",
+   "original": "torikago",
+   "def": "os fios de Doflamingo em volta de Dressrosa",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "cinco-ancioes",
+   "termo": "Cinco Anciões",
+   "original": "gorōsei",
+   "def": "os líderes por trás do Governo",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "baroque-works",
+   "termo": "Baroque Works",
+   "original": "Barokku Wākusu",
+   "def": "a organização secreta de Crocodile",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "portoes-justica",
+   "termo": "Portões da Justiça",
+   "original": "seigi no mon",
+   "def": "os portões de Enies Lobby",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "noah",
+   "termo": "Noah",
+   "original": "Noa",
+   "def": "a arca da Ilha dos Tritões",
+   "fontes": [
+    "wp-op"
+   ]
+  },
+  {
+   "id": "grande-frota",
+   "termo": "Grande Frota do Chapéu de Palha",
+   "original": "Mugiwara Daisendan",
+   "def": "as sete tripulações aliadas a Luffy",
+   "fontes": [
+    "wp-op"
+   ]
   }
  ]
 }

@@ -6,7 +6,12 @@
    "ordem": 1,
    "obra": "manga",
    "eventos": [
-    "ev-busca-das-esferas"
+    "ev-busca-das-esferas",
+    "ev-nuvem",
+    "ev-oolong",
+    "ev-yamcha",
+    "ev-kamehameha",
+    "ev-oozaru"
    ],
    "fontes": [
     "wp-db"
@@ -19,7 +24,10 @@
    "obra": "manga",
    "eventos": [
     "ev-treino-com-kame",
-    "ev-primeiro-torneio"
+    "ev-primeiro-torneio",
+    "ev-kuririn-chega",
+    "ev-jackie-chun",
+    "ev-bacterian"
    ],
    "fontes": [
     "wp-db"
@@ -31,7 +39,11 @@
    "ordem": 3,
    "obra": "manga",
    "eventos": [
-    "ev-red-ribbon-derrotado"
+    "ev-red-ribbon-derrotado",
+    "ev-silver",
+    "ev-torre-muscular",
+    "ev-general-blue",
+    "ev-bora"
    ],
    "fontes": [
     "wp-db"
@@ -62,7 +74,8 @@
     "ev-raditz-chega",
     "ev-goku-morre-contra-raditz",
     "ev-nappa-e-vegeta",
-    "ev-goku-volta-e-vence"
+    "ev-goku-volta-e-vence",
+    "ev-gohan-treino"
    ],
    "fontes": [
     "wp-db"
@@ -77,7 +90,8 @@
     "ev-viagem-a-namek",
     "ev-vegeta-mata-ginyu",
     "ev-freeza-mata-kuririn",
-    "ev-goku-super-saiyajin"
+    "ev-goku-super-saiyajin",
+    "ev-troca-ginyu"
    ],
    "fontes": [
     "wp-db"
@@ -108,7 +122,8 @@
     "ev-goku-volta-por-um-dia",
     "ev-babidi-desperta-boo",
     "ev-terra-destruida",
-    "ev-genki-dama-final"
+    "ev-genki-dama-final",
+    "ev-vegeta-sacrificio"
    ],
    "fontes": [
     "wp-db"
@@ -121,7 +136,10 @@
    "obra": "super",
    "eventos": [
     "ev-bills-desperta",
-    "ev-freeza-revive"
+    "ev-freeza-revive",
+    "ev-sonho-bills",
+    "ev-whis-treina",
+    "ev-anime-freeza-dourado"
    ],
    "fontes": [
     "wp-db-super"
@@ -133,7 +151,12 @@
    "ordem": 10,
    "obra": "super",
    "eventos": [
-    "ev-torneio-universo-6"
+    "ev-torneio-universo-6",
+    "ev-botamo",
+    "ev-frost",
+    "ev-hit",
+    "ev-proposta-champa",
+    "ev-terra-u6"
    ],
    "fontes": [
     "wp-db-super"
@@ -145,7 +168,11 @@
    "ordem": 11,
    "obra": "super",
    "eventos": [
-    "ev-goku-black"
+    "ev-goku-black",
+    "ev-zamas-revelado",
+    "ev-mafuba",
+    "ev-zamas-deus",
+    "ev-zeno-futuro"
    ],
    "fontes": [
     "wp-db-super"
@@ -157,7 +184,11 @@
    "ordem": 12,
    "obra": "super",
    "eventos": [
-    "ev-torneio-do-poder"
+    "ev-torneio-do-poder",
+    "ev-toppo",
+    "ev-universo-9",
+    "ev-kefla",
+    "ev-ultra-instinto"
    ],
    "fontes": [
     "wp-db-super"
@@ -169,7 +200,11 @@
    "ordem": 13,
    "obra": "super",
    "eventos": [
-    "ev-moro"
+    "ev-moro",
+    "ev-moro-namek",
+    "ev-saganbo",
+    "ev-merus",
+    "ev-fissao"
    ],
    "fontes": [
     "wp-db-super"
@@ -181,7 +216,11 @@
    "ordem": 14,
    "obra": "super",
    "eventos": [
-    "ev-granola"
+    "ev-granola",
+    "ev-granola-desejo",
+    "ev-bardock",
+    "ev-gas",
+    "ev-black-freeza"
    ],
    "fontes": [
     "wp-db-super"
@@ -193,7 +232,12 @@
    "ordem": 15,
    "obra": "super",
    "eventos": [
-    "ev-super-hero"
+    "ev-super-hero",
+    "ev-saiyaman",
+    "ev-hedo",
+    "ev-gamma",
+    "ev-gamma-2",
+    "ev-forma-fera"
    ],
    "fontes": [
     "wp-db-super"

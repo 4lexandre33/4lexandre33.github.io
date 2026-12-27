@@ -10,6 +10,26 @@
    "id": "wp-iy-personagens",
    "titulo": "List of Inuyasha characters — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_Inuyasha_characters"
+  },
+  {
+   "id": "wp-iy-t1",
+   "titulo": "Inuyasha season 1 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Inuyasha_season_1"
+  },
+  {
+   "id": "wp-iy-t3",
+   "titulo": "Inuyasha season 3 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Inuyasha_season_3"
+  },
+  {
+   "id": "wp-yashahime",
+   "titulo": "Yashahime: Princess Half-Demon — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Yashahime:_Princess_Half-Demon"
+  },
+  {
+   "id": "wp-iy-episodios",
+   "titulo": "List of Inuyasha episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Inuyasha_episodes"
   }
  ],
  "obras": [
@@ -43,10 +63,12 @@
   },
   {
    "id": "anime",
-   "nome": "anime (Naraku purificado pelo desejo)",
-   "canonicidade": "divergente",
-   "divergeDe": "manga",
-   "divergeEm": "ev-desejo"
+   "nome": "anime (InuYasha e The Final Act)",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-iy-episodios",
+    "nota": "a série adapta os 36 primeiros volumes e The Final Act adapta os últimos; as fontes não registram mudanças de enredo"
+   }
   },
   {
    "id": "yashahime",

@@ -1,6 +1,14 @@
 {
  "lugares": [
   {
+   "id": "templo-submarino",
+   "nome": "Templo Submarino",
+   "fontes": [
+    "wp-bc-t1",
+    "wp-bc-personagens"
+   ]
+  },
+  {
    "id": "reino-trevo",
    "nome": "Reino Trevo",
    "fontes": [
@@ -38,13 +46,6 @@
   {
    "id": "igreja-hage",
    "nome": "igreja do vilarejo onde Asta e Yuno cresceram",
-   "fontes": [
-    "wp-bc-personagens"
-   ]
-  },
-  {
-   "id": "templo-submarino",
-   "nome": "Templo Submarino",
    "fontes": [
     "wp-bc-personagens"
    ]
