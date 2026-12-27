@@ -2573,13 +2573,13 @@
      },
      {
       "criterio": "personagens",
-      "valor": 68,
+      "valor": 118,
       "alvo": 40,
       "ok": true
      },
      {
       "criterio": "personagens com papel ou afiliação",
-      "valor": 68,
+      "valor": 118,
       "alvo": 40,
       "ok": true
      },
@@ -2615,40 +2615,40 @@
      },
      {
       "criterio": "eventos da obra principal",
-      "valor": 51,
+      "valor": 79,
       "alvo": 24,
       "ok": true
      }
     ]
    },
    "B": {
-    "ok": false,
-    "feitos": 0,
+    "ok": true,
+    "feitos": 4,
     "total": 4,
     "criterios": [
      {
       "criterio": "elenco nomeado da fonte",
-      "valor": 68,
-      "alvo": 130,
-      "ok": false
+      "valor": 118,
+      "alvo": 116,
+      "ok": true
      },
      {
       "criterio": "arcos com pelo menos 5 eventos",
-      "valor": 4,
+      "valor": 12,
       "alvo": 12,
-      "ok": false
+      "ok": true
      },
      {
       "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
-      "valor": 0,
+      "valor": 2,
       "alvo": 2,
-      "ok": false
+      "ok": true
      },
      {
       "criterio": "glossário",
-      "valor": 10,
+      "valor": 30,
       "alvo": 30,
-      "ok": false
+      "ok": true
      }
     ]
    },

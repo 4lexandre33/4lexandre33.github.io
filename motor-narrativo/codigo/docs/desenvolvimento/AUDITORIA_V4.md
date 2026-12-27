@@ -628,7 +628,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-D38 | Núcleo canônico de Astra Lost in Space (mangá, anime) | undefined | concluida |
 | CA-D39 | Núcleo canônico de Chobits (mangá, anime) | undefined | concluida |
 | CA-D40 | Núcleo canônico de Fullmetal Alchemist (mangá e Brotherhood (principal), anime 2003 (continuidade divergente)) | undefined | concluida |
-| CA-E01 | Aprofundar Jujutsu Kaisen: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E01 | Aprofundar Jujutsu Kaisen: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E02 | Aprofundar Dragon Ball: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E03 | Aprofundar Naruto e Boruto: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E04 | Aprofundar Bleach: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
@@ -674,7 +674,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-F04 | Catálogos de poderes: frutas do diabo, Stands, zanpakutō, individualidades, técnicas e kekkei genkai, Nen, grimórios, respirações | undefined | concluida |
 | CA-F05 | Yu-Gi-Oh!: cartas e arquétipos usados pelos personagens e as regras de duelo de cada era | undefined | pendente |
 | CA-F06 | Lord of Mysteries: os 22 caminhos e suas sequências, artefatos selados e divindades | undefined | concluida |
-| CA-F07 | Glossário pt-BR e original de todas as franquias (nomes oficiais no Brasil quando existirem) | undefined | pendente |
+| CA-F07 | Glossário pt-BR e original de todas as franquias (nomes oficiais no Brasil quando existirem) | undefined | concluida |
 | CA-F08 | Índice das cosmologias: do início dos tempos de cada franquia lado a lado | undefined | concluida |
 | CA-G01 | Matriz de compatibilidade dos sistemas de poder entre as franquias e regras de conversão padrão | undefined | concluida |
 | CA-G02 | Compilar crossover de duas ou mais franquias (ponto de corte em cada, relógios, conversões e pontes canônicas) | undefined | concluida |

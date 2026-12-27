@@ -696,6 +696,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.84.0 · Programa CA: 15 franquias no nível aprofundado
+
+- Jujutsu Kaisen no nível B; glossário de todas as franquias com forma em português, original e fonte.
+
 ## v5.83.0 · Programa CA: 14 franquias no nível aprofundado
 
 - Demon Slayer e Fullmetal Alchemist no nível B.

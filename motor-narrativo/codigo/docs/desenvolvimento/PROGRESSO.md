@@ -2,6 +2,12 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 185 · 2026-12-27 · v5.84.0 · programa CA: 82/114 (Jujutsu Kaisen aprofundado; glossário em português e original)
+
+- **E01 Jujutsu Kaisen**: 118 personagens e 81 eventos nos 12 arcos (temporadas 1 e 3, filme Jujutsu Kaisen 0, lista de personagens). A morte de Uraume saiu do evento da queda de Sukuna e virou evento próprio. Os romances ganharam dois contos, com as sinopses da editora como fonte.
+- **F07**: os 584 termos das 40 franquias têm forma em português, forma original e uma fonte que existe na franquia (teste novo CA-F07). Limite registrado: os nomes oficiais das edições brasileiras não foram conferidos termo a termo.
+- Suíte completa: 895 ok, 1 falha esperada. Controles do piloto inalterados (o piloto de Jujutsu Kaisen não mudou com o aprofundamento).
+
 ## Incremento 184 · 2026-12-27 · v5.83.0 · programa CA: 80/114 (Demon Slayer e Fullmetal Alchemist no nível aprofundado)
 
 - **E05 Demon Slayer**: 93 personagens e 48 eventos nos 8 arcos, das temporadas 1 e 2 e da lista de personagens; as mortes de Gyomei, Obanai e Mitsuri saíram do evento da queda de Muzan e viraram eventos próprios.

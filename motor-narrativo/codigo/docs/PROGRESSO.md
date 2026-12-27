@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-27 · v5.84.0 · Programa CA: Jujutsu Kaisen aprofundado
+
+Jujutsu Kaisen chegou ao nível aprofundado, do ano de Yuta até o epílogo. O glossário das 40 franquias foi conferido: todo termo tem a forma em português, a forma original e a fonte. Os nomes das edições brasileiras ainda não foram conferidos um a um.
+
 ## 2026-12-27 · v5.83.0 · Programa CA: Demon Slayer e Fullmetal Alchemist aprofundados
 
 Demon Slayer e Fullmetal Alchemist chegaram ao nível aprofundado. Em Fullmetal Alchemist, o anime de 2003, que inventa um final próprio, fica numa versão separada da história do mangá e de Brotherhood.

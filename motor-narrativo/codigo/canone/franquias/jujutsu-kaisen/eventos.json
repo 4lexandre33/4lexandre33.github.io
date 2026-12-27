@@ -1202,15 +1202,14 @@
   },
   {
    "id": "ev-sukuna-cai",
-   "titulo": "Yuji separa a alma de Megumi da de Sukuna, que se desfaz; Uraume tira a própria vida",
+   "titulo": "Yuji separa a alma de Megumi da de Sukuna, que se desfaz",
    "ordem": 44,
    "era": "era-obra",
    "participantes": [
     "yuji-itadori",
     "megumi-fushiguro",
     "ryomen-sukuna",
-    "nobara-kugisaki",
-    "uraume"
+    "nobara-kugisaki"
    ],
    "causas": [
     "ev-choso-morre"
@@ -1221,11 +1220,6 @@
    "muda": [
     {
      "personagem": "ryomen-sukuna",
-     "campo": "vivo",
-     "valor": false
-    },
-    {
-     "personagem": "uraume",
      "campo": "vivo",
      "valor": false
     }
@@ -1273,6 +1267,681 @@
    "fontes": [
     "wp-jjk-personagens"
    ]
+  },
+  {
+   "id": "ev-rika-resgata",
+   "titulo": "na primeira missão com Maki, Yuta invoca Rika por vontade própria para salvar os dois",
+   "ordem": 7.2,
+   "era": "era-jjk0",
+   "participantes": [
+    "yuta-okkotsu",
+    "rika-orimoto",
+    "maki-zenin"
+   ],
+   "causas": [
+    "ev-yuta-chega"
+   ],
+   "gatilhos": [
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk0-filme"
+   ],
+   "arco": "arco-jjk0"
+  },
+  {
+   "id": "ev-geto-recruta",
+   "titulo": "Geto tenta recrutar Yuta, que recusa quando Geto insulta os amigos; Geto declara guerra para matar Yuta e tomar Rika",
+   "ordem": 7.5,
+   "era": "era-jjk0",
+   "participantes": [
+    "suguru-geto",
+    "yuta-okkotsu"
+   ],
+   "causas": [
+    "ev-rika-resgata"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca",
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk0-filme"
+   ],
+   "arco": "arco-jjk0",
+   "lugar": "escola-toquio"
+  },
+  {
+   "id": "ev-yuta-entrega",
+   "titulo": "Geto derruba todos; só Yuta fica de pé e se oferece a Rika, o que fere Geto gravemente",
+   "ordem": 7.8,
+   "era": "era-jjk0",
+   "participantes": [
+    "yuta-okkotsu",
+    "rika-orimoto",
+    "suguru-geto",
+    "maki-zenin",
+    "toge-inumaki",
+    "panda"
+   ],
+   "causas": [
+    "ev-geto-recruta"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk0-filme"
+   ],
+   "arco": "arco-jjk0",
+   "lugar": "escola-toquio"
+  },
+  {
+   "id": "ev-rika-parte",
+   "titulo": "Gojo conta que foi Yuta quem amaldiçoou Rika sem saber; Yuta desfaz a maldição e ela parte em paz",
+   "ordem": 8.5,
+   "era": "era-jjk0",
+   "participantes": [
+    "yuta-okkotsu",
+    "satoru-gojo"
+   ],
+   "causas": [
+    "ev-noite-dos-cem-demonios"
+   ],
+   "gatilhos": [
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk0-filme"
+   ],
+   "arco": "arco-jjk0",
+   "lugar": "escola-toquio"
+  },
+  {
+   "id": "ev-megumi-busca",
+   "titulo": "Megumi vem buscar um dedo de Sukuna",
+   "ordem": 9.5,
+   "era": "era-obra",
+   "participantes": [
+    "megumi-fushiguro",
+    "yuji-itadori"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "jujutsu-kaisen:dedo-de-sukuna-consumido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-t1"
+   ],
+   "arco": "arco-sukuna",
+   "lugar": "sendai"
+  },
+  {
+   "id": "ev-gojo-proposta",
+   "titulo": "Gojo vence Sukuna e propõe que Yuji coma os vinte dedos para destruí-lo; Yuji aceita e entra na escola de Tóquio",
+   "ordem": 10.5,
+   "era": "era-obra",
+   "participantes": [
+    "satoru-gojo",
+    "yuji-itadori",
+    "ryomen-sukuna"
+   ],
+   "causas": [
+    "ev-yuji-come-dedo"
+   ],
+   "gatilhos": [
+    "convite-para-escola"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-t1"
+   ],
+   "arco": "arco-sukuna",
+   "lugar": "escola-toquio"
+  },
+  {
+   "id": "ev-nobara-chega",
+   "titulo": "Nobara entra no grupo vencendo uma maldição que fazia um menino de refém",
+   "ordem": 11.5,
+   "era": "era-obra",
+   "participantes": [
+    "nobara-kugisaki",
+    "yuji-itadori",
+    "megumi-fushiguro",
+    "satoru-gojo"
+   ],
+   "causas": [
+    "ev-gojo-proposta"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-t1"
+   ],
+   "arco": "arco-sukuna",
+   "lugar": "roppongi"
+  },
+  {
+   "id": "ev-mao-perdida",
+   "titulo": "no centro de detenção, Yuji perde a mão para uma maldição de grau especial e Sukuna assume",
+   "ordem": 12.5,
+   "era": "era-obra",
+   "participantes": [
+    "yuji-itadori",
+    "ryomen-sukuna"
+   ],
+   "causas": [
+    "ev-roppongi"
+   ],
+   "gatilhos": [
+    "perda-de-membro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-t1"
+   ],
+   "arco": "arco-utero"
+  },
+  {
+   "id": "ev-sukuna-megumi",
+   "titulo": "Sukuna arranca o coração de Yuji e vence Megumi",
+   "ordem": 12.8,
+   "era": "era-obra",
+   "participantes": [
+    "ryomen-sukuna",
+    "megumi-fushiguro",
+    "yuji-itadori"
+   ],
+   "causas": [
+    "ev-mao-perdida"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-t1"
+   ],
+   "arco": "arco-utero"
+  },
+  {
+   "id": "ev-gojo-esconde",
+   "titulo": "Gojo esconde que Yuji voltou à vida",
+   "ordem": 13.5,
+   "era": "era-obra",
+   "participantes": [
+    "satoru-gojo",
+    "yuji-itadori",
+    "shoko-ieiri"
+   ],
+   "causas": [
+    "ev-yuji-morre-e-volta"
+   ],
+   "gatilhos": [
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-t1"
+   ],
+   "arco": "arco-utero",
+   "lugar": "escola-toquio"
+  },
+  {
+   "id": "ev-hanami-foge",
+   "titulo": "Gojo vence Jogo com a Expansão de Domínio, mas Hanami foge com a cabeça de Jogo",
+   "ordem": 14.5,
+   "era": "era-obra",
+   "participantes": [
+    "satoru-gojo",
+    "jogo",
+    "hanami"
+   ],
+   "causas": [
+    "ev-jogo-ataca-gojo"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-t1"
+   ],
+   "arco": "arco-utero"
+  },
+  {
+   "id": "ev-junpei-pede",
+   "titulo": "Junpei Yoshino procura Mahito depois que os que o perseguiam morrem; Yuji e Nanami investigam",
+   "ordem": 15.2,
+   "era": "era-obra",
+   "participantes": [
+    "junpei-yoshino",
+    "mahito",
+    "yuji-itadori",
+    "kento-nanami"
+   ],
+   "causas": [
+    "ev-cinema-mutados"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-t1"
+   ],
+   "arco": "arco-peixe-jovem"
+  },
+  {
+   "id": "ev-nanami-hora-extra",
+   "titulo": "passado o horário de trabalho, Nanami luta com toda a força",
+   "ordem": 15.4,
+   "era": "era-obra",
+   "participantes": [
+    "kento-nanami",
+    "mahito"
+   ],
+   "causas": [
+    "ev-junpei-pede"
+   ],
+   "gatilhos": [
+    "limite-atingido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-t1"
+   ],
+   "arco": "arco-peixe-jovem"
+  },
+  {
+   "id": "ev-mae-de-junpei",
+   "titulo": "a mãe de Junpei é morta, e Mahito o manipula para atrair Yuji à escola",
+   "ordem": 15.6,
+   "era": "era-obra",
+   "participantes": [
+    "junpei-yoshino",
+    "nagi-yoshino",
+    "mahito"
+   ],
+   "causas": [
+    "ev-nanami-hora-extra"
+   ],
+   "gatilhos": [
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [
+    {
+     "personagem": "nagi-yoshino",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jjk-t1"
+   ],
+   "arco": "arco-peixe-jovem"
+  },
+  {
+   "id": "ev-dominio-mahito",
+   "titulo": "Nanami fica preso no domínio de Mahito, e Sukuna fere Mahito",
+   "ordem": 16.5,
+   "era": "era-obra",
+   "participantes": [
+    "kento-nanami",
+    "mahito",
+    "ryomen-sukuna",
+    "yuji-itadori"
+   ],
+   "causas": [
+    "ev-junpei-morre"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-t1"
+   ],
+   "arco": "arco-peixe-jovem"
+  },
+  {
+   "id": "ev-panda-mechamaru",
+   "titulo": "Panda vence Mechamaru, o boneco controlado por Kokichi Muta",
+   "ordem": 17.5,
+   "era": "era-obra",
+   "participantes": [
+    "panda",
+    "kokichi-muta"
+   ],
+   "causas": [
+    "ev-todo-e-yuji"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-t1"
+   ],
+   "arco": "arco-intercambio",
+   "lugar": "escola-quioto"
+  },
+  {
+   "id": "ev-maki-bala",
+   "titulo": "Maki vence Miwa, Mai atira em Nobara, e Maki pega a bala de Mai com a mão",
+   "ordem": 17.7,
+   "era": "era-obra",
+   "participantes": [
+    "maki-zenin",
+    "kasumi-miwa",
+    "mai-zenin",
+    "nobara-kugisaki"
+   ],
+   "causas": [
+    "ev-todo-e-yuji"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-t1"
+   ],
+   "arco": "arco-intercambio",
+   "lugar": "escola-quioto"
+  },
+  {
+   "id": "ev-black-flash",
+   "titulo": "Yuji usa o Black Flash, o Boogie Woogie de Todo e os golpes de Yuji vencem Hanami, e Gojo destrói a barreira",
+   "ordem": 18.5,
+   "era": "era-obra",
+   "participantes": [
+    "yuji-itadori",
+    "aoi-todo",
+    "hanami",
+    "satoru-gojo"
+   ],
+   "causas": [
+    "ev-ataque-ao-intercambio"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-t1"
+   ],
+   "arco": "arco-intercambio",
+   "lugar": "escola-quioto"
+  },
+  {
+   "id": "ev-beisebol",
+   "titulo": "Mahito revela que roubou seis dedos da escola de Tóquio, e Gojo troca o resto do evento por um jogo de beisebol",
+   "ordem": 18.8,
+   "era": "era-obra",
+   "participantes": [
+    "mahito",
+    "satoru-gojo"
+   ],
+   "causas": [
+    "ev-black-flash"
+   ],
+   "gatilhos": [
+    "reliquia-roubada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-t1"
+   ],
+   "arco": "arco-intercambio"
+  },
+  {
+   "id": "ev-escola-megumi",
+   "titulo": "Megumi, Nobara e Yuji investigam mortes ligadas à antiga escola de Megumi, e Tsumiki pode ser a próxima",
+   "ordem": 19.2,
+   "era": "era-obra",
+   "participantes": [
+    "megumi-fushiguro",
+    "nobara-kugisaki",
+    "yuji-itadori",
+    "tsumiki-fushiguro"
+   ],
+   "causas": [
+    "ev-beisebol"
+   ],
+   "gatilhos": [
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-t1"
+   ],
+   "arco": "arco-obediencia"
+  },
+  {
+   "id": "ev-jardim-quimera",
+   "titulo": "Megumi usa pela primeira vez o Jardim das Sombras Quiméricas, exorciza uma maldição de grau especial e recupera um dedo",
+   "ordem": 19.5,
+   "era": "era-obra",
+   "participantes": [
+    "megumi-fushiguro"
+   ],
+   "causas": [
+    "ev-escola-megumi"
+   ],
+   "gatilhos": [
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-t1"
+   ],
+   "arco": "arco-obediencia"
+  },
+  {
+   "id": "ev-promocao",
+   "titulo": "Sukuna engole o dedo trazido por Megumi, e Todo e Mei Mei indicam vários alunos para promoção",
+   "ordem": 20.5,
+   "era": "era-obra",
+   "participantes": [
+    "ryomen-sukuna",
+    "aoi-todo",
+    "mei-mei",
+    "yuji-itadori"
+   ],
+   "causas": [
+    "ev-eso-kechizu-morrem"
+   ],
+   "gatilhos": [
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-t1"
+   ],
+   "arco": "arco-obediencia",
+   "lugar": "escola-toquio"
+  },
+  {
+   "id": "ev-yuta-finge",
+   "titulo": "Yuta, como carrasco, parece matar Yuji, mas depois revela que fingiu; Choso vence Naoya",
+   "ordem": 31.5,
+   "era": "era-obra",
+   "participantes": [
+    "yuta-okkotsu",
+    "yuji-itadori",
+    "choso",
+    "naoya-zenin"
+   ],
+   "causas": [
+    "ev-execucao-reinstaurada"
+   ],
+   "gatilhos": [
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-t3"
+   ],
+   "arco": "arco-preparacao"
+  },
+  {
+   "id": "ev-tengen-conta",
+   "titulo": "Tengen conta que Kenjaku está por trás do Jogo do Abate; o grupo se divide, e Yuji e Megumi vão recrutar Hakari",
+   "ordem": 32.5,
+   "era": "era-obra",
+   "participantes": [
+    "tengen",
+    "yuji-itadori",
+    "megumi-fushiguro",
+    "kinji-hakari"
+   ],
+   "causas": [
+    "ev-yuta-finge"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-t3"
+   ],
+   "arco": "arco-preparacao"
+  },
+  {
+   "id": "ev-uraume-fim",
+   "titulo": "com a morte de Sukuna, Uraume tira a própria vida",
+   "ordem": 44.5,
+   "era": "era-epilogo",
+   "participantes": [
+    "uraume"
+   ],
+   "causas": [
+    "ev-sukuna-cai"
+   ],
+   "gatilhos": [
+    "morte-do-mentor"
+   ],
+   "muda": [
+    {
+     "personagem": "uraume",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "arco": "arco-epilogo",
+   "lugar": "shinjuku"
+  },
+  {
+   "id": "ev-higuruma-vive",
+   "titulo": "Higuruma sobrevive à batalha de Shinjuku",
+   "ordem": 44.7,
+   "era": "era-epilogo",
+   "participantes": [
+    "hiromi-higuruma"
+   ],
+   "causas": [
+    "ev-sukuna-cai"
+   ],
+   "gatilhos": [
+    "sobrevivente-unico"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "arco": "arco-epilogo",
+   "lugar": "shinjuku"
+  },
+  {
+   "id": "ev-yuta-gojo",
+   "titulo": "depois da morte de Satoru, Yuta assume a chefia do clã Gojo até 2035",
+   "ordem": 46,
+   "era": "era-epilogo",
+   "participantes": [
+    "yuta-okkotsu"
+   ],
+   "causas": [
+    "ev-gojo-morre"
+   ],
+   "gatilhos": [
+    "heranca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-yuji-68",
+   "titulo": "sessenta e oito anos depois, Yuji é tido como o feiticeiro mais forte da humanidade e ninguém sabe onde está",
+   "ordem": 47,
+   "era": "era-epilogo",
+   "participantes": [
+    "yuji-itadori"
+   ],
+   "causas": [
+    "ev-epilogo"
+   ],
+   "gatilhos": [
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-novel-mahito",
+   "titulo": "num conto do primeiro romance, um velho cego consegue ver Mahito tramando",
+   "ordem": 15.8,
+   "era": "era-obra",
+   "participantes": [
+    "mahito"
+   ],
+   "causas": [
+    "ev-cinema-mutados"
+   ],
+   "gatilhos": [
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "viz-jjk-novels"
+   ],
+   "cont": "novels"
+  },
+  {
+   "id": "ev-novel-olheiro",
+   "titulo": "num conto do segundo romance, um caça-talentos que aborda Nobara na rua é um usuário de Fala Amaldiçoada com segundas intenções",
+   "ordem": 19.8,
+   "era": "era-obra",
+   "participantes": [
+    "nobara-kugisaki"
+   ],
+   "causas": [
+    "ev-nobara-chega"
+   ],
+   "gatilhos": [
+    "identidade-dupla"
+   ],
+   "muda": [],
+   "fontes": [
+    "ss-jjk-thorny"
+   ],
+   "cont": "novels"
   }
  ]
 }

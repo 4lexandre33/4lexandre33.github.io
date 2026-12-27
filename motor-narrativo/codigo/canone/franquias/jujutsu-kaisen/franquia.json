@@ -15,6 +15,31 @@
    "id": "wp-jjk-capitulos",
    "titulo": "List of Jujutsu Kaisen chapters — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_Jujutsu_Kaisen_chapters"
+  },
+  {
+   "id": "wp-jjk-t1",
+   "titulo": "Jujutsu Kaisen season 1 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_1"
+  },
+  {
+   "id": "wp-jjk-t3",
+   "titulo": "Jujutsu Kaisen season 3 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_season_3"
+  },
+  {
+   "id": "wp-jjk0-filme",
+   "titulo": "Jujutsu Kaisen 0 (film) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen_0_(film)"
+  },
+  {
+   "id": "viz-jjk-novels",
+   "titulo": "The World of Jujutsu Kaisen Expands in the Novels — VIZ",
+   "url": "https://www.viz.com/blog/posts/the-world-of-jujutsu-kaisen-expands-in-the-novels"
+  },
+  {
+   "id": "ss-jjk-thorny",
+   "titulo": "Jujutsu Kaisen: Thorny Road at Dawn — Simon & Schuster",
+   "url": "https://www.simonandschuster.ca/books/Jujutsu-Kaisen-Thorny-Road-at-Dawn/Gege-Akutami/Jujutsu-Kaisen-Novels/9781974732562"
   }
  ],
  "obras": [
@@ -70,7 +95,11 @@
   {
    "id": "anime",
    "nome": "anime e filme (adaptação do mangá)",
-   "canonicidade": "secundaria"
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-jjk-t1",
+    "nota": "as páginas das temporadas resumem os episódios sem registrar mudanças em relação ao mangá"
+   }
   },
   {
    "id": "novels",
@@ -114,6 +143,7 @@
    "Jujutsu Kaisen 0"
   ],
   "fonte": "wp-jjk-capitulos",
-  "personagensNomeados": 130
+  "personagensNomeados": 116,
+  "notaPersonagens": "a lista de personagens da fonte nomeia cerca de 116 personagens"
  }
 }

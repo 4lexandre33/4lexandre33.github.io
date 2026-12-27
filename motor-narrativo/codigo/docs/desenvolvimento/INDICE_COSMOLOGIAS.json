@@ -816,21 +816,21 @@
     "nome": "Ano de Yuta (2017)",
     "ancora": "antes-da-obra",
     "primeiro": "Yuta Okkotsu, assombrado pelo espírito de Rika, entra na escola de Tóquio",
-    "eventos": 3
+    "eventos": 7
    },
    {
     "id": "era-obra",
     "nome": "A história principal (2018)",
     "ancora": "obra",
-    "primeiro": "Yuji engole um dedo de Sukuna para salvar Megumi e vira o recipiente dele",
-    "eventos": 39
+    "primeiro": "Megumi vem buscar um dedo de Sukuna",
+    "eventos": 59
    },
    {
     "id": "era-epilogo",
     "nome": "Depois de Shinjuku",
     "ancora": "depois-da-obra",
-    "primeiro": "epílogos com Yuko, Uraume, Nobara e Panda; resta um último dedo de Sukuna",
-    "eventos": 2
+    "primeiro": "com a morte de Sukuna, Uraume tira a própria vida",
+    "eventos": 6
    }
   ]
  },

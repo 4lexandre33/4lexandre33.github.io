@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.83.0
+- **Versão do motor:** 5.84.0
 - **Versão do grafo:** 1
 - **Grafo gerado em:** 2026-12-27T05:02:17.757Z
 - **Tarefas:** 680 (384 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 640 de 680
+- **Concluídas:** 642 de 680
 - **Requisitos:** 247, satisfeitos 240 (97,2%)
-- **Por estado:** concluida 640 · dispensada 1 · falhou 3 · pendente 36
+- **Por estado:** concluida 642 · dispensada 1 · falhou 3 · pendente 34
 
 ## Como usar (Claude Code)
 
@@ -29,8 +29,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [CA-B](#fase-ca-b) | — | 6 | 6 |
 | [x] | [CA-C](#fase-ca-c) | — | 7 | 7 |
 | [x] | [CA-D](#fase-ca-d) | — | 40 | 40 |
-| [ ] | [CA-E](#fase-ca-e) | — | 40 | 14 |
-| [ ] | [CA-F](#fase-ca-f) | — | 8 | 5 |
+| [ ] | [CA-E](#fase-ca-e) | — | 40 | 15 |
+| [ ] | [CA-F](#fase-ca-f) | — | 8 | 6 |
 | [x] | [CA-G](#fase-ca-g) | — | 5 | 5 |
 | [ ] | [CA-H](#fase-ca-h) | — | 5 | 0 |
 | [x] | [KB](#fase-kb) | — | 10 | 10 |
@@ -2117,11 +2117,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase CA-E
 
-**CA-E** — 14 de 40 tarefas concluídas.
+**CA-E** — 15 de 40 tarefas concluídas.
 
-### [ ] CA-E01 · Aprofundar Jujutsu Kaisen: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+### [x] CA-E01 · Aprofundar Jujutsu Kaisen: personagens nomeados, eventos por arco, continuidades secundárias e glossário
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-E01`
 - **Tipo:** macrotarefa
 - **Fase:** CA-E
@@ -2137,15 +2137,16 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-aprofundamento.test.js › CA-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+  - [x] `tests/ca/franquias-aprofundamento.test.js › CA-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-aprofundamento.test.js › CA-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 - **programa:** CA
 - **refPrompt:** E01
@@ -3505,7 +3506,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase CA-F
 
-**CA-F** — 5 de 8 tarefas concluídas.
+**CA-F** — 6 de 8 tarefas concluídas.
 
 ### [x] CA-F01 · Pokémon: todas as espécies e formas (tipos, geração, evoluções, região) e o enredo de cada jogo principal
 
@@ -3721,9 +3722,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 7
 - **legado:** []
 
-### [ ] CA-F07 · Glossário pt-BR e original de todas as franquias (nomes oficiais no Brasil quando existirem)
+### [x] CA-F07 · Glossário pt-BR e original de todas as franquias (nomes oficiais no Brasil quando existirem)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-F07`
 - **Tipo:** macrotarefa
 - **Fase:** CA-F
@@ -3733,21 +3734,22 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Catálogos exaustivos: Glossário pt-BR e original de todas as franquias (nomes oficiais no Brasil quando existirem). Aceite mínimo: todo termo com forma original e forma em português, e a fonte.
-- **Dependências:** `CA-E01` (pendente)
+- **Dependências:** `CA-E01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-F`
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todo termo com forma original e forma em português, e a fonte
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] todo termo com forma original e forma em português, e a fonte
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/catalogos.test.js › CA-F07 todo termo com forma original e forma em português, e a fonte`
+  - [x] `tests/ca/catalogos.test.js › CA-F07 todo termo com forma original e forma em português, e a fonte`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
+- **Evidências:**
+  - [x] teste: `tests/ca/catalogos.test.js › CA-F07 todo termo com forma original e forma em português, e a fonte` (2026-12-27)
 - **Notas (correções, alterações, reaberturas, auditoria):** —
 - **programa:** CA
 - **refPrompt:** F07
@@ -3993,7 +3995,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Verificação e entrega: Auditoria de amostra das afirmações contra as fontes citadas, feita por um revisor separado. Aceite mínimo: amostra de cada franquia conferida; erros corrigidos e taxa registrada.
-- **Dependências:** `CA-E01` (pendente), `CA-E02` (pendente), `CA-E03` (pendente), `CA-E04` (pendente), `CA-E05` (concluída), `CA-E06` (pendente), `CA-E07` (pendente), `CA-E08` (pendente), `CA-E09` (pendente), `CA-E10` (concluída), `CA-E11` (pendente), `CA-E12` (pendente), `CA-E13` (pendente), `CA-E14` (pendente), `CA-E15` (pendente), `CA-E16` (pendente), `CA-E17` (concluída), `CA-E18` (pendente), `CA-E19` (pendente), `CA-E20` (concluída), `CA-E21` (pendente), `CA-E22` (concluída), `CA-E23` (pendente), `CA-E24` (pendente), `CA-E25` (concluída), `CA-E26` (concluída), `CA-E27` (concluída), `CA-E28` (pendente), `CA-E29` (pendente), `CA-E30` (pendente), `CA-E31` (concluída), `CA-E32` (concluída), `CA-E33` (pendente), `CA-E34` (pendente), `CA-E35` (concluída), `CA-E36` (pendente), `CA-E37` (pendente), `CA-E38` (concluída), `CA-E39` (concluída), `CA-E40` (concluída), `CA-F01` (concluída), `CA-F02` (concluída), `CA-F03` (pendente), `CA-F04` (concluída), `CA-F05` (pendente), `CA-F06` (concluída)
+- **Dependências:** `CA-E01` (concluída), `CA-E02` (pendente), `CA-E03` (pendente), `CA-E04` (pendente), `CA-E05` (concluída), `CA-E06` (pendente), `CA-E07` (pendente), `CA-E08` (pendente), `CA-E09` (pendente), `CA-E10` (concluída), `CA-E11` (pendente), `CA-E12` (pendente), `CA-E13` (pendente), `CA-E14` (pendente), `CA-E15` (pendente), `CA-E16` (pendente), `CA-E17` (concluída), `CA-E18` (pendente), `CA-E19` (pendente), `CA-E20` (concluída), `CA-E21` (pendente), `CA-E22` (concluída), `CA-E23` (pendente), `CA-E24` (pendente), `CA-E25` (concluída), `CA-E26` (concluída), `CA-E27` (concluída), `CA-E28` (pendente), `CA-E29` (pendente), `CA-E30` (pendente), `CA-E31` (concluída), `CA-E32` (concluída), `CA-E33` (pendente), `CA-E34` (pendente), `CA-E35` (concluída), `CA-E36` (pendente), `CA-E37` (pendente), `CA-E38` (concluída), `CA-E39` (concluída), `CA-E40` (concluída), `CA-F01` (concluída), `CA-F02` (concluída), `CA-F03` (pendente), `CA-F04` (concluída), `CA-F05` (pendente), `CA-F06` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-H`, `REQ-CA-CR-01`
 - **Arquivos afetados:** `tools/canone`, `docs`
@@ -4027,7 +4029,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Verificação e entrega: Consistência temporal e de estado (ninguém age depois de morto, idades possíveis, afiliações sem sobreposição). Aceite mínimo: verificador sem contradição em todas as franquias.
-- **Dependências:** `CA-E01` (pendente), `CA-E02` (pendente), `CA-E03` (pendente), `CA-E04` (pendente), `CA-E05` (concluída), `CA-E06` (pendente), `CA-E07` (pendente), `CA-E08` (pendente), `CA-E09` (pendente), `CA-E10` (concluída), `CA-E11` (pendente), `CA-E12` (pendente), `CA-E13` (pendente), `CA-E14` (pendente), `CA-E15` (pendente), `CA-E16` (pendente), `CA-E17` (concluída), `CA-E18` (pendente), `CA-E19` (pendente), `CA-E20` (concluída), `CA-E21` (pendente), `CA-E22` (concluída), `CA-E23` (pendente), `CA-E24` (pendente), `CA-E25` (concluída), `CA-E26` (concluída), `CA-E27` (concluída), `CA-E28` (pendente), `CA-E29` (pendente), `CA-E30` (pendente), `CA-E31` (concluída), `CA-E32` (concluída), `CA-E33` (pendente), `CA-E34` (pendente), `CA-E35` (concluída), `CA-E36` (pendente), `CA-E37` (pendente), `CA-E38` (concluída), `CA-E39` (concluída), `CA-E40` (concluída)
+- **Dependências:** `CA-E01` (concluída), `CA-E02` (pendente), `CA-E03` (pendente), `CA-E04` (pendente), `CA-E05` (concluída), `CA-E06` (pendente), `CA-E07` (pendente), `CA-E08` (pendente), `CA-E09` (pendente), `CA-E10` (concluída), `CA-E11` (pendente), `CA-E12` (pendente), `CA-E13` (pendente), `CA-E14` (pendente), `CA-E15` (pendente), `CA-E16` (pendente), `CA-E17` (concluída), `CA-E18` (pendente), `CA-E19` (pendente), `CA-E20` (concluída), `CA-E21` (pendente), `CA-E22` (concluída), `CA-E23` (pendente), `CA-E24` (pendente), `CA-E25` (concluída), `CA-E26` (concluída), `CA-E27` (concluída), `CA-E28` (pendente), `CA-E29` (pendente), `CA-E30` (pendente), `CA-E31` (concluída), `CA-E32` (concluída), `CA-E33` (pendente), `CA-E34` (pendente), `CA-E35` (concluída), `CA-E36` (pendente), `CA-E37` (pendente), `CA-E38` (concluída), `CA-E39` (concluída), `CA-E40` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-H`, `REQ-CA-CR-05`
 - **Arquivos afetados:** `tools/canone`, `docs`
@@ -4061,7 +4063,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Verificação e entrega: Relatório final de cobertura por franquia e nível, com as lacunas. Aceite mínimo: relatório gerado pelos dados, sem número escrito à mão.
-- **Dependências:** `CA-C03` (concluída), `CA-E01` (pendente), `CA-E02` (pendente), `CA-E03` (pendente), `CA-E04` (pendente), `CA-E05` (concluída), `CA-E06` (pendente), `CA-E07` (pendente), `CA-E08` (pendente), `CA-E09` (pendente), `CA-E10` (concluída), `CA-E11` (pendente), `CA-E12` (pendente), `CA-E13` (pendente), `CA-E14` (pendente), `CA-E15` (pendente), `CA-E16` (pendente), `CA-E17` (concluída), `CA-E18` (pendente), `CA-E19` (pendente), `CA-E20` (concluída), `CA-E21` (pendente), `CA-E22` (concluída), `CA-E23` (pendente), `CA-E24` (pendente), `CA-E25` (concluída), `CA-E26` (concluída), `CA-E27` (concluída), `CA-E28` (pendente), `CA-E29` (pendente), `CA-E30` (pendente), `CA-E31` (concluída), `CA-E32` (concluída), `CA-E33` (pendente), `CA-E34` (pendente), `CA-E35` (concluída), `CA-E36` (pendente), `CA-E37` (pendente), `CA-E38` (concluída), `CA-E39` (concluída), `CA-E40` (concluída), `CA-F07` (pendente), `CA-F08` (concluída)
+- **Dependências:** `CA-C03` (concluída), `CA-E01` (concluída), `CA-E02` (pendente), `CA-E03` (pendente), `CA-E04` (pendente), `CA-E05` (concluída), `CA-E06` (pendente), `CA-E07` (pendente), `CA-E08` (pendente), `CA-E09` (pendente), `CA-E10` (concluída), `CA-E11` (pendente), `CA-E12` (pendente), `CA-E13` (pendente), `CA-E14` (pendente), `CA-E15` (pendente), `CA-E16` (pendente), `CA-E17` (concluída), `CA-E18` (pendente), `CA-E19` (pendente), `CA-E20` (concluída), `CA-E21` (pendente), `CA-E22` (concluída), `CA-E23` (pendente), `CA-E24` (pendente), `CA-E25` (concluída), `CA-E26` (concluída), `CA-E27` (concluída), `CA-E28` (pendente), `CA-E29` (pendente), `CA-E30` (pendente), `CA-E31` (concluída), `CA-E32` (concluída), `CA-E33` (pendente), `CA-E34` (pendente), `CA-E35` (concluída), `CA-E36` (pendente), `CA-E37` (pendente), `CA-E38` (concluída), `CA-E39` (concluída), `CA-E40` (concluída), `CA-F07` (concluída), `CA-F08` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-H`
 - **Arquivos afetados:** `tools/canone`, `docs`
@@ -24997,9 +24999,9 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] **REQ-CA-D** (pedido do dono 2026-12-26 · D) Franquias: núcleo canônico (P1) — obrigatório
   - tarefas: `CA-D01` ✓, `CA-D02` ✓, `CA-D03` ✓, `CA-D04` ✓, `CA-D05` ✓, `CA-D06` ✓, `CA-D07` ✓, `CA-D08` ✓, `CA-D09` ✓, `CA-D10` ✓, `CA-D11` ✓, `CA-D12` ✓, `CA-D13` ✓, `CA-D14` ✓, `CA-D15` ✓, `CA-D16` ✓, `CA-D17` ✓, `CA-D18` ✓, `CA-D19` ✓, `CA-D20` ✓, `CA-D21` ✓, `CA-D22` ✓, `CA-D23` ✓, `CA-D24` ✓, `CA-D25` ✓, `CA-D26` ✓, `CA-D27` ✓, `CA-D28` ✓, `CA-D29` ✓, `CA-D30` ✓, `CA-D31` ✓, `CA-D32` ✓, `CA-D33` ✓, `CA-D34` ✓, `CA-D35` ✓, `CA-D36` ✓, `CA-D37` ✓, `CA-D38` ✓, `CA-D39` ✓, `CA-D40` ✓
 - [ ] **REQ-CA-E** (pedido do dono 2026-12-26 · E) Franquias: aprofundamento (P2)
-  - tarefas: `CA-E01` (pendente), `CA-E02` (pendente), `CA-E03` (pendente), `CA-E04` (pendente), `CA-E05` ✓, `CA-E06` (pendente), `CA-E07` (pendente), `CA-E08` (pendente), `CA-E09` (pendente), `CA-E10` ✓, `CA-E11` (pendente), `CA-E12` (pendente), `CA-E13` (pendente), `CA-E14` (pendente), `CA-E15` (pendente), `CA-E16` (pendente), `CA-E17` ✓, `CA-E18` (pendente), `CA-E19` (pendente), `CA-E20` ✓, `CA-E21` (pendente), `CA-E22` ✓, `CA-E23` (pendente), `CA-E24` (pendente), `CA-E25` ✓, `CA-E26` ✓, `CA-E27` ✓, `CA-E28` (pendente), `CA-E29` (pendente), `CA-E30` (pendente), `CA-E31` ✓, `CA-E32` ✓, `CA-E33` (pendente), `CA-E34` (pendente), `CA-E35` ✓, `CA-E36` (pendente), `CA-E37` (pendente), `CA-E38` ✓, `CA-E39` ✓, `CA-E40` ✓
+  - tarefas: `CA-E01` ✓, `CA-E02` (pendente), `CA-E03` (pendente), `CA-E04` (pendente), `CA-E05` ✓, `CA-E06` (pendente), `CA-E07` (pendente), `CA-E08` (pendente), `CA-E09` (pendente), `CA-E10` ✓, `CA-E11` (pendente), `CA-E12` (pendente), `CA-E13` (pendente), `CA-E14` (pendente), `CA-E15` (pendente), `CA-E16` (pendente), `CA-E17` ✓, `CA-E18` (pendente), `CA-E19` (pendente), `CA-E20` ✓, `CA-E21` (pendente), `CA-E22` ✓, `CA-E23` (pendente), `CA-E24` (pendente), `CA-E25` ✓, `CA-E26` ✓, `CA-E27` ✓, `CA-E28` (pendente), `CA-E29` (pendente), `CA-E30` (pendente), `CA-E31` ✓, `CA-E32` ✓, `CA-E33` (pendente), `CA-E34` (pendente), `CA-E35` ✓, `CA-E36` (pendente), `CA-E37` (pendente), `CA-E38` ✓, `CA-E39` ✓, `CA-E40` ✓
 - [ ] **REQ-CA-F** (pedido do dono 2026-12-26 · F) Catálogos exaustivos (P2)
-  - tarefas: `CA-F01` ✓, `CA-F02` ✓, `CA-F03` (pendente), `CA-F04` ✓, `CA-F05` (pendente), `CA-F06` ✓, `CA-F07` (pendente), `CA-F08` ✓
+  - tarefas: `CA-F01` ✓, `CA-F02` ✓, `CA-F03` (pendente), `CA-F04` ✓, `CA-F05` (pendente), `CA-F06` ✓, `CA-F07` ✓, `CA-F08` ✓
 - [x] **REQ-CA-G** (pedido do dono 2026-12-26 · G) Crossover e geração (P1) — obrigatório
   - tarefas: `CA-G01` ✓, `CA-G02` ✓, `CA-G03` ✓, `CA-G04` ✓, `CA-G05` ✓
 - [ ] **REQ-CA-H** (pedido do dono 2026-12-26 · H) Verificação e entrega (P0) — obrigatório
@@ -28003,6 +28005,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `CA-D38` — teste: `tests/ca/franquias-nucleo.test.js › CA-D38 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - [x] `CA-D39` — teste: `tests/ca/franquias-nucleo.test.js › CA-D39 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - [x] `CA-D40` — teste: `tests/ca/franquias-nucleo.test.js › CA-D40 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-E01` — teste: `tests/ca/franquias-aprofundamento.test.js › CA-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
 - [x] `CA-E05` — teste: `tests/ca/franquias-aprofundamento.test.js › CA-E05 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
 - [x] `CA-E10` — teste: `tests/ca/franquias-aprofundamento.test.js › CA-E10 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
 - [x] `CA-E17` — teste: `tests/ca/franquias-aprofundamento.test.js › CA-E17 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
@@ -28021,6 +28024,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `CA-F02` — teste: `tests/ca/catalogos.test.js › CA-F02 tabela de tipos completa; golpes e habilidades contados contra a fonte`
 - [x] `CA-F04` — teste: `tests/ca/catalogos.test.js › CA-F04 cada catálogo com os poderes nomeados da obra principal, dono e regra`
 - [x] `CA-F06` — teste: `tests/ca/catalogos.test.js › CA-F06 22 caminhos com sequências 9 a 0`
+- [x] `CA-F07` — teste: `tests/ca/catalogos.test.js › CA-F07 todo termo com forma original e forma em português, e a fonte`
 - [x] `CA-F08` — teste: `tests/ca/catalogos.test.js › CA-F08 índice gerado pelos dados de todas as franquias`
 - [x] `CA-G01` — teste: `tests/ca/crossover.test.js › CA-G01 todo par de franquias tem compatibilidade e regra (converter, enfraquecer ou proibir) com motivo`
 - [x] `CA-G02` — teste: `tests/ca/crossover.test.js › CA-G02 crossover compilado passa no validador e gera capítulos`

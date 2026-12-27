@@ -1637,6 +1637,606 @@
     "wp-jjk-personagens"
    ],
    "genero": "m"
+  },
+  {
+   "id": "jinichi-zenin",
+   "nome": "Jinichi Zen'in",
+   "papel": "clã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "ranta-zenin",
+   "nome": "Ranta Zen'in",
+   "papel": "clã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "chojuro-zenin",
+   "nome": "Chojuro Zen'in",
+   "papel": "clã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "nobuaki-zenin",
+   "nome": "Nobuaki Zen'in",
+   "papel": "clã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "tanabe",
+   "nome": "Tanabe",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "haruta-shigemo",
+   "nome": "Haruta Shigemo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "juzo-kumiya",
+   "nome": "Juzo Kumiya",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "jiro-awasaka",
+   "nome": "Jiro Awasaka",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "ogami",
+   "nome": "Ogami",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "niji-ebina",
+   "nome": "Niji Ebina",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "kokun",
+   "nome": "Kokun",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "bayer",
+   "nome": "Bayer",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "larue",
+   "nome": "Larue",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "manami-suda",
+   "nome": "Manami Suda",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "toshihisa-negi",
+   "nome": "Toshihisa Negi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "locust-guy",
+   "nome": "Locust Guy",
+   "papel": "maldição",
+   "especie": "espirito-amaldicoado",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "kuchisaki-onna",
+   "nome": "Kuchisaki-Onna",
+   "papel": "maldição",
+   "especie": "espirito-amaldicoado",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "yuki-tsukumo",
+   "nome": "Yuki Tsukumo",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "rin-amai",
+   "nome": "Rin Amai",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "remi",
+   "nome": "Remi",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "chizuru-hari",
+   "nome": "Chizuru Hari",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "iori-hazenoki",
+   "nome": "Iori Hazenoki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "hanyu",
+   "nome": "Hanyu",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "haba",
+   "nome": "Haba",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "kurourushi",
+   "nome": "Kurourushi",
+   "papel": "maldição",
+   "especie": "espirito-amaldicoado",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "hagane-daido",
+   "nome": "Hagane Daido",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "rokujushi-miyo",
+   "nome": "Rokujushi Miyo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "kogane",
+   "nome": "Kogane",
+   "papel": "neutro",
+   "especie": "shikigami",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "marulu",
+   "nome": "Marulu (Maru)",
+   "papel": "neutro",
+   "especie": "simuriano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "cross",
+   "nome": "Cross",
+   "papel": "neutro",
+   "especie": "simuriano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "setsuko-sasaki",
+   "nome": "Setsuko Sasaki",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "takeshi-iguchi",
+   "nome": "Takeshi Iguchi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "nagi-yoshino",
+   "nome": "Nagi Yoshino",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "nobuko-takada",
+   "nome": "Nobuko Takada",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "shiu-kong",
+   "nome": "Shiu Kong",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "saori",
+   "nome": "Saori",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "fumi",
+   "nome": "Fumi",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "jin-itadori",
+   "nome": "Jin Itadori",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "takeru",
+   "nome": "Takeru",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "cyrus-veil",
+   "nome": "Cyrus Veil",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "garry-johnson",
+   "nome": "Garry K. Johnson",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "kairi-minato",
+   "nome": "Kairi Minato",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "yu-makimura",
+   "nome": "Yu Makimura",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "tsurube-kaya",
+   "nome": "Tsurube Kaya",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "koizumi",
+   "nome": "Koizumi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "saki-rindo",
+   "nome": "Saki Rindo",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "kaito-yuki",
+   "nome": "Kaito Yuki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "kensuke-nagino",
+   "nome": "Kensuke Nagino",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "rozetsu",
+   "nome": "Rozetsu",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "dhruv",
+   "nome": "Dhruv Lakdawalla",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jjk-t3"
+   ]
   }
  ]
 }

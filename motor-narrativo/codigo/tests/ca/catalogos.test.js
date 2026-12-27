@@ -1,6 +1,6 @@
 // Programa CA · fase F (catálogos e índices)
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { indiceCosmologias } from '../../tools/canone/indice-cosmologias.mjs';
 
 describe('programa CA · fase F', () => {
@@ -9,6 +9,16 @@ describe('programa CA · fase F', () => {
     const salvo = JSON.parse(readFileSync(new URL('../../docs/desenvolvimento/INDICE_COSMOLOGIAS.json', import.meta.url), 'utf8')); expect(salvo).toEqual(I);
     for (const f of I) { expect(f.eras.length, f.id).toBeGreaterThanOrEqual(2); expect(f.eras[0].ancora, f.id).toBe('antes-da-obra'); expect(f.eras.some((e) => e.ancora === 'obra'), f.id).toBe(true); }
     const md = readFileSync(new URL('../../docs/desenvolvimento/INDICE_COSMOLOGIAS.md', import.meta.url), 'utf8'); for (const f of I) expect(md).toContain(f.nome);
+  });
+  it('CA-F07 todo termo com forma original e forma em português, e a fonte', () => {
+    const raiz = new URL('../../canone/franquias/', import.meta.url); let total = 0;
+    for (const d of readdirSync(raiz)) {
+      const F = JSON.parse(readFileSync(new URL(`${d}/franquia.json`, raiz), 'utf8')); const fontes = new Set((F.fontes || []).map((x) => x.id));
+      const L = JSON.parse(readFileSync(new URL(`${d}/glossario.json`, raiz), 'utf8')).termos; expect(L.length, d).toBeGreaterThanOrEqual(3);
+      for (const t of L) { total++; expect(t.termo, `${d}:${t.id}`).toBeTruthy(); expect(t.original, `${d}:${t.id}`).toBeTruthy(); expect(t.fontes?.length, `${d}:${t.id}`).toBeGreaterThan(0); if (fontes.size) for (const f of t.fontes) expect(fontes.has(f), `${d}:${t.id} fonte ${f}`).toBe(true); }
+    }
+    expect(total).toBeGreaterThan(500);
+    const semOriginal = { termo: 'x', fontes: ['f'] }; expect(Boolean(semOriginal.original)).toBe(false);
   });
 });
 

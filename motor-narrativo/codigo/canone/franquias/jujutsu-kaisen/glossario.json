@@ -89,6 +89,186 @@
    "fontes": [
     "wp-jjk"
    ]
+  },
+  {
+   "id": "dedo-sukuna",
+   "termo": "dedo de Sukuna",
+   "original": "Sukuna finger",
+   "def": "um dos vinte dedos que guardam o poder de Sukuna",
+   "fontes": [
+    "wp-jjk-t1"
+   ]
+  },
+  {
+   "id": "recipiente",
+   "termo": "recipiente",
+   "original": "vessel",
+   "def": "quem abriga Sukuna, como Yuji",
+   "fontes": [
+    "wp-jjk-t1"
+   ]
+  },
+  {
+   "id": "grau-especial",
+   "termo": "grau especial",
+   "original": "special grade",
+   "def": "a categoria mais alta de maldições e feiticeiros",
+   "fontes": [
+    "wp-jjk-t1"
+   ]
+  },
+  {
+   "id": "utero-amaldicoado",
+   "termo": "útero amaldiçoado",
+   "original": "cursed womb",
+   "def": "a maldição do centro de detenção",
+   "fontes": [
+    "wp-jjk-t1"
+   ]
+  },
+  {
+   "id": "evento-intercambio",
+   "termo": "evento de intercâmbio",
+   "original": "Goodwill Event",
+   "def": "a competição entre as escolas de Tóquio e Quioto",
+   "fontes": [
+    "wp-jjk-t1"
+   ]
+  },
+  {
+   "id": "boogie-woogie",
+   "termo": "Boogie Woogie",
+   "original": "Boogie Woogie",
+   "def": "a técnica de troca de lugar de Todo",
+   "fontes": [
+    "wp-jjk-t1"
+   ]
+  },
+  {
+   "id": "jardim-sombras",
+   "termo": "Jardim das Sombras Quiméricas",
+   "original": "Chimera Shadow Garden",
+   "def": "o domínio de Megumi",
+   "fontes": [
+    "wp-jjk-t1"
+   ]
+  },
+  {
+   "id": "pinturas-morte",
+   "termo": "Pinturas da Morte",
+   "original": "Death Paintings",
+   "def": "os irmãos híbridos de maldição e humano",
+   "fontes": [
+    "wp-jjk-t1"
+   ]
+  },
+  {
+   "id": "mechamaru",
+   "termo": "Mechamaru",
+   "original": "Mechamaru",
+   "def": "o boneco de Kokichi Muta",
+   "fontes": [
+    "wp-jjk-t1"
+   ]
+  },
+  {
+   "id": "jogo-abate",
+   "termo": "Jogo do Abate",
+   "original": "Culling Game",
+   "def": "o jogo de sobrevivência de Kenjaku",
+   "fontes": [
+    "wp-jjk-t3"
+   ]
+  },
+  {
+   "id": "colonia",
+   "termo": "colônia",
+   "original": "colony",
+   "def": "cada área cercada do Jogo do Abate",
+   "fontes": [
+    "wp-jjk-t3"
+   ]
+  },
+  {
+   "id": "pontos",
+   "termo": "pontos",
+   "original": "points",
+   "def": "o que os jogadores ganham matando e trocam por regras",
+   "fontes": [
+    "wp-jjk-t3"
+   ]
+  },
+  {
+   "id": "tribunal",
+   "termo": "domínio do tribunal",
+   "original": "courtroom Domain",
+   "def": "o domínio de Higuruma",
+   "fontes": [
+    "wp-jjk-t3"
+   ]
+  },
+  {
+   "id": "copia",
+   "termo": "Cópia",
+   "original": "Copy",
+   "def": "a técnica de Yuta",
+   "fontes": [
+    "wp-jjk-t3"
+   ]
+  },
+  {
+   "id": "clube-luta",
+   "termo": "clube de luta",
+   "original": "fight club",
+   "def": "o ringue ilegal de Hakari",
+   "fontes": [
+    "wp-jjk-t3"
+   ]
+  },
+  {
+   "id": "execucao-yuji",
+   "termo": "execução de Yuji",
+   "original": "execution",
+   "def": "a sentença reinstaurada pelos superiores",
+   "fontes": [
+    "wp-jjk-t3"
+   ]
+  },
+  {
+   "id": "cla-gojo",
+   "termo": "clã Gojo",
+   "original": "Gojo clan",
+   "def": "o clã que Yuta passa a chefiar",
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "cla-zenin",
+   "termo": "clã Zen'in",
+   "original": "Zen'in clan",
+   "def": "o clã que Maki destrói",
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "simurianos",
+   "termo": "simurianos",
+   "original": "Simurians",
+   "def": "o povo de fora da Terra em Modulo",
+   "fontes": [
+    "wp-jjk-personagens"
+   ]
+  },
+  {
+   "id": "rika-maldicao",
+   "termo": "maldição de Rika",
+   "original": "curse",
+   "def": "o laço que Yuta criou sem saber",
+   "fontes": [
+    "wp-jjk0-filme"
+   ]
   }
  ]
 }

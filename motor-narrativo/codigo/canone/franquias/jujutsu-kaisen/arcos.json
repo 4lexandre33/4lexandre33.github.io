@@ -7,7 +7,11 @@
    "obra": "jjk0",
    "eventos": [
     "ev-yuta-chega",
-    "ev-noite-dos-cem-demonios"
+    "ev-noite-dos-cem-demonios",
+    "ev-rika-resgata",
+    "ev-geto-recruta",
+    "ev-yuta-entrega",
+    "ev-rika-parte"
    ],
    "fontes": [
     "wp-jjk"
@@ -20,7 +24,10 @@
    "obra": "manga",
    "eventos": [
     "ev-yuji-come-dedo",
-    "ev-roppongi"
+    "ev-roppongi",
+    "ev-megumi-busca",
+    "ev-gojo-proposta",
+    "ev-nobara-chega"
    ],
    "fontes": [
     "wp-jjk-capitulos"
@@ -33,7 +40,11 @@
    "obra": "manga",
    "eventos": [
     "ev-yuji-morre-e-volta",
-    "ev-jogo-ataca-gojo"
+    "ev-jogo-ataca-gojo",
+    "ev-mao-perdida",
+    "ev-sukuna-megumi",
+    "ev-gojo-esconde",
+    "ev-hanami-foge"
    ],
    "fontes": [
     "wp-jjk-capitulos"
@@ -46,7 +57,11 @@
    "obra": "manga",
    "eventos": [
     "ev-cinema-mutados",
-    "ev-junpei-morre"
+    "ev-junpei-morre",
+    "ev-junpei-pede",
+    "ev-nanami-hora-extra",
+    "ev-mae-de-junpei",
+    "ev-dominio-mahito"
    ],
    "fontes": [
     "wp-jjk-capitulos"
@@ -59,7 +74,11 @@
    "obra": "manga",
    "eventos": [
     "ev-todo-e-yuji",
-    "ev-ataque-ao-intercambio"
+    "ev-ataque-ao-intercambio",
+    "ev-panda-mechamaru",
+    "ev-maki-bala",
+    "ev-black-flash",
+    "ev-beisebol"
    ],
    "fontes": [
     "wp-jjk-capitulos"
@@ -72,7 +91,10 @@
    "obra": "manga",
    "eventos": [
     "ev-eso-kechizu-atacam",
-    "ev-eso-kechizu-morrem"
+    "ev-eso-kechizu-morrem",
+    "ev-escola-megumi",
+    "ev-jardim-quimera",
+    "ev-promocao"
    ],
    "fontes": [
     "wp-jjk-capitulos"
@@ -125,7 +147,9 @@
    "eventos": [
     "ev-execucao-reinstaurada",
     "ev-yaga-executado",
-    "ev-maki-massacra-zenin"
+    "ev-maki-massacra-zenin",
+    "ev-yuta-finge",
+    "ev-tengen-conta"
    ],
    "fontes": [
     "wp-jjk-capitulos"
@@ -170,7 +194,11 @@
    "ordem": 11,
    "obra": "manga",
    "eventos": [
-    "ev-epilogo"
+    "ev-epilogo",
+    "ev-uraume-fim",
+    "ev-higuruma-vive",
+    "ev-yuta-gojo",
+    "ev-yuji-68"
    ],
    "fontes": [
     "wp-jjk-capitulos"

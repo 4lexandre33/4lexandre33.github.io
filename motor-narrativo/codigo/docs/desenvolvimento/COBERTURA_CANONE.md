@@ -25,7 +25,7 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | Hunter x Hunter | completo | 0/4 | — | 56 | 30 | 8 |
 | InuYasha | completo | 0/4 | — | 51 | 18 | 5 |
 | JoJo's Bizarre Adventure | completo | 0/4 | — | 74 | 30 | 9 |
-| Jujutsu Kaisen | completo | 0/4 | — | 68 | 51 | 12 |
+| Jujutsu Kaisen | completo | completo | — | 118 | 81 | 12 |
 | Lord of the Mysteries | completo | 0/4 | — | 44 | 14 | 3 |
 | Magi: The Labyrinth of Magic e Adventure of Sinbad | completo | 0/4 | — | 47 | 17 | 7 |
 | Mirai Nikki (Future Diary) | completo | completo | — | 28 | 24 | 4 |
@@ -59,7 +59,6 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 - **Hunter x Hunter**: B: elenco nomeado da fonte (56 de 80); B: arcos com pelo menos 5 eventos (1 de 8); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 2); B: glossário (6 de 30)
 - **InuYasha**: B: elenco nomeado da fonte (51 de 90); B: arcos com pelo menos 5 eventos (1 de 5); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (1 de 2); B: glossário (4 de 30)
 - **JoJo's Bizarre Adventure**: B: elenco nomeado da fonte (74 de 120); B: arcos com pelo menos 5 eventos (0 de 9); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (1 de 2); B: glossário (4 de 30)
-- **Jujutsu Kaisen**: B: elenco nomeado da fonte (68 de 130); B: arcos com pelo menos 5 eventos (4 de 12); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 2); B: glossário (10 de 30)
 - **Lord of the Mysteries**: B: elenco nomeado da fonte (44 de 100); B: arcos com pelo menos 5 eventos (1 de 3); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 1); B: glossário (5 de 30)
 - **Magi: The Labyrinth of Magic e Adventure of Sinbad**: B: elenco nomeado da fonte (47 de 100); B: arcos com pelo menos 5 eventos (0 de 7); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 1); B: glossário (5 de 30)
 - **My Hero Academia (Boku no Hero Academia)**: B: elenco nomeado da fonte (57 de 120); B: arcos com pelo menos 5 eventos (1 de 9); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 1); B: glossário (6 de 30)
