@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "rurouni-kenshin:andarilho-que-matava",
+   "nivel": 3,
+   "universo": "rurouni-kenshin",
+   "nome": "o andarilho que já matou",
+   "def": "um ex-assassino lendário jura não matar e protege quem pode",
+   "pais": [
+    "espadachim-que-jurou-nao-matar",
+    "culpa-por-morte"
+   ],
+   "exemplos": [
+    "ev-battosai",
+    "ev-encontro-kaoru"
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "rurouni-kenshin:sucessor-do-battosai",
+   "nivel": 3,
+   "universo": "rurouni-kenshin",
+   "nome": "o sucessor das sombras",
+   "def": "quem tomou o lugar de assassino do herói volta queimado e quer o país",
+   "pais": [
+    "rival-mais-forte",
+    "golpe-de-estado"
+   ],
+   "exemplos": [
+    "ev-shishio"
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "rurouni-kenshin:vinganca-de-enishi",
+   "nivel": 3,
+   "universo": "rurouni-kenshin",
+   "nome": "a vingança do irmão",
+   "def": "o irmão da mulher morta volta para tirar tudo do herói",
+   "pais": [
+    "juramento-de-vinganca",
+    "culpa-por-morte"
+   ],
+   "exemplos": [
+    "ev-jinchu"
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "rurouni-kenshin:era-meiji-termo",
+   "nivel": 3,
+   "universo": "rurouni-kenshin",
+   "nome": "os restos da guerra",
+   "def": "veteranos e criminosos da guerra civil procuram lugar num país que mudou",
+   "pais": [
+    "era-mudou",
+    "guerra-acabou"
+   ],
+   "exemplos": [
+    "ev-hiruma"
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "rurouni-kenshin:morte-de-tomoe",
+   "nivel": 4,
+   "universo": "rurouni-kenshin",
+   "nome": "a cicatriz em cruz",
+   "def": "a morte de Tomoe pela mão de Kenshin marca o rosto e a vida dele",
+   "pais": [
+    "rurouni-kenshin:andarilho-que-matava",
+    "morte-do-amor"
+   ],
+   "exemplos": [
+    "ev-tomoe"
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  }
+ ]
+}

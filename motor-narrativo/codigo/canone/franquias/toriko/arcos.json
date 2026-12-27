@@ -1,0 +1,47 @@
+{
+ "arcos": [
+  {
+   "id": "arco-sopa",
+   "nome": "Sopa do Século",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-toriko-komatsu",
+    "ev-sopa",
+    "ev-zebra-solto"
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "arco-festival",
+   "nome": "Festival de Culinária",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-festival",
+    "ev-neo-surge"
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "arco-mundo-gourmet",
+   "nome": "Mundo Gourmet",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-eclipse",
+    "ev-jiro-terra",
+    "ev-shigematsu",
+    "ev-joa-cai",
+    "ev-noivado"
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  }
+ ]
+}

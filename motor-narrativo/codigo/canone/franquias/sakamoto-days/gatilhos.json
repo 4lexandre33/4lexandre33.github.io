@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "sakamoto-days:assassino-aposentado",
+   "nivel": 3,
+   "universo": "sakamoto-days",
+   "nome": "o assassino aposentado",
+   "def": "o maior assassino largou tudo pela família, mas o passado vem cobrar",
+   "pais": [
+    "aposentado-volta-a-ativa",
+    "ameaca-a-familia"
+   ],
+   "exemplos": [
+    "ev-shin-falha"
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "sakamoto-days:recompensa-pela-cabeca",
+   "nivel": 3,
+   "universo": "sakamoto-days",
+   "nome": "a recompensa pela cabeça",
+   "def": "uma recompensa atrai assassinos de todo canto até a porta da loja",
+   "pais": [
+    "alvo-com-recompensa",
+    "cacada"
+   ],
+   "exemplos": [
+    "ev-recompensa"
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "sakamoto-days:slur",
+   "nivel": 3,
+   "universo": "sakamoto-days",
+   "nome": "o ex-colega virou Slur",
+   "def": "um antigo companheiro de missão comanda os inimigos da Associação",
+   "pais": [
+    "traicao-de-amigo",
+    "identidade-dupla"
+   ],
+   "exemplos": [
+    "ev-missao-kindaka",
+    "ev-museu"
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "sakamoto-days:corredor-da-morte",
+   "nivel": 3,
+   "universo": "sakamoto-days",
+   "nome": "os presos do corredor da morte",
+   "def": "assassinos condenados soltos ao mesmo tempo para caçar alvos",
+   "pais": [
+    "monstro-solto",
+    "grupo-de-assassinos-contra-o-imperio"
+   ],
+   "exemplos": [
+    "ev-saw",
+    "ev-dump"
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "sakamoto-days:ordem-cacada",
+   "nivel": 4,
+   "universo": "sakamoto-days",
+   "nome": "a Ordem vem atrás",
+   "def": "a elite da JAA é mandada contra um assassino, e um deles é incriminado pela própria Ordem",
+   "pais": [
+    "sakamoto-days:slur",
+    "falsa-acusacao"
+   ],
+   "exemplos": [
+    "ev-nagumo-incriminado"
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  }
+ ]
+}

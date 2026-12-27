@@ -1,0 +1,31 @@
+{
+ "termos": [
+  {
+   "id": "nikki",
+   "termo": "diário do futuro",
+   "original": "mirai nikki",
+   "def": "o celular que prevê o futuro",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "dead-end-termo",
+   "termo": "DEAD END",
+   "original": "dead end",
+   "def": "a previsão da morte do dono",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "deus-termo",
+   "termo": "Deus Ex Machina",
+   "original": "deus ex machina",
+   "def": "o deus do espaço e do tempo",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  }
+ ]
+}

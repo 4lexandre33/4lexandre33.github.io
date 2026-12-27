@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "caminhos-beyonder",
+   "nome": "caminhos Beyonder e poções",
+   "recurso": "caminhos-beyonder",
+   "regras": [
+    "há 22 caminhos, cada um com Sequências de 9 a 0",
+    "sobe-se de Sequência bebendo poções feitas de material principal e auxiliar",
+    "a característica Beyonder não se destrói nem diminui"
+   ],
+   "limites": [
+    "material principal demais na poção causa consequências graves",
+    "características de alto nível contaminam quem as recebe"
+   ],
+   "niveis": [],
+   "fontes": [
+    "qd-lotm-poder"
+   ]
+  }
+ ]
+}

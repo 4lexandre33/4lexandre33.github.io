@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "prison-school:prisao-da-escola",
+   "nivel": 3,
+   "universo": "prison-school",
+   "nome": "a prisão da escola",
+   "def": "a própria escola tem uma prisão e um conselho que decide quem vai para ela",
+   "pais": [
+    "regras-da-escola-absurdas",
+    "prisao"
+   ],
+   "exemplos": [
+    "ev-tradicao",
+    "ev-presos"
+   ],
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "prison-school:plano-de-expulsao",
+   "nivel": 3,
+   "universo": "prison-school",
+   "nome": "o plano para expulsar",
+   "def": "um conselho arma situações para forçar a expulsão dos presos",
+   "pais": [
+    "armadilha",
+    "punicao-coletiva"
+   ],
+   "exemplos": [
+    "ev-dto",
+    "ev-reprieve"
+   ],
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "prison-school:guerra-dos-conselhos",
+   "nivel": 3,
+   "universo": "prison-school",
+   "nome": "os dois conselhos",
+   "def": "dois conselhos estudantis disputam o controle da escola",
+   "pais": [
+    "clas-inimigos",
+    "rivalidade-de-irmaos"
+   ],
+   "exemplos": [
+    "ev-festival"
+   ],
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "prison-school:fuga-para-o-encontro",
+   "nivel": 3,
+   "universo": "prison-school",
+   "nome": "fugir para o encontro",
+   "def": "o preso arrisca tudo para cumprir uma promessa fora da prisão",
+   "pais": [
+    "promessa-quebrada",
+    "fuga-de-casa"
+   ],
+   "exemplos": [
+    "ev-encontro-chiyo"
+   ],
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "prison-school:email-do-dto",
+   "nivel": 4,
+   "universo": "prison-school",
+   "nome": "o e-mail que prova o plano",
+   "def": "a prova do plano de expulsão chega ao presidente no último momento",
+   "pais": [
+    "prison-school:plano-de-expulsao",
+    "mascara-caida"
+   ],
+   "exemplos": [
+    "ev-reprieve"
+   ],
+   "fontes": [
+    "wp-ps"
+   ]
+  }
+ ]
+}

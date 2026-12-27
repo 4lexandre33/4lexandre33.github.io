@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "astra-lost-in-space:nave-perdida",
+   "nivel": 3,
+   "universo": "astra-lost-in-space",
+   "nome": "perdidos a anos-luz de casa",
+   "def": "um grupo de jovens fica sozinho no espaço com uma nave velha e pouca comida",
+   "pais": [
+    "nave-perdida-no-espaco",
+    "grupo-formado"
+   ],
+   "exemplos": [
+    "ev-esfera"
+   ],
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "astra-lost-in-space:assassino-entre-nos",
+   "nivel": 3,
+   "universo": "astra-lost-in-space",
+   "nome": "o assassino entre nós",
+   "def": "um dos tripulantes foi mandado para matar todos",
+   "pais": [
+    "assassino-entre-nos",
+    "espiao-no-grupo"
+   ],
+   "exemplos": [
+    "ev-sabotagem"
+   ],
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "astra-lost-in-space:historia-oculta",
+   "nivel": 3,
+   "universo": "astra-lost-in-space",
+   "nome": "a história escondida",
+   "def": "o mundo inteiro escondeu de onde veio e qual é o ano verdadeiro",
+   "pais": [
+    "governo-mundial-esconde",
+    "verdade-do-mundo"
+   ],
+   "exemplos": [
+    "ev-divergencia",
+    "ev-clones"
+   ],
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "astra-lost-in-space:filhos-clones",
+   "nivel": 3,
+   "universo": "astra-lost-in-space",
+   "nome": "os filhos que eram cópias",
+   "def": "os pais criaram os filhos para lhes dar o corpo e depois descartá-los",
+   "pais": [
+    "verdadeira-origem",
+    "traicao-da-organizacao"
+   ],
+   "exemplos": [
+    "ev-clones"
+   ],
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "astra-lost-in-space:esfera-de-luz",
+   "nivel": 4,
+   "universo": "astra-lost-in-space",
+   "nome": "a esfera em McPa",
+   "def": "a esfera aparece no acampamento e leva os nove ao espaço profundo",
+   "pais": [
+    "astra-lost-in-space:nave-perdida",
+    "viagem-obrigatoria"
+   ],
+   "exemplos": [
+    "ev-esfera"
+   ],
+   "fontes": [
+    "wp-astra"
+   ]
+  }
+ ]
+}

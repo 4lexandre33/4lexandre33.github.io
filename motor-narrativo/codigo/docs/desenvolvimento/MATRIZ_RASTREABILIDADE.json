@@ -6679,28 +6679,28 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
   "evidencias": [
    {
@@ -6791,6 +6791,116 @@
    {
     "tipo": "teste",
     "ref": "tests/ca/franquias-nucleo.test.js › CA-D18 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D19 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 45 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D20 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D21 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 16 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D22 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D23 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D24 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D25 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D26 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D27 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D28 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D29 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D30 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D31 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D32 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D33 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D34 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D35 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D36 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D37 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D38 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D39 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/franquias-nucleo.test.js › CA-D40 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
     "data": "2026-12-27"
    }
   ]
@@ -6905,9 +7015,15 @@
    "pendente",
    "pendente",
    "pendente",
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/catalogos.test.js › CA-F08 índice gerado pelos dados de todas as franquias",
+    "data": "2026-12-27"
+   }
+  ]
  },
  {
   "requisito": "REQ-CA-G",
@@ -6920,13 +7036,29 @@
    "CA-G05"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
+   "concluida",
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/crossover.test.js › CA-G01 todo par de franquias tem compatibilidade e regra (converter, enfraquecer ou proibir) com motivo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/crossover.test.js › CA-G02 crossover compilado passa no validador e gera capítulos",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/crossover.test.js › CA-G03 todas as franquias geram sem erro, respeitando os marcos do ponto de corte",
+    "data": "2026-12-27"
+   }
+  ]
  },
  {
   "requisito": "REQ-CA-H",
@@ -7055,11 +7187,22 @@
    "CA-G04"
   ],
   "estados": [
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/crossover.test.js › CA-G01 todo par de franquias tem compatibilidade e regra (converter, enfraquecer ou proibir) com motivo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/crossover.test.js › CA-G02 crossover compilado passa no validador e gera capítulos",
+    "data": "2026-12-27"
+   }
+  ]
  },
  {
   "requisito": "REQ-CA-CR-05",
@@ -7071,7 +7214,7 @@
   ],
   "estados": [
    "concluida",
-   "pendente",
+   "concluida",
    "pendente"
   ],
   "evidencias": [
@@ -7079,6 +7222,11 @@
     "tipo": "teste",
     "ref": "tests/ca/fase-c.test.js › CA-C07 toda franquia pode ordenar a cosmologia antes da obra e depois dela",
     "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/catalogos.test.js › CA-F08 índice gerado pelos dados de todas as franquias",
+    "data": "2026-12-27"
    }
   ]
  }

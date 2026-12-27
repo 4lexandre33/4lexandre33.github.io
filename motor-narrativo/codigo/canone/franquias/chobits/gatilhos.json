@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "chobits:chobit-de-origem-oculta",
+   "nivel": 3,
+   "universo": "chobits",
+   "nome": "a máquina achada no lixo",
+   "def": "alguém acha uma máquina que ninguém consegue analisar e que talvez tenha alma",
+   "pais": [
+    "androide-com-sentimentos",
+    "criatura-encontrada"
+   ],
+   "exemplos": [
+    "ev-freya",
+    "ev-encontra"
+   ],
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "chobits:programa-final",
+   "nivel": 3,
+   "universo": "chobits",
+   "nome": "o programa final",
+   "def": "escondido na máquina há um programa capaz de mudar todas as outras",
+   "pais": [
+    "poder-selado-dentro",
+    "fim-do-mundo-iminente"
+   ],
+   "exemplos": [
+    "ev-livro",
+    "ev-programa"
+   ],
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "chobits:pessoa-so-para-mim",
+   "nivel": 3,
+   "universo": "chobits",
+   "nome": "a pessoa só para mim",
+   "def": "uma máquina procura alguém que a ame do jeito que ela é",
+   "pais": [
+    "primeiro-encontro-com-amor",
+    "amadurecimento"
+   ],
+   "exemplos": [
+    "ev-escolha"
+   ],
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "chobits:humano-e-maquina",
+   "nivel": 3,
+   "universo": "chobits",
+   "nome": "gente e máquina",
+   "def": "pessoas se apegam a máquinas no lugar de outras pessoas",
+   "pais": [
+    "amor-proibido",
+    "androide-com-sentimentos"
+   ],
+   "exemplos": [
+    "ev-escolha"
+   ],
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "chobits:livro-cidade-sem-gente",
+   "nivel": 4,
+   "universo": "chobits",
+   "nome": "o livro da cidade sem gente",
+   "def": "um livro ilustrado guarda as memórias de uma irmã apagada",
+   "pais": [
+    "chobits:chobit-de-origem-oculta",
+    "diario-ou-registro"
+   ],
+   "exemplos": [
+    "ev-livro"
+   ],
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  }
+ ]
+}

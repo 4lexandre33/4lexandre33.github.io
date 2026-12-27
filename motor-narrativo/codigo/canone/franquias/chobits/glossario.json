@@ -1,0 +1,31 @@
+{
+ "termos": [
+  {
+   "id": "persocom-termo",
+   "termo": "persocom",
+   "original": "pasokon",
+   "def": "computador com forma humana",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "chobits-termo",
+   "termo": "Chobits",
+   "original": "chobittsu",
+   "def": "as persocoms com consciência própria",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "cidade-sem-gente",
+   "termo": "A City with No People",
+   "original": "A City with No People",
+   "def": "os livros ilustrados de Hibiya",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  }
+ ]
+}

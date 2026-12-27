@@ -1,0 +1,114 @@
+{
+ "eras": [
+  {
+   "id": "era-homens-pilar",
+   "nome": "Os Homens-Pilar e a Máscara de Pedra",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "os Homens-Pilar dormem por milênios; a Máscara de Pedra transforma quem a usa em vampiro",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "era-1880",
+   "nome": "Inglaterra vitoriana (Parte 1)",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Jonathan Joestar contra Dio Brando",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "era-1938",
+   "nome": "1938 (Parte 2)",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "Joseph Joestar contra os Homens-Pilar",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "era-1989",
+   "nome": "1989 (Parte 3)",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "Dio volta; Jotaro e Joseph viajam até o Egito",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "era-1999",
+   "nome": "1999, Morioh (Parte 4)",
+   "ancora": "obra",
+   "ordem": 5,
+   "descricao": "Josuke contra Yoshikage Kira",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "era-2001",
+   "nome": "2001, Nápoles (Parte 5)",
+   "ancora": "obra",
+   "ordem": 6,
+   "descricao": "Giorno contra o chefe da Passione",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "era-2011",
+   "nome": "2011, Flórida (Parte 6)",
+   "ancora": "obra",
+   "ordem": 7,
+   "descricao": "Jolyne contra Pucci; o universo é refeito",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "era-sbr",
+   "nome": "Steel Ball Run (Parte 7)",
+   "ancora": "obra",
+   "ordem": 8,
+   "descricao": "1890: a corrida pelos EUA, no segundo universo",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "era-jojolion",
+   "nome": "JoJolion e The JoJoLands (Partes 8 e 9)",
+   "ancora": "obra",
+   "ordem": 9,
+   "descricao": "Morioh depois do tsunami e o Havaí dos anos 2020, no segundo universo",
+   "fontes": [
+    "wp-jojo"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-real",
+   "nome": "mundo real com forças sobrenaturais",
+   "descricao": "",
+   "fontes": [
+    "wp-jojo"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "marca-estrela",
+   "nome": "marca da estrela",
+   "descricao": "os descendentes dos Joestar nascem com uma marca em forma de estrela",
+   "fontes": [
+    "wp-jojo"
+   ]
+  }
+ ]
+}

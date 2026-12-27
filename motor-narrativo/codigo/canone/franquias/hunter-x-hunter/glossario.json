@@ -1,0 +1,58 @@
+{
+ "termos": [
+  {
+   "id": "nen-termo",
+   "termo": "Nen",
+   "original": "nen",
+   "def": "controle da aura",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "hatsu",
+   "termo": "Hatsu",
+   "original": "hatsu",
+   "def": "a habilidade pessoal de Nen",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "hunter-termo",
+   "termo": "Hunter",
+   "original": "hunter",
+   "def": "profissional licenciado pela Associação",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "ryodan",
+   "termo": "Genei Ryodan",
+   "original": "genei ryodan",
+   "def": "a Trupe Fantasma",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "gungi",
+   "termo": "gungi",
+   "original": "gungi",
+   "def": "jogo de tabuleiro em que Komugi é campeã",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "zodiacos-termo",
+   "termo": "Zodíacos",
+   "original": "jūnishi",
+   "def": "os doze Hunters da alta cúpula da Associação",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  }
+ ]
+}

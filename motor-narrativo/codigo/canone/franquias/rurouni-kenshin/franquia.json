@@ -1,0 +1,67 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-rk-personagens",
+   "titulo": "List of Rurouni Kenshin characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Rurouni_Kenshin_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Rurouni Kenshin (mangá)",
+   "tipo": "manga",
+   "anos": "",
+   "cont": "manga"
+  },
+  {
+   "id": "hokkaido",
+   "titulo": "Rurouni Kenshin: Arco de Hokkaido (mangá)",
+   "tipo": "manga",
+   "anos": "",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Rurouni Kenshin (anime)",
+   "tipo": "anime",
+   "anos": "",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "historico",
+  "acao"
+ ],
+ "tags": [
+  "espadachim"
+ ],
+ "id": "rurouni-kenshin",
+ "nome": "Rurouni Kenshin (Samurai X)",
+ "criadores": [
+  "Nobuhiro Watsuki"
+ ],
+ "referencias": {
+  "arcos": [
+   "Tóquio",
+   "Quioto",
+   "Jinchū",
+   "Hokkaido"
+  ],
+  "fonte": "wp-rk-personagens",
+  "personagensNomeados": 80
+ }
+}

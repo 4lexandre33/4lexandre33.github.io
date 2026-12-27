@@ -1,0 +1,349 @@
+{
+ "personagens": [
+  {
+   "id": "hideki",
+   "nome": "Hideki Motosuwa",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "cuidada",
+     "id": "chi"
+    },
+    {
+     "rel": "amigo",
+     "id": "shinbo"
+    },
+    {
+     "rel": "amigo",
+     "id": "minoru"
+    }
+   ],
+   "fontes": [
+    "wp-chobits-personagens"
+   ],
+   "origem": "apartamento-hideki",
+   "tracos": [
+    "estudante que repetiu o vestibular"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chi",
+   "nome": "Chi (Elda)",
+   "papel": "protagonista",
+   "especie": "chobit",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "programa final",
+     "sistema": "persocom"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "freya"
+    },
+    {
+     "rel": "mãe",
+     "id": "hibiya"
+    },
+    {
+     "rel": "pai",
+     "id": "mihara"
+    }
+   ],
+   "fontes": [
+    "wp-chobits-personagens"
+   ],
+   "tracos": [
+    "só sabe dizer \"chi\" no começo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hibiya",
+   "nome": "Chitose Hibiya",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "piffle"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "mihara"
+    }
+   ],
+   "fontes": [
+    "wp-chobits-personagens"
+   ],
+   "origem": "apartamento-hideki",
+   "tracos": [
+    "senhoria",
+    "escreveu os livros para guiar Chi"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mihara",
+   "nome": "Ichiro Mihara",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "piffle"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "hibiya"
+    }
+   ],
+   "fontes": [
+    "wp-chobits-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shinbo",
+   "nome": "Hiromu Shinbo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "takako"
+    }
+   ],
+   "fontes": [
+    "wp-chobits-personagens"
+   ],
+   "origem": "cursinho",
+   "genero": "m"
+  },
+  {
+   "id": "sumomo",
+   "nome": "Sumomo (Plum)",
+   "papel": "aliada",
+   "especie": "persocom",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-chobits-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "minoru",
+   "nome": "Minoru Kokubunji",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "gênio em persocoms",
+     "sistema": "persocom"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "kaede"
+    }
+   ],
+   "fontes": [
+    "wp-chobits-personagens"
+   ],
+   "origem": "casa-minoru",
+   "genero": "m"
+  },
+  {
+   "id": "kaede",
+   "nome": "Kaede Saito",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "minoru"
+    }
+   ],
+   "fontes": [
+    "wp-chobits-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuzuki",
+   "nome": "Yuzuki",
+   "papel": "aliada",
+   "especie": "persocom",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-chobits-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yumi",
+   "nome": "Yumi Oumura",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-chobits-personagens"
+   ],
+   "origem": "my-pleasure",
+   "genero": "f"
+  },
+  {
+   "id": "takako",
+   "nome": "Takako Shimizu",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "shinbo"
+    }
+   ],
+   "fontes": [
+    "wp-chobits-personagens"
+   ],
+   "origem": "cursinho",
+   "genero": "f"
+  },
+  {
+   "id": "hiroyasu",
+   "nome": "Hiroyasu Ueda",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-chobits-personagens"
+   ],
+   "origem": "padaria-chiroru",
+   "genero": "m"
+  },
+  {
+   "id": "freya",
+   "nome": "Freya",
+   "papel": "lenda",
+   "especie": "chobit",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "chi"
+    }
+   ],
+   "fontes": [
+    "wp-chobits-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kojima",
+   "nome": "Yoshiyuki Kojima (\"Dragonfly\")",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "constrói persocoms",
+     "sistema": "persocom"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-chobits-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kotoko",
+   "nome": "Kotoko",
+   "papel": "aliada",
+   "especie": "persocom",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "pesquisa",
+     "sistema": "persocom"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-chobits-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zima",
+   "nome": "Zima",
+   "papel": "neutro",
+   "especie": "persocom",
+   "afiliacoes": [
+    {
+     "org": "governo-dados"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "parceira",
+     "id": "dita"
+    }
+   ],
+   "fontes": [
+    "wp-chobits-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dita",
+   "nome": "Dita",
+   "papel": "neutra",
+   "especie": "persocom",
+   "afiliacoes": [
+    {
+     "org": "governo-dados"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "firewall",
+     "sistema": "persocom"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-chobits-personagens"
+   ],
+   "genero": "f"
+  }
+ ]
+}

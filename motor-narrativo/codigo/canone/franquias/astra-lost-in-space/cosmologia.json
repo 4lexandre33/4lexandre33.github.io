@@ -1,0 +1,72 @@
+{
+ "eras": [
+  {
+   "id": "era-divergencia",
+   "nome": "A história que se separou",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "a história de Astra se separou da Terra depois da Crise dos Mísseis: Terceira Guerra Mundial, governo unificado e as Arcas enviadas antes de um asteroide",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "era-clones",
+   "nome": "A conspiração dos clones",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "pais poderosos criam clones de si mesmos para guardar suas memórias",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "era-viagem",
+   "nome": "A viagem da Astra",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "nove alunos da Escola Caird são jogados a 5.012 anos-luz de casa",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "era-sete-anos",
+   "nome": "Sete anos depois",
+   "ancora": "depois-da-obra",
+   "ordem": 4,
+   "descricao": "Kanata compra a Astra",
+   "fontes": [
+    "wp-astra"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "astra-planeta",
+   "nome": "planeta Astra",
+   "descricao": "o mundo dos personagens, colonizado por buracos de minhoca",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "espaco",
+   "nome": "espaço profundo",
+   "descricao": "os planetas com nomes em anagrama",
+   "fontes": [
+    "wp-astra"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "esfera",
+   "nome": "a esfera de luz",
+   "descricao": "uma esfera de luz transporta quem toca a 5.012 anos-luz",
+   "fontes": [
+    "wp-astra"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "organizacoes": [
+  {
+   "id": "grupo-aladdin",
+   "nome": "grupo de Aladdin",
+   "lideres": [
+    "aladdin"
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "sindria-org",
+   "nome": "Sindria e a Aliança dos Sete Mares",
+   "lideres": [
+    "sinbad"
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "oito-generais",
+   "nome": "Oito Generais",
+   "lideres": [
+    "jafar"
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "kou",
+   "nome": "família imperial Kou",
+   "lideres": [
+    "kouen"
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "al-thamen",
+   "nome": "Al-Thamen",
+   "lideres": [
+    "arba"
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "trupe-nevoa",
+   "nome": "Trupe da Névoa",
+   "lideres": [
+    "cassim"
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "magnostadt-org",
+   "nome": "Magnostadt",
+   "lideres": [
+    "mogamett"
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "reim-org",
+   "nome": "Reim",
+   "lideres": [
+    "scheherazade"
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  }
+ ]
+}

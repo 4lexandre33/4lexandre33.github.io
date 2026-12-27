@@ -1,0 +1,92 @@
+{
+ "gatilhos": [
+  {
+   "id": "mirai-nikki:sucessao-divina",
+   "nivel": 3,
+   "universo": "mirai-nikki",
+   "nome": "o jogo pelo trono de deus",
+   "def": "um deus moribundo põe doze pessoas para se matarem até sobrar o sucessor",
+   "pais": [
+    "jogo-mortal-anunciado",
+    "eleicao-ou-sucessao"
+   ],
+   "exemplos": [
+    "ev-deus-morrendo",
+    "ev-yuki-diario"
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "mirai-nikki:dead-end",
+   "nivel": 3,
+   "universo": "mirai-nikki",
+   "nome": "o DEAD END",
+   "def": "o diário anuncia a morte do dono, e só agir muda o futuro",
+   "pais": [
+    "diario-do-futuro",
+    "morte-anunciada"
+   ],
+   "exemplos": [
+    "ev-takao",
+    "ev-tsubaki"
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "mirai-nikki:segredo-de-yuno",
+   "nivel": 3,
+   "universo": "mirai-nikki",
+   "nome": "o segredo de Yuno",
+   "def": "a protetora obcecada esconde de onde veio e o que fez",
+   "pais": [
+    "amante-misteriosa-aparece",
+    "segredo-guardado"
+   ],
+   "exemplos": [
+    "ev-aru",
+    "ev-terceiro-mundo"
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "mirai-nikki:participante-escondido",
+   "nivel": 3,
+   "universo": "mirai-nikki",
+   "nome": "o dono escondido",
+   "def": "um rival se esconde atrás de um cargo de confiança",
+   "pais": [
+    "participante-revela-se",
+    "identidade-dupla"
+   ],
+   "exemplos": [
+    "ev-tsukishima"
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "mirai-nikki:cidade-de-diarios",
+   "nivel": 4,
+   "universo": "mirai-nikki",
+   "nome": "a cidade inteira com diários",
+   "def": "o prefeito entrega diários a todos e a cidade vira campo de batalha",
+   "pais": [
+    "mirai-nikki:sucessao-divina",
+    "colapso-da-ordem"
+   ],
+   "exemplos": [
+    "ev-diarios-cidade"
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  }
+ ]
+}

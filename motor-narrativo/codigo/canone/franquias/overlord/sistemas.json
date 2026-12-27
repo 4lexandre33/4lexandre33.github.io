@@ -1,0 +1,21 @@
+{
+ "sistemas": [
+  {
+   "id": "magia-yggdrasil",
+   "nome": "magia e níveis de YGGDRASIL",
+   "recurso": "magia-yggdrasil",
+   "regras": [
+    "quem veio do jogo traz níveis muito acima dos nativos",
+    "ressurreição é possível com os itens certos"
+   ],
+   "limites": [
+    "a ressurreição pode ser bloqueada",
+    "itens de classe mundial podem dominar até um Guardião"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  }
+ ]
+}

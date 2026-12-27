@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "black-clover:grimorio-de-cinco-folhas",
+   "nivel": 3,
+   "universo": "black-clover",
+   "nome": "o grimório de cinco folhas",
+   "def": "o único sem mana recebe um grimório amaldiçoado com antimagia",
+   "pais": [
+    "grimorio-recebido",
+    "jogador-sem-poder-num-mundo-de-poderes"
+   ],
+   "exemplos": [
+    "ev-grimorio-asta"
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "black-clover:rumo-a-rei-mago",
+   "nivel": 3,
+   "universo": "black-clover",
+   "nome": "rumo ao trono de Rei Mago",
+   "def": "dois órfãos rivais juram virar o mago mais forte do reino",
+   "pais": [
+    "sonho-de-ser-o-maior",
+    "rival-de-infancia"
+   ],
+   "exemplos": [
+    "ev-touros"
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "black-clover:reencarnacao-elfica",
+   "nivel": 3,
+   "universo": "black-clover",
+   "nome": "os elfos voltam em corpos humanos",
+   "def": "mortos de um massacre antigo reencarnam e querem vingança",
+   "pais": [
+    "memorias-de-outra-vida",
+    "juramento-de-vinganca"
+   ],
+   "exemplos": [
+    "ev-genocidio-elfos",
+    "ev-patry"
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "black-clover:herdeiro-de-espadas",
+   "nivel": 3,
+   "universo": "black-clover",
+   "nome": "o herdeiro do reino tomado",
+   "def": "o órfão descobre que é príncipe de um reino tomado pelos assassinos do pai",
+   "pais": [
+    "herdeiro-escondido",
+    "principe-exilado"
+   ],
+   "exemplos": [
+    "ev-loyce",
+    "ev-yuno-zenon"
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "black-clover:rei-mago-era-o-inimigo",
+   "nivel": 4,
+   "universo": "black-clover",
+   "nome": "o Rei Mago era o inimigo",
+   "def": "o líder venerado divide o corpo com o grande vilão",
+   "pais": [
+    "identidade-do-vilao",
+    "idolo-decepciona"
+   ],
+   "exemplos": [
+    "ev-lucius"
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  }
+ ]
+}

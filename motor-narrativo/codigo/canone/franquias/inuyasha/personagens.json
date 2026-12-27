@@ -1,0 +1,1178 @@
+{
+ "personagens": [
+  {
+   "id": "inuyasha",
+   "nome": "Inuyasha",
+   "papel": "protagonista",
+   "especie": "hanyou",
+   "afiliacoes": [
+    {
+     "org": "grupo-inuyasha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Tessaiga",
+     "sistema": "joia-shikon"
+    },
+    {
+     "nome": "transformação demoníaca",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "toga"
+    },
+    {
+     "rel": "mãe",
+     "id": "izayoi"
+    },
+    {
+     "rel": "meio-irmão",
+     "id": "sesshomaru"
+    },
+    {
+     "rel": "esposa",
+     "id": "kagome"
+    },
+    {
+     "rel": "filha",
+     "id": "moroha"
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kagome",
+   "nome": "Kagome Higurashi",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-inuyasha"
+    },
+    {
+     "org": "familia-higurashi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "arco e flecha",
+     "sistema": "joia-shikon"
+    },
+    {
+     "nome": "purificação",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "sota"
+    },
+    {
+     "rel": "marido",
+     "id": "inuyasha"
+    },
+    {
+     "rel": "filha",
+     "id": "moroha"
+    },
+    {
+     "rel": "mãe",
+     "id": "mrs-higurashi"
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "origem": "templo-higurashi",
+   "tracos": [
+    "reencarnação de Kikyo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "miroku",
+   "nome": "Miroku",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-inuyasha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Buraco do Vento",
+     "sistema": "joia-shikon"
+    },
+    {
+     "nome": "sutras",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "sango"
+    },
+    {
+     "rel": "filha",
+     "id": "kinu"
+    },
+    {
+     "rel": "filho",
+     "id": "hisui"
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sango",
+   "nome": "Sango",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-inuyasha"
+    },
+    {
+     "org": "exterminadores"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "bumerangue Hiraikotsu",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "kohaku"
+    },
+    {
+     "rel": "marido",
+     "id": "miroku"
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "origem": "vila-exterminadores",
+   "genero": "f"
+  },
+  {
+   "id": "shippo",
+   "nome": "Shippo",
+   "papel": "aliado",
+   "especie": "kitsune",
+   "afiliacoes": [
+    {
+     "org": "grupo-inuyasha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "truques de raposa",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kirara",
+   "nome": "Kirara",
+   "papel": "aliada",
+   "especie": "nekomata",
+   "afiliacoes": [
+    {
+     "org": "grupo-inuyasha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "forma voadora",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kohaku",
+   "nome": "Kohaku",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "exterminadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "sango"
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaede",
+   "nome": "Kaede",
+   "papel": "mentora",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "poder de sacerdotisa",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "kikyo"
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "origem": "vila-kaede",
+   "genero": "f"
+  },
+  {
+   "id": "kikyo",
+   "nome": "Kikyo",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "flechas purificadoras",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "kaede"
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "myoga",
+   "nome": "Myoga",
+   "papel": "aliado",
+   "especie": "youkai",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "totosai",
+   "nome": "Totosai",
+   "papel": "aliado",
+   "especie": "youkai",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "forja espadas",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hachi",
+   "nome": "Hachiemon",
+   "papel": "aliado",
+   "especie": "youkai",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "transformação",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jinenji",
+   "nome": "Jinenji",
+   "papel": "aliado",
+   "especie": "hanyou",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "ervas",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mushin",
+   "nome": "Mushin",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sesshomaru",
+   "nome": "Sesshomaru",
+   "papel": "rival",
+   "especie": "youkai",
+   "afiliacoes": [
+    {
+     "org": "grupo-sesshomaru"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Tenseiga",
+     "sistema": "joia-shikon"
+    },
+    {
+     "nome": "Bakusaiga",
+     "sistema": "joia-shikon"
+    },
+    {
+     "nome": "Tokijin",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "toga"
+    },
+    {
+     "rel": "meio-irmão",
+     "id": "inuyasha"
+    },
+    {
+     "rel": "esposa",
+     "id": "rin"
+    },
+    {
+     "rel": "filha",
+     "id": "towa"
+    },
+    {
+     "rel": "filha",
+     "id": "setsuna"
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "origem": "terras-oeste",
+   "genero": "m"
+  },
+  {
+   "id": "jaken",
+   "nome": "Jaken",
+   "papel": "aliado",
+   "especie": "youkai",
+   "afiliacoes": [
+    {
+     "org": "grupo-sesshomaru"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Bastão de Duas Cabeças",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rin",
+   "nome": "Rin",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-sesshomaru"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "sesshomaru"
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "toga",
+   "nome": "Tōga",
+   "papel": "lenda",
+   "especie": "youkai",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "senhor das Terras do Oeste",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "sesshomaru"
+    },
+    {
+     "rel": "filho",
+     "id": "inuyasha"
+    },
+    {
+     "rel": "amada",
+     "id": "izayoi"
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "izayoi",
+   "nome": "Izayoi",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "inuyasha"
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "takemaru",
+   "nome": "Takemaru",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "midoriko",
+   "nome": "Midoriko",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "purifica almas de demônios",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "urasue",
+   "nome": "Urasue",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "ressurreição",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "koga",
+   "nome": "Koga",
+   "papel": "rival",
+   "especie": "lobo",
+   "afiliacoes": [
+    {
+     "org": "tribo-lobo-leste"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ginta",
+   "nome": "Ginta",
+   "papel": "aliado",
+   "especie": "lobo",
+   "afiliacoes": [
+    {
+     "org": "tribo-lobo-leste"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hakkaku",
+   "nome": "Hakkaku",
+   "papel": "aliado",
+   "especie": "lobo",
+   "afiliacoes": [
+    {
+     "org": "tribo-lobo-leste"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ayame",
+   "nome": "Ayame",
+   "papel": "aliada",
+   "especie": "lobo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "naraku",
+   "nome": "Naraku",
+   "papel": "vilão",
+   "especie": "hanyou",
+   "afiliacoes": [
+    {
+     "org": "encarnacoes-naraku"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "fragmentos da Joia",
+     "sistema": "joia-shikon"
+    },
+    {
+     "nome": "miasma",
+     "sistema": "joia-shikon"
+    },
+    {
+     "nome": "muda de corpo",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "tracos": [
+    "nasceu do bandido Onigumo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kanna",
+   "nome": "Kanna",
+   "papel": "vilã",
+   "especie": "youkai",
+   "afiliacoes": [
+    {
+     "org": "encarnacoes-naraku"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espelho",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kagura",
+   "nome": "Kagura",
+   "papel": "vilã",
+   "especie": "youkai",
+   "afiliacoes": [
+    {
+     "org": "encarnacoes-naraku"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "leque do vento",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "goshinki",
+   "nome": "Goshinki",
+   "papel": "vilão",
+   "especie": "youkai",
+   "afiliacoes": [
+    {
+     "org": "encarnacoes-naraku"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "lê mentes",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hakudoshi",
+   "nome": "Hakudoshi",
+   "papel": "vilão",
+   "especie": "youkai",
+   "afiliacoes": [
+    {
+     "org": "encarnacoes-naraku"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "byakuya",
+   "nome": "Byakuya",
+   "papel": "vilão",
+   "especie": "youkai",
+   "afiliacoes": [
+    {
+     "org": "encarnacoes-naraku"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ilusões",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "magatsuhi",
+   "nome": "Magatsuhi",
+   "papel": "vilão",
+   "especie": "youkai",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "possessão",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bankotsu",
+   "nome": "Bankotsu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bando-dos-sete"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "alabarda Banryu",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jakotsu",
+   "nome": "Jakotsu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bando-dos-sete"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada serpente",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mukotsu",
+   "nome": "Mukotsu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bando-dos-sete"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "veneno",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "renkotsu",
+   "nome": "Renkotsu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bando-dos-sete"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "fios e canhão",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kyokotsu",
+   "nome": "Kyokotsu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bando-dos-sete"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ginkotsu",
+   "nome": "Ginkotsu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bando-dos-sete"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "suikotsu",
+   "nome": "Suikotsu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bando-dos-sete"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "garras de ferro",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sota",
+   "nome": "Sota Higurashi",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-higurashi"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "kagome"
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mrs-higurashi",
+   "nome": "sra. Higurashi",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-higurashi"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "kagome"
+    },
+    {
+     "rel": "filho",
+     "id": "sota"
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "vovo-higurashi",
+   "nome": "avô Higurashi",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-higurashi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hojo",
+   "nome": "Hojo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "moroha",
+   "nome": "Moroha",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Beniyasha",
+     "sistema": "joia-shikon"
+    },
+    {
+     "nome": "arco",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "inuyasha"
+    },
+    {
+     "rel": "mãe",
+     "id": "kagome"
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "towa",
+   "nome": "Towa Higurashi",
+   "papel": "protagonista",
+   "especie": "hanyou",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "joia-shikon"
+    },
+    {
+     "nome": "Pérola Arco-Íris de Prata",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "sesshomaru"
+    },
+    {
+     "rel": "irmã",
+     "id": "setsuna"
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "setsuna",
+   "nome": "Setsuna",
+   "papel": "protagonista",
+   "especie": "hanyou",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "naginata",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "sesshomaru"
+    },
+    {
+     "rel": "irmã",
+     "id": "towa"
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kinu",
+   "nome": "Kin’u",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "miroku"
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hisui",
+   "nome": "Hisui",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "exterminadores"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Hiraikotsu",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "miroku"
+    },
+    {
+     "rel": "mãe",
+     "id": "sango"
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kirinmaru",
+   "nome": "Kirinmaru",
+   "papel": "vilão",
+   "especie": "youkai",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "katana Bakuseiken",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zero",
+   "nome": "Zero",
+   "papel": "vilã",
+   "especie": "youkai",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Pérolas Arco-Íris",
+     "sistema": "joia-shikon"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "genero": "f"
+  }
+ ]
+}

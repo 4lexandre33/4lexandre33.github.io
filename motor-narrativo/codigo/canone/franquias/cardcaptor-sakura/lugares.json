@@ -1,0 +1,53 @@
+{
+ "lugares": [
+  {
+   "id": "tomoeda",
+   "nome": "Tomoeda",
+   "fontes": [
+    "wp-ccs"
+   ]
+  },
+  {
+   "id": "casa-kinomoto",
+   "nome": "casa dos Kinomoto",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "escola-tomoeda",
+   "nome": "Escola Primária de Tomoeda",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "hong-kong",
+   "nome": "Hong Kong",
+   "fontes": [
+    "wp-ccs"
+   ]
+  },
+  {
+   "id": "templo-tsukimine",
+   "nome": "templo Tsukimine",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "inglaterra",
+   "nome": "Inglaterra",
+   "fontes": [
+    "wp-ccs"
+   ]
+  },
+  {
+   "id": "casa-de-veraneio",
+   "nome": "casa de veraneio de Masaki",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  }
+ ]
+}

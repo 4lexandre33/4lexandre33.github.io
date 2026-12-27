@@ -1,0 +1,67 @@
+{
+ "lugares": [
+  {
+   "id": "sarayashiki",
+   "nome": "Sarayashiki",
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "templo-genkai",
+   "nome": "templo de Genkai",
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "castelo-labirinto",
+   "nome": "Castelo Labirinto",
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "ilha-enfrentamento",
+   "nome": "ilha do Torneio das Trevas",
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "caverna-portal",
+   "nome": "caverna do portal de Sensui",
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "territorio-raizen",
+   "nome": "território de Raizen",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "terras-makai",
+   "nome": "terras do Makai",
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "terras-reikai",
+   "nome": "terras do Reikai",
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "palacio-enma",
+   "nome": "palácio de Enma",
+   "fontes": [
+    "wp-yyh"
+   ]
+  }
+ ]
+}

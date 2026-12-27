@@ -1,0 +1,362 @@
+{
+ "personagens": [
+  {
+   "id": "kiyoshi",
+   "nome": "Kiyoshi Fujino",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cinco-meninos"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "amigo",
+     "id": "shingo"
+    }
+   ],
+   "fontes": [
+    "wp-ps"
+   ],
+   "tracos": [
+    "tenta fugir repetidas vezes",
+    "gosta de Chiyo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gakuto",
+   "nome": "Takehito \"Gakuto\" Morokuzu",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cinco-meninos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "estrategista",
+     "sistema": "regras-da-escola"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ps"
+   ],
+   "tracos": [
+    "admira os Três Reinos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shingo",
+   "nome": "Shingo Wakamoto",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cinco-meninos"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "amigo",
+     "id": "kiyoshi"
+    }
+   ],
+   "fontes": [
+    "wp-ps"
+   ],
+   "tracos": [
+    "pessimista",
+    "vira informante do Conselho"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "joe",
+   "nome": "Jōji \"Joe\" Nezu",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cinco-meninos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ps"
+   ],
+   "tracos": [
+    "recluso",
+    "interessado em formigas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "andre",
+   "nome": "Reiji \"Andre\" Andō",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cinco-meninos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ps"
+   ],
+   "tracos": [
+    "gigante gentil"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mari",
+   "nome": "Mari Kurihara",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "csub"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "presidente-kurihara"
+    },
+    {
+     "rel": "irmã",
+     "id": "chiyo"
+    }
+   ],
+   "fontes": [
+    "wp-ps"
+   ],
+   "tracos": [
+    "fria e calculista"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "meiko",
+   "nome": "Meiko Shiraki",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "csub"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ps"
+   ],
+   "tracos": [
+    "supervisora rígida"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hana",
+   "nome": "Hana Midorikawa",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "csub"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ps"
+   ],
+   "tracos": [
+    "secretária",
+    "persegue Kiyoshi"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chiyo",
+   "nome": "Chiyo Kurihara",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "csub"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "mari"
+    },
+    {
+     "rel": "pai",
+     "id": "presidente-kurihara"
+    }
+   ],
+   "fontes": [
+    "wp-ps"
+   ],
+   "tracos": [
+    "colega de Kiyoshi",
+    "depois preside o Conselho Subterrâneo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "anzu",
+   "nome": "Anzu Yokoyama",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "prima",
+     "id": "mitsuko"
+    }
+   ],
+   "fontes": [
+    "wp-ps"
+   ],
+   "tracos": [
+    "ex-espiã do Conselho"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kate",
+   "nome": "Kate Takenomiya",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "coficial"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ps"
+   ],
+   "tracos": [
+    "rival de Mari"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "risa",
+   "nome": "Risa Bettō",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "coficial"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "controle da mente (como a série descreve)",
+     "sistema": "regras-da-escola"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ps"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mitsuko",
+   "nome": "Mitsuko Yokoyama",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "coficial"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "prima",
+     "id": "anzu"
+    }
+   ],
+   "fontes": [
+    "wp-ps"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "presidente-kurihara",
+   "nome": "presidente Kurihara",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "direcao"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "mari"
+    },
+    {
+     "rel": "filha",
+     "id": "chiyo"
+    }
+   ],
+   "fontes": [
+    "wp-ps"
+   ],
+   "tracos": [
+    "simpatiza com os meninos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mayumi",
+   "nome": "Mayumi Tanaka",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-ps"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sato",
+   "nome": "Satō",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-ps"
+   ],
+   "genero": "f"
+  }
+ ]
+}

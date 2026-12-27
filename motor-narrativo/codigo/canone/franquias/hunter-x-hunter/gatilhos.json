@@ -1,0 +1,161 @@
+{
+ "gatilhos": [
+  {
+   "id": "hunter-x-hunter:pai-hunter-ausente",
+   "nivel": 3,
+   "universo": "hunter-x-hunter",
+   "nome": "o pai Hunter que partiu",
+   "def": "o filho segue os passos de um pai famoso que preferiu a aventura a criá-lo",
+   "pais": [
+    "pai-lendario-ausente",
+    "pai-ausente"
+   ],
+   "exemplos": [
+    "ev-ging-parte",
+    "ev-gon-parte"
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "hunter-x-hunter:exame-hunter",
+   "nivel": 3,
+   "universo": "hunter-x-hunter",
+   "nome": "o Exame Hunter",
+   "def": "uma prova mortal, com menos de um aprovado em cem mil, dá a licença de Hunter",
+   "pais": [
+    "exame-de-promocao",
+    "exame-ou-prova"
+   ],
+   "exemplos": [
+    "ev-exame"
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "hunter-x-hunter:despertar-do-nen",
+   "nivel": 3,
+   "universo": "hunter-x-hunter",
+   "nome": "abrir os nós de aura",
+   "def": "alguém desperta o Nen e precisa descobrir seu tipo",
+   "pais": [
+    "despertar-de-poder",
+    "treino-com-mestre"
+   ],
+   "exemplos": [
+    "ev-wing-nen"
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "hunter-x-hunter:voto-de-nen",
+   "nivel": 3,
+   "universo": "hunter-x-hunter",
+   "nome": "o voto que cobra o preço",
+   "def": "um voto ou limite de Nen dá força enorme em troca de um custo terrível",
+   "pais": [
+    "poder-com-voto",
+    "pacto"
+   ],
+   "exemplos": [
+    "ev-gon-pitou"
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "hunter-x-hunter:sangue-zoldyck",
+   "nivel": 3,
+   "universo": "hunter-x-hunter",
+   "nome": "o filho da família de assassinos",
+   "def": "o herdeiro de uma família de assassinos tenta viver fora dela",
+   "pais": [
+    "papel-herdado",
+    "fuga-de-casa"
+   ],
+   "exemplos": [
+    "ev-killua-reprova",
+    "ev-mansao-zoldyck"
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "hunter-x-hunter:formigas-quimera",
+   "nivel": 3,
+   "universo": "hunter-x-hunter",
+   "nome": "a rainha que devora o mundo",
+   "def": "uma espécie predadora absorve o que come e gera um rei mais forte que os humanos",
+   "pais": [
+    "formigas-ou-raca-predadora",
+    "monstro-solto"
+   ],
+   "exemplos": [
+    "ev-rainha-chega",
+    "ev-meruem-nasce"
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "hunter-x-hunter:continente-negro",
+   "nivel": 3,
+   "universo": "hunter-x-hunter",
+   "nome": "a viagem ao Continente Negro",
+   "def": "uma expedição parte para a terra proibida além do mundo conhecido",
+   "pais": [
+    "lugar-proibido",
+    "viagem-obrigatoria"
+   ],
+   "exemplos": [
+    "ev-expedicao"
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "hunter-x-hunter:correntes-de-vinganca",
+   "nivel": 4,
+   "universo": "hunter-x-hunter",
+   "nome": "as correntes do último Kurta",
+   "def": "o sobrevivente do massacre caça a Trupe que matou seu clã",
+   "pais": [
+    "hunter-x-hunter:voto-de-nen",
+    "juramento-de-vinganca"
+   ],
+   "exemplos": [
+    "ev-uvogin",
+    "ev-chrollo-selado"
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "hunter-x-hunter:nanika",
+   "nivel": 4,
+   "universo": "hunter-x-hunter",
+   "nome": "o pedido de Nanika",
+   "def": "um poder que realiza desejos em troca de pedidos perigosos",
+   "pais": [
+    "hunter-x-hunter:sangue-zoldyck",
+    "pacto"
+   ],
+   "exemplos": [
+    "ev-alluka-cura"
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  }
+ ]
+}

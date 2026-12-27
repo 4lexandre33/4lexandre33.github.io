@@ -1,0 +1,502 @@
+{
+ "eventos": [
+  {
+   "id": "ev-xerxes",
+   "titulo": "o Homúnculo e Hohenheim absorvem Xerxes numa Pedra Filosofal",
+   "ordem": 1,
+   "era": "era-xerxes",
+   "participantes": [
+    "pai",
+    "hohenheim"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "fullmetal-alchemist:pedra-filosofal",
+    "massacre-da-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "lugar": "xerxes"
+  },
+  {
+   "id": "ev-ishval",
+   "titulo": "na guerra de Ishval Kimblee chacina e a família de Scar morre; o irmão dá a Scar o braço direito",
+   "ordem": 2,
+   "era": "era-ishval",
+   "participantes": [
+    "kimblee",
+    "scar",
+    "roy",
+    "marcoh",
+    "riza"
+   ],
+   "causas": [
+    "ev-xerxes"
+   ],
+   "gatilhos": [
+    "guerra-declarada",
+    "massacre-da-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "lugar": "ishval"
+  },
+  {
+   "id": "ev-trisha",
+   "titulo": "Trisha, mãe dos Elric, morre",
+   "ordem": 3,
+   "era": "era-ishval",
+   "participantes": [
+    "trisha",
+    "ed",
+    "al"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [
+    {
+     "personagem": "trisha",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "lugar": "resembool"
+  },
+  {
+   "id": "ev-transmutacao",
+   "titulo": "os irmãos tentam a transmutação humana; Ed perde a perna e Al o corpo",
+   "ordem": 10,
+   "era": "era-irmaos",
+   "participantes": [
+    "ed",
+    "al",
+    "winry",
+    "pinako"
+   ],
+   "causas": [
+    "ev-trisha"
+   ],
+   "gatilhos": [
+    "fullmetal-alchemist:troca-equivalente",
+    "alquimia-proibida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "arco": "arco-transmutacao",
+   "lugar": "resembool"
+  },
+  {
+   "id": "ev-alquimista-federal",
+   "titulo": "Ed vira Alquimista Federal aos 12 anos",
+   "ordem": 11,
+   "era": "era-irmaos",
+   "participantes": [
+    "ed",
+    "al",
+    "roy"
+   ],
+   "causas": [
+    "ev-transmutacao"
+   ],
+   "gatilhos": [
+    "militar-com-poder",
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "arco": "arco-transmutacao",
+   "lugar": "central"
+  },
+  {
+   "id": "ev-liore",
+   "titulo": "em Liore, Cornello cai; Lust o mata, Gluttony o devora e Envy toma a identidade dele",
+   "ordem": 20,
+   "era": "era-irmaos",
+   "participantes": [
+    "cornello",
+    "rose",
+    "ed",
+    "al",
+    "lust",
+    "gluttony",
+    "envy"
+   ],
+   "causas": [
+    "ev-alquimista-federal"
+   ],
+   "gatilhos": [
+    "fullmetal-alchemist:pedra-filosofal",
+    "idolo-decepciona"
+   ],
+   "muda": [
+    {
+     "personagem": "cornello",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "arco": "arco-liore",
+   "lugar": "liore"
+  },
+  {
+   "id": "ev-tucker",
+   "titulo": "Scar executa Shou Tucker",
+   "ordem": 21,
+   "era": "era-irmaos",
+   "participantes": [
+    "scar",
+    "tucker",
+    "nina"
+   ],
+   "causas": [
+    "ev-liore",
+    "ev-ishval"
+   ],
+   "gatilhos": [
+    "fullmetal-alchemist:vinganca-de-ishval",
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "tucker",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "arco": "arco-liore",
+   "lugar": "central"
+  },
+  {
+   "id": "ev-lab5",
+   "titulo": "Barry é recrutado no Laboratório 5 e depois morre",
+   "ordem": 30,
+   "era": "era-irmaos",
+   "participantes": [
+    "barry",
+    "al",
+    "ed",
+    "lust",
+    "envy"
+   ],
+   "causas": [
+    "ev-tucker"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "fullmetal-alchemist:pedra-filosofal"
+   ],
+   "muda": [
+    {
+     "personagem": "barry",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "arco": "arco-lab5",
+   "lugar": "laboratorio-5"
+  },
+  {
+   "id": "ev-hughes",
+   "titulo": "Envy mata Maes Hughes",
+   "ordem": 40,
+   "era": "era-irmaos",
+   "participantes": [
+    "envy",
+    "hughes",
+    "roy"
+   ],
+   "causas": [
+    "ev-lab5"
+   ],
+   "gatilhos": [
+    "morte-de-amigo",
+    "fullmetal-alchemist:conspiracao-de-amestris"
+   ],
+   "muda": [
+    {
+     "personagem": "hughes",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "arco": "arco-hughes",
+   "lugar": "central"
+  },
+  {
+   "id": "ev-lust",
+   "titulo": "Mustang mata Lust; Havoc fica paralisado",
+   "ordem": 41,
+   "era": "era-irmaos",
+   "participantes": [
+    "roy",
+    "lust",
+    "havoc",
+    "riza"
+   ],
+   "causas": [
+    "ev-hughes"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "lust",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "arco": "arco-hughes",
+   "lugar": "central"
+  },
+  {
+   "id": "ev-xing",
+   "titulo": "May e Lin chegam de Xing atrás da imortalidade; Lin vira hospedeiro de Greed",
+   "ordem": 50,
+   "era": "era-irmaos",
+   "participantes": [
+    "may",
+    "lin",
+    "lan-fan",
+    "fu",
+    "greed"
+   ],
+   "causas": [
+    "ev-lust"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega",
+    "mudanca-de-corpo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "arco": "arco-xing",
+   "lugar": "central"
+  },
+  {
+   "id": "ev-briggs",
+   "titulo": "Olivier abriga os Elric em Briggs e trama contra os homúnculos",
+   "ordem": 60,
+   "era": "era-irmaos",
+   "participantes": [
+    "olivier",
+    "ed",
+    "al",
+    "falman",
+    "miles",
+    "buccaneer",
+    "sloth"
+   ],
+   "causas": [
+    "ev-xing"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca",
+    "fullmetal-alchemist:conspiracao-de-amestris"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "arco": "arco-briggs",
+   "lugar": "briggs"
+  },
+  {
+   "id": "ev-dia-prometido",
+   "titulo": "no Dia Prometido Pai faz a transmutação no eclipse",
+   "ordem": 70,
+   "era": "era-dia-prometido",
+   "participantes": [
+    "pai",
+    "ed",
+    "al",
+    "roy",
+    "hohenheim",
+    "scar",
+    "may",
+    "lin",
+    "olivier",
+    "alex",
+    "izumi",
+    "sig"
+   ],
+   "causas": [
+    "ev-briggs",
+    "ev-xerxes"
+   ],
+   "gatilhos": [
+    "fullmetal-alchemist:troca-equivalente",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "arco": "arco-dia-prometido",
+   "lugar": "central"
+  },
+  {
+   "id": "ev-homunculos-caem",
+   "titulo": "os Armstrong, Izumi e Sig matam Sloth; Pride devora Gluttony e Kimblee; Scar derrota Wrath, que morre; Buccaneer morre contra Bradley; Envy esmaga a própria pedra",
+   "ordem": 71,
+   "era": "era-dia-prometido",
+   "participantes": [
+    "sloth",
+    "alex",
+    "olivier",
+    "izumi",
+    "sig",
+    "pride",
+    "gluttony",
+    "kimblee",
+    "wrath",
+    "scar",
+    "buccaneer",
+    "envy"
+   ],
+   "causas": [
+    "ev-dia-prometido"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [
+    {
+     "personagem": "sloth",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "gluttony",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kimblee",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "wrath",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "buccaneer",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "envy",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "arco": "arco-dia-prometido",
+   "lugar": "central"
+  },
+  {
+   "id": "ev-pai-cai",
+   "titulo": "Ed perfura Pai e a Verdade o arrasta pelo Portão; Greed se sacrifica",
+   "ordem": 72,
+   "era": "era-dia-prometido",
+   "participantes": [
+    "ed",
+    "pai",
+    "greed",
+    "lin",
+    "al"
+   ],
+   "causas": [
+    "ev-homunculos-caem"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "fullmetal-alchemist:troca-equivalente"
+   ],
+   "muda": [
+    {
+     "personagem": "pai",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "greed",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "arco": "arco-dia-prometido",
+   "lugar": "central"
+  },
+  {
+   "id": "ev-epilogo",
+   "titulo": "Hohenheim morre no túmulo de Trisha; Lin vira imperador de Xing; Olivier assume o governo; Ed e Winry se casam",
+   "ordem": 80,
+   "era": "era-epilogo",
+   "participantes": [
+    "hohenheim",
+    "lin",
+    "olivier",
+    "ed",
+    "winry",
+    "al",
+    "may"
+   ],
+   "causas": [
+    "ev-pai-cai"
+   ],
+   "gatilhos": [
+    "volta-para-casa",
+    "declaracao"
+   ],
+   "muda": [
+    {
+     "personagem": "hohenheim",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "lugar": "resembool"
+  }
+ ]
+}

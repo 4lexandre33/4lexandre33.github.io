@@ -1,0 +1,93 @@
+{
+ "arcos": [
+  {
+   "id": "arco-amon",
+   "nome": "Masmorra de Amon",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-encontro",
+    "ev-amon"
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "arco-balbadd",
+   "nome": "Balbadd",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-balbadd",
+    "ev-balbadd-republica"
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "arco-sindria",
+   "nome": "Sindria e Zagan",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-sindria-treino"
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "arco-magnostadt",
+   "nome": "Magnostadt",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-magnostadt"
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "arco-alma-torran",
+   "nome": "Alma Torran",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-revelacao",
+    "ev-alibaba-morre"
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "arco-kou",
+   "nome": "Guerra civil de Kou",
+   "ordem": 6,
+   "obra": "manga",
+   "eventos": [
+    "ev-guerra-kou"
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "arco-final",
+   "nome": "Final",
+   "ordem": 7,
+   "obra": "manga",
+   "eventos": [
+    "ev-alianca",
+    "ev-rukh-reescrito",
+    "ev-final"
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "aprendiz-de-izumi",
+   "nome": "entrar como outro aprendiz de Izumi",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-trisha",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-ed",
+   "nome": "acordar como Ed na noite da transmutação",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-trisha",
+   "corpo": "ed",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "antes-de-hughes",
+   "nome": "voltar para antes da morte de Hughes",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-lab5",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "arcos": [
+  {
+   "id": "parte-1",
+   "nome": "Phantom Blood",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-dio-adotado",
+    "ev-dio-vampiro",
+    "ev-zeppeli",
+    "ev-jonathan-morre"
+   ],
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "parte-2",
+   "nome": "Battle Tendency",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-homens-pilar",
+    "ev-caesar",
+    "ev-kars-espaco",
+    "ev-stroheim"
+   ],
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "parte-3",
+   "nome": "Stardust Crusaders",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-dio-volta",
+    "ev-cruzados",
+    "ev-vanilla",
+    "ev-dio-morre"
+   ],
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "parte-4",
+   "nome": "Diamond Is Unbreakable",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-morioh",
+    "ev-keicho",
+    "ev-kira-morre"
+   ],
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "parte-5",
+   "nome": "Golden Wind",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-passione",
+    "ev-abbacchio",
+    "ev-diavolo-cai"
+   ],
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "parte-6",
+   "nome": "Stone Ocean",
+   "ordem": 6,
+   "obra": "manga",
+   "eventos": [
+    "ev-jolyne-presa",
+    "ev-weather",
+    "ev-reset"
+   ],
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "parte-7",
+   "nome": "Steel Ball Run",
+   "ordem": 7,
+   "obra": "manga",
+   "eventos": [
+    "ev-sbr",
+    "ev-sandman",
+    "ev-diego"
+   ],
+   "fontes": [
+    "wp-jojo"
+   ],
+   "cont": "universo-2"
+  },
+  {
+   "id": "parte-8",
+   "nome": "JoJolion",
+   "ordem": 8,
+   "obra": "manga",
+   "eventos": [
+    "ev-jojolion",
+    "ev-toru"
+   ],
+   "fontes": [
+    "wp-jojo"
+   ],
+   "cont": "universo-2"
+  },
+  {
+   "id": "parte-9",
+   "nome": "The JoJoLands",
+   "ordem": 9,
+   "obra": "manga",
+   "eventos": [
+    "ev-jojolands",
+    "ev-jojolands-2"
+   ],
+   "fontes": [
+    "wp-jojo"
+   ],
+   "cont": "universo-2"
+  }
+ ]
+}

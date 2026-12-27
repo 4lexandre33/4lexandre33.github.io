@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "outro-transmigrado",
+   "nome": "acordar como outro transmigrado em Tingen",
+   "modos": [
+    "transmigracao",
+    "reencarnacao"
+   ],
+   "quando": "ev-roselle",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "membro-do-clube",
+   "nome": "ser puxado para o Castelo de Sefirah como novo membro do Clube do Tarô",
+   "modos": [
+    "invocacao",
+    "insercao"
+   ],
+   "quando": "ev-tarot",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "corpo-de-klein",
+   "nome": "ser Zhou Mingrui na noite do ritual",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-roselle",
+   "corpo": "klein",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  }
+ ]
+}

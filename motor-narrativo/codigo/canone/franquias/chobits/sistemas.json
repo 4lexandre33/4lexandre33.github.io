@@ -1,0 +1,21 @@
+{
+ "sistemas": [
+  {
+   "id": "persocom",
+   "nome": "persocoms e o programa final",
+   "recurso": "persocom",
+   "regras": [
+    "outras persocoms não conseguem analisar o sistema de Chi",
+    "os livros \"A City with No People\" despertam a memória de Freya"
+   ],
+   "limites": [
+    "o programa final de Chi apagaria o reconhecimento de pessoas de todas as persocoms",
+    "Zima e Dita têm a missão de impedi-lo"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  }
+ ]
+}

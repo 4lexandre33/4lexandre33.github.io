@@ -1,0 +1,48 @@
+{
+ "arcos": [
+  {
+   "id": "arco-tingen",
+   "nome": "O Palhaço (Tingen)",
+   "ordem": 1,
+   "obra": "webnovel",
+   "eventos": [
+    "ev-klein-acorda",
+    "ev-tarot",
+    "ev-nighthawks",
+    "ev-old-neil",
+    "ev-dunn"
+   ],
+   "fontes": [
+    "jd-lotm-v1"
+   ]
+  },
+  {
+   "id": "arco-backlund",
+   "nome": "Backlund",
+   "ordem": 2,
+   "obra": "webnovel",
+   "eventos": [
+    "ev-mr-a",
+    "ev-sharron-ruinas",
+    "ev-hugh-george",
+    "ev-leonard-volta"
+   ],
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "arco-fim",
+   "nome": "A guerra dos deuses e o sono do Louco",
+   "ordem": 3,
+   "obra": "webnovel",
+   "eventos": [
+    "ev-amon",
+    "ev-depois"
+   ],
+   "fontes": [
+    "bili-lotm-tarot"
+   ]
+  }
+ ]
+}

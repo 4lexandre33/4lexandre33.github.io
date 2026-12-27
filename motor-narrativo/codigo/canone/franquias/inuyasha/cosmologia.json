@@ -1,0 +1,82 @@
+{
+ "eras": [
+  {
+   "id": "era-midoriko",
+   "nome": "A sacerdotisa Midoriko",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Midoriko purifica almas de demônios e a Joia de Quatro Almas nasce da luta",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "era-toga",
+   "nome": "O General Cão",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "Tōga, senhor das Terras do Oeste, tem Sesshomaru e, com Izayoi, Inuyasha; morre selando Ryūkotsusei",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "era-1496",
+   "nome": "1496: Kikyo e Inuyasha",
+   "ancora": "antes-da-obra",
+   "ordem": 3,
+   "descricao": "Kikyo e Inuyasha se traem por manipulação; Kikyo morre e a Joia é cremada com ela",
+   "fontes": [
+    "wp-iy"
+   ]
+  },
+  {
+   "id": "era-1546",
+   "nome": "A busca pelos fragmentos (1546)",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "Kagome cai no poço e a Joia volta ao período Sengoku",
+   "fontes": [
+    "wp-iy"
+   ]
+  },
+  {
+   "id": "era-depois",
+   "nome": "Depois da Joia",
+   "ancora": "depois-da-obra",
+   "ordem": 5,
+   "descricao": "Kagome volta e se casa com Inuyasha; a geração das filhas em Yashahime",
+   "fontes": [
+    "wp-iy"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "sengoku",
+   "nome": "Japão do período Sengoku",
+   "descricao": "",
+   "fontes": [
+    "wp-iy"
+   ]
+  },
+  {
+   "id": "toquio-moderna",
+   "nome": "Tóquio moderna",
+   "descricao": "a era de Kagome",
+   "fontes": [
+    "wp-iy"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "poco-come-ossos",
+   "nome": "o Poço Come-Ossos",
+   "descricao": "o poço do templo Higurashi liga as duas eras",
+   "fontes": [
+    "wp-iy"
+   ]
+  }
+ ]
+}

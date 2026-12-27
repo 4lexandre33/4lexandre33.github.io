@@ -604,28 +604,28 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-D16 | Núcleo canônico de Berserk (mangá (principal), animes e filmes) | undefined | concluida |
 | CA-D17 | Núcleo canônico de Basilisk (mangá e anime (Kōga Ninpō Chō), Ōka Ninpō Chō) | undefined | concluida |
 | CA-D18 | Núcleo canônico de Hell's Paradise (Jigokuraku) (mangá, anime) | undefined | concluida |
-| CA-D19 | Núcleo canônico de Hunter x Hunter (mangá, anime 1999 e 2011) | undefined | pendente |
-| CA-D20 | Núcleo canônico de Toriko (mangá, anime) | undefined | pendente |
-| CA-D21 | Núcleo canônico de Prison School (mangá, anime) | undefined | pendente |
-| CA-D22 | Núcleo canônico de Rosario + Vampire (mangá (temporadas I e II), anime) | undefined | pendente |
-| CA-D23 | Núcleo canônico de Mahou Sensei Negima! e UQ Holder! (Negima (mangá, animes), UQ Holder! (continuação)) | undefined | pendente |
-| CA-D24 | Núcleo canônico de Lord of Mysteries (romance (volume 1 a 8), donghua, Circle of Inevitability (continuação)) | undefined | pendente |
-| CA-D25 | Núcleo canônico de Sakamoto Days (mangá, anime) | undefined | pendente |
-| CA-D26 | Núcleo canônico de Mirai Nikki (Future Diary) (mangá, anime, Redial) | undefined | pendente |
-| CA-D27 | Núcleo canônico de Spy x Family (mangá, anime, filme) | undefined | pendente |
-| CA-D28 | Núcleo canônico de Black Clover (mangá, anime, filme) | undefined | pendente |
-| CA-D29 | Núcleo canônico de Yu Yu Hakusho (mangá, anime) | undefined | pendente |
-| CA-D30 | Núcleo canônico de JoJo's Bizarre Adventure (partes 1 a 9 (Phantom Blood a The JOJOLands), animes) | undefined | pendente |
-| CA-D31 | Núcleo canônico de Highschool of the Dead (mangá, anime) | undefined | pendente |
-| CA-D32 | Núcleo canônico de Cardcaptor Sakura (mangá, anime, Clear Card) | undefined | pendente |
-| CA-D33 | Núcleo canônico de InuYasha (mangá, anime, The Final Act, Yashahime (continuação do anime)) | undefined | pendente |
-| CA-D34 | Núcleo canônico de Rurouni Kenshin (Samurai X) (mangá, anime 1996 e 2023, Hokkaido-hen) | undefined | pendente |
-| CA-D35 | Núcleo canônico de Akame ga Kill! (mangá, Zero (prólogo), anime (final divergente)) | undefined | pendente |
-| CA-D36 | Núcleo canônico de Overlord (romance (light novel), anime) | undefined | pendente |
-| CA-D37 | Núcleo canônico de Magi (The Labyrinth of Magic e Adventure of Sinbad) (Magi (mangá, anime), Adventure of Sinbad (prequela)) | undefined | pendente |
-| CA-D38 | Núcleo canônico de Astra Lost in Space (mangá, anime) | undefined | pendente |
-| CA-D39 | Núcleo canônico de Chobits (mangá, anime) | undefined | pendente |
-| CA-D40 | Núcleo canônico de Fullmetal Alchemist (mangá e Brotherhood (principal), anime 2003 (continuidade divergente)) | undefined | pendente |
+| CA-D19 | Núcleo canônico de Hunter x Hunter (mangá, anime 1999 e 2011) | undefined | concluida |
+| CA-D20 | Núcleo canônico de Toriko (mangá, anime) | undefined | concluida |
+| CA-D21 | Núcleo canônico de Prison School (mangá, anime) | undefined | concluida |
+| CA-D22 | Núcleo canônico de Rosario + Vampire (mangá (temporadas I e II), anime) | undefined | concluida |
+| CA-D23 | Núcleo canônico de Mahou Sensei Negima! e UQ Holder! (Negima (mangá, animes), UQ Holder! (continuação)) | undefined | concluida |
+| CA-D24 | Núcleo canônico de Lord of Mysteries (romance (volume 1 a 8), donghua, Circle of Inevitability (continuação)) | undefined | concluida |
+| CA-D25 | Núcleo canônico de Sakamoto Days (mangá, anime) | undefined | concluida |
+| CA-D26 | Núcleo canônico de Mirai Nikki (Future Diary) (mangá, anime, Redial) | undefined | concluida |
+| CA-D27 | Núcleo canônico de Spy x Family (mangá, anime, filme) | undefined | concluida |
+| CA-D28 | Núcleo canônico de Black Clover (mangá, anime, filme) | undefined | concluida |
+| CA-D29 | Núcleo canônico de Yu Yu Hakusho (mangá, anime) | undefined | concluida |
+| CA-D30 | Núcleo canônico de JoJo's Bizarre Adventure (partes 1 a 9 (Phantom Blood a The JOJOLands), animes) | undefined | concluida |
+| CA-D31 | Núcleo canônico de Highschool of the Dead (mangá, anime) | undefined | concluida |
+| CA-D32 | Núcleo canônico de Cardcaptor Sakura (mangá, anime, Clear Card) | undefined | concluida |
+| CA-D33 | Núcleo canônico de InuYasha (mangá, anime, The Final Act, Yashahime (continuação do anime)) | undefined | concluida |
+| CA-D34 | Núcleo canônico de Rurouni Kenshin (Samurai X) (mangá, anime 1996 e 2023, Hokkaido-hen) | undefined | concluida |
+| CA-D35 | Núcleo canônico de Akame ga Kill! (mangá, Zero (prólogo), anime (final divergente)) | undefined | concluida |
+| CA-D36 | Núcleo canônico de Overlord (romance (light novel), anime) | undefined | concluida |
+| CA-D37 | Núcleo canônico de Magi (The Labyrinth of Magic e Adventure of Sinbad) (Magi (mangá, anime), Adventure of Sinbad (prequela)) | undefined | concluida |
+| CA-D38 | Núcleo canônico de Astra Lost in Space (mangá, anime) | undefined | concluida |
+| CA-D39 | Núcleo canônico de Chobits (mangá, anime) | undefined | concluida |
+| CA-D40 | Núcleo canônico de Fullmetal Alchemist (mangá e Brotherhood (principal), anime 2003 (continuidade divergente)) | undefined | concluida |
 | CA-E01 | Aprofundar Jujutsu Kaisen: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E02 | Aprofundar Dragon Ball: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E03 | Aprofundar Naruto e Boruto: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
@@ -673,10 +673,10 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-F05 | Yu-Gi-Oh!: cartas e arquétipos usados pelos personagens e as regras de duelo de cada era | undefined | pendente |
 | CA-F06 | Lord of Mysteries: os 22 caminhos e suas sequências, artefatos selados e divindades | undefined | pendente |
 | CA-F07 | Glossário pt-BR e original de todas as franquias (nomes oficiais no Brasil quando existirem) | undefined | pendente |
-| CA-F08 | Índice das cosmologias: do início dos tempos de cada franquia lado a lado | undefined | pendente |
-| CA-G01 | Matriz de compatibilidade dos sistemas de poder entre as franquias e regras de conversão padrão | undefined | pendente |
-| CA-G02 | Compilar crossover de duas ou mais franquias (ponto de corte em cada, relógios, conversões e pontes canônicas) | undefined | pendente |
-| CA-G03 | Gerar um capítulo de transmigração ou reencarnação em cada franquia | undefined | pendente |
+| CA-F08 | Índice das cosmologias: do início dos tempos de cada franquia lado a lado | undefined | concluida |
+| CA-G01 | Matriz de compatibilidade dos sistemas de poder entre as franquias e regras de conversão padrão | undefined | concluida |
+| CA-G02 | Compilar crossover de duas ou mais franquias (ponto de corte em cada, relógios, conversões e pontes canônicas) | undefined | concluida |
+| CA-G03 | Gerar um capítulo de transmigração ou reencarnação em cada franquia | undefined | concluida |
 | CA-G04 | Demonstração: um viajante atravessa três franquias com continuidade | undefined | pendente |
 | CA-G05 | Gatilhos de nível G3/G4 das franquias movendo os personagens no gerador | undefined | pendente |
 | CA-H01 | Auditoria de amostra das afirmações contra as fontes citadas, feita por um revisor separado | undefined | pendente |

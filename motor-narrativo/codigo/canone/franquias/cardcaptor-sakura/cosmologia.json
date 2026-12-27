@@ -1,0 +1,64 @@
+{
+ "eras": [
+  {
+   "id": "era-clow",
+   "nome": "O mago Clow Reed",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Clow Reed cria as Cartas Clow, os guardiões Kero e Yue, e morre",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "era-captura",
+   "nome": "A captura das cartas",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Sakura, aos dez anos, solta e recaptura as Cartas Clow em Tomoeda",
+   "fontes": [
+    "wp-ccs"
+   ]
+  },
+  {
+   "id": "era-sakura-cards",
+   "nome": "As Cartas Sakura",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "Eriol chega e Sakura transforma as cartas",
+   "fontes": [
+    "wp-ccs"
+   ]
+  },
+  {
+   "id": "era-clear",
+   "nome": "Clear Card",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "no ginásio, novas cartas transparentes aparecem",
+   "fontes": [
+    "wp-ccs"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra",
+   "nome": "Terra",
+   "descricao": "Tomoeda, Hong Kong e Inglaterra",
+   "fontes": [
+    "wp-ccs"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "magia-clow",
+   "nome": "magia de Clow",
+   "descricao": "só quem tem magia pode usar as cartas",
+   "fontes": [
+    "wp-ccs"
+   ]
+  }
+ ]
+}

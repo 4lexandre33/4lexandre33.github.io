@@ -1,0 +1,31 @@
+{
+ "termos": [
+  {
+   "id": "astra-termo",
+   "termo": "Astra",
+   "original": "asutora",
+   "def": "o nome da nave e do planeta natal",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "arca",
+   "termo": "Arca",
+   "original": "ākusu",
+   "def": "as naves enviadas da Terra",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "esfera-termo",
+   "termo": "esfera",
+   "original": "sufia",
+   "def": "a luz que teleporta",
+   "fontes": [
+    "wp-astra"
+   ]
+  }
+ ]
+}

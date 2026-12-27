@@ -1,0 +1,482 @@
+{
+ "eventos": [
+  {
+   "id": "ev-joia-nasce",
+   "titulo": "Midoriko purifica almas de demônios e a Joia de Quatro Almas surge",
+   "ordem": 1,
+   "era": "era-midoriko",
+   "participantes": [
+    "midoriko"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "inuyasha:joia-de-quatro-almas",
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "ev-toga-morre",
+   "titulo": "Tōga morre selando Ryūkotsusei",
+   "ordem": 2,
+   "era": "era-toga",
+   "participantes": [
+    "toga"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [
+    {
+     "personagem": "toga",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "ev-kikyo-morre",
+   "titulo": "em 1496 Kikyo e Inuyasha se traem; Kikyo prende Inuyasha à árvore com uma flecha e morre; a Joia é cremada com ela",
+   "ordem": 3,
+   "era": "era-1496",
+   "participantes": [
+    "kikyo",
+    "inuyasha",
+    "kaede",
+    "naraku"
+   ],
+   "causas": [
+    "ev-joia-nasce"
+   ],
+   "gatilhos": [
+    "inuyasha:traicao-armada",
+    "traicao-de-amor"
+   ],
+   "muda": [
+    {
+     "personagem": "kikyo",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-iy"
+   ],
+   "lugar": "arvore-sagrada"
+  },
+  {
+   "id": "ev-kagome-cai",
+   "titulo": "no aniversário de 15 anos, um demônio centopeia puxa Kagome pelo poço até 1546; a Joia sai do corpo dela; ela solta Inuyasha e Kaede o domina com o colar",
+   "ordem": 10,
+   "era": "era-1546",
+   "participantes": [
+    "kagome",
+    "inuyasha",
+    "kaede"
+   ],
+   "causas": [
+    "ev-kikyo-morre"
+   ],
+   "gatilhos": [
+    "poco-entre-eras",
+    "inuyasha:reencarnacao-da-sacerdotisa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-iy"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "poco"
+  },
+  {
+   "id": "ev-joia-quebra",
+   "titulo": "Kagome quebra a Joia sem querer e os fragmentos se espalham pelo Japão",
+   "ordem": 11,
+   "era": "era-1546",
+   "participantes": [
+    "kagome",
+    "inuyasha"
+   ],
+   "causas": [
+    "ev-kagome-cai"
+   ],
+   "gatilhos": [
+    "joia-estilhacada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-iy"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "vila-kaede"
+  },
+  {
+   "id": "ev-grupo",
+   "titulo": "Kagome e Inuyasha juntam os fragmentos com Shippo, Miroku, Sango e Kirara",
+   "ordem": 20,
+   "era": "era-1546",
+   "participantes": [
+    "kagome",
+    "inuyasha",
+    "shippo",
+    "miroku",
+    "sango",
+    "kirara"
+   ],
+   "causas": [
+    "ev-joia-quebra"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-iy"
+   ],
+   "arco": "arco-fragmentos",
+   "lugar": "vila-kaede"
+  },
+  {
+   "id": "ev-exterminadores",
+   "titulo": "Naraku destrói o clã dos exterminadores de Sango e passa a controlar Kohaku",
+   "ordem": 21,
+   "era": "era-1546",
+   "participantes": [
+    "naraku",
+    "sango",
+    "kohaku"
+   ],
+   "causas": [
+    "ev-grupo"
+   ],
+   "gatilhos": [
+    "massacre-da-familia",
+    "inuyasha:traicao-armada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-iy"
+   ],
+   "arco": "arco-fragmentos",
+   "lugar": "vila-exterminadores"
+  },
+  {
+   "id": "ev-kikyo-revive",
+   "titulo": "Urasue ressuscita Kikyo",
+   "ordem": 22,
+   "era": "era-1546",
+   "participantes": [
+    "urasue",
+    "kikyo",
+    "inuyasha",
+    "kagome"
+   ],
+   "causas": [
+    "ev-grupo"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [
+    {
+     "personagem": "kikyo",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "arco": "arco-fragmentos",
+   "lugar": "vila-kaede"
+  },
+  {
+   "id": "ev-goshinki",
+   "titulo": "Inuyasha despedaça Goshinki",
+   "ordem": 23,
+   "era": "era-1546",
+   "participantes": [
+    "inuyasha",
+    "goshinki"
+   ],
+   "causas": [
+    "ev-exterminadores"
+   ],
+   "gatilhos": [
+    "power-up-pela-raiva"
+   ],
+   "muda": [
+    {
+     "personagem": "goshinki",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "arco": "arco-fragmentos"
+  },
+  {
+   "id": "ev-bando",
+   "titulo": "o Bando dos Sete volta da morte; Jakotsu mata Suikotsu, Bankotsu mata Renkotsu, Sesshomaru mata Mukotsu",
+   "ordem": 30,
+   "era": "era-1546",
+   "participantes": [
+    "bankotsu",
+    "jakotsu",
+    "suikotsu",
+    "renkotsu",
+    "mukotsu",
+    "sesshomaru",
+    "inuyasha"
+   ],
+   "causas": [
+    "ev-goshinki"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "grupo-de-mercenarios"
+   ],
+   "muda": [
+    {
+     "personagem": "suikotsu",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "renkotsu",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "mukotsu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "arco": "arco-bando"
+  },
+  {
+   "id": "ev-bankotsu",
+   "titulo": "Inuyasha derrota Bankotsu e Jakotsu",
+   "ordem": 31,
+   "era": "era-1546",
+   "participantes": [
+    "inuyasha",
+    "bankotsu",
+    "jakotsu",
+    "koga"
+   ],
+   "causas": [
+    "ev-bando"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "arco": "arco-bando"
+  },
+  {
+   "id": "ev-kagura",
+   "titulo": "Kagura morre diante de Sesshomaru",
+   "ordem": 40,
+   "era": "era-1546",
+   "participantes": [
+    "kagura",
+    "sesshomaru"
+   ],
+   "causas": [
+    "ev-bankotsu"
+   ],
+   "gatilhos": [
+    "morte-anunciada"
+   ],
+   "muda": [
+    {
+     "personagem": "kagura",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "arco": "arco-final"
+  },
+  {
+   "id": "ev-hakudoshi",
+   "titulo": "o Buraco do Vento de Miroku consome Hakudoshi",
+   "ordem": 41,
+   "era": "era-1546",
+   "participantes": [
+    "miroku",
+    "hakudoshi"
+   ],
+   "causas": [
+    "ev-kagura"
+   ],
+   "gatilhos": [
+    "inuyasha:traicao-armada"
+   ],
+   "muda": [
+    {
+     "personagem": "hakudoshi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "arco": "arco-final"
+  },
+  {
+   "id": "ev-kikyo-sacrificio",
+   "titulo": "Kikyo se sacrifica para dar vida a Kohaku",
+   "ordem": 42,
+   "era": "era-1546",
+   "participantes": [
+    "kikyo",
+    "kohaku",
+    "inuyasha"
+   ],
+   "causas": [
+    "ev-hakudoshi"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "kikyo",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-iy"
+   ],
+   "arco": "arco-final"
+  },
+  {
+   "id": "ev-naraku-fim",
+   "titulo": "Naraku junta todos os fragmentos; antes de morrer, usa um desejo para prender a si e Kagome dentro da Joia",
+   "ordem": 43,
+   "era": "era-1546",
+   "participantes": [
+    "naraku",
+    "kagome",
+    "inuyasha",
+    "miroku",
+    "sango"
+   ],
+   "causas": [
+    "ev-kikyo-sacrificio"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "inuyasha:desejo-certo"
+   ],
+   "muda": [
+    {
+     "personagem": "naraku",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-iy"
+   ],
+   "arco": "arco-final"
+  },
+  {
+   "id": "ev-desejo",
+   "titulo": "Kagome deseja que a Joia desapareça e fica três anos separada de Inuyasha",
+   "ordem": 44,
+   "era": "era-1546",
+   "participantes": [
+    "kagome",
+    "inuyasha"
+   ],
+   "causas": [
+    "ev-naraku-fim"
+   ],
+   "gatilhos": [
+    "inuyasha:desejo-certo",
+    "separacao-forcada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-iy"
+   ],
+   "arco": "arco-final",
+   "lugar": "poco"
+  },
+  {
+   "id": "ev-casamento",
+   "titulo": "Sango e Miroku se casam e têm três filhos; Kagome volta, casa com Inuyasha e treina com Kaede",
+   "ordem": 50,
+   "era": "era-depois",
+   "participantes": [
+    "sango",
+    "miroku",
+    "kagome",
+    "inuyasha",
+    "kaede"
+   ],
+   "causas": [
+    "ev-desejo"
+   ],
+   "gatilhos": [
+    "volta-para-casa",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-iy"
+   ],
+   "lugar": "vila-kaede"
+  },
+  {
+   "id": "ev-yashahime",
+   "titulo": "as filhas de Sesshomaru e Rin e a filha de Inuyasha e Kagome partem em suas próprias aventuras",
+   "ordem": 60,
+   "era": "era-depois",
+   "participantes": [
+    "towa",
+    "setsuna",
+    "moroha",
+    "kirinmaru",
+    "zero"
+   ],
+   "causas": [
+    "ev-casamento"
+   ],
+   "gatilhos": [
+    "heranca",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-iy-personagens"
+   ],
+   "arco": "arco-yashahime",
+   "cont": "yashahime"
+  }
+ ]
+}

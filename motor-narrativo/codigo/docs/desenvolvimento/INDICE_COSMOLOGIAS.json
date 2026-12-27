@@ -1,0 +1,1605 @@
+[
+ {
+  "id": "akame-ga-kill",
+  "nome": "Akame ga Kill!",
+  "planos": [
+   "o Império e arredores"
+  ],
+  "eras": [
+   {
+    "id": "era-imperio",
+    "nome": "O Império corrompido",
+    "ancora": "antes-da-obra",
+    "primeiro": "Akame deserta dos Sete de Elite para a Night Raid",
+    "eventos": 1
+   },
+   {
+    "id": "era-revolucao",
+    "nome": "A revolução",
+    "ancora": "obra",
+    "primeiro": "Tatsumi deixa a vila, é enganado e acolhido por Aria",
+    "eventos": 17
+   },
+   {
+    "id": "era-depois",
+    "nome": "Depois do Império",
+    "ancora": "depois-da-obra",
+    "primeiro": "Run vira ministro do Interior; Akame deixa o país",
+    "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "astra-lost-in-space",
+  "nome": "Astra Lost in Space",
+  "planos": [
+   "planeta Astra",
+   "espaço profundo"
+  ],
+  "eras": [
+   {
+    "id": "era-divergencia",
+    "nome": "A história que se separou",
+    "ancora": "antes-da-obra",
+    "primeiro": "a história de Astra se separa da Terra; as Arcas partem para achar mundos habitáveis",
+    "eventos": 1
+   },
+   {
+    "id": "era-clones",
+    "nome": "A conspiração dos clones",
+    "ancora": "antes-da-obra",
+    "primeiro": "Mark Vix assassina a princesa Seira",
+    "eventos": 2
+   },
+   {
+    "id": "era-viagem",
+    "nome": "A viagem da Astra",
+    "ancora": "obra",
+    "primeiro": "no acampamento planetário em McPa, uma esfera de luz manda nove alunos a 5.012 anos-luz; eles acham uma nave abandonada e a chamam de Astra",
+    "eventos": 9
+   },
+   {
+    "id": "era-sete-anos",
+    "nome": "Sete anos depois",
+    "ancora": "depois-da-obra",
+    "primeiro": "sete anos depois Kanata compra a Astra",
+    "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "basilisk",
+  "nome": "Basilisk (Kōga Ninpō Chō)",
+  "planos": [
+   "Japão de 1614"
+  ],
+  "eras": [
+   {
+    "id": "era-rivalidade",
+    "nome": "Quatrocentos anos de rivalidade",
+    "ancora": "antes-da-obra",
+    "primeiro": "Hattori Hanzō negocia a trégua entre Kouga e Iga",
+    "eventos": 1
+   },
+   {
+    "id": "era-1614",
+    "nome": "A guerra de 1614",
+    "ancora": "obra",
+    "primeiro": "Gennosuke e Oboro, herdeiros, se apaixonam e ficam noivos para unir os clãs",
+    "eventos": 9
+   },
+   {
+    "id": "era-ouka",
+    "nome": "Dez anos depois (Ōka Ninpō Chō)",
+    "ancora": "depois-da-obra",
+    "primeiro": "dez anos depois, jovens ninjas tentam manter vivas as técnicas",
+    "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "berserk",
+  "nome": "Berserk",
+  "planos": [
+   "mundo físico",
+   "mundo astral"
+  ],
+  "eras": [
+   {
+    "id": "era-infancia-de-guts",
+    "nome": "Infância de Guts entre mercenários",
+    "ancora": "antes-da-obra",
+    "primeiro": "Guts mata Gambino depois de um ataque do bêbado e foge",
+    "eventos": 1
+   },
+   {
+    "id": "era-era-de-ouro",
+    "nome": "A Era de Ouro (o Bando do Falcão)",
+    "ancora": "obra",
+    "primeiro": "Guts entra no Bando do Falcão de Griffith",
+    "eventos": 5
+   },
+   {
+    "id": "era-espadachim-negro",
+    "nome": "O Espadachim Negro e depois",
+    "ancora": "obra",
+    "primeiro": "Guts caça Apóstolos como o Espadachim Negro e mata o Conde",
+    "eventos": 8
+   },
+   {
+    "id": "era-atual",
+    "nome": "Arco atual (em publicação)",
+    "ancora": "depois-da-obra",
+    "primeiro": null,
+    "eventos": 0
+   }
+  ]
+ },
+ {
+  "id": "black-clover",
+  "nome": "Black Clover",
+  "planos": [
+   "mundo de Black Clover",
+   "submundo dos demônios"
+  ],
+  "eras": [
+   {
+    "id": "era-elfos",
+    "nome": "Lumiere e o massacre dos elfos",
+    "ancora": "antes-da-obra",
+    "primeiro": "o demônio Zagred provoca o massacre dos elfos",
+    "eventos": 2
+   },
+   {
+    "id": "era-reis-magos",
+    "nome": "Os Reis Magos",
+    "ancora": "antes-da-obra",
+    "primeiro": "a Tríade Sombria mata Loyce Grinberryall, rei de Espadas e pai de Yuno",
+    "eventos": 1
+   },
+   {
+    "id": "era-asta",
+    "nome": "Asta nos Cavaleiros Mágicos",
+    "ancora": "obra",
+    "primeiro": "Asta, órfão sem mana, recebe o grimório de cinco folhas com antimagia; Yuno recebe o de quatro folhas",
+    "eventos": 5
+   },
+   {
+    "id": "era-espadas",
+    "nome": "A guerra contra o Reino de Espadas",
+    "ancora": "obra",
+    "primeiro": "a Tríade Sombria, com demônios, ataca o Reino Trevo; Zenon mata Hamon e Siren",
+    "eventos": 8
+   }
+  ]
+ },
+ {
+  "id": "bleach",
+  "nome": "Bleach",
+  "planos": [
+   "mundo dos vivos",
+   "Soul Society",
+   "Hueco Mundo",
+   "Inferno",
+   "Palácio do Rei das Almas"
+  ],
+  "eras": [
+   {
+    "id": "era-rei-das-almas",
+    "nome": "O Rei das Almas e a divisão dos mundos",
+    "ancora": "antes-da-obra",
+    "primeiro": "Yhwach nasce do Rei das Almas",
+    "eventos": 1
+   },
+   {
+    "id": "era-mil-anos",
+    "nome": "Guerra de mil anos atrás",
+    "ancora": "antes-da-obra",
+    "primeiro": "há mil anos, Yamamoto derrota a primeira guarda de Yhwach",
+    "eventos": 1
+   },
+   {
+    "id": "era-visored",
+    "nome": "Experimentos de Aizen (cem anos antes)",
+    "ancora": "antes-da-obra",
+    "primeiro": "Aizen hollowfica capitães e tenentes; eles fogem com Urahara e viram os Visored",
+    "eventos": 2
+   },
+   {
+    "id": "era-substituto",
+    "nome": "Shinigami substituto",
+    "ancora": "obra",
+    "primeiro": "Ichigo recebe os poderes de Rukia e passa a proteger Karakura com Orihime, Chad e Uryū",
+    "eventos": 1
+   },
+   {
+    "id": "era-soul-society-e-aizen",
+    "nome": "Soul Society, Hueco Mundo e Aizen",
+    "ancora": "obra",
+    "primeiro": "a Soul Society leva Rukia e a condena à morte",
+    "eventos": 9
+   },
+   {
+    "id": "era-fullbring-e-guerra",
+    "nome": "Fullbring e a Guerra Sangrenta de Mil Anos",
+    "ancora": "obra",
+    "primeiro": "Ginjō e a Xcution tiram o fullbring de Ichigo; ele descobre a traição, vence Ginjō e recupera o lugar de shinigami",
+    "eventos": 6
+   },
+   {
+    "id": "era-epilogo",
+    "nome": "Dez anos depois",
+    "ancora": "depois-da-obra",
+    "primeiro": "Rukia comanda o 13º Esquadrão; nascem Ichika e Kazui",
+    "eventos": 2
+   }
+  ]
+ },
+ {
+  "id": "cardcaptor-sakura",
+  "nome": "Cardcaptor Sakura",
+  "planos": [
+   "Terra"
+  ],
+  "eras": [
+   {
+    "id": "era-clow",
+    "nome": "O mago Clow Reed",
+    "ancora": "antes-da-obra",
+    "primeiro": "Clow Reed cria as Cartas Clow e os guardiões Kero e Yue",
+    "eventos": 3
+   },
+   {
+    "id": "era-captura",
+    "nome": "A captura das cartas",
+    "ancora": "obra",
+    "primeiro": "Sakura solta sem querer as Cartas Clow; Kero explica os poderes dela",
+    "eventos": 5
+   },
+   {
+    "id": "era-sakura-cards",
+    "nome": "As Cartas Sakura",
+    "ancora": "obra",
+    "primeiro": "Eriol chega da Inglaterra com Spinel Sun e Ruby Moon e causa distúrbios que forçam Sakura a converter as cartas",
+    "eventos": 4
+   },
+   {
+    "id": "era-clear",
+    "nome": "Clear Card",
+    "ancora": "obra",
+    "primeiro": "no ginásio, Sakura enfrenta as Clear Cards; Akiho chega e Kaito busca as cartas",
+    "eventos": 2
+   }
+  ]
+ },
+ {
+  "id": "chobits",
+  "nome": "Chobits",
+  "planos": [
+   "Tóquio do futuro próximo"
+  ],
+  "eras": [
+   {
+    "id": "era-mihara",
+    "nome": "Mihara e as Chobits",
+    "ancora": "antes-da-obra",
+    "primeiro": "Mihara cria Freya; Freya se apaixona pelo pai, adoece e se apaga; Elda guarda o coração dela",
+    "eventos": 2
+   },
+   {
+    "id": "era-chi",
+    "nome": "Chi e Hideki",
+    "ancora": "obra",
+    "primeiro": "Hideki acha uma persocom jogada fora, Chi, e a leva para casa",
+    "eventos": 8
+   }
+  ]
+ },
+ {
+  "id": "code-geass",
+  "nome": "Code Geass",
+  "planos": [
+   "o mundo de Britannia",
+   "mundo C"
+  ],
+  "eras": [
+   {
+    "id": "era-conquista",
+    "nome": "Conquista do Japão (2010 a.t.b.)",
+    "ancora": "antes-da-obra",
+    "primeiro": "Marianne é morta por V.V.; Lelouch e Nunnally são mandados ao Japão",
+    "eventos": 2
+   },
+   {
+    "id": "era-r1",
+    "nome": "Lelouch of the Rebellion (R1)",
+    "ancora": "obra",
+    "primeiro": "em Shinjuku, C.C. dá o Geass a Lelouch",
+    "eventos": 5
+   },
+   {
+    "id": "era-r2",
+    "nome": "R2 e o Réquiem Zero",
+    "ancora": "obra",
+    "primeiro": "Lelouch recupera as memórias com C.C. e volta a ser Zero",
+    "eventos": 6
+   },
+   {
+    "id": "era-depois",
+    "nome": "Depois do Réquiem",
+    "ancora": "depois-da-obra",
+    "primeiro": "Suzaku assume o manto de Zero; Ohgi vira primeiro-ministro; Jeremiah e Anya plantam laranjas",
+    "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "demon-slayer",
+  "nome": "Demon Slayer (Kimetsu no Yaiba)",
+  "planos": [
+   "o Japão",
+   "Castelo Infinito"
+  ],
+  "eras": [
+   {
+    "id": "era-muzan-surge",
+    "nome": "Muzan, o primeiro demônio",
+    "ancora": "antes-da-obra",
+    "primeiro": "Muzan vira o primeiro demônio",
+    "eventos": 1
+   },
+   {
+    "id": "era-yoriichi",
+    "nome": "Era de Yoriichi (período Sengoku)",
+    "ancora": "antes-da-obra",
+    "primeiro": "Yoriichi cria a Respiração do Sol; o gêmeo se torna o demônio Kokushibo",
+    "eventos": 1
+   },
+   {
+    "id": "era-taisho",
+    "nome": "Japão da era Taishō",
+    "ancora": "obra",
+    "primeiro": "Doma mata Kanae Kocho",
+    "eventos": 16
+   },
+   {
+    "id": "era-moderna",
+    "nome": "Japão moderno",
+    "ancora": "depois-da-obra",
+    "primeiro": "no Japão de hoje, os descendentes vivem num mundo sem demônios",
+    "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "digimon",
+  "nome": "Digimon",
+  "planos": [
+   "mundo real",
+   "Mundo Digital",
+   "Oceano Escuro"
+  ],
+  "eras": [
+   {
+    "id": "era-mundo-digital",
+    "nome": "Nascimento do Mundo Digital",
+    "ancora": "antes-da-obra",
+    "primeiro": "o Mundo Digital surge das redes de comunicação",
+    "eventos": 1
+   },
+   {
+    "id": "era-adventure",
+    "nome": "Digimon Adventure (1999)",
+    "ancora": "obra",
+    "primeiro": "as crianças escolhidas chegam à Ilha File e encontram os parceiros",
+    "eventos": 8
+   },
+   {
+    "id": "era-02",
+    "nome": "Digimon Adventure 02",
+    "ancora": "obra",
+    "primeiro": "Ken usa os dados de Devimon para criar Kimeramon",
+    "eventos": 5
+   },
+   {
+    "id": "era-tamers",
+    "nome": "Digimon Tamers (continuidade própria)",
+    "ancora": "obra",
+    "primeiro": null,
+    "eventos": 0
+   },
+   {
+    "id": "era-epilogo-02",
+    "nome": "Epílogo de 02 e Kizuna",
+    "ancora": "depois-da-obra",
+    "primeiro": "adultos, os escolhidos seguem carreiras e os filhos ganham parceiros",
+    "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "dragon-ball",
+  "nome": "Dragon Ball",
+  "planos": [
+   "Terra",
+   "Namek",
+   "Outro Mundo",
+   "os doze universos"
+  ],
+  "eras": [
+   {
+    "id": "era-dos-deuses",
+    "nome": "Os doze universos e seus deuses",
+    "ancora": "antes-da-obra",
+    "primeiro": null,
+    "eventos": 0
+   },
+   {
+    "id": "era-namek-e-kami",
+    "nome": "Kami e as Esferas do Dragão",
+    "ancora": "antes-da-obra",
+    "primeiro": "Kami cria as Esferas do Dragão",
+    "eventos": 1
+   },
+   {
+    "id": "era-saiyajin",
+    "nome": "Fim dos saiyajins",
+    "ancora": "antes-da-obra",
+    "primeiro": "Goku, bebê saiyajin, é mandado à Terra",
+    "eventos": 1
+   },
+   {
+    "id": "era-dragon-ball",
+    "nome": "Juventude de Goku",
+    "ancora": "obra",
+    "primeiro": "Goku e Bulma saem atrás das esferas; o desejo de Pilaf é frustrado por Oolong",
+    "eventos": 9
+   },
+   {
+    "id": "era-z",
+    "nome": "Era Z",
+    "ancora": "obra",
+    "primeiro": "Raditz chega, revela que Goku é saiyajin e leva Gohan",
+    "eventos": 17
+   },
+   {
+    "id": "era-super",
+    "nome": "Entre Boo e o epílogo (Super)",
+    "ancora": "obra",
+    "primeiro": "Bills procura o Super Saiyajin Deus; Goku o alcança e Bills poupa a Terra",
+    "eventos": 8
+   },
+   {
+    "id": "era-epilogo",
+    "nome": "Dez anos depois",
+    "ancora": "depois-da-obra",
+    "primeiro": "dez anos depois, Goku encontra Oob, renascimento de Boo, e parte para treiná-lo",
+    "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "evangelion",
+  "nome": "Neon Genesis Evangelion",
+  "planos": [
+   "a Terra depois do Segundo Impacto",
+   "mar de LCL"
+  ],
+  "eras": [
+   {
+    "id": "era-segundo-impacto",
+    "nome": "Segundo Impacto (2000)",
+    "ancora": "antes-da-obra",
+    "primeiro": "o Segundo Impacto devasta o mundo (2000)",
+    "eventos": 1
+   },
+   {
+    "id": "era-experimentos",
+    "nome": "Experimentos com as Evas (2004–2005)",
+    "ancora": "antes-da-obra",
+    "primeiro": "Yui some num teste da Unidade 01 (2004); sua alma fica na Eva",
+    "eventos": 3
+   },
+   {
+    "id": "era-tokyo-3",
+    "nome": "Tokyo-3 em 2015",
+    "ancora": "obra",
+    "primeiro": "Gendo chama Shinji, que pilota a Unidade 01 contra um Anjo",
+    "eventos": 6
+   },
+   {
+    "id": "era-terceiro-impacto",
+    "nome": "Terceiro Impacto",
+    "ancora": "depois-da-obra",
+    "primeiro": "a SEELE manda tropas tomar a NERV; Misato salva Shinji e morre; Gendo mata Ritsuko",
+    "eventos": 4
+   }
+  ]
+ },
+ {
+  "id": "fullmetal-alchemist",
+  "nome": "Fullmetal Alchemist",
+  "planos": [
+   "Amestris e vizinhos"
+  ],
+  "eras": [
+   {
+    "id": "era-xerxes",
+    "nome": "A queda de Xerxes",
+    "ancora": "antes-da-obra",
+    "primeiro": "o Homúnculo e Hohenheim absorvem Xerxes numa Pedra Filosofal",
+    "eventos": 1
+   },
+   {
+    "id": "era-ishval",
+    "nome": "A guerra de Ishval",
+    "ancora": "antes-da-obra",
+    "primeiro": "na guerra de Ishval Kimblee chacina e a família de Scar morre; o irmão dá a Scar o braço direito",
+    "eventos": 2
+   },
+   {
+    "id": "era-irmaos",
+    "nome": "Os irmãos Elric",
+    "ancora": "obra",
+    "primeiro": "os irmãos tentam a transmutação humana; Ed perde a perna e Al o corpo",
+    "eventos": 9
+   },
+   {
+    "id": "era-dia-prometido",
+    "nome": "O Dia Prometido",
+    "ancora": "obra",
+    "primeiro": "no Dia Prometido Pai faz a transmutação no eclipse",
+    "eventos": 3
+   },
+   {
+    "id": "era-epilogo",
+    "nome": "Epílogo",
+    "ancora": "depois-da-obra",
+    "primeiro": "Hohenheim morre no túmulo de Trisha; Lin vira imperador de Xing; Olivier assume o governo; Ed e Winry se casam",
+    "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "hells-paradise",
+  "nome": "Hell's Paradise (Jigokuraku)",
+  "planos": [
+   "Japão do período Edo",
+   "Shinsenkyo"
+  ],
+  "eras": [
+   {
+    "id": "era-jofuku",
+    "nome": "O eremita e a ilha",
+    "ancora": "antes-da-obra",
+    "primeiro": "o eremita Shufu cria a vida estranha da ilha e os Tensen",
+    "eventos": 1
+   },
+   {
+    "id": "era-expedicoes",
+    "nome": "As cinco expedições perdidas",
+    "ancora": "antes-da-obra",
+    "primeiro": "cinco expedições do xogunato somem na ilha",
+    "eventos": 1
+   },
+   {
+    "id": "era-ilha",
+    "nome": "A expedição dos condenados",
+    "ancora": "obra",
+    "primeiro": "a execução de Gabimaru falha porque nada consegue matá-lo; Sagiri oferece o perdão se ele trouxer o elixir",
+    "eventos": 6
+   },
+   {
+    "id": "era-depois",
+    "nome": "Depois da ilha",
+    "ancora": "depois-da-obra",
+    "primeiro": "depois da expedição, Gantetsusai recebe o perdão e abre um dojo",
+    "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "highschool-of-the-dead",
+  "nome": "Highschool of the Dead",
+  "planos": [
+   "Japão"
+  ],
+  "eras": [
+   {
+    "id": "era-antes",
+    "nome": "Antes do surto",
+    "ancora": "antes-da-obra",
+    "primeiro": null,
+    "eventos": 0
+   },
+   {
+    "id": "era-surto",
+    "nome": "O Surto",
+    "ancora": "obra",
+    "primeiro": "o Surto começa na Escola Fujimi; Hisashi é mordido e Takashi o mata",
+    "eventos": 5
+   },
+   {
+    "id": "era-pos-pulso",
+    "nome": "Depois do pulso",
+    "ancora": "obra",
+    "primeiro": "uma explosão nuclear em grande altitude para o ônibus, corta o contato de Rika com Shizuka e separa Shido",
+    "eventos": 6
+   }
+  ]
+ },
+ {
+  "id": "hunter-x-hunter",
+  "nome": "Hunter x Hunter",
+  "planos": [
+   "mundo conhecido",
+   "Continente Negro"
+  ],
+  "eras": [
+   {
+    "id": "era-mundo-antigo",
+    "nome": "O mundo conhecido e o Continente Negro",
+    "ancora": "antes-da-obra",
+    "primeiro": "o Continente Negro é declarado proibido aos humanos do mundo conhecido",
+    "eventos": 1
+   },
+   {
+    "id": "era-netero",
+    "nome": "A Associação de Netero",
+    "ancora": "antes-da-obra",
+    "primeiro": "Ging parte para ser Hunter e deixa o filho Gon com Mito na Ilha Baleia",
+    "eventos": 2
+   },
+   {
+    "id": "era-gon",
+    "nome": "A jornada de Gon",
+    "ancora": "obra",
+    "primeiro": "Gon deixa a Ilha Baleia para fazer o Exame Hunter e encontrar o pai",
+    "eventos": 23
+   },
+   {
+    "id": "era-continente",
+    "nome": "A expedição ao Continente Negro",
+    "ancora": "obra",
+    "primeiro": "Beyond lidera a expedição de Kakin ao Continente Negro, com a Associação a bordo",
+    "eventos": 4
+   }
+  ]
+ },
+ {
+  "id": "inuyasha",
+  "nome": "InuYasha",
+  "planos": [
+   "Japão do período Sengoku",
+   "Tóquio moderna"
+  ],
+  "eras": [
+   {
+    "id": "era-midoriko",
+    "nome": "A sacerdotisa Midoriko",
+    "ancora": "antes-da-obra",
+    "primeiro": "Midoriko purifica almas de demônios e a Joia de Quatro Almas surge",
+    "eventos": 1
+   },
+   {
+    "id": "era-toga",
+    "nome": "O General Cão",
+    "ancora": "antes-da-obra",
+    "primeiro": "Tōga morre selando Ryūkotsusei",
+    "eventos": 1
+   },
+   {
+    "id": "era-1496",
+    "nome": "1496: Kikyo e Inuyasha",
+    "ancora": "antes-da-obra",
+    "primeiro": "em 1496 Kikyo e Inuyasha se traem; Kikyo prende Inuyasha à árvore com uma flecha e morre; a Joia é cremada com ela",
+    "eventos": 1
+   },
+   {
+    "id": "era-1546",
+    "nome": "A busca pelos fragmentos (1546)",
+    "ancora": "obra",
+    "primeiro": "no aniversário de 15 anos, um demônio centopeia puxa Kagome pelo poço até 1546; a Joia sai do corpo dela; ela solta Inuyasha e Kaede o domina com o colar",
+    "eventos": 13
+   },
+   {
+    "id": "era-depois",
+    "nome": "Depois da Joia",
+    "ancora": "depois-da-obra",
+    "primeiro": "Sango e Miroku se casam e têm três filhos; Kagome volta, casa com Inuyasha e treina com Kaede",
+    "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "jojo",
+  "nome": "JoJo's Bizarre Adventure",
+  "planos": [
+   "mundo real com forças sobrenaturais"
+  ],
+  "eras": [
+   {
+    "id": "era-homens-pilar",
+    "nome": "Os Homens-Pilar e a Máscara de Pedra",
+    "ancora": "antes-da-obra",
+    "primeiro": "os Homens-Pilar criam a Máscara de Pedra e adormecem",
+    "eventos": 1
+   },
+   {
+    "id": "era-1880",
+    "nome": "Inglaterra vitoriana (Parte 1)",
+    "ancora": "obra",
+    "primeiro": "Dio Brando é adotado pelos Joestar; envenena o pai Dario",
+    "eventos": 4
+   },
+   {
+    "id": "era-1938",
+    "nome": "1938 (Parte 2)",
+    "ancora": "obra",
+    "primeiro": "os Homens-Pilar acordam em 1938; Joseph os enfrenta com Caesar e Lisa Lisa",
+    "eventos": 5
+   },
+   {
+    "id": "era-1989",
+    "nome": "1989 (Parte 3)",
+    "ancora": "obra",
+    "primeiro": "Dio volta em 1989 e o Stand de Holly começa a matá-la",
+    "eventos": 4
+   },
+   {
+    "id": "era-1999",
+    "nome": "1999, Morioh (Parte 4)",
+    "ancora": "obra",
+    "primeiro": "em Morioh, Josuke e Jotaro caçam o assassino Yoshikage Kira",
+    "eventos": 3
+   },
+   {
+    "id": "era-2001",
+    "nome": "2001, Nápoles (Parte 5)",
+    "ancora": "obra",
+    "primeiro": "Giorno e Bucciarati se rebelam contra o chefe da Passione para proteger a filha dele, Trish",
+    "eventos": 3
+   },
+   {
+    "id": "era-2011",
+    "nome": "2011, Flórida (Parte 6)",
+    "ancora": "obra",
+    "primeiro": "Jolyne é incriminada e presa; enfrenta Pucci, seguidor de Dio",
+    "eventos": 3
+   },
+   {
+    "id": "era-sbr",
+    "nome": "Steel Ball Run (Parte 7)",
+    "ancora": "obra",
+    "primeiro": null,
+    "eventos": 0
+   },
+   {
+    "id": "era-jojolion",
+    "nome": "JoJolion e The JoJoLands (Partes 8 e 9)",
+    "ancora": "obra",
+    "primeiro": null,
+    "eventos": 0
+   }
+  ]
+ },
+ {
+  "id": "jujutsu-kaisen",
+  "nome": "Jujutsu Kaisen",
+  "planos": [
+   "o mundo comum"
+  ],
+  "eras": [
+   {
+    "id": "era-heian",
+    "nome": "Era Heian, a era de ouro do jujutsu",
+    "ancora": "antes-da-obra",
+    "primeiro": "ainda no ventre, Sukuna devora o irmão gêmeo, cuja alma renasce na linhagem de Yuji",
+    "eventos": 2
+   },
+   {
+    "id": "era-antiga",
+    "nome": "Séculos seguintes (Edo e Meiji)",
+    "ancora": "antes-da-obra",
+    "primeiro": "Kenjaku, no corpo de Noritoshi Kamo da era Meiji, cria as Pinturas da Morte",
+    "eventos": 1
+   },
+   {
+    "id": "era-passado-recente",
+    "nome": "Juventude de Gojo e Geto (2006–2007)",
+    "ancora": "antes-da-obra",
+    "primeiro": "Gojo e Geto, ainda alunos, escoltam Riko Amanai, o Recipiente do Plasma Estelar",
+    "eventos": 4
+   },
+   {
+    "id": "era-jjk0",
+    "nome": "Ano de Yuta (2017)",
+    "ancora": "antes-da-obra",
+    "primeiro": "Yuta Okkotsu, assombrado pelo espírito de Rika, entra na escola de Tóquio",
+    "eventos": 3
+   },
+   {
+    "id": "era-obra",
+    "nome": "A história principal (2018)",
+    "ancora": "obra",
+    "primeiro": "Yuji engole um dedo de Sukuna para salvar Megumi e vira o recipiente dele",
+    "eventos": 39
+   },
+   {
+    "id": "era-epilogo",
+    "nome": "Depois de Shinjuku",
+    "ancora": "depois-da-obra",
+    "primeiro": "epílogos com Yuko, Uraume, Nobara e Panda; resta um último dedo de Sukuna",
+    "eventos": 2
+   }
+  ]
+ },
+ {
+  "id": "lord-of-mysteries",
+  "nome": "Lord of the Mysteries",
+  "planos": [
+   "mundo de Lord of the Mysteries",
+   "acima da Névoa Cinza"
+  ],
+  "eras": [
+   {
+    "id": "era-primeira",
+    "nome": "Primeira Época (Caos)",
+    "ancora": "antes-da-obra",
+    "primeiro": "o Criador Original acorda do caos e os 22 caminhos se concentram na Terra",
+    "eventos": 1
+   },
+   {
+    "id": "era-segunda",
+    "nome": "Segunda Época",
+    "ancora": "antes-da-obra",
+    "primeiro": "a alma da Deusa da Noite Eterna, vinda da era moderna, renasce num futuro distante; ela vive desde a Segunda Época",
+    "eventos": 1
+   },
+   {
+    "id": "era-terceira",
+    "nome": "Terceira Época (Cataclismo)",
+    "ancora": "antes-da-obra",
+    "primeiro": null,
+    "eventos": 0
+   },
+   {
+    "id": "era-quarta",
+    "nome": "Quarta Época (dos Deuses)",
+    "ancora": "antes-da-obra",
+    "primeiro": "o transmigrado Huang Tao vira o Imperador Roselle e deixa seu diário",
+    "eventos": 1
+   },
+   {
+    "id": "era-quinta",
+    "nome": "Quinta Época",
+    "ancora": "obra",
+    "primeiro": "Zhou Mingrui acorda no corpo de Klein Moretti em Tingen depois de um ritual de sorte",
+    "eventos": 11
+   }
+  ]
+ },
+ {
+  "id": "magi",
+  "nome": "Magi: The Labyrinth of Magic e Adventure of Sinbad",
+  "planos": [
+   "mundo de Solomon",
+   "Alma Torran"
+  ],
+  "eras": [
+   {
+    "id": "era-alma-torran",
+    "nome": "Alma Torran",
+    "ancora": "antes-da-obra",
+    "primeiro": "Arba e Ill Ilah destroem Alma Torran; Sheba morre; Solomon cria o mundo atual",
+    "eventos": 1
+   },
+   {
+    "id": "era-sinbad",
+    "nome": "As aventuras de Sinbad",
+    "ancora": "antes-da-obra",
+    "primeiro": "Sinbad conquista Baal aos 14 anos; Esra morre depois que ele volta",
+    "eventos": 4
+   },
+   {
+    "id": "era-aladdin",
+    "nome": "A jornada de Aladdin",
+    "ancora": "obra",
+    "primeiro": "Aladdin conhece Alibaba",
+    "eventos": 9
+   },
+   {
+    "id": "era-alianca",
+    "nome": "A Aliança Internacional",
+    "ancora": "obra",
+    "primeiro": "forma-se a Aliança Internacional; escravidão e recrutamento forçado são abolidos",
+    "eventos": 3
+   }
+  ]
+ },
+ {
+  "id": "mirai-nikki",
+  "nome": "Mirai Nikki (Future Diary)",
+  "planos": [
+   "primeiro mundo",
+   "segundo mundo",
+   "terceiro mundo"
+  ],
+  "eras": [
+   {
+    "id": "era-deus",
+    "nome": "O deus que está morrendo",
+    "ancora": "antes-da-obra",
+    "primeiro": "Deus Ex Machina, perto do fim, cria o jogo dos diários para escolher o sucessor",
+    "eventos": 1
+   },
+   {
+    "id": "era-jogo",
+    "nome": "O jogo de sobrevivência",
+    "ancora": "obra",
+    "primeiro": "Deus transforma o celular de Yukiteru num diário do futuro; Yuno passa a protegê-lo",
+    "eventos": 13
+   },
+   {
+    "id": "era-terceiro-mundo",
+    "nome": "O terceiro mundo",
+    "ancora": "obra",
+    "primeiro": "no terceiro mundo Yuno mata a si mesma alternativa; Yukiteru vira deus e Yuno se mata",
+    "eventos": 2
+   },
+   {
+    "id": "era-dez-mil-anos",
+    "nome": "Dez mil anos depois",
+    "ancora": "depois-da-obra",
+    "primeiro": "dez mil anos depois Yukiteru e a Yuno do terceiro mundo se reencontram como deuses",
+    "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "my-hero-academia",
+  "nome": "My Hero Academia (Boku no Hero Academia)",
+  "planos": [
+   "Japão"
+  ],
+  "eras": [
+   {
+    "id": "era-surgimento",
+    "nome": "Surgimento das individualidades",
+    "ancora": "antes-da-obra",
+    "primeiro": "All For One dá um poder ao irmão Yoichi; unido ao dom de Yoichi, nasce o One For All",
+    "eventos": 1
+   },
+   {
+    "id": "era-all-might",
+    "nome": "Era do Símbolo da Paz",
+    "ancora": "antes-da-obra",
+    "primeiro": "All For One mata Nana Shimura, depois de ela passar o One For All a All Might",
+    "eventos": 2
+   },
+   {
+    "id": "era-ua",
+    "nome": "Anos de Deku na U.A.",
+    "ancora": "obra",
+    "primeiro": "Izuku, sem individualidade, herda o One For All de All Might e entra na U.A.",
+    "eventos": 14
+   },
+   {
+    "id": "era-epilogo",
+    "nome": "Oito anos depois da guerra",
+    "ancora": "depois-da-obra",
+    "primeiro": "oito anos depois, Deku sem individualidade dá aula na U.A. e volta à ativa com o traje de All Might",
+    "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "nanatsu-no-taizai",
+  "nome": "The Seven Deadly Sins (Nanatsu no Taizai)",
+  "planos": [
+   "Britannia",
+   "Mundo dos Demônios",
+   "reino das deusas",
+   "Purgatório"
+  ],
+  "eras": [
+   {
+    "id": "era-caos",
+    "nome": "Caos cria os dois soberanos",
+    "ancora": "antes-da-obra",
+    "primeiro": "Caos cria o Rei Demônio e a Deusa Suprema",
+    "eventos": 1
+   },
+   {
+    "id": "era-guerra-santa-antiga",
+    "nome": "A Guerra Santa antiga",
+    "ancora": "antes-da-obra",
+    "primeiro": "na Guerra Santa antiga, os Mandamentos servem ao Rei Demônio; Meliodas abandona os demônios por Elizabeth",
+    "eventos": 1
+   },
+   {
+    "id": "era-pecados-incriminados",
+    "nome": "Os Pecados incriminados (dez anos antes)",
+    "ancora": "antes-da-obra",
+    "primeiro": "os Sete Pecados são acusados de golpe contra Liones e se separam; Zaratras é morto",
+    "eventos": 1
+   },
+   {
+    "id": "era-obra",
+    "nome": "Britannia na história",
+    "ancora": "obra",
+    "primeiro": "Elizabeth procura Meliodas na taverna Chapéu de Javali para limpar o nome dos Pecados",
+    "eventos": 12
+   },
+   {
+    "id": "era-four-knights",
+    "nome": "Era dos Quatro Cavaleiros",
+    "ancora": "depois-da-obra",
+    "primeiro": "Meliodas casa com Elizabeth e vira rei de Liones; Diane casa com King; Ban com Elaine",
+    "eventos": 3
+   }
+  ]
+ },
+ {
+  "id": "naruto",
+  "nome": "Naruto e Boruto",
+  "planos": [
+   "mundo ninja",
+   "a Lua",
+   "dimensões de Kaguya"
+  ],
+  "eras": [
+   {
+    "id": "era-kaguya",
+    "nome": "Kaguya e a Árvore Divina",
+    "ancora": "antes-da-obra",
+    "primeiro": "Kaguya chega com a Árvore Divina e come o fruto do chakra",
+    "eventos": 2
+   },
+   {
+    "id": "era-indra-ashura",
+    "nome": "Indra, Ashura e as reencarnações",
+    "ancora": "antes-da-obra",
+    "primeiro": null,
+    "eventos": 0
+   },
+   {
+    "id": "era-fundacao",
+    "nome": "Fundação de Konoha e as guerras ninja",
+    "ancora": "antes-da-obra",
+    "primeiro": "Hashirama e Madara fundam Konoha",
+    "eventos": 6
+   },
+   {
+    "id": "era-parte-1",
+    "nome": "Parte I",
+    "ancora": "obra",
+    "primeiro": "Naruto entra no Time 7 com Sasuke e Sakura, sob Kakashi",
+    "eventos": 5
+   },
+   {
+    "id": "era-parte-2",
+    "nome": "Parte II (Shippuden)",
+    "ancora": "obra",
+    "primeiro": "a Akatsuki captura Gaara; ele morre e é revivido por Chiyo",
+    "eventos": 14
+   },
+   {
+    "id": "era-boruto",
+    "nome": "Era de Boruto",
+    "ancora": "depois-da-obra",
+    "primeiro": "Momoshiki e Kinshiki sequestram Naruto para reviver a Árvore Divina; Boruto e Sasuke o salvam; Momoshiki marca Boruto",
+    "eventos": 4
+   },
+   {
+    "id": "era-two-blue-vortex",
+    "nome": "Two Blue Vortex",
+    "ancora": "depois-da-obra",
+    "primeiro": "três anos depois, Code ataca Konoha e prende Sasuke numa árvore; Boruto ganha Kashin Koji como mestre",
+    "eventos": 2
+   }
+  ]
+ },
+ {
+  "id": "negima",
+  "nome": "Mahou Sensei Negima! e UQ Holder!",
+  "planos": [
+   "Terra",
+   "Mundus Magicus"
+  ],
+  "eras": [
+   {
+    "id": "era-mundus",
+    "nome": "A criação do Mundus Magicus",
+    "ancora": "antes-da-obra",
+    "primeiro": "o Mundus Magicus é criado por magia sobre Marte",
+    "eventos": 1
+   },
+   {
+    "id": "era-ala-rubra",
+    "nome": "A Ala Rubra de Nagi",
+    "ancora": "antes-da-obra",
+    "primeiro": "Nagi lidera a Ala Rubra com Jack Rakan e Kurt Gödel",
+    "eventos": 2
+   },
+   {
+    "id": "era-mahora",
+    "nome": "Negi em Mahora",
+    "ancora": "obra",
+    "primeiro": "Negi vira professor da turma 2-A em Mahora enquanto procura o pai",
+    "eventos": 8
+   },
+   {
+    "id": "era-mundo-magico",
+    "nome": "A viagem ao Mundo Mágico",
+    "ancora": "obra",
+    "primeiro": "no Mundo Mágico o grupo de Fate embosca e espalha os viajantes; Asuna e Anya são capturadas",
+    "eventos": 4
+   },
+   {
+    "id": "era-futuro",
+    "nome": "Depois de Negi",
+    "ancora": "depois-da-obra",
+    "primeiro": "Negi planeja terraformar Marte para o povo do Mundo Mágico; Asuna é selada por cem anos",
+    "eventos": 4
+   }
+  ]
+ },
+ {
+  "id": "one-piece",
+  "nome": "One Piece",
+  "planos": [
+   "Planeta Azul",
+   "ilhas do céu"
+  ],
+  "eras": [
+   {
+    "id": "era-seculo-vazio",
+    "nome": "O Século Vazio",
+    "ancora": "antes-da-obra",
+    "primeiro": "o Século Vazio é apagado da história oficial",
+    "eventos": 1
+   },
+   {
+    "id": "era-roger",
+    "nome": "Era de Gol D. Roger",
+    "ancora": "antes-da-obra",
+    "primeiro": "Roger é executado em Loguetown e começa a Grande Era dos Piratas",
+    "eventos": 3
+   },
+   {
+    "id": "era-infancia-de-luffy",
+    "nome": "Infância de Luffy",
+    "ancora": "antes-da-obra",
+    "primeiro": "Luffy come a Gomu Gomu; Shanks perde o braço salvando-o e lhe dá o chapéu",
+    "eventos": 2
+   },
+   {
+    "id": "era-paraiso",
+    "nome": "A primeira metade da Grand Line",
+    "ancora": "obra",
+    "primeiro": "Luffy vence Buggy, Don Krieg e Arlong e recruta Zoro, Nami, Usopp e Sanji",
+    "eventos": 9
+   },
+   {
+    "id": "era-novo-mundo",
+    "nome": "O Novo Mundo",
+    "ancora": "obra",
+    "primeiro": "na Ilha dos Tritões, Luffy vence Hody Jones; Jimbei promete entrar depois",
+    "eventos": 7
+   },
+   {
+    "id": "era-saga-final",
+    "nome": "Saga final (em andamento)",
+    "ancora": "depois-da-obra",
+    "primeiro": null,
+    "eventos": 0
+   }
+  ]
+ },
+ {
+  "id": "overlord",
+  "nome": "Overlord",
+  "planos": [
+   "YGGDRASIL",
+   "o Novo Mundo"
+  ],
+  "eras": [
+   {
+    "id": "era-yggdrasil",
+    "nome": "O jogo YGGDRASIL",
+    "ancora": "antes-da-obra",
+    "primeiro": "os membros da guilda Ainz Ooal Gown saem do jogo até sobrar só Momonga",
+    "eventos": 1
+   },
+   {
+    "id": "era-novo-mundo",
+    "nome": "O Novo Mundo",
+    "ancora": "obra",
+    "primeiro": "YGGDRASIL desliga e Ainz e os NPCs vão parar no Novo Mundo",
+    "eventos": 6
+   },
+   {
+    "id": "era-reino-feiticeiro",
+    "nome": "O Reino Feiticeiro",
+    "ancora": "obra",
+    "primeiro": "Gazef morre num duelo com Ainz, que impede a ressurreição dele",
+    "eventos": 6
+   }
+  ]
+ },
+ {
+  "id": "pokemon",
+  "nome": "Pokémon",
+  "planos": [
+   "mundo Pokémon",
+   "Ultra-espaço"
+  ],
+  "eras": [
+   {
+    "id": "era-hisui",
+    "nome": "Hisui (passado de Sinnoh)",
+    "ancora": "antes-da-obra",
+    "primeiro": "em Hisui, no passado de Sinnoh, se passa Legends: Arceus",
+    "eventos": 2
+   },
+   {
+    "id": "era-geracoes",
+    "nome": "As regiões dos jogos principais",
+    "ancora": "obra",
+    "primeiro": "Red parte de Pallet com um Pokémon do Professor Oak e enfrenta a Equipe Rocket de Giovanni",
+    "eventos": 18
+   },
+   {
+    "id": "era-lumiose",
+    "nome": "Lumiose, cinco anos depois de X e Y",
+    "ancora": "obra",
+    "primeiro": "em Lumiose, cinco anos depois de X e Y, volta a Mega Evolução com o Z-A Royale",
+    "eventos": 2
+   },
+   {
+    "id": "era-anime-ash",
+    "nome": "A jornada de Ash (anime)",
+    "ancora": "obra",
+    "primeiro": null,
+    "eventos": 0
+   },
+   {
+    "id": "era-anime-horizons",
+    "nome": "Horizons (anime)",
+    "ancora": "depois-da-obra",
+    "primeiro": null,
+    "eventos": 0
+   }
+  ]
+ },
+ {
+  "id": "prison-school",
+  "nome": "Prison School",
+  "planos": [
+   "Tóquio, Japão"
+  ],
+  "eras": [
+   {
+    "id": "era-tradicao",
+    "nome": "As regras antigas de Hachimitsu",
+    "ancora": "antes-da-obra",
+    "primeiro": "a academia mantém o código antigo e sua prisão sob o Conselho Subterrâneo",
+    "eventos": 1
+   },
+   {
+    "id": "era-meninos",
+    "nome": "O primeiro ano com meninos",
+    "ancora": "obra",
+    "primeiro": "a academia feminina passa a aceitar cinco meninos",
+    "eventos": 7
+   },
+   {
+    "id": "era-conselhos",
+    "nome": "A guerra dos conselhos",
+    "ancora": "obra",
+    "primeiro": "o Conselho Oficial vence o Festival Esportivo com o controle de Risa sobre Andre",
+    "eventos": 4
+   }
+  ]
+ },
+ {
+  "id": "rosario-vampire",
+  "nome": "Rosario + Vampire",
+  "planos": [
+   "mundo humano",
+   "mundo dos monstros"
+  ],
+  "eras": [
+   {
+    "id": "era-senhores",
+    "nome": "Os Senhores das Trevas e Alucard",
+    "ancora": "antes-da-obra",
+    "primeiro": "Akasha dá a Moka sangue de Primeiro Ancestral e se sacrifica para conter Alucard",
+    "eventos": 1
+   },
+   {
+    "id": "era-academia",
+    "nome": "A Academia Youkai",
+    "ancora": "obra",
+    "primeiro": "Tsukune entra por engano na Academia Youkai e conhece Moka",
+    "eventos": 5
+   },
+   {
+    "id": "era-fairy-tale",
+    "nome": "A guerra contra o Fairy Tale",
+    "ancora": "obra",
+    "primeiro": "Koko se matricula; numa viagem à terra de Mizore o clube descobre o Fairy Tale",
+    "eventos": 11
+   },
+   {
+    "id": "era-depois",
+    "nome": "Monstros conhecidos pelos humanos",
+    "ancora": "depois-da-obra",
+    "primeiro": "os humanos passam a saber dos monstros; Tsukune confia que a convivência ainda é possível",
+    "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "rurouni-kenshin",
+  "nome": "Rurouni Kenshin (Samurai X)",
+  "planos": [
+   "Japão"
+  ],
+  "eras": [
+   {
+    "id": "era-bakumatsu",
+    "nome": "Bakumatsu",
+    "ancora": "antes-da-obra",
+    "primeiro": "Kenshin mata como Hitokiri Battōsai para os Ishin Shishi",
+    "eventos": 3
+   },
+   {
+    "id": "era-meiji",
+    "nome": "Era Meiji (1878)",
+    "ancora": "obra",
+    "primeiro": "em 1878 Kenshin vira andarilho e conhece Kaoru em Tóquio",
+    "eventos": 10
+   },
+   {
+    "id": "era-hokkaido",
+    "nome": "Arco de Hokkaido",
+    "ancora": "obra",
+    "primeiro": "Ashitarō sai da prisão com a espada Mugenjin",
+    "eventos": 2
+   }
+  ]
+ },
+ {
+  "id": "sakamoto-days",
+  "nome": "Sakamoto Days",
+  "planos": [
+   "Japão"
+  ],
+  "eras": [
+   {
+    "id": "era-lenda",
+    "nome": "Sakamoto, o assassino lendário",
+    "ancora": "antes-da-obra",
+    "primeiro": "Kindaka recruta Sakamoto, Rion, Nagumo e Uzuki para uma missão; Uzuki ataca Kindaka e o deixa em coma",
+    "eventos": 2
+   },
+   {
+    "id": "era-aposentado",
+    "nome": "A loja de Sakamoto",
+    "ancora": "obra",
+    "primeiro": "Shin falha em matar Sakamoto e passa a trabalhar na loja dele",
+    "eventos": 7
+   },
+   {
+    "id": "era-guerra",
+    "nome": "Slur contra a JAA",
+    "ancora": "obra",
+    "primeiro": "Shin e Lu derrotam Saw; Hyo o mata",
+    "eventos": 9
+   }
+  ]
+ },
+ {
+  "id": "sekirei",
+  "nome": "Sekirei",
+  "planos": [
+   "Shinto Teito"
+  ],
+  "eras": [
+   {
+    "id": "era-chegada",
+    "nome": "Chegada dos Sekirei e fundação da MBI",
+    "ancora": "antes-da-obra",
+    "primeiro": "Minaka anuncia o Plano Sekirei",
+    "eventos": 2
+   },
+   {
+    "id": "era-plano",
+    "nome": "O Plano Sekirei em Shinto Teito",
+    "ancora": "obra",
+    "primeiro": "Musubi cai do céu sobre Minato no dia da segunda reprovação e o escolhe como Ashikabi",
+    "eventos": 7
+   },
+   {
+    "id": "era-depois",
+    "nome": "Um ano depois",
+    "ancora": "depois-da-obra",
+    "primeiro": "Chiho é curada pela MBI",
+    "eventos": 2
+   }
+  ]
+ },
+ {
+  "id": "spy-x-family",
+  "nome": "Spy x Family",
+  "planos": [
+   "Westalis",
+   "Ostania"
+  ],
+  "eras": [
+   {
+    "id": "era-guerra-fria",
+    "nome": "A guerra fria entre Westalis e Ostania",
+    "ancora": "antes-da-obra",
+    "primeiro": null,
+    "eventos": 0
+   },
+   {
+    "id": "era-projeto-apple",
+    "nome": "Os experimentos",
+    "ancora": "antes-da-obra",
+    "primeiro": "Anya e Bond passam por experimentos que lhes dão poderes",
+    "eventos": 1
+   },
+   {
+    "id": "era-strix",
+    "nome": "A Operação Strix",
+    "ancora": "obra",
+    "primeiro": "Twilight recebe a Operação Strix: pôr uma criança na Eden para chegar a Donovan Desmond",
+    "eventos": 11
+   }
+  ]
+ },
+ {
+  "id": "toriko",
+  "nome": "Toriko",
+  "planos": [
+   "Mundo Humano",
+   "Mundo Gourmet"
+  ],
+  "eras": [
+   {
+    "id": "era-acacia",
+    "nome": "A guerra que GOD encerrou",
+    "ancora": "antes-da-obra",
+    "primeiro": "Acacia usa o ingrediente GOD para pôr fim a uma guerra",
+    "eventos": 1
+   },
+   {
+    "id": "era-discipulos",
+    "nome": "Os discípulos de Acacia",
+    "ancora": "antes-da-obra",
+    "primeiro": "Ichiryū, Jirō e Midora se tornam discípulos de Acacia",
+    "eventos": 2
+   },
+   {
+    "id": "era-gourmet",
+    "nome": "A Era Gourmet",
+    "ancora": "obra",
+    "primeiro": "Komatsu passa a viajar com Toriko em busca de ingredientes raros",
+    "eventos": 5
+   },
+   {
+    "id": "era-mundo-gourmet",
+    "nome": "No Mundo Gourmet",
+    "ancora": "obra",
+    "primeiro": "o Eclipse Gourmet anuncia o retorno de GOD; Midora quer controlar todos os ingredientes",
+    "eventos": 5
+   }
+  ]
+ },
+ {
+  "id": "yu-gi-oh",
+  "nome": "Yu-Gi-Oh!",
+  "planos": [
+   "o mundo de Domino",
+   "reino das sombras",
+   "mundo das memórias"
+  ],
+  "eras": [
+   {
+    "id": "era-egito",
+    "nome": "Egito antigo",
+    "ancora": "antes-da-obra",
+    "primeiro": "no Egito antigo, os Itens do Milênio são feitos e Zorc ameaça o reino; Atem sela a própria memória",
+    "eventos": 1
+   },
+   {
+    "id": "era-yugi",
+    "nome": "Domino, na época de Yugi",
+    "ancora": "obra",
+    "primeiro": "Yugi monta o Quebra-Cabeça do Milênio e liberta um espírito que desafia vilões para Jogos das Sombras",
+    "eventos": 10
+   },
+   {
+    "id": "era-depois",
+    "nome": "Depois do mangá",
+    "ancora": "depois-da-obra",
+    "primeiro": "depois do mangá, Diva e o Cubo Quântico; Atem volta brevemente",
+    "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "yu-yu-hakusho",
+  "nome": "Yu Yu Hakusho",
+  "planos": [
+   "Mundo Humano (Ningenkai)",
+   "Mundo Espiritual (Reikai)",
+   "Mundo dos Demônios (Makai)"
+  ],
+  "eras": [
+   {
+    "id": "era-separacao",
+    "nome": "Os três mundos separados",
+    "ancora": "antes-da-obra",
+    "primeiro": "o Rei Enma mantém os mundos separados falsificando relatórios sobre demônios",
+    "eventos": 2
+   },
+   {
+    "id": "era-detetive",
+    "nome": "O detetive espiritual",
+    "ancora": "obra",
+    "primeiro": "Yusuke morre salvando uma criança e volta à vida pelas provas de Koenma",
+    "eventos": 11
+   },
+   {
+    "id": "era-makai",
+    "nome": "A sucessão do Mundo dos Demônios",
+    "ancora": "obra",
+    "primeiro": "Raizen morre de fome e Yusuke herda seu território",
+    "eventos": 2
+   },
+   {
+    "id": "era-portas-abertas",
+    "nome": "As portas abertas",
+    "ancora": "depois-da-obra",
+    "primeiro": "Koenma substitui o Rei Enma e abre a passagem entre os mundos",
+    "eventos": 2
+   }
+  ]
+ },
+ {
+  "id": "zatch-bell",
+  "nome": "Zatch Bell! (Konjiki no Gash!!)",
+  "planos": [
+   "Terra",
+   "mundo mamodo"
+  ],
+  "eras": [
+   {
+    "id": "era-batalha-antiga",
+    "nome": "A batalha de mil anos atrás",
+    "ancora": "antes-da-obra",
+    "primeiro": "na disputa de mil anos atrás, mamodos são selados em tábuas de pedra",
+    "eventos": 2
+   },
+   {
+    "id": "era-batalha",
+    "nome": "A batalha pelo trono",
+    "ancora": "obra",
+    "primeiro": "Zatch chega à Terra e Kiyo vira seu parceiro",
+    "eventos": 11
+   },
+   {
+    "id": "era-epilogo",
+    "nome": "Depois da batalha",
+    "ancora": "depois-da-obra",
+    "primeiro": "uma carta de Zatch diz que tudo vai bem",
+    "eventos": 1
+   }
+  ]
+ }
+]

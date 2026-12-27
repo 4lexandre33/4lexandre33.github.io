@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "highschool-of-the-dead:o-surto",
+   "nivel": 3,
+   "universo": "highschool-of-the-dead",
+   "nome": "o Surto",
+   "def": "os mortos se levantam e a ordem desaba em um dia",
+   "pais": [
+    "surto-zumbi",
+    "colapso-da-ordem"
+   ],
+   "exemplos": [
+    "ev-surto",
+    "ev-apartamento"
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "highschool-of-the-dead:pulso",
+   "nivel": 3,
+   "universo": "highschool-of-the-dead",
+   "nome": "o pulso eletromagnético",
+   "def": "uma explosão no céu desliga toda a eletrônica",
+   "pais": [
+    "desastre-natural",
+    "colapso-da-ordem"
+   ],
+   "exemplos": [
+    "ev-pulso"
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "highschool-of-the-dead:professor-tirano",
+   "nivel": 3,
+   "universo": "highschool-of-the-dead",
+   "nome": "o professor que vira líder de seita",
+   "def": "uma figura de autoridade junta seguidores e se torna mais perigosa que os mortos",
+   "pais": [
+    "humanos-sao-o-perigo",
+    "ascensao-ao-poder"
+   ],
+   "exemplos": [
+    "ev-fuga-onibus"
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "highschool-of-the-dead:fortaleza-da-familia",
+   "nivel": 3,
+   "universo": "highschool-of-the-dead",
+   "nome": "a fortaleza da família",
+   "def": "o grupo chega à casa armada de uma família poderosa e ela também cai",
+   "pais": [
+    "refugio-cai",
+    "reencontro"
+   ],
+   "exemplos": [
+    "ev-takagi"
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "highschool-of-the-dead:mansao-takagi-cai",
+   "nivel": 4,
+   "universo": "highschool-of-the-dead",
+   "nome": "a queda da mansão Takagi",
+   "def": "os pais de Saya enfrentam a horda para o grupo seguir",
+   "pais": [
+    "highschool-of-the-dead:fortaleza-da-familia",
+    "sacrificio-por-ele"
+   ],
+   "exemplos": [
+    "ev-takagi"
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  }
+ ]
+}

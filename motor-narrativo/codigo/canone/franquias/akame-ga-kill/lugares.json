@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "capital",
+   "nome": "Capital Imperial",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "base-night-raid",
+   "nome": "base da Night Raid",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "palacio",
+   "nome": "palácio imperial",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "vila-tatsumi",
+   "nome": "vila de Tatsumi",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "mansao-aria",
+   "nome": "mansão de Aria",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  }
+ ]
+}

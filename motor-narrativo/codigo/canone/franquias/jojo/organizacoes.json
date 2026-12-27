@@ -1,0 +1,104 @@
+{
+ "organizacoes": [
+  {
+   "id": "familia-joestar",
+   "nome": "família Joestar",
+   "lideres": [
+    "jonathan"
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "fundacao-speedwagon",
+   "nome": "Fundação Speedwagon",
+   "lideres": [
+    "speedwagon"
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "homens-pilar",
+   "nome": "Homens-Pilar",
+   "lideres": [
+    "kars"
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "cruzados",
+   "nome": "Cruzados das Estrelas",
+   "lideres": [
+    "jotaro"
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "servos-dio",
+   "nome": "servos de Dio",
+   "lideres": [
+    "dio"
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "passione",
+   "nome": "Passione",
+   "lideres": [
+    "diavolo"
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "time-bucciarati",
+   "nome": "time de Bucciarati",
+   "lideres": [
+    "bucciarati"
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "time-assassinos",
+   "nome": "Time de Assassinos",
+   "lideres": [
+    "risotto"
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "humanos-rocha",
+   "nome": "Humanos-Rocha",
+   "lideres": [
+    "toru"
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "howler",
+   "nome": "Howler Company",
+   "lideres": [
+    "hacca"
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  }
+ ]
+}

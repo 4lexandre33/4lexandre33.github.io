@@ -1,0 +1,54 @@
+{
+ "organizacoes": [
+  {
+   "id": "grupo-komuro",
+   "nome": "grupo de Takashi",
+   "lideres": [
+    "takashi"
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "faccao-shido",
+   "nome": "facção de Shido",
+   "lideres": [
+    "shido"
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "yuukoku",
+   "nome": "Yuukoku Isshin-kai",
+   "lideres": [
+    "soichiro"
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "policia",
+   "nome": "polícia",
+   "lideres": [
+    "tadashi"
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "sat",
+   "nome": "SAT",
+   "lideres": [
+    "rika"
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  }
+ ]
+}

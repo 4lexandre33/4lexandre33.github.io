@@ -1,0 +1,119 @@
+{
+ "arcos": [
+  {
+   "id": "arco-exame",
+   "nome": "Exame Hunter",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-gon-parte",
+    "ev-exame",
+    "ev-killua-reprova"
+   ],
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "arco-zoldyck",
+   "nome": "Família Zoldyck",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-mansao-zoldyck",
+    "ev-killua-sai"
+   ],
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "arco-arena",
+   "nome": "Arena Celestial",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-wing-nen",
+    "ev-gon-hisoka-arena"
+   ],
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "arco-yorknew",
+   "nome": "Yorknew City",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-uvogin",
+    "ev-chrollo-selado"
+   ],
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "arco-greed-island",
+   "nome": "Greed Island",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-greed-island",
+    "ev-genthru"
+   ],
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "arco-formigas",
+   "nome": "Formigas Quimera",
+   "ordem": 6,
+   "obra": "manga",
+   "eventos": [
+    "ev-rainha-chega",
+    "ev-kite-cai",
+    "ev-meruem-nasce",
+    "ev-komugi",
+    "ev-invasao-palacio",
+    "ev-rosa",
+    "ev-gon-pitou",
+    "ev-meruem-morre"
+   ],
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "arco-eleicao",
+   "nome": "Eleição do 13º Presidente",
+   "ordem": 7,
+   "obra": "manga",
+   "eventos": [
+    "ev-eleicao",
+    "ev-alluka-cura",
+    "ev-gon-ging",
+    "ev-cheadle-presidente"
+   ],
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "arco-continente",
+   "nome": "Expedição ao Continente Negro",
+   "ordem": 8,
+   "obra": "manga",
+   "eventos": [
+    "ev-expedicao",
+    "ev-guerra-sucessao",
+    "ev-chrollo-hisoka",
+    "ev-hisoka-caca"
+   ],
+   "fontes": [
+    "wp-hxh"
+   ]
+  }
+ ]
+}

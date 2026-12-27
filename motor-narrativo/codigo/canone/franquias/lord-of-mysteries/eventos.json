@@ -1,0 +1,349 @@
+{
+ "eventos": [
+  {
+   "id": "ev-criador",
+   "titulo": "o Criador Original acorda do caos e os 22 caminhos se concentram na Terra",
+   "ordem": 1,
+   "era": "era-primeira",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "lord-of-mysteries:caminhos-do-criador",
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "qd-lotm-seres"
+   ]
+  },
+  {
+   "id": "ev-deusa",
+   "titulo": "a alma da Deusa da Noite Eterna, vinda da era moderna, renasce num futuro distante; ela vive desde a Segunda Época",
+   "ordem": 2,
+   "era": "era-segunda",
+   "participantes": [
+    "deusa-noite",
+    "lilith"
+   ],
+   "causas": [
+    "ev-criador"
+   ],
+   "gatilhos": [
+    "renascer-com-memorias"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "ev-roselle",
+   "titulo": "o transmigrado Huang Tao vira o Imperador Roselle e deixa seu diário",
+   "ordem": 3,
+   "era": "era-quarta",
+   "participantes": [
+    "roselle",
+    "bernadette"
+   ],
+   "causas": [
+    "ev-criador"
+   ],
+   "gatilhos": [
+    "lord-of-mysteries:transmigrado-anterior",
+    "diario-ou-registro"
+   ],
+   "muda": [],
+   "fontes": [
+    "qd-lotm-seres"
+   ]
+  },
+  {
+   "id": "ev-klein-acorda",
+   "titulo": "Zhou Mingrui acorda no corpo de Klein Moretti em Tingen depois de um ritual de sorte",
+   "ordem": 10,
+   "era": "era-quinta",
+   "participantes": [
+    "klein"
+   ],
+   "causas": [
+    "ev-roselle"
+   ],
+   "gatilhos": [
+    "lord-of-mysteries:transmigrado-anterior",
+    "acordar-em-outro-corpo"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-lotm"
+   ],
+   "arco": "arco-tingen",
+   "lugar": "tingen"
+  },
+  {
+   "id": "ev-tarot",
+   "titulo": "Klein projeta a consciência no Castelo de Sefirah, acima da Névoa Cinza, e funda o Clube do Tarô como \"O Louco\", com Audrey e Alger",
+   "ordem": 11,
+   "era": "era-quinta",
+   "participantes": [
+    "klein",
+    "audrey",
+    "alger"
+   ],
+   "causas": [
+    "ev-klein-acorda"
+   ],
+   "gatilhos": [
+    "lord-of-mysteries:clube-do-taro",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "tgw-lotm-tarot"
+   ],
+   "arco": "arco-tingen",
+   "lugar": "castelo-sefirah"
+  },
+  {
+   "id": "ev-nighthawks",
+   "titulo": "Dunn Smith recruta Klein para os Nighthawks; Klein toma a poção do Vidente",
+   "ordem": 12,
+   "era": "era-quinta",
+   "participantes": [
+    "klein",
+    "dunn",
+    "leonard",
+    "old-neil"
+   ],
+   "causas": [
+    "ev-tarot"
+   ],
+   "gatilhos": [
+    "pocao-ou-sequencia",
+    "encontro-com-mentor"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-lotm"
+   ],
+   "arco": "arco-tingen",
+   "lugar": "tingen"
+  },
+  {
+   "id": "ev-old-neil",
+   "titulo": "o Velho Neil tenta a \"transmutação da vida\" e um ritual de ressurreição; Dunn o mata depois que ele vira monstro",
+   "ordem": 13,
+   "era": "era-quinta",
+   "participantes": [
+    "old-neil",
+    "dunn",
+    "klein"
+   ],
+   "causas": [
+    "ev-nighthawks"
+   ],
+   "gatilhos": [
+    "alquimia-proibida",
+    "virar-monstro"
+   ],
+   "muda": [
+    {
+     "personagem": "old-neil",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "qd-lotm-seres"
+   ],
+   "arco": "arco-tingen",
+   "lugar": "tingen"
+  },
+  {
+   "id": "ev-dunn",
+   "titulo": "Dunn crava o coração para ativar um artefato selado e salva Tingen da descida do Verdadeiro Criador; funeral",
+   "ordem": 14,
+   "era": "era-quinta",
+   "participantes": [
+    "dunn",
+    "klein",
+    "leonard",
+    "daly",
+    "lanevus",
+    "megose"
+   ],
+   "causas": [
+    "ev-old-neil"
+   ],
+   "gatilhos": [
+    "mestre-se-sacrifica",
+    "lord-of-mysteries:descida-do-criador"
+   ],
+   "muda": [
+    {
+     "personagem": "dunn",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "tvt-lotm"
+   ],
+   "arco": "arco-tingen",
+   "lugar": "tingen"
+  },
+  {
+   "id": "ev-mr-a",
+   "titulo": "em Backlund o Sr. A prepara um ritual de sacrifício; acaba devorado pelos cogumelos de Frank depois do colapso de Antigonus",
+   "ordem": 20,
+   "era": "era-quinta",
+   "participantes": [
+    "mr-a",
+    "frank",
+    "antigonus",
+    "klein"
+   ],
+   "causas": [
+    "ev-dunn"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano"
+   ],
+   "muda": [
+    {
+     "personagem": "mr-a",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "tvt-lotm"
+   ],
+   "arco": "arco-backlund",
+   "lugar": "backlund"
+  },
+  {
+   "id": "ev-sharron-ruinas",
+   "titulo": "Klein manda Sharron destruir a entrada das ruínas Tudor-Trunsoest em Backlund",
+   "ordem": 21,
+   "era": "era-quinta",
+   "participantes": [
+    "klein",
+    "sharron"
+   ],
+   "causas": [
+    "ev-mr-a"
+   ],
+   "gatilhos": [
+    "lugar-proibido",
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-lotm"
+   ],
+   "arco": "arco-backlund",
+   "lugar": "ruinas-tudor"
+  },
+  {
+   "id": "ev-hugh-george",
+   "titulo": "o Clube ajuda Hugh a achar o assassino do pai, expõe o plano do rei George III e impede o ritual de divinização dele",
+   "ordem": 22,
+   "era": "era-quinta",
+   "participantes": [
+    "hugh",
+    "fors",
+    "klein",
+    "george-iii"
+   ],
+   "causas": [
+    "ev-mr-a"
+   ],
+   "gatilhos": [
+    "lord-of-mysteries:clube-do-taro",
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "bili-lotm-tarot"
+   ],
+   "arco": "arco-backlund",
+   "lugar": "backlund"
+  },
+  {
+   "id": "ev-leonard-volta",
+   "titulo": "investigando o ladrão \"Imperador Negro\", Leonard reencontra Klein e entra no Clube como Estrela",
+   "ordem": 23,
+   "era": "era-quinta",
+   "participantes": [
+    "leonard",
+    "klein"
+   ],
+   "causas": [
+    "ev-mr-a"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "bili-lotm-tarot"
+   ],
+   "arco": "arco-backlund",
+   "lugar": "backlund"
+  },
+  {
+   "id": "ev-amon",
+   "titulo": "Amon invade o Castelo de Sefirah; Klein, já O Louco, é contaminado e adormece para resistir",
+   "ordem": 30,
+   "era": "era-quinta",
+   "participantes": [
+    "amon",
+    "klein",
+    "leonard"
+   ],
+   "causas": [
+    "ev-hugh-george",
+    "ev-leonard-volta"
+   ],
+   "gatilhos": [
+    "lord-of-mysteries:guerra-dos-deuses",
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "bili-lotm-tarot"
+   ],
+   "arco": "arco-fim",
+   "lugar": "castelo-sefirah"
+  },
+  {
+   "id": "ev-depois",
+   "titulo": "os membros do Clube viram semideuses ou líderes de igreja e espalham a fé no Louco para acordá-lo; Alger parte em busca do Continente Ocidental",
+   "ordem": 31,
+   "era": "era-quinta",
+   "participantes": [
+    "audrey",
+    "alger",
+    "derrick",
+    "emlyn",
+    "fors",
+    "cattleya",
+    "hugh",
+    "leonard"
+   ],
+   "causas": [
+    "ev-amon"
+   ],
+   "gatilhos": [
+    "lord-of-mysteries:clube-do-taro",
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "bili-lotm-tarot"
+   ],
+   "arco": "arco-fim",
+   "lugar": "ilhas-rosd"
+  }
+ ]
+}

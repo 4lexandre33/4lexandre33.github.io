@@ -1,0 +1,74 @@
+{
+ "eras": [
+  {
+   "id": "era-xerxes",
+   "nome": "A queda de Xerxes",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "o Homúnculo e Hohenheim absorvem a população de Xerxes numa Pedra Filosofal",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "era-ishval",
+   "nome": "A guerra de Ishval",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "Amestris massacra Ishval; Kimblee chacina e a família de Scar morre",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "era-irmaos",
+   "nome": "Os irmãos Elric",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "depois da transmutação humana, Ed vira Alquimista Federal aos 12 anos",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "era-dia-prometido",
+   "nome": "O Dia Prometido",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "Pai tenta sua transmutação no eclipse",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "era-epilogo",
+   "nome": "Epílogo",
+   "ancora": "depois-da-obra",
+   "ordem": 5,
+   "descricao": "Ed e Winry se casam; a foto de família",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "amestris",
+   "nome": "Amestris e vizinhos",
+   "descricao": "Amestris, Xing, Ishval e as ruínas de Xerxes",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "troca-equivalente-lei",
+   "nome": "troca equivalente",
+   "descricao": "para obter algo é preciso dar algo de igual valor",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  }
+ ]
+}

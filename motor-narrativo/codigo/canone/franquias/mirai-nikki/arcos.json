@@ -1,0 +1,63 @@
+{
+ "arcos": [
+  {
+   "id": "arco-inicio",
+   "nome": "Início do jogo",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-yuki-diario",
+    "ev-takao",
+    "ev-tsubaki",
+    "ev-reisuke"
+   ],
+   "fontes": [
+    "wp-mn"
+   ]
+  },
+  {
+   "id": "arco-policia",
+   "nome": "Kurusu e a polícia",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-tsukishima",
+    "ev-torre",
+    "ev-kurusu",
+    "ev-hirasaka"
+   ],
+   "fontes": [
+    "wp-mn"
+   ]
+  },
+  {
+   "id": "arco-bacchus",
+   "nome": "O prefeito Bacchus",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-pais",
+    "ev-diarios-cidade",
+    "ev-yuki-amigos",
+    "ev-bacchus",
+    "ev-aru"
+   ],
+   "fontes": [
+    "wp-mn"
+   ]
+  },
+  {
+   "id": "arco-final",
+   "nome": "Terceiro mundo e final",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-terceiro-mundo",
+    "ev-deus-morre"
+   ],
+   "fontes": [
+    "wp-mn"
+   ]
+  }
+ ]
+}

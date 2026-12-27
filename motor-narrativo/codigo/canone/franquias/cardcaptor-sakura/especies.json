@@ -1,0 +1,26 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "guardiao",
+   "nome": "guardião",
+   "descricao": "ser criado por Clow ou Eriol para proteger as cartas",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "espirito",
+   "nome": "espírito",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  }
+ ]
+}

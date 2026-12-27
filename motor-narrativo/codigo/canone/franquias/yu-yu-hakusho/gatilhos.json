@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "yu-yu-hakusho:detetive-espiritual",
+   "nivel": 3,
+   "universo": "yu-yu-hakusho",
+   "nome": "o detetive espiritual",
+   "def": "um morto volta à vida para trabalhar caçando demônios para o além",
+   "pais": [
+    "detetive-espiritual",
+    "morte-e-mundo-espiritual"
+   ],
+   "exemplos": [
+    "ev-yusuke-morre"
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "yu-yu-hakusho:torneio-das-trevas",
+   "nivel": 3,
+   "universo": "yu-yu-hakusho",
+   "nome": "o Torneio das Trevas",
+   "def": "times de demônios lutam num torneio em que o prêmio é um desejo",
+   "pais": [
+    "torneio-de-artes-marciais",
+    "alvo-com-recompensa"
+   ],
+   "exemplos": [
+    "ev-convite"
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "yu-yu-hakusho:sangue-de-raizen",
+   "nivel": 3,
+   "universo": "yu-yu-hakusho",
+   "nome": "o sangue do rei demônio",
+   "def": "o herói descobre que descende de um rei demônio e desperta esse sangue",
+   "pais": [
+    "verdadeira-origem",
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-yusuke-morre-2",
+    "ev-sensui-cai"
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "yu-yu-hakusho:verdade-de-enma",
+   "nivel": 3,
+   "universo": "yu-yu-hakusho",
+   "nome": "a mentira do Mundo Espiritual",
+   "def": "a autoridade do além mentia sobre os demônios para manter os mundos separados",
+   "pais": [
+    "governo-mundial-esconde",
+    "idolo-decepciona"
+   ],
+   "exemplos": [
+    "ev-enma-separa",
+    "ev-koenma-rei"
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "yu-yu-hakusho:detetive-anterior",
+   "nivel": 4,
+   "universo": "yu-yu-hakusho",
+   "nome": "o detetive que desistiu dos humanos",
+   "def": "o antigo detetive viu demais e decidiu acabar com a humanidade",
+   "pais": [
+    "yu-yu-hakusho:verdade-de-enma",
+    "idolo-decepciona"
+   ],
+   "exemplos": [
+    "ev-sensui-portal"
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  }
+ ]
+}

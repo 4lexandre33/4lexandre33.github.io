@@ -1,0 +1,69 @@
+{
+ "organizacoes": [
+  {
+   "id": "clube-tarot",
+   "nome": "Clube do Tarô",
+   "lideres": [
+    "klein"
+   ],
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "noite-eterna",
+   "nome": "Igreja da Deusa da Noite Eterna",
+   "lideres": [
+    "deusa-noite"
+   ],
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "nighthawks",
+   "nome": "Nighthawks de Tingen",
+   "lideres": [
+    "dunn"
+   ],
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "igreja-tempestades",
+   "nome": "Igreja do Senhor das Tempestades",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "ordem-aurora",
+   "nome": "Ordem da Aurora",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "escola-rosa",
+   "nome": "Escola da Rosa",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "departamento-9",
+   "nome": "Departamento 9 da Inteligência Militar",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "igreja-terra",
+   "nome": "Igreja da Terra e da Vida",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  }
+ ]
+}

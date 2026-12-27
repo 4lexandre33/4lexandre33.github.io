@@ -1,0 +1,33 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "homunculo",
+   "nome": "homúnculo",
+   "descricao": "ser artificial com uma Pedra Filosofal",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "alma-armadura",
+   "nome": "alma presa a armadura",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "quimera",
+   "nome": "quimera",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  }
+ ]
+}

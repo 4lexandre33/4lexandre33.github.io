@@ -1,0 +1,574 @@
+{
+ "eventos": [
+  {
+   "id": "ev-akame-deserta",
+   "titulo": "Akame deserta dos Sete de Elite para a Night Raid",
+   "ordem": 1,
+   "era": "era-imperio",
+   "participantes": [
+    "akame",
+    "gozuki",
+    "kurome"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "akame-ga-kill:irmas-em-lados-opostos",
+    "rival-deserta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "ev-tatsumi-sai",
+   "titulo": "Tatsumi deixa a vila, é enganado e acolhido por Aria",
+   "ordem": 10,
+   "era": "era-revolucao",
+   "participantes": [
+    "tatsumi",
+    "aria",
+    "sayo",
+    "ieyasu"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "viagem-obrigatoria",
+    "pobreza"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "arco": "arco-entrada",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-aria",
+   "titulo": "Tatsumi descobre que Aria torturou Sayo até a morte; Ieyasu morre do vírus Lubora; Tatsumi mata Aria e entra na Night Raid",
+   "ordem": 11,
+   "era": "era-revolucao",
+   "participantes": [
+    "tatsumi",
+    "aria",
+    "sayo",
+    "ieyasu",
+    "akame",
+    "leone"
+   ],
+   "causas": [
+    "ev-tatsumi-sai"
+   ],
+   "gatilhos": [
+    "akame-ga-kill:assassinos-contra-o-imperio",
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "sayo",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "ieyasu",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "aria",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "arco": "arco-entrada",
+   "lugar": "mansao-aria"
+  },
+  {
+   "id": "ev-ogre",
+   "titulo": "Tatsumi mata Ogre; Seryu jura vingança contra a Night Raid",
+   "ordem": 12,
+   "era": "era-revolucao",
+   "participantes": [
+    "tatsumi",
+    "ogre",
+    "seryu"
+   ],
+   "causas": [
+    "ev-aria"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "ogre",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "arco": "arco-entrada",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-zank",
+   "titulo": "Akame mata Zank, o Executor",
+   "ordem": 13,
+   "era": "era-revolucao",
+   "participantes": [
+    "akame",
+    "zank",
+    "tatsumi"
+   ],
+   "causas": [
+    "ev-ogre"
+   ],
+   "gatilhos": [
+    "cacada"
+   ],
+   "muda": [
+    {
+     "personagem": "zank",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "arco": "arco-entrada",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-sheele",
+   "titulo": "Sheele é devorada por Koro, a Teigu de Seryu",
+   "ordem": 14,
+   "era": "era-revolucao",
+   "participantes": [
+    "sheele",
+    "seryu",
+    "mine"
+   ],
+   "causas": [
+    "ev-ogre"
+   ],
+   "gatilhos": [
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "sheele",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "arco": "arco-entrada",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-bulat",
+   "titulo": "Bulat e Liver morrem envenenados; Tatsumi herda o Incursio e mata Nyau",
+   "ordem": 20,
+   "era": "era-revolucao",
+   "participantes": [
+    "bulat",
+    "liver",
+    "tatsumi",
+    "nyau",
+    "daidara"
+   ],
+   "causas": [
+    "ev-sheele"
+   ],
+   "gatilhos": [
+    "mestre-se-sacrifica",
+    "akame-ga-kill:teigu-herdada"
+   ],
+   "muda": [
+    {
+     "personagem": "bulat",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "liver",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "nyau",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "daidara",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "arco": "arco-tres-feras"
+  },
+  {
+   "id": "ev-stylish",
+   "titulo": "a Night Raid derrota Dr. Stylish e suas Bestas Perigosas",
+   "ordem": 21,
+   "era": "era-revolucao",
+   "participantes": [
+    "stylish",
+    "tatsumi",
+    "akame",
+    "najenda"
+   ],
+   "causas": [
+    "ev-bulat"
+   ],
+   "gatilhos": [
+    "invasao"
+   ],
+   "muda": [
+    {
+     "personagem": "stylish",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "arco": "arco-tres-feras",
+   "lugar": "base-night-raid"
+  },
+  {
+   "id": "ev-najenda",
+   "titulo": "Najenda perde um braço e um olho para Esdeath e ganha Susanoo",
+   "ordem": 22,
+   "era": "era-revolucao",
+   "participantes": [
+    "najenda",
+    "esdeath",
+    "susanoo"
+   ],
+   "causas": [
+    "ev-stylish"
+   ],
+   "gatilhos": [
+    "perda-de-membro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "arco": "arco-tres-feras"
+  },
+  {
+   "id": "ev-esdeath-tatsumi",
+   "titulo": "Esdeath persegue Tatsumi; ele a rejeita",
+   "ordem": 30,
+   "era": "era-revolucao",
+   "participantes": [
+    "esdeath",
+    "tatsumi",
+    "wave",
+    "run",
+    "bols",
+    "kurome",
+    "seryu"
+   ],
+   "causas": [
+    "ev-najenda"
+   ],
+   "gatilhos": [
+    "akame-ga-kill:general-de-gelo",
+    "amor-nao-correspondido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "arco": "arco-jaegers",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-bols-chelsea",
+   "titulo": "Chelsea mata Bols disfarçada; depois é morta pelos bonecos de Kurome",
+   "ordem": 31,
+   "era": "era-revolucao",
+   "participantes": [
+    "chelsea",
+    "bols",
+    "kurome"
+   ],
+   "causas": [
+    "ev-esdeath-tatsumi"
+   ],
+   "gatilhos": [
+    "identidade-dupla",
+    "akame-ga-kill:irmas-em-lados-opostos"
+   ],
+   "muda": [
+    {
+     "personagem": "bols",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "chelsea",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "arco": "arco-jaegers",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-seryu",
+   "titulo": "Mine corta Seryu ao meio e ela se explode",
+   "ordem": 32,
+   "era": "era-revolucao",
+   "participantes": [
+    "mine",
+    "seryu"
+   ],
+   "causas": [
+    "ev-bols-chelsea"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "seryu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "arco": "arco-jaegers",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-lubbock",
+   "titulo": "Lubbock mata Syura e morre esfaqueado pelos capangas dele",
+   "ordem": 33,
+   "era": "era-revolucao",
+   "participantes": [
+    "lubbock",
+    "syura"
+   ],
+   "causas": [
+    "ev-seryu"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "lubbock",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "syura",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "arco": "arco-jaegers",
+   "lugar": "palacio"
+  },
+  {
+   "id": "ev-budo",
+   "titulo": "o disparo de Mine mata Budo",
+   "ordem": 34,
+   "era": "era-revolucao",
+   "participantes": [
+    "mine",
+    "budo"
+   ],
+   "causas": [
+    "ev-lubbock"
+   ],
+   "gatilhos": [
+    "limite-atingido"
+   ],
+   "muda": [
+    {
+     "personagem": "budo",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "arco": "arco-jaegers",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-imperador",
+   "titulo": "Tatsumi derrota a Shikoutazer do Imperador; o Imperador é executado",
+   "ordem": 40,
+   "era": "era-revolucao",
+   "participantes": [
+    "tatsumi",
+    "imperador",
+    "wave",
+    "run"
+   ],
+   "causas": [
+    "ev-budo"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "arma-imperial"
+   ],
+   "muda": [
+    {
+     "personagem": "imperador",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "arco": "arco-revolucao",
+   "lugar": "palacio"
+  },
+  {
+   "id": "ev-esdeath-cai",
+   "titulo": "Akame mata Esdeath",
+   "ordem": 41,
+   "era": "era-revolucao",
+   "participantes": [
+    "akame",
+    "esdeath",
+    "tatsumi"
+   ],
+   "causas": [
+    "ev-imperador"
+   ],
+   "gatilhos": [
+    "akame-ga-kill:general-de-gelo",
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "esdeath",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "arco": "arco-revolucao",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-kurome",
+   "titulo": "Akame mata Kurome",
+   "ordem": 42,
+   "era": "era-revolucao",
+   "participantes": [
+    "akame",
+    "kurome"
+   ],
+   "causas": [
+    "ev-esdeath-cai"
+   ],
+   "gatilhos": [
+    "akame-ga-kill:irmas-em-lados-opostos",
+    "rivalidade-de-irmaos"
+   ],
+   "muda": [
+    {
+     "personagem": "kurome",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "arco": "arco-revolucao",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-honest",
+   "titulo": "Honest atira em Leone; ela o mata a socos e morre em paz; a revolução acaba com o Império",
+   "ordem": 43,
+   "era": "era-revolucao",
+   "participantes": [
+    "honest",
+    "leone",
+    "najenda"
+   ],
+   "causas": [
+    "ev-kurome"
+   ],
+   "gatilhos": [
+    "colapso-da-ordem",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "honest",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "leone",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "arco": "arco-revolucao",
+   "lugar": "palacio"
+  },
+  {
+   "id": "ev-depois",
+   "titulo": "Run vira ministro do Interior; Akame deixa o país",
+   "ordem": 50,
+   "era": "era-depois",
+   "participantes": [
+    "run",
+    "akame",
+    "najenda"
+   ],
+   "causas": [
+    "ev-honest"
+   ],
+   "gatilhos": [
+    "partida-de-alguem",
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  }
+ ]
+}

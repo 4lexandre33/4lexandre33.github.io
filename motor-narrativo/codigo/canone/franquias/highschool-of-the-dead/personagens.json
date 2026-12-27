@@ -1,0 +1,489 @@
+{
+ "personagens": [
+  {
+   "id": "takashi",
+   "nome": "Takashi Komuro",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-komuro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "líder do grupo",
+     "sistema": "sobrevivencia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "origem": "escola-fujimi",
+   "genero": "m"
+  },
+  {
+   "id": "rei",
+   "nome": "Rei Miyamoto",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-komuro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "sōjutsu",
+     "sistema": "sobrevivencia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "tadashi"
+    },
+    {
+     "rel": "mãe",
+     "id": "kiriko"
+    }
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "saeko",
+   "nome": "Saeko Busujima",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-komuro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kendo",
+     "sistema": "sobrevivencia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "saya",
+   "nome": "Saya Takagi",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-komuro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "inteligência",
+     "sistema": "sobrevivencia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "soichiro"
+    },
+    {
+     "rel": "mãe",
+     "id": "yuriko"
+    }
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kohta",
+   "nome": "Kohta Hirano",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-komuro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "armas de fogo",
+     "sistema": "sobrevivencia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shizuka",
+   "nome": "Shizuka Marikawa",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-komuro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "enfermagem",
+     "sistema": "sobrevivencia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "amiga",
+     "id": "rika"
+    }
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "arisu",
+   "nome": "Arisu Maresato",
+   "papel": "protegida",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-komuro"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zeke",
+   "nome": "Zeke",
+   "papel": "aliado",
+   "especie": "cao",
+   "afiliacoes": [
+    {
+     "org": "grupo-komuro"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hisashi",
+   "nome": "Hisashi Igo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "origem": "escola-fujimi",
+   "genero": "m"
+  },
+  {
+   "id": "shido",
+   "nome": "Koichi Shido",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "faccao-shido"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "ichiro"
+    }
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ichiro",
+   "nome": "Ichiro Shido",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "shido"
+    }
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "miku",
+   "nome": "Miku Yuuki",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "faccao-shido"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yamada",
+   "nome": "Yamada",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "faccao-shido"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rika",
+   "nome": "Rika Minami",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sat"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "atiradora de elite",
+     "sistema": "sobrevivencia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "amiga",
+     "id": "shizuka"
+    }
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "soichiro",
+   "nome": "Soichiro Takagi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yuukoku"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "yuriko"
+    },
+    {
+     "rel": "filha",
+     "id": "saya"
+    }
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "origem": "mansao-takagi",
+   "genero": "m"
+  },
+  {
+   "id": "yuriko",
+   "nome": "Yuriko Takagi",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yuukoku"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "soichiro"
+    },
+    {
+     "rel": "filha",
+     "id": "saya"
+    }
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "asami",
+   "nome": "Asami Nakaoka",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "origem": "shopping",
+   "genero": "f"
+  },
+  {
+   "id": "tadashi",
+   "nome": "Tadashi Miyamoto",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "policia"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "kiriko"
+    },
+    {
+     "rel": "filha",
+     "id": "rei"
+    }
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kiriko",
+   "nome": "Kiriko Miyamoto",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "tadashi"
+    },
+    {
+     "rel": "filha",
+     "id": "rei"
+    }
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "matsudo",
+   "nome": "Matsudo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yuukoku"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "mecânico",
+     "sistema": "sobrevivencia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "anibase-matsudo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yoshioka",
+   "nome": "Yoshioka",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yuukoku"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fv-hotd-elenco"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tajima",
+   "nome": "Tajima",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fv-hotd-elenco"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "matsushima",
+   "nome": "Matsushima",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "cv-matsushima"
+   ],
+   "genero": "f"
+  }
+ ]
+}

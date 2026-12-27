@@ -1,0 +1,84 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-jojo",
+   "titulo": "JoJo's Bizarre Adventure — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/JoJo%27s_Bizarre_Adventure"
+  },
+  {
+   "id": "wp-jojo-personagens",
+   "titulo": "List of JoJo's Bizarre Adventure characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_JoJo%27s_Bizarre_Adventure_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "JoJo's Bizarre Adventure, Partes 1–6 (mangá)",
+   "tipo": "manga",
+   "anos": "1987–2003",
+   "cont": "manga"
+  },
+  {
+   "id": "manga-2",
+   "titulo": "Partes 7–9 (Steel Ball Run, JoJolion, The JoJoLands)",
+   "tipo": "manga",
+   "anos": "2004–",
+   "cont": "universo-2"
+  },
+  {
+   "id": "anime",
+   "titulo": "JoJo's Bizarre Adventure (anime, David Production)",
+   "tipo": "anime",
+   "anos": "2012–",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "primeiro universo (Partes 1–6)",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "universo-2",
+   "nome": "segundo universo (Partes 7–9)",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "aventura",
+  "sobrenatural",
+  "batalha"
+ ],
+ "tags": [
+  "energia",
+  "geracoes"
+ ],
+ "id": "jojo",
+ "nome": "JoJo's Bizarre Adventure",
+ "criadores": [
+  "Hirohiko Araki"
+ ],
+ "referencias": {
+  "arcos": [
+   "Phantom Blood",
+   "Battle Tendency",
+   "Stardust Crusaders",
+   "Diamond Is Unbreakable",
+   "Golden Wind",
+   "Stone Ocean",
+   "Steel Ball Run",
+   "JoJolion",
+   "The JoJoLands"
+  ],
+  "fonte": "wp-jojo",
+  "personagensNomeados": 120
+ }
+}

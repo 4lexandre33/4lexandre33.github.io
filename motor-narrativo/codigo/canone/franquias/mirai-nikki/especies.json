@@ -1,0 +1,19 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "deus",
+   "nome": "deus",
+   "descricao": "ser do espaço e do tempo",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  }
+ ]
+}

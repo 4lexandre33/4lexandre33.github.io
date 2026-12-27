@@ -870,6 +870,7 @@ var MotorNarrativo = (() => {
     compararLexicografico: () => compararLexicografico,
     compararOpcoes: () => compararOpcoes,
     compatibilidade: () => compatibilidade,
+    compilarCrossover: () => compilarCrossover,
     compilarEvento: () => compilarEvento,
     compilarPacote: () => compilarPacote,
     compor: () => compor,
@@ -1316,6 +1317,7 @@ var MotorNarrativo = (() => {
     registrarTextoDaCena: () => registrarTextoDaCena,
     registrarTransferencia: () => registrarTransferencia,
     registroPadrao: () => registroPadrao,
+    regraDeConversao: () => regraDeConversao,
     regrasValidas: () => regrasValidas,
     relacaoEntre: () => relacaoEntre,
     relacoesCarregadas: () => relacoesCarregadas,
@@ -4239,7 +4241,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.78.0";
+  var VERSAO = "5.79.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -34750,7 +34752,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   }
 
   // engine/src/obra.js
-  var VERSAO_CHECKPOINT = "5.78.0";
+  var VERSAO_CHECKPOINT = "5.79.0";
   function escreverObra(opcoes = {}) {
     const it = gerarObra(opcoes);
     let r;
@@ -45498,7 +45500,7 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
   var FORMATO_CANONE = 1;
   var MODULOS_CANONE = Object.freeze(["franquia", "cosmologia", "arcos", "eventos", "personagens", "lugares", "organizacoes", "sistemas", "especies", "itens", "glossario", "gatilhos", "entradas"]);
   var CANONICIDADES = Object.freeze(["principal", "secundaria", "divergente", "nao-canonica"]);
-  var TIPOS_OBRA = Object.freeze(["manga", "anime", "filme", "jogo", "romance", "light-novel", "novel", "ova", "especial", "databook", "manhua", "donghua", "webnovel"]);
+  var TIPOS_OBRA = Object.freeze(["manga", "anime", "filme", "jogo", "romance", "light-novel", "novel", "ova", "especial", "databook", "manhua", "donghua", "webnovel", "live-action"]);
   var ANCORAS_ERA = Object.freeze(["antes-da-obra", "obra", "depois-da-obra"]);
   var MODOS_ENTRADA = Object.freeze(["transmigracao", "reencarnacao", "insercao", "troca-de-corpo", "invocacao", "regressao"]);
   var CAMPOS_MUDANCA = Object.freeze(["vivo", "afiliacao", "lugar", "poder", "papel", "aparencia", "relacao", "posse"]);
@@ -45863,6 +45865,94 @@ ${t3}`).some((o) => o.codigo === "DIAL-ECO")) {
       canone: { franquia: F2.franquia.id, continuidade: cont || null, apos, era: est.era, arco: est.arco, entrada, marcos: proximosMarcos }
     };
     return { manifesto, personagens, lugares, regras, entidades, ...Object.keys(tecnicas).length ? { poderes: { tecnicas } } : {} };
+  }
+
+  // engine/src/canone-crossover.js
+  var VIZINHAS = Object.freeze({ "energia-interna": ["magia", "biologico"], magia: ["energia-interna", "artefato", "contrato"], biologico: ["energia-interna", "criaturas"], artefato: ["magia", "contrato"], contrato: ["magia", "artefato", "criaturas"], criaturas: ["contrato", "biologico"], tecnologia: ["artefato"], "sem-poder": [] });
+  var LEI_EXCLUSIVA = Object.freeze(["mirai-nikki", "sekirei", "zatch-bell"]);
+  function regraDeConversao(familias, origem, destino) {
+    const fo = familias?.franquias?.[origem];
+    const fd = familias?.franquias?.[destino];
+    if (!fo) throw new Error(`regraDeConversao: franquia sem família: ${origem}`);
+    if (!fd) throw new Error(`regraDeConversao: franquia sem família: ${destino}`);
+    const [fa, ba] = fo;
+    const [fb] = fd;
+    if (origem === destino) return { regra: "converter", fator: 1, motivo: "mesmo mundo" };
+    if (fa === "sem-poder") return { regra: "converter", fator: 1, motivo: "não há poder sobrenatural a converter; as habilidades comuns valem igual" };
+    if (LEI_EXCLUSIVA.includes(origem)) return { regra: "proibir", fator: 0, motivo: `o poder de ${origem} só existe pela regra daquele mundo` };
+    if (fb === "sem-poder") return { regra: "enfraquecer", fator: 0.5, motivo: "o destino não tem poderes sobrenaturais: o poder funciona fraco e chama atenção" };
+    if (fa === fb) return { regra: "converter", fator: 1, motivo: `mesma família (${fa}): o poder ganha a forma equivalente do destino` };
+    if (ba === "objeto") return VIZINHAS[fa].includes(fb) ? { regra: "converter", fator: 0.9, motivo: "o poder mora num objeto que viaja junto, e o destino tem um sistema vizinho" } : { regra: "enfraquecer", fator: 0.6, motivo: "o objeto viaja junto, mas o destino não tem nada parecido" };
+    if (VIZINHAS[fa].includes(fb)) return { regra: "enfraquecer", fator: 0.75, motivo: `${fa} e ${fb} são vizinhas: o poder se adapta com perda` };
+    if (ba === "parceiro" || ba === "vinculo") return { regra: "enfraquecer", fator: 0.5, motivo: "o poder depende de um parceiro, que precisa vir junto" };
+    return { regra: "enfraquecer", fator: 0.5, motivo: `${fa} não tem equivalente em ${fb}: o poder funciona pela metade` };
+  }
+  function compilarCrossover(mundos, { familias, viajante = {}, maxElenco = 4, marcos = 3 } = {}) {
+    if (!Array.isArray(mundos) || mundos.length < 2) throw new Error("compilarCrossover: são precisos pelo menos dois mundos");
+    if (!familias) throw new Error("compilarCrossover: falta a tabela de famílias (canone/crossover/familias.json)");
+    const ids = mundos.map((m) => m.F.franquia.id);
+    if (new Set(ids).size !== ids.length) throw new Error("compilarCrossover: franquia repetida");
+    const origem = viajante.origem || ids[0];
+    const pacotes = mundos.map((m) => compilarPacote(m.F, { apos: m.apos, cont: m.cont || null, maxElenco: m.maxElenco || maxElenco, marcos }));
+    const prefixo = (fid, id) => `${fid}--${id}`;
+    const personagens = [];
+    const lugares = [];
+    const entidades = [];
+    const tecnicas = {};
+    pacotes.forEach((p, i) => {
+      const fid = ids[i];
+      const nomeMundo = mundos[i].F.franquia.nome;
+      for (const x of p.personagens) personagens.push({ ...x, id: prefixo(fid, x.id), papel: x.papel === "protagonista" ? "aliado" : x.papel, canone: { ...x.canone || {}, franquia: fid } });
+      for (const l of p.lugares) lugares.push({ ...l, nome: `${l.nome} (${nomeMundo})` });
+      for (const e of p.entidades || []) entidades.push({ ...e, id: prefixo(fid, e.id) });
+      for (const [pid, ts] of Object.entries(p.poderes?.tecnicas || {})) tecnicas[prefixo(fid, pid)] = ts;
+    });
+    const poderes = viajante.poderes || [];
+    const conversoes = ids.filter((d2) => d2 !== origem && familias.franquias[origem]).map((d2) => ({ de: origem, para: d2, ...regraDeConversao(familias, origem, d2), poderes: poderes.slice() }));
+    const v2 = { id: "viajante", nome: viajante.nome || "o viajante", genero: viajante.genero || "m", papel: "protagonista", tracos: viajante.tracos || ["deslocado", "teimoso"], metas: viajante.metas || ["achar o caminho entre os mundos", "proteger quem encontra"], voz: "calmo" };
+    personagens.unshift(v2);
+    if (poderes.length) tecnicas.viajante = poderes.slice(0, 4).map((n) => ({ nome: n, tipo: "ataque", custo: 8, efeito: `${v2.nome} usava ${n}`, sistema: familias.franquias[origem]?.[0] || "poder" }));
+    const C2 = criarCatalogoGatilhos({ extras: mundos.flatMap((m) => listaDe(m.F, "gatilhos")) });
+    const pontes = [];
+    for (let i = 0; i < mundos.length - 1; i++) {
+      const a = ids[i];
+      const b = ids[i + 1];
+      const proprios = listaDe(mundos[i].F, "gatilhos").filter((g) => g.nivel >= 3);
+      for (const g of proprios) {
+        let t3;
+        try {
+          t3 = C2.transpor(g.id, b);
+        } catch {
+          continue;
+        }
+        const alvo = (t3.candidatos || []).find((c2) => {
+          try {
+            return C2.obter(c2).nivel >= 3;
+          } catch {
+            return false;
+          }
+        }) || (t3.candidatos || [])[0];
+        if (alvo && alvo !== g.id) {
+          pontes.push({ de: a, para: b, gatilho: g.id, via: t3.via, nivelVia: t3.nivelVia, equivalente: alvo });
+          break;
+        }
+      }
+    }
+    const relogios = pacotes.map((p, i) => ({ franquia: ids[i], apos: mundos[i].apos, continuidade: mundos[i].cont || null, era: p.manifesto.canone.era, arco: p.manifesto.canone.arco }));
+    const marcosTodos = pacotes.flatMap((p, i) => p.manifesto.canone.marcos.map((m) => ({ ...m, franquia: ids[i], participantes: m.participantes.map((x) => prefixo(ids[i], x)) })));
+    const base2 = pacotes[0];
+    const regras = { ...base2.regras, magia: { tipo: pacotes.map((p) => p.regras.magia.tipo).filter((x) => x && x !== "nenhuma").join(" / ") || "nenhuma", tags: [] }, cosmologia: { tipo: mundos.map((m) => m.F.franquia.nome).join(", "), tags: [] } };
+    const manifesto = {
+      id: `crossover-${ids.join("-")}`.slice(0, 40).replace(/-+$/, ""),
+      nome: `Crossover: ${mundos.map((m) => m.F.franquia.nome).join(" × ")}`,
+      versao: "1.0.0",
+      formato: 1,
+      enredo: "generico",
+      energia: base2.manifesto.energia,
+      canone: { franquia: ids[0], continuidade: mundos[0].cont || null, apos: mundos[0].apos, era: base2.manifesto.canone.era, arco: base2.manifesto.canone.arco, entrada: { modo: "invocacao", alma: v2.nome, sabeDoFuturo: [] }, marcos: marcosTodos.slice(0, 6) },
+      crossover: { mundos: ids, origem, relogios, conversoes, pontes }
+    };
+    return { manifesto, personagens, lugares: lugares.slice(0, 10), regras, entidades, ...Object.keys(tecnicas).length ? { poderes: { tecnicas } } : {} };
   }
 
   // engine/src/index.js

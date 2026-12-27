@@ -1,0 +1,67 @@
+{
+ "lugares": [
+  {
+   "id": "reino-trevo",
+   "nome": "Reino Trevo",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "reino-espadas",
+   "nome": "Reino de Espadas",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "reino-diamante",
+   "nome": "Reino de Diamante",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "reino-coracao",
+   "nome": "Reino de Coração",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "terra-do-sol",
+   "nome": "Terra do Sol",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "igreja-hage",
+   "nome": "igreja do vilarejo onde Asta e Yuno cresceram",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "templo-submarino",
+   "nome": "Templo Submarino",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "floresta-bruxas",
+   "nome": "Floresta das Bruxas",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "base-touros",
+   "nome": "base dos Touros Negros",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  }
+ ]
+}

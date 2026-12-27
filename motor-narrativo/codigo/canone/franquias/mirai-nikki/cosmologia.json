@@ -1,0 +1,80 @@
+{
+ "eras": [
+  {
+   "id": "era-deus",
+   "nome": "O deus que está morrendo",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Deus Ex Machina, deus do espaço e do tempo, chega ao fim da vida e precisa de um sucessor",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "era-jogo",
+   "nome": "O jogo de sobrevivência",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "doze donos de diários do futuro lutam até sobrar um, que vira deus",
+   "fontes": [
+    "wp-mn"
+   ]
+  },
+  {
+   "id": "era-terceiro-mundo",
+   "nome": "O terceiro mundo",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "no mundo criado por Yuno e Murumuru o jogo chega ao fim",
+   "fontes": [
+    "wp-mn"
+   ]
+  },
+  {
+   "id": "era-dez-mil-anos",
+   "nome": "Dez mil anos depois",
+   "ancora": "depois-da-obra",
+   "ordem": 4,
+   "descricao": "Yukiteru e a Yuno do terceiro mundo se reencontram como deuses",
+   "fontes": [
+    "wp-mn"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "primeiro-mundo",
+   "nome": "primeiro mundo",
+   "descricao": "o mundo original",
+   "fontes": [
+    "wp-mn"
+   ]
+  },
+  {
+   "id": "segundo-mundo",
+   "nome": "segundo mundo",
+   "descricao": "a linha do tempo alternativa de Yuno",
+   "fontes": [
+    "wp-mn"
+   ]
+  },
+  {
+   "id": "terceiro-mundo",
+   "nome": "terceiro mundo",
+   "descricao": "criado por Yuno e Murumuru",
+   "fontes": [
+    "wp-mn"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "sucessao-divina",
+   "nome": "a sucessão de Deus",
+   "descricao": "o último dono de diário vivo se torna o novo deus do espaço e do tempo",
+   "fontes": [
+    "wp-mn"
+   ]
+  }
+ ]
+}

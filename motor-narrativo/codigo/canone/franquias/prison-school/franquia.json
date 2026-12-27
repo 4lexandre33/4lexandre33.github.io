@@ -1,0 +1,83 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "anibase-ps",
+   "titulo": "Prison School — AniBase (16 personagens)",
+   "url": "https://anibase.net/en/anime/1vdYB/Prison-School"
+  },
+  {
+   "id": "wp-ps",
+   "titulo": "Prison School — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Prison_School"
+  },
+  {
+   "id": "tvt-ps",
+   "titulo": "Characters / Prison School — TV Tropes",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/PrisonSchool"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Prison School (mangá, 28 volumes)",
+   "tipo": "manga",
+   "anos": "2011–2017",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Prison School (anime, J.C.Staff)",
+   "tipo": "anime",
+   "anos": "2015",
+   "cont": "anime"
+  },
+  {
+   "id": "drama",
+   "titulo": "Prison School (drama)",
+   "tipo": "live-action",
+   "anos": "2015",
+   "cont": "drama"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "drama",
+   "nome": "drama live-action",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "comedia",
+  "escolar"
+ ],
+ "tags": [
+  "adulto"
+ ],
+ "id": "prison-school",
+ "nome": "Prison School",
+ "criadores": [
+  "Akira Hiramoto"
+ ],
+ "referencias": {
+  "arcos": [
+   "Prisão",
+   "Tentativas de fuga",
+   "Plano de expulsão",
+   "Festival Esportivo",
+   "Final"
+  ],
+  "fonte": "wp-ps",
+  "personagensNomeados": 16
+ }
+}

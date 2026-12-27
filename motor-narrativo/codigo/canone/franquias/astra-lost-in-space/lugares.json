@@ -1,0 +1,67 @@
+{
+ "lugares": [
+  {
+   "id": "escola-caird",
+   "nome": "Escola Caird",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "mcpa",
+   "nome": "McPa",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "nave-astra",
+   "nome": "nave Astra",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "vilavurs",
+   "nome": "Vilavurs",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "shummoor",
+   "nome": "Shummoor",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "arispade",
+   "nome": "Arispade",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "icriss",
+   "nome": "Icriss",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "galem",
+   "nome": "Galem",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "vixia",
+   "nome": "Vixia",
+   "fontes": [
+    "wp-astra"
+   ]
+  }
+ ]
+}

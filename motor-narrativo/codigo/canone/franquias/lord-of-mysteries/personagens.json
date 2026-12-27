@@ -1,0 +1,866 @@
+{
+ "personagens": [
+  {
+   "id": "klein",
+   "nome": "Klein Moretti (Zhou Mingrui)",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-tarot"
+    },
+    {
+     "org": "nighthawks"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caminho do Vidente",
+     "sistema": "caminhos-beyonder"
+    },
+    {
+     "nome": "Sequência 0 (O Louco)",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "bili-lotm-tarot"
+   ],
+   "origem": "tingen",
+   "tracos": [
+    "transmigrado da China moderna",
+    "cauteloso"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "audrey",
+   "nome": "Audrey Hall",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-tarot"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caminho do Espectador",
+     "sistema": "caminhos-beyonder"
+    },
+    {
+     "nome": "semideusa",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "conde-hall"
+    },
+    {
+     "rel": "cão",
+     "id": "susie"
+    }
+   ],
+   "fontes": [
+    "bili-lotm-tarot"
+   ],
+   "tracos": [
+    "codinome Justiça"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "alger",
+   "nome": "Alger Wilson",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-tarot"
+    },
+    {
+     "org": "igreja-tempestades"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caminho do Marinheiro (Tirano)",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "bili-lotm-tarot"
+   ],
+   "tracos": [
+    "codinome Enforcado",
+    "capitão do Vingador Azul"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "derrick",
+   "nome": "Derrick Berg",
+   "papel": "aliado",
+   "especie": "gigante",
+   "afiliacoes": [
+    {
+     "org": "clube-tarot"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caminho do Sol",
+     "sistema": "caminhos-beyonder"
+    },
+    {
+     "nome": "Sequência 4",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "bili-lotm-tarot"
+   ],
+   "origem": "cidade-de-prata",
+   "tracos": [
+    "codinome Sol"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "emlyn",
+   "nome": "Emlyn White",
+   "papel": "aliado",
+   "especie": "vampiro",
+   "afiliacoes": [
+    {
+     "org": "clube-tarot"
+    },
+    {
+     "org": "igreja-terra"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "vampiro conde",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "bili-lotm-tarot"
+   ],
+   "tracos": [
+    "codinome Lua"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fors",
+   "nome": "Fors Wall",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-tarot"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caminho do Aprendiz",
+     "sistema": "caminhos-beyonder"
+    },
+    {
+     "nome": "Sequência 4",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "benfeitora",
+     "id": "anlisa"
+    }
+   ],
+   "fontes": [
+    "bili-lotm-tarot"
+   ],
+   "tracos": [
+    "codinome Mágico",
+    "escritora"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cattleya",
+   "nome": "Cattleya",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-tarot"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mãe adotiva",
+     "id": "bernadette"
+    }
+   ],
+   "fontes": [
+    "bili-lotm-tarot"
+   ],
+   "tracos": [
+    "codinome Eremita",
+    "ex-almirante pirata"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hugh",
+   "nome": "Hugh Dilcher",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-tarot"
+    },
+    {
+     "org": "departamento-9"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "bili-lotm-tarot"
+   ],
+   "tracos": [
+    "codinome Julgamento",
+    "caçadora de recompensas"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "leonard",
+   "nome": "Leonard Mitchell",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-tarot"
+    },
+    {
+     "org": "nighthawks"
+    },
+    {
+     "org": "noite-eterna"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Bispo do Medo (Sequência 3)",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tgw-lotm-tarot"
+   ],
+   "tracos": [
+    "codinome Estrela",
+    "hospeda o parasita Pallez Zoroast"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dunn",
+   "nome": "Dunn Smith",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nighthawks"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Andarilho dos Sonhos",
+     "sistema": "caminhos-beyonder"
+    },
+    {
+     "nome": "Pesadelo",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvt-lotm"
+   ],
+   "tracos": [
+    "capitão dos Nighthawks de Tingen"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "daly",
+   "nome": "Daly Simone",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nighthawks"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caminho da Morte (Guardiã, Sequência 5)",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvt-lotm"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "old-neil",
+   "nome": "Velho Neil",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nighthawks"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "jd-lotm-v1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "frank",
+   "nome": "Frank",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "cogumelos",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvt-lotm"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "antigonus",
+   "nome": "Antigonus",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-lotm"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mr-a",
+   "nome": "Sr. A",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ordem-aurora"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Pastor",
+     "sistema": "caminhos-beyonder"
+    },
+    {
+     "nome": "Bispo da Rosa",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvt-lotm"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sharron",
+   "nome": "Sharron",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "escola-rosa"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Espectro (Sequência 5)",
+     "sistema": "caminhos-beyonder"
+    },
+    {
+     "nome": "Boneca Vodu (Sequência 4)",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvt-lotm"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "edwina",
+   "nome": "Edwina Edwards",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho da Torre Branca (Polímata, Sequência 6)",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvt-lotm"
+   ],
+   "tracos": [
+    "vice-almirante Iceberg"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "danitz",
+   "nome": "Danitz",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-lotm"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ince",
+   "nome": "Ince Zangwill",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-lotm"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "azik",
+   "nome": "Azik",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-lotm"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arrodes",
+   "nome": "Arrodes",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "espelho mágico",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "qd-lotm-seres"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "deusa-noite",
+   "nome": "Deusa da Noite Eterna",
+   "papel": "deus",
+   "especie": "deus",
+   "afiliacoes": [
+    {
+     "org": "noite-eterna"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caminho da Escuridão, Sequência 0",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvt-lotm"
+   ],
+   "tracos": [
+    "também veio da era moderna"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ouroboros",
+   "nome": "Ouroboros",
+   "papel": "anjo",
+   "especie": "anjo",
+   "afiliacoes": [
+    {
+     "org": "ordem-aurora"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caminho da Roda da Fortuna, Sequência 1",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvt-lotm"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lilith",
+   "nome": "Lilith",
+   "papel": "lenda",
+   "especie": "vampiro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "qd-lotm-seres"
+   ],
+   "tracos": [
+    "ancestral dos vampiros"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "roselle",
+   "nome": "Imperador Roselle (Huang Tao)",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "bernadette"
+    }
+   ],
+   "fontes": [
+    "qd-lotm-seres"
+   ],
+   "tracos": [
+    "transmigrado",
+    "deixou o diário de Roselle"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bernadette",
+   "nome": "Bernadette",
+   "papel": "rainha",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "roselle"
+    },
+    {
+     "rel": "filha adotiva",
+     "id": "cattleya"
+    }
+   ],
+   "fontes": [
+    "bili-lotm-tarot"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "will",
+   "nome": "Will Auceptin",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-lotm"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "megose",
+   "nome": "Megose",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-lotm"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pallez",
+   "nome": "Pallez Zoroast",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-lotm"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "botis",
+   "nome": "Botis",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-lotm"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tudor",
+   "nome": "Tudor",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "qd-lotm-seres"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "susie",
+   "nome": "Susie",
+   "papel": "aliada",
+   "especie": "cao",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "qd-lotm-seres"
+   ],
+   "tracos": [
+    "cão de Audrey que virou Beyonder"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "daclewell",
+   "nome": "Daclewell",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "qd-lotm-seres"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "roy-gene",
+   "nome": "Roy Gene",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "qd-lotm-seres"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "soster",
+   "nome": "Soster",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "qd-lotm-seres"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "adam",
+   "nome": "Adam",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "qd-lotm-seres"
+   ],
+   "tracos": [
+    "fundou a Sociedade dos Eremitas do Crepúsculo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "william-evans",
+   "nome": "William Evans",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "qd-lotm-seres"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "amon",
+   "nome": "Amon",
+   "papel": "vilão",
+   "especie": "anjo",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Anjo do Tempo",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "bili-lotm-tarot"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nibs",
+   "nome": "Nibs",
+   "papel": "vilão",
+   "especie": "vampiro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "bili-lotm-tarot"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "anlisa",
+   "nome": "Anlisa",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "bili-lotm-tarot"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "conde-hall",
+   "nome": "Conde Hall",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "audrey"
+    }
+   ],
+   "fontes": [
+    "bili-lotm-tarot"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "george-iii",
+   "nome": "Rei George III",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "bili-lotm-tarot"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chick",
+   "nome": "Chick",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "bili-lotm-tarot"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lanevus",
+   "nome": "Lanevus",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "jd-lotm-v1"
+   ],
+   "genero": "m"
+  }
+ ]
+}

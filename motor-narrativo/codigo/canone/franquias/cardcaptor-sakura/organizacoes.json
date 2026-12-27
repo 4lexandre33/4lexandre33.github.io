@@ -1,0 +1,61 @@
+{
+ "organizacoes": [
+  {
+   "id": "familia-kinomoto",
+   "nome": "família Kinomoto",
+   "lideres": [
+    "fujitaka"
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "familia-daidouji",
+   "nome": "família Daidouji",
+   "lideres": [
+    "sonomi"
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "cla-li",
+   "nome": "clã Li",
+   "lideres": [
+    "yelan"
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "guardioes-clow",
+   "nome": "guardiões de Clow",
+   "lideres": [
+    "kero"
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "lado-eriol",
+   "nome": "casa de Eriol",
+   "lideres": [
+    "eriol"
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "turma",
+   "nome": "turma de Sakura",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  }
+ ]
+}

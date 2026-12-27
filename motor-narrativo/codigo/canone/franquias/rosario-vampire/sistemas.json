@@ -1,0 +1,21 @@
+{
+ "sistemas": [
+  {
+   "id": "youkai",
+   "nome": "forma de monstro e selos",
+   "recurso": "youkai",
+   "regras": [
+    "na academia os monstros vivem disfarçados de humanos",
+    "cada monstro tem sua forma verdadeira e seus poderes"
+   ],
+   "limites": [
+    "o rosário sela a personalidade vampira de Moka; tirá-lo a transforma",
+    "humanos descobertos no campus devem ser mortos"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-rv"
+   ]
+  }
+ ]
+}

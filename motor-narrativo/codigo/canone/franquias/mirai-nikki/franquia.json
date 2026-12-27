@@ -1,0 +1,87 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-mn",
+   "titulo": "Future Diary — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Future_Diary"
+  },
+  {
+   "id": "wp-mn-personagens",
+   "titulo": "List of Future Diary characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Future_Diary_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Mirai Nikki (mangá, 12 volumes)",
+   "tipo": "manga",
+   "anos": "2006–2010",
+   "cont": "manga"
+  },
+  {
+   "id": "redial",
+   "titulo": "Mirai Nikki Redial (epílogo)",
+   "tipo": "manga",
+   "anos": "2013",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Mirai Nikki (anime, Asread)",
+   "tipo": "anime",
+   "anos": "2011–2012",
+   "cont": "anime"
+  },
+  {
+   "id": "paradox",
+   "titulo": "Mirai Nikki Paradox",
+   "tipo": "manga",
+   "anos": "",
+   "cont": "paradox"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "paradox",
+   "nome": "Paradox, linha alternativa com Aru",
+   "canonicidade": "divergente",
+   "divergeDe": "manga",
+   "divergeEm": "ev-yuki-diario"
+  }
+ ],
+ "generos": [
+  "suspense",
+  "sobrevivencia",
+  "psicologico"
+ ],
+ "tags": [
+  "jogo-mortal"
+ ],
+ "id": "mirai-nikki",
+ "nome": "Mirai Nikki (Future Diary)",
+ "criadores": [
+  "Sakae Esuno"
+ ],
+ "referencias": {
+  "arcos": [
+   "Início do jogo",
+   "Kurusu e a polícia",
+   "O prefeito Bacchus",
+   "Terceiro mundo e final"
+  ],
+  "fonte": "wp-mn",
+  "personagensNomeados": 31
+ }
+}

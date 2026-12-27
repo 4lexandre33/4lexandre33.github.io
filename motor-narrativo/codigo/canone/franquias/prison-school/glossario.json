@@ -1,0 +1,31 @@
+{
+ "termos": [
+  {
+   "id": "csub-termo",
+   "termo": "Conselho Subterrâneo",
+   "original": "ura seitokai",
+   "def": "o conselho que aplica o código antigo",
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "dto",
+   "termo": "DTO",
+   "original": "danshi taigaku operation",
+   "def": "o plano de expulsão dos meninos",
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "bloco-termo",
+   "termo": "bloco prisional",
+   "original": "keimusho",
+   "def": "a prisão da escola",
+   "fontes": [
+    "wp-ps"
+   ]
+  }
+ ]
+}

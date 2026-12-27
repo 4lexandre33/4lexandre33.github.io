@@ -1,0 +1,21 @@
+{
+ "sistemas": [
+  {
+   "id": "celulas-gourmet",
+   "nome": "células gourmet",
+   "recurso": "celulas-gourmet",
+   "regras": [
+    "as células gourmet aumentam a força de quem come os ingredientes certos",
+    "cada caçador monta seu cardápio completo de ingredientes raros"
+   ],
+   "limites": [
+    "ingrediente mais forte exige preparo certo",
+    "o Mundo Gourmet mata quem não está pronto"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-toriko"
+   ]
+  }
+ ]
+}

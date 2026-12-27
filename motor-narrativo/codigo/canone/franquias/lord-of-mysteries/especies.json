@@ -1,0 +1,46 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "vampiro",
+   "nome": "vampiro",
+   "fontes": [
+    "bili-lotm-tarot"
+   ]
+  },
+  {
+   "id": "gigante",
+   "nome": "descendente de gigantes",
+   "fontes": [
+    "bili-lotm-tarot"
+   ]
+  },
+  {
+   "id": "deus",
+   "nome": "deus verdadeiro",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "anjo",
+   "nome": "anjo",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "cao",
+   "nome": "cão",
+   "fontes": [
+    "bili-lotm-tarot"
+   ]
+  }
+ ]
+}

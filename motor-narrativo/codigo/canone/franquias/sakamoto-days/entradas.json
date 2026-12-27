@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "novo-funcionario",
+   "nome": "entrar como novo funcionário da loja Sakamoto",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-rion-some",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-shin",
+   "nome": "acordar como Shin no dia em que vai matar Sakamoto",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-rion-some",
+   "corpo": "shin",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "antes-da-missao",
+   "nome": "voltar para antes da missão de Kindaka",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-missao-kindaka",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  }
+ ]
+}

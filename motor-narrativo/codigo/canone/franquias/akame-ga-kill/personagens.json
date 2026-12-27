@@ -1,0 +1,768 @@
+{
+ "personagens": [
+  {
+   "id": "tatsumi",
+   "nome": "Tatsumi",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "night-raid"
+    },
+    {
+     "org": "exercito-rev"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Incursio",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "origem": "vila-tatsumi",
+   "tracos": [
+    "saiu da vila para ajudá-la"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akame",
+   "nome": "Akame",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "night-raid"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Murasame",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "kurome"
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mine",
+   "nome": "Mine",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "night-raid"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Pumpkin",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "leone",
+   "nome": "Leone",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "night-raid"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Lionel",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sheele",
+   "nome": "Sheele",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "night-raid"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Extase",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lubbock",
+   "nome": "Lubbock",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "night-raid"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Cross Tail",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bulat",
+   "nome": "Bulat",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "night-raid"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Incursio",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "najenda",
+   "nome": "Najenda",
+   "papel": "chefe",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "night-raid"
+    },
+    {
+     "org": "exercito-rev"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "susanoo",
+   "nome": "Susanoo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "night-raid"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Teigu viva",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chelsea",
+   "nome": "Chelsea",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "night-raid"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Gaia Foundation",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "honest",
+   "nome": "Honest",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "imperio-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Pedra que Apaga",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "syura"
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "origem": "palacio",
+   "genero": "m"
+  },
+  {
+   "id": "imperador",
+   "nome": "Imperador",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "imperio-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Shikoutazer",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "origem": "palacio",
+   "genero": "m"
+  },
+  {
+   "id": "zank",
+   "nome": "Zank, o Executor",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Spectator",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "esdeath",
+   "nome": "Esdeath",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jaegers"
+    },
+    {
+     "org": "imperio-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Extrato do Demônio",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "aria",
+   "nome": "Aria",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "origem": "mansao-aria",
+   "genero": "f"
+  },
+  {
+   "id": "ogre",
+   "nome": "Ogre",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "imperio-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nyau",
+   "nome": "Nyau",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tres-feras"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Scream",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "liver",
+   "nome": "Liver",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tres-feras"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Black Marlin",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "daidara",
+   "nome": "Daidara",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tres-feras"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Belvark",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "budo",
+   "nome": "Budo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "imperio-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Adramelech",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "syura",
+   "nome": "Syura",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "imperio-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Shambhala",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "honest"
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wave",
+   "nome": "Wave",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jaegers"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Grand Chariot",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kurome",
+   "nome": "Kurome",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jaegers"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Yatsufusa",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "akame"
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "seryu",
+   "nome": "Seryu Ubiquitous",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jaegers"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Hecatoncheir (Koro)",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mentor",
+     "id": "ogre"
+    }
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "stylish",
+   "nome": "Dr. Stylish",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "imperio-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Perfector",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "run",
+   "nome": "Run",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jaegers"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Mastema",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bols",
+   "nome": "Bols",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jaegers"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Rubicante",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gozuki",
+   "nome": "Gozuki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sete-elite"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Murasame",
+     "sistema": "teigu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cornelia",
+   "nome": "Cornelia",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sete-elite"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ieyasu",
+   "nome": "Ieyasu",
+   "papel": "amigo",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "origem": "vila-tatsumi",
+   "genero": "m"
+  },
+  {
+   "id": "sayo",
+   "nome": "Sayo",
+   "papel": "amiga",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "origem": "vila-tatsumi",
+   "genero": "f"
+  },
+  {
+   "id": "bolic",
+   "nome": "Bolic",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "caminho-da-paz"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ibara",
+   "nome": "Ibara",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rakshasa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sten",
+   "nome": "Sten",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rakshasa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mez",
+   "nome": "Mez",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rakshasa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "suzuka",
+   "nome": "Suzuka",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rakshasa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ],
+   "genero": "f"
+  }
+ ]
+}

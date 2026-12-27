@@ -1,0 +1,635 @@
+{
+ "personagens": [
+  {
+   "id": "yukiteru",
+   "nome": "Yukiteru Amano",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "donos-de-diario"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Diário Aleatório (1º)",
+     "sistema": "diarios"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "rea"
+    },
+    {
+     "rel": "pai",
+     "id": "kurou"
+    }
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "tracos": [
+    "tímido",
+    "observa sem agir"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuno",
+   "nome": "Yuno Gasai",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "donos-de-diario"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Diário Yukiteru (2º)",
+     "sistema": "diarios"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe adotiva",
+     "id": "saika"
+    },
+    {
+     "rel": "pai adotivo",
+     "id": "ushio"
+    }
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "tracos": [
+    "obcecada por Yukiteru"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "takao",
+   "nome": "Takao Hiyama",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "donos-de-diario"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Diário Assassino (3º)",
+     "sistema": "diarios"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kurusu",
+   "nome": "Keigo Kurusu",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "donos-de-diario"
+    },
+    {
+     "org": "policia"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Diário de Investigação (4º)",
+     "sistema": "diarios"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "reisuke",
+   "nome": "Reisuke Houjou",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "donos-de-diario"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Diário de Visão (5º)",
+     "sistema": "diarios"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tsubaki",
+   "nome": "Tsubaki Kasugano",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "donos-de-diario"
+    },
+    {
+     "org": "culto-omekata"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Diário de Clarividência (6º)",
+     "sistema": "diarios"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "marco",
+   "nome": "Marco Ikusaba",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "donos-de-diario"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Diário de Troca (7º)",
+     "sistema": "diarios"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceira",
+     "id": "ai"
+    },
+    {
+     "rel": "tutora",
+     "id": "kamado"
+    }
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ai",
+   "nome": "Ai Mikami",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "donos-de-diario"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Diário de Troca (7º)",
+     "sistema": "diarios"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "marco"
+    },
+    {
+     "rel": "mãe adotiva",
+     "id": "kamado"
+    }
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kamado",
+   "nome": "Kamado Ueshita",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "donos-de-diario"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Diário Blog (8º)",
+     "sistema": "diarios"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "origem": "orfanato",
+   "genero": "f"
+  },
+  {
+   "id": "minene",
+   "nome": "Minene Uryū",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "donos-de-diario"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Diário de Fuga (9º)",
+     "sistema": "diarios"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "tracos": [
+    "terrorista contra religiões"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tsukishima",
+   "nome": "Karyuudo Tsukishima",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "donos-de-diario"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Diário do Criador (10º)",
+     "sistema": "diarios"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "hinata"
+    }
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bacchus",
+   "nome": "John Bacchus",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "donos-de-diario"
+    },
+    {
+     "org": "prefeitura"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Diário do Observador (11º)",
+     "sistema": "diarios"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "tracos": [
+    "prefeito"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hirasaka",
+   "nome": "Yomotsu Hirasaka",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "donos-de-diario"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Diário da Justiça (12º)",
+     "sistema": "diarios"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aru",
+   "nome": "Aru Akise",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Diário de Detetive",
+     "sistema": "diarios"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "tracos": [
+    "detetive gênio",
+    "criado por Deus como observador"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "deus",
+   "nome": "Deus Ex Machina",
+   "papel": "deus",
+   "especie": "deus",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "espaço e tempo",
+     "sistema": "diarios"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "murumuru",
+   "nome": "Murumuru",
+   "papel": "vilã",
+   "especie": "deus",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "tracos": [
+    "serva de Deus e verdadeira mentora"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nishijima",
+   "nome": "Masumi Nishijima",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "policia"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kosaka",
+   "nome": "Ouji Kosaka",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Diário Rei Kosaka",
+     "sistema": "diarios"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hinata",
+   "nome": "Hinata Hino",
+   "papel": "amiga",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Diário da Amizade",
+     "sistema": "diarios"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "tsukishima"
+    }
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mao",
+   "nome": "Mao Nonosaka",
+   "papel": "amiga",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Diário do Amor de Hinata",
+     "sistema": "diarios"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rea",
+   "nome": "Rea Amano",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "yukiteru"
+    }
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kurou",
+   "nome": "Kurou Amano",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "yukiteru"
+    }
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "saika",
+   "nome": "Saika Gasai",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "yuno"
+    }
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ushio",
+   "nome": "Ushio Gasai",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "yuno"
+    }
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "orin",
+   "nome": "Orin Miyashiro",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "culto-omekata"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Diário do Orfanato",
+     "sistema": "diarios"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "origem": "orfanato",
+   "genero": "f"
+  },
+  {
+   "id": "tarou",
+   "nome": "Tarou Nanba",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Diário Cópia",
+     "sistema": "diarios"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "origem": "orfanato",
+   "genero": "m"
+  },
+  {
+   "id": "kurosaki",
+   "nome": "Ryuji Kurosaki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "prefeitura"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Diário do Secretário",
+     "sistema": "diarios"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "moe",
+   "nome": "Moe Wakaba",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "genero": "f"
+  }
+ ]
+}

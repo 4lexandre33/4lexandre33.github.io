@@ -1,0 +1,40 @@
+{
+ "termos": [
+  {
+   "id": "cartas-clow-termo",
+   "termo": "Cartas Clow",
+   "original": "kurou kādo",
+   "def": "as cartas criadas por Clow",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "cartas-sakura-termo",
+   "termo": "Cartas Sakura",
+   "original": "sakura kādo",
+   "def": "as cartas refeitas por Sakura",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "clear-termo",
+   "termo": "Clear Cards",
+   "original": "kuria kādo",
+   "def": "as cartas transparentes",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "julgamento-termo",
+   "termo": "Julgamento Final",
+   "original": "saigo no shinpan",
+   "def": "o teste de Yue",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  }
+ ]
+}

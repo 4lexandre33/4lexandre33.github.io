@@ -1,0 +1,82 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-ccs",
+   "titulo": "Cardcaptor Sakura — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cardcaptor_Sakura"
+  },
+  {
+   "id": "wp-ccs-personagens",
+   "titulo": "List of Cardcaptor Sakura characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Cardcaptor_Sakura_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Cardcaptor Sakura (mangá, 12 volumes)",
+   "tipo": "manga",
+   "anos": "1996–2000",
+   "cont": "manga"
+  },
+  {
+   "id": "clear-card",
+   "titulo": "Cardcaptor Sakura: Clear Card (mangá)",
+   "tipo": "manga",
+   "anos": "2016–2024",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Cardcaptor Sakura (anime, Madhouse)",
+   "tipo": "anime",
+   "anos": "1998–2000",
+   "cont": "anime"
+  },
+  {
+   "id": "filmes",
+   "titulo": "filmes de 1999 e 2000",
+   "tipo": "filme",
+   "anos": "1999–2000",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime (com a carta Esperança e Meiling)",
+   "canonicidade": "divergente",
+   "divergeDe": "manga",
+   "divergeEm": "ev-tomoyo-ajuda"
+  }
+ ],
+ "generos": [
+  "fantasia",
+  "magical-girl"
+ ],
+ "tags": [
+  "elenco-menor"
+ ],
+ "id": "cardcaptor-sakura",
+ "nome": "Cardcaptor Sakura",
+ "criadores": [
+  "CLAMP"
+ ],
+ "referencias": {
+  "arcos": [
+   "Captura das Cartas Clow",
+   "Julgamento Final",
+   "Eriol e as Cartas Sakura",
+   "Resolução",
+   "Clear Card"
+  ],
+  "fonte": "wp-ccs",
+  "personagensNomeados": 40
+ }
+}

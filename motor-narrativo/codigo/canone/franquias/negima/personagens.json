@@ -1,0 +1,1052 @@
+{
+ "personagens": [
+  {
+   "id": "negi",
+   "nome": "Negi Springfield",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    },
+    {
+     "org": "ala-alba"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "magia"
+    },
+    {
+     "nome": "Magia Erebea",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "nagi"
+    },
+    {
+     "rel": "mãe",
+     "id": "arika"
+    },
+    {
+     "rel": "parceira",
+     "id": "asuna"
+    },
+    {
+     "rel": "amiga",
+     "id": "anya"
+    }
+   ],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "tracos": [
+    "professor criança",
+    "procura o pai"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sayo",
+   "nome": "Sayo Aisaka",
+   "papel": "aluna",
+   "especie": "fantasma",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "fantasma",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuna",
+   "nome": "Yūna Akashi",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "pistola Iris Tulmentum",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kazumi",
+   "nome": "Kazumi Asakura",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "câmeras golem",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yue",
+   "nome": "Yue Ayase",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "enciclopédia mágica",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ako",
+   "nome": "Ako Izumi",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "seringa gigante",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "akira",
+   "nome": "Akira Okochi",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "misa",
+   "nome": "Misa Kakizaki",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "asuna",
+   "nome": "Asuna Kagurazaka",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada Ensis Exorcizans",
+     "sistema": "magia"
+    },
+    {
+     "nome": "anulação de magia",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "misora",
+   "nome": "Misora Kasuga",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "tênis Joculatrix Monachans",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chachamaru",
+   "nome": "Chachamaru Karakuri",
+   "papel": "aluna",
+   "especie": "androide",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "armadura e canhão orbital",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "madoka",
+   "nome": "Madoka Kugimiya",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kufei",
+   "nome": "Kū Fei",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "bastão Shintetsu Jizaikon",
+     "sistema": "magia"
+    },
+    {
+     "nome": "artes marciais",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "konoka",
+   "nome": "Konoka Konoe",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "leques Flabellum Euri",
+     "sistema": "magia"
+    },
+    {
+     "nome": "cura",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "haruna",
+   "nome": "Haruna Saotome",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caderno de desenho animado",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "setsuna",
+   "nome": "Setsuna Sakurazaki",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "makie",
+   "nome": "Makie Sasaki",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "fitas",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sakurako",
+   "nome": "Sakurako Shiina",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "sorte estranha",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mana",
+   "nome": "Mana Tatsumiya",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "armas quebra-feitiço",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chao",
+   "nome": "Chao Lingshen",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "robótica",
+     "sistema": "magia"
+    },
+    {
+     "nome": "máquina do tempo",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kaede",
+   "nome": "Kaede Nagase",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "clones ninja",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chizuru",
+   "nome": "Chizuru Naba",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fuka",
+   "nome": "Fuka Narutaki",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "clonagem",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fumika",
+   "nome": "Fumika Narutaki",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hakase",
+   "nome": "Satomi Hakase",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "robótica",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chisame",
+   "nome": "Chisame Hasegawa",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "acesso ao ciberespaço",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "evangeline",
+   "nome": "Evangeline A.K. McDowell",
+   "papel": "aluna",
+   "especie": "vampiro",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Magia Erebea",
+     "sistema": "magia"
+    },
+    {
+     "nome": "imortalidade",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nodoka",
+   "nome": "Nodoka Miyazaki",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "diário que lê pensamentos",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "natsumi",
+   "nome": "Natsumi Murakami",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "máscara Adjutor Solitarius",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ayaka",
+   "nome": "Ayaka Yukihiro",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "satsuki",
+   "nome": "Satsuki Yotsuba",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "culinária",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zazie",
+   "nome": "Zazie Rainyday",
+   "papel": "aluna",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma-3a"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "cartas cortantes",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nagi",
+   "nome": "Nagi Springfield",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ala-rubra"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "negi"
+    },
+    {
+     "rel": "esposa",
+     "id": "arika"
+    }
+   ],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "tracos": [
+    "líder da Ala Rubra",
+    "possuído pelo Mago do Começo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arika",
+   "nome": "Arika",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "negi"
+    },
+    {
+     "rel": "irmã",
+     "id": "asuna"
+    }
+   ],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "anya",
+   "nome": "Anya",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "amigo",
+     "id": "negi"
+    }
+   ],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kotaro",
+   "nome": "Kotaro Inugami",
+   "papel": "aliado",
+   "especie": "meio-demonio",
+   "afiliacoes": [
+    {
+     "org": "ala-alba"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "forma de meio-demônio",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "natsumi"
+    }
+   ],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fate",
+   "nome": "Fate Averruncus",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cosmo-entelecheia"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de pedra",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "tracos": [
+    "peão de um inimigo maior",
+    "depois substitui Negi"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mago-do-comeco",
+   "nome": "Mago do Começo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cosmo-entelecheia"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "possessão",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "godel",
+   "nome": "Kurt Gödel",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ala-rubra"
+    },
+    {
+     "org": "megalo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rakan",
+   "nome": "Jack Rakan",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ala-rubra"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "força imensa",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wilheim",
+   "nome": "Wilheim",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eishun",
+   "nome": "Eishun Konoe",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "konoka"
+    }
+   ],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "konoemon",
+   "nome": "Konoemon Konoe",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "neta",
+     "id": "konoka"
+    }
+   ],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "origem": "mahora",
+   "tracos": [
+    "diretor de Mahora"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akashi-prof",
+   "nome": "professor Akashi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "yuna"
+    }
+   ],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "poyo",
+   "nome": "Poyo Rainyday",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "zazie"
+    }
+   ],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cocone",
+   "nome": "Cocone",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "parceira",
+     "id": "misora"
+    }
+   ],
+   "fontes": [
+    "wp-negima-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tota",
+   "nome": "Tōta Konoe",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "uq-holder"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "avô",
+     "id": "negi"
+    }
+   ],
+   "fontes": [
+    "wp-negima"
+   ],
+   "genero": "m"
+  }
+ ]
+}

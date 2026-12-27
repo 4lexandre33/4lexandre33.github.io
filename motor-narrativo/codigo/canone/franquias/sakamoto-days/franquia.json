@@ -1,0 +1,63 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-sd",
+   "titulo": "Sakamoto Days — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sakamoto_Days"
+  },
+  {
+   "id": "wp-sd-personagens",
+   "titulo": "List of Sakamoto Days characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Sakamoto_Days_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Sakamoto Days (mangá, 27 volumes até 2026)",
+   "tipo": "manga",
+   "anos": "2020–",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Sakamoto Days (anime, TMS)",
+   "tipo": "anime",
+   "anos": "2025–",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "acao",
+  "comedia"
+ ],
+ "tags": [],
+ "id": "sakamoto-days",
+ "nome": "Sakamoto Days",
+ "criadores": [
+  "Yuto Suzuki"
+ ],
+ "referencias": {
+  "arcos": [
+   "Recompensa por Sakamoto",
+   "Exame da JCC",
+   "Presos do corredor da morte",
+   "Guerra contra a JAA"
+  ],
+  "fonte": "wp-sd-personagens",
+  "personagensNomeados": 64
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "organizacoes": [
+  {
+   "id": "associacao-hunter",
+   "nome": "Associação Hunter",
+   "lideres": [
+    "netero"
+   ],
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "zodiacos",
+   "nome": "os Zodíacos",
+   "lideres": [
+    "cheadle"
+   ],
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "trupe-fantasma",
+   "nome": "Trupe Fantasma (Genei Ryodan)",
+   "lideres": [
+    "chrollo"
+   ],
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "familia-zoldyck",
+   "nome": "família Zoldyck",
+   "lideres": [
+    "silva"
+   ],
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "formigas-quimera",
+   "nome": "Formigas Quimera",
+   "lideres": [
+    "meruem"
+   ],
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "guarda-real",
+   "nome": "Guarda Real do Rei",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "cla-kurta",
+   "nome": "clã Kurta",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "nostrade",
+   "nome": "família Nostrade",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "kakin-org",
+   "nome": "família real de Kakin",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "expedicao-beyond",
+   "nome": "expedição de Beyond",
+   "lideres": [
+    "beyond"
+   ],
+   "fontes": [
+    "wp-hxh"
+   ]
+  }
+ ]
+}

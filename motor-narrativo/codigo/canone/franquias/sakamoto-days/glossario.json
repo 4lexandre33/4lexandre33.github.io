@@ -1,0 +1,40 @@
+{
+ "termos": [
+  {
+   "id": "jaa-termo",
+   "termo": "JAA",
+   "original": "japan association of assassins",
+   "def": "a associação que regula os assassinos",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "ordem-termo",
+   "termo": "a Ordem",
+   "original": "ōdā",
+   "def": "a elite de assassinos da JAA",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "jcc-termo",
+   "termo": "JCC",
+   "original": "jcc",
+   "def": "a escola de assassinos",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "slur-termo",
+   "termo": "Slur",
+   "original": "surā",
+   "def": "o nome do líder inimigo",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "sistemas": [
+  {
+   "id": "reiki",
+   "nome": "energia espiritual (reiki)",
+   "recurso": "reiki",
+   "regras": [
+    "humanos com reiki forte lutam com técnicas como o Rei Gun",
+    "demônios têm energia própria (yōki)"
+   ],
+   "limites": [
+    "quanto mais forte o demônio, mais difícil atravessar a barreira",
+    "um gene demoníaco recessivo pode despertar num descendente"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-yyh"
+   ]
+  }
+ ]
+}

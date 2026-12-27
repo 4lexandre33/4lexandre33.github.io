@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "colega-da-eden",
+   "nome": "entrar como colega de turma de Anya na Eden",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-casamento",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-loid",
+   "nome": "acordar como Loid no dia em que recebe a Operação Strix",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-experimentos",
+   "corpo": "loid",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "antes-do-casamento",
+   "nome": "voltar para antes do casamento falso",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-adota-anya",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  }
+ ]
+}

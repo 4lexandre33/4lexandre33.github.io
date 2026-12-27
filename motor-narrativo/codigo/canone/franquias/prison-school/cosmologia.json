@@ -1,0 +1,54 @@
+{
+ "eras": [
+  {
+   "id": "era-tradicao",
+   "nome": "As regras antigas de Hachimitsu",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "a academia feminina mantém regras rígidas e uma prisão própria para punir infrações",
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "era-meninos",
+   "nome": "O primeiro ano com meninos",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "cinco meninos entram na academia e acabam presos",
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "era-conselhos",
+   "nome": "A guerra dos conselhos",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "o Conselho Oficial enfrenta o Conselho Subterrâneo",
+   "fontes": [
+    "wp-ps"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao",
+   "nome": "Tóquio, Japão",
+   "descricao": "a academia fica no bairro de Nerima",
+   "fontes": [
+    "wp-ps"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "codigo-escolar",
+   "nome": "código tradicional da escola",
+   "descricao": "infrações pequenas podem levar à prisão da escola",
+   "fontes": [
+    "wp-ps"
+   ]
+  }
+ ]
+}

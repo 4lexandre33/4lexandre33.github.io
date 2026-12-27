@@ -1,0 +1,910 @@
+{
+ "personagens": [
+  {
+   "id": "tsukune",
+   "nome": "Tsukune Aono",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-jornal"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "vira vampiro Primeiro Ancestral",
+     "sistema": "youkai"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "kasumi"
+    },
+    {
+     "rel": "prima",
+     "id": "kyoko"
+    }
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "tracos": [
+    "humano entre monstros",
+    "teimoso"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "moka",
+   "nome": "Moka Akashiya",
+   "papel": "protagonista",
+   "especie": "vampiro",
+   "afiliacoes": [
+    {
+     "org": "clube-jornal"
+    },
+    {
+     "org": "familia-shuzen"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "força vampira",
+     "sistema": "youkai"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "issa"
+    },
+    {
+     "rel": "mãe",
+     "id": "akasha"
+    },
+    {
+     "rel": "meia-irmã",
+     "id": "koko"
+    },
+    {
+     "rel": "meia-irmã",
+     "id": "aqua"
+    },
+    {
+     "rel": "meia-irmã",
+     "id": "kahlua"
+    }
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "tracos": [
+    "duas personalidades"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kurumu",
+   "nome": "Kurumu Kurono",
+   "papel": "aliada",
+   "especie": "sucubo",
+   "afiliacoes": [
+    {
+     "org": "clube-jornal"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "encanto de súcubo",
+     "sistema": "youkai"
+    },
+    {
+     "nome": "voo",
+     "sistema": "youkai"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "ageha"
+    }
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yukari",
+   "nome": "Yukari Sendou",
+   "papel": "aliada",
+   "especie": "bruxa",
+   "afiliacoes": [
+    {
+     "org": "clube-jornal"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "youkai"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mizore",
+   "nome": "Mizore Shirayuki",
+   "papel": "aliada",
+   "especie": "fada-da-neve",
+   "afiliacoes": [
+    {
+     "org": "clube-jornal"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "gelo",
+     "sistema": "youkai"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "tsurara"
+    }
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ruby",
+   "nome": "Ruby Tojo",
+   "papel": "aliada",
+   "especie": "bruxa",
+   "afiliacoes": [
+    {
+     "org": "clube-jornal"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "youkai"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "tutora",
+     "id": "oyakata"
+    }
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "koko",
+   "nome": "Koko Shuzen",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-shuzen"
+    },
+    {
+     "org": "clube-jornal"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "gyokuro"
+    },
+    {
+     "rel": "irmã",
+     "id": "kahlua"
+    },
+    {
+     "rel": "meia-irmã",
+     "id": "moka"
+    }
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ginei",
+   "nome": "Ginei Morioka",
+   "papel": "aliado",
+   "especie": "lobisomem",
+   "afiliacoes": [
+    {
+     "org": "clube-jornal"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "velocidade de lobisomem",
+     "sistema": "youkai"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fangfang",
+   "nome": "Fangfang Huang",
+   "papel": "aliado",
+   "especie": "yasha",
+   "afiliacoes": [
+    {
+     "org": "familia-huang"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de yasha",
+     "sistema": "youkai"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "lingling"
+    }
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lingling",
+   "nome": "Lingling Huang",
+   "papel": "aliada",
+   "especie": "jiangshi",
+   "afiliacoes": [
+    {
+     "org": "familia-huang"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "fangfang"
+    }
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tohofuhai",
+   "nome": "Tohofuhai",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-huang"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "alquimia",
+     "sistema": "youkai"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nekonome",
+   "nome": "Shizuka Nekonome",
+   "papel": "mentora",
+   "especie": "gato",
+   "afiliacoes": [
+    {
+     "org": "docentes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mikogami",
+   "nome": "Tenmei Mikogami",
+   "papel": "mentor",
+   "especie": "kishin",
+   "afiliacoes": [
+    {
+     "org": "docentes"
+    },
+    {
+     "org": "senhores-trevas"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "poder de kishin",
+     "sistema": "youkai"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "tracos": [
+    "diretor"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lilith",
+   "nome": "Lilith",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "docentes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hitomi",
+   "nome": "Hitomi Ishigami",
+   "papel": "antagonista",
+   "especie": "medusa",
+   "afiliacoes": [
+    {
+     "org": "docentes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ririko",
+   "nome": "Ririko Kagome",
+   "papel": "antagonista",
+   "especie": "lamia",
+   "afiliacoes": [
+    {
+     "org": "docentes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kotsubo",
+   "nome": "Okuto Kotsubo",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "docentes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kiria",
+   "nome": "Kiria Yoshi",
+   "papel": "vilão",
+   "especie": "quimera",
+   "afiliacoes": [
+    {
+     "org": "anti-escola"
+    },
+    {
+     "org": "fairy-tale"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hokuto",
+   "nome": "Hokuto Kaneshiro",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "anti-escola"
+    },
+    {
+     "org": "fairy-tale"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mido",
+   "nome": "Kusabi Mido",
+   "papel": "antagonista",
+   "especie": "monstrel",
+   "afiliacoes": [
+    {
+     "org": "anti-escola"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yakumaru",
+   "nome": "Mako Yakumaru",
+   "papel": "antagonista",
+   "especie": "monstrel",
+   "afiliacoes": [
+    {
+     "org": "anti-escola"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kuyo",
+   "nome": "Kuyo",
+   "papel": "antagonista",
+   "especie": "raposa",
+   "afiliacoes": [
+    {
+     "org": "comite-seguranca"
+    },
+    {
+     "org": "fairy-tale"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "fogo de raposa",
+     "sistema": "youkai"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "oyakata",
+   "nome": "Lady Oyakata",
+   "papel": "vilã",
+   "especie": "bruxa",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "youkai"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "miyamoto",
+   "nome": "Haiji Miyamoto",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caratê",
+     "sistema": "youkai"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "san",
+   "nome": "San Otonashi",
+   "papel": "aliada",
+   "especie": "sereia",
+   "afiliacoes": [
+    {
+     "org": "clube-jornal"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "voz de sirene",
+     "sistema": "youkai"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "origem": "pousada-san",
+   "genero": "f"
+  },
+  {
+   "id": "miyabi",
+   "nome": "Miyabi Fujisaki (Rei Mascarado)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tale"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "tracos": [
+    "clone da forma original de Alucard"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gyokuro",
+   "nome": "Gyokuro Shuzen",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tale"
+    },
+    {
+     "org": "familia-shuzen"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "kahlua"
+    },
+    {
+     "rel": "filha",
+     "id": "koko"
+    }
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kahlua",
+   "nome": "Kahlua Shuzen",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tale"
+    },
+    {
+     "org": "familia-shuzen"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "gyokuro"
+    },
+    {
+     "rel": "irmã",
+     "id": "koko"
+    }
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "aqua",
+   "nome": "Aqua Shuzen",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-shuzen"
+    },
+    {
+     "org": "fairy-tale"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "issa"
+    }
+   ],
+   "fontes": [
+    "wp-rv"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "akua",
+   "nome": "Akua Shuzen",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-shuzen"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "issa",
+   "nome": "Issa Shuzen",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-shuzen"
+    },
+    {
+     "org": "fairy-tale"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "moka"
+    },
+    {
+     "rel": "filha",
+     "id": "aqua"
+    }
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kanade",
+   "nome": "Kanade Kamiya",
+   "papel": "vilã",
+   "especie": "sereia",
+   "afiliacoes": [
+    {
+     "org": "fairy-tale"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "raika",
+   "nome": "Raika",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tale"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "xilong",
+   "nome": "Xilong Miao",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tale"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akasha",
+   "nome": "Akasha Bloodriver",
+   "papel": "lenda",
+   "especie": "primeiro-ancestral",
+   "afiliacoes": [
+    {
+     "org": "senhores-trevas"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "sangue de Primeiro Ancestral",
+     "sistema": "youkai"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "moka"
+    }
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "alucard",
+   "nome": "Alucard",
+   "papel": "vilão",
+   "especie": "primeiro-ancestral",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "corpo que se divide e gera ovos",
+     "sistema": "youkai"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kyoko",
+   "nome": "Kyoko Aono",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "primo",
+     "id": "tsukune"
+    }
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kasumi",
+   "nome": "Kasumi Aono",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "tsukune"
+    }
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "origem": "casa-tsukune",
+   "genero": "f"
+  },
+  {
+   "id": "tsurara",
+   "nome": "Tsurara Shirayuki",
+   "papel": "família",
+   "especie": "fada-da-neve",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "mizore"
+    }
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ageha",
+   "nome": "Ageha Kurono",
+   "papel": "família",
+   "especie": "sucubo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "kurumu"
+    }
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "genero": "f"
+  }
+ ]
+}

@@ -20,7 +20,7 @@ import { criarCatalogoGatilhos } from './gatilhos.js';
 export const FORMATO_CANONE = 1;
 export const MODULOS_CANONE = Object.freeze(['franquia', 'cosmologia', 'arcos', 'eventos', 'personagens', 'lugares', 'organizacoes', 'sistemas', 'especies', 'itens', 'glossario', 'gatilhos', 'entradas']);
 export const CANONICIDADES = Object.freeze(['principal', 'secundaria', 'divergente', 'nao-canonica']);
-export const TIPOS_OBRA = Object.freeze(['manga', 'anime', 'filme', 'jogo', 'romance', 'light-novel', 'novel', 'ova', 'especial', 'databook', 'manhua', 'donghua', 'webnovel']);
+export const TIPOS_OBRA = Object.freeze(['manga', 'anime', 'filme', 'jogo', 'romance', 'light-novel', 'novel', 'ova', 'especial', 'databook', 'manhua', 'donghua', 'webnovel', 'live-action']);
 export const ANCORAS_ERA = Object.freeze(['antes-da-obra', 'obra', 'depois-da-obra']);
 export const MODOS_ENTRADA = Object.freeze(['transmigracao', 'reencarnacao', 'insercao', 'troca-de-corpo', 'invocacao', 'regressao']);
 export const CAMPOS_MUDANCA = Object.freeze(['vivo', 'afiliacao', 'lugar', 'poder', 'papel', 'aparencia', 'relacao', 'posse']);

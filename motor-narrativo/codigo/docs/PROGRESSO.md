@@ -4,6 +4,16 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-27 · v5.79.0 · Programa CA: as 40 franquias com o núcleo pronto
+
+Mais 22 universos entraram: Hunter x Hunter, Toriko, Rosario + Vampire, Negima com UQ Holder, Sakamoto Days, Mirai Nikki, Spy x Family, Black Clover, Yu Yu Hakusho, JoJo, Highschool of the Dead, Cardcaptor Sakura com Clear Card, InuYasha com Yashahime, Rurouni Kenshin, Akame ga Kill!, Overlord, Magi com Adventure of Sinbad, Astra Lost in Space, Chobits e Fullmetal Alchemist. JoJo tem os dois universos separados (Partes 1 a 6 e 7 a 9).
+
+Também entraram Prison School e Lord of the Mysteries. Em Prison School, a meta era 20 personagens, mas as listas completas que encontrei têm 16, e baixei a meta para 16 com o motivo registrado. Em Lord of the Mysteries, a Wikipedia só fala da publicação, então usei o dicionário oficial do Qidian, o TV Tropes, um wiki do jogo e um artigo da Bilibili.
+
+Quando duas fontes discordam, deixei o fato de fora e anotei qual.
+
+O crossover já funciona. Cada franquia tem uma família de poder, e o motor decide, para cada par de mundos, se o poder de quem chega se converte, enfraquece ou é proibido, sempre com o motivo. Um viajante pode atravessar vários mundos, cada um no seu ponto da história, e o motor procura pontes entre eles: um acontecimento de um mundo que tem equivalente no outro. Todas as 40 franquias geram um capítulo de transmigração ou reencarnação.
+
 ## 2026-12-26 · v5.78.0 · Programa CA: os animes entram no motor
 
 Você pediu que o motor conhecesse o cânone de dezenas de animes, para escrever histórias desses universos e cruzá-los, e que os gatilhos tivessem níveis, do mais abstrato ao mais específico.

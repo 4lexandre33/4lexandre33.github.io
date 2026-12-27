@@ -1,0 +1,108 @@
+{
+ "organizacoes": [
+  {
+   "id": "ainz-ooal-gown",
+   "nome": "guilda Ainz Ooal Gown",
+   "lideres": [
+    "ainz"
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "guardioes",
+   "nome": "Guardiões de Andar",
+   "lideres": [
+    "albedo"
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "pleiades",
+   "nome": "Plêiades",
+   "lideres": [
+    "yuri"
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "oito-dedos",
+   "nome": "Oito Dedos",
+   "lideres": [
+    "zero"
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "seis-bracos",
+   "nome": "Seis Braços",
+   "lideres": [
+    "zero"
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "teocracia",
+   "nome": "Teocracia Slane",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "rosas-azuis",
+   "nome": "Rosas Azuis",
+   "lideres": [
+    "lakyus"
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "espadas-escuridao",
+   "nome": "Espadas da Escuridão",
+   "lideres": [
+    "peter"
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "reino-re-estize",
+   "nome": "coroa de Re-Estize",
+   "lideres": [
+    "ramposa"
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "imperio-baharuth",
+   "nome": "Império Baharuth",
+   "lideres": [
+    "jircniv"
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "exercito-libertacao",
+   "nome": "Exército de Libertação",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  }
+ ]
+}

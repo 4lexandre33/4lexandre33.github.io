@@ -1,0 +1,95 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "morto-vivo",
+   "nome": "morto-vivo",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "sucubo",
+   "nome": "súcubo",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "vampiro",
+   "nome": "vampiro",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "elfo-negro",
+   "nome": "elfo negro",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "demonio",
+   "nome": "demônio",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "insetoide",
+   "nome": "insetoide",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "homem-lagarto",
+   "nome": "homem-lagarto",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "dragao",
+   "nome": "dragão",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "anao",
+   "nome": "anão",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "doppelganger",
+   "nome": "doppelgänger",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "automato",
+   "nome": "autômato",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "golem",
+   "nome": "golem",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  }
+ ]
+}

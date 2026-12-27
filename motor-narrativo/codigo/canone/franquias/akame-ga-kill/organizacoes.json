@@ -1,0 +1,75 @@
+{
+ "organizacoes": [
+  {
+   "id": "night-raid",
+   "nome": "Night Raid",
+   "lideres": [
+    "najenda"
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "exercito-rev",
+   "nome": "Exército Revolucionário",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "imperio-org",
+   "nome": "governo do Império",
+   "lideres": [
+    "honest"
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "jaegers",
+   "nome": "Jaegers",
+   "lideres": [
+    "esdeath"
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "tres-feras",
+   "nome": "Três Feras",
+   "lideres": [
+    "liver"
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "sete-elite",
+   "nome": "Sete de Elite",
+   "lideres": [
+    "gozuki"
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "rakshasa",
+   "nome": "Quatro Rakshasa",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "caminho-da-paz",
+   "nome": "Caminho da Paz",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  }
+ ]
+}

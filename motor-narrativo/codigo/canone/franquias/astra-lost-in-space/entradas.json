@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "decimo-tripulante",
+   "nome": "entrar como um décimo aluno no acampamento",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-seira",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "corpo-de-kanata",
+   "nome": "acordar como Kanata no dia do acampamento",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-finn",
+   "corpo": "kanata",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "antes-de-galem",
+   "nome": "voltar para antes da confissão de Charce",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-polina",
+   "fontes": [
+    "wp-astra"
+   ]
+  }
+ ]
+}

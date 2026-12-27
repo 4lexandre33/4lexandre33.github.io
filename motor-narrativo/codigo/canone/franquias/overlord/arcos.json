@@ -1,0 +1,82 @@
+{
+ "arcos": [
+  {
+   "id": "arco-chegada",
+   "nome": "Chegada ao Novo Mundo",
+   "ordem": 1,
+   "obra": "light-novel",
+   "eventos": [
+    "ev-transporte",
+    "ev-carne"
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "arco-shalltear",
+   "nome": "Shalltear e E-Rantel",
+   "ordem": 2,
+   "obra": "light-novel",
+   "eventos": [
+    "ev-e-rantel",
+    "ev-shalltear"
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "arco-lagartos",
+   "nome": "Homens-lagarto",
+   "ordem": 3,
+   "obra": "light-novel",
+   "eventos": [
+    "ev-lagartos"
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "arco-oito-dedos",
+   "nome": "Sebas e os Oito Dedos",
+   "ordem": 4,
+   "obra": "light-novel",
+   "eventos": [
+    "ev-sebas-tuare"
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "arco-guerra",
+   "nome": "As guerras de Re-Estize",
+   "ordem": 5,
+   "obra": "light-novel",
+   "eventos": [
+    "ev-gazef",
+    "ev-primeira-guerra",
+    "ev-reino-feiticeiro",
+    "ev-re-estize-cai"
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "arco-reino-santo",
+   "nome": "O Reino Santo",
+   "ordem": 6,
+   "obra": "light-novel",
+   "eventos": [
+    "ev-jaldabaoth",
+    "ev-libertacao"
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  }
+ ]
+}

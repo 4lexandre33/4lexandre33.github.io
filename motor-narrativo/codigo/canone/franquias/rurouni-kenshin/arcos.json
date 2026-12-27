@@ -1,0 +1,60 @@
+{
+ "arcos": [
+  {
+   "id": "arco-toquio",
+   "nome": "Tóquio",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-encontro-kaoru",
+    "ev-hiruma",
+    "ev-kanryu",
+    "ev-jine"
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "arco-quioto",
+   "nome": "Quioto",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-shishio",
+    "ev-aoiya",
+    "ev-shishio-morre"
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "arco-jinchu",
+   "nome": "Jinchū",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-jinchu",
+    "ev-gein",
+    "ev-megumi-aizu"
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "arco-hokkaido",
+   "nome": "Hokkaido",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-ashitaro",
+    "ev-hokkaido"
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  }
+ ]
+}

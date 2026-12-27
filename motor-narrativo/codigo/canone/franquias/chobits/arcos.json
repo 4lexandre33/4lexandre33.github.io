@@ -1,0 +1,45 @@
+{
+ "arcos": [
+  {
+   "id": "arco-chi",
+   "nome": "Chi chega",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-encontra",
+    "ev-sumomo"
+   ],
+   "fontes": [
+    "wp-chobits"
+   ]
+  },
+  {
+   "id": "arco-chobits",
+   "nome": "A busca das Chobits",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-minoru",
+    "ev-livro",
+    "ev-kojima"
+   ],
+   "fontes": [
+    "wp-chobits"
+   ]
+  },
+  {
+   "id": "arco-final",
+   "nome": "A pessoa só para ela",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-programa",
+    "ev-yuzuki",
+    "ev-escolha"
+   ],
+   "fontes": [
+    "wp-chobits"
+   ]
+  }
+ ]
+}

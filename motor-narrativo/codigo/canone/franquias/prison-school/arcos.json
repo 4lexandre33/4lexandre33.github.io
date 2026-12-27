@@ -1,0 +1,70 @@
+{
+ "arcos": [
+  {
+   "id": "arco-prisao",
+   "nome": "Prisão",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-meninos-entram",
+    "ev-presos"
+   ],
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "arco-fugas",
+   "nome": "Tentativas de fuga",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-encontro-chiyo",
+    "ev-buraco"
+   ],
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "arco-expulsao",
+   "nome": "Plano de expulsão",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-dto",
+    "ev-encontro-desfeito",
+    "ev-reprieve"
+   ],
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "arco-esportes",
+   "nome": "Festival Esportivo",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-festival"
+   ],
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "arco-final",
+   "nome": "Final",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-csub-presas",
+    "ev-mari-sai",
+    "ev-chiyo-preside"
+   ],
+   "fontes": [
+    "wp-ps"
+   ]
+  }
+ ]
+}

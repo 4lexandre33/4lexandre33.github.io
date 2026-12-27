@@ -1,0 +1,76 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-fma-personagens",
+   "titulo": "List of Fullmetal Alchemist characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Fullmetal_Alchemist_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Fullmetal Alchemist (mangá)",
+   "tipo": "manga",
+   "anos": "",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Fullmetal Alchemist (anime de 2003)",
+   "tipo": "anime",
+   "anos": "",
+   "cont": "anime-2003"
+  },
+  {
+   "id": "brotherhood",
+   "titulo": "Fullmetal Alchemist: Brotherhood",
+   "tipo": "anime",
+   "anos": "",
+   "cont": "brotherhood"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "brotherhood",
+   "nome": "Brotherhood",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "anime-2003",
+   "nome": "anime de 2003",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "fantasia",
+  "acao",
+  "aventura"
+ ],
+ "tags": [
+  "alquimia"
+ ],
+ "id": "fullmetal-alchemist",
+ "nome": "Fullmetal Alchemist",
+ "criadores": [
+  "Hiromu Arakawa"
+ ],
+ "referencias": {
+  "arcos": [
+   "A transmutação humana",
+   "Liore",
+   "Laboratório 5",
+   "A morte de Hughes",
+   "Chegada de Xing",
+   "Briggs",
+   "Dia Prometido"
+  ],
+  "fonte": "wp-fma-personagens",
+  "personagensNomeados": 80
+ }
+}

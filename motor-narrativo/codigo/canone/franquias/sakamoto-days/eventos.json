@@ -1,0 +1,432 @@
+{
+ "eventos": [
+  {
+   "id": "ev-missao-kindaka",
+   "titulo": "Kindaka recruta Sakamoto, Rion, Nagumo e Uzuki para uma missão; Uzuki ataca Kindaka e o deixa em coma",
+   "ordem": 1,
+   "era": "era-lenda",
+   "participantes": [
+    "kindaka",
+    "sakamoto",
+    "rion",
+    "nagumo",
+    "uzuki"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "traicao-de-amigo",
+    "sakamoto-days:slur"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "ev-rion-some",
+   "titulo": "Rion some depois de confrontar Uzuki",
+   "ordem": 2,
+   "era": "era-lenda",
+   "participantes": [
+    "rion",
+    "uzuki"
+   ],
+   "causas": [
+    "ev-missao-kindaka"
+   ],
+   "gatilhos": [
+    "desaparecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "ev-shin-falha",
+   "titulo": "Shin falha em matar Sakamoto e passa a trabalhar na loja dele",
+   "ordem": 10,
+   "era": "era-aposentado",
+   "participantes": [
+    "shin",
+    "sakamoto",
+    "aoi"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "sakamoto-days:assassino-aposentado",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-recompensa",
+   "lugar": "loja-sakamoto"
+  },
+  {
+   "id": "ev-lu",
+   "titulo": "Sakamoto e Shin salvam Lu Xiaotang de mafiosos",
+   "ordem": 11,
+   "era": "era-aposentado",
+   "participantes": [
+    "sakamoto",
+    "shin",
+    "lu"
+   ],
+   "causas": [
+    "ev-shin-falha"
+   ],
+   "gatilhos": [
+    "pedido-de-ajuda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-recompensa"
+  },
+  {
+   "id": "ev-heisuke",
+   "titulo": "Sakamoto encoraja Heisuke, que vira freguês e aliado",
+   "ordem": 12,
+   "era": "era-aposentado",
+   "participantes": [
+    "sakamoto",
+    "heisuke"
+   ],
+   "causas": [
+    "ev-lu"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-recompensa",
+   "lugar": "loja-sakamoto"
+  },
+  {
+   "id": "ev-boiled",
+   "titulo": "Sakamoto derrota Boiled, que vai preso",
+   "ordem": 13,
+   "era": "era-aposentado",
+   "participantes": [
+    "sakamoto",
+    "boiled"
+   ],
+   "causas": [
+    "ev-heisuke"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-recompensa"
+  },
+  {
+   "id": "ev-recompensa",
+   "titulo": "a conta de Rion na JCC publica uma recompensa pela cabeça de Sakamoto",
+   "ordem": 14,
+   "era": "era-aposentado",
+   "participantes": [
+    "sakamoto",
+    "shin",
+    "lu"
+   ],
+   "causas": [
+    "ev-rion-some",
+    "ev-boiled"
+   ],
+   "gatilhos": [
+    "sakamoto-days:recompensa-pela-cabeca",
+    "alvo-com-recompensa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-recompensa"
+  },
+  {
+   "id": "ev-exame-jcc",
+   "titulo": "Sakamoto, Shin e Lu entram no exame da JCC; Gaku controla Shinaya para recrutar",
+   "ordem": 20,
+   "era": "era-aposentado",
+   "participantes": [
+    "sakamoto",
+    "shin",
+    "lu",
+    "gaku",
+    "natsuki",
+    "mafuyu",
+    "akao-akira",
+    "amane"
+   ],
+   "causas": [
+    "ev-recompensa"
+   ],
+   "gatilhos": [
+    "exame-ou-prova",
+    "espiao-no-grupo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-jcc",
+   "lugar": "jcc"
+  },
+  {
+   "id": "ev-amane-vira",
+   "titulo": "Amane colabora com Uzuki e depois muda de lado quando os colegas são pegos",
+   "ordem": 21,
+   "era": "era-aposentado",
+   "participantes": [
+    "amane",
+    "uzuki"
+   ],
+   "causas": [
+    "ev-exame-jcc"
+   ],
+   "gatilhos": [
+    "lealdade-dividida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-jcc",
+   "lugar": "jcc"
+  },
+  {
+   "id": "ev-saw",
+   "titulo": "Shin e Lu derrotam Saw; Hyo o mata",
+   "ordem": 30,
+   "era": "era-guerra",
+   "participantes": [
+    "shin",
+    "lu",
+    "saw",
+    "hyo"
+   ],
+   "causas": [
+    "ev-amane-vira"
+   ],
+   "gatilhos": [
+    "sakamoto-days:corredor-da-morte"
+   ],
+   "muda": [
+    {
+     "personagem": "saw",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-corredor"
+  },
+  {
+   "id": "ev-dump",
+   "titulo": "Osaragi mata Dump",
+   "ordem": 31,
+   "era": "era-guerra",
+   "participantes": [
+    "osaragi",
+    "dump"
+   ],
+   "causas": [
+    "ev-amane-vira"
+   ],
+   "gatilhos": [
+    "sakamoto-days:corredor-da-morte"
+   ],
+   "muda": [
+    {
+     "personagem": "dump",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-corredor"
+  },
+  {
+   "id": "ev-minimalist",
+   "titulo": "Nagumo, disfarçado de Aoi, mata Minimalist",
+   "ordem": 32,
+   "era": "era-guerra",
+   "participantes": [
+    "nagumo",
+    "minimalist"
+   ],
+   "causas": [
+    "ev-amane-vira"
+   ],
+   "gatilhos": [
+    "ameaca-a-familia"
+   ],
+   "muda": [
+    {
+     "personagem": "minimalist",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-corredor",
+   "lugar": "loja-sakamoto"
+  },
+  {
+   "id": "ev-apart",
+   "titulo": "Apart trai Slur, se alia por pouco tempo a Sakamoto e é dominado",
+   "ordem": 33,
+   "era": "era-guerra",
+   "participantes": [
+    "apart",
+    "sakamoto",
+    "uzuki"
+   ],
+   "causas": [
+    "ev-saw"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-corredor"
+  },
+  {
+   "id": "ev-uda",
+   "titulo": "Uda se explode para Uzuki escapar de Takamura",
+   "ordem": 34,
+   "era": "era-guerra",
+   "participantes": [
+    "uda",
+    "uzuki",
+    "takamura"
+   ],
+   "causas": [
+    "ev-apart"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "uda",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-corredor"
+  },
+  {
+   "id": "ev-museu",
+   "titulo": "Uzuki ataca o museu da JAA e Oki volta ao Japão",
+   "ordem": 40,
+   "era": "era-guerra",
+   "participantes": [
+    "uzuki",
+    "oki"
+   ],
+   "causas": [
+    "ev-uda"
+   ],
+   "gatilhos": [
+    "sakamoto-days:slur",
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-jaa",
+   "lugar": "museu-jaa"
+  },
+  {
+   "id": "ev-nagumo-incriminado",
+   "titulo": "Oki incrimina Nagumo, que passa para o lado de Sakamoto",
+   "ordem": 41,
+   "era": "era-guerra",
+   "participantes": [
+    "oki",
+    "nagumo",
+    "sakamoto"
+   ],
+   "causas": [
+    "ev-museu"
+   ],
+   "gatilhos": [
+    "falsa-acusacao",
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-jaa"
+  },
+  {
+   "id": "ev-kindaka-acorda",
+   "titulo": "Kindaka acorda depois de sete anos e ajuda o plano de Sakamoto contra a JAA",
+   "ordem": 42,
+   "era": "era-guerra",
+   "participantes": [
+    "kindaka",
+    "sakamoto"
+   ],
+   "causas": [
+    "ev-nagumo-incriminado"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "aposentado-volta-a-ativa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "arco": "arco-jaa",
+   "lugar": "sede-jaa"
+  },
+  {
+   "id": "ev-batalha-final",
+   "titulo": "a série entra na sua \"batalha final\"",
+   "ordem": 43,
+   "era": "era-guerra",
+   "participantes": [
+    "sakamoto",
+    "uzuki"
+   ],
+   "causas": [
+    "ev-kindaka-acorda"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sd"
+   ],
+   "arco": "arco-jaa"
+  }
+ ]
+}

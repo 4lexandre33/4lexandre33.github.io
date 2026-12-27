@@ -1,0 +1,40 @@
+{
+ "termos": [
+  {
+   "id": "reiki-termo",
+   "termo": "reiki",
+   "original": "reiki",
+   "def": "energia espiritual",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "rei-gun",
+   "termo": "Rei Gun",
+   "original": "reigan",
+   "def": "o tiro de energia de Yusuke",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "makai-termo",
+   "termo": "Makai",
+   "original": "makai",
+   "def": "o Mundo dos Demônios",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "reikai-termo",
+   "termo": "Reikai",
+   "original": "reikai",
+   "def": "o Mundo Espiritual",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  }
+ ]
+}

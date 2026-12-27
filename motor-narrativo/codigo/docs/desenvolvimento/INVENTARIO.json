@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-27T00:20:55.438Z",
+ "gerado": "2026-12-27T02:35:42.737Z",
  "totais": {
-  "modulos": 278,
-  "linhas": 33730,
-  "kb": 3271,
+  "modulos": 279,
+  "linhas": 33809,
+  "kb": 3279,
   "obraKB": 10,
   "naGeracao": 106,
   "foraDaGeracao": [
@@ -31,6 +31,7 @@
    "camadas.js",
    "canone-base.js",
    "canone-compilar.js",
+   "canone-crossover.js",
    "canone.js",
    "casar.js",
    "catalogo.js",
@@ -820,6 +821,7 @@
    "importadoPor": [
     "canone-compilar.js",
     "canone-compilar.js",
+    "canone-crossover.js",
     "index-mn.js"
    ],
    "responsabilidade": "Motor narrativo — CA-C01, CA-C05, CA-C07: base canônica por franquia (formato 1).",
@@ -837,9 +839,27 @@
     "canone-base.js"
    ],
    "importadoPor": [
+    "canone-crossover.js",
     "index-mn.js"
    ],
    "responsabilidade": "Motor narrativo — CA-C04 e CA-C06: compilar a base canônica de uma franquia num pacote jogável.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "canone-crossover.js": {
+   "linhas": 78,
+   "kb": 7.7,
+   "exportacoes": 2,
+   "imports": [
+    "canone-compilar.js",
+    "canone-base.js",
+    "gatilhos.js"
+   ],
+   "importadoPor": [
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor narrativo — CA-G01 e CA-G02: compatibilidade entre sistemas de poder e compilação de crossover.",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -2359,6 +2379,7 @@
    "importadoPor": [
     "canone-base.js",
     "canone-compilar.js",
+    "canone-crossover.js",
     "index-mn.js"
    ],
    "responsabilidade": "Motor narrativo — CA-B01 e CA-B05: gatilhos em níveis, do abstrato ao concreto.",
@@ -2437,8 +2458,8 @@
    "exposto": true
   },
   "index-mn.js": {
-   "linhas": 88,
-   "kb": 8.2,
+   "linhas": 89,
+   "kb": 8.3,
    "exportacoes": 0,
    "imports": [
     "contratos-mn.js",
@@ -2526,7 +2547,8 @@
     "cadeia-narrativa.js",
     "gatilhos.js",
     "canone-base.js",
-    "canone-compilar.js"
+    "canone-compilar.js",
+    "canone-crossover.js"
    ],
    "importadoPor": [
     "index.js"

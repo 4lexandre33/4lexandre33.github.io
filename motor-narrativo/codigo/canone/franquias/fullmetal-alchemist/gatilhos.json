@@ -1,0 +1,92 @@
+{
+ "gatilhos": [
+  {
+   "id": "fullmetal-alchemist:troca-equivalente",
+   "nivel": 3,
+   "universo": "fullmetal-alchemist",
+   "nome": "a troca equivalente",
+   "def": "para ganhar algo é preciso perder algo de igual valor, até na tentativa de trazer alguém de volta",
+   "pais": [
+    "troca-equivalente",
+    "alquimia-proibida"
+   ],
+   "exemplos": [
+    "ev-transmutacao",
+    "ev-dia-prometido"
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "fullmetal-alchemist:pedra-filosofal",
+   "nivel": 3,
+   "universo": "fullmetal-alchemist",
+   "nome": "a Pedra Filosofal",
+   "def": "o atalho para o poder sem custo é feito de vidas humanas",
+   "pais": [
+    "pedra-filosofal",
+    "atalho-proibido"
+   ],
+   "exemplos": [
+    "ev-xerxes",
+    "ev-liore"
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "fullmetal-alchemist:conspiracao-de-amestris",
+   "nivel": 3,
+   "universo": "fullmetal-alchemist",
+   "nome": "o país inteiro é um círculo",
+   "def": "o governo do herói existe para servir a um sacrifício em massa",
+   "pais": [
+    "governo-mundial-esconde",
+    "traicao-da-organizacao"
+   ],
+   "exemplos": [
+    "ev-hughes",
+    "ev-briggs"
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "fullmetal-alchemist:vinganca-de-ishval",
+   "nivel": 3,
+   "universo": "fullmetal-alchemist",
+   "nome": "a vingança de Ishval",
+   "def": "o sobrevivente de um massacre caça os alquimistas do Estado",
+   "pais": [
+    "juramento-de-vinganca",
+    "sobrevivente-unico"
+   ],
+   "exemplos": [
+    "ev-tucker"
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "fullmetal-alchemist:irmaos-elric",
+   "nivel": 4,
+   "universo": "fullmetal-alchemist",
+   "nome": "os irmãos que perderam o corpo",
+   "def": "dois irmãos procuram recuperar o que perderam na transmutação proibida",
+   "pais": [
+    "fullmetal-alchemist:troca-equivalente",
+    "alquimia-proibida"
+   ],
+   "exemplos": [
+    "ev-transmutacao"
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  }
+ ]
+}

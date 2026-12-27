@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "cartas-clow",
+   "nome": "Cartas Clow, Sakura e Clear",
+   "recurso": "cartas-clow",
+   "regras": [
+    "cada carta guarda um espírito com um poder",
+    "o báculo sela e usa as cartas",
+    "o Julgamento Final decide o novo mestre"
+   ],
+   "limites": [
+    "as cartas precisam da magia do mestre para existir",
+    "o novo mestre precisa passar no Julgamento Final de Yue"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-ccs"
+   ]
+  }
+ ]
+}

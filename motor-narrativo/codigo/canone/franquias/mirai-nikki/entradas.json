@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "decimo-terceiro-dono",
+   "nome": "entrar como um dono de diário a mais",
+   "modos": [
+    "insercao",
+    "invocacao",
+    "reencarnacao"
+   ],
+   "quando": "ev-deus-morrendo",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-yukiteru",
+   "nome": "acordar como Yukiteru no dia em que recebe o diário",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-deus-morrendo",
+   "corpo": "yukiteru",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "segundo-mundo",
+   "nome": "voltar no tempo como Yuno voltou",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-yuki-diario",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  }
+ ]
+}

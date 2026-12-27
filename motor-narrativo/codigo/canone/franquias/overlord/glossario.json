@@ -1,0 +1,40 @@
+{
+ "termos": [
+  {
+   "id": "nazarick-termo",
+   "termo": "Nazarick",
+   "original": "nazarikku",
+   "def": "a tumba da guilda",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "yggdrasil-termo",
+   "termo": "YGGDRASIL",
+   "original": "yuguodorashiru",
+   "def": "o jogo de onde vieram",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "npc",
+   "termo": "NPC",
+   "original": "npc",
+   "def": "os servos criados pelos jogadores",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "item-mundial",
+   "termo": "item de classe mundial",
+   "original": "wārudo aitemu",
+   "def": "os itens mais poderosos do jogo",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "termos": [
+  {
+   "id": "beyonder",
+   "termo": "Beyonder",
+   "original": "非凡者",
+   "def": "quem tem poderes de um caminho",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "sequencia-termo",
+   "termo": "Sequência",
+   "original": "序列",
+   "def": "o nível dentro de um caminho",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "caminho-termo",
+   "termo": "caminho",
+   "original": "途径",
+   "def": "uma das 22 linhas de poder",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "nevoa-cinza-termo",
+   "termo": "Névoa Cinza",
+   "original": "灰雾",
+   "def": "o lugar acima do mundo",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "clube-tarot-termo",
+   "termo": "Clube do Tarô",
+   "original": "塔罗会",
+   "def": "a sociedade secreta do Louco",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  }
+ ]
+}

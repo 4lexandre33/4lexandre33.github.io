@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "akame-ga-kill:assassinos-contra-o-imperio",
+   "nivel": 3,
+   "universo": "akame-ga-kill",
+   "nome": "assassinos contra o Império",
+   "def": "um grupo de assassinos mata os corruptos para preparar a revolução",
+   "pais": [
+    "grupo-de-assassinos-contra-o-imperio",
+    "injustica-social"
+   ],
+   "exemplos": [
+    "ev-aria"
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "akame-ga-kill:teigu-herdada",
+   "nivel": 3,
+   "universo": "akame-ga-kill",
+   "nome": "a Arma Imperial herdada",
+   "def": "quem morre deixa sua arma para o novato, junto com o peso do nome",
+   "pais": [
+    "heranca",
+    "arma-imperial"
+   ],
+   "exemplos": [
+    "ev-bulat"
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "akame-ga-kill:irmas-em-lados-opostos",
+   "nivel": 3,
+   "universo": "akame-ga-kill",
+   "nome": "irmãs em lados opostos",
+   "def": "duas irmãs treinadas como assassinas servem lados inimigos",
+   "pais": [
+    "rivalidade-de-irmaos",
+    "lealdade-dividida"
+   ],
+   "exemplos": [
+    "ev-akame-deserta",
+    "ev-kurome"
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "akame-ga-kill:general-de-gelo",
+   "nivel": 3,
+   "universo": "akame-ga-kill",
+   "nome": "a general apaixonada",
+   "def": "a guerreira mais forte do Império se apaixona pelo inimigo",
+   "pais": [
+    "amor-proibido",
+    "rival-mais-forte"
+   ],
+   "exemplos": [
+    "ev-esdeath-tatsumi",
+    "ev-esdeath-cai"
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "akame-ga-kill:primeiro-ministro-honest",
+   "nivel": 4,
+   "universo": "akame-ga-kill",
+   "nome": "o primeiro-ministro por trás do trono",
+   "def": "o verdadeiro dono do Império é o ministro que manipula a criança no trono",
+   "pais": [
+    "akame-ga-kill:assassinos-contra-o-imperio",
+    "rei-ou-reino-em-crise"
+   ],
+   "exemplos": [
+    "ev-honest"
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  }
+ ]
+}

@@ -24,7 +24,7 @@ export const FRANQUIAS = [
   ['hells-paradise', 'Hell\'s Paradise (Jigokuraku)', 'mangá, anime', 25, ''],
   ['hunter-x-hunter', 'Hunter x Hunter', 'mangá, anime 1999 e 2011', 45, ''],
   ['toriko', 'Toriko', 'mangá, anime', 30, 'cruzamentos oficiais com One Piece e Dragon Ball'],
-  ['prison-school', 'Prison School', 'mangá, anime', 20, 'conteúdo adulto: só fatos de enredo'],
+  ['prison-school', 'Prison School', 'mangá, anime', 16, 'conteúdo adulto: só fatos de enredo; mínimo revisto de 20 para 16 porque o elenco completo da AniBase e da Wikipedia tem 16 nomes'],
   ['rosario-vampire', 'Rosario + Vampire', 'mangá (temporadas I e II), anime', 25, 'conteúdo adulto: só fatos de enredo'],
   ['negima', 'Mahou Sensei Negima! e UQ Holder!', 'Negima (mangá, animes), UQ Holder! (continuação)', 40, 'personagens menores de idade: nenhum conteúdo sexualizado'],
   ['lord-of-mysteries', 'Lord of Mysteries', 'romance (volume 1 a 8), donghua, Circle of Inevitability (continuação)', 40, ''],

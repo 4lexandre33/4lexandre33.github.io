@@ -1,0 +1,21 @@
+{
+ "sistemas": [
+  {
+   "id": "diarios",
+   "nome": "diários do futuro",
+   "recurso": "diarios",
+   "regras": [
+    "cada diário prevê o futuro de um jeito próprio, até 90 dias",
+    "o diário avisa quando o dono vai morrer (DEAD END)"
+   ],
+   "limites": [
+    "destruir o diário mata o dono",
+    "o futuro muda quando o dono age sobre a previsão"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-mn"
+   ]
+  }
+ ]
+}

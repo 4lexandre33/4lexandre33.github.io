@@ -1,0 +1,41 @@
+{
+ "organizacoes": [
+  {
+   "id": "donos-de-diario",
+   "nome": "donos de diário",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "policia",
+   "nome": "polícia",
+   "lideres": [
+    "kurusu"
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "culto-omekata",
+   "nome": "culto Omekata",
+   "lideres": [
+    "tsubaki"
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "prefeitura",
+   "nome": "prefeitura",
+   "lideres": [
+    "bacchus"
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  }
+ ]
+}

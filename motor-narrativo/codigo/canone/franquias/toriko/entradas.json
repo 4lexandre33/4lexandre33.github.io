@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "ajudante-de-cozinha",
+   "nome": "entrar como cozinheiro novato do Hotel Gourmet",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-quatro-reis",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-komatsu",
+   "nome": "acordar como Komatsu antes de conhecer Toriko",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-quatro-reis",
+   "corpo": "komatsu",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "antes-do-festival",
+   "nome": "voltar para antes do ataque ao Festival de Culinária",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-sopa",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  }
+ ]
+}

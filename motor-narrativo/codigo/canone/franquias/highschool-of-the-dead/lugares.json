@@ -1,0 +1,53 @@
+{
+ "lugares": [
+  {
+   "id": "escola-fujimi",
+   "nome": "Escola Fujimi",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "apartamento-rika",
+   "nome": "apartamento de Rika",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "mansao-takagi",
+   "nome": "mansão Takagi",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "shopping",
+   "nome": "shopping",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "delegacia",
+   "nome": "delegacia",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "escola-shintoko",
+   "nome": "Terceira Escola Primária de Shintoko",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "aeroporto",
+   "nome": "aeroporto",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  }
+ ]
+}

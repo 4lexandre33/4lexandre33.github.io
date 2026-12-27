@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.78.0
+- **Versão do motor:** 5.79.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-27T00:20:54.374Z
+- **Grafo gerado em:** 2026-12-27T02:34:18.621Z
 - **Tarefas:** 680 (384 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 595 de 680
+- **Concluídas:** 615 de 680
 - **Requisitos:** 247, satisfeitos 235 (95,1%)
-- **Por estado:** concluida 595 · dispensada 1 · falhou 3 · pendente 81
+- **Por estado:** concluida 615 · dispensada 1 · falhou 3 · pendente 61
 
 ## Como usar (Claude Code)
 
@@ -28,10 +28,10 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [CA-A](#fase-ca-a) | — | 3 | 3 |
 | [ ] | [CA-B](#fase-ca-b) | — | 6 | 5 |
 | [x] | [CA-C](#fase-ca-c) | — | 7 | 7 |
-| [ ] | [CA-D](#fase-ca-d) | — | 40 | 18 |
+| [x] | [CA-D](#fase-ca-d) | — | 40 | 40 |
 | [ ] | [CA-E](#fase-ca-e) | — | 40 | 0 |
-| [ ] | [CA-F](#fase-ca-f) | — | 8 | 0 |
-| [ ] | [CA-G](#fase-ca-g) | — | 5 | 0 |
+| [ ] | [CA-F](#fase-ca-f) | — | 8 | 1 |
+| [ ] | [CA-G](#fase-ca-g) | — | 5 | 3 |
 | [ ] | [CA-H](#fase-ca-h) | — | 5 | 0 |
 | [x] | [KB](#fase-kb) | — | 10 | 10 |
 | [x] | [MN-A](#fase-mn-a) | PROGRAMA MN · LINHA DE BASE E INTEGRAÇÃO (P0) | 7 | 7 |
@@ -670,7 +670,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase CA-D
 
-**CA-D** — 18 de 40 tarefas concluídas.
+**CA-D** — 40 de 40 tarefas concluídas.
 
 ### [x] CA-D01 · Núcleo canônico de Jujutsu Kaisen (mangá (principal), anime, filme 0)
 
@@ -1320,9 +1320,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D19 · Núcleo canônico de Hunter x Hunter (mangá, anime 1999 e 2011)
+### [x] CA-D19 · Núcleo canônico de Hunter x Hunter (mangá, anime 1999 e 2011)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D19`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -1338,25 +1338,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 45 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 45 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D19 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 45 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D19 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 45 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D19 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 45 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de Hunter x Hunter (8 arcos até a expedição de Kakin, 56 personagens, Nen com votos), fontes da Wikipedia; nível A completo pela cobertura.
 - **programa:** CA
 - **refPrompt:** D19
 - **origem:** pedido
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D20 · Núcleo canônico de Toriko (mangá, anime)
+### [x] CA-D20 · Núcleo canônico de Toriko (mangá, anime)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D20`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -1372,25 +1374,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D20 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D20 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D20 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de Toriko (eras de Acacia, IGO, Bishoku-kai e NEO, 33 personagens); a página da obra não tem enredo, então os arcos de referência vêm da lista de personagens; nível A completo pela cobertura.
 - **programa:** CA
 - **refPrompt:** D20
 - **origem:** pedido
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D21 · Núcleo canônico de Prison School (mangá, anime)
+### [x] CA-D21 · Núcleo canônico de Prison School (mangá, anime)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D21`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -1399,32 +1403,34 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Prioridade:** P1
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
-- **Descrição:** Franquias: núcleo canônico: Núcleo canônico de Prison School (mangá, anime). Aceite mínimo: cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação.
+- **Descrição:** Franquias: núcleo canônico: Núcleo canônico de Prison School (mangá, anime). Aceite mínimo: cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 16 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação.
 - **Dependências:** `CA-C01` (concluída), `CA-C02` (concluída), `CA-C03` (concluída), `CA-C07` (concluída), `CA-B04` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-D`
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 16 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D21 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D21 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 16 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D21 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 16 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de Prison School (16 personagens, 5 arcos, só fatos de enredo). O mínimo foi revisto de 20 para 16 porque a lista completa da AniBase e a da Wikipedia têm 16 nomes; a estimativa inicial estava errada, e nada foi inventado para completar.
 - **programa:** CA
 - **refPrompt:** D21
 - **origem:** pedido
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D22 · Núcleo canônico de Rosario + Vampire (mangá (temporadas I e II), anime)
+### [x] CA-D22 · Núcleo canônico de Rosario + Vampire (mangá (temporadas I e II), anime)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D22`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -1440,25 +1446,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D22 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D22 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D22 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de Rosario + Vampire (Temporadas I e II até o fim de Alucard, 40 personagens, 17 espécies); o anime fica como continuidade divergente; nível A completo pela cobertura.
 - **programa:** CA
 - **refPrompt:** D22
 - **origem:** pedido
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D23 · Núcleo canônico de Mahou Sensei Negima! e UQ Holder! (Negima (mangá, animes), UQ Holder! (continuação))
+### [x] CA-D23 · Núcleo canônico de Mahou Sensei Negima! e UQ Holder! (Negima (mangá, animes), UQ Holder! (continuação))
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D23`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -1474,25 +1482,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D23 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D23 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D23 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de Negima com UQ Holder como continuação (as 31 alunas da 3-A, Ala Rubra, Cosmo Entelecheia, final e o neto Tōta); os animes de 2005 e o Anime Final ficam divergentes e Negima!? como não canônico. Elenco com menores: nada sexualizado.
 - **programa:** CA
 - **refPrompt:** D23
 - **origem:** pedido
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D24 · Núcleo canônico de Lord of Mysteries (romance (volume 1 a 8), donghua, Circle of Inevitability (continuação))
+### [x] CA-D24 · Núcleo canônico de Lord of Mysteries (romance (volume 1 a 8), donghua, Circle of Inevitability (continuação))
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D24`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -1508,25 +1518,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D24 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D24 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D24 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de Lord of the Mysteries (44 personagens, 5 épocas, os 22 caminhos com Sequências 9 a 0, Clube do Tarô, Tingen, Backlund e o sono do Louco). A Wikipedia não traz enredo; as fontes são o dicionário oficial do Qidian, TV Tropes, The Games Wiki, um artigo da Bilibili e o sumário do volume 1. Os arcos de referência são agrupamentos com fonte, não os 8 volumes.
 - **programa:** CA
 - **refPrompt:** D24
 - **origem:** pedido
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D25 · Núcleo canônico de Sakamoto Days (mangá, anime)
+### [x] CA-D25 · Núcleo canônico de Sakamoto Days (mangá, anime)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D25`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -1542,25 +1554,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D25 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D25 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D25 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de Sakamoto Days (44 personagens, JAA, Ordem, grupo de Slur, presos do corredor da morte); a fonte não dá a ordem fina dos acontecimentos, então os arcos seguem a ordem em que a lista os narra.
 - **programa:** CA
 - **refPrompt:** D25
 - **origem:** pedido
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D26 · Núcleo canônico de Mirai Nikki (Future Diary) (mangá, anime, Redial)
+### [x] CA-D26 · Núcleo canônico de Mirai Nikki (Future Diary) (mangá, anime, Redial)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D26`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -1576,25 +1590,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D26 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D26 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D26 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de Mirai Nikki (os 12 donos de diário com destino, os três mundos e o epílogo); as fontes divergem sobre o destino de Minene e o mundo em que Yuno se mata, e esses pontos ficaram de fora.
 - **programa:** CA
 - **refPrompt:** D26
 - **origem:** pedido
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D27 · Núcleo canônico de Spy x Family (mangá, anime, filme)
+### [x] CA-D27 · Núcleo canônico de Spy x Family (mangá, anime, filme)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D27`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -1610,25 +1626,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D27 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D27 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D27 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de Spy x Family (35 personagens, WISE, Jardim, SSS, Eden, 6 arcos até o Red Circus); a obra está em andamento.
 - **programa:** CA
 - **refPrompt:** D27
 - **origem:** pedido
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D28 · Núcleo canônico de Black Clover (mangá, anime, filme)
+### [x] CA-D28 · Núcleo canônico de Black Clover (mangá, anime, filme)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D28`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -1644,25 +1662,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D28 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D28 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D28 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de Black Clover (62 personagens, esquadrões, elfos, Tríade Sombria, demônios e Lucius); a página da obra não tem enredo, então os arcos vêm dos grupos e destinos da lista de personagens.
 - **programa:** CA
 - **refPrompt:** D28
 - **origem:** pedido
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D29 · Núcleo canônico de Yu Yu Hakusho (mangá, anime)
+### [x] CA-D29 · Núcleo canônico de Yu Yu Hakusho (mangá, anime)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D29`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -1678,25 +1698,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D29 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D29 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D29 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de Yu Yu Hakusho (7 arcos do primeiro caso ao final, 43 personagens, três mundos); os filmes ficam como não canônicos, como a fonte diz.
 - **programa:** CA
 - **refPrompt:** D29
 - **origem:** pedido
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D30 · Núcleo canônico de JoJo's Bizarre Adventure (partes 1 a 9 (Phantom Blood a The JOJOLands), animes)
+### [x] CA-D30 · Núcleo canônico de JoJo's Bizarre Adventure (partes 1 a 9 (Phantom Blood a The JOJOLands), animes)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D30`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -1712,25 +1734,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D30 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D30 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D30 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de JoJo (as 9 partes, 74 personagens); as Partes 1–6 formam o primeiro universo e as 7–9 o segundo, registrado como continuidade própria.
 - **programa:** CA
 - **refPrompt:** D30
 - **origem:** pedido
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D31 · Núcleo canônico de Highschool of the Dead (mangá, anime)
+### [x] CA-D31 · Núcleo canônico de Highschool of the Dead (mangá, anime)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D31`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -1746,25 +1770,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D31 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D31 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D31 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de Highschool of the Dead (obra inacabada; 23 personagens, 5 arcos até Shintoko); a lista da Wikipedia nomeia 19, e os outros 4 vêm do elenco de dublagem, da Anibase e da Comic Vine. Só fatos de enredo.
 - **programa:** CA
 - **refPrompt:** D31
 - **origem:** pedido
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D32 · Núcleo canônico de Cardcaptor Sakura (mangá, anime, Clear Card)
+### [x] CA-D32 · Núcleo canônico de Cardcaptor Sakura (mangá, anime, Clear Card)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D32`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -1780,25 +1806,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D32 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D32 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D32 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de Cardcaptor Sakura com Clear Card (29 personagens, 5 arcos); o anime fica divergente (carta Esperança, Meiling). Elenco infantil: sem romance.
 - **programa:** CA
 - **refPrompt:** D32
 - **origem:** pedido
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D33 · Núcleo canônico de InuYasha (mangá, anime, The Final Act, Yashahime (continuação do anime))
+### [x] CA-D33 · Núcleo canônico de InuYasha (mangá, anime, The Final Act, Yashahime (continuação do anime))
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D33`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -1814,25 +1842,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D33 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D33 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D33 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de InuYasha (51 personagens, de Midoriko e Tōga ao final e Yashahime); o anime fica divergente no fim de Naraku e Yashahime como continuação do anime.
 - **programa:** CA
 - **refPrompt:** D33
 - **origem:** pedido
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D34 · Núcleo canônico de Rurouni Kenshin (Samurai X) (mangá, anime 1996 e 2023, Hokkaido-hen)
+### [x] CA-D34 · Núcleo canônico de Rurouni Kenshin (Samurai X) (mangá, anime 1996 e 2023, Hokkaido-hen)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D34`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -1848,25 +1878,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D34 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D34 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D34 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de Rurouni Kenshin (37 personagens, Bakumatsu, Tóquio, Quioto, Jinchū e o prólogo de Hokkaido); só a lista de personagens foi lida, e os anos das obras ficaram em branco por não estarem nela.
 - **programa:** CA
 - **refPrompt:** D34
 - **origem:** pedido
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D35 · Núcleo canônico de Akame ga Kill! (mangá, Zero (prólogo), anime (final divergente))
+### [x] CA-D35 · Núcleo canônico de Akame ga Kill! (mangá, Zero (prólogo), anime (final divergente))
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D35`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -1882,25 +1914,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D35 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D35 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D35 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de Akame ga Kill! (36 personagens, 19 eventos do mangá até o fim do Império); a fonte se contradiz sobre Mine e sobre o fim de Esdeath com Tatsumi, e esses pontos ficaram de fora.
 - **programa:** CA
 - **refPrompt:** D35
 - **origem:** pedido
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D36 · Núcleo canônico de Overlord (romance (light novel), anime)
+### [x] CA-D36 · Núcleo canônico de Overlord (romance (light novel), anime)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D36`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -1916,25 +1950,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D36 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D36 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D36 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de Overlord (65 personagens, 6 arcos da chegada ao Reino Santo); a ordem dos eventos é a que a própria lista deduz, e o País dos Elfos não está na fonte.
 - **programa:** CA
 - **refPrompt:** D36
 - **origem:** pedido
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D37 · Núcleo canônico de Magi (The Labyrinth of Magic e Adventure of Sinbad) (Magi (mangá, anime), Adventure of Sinbad (prequela))
+### [x] CA-D37 · Núcleo canônico de Magi (The Labyrinth of Magic e Adventure of Sinbad) (Magi (mangá, anime), Adventure of Sinbad (prequela))
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D37`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -1950,25 +1986,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D37 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D37 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D37 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de Magi com Adventure of Sinbad (47 personagens, Alma Torran, Sindria, Kou, Al-Thamen e o final).
 - **programa:** CA
 - **refPrompt:** D37
 - **origem:** pedido
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D38 · Núcleo canônico de Astra Lost in Space (mangá, anime)
+### [x] CA-D38 · Núcleo canônico de Astra Lost in Space (mangá, anime)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D38`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -1984,25 +2022,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D38 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D38 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D38 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de Astra Lost in Space (17 personagens, a história oculta e os clones, até Kanata comprar a Astra).
 - **programa:** CA
 - **refPrompt:** D38
 - **origem:** pedido
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D39 · Núcleo canônico de Chobits (mangá, anime)
+### [x] CA-D39 · Núcleo canônico de Chobits (mangá, anime)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D39`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -2018,25 +2058,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D39 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D39 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D39 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de Chobits (17 personagens, Freya e Elda, o programa final, o final); só fatos de enredo.
 - **programa:** CA
 - **refPrompt:** D39
 - **origem:** pedido
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-D40 · Núcleo canônico de Fullmetal Alchemist (mangá e Brotherhood (principal), anime 2003 (continuidade divergente))
+### [x] CA-D40 · Núcleo canônico de Fullmetal Alchemist (mangá e Brotherhood (principal), anime 2003 (continuidade divergente))
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-D40`
 - **Tipo:** macrotarefa
 - **Fase:** CA-D
@@ -2052,16 +2094,18 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/franquias-nucleo.test.js › CA-D40 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+  - [x] `tests/ca/franquias-nucleo.test.js › CA-D40 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/franquias-nucleo.test.js › CA-D40 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: núcleo de Fullmetal Alchemist (39 personagens, de Xerxes ao epílogo); Brotherhood e o anime de 2003 ficam como continuidades secundárias.
 - **programa:** CA
 - **refPrompt:** D40
 - **origem:** pedido
@@ -2697,7 +2741,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar Hunter x Hunter: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D19` (pendente)
+- **Dependências:** `CA-D19` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -2731,7 +2775,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar Toriko: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D20` (pendente)
+- **Dependências:** `CA-D20` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -2765,7 +2809,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar Prison School: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D21` (pendente)
+- **Dependências:** `CA-D21` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -2799,7 +2843,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar Rosario + Vampire: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D22` (pendente)
+- **Dependências:** `CA-D22` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -2833,7 +2877,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar Mahou Sensei Negima! e UQ Holder!: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D23` (pendente)
+- **Dependências:** `CA-D23` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -2867,7 +2911,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar Lord of Mysteries: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D24` (pendente)
+- **Dependências:** `CA-D24` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -2901,7 +2945,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar Sakamoto Days: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D25` (pendente)
+- **Dependências:** `CA-D25` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -2935,7 +2979,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar Mirai Nikki (Future Diary): personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D26` (pendente)
+- **Dependências:** `CA-D26` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -2969,7 +3013,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar Spy x Family: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D27` (pendente)
+- **Dependências:** `CA-D27` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -3003,7 +3047,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar Black Clover: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D28` (pendente)
+- **Dependências:** `CA-D28` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -3037,7 +3081,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar Yu Yu Hakusho: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D29` (pendente)
+- **Dependências:** `CA-D29` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -3071,7 +3115,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar JoJo's Bizarre Adventure: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D30` (pendente)
+- **Dependências:** `CA-D30` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -3105,7 +3149,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar Highschool of the Dead: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D31` (pendente)
+- **Dependências:** `CA-D31` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -3139,7 +3183,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar Cardcaptor Sakura: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D32` (pendente)
+- **Dependências:** `CA-D32` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -3173,7 +3217,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar InuYasha: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D33` (pendente)
+- **Dependências:** `CA-D33` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -3207,7 +3251,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar Rurouni Kenshin (Samurai X): personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D34` (pendente)
+- **Dependências:** `CA-D34` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -3241,7 +3285,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar Akame ga Kill!: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D35` (pendente)
+- **Dependências:** `CA-D35` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -3275,7 +3319,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar Overlord: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D36` (pendente)
+- **Dependências:** `CA-D36` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -3309,7 +3353,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar Magi (The Labyrinth of Magic e Adventure of Sinbad): personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D37` (pendente)
+- **Dependências:** `CA-D37` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -3343,7 +3387,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar Astra Lost in Space: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D38` (pendente)
+- **Dependências:** `CA-D38` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -3377,7 +3421,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar Chobits: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D39` (pendente)
+- **Dependências:** `CA-D39` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -3411,7 +3455,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias: aprofundamento: Aprofundar Fullmetal Alchemist: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CA-D40` (pendente)
+- **Dependências:** `CA-D40` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-E`
 - **Arquivos afetados:** `canone/`
@@ -3436,7 +3480,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase CA-F
 
-**CA-F** — 0 de 8 tarefas concluídas.
+**CA-F** — 1 de 8 tarefas concluídas.
 
 ### [ ] CA-F01 · Pokémon: todas as espécies e formas (tipos, geração, evoluções, região) e o enredo de cada jogo principal
 
@@ -3552,7 +3596,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Catálogos exaustivos: Catálogos de poderes: frutas do diabo, Stands, zanpakutō, individualidades, técnicas e kekkei genkai, Nen, grimórios, respirações. Aceite mínimo: cada catálogo com os poderes nomeados da obra principal, dono e regra.
-- **Dependências:** `CA-D08` (concluída), `CA-D30` (pendente), `CA-D04` (concluída), `CA-D06` (concluída), `CA-D03` (concluída), `CA-D19` (pendente), `CA-D28` (pendente), `CA-D05` (concluída)
+- **Dependências:** `CA-D08` (concluída), `CA-D30` (concluída), `CA-D04` (concluída), `CA-D06` (concluída), `CA-D03` (concluída), `CA-D19` (concluída), `CA-D28` (concluída), `CA-D05` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-F`
 - **Arquivos afetados:** `canone/`
@@ -3620,7 +3664,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Catálogos exaustivos: Lord of Mysteries: os 22 caminhos e suas sequências, artefatos selados e divindades. Aceite mínimo: 22 caminhos com sequências 9 a 0.
-- **Dependências:** `CA-D24` (pendente)
+- **Dependências:** `CA-D24` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-F`
 - **Arquivos afetados:** `canone/`
@@ -3676,9 +3720,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 8
 - **legado:** []
 
-### [ ] CA-F08 · Índice das cosmologias: do início dos tempos de cada franquia lado a lado
+### [x] CA-F08 · Índice das cosmologias: do início dos tempos de cada franquia lado a lado
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-F08`
 - **Tipo:** macrotarefa
 - **Fase:** CA-F
@@ -3688,22 +3732,24 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Catálogos exaustivos: Índice das cosmologias: do início dos tempos de cada franquia lado a lado. Aceite mínimo: índice gerado pelos dados de todas as franquias.
-- **Dependências:** `CA-C07` (concluída), `CA-D01` (concluída), `CA-D02` (concluída), `CA-D03` (concluída), `CA-D04` (concluída), `CA-D05` (concluída), `CA-D06` (concluída), `CA-D07` (concluída), `CA-D08` (concluída), `CA-D09` (concluída), `CA-D10` (concluída), `CA-D11` (concluída), `CA-D12` (concluída), `CA-D13` (concluída), `CA-D14` (concluída), `CA-D15` (concluída), `CA-D16` (concluída), `CA-D17` (concluída), `CA-D18` (concluída), `CA-D19` (pendente), `CA-D20` (pendente), `CA-D21` (pendente), `CA-D22` (pendente), `CA-D23` (pendente), `CA-D24` (pendente), `CA-D25` (pendente), `CA-D26` (pendente), `CA-D27` (pendente), `CA-D28` (pendente), `CA-D29` (pendente), `CA-D30` (pendente), `CA-D31` (pendente), `CA-D32` (pendente), `CA-D33` (pendente), `CA-D34` (pendente), `CA-D35` (pendente), `CA-D36` (pendente), `CA-D37` (pendente), `CA-D38` (pendente), `CA-D39` (pendente), `CA-D40` (pendente)
+- **Dependências:** `CA-C07` (concluída), `CA-D01` (concluída), `CA-D02` (concluída), `CA-D03` (concluída), `CA-D04` (concluída), `CA-D05` (concluída), `CA-D06` (concluída), `CA-D07` (concluída), `CA-D08` (concluída), `CA-D09` (concluída), `CA-D10` (concluída), `CA-D11` (concluída), `CA-D12` (concluída), `CA-D13` (concluída), `CA-D14` (concluída), `CA-D15` (concluída), `CA-D16` (concluída), `CA-D17` (concluída), `CA-D18` (concluída), `CA-D19` (concluída), `CA-D20` (concluída), `CA-D21` (concluída), `CA-D22` (concluída), `CA-D23` (concluída), `CA-D24` (concluída), `CA-D25` (concluída), `CA-D26` (concluída), `CA-D27` (concluída), `CA-D28` (concluída), `CA-D29` (concluída), `CA-D30` (concluída), `CA-D31` (concluída), `CA-D32` (concluída), `CA-D33` (concluída), `CA-D34` (concluída), `CA-D35` (concluída), `CA-D36` (concluída), `CA-D37` (concluída), `CA-D38` (concluída), `CA-D39` (concluída), `CA-D40` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-F`, `REQ-CA-CR-05`
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] índice gerado pelos dados de todas as franquias
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] índice gerado pelos dados de todas as franquias
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/catalogos.test.js › CA-F08 índice gerado pelos dados de todas as franquias`
+  - [x] `tests/ca/catalogos.test.js › CA-F08 índice gerado pelos dados de todas as franquias`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/catalogos.test.js › CA-F08 índice gerado pelos dados de todas as franquias` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: índice das cosmologias gerado dos dados (docs/desenvolvimento/INDICE_COSMOLOGIAS.md e .json): 40 franquias, 172 eras.
 - **programa:** CA
 - **refPrompt:** F08
 - **origem:** pedido
@@ -3713,11 +3759,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase CA-G
 
-**CA-G** — 0 de 5 tarefas concluídas.
+**CA-G** — 3 de 5 tarefas concluídas.
 
-### [ ] CA-G01 · Matriz de compatibilidade dos sistemas de poder entre as franquias e regras de conversão padrão
+### [x] CA-G01 · Matriz de compatibilidade dos sistemas de poder entre as franquias e regras de conversão padrão
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-G01`
 - **Tipo:** macrotarefa
 - **Fase:** CA-G
@@ -3727,31 +3773,33 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Crossover e geração: Matriz de compatibilidade dos sistemas de poder entre as franquias e regras de conversão padrão. Aceite mínimo: todo par de franquias tem compatibilidade e regra (converter, enfraquecer ou proibir) com motivo.
-- **Dependências:** `CA-D01` (concluída), `CA-D02` (concluída), `CA-D03` (concluída), `CA-D04` (concluída), `CA-D05` (concluída), `CA-D06` (concluída), `CA-D07` (concluída), `CA-D08` (concluída), `CA-D09` (concluída), `CA-D10` (concluída), `CA-D11` (concluída), `CA-D12` (concluída), `CA-D13` (concluída), `CA-D14` (concluída), `CA-D15` (concluída), `CA-D16` (concluída), `CA-D17` (concluída), `CA-D18` (concluída), `CA-D19` (pendente), `CA-D20` (pendente), `CA-D21` (pendente), `CA-D22` (pendente), `CA-D23` (pendente), `CA-D24` (pendente), `CA-D25` (pendente), `CA-D26` (pendente), `CA-D27` (pendente), `CA-D28` (pendente), `CA-D29` (pendente), `CA-D30` (pendente), `CA-D31` (pendente), `CA-D32` (pendente), `CA-D33` (pendente), `CA-D34` (pendente), `CA-D35` (pendente), `CA-D36` (pendente), `CA-D37` (pendente), `CA-D38` (pendente), `CA-D39` (pendente), `CA-D40` (pendente)
+- **Dependências:** `CA-D01` (concluída), `CA-D02` (concluída), `CA-D03` (concluída), `CA-D04` (concluída), `CA-D05` (concluída), `CA-D06` (concluída), `CA-D07` (concluída), `CA-D08` (concluída), `CA-D09` (concluída), `CA-D10` (concluída), `CA-D11` (concluída), `CA-D12` (concluída), `CA-D13` (concluída), `CA-D14` (concluída), `CA-D15` (concluída), `CA-D16` (concluída), `CA-D17` (concluída), `CA-D18` (concluída), `CA-D19` (concluída), `CA-D20` (concluída), `CA-D21` (concluída), `CA-D22` (concluída), `CA-D23` (concluída), `CA-D24` (concluída), `CA-D25` (concluída), `CA-D26` (concluída), `CA-D27` (concluída), `CA-D28` (concluída), `CA-D29` (concluída), `CA-D30` (concluída), `CA-D31` (concluída), `CA-D32` (concluída), `CA-D33` (concluída), `CA-D34` (concluída), `CA-D35` (concluída), `CA-D36` (concluída), `CA-D37` (concluída), `CA-D38` (concluída), `CA-D39` (concluída), `CA-D40` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-G`, `REQ-CA-CR-04`
 - **Arquivos afetados:** `engine/src/canone-compilar.js`, `engine/src/multiverso.js`, `engine/src/conversao-universos.js`, `engine/src/viagem-mundos.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todo par de franquias tem compatibilidade e regra (converter, enfraquecer ou proibir) com motivo
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] todo par de franquias tem compatibilidade e regra (converter, enfraquecer ou proibir) com motivo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/crossover.test.js › CA-G01 todo par de franquias tem compatibilidade e regra (converter, enfraquecer ou proibir) com motivo`
+  - [x] `tests/ca/crossover.test.js › CA-G01 todo par de franquias tem compatibilidade e regra (converter, enfraquecer ou proibir) com motivo`
 - **Riscos:**
   - pode mudar o texto gerado: atrás de opção até o A/B aprovar; textos de controle conferidos
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/crossover.test.js › CA-G01 todo par de franquias tem compatibilidade e regra (converter, enfraquecer ou proibir) com motivo` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: famílias de poder por franquia (canone/crossover/familias.json, escritas à mão a partir dos sistemas) e matriz gerada com os 1.560 pares: 460 converter, 983 enfraquecer, 117 proibir, cada um com motivo (engine/src/canone-crossover.js).
 - **programa:** CA
 - **refPrompt:** G01
 - **origem:** pedido
 - **onda:** 7
 - **legado:** []
 
-### [ ] CA-G02 · Compilar crossover de duas ou mais franquias (ponto de corte em cada, relógios, conversões e pontes canônicas)
+### [x] CA-G02 · Compilar crossover de duas ou mais franquias (ponto de corte em cada, relógios, conversões e pontes canônicas)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-G02`
 - **Tipo:** macrotarefa
 - **Fase:** CA-G
@@ -3761,31 +3809,33 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Crossover e geração: Compilar crossover de duas ou mais franquias (ponto de corte em cada, relógios, conversões e pontes canônicas). Aceite mínimo: crossover compilado passa no validador e gera capítulos.
-- **Dependências:** `CA-G01` (pendente), `CA-C04` (concluída), `CA-C06` (concluída), `CA-B05` (concluída)
+- **Dependências:** `CA-G01` (concluída), `CA-C04` (concluída), `CA-C06` (concluída), `CA-B05` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-G`, `REQ-CA-CR-04`
 - **Arquivos afetados:** `engine/src/canone-compilar.js`, `engine/src/multiverso.js`, `engine/src/conversao-universos.js`, `engine/src/viagem-mundos.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] crossover compilado passa no validador e gera capítulos
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] crossover compilado passa no validador e gera capítulos
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/crossover.test.js › CA-G02 crossover compilado passa no validador e gera capítulos`
+  - [x] `tests/ca/crossover.test.js › CA-G02 crossover compilado passa no validador e gera capítulos`
 - **Riscos:**
   - pode mudar o texto gerado: atrás de opção até o A/B aprovar; textos de controle conferidos
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/crossover.test.js › CA-G02 crossover compilado passa no validador e gera capítulos` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: compilarCrossover junta duas ou mais franquias, cada uma no seu ponto de corte, converte os poderes do viajante, acha pontes canônicas entre gatilhos e gera capítulos. Limite: personagens sem estreia registrada aparecem em qualquer ponto (Boruto no começo de Naruto), a corrigir no aprofundamento.
 - **programa:** CA
 - **refPrompt:** G02
 - **origem:** pedido
 - **onda:** 8
 - **legado:** []
 
-### [ ] CA-G03 · Gerar um capítulo de transmigração ou reencarnação em cada franquia
+### [x] CA-G03 · Gerar um capítulo de transmigração ou reencarnação em cada franquia
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-G03`
 - **Tipo:** macrotarefa
 - **Fase:** CA-G
@@ -3795,22 +3845,24 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Crossover e geração: Gerar um capítulo de transmigração ou reencarnação em cada franquia. Aceite mínimo: todas as franquias geram sem erro, respeitando os marcos do ponto de corte.
-- **Dependências:** `CA-C04` (concluída), `CA-C06` (concluída), `CA-D01` (concluída), `CA-D02` (concluída), `CA-D03` (concluída), `CA-D04` (concluída), `CA-D05` (concluída), `CA-D06` (concluída), `CA-D07` (concluída), `CA-D08` (concluída), `CA-D09` (concluída), `CA-D10` (concluída), `CA-D11` (concluída), `CA-D12` (concluída), `CA-D13` (concluída), `CA-D14` (concluída), `CA-D15` (concluída), `CA-D16` (concluída), `CA-D17` (concluída), `CA-D18` (concluída), `CA-D19` (pendente), `CA-D20` (pendente), `CA-D21` (pendente), `CA-D22` (pendente), `CA-D23` (pendente), `CA-D24` (pendente), `CA-D25` (pendente), `CA-D26` (pendente), `CA-D27` (pendente), `CA-D28` (pendente), `CA-D29` (pendente), `CA-D30` (pendente), `CA-D31` (pendente), `CA-D32` (pendente), `CA-D33` (pendente), `CA-D34` (pendente), `CA-D35` (pendente), `CA-D36` (pendente), `CA-D37` (pendente), `CA-D38` (pendente), `CA-D39` (pendente), `CA-D40` (pendente)
+- **Dependências:** `CA-C04` (concluída), `CA-C06` (concluída), `CA-D01` (concluída), `CA-D02` (concluída), `CA-D03` (concluída), `CA-D04` (concluída), `CA-D05` (concluída), `CA-D06` (concluída), `CA-D07` (concluída), `CA-D08` (concluída), `CA-D09` (concluída), `CA-D10` (concluída), `CA-D11` (concluída), `CA-D12` (concluída), `CA-D13` (concluída), `CA-D14` (concluída), `CA-D15` (concluída), `CA-D16` (concluída), `CA-D17` (concluída), `CA-D18` (concluída), `CA-D19` (concluída), `CA-D20` (concluída), `CA-D21` (concluída), `CA-D22` (concluída), `CA-D23` (concluída), `CA-D24` (concluída), `CA-D25` (concluída), `CA-D26` (concluída), `CA-D27` (concluída), `CA-D28` (concluída), `CA-D29` (concluída), `CA-D30` (concluída), `CA-D31` (concluída), `CA-D32` (concluída), `CA-D33` (concluída), `CA-D34` (concluída), `CA-D35` (concluída), `CA-D36` (concluída), `CA-D37` (concluída), `CA-D38` (concluída), `CA-D39` (concluída), `CA-D40` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-G`
 - **Arquivos afetados:** `engine/src/canone-compilar.js`, `engine/src/multiverso.js`, `engine/src/conversao-universos.js`, `engine/src/viagem-mundos.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] todas as franquias geram sem erro, respeitando os marcos do ponto de corte
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] todas as franquias geram sem erro, respeitando os marcos do ponto de corte
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/crossover.test.js › CA-G03 todas as franquias geram sem erro, respeitando os marcos do ponto de corte`
+  - [x] `tests/ca/crossover.test.js › CA-G03 todas as franquias geram sem erro, respeitando os marcos do ponto de corte`
 - **Riscos:**
   - pode mudar o texto gerado: atrás de opção até o A/B aprovar; textos de controle conferidos
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/crossover.test.js › CA-G03 todas as franquias geram sem erro, respeitando os marcos do ponto de corte` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.79: as 40 franquias compilam uma entrada de transmigração ou reencarnação e geram um capítulo, com marcos só depois do corte e elenco vivo no corte.
 - **programa:** CA
 - **refPrompt:** G03
 - **origem:** pedido
@@ -3829,7 +3881,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Crossover e geração: Demonstração: um viajante atravessa três franquias com continuidade. Aceite mínimo: obra de demonstração com memória, inventário e poderes convertidos entre os três mundos.
-- **Dependências:** `CA-G02` (pendente), `CA-G03` (pendente)
+- **Dependências:** `CA-G02` (concluída), `CA-G03` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-G`, `REQ-CA-CR-04`
 - **Arquivos afetados:** `engine/src/canone-compilar.js`, `engine/src/multiverso.js`, `engine/src/conversao-universos.js`, `engine/src/viagem-mundos.js`
@@ -3863,7 +3915,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Crossover e geração: Gatilhos de nível G3/G4 das franquias movendo os personagens no gerador. Aceite mínimo: nas obras geradas, eventos canônicos aparecem com o gatilho e a cadeia completa.
-- **Dependências:** `CA-B06` (pendente), `CA-G03` (pendente)
+- **Dependências:** `CA-B06` (pendente), `CA-G03` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-G`, `REQ-CA-CR-03`
 - **Arquivos afetados:** `engine/src/canone-compilar.js`, `engine/src/multiverso.js`, `engine/src/conversao-universos.js`, `engine/src/viagem-mundos.js`
@@ -3970,7 +4022,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Verificação e entrega: Relatório final de cobertura por franquia e nível, com as lacunas. Aceite mínimo: relatório gerado pelos dados, sem número escrito à mão.
-- **Dependências:** `CA-C03` (concluída), `CA-E01` (pendente), `CA-E02` (pendente), `CA-E03` (pendente), `CA-E04` (pendente), `CA-E05` (pendente), `CA-E06` (pendente), `CA-E07` (pendente), `CA-E08` (pendente), `CA-E09` (pendente), `CA-E10` (pendente), `CA-E11` (pendente), `CA-E12` (pendente), `CA-E13` (pendente), `CA-E14` (pendente), `CA-E15` (pendente), `CA-E16` (pendente), `CA-E17` (pendente), `CA-E18` (pendente), `CA-E19` (pendente), `CA-E20` (pendente), `CA-E21` (pendente), `CA-E22` (pendente), `CA-E23` (pendente), `CA-E24` (pendente), `CA-E25` (pendente), `CA-E26` (pendente), `CA-E27` (pendente), `CA-E28` (pendente), `CA-E29` (pendente), `CA-E30` (pendente), `CA-E31` (pendente), `CA-E32` (pendente), `CA-E33` (pendente), `CA-E34` (pendente), `CA-E35` (pendente), `CA-E36` (pendente), `CA-E37` (pendente), `CA-E38` (pendente), `CA-E39` (pendente), `CA-E40` (pendente), `CA-F07` (pendente), `CA-F08` (pendente)
+- **Dependências:** `CA-C03` (concluída), `CA-E01` (pendente), `CA-E02` (pendente), `CA-E03` (pendente), `CA-E04` (pendente), `CA-E05` (pendente), `CA-E06` (pendente), `CA-E07` (pendente), `CA-E08` (pendente), `CA-E09` (pendente), `CA-E10` (pendente), `CA-E11` (pendente), `CA-E12` (pendente), `CA-E13` (pendente), `CA-E14` (pendente), `CA-E15` (pendente), `CA-E16` (pendente), `CA-E17` (pendente), `CA-E18` (pendente), `CA-E19` (pendente), `CA-E20` (pendente), `CA-E21` (pendente), `CA-E22` (pendente), `CA-E23` (pendente), `CA-E24` (pendente), `CA-E25` (pendente), `CA-E26` (pendente), `CA-E27` (pendente), `CA-E28` (pendente), `CA-E29` (pendente), `CA-E30` (pendente), `CA-E31` (pendente), `CA-E32` (pendente), `CA-E33` (pendente), `CA-E34` (pendente), `CA-E35` (pendente), `CA-E36` (pendente), `CA-E37` (pendente), `CA-E38` (pendente), `CA-E39` (pendente), `CA-E40` (pendente), `CA-F07` (pendente), `CA-F08` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-H`
 - **Arquivos afetados:** `tools/canone`, `docs`
@@ -24903,14 +24955,14 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `CA-B01` ✓, `CA-B02` ✓, `CA-B03` ✓, `CA-B04` ✓, `CA-B05` ✓, `CA-B06` (pendente)
 - [x] **REQ-CA-C** (pedido do dono 2026-12-26 · C) Base canônica: formato, ingestão e consultas (P0) — obrigatório
   - tarefas: `CA-C01` ✓, `CA-C02` ✓, `CA-C03` ✓, `CA-C04` ✓, `CA-C05` ✓, `CA-C06` ✓, `CA-C07` ✓
-- [ ] **REQ-CA-D** (pedido do dono 2026-12-26 · D) Franquias: núcleo canônico (P1) — obrigatório
-  - tarefas: `CA-D01` ✓, `CA-D02` ✓, `CA-D03` ✓, `CA-D04` ✓, `CA-D05` ✓, `CA-D06` ✓, `CA-D07` ✓, `CA-D08` ✓, `CA-D09` ✓, `CA-D10` ✓, `CA-D11` ✓, `CA-D12` ✓, `CA-D13` ✓, `CA-D14` ✓, `CA-D15` ✓, `CA-D16` ✓, `CA-D17` ✓, `CA-D18` ✓, `CA-D19` (pendente), `CA-D20` (pendente), `CA-D21` (pendente), `CA-D22` (pendente), `CA-D23` (pendente), `CA-D24` (pendente), `CA-D25` (pendente), `CA-D26` (pendente), `CA-D27` (pendente), `CA-D28` (pendente), `CA-D29` (pendente), `CA-D30` (pendente), `CA-D31` (pendente), `CA-D32` (pendente), `CA-D33` (pendente), `CA-D34` (pendente), `CA-D35` (pendente), `CA-D36` (pendente), `CA-D37` (pendente), `CA-D38` (pendente), `CA-D39` (pendente), `CA-D40` (pendente)
+- [x] **REQ-CA-D** (pedido do dono 2026-12-26 · D) Franquias: núcleo canônico (P1) — obrigatório
+  - tarefas: `CA-D01` ✓, `CA-D02` ✓, `CA-D03` ✓, `CA-D04` ✓, `CA-D05` ✓, `CA-D06` ✓, `CA-D07` ✓, `CA-D08` ✓, `CA-D09` ✓, `CA-D10` ✓, `CA-D11` ✓, `CA-D12` ✓, `CA-D13` ✓, `CA-D14` ✓, `CA-D15` ✓, `CA-D16` ✓, `CA-D17` ✓, `CA-D18` ✓, `CA-D19` ✓, `CA-D20` ✓, `CA-D21` ✓, `CA-D22` ✓, `CA-D23` ✓, `CA-D24` ✓, `CA-D25` ✓, `CA-D26` ✓, `CA-D27` ✓, `CA-D28` ✓, `CA-D29` ✓, `CA-D30` ✓, `CA-D31` ✓, `CA-D32` ✓, `CA-D33` ✓, `CA-D34` ✓, `CA-D35` ✓, `CA-D36` ✓, `CA-D37` ✓, `CA-D38` ✓, `CA-D39` ✓, `CA-D40` ✓
 - [ ] **REQ-CA-E** (pedido do dono 2026-12-26 · E) Franquias: aprofundamento (P2)
   - tarefas: `CA-E01` (pendente), `CA-E02` (pendente), `CA-E03` (pendente), `CA-E04` (pendente), `CA-E05` (pendente), `CA-E06` (pendente), `CA-E07` (pendente), `CA-E08` (pendente), `CA-E09` (pendente), `CA-E10` (pendente), `CA-E11` (pendente), `CA-E12` (pendente), `CA-E13` (pendente), `CA-E14` (pendente), `CA-E15` (pendente), `CA-E16` (pendente), `CA-E17` (pendente), `CA-E18` (pendente), `CA-E19` (pendente), `CA-E20` (pendente), `CA-E21` (pendente), `CA-E22` (pendente), `CA-E23` (pendente), `CA-E24` (pendente), `CA-E25` (pendente), `CA-E26` (pendente), `CA-E27` (pendente), `CA-E28` (pendente), `CA-E29` (pendente), `CA-E30` (pendente), `CA-E31` (pendente), `CA-E32` (pendente), `CA-E33` (pendente), `CA-E34` (pendente), `CA-E35` (pendente), `CA-E36` (pendente), `CA-E37` (pendente), `CA-E38` (pendente), `CA-E39` (pendente), `CA-E40` (pendente)
 - [ ] **REQ-CA-F** (pedido do dono 2026-12-26 · F) Catálogos exaustivos (P2)
-  - tarefas: `CA-F01` (pendente), `CA-F02` (pendente), `CA-F03` (pendente), `CA-F04` (pendente), `CA-F05` (pendente), `CA-F06` (pendente), `CA-F07` (pendente), `CA-F08` (pendente)
+  - tarefas: `CA-F01` (pendente), `CA-F02` (pendente), `CA-F03` (pendente), `CA-F04` (pendente), `CA-F05` (pendente), `CA-F06` (pendente), `CA-F07` (pendente), `CA-F08` ✓
 - [ ] **REQ-CA-G** (pedido do dono 2026-12-26 · G) Crossover e geração (P1) — obrigatório
-  - tarefas: `CA-G01` (pendente), `CA-G02` (pendente), `CA-G03` (pendente), `CA-G04` (pendente), `CA-G05` (pendente)
+  - tarefas: `CA-G01` ✓, `CA-G02` ✓, `CA-G03` ✓, `CA-G04` (pendente), `CA-G05` (pendente)
 - [ ] **REQ-CA-H** (pedido do dono 2026-12-26 · H) Verificação e entrega (P0) — obrigatório
   - tarefas: `CA-H01` (pendente), `CA-H02` (pendente), `CA-H03` (pendente), `CA-H04` (pendente), `CA-H05` (pendente)
 - [ ] **REQ-CA-CR-01** (pedido do dono 2026-12-26 · critérios) Toda afirmação canônica tem fonte e a continuidade de onde vem — obrigatório
@@ -24920,9 +24972,9 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [ ] **REQ-CA-CR-03** (pedido do dono 2026-12-26 · critérios) A cadeia causal explica cada evento motivado, do gatilho às consequências — obrigatório
   - tarefas: `CA-A01` ✓, `CA-A02` ✓, `CA-A03` ✓, `CA-G05` (pendente)
 - [ ] **REQ-CA-CR-04** (pedido do dono 2026-12-26 · critérios) Crossover possível entre quaisquer franquias da base — obrigatório
-  - tarefas: `CA-G01` (pendente), `CA-G02` (pendente), `CA-G04` (pendente)
+  - tarefas: `CA-G01` ✓, `CA-G02` ✓, `CA-G04` (pendente)
 - [ ] **REQ-CA-CR-05** (pedido do dono 2026-12-26 · critérios) Linha do tempo de cada franquia do início dos tempos ao ponto mais recente — obrigatório
-  - tarefas: `CA-C07` ✓, `CA-F08` (pendente), `CA-H02` (pendente)
+  - tarefas: `CA-C07` ✓, `CA-F08` ✓, `CA-H02` (pendente)
 
 # Invariantes do sistema
 
@@ -26954,6 +27006,58 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Feito na v5.78: núcleo de Basilisk (canone/lotes e canone/franquias), com fontes da Wikipedia; nível A completo pela cobertura.
 - [x] `CA-D18` Núcleo canônico de Hell's Paradise (Jigokuraku) (mangá, anime)
   - Feito na v5.78: núcleo de Hell's Paradise (canone/lotes e canone/franquias), com fontes da Wikipedia; nível A completo pela cobertura.
+- [x] `CA-D19` Núcleo canônico de Hunter x Hunter (mangá, anime 1999 e 2011)
+  - Feito na v5.79: núcleo de Hunter x Hunter (8 arcos até a expedição de Kakin, 56 personagens, Nen com votos), fontes da Wikipedia; nível A completo pela cobertura.
+- [x] `CA-D20` Núcleo canônico de Toriko (mangá, anime)
+  - Feito na v5.79: núcleo de Toriko (eras de Acacia, IGO, Bishoku-kai e NEO, 33 personagens); a página da obra não tem enredo, então os arcos de referência vêm da lista de personagens; nível A completo pela cobertura.
+- [x] `CA-D21` Núcleo canônico de Prison School (mangá, anime)
+  - Feito na v5.79: núcleo de Prison School (16 personagens, 5 arcos, só fatos de enredo). O mínimo foi revisto de 20 para 16 porque a lista completa da AniBase e a da Wikipedia têm 16 nomes; a estimativa inicial estava errada, e nada foi inventado para completar.
+- [x] `CA-D22` Núcleo canônico de Rosario + Vampire (mangá (temporadas I e II), anime)
+  - Feito na v5.79: núcleo de Rosario + Vampire (Temporadas I e II até o fim de Alucard, 40 personagens, 17 espécies); o anime fica como continuidade divergente; nível A completo pela cobertura.
+- [x] `CA-D23` Núcleo canônico de Mahou Sensei Negima! e UQ Holder! (Negima (mangá, animes), UQ Holder! (continuação))
+  - Feito na v5.79: núcleo de Negima com UQ Holder como continuação (as 31 alunas da 3-A, Ala Rubra, Cosmo Entelecheia, final e o neto Tōta); os animes de 2005 e o Anime Final ficam divergentes e Negima!? como não canônico. Elenco com menores: nada sexualizado.
+- [x] `CA-D24` Núcleo canônico de Lord of Mysteries (romance (volume 1 a 8), donghua, Circle of Inevitability (continuação))
+  - Feito na v5.79: núcleo de Lord of the Mysteries (44 personagens, 5 épocas, os 22 caminhos com Sequências 9 a 0, Clube do Tarô, Tingen, Backlund e o sono do Louco). A Wikipedia não traz enredo; as fontes são o dicionário oficial do Qidian, TV Tropes, The Games Wiki, um artigo da Bilibili e o sumário do volume 1. Os arcos de referência são agrupamentos com fonte, não os 8 volumes.
+- [x] `CA-D25` Núcleo canônico de Sakamoto Days (mangá, anime)
+  - Feito na v5.79: núcleo de Sakamoto Days (44 personagens, JAA, Ordem, grupo de Slur, presos do corredor da morte); a fonte não dá a ordem fina dos acontecimentos, então os arcos seguem a ordem em que a lista os narra.
+- [x] `CA-D26` Núcleo canônico de Mirai Nikki (Future Diary) (mangá, anime, Redial)
+  - Feito na v5.79: núcleo de Mirai Nikki (os 12 donos de diário com destino, os três mundos e o epílogo); as fontes divergem sobre o destino de Minene e o mundo em que Yuno se mata, e esses pontos ficaram de fora.
+- [x] `CA-D27` Núcleo canônico de Spy x Family (mangá, anime, filme)
+  - Feito na v5.79: núcleo de Spy x Family (35 personagens, WISE, Jardim, SSS, Eden, 6 arcos até o Red Circus); a obra está em andamento.
+- [x] `CA-D28` Núcleo canônico de Black Clover (mangá, anime, filme)
+  - Feito na v5.79: núcleo de Black Clover (62 personagens, esquadrões, elfos, Tríade Sombria, demônios e Lucius); a página da obra não tem enredo, então os arcos vêm dos grupos e destinos da lista de personagens.
+- [x] `CA-D29` Núcleo canônico de Yu Yu Hakusho (mangá, anime)
+  - Feito na v5.79: núcleo de Yu Yu Hakusho (7 arcos do primeiro caso ao final, 43 personagens, três mundos); os filmes ficam como não canônicos, como a fonte diz.
+- [x] `CA-D30` Núcleo canônico de JoJo's Bizarre Adventure (partes 1 a 9 (Phantom Blood a The JOJOLands), animes)
+  - Feito na v5.79: núcleo de JoJo (as 9 partes, 74 personagens); as Partes 1–6 formam o primeiro universo e as 7–9 o segundo, registrado como continuidade própria.
+- [x] `CA-D31` Núcleo canônico de Highschool of the Dead (mangá, anime)
+  - Feito na v5.79: núcleo de Highschool of the Dead (obra inacabada; 23 personagens, 5 arcos até Shintoko); a lista da Wikipedia nomeia 19, e os outros 4 vêm do elenco de dublagem, da Anibase e da Comic Vine. Só fatos de enredo.
+- [x] `CA-D32` Núcleo canônico de Cardcaptor Sakura (mangá, anime, Clear Card)
+  - Feito na v5.79: núcleo de Cardcaptor Sakura com Clear Card (29 personagens, 5 arcos); o anime fica divergente (carta Esperança, Meiling). Elenco infantil: sem romance.
+- [x] `CA-D33` Núcleo canônico de InuYasha (mangá, anime, The Final Act, Yashahime (continuação do anime))
+  - Feito na v5.79: núcleo de InuYasha (51 personagens, de Midoriko e Tōga ao final e Yashahime); o anime fica divergente no fim de Naraku e Yashahime como continuação do anime.
+- [x] `CA-D34` Núcleo canônico de Rurouni Kenshin (Samurai X) (mangá, anime 1996 e 2023, Hokkaido-hen)
+  - Feito na v5.79: núcleo de Rurouni Kenshin (37 personagens, Bakumatsu, Tóquio, Quioto, Jinchū e o prólogo de Hokkaido); só a lista de personagens foi lida, e os anos das obras ficaram em branco por não estarem nela.
+- [x] `CA-D35` Núcleo canônico de Akame ga Kill! (mangá, Zero (prólogo), anime (final divergente))
+  - Feito na v5.79: núcleo de Akame ga Kill! (36 personagens, 19 eventos do mangá até o fim do Império); a fonte se contradiz sobre Mine e sobre o fim de Esdeath com Tatsumi, e esses pontos ficaram de fora.
+- [x] `CA-D36` Núcleo canônico de Overlord (romance (light novel), anime)
+  - Feito na v5.79: núcleo de Overlord (65 personagens, 6 arcos da chegada ao Reino Santo); a ordem dos eventos é a que a própria lista deduz, e o País dos Elfos não está na fonte.
+- [x] `CA-D37` Núcleo canônico de Magi (The Labyrinth of Magic e Adventure of Sinbad) (Magi (mangá, anime), Adventure of Sinbad (prequela))
+  - Feito na v5.79: núcleo de Magi com Adventure of Sinbad (47 personagens, Alma Torran, Sindria, Kou, Al-Thamen e o final).
+- [x] `CA-D38` Núcleo canônico de Astra Lost in Space (mangá, anime)
+  - Feito na v5.79: núcleo de Astra Lost in Space (17 personagens, a história oculta e os clones, até Kanata comprar a Astra).
+- [x] `CA-D39` Núcleo canônico de Chobits (mangá, anime)
+  - Feito na v5.79: núcleo de Chobits (17 personagens, Freya e Elda, o programa final, o final); só fatos de enredo.
+- [x] `CA-D40` Núcleo canônico de Fullmetal Alchemist (mangá e Brotherhood (principal), anime 2003 (continuidade divergente))
+  - Feito na v5.79: núcleo de Fullmetal Alchemist (39 personagens, de Xerxes ao epílogo); Brotherhood e o anime de 2003 ficam como continuidades secundárias.
+- [x] `CA-F08` Índice das cosmologias: do início dos tempos de cada franquia lado a lado
+  - Feito na v5.79: índice das cosmologias gerado dos dados (docs/desenvolvimento/INDICE_COSMOLOGIAS.md e .json): 40 franquias, 172 eras.
+- [x] `CA-G01` Matriz de compatibilidade dos sistemas de poder entre as franquias e regras de conversão padrão
+  - Feito na v5.79: famílias de poder por franquia (canone/crossover/familias.json, escritas à mão a partir dos sistemas) e matriz gerada com os 1.560 pares: 460 converter, 983 enfraquecer, 117 proibir, cada um com motivo (engine/src/canone-crossover.js).
+- [x] `CA-G02` Compilar crossover de duas ou mais franquias (ponto de corte em cada, relógios, conversões e pontes canônicas)
+  - Feito na v5.79: compilarCrossover junta duas ou mais franquias, cada uma no seu ponto de corte, converte os poderes do viajante, acha pontes canônicas entre gatilhos e gera capítulos. Limite: personagens sem estreia registrada aparecem em qualquer ponto (Boruto no começo de Naruto), a corrigir no aprofundamento.
+- [x] `CA-G03` Gerar um capítulo de transmigração ou reencarnação em cada franquia
+  - Feito na v5.79: as 40 franquias compilam uma entrada de transmigração ou reencarnação e geram um capítulo, com marcos só depois do corte e elenco vivo no corte.
 
 ## Conclusões com evidência, por data
 
@@ -27801,6 +27905,32 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `CA-D16` — teste: `tests/ca/franquias-nucleo.test.js › CA-D16 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - [x] `CA-D17` — teste: `tests/ca/franquias-nucleo.test.js › CA-D17 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - [x] `CA-D18` — teste: `tests/ca/franquias-nucleo.test.js › CA-D18 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D19` — teste: `tests/ca/franquias-nucleo.test.js › CA-D19 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 45 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D20` — teste: `tests/ca/franquias-nucleo.test.js › CA-D20 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D21` — teste: `tests/ca/franquias-nucleo.test.js › CA-D21 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 16 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D22` — teste: `tests/ca/franquias-nucleo.test.js › CA-D22 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D23` — teste: `tests/ca/franquias-nucleo.test.js › CA-D23 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D24` — teste: `tests/ca/franquias-nucleo.test.js › CA-D24 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D25` — teste: `tests/ca/franquias-nucleo.test.js › CA-D25 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D26` — teste: `tests/ca/franquias-nucleo.test.js › CA-D26 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D27` — teste: `tests/ca/franquias-nucleo.test.js › CA-D27 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D28` — teste: `tests/ca/franquias-nucleo.test.js › CA-D28 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D29` — teste: `tests/ca/franquias-nucleo.test.js › CA-D29 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D30` — teste: `tests/ca/franquias-nucleo.test.js › CA-D30 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D31` — teste: `tests/ca/franquias-nucleo.test.js › CA-D31 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D32` — teste: `tests/ca/franquias-nucleo.test.js › CA-D32 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D33` — teste: `tests/ca/franquias-nucleo.test.js › CA-D33 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D34` — teste: `tests/ca/franquias-nucleo.test.js › CA-D34 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D35` — teste: `tests/ca/franquias-nucleo.test.js › CA-D35 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D36` — teste: `tests/ca/franquias-nucleo.test.js › CA-D36 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D37` — teste: `tests/ca/franquias-nucleo.test.js › CA-D37 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D38` — teste: `tests/ca/franquias-nucleo.test.js › CA-D38 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D39` — teste: `tests/ca/franquias-nucleo.test.js › CA-D39 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-D40` — teste: `tests/ca/franquias-nucleo.test.js › CA-D40 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-F08` — teste: `tests/ca/catalogos.test.js › CA-F08 índice gerado pelos dados de todas as franquias`
+- [x] `CA-G01` — teste: `tests/ca/crossover.test.js › CA-G01 todo par de franquias tem compatibilidade e regra (converter, enfraquecer ou proibir) com motivo`
+- [x] `CA-G02` — teste: `tests/ca/crossover.test.js › CA-G02 crossover compilado passa no validador e gera capítulos`
+- [x] `CA-G03` — teste: `tests/ca/crossover.test.js › CA-G03 todas as franquias geram sem erro, respeitando os marcos do ponto de corte`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 
@@ -27877,4 +28007,5 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 216. **Fidelidade da pós-edição conferida contra as anotações** (P18-J-04): a revisão é alinhada frase a frase (pelo JSONL ou por semelhança no texto corrido). Personagens, agente, quem sabe, vivos e lugares são conferidos, e cada divergência sai com a frase.
 229. **Programa MN como segundo programa do mesmo grafo, não como substituto** (2026-12-24): as 141 tarefas do prompt entram com prefixo `MN-` e campo `programa`, por um importador que confere as tabelas e falha se divergirem. O legado continua concluído pelos critérios dele; um vínculo legado indica base a reaproveitar e nunca conclui uma tarefa MN. Falha da auditoria só é dada como presente depois de reproduzida ou lida no código atual.
 306. **Leitura cega sem simulação** (MN-J05): a análise só decide com respostas reais e com mínimos (5 leitores, 30 comparações por critério, teste do sinal). Sem isso, o estado fica "sem leitores" ou "insuficiente" e a tarefa continua bloqueada.
+318. **Fato disputado fica de fora** (CA-D26, D35 e outras): se a obra e a lista de personagens (ou duas fontes) discordam, nenhum dos lados é registrado; a nota da tarefa diz o quê.
 

@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-mihara",
+   "nome": "Mihara e as Chobits",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Ichiro Mihara, presidente da Piffle Princess, cria Freya e depois Elda como filhas para Chitose Hibiya; Freya se apaga",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "era-chi",
+   "nome": "Chi e Hideki",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Hideki acha uma persocom no lixo em Tóquio",
+   "fontes": [
+    "wp-chobits"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "toquio-futuro",
+   "nome": "Tóquio do futuro próximo",
+   "descricao": "persocoms com forma humana são comuns e caras; mesmo universo de Angelic Layer",
+   "fontes": [
+    "wp-chobits"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "persocom-lei",
+   "nome": "persocoms",
+   "descricao": "as persocoms são computadores com forma humana; as Chobits teriam consciência própria",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-lotm",
+   "titulo": "Lord of the Mysteries — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lord_of_the_Mysteries"
+  },
+  {
+   "id": "qd-lotm-poder",
+   "titulo": "诡秘之主 · 力量体系 — dicionário do Qidian",
+   "url": "https://m.qidian.com/dictionary/liliangtixi/"
+  },
+  {
+   "id": "qd-lotm-seres",
+   "titulo": "诡秘之主 · 神话生物 — dicionário do Qidian",
+   "url": "https://m.qidian.com/dictionary/shenhuashengwu/"
+  },
+  {
+   "id": "tvt-lotm",
+   "titulo": "Characters / Lord of Mysteries — TV Tropes",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/LordOfMysteries"
+  },
+  {
+   "id": "tgw-lotm-tarot",
+   "titulo": "Tarot Club — The Games Wiki",
+   "url": "https://thegameswiki.com/lord-of-mysteries/wiki/tarot-club"
+  },
+  {
+   "id": "bili-lotm-tarot",
+   "titulo": "盘点“塔罗会”的所有成员 — Bilibili",
+   "url": "https://www.bilibili.com/opus/618847840384273547"
+  },
+  {
+   "id": "jd-lotm-v1",
+   "titulo": "诡秘之主·小丑 (sumário) — JD",
+   "url": "https://item.jd.com/product/3KB35fopdOqW249vEd_9HA.html"
+  }
+ ],
+ "obras": [
+  {
+   "id": "webnovel",
+   "titulo": "Lord of the Mysteries (romance na web, 8 volumes)",
+   "tipo": "webnovel",
+   "anos": "2018–2020",
+   "cont": "webnovel"
+  },
+  {
+   "id": "donghua",
+   "titulo": "Lord of Mysteries (donghua)",
+   "tipo": "donghua",
+   "anos": "",
+   "cont": "donghua"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "webnovel",
+   "nome": "romance",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "donghua",
+   "nome": "donghua",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "fantasia-sombria",
+  "misterio",
+  "steampunk"
+ ],
+ "tags": [
+  "transmigracao"
+ ],
+ "id": "lord-of-mysteries",
+ "nome": "Lord of the Mysteries",
+ "criadores": [
+  "Cuttlefish That Loves Diving"
+ ],
+ "referencias": {
+  "arcos": [
+   "O Palhaço (Tingen)",
+   "Backlund",
+   "A guerra dos deuses e o sono do Louco"
+  ],
+  "fonte": "bili-lotm-tarot",
+  "personagensNomeados": 100
+ }
+}

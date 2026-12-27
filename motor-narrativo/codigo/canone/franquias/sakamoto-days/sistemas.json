@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "assassinos",
+   "nome": "ofício de assassino",
+   "recurso": "assassinos",
+   "regras": [
+    "cada assassino tem sua arma e seu estilo",
+    "Sakamoto dobra a força quando perde peso",
+    "Shin lê pensamentos"
+   ],
+   "limites": [
+    "quem se aposenta continua sendo alvo",
+    "a JAA põe recompensas e manda a Ordem"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  }
+ ]
+}

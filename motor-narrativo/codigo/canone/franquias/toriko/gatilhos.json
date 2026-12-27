@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "toriko:god",
+   "nivel": 3,
+   "universo": "toriko",
+   "nome": "GOD, o ingrediente do fim da guerra",
+   "def": "um ingrediente lendário capaz de encerrar guerras volta a aparecer",
+   "pais": [
+    "ingrediente-lendario",
+    "tesouro"
+   ],
+   "exemplos": [
+    "ev-acacia-god",
+    "ev-eclipse"
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "toriko:cardapio-completo",
+   "nivel": 3,
+   "universo": "toriko",
+   "nome": "o cardápio completo",
+   "def": "o caçador busca os ingredientes que vão compor a refeição da sua vida",
+   "pais": [
+    "banquete-completo",
+    "sonho-de-ser-o-maior"
+   ],
+   "exemplos": [
+    "ev-toriko-komatsu"
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "toriko:bishokukai-ataca",
+   "nivel": 3,
+   "universo": "toriko",
+   "nome": "o Bishoku-kai ataca",
+   "def": "a organização de Midora rouba cozinheiros e ingredientes à força",
+   "pais": [
+    "ataque-surpresa",
+    "sequestro"
+   ],
+   "exemplos": [
+    "ev-festival"
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "toriko:nivel-de-captura-alto",
+   "nivel": 3,
+   "universo": "toriko",
+   "nome": "a presa acima do nível",
+   "def": "o ingrediente desejado tem nível de captura acima da força do caçador",
+   "pais": [
+    "rival-mais-forte",
+    "limite-atingido"
+   ],
+   "exemplos": [
+    "ev-toriko-komatsu"
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "toriko:sopa-do-seculo",
+   "nivel": 4,
+   "universo": "toriko",
+   "nome": "a Sopa do Século",
+   "def": "um cozinheiro tímido recria uma sopa lendária e a deixa livre para todos",
+   "pais": [
+    "toriko:cardapio-completo",
+    "descoberta-cientifica"
+   ],
+   "exemplos": [
+    "ev-sopa"
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  }
+ ]
+}

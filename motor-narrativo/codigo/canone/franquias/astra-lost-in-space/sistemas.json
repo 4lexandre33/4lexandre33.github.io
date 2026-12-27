@@ -1,0 +1,21 @@
+{
+ "sistemas": [
+  {
+   "id": "tecnologia",
+   "nome": "tecnologia e sobrevivência",
+   "recurso": "tecnologia",
+   "regras": [
+    "a nave Astra precisa de reabastecimento em cada planeta",
+    "cada tripulante tem uma habilidade útil"
+   ],
+   "limites": [
+    "a comunicação foi sabotada",
+    "os planetas guardam fauna e flora perigosas"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-astra"
+   ]
+  }
+ ]
+}

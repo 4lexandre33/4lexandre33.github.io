@@ -1,0 +1,494 @@
+{
+ "eventos": [
+  {
+   "id": "ev-deus-morrendo",
+   "titulo": "Deus Ex Machina, perto do fim, cria o jogo dos diários para escolher o sucessor",
+   "ordem": 1,
+   "era": "era-deus",
+   "participantes": [
+    "deus",
+    "murumuru"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "mirai-nikki:sucessao-divina"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mn"
+   ]
+  },
+  {
+   "id": "ev-yuki-diario",
+   "titulo": "Deus transforma o celular de Yukiteru num diário do futuro; Yuno passa a protegê-lo",
+   "ordem": 10,
+   "era": "era-jogo",
+   "participantes": [
+    "yukiteru",
+    "yuno",
+    "deus"
+   ],
+   "causas": [
+    "ev-deus-morrendo"
+   ],
+   "gatilhos": [
+    "mirai-nikki:sucessao-divina",
+    "jogo-mortal-anunciado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mn"
+   ],
+   "arco": "arco-inicio",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-takao",
+   "titulo": "Yukiteru mata Takao Hiyama atingindo o diário dele com um dardo",
+   "ordem": 11,
+   "era": "era-jogo",
+   "participantes": [
+    "yukiteru",
+    "takao",
+    "yuno"
+   ],
+   "causas": [
+    "ev-yuki-diario"
+   ],
+   "gatilhos": [
+    "mirai-nikki:dead-end"
+   ],
+   "muda": [
+    {
+     "personagem": "takao",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "arco": "arco-inicio",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-tsubaki",
+   "titulo": "Yukiteru destrói o diário de Tsubaki com um dardo no templo do culto",
+   "ordem": 12,
+   "era": "era-jogo",
+   "participantes": [
+    "yukiteru",
+    "tsubaki",
+    "yuno",
+    "minene"
+   ],
+   "causas": [
+    "ev-takao"
+   ],
+   "gatilhos": [
+    "mirai-nikki:dead-end",
+    "armadilha"
+   ],
+   "muda": [
+    {
+     "personagem": "tsubaki",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "arco": "arco-inicio",
+   "lugar": "templo-culto"
+  },
+  {
+   "id": "ev-reisuke",
+   "titulo": "Yuno mata Reisuke Houjou",
+   "ordem": 13,
+   "era": "era-jogo",
+   "participantes": [
+    "yuno",
+    "reisuke"
+   ],
+   "causas": [
+    "ev-takao"
+   ],
+   "gatilhos": [
+    "assassinato-testemunhado"
+   ],
+   "muda": [
+    {
+     "personagem": "reisuke",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "arco": "arco-inicio"
+  },
+  {
+   "id": "ev-tsukishima",
+   "titulo": "Kurusu mata Tsukishima e incrimina Yukiteru e Yuno",
+   "ordem": 20,
+   "era": "era-jogo",
+   "participantes": [
+    "kurusu",
+    "tsukishima",
+    "yukiteru",
+    "yuno"
+   ],
+   "causas": [
+    "ev-reisuke"
+   ],
+   "gatilhos": [
+    "falsa-acusacao"
+   ],
+   "muda": [
+    {
+     "personagem": "tsukishima",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mn"
+   ],
+   "arco": "arco-policia"
+  },
+  {
+   "id": "ev-torre",
+   "titulo": "na torre, Marco e Ai morrem na queda; Marco dá seu paraquedas a outro",
+   "ordem": 21,
+   "era": "era-jogo",
+   "participantes": [
+    "marco",
+    "ai",
+    "yuno",
+    "yukiteru"
+   ],
+   "causas": [
+    "ev-tsukishima"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "marco",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "ai",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "arco": "arco-policia",
+   "lugar": "torre"
+  },
+  {
+   "id": "ev-kurusu",
+   "titulo": "Nishijima expõe Kurusu; Yukiteru atira nele, e Kurusu se mata depois de preso",
+   "ordem": 22,
+   "era": "era-jogo",
+   "participantes": [
+    "kurusu",
+    "nishijima",
+    "yukiteru"
+   ],
+   "causas": [
+    "ev-torre"
+   ],
+   "gatilhos": [
+    "mascara-caida"
+   ],
+   "muda": [
+    {
+     "personagem": "kurusu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "arco": "arco-policia"
+  },
+  {
+   "id": "ev-hirasaka",
+   "titulo": "Yuno decapita Hirasaka",
+   "ordem": 23,
+   "era": "era-jogo",
+   "participantes": [
+    "yuno",
+    "hirasaka"
+   ],
+   "causas": [
+    "ev-kurusu"
+   ],
+   "gatilhos": [
+    "cacada"
+   ],
+   "muda": [
+    {
+     "personagem": "hirasaka",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "arco": "arco-policia"
+  },
+  {
+   "id": "ev-pais",
+   "titulo": "Bacchus usa Kurou para roubar o diário do filho; Kurou mata Rea por acidente e é morto pelos homens de Bacchus",
+   "ordem": 30,
+   "era": "era-jogo",
+   "participantes": [
+    "bacchus",
+    "kurou",
+    "rea",
+    "yukiteru"
+   ],
+   "causas": [
+    "ev-hirasaka"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo",
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [
+    {
+     "personagem": "rea",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kurou",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mn"
+   ],
+   "arco": "arco-bacchus"
+  },
+  {
+   "id": "ev-diarios-cidade",
+   "titulo": "Bacchus dá diários a todos da cidade",
+   "ordem": 31,
+   "era": "era-jogo",
+   "participantes": [
+    "bacchus",
+    "kosaka",
+    "hinata",
+    "mao",
+    "kurosaki"
+   ],
+   "causas": [
+    "ev-pais"
+   ],
+   "gatilhos": [
+    "mirai-nikki:dead-end",
+    "colapso-da-ordem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mn"
+   ],
+   "arco": "arco-bacchus",
+   "lugar": "cidade-sakurami"
+  },
+  {
+   "id": "ev-yuki-amigos",
+   "titulo": "Yukiteru mata seus amigos e Kamado Ueshita",
+   "ordem": 32,
+   "era": "era-jogo",
+   "participantes": [
+    "yukiteru",
+    "hinata",
+    "mao",
+    "kosaka",
+    "kamado",
+    "yuno"
+   ],
+   "causas": [
+    "ev-diarios-cidade"
+   ],
+   "gatilhos": [
+    "crime-cometido",
+    "virar-monstro"
+   ],
+   "muda": [
+    {
+     "personagem": "hinata",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "mao",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kosaka",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kamado",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "arco": "arco-bacchus",
+   "lugar": "orfanato"
+  },
+  {
+   "id": "ev-bacchus",
+   "titulo": "Yuno mata Bacchus no cofre do banco",
+   "ordem": 33,
+   "era": "era-jogo",
+   "participantes": [
+    "yuno",
+    "bacchus",
+    "minene",
+    "nishijima"
+   ],
+   "causas": [
+    "ev-yuki-amigos"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [
+    {
+     "personagem": "bacchus",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mn"
+   ],
+   "arco": "arco-bacchus",
+   "lugar": "cofre"
+  },
+  {
+   "id": "ev-aru",
+   "titulo": "Yuno destrói o diário de Aru e o decapita",
+   "ordem": 34,
+   "era": "era-jogo",
+   "participantes": [
+    "yuno",
+    "aru",
+    "yukiteru"
+   ],
+   "causas": [
+    "ev-bacchus"
+   ],
+   "gatilhos": [
+    "mirai-nikki:segredo-de-yuno",
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "aru",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "arco": "arco-bacchus"
+  },
+  {
+   "id": "ev-terceiro-mundo",
+   "titulo": "no terceiro mundo Yuno mata a si mesma alternativa; Yukiteru vira deus e Yuno se mata",
+   "ordem": 40,
+   "era": "era-terceiro-mundo",
+   "participantes": [
+    "yuno",
+    "yukiteru",
+    "murumuru"
+   ],
+   "causas": [
+    "ev-aru"
+   ],
+   "gatilhos": [
+    "mirai-nikki:segredo-de-yuno",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "yuno",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mn"
+   ],
+   "arco": "arco-final"
+  },
+  {
+   "id": "ev-deus-morre",
+   "titulo": "Deus Ex Machina chega ao fim natural da vida",
+   "ordem": 41,
+   "era": "era-terceiro-mundo",
+   "participantes": [
+    "deus"
+   ],
+   "causas": [
+    "ev-terceiro-mundo"
+   ],
+   "gatilhos": [
+    "morte-anunciada"
+   ],
+   "muda": [
+    {
+     "personagem": "deus",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mn-personagens"
+   ],
+   "arco": "arco-final"
+  },
+  {
+   "id": "ev-reencontro",
+   "titulo": "dez mil anos depois Yukiteru e a Yuno do terceiro mundo se reencontram como deuses",
+   "ordem": 50,
+   "era": "era-dez-mil-anos",
+   "participantes": [
+    "yukiteru"
+   ],
+   "causas": [
+    "ev-deus-morre"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mn"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "organizacoes": [
+  {
+   "id": "tripulacao",
+   "nome": "tripulação da Astra",
+   "lideres": [
+    "kanata"
+   ],
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "arca-vi",
+   "nome": "Arca VI",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "governo",
+   "nome": "governo unificado",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "realeza-vixia",
+   "nome": "realeza de Vixia",
+   "lideres": [
+    "noah"
+   ],
+   "fontes": [
+    "wp-astra"
+   ]
+  }
+ ]
+}

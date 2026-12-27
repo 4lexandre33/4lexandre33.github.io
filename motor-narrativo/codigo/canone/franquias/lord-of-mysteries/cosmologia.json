@@ -1,0 +1,82 @@
+{
+ "eras": [
+  {
+   "id": "era-primeira",
+   "nome": "Primeira Época (Caos)",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "o Criador Original acorda do caos; a civilização anterior e o mundo espiritual são destruídos; nove fontes e 22 caminhos se concentram na Terra",
+   "fontes": [
+    "qd-lotm-seres"
+   ]
+  },
+  {
+   "id": "era-segunda",
+   "nome": "Segunda Época",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "acaba cerca de 3.700 anos antes da era atual; a Deusa da Noite Eterna já vive desde então",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "era-terceira",
+   "nome": "Terceira Época (Cataclismo)",
+   "ancora": "antes-da-obra",
+   "ordem": 3,
+   "descricao": "acaba cerca de 2.500 anos antes da era atual",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "era-quarta",
+   "nome": "Quarta Época (dos Deuses)",
+   "ancora": "antes-da-obra",
+   "ordem": 4,
+   "descricao": "",
+   "fontes": [
+    "qd-lotm-seres"
+   ]
+  },
+  {
+   "id": "era-quinta",
+   "nome": "Quinta Época",
+   "ancora": "obra",
+   "ordem": 5,
+   "descricao": "formam-se as Sete Igrejas; Klein funda o Clube do Tarô",
+   "fontes": [
+    "tgw-lotm-tarot"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo",
+   "nome": "mundo de Lord of the Mysteries",
+   "descricao": "reinos como Loen, com vapor, armas e o oculto",
+   "fontes": [
+    "wp-lotm"
+   ]
+  },
+  {
+   "id": "nevoa-cinza",
+   "nome": "acima da Névoa Cinza",
+   "descricao": "o Castelo de Sefirah, onde o Clube do Tarô se reúne",
+   "fontes": [
+    "tgw-lotm-tarot"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "sequencias",
+   "nome": "Sequências",
+   "descricao": "cada caminho vai da Sequência 9 à 0; da 4 para cima é semideus, da 2 para cima é anjo, a 0 é deus verdadeiro",
+   "fontes": [
+    "qd-lotm-poder"
+   ]
+  }
+ ]
+}

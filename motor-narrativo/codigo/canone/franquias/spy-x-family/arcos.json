@@ -1,0 +1,81 @@
+{
+ "arcos": [
+  {
+   "id": "arco-familia",
+   "nome": "Família falsa",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-strix",
+    "ev-adota-anya",
+    "ev-casamento"
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "arco-eden",
+   "nome": "Entrada na Eden",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-entrevista",
+    "ev-anya-entra"
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "arco-bond",
+   "nome": "Bond",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-bond"
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "arco-onibus",
+   "nome": "Sequestro do ônibus",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-onibus"
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "arco-cruzeiro",
+   "nome": "Cruzeiro Princess Lorelei",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-cruzeiro"
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "arco-red-circus",
+   "nome": "Red Circus",
+   "ordem": 6,
+   "obra": "manga",
+   "eventos": [
+    "ev-red-circus",
+    "ev-wheeler",
+    "ev-partido-cai"
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "arcos": [
+  {
+   "id": "arco-chegada",
+   "nome": "Chegada",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-negi-professor",
+    "ev-evangeline"
+   ],
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "arco-quioto",
+   "nome": "Viagem a Quioto",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-quioto",
+    "ev-fate-aparece"
+   ],
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "arco-treino",
+   "nome": "Treinamento",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-treino"
+   ],
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "arco-festival",
+   "nome": "Festival de Mahora",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-festival",
+    "ev-chao-volta",
+    "ev-ala-alba"
+   ],
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "arco-mundo-magico",
+   "nome": "Mundo Mágico",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-emboscada",
+    "ev-origem"
+   ],
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "arco-assalto",
+   "nome": "Assalto final",
+   "ordem": 6,
+   "obra": "manga",
+   "eventos": [
+    "ev-assalto",
+    "ev-pai-possuido"
+   ],
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "arco-epilogo",
+   "nome": "Final",
+   "ordem": 7,
+   "obra": "manga",
+   "eventos": [
+    "ev-terraformar",
+    "ev-asuna-acorda",
+    "ev-mago-derrotado"
+   ],
+   "fontes": [
+    "wp-negima"
+   ]
+  }
+ ]
+}

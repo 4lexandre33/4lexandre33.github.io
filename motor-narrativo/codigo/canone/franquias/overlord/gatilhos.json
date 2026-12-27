@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "overlord:ultimo-da-guilda",
+   "nivel": 3,
+   "universo": "overlord",
+   "nome": "o último jogador da guilda",
+   "def": "o único que ficou no jogo até o fim acorda num mundo real como o rei morto-vivo da sua guilda",
+   "pais": [
+    "preso-num-jogo",
+    "mago-de-outro-mundo-domina"
+   ],
+   "exemplos": [
+    "ev-transporte",
+    "ev-reino-feiticeiro"
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "overlord:subordinados-que-veneram",
+   "nivel": 3,
+   "universo": "overlord",
+   "nome": "os servos que veneram",
+   "def": "os servos acham que cada acaso do senhor é um plano genial",
+   "pais": [
+    "subordinados-veneram",
+    "segredo-guardado"
+   ],
+   "exemplos": [
+    "ev-lagartos",
+    "ev-gazef"
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "overlord:guardiao-controlado",
+   "nivel": 3,
+   "universo": "overlord",
+   "nome": "o guardião controlado pelo inimigo",
+   "def": "um item poderoso faz um dos servos mais fortes se voltar contra o senhor",
+   "pais": [
+    "amigo-feito-inimigo",
+    "objeto-amaldicoado"
+   ],
+   "exemplos": [
+    "ev-shalltear"
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "overlord:inimigo-encenado",
+   "nivel": 3,
+   "universo": "overlord",
+   "nome": "o inimigo encenado",
+   "def": "o próprio lado do herói cria um vilão falso para o herói ganhar a fama de salvador",
+   "pais": [
+    "armadilha",
+    "identidade-dupla"
+   ],
+   "exemplos": [
+    "ev-jaldabaoth"
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "overlord:morte-de-gazef",
+   "nivel": 4,
+   "universo": "overlord",
+   "nome": "o duelo com Gazef",
+   "def": "o guerreiro mais honrado do reino escolhe lutar até o fim contra o rei morto-vivo",
+   "pais": [
+    "overlord:subordinados-que-veneram",
+    "duelo-decisivo"
+   ],
+   "exemplos": [
+    "ev-gazef"
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  }
+ ]
+}

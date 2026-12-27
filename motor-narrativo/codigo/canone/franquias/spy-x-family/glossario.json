@@ -1,0 +1,49 @@
+{
+ "termos": [
+  {
+   "id": "strix",
+   "termo": "Operação Strix",
+   "original": "operation strix",
+   "def": "a missão de Twilight",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "stella",
+   "termo": "Stella",
+   "original": "stella",
+   "def": "estrela de mérito da Eden",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "tonitrus",
+   "termo": "Tonitrus Bolt",
+   "original": "tonitrus",
+   "def": "marca de punição da Eden",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "imperial-scholar",
+   "termo": "Imperial Scholar",
+   "original": "imperial scholar",
+   "def": "aluno com oito Stellas",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "wise-termo",
+   "termo": "WISE",
+   "original": "wise",
+   "def": "serviço de inteligência de Westalis",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,245 @@
+{
+ "eventos": [
+  {
+   "id": "ev-freya",
+   "titulo": "Mihara cria Freya; Freya se apaixona pelo pai, adoece e se apaga; Elda guarda o coração dela",
+   "ordem": 1,
+   "era": "era-mihara",
+   "participantes": [
+    "mihara",
+    "freya",
+    "hibiya",
+    "chi"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "chobits:chobit-de-origem-oculta",
+    "amor-proibido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "ev-mihara-morre",
+   "titulo": "Mihara morre antes da história",
+   "ordem": 2,
+   "era": "era-mihara",
+   "participantes": [
+    "mihara"
+   ],
+   "causas": [
+    "ev-freya"
+   ],
+   "gatilhos": [
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [
+    {
+     "personagem": "mihara",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "ev-encontra",
+   "titulo": "Hideki acha uma persocom jogada fora, Chi, e a leva para casa",
+   "ordem": 10,
+   "era": "era-chi",
+   "participantes": [
+    "hideki",
+    "chi"
+   ],
+   "causas": [
+    "ev-mihara-morre"
+   ],
+   "gatilhos": [
+    "chobits:chobit-de-origem-oculta",
+    "androide-com-sentimentos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-chobits"
+   ],
+   "arco": "arco-chi",
+   "lugar": "apartamento-hideki"
+  },
+  {
+   "id": "ev-sumomo",
+   "titulo": "Shinbo e Sumomo tentam analisar Chi, e Sumomo trava",
+   "ordem": 11,
+   "era": "era-chi",
+   "participantes": [
+    "shinbo",
+    "sumomo",
+    "chi",
+    "hideki"
+   ],
+   "causas": [
+    "ev-encontra"
+   ],
+   "gatilhos": [
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-chobits"
+   ],
+   "arco": "arco-chi",
+   "lugar": "apartamento-hideki"
+  },
+  {
+   "id": "ev-minoru",
+   "titulo": "Minoru e Yuzuki também não conseguem analisá-la e suspeitam que ela seja uma Chobit",
+   "ordem": 20,
+   "era": "era-chi",
+   "participantes": [
+    "minoru",
+    "yuzuki",
+    "chi",
+    "hideki"
+   ],
+   "causas": [
+    "ev-sumomo"
+   ],
+   "gatilhos": [
+    "rumor",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-chobits"
+   ],
+   "arco": "arco-chobits",
+   "lugar": "casa-minoru"
+  },
+  {
+   "id": "ev-livro",
+   "titulo": "Chi acha o livro \"A City with No People\", que desperta Freya",
+   "ordem": 21,
+   "era": "era-chi",
+   "participantes": [
+    "chi",
+    "freya",
+    "hibiya"
+   ],
+   "causas": [
+    "ev-minoru"
+   ],
+   "gatilhos": [
+    "diario-ou-registro",
+    "chobits:programa-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-chobits"
+   ],
+   "arco": "arco-chobits",
+   "lugar": "apartamento-hideki"
+  },
+  {
+   "id": "ev-kojima",
+   "titulo": "Kojima sequestra Chi e tenta invadi-la por uma rede de persocoms; Freya o derruba; Kotoko passa para Hideki",
+   "ordem": 22,
+   "era": "era-chi",
+   "participantes": [
+    "kojima",
+    "chi",
+    "freya",
+    "hideki",
+    "shinbo",
+    "kotoko"
+   ],
+   "causas": [
+    "ev-livro"
+   ],
+   "gatilhos": [
+    "sequestro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-chobits-personagens"
+   ],
+   "arco": "arco-chobits"
+  },
+  {
+   "id": "ev-programa",
+   "titulo": "o programa final de Chi se ativa em parte duas vezes quando ela corre perigo; Zima e Dita tentam detê-lo",
+   "ordem": 30,
+   "era": "era-chi",
+   "participantes": [
+    "chi",
+    "zima",
+    "dita",
+    "hideki"
+   ],
+   "causas": [
+    "ev-kojima"
+   ],
+   "gatilhos": [
+    "chobits:programa-final",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-chobits-personagens"
+   ],
+   "arco": "arco-final"
+  },
+  {
+   "id": "ev-yuzuki",
+   "titulo": "Minoru desiste de pôr os dados de Kaede em Yuzuki",
+   "ordem": 31,
+   "era": "era-chi",
+   "participantes": [
+    "minoru",
+    "yuzuki"
+   ],
+   "causas": [
+    "ev-programa"
+   ],
+   "gatilhos": [
+    "dilema",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-chobits-personagens"
+   ],
+   "arco": "arco-final",
+   "lugar": "casa-minoru"
+  },
+  {
+   "id": "ev-escolha",
+   "titulo": "Hideki diz que ama Chi, e ela encontra sua \"pessoa só para ela\"; Yumi e Hiroyasu se reconciliam; Shinbo se casa com Takako",
+   "ordem": 32,
+   "era": "era-chi",
+   "participantes": [
+    "hideki",
+    "chi",
+    "yumi",
+    "hiroyasu",
+    "shinbo",
+    "takako"
+   ],
+   "causas": [
+    "ev-yuzuki"
+   ],
+   "gatilhos": [
+    "declaracao",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-chobits-personagens"
+   ],
+   "arco": "arco-final",
+   "lugar": "apartamento-hideki"
+  }
+ ]
+}

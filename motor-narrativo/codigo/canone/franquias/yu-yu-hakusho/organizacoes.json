@@ -1,0 +1,88 @@
+{
+ "organizacoes": [
+  {
+   "id": "time-urameshi",
+   "nome": "Time Urameshi",
+   "lideres": [
+    "yusuke"
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "reikai-org",
+   "nome": "Mundo Espiritual",
+   "lideres": [
+    "enma"
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "time-toguro",
+   "nome": "Time Toguro",
+   "lideres": [
+    "toguro"
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "clube-livro-negro",
+   "nome": "Clube do Livro Negro",
+   "lideres": [
+    "sakyo"
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "grupo-sensui",
+   "nome": "grupo de Sensui",
+   "lideres": [
+    "sensui"
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "quatro-feras",
+   "nome": "Quatro Feras",
+   "lideres": [
+    "suzaku"
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "tres-reis",
+   "nome": "Três Reis",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "time-diabos",
+   "nome": "Time Jolly Devil Six",
+   "lideres": [
+    "chu"
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "time-sombras",
+   "nome": "Time Shadow Channelers",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  }
+ ]
+}

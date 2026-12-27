@@ -1,0 +1,422 @@
+{
+ "eventos": [
+  {
+   "id": "ev-genocidio-elfos",
+   "titulo": "o demônio Zagred provoca o massacre dos elfos",
+   "ordem": 1,
+   "era": "era-elfos",
+   "participantes": [
+    "zagred",
+    "licht",
+    "licita",
+    "lumiere"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "massacre-da-familia",
+    "black-clover:reencarnacao-elfica"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "ev-liebe",
+   "titulo": "o demônio Liebe, adotado por Licita, é selado num grimório",
+   "ordem": 2,
+   "era": "era-elfos",
+   "participantes": [
+    "liebe",
+    "licita"
+   ],
+   "causas": [
+    "ev-genocidio-elfos"
+   ],
+   "gatilhos": [
+    "poder-selado-dentro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "ev-grimorio-asta",
+   "titulo": "Asta, órfão sem mana, recebe o grimório de cinco folhas com antimagia; Yuno recebe o de quatro folhas",
+   "ordem": 10,
+   "era": "era-asta",
+   "participantes": [
+    "asta",
+    "yuno",
+    "liebe"
+   ],
+   "causas": [
+    "ev-liebe"
+   ],
+   "gatilhos": [
+    "black-clover:grimorio-de-cinco-folhas",
+    "grimorio-recebido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc"
+   ],
+   "arco": "arco-cavaleiros",
+   "lugar": "igreja-hage"
+  },
+  {
+   "id": "ev-touros",
+   "titulo": "Asta entra nos Touros Negros de Yami com Noelle; Yuno entra na Aurora Dourada",
+   "ordem": 11,
+   "era": "era-asta",
+   "participantes": [
+    "asta",
+    "noelle",
+    "yami",
+    "yuno",
+    "william"
+   ],
+   "causas": [
+    "ev-grimorio-asta"
+   ],
+   "gatilhos": [
+    "black-clover:rumo-a-rei-mago",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc"
+   ],
+   "arco": "arco-cavaleiros",
+   "lugar": "base-touros"
+  },
+  {
+   "id": "ev-patry",
+   "titulo": "Patry, elfo reencarnado em William, lidera o Olho do Sol da Meia-Noite",
+   "ordem": 20,
+   "era": "era-asta",
+   "participantes": [
+    "patry",
+    "william",
+    "heath"
+   ],
+   "causas": [
+    "ev-touros",
+    "ev-genocidio-elfos"
+   ],
+   "gatilhos": [
+    "black-clover:reencarnacao-elfica",
+    "identidade-dupla"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "arco": "arco-elfos",
+   "lugar": "reino-trevo"
+  },
+  {
+   "id": "ev-possessao",
+   "titulo": "os elfos possuem cavaleiros do reino; Asta os exorciza",
+   "ordem": 21,
+   "era": "era-asta",
+   "participantes": [
+    "asta",
+    "patry",
+    "klaus",
+    "fana",
+    "vetto"
+   ],
+   "causas": [
+    "ev-patry"
+   ],
+   "gatilhos": [
+    "black-clover:reencarnacao-elfica",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "arco": "arco-elfos",
+   "lugar": "reino-trevo"
+  },
+  {
+   "id": "ev-zagred",
+   "titulo": "Asta destrói Zagred",
+   "ordem": 22,
+   "era": "era-asta",
+   "participantes": [
+    "asta",
+    "zagred",
+    "liebe"
+   ],
+   "causas": [
+    "ev-possessao"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano"
+   ],
+   "muda": [
+    {
+     "personagem": "zagred",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "arco": "arco-elfos",
+   "lugar": "reino-trevo"
+  },
+  {
+   "id": "ev-loyce",
+   "titulo": "a Tríade Sombria mata Loyce Grinberryall, rei de Espadas e pai de Yuno",
+   "ordem": 3,
+   "era": "era-reis-magos",
+   "participantes": [
+    "dante",
+    "zenon",
+    "vanica",
+    "loyce",
+    "ciel"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "golpe-de-estado",
+    "black-clover:herdeiro-de-espadas"
+   ],
+   "muda": [
+    {
+     "personagem": "loyce",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "lugar": "reino-espadas"
+  },
+  {
+   "id": "ev-triade-ataca",
+   "titulo": "a Tríade Sombria, com demônios, ataca o Reino Trevo; Zenon mata Hamon e Siren",
+   "ordem": 31,
+   "era": "era-espadas",
+   "participantes": [
+    "zenon",
+    "dante",
+    "vanica",
+    "yuno",
+    "asta"
+   ],
+   "causas": [
+    "ev-loyce",
+    "ev-zagred"
+   ],
+   "gatilhos": [
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "arco": "arco-espadas",
+   "lugar": "reino-trevo"
+  },
+  {
+   "id": "ev-yuno-zenon",
+   "titulo": "Yuno derrota Zenon",
+   "ordem": 32,
+   "era": "era-espadas",
+   "participantes": [
+    "yuno",
+    "zenon"
+   ],
+   "causas": [
+    "ev-triade-ataca"
+   ],
+   "gatilhos": [
+    "black-clover:herdeiro-de-espadas",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "arco": "arco-espadas",
+   "lugar": "reino-espadas"
+  },
+  {
+   "id": "ev-dante",
+   "titulo": "Jack mata Dante; o Reino de Espadas é tomado de volta",
+   "ordem": 33,
+   "era": "era-espadas",
+   "participantes": [
+    "jack",
+    "dante",
+    "asta",
+    "nacht"
+   ],
+   "causas": [
+    "ev-yuno-zenon"
+   ],
+   "gatilhos": [
+    "invasao"
+   ],
+   "muda": [
+    {
+     "personagem": "dante",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "arco": "arco-espadas",
+   "lugar": "reino-espadas"
+  },
+  {
+   "id": "ev-megicula",
+   "titulo": "Nozel e Noelle destroem Megicula",
+   "ordem": 34,
+   "era": "era-espadas",
+   "participantes": [
+    "nozel",
+    "noelle",
+    "megicula",
+    "vanica"
+   ],
+   "causas": [
+    "ev-triade-ataca"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "megicula",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "arco": "arco-espadas",
+   "lugar": "reino-coracao"
+  },
+  {
+   "id": "ev-lucius",
+   "titulo": "Lucius Zogratis, que dividia o corpo com Julius, assume e ressuscita antigos Reis Magos",
+   "ordem": 40,
+   "era": "era-espadas",
+   "participantes": [
+    "lucius",
+    "julius",
+    "conrad",
+    "asta"
+   ],
+   "causas": [
+    "ev-dante"
+   ],
+   "gatilhos": [
+    "black-clover:rei-mago-era-o-inimigo",
+    "identidade-do-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "arco": "arco-lucius",
+   "lugar": "reino-trevo"
+  },
+  {
+   "id": "ev-terra-do-sol",
+   "titulo": "Asta vai à Terra do Sol e luta com a Ryuzen Sete; Yami se reconcilia com Ichika",
+   "ordem": 41,
+   "era": "era-espadas",
+   "participantes": [
+    "asta",
+    "yami",
+    "ichika",
+    "ryuya",
+    "morgen"
+   ],
+   "causas": [
+    "ev-lucius"
+   ],
+   "gatilhos": [
+    "reconciliacao",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "arco": "arco-lucius",
+   "lugar": "terra-do-sol"
+  },
+  {
+   "id": "ev-acier",
+   "titulo": "Noelle e os irmãos derrotam a mãe, Acier, revivida",
+   "ordem": 42,
+   "era": "era-espadas",
+   "participantes": [
+    "noelle",
+    "nozel",
+    "nebra",
+    "solid",
+    "acier"
+   ],
+   "causas": [
+    "ev-lucius"
+   ],
+   "gatilhos": [
+    "morte-de-quem-cuidava",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "arco": "arco-lucius",
+   "lugar": "reino-trevo"
+  },
+  {
+   "id": "ev-lucius-cai",
+   "titulo": "Asta e Yuno derrotam Lucius; Julius morre depois de restaurar o reino",
+   "ordem": 43,
+   "era": "era-espadas",
+   "participantes": [
+    "asta",
+    "yuno",
+    "lucius",
+    "julius"
+   ],
+   "causas": [
+    "ev-terra-do-sol",
+    "ev-acier"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "mestre-se-sacrifica"
+   ],
+   "muda": [
+    {
+     "personagem": "julius",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "arco": "arco-lucius",
+   "lugar": "reino-trevo"
+  }
+ ]
+}

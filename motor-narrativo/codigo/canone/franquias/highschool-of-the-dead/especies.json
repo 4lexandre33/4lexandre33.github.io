@@ -1,0 +1,25 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "morto-vivo",
+   "nome": "morto-vivo (\"eles\")",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "cao",
+   "nome": "cão",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  }
+ ]
+}

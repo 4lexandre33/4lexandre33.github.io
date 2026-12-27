@@ -1,0 +1,67 @@
+{
+ "lugares": [
+  {
+   "id": "nazarick",
+   "nome": "Grande Tumba de Nazarick",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "carne",
+   "nome": "vila Carne",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "e-rantel",
+   "nome": "E-Rantel",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "re-estize",
+   "nome": "Reino de Re-Estize",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "baharuth",
+   "nome": "Império Baharuth",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "reino-santo",
+   "nome": "Reino Santo",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "grande-lago",
+   "nome": "Grande Lago dos homens-lagarto",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "reino-anao",
+   "nome": "Reino Anão",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "colinas-abelion",
+   "nome": "Colinas Abelion",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  }
+ ]
+}

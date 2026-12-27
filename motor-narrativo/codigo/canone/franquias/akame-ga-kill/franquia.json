@@ -1,0 +1,61 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-agk-personagens",
+   "titulo": "List of Akame ga Kill! characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Akame_ga_Kill!_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Akame ga Kill! (mangá)",
+   "tipo": "manga",
+   "anos": "",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Akame ga Kill! (anime)",
+   "tipo": "anime",
+   "anos": "",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "fantasia-sombria",
+  "acao"
+ ],
+ "tags": [
+  "adulto"
+ ],
+ "id": "akame-ga-kill",
+ "nome": "Akame ga Kill!",
+ "criadores": [
+  "Takahiro",
+  "Tetsuya Tashiro"
+ ],
+ "referencias": {
+  "arcos": [
+   "Entrada na Night Raid",
+   "Três Feras e Dr. Stylish",
+   "Os Jaegers",
+   "Revolução"
+  ],
+  "fonte": "wp-agk-personagens",
+  "personagensNomeados": 60
+ }
+}

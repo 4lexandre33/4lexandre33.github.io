@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "spy-x-family:operacao-strix",
+   "nivel": 3,
+   "universo": "spy-x-family",
+   "nome": "a Operação Strix",
+   "def": "um espião precisa de uma família para se infiltrar no círculo do alvo",
+   "pais": [
+    "missao-de-infiltracao",
+    "familia-de-fachada"
+   ],
+   "exemplos": [
+    "ev-strix"
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "spy-x-family:familia-de-segredos",
+   "nivel": 3,
+   "universo": "spy-x-family",
+   "nome": "a família em que todos mentem",
+   "def": "pai espião, mãe assassina e filha telepata escondem quem são uns dos outros",
+   "pais": [
+    "familia-de-fachada",
+    "identidade-dupla"
+   ],
+   "exemplos": [
+    "ev-casamento",
+    "ev-cruzeiro"
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "spy-x-family:cobaia-fugida",
+   "nivel": 3,
+   "universo": "spy-x-family",
+   "nome": "a cobaia que fugiu",
+   "def": "uma criança ou animal escapado de experimentos esconde o poder que ganhou",
+   "pais": [
+    "segredo-guardado",
+    "criatura-encontrada"
+   ],
+   "exemplos": [
+    "ev-experimentos",
+    "ev-bond"
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "spy-x-family:stella-ou-tonitrus",
+   "nivel": 3,
+   "universo": "spy-x-family",
+   "nome": "Stella ou Tonitrus",
+   "def": "a escola premia ou pune com marcas que decidem o futuro do aluno",
+   "pais": [
+    "regras-da-escola-absurdas",
+    "exame-ou-prova"
+   ],
+   "exemplos": [
+    "ev-anya-entra"
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "spy-x-family:irmao-da-sss",
+   "nivel": 4,
+   "universo": "spy-x-family",
+   "nome": "o cunhado da polícia secreta",
+   "def": "o irmão da esposa caça justamente o espião que é o marido dela",
+   "pais": [
+    "spy-x-family:familia-de-segredos",
+    "lealdade-dividida"
+   ],
+   "exemplos": [
+    "ev-casamento"
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  }
+ ]
+}

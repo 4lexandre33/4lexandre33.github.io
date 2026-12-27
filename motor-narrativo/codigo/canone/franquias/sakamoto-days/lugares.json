@@ -1,0 +1,46 @@
+{
+ "lugares": [
+  {
+   "id": "loja-sakamoto",
+   "nome": "loja de conveniência Sakamoto",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "jcc",
+   "nome": "JCC (escola de assassinos)",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "museu-jaa",
+   "nome": "museu da JAA",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "prisao-jaa",
+   "nome": "prisão da JAA",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "orfanato-al-kamar",
+   "nome": "orfanato Al-Kamar",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "sede-jaa",
+   "nome": "sede da JAA",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  }
+ ]
+}

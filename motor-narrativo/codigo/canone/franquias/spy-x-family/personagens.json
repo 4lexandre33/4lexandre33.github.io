@@ -1,0 +1,738 @@
+{
+ "personagens": [
+  {
+   "id": "loid",
+   "nome": "Loid Forger (Twilight)",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "wise"
+    },
+    {
+     "org": "familia-forger"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espião mestre",
+     "sistema": "espionagem"
+    },
+    {
+     "nome": "disfarce",
+     "sistema": "espionagem"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filha adotiva",
+     "id": "anya"
+    },
+    {
+     "rel": "esposa",
+     "id": "yor"
+    }
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "origem": "casa-forger",
+   "tracos": [
+    "frio no trabalho",
+    "pai dedicado sem querer"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "anya",
+   "nome": "Anya Forger",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-forger"
+    },
+    {
+     "org": "eden-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "telepatia",
+     "sistema": "espionagem"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai adotivo",
+     "id": "loid"
+    },
+    {
+     "rel": "mãe",
+     "id": "yor"
+    }
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "tracos": [
+    "cobaia 007",
+    "esconde que lê mentes"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yor",
+   "nome": "Yor Forger (Princesa Espinho)",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jardim"
+    },
+    {
+     "org": "familia-forger"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "assassina",
+     "sistema": "espionagem"
+    },
+    {
+     "nome": "força enorme",
+     "sistema": "espionagem"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "yuri"
+    },
+    {
+     "rel": "marido",
+     "id": "loid"
+    }
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "origem": "prefeitura-berlint",
+   "genero": "f"
+  },
+  {
+   "id": "bond",
+   "nome": "Bond Forger",
+   "papel": "aliado",
+   "especie": "cao",
+   "afiliacoes": [
+    {
+     "org": "familia-forger"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "precognição",
+     "sistema": "espionagem"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "tracos": [
+    "cobaia 8 do Projeto Apple"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "damian",
+   "nome": "Damian Desmond",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "eden-org"
+    },
+    {
+     "org": "familia-desmond"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "donovan"
+    },
+    {
+     "rel": "mãe",
+     "id": "melinda"
+    },
+    {
+     "rel": "irmão",
+     "id": "demetrius"
+    }
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "becky",
+   "nome": "Becky Blackbell",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "eden-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "tracos": [
+    "amiga de Anya"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "emile",
+   "nome": "Emile Elman",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "eden-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ewen",
+   "nome": "Ewen Egeburg",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "eden-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "george",
+   "nome": "George Glooman",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "eden-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bill",
+   "nome": "Bill Watkins",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "eden-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "demetrius",
+   "nome": "Demetrius Desmond",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "eden-org"
+    },
+    {
+     "org": "familia-desmond"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "donovan"
+    },
+    {
+     "rel": "irmão",
+     "id": "damian"
+    }
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "henderson",
+   "nome": "Henry Henderson",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "eden-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "tracos": [
+    "valoriza a elegância"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "swan",
+   "nome": "Murdoch Swan",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "eden-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "goodfellow",
+   "nome": "Benedict Ivan Goodfellow",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "eden-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "donna",
+   "nome": "Donna Schlag",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "eden-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sylvia",
+   "nome": "Sylvia Sherwood (Handler)",
+   "papel": "chefe",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "wise"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "tracos": [
+    "treinou Twilight"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fiona",
+   "nome": "Fiona Frost (Nightfall)",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "wise"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "origem": "hospital-berlint",
+   "genero": "f"
+  },
+  {
+   "id": "yuri",
+   "nome": "Yuri Briar",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sss"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "yor"
+    }
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "tracos": [
+    "caça Twilight sem saber"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "curtis",
+   "nome": "Chadwick Curtis",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sss"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chloe",
+   "nome": "Chloe",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sss"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "wilker",
+   "nome": "diretor Wilker",
+   "papel": "chefe",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sss"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wheeler",
+   "nome": "Winston Wheeler",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sss"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "tracos": [
+    "toupeira de Ostania na WISE"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lojista",
+   "nome": "o Lojista",
+   "papel": "chefe",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jardim"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mcmahon",
+   "nome": "Matthew McMahon",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jardim"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "origem": "prefeitura-berlint",
+   "genero": "m"
+  },
+  {
+   "id": "hemlock",
+   "nome": "Hemlock",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jardim"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "donovan",
+   "nome": "Donovan Desmond",
+   "papel": "alvo",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "partido"
+    },
+    {
+     "org": "familia-desmond"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "melinda"
+    },
+    {
+     "rel": "filho",
+     "id": "damian"
+    },
+    {
+     "rel": "filho",
+     "id": "demetrius"
+    }
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "tracos": [
+    "ex-primeiro-ministro recluso"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "melinda",
+   "nome": "Melinda Desmond",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-desmond"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "donovan"
+    },
+    {
+     "rel": "filho",
+     "id": "damian"
+    }
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "franky",
+   "nome": "Franky Franklin",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "informante",
+     "sistema": "espionagem"
+    },
+    {
+     "nome": "inventor",
+     "sistema": "espionagem"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "origem": "tabacaria",
+   "genero": "m"
+  },
+  {
+   "id": "camilla",
+   "nome": "Camilla",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "origem": "prefeitura-berlint",
+   "genero": "f"
+  },
+  {
+   "id": "millie",
+   "nome": "Millie",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "origem": "prefeitura-berlint",
+   "genero": "f"
+  },
+  {
+   "id": "martha",
+   "nome": "Martha Marriott",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hapoon",
+   "nome": "Leonardo Hapoon",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "olka",
+   "nome": "Olka Gretcher",
+   "papel": "protegida",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "squire",
+   "nome": "Billy Squire",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "red-circus"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kepler",
+   "nome": "Keith Kepler",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

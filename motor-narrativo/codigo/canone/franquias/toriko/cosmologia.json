@@ -1,0 +1,72 @@
+{
+ "eras": [
+  {
+   "id": "era-acacia",
+   "nome": "A guerra que GOD encerrou",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "há 500 anos o lendário caçador Acacia usou o ingrediente GOD para acabar com uma guerra",
+   "fontes": [
+    "wp-toriko"
+   ]
+  },
+  {
+   "id": "era-discipulos",
+   "nome": "Os discípulos de Acacia",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "Ichiryū, Jirō e Midora aprendem com Acacia; Ichiryū depois treina os Quatro Reis Celestiais",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "era-gourmet",
+   "nome": "A Era Gourmet",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "o sabor e a textura dos ingredientes valem mais que tudo; caçadores buscam o cardápio completo",
+   "fontes": [
+    "wp-toriko"
+   ]
+  },
+  {
+   "id": "era-mundo-gourmet",
+   "nome": "No Mundo Gourmet",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "a busca por GOD e o confronto com NEO",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-humano",
+   "nome": "Mundo Humano",
+   "descricao": "cerca de 30% do planeta, onde a IGO mantém a ordem",
+   "fontes": [
+    "wp-toriko"
+   ]
+  },
+  {
+   "id": "mundo-gourmet",
+   "nome": "Mundo Gourmet",
+   "descricao": "o resto do planeta, perigoso demais para a maioria dos humanos",
+   "fontes": [
+    "wp-toriko"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "nivel-de-captura",
+   "nome": "nível de captura",
+   "descricao": "a IGO classifica ingredientes e feras de 1 a 100 pela dificuldade de captura",
+   "fontes": [
+    "wp-toriko"
+   ]
+  }
+ ]
+}

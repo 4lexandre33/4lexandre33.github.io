@@ -1,0 +1,72 @@
+{
+ "eras": [
+  {
+   "id": "era-alma-torran",
+   "nome": "Alma Torran",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Arba e Ill Ilah destroem o mundo de Alma Torran; Solomon cria o mundo atual",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "era-sinbad",
+   "nome": "As aventuras de Sinbad",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "Sinbad conquista masmorras, funda Sindria e reúne os Oito Generais",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "era-aladdin",
+   "nome": "A jornada de Aladdin",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "Aladdin e Alibaba conquistam masmorras e enfrentam Al-Thamen",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "era-alianca",
+   "nome": "A Aliança Internacional",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "o mundo se une; Sinbad tenta reescrever o Rukh",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-atual",
+   "nome": "mundo de Solomon",
+   "descricao": "",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "alma-torran",
+   "nome": "Alma Torran",
+   "descricao": "o mundo antigo destruído",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "rukh",
+   "nome": "o Rukh",
+   "descricao": "as almas voltam ao Grande Fluxo do Rukh; o Rukh negro corrompe",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  }
+ ]
+}

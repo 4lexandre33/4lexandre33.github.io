@@ -1,0 +1,138 @@
+{
+ "organizacoes": [
+  {
+   "id": "touros-negros",
+   "nome": "Touros Negros",
+   "lideres": [
+    "yami"
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "aurora-dourada",
+   "nome": "Aurora Dourada",
+   "lideres": [
+    "william"
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "leoes-carmesim",
+   "nome": "Leões Carmesim",
+   "lideres": [
+    "fuegoleon"
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "aguias-prateadas",
+   "nome": "Águias Prateadas",
+   "lideres": [
+    "nozel"
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "rosas-azuis",
+   "nome": "Rosas Azuis",
+   "lideres": [
+    "charlotte"
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "mantis-verdes",
+   "nome": "Louva-a-deus Verdes",
+   "lideres": [
+    "jack"
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "rei-mago",
+   "nome": "Reis Magos",
+   "lideres": [
+    "julius"
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "olho-sol",
+   "nome": "Olho do Sol da Meia-Noite",
+   "lideres": [
+    "patry"
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "triade-sombria",
+   "nome": "Tríade Sombria",
+   "lideres": [
+    "lucius"
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "discipulos-sombrios",
+   "nome": "Discípulos Sombrios",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "ryuzen",
+   "nome": "Ryuzen Sete",
+   "lideres": [
+    "ryuya"
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "oito-generais",
+   "nome": "Oito Generais Brilhantes de Diamante",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "casa-silva",
+   "nome": "casa Silva",
+   "lideres": [
+    "acier"
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "casa-kira",
+   "nome": "casa Kira",
+   "lideres": [
+    "augustus"
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  }
+ ]
+}

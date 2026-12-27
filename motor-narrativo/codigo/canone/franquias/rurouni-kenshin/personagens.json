@@ -1,0 +1,756 @@
+{
+ "personagens": [
+  {
+   "id": "kenshin",
+   "nome": "Himura Kenshin",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kamiya"
+    },
+    {
+     "org": "ishin-shishi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada de lâmina invertida",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "origem": "dojo-kamiya",
+   "tracos": [
+    "ex-Hitokiri Battōsai",
+    "jurou não matar"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaoru",
+   "nome": "Kamiya Kaoru",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kamiya"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Kamiya Kasshin-ryū",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "origem": "dojo-kamiya",
+   "genero": "f"
+  },
+  {
+   "id": "yahiko",
+   "nome": "Myōjin Yahiko",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kamiya"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sanosuke",
+   "nome": "Sagara Sanosuke",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kamiya"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "luta de rua",
+     "sistema": "kenjutsu"
+    },
+    {
+     "nome": "Duas Camadas",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "megumi",
+   "nome": "Takani Megumi",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kamiya"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "medicina",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "aoshi",
+   "nome": "Shinomori Aoshi",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "oniwabanshu"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espadas",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "protegida",
+     "id": "misao"
+    }
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "saito",
+   "nome": "Saitō Hajime",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shinsengumi"
+    },
+    {
+     "org": "policia-meiji"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "misao",
+   "nome": "Makimachi Misao",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "oniwabanshu"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kunoichi",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "origem": "aoiya",
+   "genero": "f"
+  },
+  {
+   "id": "tomoe",
+   "nome": "Yukishiro Tomoe",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "enishi"
+    }
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hiko",
+   "nome": "Hiko Seijūrō",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ashitaro",
+   "nome": "Hasegawa Ashitarō",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "espada Mugenjin",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aran",
+   "nome": "Inoue Aran",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "asahi",
+   "nome": "Kubota Asahi",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kihei",
+   "nome": "Kihei Hiruma",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "gohei"
+    }
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gohei",
+   "nome": "Gohei Hiruma",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "kihei"
+    }
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jine",
+   "nome": "Udō Jin-e",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ishin-shishi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Shin no Ippō",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kanryu",
+   "nome": "Takeda Kanryū",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "exército particular",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "origem": "mansao-kanryu",
+   "genero": "m"
+  },
+  {
+   "id": "raijuta",
+   "nome": "Isurugi Raijūta",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "onda de vácuo Izuna",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arundo",
+   "nome": "Akamatsu Arundo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "foice com corrente",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shishio",
+   "nome": "Shishio Makoto",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "juppongatana"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yumi",
+   "nome": "Komagata Yumi",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "juppongatana"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hoji",
+   "nome": "Sadojima Hōji",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "juppongatana"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sojiro",
+   "nome": "Seta Sōjirō",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "juppongatana"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "velocidade",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "anji",
+   "nome": "Yūkyūzan Anji",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "juppongatana"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Duas Camadas",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cho",
+   "nome": "Sawagejō Chō",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "juppongatana"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "urumi",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "usui",
+   "nome": "Uonuma Usui",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "juppongatana"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Shingan",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kamatari",
+   "nome": "Honjō Kamatari",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "juppongatana"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "foice",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "henya",
+   "nome": "Kariwa Henya",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "juppongatana"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "voo",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "iwanbo",
+   "nome": "Iwanbō",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "juppongatana"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "saizuchi",
+   "nome": "Saizuchi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "juppongatana"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fuji",
+   "nome": "Fuji",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "juppongatana"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "gigante",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "senkaku",
+   "nome": "Senkaku",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "juppongatana"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "enishi",
+   "nome": "Yukishiro Enishi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "seis-camaradas"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Watōjutsu",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "tomoe"
+    }
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gein",
+   "nome": "Gein",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "seis-camaradas"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "bonecos",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kujiranami",
+   "nome": "Kujiranami Hyōgo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "seis-camaradas"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "canhão Armstrong",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "banjin",
+   "nome": "Inui Banjin",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "seis-camaradas"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "manoplas",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "otowa",
+   "nome": "Otowa Hyōko",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "seis-camaradas"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "armas escondidas",
+     "sistema": "kenjutsu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

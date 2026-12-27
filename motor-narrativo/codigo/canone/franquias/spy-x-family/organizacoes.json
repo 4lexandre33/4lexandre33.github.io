@@ -1,0 +1,84 @@
+{
+ "organizacoes": [
+  {
+   "id": "wise",
+   "nome": "WISE (Westalis)",
+   "lideres": [
+    "sylvia"
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "jardim",
+   "nome": "o Jardim (Garden)",
+   "lideres": [
+    "lojista"
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "sss",
+   "nome": "SSS (polícia secreta)",
+   "lideres": [
+    "wilker"
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "eden-org",
+   "nome": "Academia Eden",
+   "lideres": [
+    "goodfellow"
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "familia-forger",
+   "nome": "família Forger",
+   "lideres": [
+    "loid"
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "familia-desmond",
+   "nome": "família Desmond",
+   "lideres": [
+    "donovan"
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "partido",
+   "nome": "Partido da Unidade Nacional",
+   "lideres": [
+    "donovan"
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "red-circus",
+   "nome": "Red Circus",
+   "lideres": [
+    "squire"
+   ],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  }
+ ]
+}

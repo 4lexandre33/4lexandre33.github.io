@@ -1,0 +1,50 @@
+# Lote Chobits (CA-D39). Fontes: Wikipedia (obra e lista de personagens). Só fatos de enredo.
+import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from _base import Lote
+M='wp-chobits'; P='wp-chobits-personagens'
+L=Lote('chobits','persocom',P)
+L.src(M,'Chobits — Wikipedia','https://en.wikipedia.org/wiki/Chobits'); L.src(P,'List of Chobits characters — Wikipedia','https://en.wikipedia.org/wiki/List_of_Chobits_characters')
+L.era('era-mihara','Mihara e as Chobits','antes-da-obra',1,'Ichiro Mihara, presidente da Piffle Princess, cria Freya e depois Elda como filhas para Chitose Hibiya; Freya se apaga',P)
+L.era('era-chi','Chi e Hideki','obra',2,'Hideki acha uma persocom no lixo em Tóquio',M)
+L.plano('toquio-futuro','Tóquio do futuro próximo','persocoms com forma humana são comuns e caras; mesmo universo de Angelic Layer',M)
+L.lei('persocom-lei','persocoms','as persocoms são computadores com forma humana; as Chobits teriam consciência própria',P)
+for i,n,d in [('humano','humano',None),('persocom','persocom',None),('chobit','Chobit','persocom com consciência própria')]: L.esp(i,n,d,P)
+L.sis('persocom','persocoms e o programa final','persocom',['outras persocoms não conseguem analisar o sistema de Chi','os livros "A City with No People" despertam a memória de Freya'],['o programa final de Chi apagaria o reconhecimento de pessoas de todas as persocoms','Zima e Dita têm a missão de impedi-lo'],[],P)
+for i,n in [('apartamento-hideki','apartamento de Hideki'),('cursinho','cursinho'),('my-pleasure','loja My Pleasure'),('padaria-chiroru','padaria Chiroru'),('casa-minoru','mansão de Minoru')]: L.lugar(i,n,f=P)
+for i,n,l in [('piffle','Piffle Princess',['mihara']),('governo-dados','banco de dados nacional',['zima'])]: L.org(i,n,None,l,P)
+L.fem=set('chi elda hibiya sumomo kaede yuzuki yumi takako freya kotoko dita'.split())
+p=L.p
+p('hideki','Hideki Motosuwa','protagonista',[],[],[('cuidada','chi'),('amigo','shinbo'),('amigo','minoru')],org='apartamento-hideki',tracos=['estudante que repetiu o vestibular'])
+p('chi','Chi (Elda)','protagonista',[],['programa final'],[('irmã','freya'),('mãe','hibiya'),('pai','mihara')],esp='chobit',tracos=['só sabe dizer "chi" no começo'])
+p('hibiya','Chitose Hibiya','aliada',['piffle'],[],[('marido','mihara')],org='apartamento-hideki',tracos=['senhoria','escreveu os livros para guiar Chi'])
+p('mihara','Ichiro Mihara','lenda',['piffle'],[],[('esposa','hibiya')])
+p('shinbo','Hiromu Shinbo','aliado',[],[],[('esposa','takako')],org='cursinho'); p('sumomo','Sumomo (Plum)','aliada',[],[],esp='persocom')
+p('minoru','Minoru Kokubunji','aliado',[],['gênio em persocoms'],[('irmã','kaede')],org='casa-minoru'); p('kaede','Kaede Saito','lenda',[],[],[('irmão','minoru')]); p('yuzuki','Yuzuki','aliada',[],[],esp='persocom')
+p('yumi','Yumi Oumura','aliada',[],[],org='my-pleasure'); p('takako','Takako Shimizu','aliada',[],[],[('marido','shinbo')],org='cursinho'); p('hiroyasu','Hiroyasu Ueda','aliado',[],[],org='padaria-chiroru')
+p('freya','Freya','lenda',[],[],[('irmã','chi')],esp='chobit'); p('kojima','Yoshiyuki Kojima ("Dragonfly")','vilão',[],['constrói persocoms']); p('kotoko','Kotoko','aliada',[],['pesquisa'],esp='persocom')
+p('zima','Zima','neutro',['governo-dados'],[],[('parceira','dita')],esp='persocom'); p('dita','Dita','neutra',['governo-dados'],['firewall'],esp='persocom')
+for a,(i,n) in enumerate([('arco-chi','Chi chega'),('arco-chobits','A busca das Chobits'),('arco-final','A pessoa só para ela')]): L.arco(i,n,a+1,'manga',[],f=M)
+ev=L.ev
+ev('ev-freya','Mihara cria Freya; Freya se apaixona pelo pai, adoece e se apaga; Elda guarda o coração dela',1,'era-mihara',part=['mihara','freya','hibiya','chi'],gat=['@chobit-de-origem-oculta','amor-proibido'],f=P)
+ev('ev-mihara-morre','Mihara morre antes da história',2,'era-mihara',part=['mihara'],causas=['ev-freya'],gat=['morte-de-quem-cuidava'],muda=[('mihara','vivo',False)],f=P)
+ev('ev-encontra','Hideki acha uma persocom jogada fora, Chi, e a leva para casa',10,'era-chi','arco-chi',['hideki','chi'],'apartamento-hideki',causas=['ev-mihara-morre'],gat=['@chobit-de-origem-oculta','androide-com-sentimentos'],f=M)
+ev('ev-sumomo','Shinbo e Sumomo tentam analisar Chi, e Sumomo trava',11,'era-chi','arco-chi',['shinbo','sumomo','chi','hideki'],'apartamento-hideki',causas=['ev-encontra'],gat=['misterio'],f=M)
+ev('ev-minoru','Minoru e Yuzuki também não conseguem analisá-la e suspeitam que ela seja uma Chobit',20,'era-chi','arco-chobits',['minoru','yuzuki','chi','hideki'],'casa-minoru',causas=['ev-sumomo'],gat=['rumor','verdadeira-origem'],f=M)
+ev('ev-livro','Chi acha o livro "A City with No People", que desperta Freya',21,'era-chi','arco-chobits',['chi','freya','hibiya'],'apartamento-hideki',causas=['ev-minoru'],gat=['diario-ou-registro','@programa-final'],f=M)
+ev('ev-kojima','Kojima sequestra Chi e tenta invadi-la por uma rede de persocoms; Freya o derruba; Kotoko passa para Hideki',22,'era-chi','arco-chobits',['kojima','chi','freya','hideki','shinbo','kotoko'],None,causas=['ev-livro'],gat=['sequestro'],f=P)
+ev('ev-programa','o programa final de Chi se ativa em parte duas vezes quando ela corre perigo; Zima e Dita tentam detê-lo',30,'era-chi','arco-final',['chi','zima','dita','hideki'],None,causas=['ev-kojima'],gat=['@programa-final','fim-do-mundo-iminente'],f=P)
+ev('ev-yuzuki','Minoru desiste de pôr os dados de Kaede em Yuzuki',31,'era-chi','arco-final',['minoru','yuzuki'],'casa-minoru',causas=['ev-programa'],gat=['dilema','reconciliacao'],f=P)
+ev('ev-escolha','Hideki diz que ama Chi, e ela encontra sua "pessoa só para ela"; Yumi e Hiroyasu se reconciliam; Shinbo se casa com Takako',32,'era-chi','arco-final',['hideki','chi','yumi','hiroyasu','shinbo','takako'],'apartamento-hideki',causas=['ev-yuzuki'],gat=['declaracao','reconciliacao'],f=P)
+g=L.gat
+g('chobit-de-origem-oculta','a máquina achada no lixo',3,'alguém acha uma máquina que ninguém consegue analisar e que talvez tenha alma',['androide-com-sentimentos','criatura-encontrada'],['ev-freya','ev-encontra'])
+g('programa-final','o programa final',3,'escondido na máquina há um programa capaz de mudar todas as outras',['poder-selado-dentro','fim-do-mundo-iminente'],['ev-livro','ev-programa'])
+g('pessoa-so-para-mim','a pessoa só para mim',3,'uma máquina procura alguém que a ame do jeito que ela é',['primeiro-encontro-com-amor','amadurecimento'],['ev-escolha'])
+g('humano-e-maquina','gente e máquina',3,'pessoas se apegam a máquinas no lugar de outras pessoas',['amor-proibido','androide-com-sentimentos'],['ev-escolha'])
+g('livro-cidade-sem-gente','o livro da cidade sem gente',4,'um livro ilustrado guarda as memórias de uma irmã apagada',['@chobit-de-origem-oculta','diario-ou-registro'],['ev-livro'])
+L.entrada('vizinho-do-predio','entrar como outro morador do prédio de Hibiya',['insercao','reencarnacao'],'ev-mihara-morre')
+L.entrada('corpo-de-hideki','acordar como Hideki na noite em que acha Chi',['transmigracao'],'ev-mihara-morre',corpo='hideki')
+L.entrada('antes-de-freya','voltar para o tempo de Mihara e Freya',['regressao'],'ev-freya')
+for i,t,o,d in [('persocom-termo','persocom','pasokon','computador com forma humana'),('chobits-termo','Chobits','chobittsu','as persocoms com consciência própria'),('cidade-sem-gente','A City with No People','A City with No People','os livros ilustrados de Hibiya')]: L.termo(i,t,o,d)
+L.gravar({"id":"chobits","formato":1,"nome":"Chobits","criadores":["CLAMP"],"generos":["ficcao-cientifica","romance","comedia"],"tags":["adulto","androide"],
+ "obras":[{"id":"manga","titulo":"Chobits (mangá, 8 volumes)","tipo":"manga","anos":"2000–2002","cont":"manga"},{"id":"anime","titulo":"Chobits (anime, Madhouse)","tipo":"anime","anos":"2002","cont":"anime"}],
+ "continuidades":[{"id":"manga","nome":"mangá","canonicidade":"principal"},{"id":"anime","nome":"anime","canonicidade":"secundaria"}],
+ "referencias":{"arcos":["Chi chega","A busca das Chobits","A pessoa só para ela"],"fonte":M,"personagensNomeados":17}})

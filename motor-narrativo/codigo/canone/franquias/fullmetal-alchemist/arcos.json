@@ -1,0 +1,93 @@
+{
+ "arcos": [
+  {
+   "id": "arco-transmutacao",
+   "nome": "A transmutação humana",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-transmutacao",
+    "ev-alquimista-federal"
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "arco-liore",
+   "nome": "Liore",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-liore",
+    "ev-tucker"
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "arco-lab5",
+   "nome": "Laboratório 5",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-lab5"
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "arco-hughes",
+   "nome": "A morte de Hughes",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-hughes",
+    "ev-lust"
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "arco-xing",
+   "nome": "Chegada de Xing",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-xing"
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "arco-briggs",
+   "nome": "Briggs",
+   "ordem": 6,
+   "obra": "manga",
+   "eventos": [
+    "ev-briggs"
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "arco-dia-prometido",
+   "nome": "Dia Prometido",
+   "ordem": 7,
+   "obra": "manga",
+   "eventos": [
+    "ev-dia-prometido",
+    "ev-homunculos-caem",
+    "ev-pai-cai"
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1196 @@
+{
+ "personagens": [
+  {
+   "id": "ainz",
+   "nome": "Ainz Ooal Gown (Momonga)",
+   "papel": "protagonista",
+   "especie": "morto-vivo",
+   "afiliacoes": [
+    {
+     "org": "ainz-ooal-gown"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de lich",
+     "sistema": "magia-yggdrasil"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "origem": "nazarick",
+   "tracos": [
+    "último membro da guilda",
+    "finge ser um gênio"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "albedo",
+   "nome": "Albedo",
+   "papel": "aliada",
+   "especie": "sucubo",
+   "afiliacoes": [
+    {
+     "org": "guardioes"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "nigredo"
+    },
+    {
+     "rel": "irmã",
+     "id": "rubedo"
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "tracos": [
+    "ama Ainz",
+    "despreza humanos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shalltear",
+   "nome": "Shalltear Bloodfallen",
+   "papel": "aliada",
+   "especie": "vampiro",
+   "afiliacoes": [
+    {
+     "org": "guardioes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "aura",
+   "nome": "Aura Bella Fiora",
+   "papel": "aliada",
+   "especie": "elfo-negro",
+   "afiliacoes": [
+    {
+     "org": "guardioes"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão gêmeo",
+     "id": "mare"
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mare",
+   "nome": "Mare Bello Fiore",
+   "papel": "aliado",
+   "especie": "elfo-negro",
+   "afiliacoes": [
+    {
+     "org": "guardioes"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã gêmea",
+     "id": "aura"
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "demiurge",
+   "nome": "Demiurge (Jaldabaoth)",
+   "papel": "aliado",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "guardioes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cocytus",
+   "nome": "Cocytus",
+   "papel": "aliado",
+   "especie": "insetoide",
+   "afiliacoes": [
+    {
+     "org": "guardioes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "victim",
+   "nome": "Victim",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "guardioes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gargantua",
+   "nome": "Gargantua",
+   "papel": "aliado",
+   "especie": "golem",
+   "afiliacoes": [
+    {
+     "org": "guardioes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pandora",
+   "nome": "Pandora’s Actor",
+   "papel": "aliado",
+   "especie": "doppelganger",
+   "afiliacoes": [
+    {
+     "org": "guardioes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "disfarce de Momon",
+     "sistema": "magia-yggdrasil"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nigredo",
+   "nome": "Nigredo",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "guardioes"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "albedo"
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rubedo",
+   "nome": "Rubedo",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "guardioes"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "albedo"
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sebas",
+   "nome": "Sebas Tian",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "guardioes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "luta desarmada",
+     "sistema": "magia-yggdrasil"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuri",
+   "nome": "Yuri Alpha",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "pleiades"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lupusregina",
+   "nome": "Lupusregina Beta",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "pleiades"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "cura",
+     "sistema": "magia-yggdrasil"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "narberal",
+   "nome": "Narberal Gamma",
+   "papel": "aliada",
+   "especie": "doppelganger",
+   "afiliacoes": [
+    {
+     "org": "pleiades"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cz",
+   "nome": "CZ2128 Delta",
+   "papel": "aliada",
+   "especie": "automato",
+   "afiliacoes": [
+    {
+     "org": "pleiades"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "solution",
+   "nome": "Solution Epsilon",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "pleiades"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "entoma",
+   "nome": "Entoma Vasilissa Zeta",
+   "papel": "aliada",
+   "especie": "insetoide",
+   "afiliacoes": [
+    {
+     "org": "pleiades"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "aureole",
+   "nome": "Aureole Omega",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "pleiades"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "neuronist",
+   "nome": "Neuronist Painkill",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "tortura",
+     "sistema": "magia-yggdrasil"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hamsuke",
+   "nome": "Hamsuke",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tuare",
+   "nome": "Tuare",
+   "papel": "protegida",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "ninya"
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "enri",
+   "nome": "Enri Emmot",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "nemu"
+    },
+    {
+     "rel": "marido",
+     "id": "nfirea"
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "origem": "carne",
+   "genero": "f"
+  },
+  {
+   "id": "nemu",
+   "nome": "Nemu Emmot",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "origem": "carne",
+   "genero": "f"
+  },
+  {
+   "id": "nfirea",
+   "nome": "Nfirea Bareare",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "avó",
+     "id": "lizzie"
+    },
+    {
+     "rel": "esposa",
+     "id": "enri"
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "origem": "e-rantel",
+   "genero": "m"
+  },
+  {
+   "id": "lizzie",
+   "nome": "Lizzie Bareare",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "origem": "e-rantel",
+   "genero": "f"
+  },
+  {
+   "id": "zaryusu",
+   "nome": "Zaryusu Shasha",
+   "papel": "rival",
+   "especie": "homem-lagarto",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "espada de gelo",
+     "sistema": "magia-yggdrasil"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "shasuryu"
+    },
+    {
+     "rel": "esposa",
+     "id": "crusch"
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "origem": "grande-lago",
+   "genero": "m"
+  },
+  {
+   "id": "shasuryu",
+   "nome": "Shasuryu Shasha",
+   "papel": "rival",
+   "especie": "homem-lagarto",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "crusch",
+   "nome": "Crusch Lulu",
+   "papel": "rival",
+   "especie": "homem-lagarto",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "magia-yggdrasil"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zenberu",
+   "nome": "Zenberu Gugu",
+   "papel": "rival",
+   "especie": "homem-lagarto",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hilma",
+   "nome": "Hilma Cygnaeus",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "oito-dedos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zero",
+   "nome": "Zero",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "seis-bracos"
+    },
+    {
+     "org": "oito-dedos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "davernoch",
+   "nome": "Davernoch",
+   "papel": "vilão",
+   "especie": "morto-vivo",
+   "afiliacoes": [
+    {
+     "org": "seis-bracos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jircniv",
+   "nome": "Jircniv Rune Farlord El Nix",
+   "papel": "rei",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "imperio-baharuth"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "origem": "baharuth",
+   "genero": "m"
+  },
+  {
+   "id": "fluder",
+   "nome": "Fluder Paradyne",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "imperio-baharuth"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "magia-yggdrasil"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gondo",
+   "nome": "Gondo Firebeard",
+   "papel": "aliado",
+   "especie": "anao",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "runas",
+     "sistema": "magia-yggdrasil"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hejinmal",
+   "nome": "Hejinmal",
+   "papel": "neutro",
+   "especie": "dragao",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nigun",
+   "nome": "Nigun Grid Luin",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "teocracia"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "antilene",
+   "nome": "Antilene Heran Fouche",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "teocracia"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "neia",
+   "nome": "Neia Baraja",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "exercito-libertacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "arco",
+     "sistema": "magia-yggdrasil"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "pabel"
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "origem": "reino-santo",
+   "genero": "f"
+  },
+  {
+   "id": "remedios",
+   "nome": "Remedios Custodio",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "exercito-libertacao"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "kelart"
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "calca",
+   "nome": "Calca Bessarez",
+   "papel": "rainha",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kelart",
+   "nome": "Kelart Custodio",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "pabel",
+   "nome": "Pabel Baraja",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "neia"
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rigrit",
+   "nome": "Rigrit Bers Caurau",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "necromancia",
+     "sistema": "magia-yggdrasil"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tsaindorcus",
+   "nome": "Tsaindorcus Vaision",
+   "papel": "neutro",
+   "especie": "dragao",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "clementine",
+   "nome": "Clementine",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "khajiit",
+   "nome": "Khajiit Dale Badantel",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "necromancia",
+     "sistema": "magia-yggdrasil"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "peter",
+   "nome": "Peter Mauk",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "espadas-escuridao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ninya",
+   "nome": "Ninya",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "espadas-escuridao"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "tuare"
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "evileye",
+   "nome": "Evileye",
+   "papel": "rival",
+   "especie": "vampiro",
+   "afiliacoes": [
+    {
+     "org": "rosas-azuis"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lakyus",
+   "nome": "Lakyus Alvein Dale Aindra",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rosas-azuis"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gagaran",
+   "nome": "Gagaran",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rosas-azuis"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "arche",
+   "nome": "Arche Eeb Rile Furt",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hekkeran",
+   "nome": "Hekkeran Termite",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gazef",
+   "nome": "Gazef Stronoff",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "reino-re-estize"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "brain",
+   "nome": "Brain Unglaus",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "magia-yggdrasil"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "climb",
+   "nome": "Climb",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "reino-re-estize"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "renner",
+   "nome": "Renner",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "reino-re-estize"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "ramposa"
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ramposa",
+   "nome": "Ramposa III",
+   "papel": "rei",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "reino-re-estize"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "renner"
+    },
+    {
+     "rel": "filho",
+     "id": "zanac"
+    },
+    {
+     "rel": "filho",
+     "id": "barbro"
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zanac",
+   "nome": "Zanac",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "reino-re-estize"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "barbro",
+   "nome": "Barbro",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "reino-re-estize"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "raeven",
+   "nome": "Elias Brandt Dale Raeven",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "reino-re-estize"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "philip",
+   "nome": "Philip Dayton L’Eyre Montserrat",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

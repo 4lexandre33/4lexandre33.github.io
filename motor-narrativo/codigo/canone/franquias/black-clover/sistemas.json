@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "magia-grimorio",
+   "nome": "magia e grimórios",
+   "recurso": "magia-grimorio",
+   "regras": [
+    "aos 15 anos cada um recebe um grimório que dá sua magia",
+    "grimórios de quatro folhas são raros; o de cinco folhas guarda um demônio",
+    "a antimagia anula magia"
+   ],
+   "limites": [
+    "quem não tem mana não usa magia comum",
+    "um demônio cobra contrato"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-bc"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "gatilhos": [
+  {
+   "id": "magi:rei-das-masmorras",
+   "nivel": 3,
+   "universo": "magi",
+   "nome": "o conquistador de masmorras",
+   "def": "quem conquista uma masmorra ganha um djinn e o direito de virar rei",
+   "pais": [
+    "masmorra-ou-labirinto",
+    "sonho-de-ser-o-maior"
+   ],
+   "exemplos": [
+    "ev-sinbad-baal",
+    "ev-oito-generais"
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "magi:principe-de-balbadd",
+   "nivel": 3,
+   "universo": "magi",
+   "nome": "o príncipe da favela",
+   "def": "o filho bastardo do rei volta para salvar o país dos irmãos",
+   "pais": [
+    "herdeiro-escondido",
+    "rei-ou-reino-em-crise"
+   ],
+   "exemplos": [
+    "ev-balbadd"
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "magi:rukh-negro",
+   "nivel": 3,
+   "universo": "magi",
+   "nome": "o Rukh negro",
+   "def": "quem amaldiçoa o próprio destino corrompe o fluxo das almas",
+   "pais": [
+    "objeto-amaldicoado",
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-magnostadt",
+    "ev-rukh-reescrito"
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "magi:mundo-de-solomon",
+   "nivel": 3,
+   "universo": "magi",
+   "nome": "o mundo criado por Solomon",
+   "def": "o mundo atual é obra de um rei de outro mundo destruído",
+   "pais": [
+    "verdade-do-mundo",
+    "deus-ou-ser-superior-intervem"
+   ],
+   "exemplos": [
+    "ev-alma-torran"
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "magi:magi-escolhe",
+   "nivel": 3,
+   "universo": "magi",
+   "nome": "o Magi escolhe o rei",
+   "def": "um Magi escolhe quem merece ser rei e o leva às masmorras",
+   "pais": [
+    "guardiao-escolhido",
+    "primeiro-parceiro"
+   ],
+   "exemplos": [
+    "ev-encontro"
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "magi:sinbad-reescreve",
+   "nivel": 4,
+   "universo": "magi",
+   "nome": "o herói que quer reescrever o destino",
+   "def": "o rei mais admirado decide mudar o destino de todos à força",
+   "pais": [
+    "magi:rukh-negro",
+    "idolo-decepciona"
+   ],
+   "exemplos": [
+    "ev-rukh-reescrito"
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  }
+ ]
+}

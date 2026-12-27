@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "sexto-menino",
+   "nome": "entrar como mais um menino admitido na academia",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-tradicao",
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "corpo-de-kiyoshi",
+   "nome": "acordar como Kiyoshi no primeiro dia de prisão",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-presos",
+   "corpo": "kiyoshi",
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "antes-da-casa-de-banho",
+   "nome": "voltar para antes de os meninos serem pegos",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-meninos-entram",
+   "fontes": [
+    "wp-ps"
+   ]
+  }
+ ]
+}

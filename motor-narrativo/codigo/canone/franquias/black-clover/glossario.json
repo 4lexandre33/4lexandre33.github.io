@@ -1,0 +1,40 @@
+{
+ "termos": [
+  {
+   "id": "grimorio-termo",
+   "termo": "grimório",
+   "original": "madōsho",
+   "def": "o livro que dá a magia",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "antimagia",
+   "termo": "antimagia",
+   "original": "hanmahō",
+   "def": "magia que anula magia",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "rei-mago-termo",
+   "termo": "Rei Mago",
+   "original": "mahōtei",
+   "def": "o maior cavaleiro do reino",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "cavaleiros-magicos",
+   "termo": "Cavaleiros Mágicos",
+   "original": "mahō kishidan",
+   "def": "os esquadrões do reino",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  }
+ ]
+}

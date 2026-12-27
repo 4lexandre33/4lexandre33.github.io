@@ -1,0 +1,21 @@
+{
+ "sistemas": [
+  {
+   "id": "stand",
+   "nome": "Hamon e Stands",
+   "recurso": "stand",
+   "regras": [
+    "o Hamon concentra a energia do sol pela respiração",
+    "o Stand é a manifestação do espírito de luta, cada um com um poder único"
+   ],
+   "limites": [
+    "o Hamon destrói vampiros",
+    "o dano ao Stand fere o dono"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-jojo"
+   ]
+  }
+ ]
+}

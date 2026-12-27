@@ -1,0 +1,480 @@
+{
+ "eventos": [
+  {
+   "id": "ev-alma-torran",
+   "titulo": "Arba e Ill Ilah destroem Alma Torran; Sheba morre; Solomon cria o mundo atual",
+   "ordem": 1,
+   "era": "era-alma-torran",
+   "participantes": [
+    "arba",
+    "sheba",
+    "solomon",
+    "david"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "magi:mundo-de-solomon",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [
+    {
+     "personagem": "sheba",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "ev-sinbad-baal",
+   "titulo": "Sinbad conquista Baal aos 14 anos; Esra morre depois que ele volta",
+   "ordem": 2,
+   "era": "era-sinbad",
+   "participantes": [
+    "sinbad",
+    "esra",
+    "badr"
+   ],
+   "causas": [
+    "ev-alma-torran"
+   ],
+   "gatilhos": [
+    "masmorra-ou-labirinto",
+    "magi:rei-das-masmorras"
+   ],
+   "muda": [
+    {
+     "personagem": "esra",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "ev-badr",
+   "titulo": "Badr é executado por traição",
+   "ordem": 3,
+   "era": "era-sinbad",
+   "participantes": [
+    "badr"
+   ],
+   "causas": [
+    "ev-sinbad-baal"
+   ],
+   "gatilhos": [
+    "injustica-social"
+   ],
+   "muda": [
+    {
+     "personagem": "badr",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "ev-sindria-cai",
+   "titulo": "Partevia destrói o primeiro Reino de Sindria; Mystras e Rurumu morrem; Sinbad funda a Companhia de Comércio Sindria",
+   "ordem": 4,
+   "era": "era-sinbad",
+   "participantes": [
+    "sinbad",
+    "barbarossa",
+    "mystras",
+    "rurumu",
+    "serendine"
+   ],
+   "causas": [
+    "ev-badr"
+   ],
+   "gatilhos": [
+    "destruicao-do-lar",
+    "invasao"
+   ],
+   "muda": [
+    {
+     "personagem": "mystras",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "rurumu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "ev-oito-generais",
+   "titulo": "Sinbad conquista sete masmorras e recruta os Oito Generais; Sinbad mata Barbarossa",
+   "ordem": 5,
+   "era": "era-sinbad",
+   "participantes": [
+    "sinbad",
+    "jafar",
+    "masrur",
+    "drakon",
+    "barbarossa"
+   ],
+   "causas": [
+    "ev-sindria-cai"
+   ],
+   "gatilhos": [
+    "magi:rei-das-masmorras",
+    "recrutar-companheiro"
+   ],
+   "muda": [
+    {
+     "personagem": "barbarossa",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "ev-encontro",
+   "titulo": "Aladdin conhece Alibaba",
+   "ordem": 10,
+   "era": "era-aladdin",
+   "participantes": [
+    "aladdin",
+    "alibaba",
+    "ugo"
+   ],
+   "causas": [
+    "ev-oito-generais"
+   ],
+   "gatilhos": [
+    "primeiro-parceiro",
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-amon"
+  },
+  {
+   "id": "ev-amon",
+   "titulo": "os dois conquistam a masmorra de Amon",
+   "ordem": 11,
+   "era": "era-aladdin",
+   "participantes": [
+    "aladdin",
+    "alibaba"
+   ],
+   "causas": [
+    "ev-encontro"
+   ],
+   "gatilhos": [
+    "masmorra-ou-labirinto",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-amon",
+   "lugar": "masmorra-amon"
+  },
+  {
+   "id": "ev-balbadd",
+   "titulo": "Rashid morre e nomeia Alibaba herdeiro; a rebelião de Cassim; Cassim morre e seu magoi passa a Alibaba",
+   "ordem": 20,
+   "era": "era-aladdin",
+   "participantes": [
+    "alibaba",
+    "rashid",
+    "cassim",
+    "ahbmad",
+    "sinbad",
+    "aladdin"
+   ],
+   "causas": [
+    "ev-amon"
+   ],
+   "gatilhos": [
+    "magi:principe-de-balbadd",
+    "herdeiro-escondido"
+   ],
+   "muda": [
+    {
+     "personagem": "rashid",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "cassim",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-balbadd",
+   "lugar": "balbadd"
+  },
+  {
+   "id": "ev-balbadd-republica",
+   "titulo": "Balbadd vira república sob a Trupe da Névoa e depois cai sob o controle de Kou",
+   "ordem": 21,
+   "era": "era-aladdin",
+   "participantes": [
+    "zaynab",
+    "hassan",
+    "alibaba"
+   ],
+   "causas": [
+    "ev-balbadd"
+   ],
+   "gatilhos": [
+    "colapso-da-ordem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-balbadd",
+   "lugar": "balbadd"
+  },
+  {
+   "id": "ev-sindria-treino",
+   "titulo": "Sinbad leva o grupo de Aladdin para treinar em Sindria; Hakuryuu conquista Zagan e perde a mão",
+   "ordem": 30,
+   "era": "era-aladdin",
+   "participantes": [
+    "sinbad",
+    "aladdin",
+    "alibaba",
+    "morgiana",
+    "hakuryuu",
+    "jafar"
+   ],
+   "causas": [
+    "ev-balbadd-republica"
+   ],
+   "gatilhos": [
+    "treino-com-mestre",
+    "perda-de-membro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-sindria",
+   "lugar": "sindria"
+  },
+  {
+   "id": "ev-magnostadt",
+   "titulo": "na guerra de Magnostadt, Mogamett se revolta, Reim e Kou invadem e o Rukh negro ameaça tudo",
+   "ordem": 40,
+   "era": "era-aladdin",
+   "participantes": [
+    "mogamett",
+    "aladdin",
+    "titus",
+    "scheherazade",
+    "kouen",
+    "alibaba",
+    "yamraiha"
+   ],
+   "causas": [
+    "ev-sindria-treino"
+   ],
+   "gatilhos": [
+    "guerra-declarada",
+    "magi:rukh-negro"
+   ],
+   "muda": [
+    {
+     "personagem": "mogamett",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "scheherazade",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-magnostadt",
+   "lugar": "magnostadt"
+  },
+  {
+   "id": "ev-revelacao",
+   "titulo": "Aladdin revela a destruição de Alma Torran por Arba e Ill Ilah",
+   "ordem": 50,
+   "era": "era-aladdin",
+   "participantes": [
+    "aladdin",
+    "arba",
+    "solomon"
+   ],
+   "causas": [
+    "ev-magnostadt",
+    "ev-alma-torran"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-alma-torran"
+  },
+  {
+   "id": "ev-alibaba-morre",
+   "titulo": "Hakuryuu mata Alibaba, que depois é revivido",
+   "ordem": 51,
+   "era": "era-aladdin",
+   "participantes": [
+    "hakuryuu",
+    "alibaba",
+    "yunan"
+   ],
+   "causas": [
+    "ev-revelacao"
+   ],
+   "gatilhos": [
+    "amigo-feito-inimigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-alma-torran"
+  },
+  {
+   "id": "ev-guerra-kou",
+   "titulo": "na guerra civil de Kou Hakuryuu toma o trono e a facção de Kouen é derrotada; Arba é expulsa",
+   "ordem": 60,
+   "era": "era-aladdin",
+   "participantes": [
+    "hakuryuu",
+    "kouen",
+    "koumei",
+    "kouha",
+    "judar",
+    "gyokuen",
+    "arba"
+   ],
+   "causas": [
+    "ev-alibaba-morre"
+   ],
+   "gatilhos": [
+    "golpe-de-estado",
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-kou",
+   "lugar": "imperio-kou"
+  },
+  {
+   "id": "ev-alianca",
+   "titulo": "forma-se a Aliança Internacional; escravidão e recrutamento forçado são abolidos",
+   "ordem": 70,
+   "era": "era-alianca",
+   "participantes": [
+    "sinbad",
+    "kougyoku",
+    "alibaba"
+   ],
+   "causas": [
+    "ev-guerra-kou"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca",
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-final",
+   "lugar": "sindria"
+  },
+  {
+   "id": "ev-rukh-reescrito",
+   "titulo": "Sinbad tenta devolver as almas ao Rukh; David e Ill Ilah são destruídos",
+   "ordem": 71,
+   "era": "era-alianca",
+   "participantes": [
+    "sinbad",
+    "david",
+    "aladdin",
+    "arba"
+   ],
+   "causas": [
+    "ev-alianca"
+   ],
+   "gatilhos": [
+    "magi:rukh-negro",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [
+    {
+     "personagem": "david",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-final"
+  },
+  {
+   "id": "ev-final",
+   "titulo": "Aladdin derrota Sinbad e David; Sinbad morre; Alibaba se casa com Morgiana",
+   "ordem": 72,
+   "era": "era-alianca",
+   "participantes": [
+    "aladdin",
+    "sinbad",
+    "alibaba",
+    "morgiana"
+   ],
+   "causas": [
+    "ev-rukh-reescrito"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "declaracao"
+   ],
+   "muda": [
+    {
+     "personagem": "sinbad",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "arco": "arco-final"
+  }
+ ]
+}

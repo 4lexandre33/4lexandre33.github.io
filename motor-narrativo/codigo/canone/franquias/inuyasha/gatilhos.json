@@ -1,0 +1,108 @@
+{
+ "gatilhos": [
+  {
+   "id": "inuyasha:joia-de-quatro-almas",
+   "nivel": 3,
+   "universo": "inuyasha",
+   "nome": "a Joia de Quatro Almas",
+   "def": "uma joia que realiza desejos atrai demônios e humanos gananciosos",
+   "pais": [
+    "joia-estilhacada",
+    "tesouro"
+   ],
+   "exemplos": [
+    "ev-joia-nasce"
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "inuyasha:traicao-armada",
+   "nivel": 3,
+   "universo": "inuyasha",
+   "nome": "a traição armada pelo inimigo",
+   "def": "um vilão finge ser cada amante para o outro e faz os dois se matarem",
+   "pais": [
+    "traicao-de-amor",
+    "espiao-no-grupo"
+   ],
+   "exemplos": [
+    "ev-kikyo-morre",
+    "ev-exterminadores"
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "inuyasha:reencarnacao-da-sacerdotisa",
+   "nivel": 3,
+   "universo": "inuyasha",
+   "nome": "a reencarnação da sacerdotisa",
+   "def": "a garota moderna é a reencarnação da mulher que o herói amou e o prendeu",
+   "pais": [
+    "memorias-de-outra-vida",
+    "poco-entre-eras"
+   ],
+   "exemplos": [
+    "ev-kagome-cai"
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "inuyasha:desejo-certo",
+   "nivel": 3,
+   "universo": "inuyasha",
+   "nome": "o desejo certo",
+   "def": "só um desejo sem egoísmo faz a joia desaparecer",
+   "pais": [
+    "dilema",
+    "salvar-um-ou-muitos"
+   ],
+   "exemplos": [
+    "ev-naraku-fim",
+    "ev-desejo"
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "inuyasha:meio-demonio",
+   "nivel": 3,
+   "universo": "inuyasha",
+   "nome": "o meio-demônio sem lugar",
+   "def": "quem é meio humano e meio demônio não é aceito por nenhum dos dois lados",
+   "pais": [
+    "amadurecimento",
+    "exilio"
+   ],
+   "exemplos": [
+    "ev-kagome-cai"
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "inuyasha:kikyo-renasce",
+   "nivel": 4,
+   "universo": "inuyasha",
+   "nome": "Kikyo volta de barro",
+   "def": "a sacerdotisa morta volta num corpo de barro e ossos, dividida entre ódio e amor",
+   "pais": [
+    "inuyasha:reencarnacao-da-sacerdotisa",
+    "inimigo-volta"
+   ],
+   "exemplos": [
+    "ev-kikyo-revive"
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "arcos": [
+  {
+   "id": "arco-temporada-1",
+   "nome": "Temporada I (Academia)",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-tsukune-entra",
+    "ev-rosario",
+    "ev-clube",
+    "ev-anti-escola",
+    "ev-kyoko"
+   ],
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "arco-fairy-tale",
+   "nome": "Temporada II: Fairy Tale",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-koko",
+    "ev-setimo-ramo",
+    "ev-rosario-quebra"
+   ],
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "arco-hong-kong",
+   "nome": "Hong Kong e o Jardim Suspenso",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-verdade-akasha",
+    "ev-tsukune-alterado",
+    "ev-jardim",
+    "ev-gyokuro-devorada"
+   ],
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "arco-final",
+   "nome": "Final contra Alucard",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-moka-revive",
+    "ev-alucard-cidades",
+    "ev-mikogami-tohofuhai",
+    "ev-fim-alucard"
+   ],
+   "fontes": [
+    "wp-rv"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,843 @@
+{
+ "personagens": [
+  {
+   "id": "toriko",
+   "nome": "Toriko",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "quatro-reis"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "olfato aguçado",
+     "sistema": "celulas-gourmet"
+    },
+    {
+     "nome": "Garfo e Faca",
+     "sistema": "celulas-gourmet"
+    },
+    {
+     "nome": "Soco Espinhoso",
+     "sistema": "celulas-gourmet"
+    },
+    {
+     "nome": "imune a 70 venenos",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "starjun"
+    },
+    {
+     "rel": "pai",
+     "id": "acacia"
+    },
+    {
+     "rel": "mãe",
+     "id": "froese"
+    },
+    {
+     "rel": "noiva",
+     "id": "rin"
+    },
+    {
+     "rel": "parceiro",
+     "id": "komatsu"
+    }
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "tracos": [
+    "comilão",
+    "leal"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "komatsu",
+   "nome": "Komatsu",
+   "papel": "deuteragonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "igo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Sorte Alimentar",
+     "sistema": "celulas-gourmet"
+    },
+    {
+     "nome": "faca Derous",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "toriko"
+    }
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "origem": "hotel-gourmet",
+   "tracos": [
+    "tímido",
+    "cozinheiro dedicado"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "coco",
+   "nome": "Coco",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "quatro-reis"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "domínio de mais de 500 venenos",
+     "sistema": "celulas-gourmet"
+    },
+    {
+     "nome": "visão no escuro",
+     "sistema": "celulas-gourmet"
+    },
+    {
+     "nome": "adivinhação",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "amigo",
+     "id": "toriko"
+    }
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sunny",
+   "nome": "Sunny",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "quatro-reis"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "milhares de fios sensores",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "rin"
+    }
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zebra",
+   "nome": "Zebra",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "quatro-reis"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ondas sonoras",
+     "sistema": "celulas-gourmet"
+    },
+    {
+     "nome": "armadura de som",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "origem": "prisao-do-mel",
+   "genero": "m"
+  },
+  {
+   "id": "rin",
+   "nome": "Rin",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "igo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "feromônios",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "sunny"
+    },
+    {
+     "rel": "noivo",
+     "id": "toriko"
+    }
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "origem": "coliseu-igo",
+   "genero": "f"
+  },
+  {
+   "id": "ichiryu",
+   "nome": "Ichiryū",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "igo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "hashis",
+     "sistema": "celulas-gourmet"
+    },
+    {
+     "nome": "Mundo Minoritário",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "tracos": [
+    "presidente da IGO",
+    "discípulo de Acacia"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jiro",
+   "nome": "Jirō",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Grand Knocking",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "neto",
+     "id": "teppei"
+    },
+    {
+     "rel": "parceira",
+     "id": "setsuno"
+    }
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "midora",
+   "nome": "Midora",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bishokukai"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Língua Faminta",
+     "sistema": "celulas-gourmet"
+    },
+    {
+     "nome": "Tempero Meteoro",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "tracos": [
+    "discípulo de Acacia",
+    "quer controlar todos os ingredientes"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "acacia",
+   "nome": "Acacia",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caçador lendário",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "toriko"
+    },
+    {
+     "rel": "filho",
+     "id": "starjun"
+    }
+   ],
+   "fontes": [
+    "wp-toriko"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "froese",
+   "nome": "Froese",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "toriko"
+    }
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shigematsu",
+   "nome": "Shigematsu",
+   "papel": "traidor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "igo"
+    },
+    {
+     "org": "neo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "forma de fera",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mansam",
+   "nome": "Mansam",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "igo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Fry Punch",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "umeda",
+   "nome": "Uumen Umeda",
+   "papel": "traidor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "igo"
+    },
+    {
+     "org": "neo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "patch",
+   "nome": "Mr. Patch",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "g7"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "melk",
+   "nome": "Melk, o Primeiro",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "igo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "afiação de facas",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "origem": "biotopo-zero",
+   "genero": "m"
+  },
+  {
+   "id": "yosaku",
+   "nome": "Yosaku",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "saiseiya"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Wood Punch",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "discípulo",
+     "id": "teppei"
+    }
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "origem": "biotopo-zero",
+   "genero": "m"
+  },
+  {
+   "id": "teppei",
+   "nome": "Teppei",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "saiseiya"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "técnicas de plantas",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "avô",
+     "id": "jiro"
+    },
+    {
+     "rel": "mestre",
+     "id": "yosaku"
+    }
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chinchin",
+   "nome": "Chin Chinchin",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "igo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "colher",
+     "sistema": "celulas-gourmet"
+    },
+    {
+     "nome": "imersão em comida",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "origem": "templo-shokurin",
+   "genero": "m"
+  },
+  {
+   "id": "setsuno",
+   "nome": "Setsuno",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "cozinha sob pressão",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "jiro"
+    }
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zaus",
+   "nome": "Zaus",
+   "papel": "traidor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "neo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "corte de uma lâmina",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "buranchi",
+   "nome": "Tengu Buranchi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "técnicas elétricas",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "starjun",
+   "nome": "Starjun",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bishokukai"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "técnicas de fogo",
+     "sistema": "celulas-gourmet"
+    },
+    {
+     "nome": "faca maçarico",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "toriko"
+    }
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "grinpatch",
+   "nome": "Grinpatch",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bishokukai"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "bazuca de sopro",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tommyrod",
+   "nome": "Tommyrod",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bishokukai"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "produção de insetos",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "elg",
+   "nome": "Elg",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bishokukai"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "regeneração",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuu",
+   "nome": "Yuu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bishokukai"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "tempero estimulante",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chiyo-t",
+   "nome": "Chiyo",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "corte trovão de um traço",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "joa",
+   "nome": "Joa",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "neo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "mudança de sabor",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "tracos": [
+    "espírito no corpo de Froese"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaitora",
+   "nome": "Kaitora",
+   "papel": "traidor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "saiseiya"
+    },
+    {
+     "org": "neo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "raiz de espinhos",
+     "sistema": "celulas-gourmet"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aimaru",
+   "nome": "Aimaru",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-gourmet"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takimaru",
+   "nome": "Takimaru",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-gourmet"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "love",
+   "nome": "Love",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "origem": "prisao-do-mel",
+   "genero": "f"
+  }
+ ]
+}

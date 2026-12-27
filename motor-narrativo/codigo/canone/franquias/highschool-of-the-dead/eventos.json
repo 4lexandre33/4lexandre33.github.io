@@ -1,0 +1,293 @@
+{
+ "eventos": [
+  {
+   "id": "ev-surto",
+   "titulo": "o Surto começa na Escola Fujimi; Hisashi é mordido e Takashi o mata",
+   "ordem": 10,
+   "era": "era-surto",
+   "participantes": [
+    "takashi",
+    "rei",
+    "hisashi"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "highschool-of-the-dead:o-surto",
+    "mordido"
+   ],
+   "muda": [
+    {
+     "personagem": "hisashi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "arco": "arco-escola",
+   "lugar": "escola-fujimi"
+  },
+  {
+   "id": "ev-fuga-onibus",
+   "titulo": "o grupo foge da escola de ônibus e a pé; Shido forma sua facção e expulsa Yamada do ônibus",
+   "ordem": 11,
+   "era": "era-surto",
+   "participantes": [
+    "takashi",
+    "rei",
+    "saeko",
+    "saya",
+    "kohta",
+    "shizuka",
+    "shido",
+    "miku",
+    "yamada"
+   ],
+   "causas": [
+    "ev-surto"
+   ],
+   "gatilhos": [
+    "refugio-cai",
+    "humanos-sao-o-perigo"
+   ],
+   "muda": [
+    {
+     "personagem": "yamada",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "arco": "arco-escola",
+   "lugar": "escola-fujimi"
+  },
+  {
+   "id": "ev-apartamento",
+   "titulo": "o grupo descansa no apartamento de Rika",
+   "ordem": 20,
+   "era": "era-surto",
+   "participantes": [
+    "takashi",
+    "shizuka",
+    "saeko",
+    "kohta",
+    "saya",
+    "rei"
+   ],
+   "causas": [
+    "ev-fuga-onibus"
+   ],
+   "gatilhos": [
+    "highschool-of-the-dead:o-surto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "arco": "arco-cidade",
+   "lugar": "apartamento-rika"
+  },
+  {
+   "id": "ev-arisu",
+   "titulo": "o grupo resgata Arisu depois que o pai dela é morto",
+   "ordem": 21,
+   "era": "era-surto",
+   "participantes": [
+    "takashi",
+    "kohta",
+    "arisu",
+    "zeke"
+   ],
+   "causas": [
+    "ev-apartamento"
+   ],
+   "gatilhos": [
+    "crianca-sob-cuidado",
+    "humanos-sao-o-perigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "arco": "arco-cidade"
+  },
+  {
+   "id": "ev-takagi",
+   "titulo": "na mansão Takagi Saya se reconcilia com os pais; Soichiro e Yuriko enfrentam a horda",
+   "ordem": 30,
+   "era": "era-surto",
+   "participantes": [
+    "saya",
+    "soichiro",
+    "yuriko",
+    "takashi",
+    "matsudo",
+    "yoshioka"
+   ],
+   "causas": [
+    "ev-arisu"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "reconciliacao",
+    "refugio-cai"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "arco": "arco-takagi",
+   "lugar": "mansao-takagi"
+  },
+  {
+   "id": "ev-pulso",
+   "titulo": "uma explosão nuclear em grande altitude para o ônibus, corta o contato de Rika com Shizuka e separa Shido",
+   "ordem": 31,
+   "era": "era-pos-pulso",
+   "participantes": [
+    "rika",
+    "shizuka",
+    "shido"
+   ],
+   "causas": [
+    "ev-takagi"
+   ],
+   "gatilhos": [
+    "highschool-of-the-dead:pulso",
+    "colapso-da-ordem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "arco": "arco-takagi",
+   "lugar": "mansao-takagi"
+  },
+  {
+   "id": "ev-shopping",
+   "titulo": "no shopping Asami fica presa e pede a Kohta que a mate antes de virar",
+   "ordem": 40,
+   "era": "era-pos-pulso",
+   "participantes": [
+    "asami",
+    "kohta",
+    "takashi"
+   ],
+   "causas": [
+    "ev-pulso"
+   ],
+   "gatilhos": [
+    "mordido",
+    "dilema"
+   ],
+   "muda": [
+    {
+     "personagem": "asami",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "arco": "arco-shopping",
+   "lugar": "shopping"
+  },
+  {
+   "id": "ev-delegacia",
+   "titulo": "na delegacia o grupo melhora as armas",
+   "ordem": 41,
+   "era": "era-pos-pulso",
+   "participantes": [
+    "takashi",
+    "kohta",
+    "saeko",
+    "rei"
+   ],
+   "causas": [
+    "ev-shopping"
+   ],
+   "gatilhos": [
+    "highschool-of-the-dead:o-surto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "arco": "arco-shopping",
+   "lugar": "delegacia"
+  },
+  {
+   "id": "ev-rika-volta",
+   "titulo": "o parceiro de Rika morre no aeroporto; ela volta à cidade atrás de Shizuka",
+   "ordem": 42,
+   "era": "era-pos-pulso",
+   "participantes": [
+    "rika"
+   ],
+   "causas": [
+    "ev-pulso"
+   ],
+   "gatilhos": [
+    "morte-de-amigo",
+    "pedido-de-ajuda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "arco": "arco-shopping",
+   "lugar": "aeroporto"
+  },
+  {
+   "id": "ev-shintoko",
+   "titulo": "o grupo chega ao ponto de reunião na escola de Shintoko; Rei reencontra a mãe; Shido reaparece",
+   "ordem": 50,
+   "era": "era-pos-pulso",
+   "participantes": [
+    "rei",
+    "kiriko",
+    "tadashi",
+    "shido",
+    "miku",
+    "takashi"
+   ],
+   "causas": [
+    "ev-delegacia"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hotd-personagens"
+   ],
+   "arco": "arco-shintoko",
+   "lugar": "escola-shintoko"
+  },
+  {
+   "id": "ev-interrompida",
+   "titulo": "a série para inacabada depois da morte do roteirista",
+   "ordem": 60,
+   "era": "era-pos-pulso",
+   "participantes": [
+    "takashi"
+   ],
+   "causas": [
+    "ev-shintoko"
+   ],
+   "gatilhos": [
+    "acaso"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hotd"
+   ],
+   "arco": "arco-shintoko"
+  }
+ ]
+}

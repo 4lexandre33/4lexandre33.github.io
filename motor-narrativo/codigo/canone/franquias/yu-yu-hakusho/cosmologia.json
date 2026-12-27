@@ -1,0 +1,80 @@
+{
+ "eras": [
+  {
+   "id": "era-separacao",
+   "nome": "Os três mundos separados",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "o Rei Enma separa o Mundo Humano do Mundo dos Demônios e falsifica relatórios sobre os demônios",
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "era-detetive",
+   "nome": "O detetive espiritual",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Yusuke morre, volta e trabalha como detetive do Mundo Espiritual",
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "era-makai",
+   "nome": "A sucessão do Mundo dos Demônios",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "Yusuke herda o território de Raizen; a disputa entre os Três Reis",
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "era-portas-abertas",
+   "nome": "As portas abertas",
+   "ancora": "depois-da-obra",
+   "ordem": 4,
+   "descricao": "Koenma substitui o pai e abre a passagem entre os mundos",
+   "fontes": [
+    "wp-yyh"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "ningenkai",
+   "nome": "Mundo Humano (Ningenkai)",
+   "descricao": "",
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "reikai",
+   "nome": "Mundo Espiritual (Reikai)",
+   "descricao": "o mundo dos mortos governado por Enma",
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "makai",
+   "nome": "Mundo dos Demônios (Makai)",
+   "descricao": "",
+   "fontes": [
+    "wp-yyh"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "barreira-makai",
+   "nome": "barreira entre os mundos",
+   "descricao": "uma barreira impede os demônios fortes de passar para o Mundo Humano",
+   "fontes": [
+    "wp-yyh"
+   ]
+  }
+ ]
+}

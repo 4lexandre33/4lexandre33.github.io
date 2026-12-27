@@ -1,0 +1,49 @@
+{
+ "termos": [
+  {
+   "id": "pedra-termo",
+   "termo": "Pedra Filosofal",
+   "original": "kenja no ishi",
+   "def": "pedra feita de almas",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "portao",
+   "termo": "Portão",
+   "original": "tobira",
+   "def": "o que se vê ao transmutar um humano",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "automail-termo",
+   "termo": "automail",
+   "original": "ōtomeiru",
+   "def": "prótese mecânica",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "alkahestry-termo",
+   "termo": "alkahestry",
+   "original": "rentanjutsu",
+   "def": "a alquimia de Xing",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "homunculo-termo",
+   "termo": "homúnculo",
+   "original": "homunkurusu",
+   "def": "ser artificial de Pai",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  }
+ ]
+}

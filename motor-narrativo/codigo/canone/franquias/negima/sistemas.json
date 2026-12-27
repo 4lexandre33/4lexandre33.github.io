@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "magia",
+   "nome": "magia ocidental e pactio",
+   "recurso": "magia",
+   "regras": [
+    "magos lançam feitiços",
+    "pelo pactio o parceiro recebe um artefato próprio",
+    "a Magia Erebea absorve feitiços no corpo"
+   ],
+   "limites": [
+    "os habitantes criados do Mundo Mágico dependem da magia que o sustenta",
+    "a anulação de magia de Asuna cancela feitiços"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-negima"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,400 @@
+{
+ "eventos": [
+  {
+   "id": "ev-guilda-esvazia",
+   "titulo": "os membros da guilda Ainz Ooal Gown saem do jogo até sobrar só Momonga",
+   "ordem": 1,
+   "era": "era-yggdrasil",
+   "participantes": [
+    "ainz"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "separacao",
+    "overlord:ultimo-da-guilda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "ev-transporte",
+   "titulo": "YGGDRASIL desliga e Ainz e os NPCs vão parar no Novo Mundo",
+   "ordem": 10,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "ainz",
+    "albedo",
+    "demiurge",
+    "shalltear",
+    "cocytus",
+    "aura",
+    "mare",
+    "sebas"
+   ],
+   "causas": [
+    "ev-guilda-esvazia"
+   ],
+   "gatilhos": [
+    "overlord:ultimo-da-guilda",
+    "preso-num-jogo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "nazarick"
+  },
+  {
+   "id": "ev-carne",
+   "titulo": "Ainz salva a vila Carne da Teocracia Slane; Gazef conhece Ainz; Nigun é capturado",
+   "ordem": 11,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "ainz",
+    "enri",
+    "nemu",
+    "gazef",
+    "nigun"
+   ],
+   "causas": [
+    "ev-transporte"
+   ],
+   "gatilhos": [
+    "pedido-de-ajuda",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "carne"
+  },
+  {
+   "id": "ev-e-rantel",
+   "titulo": "como o aventureiro Momon, Ainz enfrenta Khajiit e Clementine; as Espadas da Escuridão morrem; Narberal mata Khajiit",
+   "ordem": 20,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "ainz",
+    "narberal",
+    "khajiit",
+    "clementine",
+    "peter",
+    "ninya",
+    "nfirea"
+   ],
+   "causas": [
+    "ev-carne"
+   ],
+   "gatilhos": [
+    "identidade-dupla",
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "khajiit",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "clementine",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "peter",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "ninya",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-shalltear",
+   "lugar": "e-rantel"
+  },
+  {
+   "id": "ev-shalltear",
+   "titulo": "a Teocracia Slane faz lavagem cerebral em Shalltear; ela se rebela e Ainz a mata, depois a ressuscita",
+   "ordem": 21,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "shalltear",
+    "ainz"
+   ],
+   "causas": [
+    "ev-e-rantel"
+   ],
+   "gatilhos": [
+    "overlord:guardiao-controlado",
+    "amigo-feito-inimigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-shalltear"
+  },
+  {
+   "id": "ev-lagartos",
+   "titulo": "Cocytus derrota os homens-lagarto; Zaryusu morre e é ressuscitado para servir Ainz",
+   "ordem": 30,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "cocytus",
+    "zaryusu",
+    "crusch",
+    "shasuryu",
+    "zenberu"
+   ],
+   "causas": [
+    "ev-shalltear"
+   ],
+   "gatilhos": [
+    "invasao",
+    "overlord:subordinados-que-veneram"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-lagartos",
+   "lugar": "grande-lago"
+  },
+  {
+   "id": "ev-sebas-tuare",
+   "titulo": "Sebas salva Tuare dos Oito Dedos e mata membros dos Seis Braços",
+   "ordem": 40,
+   "era": "era-novo-mundo",
+   "participantes": [
+    "sebas",
+    "tuare",
+    "zero",
+    "davernoch"
+   ],
+   "causas": [
+    "ev-lagartos"
+   ],
+   "gatilhos": [
+    "pedido-de-ajuda",
+    "dever-contra-desejo"
+   ],
+   "muda": [
+    {
+     "personagem": "zero",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "davernoch",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-oito-dedos",
+   "lugar": "re-estize"
+  },
+  {
+   "id": "ev-gazef",
+   "titulo": "Gazef morre num duelo com Ainz, que impede a ressurreição dele",
+   "ordem": 50,
+   "era": "era-reino-feiticeiro",
+   "participantes": [
+    "gazef",
+    "ainz",
+    "brain",
+    "climb"
+   ],
+   "causas": [
+    "ev-sebas-tuare"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "overlord:subordinados-que-veneram"
+   ],
+   "muda": [
+    {
+     "personagem": "gazef",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-guerra",
+   "lugar": "re-estize"
+  },
+  {
+   "id": "ev-primeira-guerra",
+   "titulo": "na primeira guerra de Re-Estize Barbro é morto",
+   "ordem": 51,
+   "era": "era-reino-feiticeiro",
+   "participantes": [
+    "barbro",
+    "lupusregina",
+    "ainz"
+   ],
+   "causas": [
+    "ev-gazef"
+   ],
+   "gatilhos": [
+    "guerra-declarada"
+   ],
+   "muda": [
+    {
+     "personagem": "barbro",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-guerra",
+   "lugar": "re-estize"
+  },
+  {
+   "id": "ev-reino-feiticeiro",
+   "titulo": "Nazarick vira um país, o Reino Feiticeiro; o Império Baharuth se submete",
+   "ordem": 52,
+   "era": "era-reino-feiticeiro",
+   "participantes": [
+    "ainz",
+    "jircniv",
+    "fluder",
+    "albedo"
+   ],
+   "causas": [
+    "ev-primeira-guerra"
+   ],
+   "gatilhos": [
+    "overlord:ultimo-da-guilda",
+    "ascensao-ao-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-guerra",
+   "lugar": "e-rantel"
+  },
+  {
+   "id": "ev-re-estize-cai",
+   "titulo": "na segunda guerra Zanac é assassinado, Renner mata o pai e Re-Estize é massacrado; Brain morre contra Cocytus",
+   "ordem": 53,
+   "era": "era-reino-feiticeiro",
+   "participantes": [
+    "zanac",
+    "renner",
+    "ramposa",
+    "brain",
+    "cocytus",
+    "climb"
+   ],
+   "causas": [
+    "ev-reino-feiticeiro"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo",
+    "colapso-da-ordem"
+   ],
+   "muda": [
+    {
+     "personagem": "zanac",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "ramposa",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "brain",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-guerra",
+   "lugar": "re-estize"
+  },
+  {
+   "id": "ev-jaldabaoth",
+   "titulo": "Demiurge, como Jaldabaoth, ataca o Reino Santo com a Aliança Demi-Humana; Kelart e Pabel morrem",
+   "ordem": 60,
+   "era": "era-reino-feiticeiro",
+   "participantes": [
+    "demiurge",
+    "neia",
+    "remedios",
+    "kelart",
+    "pabel",
+    "calca"
+   ],
+   "causas": [
+    "ev-reino-feiticeiro"
+   ],
+   "gatilhos": [
+    "overlord:inimigo-encenado",
+    "invasao"
+   ],
+   "muda": [
+    {
+     "personagem": "kelart",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "pabel",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-reino-santo",
+   "lugar": "reino-santo"
+  },
+  {
+   "id": "ev-libertacao",
+   "titulo": "o Exército de Libertação retoma o Reino Santo com Ainz; Neia vira pregadora de Ainz",
+   "ordem": 61,
+   "era": "era-reino-feiticeiro",
+   "participantes": [
+    "neia",
+    "ainz",
+    "remedios"
+   ],
+   "causas": [
+    "ev-jaldabaoth"
+   ],
+   "gatilhos": [
+    "overlord:subordinados-que-veneram",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ol-personagens"
+   ],
+   "arco": "arco-reino-santo",
+   "lugar": "reino-santo"
+  }
+ ]
+}

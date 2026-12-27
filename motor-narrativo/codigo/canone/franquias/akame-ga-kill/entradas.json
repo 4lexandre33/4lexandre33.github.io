@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "recruta-night-raid",
+   "nome": "entrar como novo recruta da Night Raid",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-akame-deserta",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-tatsumi",
+   "nome": "acordar como Tatsumi chegando à capital",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-akame-deserta",
+   "corpo": "tatsumi",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "antes-de-aria",
+   "nome": "voltar para antes de Tatsumi ser acolhido por Aria",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-akame-deserta",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  }
+ ]
+}

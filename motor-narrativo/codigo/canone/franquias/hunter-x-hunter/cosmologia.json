@@ -1,0 +1,72 @@
+{
+ "eras": [
+  {
+   "id": "era-mundo-antigo",
+   "nome": "O mundo conhecido e o Continente Negro",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "o mundo humano ocupa uma pequena parte do planeta; além dele fica o Continente Negro, proibido",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "era-netero",
+   "nome": "A Associação de Netero",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "Isaac Netero preside a Associação Hunter; Ging parte e deixa o filho com Mito; o clã Kurta é massacrado pela Trupe Fantasma",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "era-gon",
+   "nome": "A jornada de Gon",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "Gon vira Hunter e procura o pai",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "era-continente",
+   "nome": "A expedição ao Continente Negro",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "o navio de Kakin parte com Beyond Netero e a Associação",
+   "fontes": [
+    "wp-hxh"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-conhecido",
+   "nome": "mundo conhecido",
+   "descricao": "o mundo dos humanos, com seus países e a Associação Hunter",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "continente-negro",
+   "nome": "Continente Negro",
+   "descricao": "a terra proibida além do mundo conhecido",
+   "fontes": [
+    "wp-hxh"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "aura-lei",
+   "nome": "aura",
+   "descricao": "todo ser vivo emite aura; o Nen é a arte de controlá-la",
+   "fontes": [
+    "wp-hxh"
+   ]
+  }
+ ]
+}

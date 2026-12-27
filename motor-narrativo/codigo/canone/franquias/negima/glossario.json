@@ -1,0 +1,40 @@
+{
+ "termos": [
+  {
+   "id": "pactio-termo",
+   "termo": "pactio",
+   "original": "pactio",
+   "def": "contrato de parceria mágica",
+   "fontes": [
+    "wp-negima-personagens"
+   ]
+  },
+  {
+   "id": "artefato-termo",
+   "termo": "artefato",
+   "original": "artifact",
+   "def": "o objeto que o pactio dá",
+   "fontes": [
+    "wp-negima-personagens"
+   ]
+  },
+  {
+   "id": "ala-alba-termo",
+   "termo": "Ala Alba",
+   "original": "ala alba",
+   "def": "a brigada de Negi",
+   "fontes": [
+    "wp-negima-personagens"
+   ]
+  },
+  {
+   "id": "magister-magi",
+   "termo": "Magister Magi",
+   "original": "magister magi",
+   "def": "título de mago que serve o mundo",
+   "fontes": [
+    "wp-negima-personagens"
+   ]
+  }
+ ]
+}

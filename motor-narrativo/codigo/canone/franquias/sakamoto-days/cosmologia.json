@@ -1,0 +1,54 @@
+{
+ "eras": [
+  {
+   "id": "era-lenda",
+   "nome": "Sakamoto, o assassino lendário",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Sakamoto é o maior assassino; Kindaka reúne Sakamoto, Rion, Nagumo e Uzuki numa missão",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "era-aposentado",
+   "nome": "A loja de Sakamoto",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "aposentado e casado com Aoi, Sakamoto toca uma loja de conveniência e vira alvo de recompensas",
+   "fontes": [
+    "wp-sd"
+   ]
+  },
+  {
+   "id": "era-guerra",
+   "nome": "Slur contra a JAA",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "o grupo de Slur ataca a Associação de Assassinos e a Ordem reage",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "descricao": "onde assassinos profissionais agem sob a Associação de Assassinos do Japão",
+   "fontes": [
+    "wp-sd"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "regras-jaa",
+   "nome": "regras da JAA",
+   "descricao": "a Associação de Assassinos do Japão regula o ofício e pune quem a desafia",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  }
+ ]
+}

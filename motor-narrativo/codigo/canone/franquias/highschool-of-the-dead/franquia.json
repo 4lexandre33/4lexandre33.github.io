@@ -1,0 +1,84 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-hotd",
+   "titulo": "Highschool of the Dead — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Highschool_of_the_Dead"
+  },
+  {
+   "id": "wp-hotd-personagens",
+   "titulo": "List of Highschool of the Dead characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Highschool_of_the_Dead_characters"
+  },
+  {
+   "id": "fv-hotd-elenco",
+   "titulo": "Highschool of the Dead — elenco (filmvandaag)",
+   "url": "https://www.filmvandaag.nl/serie/1726-highschool-of-the-dead/cast"
+  },
+  {
+   "id": "anibase-matsudo",
+   "titulo": "Matsudo — Anibase",
+   "url": "https://anibase.net/en/character/mLAeq/Matsudo"
+  },
+  {
+   "id": "cv-matsushima",
+   "titulo": "Matsushima — Comic Vine",
+   "url": "https://comicvine.gamespot.com/matsushima/4005-85576/"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Highschool of the Dead (mangá, 7 volumes, inacabado)",
+   "tipo": "manga",
+   "anos": "2006–2013",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Highschool of the Dead (anime, Madhouse)",
+   "tipo": "anime",
+   "anos": "2010",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "horror",
+  "sobrevivencia",
+  "acao"
+ ],
+ "tags": [
+  "adulto",
+  "zumbi"
+ ],
+ "id": "highschool-of-the-dead",
+ "nome": "Highschool of the Dead",
+ "criadores": [
+  "Daisuke Satō",
+  "Shōji Satō"
+ ],
+ "referencias": {
+  "arcos": [
+   "Fuga da escola",
+   "Pela cidade",
+   "Mansão Takagi",
+   "Shopping e delegacia",
+   "Shintoko"
+  ],
+  "fonte": "wp-hotd-personagens",
+  "personagensNomeados": 23
+ }
+}

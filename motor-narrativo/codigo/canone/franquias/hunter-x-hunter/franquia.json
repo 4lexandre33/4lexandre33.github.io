@@ -1,0 +1,82 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-hxh",
+   "titulo": "Hunter × Hunter — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hunter_%C3%97_Hunter"
+  },
+  {
+   "id": "wp-hxh-personagens",
+   "titulo": "List of Hunter × Hunter characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Hunter_%C3%97_Hunter_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Hunter × Hunter (mangá, 39 volumes até 2026)",
+   "tipo": "manga",
+   "anos": "1998–",
+   "cont": "manga"
+  },
+  {
+   "id": "anime-1999",
+   "titulo": "Hunter × Hunter (anime, Nippon Animation)",
+   "tipo": "anime",
+   "anos": "1999–2001",
+   "cont": "anime-1999"
+  },
+  {
+   "id": "anime-2011",
+   "titulo": "Hunter × Hunter (anime, Madhouse)",
+   "tipo": "anime",
+   "anos": "2011–2014",
+   "cont": "anime-2011"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime-2011",
+   "nome": "anime de 2011",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "anime-1999",
+   "nome": "anime de 1999 e OVAs",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "aventura",
+  "fantasia",
+  "batalha"
+ ],
+ "tags": [
+  "energia"
+ ],
+ "id": "hunter-x-hunter",
+ "nome": "Hunter x Hunter",
+ "criadores": [
+  "Yoshihiro Togashi"
+ ],
+ "referencias": {
+  "arcos": [
+   "Exame Hunter",
+   "Família Zoldyck",
+   "Arena Celestial",
+   "Yorknew City",
+   "Greed Island",
+   "Formigas Quimera",
+   "Eleição do 13º Presidente",
+   "Expedição ao Continente Negro"
+  ],
+  "fonte": "wp-hxh",
+  "personagensNomeados": 80
+ }
+}

@@ -1,0 +1,291 @@
+{
+ "eventos": [
+  {
+   "id": "ev-tradicao",
+   "titulo": "a academia mantém o código antigo e sua prisão sob o Conselho Subterrâneo",
+   "ordem": 1,
+   "era": "era-tradicao",
+   "participantes": [
+    "mari",
+    "meiko",
+    "hana"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "prison-school:prisao-da-escola"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ps"
+   ],
+   "lugar": "hachimitsu"
+  },
+  {
+   "id": "ev-meninos-entram",
+   "titulo": "a academia feminina passa a aceitar cinco meninos",
+   "ordem": 10,
+   "era": "era-meninos",
+   "participantes": [
+    "kiyoshi",
+    "gakuto",
+    "shingo",
+    "joe",
+    "andre"
+   ],
+   "causas": [
+    "ev-tradicao"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ps"
+   ],
+   "arco": "arco-prisao",
+   "lugar": "hachimitsu"
+  },
+  {
+   "id": "ev-presos",
+   "titulo": "os cinco são pegos espiando a casa de banho e condenados a um mês de prisão sob Meiko e Hana",
+   "ordem": 11,
+   "era": "era-meninos",
+   "participantes": [
+    "kiyoshi",
+    "gakuto",
+    "shingo",
+    "joe",
+    "andre",
+    "meiko",
+    "hana",
+    "mari"
+   ],
+   "causas": [
+    "ev-meninos-entram"
+   ],
+   "gatilhos": [
+    "prison-school:prisao-da-escola",
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ps"
+   ],
+   "arco": "arco-prisao",
+   "lugar": "bloco-prisional"
+  },
+  {
+   "id": "ev-encontro-chiyo",
+   "titulo": "Kiyoshi foge para um encontro com Chiyo",
+   "ordem": 20,
+   "era": "era-meninos",
+   "participantes": [
+    "kiyoshi",
+    "chiyo",
+    "gakuto"
+   ],
+   "causas": [
+    "ev-presos"
+   ],
+   "gatilhos": [
+    "primeiro-encontro-com-amor",
+    "fuga-de-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ps"
+   ],
+   "arco": "arco-fugas",
+   "lugar": "hachimitsu"
+  },
+  {
+   "id": "ev-buraco",
+   "titulo": "Kiyoshi tenta fugir por um buraco atrás do depósito; o presidente fecha o buraco",
+   "ordem": 21,
+   "era": "era-meninos",
+   "participantes": [
+    "kiyoshi",
+    "gakuto",
+    "presidente-kurihara"
+   ],
+   "causas": [
+    "ev-presos"
+   ],
+   "gatilhos": [
+    "plano-falha"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ps"
+   ],
+   "arco": "arco-fugas",
+   "lugar": "bloco-prisional"
+  },
+  {
+   "id": "ev-dto",
+   "titulo": "Mari lança o plano DTO para expulsar os meninos com três fugas; Shingo vira informante e Chiyo descobre o plano",
+   "ordem": 30,
+   "era": "era-meninos",
+   "participantes": [
+    "mari",
+    "shingo",
+    "chiyo"
+   ],
+   "causas": [
+    "ev-buraco"
+   ],
+   "gatilhos": [
+    "prison-school:plano-de-expulsao",
+    "espiao-no-grupo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ps"
+   ],
+   "arco": "arco-expulsao",
+   "lugar": "hachimitsu"
+  },
+  {
+   "id": "ev-encontro-desfeito",
+   "titulo": "o encontro com Chiyo desaba quando ela vê o que estava na bolsa dele",
+   "ordem": 31,
+   "era": "era-meninos",
+   "participantes": [
+    "kiyoshi",
+    "chiyo",
+    "gakuto"
+   ],
+   "causas": [
+    "ev-dto"
+   ],
+   "gatilhos": [
+    "mentira-descoberta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ps"
+   ],
+   "arco": "arco-expulsao",
+   "lugar": "hachimitsu"
+  },
+  {
+   "id": "ev-reprieve",
+   "titulo": "anunciam a expulsão; Gakuto recupera o e-mail do DTO e o presidente liberta os meninos",
+   "ordem": 32,
+   "era": "era-meninos",
+   "participantes": [
+    "gakuto",
+    "presidente-kurihara",
+    "mari",
+    "chiyo",
+    "kiyoshi"
+   ],
+   "causas": [
+    "ev-encontro-desfeito"
+   ],
+   "gatilhos": [
+    "prison-school:plano-de-expulsao",
+    "tempo-se-esgotando"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ps"
+   ],
+   "arco": "arco-expulsao",
+   "lugar": "hachimitsu"
+  },
+  {
+   "id": "ev-festival",
+   "titulo": "o Conselho Oficial vence o Festival Esportivo com o controle de Risa sobre Andre",
+   "ordem": 40,
+   "era": "era-conselhos",
+   "participantes": [
+    "kate",
+    "risa",
+    "andre",
+    "mitsuko",
+    "mayumi",
+    "mari"
+   ],
+   "causas": [
+    "ev-reprieve"
+   ],
+   "gatilhos": [
+    "prison-school:guerra-dos-conselhos",
+    "competicao-de-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ps"
+   ],
+   "arco": "arco-esportes",
+   "lugar": "patio"
+  },
+  {
+   "id": "ev-csub-presas",
+   "titulo": "os membros do Conselho Subterrâneo são levados à prisão",
+   "ordem": 50,
+   "era": "era-conselhos",
+   "participantes": [
+    "mari",
+    "meiko",
+    "hana"
+   ],
+   "causas": [
+    "ev-festival"
+   ],
+   "gatilhos": [
+    "queda-em-desgraca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ps"
+   ],
+   "arco": "arco-final",
+   "lugar": "bloco-prisional"
+  },
+  {
+   "id": "ev-mari-sai",
+   "titulo": "Mari e Kate se arrependem; Mari deixa a escola em segredo",
+   "ordem": 51,
+   "era": "era-conselhos",
+   "participantes": [
+    "mari",
+    "kate"
+   ],
+   "causas": [
+    "ev-csub-presas"
+   ],
+   "gatilhos": [
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ps"
+   ],
+   "arco": "arco-final",
+   "lugar": "hachimitsu"
+  },
+  {
+   "id": "ev-chiyo-preside",
+   "titulo": "Chiyo assume a presidência do Conselho Subterrâneo",
+   "ordem": 52,
+   "era": "era-conselhos",
+   "participantes": [
+    "chiyo"
+   ],
+   "causas": [
+    "ev-mari-sai"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ps"
+   ],
+   "arco": "arco-final",
+   "lugar": "hachimitsu"
+  }
+ ]
+}

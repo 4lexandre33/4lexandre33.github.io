@@ -1,0 +1,18 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "cao",
+   "nome": "cão",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  }
+ ]
+}

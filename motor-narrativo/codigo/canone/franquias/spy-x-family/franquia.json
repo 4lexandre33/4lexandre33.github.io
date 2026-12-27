@@ -1,0 +1,80 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-sxf",
+   "titulo": "Spy × Family — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Spy_%C3%97_Family"
+  },
+  {
+   "id": "wp-sxf-personagens",
+   "titulo": "List of Spy × Family characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Spy_%C3%97_Family_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Spy × Family (mangá, 17 volumes até 2026)",
+   "tipo": "manga",
+   "anos": "2019–",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Spy × Family (anime, Wit e CloverWorks)",
+   "tipo": "anime",
+   "anos": "2022–",
+   "cont": "anime"
+  },
+  {
+   "id": "code-white",
+   "titulo": "Spy × Family Code: White",
+   "tipo": "filme",
+   "anos": "2023",
+   "cont": "filme"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "filme",
+   "nome": "filme Code: White",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "comedia",
+  "acao",
+  "espionagem"
+ ],
+ "tags": [
+  "familia"
+ ],
+ "id": "spy-x-family",
+ "nome": "Spy x Family",
+ "criadores": [
+  "Tatsuya Endo"
+ ],
+ "referencias": {
+  "arcos": [
+   "Família falsa",
+   "Entrada na Eden",
+   "Bond",
+   "Sequestro do ônibus",
+   "Cruzeiro Princess Lorelei",
+   "Red Circus"
+  ],
+  "fonte": "wp-sxf-personagens",
+  "personagensNomeados": 55
+ }
+}

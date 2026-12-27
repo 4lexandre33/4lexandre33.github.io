@@ -1,0 +1,682 @@
+{
+ "personagens": [
+  {
+   "id": "sakura",
+   "nome": "Sakura Kinomoto",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-kinomoto"
+    },
+    {
+     "org": "turma"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "báculo de Clow",
+     "sistema": "cartas-clow"
+    },
+    {
+     "nome": "Cartas Sakura",
+     "sistema": "cartas-clow"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "fujitaka"
+    },
+    {
+     "rel": "mãe",
+     "id": "nadeshiko"
+    },
+    {
+     "rel": "irmão",
+     "id": "touya"
+    },
+    {
+     "rel": "prima",
+     "id": "tomoyo"
+    }
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "origem": "casa-kinomoto",
+   "tracos": [
+    "corajosa",
+    "gentil"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kero",
+   "nome": "Kero (Cerberus)",
+   "papel": "mentor",
+   "especie": "guardiao",
+   "afiliacoes": [
+    {
+     "org": "guardioes-clow"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia do sol",
+     "sistema": "cartas-clow"
+    },
+    {
+     "nome": "forma de leão alado",
+     "sistema": "cartas-clow"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tomoyo",
+   "nome": "Tomoyo Daidouji",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-daidouji"
+    },
+    {
+     "org": "turma"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "faz os trajes e filma",
+     "sistema": "cartas-clow"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "sonomi"
+    },
+    {
+     "rel": "prima",
+     "id": "sakura"
+    }
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "touya",
+   "nome": "Touya Kinomoto",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-kinomoto"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "vê fantasmas",
+     "sistema": "cartas-clow"
+    },
+    {
+     "nome": "pressente perigo",
+     "sistema": "cartas-clow"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "sakura"
+    },
+    {
+     "rel": "pai",
+     "id": "fujitaka"
+    },
+    {
+     "rel": "amigo",
+     "id": "yukito"
+    }
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yukito",
+   "nome": "Yukito Tsukishiro / Yue",
+   "papel": "aliado",
+   "especie": "guardiao",
+   "afiliacoes": [
+    {
+     "org": "guardioes-clow"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "vento, água e lua",
+     "sistema": "cartas-clow"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "amigo",
+     "id": "touya"
+    }
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "syaoran",
+   "nome": "Syaoran Li",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cla-li"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "sente as cartas",
+     "sistema": "cartas-clow"
+    },
+    {
+     "nome": "artes marciais",
+     "sistema": "cartas-clow"
+    },
+    {
+     "nome": "espada",
+     "sistema": "cartas-clow"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "yelan"
+    },
+    {
+     "rel": "prima",
+     "id": "meiling"
+    }
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "meiling",
+   "nome": "Meiling Li",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cla-li"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "artes marciais",
+     "sistema": "cartas-clow"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "primo",
+     "id": "syaoran"
+    }
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "clow",
+   "nome": "Clow Reed",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "criador das cartas",
+     "sistema": "cartas-clow"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fujitaka",
+   "nome": "Fujitaka Kinomoto",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-kinomoto"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "sakura"
+    },
+    {
+     "rel": "filho",
+     "id": "touya"
+    },
+    {
+     "rel": "esposa",
+     "id": "nadeshiko"
+    }
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nadeshiko",
+   "nome": "Nadeshiko Kinomoto",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-kinomoto"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "sakura"
+    },
+    {
+     "rel": "marido",
+     "id": "fujitaka"
+    }
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sonomi",
+   "nome": "Sonomi Daidouji",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-daidouji"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "tomoyo"
+    }
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "eriol",
+   "nome": "Eriol Hiiragizawa",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "lado-eriol"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "memórias e magia de Clow",
+     "sistema": "cartas-clow"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "tracos": [
+    "reencarnação de Clow Reed"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaho",
+   "nome": "Kaho Mizuki",
+   "papel": "mentora",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "sino",
+     "sistema": "cartas-clow"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "origem": "templo-tsukimine",
+   "genero": "f"
+  },
+  {
+   "id": "spinel",
+   "nome": "Spinel Sun",
+   "papel": "antagonista",
+   "especie": "guardiao",
+   "afiliacoes": [
+    {
+     "org": "lado-eriol"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "forma de pantera alada",
+     "sistema": "cartas-clow"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ruby",
+   "nome": "Ruby Moon / Nakuru Akizuki",
+   "papel": "antagonista",
+   "especie": "guardiao",
+   "afiliacoes": [
+    {
+     "org": "lado-eriol"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ataques de rubi",
+     "sistema": "cartas-clow"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "terada",
+   "nome": "Yoshiyuki Terada",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "origem": "escola-tomoeda",
+   "genero": "m"
+  },
+  {
+   "id": "rika",
+   "nome": "Rika Sasaki",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yamazaki",
+   "nome": "Takashi Yamazaki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chiharu",
+   "nome": "Chiharu Mihara",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "naoko",
+   "nome": "Naoko Yanagisawa",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "turma"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "masaki",
+   "nome": "Masaki Amamiya",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "bisneta",
+     "id": "sakura"
+    }
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "morita",
+   "nome": "professora Morita",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "akiho",
+   "nome": "Akiho Shinomoto",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "canto",
+     "sistema": "cartas-clow"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "tutor",
+     "id": "kaito"
+    }
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kaito",
+   "nome": "Yuna D. Kaito",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "magia da lua",
+     "sistema": "cartas-clow"
+    },
+    {
+     "nome": "relógio que controla o tempo",
+     "sistema": "cartas-clow"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "protegida",
+     "id": "akiho"
+    }
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "momo",
+   "nome": "Momo",
+   "papel": "neutra",
+   "especie": "guardiao",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "guarda a relíquia",
+     "sistema": "cartas-clow"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "wei",
+   "nome": "Wang Wei",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cla-li"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "maki",
+   "nome": "Maki Matsumoto",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yelan",
+   "nome": "Yelan Li",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cla-li"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "syaoran"
+    }
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "madoushi",
+   "nome": "Madoushi (Su Yung)",
+   "papel": "antagonista",
+   "especie": "espirito",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "feiticeira espiritual",
+     "sistema": "cartas-clow"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "f"
+  }
+ ]
+}

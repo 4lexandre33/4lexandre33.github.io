@@ -1,0 +1,996 @@
+{
+ "personagens": [
+  {
+   "id": "yusuke",
+   "nome": "Yusuke Urameshi",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-urameshi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "reiki",
+     "sistema": "reiki"
+    },
+    {
+     "nome": "Rei Gun",
+     "sistema": "reiki"
+    },
+    {
+     "nome": "sangue de demônio",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "atsuko"
+    },
+    {
+     "rel": "ancestral",
+     "id": "raizen"
+    },
+    {
+     "rel": "amiga",
+     "id": "keiko"
+    }
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "origem": "sarayashiki",
+   "tracos": [
+    "delinquente de bom coração"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kuwabara",
+   "nome": "Kazuma Kuwabara",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-urameshi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Espada de Aura",
+     "sistema": "reiki"
+    },
+    {
+     "nome": "Espada Dimensional",
+     "sistema": "reiki"
+    },
+    {
+     "nome": "sexto sentido",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "shizuru"
+    }
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kurama",
+   "nome": "Kurama",
+   "papel": "aliado",
+   "especie": "youko",
+   "afiliacoes": [
+    {
+     "org": "time-urameshi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "poderes de raposa",
+     "sistema": "reiki"
+    },
+    {
+     "nome": "ataques de plantas",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "tracos": [
+    "nasceu como Shuichi Minamino"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hiei",
+   "nome": "Hiei",
+   "papel": "aliado",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "time-urameshi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Olho Jagan",
+     "sistema": "reiki"
+    },
+    {
+     "nome": "Chama Negra do Dragão",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã gêmea",
+     "id": "yukina"
+    }
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "keiko",
+   "nome": "Keiko Yukimura",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "origem": "sarayashiki",
+   "genero": "f"
+  },
+  {
+   "id": "botan",
+   "nome": "Botan",
+   "papel": "aliada",
+   "especie": "shinigami",
+   "afiliacoes": [
+    {
+     "org": "reikai-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "guia das almas",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "genkai",
+   "nome": "Genkai",
+   "papel": "mentora",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "onda espiritual",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "ex-amante",
+     "id": "toguro"
+    }
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "origem": "templo-genkai",
+   "genero": "f"
+  },
+  {
+   "id": "koenma",
+   "nome": "Koenma",
+   "papel": "mentor",
+   "especie": "espirito",
+   "afiliacoes": [
+    {
+     "org": "reikai-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "barreira da chupeta",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "enma"
+    }
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "enma",
+   "nome": "Rei Enma",
+   "papel": "antagonista",
+   "especie": "espirito",
+   "afiliacoes": [
+    {
+     "org": "reikai-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "koenma"
+    }
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "atsuko",
+   "nome": "Atsuko Urameshi",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "yusuke"
+    }
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shizuru",
+   "nome": "Shizuru Kuwabara",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "sexto sentido",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "kuwabara"
+    }
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yukina",
+   "nome": "Yukina",
+   "papel": "aliada",
+   "especie": "donzela-gelo",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "cura",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão gêmeo",
+     "id": "hiei"
+    }
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "pu",
+   "nome": "Pu",
+   "papel": "aliado",
+   "especie": "espirito",
+   "afiliacoes": [
+    {
+     "org": "time-urameshi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "voo",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rando",
+   "nome": "Rando",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "rouba técnicas",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "suzaku",
+   "nome": "Suzaku",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "quatro-feras"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "raio",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "genbu",
+   "nome": "Genbu",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "quatro-feras"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "pedra",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "byakko",
+   "nome": "Byakko",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "quatro-feras"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ondas sônicas",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "seiryu",
+   "nome": "Seiryu",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "quatro-feras"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "gelo",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chu",
+   "nome": "Chu",
+   "papel": "rival",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "time-diabos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "punho bêbado",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rinku",
+   "nome": "Rinku",
+   "papel": "rival",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "time-diabos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ioiôs",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jin",
+   "nome": "Jin",
+   "papel": "rival",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "time-sombras"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "vento",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "toya",
+   "nome": "Toya",
+   "papel": "rival",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "time-sombras"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "gelo",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "toguro",
+   "nome": "Toguro, o mais novo",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "time-toguro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "força ajustável",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "toguro-velho"
+    },
+    {
+     "rel": "ex-amante",
+     "id": "genkai"
+    }
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "tracos": [
+    "humano que virou demônio"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "toguro-velho",
+   "nome": "Toguro, o mais velho",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "time-toguro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "metamorfose",
+     "sistema": "reiki"
+    },
+    {
+     "nome": "regeneração",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "toguro"
+    }
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "karasu",
+   "nome": "Karasu",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "time-toguro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "bombas",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bui",
+   "nome": "Bui",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "time-toguro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "aura",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sakyo",
+   "nome": "Sakyo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-livro-negro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "jogador",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tarukane",
+   "nome": "Gonzo Tarukane",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-livro-negro"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sensui",
+   "nome": "Shinobu Sensui",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-sensui"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kickboxing relâmpago",
+     "sistema": "reiki"
+    },
+    {
+     "nome": "chi sagrado",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "tracos": [
+    "detetive espiritual antes de Yusuke"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "itsuki",
+   "nome": "Itsuki",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "grupo-sensui"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "mãos de sombra",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kamiya",
+   "nome": "Minoru Kamiya",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-sensui"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "vírus de aura",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hagiri",
+   "nome": "Kaname Hagiri",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-sensui"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "alvo mortal",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mitarai",
+   "nome": "Kiyoshi Mitarai",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-sensui"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "criaturas de água",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "amanuma",
+   "nome": "Tsukihito Amanuma",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-sensui"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Mestre do Jogo",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "makihara",
+   "nome": "Sadao Makihara",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-sensui"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "absorve habilidades",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaito",
+   "nome": "Yu Kaito",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Tabu",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kido",
+   "nome": "Asato Kido",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Sombra",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yanagisawa",
+   "nome": "Mitsunari Yanagisawa",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Cópia",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "raizen",
+   "nome": "Raizen",
+   "papel": "rei",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "tres-reis"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "descendente",
+     "id": "yusuke"
+    }
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "origem": "territorio-raizen",
+   "genero": "m"
+  },
+  {
+   "id": "yomi",
+   "nome": "Yomi",
+   "papel": "rei",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "tres-reis"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "shura"
+    }
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mukuro",
+   "nome": "Mukuro",
+   "papel": "rei",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "tres-reis"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shura",
+   "nome": "Shura",
+   "papel": "neutro",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "yomi"
+    }
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shigure",
+   "nome": "Shigure",
+   "papel": "rival",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "lâmina em anel",
+     "sistema": "reiki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

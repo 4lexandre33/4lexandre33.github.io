@@ -1,0 +1,68 @@
+{
+ "organizacoes": [
+  {
+   "id": "grupo-inuyasha",
+   "nome": "grupo de Inuyasha",
+   "lideres": [
+    "inuyasha"
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "grupo-sesshomaru",
+   "nome": "grupo de Sesshomaru",
+   "lideres": [
+    "sesshomaru"
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "encarnacoes-naraku",
+   "nome": "encarnações de Naraku",
+   "lideres": [
+    "naraku"
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "bando-dos-sete",
+   "nome": "Bando dos Sete",
+   "lideres": [
+    "bankotsu"
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "tribo-lobo-leste",
+   "nome": "Tribo dos Lobos do Leste",
+   "lideres": [
+    "koga"
+   ],
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "exterminadores",
+   "nome": "exterminadores de demônios",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "familia-higurashi",
+   "nome": "família Higurashi",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "vampiro",
+   "nome": "vampiro",
+   "descricao": "o mais poderoso dos monstros",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "primeiro-ancestral",
+   "nome": "vampiro Primeiro Ancestral",
+   "descricao": "vampiro original de sangue antigo",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "sucubo",
+   "nome": "súcubo",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "bruxa",
+   "nome": "bruxa",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "fada-da-neve",
+   "nome": "fada da neve",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "lobisomem",
+   "nome": "lobisomem",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "yasha",
+   "nome": "yasha",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "quimera",
+   "nome": "quimera",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "kishin",
+   "nome": "kishin (deus demônio)",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "sereia",
+   "nome": "sirene",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "monstrel",
+   "nome": "monstrel",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "jiangshi",
+   "nome": "jiangshi",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "gato",
+   "nome": "gata (nekomata)",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "medusa",
+   "nome": "medusa",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "lamia",
+   "nome": "lâmia",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "raposa",
+   "nome": "demônio raposa",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  }
+ ]
+}

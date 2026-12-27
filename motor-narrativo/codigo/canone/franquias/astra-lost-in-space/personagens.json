@@ -1,0 +1,406 @@
+{
+ "personagens": [
+  {
+   "id": "kanata",
+   "nome": "Kanata Hoshijima",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tripulacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "atleta",
+     "sistema": "tecnologia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "tracos": [
+    "otimista",
+    "capitão"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aries",
+   "nome": "Aries Spring",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tripulacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "memória fotográfica",
+     "sistema": "tecnologia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "original",
+     "id": "seira"
+    },
+    {
+     "rel": "criadora",
+     "id": "emma"
+    }
+   ],
+   "fontes": [
+    "wp-astra"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "luca",
+   "nome": "Luca Esposito",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tripulacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "engenheiro",
+     "sistema": "tecnologia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "marco"
+    }
+   ],
+   "fontes": [
+    "wp-astra"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "charce",
+   "nome": "Charce Lacroix",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tripulacao"
+    },
+    {
+     "org": "realeza-vixia"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "botânico",
+     "sistema": "tecnologia"
+    },
+    {
+     "nome": "cozinheiro",
+     "sistema": "tecnologia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "original",
+     "id": "noah"
+    }
+   ],
+   "fontes": [
+    "wp-astra"
+   ],
+   "tracos": [
+    "sabotador"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "quitterie",
+   "nome": "Quitterie Raffaëlli",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tripulacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "medicina",
+     "sistema": "tecnologia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã adotiva",
+     "id": "funicia"
+    },
+    {
+     "rel": "noivo",
+     "id": "zack"
+    }
+   ],
+   "fontes": [
+    "wp-astra"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "funicia",
+   "nome": "Funicia \"Funi\" Raffaëlli",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tripulacao"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "quitterie"
+    }
+   ],
+   "fontes": [
+    "wp-astra"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zack",
+   "nome": "Zack Walker",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tripulacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "piloto",
+     "sistema": "tecnologia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "noiva",
+     "id": "quitterie"
+    }
+   ],
+   "fontes": [
+    "wp-astra"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ulgar",
+   "nome": "Ulgar Zweig",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tripulacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "armas",
+     "sistema": "tecnologia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "finn"
+    }
+   ],
+   "fontes": [
+    "wp-astra"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yunhua",
+   "nome": "Yun-Hua Lu",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tripulacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "canto",
+     "sistema": "tecnologia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "lucy-lum"
+    }
+   ],
+   "fontes": [
+    "wp-astra"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "polina",
+   "nome": "Polina Livinskaya",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tripulacao"
+    },
+    {
+     "org": "arca-vi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "astronauta",
+     "sistema": "tecnologia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "marco",
+   "nome": "Marco Esposito",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "governo"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "luca"
+    }
+   ],
+   "fontes": [
+    "wp-astra"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "noah",
+   "nome": "Noah Vix",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "realeza-vixia"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "seira",
+   "nome": "Seira",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "realeza-vixia"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mark-vix",
+   "nome": "Mark Vix",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "realeza-vixia"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "finn",
+   "nome": "Finn Zweig",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "ulgar"
+    }
+   ],
+   "fontes": [
+    "wp-astra"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "emma",
+   "nome": "Emma",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lucy-lum",
+   "nome": "Lucy Lum",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "yunhua"
+    }
+   ],
+   "fontes": [
+    "wp-astra"
+   ],
+   "genero": "f"
+  }
+ ]
+}

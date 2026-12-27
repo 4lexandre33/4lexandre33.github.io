@@ -1,0 +1,54 @@
+{
+ "eras": [
+  {
+   "id": "era-imperio",
+   "nome": "O Império corrompido",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "o primeiro-ministro Honest manda no Império por trás do jovem Imperador; as Armas Imperiais (Teigu) passam de mão em mão",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "era-revolucao",
+   "nome": "A revolução",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Tatsumi entra na Night Raid e o Exército Revolucionário derruba o Império",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "era-depois",
+   "nome": "Depois do Império",
+   "ancora": "depois-da-obra",
+   "ordem": 3,
+   "descricao": "Run vira ministro; Akame deixa o país para cuidar das ameaças vizinhas",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "imperio",
+   "nome": "o Império e arredores",
+   "descricao": "",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "teigu-lei",
+   "nome": "Armas Imperiais",
+   "descricao": "armas antigas com poderes próprios passam de usuário a usuário",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  }
+ ]
+}

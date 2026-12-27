@@ -1,0 +1,473 @@
+{
+ "eventos": [
+  {
+   "id": "ev-enma-separa",
+   "titulo": "o Rei Enma mantém os mundos separados falsificando relatórios sobre demônios",
+   "ordem": 1,
+   "era": "era-separacao",
+   "participantes": [
+    "enma"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "yu-yu-hakusho:verdade-de-enma"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh"
+   ],
+   "lugar": "palacio-enma"
+  },
+  {
+   "id": "ev-toguro-vira",
+   "titulo": "Toguro, humano e ex-amante de Genkai, vira demônio",
+   "ordem": 2,
+   "era": "era-separacao",
+   "participantes": [
+    "toguro",
+    "genkai"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "virar-monstro",
+    "traicao-de-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "ev-yusuke-morre",
+   "titulo": "Yusuke morre salvando uma criança e volta à vida pelas provas de Koenma",
+   "ordem": 10,
+   "era": "era-detetive",
+   "participantes": [
+    "yusuke",
+    "koenma",
+    "botan",
+    "keiko",
+    "atsuko"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "yu-yu-hakusho:detetive-espiritual",
+    "morte-e-mundo-espiritual"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh"
+   ],
+   "arco": "arco-casos",
+   "lugar": "sarayashiki"
+  },
+  {
+   "id": "ev-tesouros",
+   "titulo": "Yusuke recupera três tesouros roubados por Hiei, Kurama e Goki",
+   "ordem": 11,
+   "era": "era-detetive",
+   "participantes": [
+    "yusuke",
+    "hiei",
+    "kurama"
+   ],
+   "causas": [
+    "ev-yusuke-morre"
+   ],
+   "gatilhos": [
+    "missao-recebida",
+    "reliquia-roubada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh"
+   ],
+   "arco": "arco-casos",
+   "lugar": "sarayashiki"
+  },
+  {
+   "id": "ev-rando",
+   "titulo": "no torneio de Genkai Yusuke derrota Rando, que roubava técnicas; depois treina com Genkai",
+   "ordem": 20,
+   "era": "era-detetive",
+   "participantes": [
+    "yusuke",
+    "rando",
+    "genkai",
+    "kuwabara"
+   ],
+   "causas": [
+    "ev-tesouros"
+   ],
+   "gatilhos": [
+    "torneio",
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh"
+   ],
+   "arco": "arco-genkai",
+   "lugar": "templo-genkai"
+  },
+  {
+   "id": "ev-quatro-feras",
+   "titulo": "Yusuke, Kuwabara, Kurama e Hiei derrotam as Quatro Feras no Castelo Labirinto",
+   "ordem": 30,
+   "era": "era-detetive",
+   "participantes": [
+    "yusuke",
+    "kuwabara",
+    "kurama",
+    "hiei",
+    "suzaku",
+    "genbu",
+    "byakko",
+    "seiryu"
+   ],
+   "causas": [
+    "ev-rando"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "vila-atacada-pelo-vilao"
+   ],
+   "muda": [
+    {
+     "personagem": "byakko",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "seiryu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-yyh"
+   ],
+   "arco": "arco-feras",
+   "lugar": "castelo-labirinto"
+  },
+  {
+   "id": "ev-convite",
+   "titulo": "Toguro convida Yusuke para o Torneio das Trevas",
+   "ordem": 40,
+   "era": "era-detetive",
+   "participantes": [
+    "toguro",
+    "yusuke",
+    "sakyo"
+   ],
+   "causas": [
+    "ev-quatro-feras"
+   ],
+   "gatilhos": [
+    "yu-yu-hakusho:torneio-das-trevas",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh"
+   ],
+   "arco": "arco-trevas",
+   "lugar": "ilha-enfrentamento"
+  },
+  {
+   "id": "ev-genkai-morta",
+   "titulo": "Toguro mata Genkai durante o torneio",
+   "ordem": 41,
+   "era": "era-detetive",
+   "participantes": [
+    "toguro",
+    "genkai"
+   ],
+   "causas": [
+    "ev-convite",
+    "ev-toguro-vira"
+   ],
+   "gatilhos": [
+    "morte-do-mentor"
+   ],
+   "muda": [
+    {
+     "personagem": "genkai",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-trevas",
+   "lugar": "ilha-enfrentamento"
+  },
+  {
+   "id": "ev-trevas-final",
+   "titulo": "o Time Urameshi vence; Toguro morre depois da luta final; Sakyo destrói a arena e morre",
+   "ordem": 42,
+   "era": "era-detetive",
+   "participantes": [
+    "yusuke",
+    "kuwabara",
+    "kurama",
+    "hiei",
+    "toguro",
+    "sakyo",
+    "karasu"
+   ],
+   "causas": [
+    "ev-genkai-morta"
+   ],
+   "gatilhos": [
+    "power-up-pela-raiva",
+    "torneio-de-artes-marciais"
+   ],
+   "muda": [
+    {
+     "personagem": "toguro",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "sakyo",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "karasu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-yyh"
+   ],
+   "arco": "arco-trevas",
+   "lugar": "ilha-enfrentamento"
+  },
+  {
+   "id": "ev-genkai-revive",
+   "titulo": "Koenma revive Genkai",
+   "ordem": 43,
+   "era": "era-detetive",
+   "participantes": [
+    "koenma",
+    "genkai"
+   ],
+   "causas": [
+    "ev-trevas-final"
+   ],
+   "gatilhos": [
+    "cura-encontrada"
+   ],
+   "muda": [
+    {
+     "personagem": "genkai",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-yyh-personagens"
+   ],
+   "arco": "arco-trevas",
+   "lugar": "ilha-enfrentamento"
+  },
+  {
+   "id": "ev-sensui-portal",
+   "titulo": "Sensui e seis aliados tentam abrir um portal para exterminar os humanos",
+   "ordem": 50,
+   "era": "era-detetive",
+   "participantes": [
+    "sensui",
+    "itsuki",
+    "kamiya",
+    "hagiri",
+    "mitarai",
+    "amanuma",
+    "makihara"
+   ],
+   "causas": [
+    "ev-trevas-final",
+    "ev-enma-separa"
+   ],
+   "gatilhos": [
+    "yu-yu-hakusho:verdade-de-enma",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh"
+   ],
+   "arco": "arco-sensui",
+   "lugar": "caverna-portal"
+  },
+  {
+   "id": "ev-yusuke-morre-2",
+   "titulo": "Sensui mata Yusuke, que renasce como meio-demônio",
+   "ordem": 51,
+   "era": "era-detetive",
+   "participantes": [
+    "sensui",
+    "yusuke",
+    "kuwabara"
+   ],
+   "causas": [
+    "ev-sensui-portal"
+   ],
+   "gatilhos": [
+    "yu-yu-hakusho:sangue-de-raizen",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh"
+   ],
+   "arco": "arco-sensui",
+   "lugar": "caverna-portal"
+  },
+  {
+   "id": "ev-sensui-cai",
+   "titulo": "com a ajuda de Raizen tomando seu corpo, Yusuke derrota Sensui no Makai",
+   "ordem": 52,
+   "era": "era-detetive",
+   "participantes": [
+    "yusuke",
+    "raizen",
+    "sensui",
+    "itsuki"
+   ],
+   "causas": [
+    "ev-yusuke-morre-2"
+   ],
+   "gatilhos": [
+    "yu-yu-hakusho:sangue-de-raizen",
+    "derrota-esmagadora"
+   ],
+   "muda": [
+    {
+     "personagem": "sensui",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-yyh"
+   ],
+   "arco": "arco-sensui",
+   "lugar": "terras-makai"
+  },
+  {
+   "id": "ev-raizen-morre",
+   "titulo": "Raizen morre de fome e Yusuke herda seu território",
+   "ordem": 60,
+   "era": "era-makai",
+   "participantes": [
+    "raizen",
+    "yusuke"
+   ],
+   "causas": [
+    "ev-sensui-cai"
+   ],
+   "gatilhos": [
+    "heranca",
+    "papel-herdado"
+   ],
+   "muda": [
+    {
+     "personagem": "raizen",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-yyh"
+   ],
+   "arco": "arco-makai",
+   "lugar": "territorio-raizen"
+  },
+  {
+   "id": "ev-torneio-makai",
+   "titulo": "Yusuke propõe um torneio; perde para Yomi na segunda rodada; Hiei fica com Mukuro",
+   "ordem": 61,
+   "era": "era-makai",
+   "participantes": [
+    "yusuke",
+    "yomi",
+    "mukuro",
+    "hiei",
+    "kurama"
+   ],
+   "causas": [
+    "ev-raizen-morre"
+   ],
+   "gatilhos": [
+    "eleicao-ou-sucessao",
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh"
+   ],
+   "arco": "arco-makai",
+   "lugar": "terras-makai"
+  },
+  {
+   "id": "ev-koenma-rei",
+   "titulo": "Koenma substitui o Rei Enma e abre a passagem entre os mundos",
+   "ordem": 70,
+   "era": "era-portas-abertas",
+   "participantes": [
+    "koenma",
+    "enma"
+   ],
+   "causas": [
+    "ev-torneio-makai"
+   ],
+   "gatilhos": [
+    "yu-yu-hakusho:verdade-de-enma",
+    "ascensao-ao-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-yyh"
+   ],
+   "arco": "arco-fim",
+   "lugar": "terras-reikai"
+  },
+  {
+   "id": "ev-genkai-fim",
+   "titulo": "Genkai morre e deixa suas terras para os amigos; o grupo se reencontra na praia",
+   "ordem": 71,
+   "era": "era-portas-abertas",
+   "participantes": [
+    "genkai",
+    "yusuke",
+    "keiko",
+    "kuwabara"
+   ],
+   "causas": [
+    "ev-koenma-rei",
+    "ev-genkai-revive"
+   ],
+   "gatilhos": [
+    "heranca",
+    "reencontro"
+   ],
+   "muda": [
+    {
+     "personagem": "genkai",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-yyh"
+   ],
+   "arco": "arco-fim",
+   "lugar": "templo-genkai"
+  }
+ ]
+}

@@ -190,8 +190,8 @@
    "id": "prison-school",
    "nome": "Prison School",
    "obras": "mangá, anime",
-   "personagensMinimos": 20,
-   "observacao": "conteúdo adulto: só fatos de enredo"
+   "personagensMinimos": 16,
+   "observacao": "conteúdo adulto: só fatos de enredo; mínimo revisto de 20 para 16 porque o elenco completo da AniBase e da Wikipedia tem 16 nomes"
   },
   {
    "id": "rosario-vampire",
@@ -780,7 +780,7 @@
     "B04"
    ],
    "tarefa": "Núcleo canônico de Prison School (mangá, anime)",
-   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+   "aceite": "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 16 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
   },
   {
    "id": "D22",

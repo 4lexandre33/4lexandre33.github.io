@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "nen",
+   "nome": "Nen",
+   "recurso": "nen",
+   "regras": [
+    "quatro técnicas básicas de controle da aura",
+    "seis tipos de Hatsu: Reforço, Emissão, Manipulação, Transmutação, Conjuração e Especialização",
+    "cada pessoa tem afinidade com um tipo"
+   ],
+   "limites": [
+    "um voto ou limite aceito torna a habilidade mais forte, e quebrá-lo cobra um preço",
+    "o Nen pode ser selado por outra habilidade"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-hxh"
+   ]
+  }
+ ]
+}

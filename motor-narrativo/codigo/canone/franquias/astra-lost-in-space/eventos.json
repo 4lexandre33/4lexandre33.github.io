@@ -1,0 +1,317 @@
+{
+ "eventos": [
+  {
+   "id": "ev-divergencia",
+   "titulo": "a história de Astra se separa da Terra; as Arcas partem para achar mundos habitáveis",
+   "ordem": 1,
+   "era": "era-divergencia",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "astra-lost-in-space:historia-oculta",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "ev-seira",
+   "titulo": "Mark Vix assassina a princesa Seira",
+   "ordem": 2,
+   "era": "era-clones",
+   "participantes": [
+    "mark-vix",
+    "seira"
+   ],
+   "causas": [
+    "ev-divergencia"
+   ],
+   "gatilhos": [
+    "assassinato-testemunhado"
+   ],
+   "muda": [
+    {
+     "personagem": "seira",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "ev-finn",
+   "titulo": "Marco manda matar o jornalista Finn",
+   "ordem": 3,
+   "era": "era-clones",
+   "participantes": [
+    "marco",
+    "finn"
+   ],
+   "causas": [
+    "ev-divergencia"
+   ],
+   "gatilhos": [
+    "crime-cometido"
+   ],
+   "muda": [
+    {
+     "personagem": "finn",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "ev-esfera",
+   "titulo": "no acampamento planetário em McPa, uma esfera de luz manda nove alunos a 5.012 anos-luz; eles acham uma nave abandonada e a chamam de Astra",
+   "ordem": 10,
+   "era": "era-viagem",
+   "participantes": [
+    "kanata",
+    "aries",
+    "luca",
+    "charce",
+    "quitterie",
+    "funicia",
+    "zack",
+    "ulgar",
+    "yunhua"
+   ],
+   "causas": [
+    "ev-seira",
+    "ev-finn"
+   ],
+   "gatilhos": [
+    "astra-lost-in-space:nave-perdida",
+    "nave-perdida-no-espaco"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-perdidos",
+   "lugar": "mcpa"
+  },
+  {
+   "id": "ev-capitao",
+   "titulo": "Aries quase se perde no espaço e Kanata é eleito capitão",
+   "ordem": 11,
+   "era": "era-viagem",
+   "participantes": [
+    "kanata",
+    "aries"
+   ],
+   "causas": [
+    "ev-esfera"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-perdidos",
+   "lugar": "nave-astra"
+  },
+  {
+   "id": "ev-sabotagem",
+   "titulo": "reabastecendo em Vilavurs, Shummoor e Arispade, eles descobrem que alguém sabotou a comunicação",
+   "ordem": 12,
+   "era": "era-viagem",
+   "participantes": [
+    "kanata",
+    "zack",
+    "luca"
+   ],
+   "causas": [
+    "ev-capitao"
+   ],
+   "gatilhos": [
+    "astra-lost-in-space:assassino-entre-nos",
+    "espiao-no-grupo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-perdidos",
+   "lugar": "arispade"
+  },
+  {
+   "id": "ev-ulgar",
+   "titulo": "Ulgar tenta matar Luca, herdeiro de Marco, mas desiste",
+   "ordem": 20,
+   "era": "era-viagem",
+   "participantes": [
+    "ulgar",
+    "luca"
+   ],
+   "causas": [
+    "ev-sabotagem"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca",
+    "inimigo-ferido-a-merce"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-assassino",
+   "lugar": "nave-astra"
+  },
+  {
+   "id": "ev-polina",
+   "titulo": "em Icriss a nave se danifica; eles acham Polina, sobrevivente da Arca VI depois de 12 anos em criossono",
+   "ordem": 21,
+   "era": "era-viagem",
+   "participantes": [
+    "polina",
+    "kanata",
+    "aries"
+   ],
+   "causas": [
+    "ev-ulgar"
+   ],
+   "gatilhos": [
+    "sobrevivente-unico",
+    "astra-lost-in-space:historia-oculta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-assassino",
+   "lugar": "icriss"
+  },
+  {
+   "id": "ev-clones",
+   "titulo": "Zack e Kanata revelam que a maioria da tripulação é clone dos pais",
+   "ordem": 30,
+   "era": "era-viagem",
+   "participantes": [
+    "zack",
+    "kanata",
+    "quitterie",
+    "funicia",
+    "aries",
+    "luca"
+   ],
+   "causas": [
+    "ev-polina"
+   ],
+   "gatilhos": [
+    "astra-lost-in-space:historia-oculta",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-verdade",
+   "lugar": "nave-astra"
+  },
+  {
+   "id": "ev-charce",
+   "titulo": "em Galem Charce confessa ser o traidor; ele é clone de Noah Vix",
+   "ordem": 31,
+   "era": "era-viagem",
+   "participantes": [
+    "charce",
+    "kanata",
+    "noah"
+   ],
+   "causas": [
+    "ev-clones"
+   ],
+   "gatilhos": [
+    "mascara-caida",
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-verdade",
+   "lugar": "galem"
+  },
+  {
+   "id": "ev-braco",
+   "titulo": "Kanata perde o braço direito impedindo o suicídio de Charce",
+   "ordem": 32,
+   "era": "era-viagem",
+   "participantes": [
+    "kanata",
+    "charce"
+   ],
+   "causas": [
+    "ev-charce"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "perda-de-membro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-verdade",
+   "lugar": "galem"
+  },
+  {
+   "id": "ev-exposta",
+   "titulo": "a tripulação volta e expõe a conspiração dos clones; Charce vira rei de Vixia e abole a monarquia",
+   "ordem": 33,
+   "era": "era-viagem",
+   "participantes": [
+    "kanata",
+    "charce",
+    "ulgar",
+    "marco"
+   ],
+   "causas": [
+    "ev-braco"
+   ],
+   "gatilhos": [
+    "volta-para-casa",
+    "mascara-caida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-verdade",
+   "lugar": "vixia"
+  },
+  {
+   "id": "ev-compra",
+   "titulo": "sete anos depois Kanata compra a Astra",
+   "ordem": 40,
+   "era": "era-sete-anos",
+   "participantes": [
+    "kanata",
+    "zack",
+    "quitterie"
+   ],
+   "causas": [
+    "ev-exposta"
+   ],
+   "gatilhos": [
+    "sonho-de-ser-o-maior"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ]
+  }
+ ]
+}

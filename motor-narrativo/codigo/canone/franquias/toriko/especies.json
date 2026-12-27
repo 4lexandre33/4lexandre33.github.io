@@ -1,0 +1,19 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-toriko"
+   ]
+  },
+  {
+   "id": "fera",
+   "nome": "fera gourmet",
+   "descricao": "animal ou planta que é ao mesmo tempo ingrediente e ameaça",
+   "fontes": [
+    "wp-toriko"
+   ]
+  }
+ ]
+}

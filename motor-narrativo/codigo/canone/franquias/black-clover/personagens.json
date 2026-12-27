@@ -1,0 +1,1445 @@
+{
+ "personagens": [
+  {
+   "id": "asta",
+   "nome": "Asta",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "touros-negros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "antimagia",
+     "sistema": "magia-grimorio"
+    },
+    {
+     "nome": "espadas de grimório",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "demônio",
+     "id": "liebe"
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "origem": "igreja-hage",
+   "tracos": [
+    "nasceu sem mana",
+    "quer ser Rei Mago"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuno",
+   "nome": "Yuno Grinberryall",
+   "papel": "deuteragonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "aurora-dourada"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de vento",
+     "sistema": "magia-grimorio"
+    },
+    {
+     "nome": "magia estelar",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "loyce"
+    },
+    {
+     "rel": "mãe",
+     "id": "ciel"
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "origem": "igreja-hage",
+   "tracos": [
+    "grimório de quatro folhas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "noelle",
+   "nome": "Noelle Silva",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "touros-negros"
+    },
+    {
+     "org": "casa-silva"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de água",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "acier"
+    },
+    {
+     "rel": "irmão",
+     "id": "nozel"
+    },
+    {
+     "rel": "irmã",
+     "id": "nebra"
+    },
+    {
+     "rel": "irmão",
+     "id": "solid"
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "liebe",
+   "nome": "Liebe",
+   "papel": "aliado",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "antimagia",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "tracos": [
+    "selado no grimório de Asta"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lumiere",
+   "nome": "Lumiere Silvamillion Clover",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rei-mago"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ferramentas mágicas",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "tracos": [
+    "primeiro Rei Mago"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "julius",
+   "nome": "Julius Novachrono",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rei-mago"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia do tempo",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "tracos": [
+    "28º Rei Mago",
+    "divide o corpo com Lucius"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "conrad",
+   "nome": "Conrad Leto",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rei-mago"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia da chave",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "lovilia"
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "marx",
+   "nome": "Marx Francois",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rei-mago"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia da memória",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "augustus",
+   "nome": "Augustus Kira Clover XIII",
+   "papel": "rei",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "casa-kira"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de luz",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "damnatio",
+   "nome": "Damnatio Kira",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "casa-kira"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia da balança",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yami",
+   "nome": "Yami Sukehiro",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "touros-negros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia das trevas",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "ichika"
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "origem": "base-touros",
+   "genero": "m"
+  },
+  {
+   "id": "finral",
+   "nome": "Finral Roulacase",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "touros-negros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia espacial",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "magna",
+   "nome": "Magna Swing",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "touros-negros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de fogo",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "luck",
+   "nome": "Luck Voltia",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "touros-negros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia do raio",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gauche",
+   "nome": "Gauche Adlai",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "touros-negros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia do espelho",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "grey",
+   "nome": "Grey",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "touros-negros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de transmutação",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gordon",
+   "nome": "Gordon Agrippa",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "touros-negros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de veneno",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zora",
+   "nome": "Zora Ideale",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "touros-negros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de cinzas",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "henry",
+   "nome": "Henry Legolant",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "touros-negros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de recombinação",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nacht",
+   "nome": "Nacht Faust",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "touros-negros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia das sombras",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "charmy",
+   "nome": "Charmy Pappitson",
+   "papel": "aliada",
+   "especie": "meio-anao",
+   "afiliacoes": [
+    {
+     "org": "touros-negros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de algodão",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "vanessa",
+   "nome": "Vanessa Enoteca",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "touros-negros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia do fio",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "witch-queen"
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "secre",
+   "nome": "Secre Swallowtail (Nero)",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "touros-negros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de selamento",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "william",
+   "nome": "William Vangeance",
+   "papel": "chefe",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "aurora-dourada"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia da Árvore do Mundo",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "tracos": [
+    "divide o corpo com Patry"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "langris",
+   "nome": "Langris Vaude",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "aurora-dourada"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia espacial",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "finral"
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "klaus",
+   "nome": "Klaus Lunettes",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "aurora-dourada"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia do aço",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mimosa",
+   "nome": "Mimosa Vermillion",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "aurora-dourada"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de plantas",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fuegoleon",
+   "nome": "Fuegoleon Vermillion",
+   "papel": "chefe",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "leoes-carmesim"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de fogo",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "leopold"
+    },
+    {
+     "rel": "irmã",
+     "id": "mereoleona"
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "leopold",
+   "nome": "Leopold Vermillion",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "leoes-carmesim"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de fogo",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mereoleona",
+   "nome": "Mereoleona Vermillion",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "leoes-carmesim"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de fogo",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nozel",
+   "nome": "Nozel Silva",
+   "papel": "chefe",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "aguias-prateadas"
+    },
+    {
+     "org": "casa-silva"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de mercúrio",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "noelle"
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nebra",
+   "nome": "Nebra Silva",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "aguias-prateadas"
+    },
+    {
+     "org": "casa-silva"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia da névoa",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "solid",
+   "nome": "Solid Silva",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "aguias-prateadas"
+    },
+    {
+     "org": "casa-silva"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de água",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "acier",
+   "nome": "Acier Silva",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "casa-silva"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "noelle"
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jack",
+   "nome": "Jack, o Estripador",
+   "papel": "chefe",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "mantis-verdes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de corte",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "charlotte",
+   "nome": "Charlotte Roselei",
+   "papel": "chefe",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rosas-azuis"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de espinhos",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dorothy",
+   "nome": "Dorothy Unsworth",
+   "papel": "chefe",
+   "especie": "bruxa",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "magia dos sonhos",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "witch-queen",
+   "nome": "Rainha das Bruxas",
+   "papel": "neutra",
+   "especie": "bruxa",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "magia de sangue",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "vanessa"
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "origem": "floresta-bruxas",
+   "genero": "f"
+  },
+  {
+   "id": "lolopechka",
+   "nome": "Lolopechka",
+   "papel": "rainha",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "contrato com Undine",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "origem": "reino-coracao",
+   "genero": "f"
+  },
+  {
+   "id": "loyce",
+   "nome": "Loyce Grinberryall",
+   "papel": "rei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "magia do sol",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "yuno"
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "origem": "reino-espadas",
+   "genero": "m"
+  },
+  {
+   "id": "ciel",
+   "nome": "Ciel Grinberryall",
+   "papel": "rainha",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "magia da lua",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "yuno"
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "origem": "reino-espadas",
+   "genero": "f"
+  },
+  {
+   "id": "ichika",
+   "nome": "Yami Ichika",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ryuzen"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia das trevas",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "yami"
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ryuya",
+   "nome": "Ryūdō Ryūya",
+   "papel": "chefe",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ryuzen"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "olho Tengentsu",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "origem": "terra-do-sol",
+   "genero": "m"
+  },
+  {
+   "id": "patry",
+   "nome": "Patry",
+   "papel": "antagonista",
+   "especie": "elfo",
+   "afiliacoes": [
+    {
+     "org": "olho-sol"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de luz",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "licht",
+   "nome": "Licht",
+   "papel": "lenda",
+   "especie": "elfo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "licita",
+   "nome": "Licita",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fana",
+   "nome": "Fana",
+   "papel": "antagonista",
+   "especie": "elfo",
+   "afiliacoes": [
+    {
+     "org": "olho-sol"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de cópia",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "vetto",
+   "nome": "Vetto",
+   "papel": "antagonista",
+   "especie": "elfo",
+   "afiliacoes": [
+    {
+     "org": "olho-sol"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de besta",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "heath",
+   "nome": "Heath Grice",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "olho-sol"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de gelo",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "morris",
+   "nome": "Morris Libardirt",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "oito-generais"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de modificação",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "origem": "reino-diamante",
+   "genero": "m"
+  },
+  {
+   "id": "mars",
+   "nome": "Mars",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "oito-generais"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de cristal",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "origem": "reino-diamante",
+   "genero": "m"
+  },
+  {
+   "id": "dante",
+   "nome": "Dante Zogratis",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "triade-sombria"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de gravidade e corpo",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "zenon"
+    },
+    {
+     "rel": "irmã",
+     "id": "vanica"
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zenon",
+   "nome": "Zenon Zogratis",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "triade-sombria"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia espacial e de ossos",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vanica",
+   "nome": "Vanica Zogratis",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "triade-sombria"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de sangue",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lucius",
+   "nome": "Lucius Zogratis",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "triade-sombria"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia da alma",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "tracos": [
+    "divide o corpo com Julius"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zagred",
+   "nome": "Zagred",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "magia da palavra",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lucifero",
+   "nome": "Lucifero",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "gravidade",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "megicula",
+   "nome": "Megicula",
+   "papel": "vilã",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "maldição",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "astaroth",
+   "nome": "Astaroth",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "tempo",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "beelzebub",
+   "nome": "Beelzebub",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "espaço",
+     "sistema": "magia-grimorio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lovilia",
+   "nome": "Lovilia",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "conrad"
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "morgen",
+   "nome": "Morgen Faust",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão gêmeo",
+     "id": "nacht"
+    }
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

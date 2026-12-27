@@ -1,0 +1,54 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "demonio",
+   "nome": "demônio (yōkai)",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "espirito",
+   "nome": "espírito",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "shinigami",
+   "nome": "shinigami",
+   "descricao": "guia das almas",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "youko",
+   "nome": "demônio raposa",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "donzela-gelo",
+   "nome": "Donzela de Gelo",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "mestico-demonio",
+   "nome": "humano com sangue de demônio",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  }
+ ]
+}

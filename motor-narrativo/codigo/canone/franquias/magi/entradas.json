@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "candidato-a-rei",
+   "nome": "entrar como alguém escolhido por um Magi",
+   "modos": [
+    "insercao",
+    "reencarnacao",
+    "invocacao"
+   ],
+   "quando": "ev-oito-generais",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-alibaba",
+   "nome": "acordar como Alibaba antes de conhecer Aladdin",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-oito-generais",
+   "corpo": "alibaba",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "jovem-sinbad",
+   "nome": "voltar ao tempo em que Sinbad tinha 14 anos",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-alma-torran",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "organizacoes": [
+  {
+   "id": "piffle",
+   "nome": "Piffle Princess",
+   "lideres": [
+    "mihara"
+   ],
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "governo-dados",
+   "nome": "banco de dados nacional",
+   "lideres": [
+    "zima"
+   ],
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  }
+ ]
+}

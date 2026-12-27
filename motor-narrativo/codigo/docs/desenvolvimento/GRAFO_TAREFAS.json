@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-27T00:20:54.374Z",
+ "gerado": "2026-12-27T02:34:18.621Z",
  "estados": [
   "pendente",
   "pronta",
@@ -31660,9 +31660,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de Hunter x Hunter (8 arcos até a expedição de Kakin, 56 personagens, Nen com votos), fontes da Wikipedia; nível A completo pela cobertura.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D19 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 45 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -31705,9 +31711,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de Toriko (eras de Acacia, IGO, Bishoku-kai e NEO, 33 personagens); a página da obra não tem enredo, então os arcos de referência vêm da lista de personagens; nível A completo pela cobertura.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D20 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -31719,7 +31731,7 @@
    "refPrompt": "D21",
    "fase": "CA-D",
    "titulo": "Núcleo canônico de Prison School (mangá, anime)",
-   "descricao": "Franquias: núcleo canônico: Núcleo canônico de Prison School (mangá, anime). Aceite mínimo: cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação.",
+   "descricao": "Franquias: núcleo canônico: Núcleo canônico de Prison School (mangá, anime). Aceite mínimo: cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 16 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação.",
    "categoria": "Franquias: núcleo canônico",
    "tipo": "macrotarefa",
    "origem": "pedido",
@@ -31735,11 +31747,11 @@
    ],
    "subtarefas": [],
    "criteriosAceitacao": [
-    "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+    "cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 16 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
     "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
    ],
    "testesObrigatorios": [
-    "tests/ca/franquias-nucleo.test.js › CA-D21 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
+    "tests/ca/franquias-nucleo.test.js › CA-D21 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 16 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação"
    ],
    "arquivosAfetados": [
     "canone/"
@@ -31750,9 +31762,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de Prison School (16 personagens, 5 arcos, só fatos de enredo). O mínimo foi revisto de 20 para 16 porque a lista completa da AniBase e a da Wikipedia têm 16 nomes; a estimativa inicial estava errada, e nada foi inventado para completar.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D21 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 16 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -31795,9 +31813,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de Rosario + Vampire (Temporadas I e II até o fim de Alucard, 40 personagens, 17 espécies); o anime fica como continuidade divergente; nível A completo pela cobertura.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D22 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -31840,9 +31864,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de Negima com UQ Holder como continuação (as 31 alunas da 3-A, Ala Rubra, Cosmo Entelecheia, final e o neto Tōta); os animes de 2005 e o Anime Final ficam divergentes e Negima!? como não canônico. Elenco com menores: nada sexualizado.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D23 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -31885,9 +31915,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de Lord of the Mysteries (44 personagens, 5 épocas, os 22 caminhos com Sequências 9 a 0, Clube do Tarô, Tingen, Backlund e o sono do Louco). A Wikipedia não traz enredo; as fontes são o dicionário oficial do Qidian, TV Tropes, The Games Wiki, um artigo da Bilibili e o sumário do volume 1. Os arcos de referência são agrupamentos com fonte, não os 8 volumes.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D24 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -31930,9 +31966,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de Sakamoto Days (44 personagens, JAA, Ordem, grupo de Slur, presos do corredor da morte); a fonte não dá a ordem fina dos acontecimentos, então os arcos seguem a ordem em que a lista os narra.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D25 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -31975,9 +32017,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de Mirai Nikki (os 12 donos de diário com destino, os três mundos e o epílogo); as fontes divergem sobre o destino de Minene e o mundo em que Yuno se mata, e esses pontos ficaram de fora.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D26 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -32020,9 +32068,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de Spy x Family (35 personagens, WISE, Jardim, SSS, Eden, 6 arcos até o Red Circus); a obra está em andamento.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D27 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -32065,9 +32119,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de Black Clover (62 personagens, esquadrões, elfos, Tríade Sombria, demônios e Lucius); a página da obra não tem enredo, então os arcos vêm dos grupos e destinos da lista de personagens.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D28 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -32110,9 +32170,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de Yu Yu Hakusho (7 arcos do primeiro caso ao final, 43 personagens, três mundos); os filmes ficam como não canônicos, como a fonte diz.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D29 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -32155,9 +32221,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de JoJo (as 9 partes, 74 personagens); as Partes 1–6 formam o primeiro universo e as 7–9 o segundo, registrado como continuidade própria.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D30 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -32200,9 +32272,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de Highschool of the Dead (obra inacabada; 23 personagens, 5 arcos até Shintoko); a lista da Wikipedia nomeia 19, e os outros 4 vêm do elenco de dublagem, da Anibase e da Comic Vine. Só fatos de enredo.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D31 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -32245,9 +32323,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de Cardcaptor Sakura com Clear Card (29 personagens, 5 arcos); o anime fica divergente (carta Esperança, Meiling). Elenco infantil: sem romance.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D32 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -32290,9 +32374,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de InuYasha (51 personagens, de Midoriko e Tōga ao final e Yashahime); o anime fica divergente no fim de Naraku e Yashahime como continuação do anime.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D33 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -32335,9 +32425,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de Rurouni Kenshin (37 personagens, Bakumatsu, Tóquio, Quioto, Jinchū e o prólogo de Hokkaido); só a lista de personagens foi lida, e os anos das obras ficaram em branco por não estarem nela.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D34 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -32380,9 +32476,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de Akame ga Kill! (36 personagens, 19 eventos do mangá até o fim do Império); a fonte se contradiz sobre Mine e sobre o fim de Esdeath com Tatsumi, e esses pontos ficaram de fora.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D35 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -32425,9 +32527,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de Overlord (65 personagens, 6 arcos da chegada ao Reino Santo); a ordem dos eventos é a que a própria lista deduz, e o País dos Elfos não está na fonte.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D36 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -32470,9 +32578,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de Magi com Adventure of Sinbad (47 personagens, Alma Torran, Sindria, Kou, Al-Thamen e o final).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D37 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -32515,9 +32629,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de Astra Lost in Space (17 personagens, a história oculta e os clones, até Kanata comprar a Astra).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D38 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -32560,9 +32680,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de Chobits (17 personagens, Freya e Elda, o programa final, o final); só fatos de enredo.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D39 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -32605,9 +32731,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: núcleo de Fullmetal Alchemist (39 personagens, de Xerxes ao epílogo); Brotherhood e o anime de 2003 ficam como continuidades secundárias.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-nucleo.test.js › CA-D40 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-D"
@@ -34620,9 +34752,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: índice das cosmologias gerado dos dados (docs/desenvolvimento/INDICE_COSMOLOGIAS.md e .json): 40 franquias, 172 eras.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/catalogos.test.js › CA-F08 índice gerado pelos dados de todas as franquias",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-F",
@@ -34704,9 +34842,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: famílias de poder por franquia (canone/crossover/familias.json, escritas à mão a partir dos sistemas) e matriz gerada com os 1.560 pares: 460 converter, 983 enfraquecer, 117 proibir, cada um com motivo (engine/src/canone-crossover.js).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/crossover.test.js › CA-G01 todo par de franquias tem compatibilidade e regra (converter, enfraquecer ou proibir) com motivo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-G",
@@ -34752,9 +34896,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: compilarCrossover junta duas ou mais franquias, cada uma no seu ponto de corte, converte os poderes do viajante, acha pontes canônicas entre gatilhos e gera capítulos. Limite: personagens sem estreia registrada aparecem em qualquer ponto (Boruto no começo de Naruto), a corrigir no aprofundamento.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/crossover.test.js › CA-G02 crossover compilado passa no validador e gera capítulos",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-G",
@@ -34838,9 +34988,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.79: as 40 franquias compilam uma entrada de transmigração ou reencarnação e geram um capítulo, com marcos só depois do corte e elenco vivo no corte.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/crossover.test.js › CA-G03 todas as franquias geram sem erro, respeitando os marcos do ponto de corte",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-G"

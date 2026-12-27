@@ -1,0 +1,65 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-toriko",
+   "titulo": "Toriko — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Toriko"
+  },
+  {
+   "id": "wp-toriko-personagens",
+   "titulo": "List of Toriko characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Toriko_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Toriko (mangá, 43 volumes)",
+   "tipo": "manga",
+   "anos": "2008–2016",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Toriko (anime, Toei)",
+   "tipo": "anime",
+   "anos": "2011–2014",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "aventura",
+  "batalha",
+  "culinaria"
+ ],
+ "tags": [
+  "energia"
+ ],
+ "id": "toriko",
+ "nome": "Toriko",
+ "criadores": [
+  "Mitsutoshi Shimabukuro"
+ ],
+ "referencias": {
+  "arcos": [
+   "Sopa do Século",
+   "Festival de Culinária",
+   "Mundo Gourmet"
+  ],
+  "fonte": "wp-toriko-personagens",
+  "personagensNomeados": 60
+ }
+}

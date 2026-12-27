@@ -1,0 +1,26 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "persocom",
+   "nome": "persocom",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "chobit",
+   "nome": "Chobit",
+   "descricao": "persocom com consciência própria",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  }
+ ]
+}

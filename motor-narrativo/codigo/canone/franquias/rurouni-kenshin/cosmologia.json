@@ -1,0 +1,54 @@
+{
+ "eras": [
+  {
+   "id": "era-bakumatsu",
+   "nome": "Bakumatsu",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Kenshin é o Hitokiri Battōsai dos Ishin Shishi; Tomoe morre; batalha de Toba–Fushimi",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "era-meiji",
+   "nome": "Era Meiji (1878)",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Kenshin, agora andarilho, encontra Kaoru em Tóquio",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "era-hokkaido",
+   "nome": "Arco de Hokkaido",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "Ashitarō sai da prisão; nova jornada ao norte",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "descricao": "",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "proibicao-espadas",
+   "nome": "fim dos samurais",
+   "descricao": "na era Meiji o porte de espadas e o lugar dos samurais acabam",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  }
+ ]
+}

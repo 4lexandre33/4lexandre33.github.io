@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "outro-aluno",
+   "nome": "entrar como mais um aluno da Escola Fujimi no dia do Surto",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-surto",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-takashi",
+   "nome": "acordar como Takashi no telhado da escola",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-surto",
+   "corpo": "takashi",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "antes-do-pulso",
+   "nome": "voltar para antes da explosão no céu",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-takagi",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  }
+ ]
+}

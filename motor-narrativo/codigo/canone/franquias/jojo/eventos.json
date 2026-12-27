@@ -1,0 +1,905 @@
+{
+ "eventos": [
+  {
+   "id": "ev-mascara",
+   "titulo": "os Homens-Pilar criam a Máscara de Pedra e adormecem",
+   "ordem": 1,
+   "era": "era-homens-pilar",
+   "participantes": [
+    "kars",
+    "esidisi",
+    "wamuu",
+    "santana"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "jojo:mascara-de-pedra",
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "ev-dio-adotado",
+   "titulo": "Dio Brando é adotado pelos Joestar; envenena o pai Dario",
+   "ordem": 10,
+   "era": "era-1880",
+   "participantes": [
+    "dio",
+    "jonathan",
+    "george",
+    "dario"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "jojo:irmao-adotivo-inimigo",
+    "familia-adotiva"
+   ],
+   "muda": [
+    {
+     "personagem": "dario",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-1",
+   "lugar": "mansao-joestar"
+  },
+  {
+   "id": "ev-dio-vampiro",
+   "titulo": "George morre protegendo Jonathan da faca de Dio; Dio usa a Máscara e vira vampiro",
+   "ordem": 11,
+   "era": "era-1880",
+   "participantes": [
+    "dio",
+    "jonathan",
+    "george",
+    "speedwagon"
+   ],
+   "causas": [
+    "ev-dio-adotado",
+    "ev-mascara"
+   ],
+   "gatilhos": [
+    "jojo:mascara-de-pedra",
+    "virar-monstro",
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [
+    {
+     "personagem": "george",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-1",
+   "lugar": "mansao-joestar"
+  },
+  {
+   "id": "ev-zeppeli",
+   "titulo": "Zeppeli ensina Hamon a Jonathan e morre contra Tarkus",
+   "ordem": 12,
+   "era": "era-1880",
+   "participantes": [
+    "zeppeli",
+    "jonathan",
+    "tarkus",
+    "bruford"
+   ],
+   "causas": [
+    "ev-dio-vampiro"
+   ],
+   "gatilhos": [
+    "mestre-se-sacrifica",
+    "treino-com-mestre"
+   ],
+   "muda": [
+    {
+     "personagem": "zeppeli",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "tarkus",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-1"
+  },
+  {
+   "id": "ev-jonathan-morre",
+   "titulo": "Dio mata Jonathan na lua de mel e toma seu corpo",
+   "ordem": 13,
+   "era": "era-1880",
+   "participantes": [
+    "dio",
+    "jonathan",
+    "erina"
+   ],
+   "causas": [
+    "ev-zeppeli"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "jojo:corpo-de-jonathan"
+   ],
+   "muda": [
+    {
+     "personagem": "jonathan",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-1"
+  },
+  {
+   "id": "ev-homens-pilar",
+   "titulo": "os Homens-Pilar acordam em 1938; Joseph os enfrenta com Caesar e Lisa Lisa",
+   "ordem": 20,
+   "era": "era-1938",
+   "participantes": [
+    "joseph",
+    "caesar",
+    "lisa-lisa",
+    "kars",
+    "esidisi",
+    "wamuu",
+    "stroheim"
+   ],
+   "causas": [
+    "ev-mascara"
+   ],
+   "gatilhos": [
+    "jojo:homens-pilar-acordam",
+    "monstro-solto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojo"
+   ],
+   "arco": "parte-2",
+   "lugar": "nova-york"
+  },
+  {
+   "id": "ev-caesar",
+   "titulo": "Caesar morre lutando contra Wamuu",
+   "ordem": 21,
+   "era": "era-1938",
+   "participantes": [
+    "caesar",
+    "wamuu"
+   ],
+   "causas": [
+    "ev-homens-pilar"
+   ],
+   "gatilhos": [
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "caesar",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-2"
+  },
+  {
+   "id": "ev-kars-espaco",
+   "titulo": "Kars é lançado ao espaço e congela; Esidisi e Wamuu morrem",
+   "ordem": 22,
+   "era": "era-1938",
+   "participantes": [
+    "joseph",
+    "kars",
+    "esidisi",
+    "wamuu"
+   ],
+   "causas": [
+    "ev-caesar"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [
+    {
+     "personagem": "esidisi",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "wamuu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-2"
+  },
+  {
+   "id": "ev-stroheim",
+   "titulo": "Stroheim morre em Stalingrado",
+   "ordem": 23,
+   "era": "era-1938",
+   "participantes": [
+    "stroheim"
+   ],
+   "causas": [
+    "ev-kars-espaco"
+   ],
+   "gatilhos": [
+    "guerra-declarada"
+   ],
+   "muda": [
+    {
+     "personagem": "stroheim",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-2",
+   "lugar": "stalingrado"
+  },
+  {
+   "id": "ev-dio-volta",
+   "titulo": "Dio volta em 1989 e o Stand de Holly começa a matá-la",
+   "ordem": 30,
+   "era": "era-1989",
+   "participantes": [
+    "dio",
+    "holly",
+    "jotaro",
+    "joseph"
+   ],
+   "causas": [
+    "ev-jonathan-morre"
+   ],
+   "gatilhos": [
+    "jojo:corpo-de-jonathan",
+    "doenca-grave",
+    "tempo-se-esgotando"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojo"
+   ],
+   "arco": "parte-3"
+  },
+  {
+   "id": "ev-cruzados",
+   "titulo": "Jotaro, Joseph, Avdol, Kakyoin, Polnareff e Iggy viajam até o Egito contra os servos de Dio",
+   "ordem": 31,
+   "era": "era-1989",
+   "participantes": [
+    "jotaro",
+    "joseph",
+    "avdol",
+    "kakyoin",
+    "polnareff",
+    "iggy",
+    "hol-horse",
+    "enya",
+    "darby"
+   ],
+   "causas": [
+    "ev-dio-volta"
+   ],
+   "gatilhos": [
+    "viagem-obrigatoria",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojo"
+   ],
+   "arco": "parte-3",
+   "lugar": "egito"
+  },
+  {
+   "id": "ev-vanilla",
+   "titulo": "Vanilla Ice mata Avdol; Iggy morre salvando Polnareff; Vanilla Ice se desfaz ao sol",
+   "ordem": 32,
+   "era": "era-1989",
+   "participantes": [
+    "vanilla-ice",
+    "avdol",
+    "iggy",
+    "polnareff"
+   ],
+   "causas": [
+    "ev-cruzados"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "avdol",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "iggy",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "vanilla-ice",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-3",
+   "lugar": "cairo"
+  },
+  {
+   "id": "ev-dio-morre",
+   "titulo": "Dio mata Kakyoin; Jotaro mata Dio",
+   "ordem": 33,
+   "era": "era-1989",
+   "participantes": [
+    "dio",
+    "kakyoin",
+    "jotaro",
+    "joseph"
+   ],
+   "causas": [
+    "ev-vanilla"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "kakyoin",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "dio",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-3",
+   "lugar": "cairo"
+  },
+  {
+   "id": "ev-speedwagon",
+   "titulo": "Speedwagon morre de infarto entre as Partes 2 e 3",
+   "ordem": 24,
+   "era": "era-1938",
+   "participantes": [
+    "speedwagon"
+   ],
+   "causas": [
+    "ev-kars-espaco"
+   ],
+   "gatilhos": [
+    "morte-anunciada"
+   ],
+   "muda": [
+    {
+     "personagem": "speedwagon",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "ev-morioh",
+   "titulo": "em Morioh, Josuke e Jotaro caçam o assassino Yoshikage Kira",
+   "ordem": 40,
+   "era": "era-1999",
+   "participantes": [
+    "josuke",
+    "jotaro",
+    "koichi",
+    "okuyasu",
+    "rohan",
+    "kira",
+    "reimi"
+   ],
+   "causas": [
+    "ev-dio-morre"
+   ],
+   "gatilhos": [
+    "jojo:assassino-na-cidade",
+    "assassino-entre-nos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojo"
+   ],
+   "arco": "parte-4",
+   "lugar": "morioh"
+  },
+  {
+   "id": "ev-keicho",
+   "titulo": "Akira Otoishi mata Keicho Nijimura",
+   "ordem": 41,
+   "era": "era-1999",
+   "participantes": [
+    "otoishi",
+    "keicho",
+    "okuyasu"
+   ],
+   "causas": [
+    "ev-morioh"
+   ],
+   "gatilhos": [
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "keicho",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-4",
+   "lugar": "morioh"
+  },
+  {
+   "id": "ev-kira-morre",
+   "titulo": "Kira morre e é arrastado pelas mãos do Beco dos Fantasmas",
+   "ordem": 42,
+   "era": "era-1999",
+   "participantes": [
+    "kira",
+    "josuke",
+    "reimi",
+    "hayato"
+   ],
+   "causas": [
+    "ev-keicho"
+   ],
+   "gatilhos": [
+    "jojo:assassino-na-cidade"
+   ],
+   "muda": [
+    {
+     "personagem": "kira",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-4",
+   "lugar": "morioh"
+  },
+  {
+   "id": "ev-passione",
+   "titulo": "Giorno e Bucciarati se rebelam contra o chefe da Passione para proteger a filha dele, Trish",
+   "ordem": 50,
+   "era": "era-2001",
+   "participantes": [
+    "giorno",
+    "bucciarati",
+    "abbacchio",
+    "mista",
+    "narancia",
+    "fugo",
+    "trish",
+    "diavolo",
+    "risotto"
+   ],
+   "causas": [
+    "ev-dio-morre"
+   ],
+   "gatilhos": [
+    "jojo:sonho-de-gangster",
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojo"
+   ],
+   "arco": "parte-5",
+   "lugar": "napoles"
+  },
+  {
+   "id": "ev-abbacchio",
+   "titulo": "Abbacchio morre depois de recriar o rosto de Diavolo",
+   "ordem": 51,
+   "era": "era-2001",
+   "participantes": [
+    "abbacchio",
+    "diavolo"
+   ],
+   "causas": [
+    "ev-passione"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "abbacchio",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-5",
+   "lugar": "roma"
+  },
+  {
+   "id": "ev-diavolo-cai",
+   "titulo": "Bucciarati morre depois de passar a flecha a Giorno; Giorno prende Diavolo num ciclo de mortes sem fim",
+   "ordem": 52,
+   "era": "era-2001",
+   "participantes": [
+    "giorno",
+    "bucciarati",
+    "diavolo",
+    "narancia",
+    "polnareff"
+   ],
+   "causas": [
+    "ev-abbacchio"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "nova-transformacao"
+   ],
+   "muda": [
+    {
+     "personagem": "bucciarati",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "narancia",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-5",
+   "lugar": "roma"
+  },
+  {
+   "id": "ev-jolyne-presa",
+   "titulo": "Jolyne é incriminada e presa; enfrenta Pucci, seguidor de Dio",
+   "ordem": 60,
+   "era": "era-2011",
+   "participantes": [
+    "jolyne",
+    "pucci",
+    "ermes",
+    "weather",
+    "anasui",
+    "foo-fighters",
+    "emporio",
+    "jotaro"
+   ],
+   "causas": [
+    "ev-dio-morre"
+   ],
+   "gatilhos": [
+    "falsa-acusacao",
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojo"
+   ],
+   "arco": "parte-6",
+   "lugar": "prisao-green-dolphin"
+  },
+  {
+   "id": "ev-weather",
+   "titulo": "Pucci mata Weather Report",
+   "ordem": 61,
+   "era": "era-2011",
+   "participantes": [
+    "pucci",
+    "weather"
+   ],
+   "causas": [
+    "ev-jolyne-presa"
+   ],
+   "gatilhos": [
+    "rivalidade-de-irmaos"
+   ],
+   "muda": [
+    {
+     "personagem": "weather",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-6",
+   "lugar": "cabo-canaveral"
+  },
+  {
+   "id": "ev-reset",
+   "titulo": "Pucci acelera o tempo; Jotaro, Jolyne, Ermes e Anasui morrem; Emporio mata Pucci e o universo é refeito",
+   "ordem": 62,
+   "era": "era-2011",
+   "participantes": [
+    "pucci",
+    "jolyne",
+    "jotaro",
+    "ermes",
+    "anasui",
+    "emporio"
+   ],
+   "causas": [
+    "ev-weather"
+   ],
+   "gatilhos": [
+    "jojo:universo-refeito",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [
+    {
+     "personagem": "jolyne",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "jotaro",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "ermes",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "anasui",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "pucci",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-6",
+   "lugar": "cabo-canaveral"
+  },
+  {
+   "id": "ev-sbr",
+   "titulo": "em 1890, Johnny Joestar e Gyro Zeppeli disputam a corrida Steel Ball Run contra o plano do presidente Valentine",
+   "ordem": 70,
+   "era": "era-sbr",
+   "participantes": [
+    "johnny",
+    "gyro",
+    "lucy",
+    "valentine",
+    "diego",
+    "sandman"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "jojo:corrida-pelo-cadaver",
+    "liga-ou-campeonato"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojo"
+   ],
+   "arco": "parte-7",
+   "lugar": "eua-1890",
+   "cont": "universo-2"
+  },
+  {
+   "id": "ev-sandman",
+   "titulo": "Gyro mata Sandman",
+   "ordem": 71,
+   "era": "era-sbr",
+   "participantes": [
+    "gyro",
+    "sandman"
+   ],
+   "causas": [
+    "ev-sbr"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [
+    {
+     "personagem": "sandman",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-7",
+   "lugar": "eua-1890",
+   "cont": "universo-2"
+  },
+  {
+   "id": "ev-diego",
+   "titulo": "Diego morre depois de atacar o presidente; um Diego alternativo com The World aparece",
+   "ordem": 72,
+   "era": "era-sbr",
+   "participantes": [
+    "diego",
+    "valentine"
+   ],
+   "causas": [
+    "ev-sandman"
+   ],
+   "gatilhos": [
+    "jojo:universo-refeito"
+   ],
+   "muda": [
+    {
+     "personagem": "diego",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-7",
+   "lugar": "eua-1890",
+   "cont": "universo-2"
+  },
+  {
+   "id": "ev-jojolion",
+   "titulo": "em Morioh depois do tsunami, o Josuke amnésico enfrenta os Humanos-Rocha de Toru, que querem a fruta Locacaca",
+   "ordem": 80,
+   "era": "era-jojolion",
+   "participantes": [
+    "josuke-8",
+    "yasuho",
+    "norisuke",
+    "jobin",
+    "toru"
+   ],
+   "causas": [
+    "ev-diego"
+   ],
+   "gatilhos": [
+    "perda-de-memoria",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojo"
+   ],
+   "arco": "parte-8",
+   "lugar": "morioh",
+   "cont": "universo-2"
+  },
+  {
+   "id": "ev-toru",
+   "titulo": "Toru morre e Josuke destrói o Wonder of U",
+   "ordem": 81,
+   "era": "era-jojolion",
+   "participantes": [
+    "josuke-8",
+    "toru"
+   ],
+   "causas": [
+    "ev-jojolion"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [
+    {
+     "personagem": "toru",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-8",
+   "lugar": "morioh",
+   "cont": "universo-2"
+  },
+  {
+   "id": "ev-jojolands",
+   "titulo": "no Havaí, Jodio e Dragona enfrentam a Howler Company depois de achar a Rocha de Lava",
+   "ordem": 90,
+   "era": "era-jojolion",
+   "participantes": [
+    "jodio",
+    "dragona",
+    "meryl",
+    "hacca",
+    "barbara"
+   ],
+   "causas": [
+    "ev-toru"
+   ],
+   "gatilhos": [
+    "tesouro",
+    "sonho-de-ser-o-maior"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojo"
+   ],
+   "arco": "parte-9",
+   "lugar": "havai",
+   "cont": "universo-2"
+  },
+  {
+   "id": "ev-jojolands-2",
+   "titulo": "Charming Man passa de inimigo a aliado do grupo de Jodio",
+   "ordem": 91,
+   "era": "era-jojolion",
+   "participantes": [
+    "jodio",
+    "dragona"
+   ],
+   "causas": [
+    "ev-jojolands"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "arco": "parte-9",
+   "lugar": "havai",
+   "cont": "universo-2"
+  }
+ ]
+}

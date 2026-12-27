@@ -1,0 +1,60 @@
+{
+ "lugares": [
+  {
+   "id": "dojo-kamiya",
+   "nome": "dojo Kamiya",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "toquio",
+   "nome": "Tóquio",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "quioto",
+   "nome": "Quioto",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "aoiya",
+   "nome": "Aoiya",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "toba-fushimi",
+   "nome": "Toba–Fushimi",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "aizu",
+   "nome": "Aizu",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "hokkaido",
+   "nome": "Hokkaido",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "mansao-kanryu",
+   "nome": "mansão de Kanryū",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  }
+ ]
+}

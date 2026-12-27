@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "outro-detetive",
+   "nome": "entrar como mais um detetive do Mundo Espiritual",
+   "modos": [
+    "insercao",
+    "reencarnacao",
+    "invocacao"
+   ],
+   "quando": "ev-enma-separa",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-yusuke",
+   "nome": "acordar como Yusuke no dia do acidente",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-toguro-vira",
+   "corpo": "yusuke",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  },
+  {
+   "id": "antes-do-torneio",
+   "nome": "voltar para antes do Torneio das Trevas",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-quatro-feras",
+   "fontes": [
+    "wp-yyh-personagens"
+   ]
+  }
+ ]
+}

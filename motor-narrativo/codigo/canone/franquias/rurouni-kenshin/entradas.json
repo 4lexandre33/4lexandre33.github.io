@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "aluno-do-dojo",
+   "nome": "entrar como aluno do dojo Kamiya",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-toba",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-kenshin",
+   "nome": "acordar como Kenshin no dia em que chega a Tóquio",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-toba",
+   "corpo": "kenshin",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "antes-de-tomoe",
+   "nome": "voltar para antes da morte de Tomoe",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-battosai",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  }
+ ]
+}

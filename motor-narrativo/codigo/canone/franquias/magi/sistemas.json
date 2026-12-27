@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "rukh",
+   "nome": "djinns, recipientes de metal e magia",
+   "recurso": "rukh",
+   "regras": [
+    "quem conquista uma masmorra ganha o djinn num recipiente de metal",
+    "os Magi escolhem reis e manipulam o Rukh",
+    "recipientes domésticos dão poder a aliados"
+   ],
+   "limites": [
+    "recipientes negros vêm do Rukh corrompido",
+    "usar o djinn gasta o magoi do dono"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  }
+ ]
+}

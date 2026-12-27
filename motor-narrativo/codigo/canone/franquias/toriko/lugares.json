@@ -1,0 +1,53 @@
+{
+ "lugares": [
+  {
+   "id": "hotel-gourmet",
+   "nome": "Hotel Gourmet",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "coliseu-igo",
+   "nome": "Coliseu da IGO",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "biotopo-zero",
+   "nome": "Biótopo 0",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "prisao-do-mel",
+   "nome": "Prisão do Mel",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "templo-shokurin",
+   "nome": "Templo Shokurin",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "festival-culinaria",
+   "nome": "arena do Festival de Culinária",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "area-mundo-gourmet",
+   "nome": "Mundo Gourmet (terras)",
+   "fontes": [
+    "wp-toriko"
+   ]
+  }
+ ]
+}

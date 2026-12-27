@@ -1,0 +1,20 @@
+{
+ "sistemas": [
+  {
+   "id": "kenjutsu",
+   "nome": "esgrima e artes marciais",
+   "recurso": "kenjutsu",
+   "regras": [
+    "cada escola tem seus golpes secretos",
+    "a espada de lâmina invertida não mata"
+   ],
+   "limites": [
+    "Kenshin jurou não matar mais"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  }
+ ]
+}

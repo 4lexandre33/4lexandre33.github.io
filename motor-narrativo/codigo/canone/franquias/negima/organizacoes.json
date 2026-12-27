@@ -1,0 +1,65 @@
+{
+ "organizacoes": [
+  {
+   "id": "turma-3a",
+   "nome": "turma 3-A de Mahora",
+   "lideres": [
+    "negi"
+   ],
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "ala-rubra",
+   "nome": "Ala Rubra",
+   "lideres": [
+    "nagi"
+   ],
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "ala-alba",
+   "nome": "Ala Alba",
+   "lideres": [
+    "negi"
+   ],
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "cosmo-entelecheia",
+   "nome": "Cosmo Entelecheia",
+   "lideres": [
+    "fate"
+   ],
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "magos-do-leste",
+   "nome": "magos do Leste",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "megalo",
+   "nome": "Megalo-Mesembria",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "uq-holder",
+   "nome": "UQ Holder",
+   "fontes": [
+    "wp-negima"
+   ]
+  }
+ ]
+}

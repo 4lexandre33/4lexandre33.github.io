@@ -1,0 +1,61 @@
+{
+ "arcos": [
+  {
+   "id": "arco-cavaleiros",
+   "nome": "Entrada nos Cavaleiros Mágicos",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-grimorio-asta",
+    "ev-touros"
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "arco-elfos",
+   "nome": "Olho do Sol da Meia-Noite e os elfos",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-patry",
+    "ev-possessao",
+    "ev-zagred"
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "arco-espadas",
+   "nome": "Reino de Espadas e a Tríade Sombria",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-triade-ataca",
+    "ev-yuno-zenon",
+    "ev-dante",
+    "ev-megicula"
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "arco-lucius",
+   "nome": "Lucius Zogratis e a Terra do Sol",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-lucius",
+    "ev-terra-do-sol",
+    "ev-acier",
+    "ev-lucius-cai"
+   ],
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  }
+ ]
+}

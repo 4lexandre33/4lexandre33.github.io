@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "cardcaptor-sakura:cartas-soltas",
+   "nivel": 3,
+   "universo": "cardcaptor-sakura",
+   "nome": "as cartas soltas",
+   "def": "um livro aberto solta espíritos mágicos que alguém precisa recapturar",
+   "pais": [
+    "cartas-ou-espiritos-soltos",
+    "guardiao-escolhido"
+   ],
+   "exemplos": [
+    "ev-clow-cria",
+    "ev-cartas-soltas"
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "cardcaptor-sakura:julgamento-final",
+   "nivel": 3,
+   "universo": "cardcaptor-sakura",
+   "nome": "o Julgamento Final",
+   "def": "um guardião testa se a nova dona merece o poder que capturou",
+   "pais": [
+    "exame-ou-prova",
+    "iniciacao"
+   ],
+   "exemplos": [
+    "ev-julgamento"
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "cardcaptor-sakura:herdeiro-de-clow",
+   "nivel": 3,
+   "universo": "cardcaptor-sakura",
+   "nome": "a reencarnação do mago",
+   "def": "o criador da magia volta em outro corpo para testar a herdeira",
+   "pais": [
+    "memorias-de-outra-vida",
+    "mascara-caida"
+   ],
+   "exemplos": [
+    "ev-eriol"
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "cardcaptor-sakura:cartas-transparentes",
+   "nivel": 3,
+   "universo": "cardcaptor-sakura",
+   "nome": "as cartas transparentes",
+   "def": "cartas novas e vazias aparecem e alguém mais as quer",
+   "pais": [
+    "artefato-encontrado",
+    "misterio"
+   ],
+   "exemplos": [
+    "ev-clear"
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "cardcaptor-sakura:cartas-viram-sakura",
+   "nivel": 4,
+   "universo": "cardcaptor-sakura",
+   "nome": "as Cartas Clow viram Cartas Sakura",
+   "def": "a dona precisa refazer cada carta com a própria magia para que não desapareçam",
+   "pais": [
+    "cardcaptor-sakura:julgamento-final",
+    "transformacao"
+   ],
+   "exemplos": [
+    "ev-eriol"
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  }
+ ]
+}

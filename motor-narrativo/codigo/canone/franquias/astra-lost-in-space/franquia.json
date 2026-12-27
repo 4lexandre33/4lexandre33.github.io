@@ -1,0 +1,58 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-astra",
+   "titulo": "Astra Lost in Space — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Astra_Lost_in_Space"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Kanata no Astra (mangá, 5 volumes)",
+   "tipo": "manga",
+   "anos": "2016–2017",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Astra Lost in Space (anime, Lerche)",
+   "tipo": "anime",
+   "anos": "2019",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "ficcao-cientifica",
+  "misterio",
+  "aventura"
+ ],
+ "tags": [],
+ "id": "astra-lost-in-space",
+ "nome": "Astra Lost in Space",
+ "criadores": [
+  "Kenta Shinohara"
+ ],
+ "referencias": {
+  "arcos": [
+   "Perdidos no espaço",
+   "O assassino a bordo",
+   "A verdade sobre os clones"
+  ],
+  "fonte": "wp-astra",
+  "personagensNomeados": 17
+ }
+}

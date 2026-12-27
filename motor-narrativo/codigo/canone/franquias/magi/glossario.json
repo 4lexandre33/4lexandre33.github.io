@@ -1,0 +1,49 @@
+{
+ "termos": [
+  {
+   "id": "rukh-termo",
+   "termo": "Rukh",
+   "original": "rufu",
+   "def": "o fluxo das almas",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "djinn-termo",
+   "termo": "djinn",
+   "original": "jin",
+   "def": "o espírito da masmorra",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "recipiente",
+   "termo": "recipiente de metal",
+   "original": "kinzoku kigu",
+   "def": "o objeto que guarda o djinn",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "magi-termo",
+   "termo": "Magi",
+   "original": "magi",
+   "def": "mago escolhido pelo Rukh",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "magoi",
+   "termo": "magoi",
+   "original": "magoi",
+   "def": "a energia mágica do corpo",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  }
+ ]
+}

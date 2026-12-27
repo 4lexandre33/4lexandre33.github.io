@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "outro-humano",
+   "nome": "entrar como outro humano matriculado por engano",
+   "modos": [
+    "insercao",
+    "reencarnacao",
+    "invocacao"
+   ],
+   "quando": "ev-akasha-sacrificio",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-tsukune",
+   "nome": "acordar como Tsukune no primeiro dia de aula",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-tsukune-entra",
+   "corpo": "tsukune",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "antes-de-hong-kong",
+   "nome": "voltar para antes da captura de Moka",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-rosario-quebra",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  }
+ ]
+}

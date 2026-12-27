@@ -1,0 +1,40 @@
+{
+ "termos": [
+  {
+   "id": "sakabato",
+   "termo": "sakabatō",
+   "original": "sakabatō",
+   "def": "a espada de lâmina invertida",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "hitokiri",
+   "termo": "hitokiri",
+   "original": "hitokiri",
+   "def": "assassino de espada",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "battosai",
+   "termo": "Battōsai",
+   "original": "battōsai",
+   "def": "o apelido de Kenshin como assassino",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "juppongatana-termo",
+   "termo": "Juppongatana",
+   "original": "juppongatana",
+   "def": "as Dez Espadas de Shishio",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  }
+ ]
+}

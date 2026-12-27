@@ -1,0 +1,71 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-magi-personagens",
+   "titulo": "List of Magi: The Labyrinth of Magic characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Magi:_The_Labyrinth_of_Magic_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Magi: The Labyrinth of Magic (mangá)",
+   "tipo": "manga",
+   "anos": "",
+   "cont": "manga"
+  },
+  {
+   "id": "sinbad",
+   "titulo": "Magi: Adventure of Sinbad (mangá)",
+   "tipo": "manga",
+   "anos": "",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Magi (anime)",
+   "tipo": "anime",
+   "anos": "",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "fantasia",
+  "aventura",
+  "batalha"
+ ],
+ "tags": [
+  "energia"
+ ],
+ "id": "magi",
+ "nome": "Magi: The Labyrinth of Magic e Adventure of Sinbad",
+ "criadores": [
+  "Shinobu Ohtaka"
+ ],
+ "referencias": {
+  "arcos": [
+   "Masmorra de Amon",
+   "Balbadd",
+   "Sindria e Zagan",
+   "Magnostadt",
+   "Alma Torran",
+   "Guerra civil de Kou",
+   "Final"
+  ],
+  "fonte": "wp-magi-personagens",
+  "personagensNomeados": 100
+ }
+}

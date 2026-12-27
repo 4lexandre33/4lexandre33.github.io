@@ -1,0 +1,88 @@
+{
+ "lugares": [
+  {
+   "id": "mansao-joestar",
+   "nome": "mansão Joestar",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "nova-york",
+   "nome": "Nova York",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "egito",
+   "nome": "Egito",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "cairo",
+   "nome": "Cairo",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "morioh",
+   "nome": "Morioh",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "napoles",
+   "nome": "Nápoles",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "roma",
+   "nome": "Roma",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "prisao-green-dolphin",
+   "nome": "prisão Green Dolphin Street",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "cabo-canaveral",
+   "nome": "Cabo Canaveral",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "eua-1890",
+   "nome": "Estados Unidos (1890)",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "havai",
+   "nome": "Havaí",
+   "fontes": [
+    "wp-jojo"
+   ]
+  },
+  {
+   "id": "stalingrado",
+   "nome": "Stalingrado",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  }
+ ]
+}

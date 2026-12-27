@@ -1,0 +1,46 @@
+{
+ "lugares": [
+  {
+   "id": "hachimitsu",
+   "nome": "Academia Hachimitsu",
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "bloco-prisional",
+   "nome": "bloco prisional",
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "casa-de-banho",
+   "nome": "casa de banho feminina",
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "patio",
+   "nome": "pátio da escola",
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "dormitorio",
+   "nome": "dormitório feminino",
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "nerima",
+   "nome": "Nerima, Tóquio",
+   "fontes": [
+    "wp-ps"
+   ]
+  }
+ ]
+}

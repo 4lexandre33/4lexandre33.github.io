@@ -1,0 +1,82 @@
+{
+ "eras": [
+  {
+   "id": "era-mundus",
+   "nome": "A criação do Mundus Magicus",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "o Mundo Mágico é uma versão habitável de Marte criada por magia",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "era-ala-rubra",
+   "nome": "A Ala Rubra de Nagi",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "Nagi Springfield lidera a brigada lendária Ala Rubra e depois desaparece",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "era-mahora",
+   "nome": "Negi em Mahora",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "Negi dá aula para a turma 2-A/3-A enquanto procura o pai",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "era-mundo-magico",
+   "nome": "A viagem ao Mundo Mágico",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "Negi enfrenta a Cosmo Entelecheia",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "era-futuro",
+   "nome": "Depois de Negi",
+   "ancora": "depois-da-obra",
+   "ordem": 5,
+   "descricao": "Asuna acorda cem anos depois; o neto de Negi, Tōta, protagoniza UQ Holder!",
+   "fontes": [
+    "wp-negima"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra",
+   "nome": "Terra",
+   "descricao": "onde fica a Academia Mahora",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "mundus-magicus",
+   "nome": "Mundus Magicus",
+   "descricao": "o Mundo Mágico, criado sobre Marte",
+   "fontes": [
+    "wp-negima"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "pactio-lei",
+   "nome": "pactio",
+   "descricao": "contrato mágico entre um mago e um parceiro, que dá ao parceiro um artefato",
+   "fontes": [
+    "wp-negima"
+   ]
+  }
+ ]
+}

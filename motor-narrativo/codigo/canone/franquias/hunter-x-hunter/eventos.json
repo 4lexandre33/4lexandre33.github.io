@@ -1,0 +1,784 @@
+{
+ "eventos": [
+  {
+   "id": "ev-continente-proibido",
+   "titulo": "o Continente Negro é declarado proibido aos humanos do mundo conhecido",
+   "ordem": 1,
+   "era": "era-mundo-antigo",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "lugar-proibido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "lugar": "continente-negro-lugar"
+  },
+  {
+   "id": "ev-ging-parte",
+   "titulo": "Ging parte para ser Hunter e deixa o filho Gon com Mito na Ilha Baleia",
+   "ordem": 2,
+   "era": "era-netero",
+   "participantes": [
+    "ging",
+    "gon",
+    "mito"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "hunter-x-hunter:pai-hunter-ausente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "lugar": "ilha-baleia"
+  },
+  {
+   "id": "ev-massacre-kurta",
+   "titulo": "a Trupe Fantasma massacra o clã Kurta; Kurapika é o único sobrevivente",
+   "ordem": 3,
+   "era": "era-netero",
+   "participantes": [
+    "kurapika",
+    "chrollo"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "massacre-da-familia",
+    "sobrevivente-unico"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "ev-gon-parte",
+   "titulo": "Gon deixa a Ilha Baleia para fazer o Exame Hunter e encontrar o pai",
+   "ordem": 10,
+   "era": "era-gon",
+   "participantes": [
+    "gon",
+    "mito"
+   ],
+   "causas": [
+    "ev-ging-parte"
+   ],
+   "gatilhos": [
+    "hunter-x-hunter:pai-hunter-ausente",
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "arco": "arco-exame",
+   "lugar": "ilha-baleia"
+  },
+  {
+   "id": "ev-exame",
+   "titulo": "no Exame Hunter Gon conhece Kurapika, Leorio e Killua; Hisoka nota Gon",
+   "ordem": 11,
+   "era": "era-gon",
+   "participantes": [
+    "gon",
+    "killua",
+    "kurapika",
+    "leorio",
+    "hisoka",
+    "netero",
+    "hanzo"
+   ],
+   "causas": [
+    "ev-gon-parte"
+   ],
+   "gatilhos": [
+    "hunter-x-hunter:exame-hunter",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "arco": "arco-exame",
+   "lugar": "sede-associacao"
+  },
+  {
+   "id": "ev-killua-reprova",
+   "titulo": "Killua reprova depois de matar um candidato sob a influência de Illumi",
+   "ordem": 12,
+   "era": "era-gon",
+   "participantes": [
+    "killua",
+    "illumi"
+   ],
+   "causas": [
+    "ev-exame"
+   ],
+   "gatilhos": [
+    "hunter-x-hunter:sangue-zoldyck"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "arco": "arco-exame",
+   "lugar": "sede-associacao"
+  },
+  {
+   "id": "ev-mansao-zoldyck",
+   "titulo": "Gon, Kurapika e Leorio vão à montanha Kukuroo buscar Killua",
+   "ordem": 20,
+   "era": "era-gon",
+   "participantes": [
+    "gon",
+    "kurapika",
+    "leorio",
+    "killua",
+    "silva",
+    "kikyo"
+   ],
+   "causas": [
+    "ev-killua-reprova"
+   ],
+   "gatilhos": [
+    "hunter-x-hunter:sangue-zoldyck",
+    "pedido-de-ajuda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "arco": "arco-zoldyck",
+   "lugar": "montanha-kukuroo"
+  },
+  {
+   "id": "ev-killua-sai",
+   "titulo": "Killua deixa a casa da família para viajar com Gon",
+   "ordem": 21,
+   "era": "era-gon",
+   "participantes": [
+    "killua",
+    "gon",
+    "silva"
+   ],
+   "causas": [
+    "ev-mansao-zoldyck"
+   ],
+   "gatilhos": [
+    "fuga-de-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "arco": "arco-zoldyck",
+   "lugar": "montanha-kukuroo"
+  },
+  {
+   "id": "ev-wing-nen",
+   "titulo": "na Arena Celestial Wing ensina Nen a Gon e Killua",
+   "ordem": 30,
+   "era": "era-gon",
+   "participantes": [
+    "gon",
+    "killua",
+    "wing"
+   ],
+   "causas": [
+    "ev-killua-sai"
+   ],
+   "gatilhos": [
+    "treino-com-mestre",
+    "hunter-x-hunter:despertar-do-nen"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "arco": "arco-arena",
+   "lugar": "arena-celestial"
+  },
+  {
+   "id": "ev-gon-hisoka-arena",
+   "titulo": "Gon enfrenta Hisoka na arena e devolve a placa que lhe devia",
+   "ordem": 31,
+   "era": "era-gon",
+   "participantes": [
+    "gon",
+    "hisoka"
+   ],
+   "causas": [
+    "ev-wing-nen"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "divida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "arco": "arco-arena",
+   "lugar": "arena-celestial"
+  },
+  {
+   "id": "ev-uvogin",
+   "titulo": "Kurapika mata Uvogin com suas correntes em Yorknew",
+   "ordem": 40,
+   "era": "era-gon",
+   "participantes": [
+    "kurapika",
+    "uvogin"
+   ],
+   "causas": [
+    "ev-massacre-kurta"
+   ],
+   "gatilhos": [
+    "hunter-x-hunter:correntes-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "uvogin",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "arco": "arco-yorknew",
+   "lugar": "yorknew"
+  },
+  {
+   "id": "ev-chrollo-selado",
+   "titulo": "Kurapika captura Chrollo e sela o Nen dele; Pakunoda morre ao cumprir o acordo",
+   "ordem": 41,
+   "era": "era-gon",
+   "participantes": [
+    "kurapika",
+    "chrollo",
+    "pakunoda",
+    "gon",
+    "killua"
+   ],
+   "causas": [
+    "ev-uvogin"
+   ],
+   "gatilhos": [
+    "hunter-x-hunter:correntes-de-vinganca",
+    "negociacao"
+   ],
+   "muda": [
+    {
+     "personagem": "pakunoda",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "arco": "arco-yorknew",
+   "lugar": "yorknew"
+  },
+  {
+   "id": "ev-greed-island",
+   "titulo": "Gon e Killua entram em Greed Island, o jogo de Nen criado por Ging, e treinam com Biscuit",
+   "ordem": 50,
+   "era": "era-gon",
+   "participantes": [
+    "gon",
+    "killua",
+    "biscuit"
+   ],
+   "causas": [
+    "ev-chrollo-selado"
+   ],
+   "gatilhos": [
+    "preso-num-jogo",
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "arco": "arco-greed-island",
+   "lugar": "greed-island"
+  },
+  {
+   "id": "ev-genthru",
+   "titulo": "Gon derrota Genthru e o grupo vence o jogo",
+   "ordem": 51,
+   "era": "era-gon",
+   "participantes": [
+    "gon",
+    "killua",
+    "biscuit",
+    "genthru"
+   ],
+   "causas": [
+    "ev-greed-island"
+   ],
+   "gatilhos": [
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "arco": "arco-greed-island",
+   "lugar": "greed-island"
+  },
+  {
+   "id": "ev-rainha-chega",
+   "titulo": "a Rainha das Formigas Quimera chega ao NGL e começa a se reproduzir; Kite investiga",
+   "ordem": 60,
+   "era": "era-gon",
+   "participantes": [
+    "rainha-formiga",
+    "kite",
+    "gon",
+    "killua"
+   ],
+   "causas": [
+    "ev-genthru"
+   ],
+   "gatilhos": [
+    "hunter-x-hunter:formigas-quimera",
+    "monstro-solto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "arco": "arco-formigas",
+   "lugar": "nggl"
+  },
+  {
+   "id": "ev-kite-cai",
+   "titulo": "Neferpitou mata Kite; Gon e Killua fogem",
+   "ordem": 61,
+   "era": "era-gon",
+   "participantes": [
+    "kite",
+    "neferpitou",
+    "gon",
+    "killua"
+   ],
+   "causas": [
+    "ev-rainha-chega"
+   ],
+   "gatilhos": [
+    "morte-do-mentor",
+    "derrota-esmagadora"
+   ],
+   "muda": [
+    {
+     "personagem": "kite",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "arco": "arco-formigas",
+   "lugar": "nggl"
+  },
+  {
+   "id": "ev-meruem-nasce",
+   "titulo": "nasce Meruem, o Rei; a Rainha morre depois do parto e o Rei toma Gorteau Leste",
+   "ordem": 62,
+   "era": "era-gon",
+   "participantes": [
+    "meruem",
+    "rainha-formiga",
+    "neferpitou",
+    "shaiapouf",
+    "youpi"
+   ],
+   "causas": [
+    "ev-kite-cai"
+   ],
+   "gatilhos": [
+    "hunter-x-hunter:formigas-quimera",
+    "golpe-de-estado"
+   ],
+   "muda": [
+    {
+     "personagem": "rainha-formiga",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "arco": "arco-formigas",
+   "lugar": "gorteau-leste"
+  },
+  {
+   "id": "ev-komugi",
+   "titulo": "Meruem joga gungi com Komugi e começa a mudar",
+   "ordem": 63,
+   "era": "era-gon",
+   "participantes": [
+    "meruem",
+    "komugi"
+   ],
+   "causas": [
+    "ev-meruem-nasce"
+   ],
+   "gatilhos": [
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "arco": "arco-formigas",
+   "lugar": "palacio-gorteau"
+  },
+  {
+   "id": "ev-invasao-palacio",
+   "titulo": "a equipe de Netero invade o palácio",
+   "ordem": 64,
+   "era": "era-gon",
+   "participantes": [
+    "netero",
+    "zeno",
+    "killua",
+    "gon",
+    "neferpitou",
+    "youpi",
+    "shaiapouf"
+   ],
+   "causas": [
+    "ev-komugi"
+   ],
+   "gatilhos": [
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "arco": "arco-formigas",
+   "lugar": "palacio-gorteau"
+  },
+  {
+   "id": "ev-rosa",
+   "titulo": "Netero perde para Meruem e detona a bomba Rosa dos Pobres em si mesmo",
+   "ordem": 65,
+   "era": "era-gon",
+   "participantes": [
+    "netero",
+    "meruem"
+   ],
+   "causas": [
+    "ev-invasao-palacio"
+   ],
+   "gatilhos": [
+    "mestre-se-sacrifica",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "netero",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "arco": "arco-formigas",
+   "lugar": "gorteau-leste"
+  },
+  {
+   "id": "ev-gon-pitou",
+   "titulo": "Gon, para vingar Kite, força o próprio crescimento com um voto, mata Neferpitou e fica à beira da morte",
+   "ordem": 66,
+   "era": "era-gon",
+   "participantes": [
+    "gon",
+    "neferpitou",
+    "killua"
+   ],
+   "causas": [
+    "ev-kite-cai",
+    "ev-invasao-palacio"
+   ],
+   "gatilhos": [
+    "hunter-x-hunter:voto-de-nen",
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "neferpitou",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "arco": "arco-formigas",
+   "lugar": "gorteau-leste"
+  },
+  {
+   "id": "ev-meruem-morre",
+   "titulo": "envenenado pela bomba, Meruem morre ao lado de Komugi; a Guarda Real também morre do veneno",
+   "ordem": 67,
+   "era": "era-gon",
+   "participantes": [
+    "meruem",
+    "komugi",
+    "shaiapouf",
+    "youpi"
+   ],
+   "causas": [
+    "ev-rosa"
+   ],
+   "gatilhos": [
+    "morte-anunciada"
+   ],
+   "muda": [
+    {
+     "personagem": "meruem",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "shaiapouf",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "youpi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "arco": "arco-formigas",
+   "lugar": "palacio-gorteau"
+  },
+  {
+   "id": "ev-eleicao",
+   "titulo": "os Zodíacos fazem a eleição do novo presidente; Pariston manipula o processo",
+   "ordem": 70,
+   "era": "era-gon",
+   "participantes": [
+    "pariston",
+    "cheadle",
+    "ging",
+    "leorio",
+    "kurapika"
+   ],
+   "causas": [
+    "ev-rosa"
+   ],
+   "gatilhos": [
+    "eleicao-ou-sucessao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "arco": "arco-eleicao",
+   "lugar": "sede-associacao"
+  },
+  {
+   "id": "ev-alluka-cura",
+   "titulo": "Killua leva Alluka até Gon e o poder dela cura o amigo",
+   "ordem": 71,
+   "era": "era-gon",
+   "participantes": [
+    "killua",
+    "alluka",
+    "gon",
+    "illumi"
+   ],
+   "causas": [
+    "ev-gon-pitou",
+    "ev-eleicao"
+   ],
+   "gatilhos": [
+    "cura-encontrada",
+    "hunter-x-hunter:nanika"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "arco": "arco-eleicao",
+   "lugar": "sede-associacao"
+  },
+  {
+   "id": "ev-gon-ging",
+   "titulo": "Gon enfim encontra Ging no alto da Árvore do Mundo; Ging conta que quer chegar ao Continente Negro",
+   "ordem": 72,
+   "era": "era-gon",
+   "participantes": [
+    "gon",
+    "ging"
+   ],
+   "causas": [
+    "ev-alluka-cura"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "hunter-x-hunter:pai-hunter-ausente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "arco": "arco-eleicao"
+  },
+  {
+   "id": "ev-cheadle-presidente",
+   "titulo": "Cheadle assume a presidência; Gon perde o Nen e volta para a Ilha Baleia",
+   "ordem": 73,
+   "era": "era-gon",
+   "participantes": [
+    "cheadle",
+    "gon",
+    "mito"
+   ],
+   "causas": [
+    "ev-eleicao",
+    "ev-gon-ging"
+   ],
+   "gatilhos": [
+    "volta-para-casa",
+    "perda-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "arco": "arco-eleicao",
+   "lugar": "ilha-baleia"
+  },
+  {
+   "id": "ev-expedicao",
+   "titulo": "Beyond lidera a expedição de Kakin ao Continente Negro, com a Associação a bordo",
+   "ordem": 80,
+   "era": "era-continente",
+   "participantes": [
+    "beyond",
+    "cheadle",
+    "ging",
+    "pariston",
+    "kurapika",
+    "leorio"
+   ],
+   "causas": [
+    "ev-gon-ging"
+   ],
+   "gatilhos": [
+    "hunter-x-hunter:continente-negro",
+    "viagem-obrigatoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "arco": "arco-continente",
+   "lugar": "navio-baleia-negra"
+  },
+  {
+   "id": "ev-guerra-sucessao",
+   "titulo": "os príncipes de Kakin entram na guerra de sucessão a bordo; Kurapika protege a princesa Wobble",
+   "ordem": 81,
+   "era": "era-continente",
+   "participantes": [
+    "kurapika",
+    "wobble"
+   ],
+   "causas": [
+    "ev-expedicao"
+   ],
+   "gatilhos": [
+    "eleicao-ou-sucessao",
+    "crianca-sob-cuidado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "arco": "arco-continente",
+   "lugar": "navio-baleia-negra"
+  },
+  {
+   "id": "ev-chrollo-hisoka",
+   "titulo": "Chrollo recupera o Nen e luta com Hisoka, que morre e volta graças ao próprio Nen",
+   "ordem": 82,
+   "era": "era-continente",
+   "participantes": [
+    "chrollo",
+    "hisoka",
+    "shalnark",
+    "kortopi"
+   ],
+   "causas": [
+    "ev-chrollo-selado"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "arco": "arco-continente",
+   "lugar": "arena-celestial"
+  },
+  {
+   "id": "ev-hisoka-caca",
+   "titulo": "Hisoka mata Shalnark e Kortopi e caça a Trupe, que embarca no navio de Kakin",
+   "ordem": 83,
+   "era": "era-continente",
+   "participantes": [
+    "hisoka",
+    "shalnark",
+    "kortopi",
+    "nobunaga",
+    "feitan",
+    "phinks",
+    "franklin"
+   ],
+   "causas": [
+    "ev-chrollo-hisoka"
+   ],
+   "gatilhos": [
+    "cacada"
+   ],
+   "muda": [
+    {
+     "personagem": "shalnark",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kortopi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "arco": "arco-continente",
+   "lugar": "navio-baleia-negra"
+  }
+ ]
+}

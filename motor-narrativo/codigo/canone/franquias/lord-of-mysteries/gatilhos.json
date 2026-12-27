@@ -1,0 +1,109 @@
+{
+ "gatilhos": [
+  {
+   "id": "lord-of-mysteries:caminhos-do-criador",
+   "nivel": 3,
+   "universo": "lord-of-mysteries",
+   "nome": "os caminhos do Criador",
+   "def": "o poder do mundo vem dos pedaços de um criador antigo, divididos em caminhos",
+   "pais": [
+    "verdade-do-mundo",
+    "pocao-ou-sequencia"
+   ],
+   "exemplos": [
+    "ev-criador"
+   ],
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "lord-of-mysteries:clube-do-taro",
+   "nivel": 3,
+   "universo": "lord-of-mysteries",
+   "nome": "o Clube do Tarô",
+   "def": "um falso deus reúne Beyonders numa sala secreta acima da névoa e todos acham que ele é antigo e poderoso",
+   "pais": [
+    "mascarado-lider-rebelde",
+    "identidade-dupla"
+   ],
+   "exemplos": [
+    "ev-tarot",
+    "ev-hugh-george",
+    "ev-depois"
+   ],
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "lord-of-mysteries:transmigrado-anterior",
+   "nivel": 3,
+   "universo": "lord-of-mysteries",
+   "nome": "o transmigrado que veio antes",
+   "def": "outro transmigrado chegou antes e deixou pistas e problemas",
+   "pais": [
+    "acordar-em-outro-corpo",
+    "diario-ou-registro"
+   ],
+   "exemplos": [
+    "ev-roselle",
+    "ev-klein-acorda"
+   ],
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "lord-of-mysteries:descida-do-criador",
+   "nivel": 3,
+   "universo": "lord-of-mysteries",
+   "nome": "a descida do Verdadeiro Criador",
+   "def": "um culto tenta trazer um deus para a cidade, e alguém precisa pagar para impedir",
+   "pais": [
+    "deus-ou-ser-superior-intervem",
+    "sacrificio-por-ele"
+   ],
+   "exemplos": [
+    "ev-dunn"
+   ],
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "lord-of-mysteries:guerra-dos-deuses",
+   "nivel": 3,
+   "universo": "lord-of-mysteries",
+   "nome": "a guerra dos deuses",
+   "def": "anjos e deuses lutam pelas fontes do Criador e o mundo fica no meio",
+   "pais": [
+    "grande-guerra-final",
+    "fim-do-mundo-iminente"
+   ],
+   "exemplos": [
+    "ev-amon"
+   ],
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "lord-of-mysteries:loucura-da-pocao",
+   "nivel": 4,
+   "universo": "lord-of-mysteries",
+   "nome": "a loucura da poção",
+   "def": "subir de Sequência sem seguir o papel da poção leva à perda de controle",
+   "pais": [
+    "lord-of-mysteries:caminhos-do-criador",
+    "limite-atingido"
+   ],
+   "exemplos": [
+    "ev-old-neil"
+   ],
+   "fontes": [
+    "tvt-lotm"
+   ]
+  }
+ ]
+}

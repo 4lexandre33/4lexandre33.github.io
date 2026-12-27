@@ -1,0 +1,84 @@
+{
+ "organizacoes": [
+  {
+   "id": "clube-jornal",
+   "nome": "Clube de Jornal",
+   "lideres": [
+    "tsukune"
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "fairy-tale",
+   "nome": "Fairy Tale",
+   "lideres": [
+    "gyokuro"
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "familia-shuzen",
+   "nome": "família Shuzen",
+   "lideres": [
+    "issa"
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "anti-escola",
+   "nome": "Anti-Schoolers",
+   "lideres": [
+    "kiria"
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "comite-seguranca",
+   "nome": "Comitê de Segurança",
+   "lideres": [
+    "kuyo"
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "senhores-trevas",
+   "nome": "Senhores das Trevas",
+   "lideres": [
+    "akasha"
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "familia-huang",
+   "nome": "família Huang (máfia)",
+   "lideres": [
+    "tohofuhai"
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "docentes",
+   "nome": "professores da academia",
+   "lideres": [
+    "mikogami"
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  }
+ ]
+}

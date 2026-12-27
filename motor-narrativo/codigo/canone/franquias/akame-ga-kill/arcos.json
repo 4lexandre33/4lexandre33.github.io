@@ -1,0 +1,65 @@
+{
+ "arcos": [
+  {
+   "id": "arco-entrada",
+   "nome": "Entrada na Night Raid",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-tatsumi-sai",
+    "ev-aria",
+    "ev-ogre",
+    "ev-zank",
+    "ev-sheele"
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "arco-tres-feras",
+   "nome": "Três Feras e Dr. Stylish",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-bulat",
+    "ev-stylish",
+    "ev-najenda"
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "arco-jaegers",
+   "nome": "Os Jaegers",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-esdeath-tatsumi",
+    "ev-bols-chelsea",
+    "ev-seryu",
+    "ev-lubbock",
+    "ev-budo"
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "arco-revolucao",
+   "nome": "Revolução",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-imperador",
+    "ev-esdeath-cai",
+    "ev-kurome",
+    "ev-honest"
+   ],
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  }
+ ]
+}

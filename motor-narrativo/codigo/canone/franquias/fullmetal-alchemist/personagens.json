@@ -1,0 +1,924 @@
+{
+ "personagens": [
+  {
+   "id": "ed",
+   "nome": "Edward Elric",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-elric"
+    },
+    {
+     "org": "militares"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "transmutação sem círculo",
+     "sistema": "alquimia"
+    },
+    {
+     "nome": "automail no braço e na perna",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "al"
+    },
+    {
+     "rel": "mãe",
+     "id": "trisha"
+    },
+    {
+     "rel": "pai",
+     "id": "hohenheim"
+    },
+    {
+     "rel": "esposa",
+     "id": "winry"
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "origem": "resembool",
+   "tracos": [
+    "Alquimista de Aço"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "al",
+   "nome": "Alphonse Elric",
+   "papel": "protagonista",
+   "especie": "alma-armadura",
+   "afiliacoes": [
+    {
+     "org": "familia-elric"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "alma presa a uma armadura",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "ed"
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "roy",
+   "nome": "Roy Mustang",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-mustang"
+    },
+    {
+     "org": "militares"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "alquimia de fogo",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "amigo",
+     "id": "hughes"
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "winry",
+   "nome": "Winry Rockbell",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rockbell"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "mecânica de automail",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "avó",
+     "id": "pinako"
+    },
+    {
+     "rel": "marido",
+     "id": "ed"
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "origem": "resembool",
+   "genero": "f"
+  },
+  {
+   "id": "scar",
+   "nome": "Scar",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "alkahestry de Ishval",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "origem": "ishval",
+   "genero": "m"
+  },
+  {
+   "id": "may",
+   "nome": "May Chang",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "xing-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "alkahestry com facas",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lin",
+   "nome": "Lin Yao",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "xing-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "hospedeiro de Greed",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "guarda-costas",
+     "id": "lan-fan"
+    },
+    {
+     "rel": "guarda-costas",
+     "id": "fu"
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lan-fan",
+   "nome": "Lan Fan",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "xing-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fu",
+   "nome": "Fu",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "xing-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pai",
+   "nome": "Pai",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "homunculos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Pedra Filosofal",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "tracos": [
+    "criador dos homúnculos",
+    "quer absorver Deus"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pride",
+   "nome": "Pride (Selim Bradley)",
+   "papel": "vilão",
+   "especie": "homunculo",
+   "afiliacoes": [
+    {
+     "org": "homunculos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "sombra",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wrath",
+   "nome": "Wrath (King Bradley)",
+   "papel": "vilão",
+   "especie": "homunculo",
+   "afiliacoes": [
+    {
+     "org": "homunculos"
+    },
+    {
+     "org": "militares"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Olho Supremo",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho adotivo",
+     "id": "pride"
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "origem": "central",
+   "genero": "m"
+  },
+  {
+   "id": "envy",
+   "nome": "Envy",
+   "papel": "vilão",
+   "especie": "homunculo",
+   "afiliacoes": [
+    {
+     "org": "homunculos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "metamorfose",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "greed",
+   "nome": "Greed",
+   "papel": "rival",
+   "especie": "homunculo",
+   "afiliacoes": [
+    {
+     "org": "homunculos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "armadura de carbono",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gluttony",
+   "nome": "Gluttony",
+   "papel": "vilão",
+   "especie": "homunculo",
+   "afiliacoes": [
+    {
+     "org": "homunculos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "devora",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sloth",
+   "nome": "Sloth",
+   "papel": "vilão",
+   "especie": "homunculo",
+   "afiliacoes": [
+    {
+     "org": "homunculos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "força",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lust",
+   "nome": "Lust",
+   "papel": "vilã",
+   "especie": "homunculo",
+   "afiliacoes": [
+    {
+     "org": "homunculos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "dedos cortantes",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cornello",
+   "nome": "Cornello",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "pedra falsa",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "origem": "liore",
+   "genero": "m"
+  },
+  {
+   "id": "rose",
+   "nome": "Rosé",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "origem": "liore",
+   "genero": "f"
+  },
+  {
+   "id": "tucker",
+   "nome": "Shou Tucker",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "militares"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "quimeras",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "nina"
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nina",
+   "nome": "Nina Tucker",
+   "papel": "vítima",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "tucker"
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kimblee",
+   "nome": "Kimblee",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "militares"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "explosões",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "barry",
+   "nome": "Barry, o Açougueiro",
+   "papel": "vilão",
+   "especie": "alma-armadura",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hohenheim",
+   "nome": "Van Hohenheim",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-elric"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "corpo de Pedra Filosofal",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "ed"
+    },
+    {
+     "rel": "filho",
+     "id": "al"
+    },
+    {
+     "rel": "esposa",
+     "id": "trisha"
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "trisha",
+   "nome": "Trisha Elric",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-elric"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "ed"
+    },
+    {
+     "rel": "marido",
+     "id": "hohenheim"
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "izumi",
+   "nome": "Izumi Curtis",
+   "papel": "mentora",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "alquimia sem círculo",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "sig"
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sig",
+   "nome": "Sig Curtis",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "combate",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "izumi"
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "marcoh",
+   "nome": "Tim Marcoh",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Pedras Filosofais",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "riza",
+   "nome": "Riza Hawkeye",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-mustang"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "atiradora",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "havoc",
+   "nome": "Jean Havoc",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-mustang"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "breda",
+   "nome": "Heymans Breda",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-mustang"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "estratégia",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "falman",
+   "nome": "Vato Falman",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-mustang"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "memória perfeita",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fuery",
+   "nome": "Kain Fuery",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-mustang"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "comunicações",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alex",
+   "nome": "Alex Louis Armstrong",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "militares"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "luvas que remodelam sólidos",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "olivier"
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "olivier",
+   "nome": "Olivier Mira Armstrong",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "briggs-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "alex"
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "origem": "briggs",
+   "genero": "f"
+  },
+  {
+   "id": "miles",
+   "nome": "Miles",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "briggs-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "buccaneer",
+   "nome": "Buccaneer",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "briggs-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "automail",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hughes",
+   "nome": "Maes Hughes",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "militares"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "inteligência",
+     "sistema": "alquimia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "amigo",
+     "id": "roy"
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pinako",
+   "nome": "Pinako Rockbell",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rockbell"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "neta",
+     "id": "winry"
+    }
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ],
+   "genero": "f"
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "rosario-vampire:humano-entre-monstros",
+   "nivel": 3,
+   "universo": "rosario-vampire",
+   "nome": "o humano na escola de monstros",
+   "def": "um humano entra por engano onde humanos descobertos são mortos",
+   "pais": [
+    "escola-de-monstros",
+    "segredo-guardado"
+   ],
+   "exemplos": [
+    "ev-tsukune-entra"
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "rosario-vampire:rosario-selado",
+   "nivel": 3,
+   "universo": "rosario-vampire",
+   "nome": "o rosário que sela",
+   "def": "um selo guarda a outra personalidade de alguém; tirá-lo muda tudo",
+   "pais": [
+    "poder-selado-dentro",
+    "objeto-amaldicoado"
+   ],
+   "exemplos": [
+    "ev-rosario",
+    "ev-fim-alucard"
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "rosario-vampire:fairy-tale",
+   "nivel": 3,
+   "universo": "rosario-vampire",
+   "nome": "o Fairy Tale",
+   "def": "uma organização de monstros quer destruir o mundo humano",
+   "pais": [
+    "vilao-revela-plano",
+    "guerra-declarada"
+   ],
+   "exemplos": [
+    "ev-koko",
+    "ev-jardim"
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "rosario-vampire:sangue-ancestral",
+   "nivel": 3,
+   "universo": "rosario-vampire",
+   "nome": "o sangue do Primeiro Ancestral",
+   "def": "um sangue antigo dá poder e transforma quem o recebe",
+   "pais": [
+    "heranca",
+    "transformacao"
+   ],
+   "exemplos": [
+    "ev-akasha-sacrificio"
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "rosario-vampire:alucard-desperta",
+   "nivel": 4,
+   "universo": "rosario-vampire",
+   "nome": "o despertar de Alucard",
+   "def": "o vampiro original revive e se espalha pelas cidades",
+   "pais": [
+    "rosario-vampire:fairy-tale",
+    "monstro-solto"
+   ],
+   "exemplos": [
+    "ev-alucard-cidades"
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  }
+ ]
+}

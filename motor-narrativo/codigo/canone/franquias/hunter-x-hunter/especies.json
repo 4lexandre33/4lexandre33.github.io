@@ -1,0 +1,19 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "formiga-quimera",
+   "nome": "Formiga Quimera",
+   "descricao": "espécie que absorve traços das presas que a rainha come",
+   "fontes": [
+    "wp-hxh"
+   ]
+  }
+ ]
+}

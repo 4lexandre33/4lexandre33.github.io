@@ -1,0 +1,40 @@
+{
+ "termos": [
+  {
+   "id": "youkai-termo",
+   "termo": "youkai",
+   "original": "yōkai",
+   "def": "monstro do folclore",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "rosario-termo",
+   "termo": "rosário",
+   "original": "rozario",
+   "def": "o selo de Moka",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "primeiro-ancestral-termo",
+   "termo": "Primeiro Ancestral",
+   "original": "shinso",
+   "def": "vampiro original",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  },
+  {
+   "id": "fairy-tale-termo",
+   "termo": "Fairy Tale",
+   "original": "fearī teiru",
+   "def": "a organização que quer destruir o mundo humano",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,464 @@
+{
+ "eventos": [
+  {
+   "id": "ev-akasha-sacrificio",
+   "titulo": "Akasha dá a Moka sangue de Primeiro Ancestral e se sacrifica para conter Alucard",
+   "ordem": 1,
+   "era": "era-senhores",
+   "participantes": [
+    "akasha",
+    "moka",
+    "alucard"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "rosario-vampire:sangue-ancestral"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "ev-tsukune-entra",
+   "titulo": "Tsukune entra por engano na Academia Youkai e conhece Moka",
+   "ordem": 10,
+   "era": "era-academia",
+   "participantes": [
+    "tsukune",
+    "moka"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "rosario-vampire:humano-entre-monstros",
+    "escola-de-monstros"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv"
+   ],
+   "arco": "arco-temporada-1",
+   "lugar": "academia-youkai"
+  },
+  {
+   "id": "ev-rosario",
+   "titulo": "numa briga Tsukune tira o rosário de Moka e ela se transforma",
+   "ordem": 11,
+   "era": "era-academia",
+   "participantes": [
+    "tsukune",
+    "moka"
+   ],
+   "causas": [
+    "ev-tsukune-entra",
+    "ev-akasha-sacrificio"
+   ],
+   "gatilhos": [
+    "rosario-vampire:rosario-selado",
+    "revelacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv"
+   ],
+   "arco": "arco-temporada-1",
+   "lugar": "academia-youkai"
+  },
+  {
+   "id": "ev-clube",
+   "titulo": "Tsukune fica e entra no Clube de Jornal com Kurumu e Yukari",
+   "ordem": 12,
+   "era": "era-academia",
+   "participantes": [
+    "tsukune",
+    "moka",
+    "kurumu",
+    "yukari",
+    "ginei",
+    "nekonome"
+   ],
+   "causas": [
+    "ev-rosario"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv"
+   ],
+   "arco": "arco-temporada-1",
+   "lugar": "sala-jornal"
+  },
+  {
+   "id": "ev-anti-escola",
+   "titulo": "os Anti-Schoolers ameaçam a barreira; o clube os enfrenta",
+   "ordem": 13,
+   "era": "era-academia",
+   "participantes": [
+    "tsukune",
+    "moka",
+    "kiria",
+    "hokuto",
+    "mido",
+    "yakumaru",
+    "mizore",
+    "ruby"
+   ],
+   "causas": [
+    "ev-clube"
+   ],
+   "gatilhos": [
+    "vila-atacada-pelo-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv"
+   ],
+   "arco": "arco-temporada-1",
+   "lugar": "academia-youkai"
+  },
+  {
+   "id": "ev-kyoko",
+   "titulo": "a prima de Tsukune entra escondida no campus; a escola fecha e as meninas vão para a casa dele",
+   "ordem": 14,
+   "era": "era-academia",
+   "participantes": [
+    "kyoko",
+    "tsukune",
+    "moka",
+    "kurumu",
+    "yukari",
+    "mizore"
+   ],
+   "causas": [
+    "ev-anti-escola"
+   ],
+   "gatilhos": [
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv"
+   ],
+   "arco": "arco-temporada-1",
+   "lugar": "casa-tsukune"
+  },
+  {
+   "id": "ev-koko",
+   "titulo": "Koko se matricula; numa viagem à terra de Mizore o clube descobre o Fairy Tale",
+   "ordem": 20,
+   "era": "era-fairy-tale",
+   "participantes": [
+    "koko",
+    "mizore",
+    "tsukune",
+    "moka"
+   ],
+   "causas": [
+    "ev-kyoko"
+   ],
+   "gatilhos": [
+    "rosario-vampire:fairy-tale",
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv"
+   ],
+   "arco": "arco-fairy-tale",
+   "lugar": "terra-de-mizore"
+  },
+  {
+   "id": "ev-setimo-ramo",
+   "titulo": "no mundo humano o clube encontra San e luta contra o 7º Ramo do Fairy Tale",
+   "ordem": 21,
+   "era": "era-fairy-tale",
+   "participantes": [
+    "san",
+    "kanade",
+    "tsukune"
+   ],
+   "causas": [
+    "ev-koko"
+   ],
+   "gatilhos": [
+    "rosario-vampire:fairy-tale"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "arco": "arco-fairy-tale"
+  },
+  {
+   "id": "ev-rosario-quebra",
+   "titulo": "a Moka interior toma o controle e o clube vai à China consertar o rosário; Fangfang tenta recrutar Tsukune",
+   "ordem": 22,
+   "era": "era-fairy-tale",
+   "participantes": [
+    "fangfang",
+    "moka",
+    "tsukune"
+   ],
+   "causas": [
+    "ev-setimo-ramo"
+   ],
+   "gatilhos": [
+    "rosario-vampire:rosario-selado",
+    "perda-de-objeto-precioso"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv"
+   ],
+   "arco": "arco-fairy-tale",
+   "lugar": "hong-kong"
+  },
+  {
+   "id": "ev-verdade-akasha",
+   "titulo": "em Hong Kong o grupo descobre o sacrifício de Akasha; Aqua captura Moka para o Fairy Tale",
+   "ordem": 30,
+   "era": "era-fairy-tale",
+   "participantes": [
+    "aqua",
+    "moka",
+    "tsukune",
+    "tohofuhai"
+   ],
+   "causas": [
+    "ev-rosario-quebra"
+   ],
+   "gatilhos": [
+    "verdadeira-origem",
+    "sequestro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv"
+   ],
+   "arco": "arco-hong-kong",
+   "lugar": "hong-kong"
+  },
+  {
+   "id": "ev-tsukune-alterado",
+   "titulo": "Tohofuhai altera o corpo de Tsukune",
+   "ordem": 31,
+   "era": "era-fairy-tale",
+   "participantes": [
+    "tohofuhai",
+    "tsukune"
+   ],
+   "causas": [
+    "ev-verdade-akasha"
+   ],
+   "gatilhos": [
+    "transformacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv"
+   ],
+   "arco": "arco-hong-kong",
+   "lugar": "hong-kong"
+  },
+  {
+   "id": "ev-jardim",
+   "titulo": "o grupo invade o Jardim Suspenso; Gyokuro pega o rosário de Moka para controlar Alucard",
+   "ordem": 32,
+   "era": "era-fairy-tale",
+   "participantes": [
+    "tsukune",
+    "kurumu",
+    "yukari",
+    "mizore",
+    "gyokuro",
+    "kahlua",
+    "aqua",
+    "miyabi"
+   ],
+   "causas": [
+    "ev-tsukune-alterado"
+   ],
+   "gatilhos": [
+    "invasao",
+    "rosario-vampire:fairy-tale"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv"
+   ],
+   "arco": "arco-hong-kong",
+   "lugar": "jardim-suspenso"
+  },
+  {
+   "id": "ev-gyokuro-devorada",
+   "titulo": "Alucard devora Gyokuro",
+   "ordem": 33,
+   "era": "era-fairy-tale",
+   "participantes": [
+    "alucard",
+    "gyokuro"
+   ],
+   "causas": [
+    "ev-jardim"
+   ],
+   "gatilhos": [
+    "monstro-solto"
+   ],
+   "muda": [
+    {
+     "personagem": "gyokuro",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "arco": "arco-hong-kong",
+   "lugar": "jardim-suspenso"
+  },
+  {
+   "id": "ev-moka-revive",
+   "titulo": "Moka é ferida de morte e Tsukune a salva virando vampiro Primeiro Ancestral",
+   "ordem": 40,
+   "era": "era-fairy-tale",
+   "participantes": [
+    "moka",
+    "tsukune"
+   ],
+   "causas": [
+    "ev-gyokuro-devorada"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "virar-monstro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv"
+   ],
+   "arco": "arco-final",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-alucard-cidades",
+   "titulo": "Alucard revive e choca ovos nas grandes cidades do Japão; aliados e Senhores das Trevas enfrentam os clones",
+   "ordem": 41,
+   "era": "era-fairy-tale",
+   "participantes": [
+    "alucard",
+    "mikogami",
+    "tohofuhai",
+    "mido",
+    "yakumaru",
+    "issa"
+   ],
+   "causas": [
+    "ev-moka-revive"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv"
+   ],
+   "arco": "arco-final",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-mikogami-tohofuhai",
+   "titulo": "Mikogami e Tohofuhai dão a vida contra Alucard",
+   "ordem": 42,
+   "era": "era-fairy-tale",
+   "participantes": [
+    "mikogami",
+    "tohofuhai",
+    "alucard"
+   ],
+   "causas": [
+    "ev-alucard-cidades"
+   ],
+   "gatilhos": [
+    "mestre-se-sacrifica"
+   ],
+   "muda": [
+    {
+     "personagem": "mikogami",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "tohofuhai",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-rv-personagens"
+   ],
+   "arco": "arco-final",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-fim-alucard",
+   "titulo": "Tsukune põe o rosário em Alucard, Akasha desperta dentro dele e os dois se desintegram",
+   "ordem": 43,
+   "era": "era-fairy-tale",
+   "participantes": [
+    "tsukune",
+    "alucard",
+    "akasha",
+    "moka"
+   ],
+   "causas": [
+    "ev-mikogami-tohofuhai"
+   ],
+   "gatilhos": [
+    "rosario-vampire:rosario-selado",
+    "reconciliacao"
+   ],
+   "muda": [
+    {
+     "personagem": "alucard",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "akasha",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-rv"
+   ],
+   "arco": "arco-final",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-depois",
+   "titulo": "os humanos passam a saber dos monstros; Tsukune confia que a convivência ainda é possível",
+   "ordem": 50,
+   "era": "era-depois",
+   "participantes": [
+    "tsukune",
+    "moka"
+   ],
+   "causas": [
+    "ev-fim-alucard"
+   ],
+   "gatilhos": [
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rv"
+   ]
+  }
+ ]
+}

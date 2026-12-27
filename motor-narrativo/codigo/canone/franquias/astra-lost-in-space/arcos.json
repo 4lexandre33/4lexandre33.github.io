@@ -1,0 +1,46 @@
+{
+ "arcos": [
+  {
+   "id": "arco-perdidos",
+   "nome": "Perdidos no espaço",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-esfera",
+    "ev-capitao",
+    "ev-sabotagem"
+   ],
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "arco-assassino",
+   "nome": "O assassino a bordo",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-ulgar",
+    "ev-polina"
+   ],
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "arco-verdade",
+   "nome": "A verdade sobre os clones",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-clones",
+    "ev-charce",
+    "ev-braco",
+    "ev-exposta"
+   ],
+   "fontes": [
+    "wp-astra"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "sistemas": [
+  {
+   "id": "sobrevivencia",
+   "nome": "sobrevivência no surto",
+   "recurso": "sobrevivencia",
+   "regras": [
+    "os mortos são atraídos pelo som",
+    "armas e veículos decidem quem sobrevive"
+   ],
+   "limites": [
+    "uma mordida condena",
+    "sobreviventes perigosos são outra ameaça"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-hotd"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "lugares": [
+  {
+   "id": "mahora",
+   "nome": "Academia Mahora",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "sala-3a",
+   "nome": "sala da turma 3-A",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "quioto",
+   "nome": "Quioto",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "festival-mahora",
+   "nome": "Festival de Mahora",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "fortaleza-cosmo",
+   "nome": "fortaleza da Cosmo Entelecheia",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "marte",
+   "nome": "Marte",
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "mundo-magico-terras",
+   "nome": "terras do Mundo Mágico",
+   "fontes": [
+    "wp-negima"
+   ]
+  }
+ ]
+}

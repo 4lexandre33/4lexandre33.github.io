@@ -1,0 +1,72 @@
+{
+ "eras": [
+  {
+   "id": "era-elfos",
+   "nome": "Lumiere e o massacre dos elfos",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "o primeiro Rei Mago Lumiere vive na época dos elfos; o demônio Zagred provoca o genocídio deles",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "era-reis-magos",
+   "nome": "Os Reis Magos",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "uma linhagem de Reis Magos protege o Reino Trevo; Julius é o 28º",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "era-asta",
+   "nome": "Asta nos Cavaleiros Mágicos",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "o órfão sem mana entra nos Touros Negros para virar Rei Mago",
+   "fontes": [
+    "wp-bc"
+   ]
+  },
+  {
+   "id": "era-espadas",
+   "nome": "A guerra contra o Reino de Espadas",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "a Tríade Sombria e os demônios atacam; Lucius Zogratis aparece",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo",
+   "nome": "mundo de Black Clover",
+   "descricao": "reinos de Trevo, Espadas, Diamante, Coração e a Terra do Sol",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "submundo",
+   "nome": "submundo dos demônios",
+   "descricao": "de onde vêm os demônios",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "mana",
+   "nome": "mana",
+   "descricao": "quase todos nascem com mana, e a magia vem dela",
+   "fontes": [
+    "wp-bc"
+   ]
+  }
+ ]
+}

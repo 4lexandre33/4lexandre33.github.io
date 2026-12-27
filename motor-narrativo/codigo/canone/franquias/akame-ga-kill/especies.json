@@ -1,0 +1,18 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "besta-perigosa",
+   "nome": "Besta Perigosa",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  }
+ ]
+}

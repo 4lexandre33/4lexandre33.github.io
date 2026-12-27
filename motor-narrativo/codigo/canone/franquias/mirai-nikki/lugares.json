@@ -1,0 +1,46 @@
+{
+ "lugares": [
+  {
+   "id": "cidade-sakurami",
+   "nome": "cidade de Sakurami",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "escola",
+   "nome": "escola de Yukiteru",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "cofre",
+   "nome": "cofre do banco",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "orfanato",
+   "nome": "orfanato de Kamado",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "torre",
+   "nome": "torre do Sétimo",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  },
+  {
+   "id": "templo-culto",
+   "nome": "templo do culto Omekata",
+   "fontes": [
+    "wp-mn-personagens"
+   ]
+  }
+ ]
+}

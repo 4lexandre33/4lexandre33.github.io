@@ -1,0 +1,62 @@
+{
+ "eras": [
+  {
+   "id": "era-yggdrasil",
+   "nome": "O jogo YGGDRASIL",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "a guilda Ainz Ooal Gown domina o jogo; os outros membros vão saindo até sobrar Momonga",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "era-novo-mundo",
+   "nome": "O Novo Mundo",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "quando o jogo desliga, Ainz e os NPCs de Nazarick vão parar num mundo real",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "era-reino-feiticeiro",
+   "nome": "O Reino Feiticeiro",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "Nazarick vira um país e engole os vizinhos",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "yggdrasil",
+   "nome": "YGGDRASIL",
+   "descricao": "o jogo virtual",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "novo-mundo",
+   "nome": "o Novo Mundo",
+   "descricao": "",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "nivel-yggdrasil",
+   "nome": "regras do jogo",
+   "descricao": "os níveis, classes e magias do jogo continuam valendo no Novo Mundo",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  }
+ ]
+}

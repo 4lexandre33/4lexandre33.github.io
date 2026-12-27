@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "aluna-transferida",
+   "nome": "entrar como aluna transferida para a turma 3-A",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-nagi-some",
+   "fontes": [
+    "wp-negima-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-negi",
+   "nome": "acordar como Negi no primeiro dia em Mahora",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-negi-professor",
+   "corpo": "negi",
+   "fontes": [
+    "wp-negima-personagens"
+   ]
+  },
+  {
+   "id": "antes-do-festival",
+   "nome": "voltar para antes do Festival de Mahora",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-treino",
+   "fontes": [
+    "wp-negima-personagens"
+   ]
+  }
+ ]
+}

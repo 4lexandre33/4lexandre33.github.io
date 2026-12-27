@@ -1,0 +1,77 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-bc",
+   "titulo": "Black Clover — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Black_Clover"
+  },
+  {
+   "id": "wp-bc-personagens",
+   "titulo": "List of Black Clover characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Black_Clover_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Black Clover (mangá, 38 volumes)",
+   "tipo": "manga",
+   "anos": "2015–2026",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Black Clover (anime, Pierrot)",
+   "tipo": "anime",
+   "anos": "2017–2021",
+   "cont": "anime"
+  },
+  {
+   "id": "filme",
+   "titulo": "Black Clover: A Espada do Rei Mago",
+   "tipo": "filme",
+   "anos": "2023",
+   "cont": "filme"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "filme",
+   "nome": "filme",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "fantasia",
+  "batalha"
+ ],
+ "tags": [
+  "energia"
+ ],
+ "id": "black-clover",
+ "nome": "Black Clover",
+ "criadores": [
+  "Yūki Tabata"
+ ],
+ "referencias": {
+  "arcos": [
+   "Entrada nos Cavaleiros Mágicos",
+   "Olho do Sol da Meia-Noite e os elfos",
+   "Reino de Espadas e a Tríade Sombria",
+   "Lucius Zogratis e a Terra do Sol"
+  ],
+  "fonte": "wp-bc-personagens",
+  "personagensNomeados": 150
+ }
+}

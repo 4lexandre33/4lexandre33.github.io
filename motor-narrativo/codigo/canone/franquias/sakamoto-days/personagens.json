@@ -1,0 +1,1068 @@
+{
+ "personagens": [
+  {
+   "id": "sakamoto",
+   "nome": "Taro Sakamoto",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "loja"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "força sobre-humana",
+     "sistema": "assassinos"
+    },
+    {
+     "nome": "dobra a força ao emagrecer",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "aoi"
+    },
+    {
+     "rel": "filha",
+     "id": "hana"
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "origem": "loja-sakamoto",
+   "tracos": [
+    "assassino aposentado",
+    "pai de família"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shin",
+   "nome": "Shin Asakura",
+   "papel": "deuteragonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "loja"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "telepatia",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai adotivo",
+     "id": "asakura"
+    },
+    {
+     "rel": "pai",
+     "id": "ando"
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "origem": "loja-sakamoto",
+   "genero": "m"
+  },
+  {
+   "id": "lu",
+   "nome": "Lu Xiaotang",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "loja"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "tai chi",
+     "sistema": "assassinos"
+    },
+    {
+     "nome": "punho bêbado",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "guarda-costas",
+     "id": "lu-wutang"
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "origem": "loja-sakamoto",
+   "tracos": [
+    "filha de chefe da tríade"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "aoi",
+   "nome": "Aoi Sakamoto",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "loja"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "sakamoto"
+    },
+    {
+     "rel": "filha",
+     "id": "hana"
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hana",
+   "nome": "Hana Sakamoto",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "loja"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "sakamoto"
+    },
+    {
+     "rel": "mãe",
+     "id": "aoi"
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "heisuke",
+   "nome": "Heisuke Mashimo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "loja"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "atirador de elite",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nagumo",
+   "nome": "Yoichi Nagumo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ordem"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "lâminas multiuso",
+     "sistema": "assassinos"
+    },
+    {
+     "nome": "disfarce",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shishiba",
+   "nome": "Shishiba",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ordem"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "martelo",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "osaragi",
+   "nome": "Osaragi",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ordem"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "serra circular",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hyo",
+   "nome": "Hyo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ordem"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "soco-inglês",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takamura",
+   "nome": "Takamura",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jaa"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "katana",
+     "sistema": "assassinos"
+    },
+    {
+     "nome": "velocidade sobre-humana",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kanaguri",
+   "nome": "Kanaguri",
+   "papel": "traidor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ordem"
+    },
+    {
+     "org": "grupo-slur"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "claquete com lâmina",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kindaka",
+   "nome": "Kindaka",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ordem"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "sapatos Onsoku",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "tracos": [
+    "cofundador da Ordem"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kamihate",
+   "nome": "Kamihate",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ordem"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "atirador",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "oki",
+   "nome": "Oki",
+   "papel": "chefe",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ordem"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "naginata",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "torres",
+   "nome": "Torres",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ordem"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tanabata",
+   "nome": "Tanabata",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ordem"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "guitarra-fuzil",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shiina",
+   "nome": "Shiina Saionji",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-slur"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "metralhadora",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "kippei"
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kippei",
+   "nome": "Kippei Saionji",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-slur"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kanabō",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "shiina"
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akao-akira",
+   "nome": "Akira Akao",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "percepção de caminhos",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "tia",
+     "id": "rion"
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "origem": "jcc",
+   "genero": "m"
+  },
+  {
+   "id": "natsuki",
+   "nome": "Natsuki Seba",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "traje invisível",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "mafuyu"
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "origem": "jcc",
+   "genero": "m"
+  },
+  {
+   "id": "mafuyu",
+   "nome": "Mafuyu Seba",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "lâminas nas botas",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "natsuki"
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "origem": "jcc",
+   "genero": "m"
+  },
+  {
+   "id": "amane",
+   "nome": "Amane Yotsumura",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "bastão de quatro seções",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "avô",
+     "id": "byodo"
+    },
+    {
+     "rel": "pai",
+     "id": "satoru"
+    },
+    {
+     "rel": "mãe",
+     "id": "shino"
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "origem": "jcc",
+   "genero": "f"
+  },
+  {
+   "id": "rion",
+   "nome": "Rion Akao",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "percepção de caminhos",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "sobrinha",
+     "id": "akao-akira"
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "byodo",
+   "nome": "Byodo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "memória sobre-humana",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "neta",
+     "id": "amane"
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "origem": "jcc",
+   "genero": "m"
+  },
+  {
+   "id": "asaki",
+   "nome": "Sei Asaki",
+   "papel": "chefe",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jaa"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão adotivo",
+     "id": "uzuki"
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "tracos": [
+    "presidente da JAA"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "atari",
+   "nome": "Atari",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jaa"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "precognição",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "uzuki",
+   "nome": "Kei Uzuki (X / Slur)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-slur"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "personalidades dissociadas",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão adotivo",
+     "id": "asaki"
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gaku",
+   "nome": "Gaku",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-slur"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "maça com propulsor",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kumanomi",
+   "nome": "Kumanomi",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-slur"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "luva eletromagnética",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "origem": "orfanato-al-kamar",
+   "genero": "f"
+  },
+  {
+   "id": "haruma",
+   "nome": "Haruma",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-slur"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "origem": "orfanato-al-kamar",
+   "genero": "m"
+  },
+  {
+   "id": "tenkyu",
+   "nome": "Tenkyu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-slur"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "arco composto",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "origem": "orfanato-al-kamar",
+   "genero": "m"
+  },
+  {
+   "id": "kashima",
+   "nome": "Kashima",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-slur"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "armas ciborgue",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "uda",
+   "nome": "Uda",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-slur"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "bomba implantada",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dump",
+   "nome": "Dump",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "corredor-da-morte"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espinhos",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "saw",
+   "nome": "Saw",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "corredor-da-morte"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "machado em corda",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "apart",
+   "nome": "Apart",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "corredor-da-morte"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "fios de aço",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "minimalist",
+   "nome": "Minimalist",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "corredor-da-morte"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "boiled",
+   "nome": "Boiled",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dondenkai"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "bombas",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lu-wutang",
+   "nome": "Lu Wutang",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "triade"
+    },
+    {
+     "org": "loja"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "estrategista",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "asakura",
+   "nome": "Asakura",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho adotivo",
+     "id": "shin"
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ando",
+   "nome": "Tasuku Ando",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "jaa"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "shin"
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "satoru",
+   "nome": "Satoru Yotsumura",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ordem"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "bastão de três seções",
+     "sistema": "assassinos"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "shino"
+    },
+    {
+     "rel": "filho",
+     "id": "amane"
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shino",
+   "nome": "Shino Yotsumura",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "satoru"
+    },
+    {
+     "rel": "filho",
+     "id": "amane"
+    }
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ],
+   "genero": "f"
+  }
+ ]
+}

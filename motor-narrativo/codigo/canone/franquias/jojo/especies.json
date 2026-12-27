@@ -1,0 +1,48 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "vampiro",
+   "nome": "vampiro",
+   "descricao": "criado pela Máscara de Pedra",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "homem-pilar",
+   "nome": "Homem-Pilar",
+   "descricao": "raça antiga que se alimenta de vampiros",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "cao",
+   "nome": "cão",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "humano-rocha",
+   "nome": "Humano-Rocha",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "ciborgue",
+   "nome": "ciborgue",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  }
+ ]
+}

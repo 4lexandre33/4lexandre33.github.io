@@ -1,0 +1,449 @@
+{
+ "eventos": [
+  {
+   "id": "ev-mundus-criado",
+   "titulo": "o Mundus Magicus é criado por magia sobre Marte",
+   "ordem": 1,
+   "era": "era-mundus",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "negima:mundo-criado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "lugar": "marte"
+  },
+  {
+   "id": "ev-ala-rubra",
+   "titulo": "Nagi lidera a Ala Rubra com Jack Rakan e Kurt Gödel",
+   "ordem": 2,
+   "era": "era-ala-rubra",
+   "participantes": [
+    "nagi",
+    "rakan",
+    "godel"
+   ],
+   "causas": [
+    "ev-mundus-criado"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "ev-nagi-some",
+   "titulo": "Nagi desaparece, possuído pelo Mago do Começo",
+   "ordem": 3,
+   "era": "era-ala-rubra",
+   "participantes": [
+    "nagi",
+    "mago-do-comeco"
+   ],
+   "causas": [
+    "ev-ala-rubra"
+   ],
+   "gatilhos": [
+    "negima:pai-desaparecido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ]
+  },
+  {
+   "id": "ev-negi-professor",
+   "titulo": "Negi vira professor da turma 2-A em Mahora enquanto procura o pai",
+   "ordem": 10,
+   "era": "era-mahora",
+   "participantes": [
+    "negi",
+    "asuna",
+    "konoka",
+    "konoemon"
+   ],
+   "causas": [
+    "ev-nagi-some"
+   ],
+   "gatilhos": [
+    "negima:pai-desaparecido",
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "mahora"
+  },
+  {
+   "id": "ev-evangeline",
+   "titulo": "Negi enfrenta a vampira Evangeline; Asuna vira sua parceira pelo pactio",
+   "ordem": 11,
+   "era": "era-mahora",
+   "participantes": [
+    "negi",
+    "asuna",
+    "evangeline",
+    "chachamaru"
+   ],
+   "causas": [
+    "ev-negi-professor"
+   ],
+   "gatilhos": [
+    "negima:pactio",
+    "primeiro-parceiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "mahora"
+  },
+  {
+   "id": "ev-quioto",
+   "titulo": "em Quioto Negi luta contra magos do Leste que querem sequestrar Konoka; várias alunas viram parceiras",
+   "ordem": 20,
+   "era": "era-mahora",
+   "participantes": [
+    "negi",
+    "konoka",
+    "setsuna",
+    "nodoka",
+    "asuna",
+    "kotaro"
+   ],
+   "causas": [
+    "ev-evangeline"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "negima:pactio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "arco": "arco-quioto",
+   "lugar": "quioto"
+  },
+  {
+   "id": "ev-fate-aparece",
+   "titulo": "Fate Averruncus aparece e se mostra muito mais forte que Negi",
+   "ordem": 21,
+   "era": "era-mahora",
+   "participantes": [
+    "fate",
+    "negi"
+   ],
+   "causas": [
+    "ev-quioto"
+   ],
+   "gatilhos": [
+    "rival-mais-forte",
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "arco": "arco-quioto",
+   "lugar": "quioto"
+  },
+  {
+   "id": "ev-treino",
+   "titulo": "Negi treina para ficar mais forte; Kotaro volta e luta ao lado dele contra Wilheim",
+   "ordem": 30,
+   "era": "era-mahora",
+   "participantes": [
+    "negi",
+    "kotaro",
+    "wilheim",
+    "evangeline"
+   ],
+   "causas": [
+    "ev-fate-aparece"
+   ],
+   "gatilhos": [
+    "treino-com-mestre",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "arco": "arco-treino",
+   "lugar": "mahora"
+  },
+  {
+   "id": "ev-festival",
+   "titulo": "no Festival de Mahora a máquina do tempo de Chao deixa Negi estar em vários eventos, incluindo um torneio de artes marciais",
+   "ordem": 40,
+   "era": "era-mahora",
+   "participantes": [
+    "negi",
+    "chao",
+    "kufei",
+    "setsuna"
+   ],
+   "causas": [
+    "ev-treino"
+   ],
+   "gatilhos": [
+    "torneio-de-artes-marciais",
+    "negima:viajante-do-tempo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "arco": "arco-festival",
+   "lugar": "festival-mahora"
+  },
+  {
+   "id": "ev-chao-volta",
+   "titulo": "Chao se revela viajante do tempo; Negi e os aliados a detêm e ela volta para seu tempo",
+   "ordem": 41,
+   "era": "era-mahora",
+   "participantes": [
+    "chao",
+    "negi",
+    "hakase"
+   ],
+   "causas": [
+    "ev-festival"
+   ],
+   "gatilhos": [
+    "negima:viajante-do-tempo",
+    "mascara-caida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "arco": "arco-festival",
+   "lugar": "festival-mahora"
+  },
+  {
+   "id": "ev-ala-alba",
+   "titulo": "depois do festival Negi forma a brigada Ala Alba",
+   "ordem": 42,
+   "era": "era-mahora",
+   "participantes": [
+    "negi",
+    "asuna",
+    "setsuna",
+    "konoka",
+    "nodoka",
+    "yue",
+    "kotaro"
+   ],
+   "causas": [
+    "ev-chao-volta"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "arco": "arco-festival",
+   "lugar": "mahora"
+  },
+  {
+   "id": "ev-emboscada",
+   "titulo": "no Mundo Mágico o grupo de Fate embosca e espalha os viajantes; Asuna e Anya são capturadas",
+   "ordem": 50,
+   "era": "era-mundo-magico",
+   "participantes": [
+    "negi",
+    "fate",
+    "asuna",
+    "anya",
+    "rakan"
+   ],
+   "causas": [
+    "ev-ala-alba"
+   ],
+   "gatilhos": [
+    "armadilha",
+    "grupo-dividido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "arco": "arco-mundo-magico",
+   "lugar": "mundo-magico-terras"
+  },
+  {
+   "id": "ev-origem",
+   "titulo": "Negi descobre a origem do mundo e o plano da Cosmo Entelecheia de usar o poder de Asuna; Gödel conta a verdade sobre os pais dele",
+   "ordem": 51,
+   "era": "era-mundo-magico",
+   "participantes": [
+    "negi",
+    "godel",
+    "asuna"
+   ],
+   "causas": [
+    "ev-emboscada"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "arco": "arco-mundo-magico",
+   "lugar": "mundo-magico-terras"
+  },
+  {
+   "id": "ev-assalto",
+   "titulo": "os exércitos aliados atacam a fortaleza da Cosmo Entelecheia; Fate aceita um plano para salvar o povo sem sacrifício",
+   "ordem": 60,
+   "era": "era-mundo-magico",
+   "participantes": [
+    "negi",
+    "fate",
+    "kotaro",
+    "rakan",
+    "evangeline"
+   ],
+   "causas": [
+    "ev-origem"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "arco": "arco-assalto",
+   "lugar": "fortaleza-cosmo"
+  },
+  {
+   "id": "ev-pai-possuido",
+   "titulo": "Negi descobre que o líder verdadeiro é seu pai possuído; Nagi pede que o liberte e some",
+   "ordem": 61,
+   "era": "era-mundo-magico",
+   "participantes": [
+    "negi",
+    "nagi",
+    "mago-do-comeco"
+   ],
+   "causas": [
+    "ev-assalto"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao",
+    "negima:pai-desaparecido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "arco": "arco-assalto",
+   "lugar": "fortaleza-cosmo"
+  },
+  {
+   "id": "ev-terraformar",
+   "titulo": "Negi planeja terraformar Marte para o povo do Mundo Mágico; Asuna é selada por cem anos",
+   "ordem": 70,
+   "era": "era-futuro",
+   "participantes": [
+    "negi",
+    "asuna"
+   ],
+   "causas": [
+    "ev-pai-possuido"
+   ],
+   "gatilhos": [
+    "salvar-um-ou-muitos",
+    "separacao-forcada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "arco": "arco-epilogo",
+   "lugar": "marte"
+  },
+  {
+   "id": "ev-asuna-acorda",
+   "titulo": "Asuna acorda cem anos depois; Evangeline e Chao a trazem de volta ao presente",
+   "ordem": 71,
+   "era": "era-futuro",
+   "participantes": [
+    "asuna",
+    "evangeline",
+    "chao"
+   ],
+   "causas": [
+    "ev-terraformar"
+   ],
+   "gatilhos": [
+    "negima:viajante-do-tempo",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-mago-derrotado",
+   "titulo": "sete anos depois Negi derrota de vez o Mago do Começo e liberta o pai",
+   "ordem": 72,
+   "era": "era-futuro",
+   "participantes": [
+    "negi",
+    "mago-do-comeco",
+    "nagi"
+   ],
+   "causas": [
+    "ev-asuna-acorda"
+   ],
+   "gatilhos": [
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ],
+   "arco": "arco-epilogo"
+  },
+  {
+   "id": "ev-tota",
+   "titulo": "Tōta Konoe, neto de Negi, protagoniza UQ Holder!",
+   "ordem": 80,
+   "era": "era-futuro",
+   "participantes": [
+    "tota"
+   ],
+   "causas": [
+    "ev-mago-derrotado"
+   ],
+   "gatilhos": [
+    "heranca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-negima"
+   ]
+  }
+ ]
+}

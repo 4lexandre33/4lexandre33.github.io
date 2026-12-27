@@ -1,0 +1,110 @@
+{
+ "gatilhos": [
+  {
+   "id": "negima:pai-desaparecido",
+   "nivel": 3,
+   "universo": "negima",
+   "nome": "o pai herói desaparecido",
+   "def": "o filho de um mago lendário sumido segue as pistas dele",
+   "pais": [
+    "pai-lendario-ausente",
+    "desaparecimento"
+   ],
+   "exemplos": [
+    "ev-nagi-some",
+    "ev-negi-professor"
+   ],
+   "fontes": [
+    "wp-negima-personagens"
+   ]
+  },
+  {
+   "id": "negima:pactio",
+   "nivel": 3,
+   "universo": "negima",
+   "nome": "o pactio",
+   "def": "um contrato mágico dá ao parceiro um artefato próprio e une os dois",
+   "pais": [
+    "pacto-de-vinculo",
+    "primeiro-parceiro"
+   ],
+   "exemplos": [
+    "ev-evangeline",
+    "ev-quioto"
+   ],
+   "fontes": [
+    "wp-negima-personagens"
+   ]
+  },
+  {
+   "id": "negima:viajante-do-tempo",
+   "nivel": 3,
+   "universo": "negima",
+   "nome": "a aluna que veio do futuro",
+   "def": "alguém do futuro tenta mudar o passado",
+   "pais": [
+    "regressao-no-tempo",
+    "efeito-borboleta"
+   ],
+   "exemplos": [
+    "ev-festival",
+    "ev-chao-volta"
+   ],
+   "fontes": [
+    "wp-negima-personagens"
+   ]
+  },
+  {
+   "id": "negima:mundo-criado",
+   "nivel": 3,
+   "universo": "negima",
+   "nome": "o mundo que pode sumir",
+   "def": "um mundo inteiro foi criado por magia e seu povo pode desaparecer",
+   "pais": [
+    "verdade-do-mundo",
+    "fim-do-mundo-iminente"
+   ],
+   "exemplos": [
+    "ev-mundus-criado",
+    "ev-origem"
+   ],
+   "fontes": [
+    "wp-negima-personagens"
+   ]
+  },
+  {
+   "id": "negima:professor-crianca",
+   "nivel": 3,
+   "universo": "negima",
+   "nome": "o professor criança",
+   "def": "um mago de dez anos precisa dar aula para uma turma inteira",
+   "pais": [
+    "missao-recebida",
+    "convite-para-escola"
+   ],
+   "exemplos": [
+    "ev-negi-professor"
+   ],
+   "fontes": [
+    "wp-negima-personagens"
+   ]
+  },
+  {
+   "id": "negima:nagi-possuido",
+   "nivel": 4,
+   "universo": "negima",
+   "nome": "o pai é o inimigo",
+   "def": "o herói desaparecido é o hospedeiro do inimigo final",
+   "pais": [
+    "negima:pai-desaparecido",
+    "identidade-do-vilao"
+   ],
+   "exemplos": [
+    "ev-pai-possuido"
+   ],
+   "fontes": [
+    "wp-negima-personagens"
+   ]
+  }
+ ]
+}

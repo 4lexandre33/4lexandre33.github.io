@@ -1,0 +1,286 @@
+{
+ "eventos": [
+  {
+   "id": "ev-experimentos",
+   "titulo": "Anya e Bond passam por experimentos que lhes dão poderes",
+   "ordem": 1,
+   "era": "era-projeto-apple",
+   "participantes": [
+    "anya",
+    "bond"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "spy-x-family:cobaia-fugida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "ev-strix",
+   "titulo": "Twilight recebe a Operação Strix: pôr uma criança na Eden para chegar a Donovan Desmond",
+   "ordem": 10,
+   "era": "era-strix",
+   "participantes": [
+    "loid",
+    "sylvia",
+    "donovan"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "spy-x-family:operacao-strix",
+    "missao-de-infiltracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "arco": "arco-familia",
+   "lugar": "berlint"
+  },
+  {
+   "id": "ev-adota-anya",
+   "titulo": "Loid adota Anya",
+   "ordem": 11,
+   "era": "era-strix",
+   "participantes": [
+    "loid",
+    "anya"
+   ],
+   "causas": [
+    "ev-strix",
+    "ev-experimentos"
+   ],
+   "gatilhos": [
+    "crianca-sob-cuidado",
+    "familia-adotiva"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "arco": "arco-familia",
+   "lugar": "casa-forger"
+  },
+  {
+   "id": "ev-casamento",
+   "titulo": "Loid se casa com Yor para completar a família falsa; cada um esconde quem é",
+   "ordem": 12,
+   "era": "era-strix",
+   "participantes": [
+    "loid",
+    "yor",
+    "anya"
+   ],
+   "causas": [
+    "ev-adota-anya"
+   ],
+   "gatilhos": [
+    "spy-x-family:familia-de-segredos",
+    "familia-de-fachada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "arco": "arco-familia",
+   "lugar": "casa-forger"
+  },
+  {
+   "id": "ev-entrevista",
+   "titulo": "na entrevista de admissão da Eden, Swan sabota os Forger",
+   "ordem": 20,
+   "era": "era-strix",
+   "participantes": [
+    "loid",
+    "yor",
+    "anya",
+    "swan",
+    "henderson"
+   ],
+   "causas": [
+    "ev-casamento"
+   ],
+   "gatilhos": [
+    "exame-ou-prova",
+    "plano-falha"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "arco": "arco-eden",
+   "lugar": "eden"
+  },
+  {
+   "id": "ev-anya-entra",
+   "titulo": "Anya entra na Eden, briga com Damian e faz amizade com Becky",
+   "ordem": 21,
+   "era": "era-strix",
+   "participantes": [
+    "anya",
+    "damian",
+    "becky",
+    "henderson"
+   ],
+   "causas": [
+    "ev-entrevista"
+   ],
+   "gatilhos": [
+    "convite-para-escola",
+    "primeiro-encontro-com-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "arco": "arco-eden",
+   "lugar": "eden"
+  },
+  {
+   "id": "ev-bond",
+   "titulo": "Bond é adotado depois de um ataque a bomba em que sua precognição protege Anya e Loid",
+   "ordem": 30,
+   "era": "era-strix",
+   "participantes": [
+    "bond",
+    "anya",
+    "loid",
+    "kepler"
+   ],
+   "causas": [
+    "ev-anya-entra"
+   ],
+   "gatilhos": [
+    "criatura-encontrada",
+    "spy-x-family:cobaia-fugida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "arco": "arco-bond",
+   "lugar": "berlint"
+  },
+  {
+   "id": "ev-onibus",
+   "titulo": "no sequestro do ônibus Damian se oferece para ficar no lugar de Anya como refém; Becky e Bill ganham Stellas",
+   "ordem": 40,
+   "era": "era-strix",
+   "participantes": [
+    "damian",
+    "anya",
+    "becky",
+    "bill"
+   ],
+   "causas": [
+    "ev-bond"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "arco": "arco-onibus",
+   "lugar": "eden"
+  },
+  {
+   "id": "ev-cruzeiro",
+   "titulo": "no cruzeiro Princess Lorelei Yor protege Olka dos assassinos de Hapoon",
+   "ordem": 50,
+   "era": "era-strix",
+   "participantes": [
+    "yor",
+    "olka",
+    "hapoon",
+    "loid",
+    "anya"
+   ],
+   "causas": [
+    "ev-onibus"
+   ],
+   "gatilhos": [
+    "spy-x-family:familia-de-segredos",
+    "alvo-com-recompensa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "arco": "arco-cruzeiro",
+   "lugar": "princesa-lorelei"
+  },
+  {
+   "id": "ev-red-circus",
+   "titulo": "Anya e os amigos frustram o plano de sequestro do Red Circus; Billy Squire se rende",
+   "ordem": 60,
+   "era": "era-strix",
+   "participantes": [
+    "anya",
+    "damian",
+    "becky",
+    "squire"
+   ],
+   "causas": [
+    "ev-cruzeiro"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "negociacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "arco": "arco-red-circus",
+   "lugar": "berlint"
+  },
+  {
+   "id": "ev-wheeler",
+   "titulo": "Winston Wheeler, toupeira de Ostania, é capturado em Shellbury",
+   "ordem": 61,
+   "era": "era-strix",
+   "participantes": [
+    "wheeler",
+    "loid",
+    "fiona"
+   ],
+   "causas": [
+    "ev-strix"
+   ],
+   "gatilhos": [
+    "espiao-no-grupo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "arco": "arco-red-circus"
+  },
+  {
+   "id": "ev-partido-cai",
+   "titulo": "o partido de Donovan perde o poder",
+   "ordem": 62,
+   "era": "era-strix",
+   "participantes": [
+    "donovan"
+   ],
+   "causas": [
+    "ev-strix"
+   ],
+   "gatilhos": [
+    "queda-em-desgraca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ],
+   "arco": "arco-red-circus"
+  }
+ ]
+}

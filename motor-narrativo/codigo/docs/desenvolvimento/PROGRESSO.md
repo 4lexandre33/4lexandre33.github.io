@@ -2,6 +2,17 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 180 · 2026-12-27 · v5.79.0 · programa CA: 59/114 (as 40 franquias no núcleo, matriz de compatibilidade, crossover)
+
+- **Fase D**: mais 20 núcleos no nível A — Hunter x Hunter, Toriko, Rosario + Vampire, Negima (com UQ Holder), Sakamoto Days, Mirai Nikki, Spy x Family, Black Clover, Yu Yu Hakusho, JoJo (dois universos), Highschool of the Dead, Cardcaptor Sakura (com Clear Card), InuYasha (com Yashahime), Rurouni Kenshin, Akame ga Kill!, Overlord, Magi (com Adventure of Sinbad), Astra Lost in Space, Chobits e Fullmetal Alchemist.
+- **Prison School e Lord of the Mysteries** completam a fase D. Prison School: o mínimo de elenco foi revisto de 20 para 16 porque a lista completa da AniBase e a da Wikipedia têm 16 nomes. Lord of the Mysteries: a Wikipedia não tem enredo; as fontes são o dicionário oficial do Qidian, TV Tropes, The Games Wiki, um artigo da Bilibili e o sumário do volume 1.
+- Onde as fontes divergem, o fato ficou de fora e a nota da tarefa diz qual (Minene em Mirai Nikki, Mine e Esdeath em Akame ga Kill, entre outros). Datas e técnicas que não estavam na página lida foram retiradas.
+- **Fase G**: G01 (famílias de poder e matriz dos 1.560 pares: 460 converter, 983 enfraquecer, 117 proibir, com motivo), G02 (`compilarCrossover`: cortes próprios por mundo, conversão dos poderes do viajante, pontes canônicas entre gatilhos, capítulos gerados), G03 (as 40 franquias geram um capítulo de transmigração ou reencarnação). **F08**: índice das cosmologias gerado dos dados.
+- Limite conhecido: personagem sem estreia registrada aparece em qualquer ponto da linha do tempo (Boruto no começo de Naruto); fica para o aprofundamento.
+- Suíte completa rodada por partes (o ambiente reiniciou no meio da primeira tentativa): todos os arquivos passaram, com 1 falha esperada; o benchmark literário pediu o registro da v5.79, que foi gerado.
+- `TIPOS_OBRA` aceita `live-action` (dramas de Prison School, Yu Yu Hakusho).
+- Controles do piloto inalterados (7e9a7f316c27, 6e65cb8ef11e, 1602acf4257e8226, 98127840f3edfcbe).
+
 ## Incremento 179 · 2026-12-26 · v5.78.0 · programa CA aberto: 33/114 (cadeia causal, gatilhos em níveis, base canônica, 18 franquias)
 
 - **Programa CA** criado a pedido do dono (fonte `docs/desenvolvimento/fontes/Grafo-Canone-Animes.json`, 114 tarefas, 40 franquias, 13 requisitos).

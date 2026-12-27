@@ -1,0 +1,74 @@
+{
+ "arcos": [
+  {
+   "id": "arco-chegada",
+   "nome": "Chegada de Kagome",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-kagome-cai",
+    "ev-joia-quebra"
+   ],
+   "fontes": [
+    "wp-iy"
+   ]
+  },
+  {
+   "id": "arco-fragmentos",
+   "nome": "Os fragmentos",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-grupo",
+    "ev-exterminadores",
+    "ev-kikyo-revive",
+    "ev-goshinki"
+   ],
+   "fontes": [
+    "wp-iy"
+   ]
+  },
+  {
+   "id": "arco-bando",
+   "nome": "Bando dos Sete",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-bando",
+    "ev-bankotsu"
+   ],
+   "fontes": [
+    "wp-iy"
+   ]
+  },
+  {
+   "id": "arco-final",
+   "nome": "Final Act",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-kagura",
+    "ev-hakudoshi",
+    "ev-kikyo-sacrificio",
+    "ev-naraku-fim",
+    "ev-desejo"
+   ],
+   "fontes": [
+    "wp-iy"
+   ]
+  },
+  {
+   "id": "arco-yashahime",
+   "nome": "Yashahime",
+   "ordem": 5,
+   "obra": "yashahime",
+   "eventos": [
+    "ev-yashahime"
+   ],
+   "fontes": [
+    "wp-iy"
+   ],
+   "cont": "yashahime"
+  }
+ ]
+}

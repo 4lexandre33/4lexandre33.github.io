@@ -1,0 +1,54 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes do surto",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "vida normal na cidade e na Escola Fujimi",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "era-surto",
+   "nome": "O Surto",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "os mortos (\"eles\") se levantam e o grupo foge da escola",
+   "fontes": [
+    "wp-hotd"
+   ]
+  },
+  {
+   "id": "era-pos-pulso",
+   "nome": "Depois do pulso",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "uma explosão nuclear em grande altitude corta a eletrônica; o grupo segue para o ponto de reunião",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "descricao": "",
+   "fontes": [
+    "wp-hotd"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "mordida",
+   "nome": "a mordida",
+   "descricao": "quem é mordido morre e volta como um deles",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  }
+ ]
+}

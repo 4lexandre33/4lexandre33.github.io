@@ -1,0 +1,76 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-rv",
+   "titulo": "Rosario + Vampire — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Rosario_%2B_Vampire"
+  },
+  {
+   "id": "wp-rv-personagens",
+   "titulo": "List of Rosario + Vampire characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Rosario_%2B_Vampire_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Rosario + Vampire (mangá, 10 volumes)",
+   "tipo": "manga",
+   "anos": "2004–2007",
+   "cont": "manga"
+  },
+  {
+   "id": "manga-2",
+   "titulo": "Rosario + Vampire Season II (mangá, 14 volumes)",
+   "tipo": "manga",
+   "anos": "2007–2014",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Rosario + Vampire e Capu2 (anime, Gonzo)",
+   "tipo": "anime",
+   "anos": "2008",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "divergente",
+   "divergeDe": "manga",
+   "divergeEm": "ev-clube"
+  }
+ ],
+ "generos": [
+  "comedia",
+  "romance",
+  "sobrenatural",
+  "batalha"
+ ],
+ "tags": [
+  "escolar"
+ ],
+ "id": "rosario-vampire",
+ "nome": "Rosario + Vampire",
+ "criadores": [
+  "Akihisa Ikeda"
+ ],
+ "referencias": {
+  "arcos": [
+   "Temporada I (Academia)",
+   "Temporada II: Fairy Tale",
+   "Hong Kong e o Jardim Suspenso",
+   "Final contra Alucard"
+  ],
+  "fonte": "wp-rv",
+  "personagensNomeados": 60
+ }
+}

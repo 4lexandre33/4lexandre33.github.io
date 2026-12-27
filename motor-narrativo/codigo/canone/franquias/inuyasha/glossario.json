@@ -1,0 +1,40 @@
+{
+ "termos": [
+  {
+   "id": "shikon",
+   "termo": "Joia de Quatro Almas",
+   "original": "shikon no tama",
+   "def": "a joia dos desejos",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "tessaiga-termo",
+   "termo": "Tessaiga",
+   "original": "tessaiga",
+   "def": "a espada de Inuyasha",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "hanyou-termo",
+   "termo": "hanyō",
+   "original": "hanyō",
+   "def": "meio-demônio",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "kazaana",
+   "termo": "Buraco do Vento",
+   "original": "kazaana",
+   "def": "a maldição na mão de Miroku",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  }
+ ]
+}

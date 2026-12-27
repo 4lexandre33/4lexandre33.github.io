@@ -1,0 +1,401 @@
+{
+ "eventos": [
+  {
+   "id": "ev-battosai",
+   "titulo": "Kenshin mata como Hitokiri Battōsai para os Ishin Shishi",
+   "ordem": 1,
+   "era": "era-bakumatsu",
+   "participantes": [
+    "kenshin"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "rurouni-kenshin:andarilho-que-matava",
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "ev-tomoe",
+   "titulo": "Kenshin mata Tomoe",
+   "ordem": 2,
+   "era": "era-bakumatsu",
+   "participantes": [
+    "kenshin",
+    "tomoe",
+    "enishi"
+   ],
+   "causas": [
+    "ev-battosai"
+   ],
+   "gatilhos": [
+    "culpa-por-morte",
+    "morte-do-amor"
+   ],
+   "muda": [
+    {
+     "personagem": "tomoe",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "ev-toba",
+   "titulo": "em Toba–Fushimi Kujiranami perde o braço",
+   "ordem": 3,
+   "era": "era-bakumatsu",
+   "participantes": [
+    "kujiranami",
+    "kenshin"
+   ],
+   "causas": [
+    "ev-tomoe"
+   ],
+   "gatilhos": [
+    "perda-de-membro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "lugar": "toba-fushimi"
+  },
+  {
+   "id": "ev-encontro-kaoru",
+   "titulo": "em 1878 Kenshin vira andarilho e conhece Kaoru em Tóquio",
+   "ordem": 10,
+   "era": "era-meiji",
+   "participantes": [
+    "kenshin",
+    "kaoru"
+   ],
+   "causas": [
+    "ev-toba"
+   ],
+   "gatilhos": [
+    "rurouni-kenshin:andarilho-que-matava",
+    "espadachim-que-jurou-nao-matar"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-toquio",
+   "lugar": "dojo-kamiya"
+  },
+  {
+   "id": "ev-hiruma",
+   "titulo": "os irmãos Hiruma usam o nome do Battōsai; Yahiko e Sanosuke entram no grupo",
+   "ordem": 11,
+   "era": "era-meiji",
+   "participantes": [
+    "kihei",
+    "gohei",
+    "yahiko",
+    "sanosuke",
+    "kenshin"
+   ],
+   "causas": [
+    "ev-encontro-kaoru"
+   ],
+   "gatilhos": [
+    "falsa-acusacao",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-toquio",
+   "lugar": "dojo-kamiya"
+  },
+  {
+   "id": "ev-kanryu",
+   "titulo": "Megumi foge de Kanryū e do ópio",
+   "ordem": 12,
+   "era": "era-meiji",
+   "participantes": [
+    "megumi",
+    "kanryu",
+    "aoshi",
+    "kenshin"
+   ],
+   "causas": [
+    "ev-hiruma"
+   ],
+   "gatilhos": [
+    "pedido-de-ajuda",
+    "escravidao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-toquio",
+   "lugar": "mansao-kanryu"
+  },
+  {
+   "id": "ev-jine",
+   "titulo": "Jin-e sequestra Kaoru e se mata depois de perder para Kenshin",
+   "ordem": 13,
+   "era": "era-meiji",
+   "participantes": [
+    "jine",
+    "kaoru",
+    "kenshin"
+   ],
+   "causas": [
+    "ev-kanryu"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "rurouni-kenshin:andarilho-que-matava"
+   ],
+   "muda": [
+    {
+     "personagem": "jine",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-toquio",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-shishio",
+   "titulo": "Shishio e a Juppongatana ameaçam o governo; Kenshin vai a Quioto",
+   "ordem": 20,
+   "era": "era-meiji",
+   "participantes": [
+    "shishio",
+    "sojiro",
+    "kenshin",
+    "saito",
+    "misao",
+    "hoji"
+   ],
+   "causas": [
+    "ev-jine"
+   ],
+   "gatilhos": [
+    "rurouni-kenshin:sucessor-do-battosai",
+    "golpe-de-estado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-quioto",
+   "lugar": "quioto"
+  },
+  {
+   "id": "ev-aoiya",
+   "titulo": "a Oniwabanshū é atacada na Aoiya; Hiko derrota Fuji",
+   "ordem": 21,
+   "era": "era-meiji",
+   "participantes": [
+    "misao",
+    "aoshi",
+    "hiko",
+    "fuji",
+    "usui",
+    "saito"
+   ],
+   "causas": [
+    "ev-shishio"
+   ],
+   "gatilhos": [
+    "invasao",
+    "treino-de-montanha"
+   ],
+   "muda": [
+    {
+     "personagem": "usui",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-quioto",
+   "lugar": "aoiya"
+  },
+  {
+   "id": "ev-shishio-morre",
+   "titulo": "Shishio morre; Yumi morre pelas mãos dele; Hōji se mata na cela",
+   "ordem": 22,
+   "era": "era-meiji",
+   "participantes": [
+    "shishio",
+    "yumi",
+    "kenshin",
+    "hoji"
+   ],
+   "causas": [
+    "ev-aoiya"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [
+    {
+     "personagem": "shishio",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "yumi",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "hoji",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-quioto",
+   "lugar": "quioto"
+  },
+  {
+   "id": "ev-jinchu",
+   "titulo": "os Seis Camaradas, pagos por Enishi, atacam o dojo Kamiya",
+   "ordem": 30,
+   "era": "era-meiji",
+   "participantes": [
+    "enishi",
+    "gein",
+    "kujiranami",
+    "banjin",
+    "otowa",
+    "kenshin"
+   ],
+   "causas": [
+    "ev-shishio-morre",
+    "ev-tomoe"
+   ],
+   "gatilhos": [
+    "rurouni-kenshin:vinganca-de-enishi",
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-jinchu",
+   "lugar": "dojo-kamiya"
+  },
+  {
+   "id": "ev-gein",
+   "titulo": "Aoshi mata Gein; Kujiranami e Otowa são derrotados e presos",
+   "ordem": 31,
+   "era": "era-meiji",
+   "participantes": [
+    "aoshi",
+    "gein",
+    "kujiranami",
+    "otowa"
+   ],
+   "causas": [
+    "ev-jinchu"
+   ],
+   "gatilhos": [
+    "grupo-dividido"
+   ],
+   "muda": [
+    {
+     "personagem": "gein",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-jinchu",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-megumi-aizu",
+   "titulo": "Megumi volta a Aizu para abrir uma clínica",
+   "ordem": 32,
+   "era": "era-meiji",
+   "participantes": [
+    "megumi"
+   ],
+   "causas": [
+    "ev-gein"
+   ],
+   "gatilhos": [
+    "volta-para-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-jinchu",
+   "lugar": "aizu"
+  },
+  {
+   "id": "ev-ashitaro",
+   "titulo": "Ashitarō sai da prisão com a espada Mugenjin",
+   "ordem": 40,
+   "era": "era-hokkaido",
+   "participantes": [
+    "ashitaro",
+    "aran",
+    "asahi",
+    "kenshin"
+   ],
+   "causas": [
+    "ev-megumi-aizu"
+   ],
+   "gatilhos": [
+    "viagem-obrigatoria",
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-hokkaido",
+   "lugar": "hokkaido"
+  },
+  {
+   "id": "ev-hokkaido",
+   "titulo": "Kenshin e Asahi seguem a jornada ao norte",
+   "ordem": 41,
+   "era": "era-hokkaido",
+   "participantes": [
+    "kenshin",
+    "asahi"
+   ],
+   "causas": [
+    "ev-ashitaro"
+   ],
+   "gatilhos": [
+    "viagem-obrigatoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-hokkaido",
+   "lugar": "hokkaido"
+  }
+ ]
+}

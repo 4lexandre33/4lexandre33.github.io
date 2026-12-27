@@ -1,0 +1,52 @@
+{
+ "entradas": [
+  {
+   "id": "candidato-do-exame",
+   "nome": "entrar como mais um candidato do 287º Exame Hunter",
+   "modos": [
+    "insercao",
+    "invocacao",
+    "reencarnacao"
+   ],
+   "quando": "ev-gon-parte",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-killua",
+   "nome": "acordar como Killua no meio do exame",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-exame",
+   "corpo": "killua",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "antes-do-massacre",
+   "nome": "voltar para antes do massacre do clã Kurta",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-ging-parte",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "a-bordo-do-baleia-negra",
+   "nome": "chegar ao navio de Kakin antes da partida",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-cheadle-presidente",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  }
+ ]
+}

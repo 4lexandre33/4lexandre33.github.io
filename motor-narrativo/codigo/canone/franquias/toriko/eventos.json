@@ -1,0 +1,324 @@
+{
+ "eventos": [
+  {
+   "id": "ev-acacia-god",
+   "titulo": "Acacia usa o ingrediente GOD para pôr fim a uma guerra",
+   "ordem": 1,
+   "era": "era-acacia",
+   "participantes": [
+    "acacia"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "toriko:god",
+    "guerra-acabou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-toriko"
+   ]
+  },
+  {
+   "id": "ev-discipulos",
+   "titulo": "Ichiryū, Jirō e Midora se tornam discípulos de Acacia",
+   "ordem": 2,
+   "era": "era-discipulos",
+   "participantes": [
+    "ichiryu",
+    "jiro",
+    "midora",
+    "acacia"
+   ],
+   "causas": [
+    "ev-acacia-god"
+   ],
+   "gatilhos": [
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "ev-quatro-reis",
+   "titulo": "Ichiryū treina os Quatro Reis Celestiais",
+   "ordem": 3,
+   "era": "era-discipulos",
+   "participantes": [
+    "ichiryu",
+    "toriko",
+    "coco",
+    "sunny",
+    "zebra"
+   ],
+   "causas": [
+    "ev-discipulos"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "ev-toriko-komatsu",
+   "titulo": "Komatsu passa a viajar com Toriko em busca de ingredientes raros",
+   "ordem": 10,
+   "era": "era-gourmet",
+   "participantes": [
+    "toriko",
+    "komatsu"
+   ],
+   "causas": [
+    "ev-quatro-reis"
+   ],
+   "gatilhos": [
+    "toriko:cardapio-completo",
+    "primeiro-parceiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-toriko"
+   ],
+   "arco": "arco-sopa",
+   "lugar": "hotel-gourmet"
+  },
+  {
+   "id": "ev-sopa",
+   "titulo": "Komatsu recria a Sopa do Século depois de seis meses e recusa patentear a receita",
+   "ordem": 11,
+   "era": "era-gourmet",
+   "participantes": [
+    "komatsu",
+    "toriko"
+   ],
+   "causas": [
+    "ev-toriko-komatsu"
+   ],
+   "gatilhos": [
+    "ingrediente-lendario",
+    "descoberta-cientifica"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "arco": "arco-sopa",
+   "lugar": "hotel-gourmet"
+  },
+  {
+   "id": "ev-zebra-solto",
+   "titulo": "Zebra é tirado da Prisão do Mel",
+   "ordem": 12,
+   "era": "era-gourmet",
+   "participantes": [
+    "zebra",
+    "love",
+    "toriko"
+   ],
+   "causas": [
+    "ev-sopa"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "arco": "arco-sopa",
+   "lugar": "prisao-do-mel"
+  },
+  {
+   "id": "ev-festival",
+   "titulo": "o Bishoku-kai ataca o Festival de Culinária; Buranchi mata Elg e Sunny mata Tommyrod",
+   "ordem": 20,
+   "era": "era-gourmet",
+   "participantes": [
+    "buranchi",
+    "elg",
+    "sunny",
+    "tommyrod",
+    "starjun",
+    "midora",
+    "joa",
+    "toriko",
+    "komatsu"
+   ],
+   "causas": [
+    "ev-sopa"
+   ],
+   "gatilhos": [
+    "ataque-surpresa",
+    "toriko:bishokukai-ataca"
+   ],
+   "muda": [
+    {
+     "personagem": "elg",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "tommyrod",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "arco": "arco-festival",
+   "lugar": "festival-culinaria"
+  },
+  {
+   "id": "ev-neo-surge",
+   "titulo": "com o Bishoku-kai enfraquecido, NEO vira o grande inimigo; Shigematsu, Umeda e Zaus são membros secretos",
+   "ordem": 21,
+   "era": "era-gourmet",
+   "participantes": [
+    "joa",
+    "shigematsu",
+    "umeda",
+    "zaus"
+   ],
+   "causas": [
+    "ev-festival"
+   ],
+   "gatilhos": [
+    "espiao-no-grupo",
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "arco": "arco-festival"
+  },
+  {
+   "id": "ev-eclipse",
+   "titulo": "o Eclipse Gourmet anuncia o retorno de GOD; Midora quer controlar todos os ingredientes",
+   "ordem": 30,
+   "era": "era-mundo-gourmet",
+   "participantes": [
+    "midora",
+    "toriko",
+    "starjun"
+   ],
+   "causas": [
+    "ev-neo-surge"
+   ],
+   "gatilhos": [
+    "toriko:god",
+    "profecia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "arco": "arco-mundo-gourmet",
+   "lugar": "area-mundo-gourmet"
+  },
+  {
+   "id": "ev-jiro-terra",
+   "titulo": "o Grand Knocking de Jirō chega a parar a rotação da Terra por um instante",
+   "ordem": 31,
+   "era": "era-mundo-gourmet",
+   "participantes": [
+    "jiro"
+   ],
+   "causas": [
+    "ev-eclipse"
+   ],
+   "gatilhos": [
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "arco": "arco-mundo-gourmet",
+   "lugar": "area-mundo-gourmet"
+  },
+  {
+   "id": "ev-shigematsu",
+   "titulo": "Toriko mata Shigematsu, o vice-presidente traidor",
+   "ordem": 32,
+   "era": "era-mundo-gourmet",
+   "participantes": [
+    "toriko",
+    "shigematsu"
+   ],
+   "causas": [
+    "ev-neo-surge"
+   ],
+   "gatilhos": [
+    "mascara-caida"
+   ],
+   "muda": [
+    {
+     "personagem": "shigematsu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "arco": "arco-mundo-gourmet"
+  },
+  {
+   "id": "ev-joa-cai",
+   "titulo": "Midora derrota Joa",
+   "ordem": 33,
+   "era": "era-mundo-gourmet",
+   "participantes": [
+    "midora",
+    "joa",
+    "acacia"
+   ],
+   "causas": [
+    "ev-eclipse"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [
+    {
+     "personagem": "joa",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "arco": "arco-mundo-gourmet",
+   "lugar": "area-mundo-gourmet"
+  },
+  {
+   "id": "ev-noivado",
+   "titulo": "de volta do Mundo Gourmet, Toriko fica noivo de Rin",
+   "ordem": 40,
+   "era": "era-mundo-gourmet",
+   "participantes": [
+    "toriko",
+    "rin"
+   ],
+   "causas": [
+    "ev-joa-cai"
+   ],
+   "gatilhos": [
+    "volta-para-casa",
+    "declaracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-toriko-personagens"
+   ],
+   "arco": "arco-mundo-gourmet"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-negima-personagens"
+   ]
+  },
+  {
+   "id": "vampiro",
+   "nome": "vampiro",
+   "descricao": "imortal",
+   "fontes": [
+    "wp-negima-personagens"
+   ]
+  },
+  {
+   "id": "meio-demonio",
+   "nome": "meio-demônio (hanyō)",
+   "fontes": [
+    "wp-negima-personagens"
+   ]
+  },
+  {
+   "id": "androide",
+   "nome": "androide",
+   "fontes": [
+    "wp-negima-personagens"
+   ]
+  },
+  {
+   "id": "fantasma",
+   "nome": "fantasma",
+   "fontes": [
+    "wp-negima-personagens"
+   ]
+  }
+ ]
+}

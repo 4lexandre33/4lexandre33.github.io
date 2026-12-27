@@ -1,0 +1,1629 @@
+{
+ "personagens": [
+  {
+   "id": "jonathan",
+   "nome": "Jonathan Joestar",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-joestar"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Hamon",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "george"
+    },
+    {
+     "rel": "esposa",
+     "id": "erina"
+    },
+    {
+     "rel": "irmão adotivo",
+     "id": "dio"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "origem": "mansao-joestar",
+   "tracos": [
+    "cavalheiro"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dio",
+   "nome": "Dio Brando",
+   "papel": "vilão",
+   "especie": "vampiro",
+   "afiliacoes": [
+    {
+     "org": "servos-dio"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "vampiro",
+     "sistema": "stand"
+    },
+    {
+     "nome": "The World (parar o tempo)",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "dario"
+    },
+    {
+     "rel": "filho",
+     "id": "giorno"
+    },
+    {
+     "rel": "filho",
+     "id": "donatello"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "speedwagon",
+   "nome": "Robert E. O. Speedwagon",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fundacao-speedwagon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zeppeli",
+   "nome": "Will A. Zeppeli",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Hamon",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "straizo",
+   "nome": "Straizo",
+   "papel": "antagonista",
+   "especie": "vampiro",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Hamon",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "erina",
+   "nome": "Erina Joestar",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-joestar"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "jonathan"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "george",
+   "nome": "George Joestar I",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-joestar"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "jonathan"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dario",
+   "nome": "Dario Brando",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "dio"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bruford",
+   "nome": "Bruford",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "servos-dio"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tarkus",
+   "nome": "Tarkus",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "servos-dio"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wang-chan",
+   "nome": "Wang Chan",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "servos-dio"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dire",
+   "nome": "Dire",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Hamon",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tonpetty",
+   "nome": "Tonpetty",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Hamon",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "joseph",
+   "nome": "Joseph Joestar",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-joestar"
+    },
+    {
+     "org": "cruzados"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Hamon",
+     "sistema": "stand"
+    },
+    {
+     "nome": "Hermit Purple",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "avó",
+     "id": "erina"
+    },
+    {
+     "rel": "esposa",
+     "id": "suzi-q"
+    },
+    {
+     "rel": "filha",
+     "id": "holly"
+    },
+    {
+     "rel": "mãe",
+     "id": "lisa-lisa"
+    },
+    {
+     "rel": "filho",
+     "id": "josuke"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "stroheim",
+   "nome": "Rudol von Stroheim",
+   "papel": "aliado",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "caesar",
+   "nome": "Caesar Zeppeli",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "bolhas de Hamon",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kars",
+   "nome": "Kars",
+   "papel": "vilão",
+   "especie": "homem-pilar",
+   "afiliacoes": [
+    {
+     "org": "homens-pilar"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Modo Luz",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "esidisi",
+   "nome": "Esidisi",
+   "papel": "vilão",
+   "especie": "homem-pilar",
+   "afiliacoes": [
+    {
+     "org": "homens-pilar"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Modo Calor",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wamuu",
+   "nome": "Wamuu",
+   "papel": "vilão",
+   "especie": "homem-pilar",
+   "afiliacoes": [
+    {
+     "org": "homens-pilar"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Modo Vento",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "santana",
+   "nome": "Santana",
+   "papel": "vilão",
+   "especie": "homem-pilar",
+   "afiliacoes": [
+    {
+     "org": "homens-pilar"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lisa-lisa",
+   "nome": "Lisa Lisa",
+   "papel": "mentora",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Hamon",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "joseph"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "suzi-q",
+   "nome": "Suzi Q",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-joestar"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "joseph"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "holly",
+   "nome": "Holly Kujo",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-joestar"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "joseph"
+    },
+    {
+     "rel": "filho",
+     "id": "jotaro"
+    }
+   ],
+   "fontes": [
+    "wp-jojo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jotaro",
+   "nome": "Jotaro Kujo",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cruzados"
+    },
+    {
+     "org": "familia-joestar"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Star Platinum",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "holly"
+    },
+    {
+     "rel": "avô",
+     "id": "joseph"
+    },
+    {
+     "rel": "filha",
+     "id": "jolyne"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "avdol",
+   "nome": "Mohammed Avdol",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cruzados"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Magician's Red",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kakyoin",
+   "nome": "Noriaki Kakyoin",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cruzados"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Hierophant Green",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "polnareff",
+   "nome": "Jean Pierre Polnareff",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cruzados"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Silver Chariot",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "iggy",
+   "nome": "Iggy",
+   "papel": "aliado",
+   "especie": "cao",
+   "afiliacoes": [
+    {
+     "org": "cruzados"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "The Fool",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hol-horse",
+   "nome": "Hol Horse",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "servos-dio"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Emperor",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "enya",
+   "nome": "Enya",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "servos-dio"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Justice",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vanilla-ice",
+   "nome": "Vanilla Ice",
+   "papel": "vilão",
+   "especie": "vampiro",
+   "afiliacoes": [
+    {
+     "org": "servos-dio"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Cream",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "darby",
+   "nome": "Daniel J. D’Arby",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "servos-dio"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Osiris",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "josuke",
+   "nome": "Josuke Higashikata",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-joestar"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Crazy Diamond",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "joseph"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "origem": "morioh",
+   "genero": "m"
+  },
+  {
+   "id": "kira",
+   "nome": "Yoshikage Kira",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Killer Queen",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "origem": "morioh",
+   "genero": "m"
+  },
+  {
+   "id": "koichi",
+   "nome": "Koichi Hirose",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Echoes",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "okuyasu",
+   "nome": "Okuyasu Nijimura",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "The Hand",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "keicho"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "keicho",
+   "nome": "Keicho Nijimura",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Bad Company",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "okuyasu"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rohan",
+   "nome": "Rohan Kishibe",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Heaven's Door",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "otoishi",
+   "nome": "Akira Otoishi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Red Hot Chili Pepper",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "reimi",
+   "nome": "Reimi Sugimoto",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hayato",
+   "nome": "Hayato Kawajiri",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "giorno",
+   "nome": "Giorno Giovanna",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-bucciarati"
+    },
+    {
+     "org": "passione"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Gold Experience Requiem",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "dio"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "origem": "napoles",
+   "genero": "m"
+  },
+  {
+   "id": "bucciarati",
+   "nome": "Bruno Bucciarati",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-bucciarati"
+    },
+    {
+     "org": "passione"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Sticky Fingers",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "abbacchio",
+   "nome": "Leone Abbacchio",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-bucciarati"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Moody Blues",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mista",
+   "nome": "Guido Mista",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-bucciarati"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Sex Pistols",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "narancia",
+   "nome": "Narancia Ghirga",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-bucciarati"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Aerosmith",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fugo",
+   "nome": "Pannacotta Fugo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-bucciarati"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Purple Haze",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "trish",
+   "nome": "Trish Una",
+   "papel": "protegida",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Spice Girl",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "diavolo"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "diavolo",
+   "nome": "Diavolo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "passione"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "King Crimson",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "trish"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "risotto",
+   "nome": "Risotto Nero",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-assassinos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jolyne",
+   "nome": "Jolyne Cujoh",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-joestar"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Stone Free",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "jotaro"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "origem": "prisao-green-dolphin",
+   "genero": "f"
+  },
+  {
+   "id": "pucci",
+   "nome": "Enrico Pucci",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "servos-dio"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Whitesnake",
+     "sistema": "stand"
+    },
+    {
+     "nome": "C-Moon",
+     "sistema": "stand"
+    },
+    {
+     "nome": "Made in Heaven",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão gêmeo",
+     "id": "weather"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "emporio",
+   "nome": "Emporio Alniño",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Burning Down the House",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ermes",
+   "nome": "Ermes Costello",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Kiss",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "weather",
+   "nome": "Weather Report",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Weather Report",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão gêmeo",
+     "id": "pucci"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "anasui",
+   "nome": "Narciso Anasui",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Diver Down",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "foo-fighters",
+   "nome": "Foo Fighters",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "plâncton",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "donatello",
+   "nome": "Donatello Versus",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Under World",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "dio"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "johnny",
+   "nome": "Johnny Joestar",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Tusk",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "gyro",
+   "nome": "Gyro Zeppeli",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Ball Breaker",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "lucy",
+   "nome": "Lucy Steel",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Ticket to Ride",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "cont": "universo-2",
+   "genero": "f"
+  },
+  {
+   "id": "valentine",
+   "nome": "Funny Valentine",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "D4C",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "diego",
+   "nome": "Diego Brando",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Scary Monsters",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "sandman",
+   "nome": "Sandman",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "In a Silent Way",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "josuke-8",
+   "nome": "Josuke (JoJolion)",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Soft & Wet",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "yasuho",
+   "nome": "Yasuho Hirose",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Paisley Park",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "cont": "universo-2",
+   "genero": "f"
+  },
+  {
+   "id": "norisuke",
+   "nome": "Norisuke Higashikata IV",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "King Nothing",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "jobin"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "jobin",
+   "nome": "Jobin Higashikata",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Speed King",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "norisuke"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "toru",
+   "nome": "Toru",
+   "papel": "vilão",
+   "especie": "humano-rocha",
+   "afiliacoes": [
+    {
+     "org": "humanos-rocha"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Wonder of U",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "jodio",
+   "nome": "Jodio Joestar",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "November Rain",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "barbara"
+    },
+    {
+     "rel": "irmã",
+     "id": "dragona"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  },
+  {
+   "id": "dragona",
+   "nome": "Dragona Joestar",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Smooth Operators",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "jodio"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "cont": "universo-2",
+   "genero": "f"
+  },
+  {
+   "id": "barbara",
+   "nome": "Barbara Ann Joestar",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "jodio"
+    }
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "cont": "universo-2",
+   "genero": "f"
+  },
+  {
+   "id": "meryl",
+   "nome": "Meryl Mei Qi",
+   "papel": "chefe",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "cont": "universo-2",
+   "genero": "f"
+  },
+  {
+   "id": "hacca",
+   "nome": "Hacca Howler",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "howler"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Eclipse Eight",
+     "sistema": "stand"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-jojo-personagens"
+   ],
+   "cont": "universo-2",
+   "genero": "m"
+  }
+ ]
+}

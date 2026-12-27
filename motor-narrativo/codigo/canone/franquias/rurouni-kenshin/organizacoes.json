@@ -1,0 +1,65 @@
+{
+ "organizacoes": [
+  {
+   "id": "kamiya",
+   "nome": "dojo Kamiya",
+   "lideres": [
+    "kaoru"
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "ishin-shishi",
+   "nome": "Ishin Shishi",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "shinsengumi",
+   "nome": "Shinsengumi",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "oniwabanshu",
+   "nome": "Oniwabanshū",
+   "lideres": [
+    "aoshi"
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "juppongatana",
+   "nome": "Juppongatana",
+   "lideres": [
+    "shishio"
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "seis-camaradas",
+   "nome": "Seis Camaradas",
+   "lideres": [
+    "enishi"
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "policia-meiji",
+   "nome": "polícia Meiji",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  }
+ ]
+}

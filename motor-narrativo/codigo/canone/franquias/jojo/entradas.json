@@ -1,0 +1,52 @@
+{
+ "entradas": [
+  {
+   "id": "cruzado-extra",
+   "nome": "entrar como mais um Cruzado na viagem ao Egito",
+   "modos": [
+    "insercao",
+    "invocacao"
+   ],
+   "quando": "ev-dio-volta",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-jonathan-e",
+   "nome": "acordar como Jonathan antes de Dio chegar",
+   "modos": [
+    "transmigracao",
+    "reencarnacao"
+   ],
+   "quando": "ev-mascara",
+   "corpo": "jonathan",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "antes-do-reset",
+   "nome": "voltar para antes de Pucci acelerar o tempo",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-weather",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "corredor-sbr",
+   "nome": "entrar como corredor da Steel Ball Run",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-reset",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-iy",
+   "titulo": "Inuyasha — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Inuyasha"
+  },
+  {
+   "id": "wp-iy-personagens",
+   "titulo": "List of Inuyasha characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Inuyasha_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Inuyasha (mangá, 56 volumes)",
+   "tipo": "manga",
+   "anos": "1996–2008",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Inuyasha e The Final Act (anime, Sunrise)",
+   "tipo": "anime",
+   "anos": "2000–2010",
+   "cont": "anime"
+  },
+  {
+   "id": "yashahime",
+   "titulo": "Yashahime: Princess Half-Demon (anime)",
+   "tipo": "anime",
+   "anos": "2020–2022",
+   "cont": "yashahime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime (Naraku purificado pelo desejo)",
+   "canonicidade": "divergente",
+   "divergeDe": "manga",
+   "divergeEm": "ev-desejo"
+  },
+  {
+   "id": "yashahime",
+   "nome": "Yashahime, continuação original do anime",
+   "canonicidade": "divergente",
+   "divergeDe": "anime",
+   "divergeEm": "ev-desejo"
+  }
+ ],
+ "generos": [
+  "fantasia",
+  "aventura",
+  "romance"
+ ],
+ "tags": [
+  "viagem-no-tempo"
+ ],
+ "id": "inuyasha",
+ "nome": "InuYasha",
+ "criadores": [
+  "Rumiko Takahashi"
+ ],
+ "referencias": {
+  "arcos": [
+   "Chegada de Kagome",
+   "Os fragmentos",
+   "Bando dos Sete",
+   "Final Act"
+  ],
+  "fonte": "wp-iy",
+  "personagensNomeados": 90
+ }
+}

@@ -696,6 +696,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.79.0 · Programa CA: as 40 franquias no núcleo
+
+- Mais 22 franquias no nível A da cobertura (`docs/desenvolvimento/COBERTURA_CANONE.md`), de Hunter x Hunter a Fullmetal Alchemist, com Prison School e Lord of the Mysteries.
+- Crossover: matriz de compatibilidade dos poderes (`canone/crossover/compatibilidade.json`) e `compilarCrossover` para vários mundos com relógios próprios.
+- Índice das cosmologias: `docs/desenvolvimento/INDICE_COSMOLOGIAS.md`.
+
 ## v5.78.0 · Programa CA: base canônica de animes
 
 - Cadeia causal narrativa de 12 etapas (`docs/desenvolvimento/ANALISE_CADEIA_CAUSAL.md`, `engine/src/cadeia-narrativa.js`).

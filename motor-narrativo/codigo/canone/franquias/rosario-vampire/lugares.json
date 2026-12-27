@@ -1,0 +1,60 @@
+{
+ "lugares": [
+  {
+   "id": "academia-youkai",
+   "nome": "Academia Youkai",
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "sala-jornal",
+   "nome": "sala do Clube de Jornal",
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "jardim-suspenso",
+   "nome": "Jardim Suspenso (fortaleza do Fairy Tale)",
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "hong-kong",
+   "nome": "Hong Kong",
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "terra-de-mizore",
+   "nome": "terra natal de Mizore",
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "toquio",
+   "nome": "Tóquio",
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "casa-tsukune",
+   "nome": "casa de Tsukune",
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "pousada-san",
+   "nome": "pousada de San à beira-mar",
+   "fontes": [
+    "wp-rv-personagens"
+   ]
+  }
+ ]
+}

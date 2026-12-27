@@ -1,0 +1,46 @@
+{
+ "lugares": [
+  {
+   "id": "poco",
+   "nome": "Poço Come-Ossos",
+   "fontes": [
+    "wp-iy"
+   ]
+  },
+  {
+   "id": "templo-higurashi",
+   "nome": "templo Higurashi",
+   "fontes": [
+    "wp-iy"
+   ]
+  },
+  {
+   "id": "vila-kaede",
+   "nome": "vila de Kaede",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "vila-exterminadores",
+   "nome": "vila dos exterminadores de demônios",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "terras-oeste",
+   "nome": "Terras do Oeste",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "arvore-sagrada",
+   "nome": "Árvore Sagrada (Goshinboku)",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "termos": [
+  {
+   "id": "celulas-termo",
+   "termo": "células gourmet",
+   "original": "gurume saibō",
+   "def": "células que respondem aos ingredientes",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "nivel-termo",
+   "termo": "nível de captura",
+   "original": "hokaku reberu",
+   "def": "escala de 1 a 100 da IGO",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "saiseiya-termo",
+   "termo": "Saiseiya",
+   "original": "saiseiya",
+   "def": "restauradores que protegem espécies",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  },
+  {
+   "id": "cardapio-termo",
+   "termo": "cardápio completo",
+   "original": "furu kōsu",
+   "def": "a refeição ideal de cada caçador",
+   "fontes": [
+    "wp-toriko-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "organizacoes": [
+  {
+   "id": "cinco-meninos",
+   "nome": "os cinco meninos",
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "csub",
+   "nome": "Conselho Estudantil Subterrâneo",
+   "lideres": [
+    "mari"
+   ],
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "coficial",
+   "nome": "Conselho Estudantil Oficial",
+   "lideres": [
+    "kate"
+   ],
+   "fontes": [
+    "wp-ps"
+   ]
+  },
+  {
+   "id": "direcao",
+   "nome": "direção da academia",
+   "lideres": [
+    "presidente-kurihara"
+   ],
+   "fontes": [
+    "wp-ps"
+   ]
+  }
+ ]
+}

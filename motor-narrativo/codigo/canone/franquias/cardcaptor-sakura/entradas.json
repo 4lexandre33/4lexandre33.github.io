@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "colega-de-turma",
+   "nome": "entrar como colega de turma de Sakura",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-nadeshiko",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-sakura",
+   "nome": "acordar como Sakura no dia em que o livro se abre",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-clow-morre",
+   "corpo": "sakura",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "antes-do-julgamento",
+   "nome": "voltar para antes do Julgamento Final",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-syaoran",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  }
+ ]
+}

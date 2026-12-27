@@ -1,0 +1,70 @@
+{
+ "arcos": [
+  {
+   "id": "arco-escola",
+   "nome": "Fuga da escola",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-surto",
+    "ev-fuga-onibus"
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "arco-cidade",
+   "nome": "Pela cidade",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-apartamento",
+    "ev-arisu"
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "arco-takagi",
+   "nome": "Mansão Takagi",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-takagi",
+    "ev-pulso"
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "arco-shopping",
+   "nome": "Shopping e delegacia",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-shopping",
+    "ev-delegacia",
+    "ev-rika-volta"
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "arco-shintoko",
+   "nome": "Shintoko",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-shintoko",
+    "ev-interrompida"
+   ],
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  }
+ ]
+}

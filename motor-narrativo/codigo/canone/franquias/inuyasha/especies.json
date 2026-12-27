@@ -1,0 +1,46 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "youkai",
+   "nome": "youkai (demônio)",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "hanyou",
+   "nome": "meio-demônio (hanyō)",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "kitsune",
+   "nome": "kitsune",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "lobo",
+   "nome": "demônio lobo",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "nekomata",
+   "nome": "gato espiritual",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  }
+ ]
+}

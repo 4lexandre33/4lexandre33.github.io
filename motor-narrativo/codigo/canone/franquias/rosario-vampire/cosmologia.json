@@ -1,0 +1,72 @@
+{
+ "eras": [
+  {
+   "id": "era-senhores",
+   "nome": "Os Senhores das Trevas e Alucard",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Akasha Bloodriver, vampira Primeira Ancestral, se sacrifica para proteger os outros de Alucard",
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "era-academia",
+   "nome": "A Academia Youkai",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Tsukune, humano, entra por engano numa escola de monstros",
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "era-fairy-tale",
+   "nome": "A guerra contra o Fairy Tale",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "a organização Fairy Tale tenta reviver Alucard",
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "era-depois",
+   "nome": "Monstros conhecidos pelos humanos",
+   "ancora": "depois-da-obra",
+   "ordem": 4,
+   "descricao": "depois do fim de Alucard os humanos sabem dos monstros e a convivência fica mais difícil",
+   "fontes": [
+    "wp-rv"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-humano",
+   "nome": "mundo humano",
+   "descricao": "separado do mundo dos monstros por uma barreira",
+   "fontes": [
+    "wp-rv"
+   ]
+  },
+  {
+   "id": "mundo-monstro",
+   "nome": "mundo dos monstros",
+   "descricao": "onde fica a Academia Youkai",
+   "fontes": [
+    "wp-rv"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "barreira",
+   "nome": "a barreira",
+   "descricao": "uma barreira separa o mundo dos monstros do mundo humano",
+   "fontes": [
+    "wp-rv"
+   ]
+  }
+ ]
+}

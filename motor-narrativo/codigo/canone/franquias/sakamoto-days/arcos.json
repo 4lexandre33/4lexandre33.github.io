@@ -1,0 +1,64 @@
+{
+ "arcos": [
+  {
+   "id": "arco-recompensa",
+   "nome": "Recompensa por Sakamoto",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-shin-falha",
+    "ev-lu",
+    "ev-heisuke",
+    "ev-boiled",
+    "ev-recompensa"
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "arco-jcc",
+   "nome": "Exame da JCC",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-exame-jcc",
+    "ev-amane-vira"
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "arco-corredor",
+   "nome": "Presos do corredor da morte",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-saw",
+    "ev-dump",
+    "ev-minimalist",
+    "ev-apart",
+    "ev-uda"
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "arco-jaa",
+   "nome": "Guerra contra a JAA",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-museu",
+    "ev-nagumo-incriminado",
+    "ev-kindaka-acorda",
+    "ev-batalha-final"
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  }
+ ]
+}

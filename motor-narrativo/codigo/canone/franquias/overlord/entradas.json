@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "outro-jogador",
+   "nome": "chegar ao Novo Mundo como outro jogador de YGGDRASIL",
+   "modos": [
+    "invocacao",
+    "transmigracao"
+   ],
+   "quando": "ev-guilda-esvazia",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "morador-de-carne",
+   "nome": "renascer como morador da vila Carne",
+   "modos": [
+    "reencarnacao",
+    "insercao"
+   ],
+   "quando": "ev-guilda-esvazia",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-momonga",
+   "nome": "ser Momonga na última noite do jogo",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-guilda-esvazia",
+   "corpo": "ainz",
+   "fontes": [
+    "wp-ol-personagens"
+   ]
+  }
+ ]
+}

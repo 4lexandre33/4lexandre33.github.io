@@ -1,0 +1,53 @@
+{
+ "lugares": [
+  {
+   "id": "berlint",
+   "nome": "Berlint",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "casa-forger",
+   "nome": "apartamento dos Forger",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "eden",
+   "nome": "Academia Eden",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "prefeitura-berlint",
+   "nome": "prefeitura de Berlint",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "hospital-berlint",
+   "nome": "Hospital Geral de Berlint",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "princesa-lorelei",
+   "nome": "navio Princess Lorelei",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "tabacaria",
+   "nome": "tabacaria de Franky",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  }
+ ]
+}

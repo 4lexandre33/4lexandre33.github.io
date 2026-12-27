@@ -1,0 +1,1061 @@
+{
+ "personagens": [
+  {
+   "id": "aladdin",
+   "nome": "Aladdin",
+   "papel": "protagonista",
+   "especie": "magi-esp",
+   "afiliacoes": [
+    {
+     "org": "grupo-aladdin"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Ugo",
+     "sistema": "rukh"
+    },
+    {
+     "nome": "Sabedoria de Solomon",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "solomon"
+    },
+    {
+     "rel": "mãe",
+     "id": "sheba"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alibaba",
+   "nome": "Alibaba Saluja",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-aladdin"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Amon",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "rashid"
+    },
+    {
+     "rel": "mãe",
+     "id": "anise"
+    },
+    {
+     "rel": "esposa",
+     "id": "morgiana"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "morgiana",
+   "nome": "Morgiana",
+   "papel": "aliada",
+   "especie": "fanalis",
+   "afiliacoes": [
+    {
+     "org": "grupo-aladdin"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Amol Selseira",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "alibaba"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sinbad",
+   "nome": "Sinbad",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sindria-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "sete djinns",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "badr"
+    },
+    {
+     "rel": "mãe",
+     "id": "esra"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "origem": "sindria",
+   "genero": "m"
+  },
+  {
+   "id": "jafar",
+   "nome": "Ja’far",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "oito-generais"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Valalark Sei",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hinahoho",
+   "nome": "Hinahoho",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "oito-generais"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Valefor",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "rurumu"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "masrur",
+   "nome": "Masrur",
+   "papel": "aliado",
+   "especie": "fanalis",
+   "afiliacoes": [
+    {
+     "org": "oito-generais"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yamraiha",
+   "nome": "Yamraiha",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "oito-generais"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai adotivo",
+     "id": "mogamett"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sharrkan",
+   "nome": "Sharrkan Amun-Ra",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "oito-generais"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Focalor",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "armakan"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "drakon",
+   "nome": "Drakon",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "oito-generais"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pisti",
+   "nome": "Pisti",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "oito-generais"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Zepar",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "mira"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "spartos",
+   "nome": "Spartos Leoxses",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "oito-generais"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "lança",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "mystras"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mystras",
+   "nome": "Mystras Leoxses",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sindria-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "spartos"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rurumu",
+   "nome": "Rurumu",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sindria-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "hinahoho"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "armakan",
+   "nome": "Armakan Amun-Ra",
+   "papel": "rei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Vassago",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "origem": "heliohapt",
+   "genero": "m"
+  },
+  {
+   "id": "mira",
+   "nome": "Mira Dianus Artemina",
+   "papel": "rainha",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Cerberus",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yamato",
+   "nome": "Yamato Takeruhiko",
+   "papel": "rei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Caim",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hakuryuu",
+   "nome": "Hakuryuu Ren",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kou"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Zagan",
+     "sistema": "rukh"
+    },
+    {
+     "nome": "Belial",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "hakuei"
+    },
+    {
+     "rel": "pai",
+     "id": "hakutoku"
+    },
+    {
+     "rel": "mãe",
+     "id": "gyokuen"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hakuei",
+   "nome": "Hakuei Ren",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kou"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Paimon",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "hakuryuu"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kougyoku",
+   "nome": "Kougyoku Ren",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kou"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Vinea",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kouen",
+   "nome": "Kouen Ren",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kou"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Phenex",
+     "sistema": "rukh"
+    },
+    {
+     "nome": "Agares",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "koumei"
+    },
+    {
+     "rel": "irmão",
+     "id": "kouha"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "koumei",
+   "nome": "Koumei Ren",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kou"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Dantalion",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kouha",
+   "nome": "Kouha Ren",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kou"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Leraje",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hakutoku",
+   "nome": "Hakutoku Ren",
+   "papel": "rei",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kou"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "hakuryuu"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gyokuen",
+   "nome": "Gyokuen Ren",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kou"
+    },
+    {
+     "org": "al-thamen"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "tracos": [
+    "disfarce de Arba"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rashid",
+   "nome": "Rashid Saluja",
+   "papel": "rei",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "alibaba"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "origem": "balbadd",
+   "genero": "m"
+  },
+  {
+   "id": "ahbmad",
+   "nome": "Ahbmad Saluja",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "meio-irmão",
+     "id": "alibaba"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "anise",
+   "nome": "Anise Saluja",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "alibaba"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cassim",
+   "nome": "Cassim",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "trupe-nevoa"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "recipiente negro",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe adotiva",
+     "id": "anise"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zaynab",
+   "nome": "Zaynab",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "trupe-nevoa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hassan",
+   "nome": "Hassan",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "trupe-nevoa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "scheherazade",
+   "nome": "Scheherazade",
+   "papel": "neutra",
+   "especie": "magi-esp",
+   "afiliacoes": [
+    {
+     "org": "reim-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "poderes de Magi",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "titus",
+   "nome": "Titus Alexius",
+   "papel": "aliado",
+   "especie": "magi-esp",
+   "afiliacoes": [
+    {
+     "org": "reim-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mu",
+   "nome": "Mu Alexius",
+   "papel": "aliado",
+   "especie": "fanalis",
+   "afiliacoes": [
+    {
+     "org": "reim-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Barbatos",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mogamett",
+   "nome": "Matal Mogamett",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "magnostadt-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Rukh negro",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "origem": "magnostadt",
+   "genero": "m"
+  },
+  {
+   "id": "badr",
+   "nome": "Badr",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "sinbad"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "esra",
+   "nome": "Esra",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "sinbad"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "barbarossa",
+   "nome": "Barbarossa",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Glasya-Labolas",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "origem": "partevia",
+   "genero": "m"
+  },
+  {
+   "id": "serendine",
+   "nome": "Serendine",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Zepar",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "origem": "partevia",
+   "genero": "f"
+  },
+  {
+   "id": "arba",
+   "nome": "Arba",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "al-thamen"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Ill Ilah",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "tracos": [
+    "destruiu Alma Torran"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "judar",
+   "nome": "Judar",
+   "papel": "rival",
+   "especie": "magi-esp",
+   "afiliacoes": [
+    {
+     "org": "al-thamen"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de gelo",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ithnan",
+   "nome": "Ithnan",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "al-thamen"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "solomon",
+   "nome": "Solomon",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "aladdin"
+    },
+    {
+     "rel": "esposa",
+     "id": "sheba"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sheba",
+   "nome": "Sheba",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "aladdin"
+    }
+   ],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ugo",
+   "nome": "Ugo",
+   "papel": "aliado",
+   "especie": "djinn",
+   "afiliacoes": [
+    {
+     "org": "grupo-aladdin"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "david",
+   "nome": "David",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Rukh de David",
+     "sistema": "rukh"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yunan",
+   "nome": "Yunan",
+   "papel": "neutro",
+   "especie": "magi-esp",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-magi-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "eras": [
+  {
+   "id": "era-guerra-fria",
+   "nome": "A guerra fria entre Westalis e Ostania",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "os dois países vivem em paz armada; espiões dos dois lados agem em Berlint",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "era-projeto-apple",
+   "nome": "Os experimentos",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "Anya (cobaia 007) e Bond (cobaia 8 do Projeto Apple) ganham seus poderes em experimentos",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "era-strix",
+   "nome": "A Operação Strix",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "Twilight monta uma família falsa para chegar a Donovan Desmond",
+   "fontes": [
+    "wp-sxf"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "westalis",
+   "nome": "Westalis",
+   "descricao": "país dos espiões da WISE",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  },
+  {
+   "id": "ostania",
+   "nome": "Ostania",
+   "descricao": "país de Berlint, da SSS e do Jardim",
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "paz-armada",
+   "nome": "paz armada",
+   "descricao": "um incidente pode reacender a guerra entre os dois países",
+   "fontes": [
+    "wp-sxf"
+   ]
+  }
+ ]
+}

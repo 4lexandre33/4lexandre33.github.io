@@ -1,0 +1,1372 @@
+{
+ "personagens": [
+  {
+   "id": "gon",
+   "nome": "Gon Freecss",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao-hunter"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "sentidos sobre-humanos",
+     "sistema": "nen"
+    },
+    {
+     "nome": "Reforço",
+     "sistema": "nen"
+    },
+    {
+     "nome": "Jajanken",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "ging"
+    },
+    {
+     "rel": "tia",
+     "id": "mito"
+    },
+    {
+     "rel": "amigo",
+     "id": "killua"
+    }
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "origem": "ilha-baleia",
+   "tracos": [
+    "teimoso",
+    "puro e perigoso"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "killua",
+   "nome": "Killua Zoldyck",
+   "papel": "deuteragonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao-hunter"
+    },
+    {
+     "org": "familia-zoldyck"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Transmutação (eletricidade)",
+     "sistema": "nen"
+    },
+    {
+     "nome": "Godspeed",
+     "sistema": "nen"
+    },
+    {
+     "nome": "técnicas de assassino",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "illumi"
+    },
+    {
+     "rel": "irmã",
+     "id": "alluka"
+    },
+    {
+     "rel": "pai",
+     "id": "silva"
+    },
+    {
+     "rel": "mãe",
+     "id": "kikyo"
+    },
+    {
+     "rel": "amigo",
+     "id": "gon"
+    }
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "tracos": [
+    "ex-assassino",
+    "leal a Gon"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kurapika",
+   "nome": "Kurapika",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao-hunter"
+    },
+    {
+     "org": "zodiacos"
+    },
+    {
+     "org": "cla-kurta"
+    },
+    {
+     "org": "nostrade"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Conjuração",
+     "sistema": "nen"
+    },
+    {
+     "nome": "Especialização (Tempo do Imperador)",
+     "sistema": "nen"
+    },
+    {
+     "nome": "cinco correntes",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "tracos": [
+    "vingativo",
+    "último do clã"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "leorio",
+   "nome": "Leorio Paradinight",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao-hunter"
+    },
+    {
+     "org": "zodiacos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Emissão (suspeita)",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "tracos": [
+    "quer ser médico"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hisoka",
+   "nome": "Hisoka Morow",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "trupe-fantasma"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Transmutação",
+     "sistema": "nen"
+    },
+    {
+     "nome": "Bungee Gum",
+     "sistema": "nen"
+    },
+    {
+     "nome": "Texture Surprise",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "tracos": [
+    "caça adversários fortes"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ging",
+   "nome": "Ging Freecss",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao-hunter"
+    },
+    {
+     "org": "zodiacos"
+    },
+    {
+     "org": "expedicao-beyond"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Nen",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "gon"
+    }
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "tracos": [
+    "ausente",
+    "genial"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mito",
+   "nome": "Mito Freecss",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "sobrinho",
+     "id": "gon"
+    }
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "origem": "ilha-baleia",
+   "genero": "f"
+  },
+  {
+   "id": "netero",
+   "nome": "Isaac Netero",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao-hunter"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Bodhisattva de Cem Tipos",
+     "sistema": "nen"
+    },
+    {
+     "nome": "Rosa dos Pobres",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "beyond"
+    }
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "tracos": [
+    "o mais forte da Associação"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "beyond",
+   "nome": "Beyond Netero",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "expedicao-beyond"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "netero"
+    }
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pariston",
+   "nome": "Pariston Hill",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zodiacos"
+    },
+    {
+     "org": "associacao-hunter"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cheadle",
+   "nome": "Cheadle Yorkshire",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zodiacos"
+    },
+    {
+     "org": "associacao-hunter"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mizaistom",
+   "nome": "Mizaistom Nana",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zodiacos"
+    },
+    {
+     "org": "associacao-hunter"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "botobai",
+   "nome": "Botobai Gigante",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zodiacos"
+    },
+    {
+     "org": "associacao-hunter"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kanzai",
+   "nome": "Kanzai",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zodiacos"
+    },
+    {
+     "org": "associacao-hunter"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gel",
+   "nome": "Gel",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zodiacos"
+    },
+    {
+     "org": "associacao-hunter"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cluck",
+   "nome": "Cluck",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zodiacos"
+    },
+    {
+     "org": "associacao-hunter"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "saccho",
+   "nome": "Saccho Kobayakawa",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zodiacos"
+    },
+    {
+     "org": "associacao-hunter"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ginta",
+   "nome": "Ginta",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zodiacos"
+    },
+    {
+     "org": "associacao-hunter"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "saiyu",
+   "nome": "Saiyu",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zodiacos"
+    },
+    {
+     "org": "associacao-hunter"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pyon",
+   "nome": "Pyon",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zodiacos"
+    },
+    {
+     "org": "associacao-hunter"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "wing",
+   "nome": "Wing",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao-hunter"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Nen",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "biscuit",
+   "nome": "Biscuit Krueger",
+   "papel": "mentora",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao-hunter"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Transmutação",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kite",
+   "nome": "Kite",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao-hunter"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Conjuração (Crazy Slots)",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hanzo",
+   "nome": "Hanzo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao-hunter"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "técnicas ninja",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chrollo",
+   "nome": "Chrollo Lucilfer",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "trupe-fantasma"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Especialização (Skill Hunter)",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "tracos": [
+    "líder, número 0"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nobunaga",
+   "nome": "Nobunaga Hazama",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "trupe-fantasma"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Reforço",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "feitan",
+   "nome": "Feitan Portor",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "trupe-fantasma"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Transmutação",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "phinks",
+   "nome": "Phinks Magcub",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "trupe-fantasma"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Reforço",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shalnark",
+   "nome": "Shalnark",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "trupe-fantasma"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Manipulação",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "franklin",
+   "nome": "Franklin Bordeau",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "trupe-fantasma"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Emissão",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bonolenov",
+   "nome": "Bonolenov Ndongo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "trupe-fantasma"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Conjuração",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "uvogin",
+   "nome": "Uvogin",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "trupe-fantasma"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Reforço (Big Bang Impact)",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kortopi",
+   "nome": "Kortopi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "trupe-fantasma"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Conjuração",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "machi",
+   "nome": "Machi Komacine",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "trupe-fantasma"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Transmutação (fios de Nen)",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shizuku",
+   "nome": "Shizuku Murasaki",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "trupe-fantasma"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Conjuração (Blinky)",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "pakunoda",
+   "nome": "Pakunoda",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "trupe-fantasma"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Especialização (bala de memória)",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "illumi",
+   "nome": "Illumi Zoldyck",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-zoldyck"
+    },
+    {
+     "org": "trupe-fantasma"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Manipulação (agulhas)",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "killua"
+    }
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kalluto",
+   "nome": "Kalluto Zoldyck",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-zoldyck"
+    },
+    {
+     "org": "trupe-fantasma"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Dança da Serpente",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "killua"
+    }
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alluka",
+   "nome": "Alluka Zoldyck",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-zoldyck"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "poder de Nanika",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "killua"
+    }
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "silva",
+   "nome": "Silva Zoldyck",
+   "papel": "chefe",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-zoldyck"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "assassino",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "killua"
+    },
+    {
+     "rel": "esposa",
+     "id": "kikyo"
+    }
+   ],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kikyo",
+   "nome": "Kikyo Zoldyck",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-zoldyck"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "killua"
+    },
+    {
+     "rel": "marido",
+     "id": "silva"
+    }
+   ],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zeno",
+   "nome": "Zeno Zoldyck",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-zoldyck"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Emissão (dragão)",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "genthru",
+   "nome": "Genthru",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Little Flower",
+     "sistema": "nen"
+    },
+    {
+     "nome": "Contagem Regressiva",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rainha-formiga",
+   "nome": "Rainha das Formigas Quimera",
+   "papel": "vilã",
+   "especie": "formiga-quimera",
+   "afiliacoes": [
+    {
+     "org": "formigas-quimera"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "fagogênese",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "meruem"
+    }
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "meruem",
+   "nome": "Meruem",
+   "papel": "vilão",
+   "especie": "formiga-quimera",
+   "afiliacoes": [
+    {
+     "org": "formigas-quimera"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "síntese de aura",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "rainha-formiga"
+    }
+   ],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "tracos": [
+    "rei",
+    "muda ao jogar gungi com Komugi"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "neferpitou",
+   "nome": "Neferpitou",
+   "papel": "vilã",
+   "especie": "formiga-quimera",
+   "afiliacoes": [
+    {
+     "org": "formigas-quimera"
+    },
+    {
+     "org": "guarda-real"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Especialização (Doctor Blythe, Terpsichora)",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shaiapouf",
+   "nome": "Shaiapouf",
+   "papel": "vilão",
+   "especie": "formiga-quimera",
+   "afiliacoes": [
+    {
+     "org": "formigas-quimera"
+    },
+    {
+     "org": "guarda-real"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "escamas de borboleta",
+     "sistema": "nen"
+    },
+    {
+     "nome": "Beelzebub",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "youpi",
+   "nome": "Menthuthuyoupi",
+   "papel": "vilão",
+   "especie": "formiga-quimera",
+   "afiliacoes": [
+    {
+     "org": "formigas-quimera"
+    },
+    {
+     "org": "guarda-real"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "metamorfose",
+     "sistema": "nen"
+    },
+    {
+     "nome": "aura explosiva",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "leol",
+   "nome": "Leol",
+   "papel": "vilão",
+   "especie": "formiga-quimera",
+   "afiliacoes": [
+    {
+     "org": "formigas-quimera"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cheetu",
+   "nome": "Cheetu",
+   "papel": "vilão",
+   "especie": "formiga-quimera",
+   "afiliacoes": [
+    {
+     "org": "formigas-quimera"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zazan",
+   "nome": "Zazan",
+   "papel": "vilão",
+   "especie": "formiga-quimera",
+   "afiliacoes": [
+    {
+     "org": "formigas-quimera"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rammot",
+   "nome": "Rammot",
+   "papel": "vilão",
+   "especie": "formiga-quimera",
+   "afiliacoes": [
+    {
+     "org": "formigas-quimera"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yunju",
+   "nome": "Yunju",
+   "papel": "vilão",
+   "especie": "formiga-quimera",
+   "afiliacoes": [
+    {
+     "org": "formigas-quimera"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "komugi",
+   "nome": "Komugi",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "gênio do gungi",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "wobble",
+   "nome": "princesa Wobble",
+   "papel": "protegida",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kakin-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "neon",
+   "nome": "Neon Nostrade",
+   "papel": "protegida",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nostrade"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "previsões em poemas",
+     "sistema": "nen"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hxh"
+   ],
+   "genero": "f"
+  }
+ ]
+}

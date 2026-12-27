@@ -1,0 +1,144 @@
+{
+ "gatilhos": [
+  {
+   "id": "jojo:mascara-de-pedra",
+   "nivel": 3,
+   "universo": "jojo",
+   "nome": "a Máscara de Pedra",
+   "def": "uma máscara antiga transforma quem a usa num vampiro imortal",
+   "pais": [
+    "objeto-amaldicoado",
+    "virar-monstro"
+   ],
+   "exemplos": [
+    "ev-mascara",
+    "ev-dio-vampiro"
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "jojo:irmao-adotivo-inimigo",
+   "nivel": 3,
+   "universo": "jojo",
+   "nome": "o irmão adotivo inimigo",
+   "def": "o filho adotado quer tomar a herança e a vida do irmão",
+   "pais": [
+    "rivalidade-de-irmaos",
+    "traicao-de-amigo"
+   ],
+   "exemplos": [
+    "ev-dio-adotado"
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "jojo:homens-pilar-acordam",
+   "nivel": 3,
+   "universo": "jojo",
+   "nome": "os antigos acordam",
+   "def": "seres que criaram os vampiros despertam depois de milênios",
+   "pais": [
+    "monstro-solto",
+    "inimigo-volta"
+   ],
+   "exemplos": [
+    "ev-homens-pilar"
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "jojo:assassino-na-cidade",
+   "nivel": 3,
+   "universo": "jojo",
+   "nome": "o assassino na cidade pacata",
+   "def": "um matador comum se esconde numa cidade tranquila cheia de Stands",
+   "pais": [
+    "assassino-entre-nos",
+    "segredo-guardado"
+   ],
+   "exemplos": [
+    "ev-morioh",
+    "ev-kira-morre"
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "jojo:sonho-de-gangster",
+   "nivel": 3,
+   "universo": "jojo",
+   "nome": "o sonho de virar chefe",
+   "def": "um jovem entra na máfia para mudá-la por dentro",
+   "pais": [
+    "sonho-de-ser-o-maior",
+    "missao-de-infiltracao"
+   ],
+   "exemplos": [
+    "ev-passione"
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "jojo:universo-refeito",
+   "nivel": 3,
+   "universo": "jojo",
+   "nome": "o universo refeito",
+   "def": "o tempo acelera até o fim e recomeça num universo diferente",
+   "pais": [
+    "fim-do-mundo-iminente",
+    "viajante-entre-mundos"
+   ],
+   "exemplos": [
+    "ev-reset",
+    "ev-diego"
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "jojo:corpo-de-jonathan",
+   "nivel": 4,
+   "universo": "jojo",
+   "nome": "o vilão no corpo do herói",
+   "def": "o vilão volta usando o corpo do herói morto, e a família do herói sente",
+   "pais": [
+    "jojo:irmao-adotivo-inimigo",
+    "destino-do-dono-do-corpo"
+   ],
+   "exemplos": [
+    "ev-jonathan-morre",
+    "ev-dio-volta"
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "jojo:corrida-pelo-cadaver",
+   "nivel": 4,
+   "universo": "jojo",
+   "nome": "a corrida pelo cadáver santo",
+   "def": "uma corrida pelo continente esconde a disputa por partes de um corpo sagrado",
+   "pais": [
+    "liga-ou-campeonato",
+    "tesouro"
+   ],
+   "exemplos": [
+    "ev-sbr"
+   ],
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  }
+ ]
+}

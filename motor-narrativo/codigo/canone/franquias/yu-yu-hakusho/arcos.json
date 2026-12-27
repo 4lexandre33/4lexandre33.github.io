@@ -1,0 +1,96 @@
+{
+ "arcos": [
+  {
+   "id": "arco-casos",
+   "nome": "Primeiros casos",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-yusuke-morre",
+    "ev-tesouros"
+   ],
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "arco-genkai",
+   "nome": "Torneio de Genkai",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-rando"
+   ],
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "arco-feras",
+   "nome": "Quatro Feras",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-quatro-feras"
+   ],
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "arco-trevas",
+   "nome": "Torneio das Trevas",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-convite",
+    "ev-genkai-morta",
+    "ev-trevas-final",
+    "ev-genkai-revive"
+   ],
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "arco-sensui",
+   "nome": "Sensui",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-sensui-portal",
+    "ev-yusuke-morre-2",
+    "ev-sensui-cai"
+   ],
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "arco-makai",
+   "nome": "Sucessão do Makai",
+   "ordem": 6,
+   "obra": "manga",
+   "eventos": [
+    "ev-raizen-morre",
+    "ev-torneio-makai"
+   ],
+   "fontes": [
+    "wp-yyh"
+   ]
+  },
+  {
+   "id": "arco-fim",
+   "nome": "Final",
+   "ordem": 7,
+   "obra": "manga",
+   "eventos": [
+    "ev-koenma-rei",
+    "ev-genkai-fim"
+   ],
+   "fontes": [
+    "wp-yyh"
+   ]
+  }
+ ]
+}

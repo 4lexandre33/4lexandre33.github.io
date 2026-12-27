@@ -1,0 +1,33 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "djinn",
+   "nome": "djinn",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "fanalis",
+   "nome": "Fanalis",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "magi-esp",
+   "nome": "Magi",
+   "descricao": "ser escolhido pelo Rukh",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  }
+ ]
+}

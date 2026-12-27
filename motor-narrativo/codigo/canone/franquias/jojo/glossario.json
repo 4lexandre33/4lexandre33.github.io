@@ -1,0 +1,40 @@
+{
+ "termos": [
+  {
+   "id": "stand-termo",
+   "termo": "Stand",
+   "original": "sutando",
+   "def": "a manifestação do espírito de luta",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "hamon-termo",
+   "termo": "Hamon",
+   "original": "hamon",
+   "def": "energia do sol pela respiração",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "marca-termo",
+   "termo": "marca da estrela",
+   "original": "hoshi no aza",
+   "def": "a marca dos Joestar",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "id": "requiem",
+   "termo": "Réquiem",
+   "original": "rekuiemu",
+   "def": "evolução de um Stand pela Flecha",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  }
+ ]
+}

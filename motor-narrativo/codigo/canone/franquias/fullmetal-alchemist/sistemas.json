@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "alquimia",
+   "nome": "alquimia e alkahestry",
+   "recurso": "alquimia",
+   "regras": [
+    "a alquimia transforma matéria seguindo a troca equivalente",
+    "quem viu o Portão transmuta sem círculo",
+    "a alkahestry de Xing usa o fluxo da terra"
+   ],
+   "limites": [
+    "a transmutação humana cobra partes do corpo",
+    "a Pedra Filosofal é feita de almas humanas"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  }
+ ]
+}

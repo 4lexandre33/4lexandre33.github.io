@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "viajante-do-poco",
+   "nome": "cair pelo poço como Kagome caiu",
+   "modos": [
+    "insercao",
+    "invocacao"
+   ],
+   "quando": "ev-kikyo-morre",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-kagome",
+   "nome": "acordar como Kagome no aniversário de 15 anos",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-kikyo-morre",
+   "corpo": "kagome",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  },
+  {
+   "id": "antes-de-1496",
+   "nome": "voltar para antes da traição de Kikyo e Inuyasha",
+   "modos": [
+    "regressao",
+    "reencarnacao"
+   ],
+   "quando": "ev-toga-morre",
+   "fontes": [
+    "wp-iy-personagens"
+   ]
+  }
+ ]
+}

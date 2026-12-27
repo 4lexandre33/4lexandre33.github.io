@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "apartamento-hideki",
+   "nome": "apartamento de Hideki",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "cursinho",
+   "nome": "cursinho",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "my-pleasure",
+   "nome": "loja My Pleasure",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "padaria-chiroru",
+   "nome": "padaria Chiroru",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "casa-minoru",
+   "nome": "mansão de Minoru",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  }
+ ]
+}

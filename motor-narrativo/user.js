@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.78.0
+// @version      5.79.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1019,7 +1019,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.78.0";
+  var VERSAO = "5.79.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -11889,10 +11889,14 @@ estudar de perto||peq fixo
   // engine/src/canone-base.js
   var MODULOS_CANONE = Object.freeze(["franquia", "cosmologia", "arcos", "eventos", "personagens", "lugares", "organizacoes", "sistemas", "especies", "itens", "glossario", "gatilhos", "entradas"]);
   var CANONICIDADES = Object.freeze(["principal", "secundaria", "divergente", "nao-canonica"]);
-  var TIPOS_OBRA = Object.freeze(["manga", "anime", "filme", "jogo", "romance", "light-novel", "novel", "ova", "especial", "databook", "manhua", "donghua", "webnovel"]);
+  var TIPOS_OBRA = Object.freeze(["manga", "anime", "filme", "jogo", "romance", "light-novel", "novel", "ova", "especial", "databook", "manhua", "donghua", "webnovel", "live-action"]);
   var ANCORAS_ERA = Object.freeze(["antes-da-obra", "obra", "depois-da-obra"]);
   var MODOS_ENTRADA = Object.freeze(["transmigracao", "reencarnacao", "insercao", "troca-de-corpo", "invocacao", "regressao"]);
   var CAMPOS_MUDANCA = Object.freeze(["vivo", "afiliacao", "lugar", "poder", "papel", "aparencia", "relacao", "posse"]);
+
+  // engine/src/canone-crossover.js
+  var VIZINHAS = Object.freeze({ "energia-interna": ["magia", "biologico"], magia: ["energia-interna", "artefato", "contrato"], biologico: ["energia-interna", "criaturas"], artefato: ["magia", "contrato"], contrato: ["magia", "artefato", "criaturas"], criaturas: ["contrato", "biologico"], tecnologia: ["artefato"], "sem-poder": [] });
+  var LEI_EXCLUSIVA = Object.freeze(["mirai-nikki", "sekirei", "zatch-bell"]);
 
   // engine/src/index.js
   function registroPadrao() {

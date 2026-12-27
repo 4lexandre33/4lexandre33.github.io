@@ -1,0 +1,60 @@
+{
+ "lugares": [
+  {
+   "id": "resembool",
+   "nome": "Resembool",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "central",
+   "nome": "Cidade Central",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "liore",
+   "nome": "Liore",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "laboratorio-5",
+   "nome": "Laboratório 5",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "briggs",
+   "nome": "fortaleza de Briggs",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "ishval",
+   "nome": "Ishval",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "xerxes",
+   "nome": "ruínas de Xerxes",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "xing",
+   "nome": "Xing",
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  }
+ ]
+}

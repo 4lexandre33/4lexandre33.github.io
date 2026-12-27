@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "terceiro-orfao",
+   "nome": "entrar como outro órfão da igreja de Hage",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-liebe",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-asta",
+   "nome": "acordar como Asta no dia da entrega dos grimórios",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-liebe",
+   "corpo": "asta",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "antes-da-triade",
+   "nome": "voltar para antes do golpe em Espadas",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-zagred",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  }
+ ]
+}

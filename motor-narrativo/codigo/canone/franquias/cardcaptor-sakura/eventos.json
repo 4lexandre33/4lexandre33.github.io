@@ -1,0 +1,337 @@
+{
+ "eventos": [
+  {
+   "id": "ev-clow-cria",
+   "titulo": "Clow Reed cria as Cartas Clow e os guardiões Kero e Yue",
+   "ordem": 1,
+   "era": "era-clow",
+   "participantes": [
+    "clow",
+    "kero",
+    "yukito"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "cardcaptor-sakura:cartas-soltas"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "ev-clow-morre",
+   "titulo": "Clow Reed morre; sua alma reencarna em Eriol e em Fujitaka",
+   "ordem": 2,
+   "era": "era-clow",
+   "participantes": [
+    "clow"
+   ],
+   "causas": [
+    "ev-clow-cria"
+   ],
+   "gatilhos": [
+    "memorias-de-outra-vida"
+   ],
+   "muda": [
+    {
+     "personagem": "clow",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "ev-nadeshiko",
+   "titulo": "Nadeshiko morre quando Sakura tem três anos",
+   "ordem": 3,
+   "era": "era-clow",
+   "participantes": [
+    "nadeshiko",
+    "sakura",
+    "fujitaka"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [
+    {
+     "personagem": "nadeshiko",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "ev-cartas-soltas",
+   "titulo": "Sakura solta sem querer as Cartas Clow; Kero explica os poderes dela",
+   "ordem": 10,
+   "era": "era-captura",
+   "participantes": [
+    "sakura",
+    "kero"
+   ],
+   "causas": [
+    "ev-clow-morre"
+   ],
+   "gatilhos": [
+    "cardcaptor-sakura:cartas-soltas",
+    "guardiao-escolhido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs"
+   ],
+   "arco": "arco-captura",
+   "lugar": "casa-kinomoto"
+  },
+  {
+   "id": "ev-tomoyo-ajuda",
+   "titulo": "Tomoyo passa a ajudar Sakura, fazendo os trajes e filmando cada captura",
+   "ordem": 11,
+   "era": "era-captura",
+   "participantes": [
+    "tomoyo",
+    "sakura"
+   ],
+   "causas": [
+    "ev-cartas-soltas"
+   ],
+   "gatilhos": [
+    "primeiro-parceiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs"
+   ],
+   "arco": "arco-captura",
+   "lugar": "tomoeda"
+  },
+  {
+   "id": "ev-syaoran",
+   "titulo": "Syaoran chega de Hong Kong para disputar as cartas e depois vira aliado",
+   "ordem": 12,
+   "era": "era-captura",
+   "participantes": [
+    "syaoran",
+    "sakura",
+    "meiling"
+   ],
+   "causas": [
+    "ev-tomoyo-ajuda"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega",
+    "rival-de-infancia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs"
+   ],
+   "arco": "arco-captura",
+   "lugar": "escola-tomoeda"
+  },
+  {
+   "id": "ev-julgamento",
+   "titulo": "com todas as cartas capturadas, Yue testa Sakura; Kaho Mizuki a ajuda e Sakura vira a mestra",
+   "ordem": 20,
+   "era": "era-captura",
+   "participantes": [
+    "sakura",
+    "yukito",
+    "kaho",
+    "kero",
+    "syaoran"
+   ],
+   "causas": [
+    "ev-syaoran"
+   ],
+   "gatilhos": [
+    "cardcaptor-sakura:julgamento-final",
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs"
+   ],
+   "arco": "arco-julgamento",
+   "lugar": "templo-tsukimine"
+  },
+  {
+   "id": "ev-touya-magia",
+   "titulo": "Touya dá sua magia a Yue para mantê-lo vivo",
+   "ordem": 21,
+   "era": "era-captura",
+   "participantes": [
+    "touya",
+    "yukito"
+   ],
+   "causas": [
+    "ev-julgamento"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "arco": "arco-julgamento",
+   "lugar": "tomoeda"
+  },
+  {
+   "id": "ev-eriol",
+   "titulo": "Eriol chega da Inglaterra com Spinel Sun e Ruby Moon e causa distúrbios que forçam Sakura a converter as cartas",
+   "ordem": 30,
+   "era": "era-sakura-cards",
+   "participantes": [
+    "eriol",
+    "spinel",
+    "ruby",
+    "sakura"
+   ],
+   "causas": [
+    "ev-julgamento"
+   ],
+   "gatilhos": [
+    "cardcaptor-sakura:herdeiro-de-clow",
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs"
+   ],
+   "arco": "arco-eriol",
+   "lugar": "escola-tomoeda"
+  },
+  {
+   "id": "ev-eriol-revela",
+   "titulo": "Eriol se revela reencarnação de Clow; os guardiões dele são vencidos por Kero e Yue",
+   "ordem": 31,
+   "era": "era-sakura-cards",
+   "participantes": [
+    "eriol",
+    "sakura",
+    "kero",
+    "yukito",
+    "spinel",
+    "ruby"
+   ],
+   "causas": [
+    "ev-eriol"
+   ],
+   "gatilhos": [
+    "memorias-de-outra-vida",
+    "mascara-caida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs"
+   ],
+   "arco": "arco-eriol",
+   "lugar": "tomoeda"
+  },
+  {
+   "id": "ev-eriol-parte",
+   "titulo": "Eriol dá metade da magia a Fujitaka e volta para a Inglaterra",
+   "ordem": 32,
+   "era": "era-sakura-cards",
+   "participantes": [
+    "eriol",
+    "fujitaka"
+   ],
+   "causas": [
+    "ev-eriol-revela"
+   ],
+   "gatilhos": [
+    "partida-de-alguem",
+    "heranca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "arco": "arco-eriol",
+   "lugar": "inglaterra"
+  },
+  {
+   "id": "ev-syaoran-parte",
+   "titulo": "Syaoran volta a Hong Kong e depois se muda de vez para Tomoeda",
+   "ordem": 40,
+   "era": "era-sakura-cards",
+   "participantes": [
+    "syaoran",
+    "sakura"
+   ],
+   "causas": [
+    "ev-eriol-parte"
+   ],
+   "gatilhos": [
+    "partida-de-alguem",
+    "volta-para-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs"
+   ],
+   "arco": "arco-resolucao",
+   "lugar": "hong-kong"
+  },
+  {
+   "id": "ev-clear",
+   "titulo": "no ginásio, Sakura enfrenta as Clear Cards; Akiho chega e Kaito busca as cartas",
+   "ordem": 50,
+   "era": "era-clear",
+   "participantes": [
+    "sakura",
+    "akiho",
+    "kaito",
+    "momo",
+    "syaoran",
+    "tomoyo"
+   ],
+   "causas": [
+    "ev-syaoran-parte"
+   ],
+   "gatilhos": [
+    "cardcaptor-sakura:cartas-transparentes",
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs"
+   ],
+   "arco": "arco-clear",
+   "lugar": "tomoeda"
+  },
+  {
+   "id": "ev-akiho-livre",
+   "titulo": "Kaito tira Akiho do clã que a usava como instrumento de magia",
+   "ordem": 51,
+   "era": "era-clear",
+   "participantes": [
+    "kaito",
+    "akiho"
+   ],
+   "causas": [
+    "ev-clear"
+   ],
+   "gatilhos": [
+    "fuga-de-casa",
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "arco": "arco-clear"
+  }
+ ]
+}

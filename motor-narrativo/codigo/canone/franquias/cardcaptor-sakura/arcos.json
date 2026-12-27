@@ -1,0 +1,70 @@
+{
+ "arcos": [
+  {
+   "id": "arco-captura",
+   "nome": "Captura das Cartas Clow",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-cartas-soltas",
+    "ev-tomoyo-ajuda",
+    "ev-syaoran"
+   ],
+   "fontes": [
+    "wp-ccs"
+   ]
+  },
+  {
+   "id": "arco-julgamento",
+   "nome": "Julgamento Final",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-julgamento",
+    "ev-touya-magia"
+   ],
+   "fontes": [
+    "wp-ccs"
+   ]
+  },
+  {
+   "id": "arco-eriol",
+   "nome": "Eriol e as Cartas Sakura",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-eriol",
+    "ev-eriol-revela",
+    "ev-eriol-parte"
+   ],
+   "fontes": [
+    "wp-ccs"
+   ]
+  },
+  {
+   "id": "arco-resolucao",
+   "nome": "Resolução",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-syaoran-parte"
+   ],
+   "fontes": [
+    "wp-ccs"
+   ]
+  },
+  {
+   "id": "arco-clear",
+   "nome": "Clear Card",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-clear",
+    "ev-akiho-livre"
+   ],
+   "fontes": [
+    "wp-ccs"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "lugares": [
+  {
+   "id": "tingen",
+   "nome": "Tingen",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "backlund",
+   "nome": "Backlund",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "castelo-sefirah",
+   "nome": "Castelo de Sefirah",
+   "fontes": [
+    "tgw-lotm-tarot"
+   ]
+  },
+  {
+   "id": "cidade-de-prata",
+   "nome": "Cidade de Prata",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "ilhas-rosd",
+   "nome": "Ilhas Rosd",
+   "fontes": [
+    "bili-lotm-tarot"
+   ]
+  },
+  {
+   "id": "ruinas-tudor",
+   "nome": "ruínas Tudor-Trunsoest",
+   "fontes": [
+    "tvt-lotm"
+   ]
+  },
+  {
+   "id": "loen",
+   "nome": "Reino de Loen",
+   "fontes": [
+    "tgw-lotm-tarot"
+   ]
+  },
+  {
+   "id": "blackthorn",
+   "nome": "Companhia de Segurança Blackthorn",
+   "fontes": [
+    "tgw-lotm-tarot"
+   ]
+  }
+ ]
+}

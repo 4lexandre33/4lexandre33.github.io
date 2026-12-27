@@ -1,0 +1,21 @@
+{
+ "sistemas": [
+  {
+   "id": "teigu",
+   "nome": "Armas Imperiais (Teigu)",
+   "recurso": "teigu",
+   "regras": [
+    "cada Teigu tem um poder próprio",
+    "algumas Teigu são seres vivos, como Susanoo e Koro"
+   ],
+   "limites": [
+    "quem morre deixa a Teigu para outro usuário",
+    "usar o poder máximo de uma Teigu pode custar caro, como Mine ao sacrificar a Pumpkin"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  }
+ ]
+}

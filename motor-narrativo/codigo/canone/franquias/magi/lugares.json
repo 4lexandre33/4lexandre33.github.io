@@ -1,0 +1,67 @@
+{
+ "lugares": [
+  {
+   "id": "balbadd",
+   "nome": "Balbadd",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "masmorra-amon",
+   "nome": "masmorra de Amon",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "sindria",
+   "nome": "Sindria",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "imperio-kou",
+   "nome": "Império Kou",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "magnostadt",
+   "nome": "Magnostadt",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "reim",
+   "nome": "Império Reim",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "partevia",
+   "nome": "Partevia",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "heliohapt",
+   "nome": "Heliohapt",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  },
+  {
+   "id": "sasan",
+   "nome": "Sasan",
+   "fontes": [
+    "wp-magi-personagens"
+   ]
+  }
+ ]
+}

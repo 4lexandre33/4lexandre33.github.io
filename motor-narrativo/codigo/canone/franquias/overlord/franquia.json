@@ -1,0 +1,63 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-ol-personagens",
+   "titulo": "List of Overlord characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Overlord_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "light-novel",
+   "titulo": "Overlord (light novel)",
+   "tipo": "light-novel",
+   "anos": "",
+   "cont": "light-novel"
+  },
+  {
+   "id": "anime",
+   "titulo": "Overlord (anime)",
+   "tipo": "anime",
+   "anos": "",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "light-novel",
+   "nome": "light novel",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "fantasia",
+  "isekai"
+ ],
+ "tags": [
+  "adulto",
+  "jogo"
+ ],
+ "id": "overlord",
+ "nome": "Overlord",
+ "criadores": [
+  "Kugane Maruyama"
+ ],
+ "referencias": {
+  "arcos": [
+   "Chegada ao Novo Mundo",
+   "Shalltear e E-Rantel",
+   "Homens-lagarto",
+   "Sebas e os Oito Dedos",
+   "As guerras de Re-Estize",
+   "O Reino Santo"
+  ],
+  "fonte": "wp-ol-personagens",
+  "personagensNomeados": 120
+ }
+}

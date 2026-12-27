@@ -1,0 +1,22 @@
+{
+ "termos": [
+  {
+   "id": "eles",
+   "termo": "\"eles\"",
+   "original": "yatsura",
+   "def": "como os personagens chamam os mortos",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "surto-termo",
+   "termo": "o Surto",
+   "original": "outbreak",
+   "def": "o começo da epidemia",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  }
+ ]
+}

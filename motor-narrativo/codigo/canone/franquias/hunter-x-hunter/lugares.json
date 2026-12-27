@@ -1,0 +1,89 @@
+{
+ "lugares": [
+  {
+   "id": "ilha-baleia",
+   "nome": "Ilha Baleia",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "montanha-kukuroo",
+   "nome": "Montanha Kukuroo (mansão Zoldyck)",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "arena-celestial",
+   "nome": "Arena Celestial",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "yorknew",
+   "nome": "cidade de Yorknew",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "greed-island",
+   "nome": "Greed Island",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "gorteau-leste",
+   "nome": "Gorteau Leste",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "nggl",
+   "nome": "NGL",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "kakin",
+   "nome": "reino de Kakin",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "navio-baleia-negra",
+   "nome": "navio Baleia Negra",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "sede-associacao",
+   "nome": "sede da Associação Hunter",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "continente-negro-lugar",
+   "nome": "Continente Negro",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "id": "palacio-gorteau",
+   "nome": "palácio de Gorteau Leste",
+   "dentro": "gorteau-leste",
+   "fontes": [
+    "wp-hxh"
+   ]
+  }
+ ]
+}

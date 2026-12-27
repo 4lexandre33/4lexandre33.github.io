@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "espionagem",
+   "nome": "espionagem e segredos",
+   "recurso": "espionagem",
+   "regras": [
+    "cada membro da família esconde quem é dos outros",
+    "Anya lê pensamentos; Bond vê o futuro",
+    "na Eden, oito Stellas fazem um Imperial Scholar"
+   ],
+   "limites": [
+    "oito Tonitrus Bolts expulsam o aluno",
+    "se a família falsa for descoberta, a missão acaba"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-sxf-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "termos": [
+  {
+   "id": "teigu-termo",
+   "termo": "Teigu",
+   "original": "teigu",
+   "def": "Arma Imperial",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "night-raid-termo",
+   "termo": "Night Raid",
+   "original": "naito reido",
+   "def": "os assassinos da revolução",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "jaegers-termo",
+   "termo": "Jaegers",
+   "original": "yēgāzu",
+   "def": "a unidade de Esdeath",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  },
+  {
+   "id": "trunfo",
+   "termo": "carta trunfo",
+   "original": "kirifuda",
+   "def": "o poder oculto de uma Teigu",
+   "fontes": [
+    "wp-agk-personagens"
+   ]
+  }
+ ]
+}

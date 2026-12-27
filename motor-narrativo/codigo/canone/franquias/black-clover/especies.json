@@ -1,0 +1,46 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "elfo",
+   "nome": "elfo",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "demonio",
+   "nome": "demônio",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "espirito",
+   "nome": "espírito",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "meio-anao",
+   "nome": "meio-anão",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "id": "bruxa",
+   "nome": "bruxa",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  }
+ ]
+}

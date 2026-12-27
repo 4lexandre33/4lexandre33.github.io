@@ -1,0 +1,65 @@
+{
+ "organizacoes": [
+  {
+   "id": "loja",
+   "nome": "pessoal da loja Sakamoto",
+   "lideres": [
+    "sakamoto"
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "jaa",
+   "nome": "Associação de Assassinos do Japão (JAA)",
+   "lideres": [
+    "asaki"
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "ordem",
+   "nome": "a Ordem",
+   "lideres": [
+    "oki"
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "grupo-slur",
+   "nome": "grupo de Slur",
+   "lideres": [
+    "uzuki"
+   ],
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "corredor-da-morte",
+   "nome": "presos do corredor da morte",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "dondenkai",
+   "nome": "Dondenkai",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  },
+  {
+   "id": "triade",
+   "nome": "tríade",
+   "fontes": [
+    "wp-sd-personagens"
+   ]
+  }
+ ]
+}

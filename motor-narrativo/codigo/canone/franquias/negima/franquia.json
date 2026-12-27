@@ -1,0 +1,105 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-negima",
+   "titulo": "Negima! Magister Negi Magi — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Negima!_Magister_Negi_Magi"
+  },
+  {
+   "id": "wp-negima-personagens",
+   "titulo": "List of Negima! Magister Negi Magi characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Negima!_Magister_Negi_Magi_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Negima! Magister Negi Magi (mangá, 38 volumes)",
+   "tipo": "manga",
+   "anos": "2003–2012",
+   "cont": "manga"
+  },
+  {
+   "id": "uq-holder",
+   "titulo": "UQ Holder! (mangá)",
+   "tipo": "manga",
+   "anos": "2013–",
+   "cont": "manga"
+  },
+  {
+   "id": "anime-2005",
+   "titulo": "Negima! (anime, Xebec)",
+   "tipo": "anime",
+   "anos": "2005",
+   "cont": "anime-2005"
+  },
+  {
+   "id": "anime-2006",
+   "titulo": "Negima!? (anime, Shaft)",
+   "tipo": "anime",
+   "anos": "2006–2007",
+   "cont": "anime-2006"
+  },
+  {
+   "id": "filme",
+   "titulo": "Negima! Anime Final",
+   "tipo": "filme",
+   "anos": "2011",
+   "cont": "anime-final"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime-2005",
+   "nome": "anime de 2005, final próprio",
+   "canonicidade": "divergente",
+   "divergeDe": "manga",
+   "divergeEm": "ev-quioto"
+  },
+  {
+   "id": "anime-2006",
+   "nome": "Negima!? recontado",
+   "canonicidade": "nao-canonica"
+  },
+  {
+   "id": "anime-final",
+   "nome": "Anime Final, outro final do Mundo Mágico",
+   "canonicidade": "divergente",
+   "divergeDe": "manga",
+   "divergeEm": "ev-emboscada"
+  }
+ ],
+ "generos": [
+  "fantasia",
+  "comedia",
+  "batalha"
+ ],
+ "tags": [
+  "escolar",
+  "elenco-menor"
+ ],
+ "id": "negima",
+ "nome": "Mahou Sensei Negima! e UQ Holder!",
+ "criadores": [
+  "Ken Akamatsu"
+ ],
+ "referencias": {
+  "arcos": [
+   "Chegada",
+   "Viagem a Quioto",
+   "Treinamento",
+   "Festival de Mahora",
+   "Mundo Mágico",
+   "Assalto final",
+   "Final"
+  ],
+  "fonte": "wp-negima",
+  "personagensNomeados": 70
+ }
+}

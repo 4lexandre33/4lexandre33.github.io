@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "vizinho-do-predio",
+   "nome": "entrar como outro morador do prédio de Hibiya",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-mihara-morre",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-hideki",
+   "nome": "acordar como Hideki na noite em que acha Chi",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-mihara-morre",
+   "corpo": "hideki",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  },
+  {
+   "id": "antes-de-freya",
+   "nome": "voltar para o tempo de Mihara e Freya",
+   "modos": [
+    "regressao"
+   ],
+   "quando": "ev-freya",
+   "fontes": [
+    "wp-chobits-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "organizacoes": [
+  {
+   "id": "quatro-reis",
+   "nome": "Quatro Reis Celestiais",
+   "lideres": [
+    "toriko"
+   ],
+   "fontes": [
+    "wp-toriko"
+   ]
+  },
+  {
+   "id": "igo",
+   "nome": "IGO (Organização Internacional Gourmet)",
+   "lideres": [
+    "ichiryu"
+   ],
+   "fontes": [
+    "wp-toriko"
+   ]
+  },
+  {
+   "id": "bishokukai",
+   "nome": "Gourmet Corps (Bishoku-kai)",
+   "lideres": [
+    "midora"
+   ],
+   "fontes": [
+    "wp-toriko"
+   ]
+  },
+  {
+   "id": "neo",
+   "nome": "NEO",
+   "lideres": [
+    "joa"
+   ],
+   "fontes": [
+    "wp-toriko"
+   ]
+  },
+  {
+   "id": "g7",
+   "nome": "Gourmet 7",
+   "fontes": [
+    "wp-toriko"
+   ]
+  },
+  {
+   "id": "saiseiya",
+   "nome": "Restauradores Gourmet (Saiseiya)",
+   "fontes": [
+    "wp-toriko"
+   ]
+  },
+  {
+   "id": "cavaleiros-gourmet",
+   "nome": "Cavaleiros Gourmet",
+   "lideres": [
+    "aimaru"
+   ],
+   "fontes": [
+    "wp-toriko"
+   ]
+  }
+ ]
+}

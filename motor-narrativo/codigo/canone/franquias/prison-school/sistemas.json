@@ -1,0 +1,21 @@
+{
+ "sistemas": [
+  {
+   "id": "regras-da-escola",
+   "nome": "regras e punições da academia",
+   "recurso": "regras-da-escola",
+   "regras": [
+    "o Conselho Subterrâneo aplica o código tradicional",
+    "quem infringe vai para o bloco prisional"
+   ],
+   "limites": [
+    "o presidente da academia pode libertar presos",
+    "três fugas levam à expulsão"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-ps"
+   ]
+  }
+ ]
+}

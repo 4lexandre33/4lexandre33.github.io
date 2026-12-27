@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "joia-shikon",
+   "nome": "Joia de Quatro Almas e poder espiritual",
+   "recurso": "joia-shikon",
+   "regras": [
+    "a Joia realiza desejos e aumenta o poder de quem a usa",
+    "sacerdotisas purificam com flechas sagradas",
+    "espadas como Tessaiga e Tenseiga são feitas de presas de demônio"
+   ],
+   "limites": [
+    "a Joia quebrada espalha fragmentos pelo Japão",
+    "um desejo errado prende a alma de quem o faz na Joia"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-iy"
+   ]
+  }
+ ]
+}

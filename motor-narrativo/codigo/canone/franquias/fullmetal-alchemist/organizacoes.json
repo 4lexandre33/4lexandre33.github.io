@@ -1,0 +1,74 @@
+{
+ "organizacoes": [
+  {
+   "id": "familia-elric",
+   "nome": "família Elric",
+   "lideres": [
+    "hohenheim"
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "militares",
+   "nome": "exército de Amestris",
+   "lideres": [
+    "wrath"
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "equipe-mustang",
+   "nome": "equipe de Mustang",
+   "lideres": [
+    "roy"
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "homunculos",
+   "nome": "homúnculos",
+   "lideres": [
+    "pai"
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "briggs-org",
+   "nome": "tropas de Briggs",
+   "lideres": [
+    "olivier"
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "xing-org",
+   "nome": "Xing",
+   "lideres": [
+    "lin"
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  },
+  {
+   "id": "rockbell",
+   "nome": "família Rockbell",
+   "lideres": [
+    "pinako"
+   ],
+   "fontes": [
+    "wp-fma-personagens"
+   ]
+  }
+ ]
+}
